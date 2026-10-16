@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { User, StudentProfile, Grade } from './types/cbe.js';
 import { cbeApi } from './services/cbeApi.js';
-import { supabase, isSupabaseConfigured, signOut } from './services/supabaseClient.js';
+import { supabase, isSupabaseConfigured, signOut, getSession } from './services/supabaseClient.js';
 import { sound } from './utils/soundEffects.js';
 import { StudentDashboard } from './components/student/StudentDashboard.js';
 import { ParentDashboard } from './components/parent/ParentDashboard.js';
@@ -82,23 +82,46 @@ const DEFAULT_GRADES: Grade[] = [
 ];
 
 export function App() {
+  const [isGuestMode, setIsGuestMode] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('jifuno_guest_mode') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
   const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING'>(() => {
-    return isReturningUser() ? 'DASHBOARD' : 'ONBOARDING';
+    try {
+      if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
+        return 'DASHBOARD';
+      }
+      if (isReturningUser()) {
+        const persisted = getPersistedUserProfile();
+        if (persisted.user) return 'DASHBOARD';
+        return 'LOGIN';
+      }
+    } catch {}
+    // First-time visitor: Duolingo onboarding flow (Value first, commitment second, account last)
+    return 'ONBOARDING';
   });
 
   const [currentUser, setCurrentUser] = useState<User | null>(() => {
-    if (isReturningUser()) {
-      const persisted = getPersistedUserProfile();
-      return persisted.user || DEFAULT_STUDENT_USER;
-    }
+    try {
+      if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
+        const persisted = getPersistedUserProfile();
+        return persisted.user || DEFAULT_STUDENT_USER;
+      }
+    } catch {}
     return null;
   });
 
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(() => {
-    if (isReturningUser()) {
-      const persisted = getPersistedUserProfile();
-      return persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
-    }
+    try {
+      if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
+        const persisted = getPersistedUserProfile();
+        return persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
+      }
+    } catch {}
     return null;
   });
 
@@ -210,33 +233,94 @@ export function App() {
   const initApp = async () => {
     try {
       setLoading(true);
-      const [authRes, gRes] = await Promise.all([
-        cbeApi.getMe(),
-        cbeApi.getGrades()
+      const [gRes, session] = await Promise.all([
+        cbeApi.getGrades(),
+        isSupabaseConfigured() ? getSession() : Promise.resolve(null)
       ]);
 
-      if (isReturningUser()) {
-        const persisted = getPersistedUserProfile();
-        const activeUser = persisted.user || authRes.user;
-        const activeStudent = persisted.studentProfile || authRes.studentProfile;
+      setGrades(gRes.grades);
 
+      // Check active Supabase authenticated session
+      if (session?.user) {
+        try {
+          const authRes = await cbeApi.getMe();
+          if (authRes.user) {
+            setCurrentUser(authRes.user);
+            setIsGuestMode(false);
+            try {
+              sessionStorage.removeItem('jifuno_guest_mode');
+            } catch {}
+            if (authRes.studentProfile) {
+              const hearts = getPersistedHearts(authRes.studentProfile.hearts ?? 5);
+              const fullStudent = { ...authRes.studentProfile, hearts };
+              setStudentProfile(fullStudent);
+              setSelectedGradeId(fullStudent.gradeId);
+              savePersistedUserProfile(authRes.user, fullStudent);
+            } else {
+              savePersistedUserProfile(authRes.user);
+            }
+            markOnboardingCompleted();
+            setCurrentView('DASHBOARD');
+            return;
+          }
+        } catch (authErr) {
+          console.warn('[initApp] Failed to load authenticated user profile:', authErr);
+        }
+      }
+
+      // Check if user previously chosen Guest / Demo mode in this session
+      let guestApproved = false;
+      try {
+        guestApproved = sessionStorage.getItem('jifuno_guest_mode') === 'true';
+      } catch {}
+
+      if (guestApproved) {
+        const persisted = getPersistedUserProfile();
+        const activeUser = persisted.user || DEFAULT_STUDENT_USER;
+        const activeStudent = persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
         setCurrentUser(activeUser);
+        setIsGuestMode(true);
         if (activeStudent) {
           const hearts = getPersistedHearts(activeStudent.hearts ?? 5);
           const fullStudent = { ...activeStudent, hearts };
           setStudentProfile(fullStudent);
           setSelectedGradeId(fullStudent.gradeId);
         }
-      } else {
-        // First-time or midway visitor: Keep on OnboardingFlow
-        setCurrentUser(null);
-        setStudentProfile(null);
-        setCurrentView('ONBOARDING');
+        setCurrentView('DASHBOARD');
+        return;
       }
 
-      setGrades(gRes.grades);
+      // Check if user is returning who previously completed onboarding or has stored profile
+      if (isReturningUser()) {
+        const persisted = getPersistedUserProfile();
+        if (persisted.user) {
+          setCurrentUser(persisted.user);
+          if (persisted.studentProfile) {
+            const hearts = getPersistedHearts(persisted.studentProfile.hearts ?? 5);
+            const fullStudent = { ...persisted.studentProfile, hearts };
+            setStudentProfile(fullStudent);
+            setSelectedGradeId(fullStudent.gradeId);
+          }
+          setCurrentView('DASHBOARD');
+          return;
+        }
+
+        // Returning user without active local profile -> show LOGIN
+        setCurrentUser(null);
+        setStudentProfile(null);
+        setIsGuestMode(false);
+        setCurrentView('LOGIN');
+        return;
+      }
+
+      // First-time visitor: Duolingo onboarding flow (Value first, commitment second, account last)
+      setCurrentUser(null);
+      setStudentProfile(null);
+      setIsGuestMode(false);
+      setCurrentView('ONBOARDING');
     } catch (err) {
       console.error('Failed to initialize Jifuno app:', err);
+      setCurrentView('ONBOARDING');
     } finally {
       setLoading(false);
     }
@@ -251,9 +335,13 @@ export function App() {
         console.warn('[Supabase SignOut Warning]:', err);
       }
     }
+    try {
+      sessionStorage.removeItem('jifuno_guest_mode');
+    } catch {}
     clearPersistedUserProfile();
     setCurrentUser(null);
     setStudentProfile(null);
+    setIsGuestMode(false);
     setCurrentView('LOGIN');
   };
 
@@ -320,14 +408,6 @@ export function App() {
     }
   };
 
-  const [dismissUnconfigured, setDismissUnconfigured] = useState(() => {
-    try {
-      return localStorage.getItem('jifuno_dismiss_unconfigured') === 'true';
-    } catch {
-      return false;
-    }
-  });
-
   // 0. Public Legal Pages (/privacy, /terms) - readable without logging in
   if (legalDoc) {
     return (
@@ -335,48 +415,6 @@ export function App() {
         documentType={legalDoc}
         onNavigate={navigateToLegal}
       />
-    );
-  }
-
-  if (!isSupabaseConfigured() && !dismissUnconfigured) {
-    return (
-      <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center selection:bg-emerald-500 selection:text-black">
-        <div className="max-w-md w-full bg-slate-900 border-2 border-emerald-500/40 rounded-3xl p-8 shadow-2xl space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 mx-auto flex items-center justify-center text-3xl shadow-inner">
-            ⚙️
-          </div>
-          <div className="space-y-2">
-            <h1 className="text-2xl font-black text-white">App Not Configured</h1>
-            <p className="text-sm text-gray-300 leading-relaxed">
-              Jifuno is ready to deploy, but Supabase environment variables are missing on this instance.
-            </p>
-          </div>
-          <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs font-mono text-left space-y-2">
-            <p className="text-gray-400 font-bold uppercase tracking-wider text-[10px]">Required Environment Variables:</p>
-            <div className="space-y-1 text-amber-300">
-              <p>• VITE_SUPABASE_URL</p>
-              <p>• VITE_SUPABASE_ANON_KEY</p>
-            </div>
-          </div>
-          <p className="text-xs text-gray-400 leading-relaxed">
-            Please add them in your <strong>Vercel Dashboard &rarr; Project Settings &rarr; Environment Variables</strong> (Production &amp; Preview) and trigger a redeploy.
-          </p>
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={() => {
-                setDismissUnconfigured(true);
-                try {
-                  localStorage.setItem('jifuno_dismiss_unconfigured', 'true');
-                } catch {}
-              }}
-              className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 text-xs font-bold transition-colors cursor-pointer"
-            >
-              Continue in local offline demo mode &rarr;
-            </button>
-          </div>
-        </div>
-      </div>
     );
   }
 
@@ -411,6 +449,10 @@ export function App() {
         currentUser={currentUser}
         grades={grades}
         onLoginSuccess={(user) => {
+          setIsGuestMode(false);
+          try {
+            sessionStorage.removeItem('jifuno_guest_mode');
+          } catch {}
           setCurrentUser(user);
           markOnboardingCompleted();
           if (user.studentProfileId) {
@@ -425,11 +467,17 @@ export function App() {
           setCurrentView('DASHBOARD');
         }}
         onCancel={() => {
-          if (isReturningUser()) {
-            setCurrentView('DASHBOARD');
-          } else {
-            setCurrentView('ONBOARDING');
-          }
+          setIsGuestMode(true);
+          try {
+            sessionStorage.setItem('jifuno_guest_mode', 'true');
+          } catch {}
+          const persisted = getPersistedUserProfile();
+          const demoUser = persisted.user || DEFAULT_STUDENT_USER;
+          const demoProfile = persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
+          setCurrentUser(demoUser);
+          setStudentProfile(demoProfile);
+          setSelectedGradeId(demoProfile.gradeId);
+          setCurrentView('DASHBOARD');
         }}
         onNavigateLegal={(doc) => navigateToLegal(doc)}
       />
@@ -507,34 +555,58 @@ export function App() {
             <span>Rafiki AI</span>
           </button>
 
-          {/* Role Access: Learner views NEVER show admin/teacher/parent pills */}
+          {/* Role Access: Learner views show Log In if in guest mode, or Exit if authenticated */}
           {currentUser?.role === 'STUDENT' ? (
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setIsAuthModalOpen(true);
-              }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-gray-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
-              title="Parent & Teacher Area"
-            >
-              <span>👨‍👩‍👧</span>
-              <span className="hidden sm:inline">Parent Area</span>
-            </button>
-          ) : (
-            <>
-              {/* Log In Page Trigger Button */}
+            <div className="flex items-center gap-2">
+              {isGuestMode ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentView('LOGIN');
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs cursor-pointer shadow-md shadow-emerald-500/20 transition-all"
+                  title="Log In / Sign Up to save progress"
+                >
+                  <span>🔑</span>
+                  <span>Log In</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-rose-900/40 hover:border-rose-600 text-rose-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                  title="Sign Out / Ondoka"
+                >
+                  <span>🚪</span>
+                  <span className="hidden sm:inline">Exit</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => {
                   sound.playClick();
-                  setCurrentView('LOGIN');
+                  setIsAuthModalOpen(true);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-500 text-gray-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
-                title="Open Full Log In Page"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-gray-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                title="Parent & Teacher Area"
               >
-                <span>🔑</span>
-                <span className="hidden sm:inline">Log In</span>
+                <span>👨‍👩‍👧</span>
+                <span className="hidden sm:inline">Parent Area</span>
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              {/* Log Out / Exit Button */}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-rose-900/40 hover:border-rose-600 text-rose-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                title="Sign Out to Login Screen"
+              >
+                <span>🚪</span>
+                <span className="hidden sm:inline">Exit</span>
               </button>
 
               {/* Adult Role Pill Switcher */}
@@ -562,7 +634,7 @@ export function App() {
                 </span>
                 <span className="text-[10px] text-emerald-400">▼</span>
               </button>
-            </>
+            </div>
           )}
         </div>
       </header>
