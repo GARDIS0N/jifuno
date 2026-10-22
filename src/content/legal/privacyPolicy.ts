@@ -1,4 +1,4 @@
-import { LAST_UPDATED_DATE, LEGAL_VERSION } from './constants.js';
+import { LAST_UPDATED_DATE, LEGAL_VERSION, legalContactLine } from './constants.js';
 
 export interface LegalSection {
   id: string;
@@ -13,138 +13,113 @@ export interface LegalDocument {
   lastUpdated: string;
   version: string;
   summary: string[];
+  childSummarySw: string[];
   sections: LegalSection[];
   contactLine: string;
 }
 
 export const PRIVACY_POLICY: LegalDocument = {
   title: 'Privacy Policy',
-  subtitle: 'How Jifuno protects your child’s learning information',
+  subtitle: 'Child safety and data protection under the Kenya Data Protection Act, 2019',
   lastUpdated: LAST_UPDATED_DATE,
   version: LEGAL_VERSION,
   summary: [
-    'We built Jifuno for children in Grades 3 to 6 across Kenya.',
-    'We collect only the basic information needed to run lessons, track quiz progress, and keep learning fun.',
-    'We do not show ads, we do not track children across the web, and we never sell your data.',
-    'A parent or guardian must give permission before a child uses Jifuno.',
-    'Parents can review their child’s progress or ask us to permanently delete their data at any time from within the app.'
+    'Jifuno is built specifically for Kenyan primary learners in Grades 3 to 6 (ages approximately 8 to 12).',
+    'Parent or guardian consent is strictly required before any child account is saved or persisted.',
+    'We collect only the bare minimum data: parent phone or email, child nickname, grade level, and quiz learning progress.',
+    'Zero third-party behavioral ads, zero tracking pixels, and we never sell learner data under any circumstance.',
+    'Data is stored securely in Supabase Postgres in accordance with Section 48 (cross-border transfers) of Kenya\'s Data Protection Act, 2019.',
+    'Parents hold full rights to view, correct, export, or permanently delete all child data at any time.'
+  ],
+  childSummarySw: [
+    'Jifuno ni programu salama ya masomo ya CBC kwa watoto wa Kenya (Ghorofa ya 3 hadi 6).',
+    'Kumbuka: Hatutawahi kuuza data yako wala kukuonyesha matangazo yoyote ya kibiashara.',
+    'Tunahifadhi tu jina lako la utani, darasa lako, na alama zako za masomo ili kufanya masomo yawe ya kufurahisha.',
+    'Mzazi au mlezi wako anaweza kuangalia au kufuta data yako yote wakati wowote ule.'
   ],
   sections: [
     {
-      id: 'childrens-privacy',
-      title: '1. Children’s Privacy and Parental Consent',
+      id: 'childrens-privacy-consent',
+      title: '1. Children’s Privacy and Mandatory Parental Consent',
       paragraphs: [
-        'Protecting young learners is our highest priority. Jifuno is created for primary school children between the ages of 8 and 12.',
-        'A parent, guardian, or authorized teacher must give consent before a child creates an account. If you are under 18 years old, you must have your parent or guardian agree to this policy before using Jifuno.',
-        'We follow the rules of the Kenya Data Protection Act, 2019. We collect only what is strictly necessary to deliver an engaging, safe learning experience. We never use a child’s data for marketing or commercial profiling.'
+        'Jifuno is an educational platform crafted exclusively for primary school children aged 8 to 12 in Kenya.',
+        'In strict adherence to the Kenya Data Protection Act, 2019 (Section 33 on Processing of Personal Data Relating to Children) and international child privacy standards (COPPA), no account or personal record of a child is saved without verified parent or legal guardian consent.',
+        'Parents must provide authorization before registering. Children are never asked for real legal surnames, home addresses, government IDs, photos, or biometric data.'
       ]
     },
     {
-      id: 'what-we-collect',
-      title: '2. What We Collect and What We Do Not Collect',
+      id: 'data-minimization',
+      title: '2. Data Minimization: What We Collect and Why',
       paragraphs: [
-        'We collect only the minimal details required to manage learning accounts and show lesson progress:'
+        'We adhere to strict data minimization principles. We only store the absolute minimum necessary to deliver CBC curriculum quests and keep parents informed:'
       ],
       bullets: [
-        'Account details: The learner’s name or nickname, an email address for login, the learner’s grade level (Grade 3 to Grade 6), a fun animal avatar, and an optional school name or county.',
-        'Learning progress: Quiz questions answered, scores, stars, streak days, practice time, hearts remaining, and daily learning goals.',
-        'Tutor messages: Questions the learner asks the AI tutor, along with the learner’s first name, grade, and current question, so the tutor can give helpful hints.',
-        'Voice features: When a learner uses speech features or listens to read-aloud questions, the audio is handled directly on the device or processed momentarily through our trusted service providers strictly to turn speech into text. We do not store or keep audio recordings.',
-        'Camera feature: If a learner uses the camera to scan a problem or question, the image is analyzed in real time through our trusted service providers. We do not keep, store, or share photos.'
+        'Parent / Guardian Contact: Parent mobile phone number (for M-Pesa subscription management and account recovery) and/or parent email address.',
+        'Child Learner Profile: Nickname or first name (e.g., "Amina"), chosen CBC Grade (Grade 3, 4, 5, or 6), avatar selection, and optional school county.',
+        'Learning Progress Records: Strands attempted, questions answered, XP points, coin rewards, quiz mastery scores, daily streak counts, and spaced-repetition schedules.',
+        'Socratic Guidance Logs: Ephemeral queries sent to Mwalimu Rafiki to formulate contextual hints. Personal details (names, numbers, emails) are stripped before tutor processing.'
       ]
     },
     {
-      id: 'what-we-do-not-collect',
-      title: '3. What We Do NOT Collect',
+      id: 'what-we-never-collect',
+      title: '3. What We Deliberately Never Collect or Do',
       paragraphs: [
-        'To protect child safety, there are many things we deliberately do not collect:'
+        'To guarantee a safe digital sanctuary for young minds, Jifuno maintains strict technical prohibitions:'
       ],
       bullets: [
-        'We do not collect precise GPS or live physical location.',
-        'We do not access the device contacts, address book, or phone numbers.',
-        'We do not ask for or collect payment cards or money from children.',
-        'We do not collect facial recognition scans, fingerprints, or biometric data.',
-        'We do not track children across other apps or websites.'
+        'No Third-Party Advertising: We do not permit ad networks, banner ads, commercial sponsors, or sponsored content.',
+        'No Tracking Pixels or Cross-Site Profiling: We do not employ third-party behavioral trackers, social media pixels, or data broker beacons.',
+        'No Sale of Child Data: We never sell, lease, rent, or trade student or parent information to any commercial entity.',
+        'No Camera, Microphone, or Geolocation Access: Jifuno does not require or request device camera, microphone, or GPS coordinates.'
       ]
     },
     {
-      id: 'how-we-use-it',
-      title: '4. How We Use Learning Information',
+      id: 'cross-border-transfers',
+      title: '4. Infrastructure & Cross-Border Data Transfers (Section 48 DPA 2019)',
       paragraphs: [
-        'We use the information we collect solely for educational and safety purposes:'
-      ],
-      bullets: [
-        'To deliver personalized CBC lessons in Mathematics, Science, Kiswahili, and English.',
-        'To save quiz results and show learners their streaks, badges, and progress.',
-        'To show learning summaries to linked parents and teachers so they can help their children learn.',
-        'To keep the platform safe, prevent cheating or abuse, and fix technical errors.'
-      ]
-    },
-    {
-      id: 'ai-tutor',
-      title: '5. The AI Tutor (Mwalimu Rafiki)',
-      paragraphs: [
-        'Jifuno includes an AI companion named Mwalimu Rafiki. Mwalimu Rafiki guides learners step-by-step using Kenyan real-life examples like chapatis, shillings, and crops.',
-        'When a learner asks Mwalimu Rafiki for help, the app shares only the student’s first name, grade, current lesson question, and the student’s question. This allows the tutor to provide gentle Socratic hints.',
-        'Replies from Mwalimu Rafiki are generated automatically by artificial intelligence. While carefully designed for young learners, AI answers can sometimes contain mistakes. Learners should always confirm key facts with their school teachers and textbooks.',
-        'Learners must never share private details like their full home address, phone numbers, or passwords when chatting with the AI tutor.'
-      ]
-    },
-    {
-      id: 'who-sees-data',
-      title: '6. Who Sees the Data',
-      paragraphs: [
-        'Your child’s learning information is private and strictly protected:'
-      ],
-      bullets: [
-        'Linked parents and guardians can view their child’s scores, study time, and skill masteries.',
-        'Linked teachers can view classroom progress for students enrolled in their class.',
-        'Our trusted service providers help us host the app and run the learning engine under strict confidentiality agreements. They are allowed to handle information only to provide the service and never for their own purposes.',
-        'We never sell, rent, or trade student personal information to any third party.',
-        'We will disclose information only if required by a valid court order or under Kenyan law.'
+        'Jifuno utilizes enterprise-grade Supabase Postgres infrastructure hosted within secure European Union (EU) data centers (Frankfurt/Ireland region), equipped with strict encryption at rest (AES-256) and in transit (TLS 1.3).',
+        'In compliance with Section 48 of Kenya’s Data Protection Act, 2019 (Conditions for Transfer of Personal Data Outside Kenya), cross-border transfers occur pursuant to appropriate technical safeguards and data protection frameworks comparable to Kenyan law, ensuring full enforceability of data subject rights.'
       ]
     },
     {
       id: 'data-retention-deletion',
-      title: '7. How Long We Keep Data and How to Delete It',
+      title: '5. Data Retention & 24-Month Inactive Cleanup',
       paragraphs: [
-        'We keep learning progress only as long as the student account is active.',
-        'A parent or guardian can ask us to delete their child’s account and all associated data at any time.',
-        'You can permanently erase all learning data directly inside the app by opening the profile settings and tapping "Delete My Learning Data". When chosen, all quiz answers, scores, reports, and records are permanently removed from our active systems.'
+        'We retain learner data only for as long as necessary to support the child’s ongoing CBC academic progression.',
+        'Automated Inactive Cleanup: Accounts that show zero activity for a continuous period of twenty-four (24) months are automatically flagged, queued, and permanently purged from active databases and backups.',
+        'Right to Erasure (Right to Be Forgotten): Parents may at any time permanently delete their child’s learning records directly within the app profile settings or via our public deletion page at /delete-account.'
       ]
     },
     {
-      id: 'security',
-      title: '8. Keeping Data Safe',
+      id: 'breach-notification',
+      title: '6. 72-Hour Data Breach Notification Commitment',
       paragraphs: [
-        'We take data protection seriously. We use modern encryption when information travels over the internet and when it is stored.',
-        'Only authorized systems and verified accounts can access student progress. We regularly check our systems to prevent unauthorized access, loss, or misuse.'
+        'In compliance with Section 43 of the Kenya Data Protection Act, 2019, in the unlikely event of a security breach involving personal data that poses a real risk of harm, Jifuno commits to:',
+        '1. Formally notifying the Office of the Data Protection Commissioner (ODPC) within seventy-two (72) hours of becoming aware of the breach.',
+        '2. Promptly notifying affected parents and guardians via registered email or SMS with clear guidance on mitigation steps.'
       ]
     },
     {
-      id: 'kenyan-rights',
-      title: '9. Your Rights Under the Kenya Data Protection Act',
+      id: 'parental-rights',
+      title: '7. Your Statutory Rights Under Kenyan Law',
       paragraphs: [
-        'Under the Kenya Data Protection Act, 2019, parents and guardians have specific legal rights regarding their child’s personal data:'
+        'Under the Kenya Data Protection Act, 2019, parents and guardians exercising rights on behalf of their children are entitled to:'
       ],
       bullets: [
-        'Right to be informed: You have the right to know what data we collect and how we use it.',
-        'Right of access: You can view all learning information stored about your child.',
-        'Right to correction: You can update or correct inaccurate details in your profile.',
-        'Right to deletion: You can request the complete erasure of your child’s records at any time.',
-        'Right to object: You can object to specific types of data processing.',
-        'Right to withdraw consent: You may withdraw your consent at any time without penalty.',
-        'Right to complain: You have the right to lodge a complaint with the Office of the Data Protection Commissioner (ODPC) of Kenya if you believe your privacy rights have been violated.'
+        'Right of Access: Request a copy of all stored learning attempts and account details.',
+        'Right to Rectification: Correct inaccurate or outdated student grade or contact information.',
+        'Right to Erasure: Request permanent deletion of all account records and history.',
+        'Right to Object: Object to any automated decision-making or specific processing activity.'
       ]
     },
     {
-      id: 'policy-changes',
-      title: '10. Changes to This Privacy Policy',
+      id: 'child-friendly-summary',
+      title: '8. Child-Friendly Summary / Ujumbe Rahisi kwa Watoto',
       paragraphs: [
-        'We may update this Privacy Policy from time to time as we add new learning features or as legal requirements change.',
-        'When we make updates, we will update the "Last updated" date at the top of this page. If changes are significant, we will notify parents and learners clearly within the app.'
+        'English: Jifuno is your safe space to learn and explore Kenya’s CBC curriculum. We never show you ads, we never ask for your real address or pictures, and we protect your learning stars and badges so you can become a champion learner.',
+        'Kiswahili: Jifuno ni uwanja wako salama wa kujifunzia mtaala wa CBC nchini Kenya. Kumbuka: Hatutawahi kuuza data yako wala kukuonyesha matangazo yoyote ya kibiashara. Tunalinda alama zako na maendeleo yako ili ufaulu katika masomo yako!'
       ]
     }
   ],
-  contactLine: 'If you have any questions about your child’s privacy or wish to exercise your data rights, please use the Help option inside the app.'
+  contactLine: legalContactLine()
 };
