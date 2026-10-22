@@ -10,6 +10,14 @@
 import { cbeDb } from './cbeDb.js';
 import { supabase, isSupabaseConfigured } from '../src/services/supabaseClient.js';
 import { sendSystemAlert } from './alertWebhook.js';
+import { darajaService } from './darajaService.js';
+
+export interface PendingRecheckResult {
+  checked: number;
+  settled: number;
+  stillPending: number;
+  timedOut: number;
+}
 
 export interface ScheduledJobResult {
   job: string;
@@ -31,7 +39,62 @@ export interface ScheduledJobResult {
     guestsScanned: number;
     staleGuestsPruned: number;
   };
+  pendingMpesaRechecks?: PendingRecheckResult;
   success: boolean;
+}
+
+export async function recheckPendingMpesaTransactions(): Promise<PendingRecheckResult> {
+  const now = Date.now();
+  const threeMinutesMs = 3 * 60 * 1000;
+  const fifteenMinutesMs = 15 * 60 * 1000;
+
+  const allTxs = cbeDb.getPaymentTransactions();
+  const pendingTxs = allTxs.filter(t => t.status === 'PENDING');
+  let checked = 0;
+  let settled = 0;
+  let stillPending = 0;
+  let timedOut = 0;
+
+  for (const tx of pendingTxs) {
+    const age = now - new Date(tx.createdAt).getTime();
+    if (age < threeMinutesMs) continue; // too early, wait until > 3 minutes
+
+    checked++;
+    const queryRes = await darajaService.queryTransactionStatus(tx.checkoutRequestId);
+
+    if (queryRes.status === 'SUCCESS') {
+      settled++;
+      cbeDb.updatePaymentTransaction(tx.id, {
+        status: 'SUCCESS',
+        mpesaReceiptNumber: queryRes.mpesaReceiptNumber,
+        completedAt: new Date().toISOString()
+      });
+
+      cbeDb.activateSubscription({
+        userId: tx.userId,
+        planId: tx.planId,
+        studentIds: tx.studentId ? [tx.studentId] : [],
+        paymentId: tx.id
+      });
+
+      sendSystemAlert({
+        level: 'INFO',
+        title: 'M-Pesa Payment Reconciled',
+        message: `M-Pesa payment of KES ${tx.amountKes} reconciled via query safety net. Receipt: ${queryRes.mpesaReceiptNumber || 'QUERY'}`,
+        dedupeKey: `reconcile-${tx.id}`
+      });
+    } else if (queryRes.status === 'FAILED' || age > fifteenMinutesMs) {
+      timedOut++;
+      cbeDb.updatePaymentTransaction(tx.id, {
+        status: 'FAILED',
+        failureReason: queryRes.resultDesc || 'Transaction timed out after 15 minutes'
+      });
+    } else {
+      stillPending++;
+    }
+  }
+
+  return { checked, settled, stillPending, timedOut };
 }
 
 export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
@@ -131,6 +194,9 @@ export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
     }
   }
 
+  // --- 5. Pending M-Pesa Safety Net Re-check (> 3 minutes old) ---
+  const pendingMpesaRechecks = await recheckPendingMpesaTransactions();
+
   const result: ScheduledJobResult = {
     job: 'nightly_automation',
     timestamp: now.toISOString(),
@@ -151,6 +217,7 @@ export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
       guestsScanned,
       staleGuestsPruned
     },
+    pendingMpesaRechecks,
     success: true
   };
 

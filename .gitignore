@@ -23,4 +23,15 @@ isair-jarvis*
 Desktop/
 supabase/.temp/
 backups/
+# External scratch & non-jifuno projects
+cursor-wander/
+ai-video-generator/
+data/previews/
+data/bizpilot_workspaces.json
+scripts/deploy_*.cjs
+scripts/find_used_files.cjs
+scripts/audit_mock_data.cjs
+test/fixtures/
+test/product-enhancer.test.ts
+test/tts-engine.test.ts
 

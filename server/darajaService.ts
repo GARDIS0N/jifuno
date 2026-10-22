@@ -1,6 +1,6 @@
 /**
  * Safaricom Daraja API Client & M-Pesa STK Push Service
- * Supports Daraja M-Pesa Express (STK Push), Callback Validation, Idempotency, and Mock Sandbox.
+ * Supports Daraja M-Pesa Express (STK Push), Callback Validation, Durable Idempotency, and Mock Sandbox.
  */
 
 import { PaymentTransaction, SubscriptionPlanId } from '../src/types/subscription.js';
@@ -11,7 +11,9 @@ export interface DarajaConfig {
   passkey: string;
   shortcode: string;
   callbackUrl: string;
+  callbackSecret: string;
   environment: 'sandbox' | 'production';
+  allowSimulation: boolean;
 }
 
 export interface StkPushRequestParams {
@@ -57,9 +59,12 @@ export class DarajaService {
   private processedCallbacks = new Set<string>();
 
   constructor() {
+    const isProd =
+      (process.env.MPESA_ENV || process.env.NODE_ENV) === 'production';
+
     this.config = {
-      consumerKey: process.env.MPESA_CONSUMER_KEY || 'sandbox_consumer_key',
-      consumerSecret: process.env.MPESA_CONSUMER_SECRET || 'sandbox_consumer_secret',
+      consumerKey: process.env.MPESA_CONSUMER_KEY || '',
+      consumerSecret: process.env.MPESA_CONSUMER_SECRET || '',
       passkey:
         process.env.MPESA_PASSKEY ||
         'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919',
@@ -67,7 +72,9 @@ export class DarajaService {
       callbackUrl:
         process.env.MPESA_CALLBACK_URL ||
         'https://jifuno.ke/api/payments/mpesa/callback',
-      environment: (process.env.MPESA_ENV as any) === 'production' ? 'production' : 'sandbox'
+      callbackSecret: process.env.MPESA_CALLBACK_SECRET || '',
+      environment: isProd ? 'production' : 'sandbox',
+      allowSimulation: process.env.ALLOW_MPESA_SIMULATION === 'true'
     };
   }
 
@@ -88,7 +95,7 @@ export class DarajaService {
 
     if (!/^254(7|1)\d{8}$/.test(clean)) {
       throw new Error(
-        `Invalid Kenyan phone number "${phone}". Must be a valid Safaricom/Airtel number (e.g. 0712345678 or 254712345678).`
+        `Invalid Kenyan phone number. Must be a valid Safaricom/Airtel number (e.g. 07XXXXXXXX or 2547XXXXXXXX).`
       );
     }
 
@@ -121,17 +128,58 @@ export class DarajaService {
   }
 
   /**
+   * Builds the callback URL sent to Safaricom, appending ?token=<secret> if configured.
+   */
+  public buildCallbackUrl(): string {
+    const base = this.config.callbackUrl;
+    const secret = this.config.callbackSecret;
+    if (!secret) return base;
+    const sep = base.includes('?') ? '&' : '?';
+    return `${base}${sep}token=${encodeURIComponent(secret)}`;
+  }
+
+  /**
+   * Fetches OAuth token from Safaricom Daraja.
+   */
+  private async getOAuthToken(baseUrl: string): Promise<string> {
+    const auth = Buffer.from(
+      `${this.config.consumerKey}:${this.config.consumerSecret}`
+    ).toString('base64');
+
+    const tokenRes = await fetch(
+      `${baseUrl}/oauth/v1/generate?grant_type=client_credentials`,
+      {
+        method: 'GET',
+        headers: { Authorization: `Basic ${auth}` }
+      }
+    );
+
+    if (!tokenRes.ok) {
+      throw new Error(`Daraja OAuth failed: ${tokenRes.statusText}`);
+    }
+    const tokenData = (await tokenRes.json()) as any;
+    return tokenData.access_token;
+  }
+
+  /**
    * Initiates an M-Pesa STK Push request to the parent's phone.
+   * In production (or MPESA_ENV=production), fails closed if credentials missing or call fails.
    */
   public async initiateStkPush(params: StkPushRequestParams): Promise<StkPushResponse> {
     const normalizedPhone = this.normalizePhoneNumber(params.phoneNumber);
     const timestamp = this.getTimestamp();
     const password = this.generatePassword(timestamp);
+    const callbackUrl = this.buildCallbackUrl();
+
+    const isProduction =
+      process.env.NODE_ENV === 'production' ||
+      process.env.MPESA_ENV === 'production' ||
+      this.config.environment === 'production';
 
     const hasRealCredentials =
-      process.env.MPESA_CONSUMER_KEY &&
-      process.env.MPESA_CONSUMER_SECRET &&
-      process.env.MPESA_CONSUMER_KEY !== 'sandbox_consumer_key';
+      !!this.config.consumerKey &&
+      !!this.config.consumerSecret &&
+      this.config.consumerKey !== 'sandbox_consumer_key';
 
     if (hasRealCredentials) {
       try {
@@ -141,23 +189,7 @@ export class DarajaService {
             : 'https://sandbox.safaricom.co.ke';
 
         // 1. Get OAuth Bearer Token
-        const auth = Buffer.from(
-          `${this.config.consumerKey}:${this.config.consumerSecret}`
-        ).toString('base64');
-
-        const tokenRes = await fetch(
-          `${baseUrl}/oauth/v1/generate?grant_type=client_credentials`,
-          {
-            method: 'GET',
-            headers: { Authorization: `Basic ${auth}` }
-          }
-        );
-
-        if (!tokenRes.ok) {
-          throw new Error(`Daraja OAuth failed: ${tokenRes.statusText}`);
-        }
-        const tokenData = (await tokenRes.json()) as any;
-        const accessToken = tokenData.access_token;
+        const accessToken = await this.getOAuthToken(baseUrl);
 
         // 2. Dispatch STK Push
         const payload = {
@@ -169,7 +201,7 @@ export class DarajaService {
           PartyA: normalizedPhone,
           PartyB: this.config.shortcode,
           PhoneNumber: normalizedPhone,
-          CallBackURL: this.config.callbackUrl,
+          CallBackURL: callbackUrl,
           AccountReference: params.accountReference || 'JifunoCBE',
           TransactionDesc: params.transactionDesc || `Jifuno ${params.planId} Subscription`
         };
@@ -186,18 +218,42 @@ export class DarajaService {
         const pushData = (await pushRes.json()) as any;
         return {
           success: pushData.ResponseCode === '0',
-          checkoutRequestId: pushData.CheckoutRequestID,
-          merchantRequestId: pushData.MerchantRequestID,
+          checkoutRequestId: pushData.CheckoutRequestID || '',
+          merchantRequestId: pushData.MerchantRequestID || '',
           responseCode: pushData.ResponseCode || '1',
           responseDescription: pushData.ResponseDescription || '',
           customerMessage: pushData.CustomerMessage || 'Request submitted to your Safaricom phone.'
         };
       } catch (err: any) {
-        console.warn('[Daraja Live Error, falling back to Sandbox simulation]:', err.message);
+        console.error('[Daraja Live Error]:', err.message);
+        // If production and simulation is not explicitly enabled, fail closed
+        if (isProduction && !this.config.allowSimulation) {
+          return {
+            success: false,
+            checkoutRequestId: '',
+            merchantRequestId: '',
+            responseCode: '1',
+            responseDescription: 'Live M-Pesa communication failed',
+            customerMessage: 'M-Pesa payment service is currently busy. Please try again in a few moments.'
+          };
+        }
       }
     }
 
-    // Default Sandbox Simulation Mode (ideal for automated testing & development)
+    // Fail closed in production if credentials are missing
+    if (isProduction && !this.config.allowSimulation) {
+      console.error('[Daraja Production Configuration Error]: Missing live Daraja credentials in production.');
+      return {
+        success: false,
+        checkoutRequestId: '',
+        merchantRequestId: '',
+        responseCode: '1',
+        responseDescription: 'M-Pesa service not configured',
+        customerMessage: 'M-Pesa payment service is currently unavailable. Please contact support or try again later.'
+      };
+    }
+
+    // Sandbox Simulation Mode (Allowed ONLY in non-production or when ALLOW_MPESA_SIMULATION=true)
     const simulatedCheckoutRequestId = `ws_CO_${Date.now()}_${Math.floor(100000 + Math.random() * 900000)}`;
     const simulatedMerchantRequestId = `MR_${Date.now()}`;
 
@@ -207,12 +263,85 @@ export class DarajaService {
       merchantRequestId: simulatedMerchantRequestId,
       responseCode: '0',
       responseDescription: 'Success. Request accepted for processing',
-      customerMessage: `STK push prompt sent to ${normalizedPhone}. Enter your M-Pesa PIN on your phone to complete.`
+      customerMessage: 'STK push prompt sent to your Safaricom phone. Enter your M-Pesa PIN on your phone to complete.'
     };
   }
 
   /**
-   * Parses and validates a Daraja STK Push Callback payload with idempotency check.
+   * Safety net query: queries Daraja for the status of an STK push transaction.
+   */
+  public async queryTransactionStatus(checkoutRequestId: string): Promise<{
+    status: 'PENDING' | 'SUCCESS' | 'FAILED';
+    resultCode?: number;
+    resultDesc?: string;
+    amount?: number;
+    mpesaReceiptNumber?: string;
+  }> {
+    const isProduction =
+      process.env.NODE_ENV === 'production' ||
+      process.env.MPESA_ENV === 'production' ||
+      this.config.environment === 'production';
+
+    const hasRealCredentials =
+      !!this.config.consumerKey &&
+      !!this.config.consumerSecret &&
+      this.config.consumerKey !== 'sandbox_consumer_key';
+
+    if (hasRealCredentials) {
+      try {
+        const baseUrl =
+          this.config.environment === 'production'
+            ? 'https://api.safaricom.co.ke'
+            : 'https://sandbox.safaricom.co.ke';
+
+        const accessToken = await this.getOAuthToken(baseUrl);
+        const timestamp = this.getTimestamp();
+        const password = this.generatePassword(timestamp);
+
+        const queryRes = await fetch(`${baseUrl}/mpesa/stkpushquery/v1/query`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            BusinessShortCode: this.config.shortcode,
+            Password: password,
+            Timestamp: timestamp,
+            CheckoutRequestID: checkoutRequestId
+          })
+        });
+
+        if (queryRes.ok) {
+          const data = (await queryRes.json()) as any;
+          if (data.ResponseCode === '0') {
+            const resultCode = Number(data.ResultCode);
+            if (resultCode === 0) {
+              return {
+                status: 'SUCCESS',
+                resultCode,
+                resultDesc: data.ResultDesc
+              };
+            } else if (resultCode === 1032 || resultCode === 1037 || resultCode > 0) {
+              return {
+                status: 'FAILED',
+                resultCode,
+                resultDesc: data.ResultDesc || 'Transaction cancelled or failed'
+              };
+            }
+          }
+        }
+      } catch (err: any) {
+        console.warn(`[Daraja Status Query Error for ${checkoutRequestId}]:`, err.message);
+      }
+    }
+
+    // Default status if query cannot determine
+    return { status: 'PENDING' };
+  }
+
+  /**
+   * Parses and validates a Daraja STK Push Callback payload with basic duplicate detection.
    */
   public parseCallback(payload: StkCallbackPayload): {
     checkoutRequestId: string;
@@ -233,7 +362,6 @@ export class DarajaService {
     const checkoutRequestId = stkCallback.CheckoutRequestID;
     const isSuccessful = stkCallback.ResultCode === 0;
 
-    // Idempotency check: prevent duplicate callback crediting
     const isDuplicate = this.processedCallbacks.has(checkoutRequestId);
     if (!isDuplicate && isSuccessful) {
       this.processedCallbacks.add(checkoutRequestId);

@@ -1,4 +1,5 @@
 import express, { Request, Response } from 'express';
+import crypto from 'crypto';
 import { cbeDb } from './cbeDb.js';
 import { gameEngine } from './gameEngine.js';
 import { tutorEngine } from './tutorEngine.js';
@@ -1419,48 +1420,99 @@ apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, 
 // 5. Public Safaricom Daraja STK Push Callback Webhook
 apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) => {
   try {
+    const isProduction =
+      process.env.NODE_ENV === 'production' ||
+      process.env.MPESA_ENV === 'production';
+    const secret = process.env.MPESA_CALLBACK_SECRET || '';
+    const providedToken = (req.query.token as string) || '';
+
+    // In production with no secret set, reject every callback
+    if (isProduction && !secret) {
+      console.error('[Daraja Callback Error]: MPESA_CALLBACK_SECRET not configured in production. Rejecting callback.');
+      return res.status(403).json({ ResultCode: 1, ResultDesc: 'Forbidden: Missing callback secret configuration' });
+    }
+
+    // Authenticate token using constant-time comparison
+    if (secret) {
+      const secretBuf = Buffer.from(secret, 'utf8');
+      const providedBuf = Buffer.from(providedToken, 'utf8');
+      if (secretBuf.length !== providedBuf.length || !crypto.timingSafeEqual(secretBuf, providedBuf)) {
+        console.warn('[Daraja Callback Warning]: Unauthorized callback attempt - token mismatch');
+        return res.status(403).json({ ResultCode: 1, ResultDesc: 'Forbidden: Invalid callback token' });
+      }
+    }
+
     const callbackData = req.body;
     const parsed = darajaService.parseCallback(callbackData);
 
-    if (parsed.isDuplicate) {
-      // Idempotent: acknowledge Safaricom without re-crediting
-      return res.json({ ResultCode: 0, ResultDesc: 'Accepted (Duplicate Notification)' });
-    }
-
     const tx = cbeDb.getTransactionByCheckoutId(parsed.checkoutRequestId);
 
+    // If successful callback has no matching transaction, raise an ERROR alert and do not credit anything
+    if (!tx) {
+      if (parsed.isSuccessful) {
+        sendSystemAlert({
+          level: 'ERROR',
+          title: 'Unmatched M-Pesa Callback',
+          message: `Received M-Pesa receipt ${parsed.mpesaReceiptNumber || 'UNKNOWN'} for checkout ID ${parsed.checkoutRequestId} with no matching transaction in database.`,
+          dedupeKey: `unmatched-${parsed.checkoutRequestId}`
+        });
+      }
+      return res.json({ ResultCode: 0, ResultDesc: 'Accepted (Unmatched Transaction)' });
+    }
+
+    // Durable idempotency: if already settled (SUCCESS or FAILED), acknowledge and do nothing
+    if (tx.status === 'SUCCESS' || tx.status === 'FAILED') {
+      return res.json({ ResultCode: 0, ResultDesc: 'Accepted (Already Settled)' });
+    }
+
     if (parsed.isSuccessful) {
-      if (tx) {
+      // Verify amount matches expected plan price
+      if (parsed.amount !== undefined && Math.round(parsed.amount) !== Math.round(tx.amountKes)) {
         cbeDb.updatePaymentTransaction(tx.id, {
-          status: 'SUCCESS',
-          mpesaReceiptNumber: parsed.mpesaReceiptNumber,
-          completedAt: new Date().toISOString(),
+          status: 'FAILED',
+          failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount}`,
           rawCallback: callbackData
         });
 
-        // Activate / Extend Subscription
-        cbeDb.activateSubscription({
-          userId: tx.userId,
-          planId: tx.planId,
-          studentIds: tx.studentId ? [tx.studentId] : [],
-          paymentId: tx.id
+        sendSystemAlert({
+          level: 'ERROR',
+          title: 'Payment Amount Mismatch',
+          message: `Transaction ${tx.id} expected KES ${tx.amountKes} but received KES ${parsed.amount}. Subscription was NOT activated.`,
+          dedupeKey: `mismatch-${tx.id}`
         });
+
+        return res.json({ ResultCode: 0, ResultDesc: 'Rejected (Amount Mismatch)' });
       }
 
+      // Valid payment: update status and activate subscription
+      cbeDb.updatePaymentTransaction(tx.id, {
+        status: 'SUCCESS',
+        mpesaReceiptNumber: parsed.mpesaReceiptNumber,
+        completedAt: new Date().toISOString(),
+        rawCallback: callbackData
+      });
+
+      // Activate / Extend Subscription
+      cbeDb.activateSubscription({
+        userId: tx.userId,
+        planId: tx.planId,
+        studentIds: tx.studentId ? [tx.studentId] : [],
+        paymentId: tx.id
+      });
+
+      // Alert with NO parent phone number
       sendSystemAlert({
         level: 'INFO',
         title: 'M-Pesa Payment Received',
-        message: `M-Pesa payment of KES ${parsed.amount} received from ${parsed.phoneNumber}. Receipt: ${parsed.mpesaReceiptNumber}`,
+        message: `M-Pesa payment of KES ${parsed.amount} received. Receipt: ${parsed.mpesaReceiptNumber}`,
         dedupeKey: `mpesa-${parsed.mpesaReceiptNumber}`
       });
     } else {
-      if (tx) {
-        cbeDb.updatePaymentTransaction(tx.id, {
-          status: 'FAILED',
-          failureReason: parsed.resultDesc,
-          rawCallback: callbackData
-        });
-      }
+      cbeDb.updatePaymentTransaction(tx.id, {
+        status: 'FAILED',
+        failureReason: parsed.resultDesc,
+        rawCallback: callbackData
+      });
     }
 
     return res.json({ ResultCode: 0, ResultDesc: 'Accepted' });
