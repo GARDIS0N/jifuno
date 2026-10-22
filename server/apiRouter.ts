@@ -8,7 +8,7 @@ import { evaluateAnswer, resolveCorrectAnswerText } from '../src/utils/answerVal
 import { supabase, isSupabaseConfigured } from '../src/services/supabaseClient.js';
 import { recommendNextLesson, calculateNextReviewInterval, getDueReviewItems } from '../src/utils/learningEngine.js';
 import { authMiddleware } from './authMiddleware.js';
-import { authRateLimiter, answerCheckLimiter, generalApiLimiter } from './rateLimiter.js';
+import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
 import { runAllScheduledJobs } from './cronJobs.js';
 import { monitoringService } from './monitoring.js';
 import { sendSystemAlert } from './alertWebhook.js';
@@ -680,10 +680,16 @@ apiRouter.post('/game/student/hearts', (req: Request, res: Response) => {
 // -------------------------------------------------------------
 // AI Tutor ("Mwalimu Rafiki")
 // -------------------------------------------------------------
-apiRouter.post('/tutor/chat', async (req: Request, res: Response) => {
+apiRouter.post('/tutor/chat', tutorChatLimiter, async (req: Request, res: Response) => {
   try {
     const { message, studentName = 'Learner', gradeName = 'Grade 4', topic, questionId } = req.body;
-    if (!message) return res.status(400).json({ error: 'Message is required' });
+    if (typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ error: 'Message is required' });
+    }
+
+    if (message.length > 300) {
+      return res.status(400).json({ error: 'Message exceeds maximum length of 300 characters' });
+    }
 
     let currentQuestion: Question | undefined;
     if (questionId) {

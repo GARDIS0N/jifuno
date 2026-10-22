@@ -101,3 +101,14 @@ export const generalApiLimiter = createRateLimiter({
   max: 120,
   message: 'API rate limit exceeded. Please wait a moment.'
 });
+
+/**
+ * Tutor chat limiter: 20 requests per minute per IP / session
+ * Safeguards AI tutor endpoint from high-frequency automated flooding
+ */
+export const tutorChatLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 20,
+  message: 'Pole! You are sending messages too quickly. Please take a moment to read Mwalimu Rafiki\'s guidance.'
+});
+

@@ -32,8 +32,9 @@ export const AITutorModal: React.FC<Props> = ({
     {
       id: 'init-1',
       sender: 'TUTOR',
-      text: `Jambo sana, ${studentName}! I am Mwalimu Rafiki, your patient CBE learning companion. Whenever a question feels tricky, I am here to guide your thinking step-by-step using everyday Kenyan examples like chapatis, shillings, and crops in the shamba. How can I help you today?`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      text: `Jambo sana, ${studentName}! I am Mwalimu Rafiki, your patient Jifuno Socratic Guide. Whenever a question feels tricky, I am here to guide your thinking step-by-step using everyday Kenyan examples like chapatis, shillings, and crops in the shamba. How can I help you today?`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      source: 'LOCAL_SOCRATIC_ENGINE'
     }
   ]);
   const [inputText, setInputText] = useState('');
@@ -128,13 +129,13 @@ export const AITutorModal: React.FC<Props> = ({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-bold text-white text-base">Mwalimu Rafiki AI</h3>
+                <h3 className="font-bold text-white text-base">Mwalimu Rafiki</h3>
                 <span className="text-[10px] bg-emerald-500/30 text-emerald-200 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
-                  CBE Tutor
+                  Socratic Guide
                 </span>
               </div>
               <p className="text-xs text-emerald-200/80">
-                Patient Socratic Tutor • {gradeName}
+                Jifuno Socratic Guide • {gradeName}
               </p>
             </div>
           </div>
@@ -175,7 +176,13 @@ export const AITutorModal: React.FC<Props> = ({
                   }`}
                 >
                   <span>{msg.timestamp}</span>
-                  {msg.source && <span>{msg.source === 'GEMINI_AI' ? '⚡ Gemini AI' : '🇰🇪 CBE Socratic'}</span>}
+                  {msg.source && (
+                    <span>
+                      {msg.source === 'GEMINI_AI'
+                        ? '⚡ External AI (Gemini)'
+                        : '🇰🇪 Jifuno Socratic Guide'}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -210,6 +217,7 @@ export const AITutorModal: React.FC<Props> = ({
           <input
             type="text"
             value={inputText}
+            maxLength={300}
             onChange={(e) => setInputText(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
@@ -217,7 +225,7 @@ export const AITutorModal: React.FC<Props> = ({
                 sendMessage(inputText);
               }
             }}
-            placeholder="Ask Mwalimu Rafiki anything..."
+            placeholder="Ask Mwalimu Rafiki anything... (max 300 chars)"
             className="flex-1 bg-emerald-950/70 border border-emerald-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-emerald-400/50 focus:outline-none focus:border-amber-400"
           />
           <button

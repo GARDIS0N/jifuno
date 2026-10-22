@@ -10,6 +10,40 @@ export interface TutorContext {
   topic?: string;
 }
 
+/**
+ * Redacts personal identifiers (phone numbers, email addresses, 7+ digit sequences)
+ * and truncates the string to 500 characters to safeguard child privacy before
+ * processing or forwarding to any external model.
+ */
+export function redactPersonalDetails(text: string): string {
+  if (!text) return '';
+  let sanitized = text;
+
+  // 1. Redact email addresses
+  sanitized = sanitized.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[REDACTED_EMAIL]');
+
+  // 2. Redact phone numbers (Kenyan formats +254..., 07..., 01... or standard phone patterns) and 7+ digit numbers
+  sanitized = sanitized.replace(/(?:\+?254|0)[17]\d{8}/g, '[REDACTED_PHONE]');
+  sanitized = sanitized.replace(/\b\d{7,}\b/g, '[REDACTED_NUMBER]');
+  sanitized = sanitized.replace(/(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g, '[REDACTED_PHONE]');
+
+  // 3. Truncate to 500 characters
+  if (sanitized.length > 500) {
+    sanitized = sanitized.slice(0, 500);
+  }
+
+  return sanitized;
+}
+
+/**
+ * Controls whether external LLMs (e.g. Gemini) are permitted.
+ * COPPA & Google API terms for apps directed at under-18s require external LLMs
+ * to remain disabled by default until compliance certification.
+ */
+export function isExternalLlmEnabled(): boolean {
+  return process.env.ENABLE_AI_TUTOR_LLM === 'true';
+}
+
 const KENYAN_CBE_SOCRATIC_SYSTEM_PROMPT = `
 You are "Mwalimu Rafiki" (Friend Teacher), a patient, warm, and highly engaging Kenyan Competency-Based Education (CBE) AI tutor.
 Your mission is to guide Grade 3 - 6 Kenyan primary learners to discover answers using reasoning, practical Kenyan real-world analogies, and Socratic questioning.
@@ -44,16 +78,20 @@ export class TutorEngine {
   }
 
   public async askTutor(userMessage: string, context: TutorContext): Promise<{ response: string; guidingQuestion?: string; source: 'GEMINI_AI' | 'LOCAL_SOCRATIC_ENGINE' }> {
-    // If real Gemini key is active, call Gemini
-    if (this.isConfigured && this.aiClient) {
+    // Only call external model if explicitly enabled via flag AND configured
+    if (isExternalLlmEnabled() && this.isConfigured && this.aiClient) {
       try {
+        // Redact any personal identifiers from message before external dispatch
+        const safeUserMessage = redactPersonalDetails(userMessage);
+
+        // Never send child's real name to external model; use generic "a primary school pupil"
         const contextSummary = `
-Learner: ${context.studentName} (Grade: ${context.gradeName || 'Grade 4'})
+Learner: a primary school pupil (Grade: ${context.gradeName || 'Grade 4'})
 Active Topic: ${context.topic || context.currentMissionTitle || 'General CBE Inquiry'}
 Current Question (if any): ${context.currentQuestion ? context.currentQuestion.prompt : 'None'}
 Socratic Hint for this question: ${context.currentQuestion ? context.currentQuestion.socraticHint : 'None'}
 `;
-        const prompt = `${KENYAN_CBE_SOCRATIC_SYSTEM_PROMPT}\n\n[CONTEXT]\n${contextSummary}\n\n[STUDENT MESSAGE]: "${userMessage}"\n\nMwalimu Rafiki's response:`;
+        const prompt = `${KENYAN_CBE_SOCRATIC_SYSTEM_PROMPT}\n\n[CONTEXT]\n${contextSummary}\n\n[STUDENT MESSAGE]: "${safeUserMessage}"\n\nMwalimu Rafiki's response:`;
         
         const response = await this.aiClient.models.generateContent({
           model: 'gemini-2.5-flash',
@@ -72,7 +110,7 @@ Socratic Hint for this question: ${context.currentQuestion ? context.currentQues
       }
     }
 
-    // High quality local Kenyan Socratic educational engine
+    // High quality local Kenyan Socratic educational engine (default & privacy safe)
     return {
       response: this.generateSocraticLocalResponse(userMessage, context),
       source: 'LOCAL_SOCRATIC_ENGINE'

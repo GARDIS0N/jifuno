@@ -16,8 +16,14 @@ export function checkRequiredServerEnv(): { missingRequired: string[]; missingOp
     missingRequired.push('SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY)');
   }
 
-  if (!process.env.GEMINI_API_KEY) {
-    missingRequired.push('GEMINI_API_KEY');
+  if (process.env.ENABLE_AI_TUTOR_LLM === 'true') {
+    if (!process.env.GEMINI_API_KEY) {
+      missingRequired.push('GEMINI_API_KEY');
+    }
+  } else {
+    if (!process.env.GEMINI_API_KEY) {
+      missingOptional.push('GEMINI_API_KEY (optional when ENABLE_AI_TUTOR_LLM is off)');
+    }
   }
 
   if (!process.env.APP_URL) {
