@@ -33,6 +33,16 @@ import {
   FREE_TIER_DAILY_LESSON_CAP,
   FREE_TIER_ALLOWED_SUBJECTS
 } from '../src/types/subscription.js';
+import {
+  isPostgresPersistenceActive,
+  upsertSubscriptionToPostgres,
+  insertPaymentTransactionToPostgres,
+  updatePaymentTransactionInPostgres,
+  incrementDailyLessonCountInPostgres,
+  upsertReferralRecordToPostgres,
+  upsertStudentProfileToPostgres,
+  upsertUserToPostgres
+} from './postgresStore.js';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'cbe_database.json');
@@ -1472,6 +1482,15 @@ export class CbeDatabase {
   }
 
   private saveDirect(dataToSave: CbeDatabaseSchema) {
+    if (isPostgresPersistenceActive()) {
+      try {
+        ensureDirectory();
+        fs.writeFileSync(DB_FILE, JSON.stringify(dataToSave, null, 2), 'utf8');
+      } catch (e) {
+        // Read-only filesystem is expected in serverless production environments (e.g. Vercel)
+      }
+      return;
+    }
     try {
       ensureDirectory();
       fs.writeFileSync(DB_FILE, JSON.stringify(dataToSave, null, 2), 'utf8');
@@ -1500,6 +1519,9 @@ export class CbeDatabase {
   public createUser(user: User): User {
     this.data.users.push(user);
     this.save();
+    if (isPostgresPersistenceActive()) {
+      upsertUserToPostgres(user).catch(err => console.warn('[CbeDatabase] Postgres user upsert warning:', err));
+    }
     return user;
   }
 
@@ -1517,12 +1539,18 @@ export class CbeDatabase {
     if (!student) return undefined;
     Object.assign(student, updates);
     this.save();
+    if (isPostgresPersistenceActive()) {
+      upsertStudentProfileToPostgres(student).catch(err => console.warn('[CbeDatabase] Postgres student upsert warning:', err));
+    }
     return student;
   }
 
   public createStudent(profile: StudentProfile): StudentProfile {
     this.data.students.push(profile);
     this.save();
+    if (isPostgresPersistenceActive()) {
+      upsertStudentProfileToPostgres(profile).catch(err => console.warn('[CbeDatabase] Postgres student upsert warning:', err));
+    }
     return profile;
   }
 
@@ -1826,10 +1854,16 @@ export class CbeDatabase {
     if (index >= 0) {
       this.data.subscriptions[index] = { ...this.data.subscriptions[index], ...sub, updatedAt: new Date().toISOString() };
       this.save();
+      if (isPostgresPersistenceActive()) {
+        upsertSubscriptionToPostgres(this.data.subscriptions[index]).catch(err => console.warn('[CbeDatabase] Postgres subscription upsert warning:', err));
+      }
       return this.data.subscriptions[index];
     } else {
       this.data.subscriptions.push(sub);
       this.save();
+      if (isPostgresPersistenceActive()) {
+        upsertSubscriptionToPostgres(sub).catch(err => console.warn('[CbeDatabase] Postgres subscription upsert warning:', err));
+      }
       return sub;
     }
   }
@@ -1888,10 +1922,16 @@ export class CbeDatabase {
     if (index >= 0) {
       this.data.paymentTransactions[index] = { ...this.data.paymentTransactions[index], ...tx };
       this.save();
+      if (isPostgresPersistenceActive()) {
+        insertPaymentTransactionToPostgres(this.data.paymentTransactions[index]).catch(err => console.warn('[CbeDatabase] Postgres payment upsert warning:', err));
+      }
       return this.data.paymentTransactions[index];
     } else {
       this.data.paymentTransactions.push(tx);
       this.save();
+      if (isPostgresPersistenceActive()) {
+        insertPaymentTransactionToPostgres(tx).catch(err => console.warn('[CbeDatabase] Postgres payment insert warning:', err));
+      }
       return tx;
     }
   }
@@ -1902,6 +1942,9 @@ export class CbeDatabase {
     if (!tx) return undefined;
     Object.assign(tx, updates);
     this.save();
+    if (isPostgresPersistenceActive()) {
+      updatePaymentTransactionInPostgres(id, updates).catch(err => console.warn('[CbeDatabase] Postgres payment update warning:', err));
+    }
     return tx;
   }
 
@@ -1968,6 +2011,9 @@ export class CbeDatabase {
     }
     this.data.dailyUsage[usageKey].lessonCount += 1;
     this.save();
+    if (isPostgresPersistenceActive()) {
+      incrementDailyLessonCountInPostgres(studentId, today).catch(err => console.warn('[CbeDatabase] Postgres freemium count warning:', err));
+    }
   }
 
   // --- Growth Loops & Referrals ---
@@ -1986,6 +2032,9 @@ export class CbeDatabase {
       };
       this.data.referralRecords.push(rec);
       this.save();
+      if (isPostgresPersistenceActive()) {
+        upsertReferralRecordToPostgres(rec).catch(err => console.warn('[CbeDatabase] Postgres referral upsert warning:', err));
+      }
     }
     return rec;
   }
@@ -2022,6 +2071,9 @@ export class CbeDatabase {
     }
 
     this.save();
+    if (isPostgresPersistenceActive()) {
+      upsertReferralRecordToPostgres(rec).catch(err => console.warn('[CbeDatabase] Postgres referral update warning:', err));
+    }
     return {
       success: true,
       message: 'Referral code applied! You and your referrer both earned +7 free days of Jifuno Premium! 🎁',
