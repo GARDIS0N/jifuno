@@ -15,6 +15,8 @@ import { sendSystemAlert } from './alertWebhook.js';
 import { parseJsonContent, parseCsvContent, importContentBatch } from '../src/services/contentImportEngine.js';
 import { validateBulkContent } from '../src/services/contentQualityValidator.js';
 import { darajaService } from './darajaService.js';
+import { isDemoAuthEnabled } from './demoMode.js';
+import { LEGAL_VERSION } from '../src/content/legal/constants.js';
 import {
   SubscriptionPlanId,
   SUBSCRIPTION_PLANS,
@@ -62,6 +64,9 @@ apiRouter.get('/auth/me', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/auth/switch-role', (req: Request, res: Response) => {
+  if (!isDemoAuthEnabled()) {
+    return res.status(404).json({ error: 'Demo switch-role is disabled in production' });
+  }
   const { role } = req.body as { role: UserRole };
   const targetUser = cbeDb.getUsers().find(u => u.role === role);
   if (targetUser) {
@@ -71,6 +76,9 @@ apiRouter.post('/auth/switch-role', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/auth/login', authRateLimiter, (req: Request, res: Response) => {
+  if (!isDemoAuthEnabled()) {
+    return res.status(404).json({ error: 'Passwordless demo login is disabled in production' });
+  }
   const { email } = req.body as { email: string };
   if (!email) {
     return res.status(400).json({ error: 'Email is required' });
@@ -83,18 +91,38 @@ apiRouter.post('/auth/login', authRateLimiter, (req: Request, res: Response) => 
 });
 
 apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) => {
-  const { name, email, role = 'STUDENT', gradeId = 'grade-4', county = 'Nairobi', schoolName = 'Starehe Primary', avatar = 'cheetah' } = req.body;
+  const {
+    name,
+    email,
+    role = 'STUDENT',
+    gradeId = 'grade-4',
+    county = 'Nairobi',
+    schoolName = 'Starehe Primary',
+    avatar = 'cheetah',
+    consentAgreedAt,
+    consentVersion
+  } = req.body;
+
   if (!name || !email) {
     return res.status(400).json({ error: 'Name and email are required' });
   }
+
+  // Reject new accounts without parent or guardian consent
+  if (!consentAgreedAt) {
+    return res.status(400).json({
+      error: 'Parent or guardian consent (consentAgreedAt) is strictly required before an account can be created.'
+    });
+  }
+
+  const resolvedConsentVersion = consentVersion || LEGAL_VERSION;
 
   // If already authenticated via Supabase in this request, update in-memory user
   if (req.user) {
     req.user.name = name;
     req.user.role = role as UserRole;
     req.user.avatar = avatar;
-    req.user.consentAgreedAt = req.body.consentAgreedAt || req.user.consentAgreedAt || new Date().toISOString();
-    req.user.consentVersion = req.body.consentVersion || req.user.consentVersion || '2026-10-12';
+    req.user.consentAgreedAt = consentAgreedAt;
+    req.user.consentVersion = resolvedConsentVersion;
 
     if (role === 'STUDENT') {
       const studentId = req.user.studentProfileId || `student-${req.user.id}`;
@@ -111,9 +139,10 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     return res.json({ success: true, user: req.user });
   }
 
+  // If email already exists, return 409 Conflict and NEVER return the existing user data
   const existing = cbeDb.findUserByEmail(email);
   if (existing) {
-    return res.json({ success: true, user: existing, message: 'Account already exists, logged in!' });
+    return res.status(409).json({ error: 'An account with this email address already exists. Please log in.' });
   }
 
   const newUserId = `user-${Date.now()}`;
@@ -127,8 +156,8 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     avatar,
     createdAt: new Date().toISOString(),
     studentProfileId: role === 'STUDENT' ? newStudentId : undefined,
-    consentAgreedAt: req.body.consentAgreedAt || new Date().toISOString(),
-    consentVersion: req.body.consentVersion || '2026-10-12'
+    consentAgreedAt,
+    consentVersion: resolvedConsentVersion
   };
 
   cbeDb.createUser(newUser);

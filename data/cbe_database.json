@@ -1960,6 +1960,15 @@
       "avatar": "owl",
       "createdAt": "2026-10-22T10:58:44.894Z",
       "studentProfileId": "test-std-1792666724894"
+    },
+    {
+      "id": "user-pre-existing-1792668402409",
+      "name": "Existing Family",
+      "email": "existing-1792668402409@jifuno.ke",
+      "role": "PARENT",
+      "createdAt": "2026-10-22T11:26:42.409Z",
+      "consentAgreedAt": "2026-10-22T11:26:42.412Z",
+      "consentVersion": "2026-10-12"
     }
   ],
   "students": [

@@ -8,6 +8,7 @@ import { useReducedMotionPreference, springTransition } from '../../utils/motion
 import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
+import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
 
 interface Props {
   currentUser: User | null;
@@ -198,15 +199,17 @@ export const LoginPage: React.FC<Props> = ({
         const { data: sbData, error: sbError } = await signInWithEmail(email, loginPassword.trim());
         if (sbError) {
           // Check if this is a predefined demo account (e.g. for testing)
-          const matchedDemo = demoAccounts.find(d => d.email.toLowerCase() === email.toLowerCase());
-          if (matchedDemo) {
-            const res = await cbeApi.switchRole(matchedDemo.role);
-            sound.playCorrect();
-            setSuccessMsg(`Karibu! Logged in as ${res.user.name}`);
-            setTimeout(() => {
-              onLoginSuccess(res.user);
-            }, 400);
-            return;
+          if (DEMO_MODE_ENABLED) {
+            const matchedDemo = demoAccounts.find(d => d.email.toLowerCase() === email.toLowerCase());
+            if (matchedDemo) {
+              const res = await cbeApi.switchRole(matchedDemo.role);
+              sound.playCorrect();
+              setSuccessMsg(`Karibu! Logged in as ${res.user.name}`);
+              setTimeout(() => {
+                onLoginSuccess(res.user);
+              }, 400);
+              return;
+            }
           }
           sound.playIncorrect();
           setErrorMsg(sbError.message || 'Login failed. Please verify credentials.');
@@ -224,24 +227,29 @@ export const LoginPage: React.FC<Props> = ({
         }
       }
 
-      // If demo email or offline fallback
-      const matchedDemo = demoAccounts.find(d => d.email.toLowerCase() === email.toLowerCase());
-      if (matchedDemo) {
-        const res = await cbeApi.switchRole(matchedDemo.role);
+      // If demo email or offline fallback (restricted to demo mode)
+      if (DEMO_MODE_ENABLED) {
+        const matchedDemo = demoAccounts.find(d => d.email.toLowerCase() === email.toLowerCase());
+        if (matchedDemo) {
+          const res = await cbeApi.switchRole(matchedDemo.role);
+          sound.playCorrect();
+          setSuccessMsg(`Karibu! Logged in as ${res.user.name}`);
+          setTimeout(() => {
+            onLoginSuccess(res.user);
+          }, 400);
+          return;
+        }
+
+        const res = await cbeApi.login(email);
         sound.playCorrect();
-        setSuccessMsg(`Karibu! Logged in as ${res.user.name}`);
+        setSuccessMsg(`Hongera! Welcome back, ${res.user.name}!`);
         setTimeout(() => {
           onLoginSuccess(res.user);
         }, 400);
-        return;
+      } else {
+        sound.playIncorrect();
+        setErrorMsg('Invalid login credentials or Supabase authentication not configured.');
       }
-
-      const res = await cbeApi.login(email);
-      sound.playCorrect();
-      setSuccessMsg(`Hongera! Welcome back, ${res.user.name}!`);
-      setTimeout(() => {
-        onLoginSuccess(res.user);
-      }, 400);
     } catch (err: any) {
       sound.playIncorrect();
       setErrorMsg(err.message || 'Login failed. Please verify credentials.');
@@ -427,7 +435,7 @@ export const LoginPage: React.FC<Props> = ({
           {/* Main Card with Tabs */}
           <div className="bg-slate-900/90 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm space-y-6">
             {/* Tab Navigation */}
-            <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-950 rounded-2xl border border-gray-800">
+            <div className={`grid ${DEMO_MODE_ENABLED ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 p-1 bg-slate-950 rounded-2xl border border-gray-800`}>
               <button
                 type="button"
                 onClick={() => {
@@ -458,21 +466,23 @@ export const LoginPage: React.FC<Props> = ({
               >
                 ✨ Sign Up
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setActiveTab('DEMO');
-                  setErrorMsg(null);
-                }}
-                className={`py-2 px-1 text-xs font-bold rounded-xl transition-all cursor-pointer text-center ${
-                  activeTab === 'DEMO'
-                    ? 'bg-emerald-500 text-slate-950 shadow-md font-black'
-                    : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                ⚡ 1-Tap Demo
-              </button>
+              {DEMO_MODE_ENABLED && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setActiveTab('DEMO');
+                    setErrorMsg(null);
+                  }}
+                  className={`py-2 px-1 text-xs font-bold rounded-xl transition-all cursor-pointer text-center ${
+                    activeTab === 'DEMO'
+                      ? 'bg-emerald-500 text-slate-950 shadow-md font-black'
+                      : 'text-gray-400 hover:text-white'
+                  }`}
+                >
+                  ⚡ 1-Tap Demo
+                </button>
+              )}
             </div>
 
             {/* Notifications */}
@@ -490,7 +500,7 @@ export const LoginPage: React.FC<Props> = ({
             )}
 
             {/* TAB 1: 1-Tap Demo Quick Login */}
-            {activeTab === 'DEMO' && (
+            {DEMO_MODE_ENABLED && activeTab === 'DEMO' && (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">

@@ -27,6 +27,7 @@ import { evaluateAnswer } from '../../utils/answerValidation.js';
 import { Question, User, StudentProfile, LearningSessionResult } from '../../types/cbe.js';
 import { getRecommendedNextQuest } from '../../data/curriculum/index.js';
 import { cbeApi } from '../../services/cbeApi.js';
+import { LEGAL_VERSION } from '../../content/legal/constants.js';
 
 const DuolingoLessonModal = React.lazy(() =>
   import('../session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
@@ -369,7 +370,7 @@ export const OnboardingFlow: React.FC<Props> = ({
         role: 'STUDENT',
         gradeId: selectedGradeId,
         consentAgreedAt: new Date().toISOString(),
-        consentVersion: '2026-v1-kenya-dpa'
+        consentVersion: LEGAL_VERSION
       });
 
       trackEvent('save_progress_completed', {
