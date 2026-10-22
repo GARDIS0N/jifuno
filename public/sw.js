@@ -36,6 +36,20 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Precache next lessons for learner's grade dynamically upon command from client
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'PRECACHE_GRADE_LESSONS') {
+    const urls = event.data.urls;
+    if (Array.isArray(urls) && urls.length > 0) {
+      caches.open(CACHE_NAME).then((cache) => {
+        cache.addAll(urls).catch((err) => {
+          console.warn('[SW] Precache grade lessons partial error:', err);
+        });
+      });
+    }
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
 

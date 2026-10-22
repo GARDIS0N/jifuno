@@ -8231,6 +8231,50 @@
         "badge-seedling-starter"
       ],
       "equippedTitle": "Safari Scout"
+    },
+    {
+      "id": "student-inactive-24m-1792695965791",
+      "userId": "student-inactive-24m-1792695965791",
+      "fullName": "Anonymized Learner",
+      "gradeId": "grade-4",
+      "county": "Kenya",
+      "avatar": "lion",
+      "level": 1,
+      "xp": 10,
+      "coins": 5,
+      "hearts": 5,
+      "maxHearts": 5,
+      "streakDays": 0,
+      "lastActiveDate": "2023-01-01",
+      "streakFrozen": false,
+      "unlockedWorldIds": [
+        "world-math-kingdom"
+      ],
+      "completedMissionIds": [],
+      "badges": [],
+      "equippedTitle": "Novice"
+    },
+    {
+      "id": "student-inactive-24m-1792696094641",
+      "userId": "student-inactive-24m-1792696094641",
+      "fullName": "Anonymized Learner",
+      "gradeId": "grade-4",
+      "county": "Kenya",
+      "avatar": "lion",
+      "level": 1,
+      "xp": 10,
+      "coins": 5,
+      "hearts": 5,
+      "maxHearts": 5,
+      "streakDays": 0,
+      "lastActiveDate": "2023-01-01",
+      "streakFrozen": false,
+      "unlockedWorldIds": [
+        "world-math-kingdom"
+      ],
+      "completedMissionIds": [],
+      "badges": [],
+      "equippedTitle": "Novice"
     }
   ],
   "parents": [
@@ -358847,9 +358891,10 @@
       "planId": "WEEKLY",
       "amountKes": 150,
       "phoneNumber": "254712345678",
-      "status": "PENDING",
+      "status": "FAILED",
       "paymentMethod": "MPESA",
-      "createdAt": "2026-10-22T17:58:23.703Z"
+      "createdAt": "2026-10-22T17:58:23.703Z",
+      "failureReason": "Transaction timed out after 15 minutes"
     }
   ]
 }

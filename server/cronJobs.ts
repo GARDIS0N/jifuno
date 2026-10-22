@@ -39,6 +39,10 @@ export interface ScheduledJobResult {
     guestsScanned: number;
     staleGuestsPruned: number;
   };
+  inactiveLearners24MonthCleanup: {
+    learnersScanned: number;
+    learnersAnonymized: number;
+  };
   pendingMpesaRechecks?: PendingRecheckResult;
   success: boolean;
 }
@@ -185,6 +189,26 @@ export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
     }
   }
 
+  // --- 5. 24-Month Inactive Learner Cleanup (Kenya DPA 2019 / COPPA) ---
+  const twentyFourMonthsAgo = new Date(now);
+  twentyFourMonthsAgo.setMonth(twentyFourMonthsAgo.getMonth() - 24);
+  const inactiveCutoffStr = twentyFourMonthsAgo.toISOString().split('T')[0];
+
+  let learnersScanned = 0;
+  let learnersAnonymized = 0;
+
+  for (const student of students) {
+    learnersScanned++;
+    if (student.lastActiveDate && student.lastActiveDate < inactiveCutoffStr) {
+      learnersAnonymized++;
+      cbeDb.updateStudent(student.id, {
+        fullName: 'Anonymized Learner',
+        schoolName: undefined,
+        county: 'Kenya'
+      });
+    }
+  }
+
   // Supabase RPC integration if configured
   if (isSupabaseConfigured()) {
     try {
@@ -194,7 +218,7 @@ export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
     }
   }
 
-  // --- 5. Pending M-Pesa Safety Net Re-check (> 3 minutes old) ---
+  // --- 6. Pending M-Pesa Safety Net Re-check (> 3 minutes old) ---
   const pendingMpesaRechecks = await recheckPendingMpesaTransactions();
 
   const result: ScheduledJobResult = {
@@ -217,10 +241,21 @@ export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
       guestsScanned,
       staleGuestsPruned
     },
+    inactiveLearners24MonthCleanup: {
+      learnersScanned,
+      learnersAnonymized
+    },
     pendingMpesaRechecks,
     success: true
   };
 
-  console.log('[Scheduled Jobs] Nightly automation completed:', result);
+  // Log summary with only counts - NO personal details
+  console.log('[Scheduled Jobs] Nightly automation completed. Counts:', {
+    streaksReset: result.streakEvaluations.streaksReset,
+    subscriptionsEvaluated: result.expiredSubscriptions.evaluated,
+    staleGuestsPruned: result.staleGuestCleanup.staleGuestsPruned,
+    inactiveLearnersAnonymized: result.inactiveLearners24MonthCleanup.learnersAnonymized,
+    mpesaRechecked: result.pendingMpesaRechecks?.checked
+  });
   return result;
 }

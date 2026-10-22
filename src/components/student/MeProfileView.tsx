@@ -3,6 +3,7 @@ import { StudentProfile, Grade, User } from '../../types/cbe.js';
 import { getAvatar, AVATARS } from '../../utils/avatars.js';
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference, setReducedMotionPreference } from '../../utils/motion.js';
+import { useDataSaver, setDataSaverEnabled } from '../../utils/dataSaver.js';
 import { CurriculumStrandsTab } from '../subject/CurriculumStrandsTab.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { ParentGate } from '../common/ParentGate.js';
@@ -82,9 +83,16 @@ export const MeProfileView: React.FC<Props> = ({
     } catch (_) {}
   };
 
+  const dataSaver = useDataSaver();
+
   const handleToggleMotion = () => {
     sound.playClick();
     setReducedMotionPreference(!reducedMotion);
+  };
+
+  const handleToggleDataSaver = () => {
+    sound.playClick();
+    setDataSaverEnabled(!dataSaver);
   };
 
   return (
@@ -487,6 +495,27 @@ export const MeProfileView: React.FC<Props> = ({
               className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-emerald-700/80 text-gray-200 font-bold text-xs hover:border-emerald-400 cursor-pointer transition-all min-h-[44px]"
             >
               {reducedMotion ? 'Enable Full' : 'Reduce Motion'}
+            </button>
+          </div>
+
+          {/* Data Saver Mode Toggle */}
+          <div className="py-3 flex items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold text-white block">Data Saver Mode</span>
+              <span className="text-[11px] text-gray-400">
+                {dataSaver ? 'Active (Minimal bandwidth & images)' : 'Standard'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleToggleDataSaver}
+              className={`px-3.5 py-1.5 rounded-xl border font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
+                dataSaver
+                  ? 'bg-emerald-950 border-emerald-400 text-emerald-300'
+                  : 'bg-slate-900 border-emerald-700/80 text-gray-200 hover:border-emerald-400'
+              }`}
+            >
+              {dataSaver ? 'Data Saver: On' : 'Data Saver: Off'}
             </button>
           </div>
         </div>
