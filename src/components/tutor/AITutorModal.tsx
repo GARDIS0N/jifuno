@@ -178,9 +178,9 @@ export const AITutorModal: React.FC<Props> = ({
                   <span>{msg.timestamp}</span>
                   {msg.source && (
                     <span>
-                      {msg.source === 'GEMINI_AI'
-                        ? '⚡ External AI (Gemini)'
-                        : '🇰🇪 Jifuno Socratic Guide'}
+                      {msg.source === 'LOCAL_SOCRATIC_ENGINE'
+                        ? '🇰🇪 Jifuno Socratic Guide'
+                        : '⚡ External AI Guide'}
                     </span>
                   )}
                 </div>

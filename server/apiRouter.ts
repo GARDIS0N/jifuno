@@ -31,21 +31,27 @@ apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
-function resolveRequestUser(req: Request): User {
+function resolveRequestUser(req: Request): User | null {
   if (req.user) return req.user;
   const headerUserId = req.headers['x-user-id'] || req.headers['x-learner-id'];
   if (typeof headerUserId === 'string' && headerUserId.trim()) {
     const found = cbeDb.findUserById(headerUserId.trim());
     if (found) return found;
   }
-  return cbeDb.findUserById('user-student-amina') || cbeDb.getUsers()[0];
+  if (isDemoAuthEnabled()) {
+    return cbeDb.findUserById('user-student-amina') || cbeDb.getUsers()[0] || null;
+  }
+  return null;
 }
 
 // -------------------------------------------------------------
 // Authentication & Roles
 // -------------------------------------------------------------
 apiRouter.get('/auth/me', (req: Request, res: Response) => {
-  const user: User = resolveRequestUser(req);
+  const user: User | null = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   let studentProfile: StudentProfile | undefined = req.studentProfile || (user.studentProfileId ? cbeDb.getStudentProfile(user.studentProfileId) : undefined);
   let parentProfile = user.parentProfileId ? cbeDb.getParentProfile(user.id) : undefined;
   let teacherProfile = user.teacherProfileId ? cbeDb.getTeacherProfile(user.id) : undefined;
@@ -719,9 +725,15 @@ apiRouter.post('/tutor/chat', tutorChatLimiter, async (req: Request, res: Respon
 // -------------------------------------------------------------
 apiRouter.get('/parent/children', (req: Request, res: Response) => {
   const user = req.user;
-  const parent = user?.parentProfileId ? cbeDb.getParentProfile(user.id) : cbeDb.getParentProfile('user-parent-mama');
+  if (!user && !isDemoAuthEnabled()) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+  const parent = user?.parentProfileId ? cbeDb.getParentProfile(user.id) : (isDemoAuthEnabled() ? cbeDb.getParentProfile('user-parent-mama') : undefined);
+  if (!parent) {
+    return res.json({ children: [] });
+  }
 
-  const childrenIds = parent?.childrenStudentIds || ['student-amina-01'];
+  const childrenIds = parent?.childrenStudentIds || (isDemoAuthEnabled() ? ['student-amina-01'] : []);
   const children = childrenIds.map(id => {
     const student = cbeDb.getStudentProfile(id);
     if (!student) return null;
@@ -1261,7 +1273,7 @@ apiRouter.post('/jobs/weekly-summary', async (_req: Request, res: Response) => {
       summaries: summariesResult,
       healthReport: healthResult,
       emailSent: true,
-      emailRecipient: 'admin@jifuno.ke',
+      emailRecipient: process.env.ADMIN_ALERT_EMAIL || process.env.VITE_LEGAL_CONTACT_EMAIL || 'alerts@jifuno.ke',
       executed_at: new Date().toISOString()
     });
   } catch (err: any) {
@@ -1303,6 +1315,9 @@ apiRouter.get('/admin/system-health', async (req: Request, res: Response) => {
 
 // Parent Portal Weekly Learning Summary for a Learner
 apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Response) => {
+  if (!req.user && !isDemoAuthEnabled()) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const { learnerId } = req.params;
 
   try {
@@ -1351,7 +1366,10 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
 // -------------------------------------------------------------
 // Analytics Telemetry
 // -------------------------------------------------------------
-apiRouter.get('/analytics/events', (_req: Request, res: Response) => {
+apiRouter.get('/analytics/events', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req)) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   res.json({ events: cbeDb.getAnalyticsEvents(50) });
 });
 
@@ -1371,7 +1389,10 @@ apiRouter.get('/subscriptions/plans', (_req: Request, res: Response) => {
 // 2. Get current subscription status for user or student
 apiRouter.get('/subscriptions/current', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
-  const targetId = (req.query.userId as string) || (req.query.studentId as string) || user.id;
+  const targetId = (req.query.userId as string) || (req.query.studentId as string) || user?.id;
+  if (!targetId) {
+    return res.status(400).json({ error: 'User or student ID required' });
+  }
   const subscription = cbeDb.getSubscriptionForUser(targetId);
   const freemiumAccess = cbeDb.checkFreemiumAccess(targetId);
 
@@ -1395,6 +1416,9 @@ apiRouter.get('/subscriptions/freemium-status/:studentId', (req: Request, res: R
 apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, res: Response) => {
   try {
     const user = resolveRequestUser(req);
+    if (!user) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
     const { phoneNumber, planId, studentId } = req.body as {
       phoneNumber: string;
       planId: SubscriptionPlanId;
@@ -1580,6 +1604,9 @@ apiRouter.get('/payments/status/:checkoutRequestId', (req: Request, res: Respons
 // 7. Payment History for user / parent
 apiRouter.get('/payments/history', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const transactions = cbeDb.getPaymentTransactions(user.id);
   res.json({ transactions });
 });
@@ -1587,6 +1614,9 @@ apiRouter.get('/payments/history', (req: Request, res: Response) => {
 // 8. Growth Loops: Get User's Referral Code
 apiRouter.get('/referrals/my-code', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const referral = cbeDb.getReferralRecord(user.id);
   res.json({
     code: referral.code,
@@ -1599,6 +1629,9 @@ apiRouter.get('/referrals/my-code', (req: Request, res: Response) => {
 // 9. Growth Loops: Apply Referral Code
 apiRouter.post('/referrals/apply', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const { referralCode } = req.body;
   if (!referralCode || typeof referralCode !== 'string') {
     return res.status(400).json({ error: 'Referral code is required' });

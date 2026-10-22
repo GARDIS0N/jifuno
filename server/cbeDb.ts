@@ -1885,7 +1885,7 @@ export class CbeDatabase {
     const record: SubscriptionRecord = {
       id: `sub-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       userId: params.userId,
-      studentIds: params.studentIds.length > 0 ? params.studentIds : ['student-amina-01'],
+      studentIds: (params.studentIds && params.studentIds.length > 0) ? params.studentIds : ['student-amina-01'],
       planId: params.planId,
       status: 'ACTIVE',
       startDate: now.toISOString(),
