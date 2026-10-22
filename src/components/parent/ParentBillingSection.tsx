@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { cbeApi } from '../../services/cbeApi.js';
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from '../../types/subscription.js';
 import { sound } from '../../utils/soundEffects.js';
+import { ParentGate } from '../common/ParentGate.js';
 
 interface Props {
   parentUserId?: string;
@@ -16,7 +17,7 @@ export const ParentBillingSection: React.FC<Props> = ({
 }) => {
   const [plans, setPlans] = useState<any[]>(Object.values(SUBSCRIPTION_PLANS));
   const [selectedPlanId, setSelectedPlanId] = useState<SubscriptionPlanId>('MONTHLY');
-  const [phoneNumber, setPhoneNumber] = useState('0712345678');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [subscription, setSubscription] = useState<any>(null);
   const [transactions, setTransactions] = useState<any[]>([]);
   const [referral, setReferral] = useState<any>(null);
@@ -67,7 +68,7 @@ export const ParentBillingSection: React.FC<Props> = ({
       if (res.success && res.checkoutRequestId) {
         setActiveCheckoutId(res.checkoutRequestId);
         setStkStatusMessage(
-          `STK Push sent to ${phoneNumber}! Please check your Safaricom phone and enter your M-Pesa PIN.`
+          'STK Push sent! Please check your Safaricom phone and enter your M-Pesa PIN.'
         );
 
         // Start polling for payment completion
@@ -146,7 +147,8 @@ export const ParentBillingSection: React.FC<Props> = ({
     : 0;
 
   return (
-    <div className="bg-slate-900 border-2 border-emerald-500/40 rounded-3xl p-6 shadow-2xl space-y-6">
+    <ParentGate actionDescription="access subscription billing and M-Pesa payments">
+      <div className="bg-slate-900 border-2 border-emerald-500/40 rounded-3xl p-6 shadow-2xl space-y-6">
       {/* 1. Header & Current Status */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
@@ -370,6 +372,7 @@ export const ParentBillingSection: React.FC<Props> = ({
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </ParentGate>
   );
 };

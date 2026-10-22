@@ -5,6 +5,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference, setReducedMotionPreference } from '../../utils/motion.js';
 import { CurriculumStrandsTab } from '../subject/CurriculumStrandsTab.js';
 import { cbeApi } from '../../services/cbeApi.js';
+import { ParentGate } from '../common/ParentGate.js';
 
 interface Props {
   student: StudentProfile;
@@ -543,39 +544,44 @@ export const MeProfileView: React.FC<Props> = ({
               <span>{language === 'sw' ? 'Omba Kufuta Data Yangu (Haki ya Kusahaulika)' : 'Delete My Learning Data (Right to be Forgotten)'}</span>
             </button>
           ) : (
-            <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/60 space-y-2.5 animate-fade-in">
-              {deleteSuccess ? (
-                <p className="text-emerald-300 font-bold text-xs text-center">
-                  ✅ {language === 'sw' ? 'Data yako imefutwa kabisa.' : 'Your learning data has been permanently deleted.'}
-                </p>
-              ) : (
-                <>
-                  <p className="text-rose-200 font-bold text-[11px]">
-                    ⚠️ {language === 'sw'
-                      ? 'Una uhakika unataka kufuta kabisa masomo yote, alama, na historia yako? Hatua hii haiwezi kutenguliwa.'
-                      : 'Are you sure you want to permanently delete all your quiz attempts, review schedule, and learning progress? This action cannot be undone.'}
+            <ParentGate
+              onCancel={() => setShowDeleteConfirm(false)}
+              actionDescription="permanently delete child learning data"
+            >
+              <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/60 space-y-2.5 animate-fade-in">
+                {deleteSuccess ? (
+                  <p className="text-emerald-300 font-bold text-xs text-center">
+                    ✅ {language === 'sw' ? 'Data yako imefutwa kabisa.' : 'Your learning data has been permanently deleted.'}
                   </p>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      disabled={isDeleting}
-                      onClick={handleDeleteData}
-                      className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer shadow transition-all disabled:opacity-50"
-                    >
-                      {isDeleting ? 'Deleting...' : (language === 'sw' ? 'Ndio, Futa Data' : 'Yes, Permanently Delete')}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isDeleting}
-                      onClick={() => setShowDeleteConfirm(false)}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold text-xs cursor-pointer transition-all"
-                    >
-                      {language === 'sw' ? 'Ghairi' : 'Cancel'}
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
+                ) : (
+                  <>
+                    <p className="text-rose-200 font-bold text-[11px]">
+                      ⚠️ {language === 'sw'
+                        ? 'Una uhakika unataka kufuta kabisa masomo yote, alama, na historia yako? Hatua hii haiwezi kutenguliwa.'
+                        : 'Are you sure you want to permanently delete all your quiz attempts, review schedule, and learning progress? This action cannot be undone.'}
+                    </p>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        disabled={isDeleting}
+                        onClick={handleDeleteData}
+                        className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer shadow transition-all disabled:opacity-50"
+                      >
+                        {isDeleting ? 'Deleting...' : (language === 'sw' ? 'Ndio, Futa Data' : 'Yes, Permanently Delete')}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isDeleting}
+                        onClick={() => setShowDeleteConfirm(false)}
+                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold text-xs cursor-pointer transition-all"
+                      >
+                        {language === 'sw' ? 'Ghairi' : 'Cancel'}
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </ParentGate>
           )}
         </div>
       </div>

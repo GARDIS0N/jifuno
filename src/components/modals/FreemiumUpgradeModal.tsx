@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { cbeApi } from '../../services/cbeApi.js';
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from '../../types/subscription.js';
 import { sound } from '../../utils/soundEffects.js';
+import { ParentGate } from '../common/ParentGate.js';
 
 interface FreemiumUpgradeModalProps {
   isOpen: boolean;
@@ -19,7 +20,7 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
   onUpgraded
 }) => {
   const [selectedPlanId, setSelectedPlanId] = useState<SubscriptionPlanId>('MONTHLY');
-  const [phoneNumber, setPhoneNumber] = useState('0712345678');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -82,17 +83,21 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
       <div className="bg-slate-900 border-2 border-amber-400/50 rounded-3xl p-6 w-full max-w-lg shadow-2xl space-y-4 my-6 text-center">
-        {/* Header Icon & Title */}
-        <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 to-orange-400 flex items-center justify-center mx-auto text-3xl shadow-lg shadow-amber-950/60">
-          ⭐
-        </div>
+        <ParentGate
+          onCancel={onClose}
+          actionDescription="upgrade to Jifuno Premium"
+        >
+          {/* Header Icon & Title */}
+          <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-amber-400 to-orange-400 flex items-center justify-center mx-auto text-3xl shadow-lg shadow-amber-950/60">
+            ⭐
+          </div>
 
-        <div>
-          <h3 className="text-xl font-black text-white">
-            {reason === 'DAILY_LIMIT_EXCEEDED'
-              ? 'Great learning today! Daily Limit Reached'
-              : 'Unlock All Kenyan CBC Subjects!'}
-          </h3>
+          <div>
+            <h3 className="text-xl font-black text-white">
+              {reason === 'DAILY_LIMIT_EXCEEDED'
+                ? 'Great learning today! Daily Limit Reached'
+                : 'Unlock All Kenyan CBC Subjects!'}
+            </h3>
           <p className="text-xs text-amber-200/90 mt-1 max-w-md mx-auto">
             {reason === 'DAILY_LIMIT_EXCEEDED'
               ? "You've completed your 3 free daily lessons! Ask your parent or guardian to upgrade for unlimited learning."
@@ -192,6 +197,7 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
         >
           Maybe Later
         </button>
+        </ParentGate>
       </div>
     </div>
   );
