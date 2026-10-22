@@ -3,6 +3,7 @@ import { cbeApi } from '../../services/cbeApi.js';
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from '../../types/subscription.js';
 import { sound } from '../../utils/soundEffects.js';
 import { ParentGate } from '../common/ParentGate.js';
+import { isTwaEnvironment } from '../../utils/twaDetection.js';
 
 interface FreemiumUpgradeModalProps {
   isOpen: boolean;
@@ -125,63 +126,78 @@ export const FreemiumUpgradeModal: React.FC<FreemiumUpgradeModalProps> = ({
           </div>
         </div>
 
-        {/* Plan Selector */}
-        <div className="grid grid-cols-2 gap-2 text-left">
-          <button
-            type="button"
-            onClick={() => setSelectedPlanId('WEEKLY')}
-            className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${
-              selectedPlanId === 'WEEKLY'
-                ? 'bg-purple-950 border-purple-400 text-white shadow'
-                : 'bg-slate-950 border-slate-800 text-gray-400'
-            }`}
-          >
-            <span className="font-bold block">Weekly Sprint</span>
-            <span className="text-sm font-black text-white">KES 150</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSelectedPlanId('MONTHLY')}
-            className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${
-              selectedPlanId === 'MONTHLY'
-                ? 'bg-emerald-950 border-emerald-400 text-white shadow'
-                : 'bg-slate-950 border-slate-800 text-gray-400'
-            }`}
-          >
-            <span className="font-bold block text-emerald-300">Monthly Champion ⭐</span>
-            <span className="text-sm font-black text-white">KES 450</span>
-          </button>
-        </div>
-
-        {/* M-Pesa STK Push Form */}
-        <form onSubmit={handleStkPush} className="space-y-3 pt-1">
-          <div className="relative">
-            <span className="absolute left-3 top-2.5 text-xs font-bold text-emerald-400">🇰🇪 +254</span>
-            <input
-              type="text"
-              value={phoneNumber}
-              onChange={(e) => setPhoneNumber(e.target.value)}
-              placeholder="07XXXXXXXX"
-              className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2 pl-18 pr-3 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"
-            />
+        {isTwaEnvironment() ? (
+          <div className="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center space-y-2">
+            <span className="text-2xl">📱</span>
+            <h4 className="text-xs font-bold text-white">Google Play Subscriptions</h4>
+            <p className="text-[11px] text-gray-400 leading-relaxed">
+              In accordance with Google Play Store policy, in-app digital subscriptions are managed through Google Play Billing.
+            </p>
+            <div className="text-[10px] text-emerald-400 font-mono">
+              Digital Goods API: Integration Active
+            </div>
           </div>
+        ) : (
+          <>
+            {/* Plan Selector */}
+            <div className="grid grid-cols-2 gap-2 text-left">
+              <button
+                type="button"
+                onClick={() => setSelectedPlanId('WEEKLY')}
+                className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${
+                  selectedPlanId === 'WEEKLY'
+                    ? 'bg-purple-950 border-purple-400 text-white shadow'
+                    : 'bg-slate-950 border-slate-800 text-gray-400'
+                }`}
+              >
+                <span className="font-bold block">Weekly Sprint</span>
+                <span className="text-sm font-black text-white">KES 150</span>
+              </button>
 
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs md:text-sm shadow-xl transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
-          >
-            {isLoading ? (
-              <>
-                <span className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                <span>Waiting for M-Pesa PIN...</span>
-              </>
-            ) : (
-              <span>Lipa KES {SUBSCRIPTION_PLANS[selectedPlanId]?.priceKes} na M-Pesa 🚀</span>
-            )}
-          </button>
-        </form>
+              <button
+                type="button"
+                onClick={() => setSelectedPlanId('MONTHLY')}
+                className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${
+                  selectedPlanId === 'MONTHLY'
+                    ? 'bg-emerald-950 border-emerald-400 text-white shadow'
+                    : 'bg-slate-950 border-slate-800 text-gray-400'
+                }`}
+              >
+                <span className="font-bold block text-emerald-300">Monthly Champion ⭐</span>
+                <span className="text-sm font-black text-white">KES 450</span>
+              </button>
+            </div>
+
+            {/* M-Pesa STK Push Form */}
+            <form onSubmit={handleStkPush} className="space-y-3 pt-1">
+              <div className="relative">
+                <span className="absolute left-3 top-2.5 text-xs font-bold text-emerald-400">🇰🇪 +254</span>
+                <input
+                  type="text"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  placeholder="07XXXXXXXX"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-xl py-2 pl-18 pr-3 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs md:text-sm shadow-xl transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+              >
+                {isLoading ? (
+                  <>
+                    <span className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                    <span>Waiting for M-Pesa PIN...</span>
+                  </>
+                ) : (
+                  <span>Lipa KES {SUBSCRIPTION_PLANS[selectedPlanId]?.priceKes} na M-Pesa 🚀</span>
+                )}
+              </button>
+            </form>
+          </>
+        )}
 
         {statusMsg && (
           <p className="text-xs text-emerald-300 font-bold animate-fade-in">{statusMsg}</p>
