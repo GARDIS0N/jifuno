@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "grades": [
+    "grade-3",
+    "grade-4",
+    "grade-5",
+    "grade-6"
+  ],
+  "totalPacks": 4,
+  "generatedAt": "2026-10-22T18:53:58.397Z"
+}

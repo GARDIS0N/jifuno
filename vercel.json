@@ -4,7 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/**": {
+    "api/index.ts": {
       "includeFiles": "data/cbe_database.json"
     }
   },
