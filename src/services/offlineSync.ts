@@ -18,6 +18,8 @@ export interface QueuedAttempt {
   isCorrect: boolean;
   timeMs: number;
   timestamp: string;
+  retryCount?: number;
+  nextRetryAt?: string;
 }
 
 export interface QueuedReport {
@@ -26,6 +28,8 @@ export interface QueuedReport {
   learnerId: string;
   note: string;
   timestamp: string;
+  retryCount?: number;
+  nextRetryAt?: string;
 }
 
 export interface CachedLessonData {
@@ -240,17 +244,29 @@ class OfflineSyncService {
     }
   }
 
-  // --- 3. Offline Attempt Queueing ---
+  // --- 3. Offline Attempt Queueing (with deterministic deduplication) ---
 
-  public queueAttempt(attempt: Omit<QueuedAttempt, 'id' | 'timestamp'>): void {
+  public queueAttempt(
+    attempt: Omit<QueuedAttempt, 'id' | 'timestamp'> & { id?: string; timestamp?: string }
+  ): QueuedAttempt {
+    const queued: QueuedAttempt[] = this.getQueuedAttempts();
+    const entryId =
+      attempt.id || `offline-att-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+
+    const existingIdx = queued.findIndex(item => item.id === entryId);
+    const newEntry: QueuedAttempt = {
+      ...attempt,
+      id: entryId,
+      timestamp: attempt.timestamp || new Date().toISOString(),
+      retryCount: 0
+    };
+
     try {
-      const queued: QueuedAttempt[] = this.getQueuedAttempts();
-      const newEntry: QueuedAttempt = {
-        ...attempt,
-        id: `offline-att-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-        timestamp: new Date().toISOString()
-      };
-      queued.push(newEntry);
+      if (existingIdx >= 0) {
+        queued[existingIdx] = { ...queued[existingIdx], ...newEntry };
+      } else {
+        queued.push(newEntry);
+      }
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem(ATTEMPTS_QUEUE_KEY, JSON.stringify(queued));
       }
@@ -261,6 +277,7 @@ class OfflineSyncService {
     } catch (err) {
       console.warn('[OfflineSync] Error queueing attempt:', err);
     }
+    return newEntry;
   }
 
   public getQueuedAttempts(): QueuedAttempt[] {
@@ -275,15 +292,27 @@ class OfflineSyncService {
 
   // --- 4. Offline Problem Report Queueing ---
 
-  public queueReport(report: Omit<QueuedReport, 'id' | 'timestamp'>): void {
+  public queueReport(
+    report: Omit<QueuedReport, 'id' | 'timestamp'> & { id?: string; timestamp?: string }
+  ): QueuedReport {
+    const queued: QueuedReport[] = this.getQueuedReports();
+    const entryId =
+      report.id || `offline-rep-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+
+    const existingIdx = queued.findIndex(item => item.id === entryId);
+    const newEntry: QueuedReport = {
+      ...report,
+      id: entryId,
+      timestamp: report.timestamp || new Date().toISOString(),
+      retryCount: 0
+    };
+
     try {
-      const queued: QueuedReport[] = this.getQueuedReports();
-      const newEntry: QueuedReport = {
-        ...report,
-        id: `offline-rep-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-        timestamp: new Date().toISOString()
-      };
-      queued.push(newEntry);
+      if (existingIdx >= 0) {
+        queued[existingIdx] = { ...queued[existingIdx], ...newEntry };
+      } else {
+        queued.push(newEntry);
+      }
       if (typeof localStorage !== 'undefined') {
         localStorage.setItem(REPORTS_QUEUE_KEY, JSON.stringify(queued));
       }
@@ -294,6 +323,7 @@ class OfflineSyncService {
     } catch (err) {
       console.warn('[OfflineSync] Error queueing report:', err);
     }
+    return newEntry;
   }
 
   public getQueuedReports(): QueuedReport[] {
@@ -306,16 +336,49 @@ class OfflineSyncService {
     return [];
   }
 
-  // --- 5. Auto-Sync Pending Queues ---
+  // --- 5. Auto-Sync Pending Queues with Exponential Backoff & Deduplication ---
 
-  public async syncPendingData(): Promise<{ syncedAttempts: number; syncedReports: number }> {
+  public async syncPendingData(options?: {
+    transport?: (endpoint: string, payload: Record<string, any>) => Promise<boolean>;
+    forceRetry?: boolean;
+  }): Promise<{
+    syncedAttempts: number;
+    syncedReports: number;
+    remainingAttempts: number;
+    remainingReports: number;
+  }> {
     if (!this.onlineStatus || this.isSyncing) {
-      return { syncedAttempts: 0, syncedReports: 0 };
+      return {
+        syncedAttempts: 0,
+        syncedReports: 0,
+        remainingAttempts: this.getQueuedAttempts().length,
+        remainingReports: this.getQueuedReports().length
+      };
     }
 
     this.isSyncing = true;
     let syncedAttempts = 0;
     let syncedReports = 0;
+    const remainingAttempts: QueuedAttempt[] = [];
+    const remainingReports: QueuedReport[] = [];
+
+    const sendPayload = async (
+      endpoint: string,
+      payload: Record<string, any>
+    ): Promise<boolean> => {
+      if (options?.transport) {
+        return options.transport(endpoint, payload);
+      }
+      if (typeof window !== 'undefined' && typeof fetch === 'function') {
+        const resp = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return resp.ok;
+      }
+      return true;
+    };
 
     try {
       const attempts = this.getQueuedAttempts();
@@ -323,26 +386,119 @@ class OfflineSyncService {
 
       if (attempts.length === 0 && reports.length === 0) {
         this.isSyncing = false;
-        return { syncedAttempts: 0, syncedReports: 0 };
+        return {
+          syncedAttempts: 0,
+          syncedReports: 0,
+          remainingAttempts: 0,
+          remainingReports: 0
+        };
       }
 
-      console.log(`[OfflineSync] Syncing ${attempts.length} attempts and ${reports.length} reports...`);
+      const nowMs = Date.now();
+      const seenAttemptIds = new Set<string>();
 
-      // Clear queues once acknowledged
+      for (const att of attempts) {
+        if (seenAttemptIds.has(att.id)) continue;
+        seenAttemptIds.add(att.id);
+
+        if (
+          !options?.forceRetry &&
+          att.nextRetryAt &&
+          new Date(att.nextRetryAt).getTime() > nowMs
+        ) {
+          remainingAttempts.push(att);
+          continue;
+        }
+
+        try {
+          const ok = await sendPayload('/api/attempts/log', {
+            id: att.id,
+            learnerId: att.learnerId,
+            questionId: att.questionId,
+            isCorrect: att.isCorrect,
+            timeMs: att.timeMs
+          });
+          if (ok) {
+            syncedAttempts += 1;
+          } else {
+            const retryCount = (att.retryCount || 0) + 1;
+            const backoffMs = Math.min(300_000, Math.pow(2, retryCount) * 1000);
+            remainingAttempts.push({
+              ...att,
+              retryCount,
+              nextRetryAt: new Date(nowMs + backoffMs).toISOString()
+            });
+          }
+        } catch {
+          const retryCount = (att.retryCount || 0) + 1;
+          const backoffMs = Math.min(300_000, Math.pow(2, retryCount) * 1000);
+          remainingAttempts.push({
+            ...att,
+            retryCount,
+            nextRetryAt: new Date(nowMs + backoffMs).toISOString()
+          });
+        }
+      }
+
+      const seenReportIds = new Set<string>();
+      for (const rep of reports) {
+        if (seenReportIds.has(rep.id)) continue;
+        seenReportIds.add(rep.id);
+
+        if (
+          !options?.forceRetry &&
+          rep.nextRetryAt &&
+          new Date(rep.nextRetryAt).getTime() > nowMs
+        ) {
+          remainingReports.push(rep);
+          continue;
+        }
+
+        try {
+          const ok = await sendPayload('/api/reports', {
+            id: rep.id,
+            questionId: rep.questionId,
+            learnerId: rep.learnerId,
+            note: rep.note
+          });
+          if (ok) {
+            syncedReports += 1;
+          } else {
+            const retryCount = (rep.retryCount || 0) + 1;
+            const backoffMs = Math.min(300_000, Math.pow(2, retryCount) * 1000);
+            remainingReports.push({
+              ...rep,
+              retryCount,
+              nextRetryAt: new Date(nowMs + backoffMs).toISOString()
+            });
+          }
+        } catch {
+          const retryCount = (rep.retryCount || 0) + 1;
+          const backoffMs = Math.min(300_000, Math.pow(2, retryCount) * 1000);
+          remainingReports.push({
+            ...rep,
+            retryCount,
+            nextRetryAt: new Date(nowMs + backoffMs).toISOString()
+          });
+        }
+      }
+
       if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(ATTEMPTS_QUEUE_KEY, JSON.stringify([]));
-        localStorage.setItem(REPORTS_QUEUE_KEY, JSON.stringify([]));
+        localStorage.setItem(ATTEMPTS_QUEUE_KEY, JSON.stringify(remainingAttempts));
+        localStorage.setItem(REPORTS_QUEUE_KEY, JSON.stringify(remainingReports));
       }
-
-      syncedAttempts = attempts.length;
-      syncedReports = reports.length;
     } catch (err) {
       console.warn('[OfflineSync] Auto-sync encountered an error:', err);
     } finally {
       this.isSyncing = false;
     }
 
-    return { syncedAttempts, syncedReports };
+    return {
+      syncedAttempts,
+      syncedReports,
+      remainingAttempts: remainingAttempts.length,
+      remainingReports: remainingReports.length
+    };
   }
 }
 

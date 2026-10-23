@@ -47,10 +47,32 @@ export const ParentDashboard: React.FC = () => {
     }
   };
 
+  const [gradeUpdateMessage, setGradeUpdateMessage] = useState<string | null>(null);
+
   const handleSendNudge = () => {
     sound.playCorrect();
     setNudgeSent(true);
     setTimeout(() => setNudgeSent(false), 4000);
+  };
+
+  const handleGradeChange = async (studentId: string, newGradeId: string) => {
+    try {
+      sound.playClick();
+      const res = await cbeApi.updateChildGrade(studentId, newGradeId);
+      if (res.success) {
+        setChildrenData(prev =>
+          prev.map(c =>
+            c.student.id === studentId
+              ? { ...c, student: { ...c.student, gradeId: newGradeId } }
+              : c
+          )
+        );
+        setGradeUpdateMessage(res.message || `Updated to ${newGradeId.replace('grade-', 'Grade ')}`);
+        setTimeout(() => setGradeUpdateMessage(null), 3500);
+      }
+    } catch (err) {
+      console.error('Failed to update child grade:', err);
+    }
   };
 
   if (loading) {
@@ -151,16 +173,57 @@ export const ParentDashboard: React.FC = () => {
       {/* Child Switcher & Summary Card */}
       {parentTab === 'PROGRESS' && currentChild && (
         <div className="bg-slate-950/80 border border-emerald-900/60 rounded-3xl p-6 space-y-6 shadow-xl">
+          {childrenData.length > 1 && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800">
+              {childrenData.map((childItem, idx) => (
+                <button
+                  key={childItem.student.id}
+                  type="button"
+                  onClick={() => setSelectedChildIdx(idx)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                    selectedChildIdx === idx
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-900 text-gray-400 hover:text-white'
+                  }`}
+                >
+                  {childItem.student.fullName} ({(childItem.student.gradeId || 'grade-4').replace('grade-', 'G')})
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-900/60 pb-4">
             <div className="flex items-center gap-4">
               <div className={`w-16 h-16 rounded-2xl bg-gradient-to-tr ${avatar.bgGradient} flex items-center justify-center text-3xl shadow-lg shrink-0`}>
                 {avatar.emoji}
               </div>
-              <div>
+              <div className="space-y-1.5">
                 <h3 className="text-xl font-black text-white">{currentChild.student.fullName}</h3>
                 <p className="text-xs text-emerald-400">
                   {currentChild.student.schoolName} • {currentChild.student.county} County
                 </p>
+                {/* Parent Grade Selection / Correction Control */}
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  <label htmlFor="parent-child-grade-select" className="text-[11px] font-bold text-gray-300">
+                    CBC Grade:
+                  </label>
+                  <select
+                    id="parent-child-grade-select"
+                    value={currentChild.student.gradeId || 'grade-4'}
+                    onChange={e => handleGradeChange(currentChild.student.id, e.target.value)}
+                    className="bg-slate-900 border border-emerald-700/60 text-emerald-200 text-xs font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:border-emerald-400"
+                  >
+                    <option value="grade-3">Grade 3 (Lower Primary)</option>
+                    <option value="grade-4">Grade 4 (Upper Primary)</option>
+                    <option value="grade-5">Grade 5 (Upper Primary)</option>
+                    <option value="grade-6">Grade 6 (Upper Primary)</option>
+                  </select>
+                  {gradeUpdateMessage && (
+                    <span className="text-[11px] text-emerald-300 font-bold bg-emerald-900/50 px-2 py-0.5 rounded-md">
+                      ✓ {gradeUpdateMessage}
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
 

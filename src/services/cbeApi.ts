@@ -522,6 +522,28 @@ class CbeApiService {
     return this.request('/api/parent/children');
   }
 
+  public async updateChildGrade(
+    studentId: string,
+    gradeId: string
+  ): Promise<{ success: boolean; student: StudentProfile; message: string }> {
+    return this.request(`/api/parent/child/${encodeURIComponent(studentId)}/grade`, {
+      method: 'PUT',
+      body: JSON.stringify({ gradeId })
+    });
+  }
+
+  public async addChildLearner(payload: {
+    fullName: string;
+    gradeId: string;
+    county?: string;
+    avatar?: string;
+  }): Promise<{ success: boolean; student: StudentProfile; childrenStudentIds: string[] }> {
+    return this.request('/api/parent/children', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+  }
+
   // --- Teacher ---
   public async getTeacherClasses(): Promise<{
     classes: (SchoolClass & {

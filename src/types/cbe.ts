@@ -294,6 +294,13 @@ export interface LearningSessionResult {
   completedAt: string;
 }
 
+export type MasteryStage =
+  | 'NOT_STARTED'
+  | 'LEARNING'
+  | 'PRACTISING'
+  | 'NEARLY_MASTERED'
+  | 'MASTERED';
+
 export interface StrandMastery {
   strandId: string;
   strandTitle: string;
@@ -302,6 +309,14 @@ export interface StrandMastery {
   totalAttempts: number;
   correctAttempts: number;
   status: 'NEEDS_PRACTICE' | 'DEVELOPING' | 'PROFICIENT' | 'EXCEEDING';
+  masteryStage?: MasteryStage;
+  uniqueQuestionsAttempted?: number;
+  uniqueQuestionsCorrect?: number;
+  attemptedQuestionIds?: string[];
+  correctQuestionIds?: string[];
+  recentAccuracy?: number;
+  hintUsageCount?: number;
+  isEstimatedBaseline?: boolean;
   lastPracticedDate: string;
 }
 
