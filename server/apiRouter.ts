@@ -6,7 +6,17 @@ import { tutorEngine } from './tutorEngine.js';
 import { User, StudentProfile, UserRole, Question, ContentStatus } from '../src/types/cbe.js';
 import { evaluateAnswer, resolveCorrectAnswerText } from '../src/utils/answerValidation.js';
 import { supabase, isSupabaseConfigured } from '../src/services/supabaseClient.js';
-import { recommendNextLesson, calculateNextReviewInterval, getDueReviewItems } from '../src/utils/learningEngine.js';
+import {
+  recommendNextLesson,
+  calculateNextReviewInterval,
+  getDueReviewItems,
+  selectAdaptiveQuestions,
+  buildMistakeRecovery,
+  evaluateDiagnosticBaseline,
+  generateCurriculumCoverageReport
+} from '../src/utils/learningEngine.js';
+import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
+import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
 import { authMiddleware } from './authMiddleware.js';
 import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
 import { runAllScheduledJobs } from './cronJobs.js';
@@ -351,9 +361,37 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
       }
     }
 
-    // If incorrect, queue for spaced repetition review
-    if (!isCorrect && learnerId) {
-      cbeDb.processReviewResult(learnerId, questionId, false);
+    // If incorrect, queue for spaced repetition review and build mistake recovery
+    let mistakeRecovery = null;
+    if (!isCorrect) {
+      if (learnerId) {
+        cbeDb.processReviewResult(learnerId, questionId, false);
+      }
+      const curriculumQuestion = getCurriculumQuestionById(questionId);
+      if (curriculumQuestion) {
+        mistakeRecovery = buildMistakeRecovery({ failedQuestion: curriculumQuestion });
+      } else {
+        mistakeRecovery = buildMistakeRecovery({
+          failedQuestion: {
+            id: question.id,
+            subStrandId: question.subStrandId || 'substrand-whole-numbers',
+            type: question.type || 'MULTIPLE_CHOICE',
+            prompt: { en: question.prompt, sw: question.swahiliPrompt || question.prompt },
+            difficulty: 1,
+            strandTag: question.subStrandId || 'general',
+            explanation: {
+              en: question.explanation || 'Review the key concept carefully.',
+              sw: question.swahiliExplanation || question.explanation || 'Pitia dhana kuu kwa makini.'
+            },
+            socraticHint: {
+              en: question.socraticHint || 'Look closely at the clues in the question.',
+              sw: question.swahiliSocraticHint || question.socraticHint || 'Angalia vidokezo kwenye swali.'
+            },
+            kenyanCulturalContext: question.kenyanCulturalContext || 'Kenya CBC',
+            sourceStatus: 'OFFICIAL_KICD'
+          }
+        });
+      }
     }
 
     return res.json({
@@ -361,7 +399,8 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
       questionId,
       explanation: question.explanation,
       socraticHint: question.socraticHint,
-      correctAnswerText: resolveCorrectAnswerText(question)
+      correctAnswerText: resolveCorrectAnswerText(question),
+      mistakeRecovery
     });
   } catch (err: any) {
     return res.status(500).json({ error: err.message || 'Check answer failed' });
@@ -434,23 +473,110 @@ apiRouter.post('/reports', async (req: Request, res: Response) => {
   }
 });
 
-// Learning Engine: Recommended Next Lesson (Grade, Curriculum Order, Completed Lessons)
+// Learning Engine: Recommended Next Lesson (Grade, Curriculum Order, Completed Lessons, Mastery)
 apiRouter.get('/learning/recommended-lesson', async (req: Request, res: Response) => {
   try {
     const learnerId = (req.query.learnerId as string) || 'student-amina';
-    const gradeId = (req.query.gradeId as string) || 'grade-4';
+    const student = cbeDb.getStudentProfile(learnerId);
+    const gradeId = (req.query.gradeId as string) || student?.gradeId || 'grade-4';
     const preferredSubjectId = req.query.subjectId as string | undefined;
 
-    const student = cbeDb.getStudentProfile(learnerId);
     const completedLessonIds = student?.completedMissionIds || [];
+    const masteriesList = cbeDb.getMasteriesForStudent(learnerId);
+    const strandMasteries = Object.fromEntries(masteriesList.map(m => [m.strandId, m]));
 
     const recommendation = recommendNextLesson({
       gradeId,
       completedLessonIds,
-      preferredSubjectId
+      preferredSubjectId,
+      strandMasteries
     });
 
     return res.json({ success: true, recommendation });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// Learning Engine: Adaptive Question Selector (Answer-Key Stripped for Client Safety)
+apiRouter.get('/learning/adaptive-questions', (req: Request, res: Response) => {
+  try {
+    const learnerId = (req.query.learnerId as string) || 'student-amina-01';
+    const student = cbeDb.getStudentProfile(learnerId);
+    const gradeId = (req.query.gradeId as string) || student?.gradeId || 'grade-4';
+    const subjectId = req.query.subjectId as string | undefined;
+    const strandId = req.query.strandId as string | undefined;
+    const subStrandId = req.query.subStrandId as string | undefined;
+    const count = Number(req.query.count) || 5;
+    const recentAccuracy = req.query.recentAccuracy !== undefined ? Number(req.query.recentAccuracy) : undefined;
+
+    const reviewQueue = cbeDb.getReviewQueue(learnerId);
+    const dueItems = getDueReviewItems(reviewQueue);
+    const dueReviewQuestionIds = dueItems.map(i => i.question_id);
+    const missedQuestionIds = reviewQueue
+      .filter(i => i.consecutive_correct === 0)
+      .map(i => i.question_id);
+
+    const selected = selectAdaptiveQuestions({
+      gradeId,
+      subjectId,
+      strandId,
+      subStrandId,
+      count,
+      recentAccuracy,
+      missedQuestionIds,
+      dueReviewQuestionIds
+    });
+
+    const safeQuestions = selected.map(item => {
+      const {
+        correctOptionId: _co,
+        correctBoolean: _cb,
+        correctOrderIds: _cor,
+        fillBlankAnswers: _fb,
+        numericAnswer: _na,
+        ...safeQuestion
+      } = item.question;
+      return {
+        question: safeQuestion,
+        selectionReason: item.selectionReason
+      };
+    });
+
+    return res.json({
+      success: true,
+      gradeId,
+      count: safeQuestions.length,
+      items: safeQuestions
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// Learning Engine: Diagnostic Placement Baseline (Explicitly Labeled ESTIMATED_BASELINE)
+apiRouter.post('/learning/diagnostic-baseline', (req: Request, res: Response) => {
+  try {
+    const { gradeId = 'grade-4', subjectId = 'g4-math', attempts = [] } = req.body;
+    if (!Array.isArray(attempts)) {
+      return res.status(400).json({ error: 'attempts array is required' });
+    }
+    const evaluation = evaluateDiagnosticBaseline({
+      gradeId,
+      subjectId,
+      attempts
+    });
+    return res.json({ success: true, evaluation });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// Curriculum Coverage & KICD Verification Audit Report
+apiRouter.get('/curriculum/coverage-report', (_req: Request, res: Response) => {
+  try {
+    const report = generateCurriculumCoverageReport();
+    return res.json({ success: true, report });
   } catch (err: any) {
     return res.status(500).json({ error: err.message });
   }
@@ -751,6 +877,153 @@ apiRouter.get('/parent/children', (req: Request, res: Response) => {
     parent,
     children
   });
+});
+
+// Parent Grade Selection & Correction (Grades 3, 4, 5, 6)
+apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Response) => {
+  try {
+    const { studentId } = req.params;
+    const { gradeId } = req.body as { gradeId?: string };
+
+    if (!gradeId || !['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
+      return res.status(400).json({
+        error: 'Valid gradeId is required (grade-3, grade-4, grade-5, or grade-6)'
+      });
+    }
+
+    const caller = resolveRequestUser(req);
+    if (!caller && !isDemoAuthEnabled()) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    const student = cbeDb.getStudentProfile(studentId);
+    if (!student) {
+      return res.status(404).json({ error: 'Student profile not found' });
+    }
+
+    // Verify caller is linked parent, the student themselves, or admin
+    if (caller && caller.role !== 'ADMIN') {
+      const parentProfile = cbeDb.getParentProfile(caller.id);
+      const isLinkedParent =
+        caller.role === 'PARENT' &&
+        (student.parentUserId === caller.id ||
+          parentProfile?.childrenStudentIds.includes(studentId));
+      const isSelf = caller.id === student.userId || caller.studentProfileId === studentId;
+
+      if (!isLinkedParent && !isSelf && !isDemoAuthEnabled()) {
+        return res.status(403).json({
+          error: 'Forbidden: Only a linked parent or guardian can change this learner grade.'
+        });
+      }
+    }
+
+    const updated = cbeDb.updateStudentGrade(studentId, gradeId);
+    if (!updated) {
+      return res.status(400).json({ error: 'Failed to update learner grade' });
+    }
+
+    if (isSupabaseConfigured()) {
+      try {
+        await supabase
+          .from('profiles')
+          .update({ grade_id: gradeId })
+          .eq('id', student.userId);
+      } catch (err) {
+        console.warn('[Supabase Grade Update Warning]:', err);
+      }
+    }
+
+    return res.json({
+      success: true,
+      student: updated,
+      message: `Learner grade updated to ${gradeId.replace('grade-', 'Grade ')}`
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// Parent Add Child Learner Profile (Enforces Family Plan maxLearners limit)
+apiRouter.post('/parent/children', (req: Request, res: Response) => {
+  try {
+    const caller = resolveRequestUser(req);
+    if (!caller && !isDemoAuthEnabled()) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    const parentUserId = caller?.id || 'user-parent-mama';
+    const parent = cbeDb.getParentProfile(parentUserId);
+    const { fullName, gradeId = 'grade-4', county = 'Nairobi', avatar = '🦁' } = req.body;
+
+    if (!fullName || typeof fullName !== 'string' || !fullName.trim()) {
+      return res.status(400).json({ error: 'Child fullName is required' });
+    }
+    if (!['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
+      return res.status(400).json({ error: 'Invalid gradeId (must be grade-3 to grade-6)' });
+    }
+
+    const existingIds = parent?.childrenStudentIds || [];
+    const activeSub = cbeDb.getSubscriptionForUser(parentUserId);
+    const planId: SubscriptionPlanId = activeSub?.planId || 'FAMILY_MONTHLY';
+
+    // If on a single-learner paid plan, enforce plan limit; otherwise allow up to 3 family profiles
+    const effectivePlanForLimit: SubscriptionPlanId =
+      activeSub && activeSub.status === 'ACTIVE' ? planId : 'FAMILY_MONTHLY';
+    const newStudentId = `student-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+    const limitCheck = enforcePlanLearnerLimit(
+      effectivePlanForLimit,
+      existingIds,
+      newStudentId
+    );
+    if (!limitCheck.allowed) {
+      return res.status(403).json({
+        error: `Learner limit reached (${limitCheck.maxLearners} max for ${effectivePlanForLimit}). Upgrade to Family Plan to add up to 3 children.`,
+        reason: limitCheck.reason,
+        maxLearners: limitCheck.maxLearners
+      });
+    }
+
+    const createdStudent: StudentProfile = {
+      id: newStudentId,
+      userId: `user-${newStudentId}`,
+      fullName: fullName.trim(),
+      gradeId,
+      schoolName: 'Kenya CBC Academy',
+      county,
+      avatar,
+      level: 1,
+      xp: 0,
+      coins: 50,
+      hearts: 5,
+      maxHearts: 5,
+      streakDays: 1,
+      lastActiveDate: new Date().toISOString().split('T')[0],
+      streakFrozen: false,
+      unlockedWorldIds: ['world-savanna-math', 'world-highlands-agri'],
+      completedMissionIds: [],
+      badges: [],
+      equippedTitle: 'Safari Scout',
+      parentUserId
+    };
+
+    cbeDb.createStudent(createdStudent);
+    if (parent) {
+      parent.childrenStudentIds = limitCheck.studentIds;
+    }
+    if (activeSub) {
+      activeSub.studentIds = limitCheck.studentIds;
+      cbeDb.upsertSubscription(activeSub);
+    }
+
+    return res.status(201).json({
+      success: true,
+      student: createdStudent,
+      childrenStudentIds: limitCheck.studentIds
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
 });
 
 // -------------------------------------------------------------

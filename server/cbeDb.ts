@@ -20,7 +20,16 @@ import {
   LearningAnalyticsEvent,
   LearningSessionResult
 } from '../src/types/cbe.js';
-import { ReviewQueueItem, calculateNextReviewInterval } from '../src/utils/learningEngine.js';
+import {
+  ReviewQueueItem,
+  calculateNextReviewInterval,
+  calculateExplainableMastery
+} from '../src/utils/learningEngine.js';
+import {
+  resolveEffectiveSubscriptionStatus,
+  enforcePlanLearnerLimit,
+  evaluateLearnerEntitlement
+} from '../src/services/entitlementService.js';
 import {
   SubscriptionPlanId,
   SubscriptionStatus,
@@ -1700,13 +1709,65 @@ export class CbeDatabase {
     return this.data.masteries[studentId] || [];
   }
 
-  public updateStrandMastery(studentId: string, strandId: string, isCorrect: boolean, strandTitle: string, learningAreaName: string) {
+  public updateStrandMastery(
+    studentId: string,
+    strandId: string,
+    isCorrect: boolean,
+    strandTitle: string,
+    learningAreaName: string,
+    options?: { questionId?: string; usedHint?: boolean }
+  ) {
     if (!this.data.masteries[studentId]) {
       this.data.masteries[studentId] = [];
     }
     const list = this.data.masteries[studentId];
     let entry = list.find(m => m.strandId === strandId);
-    if (!entry) {
+    const today = new Date().toISOString().split('T')[0];
+
+    if (options?.questionId) {
+      const explainable = calculateExplainableMastery({
+        existing: entry,
+        newAttempt: {
+          questionId: options.questionId,
+          isCorrect,
+          usedHint: options.usedHint
+        }
+      });
+
+      if (!entry) {
+        entry = {
+          strandId,
+          strandTitle,
+          learningAreaName,
+          masteryPercentage: explainable.masteryPercentage,
+          totalAttempts: explainable.totalAttempts,
+          correctAttempts: explainable.correctAttempts,
+          status: explainable.cbcStatus,
+          masteryStage: explainable.masteryStage,
+          uniqueQuestionsAttempted: explainable.uniqueQuestionsAttempted,
+          uniqueQuestionsCorrect: explainable.uniqueQuestionsCorrect,
+          attemptedQuestionIds: explainable.attemptedQuestionIds,
+          correctQuestionIds: explainable.correctQuestionIds,
+          recentAccuracy: explainable.recentAccuracy,
+          hintUsageCount: explainable.hintUsageCount,
+          lastPracticedDate: today
+        };
+        list.push(entry);
+      } else {
+        entry.totalAttempts = explainable.totalAttempts;
+        entry.correctAttempts = explainable.correctAttempts;
+        entry.masteryPercentage = explainable.masteryPercentage;
+        entry.status = explainable.cbcStatus;
+        entry.masteryStage = explainable.masteryStage;
+        entry.uniqueQuestionsAttempted = explainable.uniqueQuestionsAttempted;
+        entry.uniqueQuestionsCorrect = explainable.uniqueQuestionsCorrect;
+        entry.attemptedQuestionIds = explainable.attemptedQuestionIds;
+        entry.correctQuestionIds = explainable.correctQuestionIds;
+        entry.recentAccuracy = explainable.recentAccuracy;
+        entry.hintUsageCount = explainable.hintUsageCount;
+        entry.lastPracticedDate = today;
+      }
+    } else if (!entry) {
       entry = {
         strandId,
         strandTitle,
@@ -1715,20 +1776,41 @@ export class CbeDatabase {
         totalAttempts: 1,
         correctAttempts: isCorrect ? 1 : 0,
         status: isCorrect ? 'DEVELOPING' : 'NEEDS_PRACTICE',
-        lastPracticedDate: new Date().toISOString().split('T')[0]
+        masteryStage: 'LEARNING',
+        uniqueQuestionsAttempted: 1,
+        uniqueQuestionsCorrect: isCorrect ? 1 : 0,
+        lastPracticedDate: today
       };
       list.push(entry);
     } else {
       entry.totalAttempts += 1;
       if (isCorrect) entry.correctAttempts += 1;
       entry.masteryPercentage = Math.round((entry.correctAttempts / entry.totalAttempts) * 100);
-      if (entry.masteryPercentage >= 90) entry.status = 'EXCEEDING';
-      else if (entry.masteryPercentage >= 75) entry.status = 'PROFICIENT';
-      else if (entry.masteryPercentage >= 50) entry.status = 'DEVELOPING';
-      else entry.status = 'NEEDS_PRACTICE';
-      entry.lastPracticedDate = new Date().toISOString().split('T')[0];
+      if (entry.masteryPercentage >= 90) {
+        entry.status = 'EXCEEDING';
+        entry.masteryStage = entry.totalAttempts >= 3 ? 'MASTERED' : 'NEARLY_MASTERED';
+      } else if (entry.masteryPercentage >= 75) {
+        entry.status = 'PROFICIENT';
+        entry.masteryStage = 'NEARLY_MASTERED';
+      } else if (entry.masteryPercentage >= 50) {
+        entry.status = 'DEVELOPING';
+        entry.masteryStage = 'PRACTISING';
+      } else {
+        entry.status = 'NEEDS_PRACTICE';
+        entry.masteryStage = 'LEARNING';
+      }
+      entry.lastPracticedDate = today;
     }
     this.save();
+  }
+
+  public updateStudentGrade(studentId: string, gradeId: string): StudentProfile | undefined {
+    const allowedGrades = ['grade-3', 'grade-4', 'grade-5', 'grade-6'];
+    const normalized = gradeId.toLowerCase().trim();
+    if (!allowedGrades.includes(normalized)) {
+      return undefined;
+    }
+    return this.updateStudent(studentId, { gradeId: normalized });
   }
 
   // --- Progression, XP, Coins Transactions ---
@@ -1842,10 +1924,20 @@ export class CbeDatabase {
 
   public getSubscriptionForUser(userId: string): SubscriptionRecord | undefined {
     if (!this.data.subscriptions) this.data.subscriptions = [];
-    return this.data.subscriptions.find(
-      s => (s.userId === userId || s.studentIds.includes(userId)) &&
-           (s.status === 'ACTIVE' || s.status === 'GRACE_PERIOD')
-    );
+    const nowMs = Date.now();
+    for (const s of this.data.subscriptions) {
+      if (s.userId === userId || s.studentIds.includes(userId)) {
+        const effectiveStatus = resolveEffectiveSubscriptionStatus(s, nowMs);
+        if (s.status !== effectiveStatus) {
+          s.status = effectiveStatus;
+          s.updatedAt = new Date(nowMs).toISOString();
+        }
+        if (effectiveStatus === 'ACTIVE' || effectiveStatus === 'GRACE_PERIOD') {
+          return s;
+        }
+      }
+    }
+    return undefined;
   }
 
   public upsertSubscription(sub: SubscriptionRecord): SubscriptionRecord {
@@ -1882,10 +1974,16 @@ export class CbeDatabase {
     const expiryDate = new Date(now.getTime() + durationDays * 24 * 60 * 60 * 1000);
     const gracePeriodExpiryDate = new Date(expiryDate.getTime() + 48 * 60 * 60 * 1000);
 
+    const rawStudents =
+      params.studentIds && params.studentIds.length > 0
+        ? params.studentIds
+        : ['student-amina-01'];
+    const { studentIds } = enforcePlanLearnerLimit(params.planId, rawStudents);
+
     const record: SubscriptionRecord = {
       id: `sub-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
       userId: params.userId,
-      studentIds: (params.studentIds && params.studentIds.length > 0) ? params.studentIds : ['student-amina-01'],
+      studentIds,
       planId: params.planId,
       status: 'ACTIVE',
       startDate: now.toISOString(),
@@ -1949,57 +2047,33 @@ export class CbeDatabase {
   }
 
   // --- Freemium Access Control ---
-  public checkFreemiumAccess(studentId: string, subjectId?: string): FreemiumAccessCheck {
+  public checkFreemiumAccess(
+    studentId: string,
+    subjectId?: string,
+    options?: { isReviewOrRecovery?: boolean }
+  ): FreemiumAccessCheck {
     const sub = this.getSubscriptionForUser(studentId);
-    const isPremium = !!sub && (sub.status === 'ACTIVE' || sub.status === 'GRACE_PERIOD');
-
-    if (isPremium) {
-      return {
-        allowed: true,
-        reason: 'ACTIVE_SUBSCRIPTION',
-        dailyLessonsRemaining: Infinity,
-        dailyLessonsUsed: 0,
-        dailyFreeLimit: FREE_TIER_DAILY_LESSON_CAP,
-        isPremium: true,
-        subscriptionStatus: sub.status,
-        expiryDate: sub.expiryDate
-      };
-    }
-
-    if (subjectId) {
-      const isAllowedSubject = FREE_TIER_ALLOWED_SUBJECTS.some(
-        allowed => subjectId.toLowerCase().includes(allowed.toLowerCase())
-      );
-      if (!isAllowedSubject) {
-        return {
-          allowed: false,
-          reason: 'SUBJECT_REQUIRES_PREMIUM',
-          dailyLessonsRemaining: 0,
-          dailyLessonsUsed: 0,
-          dailyFreeLimit: FREE_TIER_DAILY_LESSON_CAP,
-          isPremium: false,
-          subscriptionStatus: sub?.status || 'FREE'
-        };
-      }
-    }
-
     const today = new Date().toISOString().split('T')[0];
     const usageKey = `${studentId}:${today}`;
     if (!this.data.dailyUsage) this.data.dailyUsage = {};
     const usage = this.data.dailyUsage[usageKey] || { date: today, lessonCount: 0, questionsAnswered: 0 };
 
-    const remaining = Math.max(0, FREE_TIER_DAILY_LESSON_CAP - usage.lessonCount);
-    const allowed = remaining > 0;
-
-    return {
-      allowed,
-      reason: allowed ? 'WITHIN_DAILY_FREE_LIMIT' : 'DAILY_LIMIT_EXCEEDED',
-      dailyLessonsRemaining: remaining,
+    const check = evaluateLearnerEntitlement({
+      subscription: sub,
       dailyLessonsUsed: usage.lessonCount,
-      dailyFreeLimit: FREE_TIER_DAILY_LESSON_CAP,
-      isPremium: false,
-      subscriptionStatus: sub?.status || 'FREE'
-    };
+      learningAreaId: subjectId,
+      isReviewOrRecovery: options?.isReviewOrRecovery
+    });
+
+    if (check.isPremium) {
+      return {
+        ...check,
+        dailyLessonsRemaining: Infinity,
+        dailyLessonsUsed: 0
+      };
+    }
+
+    return check;
   }
 
   public recordLessonAttemptForFreemium(studentId: string): void {

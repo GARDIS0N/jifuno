@@ -117,7 +117,8 @@ export class GameEngine {
         strand?.id || 'general-strand',
         isCorrect,
         strand?.title || 'General Strand',
-        learningArea?.name || 'General'
+        learningArea?.name || 'General',
+        { questionId: q.id, usedHint: Boolean(subAnswer.usedHint) }
       );
     }
 
