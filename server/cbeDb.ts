@@ -85,8 +85,12 @@ export interface CbeDatabaseSchema {
 }
 
 function ensureDirectory() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+  } catch {
+    // Expected on read-only serverless filesystems (e.g. Vercel Lambda)
   }
 }
 
