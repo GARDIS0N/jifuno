@@ -1,7 +1,7 @@
 import {createRoot} from 'react-dom/client';
-import App from './App.tsx';
-import { AppErrorBoundary } from './components/common/AppErrorBoundary.tsx';
-import { registerServiceWorker } from './serviceWorkerRegistration.ts';
+import App from './App.js';
+import { AppErrorBoundary } from './components/common/AppErrorBoundary.js';
+import { registerServiceWorker } from './serviceWorkerRegistration.js';
 import './index.css';
 
 registerServiceWorker();
