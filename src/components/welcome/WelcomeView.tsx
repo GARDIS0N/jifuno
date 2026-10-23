@@ -9,6 +9,7 @@ import { SubjectChips } from './SubjectChips.js';
 import { DemoAccountPicker } from './DemoAccountPicker.js';
 import { RolePathCards } from './RolePathCards.js';
 import { PreviewStrip } from './PreviewStrip.js';
+import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
 
 interface Props {
   language: Language;
@@ -26,6 +27,10 @@ export const WelcomeView: React.FC<Props> = ({
   const [loading, setLoading] = useState(false);
 
   const handleSelectDemo = async (role: UserRole) => {
+    if (!DEMO_MODE_ENABLED) {
+      onOpenLoginPage();
+      return;
+    }
     try {
       setLoading(true);
       sound.playClick();
@@ -42,12 +47,27 @@ export const WelcomeView: React.FC<Props> = ({
 
   const handleSelectRole = (role: 'LEARNER' | 'PARENT' | 'TEACHER') => {
     sound.playClick();
-    if (role === 'LEARNER') {
+    if (DEMO_MODE_ENABLED) {
+      if (role === 'LEARNER') {
+        handleSelectDemo('STUDENT');
+      } else if (role === 'PARENT') {
+        handleSelectDemo('PARENT');
+      } else if (role === 'TEACHER') {
+        handleSelectDemo('TEACHER');
+      }
+    } else {
+      // In production, role selection opens real sign-in / onboarding
+      onOpenLoginPage();
+    }
+  };
+
+  const handleStartPlaying = () => {
+    sound.playClick();
+    if (DEMO_MODE_ENABLED) {
       handleSelectDemo('STUDENT');
-    } else if (role === 'PARENT') {
-      handleSelectDemo('PARENT');
-    } else if (role === 'TEACHER') {
-      handleSelectDemo('TEACHER');
+    } else {
+      // In production, opens real login or onboarding, never a stored demo user
+      onOpenLoginPage();
     }
   };
 
@@ -67,19 +87,21 @@ export const WelcomeView: React.FC<Props> = ({
         {/* 1. Hero Section */}
         <WelcomeHero
           language={language}
-          onStartPlaying={() => handleSelectDemo('STUDENT')}
+          onStartPlaying={handleStartPlaying}
           onTryGuestQuest={handleTryGuestQuest}
         />
 
         {/* 2. Subject Chips & KICD Trust Pill */}
         <SubjectChips language={language} />
 
-        {/* 3. One-Tap Demo Account Picker */}
-        <DemoAccountPicker
-          language={language}
-          loading={loading}
-          onSelectDemo={handleSelectDemo}
-        />
+        {/* 3. One-Tap Demo Account Picker (Visible ONLY when demo mode is enabled) */}
+        {DEMO_MODE_ENABLED && (
+          <DemoAccountPicker
+            language={language}
+            loading={loading}
+            onSelectDemo={handleSelectDemo}
+          />
+        )}
 
         {/* 4. Interactive Live Quest Preview */}
         <PreviewStrip

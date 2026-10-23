@@ -46,7 +46,35 @@ app.use(securityHeadersMiddleware);
 app.use(getCorsMiddleware());
 app.use(express.json({ limit: '25mb' }));
 app.get('/health', (_req, res) => res.redirect('/api/health'));
+
+// Digital Asset Links for Android Trusted Web Activity (TWA) verification
+app.get('/.well-known/assetlinks.json', (_req, res) => {
+  const assetlinksPath = path.resolve(__dirname, 'public', '.well-known', 'assetlinks.json');
+  try {
+    if (fs.existsSync(assetlinksPath)) {
+      let content = fs.readFileSync(assetlinksPath, 'utf8');
+      const envFingerprint = process.env.ANDROID_SHA256_FINGERPRINT || process.env.VITE_ANDROID_SHA256_FINGERPRINT;
+      if (envFingerprint) {
+        content = content.replace('TODO_SET_PLAY_STORE_SHA256_FINGERPRINT_FROM_PLAY_CONSOLE_APP_SIGNING', envFingerprint);
+      }
+      res.setHeader('Content-Type', 'application/json');
+      return res.send(content);
+    }
+  } catch (_) {}
+  res.status(404).json({ error: 'Asset links not configured' });
+});
+
 app.use('/api', apiRouter);
+
+// Gate all /api/jarvis/* desktop/assistant routes in production
+app.use('/api/jarvis', (req, res, next) => {
+  const isProd = process.env.NODE_ENV === 'production';
+  const isJarvisEnabled = process.env.ENABLE_JARVIS === 'true';
+  if (isProd && !isJarvisEnabled) {
+    return res.status(404).json({ error: 'Endpoint not found' });
+  }
+  next();
+});
 
 const server = http.createServer(app);
 const wss = new WebSocketServer({ server, path: '/api/live' });

@@ -37,11 +37,13 @@ import {
   markOnboardingCompleted
 } from './services/onboardingStorage.js';
 
-function getInitialLegalDoc(): 'privacy' | 'terms' | null {
+function getInitialLegalDoc(): 'privacy' | 'terms' | 'delete-account' | null {
   if (typeof window === 'undefined') return null;
   const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
   if (path === '/privacy' || path.startsWith('/privacy/')) return 'privacy';
   if (path === '/terms' || path.startsWith('/terms/')) return 'terms';
+  if (path === '/delete-account' || path.startsWith('/delete-account/') || hash === '#delete-account') return 'delete-account';
   return null;
 }
 
@@ -180,8 +182,8 @@ export function App() {
   // Global AI Tutor Modal
   const [isGlobalTutorOpen, setIsGlobalTutorOpen] = useState(false);
 
-  // Legal Document Route (/privacy, /terms)
-  const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | null>(() => getInitialLegalDoc());
+  // Legal Document Route (/privacy, /terms, /delete-account)
+  const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | 'delete-account' | null>(() => getInitialLegalDoc());
 
   useEffect(() => {
     const handlePopState = () => {
@@ -191,15 +193,15 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigateToLegal = (target: 'privacy' | 'terms' | 'app') => {
+  const navigateToLegal = (target: 'privacy' | 'terms' | 'delete-account' | 'app') => {
     if (target === 'app') {
       setLegalDoc(null);
-      if (window.location.pathname === '/privacy' || window.location.pathname === '/terms') {
+      if (['/privacy', '/terms', '/delete-account'].includes(window.location.pathname) || window.location.hash === '#delete-account') {
         window.history.pushState({}, '', '/');
       }
     } else {
       setLegalDoc(target);
-      const newPath = target === 'privacy' ? '/privacy' : '/terms';
+      const newPath = target === 'privacy' ? '/privacy' : target === 'terms' ? '/terms' : '/delete-account';
       if (window.location.pathname !== newPath) {
         window.history.pushState({}, '', newPath);
       }

@@ -16,7 +16,7 @@ serve(async (req: Request) => {
     const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? Deno.env.get('SUPABASE_ANON_KEY') ?? '';
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    // Run the nightly maintenance procedure
+    // 1. Run the core nightly maintenance stored procedure
     const { data, error } = await supabase.rpc('run_nightly_maintenance');
 
     if (error) {
@@ -27,7 +27,43 @@ serve(async (req: Request) => {
       });
     }
 
-    return new Response(JSON.stringify({ success: true, result: data }), {
+    // 2. 24-Month Inactive Learner Data Retention Cleanup (Kenya DPA 2019 compliance)
+    const twentyFourMonthsAgo = new Date();
+    twentyFourMonthsAgo.setMonth(twentyFourMonthsAgo.getMonth() - 24);
+
+    let anonymizedCount = 0;
+    try {
+      const { data: inactiveProfiles, error: fetchErr } = await supabase
+        .from('profiles')
+        .select('id')
+        .lt('updated_at', twentyFourMonthsAgo.toISOString());
+
+      if (!fetchErr && Array.isArray(inactiveProfiles) && inactiveProfiles.length > 0) {
+        anonymizedCount = inactiveProfiles.length;
+        for (const p of inactiveProfiles) {
+          await supabase
+            .from('profiles')
+            .update({
+              display_name: 'Anonymized Learner',
+              school_name: null,
+              phone: null,
+              parent_user_id: null
+            })
+            .eq('id', p.id);
+        }
+      }
+    } catch (cleanupErr) {
+      console.warn('[Nightly Maintenance] 24m inactive cleanup warning:', cleanupErr);
+    }
+
+    // Log counts only - never personal identifiable information
+    console.log(`[Nightly Maintenance Completed]: 24-month inactive learners anonymized count = ${anonymizedCount}`);
+
+    return new Response(JSON.stringify({
+      success: true,
+      result: data,
+      inactiveLearnersAnonymizedCount: anonymizedCount
+    }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });

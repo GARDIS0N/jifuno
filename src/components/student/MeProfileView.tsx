@@ -3,8 +3,10 @@ import { StudentProfile, Grade, User } from '../../types/cbe.js';
 import { getAvatar, AVATARS } from '../../utils/avatars.js';
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference, setReducedMotionPreference } from '../../utils/motion.js';
+import { useDataSaver, setDataSaverEnabled } from '../../utils/dataSaver.js';
 import { CurriculumStrandsTab } from '../subject/CurriculumStrandsTab.js';
 import { cbeApi } from '../../services/cbeApi.js';
+import { ParentGate } from '../common/ParentGate.js';
 
 interface Props {
   student: StudentProfile;
@@ -81,9 +83,16 @@ export const MeProfileView: React.FC<Props> = ({
     } catch (_) {}
   };
 
+  const dataSaver = useDataSaver();
+
   const handleToggleMotion = () => {
     sound.playClick();
     setReducedMotionPreference(!reducedMotion);
+  };
+
+  const handleToggleDataSaver = () => {
+    sound.playClick();
+    setDataSaverEnabled(!dataSaver);
   };
 
   return (
@@ -488,6 +497,27 @@ export const MeProfileView: React.FC<Props> = ({
               {reducedMotion ? 'Enable Full' : 'Reduce Motion'}
             </button>
           </div>
+
+          {/* Data Saver Mode Toggle */}
+          <div className="py-3 flex items-center justify-between gap-4">
+            <div>
+              <span className="text-xs font-bold text-white block">Data Saver Mode</span>
+              <span className="text-[11px] text-gray-400">
+                {dataSaver ? 'Active (Minimal bandwidth & images)' : 'Standard'}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={handleToggleDataSaver}
+              className={`px-3.5 py-1.5 rounded-xl border font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
+                dataSaver
+                  ? 'bg-emerald-950 border-emerald-400 text-emerald-300'
+                  : 'bg-slate-900 border-emerald-700/80 text-gray-200 hover:border-emerald-400'
+              }`}
+            >
+              {dataSaver ? 'Data Saver: On' : 'Data Saver: Off'}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -543,39 +573,44 @@ export const MeProfileView: React.FC<Props> = ({
               <span>{language === 'sw' ? 'Omba Kufuta Data Yangu (Haki ya Kusahaulika)' : 'Delete My Learning Data (Right to be Forgotten)'}</span>
             </button>
           ) : (
-            <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/60 space-y-2.5 animate-fade-in">
-              {deleteSuccess ? (
-                <p className="text-emerald-300 font-bold text-xs text-center">
-                  ✅ {language === 'sw' ? 'Data yako imefutwa kabisa.' : 'Your learning data has been permanently deleted.'}
-                </p>
-              ) : (
-                <>
-                  <p className="text-rose-200 font-bold text-[11px]">
-                    ⚠️ {language === 'sw'
-                      ? 'Una uhakika unataka kufuta kabisa masomo yote, alama, na historia yako? Hatua hii haiwezi kutenguliwa.'
-                      : 'Are you sure you want to permanently delete all your quiz attempts, review schedule, and learning progress? This action cannot be undone.'}
+            <ParentGate
+              onCancel={() => setShowDeleteConfirm(false)}
+              actionDescription="permanently delete child learning data"
+            >
+              <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/60 space-y-2.5 animate-fade-in">
+                {deleteSuccess ? (
+                  <p className="text-emerald-300 font-bold text-xs text-center">
+                    ✅ {language === 'sw' ? 'Data yako imefutwa kabisa.' : 'Your learning data has been permanently deleted.'}
                   </p>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      disabled={isDeleting}
-                      onClick={handleDeleteData}
-                      className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer shadow transition-all disabled:opacity-50"
-                    >
-                      {isDeleting ? 'Deleting...' : (language === 'sw' ? 'Ndio, Futa Data' : 'Yes, Permanently Delete')}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isDeleting}
-                      onClick={() => setShowDeleteConfirm(false)}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold text-xs cursor-pointer transition-all"
-                    >
-                      {language === 'sw' ? 'Ghairi' : 'Cancel'}
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
+                ) : (
+                  <>
+                    <p className="text-rose-200 font-bold text-[11px]">
+                      ⚠️ {language === 'sw'
+                        ? 'Una uhakika unataka kufuta kabisa masomo yote, alama, na historia yako? Hatua hii haiwezi kutenguliwa.'
+                        : 'Are you sure you want to permanently delete all your quiz attempts, review schedule, and learning progress? This action cannot be undone.'}
+                    </p>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        disabled={isDeleting}
+                        onClick={handleDeleteData}
+                        className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs cursor-pointer shadow transition-all disabled:opacity-50"
+                      >
+                        {isDeleting ? 'Deleting...' : (language === 'sw' ? 'Ndio, Futa Data' : 'Yes, Permanently Delete')}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isDeleting}
+                        onClick={() => setShowDeleteConfirm(false)}
+                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold text-xs cursor-pointer transition-all"
+                      >
+                        {language === 'sw' ? 'Ghairi' : 'Cancel'}
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </ParentGate>
           )}
         </div>
       </div>

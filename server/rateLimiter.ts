@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { checkAndIncrementRateLimitInPostgres, isPostgresPersistenceActive } from './postgresStore.js';
 
 interface RateLimitOptions {
   windowMs: number;
@@ -35,7 +36,7 @@ export function createRateLimiter(options: RateLimitOptions) {
     cleanupInterval.unref();
   }
 
-  return (req: Request, res: Response, next: NextFunction) => {
+  return async (req: Request, res: Response, next: NextFunction) => {
     // Resolve client IP (supporting Vercel / reverse proxy headers)
     const ip =
       (req.headers?.['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
@@ -43,8 +44,36 @@ export function createRateLimiter(options: RateLimitOptions) {
       req.socket?.remoteAddress ||
       'unknown-client';
 
-    const key = `${req.baseUrl || ''}:${ip}`;
+    // Key by user ID if authenticated, else IP
+    const identity = req.user?.id ? `user:${req.user.id}` : `ip:${ip}`;
+    const key = `${req.baseUrl || 'api'}:${identity}`;
     const now = Date.now();
+
+    // 1. Shared persistent rate limiting via Postgres when active
+    if (isPostgresPersistenceActive()) {
+      try {
+        const pgResult = await checkAndIncrementRateLimitInPostgres(key, windowMs, max);
+        if (pgResult) {
+          res.setHeader('X-RateLimit-Limit', max);
+          res.setHeader('X-RateLimit-Remaining', pgResult.remaining);
+          res.setHeader('X-RateLimit-Reset', Math.ceil(pgResult.resetTime / 1000));
+
+          if (!pgResult.allowed) {
+            res.setHeader('Retry-After', pgResult.retryAfterSeconds);
+            return res.status(statusCode).json({
+              error: message,
+              retryAfterSeconds: pgResult.retryAfterSeconds
+            });
+          }
+
+          return next();
+        }
+      } catch (err) {
+        console.warn('[RateLimiter] Persistent rate limit check failed, falling back to in-memory:', err);
+      }
+    }
+
+    // 2. Local in-memory fallback (for test mode, offline, or transient db errors)
     const record = hits.get(key);
 
     if (!record || now > record.resetTime) {
@@ -62,10 +91,11 @@ export function createRateLimiter(options: RateLimitOptions) {
     res.setHeader('X-RateLimit-Reset', Math.ceil(record.resetTime / 1000));
 
     if (record.count > max) {
-      res.setHeader('Retry-After', Math.ceil((record.resetTime - now) / 1000));
+      const retryAfter = Math.ceil((record.resetTime - now) / 1000);
+      res.setHeader('Retry-After', retryAfter);
       return res.status(statusCode).json({
         error: message,
-        retryAfterSeconds: Math.ceil((record.resetTime - now) / 1000)
+        retryAfterSeconds: retryAfter
       });
     }
 
@@ -100,4 +130,14 @@ export const generalApiLimiter = createRateLimiter({
   windowMs: 60 * 1000,
   max: 120,
   message: 'API rate limit exceeded. Please wait a moment.'
+});
+
+/**
+ * Tutor chat limiter: 20 requests per minute per IP / session
+ * Safeguards AI tutor endpoint from high-frequency automated flooding
+ */
+export const tutorChatLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 20,
+  message: 'Pole! You are sending messages too quickly. Please take a moment to read Mwalimu Rafiki\'s guidance.'
 });

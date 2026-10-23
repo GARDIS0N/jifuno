@@ -202,3 +202,38 @@ Use this checklist to verify the onboarding experience across different device a
   - On Day 1 with 1 completed lesson, verify only **Learn** and **Me** tabs are active.
   - Verify tapping **Dukani** or **Practice** displays the locked milestone notice (*"Complete 2 quests to unlock!"*).
 
+---
+
+## Android Packaging with Bubblewrap (TWA)
+
+Jifuno packages as a high-performance Android Trusted Web Activity (TWA) targeting Android 16 (API Level 36), fully compliant with the Google Play Families Policy.
+
+### Google Families Policy Compliance Highlights
+- **Zero Advertising ID (`AD_ID`) Permission**: Strictly omitted from AndroidManifest.
+- **Zero Location Permissions**: `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` are omitted.
+- **No Third-Party Ad SDKs**: 100% ad-free educational environment.
+- **Target SDK**: Android 16 (API Level 36).
+- **Min SDK**: Android 7.0 (API Level 24).
+
+### Building the Android App Bundle (`.aab`)
+
+1. **Install Bubblewrap CLI**:
+   ```bash
+   npm install -g @bubblewrap/cli
+   ```
+
+2. **Initialize or Validate TWA project**:
+   ```bash
+   bubblewrap init --manifest=https://jifuno.ke/manifest.webmanifest
+   ```
+   Or use the pre-configured [`twa-manifest.json`](./twa-manifest.json).
+
+3. **Build Android App Bundle**:
+   ```bash
+   bubblewrap build
+   ```
+   This compiles `app-release-bundle.aab` ready for upload to Google Play Console.
+
+4. **Verify Digital Asset Links**:
+   Ensure `public/.well-known/assetlinks.json` has your release keystore SHA-256 fingerprint matching the Google Play App Signing certificate.
+

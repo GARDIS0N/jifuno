@@ -1,4 +1,5 @@
 import express, { Request, Response } from 'express';
+import crypto from 'crypto';
 import { cbeDb } from './cbeDb.js';
 import { gameEngine } from './gameEngine.js';
 import { tutorEngine } from './tutorEngine.js';
@@ -7,13 +8,15 @@ import { evaluateAnswer, resolveCorrectAnswerText } from '../src/utils/answerVal
 import { supabase, isSupabaseConfigured } from '../src/services/supabaseClient.js';
 import { recommendNextLesson, calculateNextReviewInterval, getDueReviewItems } from '../src/utils/learningEngine.js';
 import { authMiddleware } from './authMiddleware.js';
-import { authRateLimiter, answerCheckLimiter, generalApiLimiter } from './rateLimiter.js';
+import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
 import { runAllScheduledJobs } from './cronJobs.js';
 import { monitoringService } from './monitoring.js';
 import { sendSystemAlert } from './alertWebhook.js';
 import { parseJsonContent, parseCsvContent, importContentBatch } from '../src/services/contentImportEngine.js';
 import { validateBulkContent } from '../src/services/contentQualityValidator.js';
 import { darajaService } from './darajaService.js';
+import { isDemoAuthEnabled } from './demoMode.js';
+import { LEGAL_VERSION } from '../src/content/legal/constants.js';
 import {
   SubscriptionPlanId,
   SUBSCRIPTION_PLANS,
@@ -28,21 +31,27 @@ apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
-function resolveRequestUser(req: Request): User {
+function resolveRequestUser(req: Request): User | null {
   if (req.user) return req.user;
   const headerUserId = req.headers['x-user-id'] || req.headers['x-learner-id'];
   if (typeof headerUserId === 'string' && headerUserId.trim()) {
     const found = cbeDb.findUserById(headerUserId.trim());
     if (found) return found;
   }
-  return cbeDb.findUserById('user-student-amina') || cbeDb.getUsers()[0];
+  if (isDemoAuthEnabled()) {
+    return cbeDb.findUserById('user-student-amina') || cbeDb.getUsers()[0] || null;
+  }
+  return null;
 }
 
 // -------------------------------------------------------------
 // Authentication & Roles
 // -------------------------------------------------------------
 apiRouter.get('/auth/me', (req: Request, res: Response) => {
-  const user: User = resolveRequestUser(req);
+  const user: User | null = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   let studentProfile: StudentProfile | undefined = req.studentProfile || (user.studentProfileId ? cbeDb.getStudentProfile(user.studentProfileId) : undefined);
   let parentProfile = user.parentProfileId ? cbeDb.getParentProfile(user.id) : undefined;
   let teacherProfile = user.teacherProfileId ? cbeDb.getTeacherProfile(user.id) : undefined;
@@ -61,6 +70,9 @@ apiRouter.get('/auth/me', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/auth/switch-role', (req: Request, res: Response) => {
+  if (!isDemoAuthEnabled()) {
+    return res.status(404).json({ error: 'Demo switch-role is disabled in production' });
+  }
   const { role } = req.body as { role: UserRole };
   const targetUser = cbeDb.getUsers().find(u => u.role === role);
   if (targetUser) {
@@ -70,6 +82,9 @@ apiRouter.post('/auth/switch-role', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/auth/login', authRateLimiter, (req: Request, res: Response) => {
+  if (!isDemoAuthEnabled()) {
+    return res.status(404).json({ error: 'Passwordless demo login is disabled in production' });
+  }
   const { email } = req.body as { email: string };
   if (!email) {
     return res.status(400).json({ error: 'Email is required' });
@@ -82,18 +97,38 @@ apiRouter.post('/auth/login', authRateLimiter, (req: Request, res: Response) => 
 });
 
 apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) => {
-  const { name, email, role = 'STUDENT', gradeId = 'grade-4', county = 'Nairobi', schoolName = 'Starehe Primary', avatar = 'cheetah' } = req.body;
+  const {
+    name,
+    email,
+    role = 'STUDENT',
+    gradeId = 'grade-4',
+    county = 'Nairobi',
+    schoolName = 'Starehe Primary',
+    avatar = 'cheetah',
+    consentAgreedAt,
+    consentVersion
+  } = req.body;
+
   if (!name || !email) {
     return res.status(400).json({ error: 'Name and email are required' });
   }
+
+  // Reject new accounts without parent or guardian consent
+  if (!consentAgreedAt) {
+    return res.status(400).json({
+      error: 'Parent or guardian consent (consentAgreedAt) is strictly required before an account can be created.'
+    });
+  }
+
+  const resolvedConsentVersion = consentVersion || LEGAL_VERSION;
 
   // If already authenticated via Supabase in this request, update in-memory user
   if (req.user) {
     req.user.name = name;
     req.user.role = role as UserRole;
     req.user.avatar = avatar;
-    req.user.consentAgreedAt = req.body.consentAgreedAt || req.user.consentAgreedAt || new Date().toISOString();
-    req.user.consentVersion = req.body.consentVersion || req.user.consentVersion || '2026-10-12';
+    req.user.consentAgreedAt = consentAgreedAt;
+    req.user.consentVersion = resolvedConsentVersion;
 
     if (role === 'STUDENT') {
       const studentId = req.user.studentProfileId || `student-${req.user.id}`;
@@ -110,9 +145,10 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     return res.json({ success: true, user: req.user });
   }
 
+  // If email already exists, return 409 Conflict and NEVER return the existing user data
   const existing = cbeDb.findUserByEmail(email);
   if (existing) {
-    return res.json({ success: true, user: existing, message: 'Account already exists, logged in!' });
+    return res.status(409).json({ error: 'An account with this email address already exists. Please log in.' });
   }
 
   const newUserId = `user-${Date.now()}`;
@@ -126,8 +162,8 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     avatar,
     createdAt: new Date().toISOString(),
     studentProfileId: role === 'STUDENT' ? newStudentId : undefined,
-    consentAgreedAt: req.body.consentAgreedAt || new Date().toISOString(),
-    consentVersion: req.body.consentVersion || '2026-10-12'
+    consentAgreedAt,
+    consentVersion: resolvedConsentVersion
   };
 
   cbeDb.createUser(newUser);
@@ -650,10 +686,16 @@ apiRouter.post('/game/student/hearts', (req: Request, res: Response) => {
 // -------------------------------------------------------------
 // AI Tutor ("Mwalimu Rafiki")
 // -------------------------------------------------------------
-apiRouter.post('/tutor/chat', async (req: Request, res: Response) => {
+apiRouter.post('/tutor/chat', tutorChatLimiter, async (req: Request, res: Response) => {
   try {
     const { message, studentName = 'Learner', gradeName = 'Grade 4', topic, questionId } = req.body;
-    if (!message) return res.status(400).json({ error: 'Message is required' });
+    if (typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ error: 'Message is required' });
+    }
+
+    if (message.length > 300) {
+      return res.status(400).json({ error: 'Message exceeds maximum length of 300 characters' });
+    }
 
     let currentQuestion: Question | undefined;
     if (questionId) {
@@ -683,9 +725,15 @@ apiRouter.post('/tutor/chat', async (req: Request, res: Response) => {
 // -------------------------------------------------------------
 apiRouter.get('/parent/children', (req: Request, res: Response) => {
   const user = req.user;
-  const parent = user?.parentProfileId ? cbeDb.getParentProfile(user.id) : cbeDb.getParentProfile('user-parent-mama');
+  if (!user && !isDemoAuthEnabled()) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+  const parent = user?.parentProfileId ? cbeDb.getParentProfile(user.id) : (isDemoAuthEnabled() ? cbeDb.getParentProfile('user-parent-mama') : undefined);
+  if (!parent) {
+    return res.json({ children: [] });
+  }
 
-  const childrenIds = parent?.childrenStudentIds || ['student-amina-01'];
+  const childrenIds = parent?.childrenStudentIds || (isDemoAuthEnabled() ? ['student-amina-01'] : []);
   const children = childrenIds.map(id => {
     const student = cbeDb.getStudentProfile(id);
     if (!student) return null;
@@ -1225,7 +1273,7 @@ apiRouter.post('/jobs/weekly-summary', async (_req: Request, res: Response) => {
       summaries: summariesResult,
       healthReport: healthResult,
       emailSent: true,
-      emailRecipient: 'admin@jifuno.ke',
+      emailRecipient: process.env.ADMIN_ALERT_EMAIL || process.env.VITE_LEGAL_CONTACT_EMAIL || 'alerts@jifuno.ke',
       executed_at: new Date().toISOString()
     });
   } catch (err: any) {
@@ -1267,6 +1315,9 @@ apiRouter.get('/admin/system-health', async (req: Request, res: Response) => {
 
 // Parent Portal Weekly Learning Summary for a Learner
 apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Response) => {
+  if (!req.user && !isDemoAuthEnabled()) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const { learnerId } = req.params;
 
   try {
@@ -1315,7 +1366,10 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
 // -------------------------------------------------------------
 // Analytics Telemetry
 // -------------------------------------------------------------
-apiRouter.get('/analytics/events', (_req: Request, res: Response) => {
+apiRouter.get('/analytics/events', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req)) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   res.json({ events: cbeDb.getAnalyticsEvents(50) });
 });
 
@@ -1335,7 +1389,10 @@ apiRouter.get('/subscriptions/plans', (_req: Request, res: Response) => {
 // 2. Get current subscription status for user or student
 apiRouter.get('/subscriptions/current', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
-  const targetId = (req.query.userId as string) || (req.query.studentId as string) || user.id;
+  const targetId = (req.query.userId as string) || (req.query.studentId as string) || user?.id;
+  if (!targetId) {
+    return res.status(400).json({ error: 'User or student ID required' });
+  }
   const subscription = cbeDb.getSubscriptionForUser(targetId);
   const freemiumAccess = cbeDb.checkFreemiumAccess(targetId);
 
@@ -1359,6 +1416,9 @@ apiRouter.get('/subscriptions/freemium-status/:studentId', (req: Request, res: R
 apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, res: Response) => {
   try {
     const user = resolveRequestUser(req);
+    if (!user) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
     const { phoneNumber, planId, studentId } = req.body as {
       phoneNumber: string;
       planId: SubscriptionPlanId;
@@ -1419,48 +1479,99 @@ apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, 
 // 5. Public Safaricom Daraja STK Push Callback Webhook
 apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) => {
   try {
+    const isProduction =
+      process.env.NODE_ENV === 'production' ||
+      process.env.MPESA_ENV === 'production';
+    const secret = process.env.MPESA_CALLBACK_SECRET || '';
+    const providedToken = (req.query.token as string) || '';
+
+    // In production with no secret set, reject every callback
+    if (isProduction && !secret) {
+      console.error('[Daraja Callback Error]: MPESA_CALLBACK_SECRET not configured in production. Rejecting callback.');
+      return res.status(403).json({ ResultCode: 1, ResultDesc: 'Forbidden: Missing callback secret configuration' });
+    }
+
+    // Authenticate token using constant-time comparison
+    if (secret) {
+      const secretBuf = Buffer.from(secret, 'utf8');
+      const providedBuf = Buffer.from(providedToken, 'utf8');
+      if (secretBuf.length !== providedBuf.length || !crypto.timingSafeEqual(secretBuf, providedBuf)) {
+        console.warn('[Daraja Callback Warning]: Unauthorized callback attempt - token mismatch');
+        return res.status(403).json({ ResultCode: 1, ResultDesc: 'Forbidden: Invalid callback token' });
+      }
+    }
+
     const callbackData = req.body;
     const parsed = darajaService.parseCallback(callbackData);
 
-    if (parsed.isDuplicate) {
-      // Idempotent: acknowledge Safaricom without re-crediting
-      return res.json({ ResultCode: 0, ResultDesc: 'Accepted (Duplicate Notification)' });
-    }
-
     const tx = cbeDb.getTransactionByCheckoutId(parsed.checkoutRequestId);
 
+    // If successful callback has no matching transaction, raise an ERROR alert and do not credit anything
+    if (!tx) {
+      if (parsed.isSuccessful) {
+        sendSystemAlert({
+          level: 'ERROR',
+          title: 'Unmatched M-Pesa Callback',
+          message: `Received M-Pesa receipt ${parsed.mpesaReceiptNumber || 'UNKNOWN'} for checkout ID ${parsed.checkoutRequestId} with no matching transaction in database.`,
+          dedupeKey: `unmatched-${parsed.checkoutRequestId}`
+        });
+      }
+      return res.json({ ResultCode: 0, ResultDesc: 'Accepted (Unmatched Transaction)' });
+    }
+
+    // Durable idempotency: if already settled (SUCCESS or FAILED), acknowledge and do nothing
+    if (tx.status === 'SUCCESS' || tx.status === 'FAILED') {
+      return res.json({ ResultCode: 0, ResultDesc: 'Accepted (Already Settled)' });
+    }
+
     if (parsed.isSuccessful) {
-      if (tx) {
+      // Verify amount matches expected plan price
+      if (parsed.amount !== undefined && Math.round(parsed.amount) !== Math.round(tx.amountKes)) {
         cbeDb.updatePaymentTransaction(tx.id, {
-          status: 'SUCCESS',
-          mpesaReceiptNumber: parsed.mpesaReceiptNumber,
-          completedAt: new Date().toISOString(),
+          status: 'FAILED',
+          failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount}`,
           rawCallback: callbackData
         });
 
-        // Activate / Extend Subscription
-        cbeDb.activateSubscription({
-          userId: tx.userId,
-          planId: tx.planId,
-          studentIds: tx.studentId ? [tx.studentId] : [],
-          paymentId: tx.id
+        sendSystemAlert({
+          level: 'ERROR',
+          title: 'Payment Amount Mismatch',
+          message: `Transaction ${tx.id} expected KES ${tx.amountKes} but received KES ${parsed.amount}. Subscription was NOT activated.`,
+          dedupeKey: `mismatch-${tx.id}`
         });
+
+        return res.json({ ResultCode: 0, ResultDesc: 'Rejected (Amount Mismatch)' });
       }
 
+      // Valid payment: update status and activate subscription
+      cbeDb.updatePaymentTransaction(tx.id, {
+        status: 'SUCCESS',
+        mpesaReceiptNumber: parsed.mpesaReceiptNumber,
+        completedAt: new Date().toISOString(),
+        rawCallback: callbackData
+      });
+
+      // Activate / Extend Subscription
+      cbeDb.activateSubscription({
+        userId: tx.userId,
+        planId: tx.planId,
+        studentIds: tx.studentId ? [tx.studentId] : [],
+        paymentId: tx.id
+      });
+
+      // Alert with NO parent phone number
       sendSystemAlert({
         level: 'INFO',
         title: 'M-Pesa Payment Received',
-        message: `M-Pesa payment of KES ${parsed.amount} received from ${parsed.phoneNumber}. Receipt: ${parsed.mpesaReceiptNumber}`,
+        message: `M-Pesa payment of KES ${parsed.amount} received. Receipt: ${parsed.mpesaReceiptNumber}`,
         dedupeKey: `mpesa-${parsed.mpesaReceiptNumber}`
       });
     } else {
-      if (tx) {
-        cbeDb.updatePaymentTransaction(tx.id, {
-          status: 'FAILED',
-          failureReason: parsed.resultDesc,
-          rawCallback: callbackData
-        });
-      }
+      cbeDb.updatePaymentTransaction(tx.id, {
+        status: 'FAILED',
+        failureReason: parsed.resultDesc,
+        rawCallback: callbackData
+      });
     }
 
     return res.json({ ResultCode: 0, ResultDesc: 'Accepted' });
@@ -1493,6 +1604,9 @@ apiRouter.get('/payments/status/:checkoutRequestId', (req: Request, res: Respons
 // 7. Payment History for user / parent
 apiRouter.get('/payments/history', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const transactions = cbeDb.getPaymentTransactions(user.id);
   res.json({ transactions });
 });
@@ -1500,6 +1614,9 @@ apiRouter.get('/payments/history', (req: Request, res: Response) => {
 // 8. Growth Loops: Get User's Referral Code
 apiRouter.get('/referrals/my-code', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const referral = cbeDb.getReferralRecord(user.id);
   res.json({
     code: referral.code,
@@ -1512,6 +1629,9 @@ apiRouter.get('/referrals/my-code', (req: Request, res: Response) => {
 // 9. Growth Loops: Apply Referral Code
 apiRouter.post('/referrals/apply', (req: Request, res: Response) => {
   const user = resolveRequestUser(req);
+  if (!user) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
   const { referralCode } = req.body;
   if (!referralCode || typeof referralCode !== 'string') {
     return res.status(400).json({ error: 'Referral code is required' });

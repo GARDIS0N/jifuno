@@ -23,4 +23,31 @@ isair-jarvis*
 Desktop/
 supabase/.temp/
 backups/
+# External scratch & non-jifuno projects
+cursor-wander/
+ai-video-generator/
+data/previews/
+# Personal assistant data files
+data/projects.json
+data/tasks.json
+data/memories.json
+data/transcripts.json
+data/schedule.json
+data/accountability.json
+data/goals.json
+data/commitments.json
+data/opportunities.json
+data/someday_later.json
+data/manager_memory.json
+data/manager_persona.json
+data/topic_cooldowns.json
+data/bizpilot_workspaces.json
+scripts/deploy_*.cjs
+scripts/find_used_files.cjs
+scripts/audit_mock_data.cjs
+test/fixtures/
+test/product-enhancer.test.ts
+test/tts-engine.test.ts
+
+
 
