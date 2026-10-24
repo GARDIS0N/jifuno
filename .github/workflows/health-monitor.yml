@@ -1,0 +1,84 @@
+name: Health and drift monitor
+
+# Compares the repo with the live Supabase project and the deployed site.
+# Opens (or updates) a GitHub issue when something is wrong, and closes it again when it recovers.
+# GitHub emails you about new issues, so no extra alert service is needed.
+#
+# Needs (Settings > Secrets and variables > Actions):
+#   Secrets:    SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   (the check only sends GET/HEAD requests)
+#   Variables:  SITE_URL  (e.g. https://your-app.vercel.app, no trailing slash)
+#
+# Note: GitHub's scheduler can delay runs by a few minutes and disables scheduled
+# workflows after 60 days without repo activity.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: health-monitor
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run health and drift check
+        id: check
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/health_check.mjs --live
+
+      - name: Open or update the alert issue
+        if: steps.check.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('health-report.md', 'utf8') +
+              `\n[Run log](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
+            const label = 'health-alert';
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', labels: label, per_page: 1
+            });
+            if (open.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body });
+            } else {
+              await github.rest.issues.create({
+                ...context.repo, title: 'Health check failing', body, labels: [label]
+              });
+            }
+
+      - name: Close the alert issue once healthy
+        if: steps.check.outcome == 'success'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', labels: 'health-alert', per_page: 5
+            });
+            for (const issue of open) {
+              await github.rest.issues.createComment({
+                ...context.repo, issue_number: issue.number, body: 'Health check is passing again. Closing.'
+              });
+              await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
+            }
+
+      - name: Fail the run if unhealthy
+        if: steps.check.outcome == 'failure'
+        run: exit 1

@@ -20,6 +20,10 @@ jobs:
           node-version: 20
           cache: 'npm'
 
+      # Fails on NEW tables/RPCs the code uses that no migration creates (see scripts/health_known_gaps.json)
+      - name: Schema drift check (repo vs migrations)
+        run: node scripts/health_check.mjs
+
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
