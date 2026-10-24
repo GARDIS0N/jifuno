@@ -34,8 +34,32 @@ import {
   getPersistedUserProfile,
   savePersistedUserProfile,
   clearPersistedUserProfile,
-  markOnboardingCompleted
+  markOnboardingCompleted,
+  resetOnboarding
 } from './services/onboardingStorage.js';
+import { DEMO_MODE_ENABLED } from './utils/demoMode.js';
+
+/**
+ * Dev/demo-only: visiting `/?onboarding=1` clears local onboarding flags, guest mode
+ * and the locally persisted profile so the first-time onboarding flow can be replayed.
+ * Ignored in production builds unless VITE_ENABLE_DEMO=true.
+ */
+function applyOnboardingReplayParam(): void {
+  if (typeof window === 'undefined' || !DEMO_MODE_ENABLED) return;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('onboarding') !== '1') return;
+    resetOnboarding();
+    clearPersistedUserProfile();
+    sessionStorage.removeItem('jifuno_guest_mode');
+    params.delete('onboarding');
+    const query = params.toString();
+    window.history.replaceState({}, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash);
+  } catch {
+    // Storage unavailable; fall through to normal routing
+  }
+}
+applyOnboardingReplayParam();
 
 function getInitialLegalDoc(): 'privacy' | 'terms' | 'delete-account' | null {
   if (typeof window === 'undefined') return null;
@@ -175,6 +199,7 @@ export function App() {
 
   // Active Mission Session Modal
   const [activeMissionId, setActiveMissionId] = useState<string | null>(null);
+  const [refreshControlsKey, setRefreshControlsKey] = useState<number>(0);
 
   // Auth / Role modal
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -407,6 +432,7 @@ export function App() {
       };
 
       setStudentProfile(updatedStudent);
+      setRefreshControlsKey(prev => prev + 1);
       if (currentUser) {
         savePersistedUserProfile(currentUser, updatedStudent);
       }
@@ -532,6 +558,7 @@ export function App() {
           onNavigateLegal={(doc) => navigateToLegal(doc)}
           isGuestMode={isGuestMode}
           onOpenLogin={() => setCurrentView('LOGIN')}
+          refreshControlsKey={refreshControlsKey}
         />
 
         {/* Duolingo Gamified CBE Lesson Modal */}

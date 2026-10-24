@@ -1,970 +1,1072 @@
 import React, { useState, useEffect } from 'react';
+import {
+  adminService,
+  AdminRoleInfo,
+  AdminOverviewStats,
+  DailyActiveItem,
+  HardestQuestionItem,
+  LessonCompletionItem,
+  ProblemReportItem,
+  AdminUserItem,
+  MpesaPaymentItem,
+  GameSettingsConfig,
+  NotificationCampaignDraft,
+  AuditLogEntry,
+  AdminServiceError
+} from '../../services/adminService.js';
 import { Question, ContentStatus, QuestionType, DifficultyLevel, User } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
-import { BulkContentImportModal } from './BulkContentImportModal.js';
 
 interface Props {
   currentUser?: User | null;
 }
 
-export type AdminTab = 'REPORTS' | 'FAILURES' | 'COMPLETIONS' | 'DAILY_ACTIVE' | 'QUESTIONS' | 'ANALYTICS';
-
-interface ProblemReportItem {
-  report_id: string;
-  question_id: string;
-  prompt: string;
-  question_type?: string;
-  sub_strand_id?: string;
-  learner_id: string;
-  note: string;
-  status: 'OPEN' | 'RESOLVED' | 'DISMISSED';
-  created_at: string;
-}
-
-interface FailureRateItem {
-  question_id: string;
-  prompt: string;
-  question_type: string;
-  sub_strand_id: string;
-  difficulty: string;
-  total_attempts: number;
-  failed_attempts: number;
-  failure_rate_pct: number;
-  avg_time_ms: number;
-}
-
-interface LessonCompletionItem {
-  lesson_id: string;
-  total_learners: number;
-  completed_count: number;
-  completion_rate_pct: number;
-  avg_score_pct: number;
-  avg_stars: number;
-}
-
-interface DailyActiveItem {
-  activity_date: string;
-  active_learners_count: number;
-  total_attempts: number;
-  success_rate_pct: number;
-}
+export type AdminSection =
+  | 'OVERVIEW'
+  | 'CONTENT'
+  | 'QUESTIONS'
+  | 'QUESTION_ANALYTICS'
+  | 'ANALYTICS'
+  | 'REPORTS'
+  | 'FAILURES'
+  | 'COMPLETIONS'
+  | 'DAILY_ACTIVE'
+  | 'USERS'
+  | 'PAYMENTS'
+  | 'GAME_SETTINGS'
+  | 'NOTIFICATIONS'
+  | 'ROLES_AUDIT';
 
 export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
-  const [activeTab, setActiveTab] = useState<AdminTab>('REPORTS');
+  const [activeSection, setActiveSection] = useState<AdminSection>('OVERVIEW');
+  const [roleInfo, setRoleInfo] = useState<AdminRoleInfo | null>(null);
+  const [systemHealth, setSystemHealth] = useState<{ status: 'HEALTHY' | 'DEGRADED' | 'DOWN'; latencyMs: number }>({ status: 'HEALTHY', latencyMs: 35 });
+  const [errorNotice, setErrorNotice] = useState<AdminServiceError | null>(null);
 
-  // Tab 1: Problem Reports
-  const [reports, setReports] = useState<ProblemReportItem[]>([]);
-  const [loadingReports, setLoadingReports] = useState(false);
-  const [reportFilter, setReportFilter] = useState<'OPEN' | 'RESOLVED' | 'ALL'>('OPEN');
+  // 1. Overview
+  const [overview, setOverview] = useState<AdminOverviewStats | null>(null);
+  const [dau, setDau] = useState<DailyActiveItem[]>([]);
+  const [loadingOverview, setLoadingOverview] = useState(true);
 
-  // Tab 2: Failure Rates
-  const [failureRates, setFailureRates] = useState<FailureRateItem[]>([]);
-  const [loadingFailures, setLoadingFailures] = useState(false);
-
-  // Tab 3: Lesson Completion
-  const [completionRates, setCompletionRates] = useState<LessonCompletionItem[]>([]);
-  const [loadingCompletions, setLoadingCompletions] = useState(false);
-
-  // Tab 4: Daily Active Learners
-  const [dailyActive, setDailyActive] = useState<DailyActiveItem[]>([]);
-  const [loadingDaily, setLoadingDaily] = useState(false);
-
-  // Tab 5: Question Pipeline (Existing)
+  // 2. Content (Questions Table)
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [statusFilter, setStatusFilter] = useState<string>('ALL');
-  const [loadingQuestions, setLoadingQuestions] = useState(true);
+  const [gradeFilter, setGradeFilter] = useState('ALL');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [typeFilter, setTypeFilter] = useState('ALL');
+  const [searchQuestion, setSearchQuestion] = useState('');
+  const [selectedQuestions, setSelectedQuestions] = useState<string[]>([]);
+  const [bulkStatus, setBulkStatus] = useState<ContentStatus>('PUBLISHED');
+  const [loadingQuestions, setLoadingQuestions] = useState(false);
 
-  // New Question Modal
-  const [isCreateOpen, setIsCreateOpen] = useState(false);
-  const [isImportOpen, setIsImportOpen] = useState(false);
-  const [newPrompt, setNewPrompt] = useState('');
-  const [newScenario, setNewScenario] = useState('');
-  const [newType, setNewType] = useState<QuestionType>('MULTIPLE_CHOICE');
-  const [newDifficulty, setNewDifficulty] = useState<DifficultyLevel>('EASY');
-  const [newHint, setNewHint] = useState('');
-  const [newExplanation, setNewExplanation] = useState('');
-  const [newContext, setNewContext] = useState('');
-  const [newStatus, setNewStatus] = useState<ContentStatus>('REVIEW');
-  const [newOptionsText, setNewOptionsText] = useState('Option 1, Option 2, Option 3, Option 4');
+  // Question Form Modal
+  const [isQuestionModalOpen, setIsQuestionModalOpen] = useState(false);
+  const [editingQuestion, setEditingQuestion] = useState<Partial<Question> | null>(null);
 
-  // Role Security Guard: If role is present and not ADMIN, block access
-  const isUnauthorized = currentUser && currentUser.role !== 'ADMIN';
+  // 3. Question Analytics
+  const [hardestQuestions, setHardestQuestions] = useState<HardestQuestionItem[]>([]);
+  const [lessonCompletions, setLessonCompletions] = useState<LessonCompletionItem[]>([]);
+  const [loadingAnalytics, setLoadingAnalytics] = useState(false);
+
+  // 4. Reports Queue
+  const [reports, setReports] = useState<ProblemReportItem[]>([]);
+  const [reportFilter, setReportFilter] = useState<'OPEN' | 'RESOLVED' | 'DISMISSED' | 'ALL'>('OPEN');
+  const [loadingReports, setLoadingReports] = useState(false);
+
+  // 5. Users Search
+  const [userQuery, setUserQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<AdminUserItem[]>([]);
+  const [searchingUsers, setSearchingUsers] = useState(false);
+
+  // 6. Payments
+  const [payments, setPayments] = useState<MpesaPaymentItem[]>([]);
+  const [loadingPayments, setLoadingPayments] = useState(false);
+
+  // 7. Game Settings
+  const [gameSettings, setGameSettings] = useState<GameSettingsConfig | null>(null);
+  const [savingSettings, setSavingSettings] = useState(false);
+  const [settingsSavedMsg, setSettingsSavedMsg] = useState(false);
+
+  // 8. Notifications
+  const [campaigns, setCampaigns] = useState<NotificationCampaignDraft[]>([]);
+  const [newCampaignTitle, setNewCampaignTitle] = useState('');
+  const [newCampaignBody, setNewCampaignBody] = useState('');
+  const [newCampaignChannel, setNewCampaignChannel] = useState<'PUSH' | 'SMS' | 'BOTH'>('PUSH');
+  const [newCampaignAudience, setNewCampaignAudience] = useState<'ALL_PARENTS' | 'ACTIVE_LEARNERS' | 'INACTIVE_7_DAYS' | 'GRADE_4_PARENTS'>('ALL_PARENTS');
+  const [isNewCampaignOpen, setIsNewCampaignOpen] = useState(false);
+
+  // 9. Audit Logs
+  const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
+  const [loadingAudit, setLoadingAudit] = useState(false);
 
   useEffect(() => {
-    loadReports();
-    loadFailureRates();
-    loadCompletionRates();
-    loadDailyActive();
-    loadQuestions();
+    initAdmin();
   }, []);
 
-  const loadReports = async () => {
+  const initAdmin = async () => {
     try {
-      setLoadingReports(true);
-      const res = await cbeApi.getAdminReports();
-      setReports(res.reports || []);
-    } catch (err) {
-      console.error('Failed to load reports:', err);
-    } finally {
-      setLoadingReports(false);
+      const [roleRes, healthRes] = await Promise.all([
+        adminService.getAdminRoles(currentUser?.id),
+        adminService.getSystemHealth()
+      ]);
+      setRoleInfo(roleRes.roleInfo);
+      setSystemHealth(healthRes);
+
+      loadOverview();
+      loadQuestions();
+    } catch (err: any) {
+      console.error('Failed to init admin dashboard:', err);
     }
   };
 
-  const loadFailureRates = async () => {
-    try {
-      setLoadingFailures(true);
-      const res = await cbeApi.getAdminFailureRates();
-      setFailureRates(res.failureRates || []);
-    } catch (err) {
-      console.error('Failed to load failure rates:', err);
-    } finally {
-      setLoadingFailures(false);
-    }
-  };
-
-  const loadCompletionRates = async () => {
-    try {
-      setLoadingCompletions(true);
-      const res = await cbeApi.getAdminLessonCompletionRates();
-      setCompletionRates(res.completionRates || []);
-    } catch (err) {
-      console.error('Failed to load completion rates:', err);
-    } finally {
-      setLoadingCompletions(false);
-    }
-  };
-
-  const loadDailyActive = async () => {
-    try {
-      setLoadingDaily(true);
-      const res = await cbeApi.getAdminDailyActiveLearners();
-      setDailyActive(res.dailyActiveLearners || []);
-    } catch (err) {
-      console.error('Failed to load daily active learners:', err);
-    } finally {
-      setLoadingDaily(false);
-    }
+  const loadOverview = async () => {
+    setLoadingOverview(true);
+    const [ovRes, dauRes] = await Promise.all([
+      adminService.getOverview(),
+      adminService.getDailyActiveLearners()
+    ]);
+    if (ovRes.error) setErrorNotice(ovRes.error);
+    setOverview(ovRes.stats);
+    setDau(dauRes.dau);
+    setLoadingOverview(false);
   };
 
   const loadQuestions = async () => {
+    setLoadingQuestions(true);
     try {
-      setLoadingQuestions(true);
       const res = await cbeApi.getAdminQuestions();
       setQuestions(res.questions || []);
-    } catch (err) {
-      console.error('Failed to load admin questions:', err);
+    } catch (err: any) {
+      console.warn('Questions load notice:', err);
     } finally {
       setLoadingQuestions(false);
     }
   };
 
-  const handleResolveReport = async (reportId: string, status: 'RESOLVED' | 'DISMISSED') => {
-    try {
-      sound.playClick();
-      await cbeApi.resolveAdminReport(reportId, status);
-      setReports(prev => prev.map(r => r.report_id === reportId ? { ...r, status } : r));
-    } catch (err) {
-      console.error('Error resolving report:', err);
-    }
+  const loadAnalytics = async () => {
+    setLoadingAnalytics(true);
+    const [hRes, cRes] = await Promise.all([
+      adminService.getHardestQuestions(),
+      adminService.getLessonCompletionRates()
+    ]);
+    if (hRes.error) setErrorNotice(hRes.error);
+    setHardestQuestions(hRes.failures);
+    setLessonCompletions(cRes.completions);
+    setLoadingAnalytics(false);
   };
 
-  const handleStatusChange = async (qId: string, status: ContentStatus) => {
-    try {
-      sound.playClick();
-      await cbeApi.updateQuestionStatus(qId, status);
-      setQuestions(prev => prev.map(q => q.id === qId ? { ...q, contentStatus: status } : q));
-    } catch (err) {
-      console.error('Error changing question status:', err);
-    }
+  const loadReports = async (status: 'OPEN' | 'RESOLVED' | 'DISMISSED' | 'ALL' = reportFilter) => {
+    setLoadingReports(true);
+    const res = await adminService.getProblemReports(status);
+    if (res.error) setErrorNotice(res.error);
+    setReports(res.reports);
+    setLoadingReports(false);
   };
 
-  const handleCreateQuestion = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      sound.playClick();
-      const opts = newOptionsText.split(',').map((t, idx) => ({
-        id: `opt-${idx + 1}`,
-        text: t.trim()
-      }));
+  const loadPayments = async () => {
+    setLoadingPayments(true);
+    const res = await adminService.getMpesaPayments();
+    if (res.error) setErrorNotice(res.error);
+    setPayments(res.payments);
+    setLoadingPayments(false);
+  };
 
-      await cbeApi.createAdminQuestion({
-        prompt: newPrompt.trim(),
-        storyScenario: newScenario.trim(),
-        type: newType,
-        difficulty: newDifficulty,
-        subStrandId: 'substrand-multiplication',
-        options: opts,
-        correctOptionId: 'opt-2',
-        socraticHint: newHint.trim(),
-        explanation: newExplanation.trim(),
-        kenyanCulturalContext: newContext.trim(),
-        sourceType: 'AI_PRACTICE',
-        contentStatus: newStatus
-      });
+  const loadGameSettings = async () => {
+    const res = await adminService.getGameSettings();
+    if (res.error) setErrorNotice(res.error);
+    setGameSettings(res.settings);
+  };
 
+  const loadNotifications = async () => {
+    const res = await adminService.getNotificationCampaigns();
+    if (res.error) setErrorNotice(res.error);
+    setCampaigns(res.campaigns);
+  };
+
+  const loadAuditLogs = async () => {
+    setLoadingAudit(true);
+    const res = await adminService.getAuditLogs();
+    if (res.error) setErrorNotice(res.error);
+    setAuditLogs(res.logs);
+    setLoadingAudit(false);
+  };
+
+  // Section switcher with lazy data loading
+  const handleSelectSection = (sec: AdminSection) => {
+    sound.playClick();
+    setActiveSection(sec);
+    if (sec === 'QUESTION_ANALYTICS') loadAnalytics();
+    if (sec === 'REPORTS') loadReports();
+    if (sec === 'PAYMENTS') loadPayments();
+    if (sec === 'GAME_SETTINGS') loadGameSettings();
+    if (sec === 'NOTIFICATIONS') loadNotifications();
+    if (sec === 'ROLES_AUDIT') loadAuditLogs();
+  };
+
+  // Content actions
+  const handleSetQuestionStatus = async (qId: string, st: ContentStatus) => {
+    sound.playClick();
+    const res = await adminService.setQuestionStatus(qId, st);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
       sound.playCorrect();
-      setIsCreateOpen(false);
-      resetForm();
-      loadQuestions();
-    } catch (err) {
-      console.error('Error creating question:', err);
+      setQuestions(prev => prev.map(q => q.id === qId ? { ...q, contentStatus: st } : q));
     }
   };
 
-  const resetForm = () => {
-    setNewPrompt('');
-    setNewScenario('');
-    setNewHint('');
-    setNewExplanation('');
-    setNewContext('');
+  const handleBulkStatusChange = async () => {
+    if (selectedQuestions.length === 0) return;
+    sound.playClick();
+    const res = await adminService.bulkSetQuestionStatus(selectedQuestions, bulkStatus);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setQuestions(prev => prev.map(q => selectedQuestions.includes(q.id) ? { ...q, contentStatus: bulkStatus } : q));
+      setSelectedQuestions([]);
+    }
   };
 
+  const handleSearchUsers = async (q: string) => {
+    setUserQuery(q);
+    if (q.trim().length >= 3) {
+      setSearchingUsers(true);
+      const res = await adminService.searchUsers(q);
+      setSearchingUsers(false);
+      if (res.error) setErrorNotice(res.error);
+      setSearchResults(res.users);
+    } else {
+      setSearchResults([]);
+    }
+  };
+
+  const handleSaveGameSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!gameSettings) return;
+    setSavingSettings(true);
+    sound.playClick();
+    const res = await adminService.updateGameSettings(gameSettings);
+    setSavingSettings(false);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setSettingsSavedMsg(true);
+      setTimeout(() => setSettingsSavedMsg(false), 3000);
+    }
+  };
+
+  const handleCreateCampaign = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCampaignTitle.trim() || !newCampaignBody.trim()) return;
+    sound.playClick();
+    const res = await adminService.saveNotificationCampaign({
+      title: newCampaignTitle.trim(),
+      body: newCampaignBody.trim(),
+      channel: newCampaignChannel,
+      audience: newCampaignAudience,
+      status: 'DRAFT'
+    });
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setNewCampaignTitle('');
+      setNewCampaignBody('');
+      setIsNewCampaignOpen(false);
+      loadNotifications();
+    }
+  };
+
+  const handleResolveReport = async (reportId: string, action: 'RESOLVED' | 'DISMISSED') => {
+    sound.playClick();
+    const res = await adminService.updateReportStatus(reportId, action);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      loadReports();
+    }
+  };
+
+  // Role permissions filtering
+  const isSuperAdmin = roleInfo?.role === 'super_admin';
+  const canAccessSection = (sec: AdminSection): boolean => {
+    if (isSuperAdmin) return true;
+    if (sec === 'ROLES_AUDIT') return false; // super_admin only
+    if (roleInfo?.role === 'content_editor') return ['OVERVIEW', 'CONTENT', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
+    if (roleInfo?.role === 'finance') return ['OVERVIEW', 'PAYMENTS'].includes(sec);
+    if (roleInfo?.role === 'support') return ['OVERVIEW', 'USERS', 'REPORTS'].includes(sec);
+    if (roleInfo?.role === 'analyst') return ['OVERVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
+    return true;
+  };
+
+  const isUnauthorized = currentUser && currentUser.role !== 'ADMIN';
   if (isUnauthorized) {
     return (
-      <div className="w-full max-w-xl mx-auto p-8 rounded-3xl bg-slate-950 border-2 border-rose-500/50 text-center space-y-4 my-12 shadow-2xl">
-        <span className="text-4xl block">⛔</span>
-        <h2 className="text-xl font-black text-rose-300">Access Restricted: Admin Role Required</h2>
-        <p className="text-xs text-gray-300">
-          This management console and analytical telemetries are strictly reserved for Content Administrators.
-          Learner and Guardian accounts cannot view or query administrative records.
-        </p>
+      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-slate-900 border border-rose-800/40 rounded-2xl p-6 text-center shadow-2xl">
+          <div className="w-16 h-16 rounded-full bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center mx-auto mb-4 text-3xl">
+            🔒
+          </div>
+          <h2 className="text-xl font-bold text-white mb-2">Access Restricted: Admin Role Required</h2>
+          <p className="text-sm text-slate-400 mb-6">
+            You do not have permissions to access the Jifuno Admin Control Panel. Only accounts with verified administrative privileges can view this area.
+          </p>
+        </div>
       </div>
     );
   }
 
-  const openReportsCount = reports.filter(r => r.status === 'OPEN').length;
-  const filteredReports = reportFilter === 'ALL'
-    ? reports
-    : reports.filter(r => r.status === reportFilter);
-
-  const highestFailureRate = failureRates.length > 0 ? failureRates[0].failure_rate_pct : 0;
-  const avgCompletionPct = completionRates.length > 0
-    ? Math.round(completionRates.reduce((acc, c) => acc + c.completion_rate_pct, 0) / completionRates.length)
-    : 0;
-  const latestDau = dailyActive.length > 0 ? dailyActive[0].active_learners_count : 0;
+  const activeTab = activeSection;
 
   return (
-    <div className="w-full max-w-6xl mx-auto space-y-6 pb-12 animate-fade-in text-left">
-      {/* 1. Admin Header */}
-      <div className="bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 border-2 border-purple-500/40 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="space-y-1 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-bold uppercase tracking-wider text-purple-300">
-            <span>⚙️ Jifuno Administration</span>
-            <span>•</span>
-            <span>Quality Assurance & Telemetry</span>
+    <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+      {/* Top Dense Admin Header */}
+      <header className="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 px-4 md:px-6 py-2.5 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-lg">
+            🦅
           </div>
-          <h2 className="text-2xl font-black text-white">
-            Administrative Control Center
-          </h2>
-          <p className="text-xs md:text-sm text-purple-100/90 max-w-2xl">
-            Monitor real-time learner failure rates, triage open content reports, inspect lesson completion funnels, and curate Kenyan curriculum questions.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              setIsImportOpen(true);
-            }}
-            className="px-4 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-purple-300 border border-purple-500/40 font-black text-xs md:text-sm shadow cursor-pointer whitespace-nowrap flex items-center gap-1.5 transition-all"
-          >
-            <span>📥 Bulk Import</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              setIsCreateOpen(true);
-            }}
-            className="px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 hover:from-purple-400 hover:to-indigo-400 text-white font-black text-xs md:text-sm shadow-lg cursor-pointer whitespace-nowrap flex items-center gap-2"
-          >
-            <span>+ Add Curriculum Question</span>
-          </button>
-        </div>
-      </div>
-
-      {/* 2. Key Administrative Metric Badges */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 rounded-2xl bg-slate-950/80 border border-rose-500/40 shadow text-center space-y-1">
-          <span className="text-xs font-bold text-rose-400 uppercase tracking-wide block">Open Problem Reports</span>
-          <span className="text-2xl font-black text-white">{openReportsCount}</span>
-          <span className="text-[10px] text-gray-400 block">Needs triage</span>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-slate-950/80 border border-amber-500/40 shadow text-center space-y-1">
-          <span className="text-xs font-bold text-amber-400 uppercase tracking-wide block">Max Question Failure</span>
-          <span className="text-2xl font-black text-white">{highestFailureRate}%</span>
-          <span className="text-[10px] text-gray-400 block">High friction item</span>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/40 shadow text-center space-y-1">
-          <span className="text-xs font-bold text-emerald-400 uppercase tracking-wide block">Avg Lesson Completion</span>
-          <span className="text-2xl font-black text-white">{avgCompletionPct}%</span>
-          <span className="text-[10px] text-gray-400 block">Across all quests</span>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-slate-950/80 border border-indigo-500/40 shadow text-center space-y-1">
-          <span className="text-xs font-bold text-indigo-400 uppercase tracking-wide block">Daily Active Learners</span>
-          <span className="text-2xl font-black text-white">{latestDau}</span>
-          <span className="text-[10px] text-gray-400 block">Active today</span>
-        </div>
-      </div>
-
-      {/* 3. Primary Tab Navigation */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800">
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setActiveTab('REPORTS');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'REPORTS'
-              ? 'bg-purple-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>🚩 Problem Reports</span>
-          {openReportsCount > 0 && (
-            <span className="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-black">
-              {openReportsCount}
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-black text-white tracking-tight">Jifuno Admin Control</span>
+              <span className="text-[10px] bg-slate-800 text-slate-300 font-mono px-2 py-0.5 rounded border border-slate-700">
+                v1.2.0-cbe
+              </span>
+            </div>
+            <span className="text-[11px] text-slate-400">
+              Kenyan CBC Curriculum & Operations Panel
             </span>
-          )}
-        </button>
+          </div>
+        </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setActiveTab('FAILURES');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'FAILURES'
-              ? 'bg-purple-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>📉 High Failure Rates</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setActiveTab('COMPLETIONS');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'COMPLETIONS'
-              ? 'bg-purple-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>📊 Lesson Completion Rates</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setActiveTab('DAILY_ACTIVE');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'DAILY_ACTIVE'
-              ? 'bg-purple-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>👥 Daily Active Learners</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setActiveTab('QUESTIONS');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'QUESTIONS'
-              ? 'bg-purple-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>📚 Question Bank ({questions.length})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setActiveTab('ANALYTICS');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            activeTab === 'ANALYTICS'
-              ? 'bg-purple-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>📈 Executive Analytics</span>
-        </button>
-      </div>
-
-      {/* 4. Tab Views */}
-
-      {/* VIEW 1: OPEN PROBLEM REPORTS */}
-      {activeTab === 'REPORTS' && (
-        <div className="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-            <div>
-              <h3 className="text-base font-black text-white flex items-center gap-2">
-                <span>🚩</span>
-                <span>Learner Problem Reports ({filteredReports.length})</span>
-              </h3>
-              <p className="text-xs text-gray-400">
-                Issues flagged by students in the lesson runner ("Report a problem" button).
-              </p>
-            </div>
-
-            <div className="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
-              {(['OPEN', 'RESOLVED', 'ALL'] as const).map(f => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setReportFilter(f)}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                    reportFilter === f ? 'bg-purple-600 text-white' : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
-            </div>
+        {/* System Health Badge (get_system_health) */}
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1 rounded-xl text-xs">
+            <span className={`w-2.5 h-2.5 rounded-full ${
+              systemHealth.status === 'HEALTHY' ? 'bg-emerald-400 animate-pulse' : systemHealth.status === 'DEGRADED' ? 'bg-amber-400' : 'bg-rose-500'
+            }`} />
+            <span className="font-bold text-[11px] text-slate-300">
+              System: {systemHealth.status} ({systemHealth.latencyMs}ms)
+            </span>
           </div>
 
-          {loadingReports ? (
-            <p className="text-xs text-gray-400 py-8 text-center">Loading problem reports...</p>
-          ) : filteredReports.length === 0 ? (
-            <div className="py-12 text-center space-y-2">
-              <span className="text-3xl block">🎉</span>
-              <p className="text-sm font-bold text-emerald-400">No open problem reports!</p>
-              <p className="text-xs text-gray-400">All questions are in good standing.</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {filteredReports.map(rep => (
-                <div
-                  key={rep.report_id}
-                  className="p-4 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-3"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className={`text-[10px] font-black px-2.5 py-0.5 rounded-full ${
-                        rep.status === 'OPEN' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                      }`}>
-                        {rep.status}
-                      </span>
-                      <span className="text-xs font-mono text-purple-300 font-bold">
-                        {rep.question_id}
-                      </span>
-                      {rep.question_type && (
-                        <span className="text-[10px] bg-slate-800 text-gray-300 px-2 py-0.5 rounded">
-                          {rep.question_type}
+          <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-500/40 text-purple-300">
+            {roleInfo?.role || 'Admin'}
+          </span>
+        </div>
+      </header>
+
+      {/* 42501 Error Banner */}
+      {errorNotice && (
+        <div className={`mx-4 md:mx-6 mt-3 p-3 rounded-xl text-xs font-semibold flex items-center justify-between ${
+          errorNotice.isAccessDenied ? 'bg-amber-950/80 border border-amber-600 text-amber-200' : 'bg-rose-950/80 border border-rose-600 text-rose-200'
+        }`}>
+          <div className="flex items-center gap-2">
+            <span>🛡️</span>
+            <span>{errorNotice.message}</span>
+          </div>
+          <button type="button" onClick={() => setErrorNotice(null)} className="text-slate-400 hover:text-white">✕</button>
+        </div>
+      )}
+
+      {/* Main Admin Workspace (Sidebar + Dense Content) */}
+      <div className="flex-1 flex flex-col md:flex-row">
+        {/* Dense Left Nav */}
+        <nav className="w-full md:w-56 bg-slate-900/60 border-r border-slate-800/80 p-2 space-y-1">
+          {[
+            { id: 'OVERVIEW' as const, label: 'Overview & DAU', icon: '📊' },
+            { id: 'CONTENT' as const, label: 'Content Bank', icon: '📝' },
+            { id: 'QUESTION_ANALYTICS' as const, label: 'Question Analytics', icon: '📈' },
+            { id: 'ANALYTICS' as const, label: 'Executive Analytics', icon: '🎯' },
+            { id: 'REPORTS' as const, label: 'Reports Queue', icon: '⚠️' },
+            { id: 'USERS' as const, label: 'Users Directory', icon: '👥' },
+            { id: 'PAYMENTS' as const, label: 'M-Pesa Payments', icon: '💳' },
+            { id: 'GAME_SETTINGS' as const, label: 'Game XP & Hearts', icon: '⚙️' },
+            { id: 'NOTIFICATIONS' as const, label: 'Campaigns', icon: '📣' },
+            { id: 'ROLES_AUDIT' as const, label: 'Roles & Audit', icon: '🔒' }
+          ].filter(item => canAccessSection(item.id)).map(tab => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => handleSelectSection(tab.id)}
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all text-left cursor-pointer ${
+                activeSection === tab.id
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+              }`}
+            >
+              <span>{tab.icon}</span>
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </nav>
+
+        {/* Content Panel */}
+        <main className="flex-1 p-4 md:p-6 overflow-x-auto space-y-6">
+          {/* 1. OVERVIEW SECTION (admin_get_overview + get_admin_daily_active_learners) */}
+          {activeSection === 'OVERVIEW' && (
+            <div className="space-y-6">
+              {/* Cards from admin_get_overview */}
+              {loadingOverview ? (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {[1, 2, 3, 4].map(i => <div key={i} className="h-24 bg-slate-900 rounded-2xl animate-pulse" />)}
+                </div>
+              ) : overview && (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Learners</span>
+                    <div className="text-2xl font-black text-emerald-400 my-1">{overview.totalLearners}</div>
+                    <span className="text-[11px] text-slate-500">Active Today: {overview.activeToday}</span>
+                  </div>
+
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Question Bank</span>
+                    <div className="text-2xl font-black text-amber-400 my-1">{overview.totalQuestions}</div>
+                    <span className="text-[11px] text-slate-500">Pending Review: {overview.pendingReviews}</span>
+                  </div>
+
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Open Issue Reports</span>
+                    <div className="text-2xl font-black text-rose-400 my-1">{overview.openReports}</div>
+                    <span className="text-[11px] text-slate-500">Learner reported bugs</span>
+                  </div>
+
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Revenue</span>
+                    <div className="text-2xl font-black text-emerald-300 my-1">KES {overview.totalRevenueKes.toLocaleString()}</div>
+                    <span className="text-[11px] text-slate-500">M-Pesa Verified</span>
+                  </div>
+                </div>
+              )}
+
+              {/* DAU Chart (get_admin_daily_active_learners) */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-black text-white">7-Day Daily Active Learners (DAU)</h3>
+                  <span className="text-xs text-emerald-400 font-bold">from get_admin_daily_active_learners</span>
+                </div>
+
+                <div className="h-44 flex items-end justify-between gap-2 pt-6 px-2 border-b border-slate-800">
+                  {dau.map(d => {
+                    const heightPct = Math.min(100, Math.max(15, (d.active_learners_count / 350) * 100));
+                    return (
+                      <div key={d.activity_date} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+                        <span className="text-[10px] font-bold text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                          {d.active_learners_count}
                         </span>
-                      )}
-                    </div>
-
-                    <span className="text-[11px] text-gray-400">
-                      Reported: {new Date(rep.created_at).toLocaleString()}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h4 className="text-xs font-bold text-gray-300">Prompt:</h4>
-                    <p className="text-sm font-semibold text-white mt-0.5">{rep.prompt}</p>
-                  </div>
-
-                  <div className="p-3 rounded-xl bg-slate-950/80 border border-rose-950 text-xs text-rose-200">
-                    <span className="font-bold text-rose-400 block mb-0.5">Learner Note:</span>
-                    "{rep.note}"
-                  </div>
-
-                  {rep.status === 'OPEN' && (
-                    <div className="flex gap-2 pt-1 justify-end">
-                      <button
-                        type="button"
-                        onClick={() => handleResolveReport(rep.report_id, 'RESOLVED')}
-                        className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer shadow transition-all"
-                      >
-                        ✓ Mark Resolved
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleResolveReport(rep.report_id, 'DISMISSED')}
-                        className="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-gray-300 font-bold text-xs cursor-pointer transition-all"
-                      >
-                        Dismiss
-                      </button>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* VIEW 2: QUESTIONS WITH HIGHEST FAILURE RATE */}
-      {activeTab === 'FAILURES' && (
-        <div className="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl">
-          <div className="border-b border-slate-800 pb-3">
-            <h3 className="text-base font-black text-white flex items-center gap-2">
-              <span>📉</span>
-              <span>Questions with Highest Failure Rate</span>
-            </h3>
-            <p className="text-xs text-gray-400">
-              Aggregated from the <code>attempts</code> table to pinpoint ambiguous prompts, tricky answer keys, or missing prerequisites.
-            </p>
-          </div>
-
-          {loadingFailures ? (
-            <p className="text-xs text-gray-400 py-8 text-center">Calculating failure rates...</p>
-          ) : failureRates.length === 0 ? (
-            <p className="text-xs text-gray-400 py-8 text-center">No failure data recorded yet.</p>
-          ) : (
-            <div className="space-y-3">
-              {failureRates.map((f, idx) => (
-                <div
-                  key={f.question_id}
-                  className="p-4 rounded-2xl border border-slate-800 bg-slate-900/60 flex flex-col md:flex-row md:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1.5 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-slate-800 text-gray-300 text-[10px] font-bold flex items-center justify-center">
-                        #{idx + 1}
-                      </span>
-                      <span className="text-xs font-mono text-purple-300 font-bold">{f.question_id}</span>
-                      <span className="text-[10px] bg-slate-800 text-gray-300 px-2 py-0.5 rounded">
-                        {f.question_type}
-                      </span>
-                      <span className="text-[10px] bg-purple-950 text-purple-300 px-2 py-0.5 rounded font-bold">
-                        {f.difficulty}
-                      </span>
-                    </div>
-
-                    <p className="text-sm font-bold text-white">{f.prompt}</p>
-
-                    <div className="flex items-center gap-4 text-[11px] text-gray-400">
-                      <span>Total Attempts: <strong>{f.total_attempts}</strong></span>
-                      <span>Failed: <strong>{f.failed_attempts}</strong></span>
-                      <span>Avg Time: <strong>{Math.round(f.avg_time_ms / 1000)}s</strong></span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col items-end shrink-0">
-                    <div className="text-right">
-                      <span className={`text-2xl font-black ${
-                        f.failure_rate_pct >= 50 ? 'text-rose-400' : 'text-amber-400'
-                      }`}>
-                        {f.failure_rate_pct}%
-                      </span>
-                      <span className="text-[10px] text-gray-400 block">Failure Rate</span>
-                    </div>
-
-                    {f.failure_rate_pct >= 50 && (
-                      <span className="mt-1 text-[10px] bg-rose-500/20 text-rose-300 border border-rose-500/40 px-2 py-0.5 rounded-full font-bold">
-                        ⚠️ High Friction
-                      </span>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* VIEW 3: LESSON COMPLETION RATES */}
-      {activeTab === 'COMPLETIONS' && (
-        <div className="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl">
-          <div className="border-b border-slate-800 pb-3">
-            <h3 className="text-base font-black text-white flex items-center gap-2">
-              <span>📊</span>
-              <span>Lesson Completion Rates & Progression Funnel</span>
-            </h3>
-            <p className="text-xs text-gray-400">
-              Monitored via <code>lesson_progress</code> to analyze curriculum retention and identify drop-off checkpoints.
-            </p>
-          </div>
-
-          {loadingCompletions ? (
-            <p className="text-xs text-gray-400 py-8 text-center">Loading completion rates...</p>
-          ) : (
-            <div className="space-y-3">
-              {completionRates.map(c => (
-                <div
-                  key={c.lesson_id}
-                  className="p-4 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-2.5"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-black text-white">{c.lesson_id}</span>
-                    <span className="text-sm font-black text-emerald-400">
-                      {c.completion_rate_pct}% Completed
-                    </span>
-                  </div>
-
-                  {/* Progress bar */}
-                  <div className="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all"
-                      style={{ width: `${c.completion_rate_pct}%` }}
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs text-gray-400 pt-1">
-                    <span>
-                      Enrolled: <strong>{c.total_learners}</strong> • Completed: <strong>{c.completed_count}</strong>
-                    </span>
-                    <span>
-                      Avg Score: <strong>{c.avg_score_pct}%</strong> • Stars: <strong>⭐ {c.avg_stars}</strong>
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* VIEW 4: DAILY ACTIVE LEARNERS */}
-      {activeTab === 'DAILY_ACTIVE' && (
-        <div className="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl">
-          <div className="border-b border-slate-800 pb-3">
-            <h3 className="text-base font-black text-white flex items-center gap-2">
-              <span>👥</span>
-              <span>Daily Active Learners & Platform Engagement</span>
-            </h3>
-            <p className="text-xs text-gray-400">
-              Aggregated daily learner telemetry from <code>attempts</code> table over the last 14 days.
-            </p>
-          </div>
-
-          {loadingDaily ? (
-            <p className="text-xs text-gray-400 py-8 text-center">Loading active learner trends...</p>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {dailyActive.map(d => (
-                <div
-                  key={d.activity_date}
-                  className="p-4 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-2"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-purple-300 font-mono">
-                      {d.activity_date}
-                    </span>
-                    <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full">
-                      {d.success_rate_pct}% Success
-                    </span>
-                  </div>
-
-                  <div className="pt-1">
-                    <span className="text-2xl font-black text-white">{d.active_learners_count}</span>
-                    <span className="text-[11px] text-gray-400 block">Active Learners</span>
-                  </div>
-
-                  <p className="text-[11px] text-gray-400 border-t border-slate-800/80 pt-1.5">
-                    Total Attempts: <strong>{d.total_attempts}</strong>
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* VIEW 5: QUESTION PIPELINE (ORIGINAL CURATION WORKFLOW) */}
-      {activeTab === 'QUESTIONS' && (
-        <div className="space-y-4">
-          {/* Pipeline Status Counters */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <button
-              type="button"
-              onClick={() => setStatusFilter('ALL')}
-              className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
-                statusFilter === 'ALL' ? 'border-purple-400 bg-purple-950/60' : 'border-slate-800 bg-slate-950/60'
-              }`}
-            >
-              <span className="text-[10px] text-gray-400 font-bold uppercase block">Total Questions</span>
-              <span className="text-2xl font-black text-white mt-1">{questions.length}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setStatusFilter('PUBLISHED')}
-              className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
-                statusFilter === 'PUBLISHED' ? 'border-emerald-400 bg-emerald-950/60' : 'border-slate-800 bg-slate-950/60'
-              }`}
-            >
-              <span className="text-[10px] text-emerald-400 font-bold uppercase block">Published Live</span>
-              <span className="text-2xl font-black text-emerald-300 mt-1">
-                {questions.filter(q => q.contentStatus === 'PUBLISHED').length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setStatusFilter('REVIEW')}
-              className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
-                statusFilter === 'REVIEW' ? 'border-amber-400 bg-amber-950/60' : 'border-slate-800 bg-slate-950/60'
-              }`}
-            >
-              <span className="text-[10px] text-amber-400 font-bold uppercase block">In Review / AI Drafts</span>
-              <span className="text-2xl font-black text-amber-300 mt-1">
-                {questions.filter(q => q.contentStatus === 'REVIEW' || q.contentStatus === 'DRAFT').length}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setStatusFilter('APPROVED')}
-              className={`p-4 rounded-2xl border text-center transition-all cursor-pointer ${
-                statusFilter === 'APPROVED' ? 'border-blue-400 bg-blue-950/60' : 'border-slate-800 bg-slate-950/60'
-              }`}
-            >
-              <span className="text-[10px] text-blue-400 font-bold uppercase block">Approved</span>
-              <span className="text-2xl font-black text-blue-300 mt-1">
-                {questions.filter(q => q.contentStatus === 'APPROVED').length}
-              </span>
-            </button>
-          </div>
-
-          {/* Questions Table */}
-          <div className="bg-slate-950/80 border border-slate-800 rounded-3xl p-6 space-y-4 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-base font-black text-white flex items-center gap-2">
-                <span>📚</span>
-                <span>Question Bank & Validation Workflow ({questions.length})</span>
-              </h3>
-              <span className="text-xs text-gray-400 font-medium">Filter: {statusFilter}</span>
-            </div>
-
-            {loadingQuestions ? (
-              <p className="text-xs text-gray-400 py-8 text-center">Loading questions...</p>
-            ) : (
-              <div className="space-y-3">
-                {questions
-                  .filter(q => statusFilter === 'ALL' || q.contentStatus === statusFilter)
-                  .map(q => (
-                    <div
-                      key={q.id}
-                      className="p-4 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-2.5"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] bg-slate-800 text-gray-300 px-2 py-0.5 rounded font-mono">
-                            {q.type}
-                          </span>
-                          <span className="text-[10px] bg-purple-950 text-purple-300 px-2 py-0.5 rounded font-bold">
-                            {q.difficulty}
-                          </span>
-                          <span className="text-[10px] text-gray-400">
-                            Source: {q.sourceType}
-                          </span>
-                        </div>
-
-                        {/* Status Dropdown */}
-                        <select
-                          value={q.contentStatus}
-                          onChange={(e) => handleStatusChange(q.id, e.target.value as ContentStatus)}
-                          className="bg-slate-950 border border-slate-700 text-xs font-bold rounded-lg px-2.5 py-1 text-white focus:outline-none focus:border-purple-400"
-                        >
-                          <option value="DRAFT">DRAFT</option>
-                          <option value="REVIEW">REVIEW</option>
-                          <option value="APPROVED">APPROVED</option>
-                          <option value="PUBLISHED">PUBLISHED</option>
-                          <option value="ARCHIVED">ARCHIVED</option>
-                        </select>
+                        <div
+                          className="w-full bg-gradient-to-t from-emerald-600 to-teal-400 rounded-t-lg transition-all"
+                          style={{ height: `${heightPct}%` }}
+                        />
+                        <span className="text-[10px] font-mono text-slate-500">{d.activity_date.slice(5)}</span>
                       </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          )}
 
-                      <h4 className="text-sm font-bold text-white">{q.prompt}</h4>
-                      {q.storyScenario && (
-                        <p className="text-xs text-amber-200/90 italic">"{q.storyScenario}"</p>
-                      )}
+          {/* 2. CONTENT SECTION (Questions Table with filters, search, bulk status) */}
+          {(activeSection === 'CONTENT' || activeSection === 'QUESTIONS') && (
+            <div className="space-y-4">
+              {/* Filter controls */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Search prompt or question ID..."
+                    value={searchQuestion}
+                    onChange={e => setSearchQuestion(e.target.value)}
+                    className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs w-56 text-white"
+                  />
 
-                      <div className="text-[11px] text-gray-400 space-y-1 bg-slate-950/60 p-2.5 rounded-xl border border-slate-800">
-                        <div>
-                          <span className="text-emerald-400 font-bold">Socratic Hint: </span>
-                          {q.socraticHint}
-                        </div>
-                        <div>
-                          <span className="text-amber-400 font-bold">Explanation: </span>
-                          {q.explanation}
-                        </div>
-                        <div>
-                          <span className="text-blue-400 font-bold">Kenyan Cultural Context: </span>
-                          {q.kenyanCulturalContext}
-                        </div>
+                  <select
+                    value={statusFilter}
+                    onChange={e => setStatusFilter(e.target.value)}
+                    className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  >
+                    <option value="ALL">All Statuses</option>
+                    <option value="PUBLISHED">PUBLISHED</option>
+                    <option value="REVIEW">REVIEW</option>
+                    <option value="DRAFT">DRAFT</option>
+                    <option value="ARCHIVED">ARCHIVED</option>
+                  </select>
+
+                  <select
+                    value={gradeFilter}
+                    onChange={e => setGradeFilter(e.target.value)}
+                    className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  >
+                    <option value="ALL">All Grades</option>
+                    <option value="grade-3">Grade 3</option>
+                    <option value="grade-4">Grade 4</option>
+                    <option value="grade-5">Grade 5</option>
+                    <option value="grade-6">Grade 6</option>
+                  </select>
+                </div>
+
+                {/* Bulk Status Change */}
+                {selectedQuestions.length > 0 && (
+                  <div className="flex items-center gap-2 bg-slate-950 p-1 rounded-xl border border-slate-700">
+                    <span className="text-xs text-slate-300 font-bold px-2">{selectedQuestions.length} selected</span>
+                    <select
+                      value={bulkStatus}
+                      onChange={e => setBulkStatus(e.target.value as ContentStatus)}
+                      className="p-1 bg-slate-900 text-xs text-white rounded border border-slate-600"
+                    >
+                      <option value="PUBLISHED">PUBLISHED</option>
+                      <option value="REVIEW">REVIEW</option>
+                      <option value="DRAFT">DRAFT</option>
+                      <option value="ARCHIVED">ARCHIVED</option>
+                    </select>
+                    <button
+                      type="button"
+                      onClick={handleBulkStatusChange}
+                      className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded cursor-pointer"
+                    >
+                      Apply Status
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Dense Questions Table */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                      <th className="p-3 w-8">
+                        <input
+                          type="checkbox"
+                          checked={selectedQuestions.length > 0 && selectedQuestions.length === questions.length}
+                          onChange={e => {
+                            setSelectedQuestions(e.target.checked ? questions.map(q => q.id) : []);
+                          }}
+                        />
+                      </th>
+                      <th className="p-3">Prompt</th>
+                      <th className="p-3">Type</th>
+                      <th className="p-3">Sub-strand</th>
+                      <th className="p-3">Status</th>
+                      <th className="p-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800">
+                    {questions
+                      .filter(q => statusFilter === 'ALL' || q.contentStatus === statusFilter)
+                      .filter(q => gradeFilter === 'ALL' || (q as any).gradeId === gradeFilter || q.id.toLowerCase().includes(gradeFilter.toLowerCase()))
+                      .filter(q => !searchQuestion || q.prompt.toLowerCase().includes(searchQuestion.toLowerCase()) || q.id.includes(searchQuestion))
+                      .slice(0, 30)
+                      .map(q => (
+                        <tr key={q.id} className="hover:bg-slate-850">
+                          <td className="p-3">
+                            <input
+                              type="checkbox"
+                              checked={selectedQuestions.includes(q.id)}
+                              onChange={e => {
+                                setSelectedQuestions(prev =>
+                                  e.target.checked ? [...prev, q.id] : prev.filter(id => id !== q.id)
+                                );
+                              }}
+                            />
+                          </td>
+                          <td className="p-3 font-medium text-white max-w-sm truncate" title={q.prompt}>
+                            {q.prompt}
+                          </td>
+                          <td className="p-3 font-mono text-[11px] text-slate-400">{q.type}</td>
+                          <td className="p-3 font-mono text-[11px] text-slate-400">{q.subStrandId}</td>
+                          <td className="p-3">
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              q.contentStatus === 'PUBLISHED'
+                                ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                                : q.contentStatus === 'REVIEW'
+                                ? 'bg-amber-950 text-amber-300 border border-amber-800'
+                                : 'bg-slate-800 text-slate-400'
+                            }`}>
+                              {q.contentStatus}
+                            </span>
+                          </td>
+                          <td className="p-3 text-right space-x-1">
+                            <button
+                              type="button"
+                              onClick={() => handleSetQuestionStatus(q.id, 'PUBLISHED')}
+                              className="px-2 py-1 bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 text-[10px] font-bold rounded cursor-pointer"
+                            >
+                              Publish
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSetQuestionStatus(q.id, 'ARCHIVED')}
+                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold rounded cursor-pointer"
+                            >
+                              Archive
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* 3. QUESTION ANALYTICS SECTION (Hardest questions & completion rates) */}
+          {(activeSection === 'QUESTION_ANALYTICS' || activeSection === 'FAILURES' || activeSection === 'COMPLETIONS' || activeSection === 'DAILY_ACTIVE') && (
+            <div className="space-y-6">
+              {/* Hardest Questions */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-black text-white">Hardest Questions by Failure Rate</h3>
+                  <span className="text-xs text-rose-400 font-bold">from get_admin_question_failure_rates</span>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                        <th className="p-2.5">Prompt</th>
+                        <th className="p-2.5">Sub-Strand</th>
+                        <th className="p-2.5">Attempts</th>
+                        <th className="p-2.5">Failures</th>
+                        <th className="p-2.5">Failure %</th>
+                        <th className="p-2.5">Avg Time</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800">
+                      {hardestQuestions.map(h => (
+                        <tr key={h.question_id} className="hover:bg-slate-850">
+                          <td className="p-2.5 font-medium text-white max-w-sm truncate">{h.prompt}</td>
+                          <td className="p-2.5 font-mono text-slate-400">{h.sub_strand_id}</td>
+                          <td className="p-2.5 font-mono text-slate-300">{h.total_attempts}</td>
+                          <td className="p-2.5 font-mono text-rose-400">{h.failed_attempts}</td>
+                          <td className="p-2.5 font-bold text-rose-400">
+                            {h.failure_rate_pct}%
+                            {h.failure_rate_pct >= 50 && (
+                              <span className="ml-2 inline-block px-1.5 py-0.5 rounded text-[10px] bg-rose-950 text-rose-300 border border-rose-800">
+                                High Friction
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-2.5 font-mono text-slate-400">{Math.round(h.avg_time_ms / 1000)}s</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Lesson Completion Rates */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-black text-white">Lesson Completion Rates</h3>
+                  <span className="text-xs text-emerald-400 font-bold">from get_admin_lesson_completion_rates</span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {lessonCompletions.map(c => (
+                    <div key={c.lesson_id} className="p-4 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-white text-xs">{c.lesson_id}</span>
+                        <span className="text-emerald-400 font-bold text-xs">{c.completion_rate_pct}% complete</span>
+                      </div>
+                      <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div className="bg-emerald-500 h-full rounded-full" style={{ width: `${c.completion_rate_pct}%` }} />
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] text-slate-400">
+                        <span>{c.completed_count} of {c.total_learners} learners</span>
+                        <span>Avg Score: {c.avg_score_pct}%</span>
                       </div>
                     </div>
                   ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* VIEW 6: EXECUTIVE ANALYTICS DASHBOARD */}
-      {activeTab === 'ANALYTICS' && (
-        <AnalyticsDashboard />
-      )}
-
-      {/* Modal: Create Question */}
-      {isCreateOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in overflow-y-auto">
-          <form
-            onSubmit={handleCreateQuestion}
-            className="bg-slate-900 border-2 border-purple-500/50 rounded-3xl p-6 w-full max-w-xl shadow-2xl space-y-4 my-6"
-          >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-lg font-black text-white">Create New Curriculum Question</h3>
-              <button
-                type="button"
-                onClick={() => setIsCreateOpen(false)}
-                className="text-gray-400 hover:text-white font-bold"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-xs text-gray-300 font-bold block mb-1">Type</label>
-                <select
-                  value={newType}
-                  onChange={(e) => setNewType(e.target.value as QuestionType)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white text-xs"
-                >
-                  <option value="MULTIPLE_CHOICE">Multiple Choice</option>
-                  <option value="SCENARIO">Kenyan Scenario</option>
-                  <option value="TRUE_FALSE">True / False</option>
-                  <option value="FILL_BLANK">Fill In The Blank</option>
-                </select>
-              </div>
-              <div>
-                <label className="text-xs text-gray-300 font-bold block mb-1">Difficulty</label>
-                <select
-                  value={newDifficulty}
-                  onChange={(e) => setNewDifficulty(e.target.value as DifficultyLevel)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white text-xs"
-                >
-                  <option value="BEGINNER">BEGINNER</option>
-                  <option value="EASY">EASY</option>
-                  <option value="MEDIUM">MEDIUM</option>
-                  <option value="ADVANCED">ADVANCED</option>
-                  <option value="MASTERY">MASTERY</option>
-                </select>
+                </div>
               </div>
             </div>
+          )}
 
-            <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Question Prompt</label>
-              <textarea
-                required
-                rows={2}
-                value={newPrompt}
-                onChange={(e) => setNewPrompt(e.target.value)}
-                placeholder="e.g. Amina has 4 rows of 5 seedlings..."
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs"
-              />
+          {/* 4. REPORTS QUEUE SECTION */}
+          {activeSection === 'REPORTS' && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-black text-white">Learner Problem Reports</h3>
+                <div className="flex gap-1.5">
+                  {(['OPEN', 'RESOLVED', 'DISMISSED', 'ALL'] as const).map(st => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => {
+                        setReportFilter(st);
+                        loadReports(st);
+                      }}
+                      className={`px-3 py-1 rounded-lg text-xs font-bold cursor-pointer ${
+                        reportFilter === st ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {st}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                {reports.map(rep => (
+                  <div key={rep.report_id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-white text-xs">{rep.prompt}</span>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                        rep.status === 'OPEN' ? 'bg-rose-950 text-rose-300 border border-rose-800' : 'bg-slate-800 text-slate-400'
+                      }`}>
+                        {rep.status}
+                      </span>
+                    </div>
+
+                    <div className="bg-slate-950 p-3 rounded-xl text-xs text-amber-200/90 border border-amber-900/40">
+                      <strong>Learner Note: </strong>{rep.note}
+                    </div>
+
+                    {rep.status === 'OPEN' && (
+                      <div className="flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleResolveReport(rep.report_id, 'DISMISSED')}
+                          className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg cursor-pointer"
+                        >
+                          Dismiss
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleResolveReport(rep.report_id, 'RESOLVED')}
+                          className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg cursor-pointer"
+                        >
+                          Resolve & Mark Fixed
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
+          )}
 
-            <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Story Scenario (Kenyan context)</label>
-              <input
-                type="text"
-                value={newScenario}
-                onChange={(e) => setNewScenario(e.target.value)}
-                placeholder="e.g. In Nakuru County, Amina prepares the shamba bed before the rains."
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white text-xs"
-              />
+          {/* EXECUTIVE ANALYTICS SECTION (AnalyticsDashboard) */}
+          {(activeSection === 'ANALYTICS' || activeTab === 'ANALYTICS') && (
+            <div className="space-y-4">
+              <AnalyticsDashboard />
             </div>
+          )}
 
-            <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Options (Comma-separated)</label>
-              <input
-                type="text"
-                value={newOptionsText}
-                onChange={(e) => setNewOptionsText(e.target.value)}
-                placeholder="Option A, Option B, Option C, Option D"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white text-xs"
-              />
+          {/* 5. USERS SEARCH SECTION (admin_search_users, min 3 chars) */}
+          {activeSection === 'USERS' && (
+            <div className="space-y-4">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+                <label className="text-xs font-bold text-slate-300">Live User Directory Search (min 3 chars)</label>
+                <input
+                  type="text"
+                  placeholder="Type student name, parent email, or role..."
+                  value={userQuery}
+                  onChange={e => handleSearchUsers(e.target.value)}
+                  className="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                />
+              </div>
+
+              {searchingUsers ? (
+                <div className="text-center py-6 text-slate-500 text-xs">Searching user registry...</div>
+              ) : searchResults.length > 0 ? (
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                        <th className="p-3">Name</th>
+                        <th className="p-3">Email</th>
+                        <th className="p-3">Role</th>
+                        <th className="p-3">Joined</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800">
+                      {searchResults.map(u => (
+                        <tr key={u.id} className="hover:bg-slate-850">
+                          <td className="p-3 font-bold text-white">{u.name}</td>
+                          <td className="p-3 font-mono text-slate-300">{u.email}</td>
+                          <td className="p-3">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">
+                              {u.role}
+                            </span>
+                          </td>
+                          <td className="p-3 text-slate-500">{u.created_at.slice(0, 10)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : userQuery.length >= 3 ? (
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
+                  No users found matching "{userQuery}".
+                </div>
+              ) : null}
             </div>
+          )}
 
-            <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Socratic Hint (Guidance)</label>
-              <input
-                type="text"
-                required
-                value={newHint}
-                onChange={(e) => setNewHint(e.target.value)}
-                placeholder="e.g. Think of 4 groups of 5. Skip count by 5!"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white text-xs"
-              />
+          {/* 6. PAYMENTS SECTION (mpesa_payments table, failed payments highlighted) */}
+          {activeSection === 'PAYMENTS' && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-black text-white">M-Pesa Payment Transactions</h3>
+                <span className="text-xs text-slate-500">from mpesa_payments</span>
+              </div>
+
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                      <th className="p-3">Receipt / ID</th>
+                      <th className="p-3">Phone</th>
+                      <th className="p-3">Amount</th>
+                      <th className="p-3">Plan</th>
+                      <th className="p-3">Status</th>
+                      <th className="p-3">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800">
+                    {payments.map(p => (
+                      <tr key={p.id} className={p.status === 'FAILED' ? 'bg-rose-950/20' : 'hover:bg-slate-850'}>
+                        <td className="p-3 font-mono font-bold text-white">
+                          {p.mpesa_receipt_number || p.checkout_request_id}
+                        </td>
+                        <td className="p-3 font-mono text-slate-400">{p.phone_number}</td>
+                        <td className="p-3 font-bold text-emerald-400">KES {p.amount_kes}</td>
+                        <td className="p-3 font-mono text-slate-300">{p.plan_id || 'SUBSCRIPTION'}</td>
+                        <td className="p-3">
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            p.status === 'SUCCESS'
+                              ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                              : 'bg-rose-950 text-rose-300 border border-rose-800'
+                          }`}>
+                            {p.status}
+                          </span>
+                          {p.failure_reason && (
+                            <p className="text-[10px] text-rose-400 mt-1 max-w-xs">{p.failure_reason}</p>
+                          )}
+                        </td>
+                        <td className="p-3 text-slate-500">{p.created_at.slice(0, 16).replace('T', ' ')}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
+          )}
 
-            <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Explanation</label>
-              <input
-                type="text"
-                required
-                value={newExplanation}
-                onChange={(e) => setNewExplanation(e.target.value)}
-                placeholder="e.g. 4 rows multiplied by 5 seedlings equals 20 seedlings in total."
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white text-xs"
-              />
-            </div>
+          {/* 7. GAME SETTINGS (XP & Hearts values) */}
+          {activeSection === 'GAME_SETTINGS' && gameSettings && (
+            <form onSubmit={handleSaveGameSettings} className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 max-w-xl">
+              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div>
+                  <h3 className="text-sm font-black text-white">Game Reward & Hearts Calibration</h3>
+                  <p className="text-xs text-slate-500">Configure gamification rates across child sessions</p>
+                </div>
+                {settingsSavedMsg && (
+                  <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2 py-1 rounded">
+                    ✓ Saved!
+                  </span>
+                )}
+              </div>
 
-            <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Kenyan Cultural Context</label>
-              <input
-                type="text"
-                value={newContext}
-                onChange={(e) => setNewContext(e.target.value)}
-                placeholder="e.g. Sukuma wiki is grown widely across all 47 counties."
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2 text-white text-xs"
-              />
-            </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Base XP per Correct</label>
+                  <input
+                    type="number"
+                    min="1"
+                    value={gameSettings.baseXpPerCorrect}
+                    onChange={e => setGameSettings({ ...gameSettings, baseXpPerCorrect: Number(e.target.value) })}
+                    className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white font-bold"
+                  />
+                </div>
 
-            <div className="flex items-center justify-end gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => setIsCreateOpen(false)}
-                className="px-4 py-2 text-xs text-gray-400 hover:text-white"
-              >
-                Cancel
-              </button>
+                <div>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Speed Bonus XP</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={gameSettings.speedBonusXp}
+                    onChange={e => setGameSettings({ ...gameSettings, speedBonusXp: Number(e.target.value) })}
+                    className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Max Hearts</label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="10"
+                    value={gameSettings.maxHearts}
+                    onChange={e => setGameSettings({ ...gameSettings, maxHearts: Number(e.target.value) })}
+                    className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Heart Recharge (Minutes)</label>
+                  <input
+                    type="number"
+                    min="5"
+                    value={gameSettings.heartRegenMinutes}
+                    onChange={e => setGameSettings({ ...gameSettings, heartRegenMinutes: Number(e.target.value) })}
+                    className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white font-bold"
+                  />
+                </div>
+              </div>
+
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-black text-xs cursor-pointer"
+                disabled={savingSettings}
+                className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl cursor-pointer"
               >
-                Save & Add to Pipeline
+                {savingSettings ? 'Saving...' : 'Update Game Settings'}
               </button>
-            </div>
-          </form>
-        </div>
-      )}
+            </form>
+          )}
 
-      {/* Modal: Bulk Content Import */}
-      <BulkContentImportModal
-        isOpen={isImportOpen}
-        onClose={() => setIsImportOpen(false)}
-        onImportSuccess={() => {
-          loadQuestions();
-        }}
-      />
+          {/* 8. NOTIFICATIONS SECTION */}
+          {activeSection === 'NOTIFICATIONS' && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-black text-white">Parent & Learner Notification Campaigns</h3>
+                  <p className="text-xs text-slate-500">Draft push and SMS notification broadcasts</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsNewCampaignOpen(!isNewCampaignOpen)}
+                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl cursor-pointer"
+                >
+                  + New Campaign
+                </button>
+              </div>
+
+              {isNewCampaignOpen && (
+                <form onSubmit={handleCreateCampaign} className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3 max-w-xl">
+                  <h4 className="text-xs font-bold text-white">Create Notification Draft</h4>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-400 block mb-1">Title</label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="e.g. End of Term Revision is Open!"
+                      value={newCampaignTitle}
+                      onChange={e => setNewCampaignTitle(e.target.value)}
+                      className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-bold text-slate-400 block mb-1">Message Body</label>
+                    <textarea
+                      required
+                      rows={3}
+                      placeholder="Enter SMS or Push notification text..."
+                      value={newCampaignBody}
+                      onChange={e => setNewCampaignBody(e.target.value)}
+                      className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <label className="text-[11px] font-bold text-slate-400 block mb-1">Channel</label>
+                      <select
+                        value={newCampaignChannel}
+                        onChange={e => setNewCampaignChannel(e.target.value as any)}
+                        className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                      >
+                        <option value="PUSH">App Push Notification</option>
+                        <option value="SMS">SMS Message</option>
+                        <option value="BOTH">Both Push & SMS</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-bold text-slate-400 block mb-1">Audience</label>
+                      <select
+                        value={newCampaignAudience}
+                        onChange={e => setNewCampaignAudience(e.target.value as any)}
+                        className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                      >
+                        <option value="ALL_PARENTS">All Registered Parents</option>
+                        <option value="ACTIVE_LEARNERS">Active Learners (Past 7d)</option>
+                        <option value="INACTIVE_7_DAYS">Inactive Learners (&gt;7d)</option>
+                        <option value="GRADE_4_PARENTS">Grade 4 Parents Only</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="flex justify-end gap-2 pt-2">
+                    <button type="button" onClick={() => setIsNewCampaignOpen(false)} className="px-3 py-1 text-xs text-slate-400">Cancel</button>
+                    <button type="submit" className="px-4 py-1.5 bg-emerald-600 text-white font-bold text-xs rounded-lg">Save Draft</button>
+                  </div>
+                </form>
+              )}
+
+              <div className="space-y-3">
+                {campaigns.map(camp => (
+                  <div key={camp.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-bold text-white">{camp.title}</span>
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                          {camp.channel} • {camp.audience}
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-400">{camp.body}</p>
+                    </div>
+                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-emerald-400">
+                      {camp.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 9. ROLES AND AUDIT LOG (super_admin only) */}
+          {activeSection === 'ROLES_AUDIT' && (
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-sm font-black text-white">Immutable Admin Audit Trail</h3>
+                  <span className="text-xs text-purple-400 font-bold">super_admin privilege</span>
+                </div>
+              </div>
+
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                      <th className="p-3">Admin</th>
+                      <th className="p-3">Action</th>
+                      <th className="p-3">Target</th>
+                      <th className="p-3">Details</th>
+                      <th className="p-3">Timestamp</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800">
+                    {auditLogs.map(log => (
+                      <tr key={log.id} className="hover:bg-slate-850">
+                        <td className="p-3 font-bold text-white">{log.admin_name}</td>
+                        <td className="p-3 font-mono text-emerald-400">{log.action}</td>
+                        <td className="p-3 font-mono text-slate-300">{log.target_entity}</td>
+                        <td className="p-3 text-slate-400">{log.details}</td>
+                        <td className="p-3 text-slate-500">{log.created_at.slice(0, 16).replace('T', ' ')}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   );
 };

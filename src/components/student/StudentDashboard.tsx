@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { StudentProfile, Grade, User } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
@@ -9,6 +9,7 @@ import { PracticeHubView } from '../practice/PracticeHubView.js';
 import { DukaniShopView } from '../shop/DukaniShopView.js';
 import { MeProfileView } from './MeProfileView.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
+import { parentService, ParentControlsRecord } from '../../services/parentService.js';
 
 interface Props {
   student: StudentProfile;
@@ -27,6 +28,29 @@ interface Props {
   onNavigateLegal?: (doc: 'privacy' | 'terms') => void;
   isGuestMode?: boolean;
   onOpenLogin?: () => void;
+  refreshControlsKey?: number;
+}
+
+/**
+ * Checks if current time is within quiet hours.
+ * Handles ranges crossing midnight (e.g. 21:00 to 06:00) as well as daytime ranges (e.g. 13:00 to 15:00).
+ */
+export function isWithinQuietHours(startStr?: string | null, endStr?: string | null): boolean {
+  if (!startStr || !endStr) return false;
+  const now = new Date();
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+  const [sH, sM] = startStr.split(':').map(Number);
+  const [eH, eM] = endStr.split(':').map(Number);
+  const startMin = sH * 60 + (sM || 0);
+  const endMin = eH * 60 + (eM || 0);
+
+  if (startMin <= endMin) {
+    return currentMinutes >= startMin && currentMinutes < endMin;
+  } else {
+    // Crosses midnight (e.g. 21:00 to 06:00)
+    return currentMinutes >= startMin || currentMinutes < endMin;
+  }
 }
 
 export const StudentDashboard: React.FC<Props> = ({
@@ -45,10 +69,50 @@ export const StudentDashboard: React.FC<Props> = ({
   onOpenTutor,
   onNavigateLegal,
   isGuestMode = false,
-  onOpenLogin
+  onOpenLogin,
+  refreshControlsKey = 0
 }) => {
   const [currentTab, setCurrentTab] = useState<AppTab>('LEARN');
   const [isTutorOpen, setIsTutorOpen] = useState(false);
+
+  // Parent Controls & Daily Minutes state
+  const [parentControls, setParentControls] = useState<ParentControlsRecord | null>(null);
+  const [todayMinutes, setTodayMinutes] = useState<number>(0);
+  const [isDailyLimitReached, setIsDailyLimitReached] = useState<boolean>(false);
+  const [isQuietHoursActive, setIsQuietHoursActive] = useState<boolean>(false);
+
+  useEffect(() => {
+    evaluateParentControls();
+  }, [student.id, refreshControlsKey]);
+
+  const evaluateParentControls = async () => {
+    try {
+      const [ctrlRes, minutes] = await Promise.all([
+        parentService.getParentControls(student.id),
+        parentService.getMyTodayMinutes(student.id)
+      ]);
+
+      const ctrl = ctrlRes.controls;
+      setParentControls(ctrl);
+      setTodayMinutes(minutes);
+
+      // 1. Enforce Daily Time Limit
+      if (ctrl?.daily_limit_minutes && ctrl.daily_limit_minutes > 0) {
+        setIsDailyLimitReached(minutes >= ctrl.daily_limit_minutes);
+      } else {
+        setIsDailyLimitReached(false);
+      }
+
+      // 2. Enforce Quiet Hours
+      if (ctrl?.quiet_hours_enabled) {
+        setIsQuietHoursActive(isWithinQuietHours(ctrl.quiet_hours_start, ctrl.quiet_hours_end));
+      } else {
+        setIsQuietHoursActive(false);
+      }
+    } catch (err) {
+      console.warn('[StudentDashboard] Error evaluating parent controls:', err);
+    }
+  };
 
   const currentGrade = grades.find(g => g.id === student.gradeId) || grades[1] || grades[0];
 
@@ -59,6 +123,89 @@ export const StudentDashboard: React.FC<Props> = ({
       setIsTutorOpen(true);
     }
   };
+
+  // Friendly Blockers for Parent Controls
+  if (isDailyLimitReached) {
+    return (
+      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
+        <div className="w-20 h-20 rounded-3xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-5xl shadow-xl shadow-amber-950/50">
+          🌟
+        </div>
+        <div className="space-y-2 max-w-md">
+          <span className="text-xs font-black uppercase text-amber-400 tracking-wider">
+            Daily Goal Complete
+          </span>
+          <h1 className="text-2xl font-black text-white">
+            Great job today, see you tomorrow!
+          </h1>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            You've completed your daily learning time ({parentControls?.daily_limit_minutes} minutes) set by your parent. Rest your eyes, play outside, and come back tomorrow to level up!
+          </p>
+        </div>
+        <div className="flex items-center gap-3 pt-2">
+          {onOpenAuthModal && (
+            <button
+              type="button"
+              onClick={onOpenAuthModal}
+              className="px-4 py-2 bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 rounded-xl"
+            >
+              Parent Unlock
+            </button>
+          )}
+          {onLogout && (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="px-4 py-2 bg-emerald-600 text-xs font-bold text-white rounded-xl"
+            >
+              Log Out
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  if (isQuietHoursActive) {
+    return (
+      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
+        <div className="w-20 h-20 rounded-3xl bg-indigo-500/20 border-2 border-indigo-400 flex items-center justify-center text-5xl shadow-xl shadow-indigo-950/50">
+          🌙
+        </div>
+        <div className="space-y-2 max-w-md">
+          <span className="text-xs font-black uppercase text-indigo-400 tracking-wider">
+            Bedtime / Quiet Hours
+          </span>
+          <h1 className="text-2xl font-black text-white">
+            It's quiet time! Jifuno is resting.
+          </h1>
+          <p className="text-xs text-slate-300 leading-relaxed">
+            Your parent has set quiet hours from {parentControls?.quiet_hours_start} to {parentControls?.quiet_hours_end}. Time for sweet dreams, sleep, or reading a story book offline!
+          </p>
+        </div>
+        <div className="flex items-center gap-3 pt-2">
+          {onOpenAuthModal && (
+            <button
+              type="button"
+              onClick={onOpenAuthModal}
+              className="px-4 py-2 bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 rounded-xl"
+            >
+              Parent Unlock
+            </button>
+          )}
+          {onLogout && (
+            <button
+              type="button"
+              onClick={onLogout}
+              className="px-4 py-2 bg-emerald-600 text-xs font-bold text-white rounded-xl"
+            >
+              Log Out
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="w-full min-h-screen bg-slate-950 text-gray-100 flex flex-col md:flex-row relative">
@@ -106,6 +253,7 @@ export const StudentDashboard: React.FC<Props> = ({
                   gradeId={student.gradeId}
                   onStartQuest={onStartMission}
                   language={language}
+                  hiddenSubjectIds={parentControls?.hidden_subject_ids || []}
                 />
               </motion.div>
             )}
@@ -151,19 +299,15 @@ export const StudentDashboard: React.FC<Props> = ({
                   student={student}
                   currentUser={currentUser}
                   grades={grades}
-                  onGradeChange={newGradeId => {
-                    if (onGradeChange) onGradeChange(newGradeId);
-                  }}
+                  onGradeChange={onGradeChange || (() => {})}
+                  onStudentUpdated={onStudentUpdated}
+                  onOpenTutor={handleOpenTutor}
                   language={language}
                   onToggleLanguage={onToggleLanguage || (() => {})}
                   isMuted={isMuted}
                   onToggleMute={onToggleMute || (() => {})}
-                  onStudentUpdated={onStudentUpdated}
                   onLogout={onLogout || (() => {})}
                   onOpenAuthModal={onOpenAuthModal || (() => {})}
-                  onOpenTutor={handleOpenTutor}
-                  onStartMission={onStartMission}
-                  onOpenShop={() => setCurrentTab('SHOP')}
                   onNavigateLegal={onNavigateLegal}
                 />
               </motion.div>
@@ -172,12 +316,12 @@ export const StudentDashboard: React.FC<Props> = ({
         </main>
       </div>
 
-      {/* Internal AI Tutor Modal fallback */}
+      {/* Socratic AI Tutor Modal */}
       <AITutorModal
         isOpen={isTutorOpen}
         onClose={() => setIsTutorOpen(false)}
         studentName={student.fullName}
-        gradeName={currentGrade.name}
+        gradeName={currentGrade?.name}
       />
     </div>
   );
