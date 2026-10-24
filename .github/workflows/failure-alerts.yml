@@ -1,0 +1,137 @@
+name: Failure alerts
+
+# Free alerts: when CI fails, or Vercel reports a failed deployment, this opens a GitHub issue
+# with the error already included (GitHub then emails you). The issue closes by itself once the
+# same branch goes green again. To get it fixed, tell Claude: "fix the failing build in GARDIS0N/jifuno".
+#
+# No secrets or paid services needed.
+
+on:
+  workflow_run:
+    workflows: ['CI and Content Integrity Audit']
+    types: [completed]
+  deployment_status:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+jobs:
+  ci:
+    if: >-
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Collect the end of the failing log
+        if: github.event.workflow_run.conclusion == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --log-failed 2>&1 | tail -n 60 > failed.log || true
+
+      - name: Open, update or close the CI issue
+        uses: actions/github-script@v9
+        env:
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        with:
+          script: |
+            const fs = require('fs');
+            const { BRANCH, SHA, RUN_URL, CONCLUSION } = process.env;
+            const label = 'ci-failure';
+            const marker = `<!-- branch:${BRANCH} -->`;
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', labels: label, per_page: 100
+            });
+            const existing = open.find(i => (i.body || '').includes(marker));
+
+            if (CONCLUSION === 'success') {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  ...context.repo, issue_number: existing.number,
+                  body: `CI is passing again on \`${BRANCH}\` (${SHA.slice(0, 7)}). Closing.`
+                });
+                await github.rest.issues.update({ ...context.repo, issue_number: existing.number, state: 'closed' });
+              }
+              return;
+            }
+
+            let log = '';
+            try { log = fs.readFileSync('failed.log', 'utf8').replace(/```/g, "'''"); } catch (e) {}
+            const fence = '```';
+            const details = `Commit \`${SHA.slice(0, 7)}\` on \`${BRANCH}\`\n\n[Full run](${RUN_URL})\n\n` +
+              (log ? `Last lines of the failing step:\n\n${fence}\n${log}\n${fence}\n` : '');
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                ...context.repo, issue_number: existing.number, body: `Still failing.\n\n${details}`
+              });
+            } else {
+              await github.rest.issues.create({
+                ...context.repo,
+                title: `CI failing on ${BRANCH}`,
+                labels: [label],
+                body: `${marker}\n${details}\nTo get it fixed, tell Claude: "fix the failing build in GARDIS0N/jifuno".`
+              });
+            }
+
+  vercel:
+    if: >-
+      github.event_name == 'deployment_status' &&
+      github.event.deployment_status.creator.login == 'vercel[bot]' &&
+      (github.event.deployment_status.state == 'failure' ||
+       github.event.deployment_status.state == 'error' ||
+       github.event.deployment_status.state == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open, update or close the Vercel issue
+        uses: actions/github-script@v9
+        env:
+          REF: ${{ github.event.deployment.ref }}
+          SHA: ${{ github.event.deployment.sha }}
+          ENVIRONMENT: ${{ github.event.deployment_status.environment }}
+          STATE: ${{ github.event.deployment_status.state }}
+          TARGET_URL: ${{ github.event.deployment_status.target_url }}
+        with:
+          script: |
+            const { REF, SHA, ENVIRONMENT, STATE, TARGET_URL } = process.env;
+            const label = 'vercel-failure';
+            const marker = `<!-- ref:${REF} env:${ENVIRONMENT} -->`;
+            const { data: open } = await github.rest.issues.listForRepo({
+              ...context.repo, state: 'open', labels: label, per_page: 100
+            });
+            const existing = open.find(i => (i.body || '').includes(marker));
+
+            if (STATE === 'success') {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  ...context.repo, issue_number: existing.number,
+                  body: `Vercel deployed \`${REF}\` (${SHA.slice(0, 7)}) successfully. Closing.`
+                });
+                await github.rest.issues.update({ ...context.repo, issue_number: existing.number, state: 'closed' });
+              }
+              return;
+            }
+
+            const details = `Vercel deployment **${STATE}** for \`${REF}\` (${SHA.slice(0, 7)}), environment \`${ENVIRONMENT}\`.\n\n` +
+              (TARGET_URL ? `[Open the deployment and its build log](${TARGET_URL})\n` : '');
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                ...context.repo, issue_number: existing.number, body: `Still failing.\n\n${details}`
+              });
+            } else {
+              await github.rest.issues.create({
+                ...context.repo,
+                title: `Vercel deployment failed on ${REF}`,
+                labels: [label],
+                body: `${marker}\n${details}\nTip: paste the end of the build log into the chat with Claude, or say "fix the failing Vercel build in GARDIS0N/jifuno".`
+              });
+            }
