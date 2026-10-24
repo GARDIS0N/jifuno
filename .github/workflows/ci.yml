@@ -17,7 +17,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
           cache: 'npm'
 
       # Fails on NEW tables/RPCs the code uses that no migration creates (see scripts/health_known_gaps.json)
