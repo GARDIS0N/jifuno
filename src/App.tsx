@@ -143,9 +143,10 @@ function getInitialRoleOverride(): UserRole | null {
       return r as UserRole;
     }
     const path = window.location.pathname.toLowerCase();
-    if (path === '/parent' || path.startsWith('/parent/')) return 'PARENT';
-    if (path === '/admin' || path.startsWith('/admin/')) return 'ADMIN';
-    if (path === '/teacher' || path.startsWith('/teacher/')) return 'TEACHER';
+    const hash = (window.location.hash || '').toLowerCase();
+    if (path === '/parent' || path.startsWith('/parent/') || hash === '#parent') return 'PARENT';
+    if (path === '/admin' || path.startsWith('/admin/') || hash === '#admin') return 'ADMIN';
+    if (path === '/teacher' || path.startsWith('/teacher/') || hash === '#teacher') return 'TEACHER';
   } catch {}
   return null;
 }
@@ -332,6 +333,30 @@ export function App() {
       ]);
 
       setGrades(gRes.grades);
+
+      // Check role override first (e.g. ?role=parent, ?role=admin, #parent, #admin, /parent, /admin)
+      const roleOverride = getInitialRoleOverride();
+      if (roleOverride) {
+        if (roleOverride === 'PARENT') {
+          setCurrentUser(DEFAULT_PARENT_USER);
+        } else if (roleOverride === 'ADMIN') {
+          setCurrentUser(DEFAULT_ADMIN_USER);
+        } else if (roleOverride === 'TEACHER') {
+          setCurrentUser({
+            id: 'user-teacher-demo',
+            name: 'Mwalimu Otieno',
+            email: 'teacher@jifuno.ke',
+            role: 'TEACHER',
+            avatar: 'giraffe',
+            createdAt: '2026-09-01T08:00:00Z'
+          });
+        } else {
+          setCurrentUser(DEFAULT_STUDENT_USER);
+          setStudentProfile(DEFAULT_STUDENT_PROFILE);
+        }
+        setCurrentView('DASHBOARD');
+        return;
+      }
 
       // Check active Supabase authenticated session
       if (session?.user) {
@@ -527,54 +552,150 @@ export function App() {
   // 1. Full-screen Duolingo onboarding flow for new visitors or midway resumers
   if (currentView === 'ONBOARDING') {
     return (
-      <OnboardingFlow
-        onCompleteOnboarding={handleCompleteOnboarding}
-        onOpenLogin={() => setCurrentView('LOGIN')}
-        language={uiLanguage}
-        onNavigateLegal={(doc) => navigateToLegal(doc)}
-      />
+      <div className="min-h-screen bg-slate-950 flex flex-col">
+        {/* Top Fast Portal Access Bar */}
+        <div className="bg-slate-900 border-b border-emerald-950 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
+          <div className="flex items-center gap-2">
+            <span className="font-black text-white tracking-tight">🇰🇪 Jifuno</span>
+            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setCurrentUser(DEFAULT_PARENT_USER);
+                setCurrentView('DASHBOARD');
+              }}
+              className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
+            >
+              👨‍👩‍👧 Parent Dashboard
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setCurrentUser(DEFAULT_ADMIN_USER);
+                setCurrentView('DASHBOARD');
+              }}
+              className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
+            >
+              🦅 Admin Dashboard
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setCurrentUser(DEFAULT_STUDENT_USER);
+                setStudentProfile(DEFAULT_STUDENT_PROFILE);
+                setCurrentView('DASHBOARD');
+              }}
+              className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+            >
+              🐆 Learner Demo
+            </button>
+          </div>
+        </div>
+
+        <div className="flex-1">
+          <OnboardingFlow
+            onCompleteOnboarding={handleCompleteOnboarding}
+            onOpenLogin={() => setCurrentView('LOGIN')}
+            language={uiLanguage}
+            onNavigateLegal={(doc) => navigateToLegal(doc)}
+          />
+        </div>
+      </div>
     );
   }
 
   // 2. Full-screen login page
   if (currentView === 'LOGIN') {
     return (
-      <LoginPage
-        currentUser={currentUser}
-        grades={grades}
-        onLoginSuccess={(user) => {
-          setIsGuestMode(false);
-          try {
-            sessionStorage.removeItem('jifuno_guest_mode');
-          } catch {}
-          setCurrentUser(user);
-          markOnboardingCompleted();
-          if (user.studentProfileId) {
-            cbeApi.getStudentStats(user.studentProfileId).then(res => {
-              if (res.student) {
-                setStudentProfile(res.student);
-                setSelectedGradeId(res.student.gradeId);
-                savePersistedUserProfile(user, res.student);
+      <div className="min-h-screen bg-slate-950 flex flex-col">
+        {/* Top Fast Portal Access Bar */}
+        <div className="bg-slate-900 border-b border-emerald-950 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
+          <div className="flex items-center gap-2">
+            <span className="font-black text-white tracking-tight">🇰🇪 Jifuno</span>
+            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setCurrentUser(DEFAULT_PARENT_USER);
+                setCurrentView('DASHBOARD');
+              }}
+              className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
+            >
+              👨‍👩‍👧 Parent Dashboard
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setCurrentUser(DEFAULT_ADMIN_USER);
+                setCurrentView('DASHBOARD');
+              }}
+              className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
+            >
+              🦅 Admin Dashboard
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setCurrentUser(DEFAULT_STUDENT_USER);
+                setStudentProfile(DEFAULT_STUDENT_PROFILE);
+                setCurrentView('DASHBOARD');
+              }}
+              className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+            >
+              🐆 Learner Demo
+            </button>
+          </div>
+        </div>
+
+        <div className="flex-1">
+          <LoginPage
+            currentUser={currentUser}
+            grades={grades}
+            onLoginSuccess={(user) => {
+              setIsGuestMode(false);
+              try {
+                sessionStorage.removeItem('jifuno_guest_mode');
+              } catch {}
+              setCurrentUser(user);
+              markOnboardingCompleted();
+              if (user.studentProfileId) {
+                cbeApi.getStudentStats(user.studentProfileId).then(res => {
+                  if (res.student) {
+                    setStudentProfile(res.student);
+                    setSelectedGradeId(res.student.gradeId);
+                    savePersistedUserProfile(user, res.student);
+                  }
+                }).catch(() => {});
               }
-            }).catch(() => {});
-          }
-          setCurrentView('DASHBOARD');
-        }}
-        onCancel={() => {
-          setIsGuestMode(true);
-          try {
-            sessionStorage.setItem('jifuno_guest_mode', 'true');
-          } catch {}
-          const persisted = getPersistedUserProfile();
-          const demoUser = persisted.user || DEFAULT_STUDENT_USER;
-          const demoProfile = persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
-          setCurrentUser(demoUser);
-          setStudentProfile(demoProfile);
-          setSelectedGradeId(demoProfile.gradeId);
-          setCurrentView('DASHBOARD');
-        }}
-        onNavigateLegal={(doc) => navigateToLegal(doc)}
-      />
+              setCurrentView('DASHBOARD');
+            }}
+            onCancel={() => {
+              setIsGuestMode(true);
+              try {
+                sessionStorage.setItem('jifuno_guest_mode', 'true');
+              } catch {}
+              const persisted = getPersistedUserProfile();
+              const demoUser = persisted.user || DEFAULT_STUDENT_USER;
+              const demoProfile = persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
+              setCurrentUser(demoUser);
+              setStudentProfile(demoProfile);
+              setSelectedGradeId(demoProfile.gradeId);
+              setCurrentView('DASHBOARD');
+            }}
+            onNavigateLegal={(doc) => navigateToLegal(doc)}
+          />
+        </div>
+      </div>
     );
   }
 
