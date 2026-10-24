@@ -17,8 +17,7 @@ export default async function handler(req: any, res: any) {
     res.end(
       JSON.stringify({
         error: 'Serverless handler error',
-        message: err?.message || String(err),
-        stack: err?.stack
+        message: err?.message || String(err)
       })
     );
   }

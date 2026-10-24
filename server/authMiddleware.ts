@@ -48,24 +48,29 @@ function getSupabaseAnonKey(): string {
 }
 
 export function createScopedSupabaseClient(token?: string): SupabaseClient | null {
-  const url = getSupabaseUrl();
-  const key = getSupabaseAnonKey();
-  if (!url || !key) return null;
+  if (!isSupabaseConfigured()) return null;
+  const url = getSupabaseUrl().trim().replace(/^['"]|['"]$/g, '');
+  const key = getSupabaseAnonKey().trim().replace(/^['"]|['"]$/g, '');
+  if (!url || !key || !/^https?:\/\//i.test(url)) return null;
 
-  return createClient(url, key, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-      detectSessionInUrl: false
-    },
-    global: token
-      ? {
-          headers: {
-            Authorization: `Bearer ${token}`
+  try {
+    return createClient(url, key, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false
+      },
+      global: token
+        ? {
+            headers: {
+              Authorization: `Bearer ${token}`
+            }
           }
-        }
-      : undefined
-  });
+        : undefined
+    });
+  } catch {
+    return null;
+  }
 }
 
 /**

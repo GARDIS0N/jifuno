@@ -13,27 +13,43 @@ import {
   DailyLessonUsage
 } from '../src/types/subscription.js';
 
-const supabaseUrl =
+const rawServerSupabaseUrl =
   (typeof process !== 'undefined' ? (process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL) : '') || '';
+const supabaseUrl = rawServerSupabaseUrl.trim().replace(/^['"]|['"]$/g, '');
 
-const supabaseServiceKey =
+const rawServiceKey =
   (typeof process !== 'undefined'
     ? (process.env?.SUPABASE_SERVICE_ROLE_KEY ||
        process.env?.SUPABASE_SERVICE_KEY ||
        process.env?.SUPABASE_ANON_KEY ||
        process.env?.VITE_SUPABASE_ANON_KEY)
     : '') || '';
+const supabaseServiceKey = rawServiceKey.trim().replace(/^['"]|['"]$/g, '');
 
-export const supabaseServer: SupabaseClient =
-  supabaseUrl && supabaseServiceKey
-    ? createClient(supabaseUrl, supabaseServiceKey, {
+function initServerSupabaseClient(): SupabaseClient {
+  if (
+    /^https?:\/\/[a-z0-9.-]+/i.test(supabaseUrl) &&
+    !supabaseUrl.includes('your-project') &&
+    supabaseServiceKey &&
+    !supabaseServiceKey.includes('your-key') &&
+    supabaseServiceKey.length > 20
+  ) {
+    try {
+      return createClient(supabaseUrl, supabaseServiceKey, {
         auth: {
           persistSession: false,
           autoRefreshToken: false,
           detectSessionInUrl: false
         }
-      })
-    : browserSupabase;
+      });
+    } catch {
+      return browserSupabase;
+    }
+  }
+  return browserSupabase;
+}
+
+export const supabaseServer: SupabaseClient = initServerSupabaseClient();
 
 export function isPostgresPersistenceActive(): boolean {
   return isSupabaseConfigured() && process.env.NODE_ENV !== 'test';

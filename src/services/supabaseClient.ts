@@ -1,40 +1,52 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
-const rawSupabaseUrl = 
+const rawSupabaseUrl = (
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) || 
   (typeof process !== 'undefined' ? (process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL) : '') ||
-  '';
+  ''
+).trim().replace(/^['"]|['"]$/g, '');
 
-const rawSupabaseAnonKey = 
+const rawSupabaseAnonKey = (
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_ANON_KEY) || 
   (typeof process !== 'undefined' ? (process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY) : '') ||
-  '';
+  ''
+).trim().replace(/^['"]|['"]$/g, '');
 
 export const isSupabaseConfigured = (): boolean => {
   return Boolean(
     rawSupabaseUrl && 
-    rawSupabaseUrl.startsWith('https://') && 
+    /^https?:\/\/[a-z0-9.-]+/i.test(rawSupabaseUrl) &&
+    !rawSupabaseUrl.includes('your-project') &&
     rawSupabaseAnonKey && 
     !rawSupabaseAnonKey.includes('your-key') &&
     rawSupabaseAnonKey.length > 20
   );
 };
 
-export const supabase: SupabaseClient = isSupabaseConfigured()
-  ? createClient(rawSupabaseUrl, rawSupabaseAnonKey, {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    })
-  : createClient('https://unconfigured.supabase.co', 'unconfigured-anon-key', {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false
-      }
-    });
+function createSafeBrowserSupabaseClient(): SupabaseClient {
+  if (isSupabaseConfigured()) {
+    try {
+      return createClient(rawSupabaseUrl, rawSupabaseAnonKey, {
+        auth: {
+          persistSession: true,
+          autoRefreshToken: true,
+          detectSessionInUrl: true
+        }
+      });
+    } catch {
+      // Fall through to unconfigured client
+    }
+  }
+  return createClient('https://unconfigured.supabase.co', 'unconfigured-anon-key', {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false
+    }
+  });
+}
+
+export const supabase: SupabaseClient = createSafeBrowserSupabaseClient();
 
 // --- Supabase Authentication Utilities ---
 
