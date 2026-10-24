@@ -43037,17 +43037,23 @@ function evaluateLearnerEntitlement(params) {
 var rawSupabaseUrl = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
 var rawSupabaseAnonKey = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
 var isSupabaseConfigured = () => {
-	return Boolean(rawSupabaseUrl && rawSupabaseUrl.startsWith("https://") && rawSupabaseAnonKey && !rawSupabaseAnonKey.includes("your-key") && rawSupabaseAnonKey.length > 20);
+	return Boolean(rawSupabaseUrl && /^https?:\/\/[a-z0-9.-]+/i.test(rawSupabaseUrl) && !rawSupabaseUrl.includes("your-project") && rawSupabaseAnonKey && !rawSupabaseAnonKey.includes("your-key") && rawSupabaseAnonKey.length > 20);
 };
-var supabase = isSupabaseConfigured() ? createClient(rawSupabaseUrl, rawSupabaseAnonKey, { auth: {
-	persistSession: true,
-	autoRefreshToken: true,
-	detectSessionInUrl: true
-} }) : createClient("https://unconfigured.supabase.co", "unconfigured-anon-key", { auth: {
-	persistSession: false,
-	autoRefreshToken: false,
-	detectSessionInUrl: false
-} });
+function createSafeBrowserSupabaseClient() {
+	if (isSupabaseConfigured()) try {
+		return createClient(rawSupabaseUrl, rawSupabaseAnonKey, { auth: {
+			persistSession: true,
+			autoRefreshToken: true,
+			detectSessionInUrl: true
+		} });
+	} catch {}
+	return createClient("https://unconfigured.supabase.co", "unconfigured-anon-key", { auth: {
+		persistSession: false,
+		autoRefreshToken: false,
+		detectSessionInUrl: false
+	} });
+}
+var supabase = createSafeBrowserSupabaseClient();
 //#endregion
 //#region server/postgresStore.ts
 /**
@@ -43055,13 +43061,21 @@ var supabase = isSupabaseConfigured() ? createClient(rawSupabaseUrl, rawSupabase
 * Uses Supabase connection pooling / REST client to prevent connection exhaustion in serverless.
 * In test mode (NODE_ENV=test) or when offline, falls back to in-memory/JSON store.
 */
-var supabaseUrl = (typeof process !== "undefined" ? process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL : "") || "";
-var supabaseServiceKey = (typeof process !== "undefined" ? process.env?.SUPABASE_SERVICE_ROLE_KEY || process.env?.SUPABASE_SERVICE_KEY || process.env?.SUPABASE_ANON_KEY || process.env?.VITE_SUPABASE_ANON_KEY : "") || "";
-var supabaseServer = supabaseUrl && supabaseServiceKey ? createClient(supabaseUrl, supabaseServiceKey, { auth: {
-	persistSession: false,
-	autoRefreshToken: false,
-	detectSessionInUrl: false
-} }) : supabase;
+var supabaseUrl = ((typeof process !== "undefined" ? process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL : "") || "").trim().replace(/^['"]|['"]$/g, "");
+var supabaseServiceKey = ((typeof process !== "undefined" ? process.env?.SUPABASE_SERVICE_ROLE_KEY || process.env?.SUPABASE_SERVICE_KEY || process.env?.SUPABASE_ANON_KEY || process.env?.VITE_SUPABASE_ANON_KEY : "") || "").trim().replace(/^['"]|['"]$/g, "");
+function initServerSupabaseClient() {
+	if (/^https?:\/\/[a-z0-9.-]+/i.test(supabaseUrl) && !supabaseUrl.includes("your-project") && supabaseServiceKey && !supabaseServiceKey.includes("your-key") && supabaseServiceKey.length > 20) try {
+		return createClient(supabaseUrl, supabaseServiceKey, { auth: {
+			persistSession: false,
+			autoRefreshToken: false,
+			detectSessionInUrl: false
+		} });
+	} catch {
+		return supabase;
+	}
+	return supabase;
+}
+var supabaseServer = initServerSupabaseClient();
 function isPostgresPersistenceActive() {
 	return isSupabaseConfigured() && process.env.NODE_ENV !== "test";
 }
@@ -46010,17 +46024,22 @@ function getSupabaseAnonKey() {
 	return (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
 }
 function createScopedSupabaseClient(token) {
-	const url = getSupabaseUrl();
-	const key = getSupabaseAnonKey();
-	if (!url || !key) return null;
-	return createClient(url, key, {
-		auth: {
-			persistSession: false,
-			autoRefreshToken: false,
-			detectSessionInUrl: false
-		},
-		global: token ? { headers: { Authorization: `Bearer ${token}` } } : void 0
-	});
+	if (!isSupabaseConfigured()) return null;
+	const url = getSupabaseUrl().trim().replace(/^['"]|['"]$/g, "");
+	const key = getSupabaseAnonKey().trim().replace(/^['"]|['"]$/g, "");
+	if (!url || !key || !/^https?:\/\//i.test(url)) return null;
+	try {
+		return createClient(url, key, {
+			auth: {
+				persistSession: false,
+				autoRefreshToken: false,
+				detectSessionInUrl: false
+			},
+			global: token ? { headers: { Authorization: `Bearer ${token}` } } : void 0
+		});
+	} catch {
+		return null;
+	}
 }
 /**
 * Authentication Middleware:
