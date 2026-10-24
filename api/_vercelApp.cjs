@@ -1,11 +1,11 @@
-import express from "express";
-import dotenv from "dotenv";
-import crypto from "crypto";
-import fs from "fs";
-import path from "path";
-import { createClient } from "@supabase/supabase-js";
-import { GoogleGenAI } from "@google/genai";
-import cors from "cors";
+const _express = require("express"); const express = _express.default || _express;
+const _dotenv = require("dotenv"); const dotenv = _dotenv.default || _dotenv;
+const _crypto = require("crypto"); const crypto = _crypto.default || _crypto;
+const _fs = require("fs"); const fs = _fs.default || _fs;
+const _path = require("path"); const path = _path.default || _path;
+const { createClient } = require("@supabase/supabase-js");
+const { GoogleGenAI } = require("@google/genai");
+const _cors = require("cors"); const cors = _cors.default || _cors;
 var grade3Curriculum = {
 	id: "grade-3",
 	code: "G3",
@@ -43034,8 +43034,8 @@ function evaluateLearnerEntitlement(params) {
 }
 //#endregion
 //#region src/services/supabaseClient.ts
-var rawSupabaseUrl = typeof import.meta !== "undefined" && "https://gvddvgscydjzpqffwxrn.supabase.co" || (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
-var rawSupabaseAnonKey = typeof import.meta !== "undefined" && "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd2ZGR2Z3NjeWRqenBxZmZ3eHJuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0NjA2NzksImV4cCI6MjEwNzAzNjY3OX0.jJysY4dY-NFj1Iq1iNdsCkKedns9bULt6R9A0zPTOOE" || (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
+var rawSupabaseUrl = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
+var rawSupabaseAnonKey = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
 var isSupabaseConfigured = () => {
 	return Boolean(rawSupabaseUrl && rawSupabaseUrl.startsWith("https://") && rawSupabaseAnonKey && !rawSupabaseAnonKey.includes("your-key") && rawSupabaseAnonKey.length > 20);
 };
@@ -48720,4 +48720,6 @@ app.get("/api/health", (_req, res) => res.json({
 app.use("/api", apiRouter);
 app.use(apiRouter);
 //#endregion
-export { app as default };
+
+module.exports = app;
+module.exports.default = app;
