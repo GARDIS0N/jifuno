@@ -1,0 +1,22 @@
+{
+  "_note": "Tables/functions the code uses that no migration creates. They may exist in the live DB (created by hand). Fix by adding a migration, then remove the entry. New gaps (not listed here) fail CI.",
+  "relations": [
+    "admin_audit_logs",
+    "admin_roles",
+    "game_settings",
+    "mpesa_payments",
+    "notification_campaigns",
+    "parent_child_links",
+    "parent_controls",
+    "parent_rewards",
+    "problem_reports"
+  ],
+  "functions": [
+    "admin_get_overview",
+    "admin_search_users",
+    "admin_set_question_status",
+    "get_my_today_minutes",
+    "get_system_health",
+    "redeem_parent_link_code"
+  ]
+}
