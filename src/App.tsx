@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, StudentProfile, Grade } from './types/cbe.js';
+import { User, StudentProfile, Grade, UserRole } from './types/cbe.js';
 import { cbeApi } from './services/cbeApi.js';
 import { supabase, isSupabaseConfigured, signOut, getSession } from './services/supabaseClient.js';
 import { sound } from './utils/soundEffects.js';
@@ -116,6 +116,40 @@ const DEFAULT_STUDENT_PROFILE: StudentProfile = {
   classId: 'class-g4-simba'
 };
 
+const DEFAULT_PARENT_USER: User = {
+  id: 'user-parent-mama',
+  name: 'Mama Zawadi (Parent)',
+  email: 'parent@jifuno.ke',
+  role: 'PARENT',
+  avatar: 'elephant',
+  createdAt: '2026-09-01T08:00:00Z'
+};
+
+const DEFAULT_ADMIN_USER: User = {
+  id: 'user-admin-demo',
+  name: 'Kibet Kemboi (Admin)',
+  email: 'admin@jifuno.ke',
+  role: 'ADMIN',
+  avatar: 'eagle',
+  createdAt: '2026-09-01T08:00:00Z'
+};
+
+function getInitialRoleOverride(): UserRole | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const r = (params.get('role') || params.get('view') || '').toUpperCase();
+    if (r === 'PARENT' || r === 'ADMIN' || r === 'TEACHER' || r === 'STUDENT') {
+      return r as UserRole;
+    }
+    const path = window.location.pathname.toLowerCase();
+    if (path === '/parent' || path.startsWith('/parent/')) return 'PARENT';
+    if (path === '/admin' || path.startsWith('/admin/')) return 'ADMIN';
+    if (path === '/teacher' || path.startsWith('/teacher/')) return 'TEACHER';
+  } catch {}
+  return null;
+}
+
 const DEFAULT_GRADES: Grade[] = [
   { id: 'grade-3', code: 'G3', name: 'Grade 3', levelGroup: 'LOWER_PRIMARY', description: 'Foundational literacy, numeracy and environmental awareness.' },
   { id: 'grade-4', code: 'G4', name: 'Grade 4', levelGroup: 'UPPER_PRIMARY', description: 'Upper primary transition focusing on core CBE competencies and practical inquiry.' },
@@ -134,6 +168,8 @@ export function App() {
 
   const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING'>(() => {
     try {
+      const override = getInitialRoleOverride();
+      if (override) return 'DASHBOARD';
       if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         return 'DASHBOARD';
       }
@@ -149,6 +185,19 @@ export function App() {
 
   const [currentUser, setCurrentUser] = useState<User | null>(() => {
     try {
+      const override = getInitialRoleOverride();
+      if (override === 'PARENT') return DEFAULT_PARENT_USER;
+      if (override === 'ADMIN') return DEFAULT_ADMIN_USER;
+      if (override === 'TEACHER') return {
+        id: 'user-teacher-demo',
+        name: 'Mwalimu Otieno',
+        email: 'teacher@jifuno.ke',
+        role: 'TEACHER',
+        avatar: 'giraffe',
+        createdAt: '2026-09-01T08:00:00Z'
+      };
+      if (override === 'STUDENT') return DEFAULT_STUDENT_USER;
+
       if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         const persisted = getPersistedUserProfile();
         return persisted.user || DEFAULT_STUDENT_USER;
@@ -159,7 +208,8 @@ export function App() {
 
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(() => {
     try {
-      if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
+      const override = getInitialRoleOverride();
+      if (override === 'STUDENT' || sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         const persisted = getPersistedUserProfile();
         return persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
       }
@@ -714,17 +764,69 @@ export function App() {
                 type="button"
                 onClick={() => {
                   sound.playClick();
-                  setIsAuthModalOpen(true);
+                  setCurrentUser(DEFAULT_PARENT_USER);
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-gray-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
-                title="Parent & Teacher Area"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-emerald-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                title="Open Parent Dashboard"
               >
                 <span>👨‍👩‍👧</span>
-                <span className="hidden sm:inline">Parent Area</span>
+                <span className="hidden sm:inline">Parent Dashboard</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  setCurrentUser(DEFAULT_ADMIN_USER);
+                }}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-900/60 hover:border-amber-600 text-amber-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                title="Open Admin Dashboard"
+              >
+                <span>🦅</span>
+                <span className="hidden sm:inline">Admin Dashboard</span>
               </button>
             </div>
           ) : (
             <div className="flex items-center gap-2">
+              {/* Quick Persona Switcher in Header */}
+              <div className="flex items-center gap-1 bg-slate-900 border border-emerald-900/60 p-1 rounded-2xl text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentUser(DEFAULT_PARENT_USER);
+                  }}
+                  className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                    currentUser?.role === 'PARENT' ? 'bg-emerald-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  👨‍👩‍👧 Parent
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentUser(DEFAULT_ADMIN_USER);
+                  }}
+                  className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                    currentUser?.role === 'ADMIN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  🦅 Admin
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentUser(DEFAULT_STUDENT_USER);
+                    if (!studentProfile) setStudentProfile(DEFAULT_STUDENT_PROFILE);
+                  }}
+                  className="px-2.5 py-1 rounded-xl font-bold text-slate-400 hover:text-white transition-all cursor-pointer"
+                >
+                  🐆 Learner
+                </button>
+              </div>
+
               {/* Log Out / Exit Button */}
               <button
                 type="button"
@@ -734,32 +836,6 @@ export function App() {
               >
                 <span>🚪</span>
                 <span className="hidden sm:inline">Exit</span>
-              </button>
-
-              {/* Adult Role Pill Switcher */}
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setIsAuthModalOpen(true);
-                }}
-                className="flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-emerald-900/70 to-slate-900 border border-emerald-500/50 hover:border-emerald-400 text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
-              >
-                <span>
-                  {currentUser?.role === 'PARENT'
-                    ? '👨‍👩‍👧'
-                    : currentUser?.role === 'TEACHER'
-                    ? '👨‍🏫'
-                    : '⚙️'}
-                </span>
-                <span className="hidden xs:inline">
-                  {currentUser?.role === 'PARENT'
-                    ? 'Parent'
-                    : currentUser?.role === 'TEACHER'
-                    ? 'Teacher'
-                    : 'Admin'}
-                </span>
-                <span className="text-[10px] text-emerald-400">▼</span>
               </button>
             </div>
           )}
