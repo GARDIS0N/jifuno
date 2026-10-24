@@ -18,6 +18,7 @@ import { Question, ContentStatus, QuestionType, DifficultyLevel, User } from '..
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
+import { Users, FileText, AlertTriangle, Wallet } from 'lucide-react';
 
 interface Props {
   currentUser?: User | null;
@@ -195,6 +196,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
   // Section switcher with lazy data loading
   const handleSelectSection = (sec: AdminSection) => {
     sound.playClick();
+    setErrorNotice(null);
     setActiveSection(sec);
     if (sec === 'QUESTION_ANALYTICS') loadAnalytics();
     if (sec === 'REPORTS') loadReports();
@@ -412,62 +414,186 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
             <div className="space-y-6">
               {/* Cards from admin_get_overview */}
               {loadingOverview ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  {[1, 2, 3, 4].map(i => <div key={i} className="h-24 bg-slate-900 rounded-2xl animate-pulse" />)}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-slate-900 rounded-2xl animate-pulse" />)}
                 </div>
               ) : overview && (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Learners</span>
-                    <div className="text-2xl font-black text-emerald-400 my-1">{overview.totalLearners}</div>
-                    <span className="text-[11px] text-slate-500">Active Today: {overview.activeToday}</span>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Learners</span>
+                      <span className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                        <Users size={16} />
+                      </span>
+                    </div>
+                    <div className="text-3xl font-black text-white tabular-nums">{overview.totalLearners.toLocaleString()}</div>
+                    <div className="space-y-1">
+                      <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-emerald-500"
+                          style={{ width: `${Math.min(100, (overview.activeToday / Math.max(1, overview.totalLearners)) * 100)}%` }}
+                        />
+                      </div>
+                      <span className="text-xs text-slate-400">
+                        {overview.activeToday.toLocaleString()} active today ({Math.round((overview.activeToday / Math.max(1, overview.totalLearners)) * 100)}%)
+                      </span>
+                    </div>
                   </div>
 
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Question Bank</span>
-                    <div className="text-2xl font-black text-amber-400 my-1">{overview.totalQuestions}</div>
-                    <span className="text-[11px] text-slate-500">Pending Review: {overview.pendingReviews}</span>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => { setStatusFilter('REVIEW'); handleSelectSection('CONTENT'); }}
+                    className="text-left bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-2xl p-4 flex flex-col gap-3 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Question bank</span>
+                      <span className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
+                        <FileText size={16} />
+                      </span>
+                    </div>
+                    <div className="text-3xl font-black text-white tabular-nums">{overview.totalQuestions.toLocaleString()}</div>
+                    <span className="text-xs text-amber-300">{overview.pendingReviews} awaiting review →</span>
+                  </button>
 
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Open Issue Reports</span>
-                    <div className="text-2xl font-black text-rose-400 my-1">{overview.openReports}</div>
-                    <span className="text-[11px] text-slate-500">Learner reported bugs</span>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSection('REPORTS')}
+                    className="text-left bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-2xl p-4 flex flex-col gap-3 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Open reports</span>
+                      <span className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center">
+                        <AlertTriangle size={16} />
+                      </span>
+                    </div>
+                    <div className="text-3xl font-black text-white tabular-nums">{overview.openReports}</div>
+                    <span className="text-xs text-rose-300">Learner-reported issues →</span>
+                  </button>
 
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Revenue</span>
-                    <div className="text-2xl font-black text-emerald-300 my-1">KES {overview.totalRevenueKes.toLocaleString()}</div>
-                    <span className="text-[11px] text-slate-500">M-Pesa Verified</span>
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Revenue</span>
+                      <span className="w-8 h-8 rounded-lg bg-teal-500/10 text-teal-300 flex items-center justify-center">
+                        <Wallet size={16} />
+                      </span>
+                    </div>
+                    <div className="text-3xl font-black text-white tabular-nums">
+                      <span className="text-base font-bold text-slate-400 mr-1">KES</span>
+                      {overview.totalRevenueKes.toLocaleString()}
+                    </div>
+                    <span className="text-xs text-slate-400">Verified M-Pesa payments</span>
                   </div>
                 </div>
               )}
 
-              {/* DAU Chart (get_admin_daily_active_learners) */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-black text-white">7-Day Daily Active Learners (DAU)</h3>
-                  <span className="text-xs text-emerald-400 font-bold">from get_admin_daily_active_learners</span>
-                </div>
+              {/* DAU Chart */}
+              {(() => {
+                const series = [...dau]
+                  .sort((a, b) => String(a.activity_date).localeCompare(String(b.activity_date)))
+                  .slice(-7);
+                const peak = Math.max(1, ...series.map(d => d.active_learners_count));
+                const magnitude = Math.pow(10, Math.floor(Math.log10(peak)));
+                const ratio = peak / magnitude;
+                const niceMax = (ratio <= 1 ? 1 : ratio <= 2 ? 2 : ratio <= 2.5 ? 2.5 : ratio <= 5 ? 5 : 10) * magnitude;
+                const ticks = [1, 0.75, 0.5, 0.25, 0].map(f => Math.round(niceMax * f));
+                const today = series[series.length - 1];
+                const yesterday = series[series.length - 2];
+                const delta = today && yesterday && yesterday.active_learners_count > 0
+                  ? Math.round(((today.active_learners_count - yesterday.active_learners_count) / yesterday.active_learners_count) * 100)
+                  : null;
+                const avg = series.length
+                  ? Math.round(series.reduce((s, d) => s + d.active_learners_count, 0) / series.length)
+                  : 0;
+                const dayLabel = (iso: string) => {
+                  const dt = new Date(`${iso}T00:00:00`);
+                  return Number.isNaN(dt.getTime())
+                    ? iso.slice(5)
+                    : dt.toLocaleDateString('en-KE', { weekday: 'short', day: 'numeric' });
+                };
 
-                <div className="h-44 flex items-end justify-between gap-2 pt-6 px-2 border-b border-slate-800">
-                  {dau.map(d => {
-                    const heightPct = Math.min(100, Math.max(15, (d.active_learners_count / 350) * 100));
-                    return (
-                      <div key={d.activity_date} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
-                        <span className="text-[10px] font-bold text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                          {d.active_learners_count}
-                        </span>
-                        <div
-                          className="w-full bg-gradient-to-t from-emerald-600 to-teal-400 rounded-t-lg transition-all"
-                          style={{ height: `${heightPct}%` }}
-                        />
-                        <span className="text-[10px] font-mono text-slate-500">{d.activity_date.slice(5)}</span>
+                return (
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-5">
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-sm font-bold text-white">Daily active learners</h3>
+                        <p className="text-xs text-slate-400">Last 7 days</p>
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
+                      {today && (
+                        <div className="flex items-center gap-6">
+                          <div>
+                            <div className="text-[11px] text-slate-400 uppercase tracking-wide">Latest</div>
+                            <div className="flex items-baseline gap-2">
+                              <span className="text-2xl font-black text-white tabular-nums">{today.active_learners_count}</span>
+                              {delta !== null && (
+                                <span className={`text-xs font-bold ${delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                                  {delta >= 0 ? '▲' : '▼'} {Math.abs(delta)}%
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="text-[11px] text-slate-400 uppercase tracking-wide">7-day avg</div>
+                            <div className="text-2xl font-black text-slate-200 tabular-nums">{avg}</div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {series.length === 0 ? (
+                      <div className="h-48 flex items-center justify-center text-sm text-slate-500">
+                        No activity recorded for this period yet.
+                      </div>
+                    ) : (
+                      <div className="flex gap-3">
+                        {/* Y axis */}
+                        <div className="flex flex-col justify-between h-48 text-[10px] text-slate-500 font-mono text-right w-8 shrink-0">
+                          {ticks.map(t => <span key={t}>{t}</span>)}
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <div className="relative h-48">
+                            {/* gridlines */}
+                            <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
+                              {ticks.map(t => <div key={t} className="border-t border-slate-800/80" />)}
+                            </div>
+                            {/* bars */}
+                            <div className="relative h-full flex items-end gap-2 sm:gap-4 px-1">
+                              {series.map((d, i) => {
+                                const isLatest = i === series.length - 1;
+                                return (
+                                  <div key={d.activity_date} className="flex-1 h-full flex items-end justify-center group">
+                                    <div
+                                      className={`relative w-full max-w-[56px] rounded-t-md transition-all ${
+                                        isLatest
+                                          ? 'bg-gradient-to-t from-emerald-600 to-teal-300'
+                                          : 'bg-gradient-to-t from-slate-700 to-slate-500 group-hover:from-emerald-700 group-hover:to-emerald-400'
+                                      }`}
+                                      style={{ height: `${Math.max(2, (d.active_learners_count / niceMax) * 100)}%` }}
+                                      title={`${d.active_learners_count} active learners · ${d.success_rate_pct}% success`}
+                                    >
+                                      <span className={`absolute -top-5 left-1/2 -translate-x-1/2 text-[11px] font-bold tabular-nums ${isLatest ? 'text-emerald-300' : 'text-slate-400'}`}>
+                                        {d.active_learners_count}
+                                      </span>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                          {/* x labels */}
+                          <div className="flex gap-2 sm:gap-4 px-1 pt-2">
+                            {series.map(d => (
+                              <span key={d.activity_date} className="flex-1 text-center text-[11px] text-slate-500">
+                                {dayLabel(d.activity_date)}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           )}
 
@@ -595,14 +721,16 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
                             <button
                               type="button"
                               onClick={() => handleSetQuestionStatus(q.id, 'PUBLISHED')}
-                              className="px-2 py-1 bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 text-[10px] font-bold rounded cursor-pointer"
+                              disabled={q.contentStatus === 'PUBLISHED'}
+                              className="px-2 py-1 bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 text-[10px] font-bold rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-emerald-900/60"
                             >
                               Publish
                             </button>
                             <button
                               type="button"
                               onClick={() => handleSetQuestionStatus(q.id, 'ARCHIVED')}
-                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold rounded cursor-pointer"
+                              disabled={q.contentStatus === 'ARCHIVED'}
+                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-slate-800"
                             >
                               Archive
                             </button>

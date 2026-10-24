@@ -224,11 +224,15 @@ export class AdminService {
   public async getDailyActiveLearners(): Promise<{ dau: DailyActiveItem[]; error?: AdminServiceError }> {
     if (isSupabaseConfigured() && supabase) {
       try {
-        const { data, error } = await supabase.rpc('get_admin_daily_active_learners');
+        const { data, error } = await supabase.rpc('get_admin_daily_active_learners', { p_days: 7 });
         if (error) {
           if (error.code === '42501') return { dau: [], error: handleSupabaseError(error) };
-        } else if (data) {
-          return { dau: data };
+        } else if (Array.isArray(data) && data.length > 0) {
+          // RPC may return newest-first; the chart needs oldest → newest, last 7 days.
+          const sorted = [...(data as DailyActiveItem[])].sort((a, b) =>
+            String(a.activity_date).localeCompare(String(b.activity_date))
+          );
+          return { dau: sorted.slice(-7) };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { dau: [], error: handleSupabaseError(err) };
@@ -678,9 +682,18 @@ export class AdminService {
    * Saves or creates a notification campaign draft.
    */
   public async saveNotificationCampaign(draft: Omit<NotificationCampaignDraft, 'id' | 'created_at'>): Promise<{ success: boolean; error?: AdminServiceError }> {
+    // The database column is a uuid, so ids must be real UUIDs (not "camp-<timestamp>").
+    const newId =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+            const r = (Math.random() * 16) | 0;
+            return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+          });
+
     const record: NotificationCampaignDraft = {
       ...draft,
-      id: `camp-${Date.now()}`,
+      id: newId,
       created_at: new Date().toISOString()
     };
 

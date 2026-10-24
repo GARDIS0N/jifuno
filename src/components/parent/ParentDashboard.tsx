@@ -194,8 +194,40 @@ export const ParentDashboard: React.FC = () => {
     );
   }
 
+  const latestWeek = weeklySummaries[0];
+  const firstName = activeChild?.student?.fullName?.split(' ')[0] || 'Your child';
+  const weekMinutes = latestWeek?.total_study_minutes ?? activeChild?.totalStudyMinutes ?? 0;
+  const weekLessons = latestWeek?.lessons_completed ?? activeChild?.recentSessions?.length ?? 0;
+  const weekAccuracy: number | null = latestWeek?.average_accuracy_pct ?? null;
+
+  // Weekly headline: prefer the stored weekly row so every screen shows the same numbers.
+  const headline = latestWeek
+    ? {
+        minutes: latestWeek.total_study_minutes,
+        lessons: latestWeek.lessons_completed,
+        accuracy: latestWeek.average_accuracy_pct
+      }
+    : weeklySummary
+    ? {
+        minutes: weeklySummary.study_minutes ?? weeklySummary.total_study_minutes,
+        lessons: weeklySummary.lessons_completed,
+        accuracy: weeklySummary.accuracy_percentage ?? weeklySummary.average_accuracy_pct
+      }
+    : null;
+
+  // Topics can arrive as strings or as objects; never print "[object Object]".
+  const topicLabel = (t: any): string =>
+    typeof t === 'string'
+      ? t
+      : t?.name ?? t?.topic ?? t?.title ?? t?.sub_strand_name ?? t?.subStrandName ?? t?.label ?? '';
+  const focusTopics: string[] = (() => {
+    const raw = weeklySummary?.weak_topics ?? latestWeek?.growth_areas ?? weeklySummary?.growth_areas ?? [];
+    return (Array.isArray(raw) ? raw : [raw]).map(topicLabel).filter(Boolean);
+  })();
+  const strengthTopics: string[] = (latestWeek?.top_strengths ?? []).map(topicLabel).filter(Boolean);
+
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-5 pb-16 font-sans text-slate-800">
+    <div className="w-full max-w-4xl mx-auto space-y-5 p-4 sm:p-6 mb-16 bg-slate-100 rounded-3xl shadow-2xl ring-1 ring-white/10 font-sans text-slate-800">
       {/* 42501 Access Denied Banner or Friendly Notice */}
       {errorNotice && (
         <div className={`p-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 ${
@@ -312,19 +344,30 @@ export const ParentDashboard: React.FC = () => {
       {/* 1. HOME TAB: Big Number Cards (Under 10 Seconds) */}
       {activeTab === 'HOME' && activeChild && (
         <div className="space-y-4">
-          <div className="bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-transparent p-4 rounded-2xl border border-emerald-500/20 flex items-center justify-between">
-            <div>
-              <span className="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Learner Overview</span>
-              <h2 className="text-base font-black text-slate-900">{activeChild.student.fullName} ({activeChild.student.gradeId.replace('grade-', 'Grade ')})</h2>
+          <div className="bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm flex items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-black uppercase text-emerald-700 tracking-wider">
+                Learner Overview · {activeChild.student.gradeId.replace('grade-', 'Grade ')}
+              </span>
+              <h2 className="text-lg font-black text-slate-900">
+                {weekLessons > 0
+                  ? `${firstName} learned for ${weekMinutes} minutes this week`
+                  : `${firstName} hasn't started a lesson this week yet`}
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {strengthTopics.length > 0 && <>Doing best in <strong className="text-emerald-700">{strengthTopics.slice(0, 2).join(' and ')}</strong>. </>}
+                {focusTopics.length > 0 && <>A little more practice would help with <strong className="text-amber-700">{focusTopics.slice(0, 2).join(' and ')}</strong>.</>}
+                {strengthTopics.length === 0 && focusTopics.length === 0 && 'Weekly highlights will appear here after a few lessons.'}
+              </p>
             </div>
-            <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
+            <span className="text-4xl shrink-0">{getAvatar(activeChild.student.avatar).emoji}</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             {/* 1. Minutes */}
             <div className="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase">This Week</span>
-              <div className="text-3xl font-black text-emerald-600 my-1">{activeChild.totalStudyMinutes}m</div>
+              <div className="text-3xl font-black text-emerald-600 my-1">{weekMinutes}m</div>
               <span className="text-[11px] font-medium text-slate-600">Learning Time</span>
             </div>
 
@@ -332,7 +375,7 @@ export const ParentDashboard: React.FC = () => {
             <div className="bg-white border border-amber-100 rounded-2xl p-4 shadow-sm text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Quests</span>
               <div className="text-3xl font-black text-amber-500 my-1">
-                {activeChild.recentSessions.length > 0 ? activeChild.recentSessions.length : 6}
+                {weekLessons}
               </div>
               <span className="text-[11px] font-medium text-slate-600">Lessons Done</span>
             </div>
@@ -340,7 +383,7 @@ export const ParentDashboard: React.FC = () => {
             {/* 3. Accuracy */}
             <div className="bg-white border border-teal-100 rounded-2xl p-4 shadow-sm text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Accuracy</span>
-              <div className="text-3xl font-black text-teal-600 my-1">86%</div>
+              <div className="text-3xl font-black text-teal-600 my-1">{weekAccuracy !== null ? `${weekAccuracy}%` : '—'}</div>
               <span className="text-[11px] font-medium text-slate-600">Concept Mastery</span>
             </div>
 
@@ -366,7 +409,7 @@ export const ParentDashboard: React.FC = () => {
               <h3 className="text-xs font-bold text-amber-900">Parenting CBC Tip for this Week</h3>
               <p className="text-xs text-amber-800 leading-relaxed">
                 {weeklySummaries[0]?.parent_action_tip ||
-                  "Amina is excelling in Whole Numbers! Encourage her by having her calculate small change when shopping at the local market."}
+                  `Ask ${firstName} to teach you one thing they learned today. Explaining it out loud is the best way to remember it.`}
               </p>
             </div>
           </div>
@@ -431,25 +474,26 @@ export const ParentDashboard: React.FC = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-black text-slate-900">Weekly Learning Summaries</h2>
-            <span className="text-xs text-slate-500 font-semibold">from weekly_learner_summaries</span>
           </div>
 
           {/* Weekly Learning Summary UI card */}
-          {weeklySummary && (
-            <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between">
+          {headline && (
+            <div className="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex items-center justify-between gap-3">
                 <h3 className="text-sm font-black text-emerald-950">Weekly Learning Summary</h3>
-                <span className="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
-                  🎯 {weeklySummary.accuracy_percentage || weeklySummary.average_accuracy_pct || 85}% accuracy
-                </span>
+                {headline.accuracy != null && (
+                  <span className="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
+                    🎯 {headline.accuracy}% accuracy
+                  </span>
+                )}
               </div>
-              <p className="text-xs text-emerald-800">
-                Study Time: {weeklySummary.study_minutes || weeklySummary.total_study_minutes || 60} mins • Lessons: {weeklySummary.lessons_completed || 4}
+              <p className="text-xs text-slate-600">
+                Study Time: {headline.minutes ?? 0} mins • Lessons: {headline.lessons ?? 0}
               </p>
-              <div className="pt-2 border-t border-emerald-200/60 text-xs">
+              <div className="pt-2 border-t border-emerald-100 text-xs">
                 <span className="font-bold text-emerald-900">Weekly Focus Topics: </span>
-                <span className="text-emerald-800">
-                  {weeklySummary.weak_topics ? (Array.isArray(weeklySummary.weak_topics) ? weeklySummary.weak_topics.join(', ') : JSON.stringify(weeklySummary.weak_topics)) : (weeklySummary.growth_areas ? weeklySummary.growth_areas.join(', ') : 'Fractions, Decimals')}
+                <span className="text-slate-700">
+                  {focusTopics.length > 0 ? focusTopics.join(', ') : 'Nothing flagged this week. Great work!'}
                 </span>
               </div>
             </div>
@@ -761,7 +805,7 @@ export const ParentDashboard: React.FC = () => {
       {/* 6. SUBSCRIPTION TAB: Plan, Renewal, M-Pesa payments */}
       {activeTab === 'BILLING' && (
         <ParentGate>
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="space-y-4">
             <ParentBillingSection />
           </div>
         </ParentGate>
