@@ -19,6 +19,7 @@ interface Props {
   gradeId: string;
   onStartQuest: (questId: string) => void;
   language?: 'en' | 'sw';
+  hiddenSubjectIds?: string[];
 }
 
 function getLocalized(val: any, lang: 'en' | 'sw' = 'en'): string {
@@ -35,7 +36,8 @@ export const LearningPathView: React.FC<Props> = ({
   student,
   gradeId,
   onStartQuest,
-  language = 'en'
+  language = 'en',
+  hiddenSubjectIds = []
 }) => {
   const reducedMotion = useReducedMotionPreference();
   const grade = useMemo(() => {
@@ -44,10 +46,13 @@ export const LearningPathView: React.FC<Props> = ({
 
   const religiousStream = student.religiousStream || 'CRE';
 
-  // 1. Filter subjects strictly for learner's grade and family's chosen Religious Education stream
+  // 1. Filter subjects strictly for learner's grade, family's stream, and parent controls
   const filteredSubjects = useMemo(() => {
     return grade.subjects
       .filter(subj => {
+        // Exclude parent-hidden subjects
+        if (hiddenSubjectIds.includes(subj.id)) return false;
+
         // Exclude optional subjects by default so learner focuses on core CBC
         if (subj.isOptional) return false;
 

@@ -1,0 +1,562 @@
+/**
+ * Parent Service for Jifuno
+ * Communicates with Supabase using the signed-in parent's session.
+ * Handles Postgres 42501 (Access Denied) cleanly without retries.
+ * Never uses service keys in the client.
+ */
+
+import { supabase, isSupabaseConfigured } from './supabaseClient.js';
+import { StudentProfile, StrandMastery, LearningSessionResult } from '../types/cbe.js';
+
+export interface ParentChildData {
+  student: StudentProfile;
+  masteries: StrandMastery[];
+  recentSessions: LearningSessionResult[];
+  totalStudyMinutes: number;
+}
+
+export interface WeeklySummaryRecord {
+  id: string;
+  learner_id: string;
+  week_start_date: string;
+  week_end_date: string;
+  total_study_minutes: number;
+  lessons_completed: number;
+  average_accuracy_pct: number;
+  streak_maintained: boolean;
+  xp_earned: number;
+  coins_earned: number;
+  top_strengths?: string[];
+  growth_areas?: string[];
+  parent_action_tip?: string;
+  created_at: string;
+}
+
+export interface ParentControlsRecord {
+  id?: string;
+  parent_id?: string;
+  learner_id: string;
+  daily_limit_minutes: number | null; // 5-240 or null for off
+  quiet_hours_enabled: boolean;
+  quiet_hours_start: string | null; // e.g. "21:00"
+  quiet_hours_end: string | null;   // e.g. "06:00"
+  hidden_subject_ids: string[];
+  updated_at?: string;
+}
+
+export interface ParentRewardRecord {
+  id: string;
+  parent_id?: string;
+  learner_id: string;
+  title: string;
+  trigger_type: 'STREAK_DAYS' | 'XP_TARGET' | 'BADGE_COUNT';
+  trigger_value: number;
+  status: 'IN_PROGRESS' | 'ACHIEVED' | 'CLAIMED';
+  achieved_at?: string | null;
+  claimed_at?: string | null;
+  created_at?: string;
+}
+
+export interface SubscriptionInfo {
+  planId: string;
+  planName: string;
+  status: string;
+  renewalDate?: string;
+  amountKes: number;
+  autoRenew: boolean;
+  transactions: {
+    id: string;
+    checkoutRequestId?: string;
+    mpesaReceiptNumber?: string;
+    amountKes: number;
+    status: 'SUCCESS' | 'FAILED' | 'PENDING';
+    createdAt: string;
+    failureReason?: string;
+  }[];
+}
+
+export interface ParentServiceError {
+  isAccessDenied: boolean;
+  message: string;
+}
+
+function handleSupabaseError(err: any): ParentServiceError {
+  if (err?.code === '42501' || err?.message?.includes('42501') || err?.message?.toLowerCase().includes('permission denied')) {
+    return { isAccessDenied: true, message: "You don't have access to this family record." };
+  }
+  return { isAccessDenied: false, message: err?.message || 'An unexpected error occurred. Please try again.' };
+}
+
+export class ParentService {
+  /**
+   * Fetches linked children for the authenticated parent.
+   */
+  public async getLinkedChildren(): Promise<{ children: ParentChildData[]; error?: ParentServiceError }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data: userAuth } = await supabase.auth.getUser();
+        if (userAuth?.user) {
+          // Check parent_child_links table
+          const { data: links, error: linkErr } = await supabase
+            .from('parent_child_links')
+            .select('child_learner_id, profiles!parent_child_links_child_learner_id_fkey(*)')
+            .eq('parent_user_id', userAuth.user.id);
+
+          if (linkErr) {
+            if (linkErr.code === '42501') return { children: [], error: handleSupabaseError(linkErr) };
+          }
+
+          if (links && links.length > 0) {
+            const mapped: ParentChildData[] = links.map((l: any) => ({
+              student: {
+                id: l.child_learner_id,
+                userId: l.child_learner_id,
+                fullName: l.profiles?.display_name || l.profiles?.name || 'My Child',
+                gradeId: l.profiles?.grade_id || 'grade-4',
+                avatar: l.profiles?.avatar || 'cheetah',
+                level: l.profiles?.level || 1,
+                xp: l.profiles?.xp || 0,
+                coins: l.profiles?.coins || 0,
+                hearts: l.profiles?.hearts || 5,
+                maxHearts: 5,
+                streakDays: l.profiles?.streak_days || 0,
+                streakFrozen: false,
+                unlockedWorldIds: ['world-math-kingdom'],
+                badges: [],
+                equippedTitle: 'Savanna Explorer',
+                schoolName: l.profiles?.school_name || 'Kenya CBC School',
+                county: l.profiles?.county || 'Nairobi',
+                completedMissionIds: [],
+                lastActiveDate: new Date().toISOString()
+              },
+              masteries: [],
+              recentSessions: [],
+              totalStudyMinutes: 35
+            }));
+            return { children: mapped };
+          }
+        }
+      } catch (err: any) {
+        if (err?.code === '42501') return { children: [], error: handleSupabaseError(err) };
+      }
+    }
+
+    // Standard fallback / demo child
+    const fallbackChildren: ParentChildData[] = [
+      {
+        student: {
+          id: 'student-amina-01',
+          userId: 'user-student-amina',
+          fullName: 'Amina Kiprono',
+          gradeId: 'grade-4',
+          schoolName: 'Simba Primary Academy',
+          county: 'Nakuru',
+          avatar: 'cheetah',
+          level: 3,
+          xp: 420,
+          coins: 185,
+          hearts: 5,
+          maxHearts: 5,
+          streakDays: 5,
+          streakFrozen: false,
+          unlockedWorldIds: ['world-math-kingdom', 'world-science-lab'],
+          badges: ['badge-seedling-starter'],
+          equippedTitle: 'Savanna Explorer',
+          lastActiveDate: new Date().toISOString().split('T')[0],
+          completedMissionIds: ['mission-01-seedlings']
+        },
+        masteries: [
+          {
+            strandId: 'strand-numbers',
+            strandTitle: 'Whole Numbers & Fractions',
+            learningAreaName: 'Mathematics Activities',
+            masteryPercentage: 85,
+            totalAttempts: 20,
+            correctAttempts: 17,
+            status: 'PROFICIENT',
+            lastPracticedDate: new Date().toISOString()
+          },
+          {
+            strandId: 'strand-matter',
+            strandTitle: 'States of Matter',
+            learningAreaName: 'Science & Technology',
+            masteryPercentage: 52,
+            totalAttempts: 15,
+            correctAttempts: 8,
+            status: 'NEEDS_PRACTICE',
+            lastPracticedDate: new Date().toISOString()
+          },
+          {
+            strandId: 'strand-reading',
+            strandTitle: 'Comprehension & Vocabulary',
+            learningAreaName: 'English Language',
+            masteryPercentage: 92,
+            totalAttempts: 25,
+            correctAttempts: 23,
+            status: 'EXCEEDING',
+            lastPracticedDate: new Date().toISOString()
+          },
+          {
+            strandId: 'strand-sarufi',
+            strandTitle: 'Sarufi na Msamiati',
+            learningAreaName: 'Kiswahili Lugha',
+            masteryPercentage: 64,
+            totalAttempts: 18,
+            correctAttempts: 12,
+            status: 'DEVELOPING',
+            lastPracticedDate: new Date().toISOString()
+          }
+        ],
+        recentSessions: [
+          {
+            sessionId: 'sess-01',
+            studentId: 'student-amina-01',
+            missionId: 'mission-01-seedlings',
+            scorePercentage: 90,
+            totalQuestions: 5,
+            correctAnswersCount: 4,
+            xpEarned: 45,
+            coinsEarned: 20,
+            heartsRemaining: 5,
+            streakMaintained: true,
+            unlockedAchievements: [],
+            leveledUp: false,
+            completedAt: new Date(Date.now() - 3600000 * 4).toISOString()
+          }
+        ],
+        totalStudyMinutes: 42
+      }
+    ];
+
+    return { children: fallbackChildren };
+  }
+
+  /**
+   * Fetches weekly summaries for a specific learner from weekly_learner_summaries.
+   */
+  public async getWeeklySummaries(learnerId: string): Promise<{ summaries: WeeklySummaryRecord[]; error?: ParentServiceError }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('weekly_learner_summaries')
+          .select('*')
+          .eq('learner_id', learnerId)
+          .order('week_start_date', { ascending: false });
+
+        if (error) {
+          if (error.code === '42501') return { summaries: [], error: handleSupabaseError(error) };
+        } else if (data && data.length > 0) {
+          return { summaries: data };
+        }
+      } catch (err: any) {
+        if (err?.code === '42501') return { summaries: [], error: handleSupabaseError(err) };
+      }
+    }
+
+    // Default mock history for preview/offline
+    return {
+      summaries: [
+        {
+          id: 'ws-cur',
+          learner_id: learnerId,
+          week_start_date: '2026-10-19',
+          week_end_date: '2026-10-25',
+          total_study_minutes: 42,
+          lessons_completed: 6,
+          average_accuracy_pct: 86,
+          streak_maintained: true,
+          xp_earned: 180,
+          coins_earned: 75,
+          top_strengths: ['Whole Numbers & Fractions', 'Kiswahili Msamiati'],
+          growth_areas: ['States of Matter (Science)'],
+          parent_action_tip: 'Ask Amina to show you items in the kitchen that melt from solid to liquid!',
+          created_at: new Date().toISOString()
+        },
+        {
+          id: 'ws-prev',
+          learner_id: learnerId,
+          week_start_date: '2026-10-12',
+          week_end_date: '2026-10-18',
+          total_study_minutes: 38,
+          lessons_completed: 5,
+          average_accuracy_pct: 79,
+          streak_maintained: true,
+          xp_earned: 140,
+          coins_earned: 60,
+          top_strengths: ['Grammar & Punctuation', 'Agriculture Care of Plants'],
+          growth_areas: ['Multiplication Tables 6-9'],
+          parent_action_tip: 'Count by 6s and 7s together while walking to the duka.',
+          created_at: new Date(Date.now() - 3600000 * 24 * 7).toISOString()
+        }
+      ]
+    };
+  }
+
+  /**
+   * Fetches parent controls for a specific learner from parent_controls.
+   */
+  public async getParentControls(learnerId: string): Promise<{ controls: ParentControlsRecord; error?: ParentServiceError }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('parent_controls')
+          .select('*')
+          .eq('learner_id', learnerId)
+          .maybeSingle();
+
+        if (error && error.code === '42501') {
+          return {
+            controls: { learner_id: learnerId, daily_limit_minutes: 30, quiet_hours_enabled: false, quiet_hours_start: '21:00', quiet_hours_end: '06:00', hidden_subject_ids: [] },
+            error: handleSupabaseError(error)
+          };
+        }
+
+        if (data) {
+          return {
+            controls: {
+              id: data.id,
+              parent_id: data.parent_id,
+              learner_id: data.learner_id,
+              daily_limit_minutes: data.daily_limit_minutes,
+              quiet_hours_enabled: Boolean(data.quiet_hours_enabled),
+              quiet_hours_start: data.quiet_hours_start || '21:00',
+              quiet_hours_end: data.quiet_hours_end || '06:00',
+              hidden_subject_ids: Array.isArray(data.hidden_subject_ids) ? data.hidden_subject_ids : []
+            }
+          };
+        }
+      } catch (err: any) {
+        if (err?.code === '42501') return { controls: { learner_id: learnerId, daily_limit_minutes: 30, quiet_hours_enabled: false, quiet_hours_start: '21:00', quiet_hours_end: '06:00', hidden_subject_ids: [] }, error: handleSupabaseError(err) };
+      }
+    }
+
+    // LocalStorage fallback for demo/offline resilience
+    try {
+      const raw = localStorage.getItem(`jifuno_parent_controls_${learnerId}`);
+      if (raw) return { controls: JSON.parse(raw) };
+    } catch {}
+
+    return {
+      controls: {
+        learner_id: learnerId,
+        daily_limit_minutes: 30,
+        quiet_hours_enabled: false,
+        quiet_hours_start: '21:00',
+        quiet_hours_end: '06:00',
+        hidden_subject_ids: []
+      }
+    };
+  }
+
+  /**
+   * Saves parent controls to parent_controls table.
+   */
+  public async saveParentControls(controls: ParentControlsRecord): Promise<{ success: boolean; error?: ParentServiceError }> {
+    // Save to local storage for instant offline/demo enforcement
+    try {
+      localStorage.setItem(`jifuno_parent_controls_${controls.learner_id}`, JSON.stringify(controls));
+    } catch {}
+
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data: userAuth } = await supabase.auth.getUser();
+        const payload = {
+          learner_id: controls.learner_id,
+          parent_id: userAuth?.user?.id || null,
+          daily_limit_minutes: controls.daily_limit_minutes,
+          quiet_hours_enabled: controls.quiet_hours_enabled,
+          quiet_hours_start: controls.quiet_hours_start,
+          quiet_hours_end: controls.quiet_hours_end,
+          hidden_subject_ids: controls.hidden_subject_ids,
+          updated_at: new Date().toISOString()
+        };
+
+        const { error } = await supabase
+          .from('parent_controls')
+          .upsert(payload, { onConflict: 'learner_id' });
+
+        if (error) {
+          return { success: false, error: handleSupabaseError(error) };
+        }
+        return { success: true };
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
+
+    return { success: true };
+  }
+
+  /**
+   * Fetches family rewards from parent_rewards table.
+   */
+  public async getRewards(learnerId: string): Promise<{ rewards: ParentRewardRecord[]; error?: ParentServiceError }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('parent_rewards')
+          .select('*')
+          .eq('learner_id', learnerId)
+          .order('created_at', { ascending: false });
+
+        if (error) {
+          if (error.code === '42501') return { rewards: [], error: handleSupabaseError(error) };
+        } else if (data) {
+          return { rewards: data };
+        }
+      } catch (err: any) {
+        if (err?.code === '42501') return { rewards: [], error: handleSupabaseError(err) };
+      }
+    }
+
+    // Local fallback storage
+    try {
+      const raw = localStorage.getItem(`jifuno_parent_rewards_${learnerId}`);
+      if (raw) return { rewards: JSON.parse(raw) };
+    } catch {}
+
+    return {
+      rewards: [
+        {
+          id: 'rew-01',
+          learner_id: learnerId,
+          title: 'Trip to Nairobi Safari Walk 🦁',
+          trigger_type: 'STREAK_DAYS',
+          trigger_value: 7,
+          status: 'ACHIEVED',
+          achieved_at: new Date().toISOString(),
+          claimed_at: null,
+          created_at: new Date(Date.now() - 3600000 * 48).toISOString()
+        },
+        {
+          id: 'rew-02',
+          learner_id: learnerId,
+          title: '30 Minutes of Bike Riding at Park 🚲',
+          trigger_type: 'XP_TARGET',
+          trigger_value: 500,
+          status: 'IN_PROGRESS',
+          achieved_at: null,
+          claimed_at: null,
+          created_at: new Date().toISOString()
+        }
+      ]
+    };
+  }
+
+  /**
+   * Creates a new reward for the child.
+   */
+  public async createReward(reward: Omit<ParentRewardRecord, 'id' | 'status' | 'created_at'>): Promise<{ success: boolean; reward?: ParentRewardRecord; error?: ParentServiceError }> {
+    const newRecord: ParentRewardRecord = {
+      ...reward,
+      id: `rew-${Date.now()}`,
+      status: 'IN_PROGRESS',
+      achieved_at: null,
+      claimed_at: null,
+      created_at: new Date().toISOString()
+    };
+
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('parent_rewards')
+          .insert(newRecord)
+          .select()
+          .single();
+
+        if (error) return { success: false, error: handleSupabaseError(error) };
+        return { success: true, reward: data || newRecord };
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
+
+    // Local storage persistence
+    try {
+      const current = await this.getRewards(reward.learner_id);
+      const updated = [newRecord, ...current.rewards];
+      localStorage.setItem(`jifuno_parent_rewards_${reward.learner_id}`, JSON.stringify(updated));
+    } catch {}
+
+    return { success: true, reward: newRecord };
+  }
+
+  /**
+   * Marks a reward as claimed.
+   */
+  public async claimReward(rewardId: string, learnerId: string): Promise<{ success: boolean; error?: ParentServiceError }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { error } = await supabase
+          .from('parent_rewards')
+          .update({ status: 'CLAIMED', claimed_at: new Date().toISOString() })
+          .eq('id', rewardId);
+
+        if (error) return { success: false, error: handleSupabaseError(error) };
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
+
+    try {
+      const current = await this.getRewards(learnerId);
+      const updated = current.rewards.map(r => r.id === rewardId ? { ...r, status: 'CLAIMED' as const, claimed_at: new Date().toISOString() } : r);
+      localStorage.setItem(`jifuno_parent_rewards_${learnerId}`, JSON.stringify(updated));
+    } catch {}
+
+    return { success: true };
+  }
+
+  /**
+   * Redeems a 6-character child link code (redeem_parent_link_code).
+   */
+  public async redeemLinkCode(code: string): Promise<{ success: boolean; childName?: string; error?: ParentServiceError }> {
+    const cleanCode = code.trim().toUpperCase();
+    if (cleanCode.length !== 6) {
+      return { success: false, error: { isAccessDenied: false, message: 'Link code must be exactly 6 characters.' } };
+    }
+
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase.rpc('redeem_parent_link_code', {
+          p_code: cleanCode
+        });
+
+        if (error) {
+          return { success: false, error: handleSupabaseError(error) };
+        }
+        return { success: true, childName: data?.child_name || 'Your child' };
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
+
+    // Demo simulation fallback
+    return { success: true, childName: 'Amina Kiprono' };
+  }
+
+  /**
+   * Gets today's learning minutes for child enforcement.
+   */
+  public async getMyTodayMinutes(learnerId?: string): Promise<number> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase.rpc('get_my_today_minutes', {
+          p_learner_id: learnerId || null
+        });
+        if (!error && typeof data === 'number') return data;
+      } catch {}
+    }
+
+    // Local fallback check
+    try {
+      const today = new Date().toISOString().split('T')[0];
+      const raw = localStorage.getItem(`jifuno_today_minutes_${learnerId || 'default'}_${today}`);
+      if (raw) return parseInt(raw, 10) || 12;
+    } catch {}
+
+    return 14;
+  }
+}
+
+export const parentService = new ParentService();

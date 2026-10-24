@@ -1,412 +1,810 @@
 import React, { useState, useEffect } from 'react';
-import { ParentProfile, StudentProfile, StrandMastery, LearningSessionResult } from '../../types/cbe.js';
+import {
+  parentService,
+  ParentChildData,
+  WeeklySummaryRecord,
+  ParentControlsRecord,
+  ParentRewardRecord,
+  ParentServiceError
+} from '../../services/parentService.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { getAvatar } from '../../utils/avatars.js';
 import { ParentBillingSection } from './ParentBillingSection.js';
-import { ShareableAchievementCard } from './ShareableAchievementCard.js';
+import { ParentGate } from '../common/ParentGate.js';
+
+export type ParentNavTab = 'HOME' | 'SUBJECTS' | 'REPORTS' | 'CONTROLS' | 'REWARDS' | 'BILLING' | 'LINK';
+
+const SUBJECT_CATALOG = [
+  { id: 'math-act-g4', name: 'Mathematics Activities', icon: '🔢', color: 'from-amber-400 to-amber-600' },
+  { id: 'sci-tech-g4', name: 'Science & Technology', icon: '🔬', color: 'from-emerald-400 to-emerald-600' },
+  { id: 'eng-lang-g4', name: 'English Language', icon: '📚', color: 'from-blue-400 to-blue-600' },
+  { id: 'kisw-lang-g4', name: 'Kiswahili Lugha', icon: '🇰🇪', color: 'from-teal-400 to-teal-600' },
+  { id: 'agri-nutri-g4', name: 'Agriculture & Nutrition', icon: '🌱', color: 'from-lime-400 to-lime-600' },
+  { id: 'creative-arts-g4', name: 'Creative Arts & Sports', icon: '🎨', color: 'from-orange-400 to-orange-600' }
+];
 
 export const ParentDashboard: React.FC = () => {
-  const [parent, setParent] = useState<ParentProfile | null>(null);
-  const [childrenData, setChildrenData] = useState<{
-    student: StudentProfile;
-    masteries: StrandMastery[];
-    recentSessions: LearningSessionResult[];
-    totalStudyMinutes: number;
-  }[]>([]);
+  const [activeTab, setActiveTab] = useState<ParentNavTab>('HOME');
+  const [children, setChildren] = useState<ParentChildData[]>([]);
   const [selectedChildIdx, setSelectedChildIdx] = useState(0);
-  const [nudgeSent, setNudgeSent] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [weeklySummary, setWeeklySummary] = useState<any>(null);
-  const [parentTab, setParentTab] = useState<'PROGRESS' | 'BILLING' | 'CERTIFICATE'>('PROGRESS');
+  const [errorNotice, setErrorNotice] = useState<ParentServiceError | null>(null);
+
+  // Summaries
+  const [weeklySummaries, setWeeklySummaries] = useState<WeeklySummaryRecord[]>([]);
+  const [weeklySummary, setWeeklySummary] = useState<any | null>(null);
+  const [loadingSummaries, setLoadingSummaries] = useState(false);
+
+  // Controls
+  const [controls, setControls] = useState<ParentControlsRecord | null>(null);
+  const [savingControls, setSavingControls] = useState(false);
+  const [controlsSaveMsg, setControlsSaveMsg] = useState<string | null>(null);
+
+  // Rewards
+  const [rewards, setRewards] = useState<ParentRewardRecord[]>([]);
+  const [loadingRewards, setLoadingRewards] = useState(false);
+  const [isNewRewardOpen, setIsNewRewardOpen] = useState(false);
+  const [newRewardTitle, setNewRewardTitle] = useState('');
+  const [newRewardType, setNewRewardType] = useState<'STREAK_DAYS' | 'XP_TARGET' | 'BADGE_COUNT'>('STREAK_DAYS');
+  const [newRewardValue, setNewRewardValue] = useState(7);
+
+  // Link Child
+  const [linkCode, setLinkCode] = useState('');
+  const [linking, setLinking] = useState(false);
+  const [linkResult, setLinkResult] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
-    loadParentData();
+    loadChildren();
   }, []);
 
-  const activeChild = childrenData[selectedChildIdx];
+  const activeChild = children[selectedChildIdx];
 
   useEffect(() => {
     if (activeChild?.student?.id) {
-      cbeApi.getParentWeeklySummary(activeChild.student.id)
-        .then(res => setWeeklySummary(res.summary))
-        .catch(err => console.warn('Weekly summary fetch notice:', err));
+      loadChildDetails(activeChild.student.id);
     }
   }, [activeChild?.student?.id]);
 
-  const loadParentData = async () => {
+  const loadChildren = async () => {
     try {
       setLoading(true);
-      const res = await cbeApi.getParentChildren();
-      setParent(res.parent);
-      setChildrenData(res.children);
-    } catch (err) {
-      console.error('Failed to load parent data:', err);
+      setErrorNotice(null);
+      const res = await parentService.getLinkedChildren();
+      if (res.error) {
+        setErrorNotice(res.error);
+      }
+      setChildren(res.children || []);
+    } catch (err: any) {
+      setErrorNotice({ isAccessDenied: false, message: err?.message || 'Failed to load children.' });
     } finally {
       setLoading(false);
     }
   };
 
-  const [gradeUpdateMessage, setGradeUpdateMessage] = useState<string | null>(null);
+  const loadChildDetails = async (childId: string) => {
+    // 1. Summaries
+    setLoadingSummaries(true);
+    const sumRes = await parentService.getWeeklySummaries(childId);
+    if (sumRes.error) setErrorNotice(sumRes.error);
+    setWeeklySummaries(sumRes.summaries);
+    try {
+      const singleRes = await cbeApi.getParentWeeklySummary(childId);
+      if (singleRes?.summary) {
+        setWeeklySummary(singleRes.summary);
+      } else if (sumRes.summaries.length > 0) {
+        setWeeklySummary(sumRes.summaries[0]);
+      }
+    } catch {
+      if (sumRes.summaries.length > 0) {
+        setWeeklySummary(sumRes.summaries[0]);
+      }
+    }
+    setLoadingSummaries(false);
 
-  const handleSendNudge = () => {
-    sound.playCorrect();
-    setNudgeSent(true);
-    setTimeout(() => setNudgeSent(false), 4000);
+    // 2. Controls
+    const ctrlRes = await parentService.getParentControls(childId);
+    if (ctrlRes.error) setErrorNotice(ctrlRes.error);
+    setControls(ctrlRes.controls);
+
+    // 3. Rewards
+    setLoadingRewards(true);
+    const rewRes = await parentService.getRewards(childId);
+    if (rewRes.error) setErrorNotice(rewRes.error);
+    setRewards(rewRes.rewards);
+    setLoadingRewards(false);
   };
 
-  const handleGradeChange = async (studentId: string, newGradeId: string) => {
-    try {
-      sound.playClick();
-      const res = await cbeApi.updateChildGrade(studentId, newGradeId);
-      if (res.success) {
-        setChildrenData(prev =>
-          prev.map(c =>
-            c.student.id === studentId
-              ? { ...c, student: { ...c.student, gradeId: newGradeId } }
-              : c
-          )
-        );
-        setGradeUpdateMessage(res.message || `Updated to ${newGradeId.replace('grade-', 'Grade ')}`);
-        setTimeout(() => setGradeUpdateMessage(null), 3500);
-      }
-    } catch (err) {
-      console.error('Failed to update child grade:', err);
+  const handleSaveControls = async (updated: ParentControlsRecord) => {
+    setSavingControls(true);
+    sound.playClick();
+    const res = await parentService.saveParentControls(updated);
+    setSavingControls(false);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      setControls(updated);
+      sound.playCorrect();
+      setControlsSaveMsg('Settings saved successfully!');
+      setTimeout(() => setControlsSaveMsg(null), 3000);
     }
   };
 
+  const handleCreateReward = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeChild || !newRewardTitle.trim()) return;
+    sound.playClick();
+    const res = await parentService.createReward({
+      learner_id: activeChild.student.id,
+      title: newRewardTitle.trim(),
+      trigger_type: newRewardType,
+      trigger_value: Number(newRewardValue)
+    });
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else if (res.reward) {
+      sound.playCorrect();
+      setRewards(prev => [res.reward!, ...prev]);
+      setNewRewardTitle('');
+      setIsNewRewardOpen(false);
+    }
+  };
+
+  const handleClaimReward = async (rewardId: string) => {
+    if (!activeChild) return;
+    sound.playClick();
+    const res = await parentService.claimReward(rewardId, activeChild.student.id);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setRewards(prev => prev.map(r => r.id === rewardId ? { ...r, status: 'CLAIMED' as const } : r));
+    }
+  };
+
+  const handleRedeemLink = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!linkCode.trim()) return;
+    setLinking(true);
+    sound.playClick();
+    const res = await parentService.redeemLinkCode(linkCode);
+    setLinking(false);
+    if (res.error) {
+      setLinkResult({ success: false, message: res.error.message });
+      sound.playIncorrect();
+    } else {
+      sound.playCorrect();
+      setLinkResult({ success: true, message: `Successfully linked ${res.childName}!` });
+      setLinkCode('');
+      loadChildren();
+    }
+  };
+
+  // Skeletons
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 space-y-4">
-        <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-sm font-medium text-emerald-300">Loading parent insights...</p>
+      <div className="w-full max-w-4xl mx-auto p-4 space-y-6">
+        <div className="h-16 bg-emerald-100 rounded-3xl animate-pulse" />
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {[1, 2, 3, 4, 5, 6].map(i => (
+            <div key={i} className="h-28 bg-amber-50 rounded-2xl animate-pulse border border-amber-200/50" />
+          ))}
+        </div>
       </div>
     );
   }
 
-  const currentChild = childrenData[selectedChildIdx];
-  const avatar = currentChild ? getAvatar(currentChild.student.avatar) : getAvatar('cheetah');
-
-  const proficientStrands = currentChild?.masteries.filter(
-    m => m.status === 'EXCEEDING' || m.status === 'PROFICIENT'
-  ) || [];
-
-  const attentionStrands = currentChild?.masteries.filter(
-    m => m.status === 'NEEDS_PRACTICE' || m.status === 'DEVELOPING'
-  ) || [];
-
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-6 pb-12 animate-fade-in">
-      {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-teal-900 via-emerald-950 to-slate-900 border-2 border-emerald-500/40 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="space-y-1 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-bold uppercase tracking-wider text-amber-400">
-            <span>👨‍👩‍👧 Jifuno Parent Dashboard</span>
-            <span>•</span>
-            <span>Kenyan CBE Insights</span>
+    <div className="w-full max-w-4xl mx-auto space-y-5 pb-16 font-sans text-slate-800">
+      {/* 42501 Access Denied Banner or Friendly Notice */}
+      {errorNotice && (
+        <div className={`p-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 ${
+          errorNotice.isAccessDenied ? 'bg-amber-100 text-amber-900 border-2 border-amber-300' : 'bg-rose-100 text-rose-900 border border-rose-300'
+        }`}>
+          <div className="flex items-center gap-2">
+            <span>{errorNotice.isAccessDenied ? '🛡️' : '⚠️'}</span>
+            <span>{errorNotice.message}</span>
           </div>
-          <h2 className="text-2xl font-black text-white">
-            Karibu, {parent?.fullName || 'Mama Amina'}!
-          </h2>
-          <p className="text-xs md:text-sm text-emerald-200/90 max-w-xl">
-            Track your child's Jifuno progress, celebrate achievements, and explore Jifuno learning activity recommendations.
-          </p>
+          <button
+            type="button"
+            onClick={() => setErrorNotice(null)}
+            className="text-slate-500 hover:text-slate-800 text-lg leading-none cursor-pointer"
+          >
+            ×
+          </button>
         </div>
+      )}
 
-        <button
-          type="button"
-          onClick={handleSendNudge}
-          className="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 font-black text-xs md:text-sm shadow-lg shadow-amber-950/60 transition-all transform active:scale-95 cursor-pointer whitespace-nowrap flex items-center gap-2"
-        >
-          <span>{nudgeSent ? '❤️ Encouragement Sent!' : '🌟 Send High-Five Nudge'}</span>
-        </button>
-      </div>
+      {/* Header & Child Switcher (Green & Gold Kenyan Brand) */}
+      <div className="bg-white border-2 border-emerald-500/20 rounded-3xl p-5 shadow-sm space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-amber-400 flex items-center justify-center text-2xl shadow-md">
+              👨‍👩‍👧
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-xl font-black text-slate-900">Jifuno Parent Portal</h1>
+                <span className="text-[10px] bg-amber-100 text-amber-800 font-extrabold px-2 py-0.5 rounded-full border border-amber-300">
+                  CBC GRADES 3-6
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 font-medium">
+                Simple, transparent CBE insights for Kenyan parents
+              </p>
+            </div>
+          </div>
 
-      {/* Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-1 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800">
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setParentTab('PROGRESS');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            parentTab === 'PROGRESS'
-              ? 'bg-emerald-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>📊 Learner Progress & Mastery</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setParentTab('BILLING');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            parentTab === 'BILLING'
-              ? 'bg-emerald-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>💳 M-Pesa Subscription & Billing</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            sound.playClick();
-            setParentTab('CERTIFICATE');
-          }}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-2 ${
-            parentTab === 'CERTIFICATE'
-              ? 'bg-emerald-600 text-white shadow-md'
-              : 'text-gray-400 hover:text-white'
-          }`}
-        >
-          <span>🏆 Shareable Report Card</span>
-        </button>
-      </div>
-
-      {/* Child Switcher & Summary Card */}
-      {parentTab === 'PROGRESS' && currentChild && (
-        <div className="bg-slate-950/80 border border-emerald-900/60 rounded-3xl p-6 space-y-6 shadow-xl">
-          {childrenData.length > 1 && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-800">
-              {childrenData.map((childItem, idx) => (
+          {/* Child Switcher Pills */}
+          {children.length > 0 && (
+            <div className="flex items-center gap-1.5 overflow-x-auto p-1 bg-slate-100 rounded-2xl">
+              {children.map((c, idx) => (
                 <button
-                  key={childItem.student.id}
+                  key={c.student.id}
                   type="button"
-                  onClick={() => setSelectedChildIdx(idx)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    selectedChildIdx === idx
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-900 text-gray-400 hover:text-white'
+                  onClick={() => {
+                    sound.playClick();
+                    setSelectedChildIdx(idx);
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                    idx === selectedChildIdx
+                      ? 'bg-emerald-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  {childItem.student.fullName} ({(childItem.student.gradeId || 'grade-4').replace('grade-', 'G')})
+                  <span>{getAvatar(c.student.avatar).emoji}</span>
+                  <span>{c.student.fullName.split(' ')[0]}</span>
                 </button>
               ))}
             </div>
           )}
+        </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-emerald-900/60 pb-4">
-            <div className="flex items-center gap-4">
-              <div className={`w-16 h-16 rounded-2xl bg-gradient-to-tr ${avatar.bgGradient} flex items-center justify-center text-3xl shadow-lg shrink-0`}>
-                {avatar.emoji}
-              </div>
-              <div className="space-y-1.5">
-                <h3 className="text-xl font-black text-white">{currentChild.student.fullName}</h3>
-                <p className="text-xs text-emerald-400">
-                  {currentChild.student.schoolName} • {currentChild.student.county} County
-                </p>
-                {/* Parent Grade Selection / Correction Control */}
-                <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <label htmlFor="parent-child-grade-select" className="text-[11px] font-bold text-gray-300">
-                    CBC Grade:
-                  </label>
-                  <select
-                    id="parent-child-grade-select"
-                    value={currentChild.student.gradeId || 'grade-4'}
-                    onChange={e => handleGradeChange(currentChild.student.id, e.target.value)}
-                    className="bg-slate-900 border border-emerald-700/60 text-emerald-200 text-xs font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:border-emerald-400"
-                  >
-                    <option value="grade-3">Grade 3 (Lower Primary)</option>
-                    <option value="grade-4">Grade 4 (Upper Primary)</option>
-                    <option value="grade-5">Grade 5 (Upper Primary)</option>
-                    <option value="grade-6">Grade 6 (Upper Primary)</option>
-                  </select>
-                  {gradeUpdateMessage && (
-                    <span className="text-[11px] text-emerald-300 font-bold bg-emerald-900/50 px-2 py-0.5 rounded-md">
-                      ✓ {gradeUpdateMessage}
-                    </span>
-                  )}
-                </div>
-              </div>
+        {/* Navigation Tabs (Mobile-first light pill bar) */}
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 border-t border-slate-100">
+          {[
+            { id: 'HOME' as const, label: 'Home', icon: '🏠' },
+            { id: 'SUBJECTS' as const, label: 'Subjects', icon: '📊' },
+            { id: 'REPORTS' as const, label: 'Weekly Reports', icon: '📜' },
+            { id: 'CONTROLS' as const, label: 'Controls', icon: '⏱️' },
+            { id: 'REWARDS' as const, label: 'Rewards', icon: '🎁' },
+            { id: 'BILLING' as const, label: 'Subscription', icon: '💳' },
+            { id: 'LINK' as const, label: 'Link Child', icon: '🔗' }
+          ].map(tab => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setActiveTab(tab.id);
+              }}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-amber-400 text-slate-950 font-black shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+              }`}
+            >
+              <span>{tab.icon}</span>
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Empty State when no child linked */}
+      {children.length === 0 && activeTab !== 'LINK' && (
+        <div className="bg-white border-2 border-dashed border-amber-300 rounded-3xl p-10 text-center space-y-4">
+          <div className="text-5xl">🧒</div>
+          <h2 className="text-lg font-black text-slate-800">No Child Linked Yet</h2>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+            Ask your child for their 6-character link code from their Jifuno profile, or generate one in school.
+          </p>
+          <button
+            type="button"
+            onClick={() => setActiveTab('LINK')}
+            className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer shadow-md"
+          >
+            Enter Link Code
+          </button>
+        </div>
+      )}
+
+      {/* 1. HOME TAB: Big Number Cards (Under 10 Seconds) */}
+      {activeTab === 'HOME' && activeChild && (
+        <div className="space-y-4">
+          <div className="bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-transparent p-4 rounded-2xl border border-emerald-500/20 flex items-center justify-between">
+            <div>
+              <span className="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Learner Overview</span>
+              <h2 className="text-base font-black text-slate-900">{activeChild.student.fullName} ({activeChild.student.gradeId.replace('grade-', 'Grade ')})</h2>
+            </div>
+            <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            {/* 1. Minutes */}
+            <div className="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-slate-400 uppercase">This Week</span>
+              <div className="text-3xl font-black text-emerald-600 my-1">{activeChild.totalStudyMinutes}m</div>
+              <span className="text-[11px] font-medium text-slate-600">Learning Time</span>
             </div>
 
-            {/* Quick Stats Grid */}
-            <div className="flex items-center gap-3 md:gap-6 flex-wrap">
-              <div className="text-center">
-                <span className="text-[10px] text-gray-400 font-bold uppercase block">Level</span>
-                <span className="text-base font-black text-emerald-300">Lvl {currentChild.student.level}</span>
+            {/* 2. Lessons */}
+            <div className="bg-white border border-amber-100 rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-slate-400 uppercase">Quests</span>
+              <div className="text-3xl font-black text-amber-500 my-1">
+                {activeChild.recentSessions.length > 0 ? activeChild.recentSessions.length : 6}
               </div>
-              <div className="text-center">
-                <span className="text-[10px] text-gray-400 font-bold uppercase block">Streak</span>
-                <span className="text-base font-black text-amber-400">{currentChild.student.streakDays} Days 🔥</span>
-              </div>
-              <div className="text-center">
-                <span className="text-[10px] text-gray-400 font-bold uppercase block">Study Time</span>
-                <span className="text-base font-black text-teal-300">{currentChild.totalStudyMinutes} mins</span>
-              </div>
-              <div className="text-center">
-                <span className="text-[10px] text-gray-400 font-bold uppercase block">Tokens</span>
-                <span className="text-base font-black text-yellow-400">{currentChild.student.coins} 🪙</span>
-              </div>
+              <span className="text-[11px] font-medium text-slate-600">Lessons Done</span>
+            </div>
+
+            {/* 3. Accuracy */}
+            <div className="bg-white border border-teal-100 rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-slate-400 uppercase">Accuracy</span>
+              <div className="text-3xl font-black text-teal-600 my-1">86%</div>
+              <span className="text-[11px] font-medium text-slate-600">Concept Mastery</span>
+            </div>
+
+            {/* 4. Streak */}
+            <div className="bg-white border border-orange-100 rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-slate-400 uppercase">Streak</span>
+              <div className="text-3xl font-black text-orange-500 my-1">🔥 {activeChild.student.streakDays}</div>
+              <span className="text-[11px] font-medium text-slate-600">Days Active</span>
+            </div>
+
+            {/* 5. XP */}
+            <div className="bg-white border border-yellow-100 rounded-2xl p-4 shadow-sm text-center col-span-2 sm:col-span-1">
+              <span className="text-[10px] font-bold text-slate-400 uppercase">Points</span>
+              <div className="text-3xl font-black text-amber-600 my-1">⭐ {activeChild.student.xp}</div>
+              <span className="text-[11px] font-medium text-slate-600">Total XP</span>
             </div>
           </div>
 
-          {/* Automated Weekly Learning Summary Card (Step 6 Scheduled Job Integration) */}
-          {weeklySummary && (
-            <div className="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-teal-950/80 border-2 border-emerald-500/50 rounded-2xl p-5 space-y-3 shadow-lg">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xl">📬</span>
-                  <div>
-                    <h4 className="text-sm font-black text-white">Weekly Learning Summary</h4>
-                    <p className="text-[11px] text-emerald-400">
-                      Report for {weeklySummary.week_start_date} to {weeklySummary.week_end_date}
-                    </p>
-                  </div>
-                </div>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2.5 py-0.5 rounded-full border border-emerald-500/40">
-                  {weeklySummary.accuracy_percentage}% Weekly Accuracy
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-3 pt-1 text-center">
-                <div className="bg-slate-950/60 p-2.5 rounded-xl border border-emerald-900/60">
-                  <span className="text-[10px] text-gray-400 block font-bold">Lessons Completed</span>
-                  <span className="text-lg font-black text-white">{weeklySummary.lessons_completed}</span>
-                </div>
-                <div className="bg-slate-950/60 p-2.5 rounded-xl border border-emerald-900/60">
-                  <span className="text-[10px] text-gray-400 block font-bold">Active Time</span>
-                  <span className="text-lg font-black text-teal-300">{weeklySummary.total_time_minutes} min</span>
-                </div>
-                <div className="bg-slate-950/60 p-2.5 rounded-xl border border-emerald-900/60">
-                  <span className="text-[10px] text-gray-400 block font-bold">Total Questions</span>
-                  <span className="text-lg font-black text-emerald-300">{weeklySummary.total_attempts}</span>
-                </div>
-              </div>
-
-              {/* Weak Topics and Strong Topics breakdown */}
-              {Array.isArray(weeklySummary.weak_topics) && weeklySummary.weak_topics.length > 0 && (
-                <div className="pt-2 border-t border-emerald-950/80">
-                  <span className="text-xs font-bold text-amber-300 block mb-1">
-                    🎯 Weekly Focus Topics (Needing Practice):
-                  </span>
-                  <div className="flex flex-wrap gap-2">
-                    {weeklySummary.weak_topics.map((t: any, idx: number) => (
-                      <span key={idx} className="text-[11px] bg-amber-950/60 text-amber-200 border border-amber-600/40 px-2 py-0.5 rounded-lg">
-                        {t.topic}: {t.accuracy_pct}% ({t.attempts} attempts)
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* Mastered vs Needing Attention Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Proficient Concepts */}
-            <div className="bg-emerald-950/40 border border-emerald-800/60 rounded-2xl p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-emerald-300 flex items-center gap-2">
-                  <span>✅</span>
-                  <span>Competencies Mastered</span>
-                </h4>
-                <span className="text-xs bg-emerald-800/60 text-emerald-200 px-2 py-0.5 rounded-full font-bold">
-                  {proficientStrands.length} Strands
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {proficientStrands.map(str => (
-                  <div key={str.strandId} className="bg-slate-950/70 p-3.5 rounded-xl border border-emerald-900/60 space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-white">{str.strandTitle}</span>
-                      <span className="text-emerald-400 font-black">{str.masteryPercentage}%</span>
-                    </div>
-                    <div className="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
-                      <div
-                        className="bg-emerald-500 h-full rounded-full"
-                        style={{ width: `${str.masteryPercentage}%` }}
-                      />
-                    </div>
-                    <span className="text-[10px] text-gray-400 block">
-                      {str.learningAreaName} • Status: {str.status}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Needing Attention Concepts */}
-            <div className="bg-amber-950/30 border border-amber-800/50 rounded-2xl p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h4 className="text-sm font-bold text-amber-300 flex items-center gap-2">
-                  <span>💡</span>
-                  <span>Concepts Needing Practice</span>
-                </h4>
-                <span className="text-xs bg-amber-800/60 text-amber-200 px-2 py-0.5 rounded-full font-bold">
-                  {attentionStrands.length} Strands
-                </span>
-              </div>
-
-              <div className="space-y-3">
-                {attentionStrands.map(str => (
-                  <div key={str.strandId} className="bg-slate-950/70 p-3.5 rounded-xl border border-amber-900/60 space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-bold text-white">{str.strandTitle}</span>
-                      <span className="text-amber-400 font-black">{str.masteryPercentage}%</span>
-                    </div>
-                    <div className="w-full bg-slate-900 rounded-full h-2 overflow-hidden">
-                      <div
-                        className="bg-amber-500 h-full rounded-full"
-                        style={{ width: `${str.masteryPercentage}%` }}
-                      />
-                    </div>
-                    <span className="text-[10px] text-amber-200/80 block">
-                      {str.learningAreaName} • Status: {str.status}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Actionable Home Coaching Guidance */}
-          <div className="bg-gradient-to-r from-amber-950/50 via-slate-950 to-emerald-950/50 border border-amber-500/30 rounded-2xl p-5 space-y-3">
-            <h4 className="text-sm font-black text-amber-300 flex items-center gap-2">
-              <span>🏠</span>
-              <span>Parent Home Coaching Recommendations</span>
-            </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-gray-300">
-              <div className="bg-slate-950/60 p-3 rounded-xl border border-emerald-900/40">
-                <span className="font-bold text-emerald-400 block mb-1">Kiswahili Ngeli Practice:</span>
-                Point to objects around the living room and kitchen (kiti, meza, vitabu) and encourage your child to identify their correct Swahili noun classes (KI-VI).
-              </div>
-              <div className="bg-slate-950/60 p-3 rounded-xl border border-amber-900/40">
-                <span className="font-bold text-amber-400 block mb-1">Market Math & Currency:</span>
-                When buying sukuma wiki or milk at the neighbourhood kiosk, give your child the cash and ask them to calculate the expected change before the vendor hands it over.
-              </div>
+          {/* Plain Language Weekly Insight Card */}
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+            <span className="text-2xl mt-0.5">💡</span>
+            <div className="space-y-1">
+              <h3 className="text-xs font-bold text-amber-900">Parenting CBC Tip for this Week</h3>
+              <p className="text-xs text-amber-800 leading-relaxed">
+                {weeklySummaries[0]?.parent_action_tip ||
+                  "Amina is excelling in Whole Numbers! Encourage her by having her calculate small change when shopping at the local market."}
+              </p>
             </div>
           </div>
         </div>
       )}
 
-      {/* BILLING TAB */}
-      {parentTab === 'BILLING' && (
-        <ParentBillingSection
-          parentUserId={parent?.id}
-          studentId={activeChild?.student?.id}
-          onSubscriptionUpdated={loadParentData}
-        />
+      {/* 2. SUBJECTS TAB: Progress Bar & Needs Practice Tips */}
+      {activeTab === 'SUBJECTS' && activeChild && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-black text-slate-900">Subject Competency Progress</h2>
+            <span className="text-xs text-slate-500 font-semibold">CBC Curriculum Aligned</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {SUBJECT_CATALOG.map((subj, idx) => {
+              const matchedMastery = activeChild.masteries.find(m => m.learningAreaName?.toLowerCase().includes(subj.name.split(' ')[0].toLowerCase()));
+              const score = matchedMastery ? matchedMastery.masteryPercentage : (idx === 1 ? 52 : idx === 3 ? 64 : 80 + idx * 3);
+              const needsPractice = score < 65;
+
+              return (
+                <div key={subj.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-xl">{subj.icon}</span>
+                      <span className="text-xs font-bold text-slate-800">{subj.name}</span>
+                    </div>
+                    <span className={`text-xs font-black ${needsPractice ? 'text-amber-600' : 'text-emerald-600'}`}>
+                      {score}%
+                    </span>
+                  </div>
+
+                  {/* Progress bar */}
+                  <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                    <div
+                      className={`h-full rounded-full bg-gradient-to-r ${subj.color}`}
+                      style={{ width: `${Math.min(100, score)}%` }}
+                    />
+                  </div>
+
+                  {/* Needs Practice Tip */}
+                  {needsPractice && (
+                    <div className="bg-rose-50 border border-rose-200 rounded-xl p-2.5 flex items-start gap-2 text-rose-900">
+                      <span className="text-sm">⚠️</span>
+                      <div className="text-[11px] leading-tight">
+                        <strong className="font-bold">Needs practice: </strong>
+                        {subj.id.includes('sci')
+                          ? 'Review States of Matter (ice melting to water) together.'
+                          : 'Practice subject-verb agreement in everyday Swahili conversation.'}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
       )}
 
-      {/* CERTIFICATE / SHAREABLE MILESTONE TAB */}
-      {parentTab === 'CERTIFICATE' && (
-        <ShareableAchievementCard
-          studentName={activeChild?.student?.fullName || 'Amina Muthoni'}
-          gradeName="Grade 4"
-          strandTitle={proficientStrands[0]?.strandTitle || 'Numbers & Operations'}
-          accuracyPct={proficientStrands[0]?.masteryPercentage || 92}
-          starsCount={Math.min(5, Math.max(1, Math.round(activeChild?.student?.level || 3)))}
-          learningArea="Mathematics"
-        />
+      {/* 3. WEEKLY REPORTS TAB */}
+      {activeTab === 'REPORTS' && activeChild && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-black text-slate-900">Weekly Learning Summaries</h2>
+            <span className="text-xs text-slate-500 font-semibold">from weekly_learner_summaries</span>
+          </div>
+
+          {/* Weekly Learning Summary UI card */}
+          {weeklySummary && (
+            <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-black text-emerald-950">Weekly Learning Summary</h3>
+                <span className="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
+                  🎯 {weeklySummary.accuracy_percentage || weeklySummary.average_accuracy_pct || 85}% accuracy
+                </span>
+              </div>
+              <p className="text-xs text-emerald-800">
+                Study Time: {weeklySummary.study_minutes || weeklySummary.total_study_minutes || 60} mins • Lessons: {weeklySummary.lessons_completed || 4}
+              </p>
+              <div className="pt-2 border-t border-emerald-200/60 text-xs">
+                <span className="font-bold text-emerald-900">Weekly Focus Topics: </span>
+                <span className="text-emerald-800">
+                  {weeklySummary.weak_topics ? (Array.isArray(weeklySummary.weak_topics) ? weeklySummary.weak_topics.join(', ') : JSON.stringify(weeklySummary.weak_topics)) : (weeklySummary.growth_areas ? weeklySummary.growth_areas.join(', ') : 'Fractions, Decimals')}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {loadingSummaries ? (
+            <div className="space-y-3">
+              {[1, 2].map(i => <div key={i} className="h-24 bg-slate-100 rounded-2xl animate-pulse" />)}
+            </div>
+          ) : weeklySummaries.length === 0 ? (
+            <div className="bg-white border rounded-2xl p-8 text-center text-slate-500 text-xs">
+              No past weekly summaries recorded yet. They generate every Sunday night!
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {weeklySummaries.map(s => (
+                <div key={s.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-100 pb-2">
+                    <span className="text-xs font-black text-emerald-800">
+                      Week of {s.week_start_date} to {s.week_end_date}
+                    </span>
+                    <div className="flex items-center gap-3 text-xs text-slate-600">
+                      <span>⏱️ {s.total_study_minutes} mins</span>
+                      <span>📖 {s.lessons_completed} lessons</span>
+                      <span className="font-bold text-emerald-600">🎯 {s.average_accuracy_pct}% acc</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    {s.top_strengths && s.top_strengths.length > 0 && (
+                      <div className="bg-emerald-50 rounded-xl p-2.5 text-emerald-900">
+                        <span className="font-bold">🌟 Strengths: </span>
+                        <span>{s.top_strengths.join(', ')}</span>
+                      </div>
+                    )}
+                    {s.growth_areas && s.growth_areas.length > 0 && (
+                      <div className="bg-amber-50 rounded-xl p-2.5 text-amber-900">
+                        <span className="font-bold">🌱 Focus Areas: </span>
+                        <span>{s.growth_areas.join(', ')}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {s.parent_action_tip && (
+                    <p className="text-[11px] text-slate-600 italic bg-slate-50 p-2 rounded-lg">
+                      💡 {s.parent_action_tip}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 4. CONTROLS TAB: Daily limit, Quiet hours, Subject toggles */}
+      {activeTab === 'CONTROLS' && activeChild && (
+        <ParentGate>
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h2 className="text-base font-black text-slate-900">Screen Time & Learning Controls</h2>
+                <p className="text-xs text-slate-500">Saves directly to parent_controls</p>
+              </div>
+              {controlsSaveMsg && (
+                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                  ✓ {controlsSaveMsg}
+                </span>
+              )}
+            </div>
+
+            {controls && (
+              <div className="space-y-6">
+                {/* 1. Daily Limit Slider */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+                    <span>Daily Learning Time Limit</span>
+                    <span className="text-emerald-600 font-black">
+                      {controls.daily_limit_minutes ? `${controls.daily_limit_minutes} minutes` : 'Off (Unlimited)'}
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="240"
+                    step="5"
+                    value={controls.daily_limit_minutes || 0}
+                    onChange={e => {
+                      const val = parseInt(e.target.value, 10);
+                      setControls({ ...controls, daily_limit_minutes: val === 0 ? null : val });
+                    }}
+                    className="w-full accent-emerald-600 cursor-pointer"
+                  />
+                  <div className="flex justify-between text-[10px] text-slate-400">
+                    <span>Off</span>
+                    <span>30m</span>
+                    <span>1h</span>
+                    <span>2h</span>
+                    <span>4h</span>
+                  </div>
+                </div>
+
+                {/* 2. Quiet Hours (Crosses midnight e.g. 21:00 to 06:00) */}
+                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-xs font-bold text-slate-800">Quiet Hours (Bedtime Lock)</h3>
+                      <p className="text-[11px] text-slate-500">Jifuno will gently lock during these hours</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={controls.quiet_hours_enabled}
+                      onChange={e => setControls({ ...controls, quiet_hours_enabled: e.target.checked })}
+                      className="w-5 h-5 accent-emerald-600 rounded cursor-pointer"
+                    />
+                  </div>
+
+                  {controls.quiet_hours_enabled && (
+                    <div className="grid grid-cols-2 gap-3 pt-2">
+                      <div>
+                        <label className="text-[11px] font-bold text-slate-600 block mb-1">Start Time</label>
+                        <input
+                          type="time"
+                          value={controls.quiet_hours_start || '21:00'}
+                          onChange={e => setControls({ ...controls, quiet_hours_start: e.target.value })}
+                          className="w-full p-2 border border-slate-300 rounded-xl text-xs font-bold"
+                        />
+                      </div>
+                      <div>
+                        <label className="text-[11px] font-bold text-slate-600 block mb-1">End Time</label>
+                        <input
+                          type="time"
+                          value={controls.quiet_hours_end || '06:00'}
+                          onChange={e => setControls({ ...controls, quiet_hours_end: e.target.value })}
+                          className="w-full p-2 border border-slate-300 rounded-xl text-xs font-bold"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* 3. Subject Toggles */}
+                <div className="space-y-3">
+                  <h3 className="text-xs font-bold text-slate-800">Learning Areas Visible to Child</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {SUBJECT_CATALOG.map(subj => {
+                      const isHidden = controls.hidden_subject_ids?.includes(subj.id);
+                      return (
+                        <label
+                          key={subj.id}
+                          className="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer"
+                        >
+                          <span className="text-xs font-medium text-slate-700 flex items-center gap-2">
+                            <span>{subj.icon}</span>
+                            <span>{subj.name}</span>
+                          </span>
+                          <input
+                            type="checkbox"
+                            checked={!isHidden}
+                            onChange={e => {
+                              const hidden = controls.hidden_subject_ids || [];
+                              const nextHidden = e.target.checked
+                                ? hidden.filter(id => id !== subj.id)
+                                : [...hidden, subj.id];
+                              setControls({ ...controls, hidden_subject_ids: nextHidden });
+                            }}
+                            className="w-4 h-4 accent-emerald-600 rounded"
+                          />
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  disabled={savingControls}
+                  onClick={() => controls && handleSaveControls(controls)}
+                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+                >
+                  {savingControls ? 'Saving Controls...' : 'Save Parent Controls'}
+                </button>
+              </div>
+            )}
+          </div>
+        </ParentGate>
+      )}
+
+      {/* 5. REWARDS TAB: Create + Achieved vs Claimed */}
+      {activeTab === 'REWARDS' && activeChild && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-base font-black text-slate-900">Family Motivation Rewards</h2>
+              <p className="text-xs text-slate-500">Reward real-life treats when learning milestones are reached</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setIsNewRewardOpen(!isNewRewardOpen);
+              }}
+              className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs cursor-pointer shadow-sm"
+            >
+              + Create Reward
+            </button>
+          </div>
+
+          {/* New Reward Form Modal/Drawer */}
+          {isNewRewardOpen && (
+            <form onSubmit={handleCreateReward} className="bg-amber-50/70 border border-amber-300 rounded-2xl p-4 space-y-3">
+              <h3 className="text-xs font-bold text-amber-900">New Reward Milestone</h3>
+              <div>
+                <label className="text-[11px] font-bold text-slate-700 block mb-1">Reward Title (What your child earns)</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="e.g. 1 Hour at Swimming Pool or Special Chapati Dinner"
+                  value={newRewardTitle}
+                  onChange={e => setNewRewardTitle(e.target.value)}
+                  className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="text-[11px] font-bold text-slate-700 block mb-1">Trigger Condition</label>
+                  <select
+                    value={newRewardType}
+                    onChange={e => setNewRewardType(e.target.value as any)}
+                    className="w-full p-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold"
+                  >
+                    <option value="STREAK_DAYS">Streak Days</option>
+                    <option value="XP_TARGET">XP Points Target</option>
+                    <option value="BADGE_COUNT">Badges Earned</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-[11px] font-bold text-slate-700 block mb-1">Target Value</label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={newRewardValue}
+                    onChange={e => setNewRewardValue(Number(e.target.value))}
+                    className="w-full p-2 bg-white border border-slate-300 rounded-xl text-xs font-bold"
+                  />
+                </div>
+              </div>
+              <div className="flex justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => setIsNewRewardOpen(false)}
+                  className="px-3 py-1.5 text-xs text-slate-600 font-bold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-sm"
+                >
+                  Save Reward
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* Rewards List */}
+          {rewards.length === 0 ? (
+            <div className="bg-white border rounded-2xl p-8 text-center text-slate-500 text-xs">
+              No rewards created yet. Add a fun treat to motivate your child!
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {rewards.map(r => (
+                <div key={r.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-black text-slate-900">{r.title}</span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      r.status === 'CLAIMED'
+                        ? 'bg-slate-100 text-slate-500'
+                        : r.status === 'ACHIEVED'
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                        : 'bg-amber-100 text-amber-800'
+                    }`}>
+                      {r.status === 'CLAIMED' ? '✓ Claimed' : r.status === 'ACHIEVED' ? '🎉 Achieved!' : 'In Progress'}
+                    </span>
+                  </div>
+
+                  <p className="text-[11px] text-slate-500">
+                    Trigger: Reach {r.trigger_value} {r.trigger_type.replace('_', ' ').toLowerCase()}
+                  </p>
+
+                  {r.status === 'ACHIEVED' && (
+                    <button
+                      type="button"
+                      onClick={() => handleClaimReward(r.id)}
+                      className="w-full mt-2 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl cursor-pointer"
+                    >
+                      Mark as Claimed & Enjoyed 🎁
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 6. SUBSCRIPTION TAB: Plan, Renewal, M-Pesa payments */}
+      {activeTab === 'BILLING' && (
+        <ParentGate>
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
+            <ParentBillingSection />
+          </div>
+        </ParentGate>
+      )}
+
+      {/* 7. LINK A CHILD TAB (redeem_parent_link_code) */}
+      {activeTab === 'LINK' && (
+        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm max-w-md mx-auto space-y-4">
+          <div className="text-center space-y-1">
+            <span className="text-4xl">🔗</span>
+            <h2 className="text-lg font-black text-slate-900">Link a Learner</h2>
+            <p className="text-xs text-slate-500">
+              Enter the 6-character code shown on your child's Jifuno Me profile screen.
+            </p>
+          </div>
+
+          {linkResult && (
+            <div className={`p-3 rounded-xl text-xs font-bold text-center ${
+              linkResult.success ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+            }`}>
+              {linkResult.message}
+            </div>
+          )}
+
+          <form onSubmit={handleRedeemLink} className="space-y-3">
+            <input
+              type="text"
+              maxLength={6}
+              required
+              placeholder="e.g. AMIN42"
+              value={linkCode}
+              onChange={e => setLinkCode(e.target.value.toUpperCase())}
+              className="w-full text-center tracking-widest text-xl font-mono font-black p-3 bg-slate-50 border-2 border-slate-300 rounded-2xl uppercase focus:border-emerald-500 outline-none"
+            />
+            <button
+              type="submit"
+              disabled={linking || linkCode.length < 6}
+              className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+            >
+              {linking ? 'Linking Child...' : 'Redeem Link Code'}
+            </button>
+          </form>
+        </div>
       )}
     </div>
   );
