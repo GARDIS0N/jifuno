@@ -36,6 +36,9 @@ import {
 
 export const apiRouter = express.Router();
 
+// Route params are typed `string | string[]` in newer @types/express; routes here only use single values.
+const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
+
 // General API rate limiting & authentication
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
@@ -234,7 +237,7 @@ apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
 });
 
 apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
-  const lesson = cbeDb.getLessonById(req.params.id);
+  const lesson = cbeDb.getLessonById(paramStr(req.params.id));
   if (!lesson) return res.status(404).json({ error: 'Lesson not found' });
   res.json({ lesson });
 });
@@ -252,7 +255,7 @@ apiRouter.get('/game/missions', (req: Request, res: Response) => {
 });
 
 apiRouter.get('/game/mission/:id', (req: Request, res: Response) => {
-  const mission = cbeDb.getMissionById(req.params.id);
+  const mission = cbeDb.getMissionById(paramStr(req.params.id));
   if (!mission) return res.status(404).json({ error: 'Mission not found' });
 
   // Pass complete questions to allow client-side validation and rich feedback
@@ -734,7 +737,7 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
 });
 
 apiRouter.get('/game/student/:id/stats', (req: Request, res: Response) => {
-  const student = cbeDb.getStudentProfile(req.params.id);
+  const student = cbeDb.getStudentProfile(paramStr(req.params.id));
   if (!student) return res.status(404).json({ error: 'Student not found' });
 
   const masteries = cbeDb.getMasteriesForStudent(student.id);
@@ -882,7 +885,7 @@ apiRouter.get('/parent/children', (req: Request, res: Response) => {
 // Parent Grade Selection & Correction (Grades 3, 4, 5, 6)
 apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Response) => {
   try {
-    const { studentId } = req.params;
+    const studentId = paramStr(req.params.studentId);
     const { gradeId } = req.body as { gradeId?: string };
 
     if (!gradeId || !['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
@@ -1098,7 +1101,7 @@ apiRouter.post('/admin/questions', (req: Request, res: Response) => {
 
 apiRouter.put('/admin/questions/:id/status', (req: Request, res: Response) => {
   const { status } = req.body as { status: ContentStatus };
-  const updated = cbeDb.updateQuestion(req.params.id, { contentStatus: status });
+  const updated = cbeDb.updateQuestion(paramStr(req.params.id), { contentStatus: status });
   if (!updated) return res.status(404).json({ error: 'Question not found' });
   res.json({ success: true, question: updated });
 });
@@ -1679,7 +1682,7 @@ apiRouter.get('/subscriptions/current', (req: Request, res: Response) => {
 
 // 3. Check freemium access for a learner
 apiRouter.get('/subscriptions/freemium-status/:studentId', (req: Request, res: Response) => {
-  const { studentId } = req.params;
+  const studentId = paramStr(req.params.studentId);
   const subjectId = req.query.subjectId as string | undefined;
   const status = cbeDb.checkFreemiumAccess(studentId, subjectId);
   res.json(status);
@@ -1856,7 +1859,7 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
 
 // 6. Polling: Check transaction status (never trust client)
 apiRouter.get('/payments/status/:checkoutRequestId', (req: Request, res: Response) => {
-  const { checkoutRequestId } = req.params;
+  const checkoutRequestId = paramStr(req.params.checkoutRequestId);
   const tx = cbeDb.getTransactionByCheckoutId(checkoutRequestId);
   if (!tx) {
     return res.status(404).json({ error: 'Transaction not found' });
