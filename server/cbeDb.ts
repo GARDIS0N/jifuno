@@ -53,7 +53,10 @@ import {
   upsertUserToPostgres
 } from './postgresStore.js';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+// JIFUNO_DATA_DIR lets tests run against a throwaway copy of the database.
+const DATA_DIR = process.env.JIFUNO_DATA_DIR
+  ? path.resolve(process.env.JIFUNO_DATA_DIR)
+  : path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'cbe_database.json');
 
 export interface CbeDatabaseSchema {
