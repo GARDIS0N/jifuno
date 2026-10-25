@@ -107,18 +107,18 @@ const customHttp = {
   }
 };
 
-async function push(branchName) {
+async function push(branchName, force = false) {
   const token = getPatToken();
   const currentBranch = branchName || (await git.currentBranch({ fs, dir: '.' })) || 'main';
 
-  console.log(`Pushing branch '${currentBranch}' to origin...`);
+  console.log(`Pushing branch '${currentBranch}' to origin (force: ${force})...`);
   const response = await git.push({
     fs,
     http: customHttp,
     dir: '.',
     remote: 'origin',
     ref: currentBranch,
-    force: false,
+    force,
     onProgress: (evt) => {
       if (evt.total) {
         console.log(`Push progress: ${evt.phase} ${evt.loaded}/${evt.total} (${Math.round((evt.loaded / evt.total) * 100)}%)`);
@@ -263,7 +263,9 @@ async function main() {
       const sha = await commit(arg1);
       console.log(`Committed successfully: ${sha}`);
     } else if (cmd === 'push') {
-      const res = await push(arg1);
+      const forceFlag = arg1 === '--force' || arg2 === '--force' || arg1 === '-f' || arg2 === '-f';
+      const branch = (arg1 && !arg1.startsWith('-')) ? arg1 : null;
+      const res = await push(branch, forceFlag);
       console.log('Push response:', JSON.stringify(res, null, 2));
     } else if (cmd === 'branch') {
       if (!arg1) throw new Error('Branch name required!');
