@@ -203,13 +203,83 @@ async function runTestSuite() {
   });
 
   // ---------------------------------------------------------------------------
-  // 3. CBC Question Selector
+  // 3. CBC Question Selector (Live Supabase & Fallback)
   // ---------------------------------------------------------------------------
   console.log('\n--- 3. CBC Question Selector for Telegram Polls ---');
 
-  await it('Selects valid CBC quiz question for Grade 3-6 matching questions table grade_id', () => {
+  await it('getPublishedQuestionForGrade queries live public.questions with filters: grade_id, content_status, type', async () => {
+    let queriedTable = '';
+    const filters: Record<string, any> = {};
+
+    const mockSupabase = {
+      from: (table: string) => {
+        queriedTable = table;
+        const builder: any = {
+          select: () => builder,
+          eq: (col: string, val: any) => {
+            filters[col] = val;
+            return builder;
+          },
+          then: (resolve: any) => {
+            resolve({
+              data: [
+                {
+                  id: 'mock-q-live-401',
+                  grade_id: 'grade-4',
+                  type: 'MULTIPLE_CHOICE',
+                  content_status: 'PUBLISHED',
+                  prompt: 'What is the capital city of Kenya?',
+                  story_scenario: 'Amina is traveling across Kenya.',
+                  options: [
+                    { id: 'opt_a', text: 'Mombasa' },
+                    { id: 'opt_b', text: 'Nairobi' },
+                    { id: 'opt_c', text: 'Kisumu' },
+                    { id: 'opt_d', text: 'Nakuru' }
+                  ],
+                  correct_option_id: 'opt_b',
+                  explanation: 'Nairobi is the capital city of Kenya.'
+                }
+              ],
+              error: null
+            });
+          }
+        };
+        return builder;
+      }
+    };
+
+    const q = await getPublishedQuestionForGrade(4, mockSupabase);
+
+    assert.strictEqual(queriedTable, 'questions', 'Queries public.questions table');
+    assert.strictEqual(filters['grade_id'], 'grade-4', 'Filters by grade_id = grade-4');
+    assert.strictEqual(filters['content_status'], 'PUBLISHED', 'Filters by content_status = PUBLISHED');
+    assert.strictEqual(filters['type'], 'MULTIPLE_CHOICE', 'Filters by type = MULTIPLE_CHOICE');
+
+    assert.strictEqual(q.questionId, 'mock-q-live-401');
+    assert.strictEqual(q.gradeNumber, 4);
+    assert.strictEqual(q.gradeId, 'grade-4');
+    assert.strictEqual(q.correctOptionIndex, 1, 'Resolves opt_b as index 1');
+    assert.deepStrictEqual(q.options, ['Mombasa', 'Nairobi', 'Kisumu', 'Nakuru']);
+    assert.ok(q.prompt.includes('Amina is traveling across Kenya. What is the capital city of Kenya?'));
+    assert.strictEqual(q.explanation, 'Nairobi is the capital city of Kenya.');
+  });
+
+  await it('getPublishedQuestionForGrade falls back to verified questions when Supabase errors', async () => {
+    const errorSupabase = {
+      from: () => {
+        const builder: any = {
+          select: () => builder,
+          eq: () => builder,
+          then: (resolve: any) => {
+            resolve({ data: null, error: new Error('Simulated database error') });
+          }
+        };
+        return builder;
+      }
+    };
+
     for (const grade of [3, 4, 5, 6]) {
-      const q = getPublishedQuestionForGrade(grade);
+      const q = await getPublishedQuestionForGrade(grade, errorSupabase);
       assert.strictEqual(q.gradeNumber, grade);
       assert.strictEqual(q.gradeId, `grade-${grade}`);
       assert.ok(q.prompt.length >= 5 && q.prompt.length <= 300, `Prompt length ${q.prompt.length} within Telegram limits`);

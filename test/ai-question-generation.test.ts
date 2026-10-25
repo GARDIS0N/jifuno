@@ -43,9 +43,13 @@ function assert(condition: boolean, msg: string) {
 }
 
 async function runTests() {
-  // ---------------------------------------------------------------------------
-  // 1. Migration File & Schema Integrity
-  // ---------------------------------------------------------------------------
+  const storeFilePath = path.resolve(process.cwd(), 'data/ai_candidates_store.json');
+  const initialStoreContent = fs.existsSync(storeFilePath) ? fs.readFileSync(storeFilePath, 'utf8') : null;
+
+  try {
+    // ---------------------------------------------------------------------------
+    // 1. Migration File & Schema Integrity
+    // ---------------------------------------------------------------------------
   console.log('\n--- 1. Migration File & Schema Integrity ---');
   const migrationPath = path.resolve(process.cwd(), 'supabase/migrations/20261024_08_ai_question_generation.sql');
   assert(fs.existsSync(migrationPath), 'Migration file 20261024_08_ai_question_generation.sql exists');
@@ -264,8 +268,15 @@ async function runTests() {
   console.log(`📊 AI QUESTION GENERATION ENGINE RESULTS: ${passedCount} PASSED, ${failedCount} FAILED`);
   console.log('===========================================================');
 
-  if (failedCount > 0) {
-    process.exit(1);
+    if (failedCount > 0) {
+      process.exit(1);
+    }
+  } finally {
+    if (initialStoreContent !== null) {
+      fs.writeFileSync(storeFilePath, initialStoreContent, 'utf8');
+    } else if (fs.existsSync(storeFilePath)) {
+      fs.unlinkSync(storeFilePath);
+    }
   }
 }
 

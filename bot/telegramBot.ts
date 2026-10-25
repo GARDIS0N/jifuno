@@ -156,7 +156,7 @@ export function createBot(customToken?: string, options?: { mockApi?: boolean; b
 
     const subscriber = await telegramDb.getSubscriber(chatId);
     const gradeNumber = gradeIdToGradeNumber(subscriber?.grade_id || 'grade-4');
-    const question = getPublishedQuestionForGrade(gradeNumber);
+    const question = await getPublishedQuestionForGrade(gradeNumber);
 
     try {
       const sentPoll = await ctx.api.sendPoll(

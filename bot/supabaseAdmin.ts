@@ -38,21 +38,27 @@ export function isSupabaseAdminConfigured(): boolean {
 let cachedAdminClient: SupabaseClient | null = null;
 
 export function getSupabaseAdminClient(): SupabaseClient | null {
+  if (cachedAdminClient) {
+    return cachedAdminClient;
+  }
+
   if (!isSupabaseAdminConfigured()) {
     return null;
   }
 
-  if (!cachedAdminClient) {
-    const url = getAdminUrl();
-    const key = getServiceRoleKey();
-    cachedAdminClient = createClient(url, key, {
-      auth: {
-        persistSession: false,
-        autoRefreshToken: false,
-        detectSessionInUrl: false
-      }
-    });
-  }
+  const url = getAdminUrl();
+  const key = getServiceRoleKey();
+  cachedAdminClient = createClient(url, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false
+    }
+  });
 
   return cachedAdminClient;
+}
+
+export function setSupabaseAdminClient(client: SupabaseClient | null): void {
+  cachedAdminClient = client;
 }

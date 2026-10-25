@@ -14,7 +14,10 @@ import { runQuestionGenerationBatch, AICandidateRecord, QuestionGenerationRunRes
 import { sendSystemAlert } from '../alertWebhook.js';
 import { Question } from '../../src/types/cbe.js';
 
-const CANDIDATES_STORE_FILE = path.join(process.cwd(), 'data', 'ai_candidates_store.json');
+const DATA_DIR = process.env.JIFUNO_DATA_DIR
+  ? path.resolve(process.env.JIFUNO_DATA_DIR)
+  : path.join(process.cwd(), 'data');
+const CANDIDATES_STORE_FILE = path.join(DATA_DIR, 'ai_candidates_store.json');
 
 // Local in-memory lock state fallback
 let localLockAcquired = false;

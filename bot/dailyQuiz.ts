@@ -51,7 +51,7 @@ export async function sendDailyQuizPolls(
   // Dispatch questions per grade
   for (const [gradeId, gradeSubscribers] of subscribersByGrade.entries()) {
     const gradeNumber = gradeIdToGradeNumber(gradeId);
-    const question = getPublishedQuestionForGrade(gradeNumber);
+    const question = await getPublishedQuestionForGrade(gradeId);
 
     for (const sub of gradeSubscribers) {
       try {

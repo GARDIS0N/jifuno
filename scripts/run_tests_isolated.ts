@@ -7,6 +7,10 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 
+// Snapshot ai_candidates_store.json if present
+const aiStorePath = path.join(process.cwd(), 'data', 'ai_candidates_store.json');
+const originalAiStore = fs.existsSync(aiStorePath) ? fs.readFileSync(aiStorePath, 'utf8') : null;
+
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'jifuno-test-data-'));
 fs.cpSync(path.join(process.cwd(), 'data'), tmp, { recursive: true });
 
@@ -17,4 +21,10 @@ const result = spawnSync('npm', ['run', 'test:all'], {
 });
 
 fs.rmSync(tmp, { recursive: true, force: true });
+
+// Ensure tracked repo data files are perfectly restored
+if (originalAiStore !== null) {
+  fs.writeFileSync(aiStorePath, originalAiStore, 'utf8');
+}
+
 process.exit(result.status ?? 1);
