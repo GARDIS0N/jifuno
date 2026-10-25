@@ -12,6 +12,7 @@ fs.cpSync(path.join(process.cwd(), 'data'), tmp, { recursive: true });
 
 const result = spawnSync('npm', ['run', 'test:all'], {
   stdio: 'inherit',
+  shell: process.platform === 'win32',
   env: { ...process.env, JIFUNO_DATA_DIR: tmp },
 });
 

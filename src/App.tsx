@@ -38,6 +38,7 @@ import {
   resetOnboarding
 } from './services/onboardingStorage.js';
 import { DEMO_MODE_ENABLED } from './utils/demoMode.js';
+import { adminService } from './services/adminService.js';
 
 /**
  * Dev/demo-only: visiting `/?onboarding=1` clears local onboarding flags, guest mode
@@ -134,8 +135,19 @@ const DEFAULT_ADMIN_USER: User = {
   createdAt: '2026-09-01T08:00:00Z'
 };
 
-function getInitialRoleOverride(): UserRole | null {
-  if (typeof window === 'undefined') return null;
+export function isVisitingAdminRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const path = window.location.pathname.toLowerCase();
+    const hash = (window.location.hash || '').toLowerCase();
+    return path === '/admin' || path.startsWith('/admin/') || hash === '#admin';
+  } catch {
+    return false;
+  }
+}
+
+export function getInitialRoleOverride(demoEnabled: boolean = DEMO_MODE_ENABLED): UserRole | null {
+  if (typeof window === 'undefined' || !demoEnabled) return null;
   try {
     const params = new URLSearchParams(window.location.search);
     const r = (params.get('role') || params.get('view') || '').toUpperCase();
@@ -159,6 +171,8 @@ const DEFAULT_GRADES: Grade[] = [
 ];
 
 export function App() {
+  const [adminAccessDenied, setAdminAccessDenied] = useState<boolean>(false);
+
   const [isGuestMode, setIsGuestMode] = useState<boolean>(() => {
     try {
       return sessionStorage.getItem('jifuno_guest_mode') === 'true';
@@ -169,7 +183,7 @@ export function App() {
 
   const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING'>(() => {
     try {
-      const override = getInitialRoleOverride();
+      const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override) return 'DASHBOARD';
       if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         return 'DASHBOARD';
@@ -186,7 +200,7 @@ export function App() {
 
   const [currentUser, setCurrentUser] = useState<User | null>(() => {
     try {
-      const override = getInitialRoleOverride();
+      const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override === 'PARENT') return DEFAULT_PARENT_USER;
       if (override === 'ADMIN') return DEFAULT_ADMIN_USER;
       if (override === 'TEACHER') return {
@@ -209,7 +223,7 @@ export function App() {
 
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(() => {
     try {
-      const override = getInitialRoleOverride();
+      const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override === 'STUDENT' || sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         const persisted = getPersistedUserProfile();
         return persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
@@ -264,9 +278,29 @@ export function App() {
   useEffect(() => {
     const handlePopState = () => {
       setLegalDoc(getInitialLegalDoc());
+      if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
+        getSession().then(async session => {
+          if (!session?.user) {
+            setAdminAccessDenied(true);
+          } else {
+            const { roleInfo } = await adminService.getAdminRoles(session.user.id);
+            if (!roleInfo || roleInfo.role === null || roleInfo.userId !== session.user.id) {
+              setAdminAccessDenied(true);
+            } else {
+              setAdminAccessDenied(false);
+            }
+          }
+        });
+      } else if (!isVisitingAdminRoute()) {
+        setAdminAccessDenied(false);
+      }
     };
     window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handlePopState);
+    };
   }, []);
 
   const navigateToLegal = (target: 'privacy' | 'terms' | 'delete-account' | 'app') => {
@@ -294,6 +328,28 @@ export function App() {
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
         if (session?.user) {
           try {
+            if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
+              const { roleInfo } = await adminService.getAdminRoles(session.user.id);
+              if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
+                const adminUser: User = {
+                  id: session.user.id,
+                  email: session.user.email || 'admin@jifuno.ke',
+                  name: session.user.user_metadata?.name || 'Administrator',
+                  role: 'ADMIN',
+                  avatar: 'eagle',
+                  createdAt: session.user.created_at || new Date().toISOString()
+                };
+                setCurrentUser(adminUser);
+                setAdminAccessDenied(false);
+                savePersistedUserProfile(adminUser);
+                setCurrentView('DASHBOARD');
+                return;
+              } else {
+                setAdminAccessDenied(true);
+                return;
+              }
+            }
+
             const authRes = await cbeApi.getMe();
             if (authRes.user) {
               setCurrentUser(authRes.user);
@@ -316,6 +372,9 @@ export function App() {
         clearPersistedUserProfile();
         setCurrentUser(null);
         setStudentProfile(null);
+        if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
+          setAdminAccessDenied(true);
+        }
       }
     });
 
@@ -335,7 +394,7 @@ export function App() {
       setGrades(gRes.grades);
 
       // Check role override first (e.g. ?role=parent, ?role=admin, #parent, #admin, /parent, /admin)
-      const roleOverride = getInitialRoleOverride();
+      const roleOverride = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (roleOverride) {
         if (roleOverride === 'PARENT') {
           setCurrentUser(DEFAULT_PARENT_USER);
@@ -356,6 +415,34 @@ export function App() {
         }
         setCurrentView('DASHBOARD');
         return;
+      }
+
+      // In production builds, verify admin access if visitor opened /admin or #admin
+      if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
+        if (!session?.user) {
+          setAdminAccessDenied(true);
+          return;
+        }
+
+        const { roleInfo } = await adminService.getAdminRoles(session.user.id);
+        if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
+          const adminUser: User = {
+            id: session.user.id,
+            email: session.user.email || 'admin@jifuno.ke',
+            name: session.user.user_metadata?.name || 'Administrator',
+            role: 'ADMIN',
+            avatar: 'eagle',
+            createdAt: session.user.created_at || new Date().toISOString()
+          };
+          setCurrentUser(adminUser);
+          setAdminAccessDenied(false);
+          savePersistedUserProfile(adminUser);
+          setCurrentView('DASHBOARD');
+          return;
+        } else {
+          setAdminAccessDenied(true);
+          return;
+        }
       }
 
       // Check active Supabase authenticated session
@@ -549,6 +636,51 @@ export function App() {
     );
   }
 
+  // Admin access denied screen for unauthorized visitors trying to access /admin
+  if (adminAccessDenied) {
+    return (
+      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-slate-900 border border-rose-800/40 rounded-2xl p-6 text-center shadow-2xl">
+          <div className="w-16 h-16 rounded-full bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center mx-auto mb-4 text-3xl">
+            🔒
+          </div>
+          <h2 className="text-xl font-bold text-white mb-2">You don't have access</h2>
+          <p className="text-sm text-slate-400 mb-6">
+            You do not have permissions to access the Jifuno Admin Control Panel. Only accounts with verified administrative privileges can view this area.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setAdminAccessDenied(false);
+                setCurrentView('LOGIN');
+                try {
+                  window.history.pushState({}, '', '/');
+                } catch {}
+              }}
+              className="w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm transition-all cursor-pointer"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAdminAccessDenied(false);
+                setCurrentView('ONBOARDING');
+                try {
+                  window.history.pushState({}, '', '/');
+                } catch {}
+              }}
+              className="w-full sm:w-auto px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-sm transition-all cursor-pointer"
+            >
+              Return Home
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   // 1. Full-screen Duolingo onboarding flow for new visitors or midway resumers
   if (currentView === 'ONBOARDING') {
     return (
@@ -571,17 +703,19 @@ export function App() {
             >
               👨‍👩‍👧 Parent Dashboard
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setCurrentUser(DEFAULT_ADMIN_USER);
-                setCurrentView('DASHBOARD');
-              }}
-              className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
-            >
-              🦅 Admin Dashboard
-            </button>
+            {DEMO_MODE_ENABLED && (
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  setCurrentUser(DEFAULT_ADMIN_USER);
+                  setCurrentView('DASHBOARD');
+                }}
+                className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
+              >
+                🦅 Admin Dashboard
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -631,17 +765,19 @@ export function App() {
             >
               👨‍👩‍👧 Parent Dashboard
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setCurrentUser(DEFAULT_ADMIN_USER);
-                setCurrentView('DASHBOARD');
-              }}
-              className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
-            >
-              🦅 Admin Dashboard
-            </button>
+            {DEMO_MODE_ENABLED && (
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  setCurrentUser(DEFAULT_ADMIN_USER);
+                  setCurrentView('DASHBOARD');
+                }}
+                className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
+              >
+                🦅 Admin Dashboard
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -894,18 +1030,20 @@ export function App() {
                 <span className="hidden sm:inline">Parent Dashboard</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setCurrentUser(DEFAULT_ADMIN_USER);
-                }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-900/60 hover:border-amber-600 text-amber-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
-                title="Open Admin Dashboard"
-              >
-                <span>🦅</span>
-                <span className="hidden sm:inline">Admin Dashboard</span>
-              </button>
+              {DEMO_MODE_ENABLED && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentUser(DEFAULT_ADMIN_USER);
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-900/60 hover:border-amber-600 text-amber-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                  title="Open Admin Dashboard"
+                >
+                  <span>🦅</span>
+                  <span className="hidden sm:inline">Admin Dashboard</span>
+                </button>
+              )}
             </div>
           ) : (
             <div className="flex items-center gap-2">
@@ -923,18 +1061,20 @@ export function App() {
                 >
                   👨‍👩‍👧 Parent
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sound.playClick();
-                    setCurrentUser(DEFAULT_ADMIN_USER);
-                  }}
-                  className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
-                    currentUser?.role === 'ADMIN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  🦅 Admin
-                </button>
+                {DEMO_MODE_ENABLED && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playClick();
+                      setCurrentUser(DEFAULT_ADMIN_USER);
+                    }}
+                    className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                      currentUser?.role === 'ADMIN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    🦅 Admin
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {

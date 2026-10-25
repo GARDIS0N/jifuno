@@ -33,11 +33,19 @@ import {
   PaymentTransaction,
   FREE_TIER_DAILY_LESSON_CAP
 } from '../src/types/subscription.js';
+import {
+  executeScheduledQuestionGeneration,
+  getAICandidates,
+  updateAICandidateStatus,
+  publishAICandidate
+} from './ai/scheduledGenerationJob.js';
+import { detectContentGaps } from './ai/contentGapDetector.js';
+import { handleTelegramWebhook } from '../bot/webhookHandler.js';
+import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
+
+export const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
 
 export const apiRouter = express.Router();
-
-// Route params are typed `string | string[]` in newer @types/express; routes here only use single values.
-const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
 
 // General API rate limiting & authentication
 apiRouter.use(generalApiLimiter);
@@ -340,6 +348,22 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
     const { questionId, selectedAnswer, learnerId, timeMs, questionData } = req.body;
     if (!questionId || selectedAnswer === undefined) {
       return res.status(400).json({ error: 'Missing questionId or selectedAnswer' });
+    }
+
+    if (isSupabaseConfigured()) {
+      try {
+        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('check-answer', {
+          body: req.body
+        });
+        if (!edgeErr && edgeData && typeof edgeData.isCorrect === 'boolean') {
+          if (!edgeData.isCorrect && learnerId) {
+            cbeDb.processReviewResult(learnerId, questionId, false);
+          }
+          return res.json(edgeData);
+        }
+      } catch (e) {
+        console.warn('[Check Answer] Edge Function fallback to local evaluation:', e);
+      }
     }
 
     const question = questionData || cbeDb.getQuestionById(questionId);
@@ -1192,6 +1216,83 @@ apiRouter.post('/admin/content/import-publish', (req: Request, res: Response) =>
 });
 
 // -------------------------------------------------------------
+// AI Question Engine: Review Queue, Candidates, & Gap Analytics
+// -------------------------------------------------------------
+apiRouter.get('/admin/ai-candidates', async (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
+
+  try {
+    const { status, grade, subject, limit } = req.query;
+    const candidates = await getAICandidates({
+      status: status ? String(status) : undefined,
+      grade: grade ? Number(grade) : undefined,
+      subject: subject ? String(subject) : undefined,
+      limit: limit ? Number(limit) : 50
+    });
+    return res.json({ candidates });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+apiRouter.post('/admin/ai-candidates/:id/review', async (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
+
+  const id = paramStr(req.params.id);
+  const { action, reason } = req.body || {};
+  if (action !== 'APPROVE' && action !== 'REJECT' && action !== 'ARCHIVE') {
+    return res.status(400).json({ error: 'Action must be APPROVE, REJECT, or ARCHIVE.' });
+  }
+
+  try {
+    const newStatus = action === 'APPROVE' ? 'APPROVED' : action === 'REJECT' ? 'REJECTED' : 'ARCHIVED';
+    const updated = await updateAICandidateStatus(id, newStatus, reason, req.user?.id || 'admin');
+    if (!updated) {
+      return res.status(404).json({ error: 'Candidate question not found.' });
+    }
+    return res.json({ success: true, candidate: updated });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+apiRouter.post('/admin/ai-candidates/:id/publish', async (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
+
+  const id = paramStr(req.params.id);
+  try {
+    const result = await publishAICandidate(id, req.user?.id || 'admin');
+    if (!result.success) {
+      return res.status(400).json({ error: result.error });
+    }
+    return res.json(result);
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+apiRouter.get('/admin/ai-gaps', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
+
+  const { grade, subject, threshold } = req.query;
+  const gaps = detectContentGaps({
+    gradeFilter: grade ? Number(grade) : undefined,
+    subjectFilter: subject ? String(subject) : undefined,
+    targetThreshold: threshold ? Number(threshold) : 5,
+    maxTotalQuestions: 20
+  });
+  return res.json(gaps);
+});
+
+// -------------------------------------------------------------
 // Step 5: Admin Analytics & Quality Assurance Views
 // -------------------------------------------------------------
 
@@ -1459,13 +1560,54 @@ apiRouter.get('/admin/analytics-summary', async (req: Request, res: Response) =>
 // Step 6: Scheduled Maintenance Jobs & Summaries
 // -------------------------------------------------------------
 
-// Nightly Maintenance Job: Refresh failure rate view and expire old review items
-apiRouter.post('/jobs/nightly-maintenance', async (_req: Request, res: Response) => {
+/**
+ * Verifies caller authorization for /jobs/* routes.
+ * Vercel Cron initiates HTTP GET with `Authorization: Bearer <CRON_SECRET>`.
+ * In production: strictly requires `Authorization: Bearer <CRON_SECRET>`. All other callers are rejected (401).
+ * In development / test: permits valid CRON_SECRET, admin session, or demo mode fallback.
+ */
+function verifyCronJobAuth(req: Request, res: Response): boolean {
+  const cronSecret = process.env.CRON_SECRET;
+  const authHeader = req.headers.authorization;
+  const hasBearerCronSecret = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
+
+  if (process.env.NODE_ENV === 'production') {
+    if (!hasBearerCronSecret) {
+      res.status(401).json({ error: 'Unauthorized: Authorization: Bearer CRON_SECRET is required in production.' });
+      return false;
+    }
+    return true;
+  }
+
+  // Non-production fallback (testing and local dev)
+  const headerSecret = req.headers['x-cron-secret'];
+  const hasValidSecret = Boolean(cronSecret && (authHeader === `Bearer ${cronSecret}` || headerSecret === cronSecret));
+  const isAdmin = checkIsAdmin(req);
+  if (hasValidSecret || isAdmin || isDemoAuthEnabled() || !cronSecret) {
+    return true;
+  }
+
+  res.status(401).json({ error: 'Unauthorized: Admin authentication or valid CRON_SECRET required.' });
+  return false;
+}
+
+// Nightly Maintenance Job: Refresh failure rate view and expire old review items (GET & POST)
+const handleNightlyMaintenance = async (req: Request, res: Response) => {
+  if (!verifyCronJobAuth(req, res)) return;
   try {
     if (isSupabaseConfigured()) {
+      try {
+        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('nightly-maintenance');
+        if (!edgeErr && edgeData && edgeData.success) {
+          return res.json({ success: true, source: 'edge-function', ...edgeData });
+        }
+      } catch (e) {
+        console.warn('[Nightly Maintenance] Edge Function fallback to RPC:', e);
+      }
+
       const { data, error } = await supabase.rpc('run_nightly_maintenance');
       if (!error && data) {
-        return res.json({ success: true, result: data });
+        return res.json({ success: true, source: 'rpc', result: data });
       }
     }
 
@@ -1482,7 +1624,9 @@ apiRouter.post('/jobs/nightly-maintenance', async (_req: Request, res: Response)
   } catch (err: any) {
     return res.status(500).json({ error: err.message });
   }
-});
+};
+apiRouter.get('/jobs/nightly-maintenance', handleNightlyMaintenance);
+apiRouter.post('/jobs/nightly-maintenance', handleNightlyMaintenance);
 
 // Production Unified Scheduled Automation Endpoint (Vercel Cron / External Trigger)
 apiRouter.post('/cron/maintenance', async (req: Request, res: Response) => {
@@ -1509,13 +1653,57 @@ apiRouter.post('/cron/maintenance', async (req: Request, res: Response) => {
   }
 });
 
-// Weekly Summary Job: Generate weekly summaries & email dispatch
-apiRouter.post('/jobs/weekly-summary', async (_req: Request, res: Response) => {
+// Production Scheduled AI Question Generation Endpoint (GET & POST)
+const handleAiQuestionGeneration = async (req: Request, res: Response) => {
+  if (!verifyCronJobAuth(req, res)) return;
+
+  const cronSecret = process.env.CRON_SECRET;
+  const authHeader = req.headers.authorization;
+  const hasValidCronSecret = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
+
+  const maxQuestionsRaw = req.body?.maxQuestions ?? req.query?.maxQuestions;
+  const maxQuestions = typeof maxQuestionsRaw === 'number'
+    ? maxQuestionsRaw
+    : (maxQuestionsRaw ? parseInt(String(maxQuestionsRaw), 10) : 20);
+
+  const mockModeRaw = req.body?.mockMode ?? req.query?.mockMode;
+  const mockMode = mockModeRaw === true || mockModeRaw === 'true';
+
+  try {
+    const result = await executeScheduledQuestionGeneration({
+      triggerSource: hasValidCronSecret ? 'CRON_WEEKLY' : 'ADMIN_MANUAL',
+      maxQuestions: typeof maxQuestions === 'number' ? Math.min(maxQuestions, 20) : 20,
+      mockMode: Boolean(mockMode)
+    });
+
+    if (!result.success && !result.skipped) {
+      return res.status(500).json(result);
+    }
+    return res.json(result);
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+};
+apiRouter.get('/jobs/ai-question-generation', handleAiQuestionGeneration);
+apiRouter.post('/jobs/ai-question-generation', handleAiQuestionGeneration);
+
+// Weekly Summary Job: Generate weekly summaries & email dispatch (GET & POST)
+const handleWeeklySummary = async (req: Request, res: Response) => {
+  if (!verifyCronJobAuth(req, res)) return;
   try {
     let summariesResult: any = { summaries_generated: 1 };
     let healthResult: any = null;
 
     if (isSupabaseConfigured()) {
+      try {
+        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('weekly-summary');
+        if (!edgeErr && edgeData && edgeData.success) {
+          return res.json({ success: true, source: 'edge-function', ...edgeData });
+        }
+      } catch (e) {
+        console.warn('[Weekly Summary] Edge Function fallback to RPC:', e);
+      }
+
       try {
         const { data } = await supabase.rpc('run_weekly_summaries');
         if (data) summariesResult = data;
@@ -1555,7 +1743,39 @@ apiRouter.post('/jobs/weekly-summary', async (_req: Request, res: Response) => {
   } catch (err: any) {
     return res.status(500).json({ error: err.message });
   }
+};
+apiRouter.get('/jobs/weekly-summary', handleWeeklySummary);
+apiRouter.post('/jobs/weekly-summary', handleWeeklySummary);
+
+// -------------------------------------------------------------
+// Telegram Bot Webhook & Daily CBC Quiz Endpoints
+// -------------------------------------------------------------
+
+// Webhook endpoint for Telegram Bot updates (handles both /telegram and /telegram/webhook)
+apiRouter.post(['/telegram', '/telegram/webhook'], async (req: Request, res: Response) => {
+  return handleTelegramWebhook(req, res);
 });
+
+// Daily Cron Job: Dispatches daily CBC quiz poll to active Telegram subscribers (GET & POST)
+const handleTelegramDailyQuiz = async (req: Request, res: Response) => {
+  if (!verifyCronJobAuth(req, res)) return;
+
+  try {
+    const rawGrade = req.body?.targetGrade ?? req.query?.targetGrade;
+    const targetGrade = typeof rawGrade === 'number'
+      ? rawGrade
+      : (rawGrade ? parseInt(String(rawGrade), 10) : undefined);
+
+    const result = await sendDailyQuizPolls(undefined, {
+      targetGrade: Number.isInteger(targetGrade) ? targetGrade : undefined
+    });
+    return res.json(result);
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+};
+apiRouter.get('/jobs/telegram-daily-quiz', handleTelegramDailyQuiz);
+apiRouter.post('/jobs/telegram-daily-quiz', handleTelegramDailyQuiz);
 
 // Admin System Health Report
 apiRouter.get('/admin/system-health', async (req: Request, res: Response) => {
@@ -1594,7 +1814,7 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
   if (!req.user && !isDemoAuthEnabled()) {
     return res.status(401).json({ error: 'Authentication required' });
   }
-  const { learnerId } = req.params;
+  const learnerId = paramStr(req.params.learnerId);
 
   try {
     if (isSupabaseConfigured()) {

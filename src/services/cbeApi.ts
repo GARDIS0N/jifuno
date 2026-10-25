@@ -45,6 +45,7 @@ import {
 
 import { supabase, isSupabaseConfigured, getSession } from './supabaseClient.js';
 import { offlineSyncService } from './offlineSync.js';
+import { evaluateAnswer } from '../utils/answerValidation.js';
 
 export interface AuthMeResponse {
   user: User;
@@ -669,7 +670,54 @@ class CbeApiService {
     return this.request('/api/admin/analytics-summary');
   }
 
-  // --- Answer Logging & Problem Reporting (Supabase) ---
+  // --- Answer Logging & Problem Reporting (Supabase / Edge Functions) ---
+  public async checkAnswer(payload: {
+    questionId: string;
+    selectedAnswer: any;
+    learnerId?: string;
+    timeMs?: number;
+    questionData?: Question;
+  }): Promise<{ isCorrect: boolean; explanation?: string; socraticHint?: string }> {
+    // 1. Invoke Edge Function 'check-answer' if Supabase is configured
+    if (isSupabaseConfigured()) {
+      try {
+        const { data, error } = await supabase.functions.invoke('check-answer', {
+          body: payload
+        });
+        if (!error && data && typeof data.isCorrect === 'boolean') {
+          return data;
+        }
+      } catch (err) {
+        console.warn('[Check Answer Edge Function Notice]:', err);
+      }
+    }
+
+    // 2. Fallback to API router endpoint
+    try {
+      return await this.request('/api/check-answer', {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+    } catch {
+      // 3. Fallback to local evaluation and offline attempt queue
+      const q = payload.questionData || fallbackQuestions.find(fq => fq.id === payload.questionId);
+      const isCorrect = q ? evaluateAnswer(q, payload.selectedAnswer) : false;
+      if (payload.learnerId) {
+        this.logAttempt({
+          learnerId: payload.learnerId,
+          questionId: payload.questionId,
+          isCorrect,
+          timeMs: payload.timeMs || 0
+        }).catch(() => {});
+      }
+      return {
+        isCorrect,
+        explanation: q?.explanation,
+        socraticHint: q?.socraticHint
+      };
+    }
+  }
+
   public async logAttempt(payload: {
     learnerId: string;
     questionId: string;
@@ -882,8 +930,14 @@ class CbeApiService {
   public async triggerNightlyMaintenance(): Promise<any> {
     if (isSupabaseConfigured()) {
       try {
+        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('nightly-maintenance');
+        if (!edgeErr && edgeData && edgeData.success) return { success: true, source: 'edge-function', result: edgeData };
+      } catch (edgeErr) {
+        console.warn('[Nightly Maintenance Edge Function Notice]:', edgeErr);
+      }
+      try {
         const { data, error } = await supabase.rpc('run_nightly_maintenance');
-        if (!error && data) return { success: true, result: data };
+        if (!error && data) return { success: true, source: 'rpc', result: data };
       } catch (err) {
         console.warn('[Nightly Maintenance RPC Warning]:', err);
       }
@@ -894,8 +948,14 @@ class CbeApiService {
   public async triggerWeeklySummary(): Promise<any> {
     if (isSupabaseConfigured()) {
       try {
+        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('weekly-summary');
+        if (!edgeErr && edgeData && edgeData.success) return { success: true, source: 'edge-function', ...edgeData };
+      } catch (edgeErr) {
+        console.warn('[Weekly Summary Edge Function Notice]:', edgeErr);
+      }
+      try {
         const { data, error } = await supabase.rpc('run_weekly_summaries');
-        if (!error && data) return { success: true, result: data };
+        if (!error && data) return { success: true, source: 'rpc', result: data };
       } catch (err) {
         console.warn('[Weekly Summary RPC Warning]:', err);
       }

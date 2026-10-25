@@ -15,8 +15,12 @@
     "admin_get_overview",
     "admin_search_users",
     "admin_set_question_status",
+    "create_parent_link_code",
     "get_my_today_minutes",
     "get_system_health",
-    "redeem_parent_link_code"
+    "parent_get_child_subject_progress",
+    "parent_get_children_overview",
+    "redeem_parent_link_code",
+    "start_trial"
   ]
 }

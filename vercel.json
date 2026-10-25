@@ -57,5 +57,24 @@
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/jobs/nightly-maintenance",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/jobs/ai-question-generation",
+      "schedule": "0 2 * * 0"
+    },
+    {
+      "path": "/api/jobs/weekly-summary",
+      "schedule": "0 6 * * 1"
+    },
+    {
+      "path": "/api/jobs/telegram-daily-quiz",
+      "schedule": "0 5 * * *"
+    }
   ]
 }
+

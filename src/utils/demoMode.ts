@@ -4,5 +4,11 @@
  * In production builds, hides 1-Tap demo accounts and forces real sign-in / onboarding.
  */
 
-export const DEMO_MODE_ENABLED: boolean =
-  import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO === 'true';
+export const isDemoMode = (): boolean =>
+  Boolean(
+    (typeof import.meta !== 'undefined' && import.meta.env?.DEV) ||
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_ENABLE_DEMO === 'true') ||
+    (typeof process !== 'undefined' && (process.env?.VITE_ENABLE_DEMO === 'true' || process.env?.ALLOW_DEMO_ACCOUNTS === 'true'))
+  );
+
+export const DEMO_MODE_ENABLED: boolean = isDemoMode();

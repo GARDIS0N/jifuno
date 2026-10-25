@@ -27,7 +27,8 @@ const cjsHeader = [
   'const _path = require("path"); const path = _path.default || _path;',
   'const { createClient } = require("@supabase/supabase-js");',
   'const { GoogleGenAI } = require("@google/genai");',
-  'const _cors = require("cors"); const cors = _cors.default || _cors;'
+  'const _cors = require("cors"); const cors = _cors.default || _cors;',
+  'const _grammy = require("grammy"); const { Bot, webhookCallback } = _grammy;'
 ].join('\n');
 
 const bodyLines = lines
