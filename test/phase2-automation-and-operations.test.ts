@@ -77,6 +77,9 @@ async function testBackupAndRestore() {
   const restoreRes = await runRestore(backupRes.filePath);
   assert.strictEqual(restoreRes.success, true, 'Restore verification must succeed');
   assert.ok(restoreRes.recordsRestored['questions'] >= 8700, 'Must restore 8,700+ questions');
+  try {
+    if (fs.existsSync(backupRes.filePath)) fs.unlinkSync(backupRes.filePath);
+  } catch {}
   console.log('  ✓ Automated backup snapshot created and verified via restore procedure');
 }
 

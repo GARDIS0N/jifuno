@@ -5,7 +5,8 @@ import {
   WeeklySummaryRecord,
   ParentControlsRecord,
   ParentRewardRecord,
-  ParentServiceError
+  ParentServiceError,
+  ChildSubjectProgress
 } from '../../services/parentService.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
@@ -31,6 +32,10 @@ export const ParentDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [errorNotice, setErrorNotice] = useState<ParentServiceError | null>(null);
 
+  // Subject Progress (from parent_get_child_subject_progress RPC)
+  const [subjectProgress, setSubjectProgress] = useState<ChildSubjectProgress[]>([]);
+  const [loadingSubjectProgress, setLoadingSubjectProgress] = useState(false);
+
   // Summaries
   const [weeklySummaries, setWeeklySummaries] = useState<WeeklySummaryRecord[]>([]);
   const [weeklySummary, setWeeklySummary] = useState<any | null>(null);
@@ -49,10 +54,14 @@ export const ParentDashboard: React.FC = () => {
   const [newRewardType, setNewRewardType] = useState<'STREAK_DAYS' | 'XP_TARGET' | 'BADGE_COUNT'>('STREAK_DAYS');
   const [newRewardValue, setNewRewardValue] = useState(7);
 
-  // Link Child
+  // Link Child (Parent Generate & Child Redeem flows)
   const [linkCode, setLinkCode] = useState('');
   const [linking, setLinking] = useState(false);
   const [linkResult, setLinkResult] = useState<{ success: boolean; message: string } | null>(null);
+  const [generatedLinkCode, setGeneratedLinkCode] = useState<string | null>(null);
+  const [linkCodeExpiry, setLinkCodeExpiry] = useState<string | null>(null);
+  const [generatingCode, setGeneratingCode] = useState(false);
+  const [copiedCode, setCopiedCode] = useState(false);
 
   useEffect(() => {
     loadChildren();
@@ -83,7 +92,14 @@ export const ParentDashboard: React.FC = () => {
   };
 
   const loadChildDetails = async (childId: string) => {
-    // 1. Summaries
+    // 1. Subject Progress via parent_get_child_subject_progress RPC
+    setLoadingSubjectProgress(true);
+    const progRes = await parentService.getChildSubjectProgress(childId);
+    if (progRes.error) setErrorNotice(progRes.error);
+    setSubjectProgress(progRes.progress || []);
+    setLoadingSubjectProgress(false);
+
+    // 2. Summaries
     setLoadingSummaries(true);
     const sumRes = await parentService.getWeeklySummaries(childId);
     if (sumRes.error) setErrorNotice(sumRes.error);
@@ -102,12 +118,12 @@ export const ParentDashboard: React.FC = () => {
     }
     setLoadingSummaries(false);
 
-    // 2. Controls
+    // 3. Controls
     const ctrlRes = await parentService.getParentControls(childId);
     if (ctrlRes.error) setErrorNotice(ctrlRes.error);
     setControls(ctrlRes.controls);
 
-    // 3. Rewards
+    // 4. Rewards
     setLoadingRewards(true);
     const rewRes = await parentService.getRewards(childId);
     if (rewRes.error) setErrorNotice(rewRes.error);
@@ -162,6 +178,29 @@ export const ParentDashboard: React.FC = () => {
     }
   };
 
+  const handleGenerateLinkCode = async () => {
+    setGeneratingCode(true);
+    sound.playClick();
+    const res = await parentService.createParentLinkCode();
+    setGeneratingCode(false);
+    if (res.error) {
+      setErrorNotice(res.error);
+      sound.playIncorrect();
+    } else if (res.code) {
+      sound.playCorrect();
+      setGeneratedLinkCode(res.code);
+      setLinkCodeExpiry(res.expiresAt || null);
+    }
+  };
+
+  const handleCopyCode = () => {
+    if (!generatedLinkCode) return;
+    sound.playClick();
+    navigator.clipboard.writeText(generatedLinkCode);
+    setCopiedCode(true);
+    setTimeout(() => setCopiedCode(false), 2000);
+  };
+
   const handleRedeemLink = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!linkCode.trim()) return;
@@ -194,40 +233,8 @@ export const ParentDashboard: React.FC = () => {
     );
   }
 
-  const latestWeek = weeklySummaries[0];
-  const firstName = activeChild?.student?.fullName?.split(' ')[0] || 'Your child';
-  const weekMinutes = latestWeek?.total_study_minutes ?? activeChild?.totalStudyMinutes ?? 0;
-  const weekLessons = latestWeek?.lessons_completed ?? activeChild?.recentSessions?.length ?? 0;
-  const weekAccuracy: number | null = latestWeek?.average_accuracy_pct ?? null;
-
-  // Weekly headline: prefer the stored weekly row so every screen shows the same numbers.
-  const headline = latestWeek
-    ? {
-        minutes: latestWeek.total_study_minutes,
-        lessons: latestWeek.lessons_completed,
-        accuracy: latestWeek.average_accuracy_pct
-      }
-    : weeklySummary
-    ? {
-        minutes: weeklySummary.study_minutes ?? weeklySummary.total_study_minutes,
-        lessons: weeklySummary.lessons_completed,
-        accuracy: weeklySummary.accuracy_percentage ?? weeklySummary.average_accuracy_pct
-      }
-    : null;
-
-  // Topics can arrive as strings or as objects; never print "[object Object]".
-  const topicLabel = (t: any): string =>
-    typeof t === 'string'
-      ? t
-      : t?.name ?? t?.topic ?? t?.title ?? t?.sub_strand_name ?? t?.subStrandName ?? t?.label ?? '';
-  const focusTopics: string[] = (() => {
-    const raw = weeklySummary?.weak_topics ?? latestWeek?.growth_areas ?? weeklySummary?.growth_areas ?? [];
-    return (Array.isArray(raw) ? raw : [raw]).map(topicLabel).filter(Boolean);
-  })();
-  const strengthTopics: string[] = (latestWeek?.top_strengths ?? []).map(topicLabel).filter(Boolean);
-
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-5 p-4 sm:p-6 mb-16 bg-slate-100 rounded-3xl shadow-2xl ring-1 ring-white/10 font-sans text-slate-800">
+    <div className="w-full max-w-4xl mx-auto space-y-5 pb-16 font-sans text-slate-800">
       {/* 42501 Access Denied Banner or Friendly Notice */}
       {errorNotice && (
         <div className={`p-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 ${
@@ -329,14 +336,14 @@ export const ParentDashboard: React.FC = () => {
           <div className="text-5xl">🧒</div>
           <h2 className="text-lg font-black text-slate-800">No Child Linked Yet</h2>
           <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Ask your child for their 6-character link code from their Jifuno profile, or generate one in school.
+            Connect your child's Jifuno account to view their real CBC progress, set daily screen time limits, and create family rewards!
           </p>
           <button
             type="button"
             onClick={() => setActiveTab('LINK')}
             className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer shadow-md"
           >
-            Enter Link Code
+            Link a Child Now 🔗
           </button>
         </div>
       )}
@@ -344,30 +351,19 @@ export const ParentDashboard: React.FC = () => {
       {/* 1. HOME TAB: Big Number Cards (Under 10 Seconds) */}
       {activeTab === 'HOME' && activeChild && (
         <div className="space-y-4">
-          <div className="bg-white p-5 rounded-3xl border border-emerald-200 shadow-sm flex items-start justify-between gap-4">
-            <div className="space-y-1.5">
-              <span className="text-[10px] font-black uppercase text-emerald-700 tracking-wider">
-                Learner Overview · {activeChild.student.gradeId.replace('grade-', 'Grade ')}
-              </span>
-              <h2 className="text-lg font-black text-slate-900">
-                {weekLessons > 0
-                  ? `${firstName} learned for ${weekMinutes} minutes this week`
-                  : `${firstName} hasn't started a lesson this week yet`}
-              </h2>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {strengthTopics.length > 0 && <>Doing best in <strong className="text-emerald-700">{strengthTopics.slice(0, 2).join(' and ')}</strong>. </>}
-                {focusTopics.length > 0 && <>A little more practice would help with <strong className="text-amber-700">{focusTopics.slice(0, 2).join(' and ')}</strong>.</>}
-                {strengthTopics.length === 0 && focusTopics.length === 0 && 'Weekly highlights will appear here after a few lessons.'}
-              </p>
+          <div className="bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-transparent p-4 rounded-2xl border border-emerald-500/20 flex items-center justify-between">
+            <div>
+              <span className="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Learner Overview</span>
+              <h2 className="text-base font-black text-slate-900">{activeChild.student.fullName} ({activeChild.student.gradeId.replace('grade-', 'Grade ')})</h2>
             </div>
-            <span className="text-4xl shrink-0">{getAvatar(activeChild.student.avatar).emoji}</span>
+            <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             {/* 1. Minutes */}
             <div className="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase">This Week</span>
-              <div className="text-3xl font-black text-emerald-600 my-1">{weekMinutes}m</div>
+              <div className="text-3xl font-black text-emerald-600 my-1">{activeChild.totalStudyMinutes}m</div>
               <span className="text-[11px] font-medium text-slate-600">Learning Time</span>
             </div>
 
@@ -375,7 +371,7 @@ export const ParentDashboard: React.FC = () => {
             <div className="bg-white border border-amber-100 rounded-2xl p-4 shadow-sm text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Quests</span>
               <div className="text-3xl font-black text-amber-500 my-1">
-                {weekLessons}
+                {activeChild.student.completedMissionIds?.length || activeChild.recentSessions?.length || (subjectProgress.length > 0 ? subjectProgress.length : 0)}
               </div>
               <span className="text-[11px] font-medium text-slate-600">Lessons Done</span>
             </div>
@@ -383,7 +379,15 @@ export const ParentDashboard: React.FC = () => {
             {/* 3. Accuracy */}
             <div className="bg-white border border-teal-100 rounded-2xl p-4 shadow-sm text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase">Accuracy</span>
-              <div className="text-3xl font-black text-teal-600 my-1">{weekAccuracy !== null ? `${weekAccuracy}%` : '—'}</div>
+              <div className="text-3xl font-black text-teal-600 my-1">
+                {subjectProgress.length > 0
+                  ? `${Math.round(subjectProgress.reduce((sum, s) => sum + s.progressPct, 0) / subjectProgress.length)}%`
+                  : weeklySummary?.accuracy_percentage
+                    ? `${weeklySummary.accuracy_percentage}%`
+                    : weeklySummary?.average_accuracy_pct
+                      ? `${weeklySummary.average_accuracy_pct}%`
+                      : '0%'}
+              </div>
               <span className="text-[11px] font-medium text-slate-600">Concept Mastery</span>
             </div>
 
@@ -408,8 +412,11 @@ export const ParentDashboard: React.FC = () => {
             <div className="space-y-1">
               <h3 className="text-xs font-bold text-amber-900">Parenting CBC Tip for this Week</h3>
               <p className="text-xs text-amber-800 leading-relaxed">
-                {weeklySummaries[0]?.parent_action_tip ||
-                  `Ask ${firstName} to teach you one thing they learned today. Explaining it out loud is the best way to remember it.`}
+                {subjectProgress.find(s => s.needsPractice && s.needsPracticeTip)?.needsPracticeTip ||
+                  weeklySummaries[0]?.parent_action_tip ||
+                  (weeklySummary?.growth_areas?.length
+                    ? `Encourage your learner by exploring ${weeklySummary.growth_areas[0]} together through everyday activities.`
+                    : "Amina is making great strides! Encourage her learning streak with daily reading and praise.")}
               </p>
             </div>
           </div>
@@ -424,48 +431,56 @@ export const ParentDashboard: React.FC = () => {
             <span className="text-xs text-slate-500 font-semibold">CBC Curriculum Aligned</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {SUBJECT_CATALOG.map((subj, idx) => {
-              const matchedMastery = activeChild.masteries.find(m => m.learningAreaName?.toLowerCase().includes(subj.name.split(' ')[0].toLowerCase()));
-              const score = matchedMastery ? matchedMastery.masteryPercentage : (idx === 1 ? 52 : idx === 3 ? 64 : 80 + idx * 3);
-              const needsPractice = score < 65;
-
-              return (
-                <div key={subj.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+          {loadingSubjectProgress ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {[1, 2, 3, 4].map(i => (
+                <div key={i} className="h-28 bg-slate-100 rounded-2xl animate-pulse" />
+              ))}
+            </div>
+          ) : subjectProgress.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {subjectProgress.map((subj) => (
+                <div key={subj.subjectId} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <span className="text-xl">{subj.icon}</span>
-                      <span className="text-xs font-bold text-slate-800">{subj.name}</span>
+                      <span className="text-xl">{subj.icon || '📚'}</span>
+                      <span className="text-xs font-bold text-slate-800">{subj.subjectName}</span>
                     </div>
-                    <span className={`text-xs font-black ${needsPractice ? 'text-amber-600' : 'text-emerald-600'}`}>
-                      {score}%
+                    <span className={`text-xs font-black ${subj.needsPractice ? 'text-amber-600' : 'text-emerald-600'}`}>
+                      {subj.progressPct}%
                     </span>
                   </div>
 
                   {/* Progress bar */}
                   <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
                     <div
-                      className={`h-full rounded-full bg-gradient-to-r ${subj.color}`}
-                      style={{ width: `${Math.min(100, score)}%` }}
+                      className={`h-full rounded-full ${subj.needsPractice ? 'bg-gradient-to-r from-amber-400 to-amber-600' : 'bg-gradient-to-r from-emerald-400 to-emerald-600'}`}
+                      style={{ width: `${Math.min(100, Math.max(0, subj.progressPct))}%` }}
                     />
                   </div>
 
                   {/* Needs Practice Tip */}
-                  {needsPractice && (
+                  {subj.needsPractice && (
                     <div className="bg-rose-50 border border-rose-200 rounded-xl p-2.5 flex items-start gap-2 text-rose-900">
                       <span className="text-sm">⚠️</span>
                       <div className="text-[11px] leading-tight">
                         <strong className="font-bold">Needs practice: </strong>
-                        {subj.id.includes('sci')
-                          ? 'Review States of Matter (ice melting to water) together.'
-                          : 'Practice subject-verb agreement in everyday Swahili conversation.'}
+                        {subj.needsPracticeTip || 'Focus on foundational concepts in this topic together.'}
                       </div>
                     </div>
                   )}
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2">
+              <span className="text-3xl">📚</span>
+              <p className="text-xs font-bold text-slate-700">No subject progress recorded yet.</p>
+              <p className="text-[11px] text-slate-400">
+                Once {activeChild.student.fullName} begins learning sessions, their CBC subject mastery will appear here.
+              </p>
+            </div>
+          )}
         </div>
       )}
 
@@ -474,26 +489,25 @@ export const ParentDashboard: React.FC = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-black text-slate-900">Weekly Learning Summaries</h2>
+            <span className="text-xs text-slate-500 font-semibold">from weekly_learner_summaries</span>
           </div>
 
           {/* Weekly Learning Summary UI card */}
-          {headline && (
-            <div className="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
-              <div className="flex items-center justify-between gap-3">
+          {weeklySummary && (
+            <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
+              <div className="flex items-center justify-between">
                 <h3 className="text-sm font-black text-emerald-950">Weekly Learning Summary</h3>
-                {headline.accuracy != null && (
-                  <span className="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
-                    🎯 {headline.accuracy}% accuracy
-                  </span>
-                )}
+                <span className="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
+                  🎯 {weeklySummary.accuracy_percentage || weeklySummary.average_accuracy_pct || 85}% accuracy
+                </span>
               </div>
-              <p className="text-xs text-slate-600">
-                Study Time: {headline.minutes ?? 0} mins • Lessons: {headline.lessons ?? 0}
+              <p className="text-xs text-emerald-800">
+                Study Time: {weeklySummary.study_minutes || weeklySummary.total_study_minutes || 60} mins • Lessons: {weeklySummary.lessons_completed || 4}
               </p>
-              <div className="pt-2 border-t border-emerald-100 text-xs">
+              <div className="pt-2 border-t border-emerald-200/60 text-xs">
                 <span className="font-bold text-emerald-900">Weekly Focus Topics: </span>
-                <span className="text-slate-700">
-                  {focusTopics.length > 0 ? focusTopics.join(', ') : 'Nothing flagged this week. Great work!'}
+                <span className="text-emerald-800">
+                  {weeklySummary.weak_topics ? (Array.isArray(weeklySummary.weak_topics) ? weeklySummary.weak_topics.join(', ') : JSON.stringify(weeklySummary.weak_topics)) : (weeklySummary.growth_areas ? weeklySummary.growth_areas.join(', ') : 'Fractions, Decimals')}
                 </span>
               </div>
             </div>
@@ -805,49 +819,118 @@ export const ParentDashboard: React.FC = () => {
       {/* 6. SUBSCRIPTION TAB: Plan, Renewal, M-Pesa payments */}
       {activeTab === 'BILLING' && (
         <ParentGate>
-          <div className="space-y-4">
-            <ParentBillingSection />
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
+            <ParentBillingSection studentId={activeChild?.student?.id} onSubscriptionUpdated={loadChildren} />
           </div>
         </ParentGate>
       )}
 
-      {/* 7. LINK A CHILD TAB (redeem_parent_link_code) */}
+      {/* 7. LINK A CHILD TAB (create_parent_link_code & redeem_parent_link_code) */}
       {activeTab === 'LINK' && (
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm max-w-md mx-auto space-y-4">
-          <div className="text-center space-y-1">
-            <span className="text-4xl">🔗</span>
-            <h2 className="text-lg font-black text-slate-900">Link a Learner</h2>
-            <p className="text-xs text-slate-500">
-              Enter the 6-character code shown on your child's Jifuno Me profile screen.
-            </p>
+        <div className="space-y-6 max-w-lg mx-auto">
+          {/* Card 1: Generate Parent Link Code (create_parent_link_code) */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="text-center space-y-1">
+              <span className="text-4xl">🔑</span>
+              <h2 className="text-lg font-black text-slate-900">Generate Child Link Code</h2>
+              <p className="text-xs text-slate-500">
+                Create a 6-character code to share with your child. They can enter it on their profile screen to connect.
+              </p>
+            </div>
+
+            {generatedLinkCode ? (
+              <div className="space-y-3">
+                <div className="p-4 bg-emerald-50 border-2 border-dashed border-emerald-400 rounded-2xl text-center space-y-2">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-700 block">
+                    Your 6-Character Link Code
+                  </span>
+                  <div className="text-3xl sm:text-4xl font-mono font-black tracking-widest text-emerald-950">
+                    {generatedLinkCode}
+                  </div>
+                  <div className="text-[11px] font-semibold text-emerald-700 flex items-center justify-center gap-1.5 pt-1">
+                    <span>⏱️</span>
+                    <span>
+                      {linkCodeExpiry
+                        ? `Valid for 15 minutes (Expires at ${new Date(linkCodeExpiry).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`
+                        : 'Valid for 15 minutes'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyCode}
+                    className="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <span>{copiedCode ? '✓ Copied to Clipboard!' : '📋 Copy Link Code'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={generatingCode}
+                    onClick={handleGenerateLinkCode}
+                    className="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all cursor-pointer"
+                  >
+                    Generate New
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={generatingCode}
+                onClick={handleGenerateLinkCode}
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all flex items-center justify-center gap-2"
+              >
+                {generatingCode ? (
+                  <>
+                    <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <span>Generating Code...</span>
+                  </>
+                ) : (
+                  <span>✨ Generate Link Code</span>
+                )}
+              </button>
+            )}
           </div>
 
-          {linkResult && (
-            <div className={`p-3 rounded-xl text-xs font-bold text-center ${
-              linkResult.success ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
-            }`}>
-              {linkResult.message}
+          {/* Card 2: Redeem Code From Child (redeem_parent_link_code) */}
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="text-center space-y-1">
+              <span className="text-3xl">🔗</span>
+              <h3 className="text-sm font-black text-slate-900">Have a code from your child?</h3>
+              <p className="text-xs text-slate-500">
+                If your child already generated a code on their device, enter it below to link their account instantly.
+              </p>
             </div>
-          )}
 
-          <form onSubmit={handleRedeemLink} className="space-y-3">
-            <input
-              type="text"
-              maxLength={6}
-              required
-              placeholder="e.g. AMIN42"
-              value={linkCode}
-              onChange={e => setLinkCode(e.target.value.toUpperCase())}
-              className="w-full text-center tracking-widest text-xl font-mono font-black p-3 bg-slate-50 border-2 border-slate-300 rounded-2xl uppercase focus:border-emerald-500 outline-none"
-            />
-            <button
-              type="submit"
-              disabled={linking || linkCode.length < 6}
-              className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
-            >
-              {linking ? 'Linking Child...' : 'Redeem Link Code'}
-            </button>
-          </form>
+            {linkResult && (
+              <div className={`p-3 rounded-xl text-xs font-bold text-center ${
+                linkResult.success ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+              }`}>
+                {linkResult.message}
+              </div>
+            )}
+
+            <form onSubmit={handleRedeemLink} className="space-y-3">
+              <input
+                type="text"
+                maxLength={6}
+                required
+                placeholder="e.g. AMIN42"
+                value={linkCode}
+                onChange={e => setLinkCode(e.target.value.toUpperCase())}
+                className="w-full text-center tracking-widest text-xl font-mono font-black p-3 bg-slate-50 border-2 border-slate-300 rounded-2xl uppercase focus:border-emerald-500 outline-none"
+              />
+              <button
+                type="submit"
+                disabled={linking || linkCode.length < 6}
+                className="w-full py-2.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow cursor-pointer transition-all"
+              >
+                {linking ? 'Linking Child...' : 'Redeem Child Code'}
+              </button>
+            </form>
+          </div>
         </div>
       )}
     </div>

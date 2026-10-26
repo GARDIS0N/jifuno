@@ -6,6 +6,7 @@ import { useReducedMotionPreference, setReducedMotionPreference } from '../../ut
 import { useDataSaver, setDataSaverEnabled } from '../../utils/dataSaver.js';
 import { CurriculumStrandsTab } from '../subject/CurriculumStrandsTab.js';
 import { cbeApi } from '../../services/cbeApi.js';
+import { parentService } from '../../services/parentService.js';
 import { ParentGate } from '../common/ParentGate.js';
 
 interface Props {
@@ -49,9 +50,48 @@ export const MeProfileView: React.FC<Props> = ({
   const [dailyGoalMinutes, setDailyGoalMinutes] = useState<number>(10);
   const [isChangingAvatar, setIsChangingAvatar] = useState(false);
   const [showFullRubric, setShowFullRubric] = useState(false);
+  const [showLinkParent, setShowLinkParent] = useState(false);
+  const [parentLinkCode, setParentLinkCode] = useState('');
+  const [linkingParent, setLinkingParent] = useState(false);
+  const [linkParentFeedback, setLinkParentFeedback] = useState<{ success: boolean; message: string } | null>(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteSuccess, setDeleteSuccess] = useState(false);
+
+  const handleRedeemParentCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!parentLinkCode.trim()) return;
+    setLinkingParent(true);
+    setLinkParentFeedback(null);
+    sound.playClick();
+    try {
+      const res = await parentService.redeemLinkCode(parentLinkCode.trim());
+      if (res.success) {
+        sound.playCorrect();
+        setLinkParentFeedback({
+          success: true,
+          message: language === 'sw'
+            ? `Umefaulu kuunganishwa na mzazi (${res.childName || 'Akaunti'})!`
+            : `Successfully linked with parent account (${res.childName || 'Family'})!`
+        });
+        setParentLinkCode('');
+      } else {
+        sound.playIncorrect();
+        setLinkParentFeedback({
+          success: false,
+          message: res.error?.message || (language === 'sw' ? 'Msimbo si sahihi au umekwisha muda.' : 'Invalid or expired link code.')
+        });
+      }
+    } catch (err: any) {
+      sound.playIncorrect();
+      setLinkParentFeedback({
+        success: false,
+        message: err?.message || 'Failed to redeem link code.'
+      });
+    } finally {
+      setLinkingParent(false);
+    }
+  };
 
   const handleDeleteData = async () => {
     try {
@@ -409,7 +449,86 @@ export const MeProfileView: React.FC<Props> = ({
               </div>
             </button>
           )}
+
+          {/* Link Parent Account Button (redeem_parent_link_code) */}
+          <button
+            type="button"
+            onClick={() => {
+              sound.playClick();
+              setShowLinkParent(!showLinkParent);
+            }}
+            className="p-4 rounded-2xl bg-slate-900 hover:bg-slate-850 border border-teal-500/60 text-left transition-all cursor-pointer shadow-md group sm:col-span-2"
+          >
+            <div className="flex items-center gap-3">
+              <span className="text-2xl">🔗</span>
+              <div>
+                <span className="text-xs font-black text-teal-300 block group-hover:text-teal-200">
+                  {showLinkParent
+                    ? (language === 'sw' ? 'Funga Kiungo cha Mzazi' : 'Hide Parent Link')
+                    : (language === 'sw' ? 'Unganisha na Akaunti ya Mzazi' : 'Link with Parent Account')}
+                </span>
+                <span className="text-[11px] text-gray-400">
+                  {language === 'sw' ? 'Weka msimbo wa tarakimu 6 uliotolewa na mzazi wako' : 'Enter 6-character code generated on parent’s phone'}
+                </span>
+              </div>
+            </div>
+          </button>
         </div>
+
+        {/* Inline Parent Link Redeemer */}
+        {showLinkParent && (
+          <div className="pt-3 border-t border-emerald-900/60 space-y-3 animate-fade-in">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-teal-300 flex items-center gap-1.5">
+                <span>🔗</span>
+                <span>{language === 'sw' ? 'Unganisha Akaunti ya Mzazi' : 'Link with Parent Account'}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowLinkParent(false)}
+                className="text-xs text-gray-400 hover:text-white cursor-pointer"
+              >
+                ✕ Close
+              </button>
+            </div>
+
+            <p className="text-[11px] text-gray-400">
+              {language === 'sw'
+                ? 'Uliza mzazi wako atoe msimbo wa herufi 6 kwenye dashibodi yao, kisha uingize hapa chini:'
+                : 'Ask your parent to tap "Generate Link Code" on their Parent Dashboard and enter the 6-character code here:'}
+            </p>
+
+            {linkParentFeedback && (
+              <div className={`p-2.5 rounded-xl text-xs font-semibold ${
+                linkParentFeedback.success
+                  ? 'bg-emerald-950 border border-emerald-500/80 text-emerald-200'
+                  : 'bg-rose-950 border border-rose-500/80 text-rose-200'
+              }`}>
+                {linkParentFeedback.message}
+              </div>
+            )}
+
+            <form onSubmit={handleRedeemParentCode} className="flex gap-2">
+              <input
+                type="text"
+                maxLength={6}
+                value={parentLinkCode}
+                onChange={(e) => setParentLinkCode(e.target.value.toUpperCase())}
+                placeholder="e.g. JIF482"
+                className="w-36 text-center font-mono font-black text-sm tracking-widest bg-slate-900 border border-teal-500/60 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-400 uppercase"
+              />
+              <button
+                type="submit"
+                disabled={linkingParent || parentLinkCode.trim().length !== 6}
+                className="px-4 py-2 bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl transition-all cursor-pointer shadow"
+              >
+                {linkingParent
+                  ? (language === 'sw' ? 'Inaunganisha...' : 'Linking...')
+                  : (language === 'sw' ? 'Unganisha' : 'Connect Family')}
+              </button>
+            </form>
+          </div>
+        )}
 
         {/* Inline Rubric Viewer */}
         {showFullRubric && (

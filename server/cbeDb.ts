@@ -1498,6 +1498,16 @@ export class CbeDatabase {
   }
 
   private saveDirect(dataToSave: CbeDatabaseSchema) {
+    if (
+      process.env.NODE_ENV === 'test' ||
+      process.env.JIFUNO_READONLY_DB === 'true' ||
+      process.argv.some(arg => arg.includes('test') || arg.includes('audit')) ||
+      process.env.npm_lifecycle_event?.includes('test') ||
+      process.env.npm_lifecycle_event?.includes('build') ||
+      process.env.npm_lifecycle_event === 'lint'
+    ) {
+      return;
+    }
     if (isPostgresPersistenceActive()) {
       try {
         ensureDirectory();

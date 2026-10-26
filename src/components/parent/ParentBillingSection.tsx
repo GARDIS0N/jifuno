@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { cbeApi } from '../../services/cbeApi.js';
+import { parentService } from '../../services/parentService.js';
 import { SUBSCRIPTION_PLANS, SubscriptionPlanId } from '../../types/subscription.js';
 import { sound } from '../../utils/soundEffects.js';
 import { ParentGate } from '../common/ParentGate.js';
@@ -30,6 +31,10 @@ export const ParentBillingSection: React.FC<Props> = ({
   const [stkStatusMessage, setStkStatusMessage] = useState<string | null>(null);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Free trial activation state (start_trial RPC)
+  const [isStartingTrial, setIsStartingTrial] = useState(false);
+  const [trialFeedback, setTrialFeedback] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
     loadBillingData();
@@ -143,6 +148,35 @@ export const ParentBillingSection: React.FC<Props> = ({
     }
   };
 
+  const handleStartTrial = async () => {
+    setIsStartingTrial(true);
+    setTrialFeedback(null);
+    sound.playClick();
+    try {
+      const res = await parentService.startTrial(studentId || parentUserId);
+      if (res.success) {
+        sound.playCorrect();
+        setTrialFeedback({ success: true, message: res.message });
+        await loadBillingData();
+        onSubscriptionUpdated?.();
+      } else {
+        sound.playIncorrect();
+        setTrialFeedback({
+          success: false,
+          message: res.message || res.error?.message || 'Could not start free trial.'
+        });
+      }
+    } catch (err: any) {
+      sound.playIncorrect();
+      setTrialFeedback({
+        success: false,
+        message: err?.message || 'Unexpected error starting free trial.'
+      });
+    } finally {
+      setIsStartingTrial(false);
+    }
+  };
+
   const daysRemaining = subscription?.expiryDate
     ? Math.max(0, Math.ceil((new Date(subscription.expiryDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
     : 0;
@@ -180,6 +214,52 @@ export const ParentBillingSection: React.FC<Props> = ({
           )}
         </div>
       </div>
+
+      {/* Free Trial Banner (start_trial RPC) for new or free tier parents */}
+      {subscription?.status !== 'ACTIVE' && subscription?.status !== 'GRACE_PERIOD' && (
+        <div className="bg-gradient-to-r from-emerald-950/80 via-teal-950/70 to-slate-950 border-2 border-emerald-500/60 rounded-2xl p-5 space-y-3 shadow-lg">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">✨</span>
+                <h4 className="text-sm font-black text-white">Start Your 7-Day Free Trial</h4>
+                <span className="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40">
+                  Zero Cost
+                </span>
+              </div>
+              <p className="text-xs text-gray-300">
+                Experience full CBC curriculum access, offline quests, and personalized progress reports with no commitment.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={isStartingTrial}
+              onClick={handleStartTrial}
+              className="shrink-0 py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 disabled:opacity-50 text-slate-950 font-black text-xs shadow-lg transition-all cursor-pointer flex items-center gap-2"
+            >
+              {isStartingTrial ? (
+                <>
+                  <span className="w-3.5 h-3.5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                  <span>Activating Trial...</span>
+                </>
+              ) : (
+                <span>Start Free Trial 🚀</span>
+              )}
+            </button>
+          </div>
+
+          {trialFeedback && (
+            <div className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 animate-fade-in ${
+              trialFeedback.success
+                ? 'bg-emerald-950/90 border border-emerald-500/70 text-emerald-200'
+                : 'bg-rose-950/90 border border-rose-500/70 text-rose-200'
+            }`}>
+              <span>{trialFeedback.success ? '🎉' : '⚠️'}</span>
+              <span>{trialFeedback.message}</span>
+            </div>
+          )}
+        </div>
+      )}
 
       {isTwaEnvironment() ? (
         <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center space-y-3">

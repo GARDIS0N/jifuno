@@ -7,6 +7,29 @@
 
 import { supabase, isSupabaseConfigured } from './supabaseClient.js';
 import { StudentProfile, StrandMastery, LearningSessionResult } from '../types/cbe.js';
+import { DEMO_MODE_ENABLED, isDemoMode } from '../utils/demoMode.js';
+
+export interface ChildSubjectProgress {
+  subjectId: string;
+  subjectName: string;
+  icon?: string;
+  progressPct: number;
+  needsPractice: boolean;
+  needsPracticeTip?: string;
+  masteryStatus?: string;
+}
+
+export interface CreateParentLinkCodeResult {
+  code: string;
+  expiresAt?: string;
+}
+
+export interface StartTrialResult {
+  success: boolean;
+  message: string;
+  trialEndsAt?: string;
+  error?: ParentServiceError;
+}
 
 export interface ParentChildData {
   student: StudentProfile;
@@ -89,14 +112,52 @@ function handleSupabaseError(err: any): ParentServiceError {
 
 export class ParentService {
   /**
-   * Fetches linked children for the authenticated parent.
+   * Fetches linked children for the authenticated parent via parent_get_children_overview RPC.
+   * Falls back to parent_child_links query if needed.
+   * In production mode without demo mode, returns empty list if no children are linked.
    */
   public async getLinkedChildren(): Promise<{ children: ParentChildData[]; error?: ParentServiceError }> {
     if (isSupabaseConfigured() && supabase) {
       try {
+        // 1. Primary path: parent_get_children_overview RPC
+        const { data: rpcData, error: rpcError } = await supabase.rpc('parent_get_children_overview');
+        if (!rpcError && Array.isArray(rpcData)) {
+          const mapped: ParentChildData[] = rpcData.map((item: any) => ({
+            student: {
+              id: item.child_id || item.learner_id || item.id || item.student_id,
+              userId: item.child_id || item.learner_id || item.user_id || item.id,
+              fullName: item.full_name || item.name || item.display_name || 'My Child',
+              gradeId: item.grade_id || (item.grade ? `grade-${item.grade}` : 'grade-4'),
+              avatar: item.avatar || 'cheetah',
+              level: item.level || 1,
+              xp: Number(item.xp || 0),
+              coins: Number(item.coins || 0),
+              hearts: item.hearts ?? 5,
+              maxHearts: 5,
+              streakDays: Number(item.streak_days || item.streakDays || 0),
+              streakFrozen: false,
+              unlockedWorldIds: item.unlocked_world_ids || ['world-math-kingdom'],
+              badges: item.badges || [],
+              equippedTitle: item.equipped_title || 'Savanna Explorer',
+              schoolName: item.school_name || 'Kenya CBC School',
+              county: item.county || 'Nairobi',
+              completedMissionIds: item.completed_mission_ids || [],
+              lastActiveDate: item.last_active_date || new Date().toISOString()
+            },
+            masteries: [],
+            recentSessions: [],
+            totalStudyMinutes: Number(item.total_study_minutes || item.study_minutes || item.minutes_this_week || 0)
+          }));
+          return { children: mapped };
+        }
+
+        if (rpcError && (rpcError.code === '42501' || rpcError.message?.includes('42501'))) {
+          return { children: [], error: handleSupabaseError(rpcError) };
+        }
+
+        // 2. Secondary fallback: parent_child_links table query
         const { data: userAuth } = await supabase.auth.getUser();
         if (userAuth?.user) {
-          // Check parent_child_links table
           const { data: links, error: linkErr } = await supabase
             .from('parent_child_links')
             .select('child_learner_id, profiles!parent_child_links_child_learner_id_fkey(*)')
@@ -135,14 +196,33 @@ export class ParentService {
             }));
             return { children: mapped };
           }
+
+          // User is authenticated, but has no linked children
+          return { children: [] };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { children: [], error: handleSupabaseError(err) };
       }
     }
 
-    // Standard fallback / demo child
-    const fallbackChildren: ParentChildData[] = [
+    // Demo role fallback ONLY when DEMO_MODE_ENABLED is true
+    if (DEMO_MODE_ENABLED || isDemoMode()) {
+      return { children: this.getDemoFallbackChildren() };
+    }
+
+    // Production default: empty list (shows "No child linked yet")
+    return { children: [] };
+  }
+
+  /**
+   * Alias for getLinkedChildren using parent_get_children_overview.
+   */
+  public async getChildrenOverview(): Promise<{ children: ParentChildData[]; error?: ParentServiceError }> {
+    return this.getLinkedChildren();
+  }
+
+  private getDemoFallbackChildren(): ParentChildData[] {
+    return [
       {
         student: {
           id: 'student-amina-01',
@@ -227,8 +307,6 @@ export class ParentService {
         totalStudyMinutes: 42
       }
     ];
-
-    return { children: fallbackChildren };
   }
 
   /**
@@ -533,6 +611,187 @@ export class ParentService {
 
     // Demo simulation fallback
     return { success: true, childName: 'Amina Kiprono' };
+  }
+
+  /**
+   * Generates a 6-character child link code via create_parent_link_code RPC.
+   * Returns the code and expiry time so the parent can share it with their child.
+   */
+  public async createParentLinkCode(): Promise<{
+    success: boolean;
+    code?: string;
+    expiresAt?: string;
+    error?: ParentServiceError;
+  }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase.rpc('create_parent_link_code');
+        if (error) {
+          return { success: false, error: handleSupabaseError(error) };
+        }
+
+        const code = typeof data === 'string'
+          ? data
+          : (data?.code || data?.link_code || data?.parent_link_code || data?.p_code);
+        const expiresAt = data?.expires_at || data?.expiresAt || new Date(Date.now() + 15 * 60 * 1000).toISOString();
+
+        if (code) {
+          return { success: true, code: String(code).toUpperCase(), expiresAt };
+        }
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
+
+    if (DEMO_MODE_ENABLED || isDemoMode()) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let demoCode = 'JIF';
+      for (let i = 0; i < 3; i++) {
+        demoCode += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return {
+        success: true,
+        code: demoCode,
+        expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString()
+      };
+    }
+
+    return {
+      success: false,
+      error: { isAccessDenied: false, message: 'Database connection required to generate link code.' }
+    };
+  }
+
+  /**
+   * Fetches per-child subject competency progress via parent_get_child_subject_progress RPC.
+   */
+  public async getChildSubjectProgress(childId: string): Promise<{
+    progress: ChildSubjectProgress[];
+    error?: ParentServiceError;
+  }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        let rpcRes = await supabase.rpc('parent_get_child_subject_progress', { p_child_id: childId });
+        if (rpcRes.error && (rpcRes.error.message?.includes('parameter') || rpcRes.error.message?.includes('function'))) {
+          rpcRes = await supabase.rpc('parent_get_child_subject_progress', { p_learner_id: childId });
+        }
+        if (rpcRes.error && (rpcRes.error.message?.includes('parameter') || rpcRes.error.message?.includes('function'))) {
+          rpcRes = await supabase.rpc('parent_get_child_subject_progress', { child_id: childId });
+        }
+
+        if (rpcRes.error) {
+          return { progress: [], error: handleSupabaseError(rpcRes.error) };
+        }
+
+        if (Array.isArray(rpcRes.data)) {
+          const mapped: ChildSubjectProgress[] = rpcRes.data.map((row: any) => {
+            const score = Number(row.progress_pct ?? row.mastery_percentage ?? row.score ?? row.accuracy_pct ?? 0);
+            const needsPractice = Boolean(row.needs_practice ?? (score < 65));
+            const tip = row.needs_practice_tip || row.plain_language_tip || row.parent_action_tip || row.tip || undefined;
+
+            return {
+              subjectId: row.subject_id || row.strand_id || row.id || 'subject-unknown',
+              subjectName: row.subject_name || row.learning_area_name || row.strand_title || row.name || 'Subject',
+              icon: row.icon || undefined,
+              progressPct: Math.round(score),
+              needsPractice,
+              needsPracticeTip: tip,
+              masteryStatus: row.mastery_status || row.status || (score >= 80 ? 'EXCEEDING' : score >= 65 ? 'PROFICIENT' : score >= 50 ? 'DEVELOPING' : 'NEEDS_PRACTICE')
+            };
+          });
+          return { progress: mapped };
+        }
+      } catch (err: any) {
+        return { progress: [], error: handleSupabaseError(err) };
+      }
+    }
+
+    if (DEMO_MODE_ENABLED || isDemoMode()) {
+      return {
+        progress: [
+          { subjectId: 'math-act-g4', subjectName: 'Mathematics Activities', icon: '🔢', progressPct: 85, needsPractice: false, masteryStatus: 'PROFICIENT' },
+          { subjectId: 'sci-tech-g4', subjectName: 'Science & Technology', icon: '🔬', progressPct: 52, needsPractice: true, needsPracticeTip: 'Review States of Matter (ice melting to water) together in the kitchen.', masteryStatus: 'NEEDS_PRACTICE' },
+          { subjectId: 'eng-lang-g4', subjectName: 'English Language', icon: '📚', progressPct: 92, needsPractice: false, masteryStatus: 'EXCEEDING' },
+          { subjectId: 'kisw-lang-g4', subjectName: 'Kiswahili Lugha', icon: '🇰🇪', progressPct: 64, needsPractice: true, needsPracticeTip: 'Practice subject-verb agreement in everyday Swahili conversation.', masteryStatus: 'DEVELOPING' },
+          { subjectId: 'agri-nutri-g4', subjectName: 'Agriculture & Nutrition', icon: '🌱', progressPct: 88, needsPractice: false, masteryStatus: 'EXCEEDING' },
+          { subjectId: 'creative-arts-g4', subjectName: 'Creative Arts & Sports', icon: '🎨', progressPct: 78, needsPractice: false, masteryStatus: 'PROFICIENT' }
+        ]
+      };
+    }
+
+    return { progress: [] };
+  }
+
+  /**
+   * Activates a free trial via start_trial RPC.
+   */
+  public async startTrial(learnerId?: string): Promise<{
+    success: boolean;
+    message: string;
+    trialEndsAt?: string;
+    error?: ParentServiceError;
+  }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        let rpcRes = await supabase.rpc('start_trial');
+        if (rpcRes.error && rpcRes.error.message?.includes('parameter') && learnerId) {
+          rpcRes = await supabase.rpc('start_trial', { p_learner_id: learnerId });
+        }
+
+        if (rpcRes.error) {
+          if (rpcRes.error.code === '42501' || rpcRes.error.message?.includes('42501')) {
+            return {
+              success: false,
+              message: "You don't have access to start a trial.",
+              error: handleSupabaseError(rpcRes.error)
+            };
+          }
+          if (rpcRes.error.message?.toLowerCase().includes('already')) {
+            return {
+              success: false,
+              message: 'A free trial has already been used for this account.',
+              error: { isAccessDenied: false, message: 'Free trial already used.' }
+            };
+          }
+          return {
+            success: false,
+            message: rpcRes.error.message || 'Unable to start trial. Please try again.',
+            error: handleSupabaseError(rpcRes.error)
+          };
+        }
+
+        const endsAt = rpcRes.data?.trial_ends_at || rpcRes.data?.expires_at || new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString();
+        return {
+          success: true,
+          message: '🎉 Free 7-day trial activated! Enjoy unlimited CBC learning.',
+          trialEndsAt: endsAt
+        };
+      } catch (err: any) {
+        return {
+          success: false,
+          message: err?.message || 'An unexpected error occurred while starting trial.',
+          error: handleSupabaseError(err)
+        };
+      }
+    }
+
+    if (DEMO_MODE_ENABLED || isDemoMode()) {
+      try {
+        localStorage.setItem('jifuno_trial_active', 'true');
+        localStorage.setItem('jifuno_trial_ends_at', new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString());
+      } catch {}
+      return {
+        success: true,
+        message: '🎉 Free 7-day trial activated! Enjoy unlimited CBC learning.',
+        trialEndsAt: new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString()
+      };
+    }
+
+    return {
+      success: false,
+      message: 'Supabase connection required to activate trial.',
+      error: { isAccessDenied: false, message: 'Supabase is not configured.' }
+    };
   }
 
   /**

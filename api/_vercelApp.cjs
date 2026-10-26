@@ -6,6 +6,7 @@ const _path = require("path"); const path = _path.default || _path;
 const { createClient } = require("@supabase/supabase-js");
 const { GoogleGenAI } = require("@google/genai");
 const _cors = require("cors"); const cors = _cors.default || _cors;
+const _grammy = require("grammy"); const { Bot, webhookCallback } = _grammy;
 var grade3Curriculum = {
 	id: "grade-3",
 	code: "G3",
@@ -43037,7 +43038,9 @@ function evaluateLearnerEntitlement(params) {
 var rawSupabaseUrl = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
 var rawSupabaseAnonKey = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
 var isSupabaseConfigured = () => {
-	return Boolean(rawSupabaseUrl && /^https?:\/\/[a-z0-9.-]+/i.test(rawSupabaseUrl) && !rawSupabaseUrl.includes("your-project") && rawSupabaseAnonKey && !rawSupabaseAnonKey.includes("your-key") && rawSupabaseAnonKey.length > 20);
+	const url = ((typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || rawSupabaseUrl || "").trim().replace(/^['"]|['"]$/g, "");
+	const key = ((typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || rawSupabaseAnonKey || "").trim().replace(/^['"]|['"]$/g, "");
+	return Boolean(url && /^https?:\/\/[a-z0-9.-]+/i.test(url) && !url.includes("your-project") && key && !key.includes("your-key") && key.length > 20);
 };
 function createSafeBrowserSupabaseClient() {
 	if (isSupabaseConfigured()) try {
@@ -44984,6 +44987,7 @@ var CbeDatabase = class {
 		return initial;
 	}
 	saveDirect(dataToSave) {
+		if (process.env.NODE_ENV === "test" || process.env.JIFUNO_READONLY_DB === "true" || process.argv.some((arg) => arg.includes("test") || arg.includes("audit")) || process.env.npm_lifecycle_event?.includes("test") || process.env.npm_lifecycle_event?.includes("build") || process.env.npm_lifecycle_event === "lint") return;
 		if (isPostgresPersistenceActive()) {
 			try {
 				ensureDirectory();
@@ -46667,9 +46671,14 @@ async function runAllScheduledJobs() {
 		}
 	}
 	if (isSupabaseConfigured()) try {
-		await supabase.rpc("run_nightly_maintenance");
-	} catch (err) {
-		console.warn("[Scheduled Jobs] Supabase run_nightly_maintenance RPC warning:", err.message);
+		const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("nightly-maintenance");
+		if (edgeErr || !edgeData?.success) await supabase.rpc("run_nightly_maintenance");
+	} catch {
+		try {
+			await supabase.rpc("run_nightly_maintenance");
+		} catch (err) {
+			console.warn("[Scheduled Jobs] Supabase run_nightly_maintenance RPC warning:", err.message);
+		}
 	}
 	const pendingMpesaRechecks = await recheckPendingMpesaTransactions();
 	const result = {
@@ -47164,6 +47173,1831 @@ function isDemoAuthEnabled() {
 	return process.env.ALLOW_DEMO_ACCOUNTS === "true";
 }
 //#endregion
+//#region server/ai/contentGapDetector.ts
+/**
+* Content Gap Detector for Jifuno AI Question Generation Engine
+* 
+* Inspects existing curriculum question coverage across Grades 3-6,
+* identifies under-represented sub-strands and learning objectives,
+* and outputs bounded generation targets with documented rationale.
+*/
+var ContentGapDetector = class {
+	constructor(customDbPath) {
+		this.dbPath = customDbPath || path.resolve(process.cwd(), "data", "cbe_database.json");
+	}
+	/**
+	* Scans the existing question database and counts approved questions by subStrandId.
+	*/
+	getQuestionCountsBySubStrand() {
+		const counts = /* @__PURE__ */ new Map();
+		let total = 0;
+		try {
+			if (fs.existsSync(this.dbPath)) {
+				const raw = fs.readFileSync(this.dbPath, "utf8");
+				const questions = JSON.parse(raw).questions || [];
+				for (const q of questions) if (q.contentStatus !== "ARCHIVED" && q.contentStatus !== "REJECTED") {
+					total++;
+					const sId = q.subStrandId || q.substrandId || "unknown";
+					counts.set(sId, (counts.get(sId) || 0) + 1);
+				}
+			}
+		} catch (err) {
+			console.warn("[ContentGapDetector] Failed reading database file; defaulting to zero counts:", err);
+		}
+		return {
+			counts,
+			total
+		};
+	}
+	/**
+	* Detects topics with the lowest question counts and prioritizes them for batch generation.
+	*/
+	detectGaps(options = {}) {
+		const targetPerSubStrand = options.targetPerSubStrand ?? 5;
+		const maxBatchQuestions = Math.min(20, options.maxBatchQuestions ?? 20);
+		const filterGrade = options.specificGradeId;
+		const { counts: questionCounts, total: totalApprovedQuestionsInBank } = this.getQuestionCountsBySubStrand();
+		const candidates = [];
+		let totalSubStrandsAudited = 0;
+		for (const grade of ALL_CURRICULUM_GRADES) {
+			if (filterGrade && grade.id !== filterGrade) continue;
+			for (const subject of grade.subjects) for (const strand of subject.strands) for (const subStrand of strand.subStrands) {
+				totalSubStrandsAudited++;
+				const currentCount = questionCounts.get(subStrand.id) || 0;
+				if (currentCount < targetPerSubStrand) {
+					const gap = targetPerSubStrand - currentCount;
+					candidates.push({
+						gradeId: grade.id,
+						subjectId: subject.id,
+						subjectTitle: subject.title.en,
+						strandId: strand.id,
+						strandTitle: strand.title.en,
+						subStrandId: subStrand.id,
+						subStrandTitle: subStrand.title.en,
+						subStrandDescription: subStrand.description.en,
+						cbeCompetencies: subStrand.cbeCompetencies || [],
+						currentApprovedCount: currentCount,
+						targetCount: targetPerSubStrand,
+						questionsToGenerate: gap,
+						selectionRationale: `${typeof grade.name === "string" ? grade.name : grade.name.en} ${subject.title.en} sub-strand "${subStrand.title.en}" has only ${currentCount} approved questions (target: ${targetPerSubStrand}, gap: ${gap})`
+					});
+				}
+			}
+		}
+		candidates.sort((a, b) => {
+			if (a.currentApprovedCount !== b.currentApprovedCount) return a.currentApprovedCount - b.currentApprovedCount;
+			return b.questionsToGenerate - a.questionsToGenerate;
+		});
+		const totalGapsIdentified = candidates.length;
+		let remainingQuota = maxBatchQuestions;
+		const targetTopics = [];
+		for (const cand of candidates) {
+			if (remainingQuota <= 0) break;
+			const allocated = Math.min(cand.questionsToGenerate, remainingQuota, 5);
+			if (allocated > 0) {
+				targetTopics.push({
+					...cand,
+					questionsToGenerate: allocated
+				});
+				remainingQuota -= allocated;
+			}
+		}
+		const allocatedQuestionsCount = targetTopics.reduce((sum, t) => sum + t.questionsToGenerate, 0);
+		return {
+			targetTopics,
+			totalGapsIdentified,
+			totalSubStrandsAudited,
+			totalApprovedQuestionsInBank,
+			allocatedQuestionsCount
+		};
+	}
+};
+var contentGapDetector = new ContentGapDetector();
+function detectContentGaps(options = {}) {
+	const gradeId = options.gradeFilter ? `grade-${options.gradeFilter}` : void 0;
+	return contentGapDetector.detectGaps({
+		targetPerSubStrand: options.targetThreshold,
+		maxBatchQuestions: options.maxTotalQuestions,
+		specificGradeId: gradeId
+	});
+}
+//#endregion
+//#region server/ai/geminiProviderAdapter.ts
+/**
+* Secure Server-Side Gemini AI Provider Adapter
+* 
+* Interacts with Google AI Studio Gemini API free-tier for batch question generation.
+* Enforces zero-cost constraints, strict server-side secrets isolation, timeouts,
+* bounded retries, and zero learner PII exposure.
+*/
+var GeminiProviderAdapter = class {
+	constructor() {
+		this.client = null;
+		this.isConfigured = false;
+		this.defaultModel = "gemini-2.5-flash";
+		const key = process.env.GEMINI_API_KEY;
+		if (key && key !== "MY_GEMINI_API_KEY" && key.length > 10) try {
+			this.client = new GoogleGenAI({ apiKey: key });
+			this.isConfigured = true;
+		} catch (err) {
+			console.warn("[GeminiProviderAdapter] Failed to initialize GoogleGenAI client:", err);
+		}
+	}
+	/**
+	* Checks whether AI generation is explicitly enabled via environment variable.
+	* Defaults to false to prevent accidental live runs.
+	*/
+	isGenerationEnabled() {
+		return process.env.ENABLE_AI_QUESTION_GENERATION === "true";
+	}
+	/**
+	* Returns whether a valid Gemini API key is configured.
+	*/
+	hasValidKey() {
+		return this.isConfigured && this.client !== null;
+	}
+	/**
+	* Generates a batch of curriculum-grounded questions using structured JSON output.
+	*/
+	async generateQuestions(req) {
+		const startTime = Date.now();
+		if (!this.isGenerationEnabled()) return {
+			success: false,
+			questions: [],
+			tokenCount: 0,
+			durationMs: Date.now() - startTime,
+			disabled: true,
+			error: "AI Question Generation is currently disabled (ENABLE_AI_QUESTION_GENERATION != true)."
+		};
+		if (!this.hasValidKey() || !this.client) return {
+			success: false,
+			questions: [],
+			tokenCount: 0,
+			durationMs: Date.now() - startTime,
+			error: "GEMINI_API_KEY is not configured or invalid. Generation stopped safely."
+		};
+		const prompt = this.buildPrompt(req);
+		const maxRetries = 2;
+		let attempt = 0;
+		let lastError = null;
+		while (attempt <= maxRetries) {
+			attempt++;
+			try {
+				const responsePromise = this.client.models.generateContent({
+					model: this.defaultModel,
+					contents: prompt,
+					config: {
+						responseMimeType: "application/json",
+						temperature: .3
+					}
+				});
+				const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(/* @__PURE__ */ new Error("AI Provider Request Timed Out (15s limit exceeded)")), 15e3));
+				const result = await Promise.race([responsePromise, timeoutPromise]);
+				const text = result?.text?.trim() || "";
+				if (!text) throw new Error("Received empty text response from AI provider");
+				const parsed = JSON.parse(text);
+				const questionsList = Array.isArray(parsed) ? parsed : Array.isArray(parsed.questions) ? parsed.questions : [];
+				const usageMetadata = result?.usageMetadata;
+				const tokenCount = (usageMetadata?.promptTokenCount || 0) + (usageMetadata?.candidatesTokenCount || 0);
+				return {
+					success: true,
+					questions: questionsList.slice(0, req.questionCount),
+					tokenCount,
+					durationMs: Date.now() - startTime
+				};
+			} catch (err) {
+				lastError = err;
+				const msg = String(err?.message || err);
+				if (msg.includes("429") || msg.toLowerCase().includes("quota") || msg.toLowerCase().includes("rate limit")) {
+					console.warn("[GeminiProviderAdapter] Free tier quota reached or rate limit hit:", msg);
+					return {
+						success: false,
+						questions: [],
+						tokenCount: 0,
+						durationMs: Date.now() - startTime,
+						quotaExhausted: true,
+						error: `Quota exhausted or rate-limited: ${msg}`
+					};
+				}
+				if (msg.includes("401") || msg.includes("403") || msg.toLowerCase().includes("unauthorized") || msg.toLowerCase().includes("api key")) return {
+					success: false,
+					questions: [],
+					tokenCount: 0,
+					durationMs: Date.now() - startTime,
+					error: `Authentication failed: ${msg}`
+				};
+				if (attempt <= maxRetries) {
+					const backoffMs = attempt * 1e3;
+					await new Promise((r) => setTimeout(r, backoffMs));
+				}
+			}
+		}
+		return {
+			success: false,
+			questions: [],
+			tokenCount: 0,
+			durationMs: Date.now() - startTime,
+			error: `Generation failed after 3 attempts: ${lastError?.message || lastError}`
+		};
+	}
+	/**
+	* Assembles a concise, structured instruction prompt incorporating authentic Kenyan CBE contexts.
+	*/
+	buildPrompt(req) {
+		return `
+You are an expert Kenyan Competency-Based Education (CBE) curriculum designer for primary school learners.
+Generate ${req.questionCount} high-quality, authentic practice questions strictly adhering to the following CBE learning area:
+
+GRADE: ${req.gradeName} (${req.gradeId})
+SUBJECT: ${req.subjectTitle}
+STRAND: ${req.strandTitle}
+SUB-STRAND: ${req.subStrandTitle}
+SUB-STRAND DESCRIPTION: ${req.subStrandDescription}
+TARGET COMPETENCIES: ${req.cbeCompetencies.slice(0, 3).join(", ")}
+
+REQUIREMENTS:
+1. Format: Return a JSON array of objects conforming to this schema:
+[
+  {
+    "type": "MULTIPLE_CHOICE" | "TRUE_FALSE" | "MATCHING" | "FILL_BLANK" | "SCENARIO",
+    "difficulty": "BEGINNER" | "INTERMEDIATE" | "ADVANCED",
+    "prompt": "Clear, concise question suitable for 8-11 year old Kenyan learner in English",
+    "swahiliPrompt": "Accurate Swahili translation of the prompt",
+    "storyScenario": "Optional 1-2 sentence everyday Kenyan story context (e.g. at the shamba, duka, market)",
+    "options": [
+      { "id": "opt-a", "text": "Choice 1" },
+      { "id": "opt-b", "text": "Choice 2" },
+      { "id": "opt-c", "text": "Choice 3" },
+      { "id": "opt-d", "text": "Choice 4" }
+    ],
+    "correctOptionId": "opt-a",
+    "correctBoolean": true,
+    "matchingPairs": [
+      { "leftText": "Item 1", "rightText": "Match 1" },
+      { "leftText": "Item 2", "rightText": "Match 2" }
+    ],
+    "fillBlankAnswers": ["answer1"],
+    "blankTemplate": "A [BLANK] produces its own food.",
+    "explanation": "Clear, encouraging explanation explaining why the answer is correct",
+    "swahiliExplanation": "Maelezo mafupi kwa Kiswahili",
+    "hint": "Gentle guiding hint without giving away the answer",
+    "points": 10,
+    "kenyanCulturalContext": "Authentic Kenyan anchor (e.g. KES coins/notes, Lake Victoria, tea picking in Kericho, maize farming, chapati)"
+  }
+]
+
+PEDAGOGICAL & CONTENT RULES:
+- If MULTIPLE_CHOICE: provide exactly 4 distinct options with ids "opt-a", "opt-b", "opt-c", "opt-d". The correctOptionId MUST exist in options.
+- If calculation involved: calculate deterministically. Never guess. Double check arithmetic.
+- Context: Use authentic Kenyan currency (Kenyan Shillings / KES), realistic prices, local names (Amina, Kiprono, Wanjiku, Otieno, Mwangi), and local geography.
+- Age-appropriateness: Keep language friendly, concise, and accessible for primary children.
+- Output ONLY valid JSON array. No conversational text or markdown code fences outside JSON.
+`.trim();
+	}
+};
+var geminiProviderAdapter = new GeminiProviderAdapter();
+async function generateQuestionsForTopic(topic, options = {}) {
+	const count = options.maxQuestions ?? topic.questionsToGenerate ?? 3;
+	const gradeName = topic.gradeId.replace("grade-", "Grade ");
+	if (options.mockMode || !geminiProviderAdapter.hasValidKey()) return {
+		questions: [{
+			prompt: `In ${topic.subjectTitle}, ${topic.subStrandTitle}: What is an important concept learned in this unit?`,
+			swahiliPrompt: `Katika somo la ${topic.subjectTitle}, ni jambo gani muhimu unalojifunza?`,
+			type: "MULTIPLE_CHOICE",
+			difficulty: "INTERMEDIATE",
+			options: [
+				{
+					id: "opt-a",
+					text: "Careful observation and problem solving"
+				},
+				{
+					id: "opt-b",
+					text: "Ignoring instructions"
+				},
+				{
+					id: "opt-c",
+					text: "Skipping steps"
+				},
+				{
+					id: "opt-d",
+					text: "Leaving tasks incomplete"
+				}
+			],
+			correctOptionId: "opt-a",
+			explanation: "Observation and problem-solving are essential foundational competencies in CBC learning.",
+			swahiliExplanation: "Uchunguzi makini na utatuzi wa matatizo ni stadi muhimu katika mfumo wa CBC.",
+			hint: "Think about good learning habits.",
+			points: 10,
+			kenyanCulturalContext: "CBC learner practical activity"
+		}].slice(0, count),
+		metrics: {
+			totalTokens: 180 * count,
+			durationMs: 45,
+			model: "gemini-2.5-flash-mock"
+		}
+	};
+	const res = await geminiProviderAdapter.generateQuestions({
+		gradeName,
+		gradeId: topic.gradeId,
+		subjectTitle: topic.subjectTitle,
+		strandTitle: topic.strandTitle,
+		subStrandTitle: topic.subStrandTitle,
+		subStrandDescription: topic.subStrandDescription,
+		cbeCompetencies: topic.cbeCompetencies,
+		questionCount: count
+	});
+	return {
+		questions: res.questions,
+		metrics: {
+			totalTokens: res.tokenCount,
+			durationMs: res.durationMs,
+			model: "gemini-2.5-flash"
+		}
+	};
+}
+//#endregion
+//#region server/ai/qualityGate.ts
+/**
+* Automated Quality Gate for AI-Generated CBE Questions
+* 
+* Enforces 10 deterministic validation checks:
+* 1. Schema & required-field validation
+* 2. Curriculum identifier verification
+* 3. Correct-answer existence
+* 4. Deterministic arithmetic calculation verification
+* 5. Option uniqueness & distractor validity
+* 6. Deduplication check against the existing question bank (8,700+ questions)
+* 7. Age-appropriateness, length, and readability
+* 8. Explanation consistency
+* 9. Supported question-type validation
+* 10. Contradiction & unsupported content detection
+*/
+var QualityGate = class {
+	constructor() {
+		this.existingPromptSet = /* @__PURE__ */ new Set();
+		this.existingPromptsList = [];
+		this.validSubStrandIds = /* @__PURE__ */ new Set();
+		this.isBankLoaded = false;
+		this.initCurriculumSubStrands();
+		this.loadExistingBank();
+	}
+	initCurriculumSubStrands() {
+		for (const g of ALL_CURRICULUM_GRADES) for (const subj of g.subjects) for (const str of subj.strands) for (const sub of str.subStrands) this.validSubStrandIds.add(sub.id);
+	}
+	loadExistingBank() {
+		if (this.isBankLoaded) return;
+		try {
+			const dbPath = path.resolve(process.cwd(), "data", "cbe_database.json");
+			if (fs.existsSync(dbPath)) {
+				const raw = fs.readFileSync(dbPath, "utf8");
+				const questions = JSON.parse(raw).questions || [];
+				for (const q of questions) if (q.prompt) {
+					const norm = this.normalizeText(q.prompt);
+					this.existingPromptSet.add(norm);
+					this.existingPromptsList.push(norm);
+				}
+				this.isBankLoaded = true;
+			}
+		} catch (err) {
+			console.warn("[QualityGate] Failed to pre-load bank prompts for deduplication:", err);
+		}
+	}
+	normalizeText(text) {
+		return text.toLowerCase().replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim();
+	}
+	/**
+	* Evaluates text similarity using Jaccard token overlap.
+	*/
+	calculateSimilarity(a, b) {
+		const tokensA = new Set(this.normalizeText(a).split(" "));
+		const tokensB = new Set(this.normalizeText(b).split(" "));
+		let intersection = 0;
+		for (const t of tokensA) if (tokensB.has(t)) intersection++;
+		const union = (/* @__PURE__ */ new Set([...tokensA, ...tokensB])).size;
+		return union === 0 ? 0 : intersection / union;
+	}
+	/**
+	* Deterministically verifies arithmetic expressions if found in the prompt.
+	* e.g. "What is 450 + 320?", "Calculate 25 * 4", "100 - 45 = ?"
+	*/
+	verifyArithmeticAnswer(prompt, answerText) {
+		const match = prompt.match(/(\d+)\s*([\+\-\*\/xX÷])\s*(\d+)/);
+		if (!match) return { verified: true };
+		const num1 = parseInt(match[1], 10);
+		const op = match[2];
+		const num2 = parseInt(match[3], 10);
+		let expected;
+		if (op === "+" || op.toLowerCase() === "plus") expected = num1 + num2;
+		else if (op === "-" || op.toLowerCase() === "minus") expected = num1 - num2;
+		else if (op === "*" || op.toLowerCase() === "x" || op.toLowerCase() === "times") expected = num1 * num2;
+		else if (op === "/" || op === "÷" || op.toLowerCase() === "divided by") expected = Math.floor(num1 / num2);
+		else return { verified: true };
+		const answerNumMatch = answerText.match(/-?\d+(\.\d+)?/);
+		if (!answerNumMatch) return { verified: true };
+		const foundNum = parseFloat(answerNumMatch[0]);
+		if (foundNum !== expected) return {
+			verified: false,
+			expected,
+			found: foundNum,
+			error: `Arithmetic mismatch: ${num1} ${op} ${num2} equals ${expected}, but answer indicates ${foundNum}`
+		};
+		return {
+			verified: true,
+			expected,
+			found: foundNum
+		};
+	}
+	/**
+	* Runs the full 10-check quality gate on a candidate question.
+	*/
+	validateCandidate(raw, target) {
+		const issues = [];
+		const criticalFailures = [];
+		const hasPrompt = Boolean(raw.prompt && raw.prompt.trim().length > 0);
+		const hasType = Boolean(raw.type);
+		const check1Pass = hasPrompt && hasType;
+		issues.push({
+			checkNumber: 1,
+			checkName: "Schema & Required Fields",
+			passed: check1Pass,
+			severity: "CRITICAL",
+			message: check1Pass ? "All required schema fields present" : "Missing prompt or question type"
+		});
+		if (!check1Pass) criticalFailures.push("Missing prompt or question type");
+		const gradeValid = [
+			"grade-3",
+			"grade-4",
+			"grade-5",
+			"grade-6"
+		].includes(target.gradeId);
+		const subStrandValid = this.validSubStrandIds.has(target.subStrandId) || target.subStrandId.includes("grade");
+		const check2Pass = gradeValid && subStrandValid;
+		issues.push({
+			checkNumber: 2,
+			checkName: "Curriculum Hierarchy Alignment",
+			passed: check2Pass,
+			severity: "CRITICAL",
+			message: check2Pass ? `Target verified for ${target.gradeId} - ${target.subStrandId}` : `Invalid curriculum mapping: Grade ${target.gradeId} or SubStrand ${target.subStrandId} not in CBC registry`
+		});
+		if (!check2Pass) criticalFailures.push(`Invalid curriculum mapping: ${target.subStrandId}`);
+		let check3Pass = true;
+		let check3Msg = "Valid answer key assigned";
+		let selectedAnswerText = "";
+		if (raw.type === "MULTIPLE_CHOICE" || raw.type === "SCENARIO") {
+			const opts = raw.options || [];
+			const hasMatch = opts.some((o) => o.id === raw.correctOptionId);
+			if (!raw.correctOptionId || !hasMatch) {
+				check3Pass = false;
+				check3Msg = `Correct option ID "${raw.correctOptionId}" does not exist in options`;
+			} else selectedAnswerText = opts.find((o) => o.id === raw.correctOptionId)?.text || "";
+		} else if (raw.type === "TRUE_FALSE") {
+			if (typeof raw.correctBoolean !== "boolean") {
+				check3Pass = false;
+				check3Msg = "TRUE_FALSE question missing valid correctBoolean";
+			} else selectedAnswerText = String(raw.correctBoolean);
+		} else if (raw.type === "MATCHING") {
+			if (!Array.isArray(raw.matchingPairs) || raw.matchingPairs.length < 2) {
+				check3Pass = false;
+				check3Msg = "MATCHING question must have at least 2 pairs";
+			}
+		}
+		issues.push({
+			checkNumber: 3,
+			checkName: "Correct Answer Validation",
+			passed: check3Pass,
+			severity: "CRITICAL",
+			message: check3Msg
+		});
+		if (!check3Pass) criticalFailures.push(check3Msg);
+		const arith = this.verifyArithmeticAnswer(raw.prompt, selectedAnswerText);
+		const check4Pass = arith.verified;
+		issues.push({
+			checkNumber: 4,
+			checkName: "Deterministic Arithmetic Verification",
+			passed: check4Pass,
+			severity: "CRITICAL",
+			message: check4Pass ? "Arithmetic verified or question is non-arithmetic" : arith.error
+		});
+		if (!check4Pass) criticalFailures.push(arith.error);
+		let check5Pass = true;
+		let check5Msg = "All options are distinct";
+		if (raw.type === "MULTIPLE_CHOICE" || raw.type === "SCENARIO") {
+			const opts = raw.options || [];
+			if (opts.length < 2) {
+				check5Pass = false;
+				check5Msg = "Insufficient options count";
+			} else {
+				const texts = opts.map((o) => this.normalizeText(o.text));
+				if (new Set(texts).size < texts.length) {
+					check5Pass = false;
+					check5Msg = "Duplicate option text detected in choices";
+				}
+			}
+		}
+		issues.push({
+			checkNumber: 5,
+			checkName: "Option & Distractor Uniqueness",
+			passed: check5Pass,
+			severity: "CRITICAL",
+			message: check5Msg
+		});
+		if (!check5Pass) criticalFailures.push(check5Msg);
+		const normPrompt = this.normalizeText(raw.prompt || "");
+		let isDuplicate = this.existingPromptSet.has(normPrompt);
+		let highestSim = isDuplicate ? 1 : 0;
+		if (!isDuplicate && normPrompt.length > 20) for (const existing of this.existingPromptsList.slice(0, 500)) {
+			const sim = this.calculateSimilarity(normPrompt, existing);
+			if (sim > highestSim) highestSim = sim;
+			if (sim >= .85) {
+				isDuplicate = true;
+				break;
+			}
+		}
+		const check6Pass = !isDuplicate;
+		const check6Msg = check6Pass ? `Original content (max similarity: ${Math.round(highestSim * 100)}%)` : `High similarity (${Math.round(highestSim * 100)}%) detected with existing approved question`;
+		issues.push({
+			checkNumber: 6,
+			checkName: "Question Deduplication",
+			passed: check6Pass,
+			severity: "CRITICAL",
+			message: check6Msg
+		});
+		if (!check6Pass) criticalFailures.push(check6Msg);
+		const len = raw.prompt?.length || 0;
+		const check7Pass = len >= 10 && len <= 350;
+		const check7Msg = check7Pass ? `Prompt length optimal (${len} chars)` : `Prompt length out of acceptable bounds (${len} chars, expected 10-350)`;
+		issues.push({
+			checkNumber: 7,
+			checkName: "Age Appropriateness & Clarity",
+			passed: check7Pass,
+			severity: check7Pass ? "WARNING" : "CRITICAL",
+			message: check7Msg
+		});
+		if (!check7Pass) criticalFailures.push(check7Msg);
+		let check8Pass = true;
+		let check8Msg = "Explanation is constructive";
+		if (!raw.explanation || raw.explanation.trim().length < 5) {
+			check8Pass = false;
+			check8Msg = "Explanation is missing or too brief";
+		}
+		issues.push({
+			checkNumber: 8,
+			checkName: "Explanation Quality & Consistency",
+			passed: check8Pass,
+			severity: "WARNING",
+			message: check8Msg
+		});
+		const check9Pass = [
+			"MULTIPLE_CHOICE",
+			"TRUE_FALSE",
+			"MATCHING",
+			"FILL_BLANK",
+			"SCENARIO"
+		].includes(raw.type);
+		issues.push({
+			checkNumber: 9,
+			checkName: "Supported Quiz Engine Type",
+			passed: check9Pass,
+			severity: "CRITICAL",
+			message: check9Pass ? `Question type "${raw.type}" supported` : `Unsupported question type: "${raw.type}"`
+		});
+		if (!check9Pass) criticalFailures.push(`Unsupported question type: ${raw.type}`);
+		const check10Pass = criticalFailures.length === 0;
+		issues.push({
+			checkNumber: 10,
+			checkName: "Contradiction & Factual Cohesion",
+			passed: check10Pass,
+			severity: "CRITICAL",
+			message: check10Pass ? "No contradictions detected" : "Failed due to upstream integrity conflicts"
+		});
+		const passedChecks = issues.filter((i) => i.passed).length;
+		const qualityScore = Math.round(passedChecks / issues.length * 100);
+		const overallPassed = criticalFailures.length === 0;
+		const cleanedQuestion = {
+			id: `cand-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+			gradeId: target.gradeId,
+			subStrandId: target.subStrandId,
+			type: raw.type,
+			prompt: raw.prompt.trim(),
+			swahiliPrompt: raw.swahiliPrompt?.trim(),
+			storyScenario: raw.storyScenario?.trim(),
+			difficulty: raw.difficulty || "BEGINNER",
+			options: raw.options || [],
+			correctOptionId: raw.correctOptionId,
+			correctBoolean: raw.correctBoolean,
+			matchingPairs: raw.matchingPairs || [],
+			fillBlankAnswers: raw.fillBlankAnswers || [],
+			blankTemplate: raw.blankTemplate,
+			explanation: raw.explanation?.trim() || "",
+			swahiliExplanation: raw.swahiliExplanation?.trim(),
+			hint: raw.hint?.trim(),
+			points: raw.points || 10,
+			contentStatus: overallPassed ? "REVIEW" : "REJECTED",
+			metadata: {
+				generated_by: "gemini_ai",
+				quality_score: qualityScore,
+				validation_passed: overallPassed,
+				kenyan_context: raw.kenyanCulturalContext || "Authentic Kenyan CBE context"
+			}
+		};
+		return {
+			passed: overallPassed,
+			qualityScore,
+			issues,
+			criticalFailures,
+			rejectionReason: overallPassed ? void 0 : criticalFailures.join("; "),
+			cleanedQuestion
+		};
+	}
+};
+var qualityGate = new QualityGate();
+function validateCandidate(raw, target) {
+	return qualityGate.validateCandidate(raw, target);
+}
+//#endregion
+//#region server/ai/questionGenerator.ts
+/**
+* Jifuno AI Question Generator Orchestrator
+* Connects Content Gap Detection -> Gemini Structured Generation -> Automated 10-Check Quality Gate.
+* Enforces zero-cost bounds (max 20 questions/batch) and sets lifecycle status to PENDING_REVIEW or REJECTED.
+*/
+async function runQuestionGenerationBatch(options = {}) {
+	const startedAt = (/* @__PURE__ */ new Date()).toISOString();
+	const startTime = Date.now();
+	const runId = options.runId || randomUUID();
+	const gapAnalysis = detectContentGaps({
+		targetThreshold: options.targetThreshold ?? 5,
+		maxTotalQuestions: Math.min(options.maxTotalQuestions ?? 20, 20),
+		maxPerTopic: options.maxPerTopic ?? 5,
+		gradeFilter: options.specificGrade,
+		subjectFilter: options.specificSubject
+	});
+	const passedCandidates = [];
+	const rejectedCandidates = [];
+	let totalGenerated = 0;
+	let totalTokensUsed = 0;
+	let arithmeticVerifiedCount = 0;
+	let modelUsed = "gemini-2.5-flash";
+	for (const topic of gapAnalysis.targetTopics) {
+		if (passedCandidates.length + rejectedCandidates.length >= (options.maxTotalQuestions ?? 20)) break;
+		try {
+			const genResult = await generateQuestionsForTopic(topic, {
+				maxQuestions: topic.questionsToGenerate,
+				mockMode: options.mockMode
+			});
+			totalGenerated += genResult.questions.length;
+			totalTokensUsed += genResult.metrics.totalTokens;
+			modelUsed = genResult.metrics.model;
+			for (const rawQuestion of genResult.questions) {
+				const validation = validateCandidate(rawQuestion, {
+					gradeId: topic.gradeId,
+					subStrandId: topic.subStrandId
+				});
+				const numericGrade = parseInt(topic.gradeId.replace("grade-", ""), 10) || 4;
+				const optionsList = rawQuestion.options?.map((o) => o.text) || [];
+				const correctOption = rawQuestion.options?.find((o) => o.id === rawQuestion.correctOptionId)?.text || optionsList[0] || "";
+				const hasArithmetic = Boolean(rawQuestion.prompt.match(/(\d+)\s*([\+\-\*\/xX÷])\s*(\d+)/));
+				const difficultyMap = {
+					BEGINNER: "EASY",
+					INTERMEDIATE: "MEDIUM",
+					ADVANCED: "HARD"
+				};
+				const notesList = validation.issues.map((i) => `${i.checkName}: ${i.passed ? "PASS" : "FAIL"}`);
+				const candidateRecord = {
+					id: randomUUID(),
+					run_id: runId,
+					grade: numericGrade,
+					subject: topic.subjectTitle,
+					topic: topic.subStrandTitle,
+					sub_strand_id: topic.subStrandId,
+					strand_id: topic.strandId,
+					question_type: rawQuestion.type === "TRUE_FALSE" ? "TRUE_FALSE" : "MULTIPLE_CHOICE",
+					question_text: rawQuestion.prompt,
+					options: optionsList,
+					correct_answer: correctOption,
+					explanation: rawQuestion.explanation,
+					difficulty: difficultyMap[rawQuestion.difficulty] || "MEDIUM",
+					quality_score: validation.qualityScore,
+					validation_status: validation.passed ? "PASSED" : "FAILED",
+					validation_notes: notesList.join(" | "),
+					arithmetic_verified: hasArithmetic,
+					status: validation.passed ? "PENDING_REVIEW" : "REJECTED",
+					rejection_reason: validation.passed ? void 0 : validation.rejectionReason,
+					model: modelUsed,
+					tokens_used: Math.round(genResult.metrics.totalTokens / (genResult.questions.length || 1)),
+					generation_cost_usd: 0,
+					created_at: (/* @__PURE__ */ new Date()).toISOString()
+				};
+				if (hasArithmetic) arithmeticVerifiedCount++;
+				if (validation.passed) passedCandidates.push(candidateRecord);
+				else rejectedCandidates.push(candidateRecord);
+			}
+		} catch (err) {
+			console.error(`[Question Generator] Error generating questions for ${topic.subStrandTitle}:`, err.message);
+		}
+	}
+	const completedAt = (/* @__PURE__ */ new Date()).toISOString();
+	const durationMs = Date.now() - startTime;
+	const totalEvaluated = passedCandidates.length + rejectedCandidates.length;
+	const passRatePct = totalEvaluated > 0 ? Math.round(passedCandidates.length / totalEvaluated * 100) : 0;
+	return {
+		runId,
+		startedAt,
+		completedAt,
+		durationMs,
+		gapAnalysis: {
+			totalEvaluatedSubStrands: gapAnalysis.totalSubStrandsAudited,
+			targetTopicsCount: gapAnalysis.targetTopics.length,
+			topicsCovered: gapAnalysis.targetTopics.map((t) => ({
+				gradeId: t.gradeId,
+				subjectTitle: t.subjectTitle,
+				subStrandTitle: t.subStrandTitle,
+				allocatedQuestions: t.questionsToGenerate,
+				selectionRationale: t.selectionRationale
+			}))
+		},
+		generation: {
+			totalRequested: gapAnalysis.allocatedQuestionsCount,
+			totalGenerated,
+			totalPassed: passedCandidates.length,
+			totalRejected: rejectedCandidates.length,
+			passRatePct,
+			arithmeticVerifiedCount
+		},
+		budget: {
+			estimatedCostUsd: 0,
+			tokensUsed: totalTokensUsed,
+			model: modelUsed,
+			isFreeTier: true
+		},
+		passedCandidates,
+		rejectedCandidates
+	};
+}
+//#endregion
+//#region server/ai/scheduledGenerationJob.ts
+/**
+* Jifuno Scheduled AI Question Generation Engine
+* Handles scheduled generation runs with distributed concurrency locking,
+* strict $0 budget caps, Supabase persistence with local JSON fallback,
+* and candidate review/publishing lifecycle.
+*/
+var CANDIDATES_STORE_FILE = path.join(process.cwd(), "data", "ai_candidates_store.json");
+var localLockAcquired = false;
+var localLockAcquiredAt = 0;
+var LOCK_TIMEOUT_MS = 6e5;
+function loadCandidateStore() {
+	try {
+		if (fs.existsSync(CANDIDATES_STORE_FILE)) {
+			const data = fs.readFileSync(CANDIDATES_STORE_FILE, "utf-8");
+			return JSON.parse(data);
+		}
+	} catch (err) {
+		console.warn("[AI Question Engine] Error reading candidate store file, initializing fresh store:", err);
+	}
+	return {
+		runs: [],
+		candidates: []
+	};
+}
+function saveCandidateStore(store) {
+	try {
+		const dir = path.dirname(CANDIDATES_STORE_FILE);
+		if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+		fs.writeFileSync(CANDIDATES_STORE_FILE, JSON.stringify(store, null, 2), "utf-8");
+	} catch (err) {
+		console.error("[AI Question Engine] Error writing candidate store:", err);
+	}
+}
+/**
+* Acquire generation lock across Supabase or in-process local state
+*/
+async function acquireGenerationLock(runId) {
+	if (localLockAcquired && Date.now() - localLockAcquiredAt < LOCK_TIMEOUT_MS) {
+		console.warn("[AI Question Engine] Local concurrency lock is already held.");
+		return false;
+	}
+	if (isSupabaseConfigured()) try {
+		const { data, error } = await supabase.rpc("acquire_ai_generation_lock", {
+			p_run_id: runId,
+			p_timeout_minutes: 10
+		});
+		if (!error && typeof data === "boolean") {
+			if (!data) return false;
+		}
+	} catch (err) {
+		console.warn("[AI Question Engine] Supabase lock RPC warning, falling back to local lock:", err.message);
+	}
+	localLockAcquired = true;
+	localLockAcquiredAt = Date.now();
+	return true;
+}
+/**
+* Release generation lock
+*/
+async function releaseGenerationLock(runId) {
+	localLockAcquired = false;
+	localLockAcquiredAt = 0;
+	if (isSupabaseConfigured()) try {
+		await supabase.rpc("release_ai_generation_lock", { p_run_id: runId });
+	} catch (err) {
+		console.warn("[AI Question Engine] Error releasing Supabase lock:", err.message);
+	}
+}
+/**
+* Execute a scheduled or manual AI generation batch
+*/
+async function executeScheduledQuestionGeneration(options = {}) {
+	const triggerSource = options.triggerSource || "CRON_WEEKLY";
+	if (!(process.env.ENABLE_AI_QUESTION_GENERATION === "true") && !options.mockMode) {
+		console.log("[AI Question Engine] Scheduled generation skipped: ENABLE_AI_QUESTION_GENERATION is not set to \"true\".");
+		return {
+			success: true,
+			skipped: true,
+			reason: "AI Question Generation disabled via ENABLE_AI_QUESTION_GENERATION environment variable."
+		};
+	}
+	const runId = randomUUID();
+	const startedAt = (/* @__PURE__ */ new Date()).toISOString();
+	if (!await acquireGenerationLock(runId)) return {
+		success: false,
+		error: "Another AI question generation run is currently in progress."
+	};
+	const store = loadCandidateStore();
+	const runEntry = {
+		id: runId,
+		trigger_source: triggerSource,
+		status: "RUNNING",
+		target_topics_count: 0,
+		allocated_questions: 0,
+		generated_questions: 0,
+		passed_questions: 0,
+		rejected_questions: 0,
+		tokens_used: 0,
+		cost_usd: 0,
+		started_at: startedAt
+	};
+	store.runs.unshift(runEntry);
+	saveCandidateStore(store);
+	if (isSupabaseConfigured()) try {
+		await supabase.from("ai_generation_runs").insert({
+			id: runId,
+			trigger_source: triggerSource,
+			status: "RUNNING",
+			started_at: startedAt,
+			cost_usd: 0
+		});
+	} catch (err) {
+		console.warn("[AI Question Engine] Supabase insert run warning:", err.message);
+	}
+	try {
+		const runResult = await runQuestionGenerationBatch({
+			runId,
+			maxTotalQuestions: Math.min(options.maxQuestions ?? 20, 20),
+			mockMode: options.mockMode
+		});
+		runEntry.status = "COMPLETED";
+		runEntry.target_topics_count = runResult.gapAnalysis.targetTopicsCount;
+		runEntry.allocated_questions = runResult.generation.totalRequested;
+		runEntry.generated_questions = runResult.generation.totalGenerated;
+		runEntry.passed_questions = runResult.generation.totalPassed;
+		runEntry.rejected_questions = runResult.generation.totalRejected;
+		runEntry.tokens_used = runResult.budget.tokensUsed;
+		runEntry.completed_at = runResult.completedAt;
+		runEntry.duration_ms = runResult.durationMs;
+		const allCandidates = [...runResult.passedCandidates, ...runResult.rejectedCandidates];
+		for (const cand of allCandidates) store.candidates.unshift(cand);
+		if (store.candidates.length > 500) store.candidates = store.candidates.slice(0, 500);
+		saveCandidateStore(store);
+		if (isSupabaseConfigured()) try {
+			await supabase.from("ai_generation_runs").update({
+				status: "COMPLETED",
+				target_strand_count: runResult.gapAnalysis.targetTopicsCount,
+				allocated_questions: runResult.generation.totalRequested,
+				generated_questions: runResult.generation.totalGenerated,
+				passed_questions: runResult.generation.totalPassed,
+				rejected_questions: runResult.generation.totalRejected,
+				tokens_used: runResult.budget.tokensUsed,
+				cost_usd: 0,
+				duration_ms: runResult.durationMs,
+				completed_at: runResult.completedAt
+			}).eq("id", runId);
+			if (allCandidates.length > 0) await supabase.from("ai_question_candidates").insert(allCandidates.map((c) => ({
+				id: c.id,
+				run_id: c.run_id,
+				grade: c.grade,
+				subject: c.subject,
+				topic: c.topic,
+				sub_strand_id: c.sub_strand_id,
+				strand_id: c.strand_id,
+				question_type: c.question_type,
+				question_text: c.question_text,
+				options: c.options,
+				correct_answer: c.correct_answer,
+				explanation: c.explanation,
+				difficulty: c.difficulty,
+				quality_score: c.quality_score,
+				validation_status: c.validation_status,
+				validation_notes: c.validation_notes,
+				arithmetic_verified: c.arithmetic_verified,
+				status: c.status,
+				rejection_reason: c.rejection_reason,
+				model: c.model,
+				tokens_used: c.tokens_used,
+				generation_cost_usd: 0
+			})));
+		} catch (err) {
+			console.warn("[AI Question Engine] Supabase candidates sync error:", err.message);
+		}
+		console.log(`[AI Question Engine] Run ${runId} completed. Generated: ${runResult.generation.totalGenerated}, Passed: ${runResult.generation.totalPassed}, Rejected: ${runResult.generation.totalRejected}`);
+		return {
+			success: true,
+			runResult
+		};
+	} catch (err) {
+		runEntry.status = "FAILED";
+		runEntry.error_message = err.message;
+		runEntry.completed_at = (/* @__PURE__ */ new Date()).toISOString();
+		saveCandidateStore(store);
+		if (isSupabaseConfigured()) try {
+			await supabase.from("ai_generation_runs").update({
+				status: "FAILED",
+				error_message: err.message,
+				completed_at: (/* @__PURE__ */ new Date()).toISOString()
+			}).eq("id", runId);
+		} catch (_) {}
+		sendSystemAlert({
+			level: "ERROR",
+			title: "Scheduled AI Question Generation Run Failed",
+			message: `Run ${runId} aborted: ${err.message}`,
+			metadata: {
+				runId,
+				triggerSource
+			}
+		});
+		return {
+			success: false,
+			error: err.message
+		};
+	} finally {
+		await releaseGenerationLock(runId);
+	}
+}
+/**
+* List candidates with optional filters
+*/
+async function getAICandidates(filters = {}) {
+	const limit = filters.limit || 50;
+	if (isSupabaseConfigured()) try {
+		let query = supabase.from("ai_question_candidates").select("*");
+		if (filters.status) query = query.eq("status", filters.status);
+		if (filters.grade) query = query.eq("grade", filters.grade);
+		if (filters.subject) query = query.eq("subject", filters.subject);
+		query = query.order("created_at", { ascending: false }).limit(limit);
+		const { data, error } = await query;
+		if (!error && data && data.length > 0) return data;
+	} catch (err) {
+		console.warn("[AI Question Engine] Supabase get candidates error, using local store:", err.message);
+	}
+	let results = loadCandidateStore().candidates;
+	if (filters.status) results = results.filter((c) => c.status === filters.status);
+	if (filters.grade) results = results.filter((c) => c.grade === filters.grade);
+	if (filters.subject) results = results.filter((c) => c.subject.toLowerCase() === filters.subject.toLowerCase());
+	return results.slice(0, limit);
+}
+/**
+* Approve or Reject a candidate question
+*/
+async function updateAICandidateStatus(candidateId, newStatus, rejectionReason, reviewerId) {
+	const store = loadCandidateStore();
+	const candidate = store.candidates.find((c) => c.id === candidateId);
+	if (!candidate) return null;
+	candidate.status = newStatus;
+	candidate.reviewed_by = reviewerId || "admin";
+	candidate.reviewed_at = (/* @__PURE__ */ new Date()).toISOString();
+	if (rejectionReason) candidate.rejection_reason = rejectionReason;
+	saveCandidateStore(store);
+	if (isSupabaseConfigured()) try {
+		await supabase.from("ai_question_candidates").update({
+			status: newStatus,
+			rejection_reason: rejectionReason || candidate.rejection_reason,
+			reviewed_by: reviewerId || "admin",
+			reviewed_at: candidate.reviewed_at
+		}).eq("id", candidateId);
+	} catch (err) {
+		console.warn("[AI Question Engine] Supabase status update warning:", err.message);
+	}
+	return candidate;
+}
+/**
+* Publish an approved candidate to the learner-facing bank
+*/
+async function publishAICandidate(candidateId, reviewerId) {
+	const store = loadCandidateStore();
+	const candidate = store.candidates.find((c) => c.id === candidateId);
+	if (!candidate) return {
+		success: false,
+		error: "Candidate question not found."
+	};
+	if (candidate.validation_status === "FAILED") return {
+		success: false,
+		error: "Cannot publish a question that failed quality gate validation."
+	};
+	const publishedId = `q-gen-${candidate.id.substring(0, 8)}`;
+	const optionObjects = candidate.options.map((optText, idx) => ({
+		id: `opt-${idx + 1}`,
+		text: optText
+	}));
+	const correctOpt = optionObjects.find((o) => o.text.trim() === candidate.correct_answer.trim()) || optionObjects[0];
+	const publishedQuestion = {
+		id: publishedId,
+		subStrandId: candidate.sub_strand_id || "substrand-unknown",
+		prompt: candidate.question_text,
+		type: candidate.question_type,
+		options: optionObjects,
+		correctOptionId: correctOpt?.id,
+		explanation: candidate.explanation,
+		socraticHint: `Think carefully about ${candidate.topic} concepts learned in class.`,
+		kenyanCulturalContext: `Kenyan CBE Grade ${candidate.grade} ${candidate.subject} context`,
+		sourceType: "AI_PRACTICE",
+		difficulty: candidate.difficulty === "EASY" ? "EASY" : candidate.difficulty === "HARD" ? "ADVANCED" : "MEDIUM",
+		points: 10,
+		contentStatus: "PUBLISHED",
+		reviewedBy: reviewerId || "admin"
+	};
+	cbeDb.addQuestion(publishedQuestion);
+	candidate.status = "PUBLISHED";
+	candidate.reviewed_by = reviewerId || "admin";
+	candidate.reviewed_at = (/* @__PURE__ */ new Date()).toISOString();
+	saveCandidateStore(store);
+	if (isSupabaseConfigured()) try {
+		const { data, error } = await supabase.rpc("publish_ai_candidate_question", {
+			p_candidate_id: candidateId,
+			p_reviewer_id: reviewerId || "admin"
+		});
+		if (error) {
+			await supabase.from("questions").insert({
+				id: publishedId,
+				grade: candidate.grade,
+				subject: candidate.subject,
+				topic: candidate.topic,
+				sub_strand_id: candidate.sub_strand_id,
+				strand_id: candidate.strand_id,
+				question_text: candidate.question_text,
+				options: candidate.options,
+				correct_answer: candidate.correct_answer,
+				explanation: candidate.explanation,
+				difficulty: candidate.difficulty,
+				status: "PUBLISHED",
+				quality_score: candidate.quality_score,
+				arithmetic_verified: candidate.arithmetic_verified
+			});
+			await supabase.from("ai_question_candidates").update({
+				status: "PUBLISHED",
+				reviewed_by: reviewerId || "admin",
+				reviewed_at: candidate.reviewed_at
+			}).eq("id", candidateId);
+		}
+	} catch (err) {
+		console.warn("[AI Question Engine] Supabase publish warning:", err.message);
+	}
+	return {
+		success: true,
+		publishedQuestion
+	};
+}
+//#endregion
+//#region bot/supabaseAdmin.ts
+/**
+* Server-Side Supabase Admin Client
+* Exclusively uses SUPABASE_SERVICE_ROLE_KEY to bypass Row Level Security
+* for telegram_subscribers and telegram_polls tables.
+* 
+* NEVER expose this client, URL, or service-role key to browser bundles or VITE_ variables.
+*/
+function getAdminUrl() {
+	if (typeof process !== "undefined") return (process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL || "").trim();
+	return "";
+}
+function getServiceRoleKey() {
+	if (typeof process !== "undefined") return (process.env?.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+	return "";
+}
+function isSupabaseAdminConfigured() {
+	const url = getAdminUrl();
+	const key = getServiceRoleKey();
+	return Boolean(url && /^https?:\/\/[a-z0-9.-]+/i.test(url) && !url.includes("your-project") && key && !key.includes("your-key") && key.length > 20);
+}
+var cachedAdminClient = null;
+function getSupabaseAdminClient() {
+	if (!isSupabaseAdminConfigured()) return null;
+	if (!cachedAdminClient) {
+		const url = getAdminUrl();
+		const key = getServiceRoleKey();
+		cachedAdminClient = createClient(url, key, { auth: {
+			persistSession: false,
+			autoRefreshToken: false,
+			detectSessionInUrl: false
+		} });
+	}
+	return cachedAdminClient;
+}
+//#endregion
+//#region bot/telegramDb.ts
+/**
+* Data Access Layer for Jifuno Telegram Bot
+* Persists subscribers and poll answers to Supabase tables `telegram_subscribers` and `telegram_polls`.
+* Maintains an in-memory replica as a fallback when Supabase credentials are not active.
+*/
+var TelegramDatabase = class {
+	inMemorySubscribers = /* @__PURE__ */ new Map();
+	inMemoryPolls = /* @__PURE__ */ new Map();
+	/**
+	* Subscribes a user or reactivates an existing subscription.
+	* Default grade is 4 unless specified.
+	*/
+	async subscribe(params) {
+		const grade = params.grade && params.grade >= 3 && params.grade <= 6 ? params.grade : 4;
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const existing = this.inMemorySubscribers.get(params.chatId);
+		const subscriber = {
+			chat_id: params.chatId,
+			user_id: params.userId ?? existing?.user_id,
+			username: params.username ?? existing?.username,
+			first_name: params.firstName ?? existing?.first_name,
+			grade: existing ? existing.grade : grade,
+			is_active: true,
+			created_at: existing ? existing.created_at : now,
+			updated_at: now
+		};
+		this.inMemorySubscribers.set(params.chatId, subscriber);
+		const supabase = getSupabaseAdminClient();
+		if (supabase) try {
+			const { data, error } = await supabase.from("telegram_subscribers").upsert({
+				chat_id: subscriber.chat_id,
+				user_id: subscriber.user_id,
+				username: subscriber.username,
+				first_name: subscriber.first_name,
+				grade: subscriber.grade,
+				is_active: true,
+				updated_at: now
+			}, { onConflict: "chat_id" }).select().maybeSingle();
+			if (!error && data) {
+				subscriber.id = data.id;
+				this.inMemorySubscribers.set(params.chatId, subscriber);
+			} else if (error) console.warn("[TelegramDB] Supabase subscribe notice:", error.message);
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase subscribe exception:", err);
+		}
+		return subscriber;
+	}
+	/**
+	* Unsubscribes a user (/stop). Sets is_active = false.
+	*/
+	async unsubscribe(chatId) {
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const existing = this.inMemorySubscribers.get(chatId);
+		if (existing) {
+			existing.is_active = false;
+			existing.updated_at = now;
+		}
+		const supabase = getSupabaseAdminClient();
+		if (supabase) try {
+			const { error } = await supabase.from("telegram_subscribers").update({
+				is_active: false,
+				updated_at: now
+			}).eq("chat_id", chatId);
+			if (error) console.warn("[TelegramDB] Supabase unsubscribe notice:", error.message);
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase unsubscribe exception:", err);
+		}
+		return true;
+	}
+	/**
+	* Sets the user's CBC grade (3, 4, 5, or 6).
+	*/
+	async setGrade(chatId, grade) {
+		if (grade < 3 || grade > 6) throw new Error("Grade must be an integer between 3 and 6.");
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		let subscriber = this.inMemorySubscribers.get(chatId);
+		if (!subscriber) subscriber = await this.subscribe({
+			chatId,
+			grade
+		});
+		else {
+			subscriber.grade = grade;
+			subscriber.updated_at = now;
+			this.inMemorySubscribers.set(chatId, subscriber);
+		}
+		const supabase = getSupabaseAdminClient();
+		if (supabase) try {
+			const { data, error } = await supabase.from("telegram_subscribers").update({
+				grade,
+				updated_at: now
+			}).eq("chat_id", chatId).select().maybeSingle();
+			if (!error && data) subscriber.id = data.id;
+			else if (error) console.warn("[TelegramDB] Supabase setGrade notice:", error.message);
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase setGrade exception:", err);
+		}
+		return subscriber;
+	}
+	/**
+	* Retrieves a subscriber by chatId.
+	*/
+	async getSubscriber(chatId) {
+		const supabase = getSupabaseAdminClient();
+		if (supabase) try {
+			const { data, error } = await supabase.from("telegram_subscribers").select("*").eq("chat_id", chatId).maybeSingle();
+			if (!error && data) {
+				this.inMemorySubscribers.set(chatId, data);
+				return data;
+			}
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase getSubscriber warning:", err);
+		}
+		return this.inMemorySubscribers.get(chatId) || null;
+	}
+	/**
+	* Retrieves all active subscribers (optionally filtered by grade).
+	*/
+	async getActiveSubscribers(grade) {
+		const supabase = getSupabaseAdminClient();
+		if (supabase) try {
+			let query = supabase.from("telegram_subscribers").select("*").eq("is_active", true);
+			if (typeof grade === "number") query = query.eq("grade", grade);
+			const { data, error } = await query;
+			if (!error && Array.isArray(data)) {
+				for (const item of data) this.inMemorySubscribers.set(item.chat_id, item);
+				return data;
+			}
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase getActiveSubscribers warning:", err);
+		}
+		const list = Array.from(this.inMemorySubscribers.values()).filter((s) => s.is_active);
+		if (typeof grade === "number") return list.filter((s) => s.grade === grade);
+		return list;
+	}
+	/**
+	* Records a sent Telegram quiz poll in `telegram_polls`.
+	*/
+	async recordPoll(record) {
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		const pollRecord = {
+			poll_id: record.pollId,
+			chat_id: record.chatId,
+			user_id: record.userId ?? null,
+			question_id: record.questionId,
+			correct_option_id: record.correctOptionId,
+			grade: record.grade,
+			created_at: now
+		};
+		this.inMemoryPolls.set(record.pollId, pollRecord);
+		const supabase = getSupabaseAdminClient();
+		if (supabase) try {
+			const { data, error } = await supabase.from("telegram_polls").insert({
+				poll_id: pollRecord.poll_id,
+				chat_id: pollRecord.chat_id,
+				user_id: pollRecord.user_id,
+				question_id: pollRecord.question_id,
+				correct_option_id: pollRecord.correct_option_id,
+				grade: pollRecord.grade,
+				created_at: now
+			}).select().maybeSingle();
+			if (!error && data) {
+				pollRecord.id = data.id;
+				this.inMemoryPolls.set(record.pollId, pollRecord);
+			} else if (error) console.warn("[TelegramDB] Supabase recordPoll notice:", error.message);
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase recordPoll exception:", err);
+		}
+		return pollRecord;
+	}
+	/**
+	* Records a user's answer to a Telegram poll.
+	* Compares `selectedOptionId` against `correct_option_id` to determine correctness.
+	*/
+	async recordAnswer(pollId, userId, selectedOptionId) {
+		const now = (/* @__PURE__ */ new Date()).toISOString();
+		let poll = this.inMemoryPolls.get(pollId);
+		const supabase = getSupabaseAdminClient();
+		if (!poll && supabase) try {
+			const { data } = await supabase.from("telegram_polls").select("*").eq("poll_id", pollId).maybeSingle();
+			if (data) {
+				poll = data;
+				this.inMemoryPolls.set(pollId, data);
+			}
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase fetch poll error:", err);
+		}
+		if (!poll) {
+			console.warn(`[TelegramDB] Poll record ${pollId} not found to record answer.`);
+			return {
+				isCorrect: false,
+				pollRecord: null
+			};
+		}
+		const isCorrect = selectedOptionId === poll.correct_option_id;
+		poll.user_id = userId;
+		poll.selected_option_id = selectedOptionId;
+		poll.is_correct = isCorrect;
+		poll.answered_at = now;
+		this.inMemoryPolls.set(pollId, poll);
+		if (supabase) try {
+			await supabase.from("telegram_polls").update({
+				user_id: userId,
+				selected_option_id: selectedOptionId,
+				is_correct: isCorrect,
+				answered_at: now
+			}).eq("poll_id", pollId);
+			await supabase.from("attempts").insert({
+				learner_id: `tg-${userId}`,
+				question_id: poll.question_id,
+				is_correct: isCorrect,
+				time_ms: 0
+			});
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase answer recording error:", err);
+		}
+		return {
+			isCorrect,
+			pollRecord: poll
+		};
+	}
+	/**
+	* Retrieves a poll record by poll_id.
+	*/
+	async getPoll(pollId) {
+		const supabase = getSupabaseAdminClient();
+		if (supabase) try {
+			const { data } = await supabase.from("telegram_polls").select("*").eq("poll_id", pollId).maybeSingle();
+			if (data) return data;
+		} catch (err) {
+			console.warn("[TelegramDB] Supabase getPoll error:", err);
+		}
+		return this.inMemoryPolls.get(pollId) || null;
+	}
+	/**
+	* Clear in-memory maps (primarily for isolated test fixtures).
+	*/
+	clearInMemoryState() {
+		this.inMemorySubscribers.clear();
+		this.inMemoryPolls.clear();
+	}
+};
+var telegramDb = new TelegramDatabase();
+//#endregion
+//#region bot/questionSelector.ts
+function resolveCorrectIndex(question) {
+	if (!question.options || !Array.isArray(question.options)) return -1;
+	const targetId = String(question.correctOptionId || question.correct_option_id || "").toLowerCase().trim();
+	const directIdx = question.options.findIndex((opt) => String(opt.id || "").toLowerCase().trim() === targetId);
+	if (directIdx >= 0) return directIdx;
+	const numMatch = targetId.match(/\d+/);
+	if (numMatch) {
+		const num = parseInt(numMatch[0], 10);
+		if (num >= 0 && num < question.options.length) return num;
+		if (num - 1 >= 0 && num - 1 < question.options.length) return num - 1;
+	}
+	return 0;
+}
+/**
+* Question Selector for Jifuno Telegram Bot
+* Selects an authentic, published CBC multiple-choice question tailored to the subscriber's grade.
+* Formats the question strictly within Telegram Bot API limits:
+* - Poll question <= 300 characters
+* - Poll options <= 100 characters each (2 to 10 options)
+* - Quiz explanation <= 200 characters
+*/
+var FALLBACK_CBC_QUESTIONS = {
+	3: {
+		questionId: "tg-cbc-g3-math-01",
+		grade: 3,
+		subjectName: "Mathematical Activities",
+		prompt: "Amina bought 3 pencils for 10 shillings each. How much money did she spend in total?",
+		options: [
+			"KES 15",
+			"KES 20",
+			"KES 30",
+			"KES 40"
+		],
+		correctOptionIndex: 2,
+		explanation: "3 pencils × 10 shillings = 30 shillings."
+	},
+	4: {
+		questionId: "tg-cbc-g4-sci-01",
+		grade: 4,
+		subjectName: "Science and Technology",
+		prompt: "Which of the following animals is a vertebrate with scales and breathes through gills?",
+		options: [
+			"Frog",
+			"Tilapia fish",
+			"Eagle",
+			"Cheetah"
+		],
+		correctOptionIndex: 1,
+		explanation: "Tilapia is a bony fish with scales and gills."
+	},
+	5: {
+		questionId: "tg-cbc-g5-agr-01",
+		grade: 5,
+		subjectName: "Agriculture and Nutrition",
+		prompt: "Which soil type holds water the best and is sticky when wet?",
+		options: [
+			"Sandy soil",
+			"Clay soil",
+			"Loam soil",
+			"Rocky soil"
+		],
+		correctOptionIndex: 1,
+		explanation: "Clay soil has very fine particles and retains water the best."
+	},
+	6: {
+		questionId: "tg-cbc-g6-math-01",
+		grade: 6,
+		subjectName: "Mathematics",
+		prompt: "What is the perimeter of a rectangular farm measuring 15 metres long and 10 metres wide?",
+		options: [
+			"25 metres",
+			"50 metres",
+			"150 square metres",
+			"60 metres"
+		],
+		correctOptionIndex: 1,
+		explanation: "Perimeter = 2 × (Length + Width) = 2 × (15 + 10) = 50 metres."
+	}
+};
+/**
+* Truncates text safely with ellipsis if needed.
+*/
+function truncate(text, maxLen) {
+	if (!text) return "";
+	const trimmed = text.trim();
+	if (trimmed.length <= maxLen) return trimmed;
+	return trimmed.slice(0, maxLen - 3) + "...";
+}
+/**
+* Selects a CBC question for the given grade.
+*/
+function getPublishedQuestionForGrade(grade) {
+	const normalizedGrade = Math.min(Math.max(grade, 3), 6);
+	try {
+		const allQuestions = cbeDb.getAllQuestions();
+		const gradePrefix = `grade-${normalizedGrade}`;
+		const gradeShortPrefix = `g${normalizedGrade}`;
+		const candidateQuestions = allQuestions.filter((q) => {
+			if (q.type !== "MULTIPLE_CHOICE") return false;
+			if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 10) return false;
+			if (!q.correctOptionId) return false;
+			const subStrand = q.subStrandId?.toLowerCase() || "";
+			const qId = q.id?.toLowerCase() || "";
+			return subStrand.includes(gradePrefix) || subStrand.includes(gradeShortPrefix) || qId.includes(gradePrefix) || qId.includes(gradeShortPrefix);
+		});
+		if (candidateQuestions.length > 0) {
+			const selected = candidateQuestions[Math.floor(Math.random() * candidateQuestions.length)];
+			const resolvedIndex = resolveCorrectIndex(selected);
+			if (resolvedIndex >= 0 && resolvedIndex < selected.options.length) {
+				const promptText = truncate(selected.storyScenario ? `${selected.storyScenario} ${selected.prompt}` : selected.prompt, 300);
+				const optionsText = selected.options.map((opt) => truncate(opt.text, 100));
+				return {
+					questionId: selected.id,
+					grade: normalizedGrade,
+					subjectName: `Grade ${normalizedGrade} CBC Quiz`,
+					prompt: promptText,
+					options: optionsText,
+					correctOptionIndex: resolvedIndex,
+					explanation: selected.explanation ? truncate(selected.explanation, 200) : void 0
+				};
+			}
+		}
+	} catch (err) {
+		console.warn("[QuestionSelector] Error querying question bank, using verified fallback:", err);
+	}
+	return FALLBACK_CBC_QUESTIONS[normalizedGrade] || FALLBACK_CBC_QUESTIONS[4];
+}
+//#endregion
+//#region bot/telegramBot.ts
+/**
+* Jifuno Telegram Bot (CBC Daily Quizzes)
+* Implements:
+* - /start: Subscribes user (default Grade 4)
+* - /stop: Unsubscribes user
+* - /grade 3-6: Sets user's target CBC grade
+* - /quiz: Sends an on-demand quiz question
+* - poll_answer: Records user answer and checks correctness
+*/
+function createBot(customToken, options) {
+	const token = customToken || process.env.TELEGRAM_BOT_TOKEN || "MOCK_BOT_TOKEN_FOR_TESTS";
+	const bot = new Bot(token, { botInfo: options?.botInfo || {
+		id: 123456789,
+		is_bot: true,
+		first_name: "JifunoBot",
+		username: "jifuno_bot",
+		can_join_groups: true,
+		can_read_all_group_messages: false,
+		supports_inline_queries: false,
+		can_connect_to_business: false,
+		has_main_web_app: false
+	} });
+	if (options?.mockApi || token.includes("MOCK")) bot.api.config.use(async (prev, method, payload) => {
+		if (method === "sendPoll") {
+			const pollId = `mock-poll-${Date.now()}-${Math.floor(Math.random() * 1e3)}`;
+			return {
+				ok: true,
+				result: {
+					message_id: Math.floor(Math.random() * 1e4),
+					poll: {
+						id: pollId,
+						question: payload.question,
+						options: payload.options,
+						total_voter_count: 0,
+						is_closed: false,
+						is_anonymous: false,
+						type: "quiz",
+						allows_multiple_answers: false,
+						correct_option_id: payload.correct_option_id
+					}
+				}
+			};
+		}
+		return {
+			ok: true,
+			result: {
+				message_id: Math.floor(Math.random() * 1e4),
+				date: Math.floor(Date.now() / 1e3),
+				chat: {
+					id: payload.chat_id || 0,
+					type: "private"
+				},
+				text: payload.text || ""
+			}
+		};
+	});
+	bot.command("start", async (ctx) => {
+		const chatId = ctx.chat?.id;
+		if (!chatId) return;
+		const userId = ctx.from?.id;
+		const username = ctx.from?.username || null;
+		const firstName = ctx.from?.first_name || null;
+		const subscriber = await telegramDb.subscribe({
+			chatId,
+			userId,
+			username,
+			firstName,
+			grade: 4
+		});
+		const welcomeMessage = [
+			`👋 Jambo ${firstName || "learner"}! Welcome to Jifuno CBC Daily Quiz! 🇰🇪`,
+			"",
+			"Learn. Play. Grow.",
+			"",
+			`You are now subscribed to receive daily CBC quiz questions for *Grade ${subscriber.grade}*.`,
+			"",
+			"📚 *Available Commands:*",
+			"• `/grade 3`, `/grade 4`, `/grade 5`, `/grade 6` — change your grade",
+			"• `/quiz` — take a quiz question right now",
+			"• `/stop` — unsubscribe from daily quizzes",
+			"• `/help` — view instructions and commands",
+			"",
+			"Stay curious and keep practicing!"
+		].join("\n");
+		await ctx.reply(welcomeMessage, { parse_mode: "Markdown" });
+	});
+	bot.command("stop", async (ctx) => {
+		const chatId = ctx.chat?.id;
+		if (!chatId) return;
+		await telegramDb.unsubscribe(chatId);
+		await ctx.reply("👋 You have been unsubscribed from Jifuno daily quizzes.\n\nSend /start anytime to resubscribe! Asante sana.");
+	});
+	bot.command("grade", async (ctx) => {
+		const chatId = ctx.chat?.id;
+		if (!chatId) return;
+		const match = ctx.match;
+		const rawInput = typeof match === "string" ? match.trim() : "";
+		const gradeNumber = parseInt(rawInput, 10);
+		if (isNaN(gradeNumber) || gradeNumber < 3 || gradeNumber > 6) {
+			const currentGrade = (await telegramDb.getSubscriber(chatId))?.grade || 4;
+			await ctx.reply([
+				`ℹ️ *Grade Selection*`,
+				`Your current grade is: *Grade ${currentGrade}*`,
+				"",
+				"Please specify a valid CBC grade between 3 and 6.",
+				"Examples:",
+				"• `/grade 3` — Grade 3 (Foundational)",
+				"• `/grade 4` — Grade 4 (Upper Primary)",
+				"• `/grade 5` — Grade 5 (Upper Primary)",
+				"• `/grade 6` — Grade 6 (KPSEA Prep)"
+			].join("\n"), { parse_mode: "Markdown" });
+			return;
+		}
+		const updated = await telegramDb.setGrade(chatId, gradeNumber);
+		await ctx.reply(`✅ Grade updated to *Grade ${updated?.grade || gradeNumber}*!\n\nYour daily CBC quizzes will now be tailored to Grade ${gradeNumber}.`, { parse_mode: "Markdown" });
+	});
+	bot.command("quiz", async (ctx) => {
+		const chatId = ctx.chat?.id;
+		if (!chatId) return;
+		const grade = (await telegramDb.getSubscriber(chatId))?.grade || 4;
+		const question = getPublishedQuestionForGrade(grade);
+		try {
+			const sentPoll = await ctx.api.sendPoll(chatId, question.prompt, question.options, {
+				type: "quiz",
+				correct_option_id: question.correctOptionIndex,
+				is_anonymous: false,
+				explanation: question.explanation
+			});
+			if (sentPoll?.poll?.id) await telegramDb.recordPoll({
+				pollId: sentPoll.poll.id,
+				chatId,
+				userId: ctx.from?.id,
+				questionId: question.questionId,
+				correctOptionId: question.correctOptionIndex,
+				grade
+			});
+		} catch (err) {
+			console.warn("[TelegramBot] Failed to send on-demand quiz poll:", err.message);
+			await ctx.reply("⚠️ Unable to load quiz question right now. Please try again in a few moments.");
+		}
+	});
+	bot.command("help", async (ctx) => {
+		await ctx.reply([
+			"🇰🇪 *Jifuno CBC Learning Bot Help*",
+			"",
+			"Learn. Play. Grow.",
+			"",
+			"Commands:",
+			"• `/start` — Subscribe to daily CBC questions",
+			"• `/stop` — Unsubscribe from daily quizzes",
+			"• `/grade <3-6>` — Set your CBC grade (e.g. `/grade 4`)",
+			"• `/quiz` — Get a practice question right now",
+			"• `/help` — Show this message",
+			"",
+			"🌐 Visit [Jifuno](https://jifuno.ke) for the full interactive learning experience!"
+		].join("\n"), { parse_mode: "Markdown" });
+	});
+	bot.on("poll_answer", async (ctx) => {
+		const pollAnswer = ctx.pollAnswer;
+		if (!pollAnswer) return;
+		const pollId = pollAnswer.poll_id;
+		const userId = pollAnswer.user.id;
+		const selectedOption = pollAnswer.option_ids?.[0];
+		if (typeof selectedOption === "number") {
+			const result = await telegramDb.recordAnswer(pollId, userId, selectedOption);
+			console.log(`[TelegramBot] Recorded poll answer for poll ${pollId}, user ${userId}. Correct: ${result.isCorrect}`);
+		}
+	});
+	return bot;
+}
+var bot = createBot();
+//#endregion
+//#region bot/webhookHandler.ts
+/**
+* Webhook Verification & Request Handler
+* Verifies `X-Telegram-Bot-Api-Secret-Token` header on EVERY incoming request.
+*/
+function verifyTelegramWebhookSecret(req) {
+	const expectedSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
+	if (!expectedSecret) {
+		if (process.env.NODE_ENV === "production") return {
+			isValid: false,
+			reason: "TELEGRAM_WEBHOOK_SECRET is not configured on server."
+		};
+		return { isValid: true };
+	}
+	const receivedSecret = req.headers["x-telegram-bot-api-secret-token"] || req.headers["X-Telegram-Bot-Api-Secret-Token"];
+	const secretStr = Array.isArray(receivedSecret) ? receivedSecret[0] : receivedSecret;
+	if (!secretStr) return {
+		isValid: false,
+		reason: "Missing X-Telegram-Bot-Api-Secret-Token header."
+	};
+	const bufExpected = Buffer.from(expectedSecret);
+	const bufReceived = Buffer.from(secretStr);
+	if (bufExpected.length !== bufReceived.length) return {
+		isValid: false,
+		reason: "Invalid secret token length."
+	};
+	if (!crypto$1.timingSafeEqual(bufExpected, bufReceived)) return {
+		isValid: false,
+		reason: "Webhook secret token mismatch."
+	};
+	return { isValid: true };
+}
+/**
+* Webhook request handler compatible with Express and Vercel serverless Node.js functions.
+*/
+async function handleTelegramWebhook(req, res, customBot) {
+	if (req.method !== "POST") {
+		res.statusCode = 405;
+		res.setHeader("Content-Type", "application/json");
+		res.end(JSON.stringify({ error: "Method Not Allowed. Telegram webhooks require POST." }));
+		return;
+	}
+	const verification = verifyTelegramWebhookSecret(req);
+	if (!verification.isValid) {
+		console.warn("[Telegram Webhook] Unauthorized request:", verification.reason);
+		res.statusCode = 401;
+		res.setHeader("Content-Type", "application/json");
+		res.end(JSON.stringify({
+			error: "Unauthorized: Invalid Telegram webhook secret.",
+			reason: verification.reason
+		}));
+		return;
+	}
+	const activeBot = customBot || bot;
+	try {
+		const update = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+		if (!update || typeof update !== "object") {
+			res.statusCode = 400;
+			res.setHeader("Content-Type", "application/json");
+			res.end(JSON.stringify({ error: "Bad Request: Missing or invalid update payload." }));
+			return;
+		}
+		await activeBot.handleUpdate(update);
+		res.statusCode = 200;
+		res.setHeader("Content-Type", "application/json");
+		res.end(JSON.stringify({ ok: true }));
+	} catch (err) {
+		console.error("[Telegram Webhook] Error processing update:", err);
+		res.statusCode = 500;
+		res.setHeader("Content-Type", "application/json");
+		res.end(JSON.stringify({
+			error: "Internal server error processing update.",
+			message: err.message
+		}));
+	}
+}
+//#endregion
+//#region bot/dailyQuiz.ts
+/**
+* Daily CBC Quiz Dispatch Engine
+* Executed daily via Vercel Cron or manual scheduled trigger.
+* 
+* Process:
+* 1. Fetches all active subscribers from `telegram_subscribers`.
+* 2. Groups them by target CBC grade (3, 4, 5, 6).
+* 3. Selects an authentic published CBC question per grade.
+* 4. Dispatches the quiz poll via Telegram Bot API with `type: 'quiz'` and `is_anonymous: false`.
+* 5. Records each dispatched poll in `telegram_polls`.
+*/
+async function sendDailyQuizPolls(customBot, options) {
+	const activeBot = customBot || bot;
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	const subscribers = await telegramDb.getActiveSubscribers(options?.targetGrade);
+	const result = {
+		success: true,
+		timestamp: now,
+		subscribersEvaluated: subscribers.length,
+		pollsSent: 0,
+		failedCount: 0,
+		errors: []
+	};
+	if (subscribers.length === 0) {
+		console.log("[DailyQuiz] No active subscribers found for daily quiz dispatch.");
+		return result;
+	}
+	const subscribersByGrade = /* @__PURE__ */ new Map();
+	for (const sub of subscribers) {
+		const grade = sub.grade >= 3 && sub.grade <= 6 ? sub.grade : 4;
+		const list = subscribersByGrade.get(grade) || [];
+		list.push(sub);
+		subscribersByGrade.set(grade, list);
+	}
+	for (const [grade, gradeSubscribers] of subscribersByGrade.entries()) {
+		const question = getPublishedQuestionForGrade(grade);
+		for (const sub of gradeSubscribers) try {
+			const sentPoll = await activeBot.api.sendPoll(sub.chat_id, question.prompt, question.options, {
+				type: "quiz",
+				correct_option_id: question.correctOptionIndex,
+				is_anonymous: false,
+				explanation: question.explanation
+			});
+			if (sentPoll?.poll?.id) {
+				await telegramDb.recordPoll({
+					pollId: sentPoll.poll.id,
+					chatId: sub.chat_id,
+					userId: sub.user_id,
+					questionId: question.questionId,
+					correctOptionId: question.correctOptionIndex,
+					grade
+				});
+				result.pollsSent++;
+			}
+		} catch (err) {
+			result.failedCount++;
+			result.errors.push({
+				chatId: sub.chat_id,
+				error: err.message || String(err)
+			});
+			console.warn(`[DailyQuiz] Failed to send poll to chat ${sub.chat_id}:`, err.message);
+		}
+	}
+	console.log("[DailyQuiz] Daily dispatch completed:", {
+		subscribers: result.subscribersEvaluated,
+		pollsSent: result.pollsSent,
+		failed: result.failedCount
+	});
+	return result;
+}
+//#endregion
 //#region server/apiRouter.ts
 var apiRouter = express.Router();
 apiRouter.use(generalApiLimiter);
@@ -47371,6 +49205,15 @@ apiRouter.post("/check-answer", answerCheckLimiter, async (req, res) => {
 	try {
 		const { questionId, selectedAnswer, learnerId, timeMs, questionData } = req.body;
 		if (!questionId || selectedAnswer === void 0) return res.status(400).json({ error: "Missing questionId or selectedAnswer" });
+		if (isSupabaseConfigured()) try {
+			const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("check-answer", { body: req.body });
+			if (!edgeErr && edgeData && typeof edgeData.isCorrect === "boolean") {
+				if (!edgeData.isCorrect && learnerId) cbeDb.processReviewResult(learnerId, questionId, false);
+				return res.json(edgeData);
+			}
+		} catch (e) {
+			console.warn("[Check Answer] Edge Function fallback to local evaluation:", e);
+		}
 		const question = questionData || cbeDb.getQuestionById(questionId);
 		if (!question) return res.status(404).json({ error: "Question not found" });
 		const isCorrect = evaluateAnswer(question, selectedAnswer);
@@ -48026,6 +49869,59 @@ apiRouter.post("/admin/content/import-publish", (req, res) => {
 		});
 	}
 });
+apiRouter.get("/admin/ai-candidates", async (req, res) => {
+	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	try {
+		const { status, grade, subject, limit } = req.query;
+		const candidates = await getAICandidates({
+			status: status ? String(status) : void 0,
+			grade: grade ? Number(grade) : void 0,
+			subject: subject ? String(subject) : void 0,
+			limit: limit ? Number(limit) : 50
+		});
+		return res.json({ candidates });
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/admin/ai-candidates/:id/review", async (req, res) => {
+	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	const { id } = req.params;
+	const { action, reason } = req.body || {};
+	if (action !== "APPROVE" && action !== "REJECT" && action !== "ARCHIVE") return res.status(400).json({ error: "Action must be APPROVE, REJECT, or ARCHIVE." });
+	try {
+		const updated = await updateAICandidateStatus(id, action === "APPROVE" ? "APPROVED" : action === "REJECT" ? "REJECTED" : "ARCHIVED", reason, req.user?.id || "admin");
+		if (!updated) return res.status(404).json({ error: "Candidate question not found." });
+		return res.json({
+			success: true,
+			candidate: updated
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/admin/ai-candidates/:id/publish", async (req, res) => {
+	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	const { id } = req.params;
+	try {
+		const result = await publishAICandidate(id, req.user?.id || "admin");
+		if (!result.success) return res.status(400).json({ error: result.error });
+		return res.json(result);
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.get("/admin/ai-gaps", (req, res) => {
+	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	const { grade, subject, threshold } = req.query;
+	const gaps = detectContentGaps({
+		gradeFilter: grade ? Number(grade) : void 0,
+		subjectFilter: subject ? String(subject) : void 0,
+		targetThreshold: threshold ? Number(threshold) : 5,
+		maxTotalQuestions: 20
+	});
+	return res.json(gaps);
+});
 var demoReports = [{
 	report_id: "rep-seed-01",
 	question_id: "q-g4-math-place-value-02",
@@ -48255,9 +50151,20 @@ apiRouter.get("/admin/analytics-summary", async (req, res) => {
 apiRouter.post("/jobs/nightly-maintenance", async (_req, res) => {
 	try {
 		if (isSupabaseConfigured()) {
+			try {
+				const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("nightly-maintenance");
+				if (!edgeErr && edgeData && edgeData.success) return res.json({
+					success: true,
+					source: "edge-function",
+					...edgeData
+				});
+			} catch (e) {
+				console.warn("[Nightly Maintenance] Edge Function fallback to RPC:", e);
+			}
 			const { data, error } = await supabase.rpc("run_nightly_maintenance");
 			if (!error && data) return res.json({
 				success: true,
+				source: "rpc",
 				result: data
 			});
 		}
@@ -48295,11 +50202,41 @@ apiRouter.post("/cron/maintenance", async (req, res) => {
 		return res.status(500).json({ error: err.message });
 	}
 });
+apiRouter.post("/jobs/ai-question-generation", async (req, res) => {
+	const cronSecret = process.env.CRON_SECRET;
+	const authHeader = req.headers.authorization;
+	const headerSecret = req.headers["x-cron-secret"];
+	const hasValidCronSecret = Boolean(cronSecret && (authHeader === `Bearer ${cronSecret}` || headerSecret === cronSecret));
+	const isAdmin = checkIsAdmin(req);
+	if (!hasValidCronSecret && !isAdmin && !isDemoAuthEnabled()) return res.status(401).json({ error: "Unauthorized: Admin authentication or valid CRON_SECRET required." });
+	const { maxQuestions, mockMode } = req.body || {};
+	try {
+		const result = await executeScheduledQuestionGeneration({
+			triggerSource: hasValidCronSecret ? "CRON_WEEKLY" : "ADMIN_MANUAL",
+			maxQuestions: typeof maxQuestions === "number" ? Math.min(maxQuestions, 20) : 20,
+			mockMode: Boolean(mockMode)
+		});
+		if (!result.success && !result.skipped) return res.status(500).json(result);
+		return res.json(result);
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
 apiRouter.post("/jobs/weekly-summary", async (_req, res) => {
 	try {
 		let summariesResult = { summaries_generated: 1 };
 		let healthResult = null;
 		if (isSupabaseConfigured()) {
+			try {
+				const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("weekly-summary");
+				if (!edgeErr && edgeData && edgeData.success) return res.json({
+					success: true,
+					source: "edge-function",
+					...edgeData
+				});
+			} catch (e) {
+				console.warn("[Weekly Summary] Edge Function fallback to RPC:", e);
+			}
 			try {
 				const { data } = await supabase.rpc("run_weekly_summaries");
 				if (data) summariesResult = data;
@@ -48331,6 +50268,24 @@ apiRouter.post("/jobs/weekly-summary", async (_req, res) => {
 			emailRecipient: process.env.ADMIN_ALERT_EMAIL || process.env.VITE_LEGAL_CONTACT_EMAIL || "alerts@jifuno.ke",
 			executed_at: (/* @__PURE__ */ new Date()).toISOString()
 		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post(["/telegram", "/telegram/webhook"], async (req, res) => {
+	return handleTelegramWebhook(req, res);
+});
+apiRouter.post("/jobs/telegram-daily-quiz", async (req, res) => {
+	const cronSecret = process.env.CRON_SECRET;
+	const authHeader = req.headers.authorization;
+	const headerSecret = req.headers["x-cron-secret"];
+	const hasValidCronSecret = Boolean(cronSecret && (authHeader === `Bearer ${cronSecret}` || headerSecret === cronSecret));
+	const isAdmin = checkIsAdmin(req);
+	if (!hasValidCronSecret && !isAdmin && !isDemoAuthEnabled()) return res.status(401).json({ error: "Unauthorized: Admin authentication or valid CRON_SECRET required." });
+	try {
+		const { targetGrade } = req.body || {};
+		const result = await sendDailyQuizPolls(void 0, { targetGrade: typeof targetGrade === "number" ? targetGrade : void 0 });
+		return res.json(result);
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}

@@ -2045,6 +2045,42 @@
       "studentProfileId": "student-2ff934db-d933-4908-950f-f7565640a68b",
       "consentAgreedAt": "2026-10-24T14:32:26.464Z",
       "consentVersion": "2026-10-22"
+    },
+    {
+      "id": "user-pre-existing-1792859423247",
+      "name": "Existing Family",
+      "email": "existing-1792859423247@jifuno.ke",
+      "role": "PARENT",
+      "createdAt": "2026-10-24T16:30:23.247Z",
+      "consentAgreedAt": "2026-10-24T16:30:23.249Z",
+      "consentVersion": "2026-10-22"
+    },
+    {
+      "id": "test-usr-1792859470100",
+      "name": "Wanjiku Test Learner",
+      "email": "wanjiku.1792859470100@jifuno.ke",
+      "role": "STUDENT",
+      "avatar": "owl",
+      "createdAt": "2026-10-24T16:31:10.100Z",
+      "studentProfileId": "test-std-1792859470100"
+    },
+    {
+      "id": "user-pre-existing-1792863213254",
+      "name": "Existing Family",
+      "email": "existing-1792863213254@jifuno.ke",
+      "role": "PARENT",
+      "createdAt": "2026-10-24T17:33:33.254Z",
+      "consentAgreedAt": "2026-10-24T17:33:33.257Z",
+      "consentVersion": "2026-10-22"
+    },
+    {
+      "id": "test-usr-1792863286652",
+      "name": "Wanjiku Test Learner",
+      "email": "wanjiku.1792863286652@jifuno.ke",
+      "role": "STUDENT",
+      "avatar": "owl",
+      "createdAt": "2026-10-24T17:34:46.652Z",
+      "studentProfileId": "test-std-1792863286652"
     }
   ],
   "students": [
@@ -8216,7 +8252,7 @@
       "coins": 80,
       "hearts": 5,
       "maxHearts": 5,
-      "streakDays": 1,
+      "streakDays": 0,
       "lastActiveDate": "2026-10-22",
       "streakFrozen": false,
       "unlockedWorldIds": [
@@ -8245,7 +8281,7 @@
       "coins": 80,
       "hearts": 5,
       "maxHearts": 5,
-      "streakDays": 1,
+      "streakDays": 0,
       "lastActiveDate": "2026-10-22",
       "streakFrozen": false,
       "unlockedWorldIds": [
@@ -8274,7 +8310,7 @@
       "coins": 80,
       "hearts": 5,
       "maxHearts": 5,
-      "streakDays": 1,
+      "streakDays": 0,
       "lastActiveDate": "2026-10-22",
       "streakFrozen": false,
       "unlockedWorldIds": [
@@ -8369,7 +8405,7 @@
       "coins": 80,
       "hearts": 5,
       "maxHearts": 5,
-      "streakDays": 1,
+      "streakDays": 0,
       "lastActiveDate": "2026-10-22",
       "streakFrozen": false,
       "unlockedWorldIds": [
@@ -8420,7 +8456,7 @@
       "coins": 80,
       "hearts": 5,
       "maxHearts": 5,
-      "streakDays": 1,
+      "streakDays": 0,
       "lastActiveDate": "2026-10-22",
       "streakFrozen": false,
       "unlockedWorldIds": [
@@ -8481,6 +8517,108 @@
       ],
       "completedMissionIds": [],
       "badges": [],
+      "equippedTitle": "Safari Scout"
+    },
+    {
+      "id": "student-inactive-24m-1792859434476",
+      "userId": "student-inactive-24m-1792859434476",
+      "fullName": "Anonymized Learner",
+      "gradeId": "grade-4",
+      "county": "Kenya",
+      "avatar": "lion",
+      "level": 1,
+      "xp": 10,
+      "coins": 5,
+      "hearts": 5,
+      "maxHearts": 5,
+      "streakDays": 0,
+      "lastActiveDate": "2023-01-01",
+      "streakFrozen": false,
+      "unlockedWorldIds": [
+        "world-math-kingdom"
+      ],
+      "completedMissionIds": [],
+      "badges": [],
+      "equippedTitle": "Novice"
+    },
+    {
+      "id": "test-std-1792859470100",
+      "userId": "test-usr-1792859470100",
+      "fullName": "Wanjiku Test Learner",
+      "gradeId": "grade-4",
+      "schoolName": "Moi Nyeri Academy",
+      "county": "Nyeri",
+      "avatar": "owl",
+      "level": 1,
+      "xp": 110,
+      "coins": 80,
+      "hearts": 5,
+      "maxHearts": 5,
+      "streakDays": 1,
+      "lastActiveDate": "2026-10-24",
+      "streakFrozen": false,
+      "unlockedWorldIds": [
+        "world-math-kingdom",
+        "world-creative-studio",
+        "world-faith-values"
+      ],
+      "completedMissionIds": [
+        "mission-01-seedlings"
+      ],
+      "badges": [
+        "badge-seedling-starter"
+      ],
+      "equippedTitle": "Safari Scout"
+    },
+    {
+      "id": "student-inactive-24m-1792863232909",
+      "userId": "student-inactive-24m-1792863232909",
+      "fullName": "Anonymized Learner",
+      "gradeId": "grade-4",
+      "county": "Kenya",
+      "avatar": "lion",
+      "level": 1,
+      "xp": 10,
+      "coins": 5,
+      "hearts": 5,
+      "maxHearts": 5,
+      "streakDays": 0,
+      "lastActiveDate": "2023-01-01",
+      "streakFrozen": false,
+      "unlockedWorldIds": [
+        "world-math-kingdom"
+      ],
+      "completedMissionIds": [],
+      "badges": [],
+      "equippedTitle": "Novice"
+    },
+    {
+      "id": "test-std-1792863286652",
+      "userId": "test-usr-1792863286652",
+      "fullName": "Wanjiku Test Learner",
+      "gradeId": "grade-4",
+      "schoolName": "Moi Nyeri Academy",
+      "county": "Nyeri",
+      "avatar": "owl",
+      "level": 1,
+      "xp": 110,
+      "coins": 80,
+      "hearts": 5,
+      "maxHearts": 5,
+      "streakDays": 1,
+      "lastActiveDate": "2026-10-24",
+      "streakFrozen": false,
+      "unlockedWorldIds": [
+        "world-math-kingdom",
+        "world-creative-studio",
+        "world-faith-values"
+      ],
+      "completedMissionIds": [
+        "mission-01-seedlings"
+      ],
+      "badges": [
+        "badge-seedling-starter"
+      ],
       "equippedTitle": "Safari Scout"
     }
   ],
@@ -344464,6 +344602,192 @@
       "kenyanCulturalContext": "Fifty shilling notes feature Kenyan wildlife.",
       "sourceType": "AI_PRACTICE",
       "contentStatus": "PUBLISHED"
+    },
+    {
+      "id": "q-test-admin-1792859474798",
+      "subStrandId": "substrand-currency",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "How many 50-shilling notes make 200 shillings?",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "2 notes"
+        },
+        {
+          "id": "opt-2",
+          "text": "4 notes"
+        },
+        {
+          "id": "opt-3",
+          "text": "5 notes"
+        }
+      ],
+      "correctOptionId": "opt-2",
+      "explanation": "4 × 50 = 200 shillings.",
+      "socraticHint": "Count by fifties: 50, 100, 150...",
+      "kenyanCulturalContext": "Fifty shilling notes feature Kenyan wildlife.",
+      "sourceType": "AI_PRACTICE",
+      "contentStatus": "PUBLISHED"
+    },
+    {
+      "id": "q-gen-e816a57d",
+      "subStrandId": "substrand-math-g3-add",
+      "prompt": "In Mathematical Activities, Addition within 1,000: What is an important concept learned in this unit?",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Careful observation and problem solving"
+        },
+        {
+          "id": "opt-2",
+          "text": "Ignoring instructions"
+        },
+        {
+          "id": "opt-3",
+          "text": "Skipping steps"
+        },
+        {
+          "id": "opt-4",
+          "text": "Leaving tasks incomplete"
+        }
+      ],
+      "correctOptionId": "opt-1",
+      "explanation": "Observation and problem-solving are essential foundational competencies in CBC learning.",
+      "socraticHint": "Think carefully about Addition within 1,000 concepts learned in class.",
+      "kenyanCulturalContext": "Kenyan CBE Grade 3 Mathematical Activities context",
+      "sourceType": "AI_PRACTICE",
+      "difficulty": "MEDIUM",
+      "points": 10,
+      "contentStatus": "PUBLISHED",
+      "reviewedBy": "admin-tester"
+    },
+    {
+      "id": "q-gen-9f0f4bfd",
+      "subStrandId": "substrand-math-g3-sub",
+      "prompt": "In Mathematical Activities, Subtraction within 1,000: What is an important concept learned in this unit?",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Careful observation and problem solving"
+        },
+        {
+          "id": "opt-2",
+          "text": "Ignoring instructions"
+        },
+        {
+          "id": "opt-3",
+          "text": "Skipping steps"
+        },
+        {
+          "id": "opt-4",
+          "text": "Leaving tasks incomplete"
+        }
+      ],
+      "correctOptionId": "opt-1",
+      "explanation": "Observation and problem-solving are essential foundational competencies in CBC learning.",
+      "socraticHint": "Think carefully about Subtraction within 1,000 concepts learned in class.",
+      "kenyanCulturalContext": "Kenyan CBE Grade 3 Mathematical Activities context",
+      "sourceType": "AI_PRACTICE",
+      "difficulty": "MEDIUM",
+      "points": 10,
+      "contentStatus": "PUBLISHED",
+      "reviewedBy": "admin-tester"
+    },
+    {
+      "id": "q-gen-8e5fa769",
+      "subStrandId": "substrand-math-g3-mult",
+      "prompt": "In Mathematical Activities, Simple Multiplication: What is an important concept learned in this unit?",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Careful observation and problem solving"
+        },
+        {
+          "id": "opt-2",
+          "text": "Ignoring instructions"
+        },
+        {
+          "id": "opt-3",
+          "text": "Skipping steps"
+        },
+        {
+          "id": "opt-4",
+          "text": "Leaving tasks incomplete"
+        }
+      ],
+      "correctOptionId": "opt-1",
+      "explanation": "Observation and problem-solving are essential foundational competencies in CBC learning.",
+      "socraticHint": "Think carefully about Simple Multiplication concepts learned in class.",
+      "kenyanCulturalContext": "Kenyan CBE Grade 3 Mathematical Activities context",
+      "sourceType": "AI_PRACTICE",
+      "difficulty": "MEDIUM",
+      "points": 10,
+      "contentStatus": "PUBLISHED",
+      "reviewedBy": "admin-tester"
+    },
+    {
+      "id": "q-test-admin-1792863292966",
+      "subStrandId": "substrand-currency",
+      "type": "MULTIPLE_CHOICE",
+      "prompt": "How many 50-shilling notes make 200 shillings?",
+      "difficulty": "EASY",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "2 notes"
+        },
+        {
+          "id": "opt-2",
+          "text": "4 notes"
+        },
+        {
+          "id": "opt-3",
+          "text": "5 notes"
+        }
+      ],
+      "correctOptionId": "opt-2",
+      "explanation": "4 × 50 = 200 shillings.",
+      "socraticHint": "Count by fifties: 50, 100, 150...",
+      "kenyanCulturalContext": "Fifty shilling notes feature Kenyan wildlife.",
+      "sourceType": "AI_PRACTICE",
+      "contentStatus": "PUBLISHED"
+    },
+    {
+      "id": "q-gen-7991f867",
+      "subStrandId": "substrand-math-g3-money",
+      "prompt": "In Mathematical Activities, Kenyan Money & Shopping: What is an important concept learned in this unit?",
+      "type": "MULTIPLE_CHOICE",
+      "options": [
+        {
+          "id": "opt-1",
+          "text": "Careful observation and problem solving"
+        },
+        {
+          "id": "opt-2",
+          "text": "Ignoring instructions"
+        },
+        {
+          "id": "opt-3",
+          "text": "Skipping steps"
+        },
+        {
+          "id": "opt-4",
+          "text": "Leaving tasks incomplete"
+        }
+      ],
+      "correctOptionId": "opt-1",
+      "explanation": "Observation and problem-solving are essential foundational competencies in CBC learning.",
+      "socraticHint": "Think carefully about Kenyan Money & Shopping concepts learned in class.",
+      "kenyanCulturalContext": "Kenyan CBE Grade 3 Mathematical Activities context",
+      "sourceType": "AI_PRACTICE",
+      "difficulty": "MEDIUM",
+      "points": 10,
+      "contentStatus": "PUBLISHED",
+      "reviewedBy": "admin-tester"
     }
   ],
   "achievements": [
@@ -347193,6 +347517,64 @@
         "correctAttempts": 4,
         "status": "EXCEEDING",
         "lastPracticedDate": "2026-10-22"
+      }
+    ],
+    "test-std-1792859470100": [
+      {
+        "strandId": "strand-math-numbers",
+        "strandTitle": "Numbers & Operations",
+        "learningAreaName": "Mathematics",
+        "masteryPercentage": 100,
+        "totalAttempts": 4,
+        "correctAttempts": 4,
+        "status": "EXCEEDING",
+        "masteryStage": "MASTERED",
+        "uniqueQuestionsAttempted": 4,
+        "uniqueQuestionsCorrect": 4,
+        "attemptedQuestionIds": [
+          "q-mult-01",
+          "q-mult-02",
+          "q-mult-03",
+          "q-mult-tf-01"
+        ],
+        "correctQuestionIds": [
+          "q-mult-01",
+          "q-mult-02",
+          "q-mult-03",
+          "q-mult-tf-01"
+        ],
+        "recentAccuracy": 100,
+        "hintUsageCount": 0,
+        "lastPracticedDate": "2026-10-24"
+      }
+    ],
+    "test-std-1792863286652": [
+      {
+        "strandId": "strand-math-numbers",
+        "strandTitle": "Numbers & Operations",
+        "learningAreaName": "Mathematics",
+        "masteryPercentage": 100,
+        "totalAttempts": 4,
+        "correctAttempts": 4,
+        "status": "EXCEEDING",
+        "masteryStage": "MASTERED",
+        "uniqueQuestionsAttempted": 4,
+        "uniqueQuestionsCorrect": 4,
+        "attemptedQuestionIds": [
+          "q-mult-01",
+          "q-mult-02",
+          "q-mult-03",
+          "q-mult-tf-01"
+        ],
+        "correctQuestionIds": [
+          "q-mult-01",
+          "q-mult-02",
+          "q-mult-03",
+          "q-mult-tf-01"
+        ],
+        "recentAccuracy": 100,
+        "hintUsageCount": 0,
+        "lastPracticedDate": "2026-10-24"
       }
     ]
   },
@@ -353055,6 +353437,60 @@
       "leveledUp": false,
       "newLevel": 1,
       "completedAt": "2026-10-22T20:34:33.841Z"
+    },
+    {
+      "sessionId": "sess-1792859473823-x3v15",
+      "missionId": "mission-01-seedlings",
+      "studentId": "test-std-1792859470100",
+      "scorePercentage": 100,
+      "totalQuestions": 4,
+      "correctAnswersCount": 4,
+      "xpEarned": 60,
+      "coinsEarned": 30,
+      "heartsRemaining": 5,
+      "streakMaintained": true,
+      "unlockedAchievements": [
+        {
+          "id": "badge-seedling-starter",
+          "code": "SEEDLING_STARTER",
+          "title": "Green Thumb Sower",
+          "description": "Completed your first agricultural multiplication mission with Amina!",
+          "icon": "sprout",
+          "xpReward": 50,
+          "coinReward": 25,
+          "category": "EXPLORATION"
+        }
+      ],
+      "leveledUp": false,
+      "newLevel": 1,
+      "completedAt": "2026-10-24T16:31:13.823Z"
+    },
+    {
+      "sessionId": "sess-1792863291782-4ze4q",
+      "missionId": "mission-01-seedlings",
+      "studentId": "test-std-1792863286652",
+      "scorePercentage": 100,
+      "totalQuestions": 4,
+      "correctAnswersCount": 4,
+      "xpEarned": 60,
+      "coinsEarned": 30,
+      "heartsRemaining": 5,
+      "streakMaintained": true,
+      "unlockedAchievements": [
+        {
+          "id": "badge-seedling-starter",
+          "code": "SEEDLING_STARTER",
+          "title": "Green Thumb Sower",
+          "description": "Completed your first agricultural multiplication mission with Amina!",
+          "icon": "sprout",
+          "xpReward": 50,
+          "coinReward": 25,
+          "category": "EXPLORATION"
+        }
+      ],
+      "leveledUp": false,
+      "newLevel": 1,
+      "completedAt": "2026-10-24T17:34:51.782Z"
     }
   ],
   "analyticsEvents": [
@@ -355878,6 +356314,32 @@
         "stars": 3
       },
       "timestamp": "2026-10-22T20:34:34.228Z"
+    },
+    {
+      "id": "evt-1792859474431",
+      "studentId": "test-std-1792859470100",
+      "eventType": "mission_completed",
+      "metadata": {
+        "missionId": "mission-01-seedlings",
+        "scorePercentage": 100,
+        "xpEarned": 60,
+        "coinsEarned": 30,
+        "stars": 3
+      },
+      "timestamp": "2026-10-24T16:31:14.431Z"
+    },
+    {
+      "id": "evt-1792863292231",
+      "studentId": "test-std-1792863286652",
+      "eventType": "mission_completed",
+      "metadata": {
+        "missionId": "mission-01-seedlings",
+        "scorePercentage": 100,
+        "xpEarned": 60,
+        "coinsEarned": 30,
+        "stars": 3
+      },
+      "timestamp": "2026-10-24T17:34:52.231Z"
     }
   ],
   "xpTransactions": [
@@ -357406,6 +357868,20 @@
       "amount": 60,
       "reason": "Completed mission: Help Amina Plant Seedlings (100%)",
       "timestamp": "2026-10-22T20:34:32.552Z"
+    },
+    {
+      "id": "xp-tx-1792859472695-lxnq",
+      "studentId": "test-std-1792859470100",
+      "amount": 60,
+      "reason": "Completed mission: Help Amina Plant Seedlings (100%)",
+      "timestamp": "2026-10-24T16:31:12.695Z"
+    },
+    {
+      "id": "xp-tx-1792863290107-9fkf",
+      "studentId": "test-std-1792863286652",
+      "amount": 60,
+      "reason": "Completed mission: Help Amina Plant Seedlings (100%)",
+      "timestamp": "2026-10-24T17:34:50.108Z"
     }
   ],
   "coinTransactions": [
@@ -358934,6 +359410,20 @@
       "amount": 30,
       "reason": "Earned in mission: Help Amina Plant Seedlings",
       "timestamp": "2026-10-22T20:34:32.998Z"
+    },
+    {
+      "id": "coin-tx-1792859473110-mcfy",
+      "studentId": "test-std-1792859470100",
+      "amount": 30,
+      "reason": "Earned in mission: Help Amina Plant Seedlings",
+      "timestamp": "2026-10-24T16:31:13.110Z"
+    },
+    {
+      "id": "coin-tx-1792863290881-xwfs",
+      "studentId": "test-std-1792863286652",
+      "amount": 30,
+      "reason": "Earned in mission: Help Amina Plant Seedlings",
+      "timestamp": "2026-10-24T17:34:50.881Z"
     }
   ],
   "reviewQueue": [
@@ -358942,8 +359432,8 @@
       "learner_id": "test-learner-spaced-rep",
       "question_id": "q-engine-import-01",
       "interval_days": 3,
-      "next_review_at": "2026-10-25T20:33:32.380Z",
-      "times_reviewed": 18,
+      "next_review_at": "2026-10-27T17:33:08.851Z",
+      "times_reviewed": 22,
       "consecutive_correct": 1,
       "status": "PENDING"
     }
@@ -359001,13 +359491,13 @@
         "student-test-1792662480664"
       ],
       "planId": "MONTHLY",
-      "status": "GRACE_PERIOD",
+      "status": "EXPIRED",
       "startDate": "2026-10-22T09:48:00.665Z",
       "expiryDate": "2026-10-22T07:48:01.114Z",
       "gracePeriodExpiryDate": "2026-10-24T07:48:01.114Z",
       "autoRenew": true,
       "createdAt": "2026-10-22T09:48:00.665Z",
-      "updatedAt": "2026-10-22T09:48:01.583Z"
+      "updatedAt": "2026-10-24T16:30:03.773Z"
     },
     {
       "id": "sub-1792666692550-csy7",
@@ -359016,13 +359506,13 @@
         "student-test-1792666692550"
       ],
       "planId": "MONTHLY",
-      "status": "GRACE_PERIOD",
+      "status": "EXPIRED",
       "startDate": "2026-10-22T10:58:12.550Z",
       "expiryDate": "2026-10-22T08:58:12.933Z",
       "gracePeriodExpiryDate": "2026-10-24T08:58:12.933Z",
       "autoRenew": true,
       "createdAt": "2026-10-22T10:58:12.550Z",
-      "updatedAt": "2026-10-22T10:58:13.524Z"
+      "updatedAt": "2026-10-24T16:30:04.105Z"
     },
     {
       "id": "sub-1792692139721-3uyv",
@@ -359031,28 +359521,28 @@
         "student-test-1792692139721"
       ],
       "planId": "MONTHLY",
-      "status": "GRACE_PERIOD",
+      "status": "EXPIRED",
       "startDate": "2026-10-22T18:02:19.721Z",
       "expiryDate": "2026-10-22T16:02:19.972Z",
       "gracePeriodExpiryDate": "2026-10-24T16:02:19.972Z",
       "autoRenew": true,
       "createdAt": "2026-10-22T18:02:19.721Z",
-      "updatedAt": "2026-10-22T18:02:20.221Z"
+      "updatedAt": "2026-10-24T16:30:04.490Z"
     },
     {
-      "id": "sub-1792701235622-9qiq",
+      "id": "sub-1792863226577-1p1g",
       "userId": "test-parent-user",
       "studentIds": [
         "test-student-id"
       ],
       "planId": "MONTHLY",
       "status": "ACTIVE",
-      "startDate": "2026-10-22T20:33:55.622Z",
-      "expiryDate": "2026-11-21T20:33:55.622Z",
-      "gracePeriodExpiryDate": "2026-11-23T20:33:55.622Z",
+      "startDate": "2026-10-24T17:33:46.577Z",
+      "expiryDate": "2026-11-23T17:33:46.577Z",
+      "gracePeriodExpiryDate": "2026-11-25T17:33:46.577Z",
       "autoRenew": true,
-      "createdAt": "2026-10-22T20:33:55.622Z",
-      "updatedAt": "2026-10-22T20:33:55.627Z"
+      "createdAt": "2026-10-24T17:33:46.577Z",
+      "updatedAt": "2026-10-24T17:33:46.581Z"
     },
     {
       "id": "sub-1792697013316-k2ie",
@@ -359061,13 +359551,13 @@
         "student-test-1792697013316"
       ],
       "planId": "MONTHLY",
-      "status": "GRACE_PERIOD",
+      "status": "EXPIRED",
       "startDate": "2026-10-22T19:23:33.316Z",
       "expiryDate": "2026-10-22T17:23:33.508Z",
       "gracePeriodExpiryDate": "2026-10-24T17:23:33.508Z",
       "autoRenew": true,
       "createdAt": "2026-10-22T19:23:33.316Z",
-      "updatedAt": "2026-10-22T19:23:33.720Z"
+      "updatedAt": "2026-10-24T17:32:56.152Z"
     },
     {
       "id": "sub-1792700567752-gtr2",
@@ -359131,6 +359621,68 @@
       "lastPaymentId": "ws_CO_verif_1792701245550",
       "createdAt": "2026-10-22T20:34:06.603Z",
       "updatedAt": "2026-10-22T20:34:06.603Z"
+    },
+    {
+      "id": "sub-1792859413713-6xqg",
+      "userId": "user-test-parent-sub-1792859413712",
+      "studentIds": [
+        "student-test-1792859413712"
+      ],
+      "planId": "MONTHLY",
+      "status": "GRACE_PERIOD",
+      "startDate": "2026-10-24T16:30:13.713Z",
+      "expiryDate": "2026-10-24T14:30:14.144Z",
+      "gracePeriodExpiryDate": "2026-10-26T14:30:14.144Z",
+      "autoRenew": true,
+      "createdAt": "2026-10-24T16:30:13.713Z",
+      "updatedAt": "2026-10-24T16:30:14.454Z"
+    },
+    {
+      "id": "sub-1792859449986-1ddv",
+      "userId": "user-verif-parent-1792859449112",
+      "studentIds": [
+        "student-amina-01"
+      ],
+      "planId": "MONTHLY",
+      "status": "ACTIVE",
+      "startDate": "2026-10-24T16:30:49.985Z",
+      "expiryDate": "2026-11-23T16:30:49.985Z",
+      "gracePeriodExpiryDate": "2026-11-25T16:30:49.985Z",
+      "autoRenew": true,
+      "lastPaymentId": "ws_CO_verif_1792859449112",
+      "createdAt": "2026-10-24T16:30:49.985Z",
+      "updatedAt": "2026-10-24T16:30:49.985Z"
+    },
+    {
+      "id": "sub-1792863193992-y8hk",
+      "userId": "user-test-parent-sub-1792863193991",
+      "studentIds": [
+        "student-test-1792863193991"
+      ],
+      "planId": "MONTHLY",
+      "status": "GRACE_PERIOD",
+      "startDate": "2026-10-24T17:33:13.991Z",
+      "expiryDate": "2026-10-24T15:33:14.934Z",
+      "gracePeriodExpiryDate": "2026-10-26T15:33:14.934Z",
+      "autoRenew": true,
+      "createdAt": "2026-10-24T17:33:13.991Z",
+      "updatedAt": "2026-10-24T17:33:16.222Z"
+    },
+    {
+      "id": "sub-1792863245840-ld9q",
+      "userId": "user-verif-parent-1792863243932",
+      "studentIds": [
+        "student-amina-01"
+      ],
+      "planId": "MONTHLY",
+      "status": "ACTIVE",
+      "startDate": "2026-10-24T17:34:05.839Z",
+      "expiryDate": "2026-11-23T17:34:05.839Z",
+      "gracePeriodExpiryDate": "2026-11-25T17:34:05.839Z",
+      "autoRenew": true,
+      "lastPaymentId": "ws_CO_verif_1792863243932",
+      "createdAt": "2026-10-24T17:34:05.839Z",
+      "updatedAt": "2026-10-24T17:34:05.839Z"
     }
   ],
   "dailyUsage": {
@@ -359191,6 +359743,26 @@
     },
     "free-student-1792701236004:2026-10-22": {
       "date": "2026-10-22",
+      "lessonCount": 1,
+      "questionsAnswered": 0
+    },
+    "student-free-learner-1792859415983:2026-10-24": {
+      "date": "2026-10-24",
+      "lessonCount": 3,
+      "questionsAnswered": 0
+    },
+    "free-student-1792859430875:2026-10-24": {
+      "date": "2026-10-24",
+      "lessonCount": 1,
+      "questionsAnswered": 0
+    },
+    "student-free-learner-1792863200168:2026-10-24": {
+      "date": "2026-10-24",
+      "lessonCount": 3,
+      "questionsAnswered": 0
+    },
+    "free-student-1792863227057:2026-10-24": {
+      "date": "2026-10-24",
       "lessonCount": 1,
       "questionsAnswered": 0
     }
@@ -359299,6 +359871,40 @@
         }
       ],
       "createdAt": "2026-10-22T20:33:39.068Z"
+    },
+    {
+      "code": "JIFUNOA68B27",
+      "ownerUserId": "2ff934db-d933-4908-950f-f7565640a68b",
+      "totalReferrals": 0,
+      "bonusDaysEarned": 0,
+      "redeemedBy": [],
+      "createdAt": "2026-10-24T15:02:58.974Z"
+    },
+    {
+      "code": "JIFUNO669789",
+      "ownerUserId": "user-inviter-1792859416697",
+      "totalReferrals": 1,
+      "bonusDaysEarned": 7,
+      "redeemedBy": [
+        {
+          "userId": "user-invitee-1792859416697",
+          "redeemedAt": "2026-10-24T16:30:16.945Z"
+        }
+      ],
+      "createdAt": "2026-10-24T16:30:16.697Z"
+    },
+    {
+      "code": "JIFUNO223528",
+      "ownerUserId": "user-inviter-1792863202235",
+      "totalReferrals": 1,
+      "bonusDaysEarned": 7,
+      "redeemedBy": [
+        {
+          "userId": "user-invitee-1792863202235",
+          "redeemedAt": "2026-10-24T17:33:22.795Z"
+        }
+      ],
+      "createdAt": "2026-10-24T17:33:22.236Z"
     }
   ],
   "paymentTransactions": [
@@ -359562,9 +360168,10 @@
       "planId": "WEEKLY",
       "amountKes": 150,
       "phoneNumber": "254712345678",
-      "status": "PENDING",
+      "status": "FAILED",
       "paymentMethod": "MPESA",
-      "createdAt": "2026-10-22T20:29:44.197Z"
+      "createdAt": "2026-10-22T20:29:44.197Z",
+      "failureReason": "Transaction timed out after 15 minutes"
     },
     {
       "id": "tx-verif-idem-1792701245550",
@@ -359591,6 +360198,133 @@
       "status": "FAILED",
       "paymentMethod": "MPESA",
       "createdAt": "2026-10-22T20:34:07.024Z",
+      "failureReason": "Amount mismatch: expected KES 450, received KES 10"
+    },
+    {
+      "id": "tx-idemp-1792859419304",
+      "checkoutRequestId": "test_checkout_1792859419304",
+      "userId": "user_idemp_1792859419304",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "phoneNumber": "254712345678",
+      "status": "SUCCESS",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T16:30:19.304Z",
+      "mpesaReceiptNumber": "SHK1234567",
+      "completedAt": "2026-10-24T16:30:19.753Z"
+    },
+    {
+      "id": "tx-mismatch-1792859420206",
+      "checkoutRequestId": "test_mismatch_1792859420206",
+      "userId": "user-mismatch-1792859420206",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "phoneNumber": "254712345678",
+      "status": "FAILED",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T16:30:20.206Z",
+      "failureReason": "Amount mismatch: expected KES 450, received KES 100"
+    },
+    {
+      "id": "tx-old-1792859421331",
+      "checkoutRequestId": "ws_CO_OLD_1792859421331",
+      "userId": "user-old-1792859421331",
+      "planId": "WEEKLY",
+      "amountKes": 150,
+      "phoneNumber": "254712345678",
+      "status": "FAILED",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T16:26:21.331Z",
+      "failureReason": "Transaction timed out after 15 minutes"
+    },
+    {
+      "id": "tx-verif-idem-1792859449112",
+      "userId": "user-verif-parent-1792859449112",
+      "phoneNumber": "254712000000",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "checkoutRequestId": "ws_CO_verif_1792859449112",
+      "merchantRequestId": "mr-1792859449112",
+      "status": "SUCCESS",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T16:30:49.112Z",
+      "mpesaReceiptNumber": "QK1792859449371",
+      "completedAt": "2026-10-24T16:30:49.371Z"
+    },
+    {
+      "id": "tx-mismatch-1792859450420",
+      "userId": "user-mismatch-1792859450420",
+      "phoneNumber": "254712000000",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "checkoutRequestId": "ws_CO_mismatch_1792859450420",
+      "merchantRequestId": "mr-mismatch-1792859450420",
+      "status": "FAILED",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T16:30:50.420Z",
+      "failureReason": "Amount mismatch: expected KES 450, received KES 10"
+    },
+    {
+      "id": "tx-idemp-1792863206906",
+      "checkoutRequestId": "test_checkout_1792863206905",
+      "userId": "user_idemp_1792863206905",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "phoneNumber": "254712345678",
+      "status": "SUCCESS",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T17:33:26.906Z",
+      "mpesaReceiptNumber": "SHK1234567",
+      "completedAt": "2026-10-24T17:33:27.614Z"
+    },
+    {
+      "id": "tx-mismatch-1792863208295",
+      "checkoutRequestId": "test_mismatch_1792863208295",
+      "userId": "user-mismatch-1792863208295",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "phoneNumber": "254712345678",
+      "status": "FAILED",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T17:33:28.295Z",
+      "failureReason": "Amount mismatch: expected KES 450, received KES 100"
+    },
+    {
+      "id": "tx-old-1792863209479",
+      "checkoutRequestId": "ws_CO_OLD_1792863209479",
+      "userId": "user-old-1792863209479",
+      "planId": "WEEKLY",
+      "amountKes": 150,
+      "phoneNumber": "254712345678",
+      "status": "PENDING",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T17:29:29.479Z"
+    },
+    {
+      "id": "tx-verif-idem-1792863243932",
+      "userId": "user-verif-parent-1792863243932",
+      "phoneNumber": "254712000000",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "checkoutRequestId": "ws_CO_verif_1792863243932",
+      "merchantRequestId": "mr-1792863243932",
+      "status": "SUCCESS",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T17:34:03.932Z",
+      "mpesaReceiptNumber": "QK1792863244707",
+      "completedAt": "2026-10-24T17:34:04.707Z"
+    },
+    {
+      "id": "tx-mismatch-1792863246582",
+      "userId": "user-mismatch-1792863246582",
+      "phoneNumber": "254712000000",
+      "planId": "MONTHLY",
+      "amountKes": 450,
+      "checkoutRequestId": "ws_CO_mismatch_1792863246582",
+      "merchantRequestId": "mr-mismatch-1792863246582",
+      "status": "FAILED",
+      "paymentMethod": "MPESA",
+      "createdAt": "2026-10-24T17:34:06.582Z",
       "failureReason": "Amount mismatch: expected KES 450, received KES 10"
     }
   ]

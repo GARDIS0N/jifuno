@@ -209,12 +209,19 @@ export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
     }
   }
 
-  // Supabase RPC integration if configured
+  // Supabase Edge Function & RPC integration if configured
   if (isSupabaseConfigured()) {
     try {
-      await supabase.rpc('run_nightly_maintenance');
-    } catch (err: any) {
-      console.warn('[Scheduled Jobs] Supabase run_nightly_maintenance RPC warning:', err.message);
+      const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('nightly-maintenance');
+      if (edgeErr || !edgeData?.success) {
+        await supabase.rpc('run_nightly_maintenance');
+      }
+    } catch {
+      try {
+        await supabase.rpc('run_nightly_maintenance');
+      } catch (err: any) {
+        console.warn('[Scheduled Jobs] Supabase run_nightly_maintenance RPC warning:', err.message);
+      }
     }
   }
 

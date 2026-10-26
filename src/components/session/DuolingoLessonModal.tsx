@@ -168,14 +168,23 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     setIsCurrentCorrect(correct);
     setAnswerSubmitted(true);
 
-    // Step 2: Log every answer attempt to Supabase attempts table
-    cbeApi.logAttempt({
+    // Step 2: Invoke authoritative check-answer (Supabase Edge Function) & log attempt
+    cbeApi.checkAnswer({
       learnerId: studentId,
       questionId: currentQ.id,
-      isCorrect: correct,
-      timeMs
+      selectedAnswer: currentAnswer,
+      timeMs,
+      questionData: currentQ
     }).catch(err => {
-      console.warn('[Attempts Logging]: Background attempt logging deferred:', err);
+      console.warn('[Check Answer Service Notice]:', err);
+      cbeApi.logAttempt({
+        learnerId: studentId,
+        questionId: currentQ.id,
+        isCorrect: correct,
+        timeMs
+      }).catch(logErr => {
+        console.warn('[Attempts Logging]: Background attempt logging deferred:', logErr);
+      });
     });
 
     if (correct) {

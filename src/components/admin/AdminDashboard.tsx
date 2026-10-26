@@ -12,13 +12,14 @@ import {
   GameSettingsConfig,
   NotificationCampaignDraft,
   AuditLogEntry,
-  AdminServiceError
+  AdminServiceError,
+  AdminAICandidateItem,
+  AdminContentGapReport
 } from '../../services/adminService.js';
 import { Question, ContentStatus, QuestionType, DifficultyLevel, User } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
-import { Users, FileText, AlertTriangle, Wallet } from 'lucide-react';
 
 interface Props {
   currentUser?: User | null;
@@ -27,6 +28,7 @@ interface Props {
 export type AdminSection =
   | 'OVERVIEW'
   | 'CONTENT'
+  | 'AI_GENERATION'
   | 'QUESTIONS'
   | 'QUESTION_ANALYTICS'
   | 'ANALYTICS'
@@ -101,6 +103,75 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
   const [loadingAudit, setLoadingAudit] = useState(false);
 
+  // 10. AI Question Review Queue & Content Gap Lab
+  const [aiCandidates, setAiCandidates] = useState<AdminAICandidateItem[]>([]);
+  const [loadingAiCandidates, setLoadingAiCandidates] = useState(false);
+  const [aiStatusFilter, setAiStatusFilter] = useState<'ALL' | 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED' | 'PUBLISHED'>('ALL');
+  const [aiGradeFilter, setAiGradeFilter] = useState<string>('ALL');
+  const [contentGapReport, setContentGapReport] = useState<AdminContentGapReport | null>(null);
+  const [loadingGaps, setLoadingGaps] = useState(false);
+  const [generatingAi, setGeneratingAi] = useState(false);
+  const [aiMessage, setAiMessage] = useState<string | null>(null);
+
+  const loadAiCandidates = async () => {
+    setLoadingAiCandidates(true);
+    const res = await adminService.getAICandidates({
+      status: aiStatusFilter,
+      grade: aiGradeFilter !== 'ALL' ? Number(aiGradeFilter) : undefined
+    });
+    setLoadingAiCandidates(false);
+    if (res.error) setErrorNotice(res.error);
+    else setAiCandidates(res.candidates);
+  };
+
+  const loadContentGaps = async () => {
+    setLoadingGaps(true);
+    const res = await adminService.getContentGaps();
+    setLoadingGaps(false);
+    if (res.error) setErrorNotice(res.error);
+    else setContentGapReport(res.report);
+  };
+
+  const handleReviewCandidate = async (candidateId: string, action: 'APPROVE' | 'REJECT', reason?: string) => {
+    sound.playClick();
+    const res = await adminService.reviewAICandidate(candidateId, action, reason);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setAiCandidates(prev => prev.map(c => c.id === candidateId ? { ...c, status: action === 'APPROVE' ? 'APPROVED' : 'REJECTED', rejection_reason: reason } : c));
+    }
+  };
+
+  const handlePublishCandidate = async (candidateId: string) => {
+    sound.playClick();
+    const res = await adminService.publishAICandidate(candidateId);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setAiCandidates(prev => prev.map(c => c.id === candidateId ? { ...c, status: 'PUBLISHED' } : c));
+      setAiMessage('Question successfully published to live CBE curriculum bank!');
+      setTimeout(() => setAiMessage(null), 4000);
+    }
+  };
+
+  const handleTriggerAIGeneration = async (mockMode: boolean = false) => {
+    setGeneratingAi(true);
+    setAiMessage(null);
+    sound.playClick();
+    const res = await adminService.triggerAIGeneration(mockMode);
+    setGeneratingAi(false);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setAiMessage(res.message || 'AI Batch Run completed successfully!');
+      await loadAiCandidates();
+      await loadContentGaps();
+    }
+  };
+
   useEffect(() => {
     initAdmin();
   }, []);
@@ -114,8 +185,14 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
       setRoleInfo(roleRes.roleInfo);
       setSystemHealth(healthRes);
 
-      loadOverview();
-      loadQuestions();
+      if (roleRes.error) {
+        setErrorNotice(roleRes.error);
+      }
+
+      if (roleRes.roleInfo && roleRes.roleInfo.role !== null) {
+        loadOverview();
+        loadQuestions();
+      }
     } catch (err: any) {
       console.error('Failed to init admin dashboard:', err);
     }
@@ -196,7 +273,6 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
   // Section switcher with lazy data loading
   const handleSelectSection = (sec: AdminSection) => {
     sound.playClick();
-    setErrorNotice(null);
     setActiveSection(sec);
     if (sec === 'QUESTION_ANALYTICS') loadAnalytics();
     if (sec === 'REPORTS') loadReports();
@@ -204,6 +280,10 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
     if (sec === 'GAME_SETTINGS') loadGameSettings();
     if (sec === 'NOTIFICATIONS') loadNotifications();
     if (sec === 'ROLES_AUDIT') loadAuditLogs();
+    if (sec === 'AI_GENERATION') {
+      loadAiCandidates();
+      loadContentGaps();
+    }
   };
 
   // Content actions
@@ -296,16 +376,17 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
   // Role permissions filtering
   const isSuperAdmin = roleInfo?.role === 'super_admin';
   const canAccessSection = (sec: AdminSection): boolean => {
+    if (!roleInfo || roleInfo.role === null) return false;
     if (isSuperAdmin) return true;
     if (sec === 'ROLES_AUDIT') return false; // super_admin only
-    if (roleInfo?.role === 'content_editor') return ['OVERVIEW', 'CONTENT', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
-    if (roleInfo?.role === 'finance') return ['OVERVIEW', 'PAYMENTS'].includes(sec);
-    if (roleInfo?.role === 'support') return ['OVERVIEW', 'USERS', 'REPORTS'].includes(sec);
-    if (roleInfo?.role === 'analyst') return ['OVERVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
+    if (roleInfo.role === 'content_editor') return ['OVERVIEW', 'CONTENT', 'AI_GENERATION', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
+    if (roleInfo.role === 'finance') return ['OVERVIEW', 'PAYMENTS'].includes(sec);
+    if (roleInfo.role === 'support') return ['OVERVIEW', 'USERS', 'REPORTS'].includes(sec);
+    if (roleInfo.role === 'analyst') return ['OVERVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
     return true;
   };
 
-  const isUnauthorized = currentUser && currentUser.role !== 'ADMIN';
+  const isUnauthorized = currentUser && currentUser.role !== 'ADMIN' || !roleInfo || roleInfo.role === null || errorNotice?.isAccessDenied;
   if (isUnauthorized) {
     return (
       <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
@@ -313,7 +394,8 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
           <div className="w-16 h-16 rounded-full bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center mx-auto mb-4 text-3xl">
             🔒
           </div>
-          <h2 className="text-xl font-bold text-white mb-2">Access Restricted: Admin Role Required</h2>
+          <h2 className="text-xl font-bold text-white mb-2">You don't have access</h2>
+          <p className="text-xs text-rose-400/80 font-semibold mb-2">Access Restricted: Admin Role Required</p>
           <p className="text-sm text-slate-400 mb-6">
             You do not have permissions to access the Jifuno Admin Control Panel. Only accounts with verified administrative privileges can view this area.
           </p>
@@ -382,6 +464,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
           {[
             { id: 'OVERVIEW' as const, label: 'Overview & DAU', icon: '📊' },
             { id: 'CONTENT' as const, label: 'Content Bank', icon: '📝' },
+            { id: 'AI_GENERATION' as const, label: 'AI Review Queue', icon: '🤖' },
             { id: 'QUESTION_ANALYTICS' as const, label: 'Question Analytics', icon: '📈' },
             { id: 'ANALYTICS' as const, label: 'Executive Analytics', icon: '🎯' },
             { id: 'REPORTS' as const, label: 'Reports Queue', icon: '⚠️' },
@@ -414,186 +497,62 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
             <div className="space-y-6">
               {/* Cards from admin_get_overview */}
               {loadingOverview ? (
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-slate-900 rounded-2xl animate-pulse" />)}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  {[1, 2, 3, 4].map(i => <div key={i} className="h-24 bg-slate-900 rounded-2xl animate-pulse" />)}
                 </div>
               ) : overview && (
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Learners</span>
-                      <span className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                        <Users size={16} />
-                      </span>
-                    </div>
-                    <div className="text-3xl font-black text-white tabular-nums">{overview.totalLearners.toLocaleString()}</div>
-                    <div className="space-y-1">
-                      <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-emerald-500"
-                          style={{ width: `${Math.min(100, (overview.activeToday / Math.max(1, overview.totalLearners)) * 100)}%` }}
-                        />
-                      </div>
-                      <span className="text-xs text-slate-400">
-                        {overview.activeToday.toLocaleString()} active today ({Math.round((overview.activeToday / Math.max(1, overview.totalLearners)) * 100)}%)
-                      </span>
-                    </div>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Learners</span>
+                    <div className="text-2xl font-black text-emerald-400 my-1">{overview.totalLearners}</div>
+                    <span className="text-[11px] text-slate-500">Active Today: {overview.activeToday}</span>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => { setStatusFilter('REVIEW'); handleSelectSection('CONTENT'); }}
-                    className="text-left bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-2xl p-4 flex flex-col gap-3 transition-colors cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Question bank</span>
-                      <span className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
-                        <FileText size={16} />
-                      </span>
-                    </div>
-                    <div className="text-3xl font-black text-white tabular-nums">{overview.totalQuestions.toLocaleString()}</div>
-                    <span className="text-xs text-amber-300">{overview.pendingReviews} awaiting review →</span>
-                  </button>
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Question Bank</span>
+                    <div className="text-2xl font-black text-amber-400 my-1">{overview.totalQuestions}</div>
+                    <span className="text-[11px] text-slate-500">Pending Review: {overview.pendingReviews}</span>
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleSelectSection('REPORTS')}
-                    className="text-left bg-slate-900 border border-slate-800 hover:border-slate-600 rounded-2xl p-4 flex flex-col gap-3 transition-colors cursor-pointer"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Open reports</span>
-                      <span className="w-8 h-8 rounded-lg bg-rose-500/10 text-rose-400 flex items-center justify-center">
-                        <AlertTriangle size={16} />
-                      </span>
-                    </div>
-                    <div className="text-3xl font-black text-white tabular-nums">{overview.openReports}</div>
-                    <span className="text-xs text-rose-300">Learner-reported issues →</span>
-                  </button>
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Open Issue Reports</span>
+                    <div className="text-2xl font-black text-rose-400 my-1">{overview.openReports}</div>
+                    <span className="text-[11px] text-slate-500">Learner reported bugs</span>
+                  </div>
 
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col gap-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Revenue</span>
-                      <span className="w-8 h-8 rounded-lg bg-teal-500/10 text-teal-300 flex items-center justify-center">
-                        <Wallet size={16} />
-                      </span>
-                    </div>
-                    <div className="text-3xl font-black text-white tabular-nums">
-                      <span className="text-base font-bold text-slate-400 mr-1">KES</span>
-                      {overview.totalRevenueKes.toLocaleString()}
-                    </div>
-                    <span className="text-xs text-slate-400">Verified M-Pesa payments</span>
+                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Revenue</span>
+                    <div className="text-2xl font-black text-emerald-300 my-1">KES {overview.totalRevenueKes.toLocaleString()}</div>
+                    <span className="text-[11px] text-slate-500">M-Pesa Verified</span>
                   </div>
                 </div>
               )}
 
-              {/* DAU Chart */}
-              {(() => {
-                const series = [...dau]
-                  .sort((a, b) => String(a.activity_date).localeCompare(String(b.activity_date)))
-                  .slice(-7);
-                const peak = Math.max(1, ...series.map(d => d.active_learners_count));
-                const magnitude = Math.pow(10, Math.floor(Math.log10(peak)));
-                const ratio = peak / magnitude;
-                const niceMax = (ratio <= 1 ? 1 : ratio <= 2 ? 2 : ratio <= 2.5 ? 2.5 : ratio <= 5 ? 5 : 10) * magnitude;
-                const ticks = [1, 0.75, 0.5, 0.25, 0].map(f => Math.round(niceMax * f));
-                const today = series[series.length - 1];
-                const yesterday = series[series.length - 2];
-                const delta = today && yesterday && yesterday.active_learners_count > 0
-                  ? Math.round(((today.active_learners_count - yesterday.active_learners_count) / yesterday.active_learners_count) * 100)
-                  : null;
-                const avg = series.length
-                  ? Math.round(series.reduce((s, d) => s + d.active_learners_count, 0) / series.length)
-                  : 0;
-                const dayLabel = (iso: string) => {
-                  const dt = new Date(`${iso}T00:00:00`);
-                  return Number.isNaN(dt.getTime())
-                    ? iso.slice(5)
-                    : dt.toLocaleDateString('en-KE', { weekday: 'short', day: 'numeric' });
-                };
+              {/* DAU Chart (get_admin_daily_active_learners) */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-sm font-black text-white">7-Day Daily Active Learners (DAU)</h3>
+                  <span className="text-xs text-emerald-400 font-bold">from get_admin_daily_active_learners</span>
+                </div>
 
-                return (
-                  <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-5">
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div>
-                        <h3 className="text-sm font-bold text-white">Daily active learners</h3>
-                        <p className="text-xs text-slate-400">Last 7 days</p>
+                <div className="h-44 flex items-end justify-between gap-2 pt-6 px-2 border-b border-slate-800">
+                  {dau.map(d => {
+                    const heightPct = Math.min(100, Math.max(15, (d.active_learners_count / 350) * 100));
+                    return (
+                      <div key={d.activity_date} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+                        <span className="text-[10px] font-bold text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
+                          {d.active_learners_count}
+                        </span>
+                        <div
+                          className="w-full bg-gradient-to-t from-emerald-600 to-teal-400 rounded-t-lg transition-all"
+                          style={{ height: `${heightPct}%` }}
+                        />
+                        <span className="text-[10px] font-mono text-slate-500">{d.activity_date.slice(5)}</span>
                       </div>
-                      {today && (
-                        <div className="flex items-center gap-6">
-                          <div>
-                            <div className="text-[11px] text-slate-400 uppercase tracking-wide">Latest</div>
-                            <div className="flex items-baseline gap-2">
-                              <span className="text-2xl font-black text-white tabular-nums">{today.active_learners_count}</span>
-                              {delta !== null && (
-                                <span className={`text-xs font-bold ${delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                                  {delta >= 0 ? '▲' : '▼'} {Math.abs(delta)}%
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                          <div>
-                            <div className="text-[11px] text-slate-400 uppercase tracking-wide">7-day avg</div>
-                            <div className="text-2xl font-black text-slate-200 tabular-nums">{avg}</div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {series.length === 0 ? (
-                      <div className="h-48 flex items-center justify-center text-sm text-slate-500">
-                        No activity recorded for this period yet.
-                      </div>
-                    ) : (
-                      <div className="flex gap-3">
-                        {/* Y axis */}
-                        <div className="flex flex-col justify-between h-48 text-[10px] text-slate-500 font-mono text-right w-8 shrink-0">
-                          {ticks.map(t => <span key={t}>{t}</span>)}
-                        </div>
-
-                        <div className="flex-1 min-w-0">
-                          <div className="relative h-48">
-                            {/* gridlines */}
-                            <div className="absolute inset-0 flex flex-col justify-between pointer-events-none">
-                              {ticks.map(t => <div key={t} className="border-t border-slate-800/80" />)}
-                            </div>
-                            {/* bars */}
-                            <div className="relative h-full flex items-end gap-2 sm:gap-4 px-1">
-                              {series.map((d, i) => {
-                                const isLatest = i === series.length - 1;
-                                return (
-                                  <div key={d.activity_date} className="flex-1 h-full flex items-end justify-center group">
-                                    <div
-                                      className={`relative w-full max-w-[56px] rounded-t-md transition-all ${
-                                        isLatest
-                                          ? 'bg-gradient-to-t from-emerald-600 to-teal-300'
-                                          : 'bg-gradient-to-t from-slate-700 to-slate-500 group-hover:from-emerald-700 group-hover:to-emerald-400'
-                                      }`}
-                                      style={{ height: `${Math.max(2, (d.active_learners_count / niceMax) * 100)}%` }}
-                                      title={`${d.active_learners_count} active learners · ${d.success_rate_pct}% success`}
-                                    >
-                                      <span className={`absolute -top-5 left-1/2 -translate-x-1/2 text-[11px] font-bold tabular-nums ${isLatest ? 'text-emerald-300' : 'text-slate-400'}`}>
-                                        {d.active_learners_count}
-                                      </span>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                          {/* x labels */}
-                          <div className="flex gap-2 sm:gap-4 px-1 pt-2">
-                            {series.map(d => (
-                              <span key={d.activity_date} className="flex-1 text-center text-[11px] text-slate-500">
-                                {dayLabel(d.activity_date)}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           )}
 
@@ -721,16 +680,14 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
                             <button
                               type="button"
                               onClick={() => handleSetQuestionStatus(q.id, 'PUBLISHED')}
-                              disabled={q.contentStatus === 'PUBLISHED'}
-                              className="px-2 py-1 bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 text-[10px] font-bold rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-emerald-900/60"
+                              className="px-2 py-1 bg-emerald-900/60 hover:bg-emerald-700 text-emerald-200 text-[10px] font-bold rounded cursor-pointer"
                             >
                               Publish
                             </button>
                             <button
                               type="button"
                               onClick={() => handleSetQuestionStatus(q.id, 'ARCHIVED')}
-                              disabled={q.contentStatus === 'ARCHIVED'}
-                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold rounded cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-slate-800"
+                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-bold rounded cursor-pointer"
                             >
                               Archive
                             </button>
@@ -739,6 +696,322 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
                       ))}
                   </tbody>
                 </table>
+              </div>
+            </div>
+          )}
+
+          {/* AI QUESTION LAB & REVIEW QUEUE SECTION */}
+          {activeSection === 'AI_GENERATION' && (
+            <div className="space-y-6">
+              {/* Header Banner & Controls */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xl">🤖</span>
+                      <h3 className="text-base font-black text-white">AI Question Generation & Review Queue</h3>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                        Zero Cost (KSh 0) • Free Tier
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-400 mt-1">
+                      Curriculum-grounded generation for CBC Grades 3–6. Strictly audited by a 10-check automated quality gate with deterministic arithmetic verification. Requires admin review before publication.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      disabled={generatingAi}
+                      onClick={() => handleTriggerAIGeneration(false)}
+                      className={`px-3 py-2 rounded-xl text-xs font-bold text-white shadow-sm flex items-center gap-2 ${
+                        generatingAi ? 'bg-slate-700 cursor-not-allowed opacity-70' : 'bg-emerald-600 hover:bg-emerald-500 cursor-pointer'
+                      }`}
+                    >
+                      <span>⚡</span>
+                      <span>{generatingAi ? 'Generating Batch...' : 'Trigger AI Run (Max 20)'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={generatingAi}
+                      onClick={() => handleTriggerAIGeneration(true)}
+                      className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>🧪</span>
+                      <span>Dry-run / Mock</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => { loadAiCandidates(); loadContentGaps(); }}
+                      className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                    >
+                      🔄 Refresh
+                    </button>
+                  </div>
+                </div>
+
+                {/* Status/Feedback Alert */}
+                {aiMessage && (
+                  <div className="p-3 bg-emerald-950/70 border border-emerald-600/60 rounded-xl text-xs font-bold text-emerald-200 flex items-center gap-2">
+                    <span>✨</span>
+                    <span>{aiMessage}</span>
+                  </div>
+                )}
+
+                {/* Content Gap Detector Summary */}
+                {contentGapReport && (
+                  <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs font-black text-amber-400 uppercase tracking-wide">Content Gap Detector</span>
+                        <span className="text-[11px] text-slate-400">({contentGapReport.totalSubStrandsEvaluated} sub-strands audited)</span>
+                      </div>
+                      <span className="text-[11px] font-mono text-emerald-400">
+                        {contentGapReport.targetTopicsCount} priority strands targeted (capped at 20 questions)
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                      {contentGapReport.targets.map(t => (
+                        <div key={`${t.grade}-${t.subStrandId}`} className="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
+                              Grade {t.grade} {t.subject}
+                            </span>
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
+                              {t.existingApprovedCount} approved
+                            </span>
+                          </div>
+                          <div className="text-xs font-bold text-white truncate" title={t.subStrandTitle}>
+                            {t.subStrandTitle}
+                          </div>
+                          <div className="text-[10px] text-slate-400 flex items-center justify-between">
+                            <span>Allocated: +{t.allocatedQuestions}</span>
+                            <span className="text-emerald-400 font-mono">KSh 0.00</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Review Queue Filters & List */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-black text-white">Filter Candidates:</span>
+                    <select
+                      value={aiStatusFilter}
+                      onChange={e => {
+                        const val = e.target.value as any;
+                        setAiStatusFilter(val);
+                      }}
+                      className="p-1.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    >
+                      <option value="ALL">All Statuses</option>
+                      <option value="PENDING_REVIEW">Pending Review</option>
+                      <option value="APPROVED">Approved</option>
+                      <option value="PUBLISHED">Published</option>
+                      <option value="REJECTED">Rejected</option>
+                    </select>
+
+                    <select
+                      value={aiGradeFilter}
+                      onChange={e => setAiGradeFilter(e.target.value)}
+                      className="p-1.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    >
+                      <option value="ALL">All Grades</option>
+                      <option value="3">Grade 3</option>
+                      <option value="4">Grade 4</option>
+                      <option value="5">Grade 5</option>
+                      <option value="6">Grade 6</option>
+                    </select>
+
+                    <button
+                      type="button"
+                      onClick={() => loadAiCandidates()}
+                      className="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold cursor-pointer"
+                    >
+                      Filter
+                    </button>
+                  </div>
+
+                  <span className="text-xs text-slate-400">
+                    Showing {aiCandidates.length} candidate{aiCandidates.length === 1 ? '' : 's'}
+                  </span>
+                </div>
+
+                {/* Candidate Cards */}
+                {loadingAiCandidates ? (
+                  <div className="space-y-3">
+                    {[1, 2, 3].map(i => <div key={i} className="h-28 bg-slate-950 rounded-xl animate-pulse" />)}
+                  </div>
+                ) : aiCandidates.length === 0 ? (
+                  <div className="p-8 text-center text-slate-500 text-xs bg-slate-950 rounded-xl border border-dashed border-slate-800">
+                    No generated question candidates match your current filter. Trigger a batch run above to generate new questions for under-represented topics.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {aiCandidates.map(cand => (
+                      <div
+                        key={cand.id}
+                        className={`bg-slate-950 border rounded-xl p-4 transition-all space-y-3 ${
+                          cand.status === 'PUBLISHED'
+                            ? 'border-emerald-800/60'
+                            : cand.status === 'REJECTED'
+                            ? 'border-rose-900/40 opacity-75'
+                            : cand.status === 'APPROVED'
+                            ? 'border-sky-800/60'
+                            : 'border-amber-700/60'
+                        }`}
+                      >
+                        {/* Badges Bar */}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-200">
+                              Grade {cand.grade} {cand.subject}
+                            </span>
+                            <span className="text-xs font-bold text-slate-300">
+                              {cand.topic}
+                            </span>
+                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-purple-950 text-purple-300 border border-purple-800">
+                              {cand.difficulty}
+                            </span>
+                            {cand.arithmetic_verified && (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center gap-1">
+                                <span>✓</span> Deterministic Arithmetic Verified
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold border ${
+                              cand.quality_score >= 90
+                                ? 'bg-emerald-950 text-emerald-300 border-emerald-800'
+                                : 'bg-amber-950 text-amber-300 border-amber-800'
+                            }`}>
+                              Quality Score: {cand.quality_score}/100
+                            </span>
+
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              cand.status === 'PUBLISHED'
+                                ? 'bg-emerald-600 text-white'
+                                : cand.status === 'APPROVED'
+                                ? 'bg-sky-600 text-white'
+                                : cand.status === 'REJECTED'
+                                ? 'bg-rose-900 text-rose-200'
+                                : 'bg-amber-600 text-white'
+                            }`}>
+                              {cand.status}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Question Prompt */}
+                        <div className="text-sm font-semibold text-white">
+                          {cand.question_text}
+                        </div>
+
+                        {/* Options */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                          {cand.options.map((opt, idx) => {
+                            const isCorrect = opt.trim() === cand.correct_answer.trim();
+                            return (
+                              <div
+                                key={idx}
+                                className={`p-2 rounded-lg border font-medium flex items-center justify-between ${
+                                  isCorrect
+                                    ? 'bg-emerald-950/60 border-emerald-700 text-emerald-200 font-bold'
+                                    : 'bg-slate-900 border-slate-800 text-slate-300'
+                                }`}
+                              >
+                                <span>{String.fromCharCode(65 + idx)}. {opt}</span>
+                                {isCorrect && <span className="text-emerald-400">✓ Correct Key</span>}
+                              </div>
+                            );
+                          })}
+                        </div>
+
+                        {/* Explanation & Validation Notes */}
+                        <div className="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800 text-xs space-y-1">
+                          <div className="text-slate-400">
+                            <span className="font-bold text-slate-300">Pedagogical Explanation: </span>
+                            {cand.explanation}
+                          </div>
+                          {cand.validation_notes && (
+                            <div className="text-[11px] text-slate-500 font-mono">
+                              Quality Gate Audit: {cand.validation_notes}
+                            </div>
+                          )}
+                          {cand.rejection_reason && (
+                            <div className="text-[11px] text-rose-400 font-semibold">
+                              Rejection Reason: {cand.rejection_reason}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Metadata & Actions */}
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-900">
+                          <div className="text-[10px] text-slate-500 flex items-center gap-3 font-mono">
+                            <span>Model: {cand.model}</span>
+                            <span>Tokens: ~{cand.tokens_used || 240}</span>
+                            <span className="text-emerald-400">Cost: $0.00 (Free Tier)</span>
+                            <span>{new Date(cand.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            {cand.status === 'PENDING_REVIEW' && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handleReviewCandidate(cand.id, 'APPROVE')}
+                                  className="px-3 py-1 bg-sky-900/60 hover:bg-sky-700 text-sky-200 text-xs font-bold rounded-lg border border-sky-700 cursor-pointer"
+                                >
+                                  Approve Candidate
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleReviewCandidate(cand.id, 'REJECT', 'Rejected by administrator')}
+                                  className="px-3 py-1 bg-rose-950 hover:bg-rose-900 text-rose-300 text-xs font-bold rounded-lg border border-rose-800 cursor-pointer"
+                                >
+                                  Reject
+                                </button>
+                              </>
+                            )}
+
+                            {cand.status === 'APPROVED' && (
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={() => handlePublishCandidate(cand.id)}
+                                  className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg shadow cursor-pointer"
+                                >
+                                  Publish to Live Bank
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleReviewCandidate(cand.id, 'REJECT', 'Rejected after initial approval')}
+                                  className="px-3 py-1 bg-rose-950 hover:bg-rose-900 text-rose-300 text-xs font-bold rounded-lg border border-rose-800 cursor-pointer"
+                                >
+                                  Reject
+                                </button>
+                              </>
+                            )}
+
+                            {cand.status === 'PUBLISHED' && (
+                              <span className="text-xs font-bold text-emerald-400 flex items-center gap-1">
+                                <span>✓</span> Published to Learners
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           )}

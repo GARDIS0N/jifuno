@@ -13,13 +13,23 @@ const rawSupabaseAnonKey = (
 ).trim().replace(/^['"]|['"]$/g, '');
 
 export const isSupabaseConfigured = (): boolean => {
+  const url = (
+    (typeof process !== 'undefined' ? (process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL) : '') ||
+    rawSupabaseUrl || ''
+  ).trim().replace(/^['"]|['"]$/g, '');
+
+  const key = (
+    (typeof process !== 'undefined' ? (process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY) : '') ||
+    rawSupabaseAnonKey || ''
+  ).trim().replace(/^['"]|['"]$/g, '');
+
   return Boolean(
-    rawSupabaseUrl && 
-    /^https?:\/\/[a-z0-9.-]+/i.test(rawSupabaseUrl) &&
-    !rawSupabaseUrl.includes('your-project') &&
-    rawSupabaseAnonKey && 
-    !rawSupabaseAnonKey.includes('your-key') &&
-    rawSupabaseAnonKey.length > 20
+    url && 
+    /^https?:\/\/[a-z0-9.-]+/i.test(url) &&
+    !url.includes('your-project') &&
+    key && 
+    !key.includes('your-key') &&
+    key.length > 20
   );
 };
 

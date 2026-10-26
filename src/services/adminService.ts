@@ -7,10 +7,11 @@
 
 import { supabase, isSupabaseConfigured } from './supabaseClient.js';
 import { Question, ContentStatus, QuestionType, DifficultyLevel } from '../types/cbe.js';
+import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
 
 export interface AdminRoleInfo {
   userId: string;
-  role: 'super_admin' | 'content_editor' | 'support' | 'finance' | 'analyst';
+  role: 'super_admin' | 'content_editor' | 'support' | 'finance' | 'analyst' | null;
   permissions: string[];
 }
 
@@ -62,6 +63,48 @@ export interface ProblemReportItem {
   note: string;
   status: 'OPEN' | 'RESOLVED' | 'DISMISSED';
   created_at: string;
+}
+
+export interface AdminAICandidateItem {
+  id: string;
+  run_id?: string;
+  grade: number;
+  subject: string;
+  topic: string;
+  sub_strand_id?: string;
+  strand_id?: string;
+  question_type: string;
+  question_text: string;
+  options: string[];
+  correct_answer: string;
+  explanation: string;
+  difficulty: string;
+  quality_score: number;
+  validation_status: 'PASSED' | 'FAILED';
+  validation_notes?: string;
+  arithmetic_verified: boolean;
+  status: 'PENDING_REVIEW' | 'APPROVED' | 'REJECTED' | 'PUBLISHED' | 'ARCHIVED';
+  rejection_reason?: string;
+  model: string;
+  tokens_used?: number;
+  generation_cost_usd: number;
+  created_at: string;
+}
+
+export interface AdminContentGapReport {
+  totalSubStrandsEvaluated: number;
+  targetTopicsCount: number;
+  totalAllocatedQuestions: number;
+  targets: Array<{
+    grade: number;
+    subject: string;
+    strandId: string;
+    subStrandId: string;
+    subStrandTitle: string;
+    existingApprovedCount: number;
+    allocatedQuestions: number;
+    selectionRationale: string;
+  }>;
 }
 
 export interface AdminUserItem {
@@ -122,7 +165,7 @@ export interface AdminServiceError {
 
 function handleSupabaseError(err: any): AdminServiceError {
   if (err?.code === '42501' || err?.message?.includes('42501') || err?.message?.toLowerCase().includes('permission denied')) {
-    return { isAccessDenied: true, message: "You don't have access to this admin feature." };
+    return { isAccessDenied: true, message: "You don't have access" };
   }
   return { isAccessDenied: false, message: err?.message || 'An unexpected error occurred. Please try again.' };
 }
@@ -130,8 +173,11 @@ function handleSupabaseError(err: any): AdminServiceError {
 export class AdminService {
   /**
    * Fetches admin role & permissions from admin_roles.
+   * Production default is no access: returns role null and an empty permissions list.
+   * Keeps the super_admin demo fallback ONLY when DEMO_MODE_ENABLED is true.
+   * Handles Postgres 42501 as "You don't have access" without retries.
    */
-  public async getAdminRoles(userId?: string): Promise<{ roleInfo: AdminRoleInfo; error?: AdminServiceError }> {
+  public async getAdminRoles(userId?: string): Promise<{ roleInfo: AdminRoleInfo | null; error?: AdminServiceError }> {
     if (isSupabaseConfigured() && supabase) {
       try {
         const targetUserId = userId || (await supabase.auth.getUser()).data.user?.id;
@@ -142,11 +188,27 @@ export class AdminService {
             .eq('user_id', targetUserId)
             .maybeSingle();
 
-          if (error && error.code === '42501') {
-            return {
-              roleInfo: { userId: targetUserId, role: 'content_editor', permissions: ['content'] },
-              error: handleSupabaseError(error)
-            };
+          if (error) {
+            if (error.code === '42501' || error.message?.includes('42501') || error.message?.toLowerCase().includes('permission denied')) {
+              return {
+                roleInfo: {
+                  userId: targetUserId,
+                  role: null,
+                  permissions: []
+                },
+                error: handleSupabaseError(error)
+              };
+            }
+            if (!DEMO_MODE_ENABLED) {
+              return {
+                roleInfo: {
+                  userId: targetUserId,
+                  role: null,
+                  permissions: []
+                },
+                error: handleSupabaseError(error)
+              };
+            }
           }
 
           if (data) {
@@ -158,21 +220,63 @@ export class AdminService {
               }
             };
           }
+
+          // User authenticated, but no record in admin_roles table
+          if (!DEMO_MODE_ENABLED) {
+            return {
+              roleInfo: {
+                userId: targetUserId,
+                role: null,
+                permissions: []
+              },
+              error: { isAccessDenied: true, message: "You don't have access" }
+            };
+          }
+        } else {
+          if (!DEMO_MODE_ENABLED) {
+            return {
+              roleInfo: {
+                userId: '',
+                role: null,
+                permissions: []
+              },
+              error: { isAccessDenied: true, message: "You don't have access" }
+            };
+          }
         }
       } catch (err: any) {
-        if (err?.code === '42501') {
-          return { roleInfo: { userId: 'admin', role: 'content_editor', permissions: [] }, error: handleSupabaseError(err) };
+        if (!DEMO_MODE_ENABLED) {
+          return {
+            roleInfo: {
+              userId: userId || '',
+              role: null,
+              permissions: []
+            },
+            error: handleSupabaseError(err)
+          };
         }
       }
     }
 
-    // Default demo role for development
+    // Demo role fallback ONLY when DEMO_MODE_ENABLED is true
+    if (DEMO_MODE_ENABLED) {
+      return {
+        roleInfo: {
+          userId: 'admin-default',
+          role: 'super_admin',
+          permissions: ['overview', 'content', 'analytics', 'reports', 'users', 'payments', 'game_settings', 'notifications', 'roles_audit']
+        }
+      };
+    }
+
+    // Production default: no access (role null, empty permissions)
     return {
       roleInfo: {
-        userId: 'admin-default',
-        role: 'super_admin',
-        permissions: ['overview', 'content', 'analytics', 'reports', 'users', 'payments', 'game_settings', 'notifications', 'roles_audit']
-      }
+        userId: userId || '',
+        role: null,
+        permissions: []
+      },
+      error: { isAccessDenied: true, message: "You don't have access" }
     };
   }
 
@@ -224,15 +328,11 @@ export class AdminService {
   public async getDailyActiveLearners(): Promise<{ dau: DailyActiveItem[]; error?: AdminServiceError }> {
     if (isSupabaseConfigured() && supabase) {
       try {
-        const { data, error } = await supabase.rpc('get_admin_daily_active_learners', { p_days: 7 });
+        const { data, error } = await supabase.rpc('get_admin_daily_active_learners');
         if (error) {
           if (error.code === '42501') return { dau: [], error: handleSupabaseError(error) };
-        } else if (Array.isArray(data) && data.length > 0) {
-          // RPC may return newest-first; the chart needs oldest → newest, last 7 days.
-          const sorted = [...(data as DailyActiveItem[])].sort((a, b) =>
-            String(a.activity_date).localeCompare(String(b.activity_date))
-          );
-          return { dau: sorted.slice(-7) };
+        } else if (data) {
+          return { dau: data };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { dau: [], error: handleSupabaseError(err) };
@@ -682,18 +782,9 @@ export class AdminService {
    * Saves or creates a notification campaign draft.
    */
   public async saveNotificationCampaign(draft: Omit<NotificationCampaignDraft, 'id' | 'created_at'>): Promise<{ success: boolean; error?: AdminServiceError }> {
-    // The database column is a uuid, so ids must be real UUIDs (not "camp-<timestamp>").
-    const newId =
-      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-            const r = (Math.random() * 16) | 0;
-            return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
-          });
-
     const record: NotificationCampaignDraft = {
       ...draft,
-      id: newId,
+      id: `camp-${Date.now()}`,
       created_at: new Date().toISOString()
     };
 
@@ -755,6 +846,99 @@ export class AdminService {
         }
       ]
     };
+  }
+
+  /**
+   * Fetches AI question candidates queue
+   */
+  public async getAICandidates(filter?: { status?: string; grade?: number; subject?: string }): Promise<{ candidates: AdminAICandidateItem[]; error?: AdminServiceError }> {
+    try {
+      const params = new URLSearchParams();
+      if (filter?.status && filter.status !== 'ALL') params.set('status', filter.status);
+      if (filter?.grade) params.set('grade', String(filter.grade));
+      if (filter?.subject && filter.subject !== 'ALL') params.set('subject', filter.subject);
+
+      const res = await fetch(`/api/admin/ai-candidates?${params.toString()}`);
+      if (res.ok) {
+        const json = await res.json();
+        return { candidates: json.candidates || [] };
+      }
+    } catch (_) {}
+
+    return { candidates: [] };
+  }
+
+  /**
+   * Reviews an AI candidate (Approve or Reject)
+   */
+  public async reviewAICandidate(candidateId: string, action: 'APPROVE' | 'REJECT', reason?: string): Promise<{ success: boolean; candidate?: AdminAICandidateItem; error?: AdminServiceError }> {
+    try {
+      const res = await fetch(`/api/admin/ai-candidates/${candidateId}/review`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, reason })
+      });
+      if (res.ok) {
+        const json = await res.json();
+        return { success: true, candidate: json.candidate };
+      }
+    } catch (_) {}
+    return { success: false, error: { isAccessDenied: false, message: 'Failed to update candidate status' } };
+  }
+
+  /**
+   * Publishes an approved AI candidate question to the live bank
+   */
+  public async publishAICandidate(candidateId: string): Promise<{ success: boolean; error?: AdminServiceError }> {
+    try {
+      const res = await fetch(`/api/admin/ai-candidates/${candidateId}/publish`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      if (res.ok) {
+        const json = await res.json();
+        return { success: json.success };
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        return { success: false, error: { isAccessDenied: false, message: errJson.error || 'Failed to publish' } };
+      }
+    } catch (_) {}
+    return { success: false, error: { isAccessDenied: false, message: 'Network error publishing candidate' } };
+  }
+
+  /**
+   * Fetches content gap detector analysis
+   */
+  public async getContentGaps(): Promise<{ report: AdminContentGapReport | null; error?: AdminServiceError }> {
+    try {
+      const res = await fetch('/api/admin/ai-gaps');
+      if (res.ok) {
+        const json = await res.json();
+        return { report: json };
+      }
+    } catch (_) {}
+    return { report: null };
+  }
+
+  /**
+   * Triggers scheduled or on-demand AI question generation run
+   */
+  public async triggerAIGeneration(mockMode?: boolean): Promise<{ success: boolean; message?: string; error?: AdminServiceError }> {
+    try {
+      const res = await fetch('/api/jobs/ai-question-generation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ maxQuestions: 20, mockMode })
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        return { success: true, message: json.skipped ? json.reason : `Batch run complete. Generated: ${json.runResult?.generation?.totalGenerated || 0}, Passed: ${json.runResult?.generation?.totalPassed || 0}` };
+      } else {
+        return { success: false, error: { isAccessDenied: false, message: json.error || 'Run failed' } };
+      }
+    } catch (err: any) {
+      return { success: false, error: { isAccessDenied: false, message: err.message } };
+    }
   }
 }
 
