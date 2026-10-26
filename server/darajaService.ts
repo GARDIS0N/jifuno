@@ -103,6 +103,19 @@ export class DarajaService {
   }
 
   /**
+   * Masks a phone number for safe logging and compliance (e.g. 2547****1234 or 07****1234).
+   */
+  public maskPhoneNumber(phone?: string | number | null): string {
+    if (!phone) return '';
+    const str = String(phone).trim();
+    if (str.length <= 6) return '****';
+    const prefixLen = str.startsWith('254') ? 4 : (str.startsWith('0') ? 2 : 3);
+    const suffixLen = 4;
+    if (str.length <= prefixLen + suffixLen) return `${str.slice(0, 2)}****${str.slice(-2)}`;
+    return `${str.slice(0, prefixLen)}****${str.slice(-suffixLen)}`;
+  }
+
+  /**
    * Generates formatted timestamp YYYYMMDDHHmmss
    */
   public getTimestamp(): string {
@@ -434,6 +447,32 @@ export class DarajaService {
       }
     };
   }
+
+  /**
+   * Sanitizes M-Pesa STK push callback payload by masking phone numbers before persisting.
+   */
+  public sanitizeCallbackPayload(payload: any): any {
+    if (!payload || typeof payload !== 'object') return payload;
+    try {
+      const copy = JSON.parse(JSON.stringify(payload));
+      if (
+        copy?.Body?.stkCallback?.CallbackMetadata?.Item &&
+        Array.isArray(copy.Body.stkCallback.CallbackMetadata.Item)
+      ) {
+        for (const item of copy.Body.stkCallback.CallbackMetadata.Item) {
+          if (item && item.Name === 'PhoneNumber' && item.Value !== undefined) {
+            item.Value = this.maskPhoneNumber(String(item.Value));
+          }
+        }
+      }
+      return copy;
+    } catch {
+      return payload;
+    }
+  }
 }
 
 export const darajaService = new DarajaService();
+export const maskPhoneNumber = (phone?: string | number | null) => darajaService.maskPhoneNumber(phone);
+export const sanitizeCallbackPayload = (payload: any) => darajaService.sanitizeCallbackPayload(payload);
+

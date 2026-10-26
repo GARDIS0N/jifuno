@@ -287,7 +287,8 @@ apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: R
 
     // Step 1: Freemium Access Gating
     const mission = cbeDb.getMissionById(missionId);
-    const freemiumAccess = cbeDb.checkFreemiumAccess(studentId, (mission as any)?.subjectId);
+    const subjectId = (mission as any)?.learningAreaId || (mission as any)?.subjectId || mission?.subStrandId;
+    const freemiumAccess = cbeDb.checkFreemiumAccess(studentId, subjectId);
     if (!freemiumAccess.allowed) {
       return res.status(403).json({
         error: freemiumAccess.reason === 'SUBJECT_REQUIRES_PREMIUM'
@@ -1992,6 +1993,20 @@ apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, 
       return res.status(400).json({ error: `Invalid subscription plan: ${planId}` });
     }
 
+    // Prevent duplicate active prompt if one was initiated within the last 60 seconds
+    const existingPending = cbeDb.getPaymentTransactions(user.id).find(t =>
+      t.status === 'PENDING' &&
+      Date.now() - new Date(t.createdAt).getTime() < 60000 &&
+      t.planId === planId
+    );
+    if (existingPending) {
+      return res.status(409).json({
+        error: 'An M-Pesa payment prompt is already pending on your phone. Please enter your PIN or wait 60 seconds before requesting a new prompt.',
+        checkoutRequestId: existingPending.checkoutRequestId,
+        isPending: true
+      });
+    }
+
     const stkRes = await darajaService.initiateStkPush({
       phoneNumber,
       amount: plan.priceKes,
@@ -2088,7 +2103,7 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
         cbeDb.updatePaymentTransaction(tx.id, {
           status: 'FAILED',
           failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount}`,
-          rawCallback: callbackData
+          rawCallback: darajaService.sanitizeCallbackPayload(callbackData)
         });
 
         sendSystemAlert({
@@ -2106,7 +2121,7 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
         status: 'SUCCESS',
         mpesaReceiptNumber: parsed.mpesaReceiptNumber,
         completedAt: new Date().toISOString(),
-        rawCallback: callbackData
+        rawCallback: darajaService.sanitizeCallbackPayload(callbackData)
       });
 
       // Activate / Extend Subscription
@@ -2128,7 +2143,7 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
       cbeDb.updatePaymentTransaction(tx.id, {
         status: 'FAILED',
         failureReason: parsed.resultDesc,
-        rawCallback: callbackData
+        rawCallback: darajaService.sanitizeCallbackPayload(callbackData)
       });
     }
 
@@ -2165,7 +2180,10 @@ apiRouter.get('/payments/history', (req: Request, res: Response) => {
   if (!user) {
     return res.status(401).json({ error: 'Authentication required' });
   }
-  const transactions = cbeDb.getPaymentTransactions(user.id);
+  const transactions = cbeDb.getPaymentTransactions(user.id).map(t => ({
+    ...t,
+    phoneNumber: darajaService.maskPhoneNumber(t.phoneNumber)
+  }));
   res.json({ transactions });
 });
 
