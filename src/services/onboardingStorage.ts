@@ -404,5 +404,6 @@ export function clearPersistedUserProfile(): void {
   try {
     localStorage.removeItem(USER_STORAGE_KEY);
     localStorage.removeItem(PROFILE_STORAGE_KEY);
+    localStorage.removeItem('jifuno_hearts');
   } catch (_) {}
 }

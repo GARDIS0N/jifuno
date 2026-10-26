@@ -62,6 +62,8 @@ export const ParentDashboard: React.FC = () => {
   const [linkCodeExpiry, setLinkCodeExpiry] = useState<string | null>(null);
   const [generatingCode, setGeneratingCode] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [updatingGrade, setUpdatingGrade] = useState(false);
+  const [gradeUpdateMsg, setGradeUpdateMsg] = useState<string | null>(null);
 
   useEffect(() => {
     loadChildren();
@@ -219,6 +221,31 @@ export const ParentDashboard: React.FC = () => {
     }
   };
 
+  const handleUpdateChildGrade = async (newGradeId: string) => {
+    if (!activeChild || activeChild.student.gradeId === newGradeId || updatingGrade) return;
+    setUpdatingGrade(true);
+    setGradeUpdateMsg(null);
+    sound.playClick();
+    try {
+      const res = await cbeApi.updateChildGrade(activeChild.student.id, newGradeId);
+      if (res.success || res.student) {
+        sound.playCorrect();
+        setChildren(prev => prev.map((c, i) => i === selectedChildIdx ? {
+          ...c,
+          student: { ...c.student, gradeId: newGradeId }
+        } : c));
+        setGradeUpdateMsg('Grade updated!');
+        setTimeout(() => setGradeUpdateMsg(null), 3000);
+      }
+    } catch {
+      sound.playIncorrect();
+      setGradeUpdateMsg('Update failed');
+      setTimeout(() => setGradeUpdateMsg(null), 3000);
+    } finally {
+      setUpdatingGrade(false);
+    }
+  };
+
   // Skeletons
   if (loading) {
     return (
@@ -351,12 +378,32 @@ export const ParentDashboard: React.FC = () => {
       {/* 1. HOME TAB: Big Number Cards (Under 10 Seconds) */}
       {activeTab === 'HOME' && activeChild && (
         <div className="space-y-4">
-          <div className="bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-transparent p-4 rounded-2xl border border-emerald-500/20 flex items-center justify-between">
+          <div className="bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-transparent p-4 rounded-2xl border border-emerald-500/20 flex flex-wrap items-center justify-between gap-3">
             <div>
               <span className="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Learner Overview</span>
-              <h2 className="text-base font-black text-slate-900">{activeChild.student.fullName} ({activeChild.student.gradeId.replace('grade-', 'Grade ')})</h2>
+              <h2 className="text-base font-black text-slate-900">{activeChild.student.fullName}</h2>
             </div>
-            <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
+            <div className="flex items-center gap-3">
+              <div className="flex flex-col items-end">
+                <label htmlFor="child-grade-select" className="text-[10px] font-bold text-slate-500 uppercase">Change Grade</label>
+                <select
+                  id="child-grade-select"
+                  value={activeChild.student.gradeId}
+                  disabled={updatingGrade}
+                  onChange={(e) => handleUpdateChildGrade(e.target.value)}
+                  className="text-xs font-bold bg-white text-slate-800 border border-emerald-200 rounded-lg px-2 py-1 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer disabled:opacity-50"
+                >
+                  <option value="grade-3">Grade 3</option>
+                  <option value="grade-4">Grade 4</option>
+                  <option value="grade-5">Grade 5</option>
+                  <option value="grade-6">Grade 6</option>
+                </select>
+                {gradeUpdateMsg && (
+                  <span className="text-[10px] text-emerald-600 font-bold mt-0.5">{gradeUpdateMsg}</span>
+                )}
+              </div>
+              <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">

@@ -582,14 +582,18 @@ export function App() {
     if (studentProfile) {
       const missionId = result?.missionId || activeMissionId;
       const completedIds = studentProfile.completedMissionIds || [];
-      const updatedMissions = missionId && !completedIds.includes(missionId)
+      const isAlreadyCompleted = Boolean(missionId && completedIds.includes(missionId));
+      const updatedMissions = missionId && !isAlreadyCompleted
         ? [...completedIds, missionId]
         : completedIds;
 
+      const earnedXp = isAlreadyCompleted ? 5 : (result?.xpEarned ?? 25);
+      const earnedCoins = isAlreadyCompleted ? 0 : (result?.coinsEarned ?? 10);
+
       const updatedStudent: StudentProfile = {
         ...studentProfile,
-        xp: (studentProfile.xp || 0) + (result?.xpEarned || 25),
-        coins: (studentProfile.coins || 0) + (result?.coinsEarned || 10),
+        xp: (studentProfile.xp || 0) + earnedXp,
+        coins: (studentProfile.coins || 0) + earnedCoins,
         completedMissionIds: updatedMissions
       };
 
@@ -1162,6 +1166,7 @@ export function App() {
             onClose={() => setActiveMissionId(null)}
             onMissionCompleted={handleMissionCompleted}
             language={uiLanguage}
+            isAlreadyCompleted={Boolean(activeMissionId && studentProfile.completedMissionIds?.includes(activeMissionId))}
           />
         )}
       </React.Suspense>

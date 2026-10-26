@@ -20,6 +20,7 @@ interface Props {
   onMissionCompleted: (result: LearningSessionResult) => void;
   onOpenPractice?: () => void;
   language?: 'en' | 'sw';
+  isAlreadyCompleted?: boolean;
 }
 
 export const DuolingoLessonModal: React.FC<Props> = ({
@@ -32,7 +33,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   onClose,
   onMissionCompleted,
   onOpenPractice,
-  language = 'en'
+  language = 'en',
+  isAlreadyCompleted = false
 }) => {
   const getInitialHearts = (): number => {
     return Math.min(5, Math.max(1, initialHearts ?? 5));
@@ -316,8 +318,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       scorePercentage: Math.max(70, Math.round(((totalInitialCount) / (totalInitialCount + mistakesCount)) * 100)),
       correctAnswersCount: totalInitialCount,
       totalQuestions: totalInitialCount,
-      xpEarned: xpReward,
-      coinsEarned: coinReward,
+      xpEarned: isAlreadyCompleted ? 5 : xpReward,
+      coinsEarned: isAlreadyCompleted ? 0 : coinReward,
       heartsRemaining: hearts,
       streakMaintained: true,
       leveledUp: false,
@@ -636,12 +638,31 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 />
               </QuestionErrorBoundary>
             </div>
+          ) : !loading && !isComplete && !isTeaching ? (
+            <div className="flex flex-col items-center justify-center p-8 text-center bg-slate-900/50 border border-slate-800 rounded-3xl my-auto">
+              <div className="text-4xl mb-3">📚</div>
+              <h3 className="text-lg font-bold text-slate-100 mb-1">
+                {language === 'sw' ? 'Hakuna maswali yaliyopatikana kwa sasa' : 'No questions found for this quest'}
+              </h3>
+              <p className="text-xs text-slate-400 max-w-sm mb-6">
+                {language === 'sw'
+                  ? 'Maswali ya mada hii yanatayarishwa na walimu wetu. Tafadhali jaribu mada nyingine.'
+                  : 'Questions for this topic are being prepared by curriculum experts. Please try another quest.'}
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm transition-all cursor-pointer"
+              >
+                {language === 'sw' ? 'Rudi Nyumbani' : 'Return to Quests'}
+              </button>
+            </div>
           ) : null}
         </div>
       </div>
 
       {/* 4. Bottom Action & Feedback Drawer (Duolingo Style: Green for Correct, Red for Wrong) */}
-      {!isComplete && !loading && !isTeaching && (
+      {!isComplete && !loading && !isTeaching && Boolean(currentQ) && (
         <div
           className={`shrink-0 border-t-4 px-4 sm:px-8 py-4 sm:py-5 transition-all ${
             answerSubmitted

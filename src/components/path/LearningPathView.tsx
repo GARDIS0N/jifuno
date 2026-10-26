@@ -420,7 +420,14 @@ export const LearningPathView: React.FC<Props> = ({
 
           {/* Zig-Zag Lesson Nodes Column */}
           <div className="relative py-4 flex flex-col items-center">
-            {strandQuests.map((item, idx) => {
+            {strandQuests.length === 0 ? (
+              <div className="py-8 text-center bg-slate-900/40 rounded-2xl border border-slate-800 p-4 w-full">
+                <p className="text-sm text-gray-300">
+                  {language === 'sw' ? 'Mada hii haina maswali kwa sasa.' : 'No quests currently available for this unit.'}
+                </p>
+              </div>
+            ) : (
+              strandQuests.map((item, idx) => {
               const { quest, isCompleted, isNext } = item;
               const isAvailable = isCompleted || isNext;
               const offsetPx = OFFSETS[idx % OFFSETS.length];
@@ -477,7 +484,8 @@ export const LearningPathView: React.FC<Props> = ({
                   </div>
                 </div>
               );
-            })}
+            })
+          )}
 
             {/* Unit Milestone Trophy at End of Unit */}
             <div className="relative my-4 flex flex-col items-center">

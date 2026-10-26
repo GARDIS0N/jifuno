@@ -127,11 +127,16 @@ export class GameEngine {
     const isPassing = scorePercentage >= 60;
 
     // Secure calculation of rewards
+    const isRepeat = student.completedMissionIds.includes(mission.id);
     let calculatedXp = 0;
     let calculatedCoins = 0;
 
-    if (isPassing) {
-      // Base reward from mission
+    if (isRepeat) {
+      // Repeat practice: zero duplicate coins and small revision XP only
+      calculatedXp = isPassing ? 5 : 2;
+      calculatedCoins = 0;
+    } else if (isPassing) {
+      // First-time completion base reward from mission
       calculatedXp += mission.xpReward;
       calculatedCoins += mission.coinReward;
 
@@ -144,7 +149,7 @@ export class GameEngine {
         calculatedCoins += 10;
       }
     } else {
-      // Participation effort XP even when repeating
+      // Participation effort XP on initial attempt failure
       calculatedXp = Math.max(10, Math.round(mission.xpReward * 0.3));
       calculatedCoins = 5;
     }
@@ -189,11 +194,15 @@ export class GameEngine {
     const leveledUp = student.level > oldLevel;
 
     // Record transactions
-    cbeDb.recordXpTransaction(student.id, calculatedXp, `Completed mission: ${mission.title} (${scorePercentage}%)`);
-    cbeDb.recordCoinTransaction(student.id, calculatedCoins, `Earned in mission: ${mission.title}`);
+    if (calculatedXp > 0) {
+      cbeDb.recordXpTransaction(student.id, calculatedXp, `${isRepeat ? 'Reviewed' : 'Completed'} mission: ${mission.title} (${scorePercentage}%)`);
+    }
+    if (calculatedCoins > 0) {
+      cbeDb.recordCoinTransaction(student.id, calculatedCoins, `Earned in mission: ${mission.title}`);
+    }
 
     // Update mission completion
-    if (isPassing && !student.completedMissionIds.includes(mission.id)) {
+    if (isPassing && !isRepeat) {
       student.completedMissionIds.push(mission.id);
     }
 
@@ -206,6 +215,9 @@ export class GameEngine {
     }
 
     // Check Achievements
+    if (!student.badges) {
+      student.badges = [];
+    }
     const unlockedAchievements: Achievement[] = [];
     if (mission.badgeUnlockId && !student.badges.includes(mission.badgeUnlockId)) {
       student.badges.push(mission.badgeUnlockId);
