@@ -42,6 +42,7 @@ import {
 import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
+import { getEmailAdapter, escapeHtml, isValidEmail } from './email/emailAdapter.js';
 
 export const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
 
@@ -1740,12 +1741,43 @@ const handleWeeklySummary = async (req: Request, res: Response) => {
       };
     }
 
+    const rawRecipient = process.env.ADMIN_HEALTH_EMAIL || process.env.ADMIN_ALERT_EMAIL || 'admin@jifuno.ke';
+    const recipient = isValidEmail(rawRecipient) ? rawRecipient : 'admin@jifuno.ke';
+
+    const systemHealth = escapeHtml(String(healthResult?.system_health || 'HEALTHY'));
+    const activeLearners = Number(healthResult?.active_learners_count || 0);
+    const totalAttempts = Number(healthResult?.total_attempts || 0);
+    const avgAccuracy = Number(healthResult?.average_accuracy_pct || 100);
+    const openReports = Number(healthResult?.open_problem_reports || 0);
+
+    const weekKey = new Date().toISOString().split('T')[0];
+    const idempotencyKey = `weekly-health-report-${weekKey}`;
+
+    const emailAdapter = getEmailAdapter();
+    const emailResult = await emailAdapter.send({
+      to: recipient,
+      subject: healthResult?.subject_line || `Jifuno Weekly Platform Health Report: ${systemHealth}`,
+      html: `
+        <h2>Jifuno Weekly Platform Health Report</h2>
+        <p><strong>Status:</strong> ${systemHealth}</p>
+        <p><strong>Active Learners (Past 7 Days):</strong> ${activeLearners}</p>
+        <p><strong>Total Attempts Logged:</strong> ${totalAttempts}</p>
+        <p><strong>Platform Accuracy:</strong> ${avgAccuracy}%</p>
+        <p><strong>Open Problem Reports:</strong> ${openReports}</p>
+      `.trim(),
+      idempotencyKey,
+      category: 'administrative_report'
+    });
+
     return res.json({
       success: true,
       summaries: summariesResult,
       healthReport: healthResult,
-      emailSent: true,
-      emailRecipient: process.env.ADMIN_ALERT_EMAIL || process.env.VITE_LEGAL_CONTACT_EMAIL || 'alerts@jifuno.ke',
+      email: emailResult,
+      emailQueued: emailResult.queued,
+      emailAccepted: emailResult.accepted,
+      emailDispatched: emailResult.delivered,
+      emailRecipient: recipient,
       executed_at: new Date().toISOString()
     });
   } catch (err: any) {
