@@ -1597,7 +1597,11 @@ const handleNightlyMaintenance = async (req: Request, res: Response) => {
   try {
     if (isSupabaseConfigured()) {
       try {
-        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('nightly-maintenance');
+        const cronSecret = process.env.CRON_SECRET;
+        const invokeOptions = cronSecret
+          ? { headers: { 'Authorization': `Bearer ${cronSecret}`, 'x-cron-secret': cronSecret } }
+          : undefined;
+        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('nightly-maintenance', invokeOptions);
         if (!edgeErr && edgeData && edgeData.success) {
           return res.json({ success: true, source: 'edge-function', ...edgeData });
         }
@@ -1696,7 +1700,11 @@ const handleWeeklySummary = async (req: Request, res: Response) => {
 
     if (isSupabaseConfigured()) {
       try {
-        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('weekly-summary');
+        const cronSecret = process.env.CRON_SECRET;
+        const invokeOptions = cronSecret
+          ? { headers: { 'Authorization': `Bearer ${cronSecret}`, 'x-cron-secret': cronSecret } }
+          : undefined;
+        const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('weekly-summary', invokeOptions);
         if (!edgeErr && edgeData && edgeData.success) {
           return res.json({ success: true, source: 'edge-function', ...edgeData });
         }
@@ -1815,6 +1823,28 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
     return res.status(401).json({ error: 'Authentication required' });
   }
   const learnerId = paramStr(req.params.learnerId);
+  if (!learnerId) {
+    return res.status(400).json({ error: 'Missing learnerId parameter' });
+  }
+
+  // Authorization check: only self, linked parent, or admin may access this learner's summary
+  if (req.user) {
+    const caller = req.user;
+    const parentProfile = cbeDb.getParentProfile(caller.id);
+    const student = cbeDb.getStudentProfile(learnerId);
+    const isSelf = caller.id === learnerId || caller.studentProfileId === learnerId || (student && caller.id === student.userId);
+    const isAdmin = caller.role === 'ADMIN';
+    const isLinkedParent =
+      caller.role === 'PARENT' &&
+      ((student && student.parentUserId === caller.id) ||
+        Boolean(parentProfile?.childrenStudentIds?.includes(learnerId)));
+
+    if (!isSelf && !isAdmin && !isLinkedParent && !isDemoAuthEnabled()) {
+      return res.status(403).json({
+        error: 'Forbidden: You are not authorized to view this learner weekly summary.'
+      });
+    }
+  }
 
   try {
     if (isSupabaseConfigured()) {

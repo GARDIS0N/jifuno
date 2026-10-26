@@ -155,6 +155,39 @@ assert(
   nightlyFuncContent.includes("supabase.rpc('run_nightly_maintenance')"),
   'nightly-maintenance Edge Function invokes run_nightly_maintenance RPC'
 );
+assert(
+  !nightlyFuncContent.includes("'Access-Control-Allow-Origin': '*'") &&
+  !nightlyFuncContent.includes('"Access-Control-Allow-Origin": "*"'),
+  'nightly-maintenance disallows wildcard CORS (*)'
+);
+assert(
+  nightlyFuncContent.includes('verifySchedulerAuth') &&
+  nightlyFuncContent.includes('CRON_SECRET'),
+  'nightly-maintenance verifies scheduler auth via CRON_SECRET / Bearer token'
+);
+assert(
+  nightlyFuncContent.includes("error: 'Unauthorized: Invalid or missing scheduler credentials'") &&
+  nightlyFuncContent.includes('status: 401'),
+  'nightly-maintenance rejects unauthenticated callers with HTTP 401'
+);
+assert(
+  !nightlyFuncContent.includes('SUPABASE_ANON_KEY') &&
+  nightlyFuncContent.includes('SUPABASE_SERVICE_ROLE_KEY is required for privileged maintenance'),
+  'nightly-maintenance fails closed (500) on missing service-role key with no anon fallback'
+);
+assert(
+  nightlyFuncContent.includes("display_name: 'Anonymized Learner'") &&
+  nightlyFuncContent.includes('twentyFourMonthsAgo') &&
+  nightlyFuncContent.includes("in('role', ['learner', 'student'])") &&
+  nightlyFuncContent.includes('parent_user_id intentionally preserved'),
+  'nightly-maintenance 24-month inactive retention anonymizes learner PII while strictly preserving parent_user_id'
+);
+assert(
+  nightlyFuncContent.includes('24-month inactive learners anonymized count =') &&
+  !nightlyFuncContent.includes('console.log(p.display_name') &&
+  !nightlyFuncContent.includes('console.log(p.phone'),
+  'nightly-maintenance logs execution counts only - zero learner PII in logs'
+);
 
 const weeklyFuncPath = path.resolve(process.cwd(), 'supabase/functions/weekly-summary/index.ts');
 assert(fs.existsSync(weeklyFuncPath), 'Edge Function weekly-summary/index.ts exists');
@@ -172,6 +205,51 @@ assert(
   weeklyFuncContent.includes('healthEmail') &&
   weeklyFuncContent.includes('Jifuno Weekly Platform Health Report'),
   'weekly-summary Edge Function formats health email payload'
+);
+assert(
+  !weeklyFuncContent.includes("'Access-Control-Allow-Origin': '*'") &&
+  !weeklyFuncContent.includes('"Access-Control-Allow-Origin": "*"'),
+  'weekly-summary disallows wildcard CORS (*)'
+);
+assert(
+  weeklyFuncContent.includes('verifySchedulerAuth') &&
+  weeklyFuncContent.includes('CRON_SECRET'),
+  'weekly-summary verifies scheduler auth via CRON_SECRET / Bearer token'
+);
+assert(
+  !weeklyFuncContent.includes('SUPABASE_ANON_KEY') &&
+  weeklyFuncContent.includes('SUPABASE_SERVICE_ROLE_KEY is required for privileged weekly summary generation'),
+  'weekly-summary fails closed (500) on missing service-role key with no anon fallback'
+);
+assert(
+  weeklyFuncContent.includes('escapeHtml') &&
+  weeklyFuncContent.includes('escapeHtml(String(healthResult'),
+  'weekly-summary sanitizes health report HTML against XSS injection'
+);
+assert(
+  weeklyFuncContent.includes('emailQueued: true') &&
+  weeklyFuncContent.includes('emailDispatched: false'),
+  'weekly-summary distinguishes email payload construction from confirmed dispatch'
+);
+
+const checkAnswerFuncPath = path.resolve(process.cwd(), 'supabase/functions/check-answer/index.ts');
+assert(fs.existsSync(checkAnswerFuncPath), 'Edge Function check-answer/index.ts exists');
+
+const checkAnswerFuncContent = fs.readFileSync(checkAnswerFuncPath, 'utf8');
+assert(
+  !checkAnswerFuncContent.includes("'Access-Control-Allow-Origin': '*'") &&
+  checkAnswerFuncContent.includes('ALLOWED_ORIGINS'),
+  'check-answer enforces restricted CORS allowlist (zero wildcard *)'
+);
+assert(
+  checkAnswerFuncContent.includes('Missing questionId or selectedAnswer') &&
+  checkAnswerFuncContent.includes('status: 400'),
+  'check-answer validates questionId and selectedAnswer'
+);
+assert(
+  checkAnswerFuncContent.includes('Database service not configured') &&
+  checkAnswerFuncContent.includes('status: 500'),
+  'check-answer fails safely with 500 when database credentials are not configured'
 );
 
 // -----------------------------------------------------------------------------
@@ -197,6 +275,34 @@ assert(parentDashboardContent.includes('getParentWeeklySummary'), 'ParentDashboa
 assert(parentDashboardContent.includes('Weekly Learning Summary'), 'ParentDashboard renders Weekly Learning Summary UI card');
 assert(parentDashboardContent.includes('accuracy_percentage'), 'ParentDashboard renders weekly accuracy percentage');
 assert(parentDashboardContent.includes('Weekly Focus Topics'), 'ParentDashboard renders weak topics breakdown');
+
+// -----------------------------------------------------------------------------
+// 7. Security & Parent-Child Boundaries
+// -----------------------------------------------------------------------------
+console.log('\n--- 7. Security & Parent-Child Boundaries ---');
+
+assert(
+  apiRouterContent.includes("supabase.functions.invoke('nightly-maintenance', invokeOptions)") &&
+  apiRouterContent.includes("headers: { 'Authorization': `Bearer ${cronSecret}`, 'x-cron-secret': cronSecret }"),
+  'apiRouter passes Authorization & x-cron-secret headers when invoking nightly-maintenance Edge Function'
+);
+
+assert(
+  apiRouterContent.includes("supabase.functions.invoke('weekly-summary', invokeOptions)"),
+  'apiRouter passes Authorization & x-cron-secret headers when invoking weekly-summary Edge Function'
+);
+
+assert(
+  apiRouterContent.includes("Forbidden: You are not authorized to view this learner weekly summary") &&
+  apiRouterContent.includes("caller.role === 'PARENT'"),
+  'apiRouter enforces parent-child boundary on /parent/weekly-summary/:learnerId (rejects unlinked callers)'
+);
+
+assert(
+  migrationContent.includes('CREATE POLICY weekly_summaries_select ON public.weekly_learner_summaries') &&
+  migrationContent.includes('parent_user_id = auth.uid()'),
+  'weekly_learner_summaries table RLS restricts SELECT to learner, linked parent, or admin'
+);
 
 // -----------------------------------------------------------------------------
 // SUMMARY

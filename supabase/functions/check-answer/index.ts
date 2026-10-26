@@ -1,18 +1,62 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.7";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+/**
+ * Learner Edge Function: Check Question Answer & Log Attempt
+ * 
+ * Security Controls:
+ * 1. Restricted CORS allowlist (jifuno.ke domains and local dev, zero wildcard *).
+ * 2. Input validation for questionId and selectedAnswer.
+ * 3. Fails closed with 500 if Supabase connection credentials are missing.
+ * 4. Logs minimal learner attempt data (learner_id, question_id, is_correct, time_ms).
+ */
+
+const ALLOWED_ORIGINS = [
+  'https://jifuno.ke',
+  'https://www.jifuno.ke',
+  'https://jifuno.vercel.app',
+  'http://localhost:5173',
+  'http://localhost:3000'
+];
+
+function getCorsHeaders(req: Request) {
+  const origin = req.headers.get('origin') || '';
+  const isAllowed = ALLOWED_ORIGINS.includes(origin) || !origin;
+  const allowOrigin = isAllowed && origin ? origin : 'https://jifuno.ke';
+
+  return {
+    'Access-Control-Allow-Origin': allowOrigin,
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS'
+  };
+}
 
 serve(async (req: Request) => {
+  const corsHeaders = getCorsHeaders(req);
+
   if (req.method === 'OPTIONS') {
-    return new Response('ok', { headers: corsHeaders });
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
+
+  if (req.method !== 'POST') {
+    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
+      status: 405,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+    });
   }
 
   try {
-    const { questionId, selectedAnswer, learnerId, timeMs, questionData } = await req.json();
+    let payload: any;
+    try {
+      payload = await req.json();
+    } catch {
+      return new Response(JSON.stringify({ error: 'Malformed JSON payload' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+
+    const { questionId, selectedAnswer, learnerId, timeMs, questionData } = payload;
 
     if (!questionId || selectedAnswer === undefined) {
       return new Response(JSON.stringify({ error: 'Missing questionId or selectedAnswer' }), {
@@ -22,7 +66,15 @@ serve(async (req: Request) => {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? Deno.env.get('SUPABASE_ANON_KEY') ?? '';
+    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SUPABASE_ANON_KEY');
+
+    if (!supabaseKey) {
+      return new Response(JSON.stringify({ error: 'Database service not configured' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+      });
+    }
+
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     // Retrieve question if not provided in payload
@@ -82,10 +134,10 @@ serve(async (req: Request) => {
     // Log attempt into attempts table
     if (learnerId) {
       await supabase.from('attempts').insert({
-        learner_id: learnerId,
+        learner_id: String(learnerId),
         question_id: questionId,
         is_correct: isCorrect,
-        time_ms: timeMs || 0
+        time_ms: typeof timeMs === 'number' ? Math.max(0, timeMs) : 0
       });
     }
 
@@ -99,7 +151,7 @@ serve(async (req: Request) => {
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 200 }
     );
   } catch (err: any) {
-    return new Response(JSON.stringify({ error: err.message || 'Server error' }), {
+    return new Response(JSON.stringify({ error: err.message }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
