@@ -81,6 +81,14 @@ export class GeminiProviderAdapter {
   }
 
   /**
+   * Test hook to inject a mock client or override client state.
+   */
+  public setMockClient(mockClient: any): void {
+    this.client = mockClient;
+    this.isConfigured = Boolean(mockClient);
+  }
+
+  /**
    * Generates a batch of curriculum-grounded questions using structured JSON output.
    */
   public async generateQuestions(
