@@ -900,7 +900,31 @@ class CbeApiService {
     }
   }
 
-  public async mergeAnonymousProgress(anonLearnerId: string, targetLearnerId: string): Promise<any> {
+  public async registerGuestSession(anonLearnerId: string, proofHash: string): Promise<any> {
+    if (!anonLearnerId || !proofHash) return { success: false, error: 'Missing parameters' };
+    if (isSupabaseConfigured()) {
+      try {
+        const { data, error } = await supabase.rpc('register_anonymous_session', {
+          p_anon_learner_id: anonLearnerId.trim(),
+          p_proof_hash: proofHash.trim().toLowerCase(),
+          p_ttl_days: 7
+        });
+        if (!error && data) return data;
+      } catch (err: any) {
+        console.warn('[Register Guest Session RPC Warning]:', err.message);
+      }
+    }
+    return this.request('/api/auth/register-guest-session', {
+      method: 'POST',
+      body: JSON.stringify({ anonLearnerId, proofHash })
+    });
+  }
+
+  public async mergeAnonymousProgress(
+    anonLearnerId: string,
+    targetLearnerId: string,
+    sessionProof?: string
+  ): Promise<any> {
     if (
       typeof anonLearnerId !== 'string' ||
       typeof targetLearnerId !== 'string' ||
@@ -917,15 +941,29 @@ class CbeApiService {
       return { success: false, error: 'Self-merge rejected: anonLearnerId and targetLearnerId must be distinct' };
     }
 
-    if (!/^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(cleanSource)) {
+    if (!/^(guest|anon)-[a-zA-Z0-9_-]{8,64}$/.test(cleanSource)) {
       return { success: false, error: 'Unauthorized source ID: source must be a valid anonymous guest session identifier' };
+    }
+
+    let resolvedProof = typeof sessionProof === 'string' && sessionProof.trim() ? sessionProof.trim() : '';
+    if (!resolvedProof) {
+      try {
+        const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('jifuno_onboarding_state') : null;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.sessionProof === 'string' && parsed.sessionProof.trim()) {
+            resolvedProof = parsed.sessionProof.trim();
+          }
+        }
+      } catch (_) {}
     }
 
     if (isSupabaseConfigured()) {
       try {
         const { data, error } = await supabase.rpc('merge_anonymous_progress', {
           p_anon_learner_id: cleanSource,
-          p_target_learner_id: cleanTarget
+          p_target_learner_id: cleanTarget,
+          p_session_proof: resolvedProof || null
         });
         if (error) {
           return { success: false, error: error.message };
@@ -939,24 +977,13 @@ class CbeApiService {
       }
     }
 
-    let localAnonId = '';
-    try {
-      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('jifuno_onboarding_state') : null;
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.anonymousUserId === 'string') {
-          localAnonId = parsed.anonymousUserId.trim();
-        }
-      }
-    } catch (_) {}
-
     return await this.request('/api/auth/merge-anonymous', {
       method: 'POST',
-      headers: localAnonId ? { 'x-anonymous-learner-id': localAnonId } : undefined,
+      headers: resolvedProof ? { 'x-anonymous-session-proof': resolvedProof } : undefined,
       body: JSON.stringify({
         anonLearnerId: cleanSource,
         targetLearnerId: cleanTarget,
-        anonymousSessionProof: localAnonId || undefined
+        sessionProof: resolvedProof || undefined
       })
     });
   }

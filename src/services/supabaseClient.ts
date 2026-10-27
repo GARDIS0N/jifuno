@@ -68,17 +68,6 @@ export async function signUpWithEmail(email: string, password: string, userData?
   if (typeof safeMetadata.role === 'string' && safeMetadata.role.toLowerCase().trim() === 'admin') {
     safeMetadata.role = 'STUDENT';
   }
-  if (!safeMetadata.anonymous_learner_id) {
-    try {
-      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('jifuno_onboarding_state') : null;
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.anonymousUserId === 'string' && /^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(parsed.anonymousUserId)) {
-          safeMetadata.anonymous_learner_id = parsed.anonymousUserId;
-        }
-      }
-    } catch (_) {}
-  }
   return supabase.auth.signUp({
     email,
     password,
@@ -158,7 +147,11 @@ export async function linkAnonymousAccount(email: string, password: string, meta
  * Merges progress (attempts, review queue, lessons, mastery) from an anonymous learner ID
  * to a target registered learner ID via database function.
  */
-export async function mergeAnonymousProgress(anonLearnerId: string, targetLearnerId: string) {
+export async function mergeAnonymousProgress(
+  anonLearnerId: string,
+  targetLearnerId: string,
+  sessionProof?: string
+) {
   if (
     typeof anonLearnerId !== 'string' ||
     typeof targetLearnerId !== 'string' ||
@@ -180,7 +173,7 @@ export async function mergeAnonymousProgress(anonLearnerId: string, targetLearne
     /^user-/i.test(cleanSource) ||
     /^usr-/i.test(cleanSource) ||
     /^stu-/i.test(cleanSource) ||
-    !/^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(cleanSource)
+    !/^(guest|anon)-[a-zA-Z0-9_-]{8,64}$/.test(cleanSource)
   ) {
     return {
       success: false,
@@ -194,7 +187,8 @@ export async function mergeAnonymousProgress(anonLearnerId: string, targetLearne
   try {
     const { data, error } = await supabase.rpc('merge_anonymous_progress', {
       p_anon_learner_id: cleanSource,
-      p_target_learner_id: cleanTarget
+      p_target_learner_id: cleanTarget,
+      p_session_proof: sessionProof ? sessionProof.trim() : null
     });
     if (error) throw error;
     return data;

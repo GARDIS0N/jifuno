@@ -1,9 +1,10 @@
 import assert from 'node:assert';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { resolveTrustedAppRole } from '../server/authMiddleware.js';
-import { validateAnonymousMergeRequest } from '../server/apiRouter.js';
+import { validateAnonymousMergeRequest, AnonymousSessionRecord } from '../server/apiRouter.js';
 import { mergeAnonymousProgress } from '../src/services/supabaseClient.js';
 import { verifyLegalConfiguration } from '../scripts/check_legal_config.js';
 import { verifyLocalAssetLinks, validateAssetLinksJson } from '../scripts/verify_assetlinks.js';
@@ -238,108 +239,263 @@ async function runSuite() {
     'Client mergeAnonymousProgress rejects registered student ID as source'
   );
 
-  // 2d. Negative test: unauthorized source ID (missing or mismatched session ownership proof)
+  // Setup registered anonymous guest sessions for cryptographic proof verification
+  const anonymousSessions = new Map<string, AnonymousSessionRecord>();
+  const aliceGuestProof = 'alice_secure_unguessable_proof_token_1234567890abcdef';
+  const aliceGuestHash = crypto.createHash('sha256').update(aliceGuestProof).digest('hex');
+  const aliceGuestId = 'guest-1729000111222-aliceguest';
+
+  anonymousSessions.set(aliceGuestId, {
+    id: aliceGuestId,
+    proofHash: aliceGuestHash,
+    createdAt: Date.now(),
+    expiresAt: Date.now() + 7 * 86400000
+  });
+
+  const expiredGuestProof = 'expired_guest_proof_token_1234567890abcdef';
+  const expiredGuestHash = crypto.createHash('sha256').update(expiredGuestProof).digest('hex');
+  const expiredGuestId = 'guest-1729000111222-expiredguest';
+
+  anonymousSessions.set(expiredGuestId, {
+    id: expiredGuestId,
+    proofHash: expiredGuestHash,
+    createdAt: Date.now() - 10 * 86400000,
+    expiresAt: Date.now() - 3 * 86400000
+  });
+
+  // 2d. Negative test: guessed guest ID / missing session proof (fails closed)
   const missingProofRes = validateAnonymousMergeRequest({
-    anonLearnerId: 'guest-1729000111222-abc123',
+    anonLearnerId: aliceGuestId,
     targetLearnerId: 'student-alice-001',
     callerUser: aliceUser,
-    proofAnonLearnerId: null,
+    sessionProof: null,
     registeredUserIds,
     registeredStudentIds,
-    existingClaims
+    existingClaims,
+    anonymousSessions
   });
   check(
     missingProofRes.allowed === false && missingProofRes.status === 403,
-    'Rejects anonymous merge when session ownership proof is missing (403 Forbidden)'
+    'Rejects guessed guest ID when session proof is missing (fails closed with 403 Forbidden)'
   );
 
-  const mismatchedProofRes = validateAnonymousMergeRequest({
-    anonLearnerId: 'guest-1729000111222-otherguest',
+  // 2e. Negative test: short / low-entropy session proof (< 16 chars)
+  const shortProofRes = validateAnonymousMergeRequest({
+    anonLearnerId: aliceGuestId,
     targetLearnerId: 'student-alice-001',
     callerUser: aliceUser,
-    proofAnonLearnerId: 'guest-1729000111222-aliceguest',
+    sessionProof: 'short_weak_123',
     registeredUserIds,
     registeredStudentIds,
-    existingClaims
+    existingClaims,
+    anonymousSessions
   });
   check(
-    mismatchedProofRes.allowed === false && mismatchedProofRes.status === 403,
-    'Rejects anonymous merge when session ownership proof belongs to a different guest session (403 Forbidden)'
+    shortProofRes.allowed === false && shortProofRes.status === 403,
+    'Rejects weak / low-entropy session proof (< 16 characters) with 403 Forbidden'
   );
 
-  // 2e. Negative test: unrelated target learner ID (merging into someone else's account)
-  const wrongTargetRes = validateAnonymousMergeRequest({
-    anonLearnerId: 'guest-1729000111222-aliceguest',
-    targetLearnerId: 'student-bob-002',
+  // 2f. Negative test: forged metadata / unregistered session (fails closed)
+  const unregisteredSessionRes = validateAnonymousMergeRequest({
+    anonLearnerId: 'guest-1729000111222-unregistered',
+    targetLearnerId: 'student-alice-001',
     callerUser: aliceUser,
-    proofAnonLearnerId: 'guest-1729000111222-aliceguest',
+    sessionProof: 'attacker_provided_random_token_123456789',
     registeredUserIds,
     registeredStudentIds,
-    existingClaims
+    existingClaims,
+    anonymousSessions
+  });
+  check(
+    unregisteredSessionRes.allowed === false && unregisteredSessionRes.status === 403,
+    'Rejects unregistered guest ID without verified server session (fails closed with 403 Forbidden)'
+  );
+
+  // 2g. Negative test: invalid session proof (hash mismatch)
+  const invalidHashProofRes = validateAnonymousMergeRequest({
+    anonLearnerId: aliceGuestId,
+    targetLearnerId: 'student-alice-001',
+    callerUser: aliceUser,
+    sessionProof: 'wrong_unguessable_proof_token_1234567890abcdef',
+    registeredUserIds,
+    registeredStudentIds,
+    existingClaims,
+    anonymousSessions
+  });
+  check(
+    invalidHashProofRes.allowed === false && invalidHashProofRes.status === 403,
+    'Rejects invalid session proof where hash does not match server digest (403 Forbidden)'
+  );
+
+  // 2h. Negative test: expired session proof
+  const expiredProofRes = validateAnonymousMergeRequest({
+    anonLearnerId: expiredGuestId,
+    targetLearnerId: 'student-alice-001',
+    callerUser: aliceUser,
+    sessionProof: expiredGuestProof,
+    registeredUserIds,
+    registeredStudentIds,
+    existingClaims,
+    anonymousSessions
+  });
+  check(
+    expiredProofRes.allowed === false && expiredProofRes.status === 403,
+    'Rejects expired session proof with 403 Forbidden'
+  );
+
+  // 2i. Negative test: another user attempts to claim Alice\'s guest session
+  const otherUserTheftRes = validateAnonymousMergeRequest({
+    anonLearnerId: aliceGuestId,
+    targetLearnerId: 'student-bob-002',
+    callerUser: bobUser,
+    sessionProof: 'guessed_token_for_alice_session_123456789',
+    registeredUserIds,
+    registeredStudentIds,
+    existingClaims,
+    anonymousSessions
+  });
+  check(
+    otherUserTheftRes.allowed === false && otherUserTheftRes.status === 403,
+    'Rejects unauthorized user attempting to claim another learner\'s guest session (403 Forbidden)'
+  );
+
+  // 2j. Negative test: unrelated target learner ID (merging into someone else\'s account)
+  const wrongTargetRes = validateAnonymousMergeRequest({
+    anonLearnerId: aliceGuestId,
+    targetLearnerId: 'student-bob-002',
+    callerUser: aliceUser,
+    sessionProof: aliceGuestProof,
+    registeredUserIds,
+    registeredStudentIds,
+    existingClaims,
+    anonymousSessions
   });
   check(
     wrongTargetRes.allowed === false && wrongTargetRes.status === 403,
     'Rejects merging into an unrelated learner target account (403 Forbidden)'
   );
 
-  // 2f. Positive test: authorized anonymous-to-registered merge
+  // 2k. Positive test: authorized anonymous-to-registered merge with cryptographic proof
   const authorizedMergeRes = validateAnonymousMergeRequest({
-    anonLearnerId: 'guest-1729000111222-aliceguest',
+    anonLearnerId: aliceGuestId,
     targetLearnerId: 'student-alice-001',
     callerUser: aliceUser,
-    proofAnonLearnerId: 'guest-1729000111222-aliceguest',
+    sessionProof: aliceGuestProof,
     registeredUserIds,
     registeredStudentIds,
-    existingClaims
+    existingClaims,
+    anonymousSessions
   });
   check(
     authorizedMergeRes.allowed === true &&
       authorizedMergeRes.status === 200 &&
       authorizedMergeRes.alreadyMerged === false,
-    'Allows legitimate guest-to-registered-account merge when source format, ownership proof, and target ownership are verified'
+    'Allows legitimate guest-to-registered-account merge when cryptographic proof and target ownership match'
   );
 
   // Record claim and test idempotency + cross-user replay prevention
-  existingClaims.set('guest-1729000111222-aliceguest', {
+  existingClaims.set(aliceGuestId, {
     claimedByUserId: aliceUser.id,
     targetLearnerId: 'student-alice-001'
   });
+  anonymousSessions.get(aliceGuestId)!.claimedByUserId = aliceUser.id;
+  anonymousSessions.get(aliceGuestId)!.targetLearnerId = 'student-alice-001';
 
+  // 2l. Positive test: idempotent repeat merge by the same owner
   const idempotentRepeatRes = validateAnonymousMergeRequest({
-    anonLearnerId: 'guest-1729000111222-aliceguest',
+    anonLearnerId: aliceGuestId,
     targetLearnerId: 'student-alice-001',
     callerUser: aliceUser,
-    proofAnonLearnerId: 'guest-1729000111222-aliceguest',
+    sessionProof: aliceGuestProof,
     registeredUserIds,
     registeredStudentIds,
-    existingClaims
+    existingClaims,
+    anonymousSessions
   });
   check(
     idempotentRepeatRes.allowed === true && idempotentRepeatRes.alreadyMerged === true,
     'Idempotent repeat merge by the same owner for the same target returns alreadyMerged = true'
   );
 
+  // 2m. Negative test: cross-user replay prevention
   const crossUserReplayRes = validateAnonymousMergeRequest({
-    anonLearnerId: 'guest-1729000111222-aliceguest',
+    anonLearnerId: aliceGuestId,
     targetLearnerId: 'student-bob-002',
     callerUser: bobUser,
-    proofAnonLearnerId: 'guest-1729000111222-aliceguest',
+    sessionProof: aliceGuestProof,
     registeredUserIds,
     registeredStudentIds,
-    existingClaims
+    existingClaims,
+    anonymousSessions
   });
   check(
     crossUserReplayRes.allowed === false && crossUserReplayRes.status === 403,
     'Rejects cross-user replay when Bob attempts to claim an anonymous session ID already merged by Alice (403 Forbidden)'
   );
 
-  // Verify SQL migration 20261027000001 contains all server-side merge guards
+  // 2n. Positive test: Supabase anonymous user UID upgrade by the same user
+  const supabaseAnonUser: User = {
+    id: '550e8400-e29b-41d4-a716-446655440001',
+    name: 'Anon Upgrading',
+    email: 'upgraded@example.com',
+    role: 'STUDENT',
+    avatar: 'elephant',
+    createdAt: new Date().toISOString(),
+    studentProfileId: '550e8400-e29b-41d4-a716-446655440001'
+  };
+
+  const supabaseAnonUpgradeRes = validateAnonymousMergeRequest({
+    anonLearnerId: '550e8400-e29b-41d4-a716-446655440001',
+    targetLearnerId: '550e8400-e29b-41d4-a716-446655440001',
+    callerUser: supabaseAnonUser,
+    registeredUserIds,
+    registeredStudentIds,
+    existingClaims,
+    isSupabaseAnon: true
+  });
   check(
-    mig01.includes('Unauthorized source ID: % belongs to a registered learner profile') &&
-      mig01.includes('Unauthorized source ID: % belongs to a registered user account') &&
-      mig01.includes('anonymous_progress_merge') &&
-      mig01.includes('REVOKE ALL ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT) FROM PUBLIC, anon'),
-    'SQL migration 20261027000001 enforces registered profile exclusion, single-claim lock, ownership proof, and REVOKE FROM PUBLIC/anon'
+    supabaseAnonUpgradeRes.allowed === false && supabaseAnonUpgradeRes.status === 400,
+    'Rejects self-merge when source and target IDs are identical in Supabase anonymous upgrade'
+  );
+
+  const supabaseAnonValidUpgrade = validateAnonymousMergeRequest({
+    anonLearnerId: '550e8400-e29b-41d4-a716-446655440001',
+    targetLearnerId: 'student-alice-001',
+    callerUser: { ...aliceUser, id: '550e8400-e29b-41d4-a716-446655440001' },
+    registeredUserIds,
+    registeredStudentIds,
+    existingClaims,
+    isSupabaseAnon: true
+  });
+  check(
+    supabaseAnonValidUpgrade.allowed === true && supabaseAnonValidUpgrade.status === 200,
+    'Allows authenticated Supabase anonymous user UID upgrade by matching caller UID'
+  );
+
+  // 2o. Negative test: Supabase anonymous user UID claim by different user
+  const supabaseAnonTheftRes = validateAnonymousMergeRequest({
+    anonLearnerId: '550e8400-e29b-41d4-a716-446655440001',
+    targetLearnerId: 'student-bob-002',
+    callerUser: bobUser,
+    registeredUserIds,
+    registeredStudentIds,
+    existingClaims,
+    isSupabaseAnon: true
+  });
+  check(
+    supabaseAnonTheftRes.allowed === false && supabaseAnonTheftRes.status === 403,
+    'Rejects unauthorized user attempting to claim a Supabase anonymous UID belonging to another user (403 Forbidden)'
+  );
+
+  // 2p. Verify SQL migration 20261027000001 contains all server-side merge guards and cryptographic proof
+  check(
+    mig01.includes('CREATE TABLE IF NOT EXISTS public.anonymous_sessions') &&
+      mig01.includes('CREATE OR REPLACE FUNCTION public.register_anonymous_session') &&
+      mig01.includes('DROP FUNCTION IF EXISTS public.merge_anonymous_progress(TEXT, TEXT);') &&
+      mig01.includes('p_session_proof TEXT DEFAULT NULL') &&
+      mig01.includes('encode(sha256(convert_to(BTRIM(p_session_proof), \'UTF8\')), \'hex\')') &&
+      mig01.includes('REVOKE ALL ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT, TEXT) FROM PUBLIC, anon'),
+    'SQL migration 20261027000001 enforces anonymous_sessions table, cryptographic proof verification, fail-closed semantics, and REVOKE FROM PUBLIC/anon'
   );
 
   // ---------------------------------------------------------------------------
@@ -393,16 +549,16 @@ async function runSuite() {
       `CLI 'check_legal_config.ts --strict-release' exits non-zero (code ${strictCliFail.status}) when legal identity is pending`
     );
 
-    // Provide all 4 verified legal values -> strict mode must pass
-    process.env.VITE_LEGAL_ENTITY_NAME = 'Jifuno Learning Ltd.';
-    process.env.VITE_LEGAL_CONTACT_EMAIL = 'privacy@jifuno.ke';
-    process.env.VITE_LEGAL_ADDRESS = 'Westlands Commercial Centre, Nairobi, Kenya';
-    process.env.VITE_ODPC_REGISTRATION_NUMBER = 'ODPC/DC/2026/08412';
+    // Test with clearly marked test-only fixtures (never represented as Jifuno's actual legal identity)
+    process.env.VITE_LEGAL_ENTITY_NAME = 'TEST-ONLY-FIXTURE-LEGAL-ENTITY';
+    process.env.VITE_LEGAL_CONTACT_EMAIL = 'test-fixture-privacy@example.invalid';
+    process.env.VITE_LEGAL_ADDRESS = 'Test Fixture Postal Address Not A Real Location 00000';
+    process.env.VITE_ODPC_REGISTRATION_NUMBER = 'TEST-FIXTURE-ODPC-REGISTRATION-00000';
 
     const strictCompleteEval = verifyLegalConfiguration({ strictRelease: true });
     check(
       strictCompleteEval.passed === true && strictCompleteEval.verifiedComplete === true,
-      'Strict production legal gate passes when all 4 verified legal identity values are configured'
+      'Strict production legal gate passes in test isolation with test-only fixtures'
     );
   } finally {
     for (const [k, v] of Object.entries(savedLegalEnv)) {
@@ -420,8 +576,17 @@ async function runSuite() {
 
   const ciYml = fs.readFileSync(path.resolve(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
   check(
-    ciYml.includes('check:legal:strict'),
-    '.github/workflows/ci.yml includes explicit check:legal:strict verification step'
+    ciYml.includes('check:legal:strict') &&
+      !ciYml.includes('Westlands Commercial Centre') &&
+      !ciYml.includes('ODPC/DC/2026/08412'),
+    '.github/workflows/ci.yml verifies strict release gate without fabricated company, address, or ODPC values'
+  );
+
+  const checkLegalScript = fs.readFileSync(path.resolve(process.cwd(), 'scripts/check_legal_config.ts'), 'utf8');
+  check(
+    !checkLegalScript.includes('e.g. "Jifuno Learning Ltd."') &&
+      !checkLegalScript.includes('e.g. "privacy@jifuno.ke"'),
+    'scripts/check_legal_config.ts does NOT print fabricated company registration or address examples'
   );
 
   // ---------------------------------------------------------------------------

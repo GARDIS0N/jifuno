@@ -904,17 +904,65 @@ apiRouter.post('/auth/recover', authRateLimiter, async (req: Request, res: Respo
 // -------------------------------------------------------------
 // Anonymous to Real Account Progress Merging
 // -------------------------------------------------------------
+export interface AnonymousSessionRecord {
+  id: string;
+  proofHash: string;
+  createdAt: number;
+  expiresAt: number;
+  claimedByUserId?: string;
+  targetLearnerId?: string;
+  claimedAt?: string;
+}
+
+export const anonymousGuestSessions = new Map<string, AnonymousSessionRecord>();
 const anonymousIdClaimOwners = new Map<string, { claimedByUserId: string; targetLearnerId: string }>();
+
+// Register anonymous guest session with SHA-256 digest of unguessable proof
+apiRouter.post('/auth/register-guest-session', (req: Request, res: Response) => {
+  const { anonLearnerId, proofHash, ttlDays } = req.body || {};
+  if (
+    typeof anonLearnerId !== 'string' ||
+    typeof proofHash !== 'string' ||
+    !/^(guest|anon)-[a-zA-Z0-9_-]{8,64}$/.test(anonLearnerId.trim()) ||
+    !/^[0-9a-f]{64}$/i.test(proofHash.trim())
+  ) {
+    return res.status(400).json({ error: 'Invalid anonLearnerId or proofHash format' });
+  }
+
+  const cleanId = anonLearnerId.trim();
+  const cleanHash = proofHash.trim().toLowerCase();
+  const days = typeof ttlDays === 'number' && ttlDays > 0 && ttlDays <= 30 ? ttlDays : 7;
+
+  // Reject if matches any registered user or student
+  const allUsers = cbeDb.getUsers();
+  const allStudents = cbeDb.getAllStudents();
+  if (allUsers.some(u => u.id === cleanId) || allStudents.some(s => s.id === cleanId || s.userId === cleanId)) {
+    return res.status(403).json({ error: 'Source ID belongs to a registered learner account' });
+  }
+
+  if (!anonymousGuestSessions.has(cleanId)) {
+    anonymousGuestSessions.set(cleanId, {
+      id: cleanId,
+      proofHash: cleanHash,
+      createdAt: Date.now(),
+      expiresAt: Date.now() + days * 24 * 60 * 60 * 1000
+    });
+  }
+
+  return res.json({ success: true, anonLearnerId: cleanId });
+});
 
 export interface AnonymousMergeValidationInput {
   anonLearnerId?: unknown;
   targetLearnerId?: unknown;
   callerUser?: User | null;
-  proofAnonLearnerId?: string | null;
+  sessionProof?: string | null;
   registeredUserIds?: Set<string>;
   registeredStudentIds?: Set<string>;
   linkedChildIds?: Set<string>;
   existingClaims?: Map<string, { claimedByUserId: string; targetLearnerId: string }>;
+  anonymousSessions?: Map<string, AnonymousSessionRecord>;
+  isSupabaseAnon?: boolean;
 }
 
 export interface AnonymousMergeValidationResult {
@@ -991,13 +1039,79 @@ export function validateAnonymousMergeRequest(
     };
   }
 
-  // Require canonical anonymous guest session identifier format
-  if (!/^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(sourceId)) {
-    return {
-      allowed: false,
-      status: 400,
-      error: 'Invalid anonLearnerId: source must be a valid anonymous guest session identifier.'
-    };
+  // Verification and Ownership Enforcement
+  if (input.isSupabaseAnon) {
+    // Authenticated Supabase anonymous user UID
+    if (!isAdmin && callerUser.id !== sourceId) {
+      return {
+        allowed: false,
+        status: 403,
+        error: 'Forbidden: caller does not own Supabase anonymous user session.'
+      };
+    }
+  } else {
+    // Legacy guest session
+    if (!/^(guest|anon)-[a-zA-Z0-9_-]{8,64}$/.test(sourceId)) {
+      return {
+        allowed: false,
+        status: 400,
+        error: 'Invalid anonLearnerId: source must be a valid anonymous guest session identifier.'
+      };
+    }
+
+    if (!isAdmin) {
+      const proof = typeof input.sessionProof === 'string' ? input.sessionProof.trim() : '';
+      if (!proof || proof.length < 16) {
+        return {
+          allowed: false,
+          status: 403,
+          error: 'Forbidden: Unguessable high-entropy session proof is required for anonymous guest session. Fail closed.'
+        };
+      }
+
+      const session = input.anonymousSessions?.get(sourceId);
+      if (!session) {
+        return {
+          allowed: false,
+          status: 403,
+          error: 'Forbidden: No verified session proof registered for anonymous guest session. Fail closed.'
+        };
+      }
+
+      if (session.expiresAt && session.expiresAt < Date.now()) {
+        return {
+          allowed: false,
+          status: 403,
+          error: 'Forbidden: Anonymous guest session proof has expired.'
+        };
+      }
+
+      if (session.claimedByUserId) {
+        if (session.claimedByUserId === callerUser.id && session.targetLearnerId === targetId) {
+          return {
+            allowed: true,
+            status: 200,
+            sourceId,
+            targetId,
+            alreadyMerged: true
+          };
+        }
+        return {
+          allowed: false,
+          status: 403,
+          error: 'Forbidden: Anonymous learner session has already been claimed by another user.'
+        };
+      }
+
+      const computedHash = crypto.createHash('sha256').update(proof).digest('hex').toLowerCase();
+      if (computedHash !== session.proofHash.toLowerCase()) {
+        return {
+          allowed: false,
+          status: 403,
+          error: 'Forbidden: Invalid session proof for anonymous learner session.'
+        };
+      }
+    }
   }
 
   // Check single-claim ownership lock
@@ -1019,18 +1133,6 @@ export function validateAnonymousMergeRequest(
     };
   }
 
-  // Require verifiable session ownership proof binding the caller to sourceId
-  if (!isAdmin) {
-    const proof = typeof input.proofAnonLearnerId === 'string' ? input.proofAnonLearnerId.trim() : '';
-    if (!proof || proof !== sourceId) {
-      return {
-        allowed: false,
-        status: 403,
-        error: 'Forbidden: Missing or mismatched ownership proof for anonymous learner session.'
-      };
-    }
-  }
-
   return {
     allowed: true,
     status: 200,
@@ -1042,7 +1144,7 @@ export function validateAnonymousMergeRequest(
 
 apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
   try {
-    const { anonLearnerId, targetLearnerId, anonymousSessionProof } = req.body || {};
+    const { anonLearnerId, targetLearnerId, sessionProof, anonymousSessionProof } = req.body || {};
     const callerUser = req.user || (isDemoAuthEnabled() ? resolveRequestUser(req) : null);
 
     const allUsers = cbeDb.getUsers();
@@ -1075,16 +1177,17 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
     }
 
     const headerProof =
-      typeof req.headers['x-anonymous-learner-id'] === 'string'
-        ? req.headers['x-anonymous-learner-id']
+      typeof req.headers['x-anonymous-session-proof'] === 'string'
+        ? req.headers['x-anonymous-session-proof']
         : undefined;
-    const jwtMetaProof =
-      req.supabaseUser?.user_metadata?.anonymous_learner_id ||
-      req.supabaseUser?.user_metadata?.anonLearnerId;
-    const proofAnonLearnerId =
-      headerProof ||
-      jwtMetaProof ||
-      (typeof anonymousSessionProof === 'string' ? anonymousSessionProof : undefined);
+    const resolvedProof =
+      (typeof sessionProof === 'string' && sessionProof.trim())
+        ? sessionProof.trim()
+        : (typeof anonymousSessionProof === 'string' && anonymousSessionProof.trim())
+          ? anonymousSessionProof.trim()
+          : (typeof headerProof === 'string' && headerProof.trim())
+            ? headerProof.trim()
+            : null;
 
     const validation = validateAnonymousMergeRequest({
       anonLearnerId,
@@ -1092,11 +1195,12 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
       callerUser: callerUser && targetStudent && callerUser.id === targetStudent.userId
         ? { ...callerUser, studentProfileId: targetStudent.id }
         : callerUser,
-      proofAnonLearnerId,
+      sessionProof: resolvedProof,
       registeredUserIds,
       registeredStudentIds,
       linkedChildIds,
-      existingClaims: anonymousIdClaimOwners
+      existingClaims: anonymousIdClaimOwners,
+      anonymousSessions: anonymousGuestSessions
     });
 
     if (!validation.allowed) {
@@ -1123,6 +1227,12 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
         claimedByUserId: callerUser.id,
         targetLearnerId: targetId
       });
+      const session = anonymousGuestSessions.get(sourceId);
+      if (session) {
+        session.claimedByUserId = callerUser.id;
+        session.targetLearnerId = targetId;
+        session.claimedAt = new Date().toISOString();
+      }
     }
     mergedAnonymousPairs.add(mergeKey);
 

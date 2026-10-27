@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Jifuno Supabase Database Full Schema Migration (All Ordered Migrations)
 -- Target Project: gvddvgscydjzpqffwxrn (https://gvddvgscydjzpqffwxrn.supabase.co)
--- Generated: 2026-10-27T18:33:04.411Z
+-- Generated: 2026-10-27T20:00:12.252Z
 --
 -- Features:
 -- 1. Content integrity (constraints, trigger validation per question type)
@@ -2803,10 +2803,91 @@ $$;
 REVOKE ALL ON FUNCTION public.delete_learner_data(TEXT) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.delete_learner_data(TEXT) TO authenticated, service_role;
 
--- 2. Harden public.merge_anonymous_progress
+-- 2. Anonymous Sessions & Hardened public.merge_anonymous_progress
+CREATE TABLE IF NOT EXISTS public.anonymous_sessions (
+  id TEXT PRIMARY KEY,
+  proof_hash TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW()),
+  expires_at TIMESTAMPTZ NOT NULL DEFAULT (TIMEZONE('utc'::text, NOW()) + INTERVAL '7 days'),
+  claimed_by_user_id TEXT,
+  target_learner_id TEXT,
+  claimed_at TIMESTAMPTZ
+);
+
+ALTER TABLE public.anonymous_sessions ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.anonymous_sessions FROM PUBLIC, anon;
+GRANT SELECT, INSERT, UPDATE ON public.anonymous_sessions TO authenticated, service_role;
+
+-- 2a. Register anonymous guest session with SHA-256 digest of unguessable proof
+CREATE OR REPLACE FUNCTION public.register_anonymous_session(
+  p_anon_learner_id TEXT,
+  p_proof_hash TEXT,
+  p_ttl_days INT DEFAULT 7
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+  v_source_id TEXT;
+  v_hash TEXT;
+  v_ttl INT;
+BEGIN
+  IF p_anon_learner_id IS NULL OR BTRIM(p_anon_learner_id) = '' THEN
+    RAISE EXCEPTION 'Invalid anonLearnerId: required non-empty string.'
+      USING ERRCODE = '22023';
+  END IF;
+
+  v_source_id := BTRIM(p_anon_learner_id);
+  v_hash := LOWER(BTRIM(COALESCE(p_proof_hash, '')));
+  v_ttl := COALESCE(p_ttl_days, 7);
+
+  IF v_source_id !~ '^(guest|anon)-[a-zA-Z0-9_-]{8,64}$' THEN
+    RAISE EXCEPTION 'Invalid anonLearnerId: must match canonical anonymous session format with high entropy.'
+      USING ERRCODE = '22023';
+  END IF;
+
+  IF v_hash !~ '^[0-9a-f]{64}$' THEN
+    RAISE EXCEPTION 'Invalid proofHash: must be a 64-character lowercase hexadecimal SHA-256 digest.'
+      USING ERRCODE = '22023';
+  END IF;
+
+  -- Ensure ID does not collide with registered users or profiles
+  IF EXISTS (SELECT 1 FROM public.profiles p WHERE p.id::text = v_source_id OR ('student-' || p.id::text) = v_source_id)
+     OR EXISTS (SELECT 1 FROM auth.users u WHERE (u.id::text = v_source_id OR ('student-' || u.id::text) = v_source_id) AND COALESCE(u.is_anonymous, false) = false) THEN
+    RAISE EXCEPTION 'Source ID belongs to an existing registered user and cannot be registered as an anonymous session.'
+      USING ERRCODE = '42501';
+  END IF;
+
+  INSERT INTO public.anonymous_sessions (id, proof_hash, expires_at)
+  VALUES (
+    v_source_id,
+    v_hash,
+    TIMEZONE('utc'::text, NOW()) + (v_ttl || ' days')::INTERVAL
+  )
+  ON CONFLICT (id) DO NOTHING;
+
+  RETURN jsonb_build_object(
+    'success', true,
+    'anon_learner_id', v_source_id,
+    'registered_at', TIMEZONE('utc'::text, NOW())
+  );
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.register_anonymous_session(TEXT, TEXT, INT) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.register_anonymous_session(TEXT, TEXT, INT) TO anon, authenticated, service_role;
+
+-- 2b. Harden public.merge_anonymous_progress
+DROP FUNCTION IF EXISTS public.merge_anonymous_progress(TEXT, TEXT);
+DROP FUNCTION IF EXISTS public.merge_anonymous_progress(TEXT, TEXT, TEXT);
+
 CREATE OR REPLACE FUNCTION public.merge_anonymous_progress(
   p_anon_learner_id TEXT,
-  p_target_learner_id TEXT
+  p_target_learner_id TEXT,
+  p_session_proof TEXT DEFAULT NULL
 )
 RETURNS JSONB
 LANGUAGE plpgsql
@@ -2820,15 +2901,18 @@ DECLARE
   v_caller_role TEXT;
   v_is_target_authorized BOOLEAN := false;
   v_is_supabase_anon BOOLEAN := false;
-  v_jwt_bound_anon_id TEXT;
+  v_session_proof_hash TEXT;
+  v_session_expires_at TIMESTAMPTZ;
   v_prior_claimer TEXT;
   v_prior_target TEXT;
+  v_computed_hash TEXT;
   v_attempts_moved INT := 0;
   v_reviews_moved INT := 0;
   v_lessons_moved INT := 0;
   v_mastery_moved INT := 0;
+  v_reports_moved INT := 0;
 BEGIN
-  -- 2a. Reject NULL or empty identifiers
+  -- Validate inputs
   IF p_anon_learner_id IS NULL OR BTRIM(p_anon_learner_id) = ''
      OR p_target_learner_id IS NULL OR BTRIM(p_target_learner_id) = '' THEN
     RAISE EXCEPTION 'Invalid input: both p_anon_learner_id and p_target_learner_id are required non-empty strings.'
@@ -2838,13 +2922,13 @@ BEGIN
   v_source_id := BTRIM(p_anon_learner_id);
   v_target_id := BTRIM(p_target_learner_id);
 
-  -- 2b. Reject self-merges (source == target)
+  -- Reject self-merges (source == target)
   IF v_source_id = v_target_id THEN
     RAISE EXCEPTION 'Self-merge rejected: p_anon_learner_id and p_target_learner_id must be distinct.'
       USING ERRCODE = '22023';
   END IF;
 
-  -- 2c. Require authenticated caller or service_role
+  -- Require authenticated caller or service_role
   v_caller_uid := auth.uid();
   v_caller_role := COALESCE(auth.jwt() ->> 'role', '');
 
@@ -2853,7 +2937,7 @@ BEGIN
       USING ERRCODE = '28000';
   END IF;
 
-  -- 2d. Authorize target account (caller must own target account, be linked parent, or be admin)
+  -- Authorize target account (caller must own target account, be linked parent, or be admin)
   IF public.is_admin()
      OR (v_caller_uid IS NOT NULL AND (v_caller_uid::text = v_target_id OR ('student-' || v_caller_uid::text) = v_target_id))
   THEN
@@ -2870,7 +2954,7 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
-  -- 2e. Reject any registered learner profile or non-anonymous auth user as the source ID
+  -- Reject any registered learner profile or non-anonymous auth user as the source ID
   IF EXISTS (
     SELECT 1 FROM public.profiles p
     WHERE p.id::text = v_source_id
@@ -2889,77 +2973,94 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
-  -- 2f. Require valid anonymous learner identifier format or verified Supabase anonymous auth session
+  -- Check if source is a Supabase anonymous auth user
   v_is_supabase_anon := EXISTS (
     SELECT 1 FROM auth.users u
     WHERE u.id::text = v_source_id
       AND u.is_anonymous = true
   );
 
-  IF NOT v_is_supabase_anon AND v_source_id !~ '^(guest|anon)-[a-zA-Z0-9_-]{3,64}$' THEN
-    RAISE EXCEPTION 'Invalid source ID: % is not a valid anonymous learner session identifier.', v_source_id
-      USING ERRCODE = '22023';
-  END IF;
-
-  -- 2g. Enforce single-claim lock via maintenance_logs so an anonymous ID can never be claimed across different users
-  SELECT
-    details ->> 'claimed_by_user_id',
-    details ->> 'target_learner_id'
-  INTO v_prior_claimer, v_prior_target
-  FROM public.maintenance_logs
-  WHERE job_name = 'anonymous_progress_merge'
-    AND details ->> 'anon_learner_id' = v_source_id
-  ORDER BY executed_at DESC
-  LIMIT 1;
-
-  IF v_prior_claimer IS NOT NULL THEN
-    IF v_prior_claimer <> COALESCE(v_caller_uid::text, 'service_role')
-       OR v_prior_target <> v_target_id THEN
-      RAISE EXCEPTION 'Unauthorized: anonymous learner ID (%) has already been claimed by another account.', v_source_id
-        USING ERRCODE = '42501';
-    END IF;
-
-    RETURN jsonb_build_object(
-      'success', true,
-      'already_merged', true,
-      'merged_from', v_source_id,
-      'merged_to', v_target_id,
-      'attempts_moved', 0,
-      'review_items_moved', 0,
-      'lessons_moved', 0,
-      'mastery_records_moved', 0,
-      'merged_at', TIMEZONE('utc'::text, NOW())
-    );
-  END IF;
-
-  -- 2h. Require server-verifiable proof that the caller owns the anonymous session
-  v_jwt_bound_anon_id := COALESCE(
-    NULLIF(BTRIM(auth.jwt() -> 'user_metadata' ->> 'anonymous_learner_id'), ''),
-    NULLIF(BTRIM(auth.jwt() -> 'user_metadata' ->> 'anonLearnerId'), ''),
-    NULLIF(BTRIM(auth.jwt() -> 'app_metadata' ->> 'anonymous_learner_id'), ''),
-    ''
-  );
-
-  IF NOT public.is_admin() THEN
-    IF v_is_supabase_anon THEN
-      -- Supabase anonymous user can only be merged by the same auth.uid() upgrading in-place
+  -- Verification and Ownership Enforcement
+  IF v_is_supabase_anon THEN
+    -- Case A: Supabase Anonymous User (authenticated Supabase anonymous user UID)
+    IF NOT public.is_admin() THEN
       IF COALESCE(v_caller_uid::text, '') <> v_source_id THEN
         RAISE EXCEPTION 'Unauthorized: caller does not own Supabase anonymous session (%).', v_source_id
           USING ERRCODE = '42501';
       END IF;
-    ELSE
-      -- Guest/anon prefix ID must match the caller's signup-bound anonymous_learner_id within the 24h signup window
-      IF v_jwt_bound_anon_id <> v_source_id THEN
-        RAISE EXCEPTION 'Unauthorized: missing or mismatched ownership proof for anonymous learner ID (%).', v_source_id
+    END IF;
+  ELSE
+    -- Case B: Legacy Guest Session (guest-... or anon-...)
+    IF v_source_id !~ '^(guest|anon)-[a-zA-Z0-9_-]{8,64}$' THEN
+      RAISE EXCEPTION 'Invalid source ID: % is not a valid anonymous learner session identifier.', v_source_id
+        USING ERRCODE = '22023';
+    END IF;
+
+    IF NOT public.is_admin() THEN
+      -- Require unguessable, high-entropy session proof bound to the guest session
+      -- User-editable user_metadata is NEVER trusted for authorization.
+      IF p_session_proof IS NULL OR LENGTH(BTRIM(p_session_proof)) < 16 THEN
+        RAISE EXCEPTION 'Unauthorized: unguessable high-entropy session proof is required to merge anonymous guest session (%). Fail closed.', v_source_id
           USING ERRCODE = '42501';
       END IF;
 
-      IF NOT EXISTS (
-        SELECT 1 FROM auth.users u
-        WHERE u.id = v_caller_uid
-          AND u.created_at >= (TIMEZONE('utc'::text, NOW()) - INTERVAL '24 hours')
-      ) THEN
-        RAISE EXCEPTION 'Unauthorized: anonymous guest merge window has expired for caller account.'
+      -- Look up session in public.anonymous_sessions
+      SELECT proof_hash, expires_at, claimed_by_user_id, target_learner_id
+      INTO v_session_proof_hash, v_session_expires_at, v_prior_claimer, v_prior_target
+      FROM public.anonymous_sessions
+      WHERE id = v_source_id;
+
+      IF v_session_proof_hash IS NULL THEN
+        RAISE EXCEPTION 'Unauthorized: no verified session proof registered for anonymous guest session (%). Fail closed.', v_source_id
+          USING ERRCODE = '42501';
+      END IF;
+
+      -- Check if proof has expired
+      IF v_session_expires_at < TIMEZONE('utc'::text, NOW()) THEN
+        RAISE EXCEPTION 'Unauthorized: anonymous guest session proof has expired for session (%).', v_source_id
+          USING ERRCODE = '42501';
+      END IF;
+
+      -- Check if already claimed (idempotency check)
+      IF v_prior_claimer IS NOT NULL THEN
+        IF v_prior_claimer <> COALESCE(v_caller_uid::text, 'service_role')
+           OR v_prior_target <> v_target_id THEN
+          RAISE EXCEPTION 'Unauthorized: anonymous learner ID (%) has already been claimed by another account.', v_source_id
+            USING ERRCODE = '42501';
+        END IF;
+
+        -- Idempotent repeat claim by original owner
+        RETURN jsonb_build_object(
+          'success', true,
+          'already_merged', true,
+          'merged_from', v_source_id,
+          'merged_to', v_target_id,
+          'attempts_moved', 0,
+          'review_items_moved', 0,
+          'lessons_moved', 0,
+          'mastery_records_moved', 0,
+          'reports_moved', 0,
+          'merged_at', TIMEZONE('utc'::text, NOW())
+        );
+      END IF;
+
+      -- Verify high-entropy session proof hash against server-stored digest
+      v_computed_hash := encode(sha256(convert_to(BTRIM(p_session_proof), 'UTF8')), 'hex');
+      IF LOWER(v_computed_hash) <> LOWER(v_session_proof_hash) THEN
+        RAISE EXCEPTION 'Unauthorized: invalid session proof for anonymous learner session (%).', v_source_id
+          USING ERRCODE = '42501';
+      END IF;
+
+      -- Enforce one-time claim lock atomically
+      UPDATE public.anonymous_sessions
+      SET claimed_by_user_id = COALESCE(v_caller_uid::text, 'service_role'),
+          target_learner_id = v_target_id,
+          claimed_at = TIMEZONE('utc'::text, NOW())
+      WHERE id = v_source_id
+        AND claimed_at IS NULL;
+
+      IF NOT FOUND THEN
+        RAISE EXCEPTION 'Unauthorized: anonymous learner ID (%) was concurrently claimed by another request.', v_source_id
           USING ERRCODE = '42501';
       END IF;
     END IF;
@@ -3030,6 +3131,12 @@ BEGIN
   WHERE learner_id = v_source_id;
   GET DIAGNOSTICS v_mastery_moved = ROW_COUNT;
 
+  -- 5. Merge Reports
+  UPDATE public.reports
+  SET learner_id = v_target_id
+  WHERE learner_id = v_source_id;
+  GET DIAGNOSTICS v_reports_moved = ROW_COUNT;
+
   -- Record durable claim audit log so this anonymous session ID cannot be claimed by any other user
   INSERT INTO public.maintenance_logs (job_name, status, details)
   VALUES (
@@ -3039,10 +3146,12 @@ BEGIN
       'anon_learner_id', v_source_id,
       'target_learner_id', v_target_id,
       'claimed_by_user_id', COALESCE(v_caller_uid::text, 'service_role'),
+      'is_supabase_anon', v_is_supabase_anon,
       'attempts_moved', v_attempts_moved,
       'review_items_moved', v_reviews_moved,
       'lessons_moved', v_lessons_moved,
-      'mastery_records_moved', v_mastery_moved
+      'mastery_records_moved', v_mastery_moved,
+      'reports_moved', v_reports_moved
     )
   );
 
@@ -3055,13 +3164,14 @@ BEGIN
     'review_items_moved', v_reviews_moved,
     'lessons_moved', v_lessons_moved,
     'mastery_records_moved', v_mastery_moved,
+    'reports_moved', v_reports_moved,
     'merged_at', TIMEZONE('utc'::text, NOW())
   );
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT) TO authenticated, service_role;
+REVOKE ALL ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT, TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT, TEXT) TO authenticated, service_role;
 
 -- 3. Consent Withdrawal & Right to be Forgotten Function (Kenya DPA Section 32 & 40)
 CREATE OR REPLACE FUNCTION public.withdraw_learner_consent(

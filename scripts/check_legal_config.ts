@@ -122,10 +122,10 @@ if (isMain) {
       console.error(`❌ [PRODUCTION RELEASE GATE BLOCKED]: ${err}`);
     }
     console.error('   Required owner environment variables before public production release:');
-    console.error('     1. VITE_LEGAL_ENTITY_NAME (e.g. "Jifuno Learning Ltd.")');
-    console.error('     2. VITE_LEGAL_CONTACT_EMAIL (e.g. "privacy@jifuno.ke")');
-    console.error('     3. VITE_LEGAL_ADDRESS (Verified physical/postal address in Kenya)');
-    console.error('     4. VITE_ODPC_REGISTRATION_NUMBER (Verified ODPC Data Controller registration number)');
+    console.error('     1. VITE_LEGAL_ENTITY_NAME (Official registered legal entity name)');
+    console.error('     2. VITE_LEGAL_CONTACT_EMAIL (Official verified contact email)');
+    console.error('     3. VITE_LEGAL_ADDRESS (Official verified physical or postal address in Kenya)');
+    console.error('     4. VITE_ODPC_REGISTRATION_NUMBER (Official ODPC Data Controller registration certificate number)');
     process.exit(1);
   }
 

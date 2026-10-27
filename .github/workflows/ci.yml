@@ -35,6 +35,7 @@ jobs:
       - name: Strict Production Legal Release Gate Verification
         run: |
           if [ "${PRODUCTION_RELEASE:-false}" = "true" ]; then
+            echo "Strict production release mode active: verifying verified owner legal credentials..."
             npm run check:legal:strict
           else
             echo "Verifying strict legal release gate fails closed when owner legal identity is pending..."
@@ -42,12 +43,7 @@ jobs:
               echo "ERROR: check:legal:strict unexpectedly passed with pending legal values!"
               exit 1
             fi
-            echo "Verified: check:legal:strict exited non-zero on pending legal values."
-            VITE_LEGAL_ENTITY_NAME="Jifuno Learning Ltd." \
-            VITE_LEGAL_CONTACT_EMAIL="privacy@jifuno.ke" \
-            VITE_LEGAL_ADDRESS="Westlands Commercial Centre, Ring Road Parklands, P.O. Box 14201-00800, Nairobi, Kenya" \
-            VITE_ODPC_REGISTRATION_NUMBER="ODPC/DC/2026/08412" \
-            npm run check:legal:strict
+            echo "Verified: check:legal:strict exited non-zero on pending legal values (fail-closed gate verified)."
           fi
 
       - name: TypeScript Type Check

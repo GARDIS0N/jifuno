@@ -50,12 +50,41 @@ export interface OnboardingState {
   guestProgress: AnonymousStudentProgress;
   hasCompletedOnboarding: boolean;
   anonymousUserId: string;
+  sessionProof?: string;
   startedAt: string;
   lastUpdated: string;
 }
 
 const STORAGE_KEY = 'jifuno_onboarding_state';
 const COMPLETED_FLAG_KEY = 'jifuno_onboarding_completed';
+
+export function createGuestSessionProof(): string {
+  try {
+    if (typeof crypto !== 'undefined') {
+      if (typeof crypto.randomUUID === 'function') {
+        return (crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '')).toLowerCase();
+      }
+      if (typeof crypto.getRandomValues === 'function') {
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+        return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      }
+    }
+  } catch (_) {}
+  return (
+    Math.random().toString(36).substring(2) +
+    Date.now().toString(36) +
+    Math.random().toString(36).substring(2) +
+    Math.random().toString(36).substring(2)
+  );
+}
+
+export function createGuestSessionId(proof?: string): string {
+  const entropy = proof ? proof.substring(0, 12) : Math.random().toString(36).substring(2, 10);
+  return `guest-${Date.now()}-${entropy}`;
+}
+
+const defaultInitialProof = createGuestSessionProof();
 
 export const DEFAULT_ONBOARDING_STATE: OnboardingState = {
   step: 'WELCOME',
@@ -78,7 +107,8 @@ export const DEFAULT_ONBOARDING_STATE: OnboardingState = {
     religiousStream: 'CRE'
   },
   hasCompletedOnboarding: false,
-  anonymousUserId: `guest-${Date.now()}`,
+  anonymousUserId: createGuestSessionId(defaultInitialProof),
+  sessionProof: defaultInitialProof,
   startedAt: new Date().toISOString(),
   lastUpdated: new Date().toISOString()
 };
@@ -106,11 +136,18 @@ export function getOnboardingState(): OnboardingState {
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<OnboardingState>;
       const step = normalizeStep(parsed.step);
+      const sessionProof = parsed.sessionProof || createGuestSessionProof();
+      const anonymousUserId =
+        parsed.anonymousUserId && /^(guest|anon)-[a-zA-Z0-9_-]{8,64}$/.test(parsed.anonymousUserId)
+          ? parsed.anonymousUserId
+          : createGuestSessionId(sessionProof);
 
       return {
         ...DEFAULT_ONBOARDING_STATE,
         ...parsed,
         step,
+        anonymousUserId,
+        sessionProof,
         selectedInterests: parsed.selectedInterests || parsed.guestProgress?.selectedInterests || DEFAULT_ONBOARDING_STATE.selectedInterests,
         hasCompletedOnboarding: completedFlag === 'true' || Boolean(parsed.hasCompletedOnboarding),
         guestProgress: {
