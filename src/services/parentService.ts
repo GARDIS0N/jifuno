@@ -155,38 +155,38 @@ export class ParentService {
           return { children: [], error: handleSupabaseError(rpcError) };
         }
 
-        // 2. Secondary fallback: parent_child_links table query
+        // 2. Secondary fallback: profiles table query by parent_user_id
         const { data: userAuth } = await supabase.auth.getUser();
         if (userAuth?.user) {
-          const { data: links, error: linkErr } = await supabase
-            .from('parent_child_links')
-            .select('child_learner_id, profiles!parent_child_links_child_learner_id_fkey(*)')
+          const { data: childProfiles, error: linkErr } = await supabase
+            .from('profiles')
+            .select('*')
             .eq('parent_user_id', userAuth.user.id);
 
           if (linkErr) {
             if (linkErr.code === '42501') return { children: [], error: handleSupabaseError(linkErr) };
           }
 
-          if (links && links.length > 0) {
-            const mapped: ParentChildData[] = links.map((l: any) => ({
+          if (childProfiles && childProfiles.length > 0) {
+            const mapped: ParentChildData[] = childProfiles.map((p: any) => ({
               student: {
-                id: l.child_learner_id,
-                userId: l.child_learner_id,
-                fullName: l.profiles?.display_name || l.profiles?.name || 'My Child',
-                gradeId: l.profiles?.grade_id || 'grade-4',
-                avatar: l.profiles?.avatar || 'cheetah',
-                level: l.profiles?.level || 1,
-                xp: l.profiles?.xp || 0,
-                coins: l.profiles?.coins || 0,
-                hearts: l.profiles?.hearts || 5,
+                id: p.id,
+                userId: p.id,
+                fullName: p.display_name || p.name || 'My Child',
+                gradeId: p.grade_id || 'grade-4',
+                avatar: p.avatar || 'cheetah',
+                level: p.level || 1,
+                xp: p.xp || 0,
+                coins: p.coins || 0,
+                hearts: p.hearts || 5,
                 maxHearts: 5,
-                streakDays: l.profiles?.streak_days || 0,
+                streakDays: p.streak_days || 0,
                 streakFrozen: false,
                 unlockedWorldIds: ['world-math-kingdom'],
                 badges: [],
                 equippedTitle: 'Savanna Explorer',
-                schoolName: l.profiles?.school_name || 'Kenya CBC School',
-                county: l.profiles?.county || 'Nairobi',
+                schoolName: p.school_name || 'Kenya CBC School',
+                county: p.county || 'Nairobi',
                 completedMissionIds: [],
                 lastActiveDate: new Date().toISOString()
               },
@@ -472,7 +472,7 @@ export class ParentService {
     if (isSupabaseConfigured() && supabase) {
       try {
         const { data, error } = await supabase
-          .from('parent_rewards')
+          .from('family_rewards')
           .select('*')
           .eq('learner_id', learnerId)
           .order('created_at', { ascending: false });
@@ -537,7 +537,7 @@ export class ParentService {
     if (isSupabaseConfigured() && supabase) {
       try {
         const { data, error } = await supabase
-          .from('parent_rewards')
+          .from('family_rewards')
           .insert(newRecord)
           .select()
           .single();
@@ -566,7 +566,7 @@ export class ParentService {
     if (isSupabaseConfigured() && supabase) {
       try {
         const { error } = await supabase
-          .from('parent_rewards')
+          .from('family_rewards')
           .update({ status: 'CLAIMED', claimed_at: new Date().toISOString() })
           .eq('id', rewardId);
 

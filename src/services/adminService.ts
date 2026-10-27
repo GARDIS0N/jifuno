@@ -509,16 +509,53 @@ export class AdminService {
   public async getProblemReports(status: 'OPEN' | 'RESOLVED' | 'DISMISSED' | 'ALL' = 'OPEN'): Promise<{ reports: ProblemReportItem[]; error?: AdminServiceError }> {
     if (isSupabaseConfigured() && supabase) {
       try {
-        let query = supabase.from('problem_reports').select('*');
-        if (status !== 'ALL') {
-          query = query.eq('status', status);
-        }
-        const { data, error } = await query.order('created_at', { ascending: false });
+        if (status === 'OPEN') {
+          const { data, error } = await supabase
+            .from('view_open_problem_reports')
+            .select('*')
+            .order('created_at', { ascending: false });
 
-        if (error) {
-          if (error.code === '42501') return { reports: [], error: handleSupabaseError(error) };
-        } else if (data) {
-          return { reports: data };
+          if (error) {
+            if (error.code === '42501') return { reports: [], error: handleSupabaseError(error) };
+          } else if (data) {
+            return {
+              reports: data.map((r: any) => ({
+                report_id: r.report_id || r.id,
+                question_id: r.question_id,
+                prompt: r.prompt || `Question: ${r.question_id}`,
+                question_type: r.question_type,
+                sub_strand_id: r.sub_strand_id,
+                learner_id: r.learner_id,
+                note: r.note,
+                status: r.status,
+                created_at: r.created_at
+              }))
+            };
+          }
+        } else {
+          let query = supabase.from('reports').select('*');
+          if (status !== 'ALL') {
+            query = query.eq('status', status);
+          }
+          const { data, error } = await query.order('created_at', { ascending: false });
+
+          if (error) {
+            if (error.code === '42501') return { reports: [], error: handleSupabaseError(error) };
+          } else if (data) {
+            return {
+              reports: data.map((r: any) => ({
+                report_id: r.report_id || r.id,
+                question_id: r.question_id,
+                prompt: r.prompt || `Question: ${r.question_id}`,
+                question_type: r.question_type,
+                sub_strand_id: r.sub_strand_id,
+                learner_id: r.learner_id,
+                note: r.note,
+                status: r.status,
+                created_at: r.created_at
+              }))
+            };
+          }
         }
       } catch (err: any) {
         if (err?.code === '42501') return { reports: [], error: handleSupabaseError(err) };
@@ -549,9 +586,9 @@ export class AdminService {
     if (isSupabaseConfigured() && supabase) {
       try {
         const { error } = await supabase
-          .from('problem_reports')
-          .update({ status, resolved_at: new Date().toISOString() })
-          .eq('report_id', reportId);
+          .from('reports')
+          .update({ status, updated_at: new Date().toISOString() })
+          .eq('id', reportId);
 
         if (error) return { success: false, error: handleSupabaseError(error) };
         return { success: true };
@@ -813,7 +850,7 @@ export class AdminService {
   public async getAuditLogs(): Promise<{ logs: AuditLogEntry[]; error?: AdminServiceError }> {
     if (isSupabaseConfigured() && supabase) {
       try {
-        const { data, error } = await supabase.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(50);
+        const { data, error } = await supabase.from('admin_audit_log').select('*').order('created_at', { ascending: false }).limit(50);
         if (error) {
           if (error.code === '42501') return { logs: [], error: handleSupabaseError(error) };
         } else if (data) {

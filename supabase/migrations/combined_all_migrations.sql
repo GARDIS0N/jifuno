@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Jifuno Supabase Database Full Schema Migration (All Ordered Migrations)
 -- Target Project: gvddvgscydjzpqffwxrn (https://gvddvgscydjzpqffwxrn.supabase.co)
--- Generated: 2026-10-27T14:17:56.475Z
+-- Generated: 2026-10-27T15:04:52.043Z
 --
 -- Features:
 -- 1. Content integrity (constraints, trigger validation per question type)
@@ -2921,18 +2921,22 @@ $$;
 -- Migration: 20261027000002_complete_schema_and_rpc_alignment.sql
 -- Description:
 --   Eliminates all static and live schema drift between application code
---   (adminService.ts, parentService.ts, apiRouter.ts) and Supabase migrations:
+--   (adminService.ts, parentService.ts, apiRouter.ts), repository migrations,
+--   and the live Supabase database (gvddvgscydjzpqffwxrn):
 --   1. Curriculum tables present in live Supabase (learning_areas, curriculum_strands,
 --      curriculum_sub_strands, lessons) with RLS enabled.
---   2. Admin & Parent tables previously in health_known_gaps.json (admin_roles,
---      admin_audit_logs, game_settings, mpesa_payments, notification_campaigns,
---      parent_child_links, parent_controls, parent_rewards, problem_reports).
---   3. All 10 Admin & Parent RPC functions previously in health_known_gaps.json
---      (admin_get_overview, admin_search_users, admin_set_question_status,
---      get_system_health, parent_get_children_overview,
---      parent_get_child_subject_progress, create_parent_link_code,
---      redeem_parent_link_code, start_trial, get_my_today_minutes).
---   4. Hardens is_admin(), is_parent_of(), and delete_learner_data() to cover
+--   2. Admin & Governance tables present in live Supabase (admin_roles,
+--      admin_audit_log, game_settings, mpesa_payments, notification_campaigns,
+--      system_health, analytics_events).
+--   3. Parent & Learner tables present in live Supabase (parent_profiles,
+--      parent_link_codes, parent_link_failures, parent_controls, family_rewards,
+--      learner_stats, badges, learner_badges, onboarding_state).
+--   4. All 10 Admin & Parent RPC functions (admin_get_overview,
+--      admin_search_users, admin_set_question_status, get_system_health,
+--      parent_get_children_overview, parent_get_child_subject_progress,
+--      create_parent_link_code, redeem_parent_link_code, start_trial,
+--      get_my_today_minutes).
+--   5. Hardens is_admin(), is_parent_of(), and delete_learner_data() to cover
 --      every relation cleanly.
 -- =============================================================================
 
@@ -3061,8 +3065,8 @@ CREATE POLICY admin_roles_write ON public.admin_roles
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
--- B. admin_audit_logs
-CREATE TABLE IF NOT EXISTS public.admin_audit_logs (
+-- B. admin_audit_log (matches live Supabase table name)
+CREATE TABLE IF NOT EXISTS public.admin_audit_log (
   id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   admin_id TEXT,
   admin_name TEXT,
@@ -3073,17 +3077,17 @@ CREATE TABLE IF NOT EXISTS public.admin_audit_logs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
 );
 
-CREATE INDEX IF NOT EXISTS idx_admin_audit_logs_created ON public.admin_audit_logs(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_admin_audit_log_created ON public.admin_audit_log(created_at DESC);
 
-ALTER TABLE public.admin_audit_logs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.admin_audit_log ENABLE ROW LEVEL SECURITY;
 
-DROP POLICY IF EXISTS admin_audit_logs_admin_select ON public.admin_audit_logs;
-CREATE POLICY admin_audit_logs_admin_select ON public.admin_audit_logs
+DROP POLICY IF EXISTS admin_audit_log_admin_select ON public.admin_audit_log;
+CREATE POLICY admin_audit_log_admin_select ON public.admin_audit_log
   FOR SELECT TO authenticated
   USING (public.is_admin());
 
-DROP POLICY IF EXISTS admin_audit_logs_admin_insert ON public.admin_audit_logs;
-CREATE POLICY admin_audit_logs_admin_insert ON public.admin_audit_logs
+DROP POLICY IF EXISTS admin_audit_log_admin_insert ON public.admin_audit_log;
+CREATE POLICY admin_audit_log_admin_insert ON public.admin_audit_log
   FOR INSERT TO authenticated
   WITH CHECK (public.is_admin());
 
@@ -3165,57 +3169,85 @@ CREATE POLICY notification_campaigns_admin_all ON public.notification_campaigns
   USING (public.is_admin())
   WITH CHECK (public.is_admin());
 
--- F. problem_reports
-CREATE TABLE IF NOT EXISTS public.problem_reports (
-  report_id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
-  question_id TEXT NOT NULL,
-  prompt TEXT,
-  question_type TEXT DEFAULT 'MULTIPLE_CHOICE',
-  sub_strand_id TEXT,
-  learner_id TEXT NOT NULL,
-  note TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'OPEN' CHECK (status IN ('OPEN', 'INVESTIGATING', 'RESOLVED', 'DISMISSED')),
-  resolved_at TIMESTAMPTZ,
+-- F. system_health & analytics_events (present in live Supabase)
+CREATE TABLE IF NOT EXISTS public.system_health (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  status TEXT NOT NULL DEFAULT 'HEALTHY',
+  details JSONB NOT NULL DEFAULT '{}'::jsonb,
+  checked_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
+);
+
+ALTER TABLE public.system_health ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS system_health_admin_select ON public.system_health;
+CREATE POLICY system_health_admin_select ON public.system_health
+  FOR SELECT TO authenticated USING (public.is_admin());
+
+CREATE TABLE IF NOT EXISTS public.analytics_events (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  learner_id TEXT,
+  event_type TEXT NOT NULL,
+  event_data JSONB NOT NULL DEFAULT '{}'::jsonb,
   created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
 );
 
-CREATE INDEX IF NOT EXISTS idx_problem_reports_status_created ON public.problem_reports(status, created_at DESC);
+ALTER TABLE public.analytics_events ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS analytics_events_admin_select ON public.analytics_events;
+CREATE POLICY analytics_events_admin_select ON public.analytics_events
+  FOR SELECT TO authenticated USING (public.is_admin());
 
-ALTER TABLE public.problem_reports ENABLE ROW LEVEL SECURITY;
+-- -------------------------------------------------------------
+-- 3. PARENT & LEARNER TABLES (Matches live Supabase schema)
+-- -------------------------------------------------------------
 
-DROP POLICY IF EXISTS problem_reports_insert_learner ON public.problem_reports;
-CREATE POLICY problem_reports_insert_learner ON public.problem_reports
-  FOR INSERT WITH CHECK (
-    learner_id = auth.uid()::text OR auth.uid() IS NULL OR public.is_admin()
-  );
+-- A. parent_profiles, parent_link_codes, parent_link_failures
+CREATE TABLE IF NOT EXISTS public.parent_profiles (
+  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  full_name TEXT,
+  phone_number TEXT,
+  email TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW()),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
+);
 
-DROP POLICY IF EXISTS problem_reports_admin_all ON public.problem_reports;
-CREATE POLICY problem_reports_admin_all ON public.problem_reports
+ALTER TABLE public.parent_profiles ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS parent_profiles_self_all ON public.parent_profiles;
+CREATE POLICY parent_profiles_self_all ON public.parent_profiles
   FOR ALL TO authenticated
-  USING (public.is_admin())
-  WITH CHECK (public.is_admin());
+  USING (id = auth.uid() OR public.is_admin())
+  WITH CHECK (id = auth.uid() OR public.is_admin());
 
--- -------------------------------------------------------------
--- 3. PARENT PORTAL TABLES
--- -------------------------------------------------------------
-
--- A. parent_child_links
-CREATE TABLE IF NOT EXISTS public.parent_child_links (
+CREATE TABLE IF NOT EXISTS public.parent_link_codes (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   parent_user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   child_learner_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,
-  link_code TEXT UNIQUE,
-  status TEXT NOT NULL DEFAULT 'ACTIVE' CHECK (status IN ('PENDING', 'ACTIVE', 'REVOKED', 'EXPIRED')),
+  code TEXT UNIQUE,
+  status TEXT NOT NULL DEFAULT 'PENDING' CHECK (status IN ('PENDING', 'ACTIVE', 'REDEEMED', 'REVOKED', 'EXPIRED')),
   expires_at TIMESTAMPTZ,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW()),
-  CONSTRAINT uq_parent_child_link UNIQUE (parent_user_id, child_learner_id)
+  created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
 );
 
-CREATE INDEX IF NOT EXISTS idx_parent_child_links_parent ON public.parent_child_links(parent_user_id);
-CREATE INDEX IF NOT EXISTS idx_parent_child_links_child ON public.parent_child_links(child_learner_id);
-CREATE INDEX IF NOT EXISTS idx_parent_child_links_code ON public.parent_child_links(link_code);
+CREATE INDEX IF NOT EXISTS idx_parent_link_codes_parent ON public.parent_link_codes(parent_user_id);
+CREATE INDEX IF NOT EXISTS idx_parent_link_codes_code ON public.parent_link_codes(code);
 
--- Update is_parent_of(child_uuid UUID) to check both profiles.parent_user_id and parent_child_links
+ALTER TABLE public.parent_link_codes ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS parent_link_codes_select ON public.parent_link_codes;
+CREATE POLICY parent_link_codes_select ON public.parent_link_codes
+  FOR SELECT TO authenticated
+  USING (parent_user_id = auth.uid() OR child_learner_id = auth.uid() OR public.is_admin());
+
+CREATE TABLE IF NOT EXISTS public.parent_link_failures (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id UUID,
+  attempted_code TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
+);
+
+ALTER TABLE public.parent_link_failures ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS parent_link_failures_admin_select ON public.parent_link_failures;
+CREATE POLICY parent_link_failures_admin_select ON public.parent_link_failures
+  FOR SELECT TO authenticated USING (public.is_admin());
+
+-- Update is_parent_of(child_uuid UUID) to check profiles.parent_user_id and parent_link_codes
 CREATE OR REPLACE FUNCTION public.is_parent_of(child_uuid UUID)
 RETURNS BOOLEAN AS $$
 BEGIN
@@ -3225,49 +3257,24 @@ BEGIN
       WHERE id = child_uuid AND parent_user_id = auth.uid()
     ) OR
     EXISTS (
-      SELECT 1 FROM public.parent_child_links
+      SELECT 1 FROM public.parent_link_codes
       WHERE child_learner_id = child_uuid
         AND parent_user_id = auth.uid()
-        AND status = 'ACTIVE'
+        AND status IN ('ACTIVE', 'REDEEMED')
     )
   );
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
-
-ALTER TABLE public.parent_child_links ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS parent_child_links_select ON public.parent_child_links;
-CREATE POLICY parent_child_links_select ON public.parent_child_links
-  FOR SELECT TO authenticated
-  USING (
-    parent_user_id = auth.uid() OR
-    child_learner_id = auth.uid() OR
-    public.is_admin()
-  );
-
-DROP POLICY IF EXISTS parent_child_links_write ON public.parent_child_links;
-CREATE POLICY parent_child_links_write ON public.parent_child_links
-  FOR ALL TO authenticated
-  USING (
-    parent_user_id = auth.uid() OR
-    child_learner_id = auth.uid() OR
-    public.is_admin()
-  )
-  WITH CHECK (
-    parent_user_id = auth.uid() OR
-    child_learner_id = auth.uid() OR
-    public.is_admin()
-  );
 
 -- B. parent_controls
 CREATE TABLE IF NOT EXISTS public.parent_controls (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   learner_id TEXT NOT NULL UNIQUE,
   parent_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
-  daily_limit_minutes INT NOT NULL DEFAULT 30 CHECK (daily_limit_minutes >= 5 AND daily_limit_minutes <= 480),
+  daily_limit_minutes INT DEFAULT 30 CHECK (daily_limit_minutes IS NULL OR (daily_limit_minutes >= 5 AND daily_limit_minutes <= 480)),
   quiet_hours_enabled BOOLEAN NOT NULL DEFAULT false,
-  quiet_hours_start TEXT NOT NULL DEFAULT '21:00',
-  quiet_hours_end TEXT NOT NULL DEFAULT '06:00',
+  quiet_hours_start TEXT DEFAULT '21:00',
+  quiet_hours_end TEXT DEFAULT '06:00',
   hidden_subject_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
 );
@@ -3309,13 +3316,13 @@ CREATE POLICY parent_controls_write ON public.parent_controls
     public.is_admin()
   );
 
--- C. parent_rewards
-CREATE TABLE IF NOT EXISTS public.parent_rewards (
+-- C. family_rewards (matches live Supabase table name)
+CREATE TABLE IF NOT EXISTS public.family_rewards (
   id TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text,
   learner_id TEXT NOT NULL,
   parent_id UUID REFERENCES auth.users(id) ON DELETE SET NULL,
   title TEXT NOT NULL,
-  trigger_type TEXT NOT NULL DEFAULT 'STREAK_DAYS' CHECK (trigger_type IN ('STREAK_DAYS', 'XP_TARGET', 'LESSONS_COMPLETED', 'CUSTOM')),
+  trigger_type TEXT NOT NULL DEFAULT 'STREAK_DAYS' CHECK (trigger_type IN ('STREAK_DAYS', 'XP_TARGET', 'BADGE_COUNT', 'LESSONS_COMPLETED', 'CUSTOM')),
   trigger_value INT NOT NULL DEFAULT 7,
   status TEXT NOT NULL DEFAULT 'IN_PROGRESS' CHECK (status IN ('IN_PROGRESS', 'ACHIEVED', 'CLAIMED')),
   achieved_at TIMESTAMPTZ,
@@ -3323,12 +3330,12 @@ CREATE TABLE IF NOT EXISTS public.parent_rewards (
   created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
 );
 
-CREATE INDEX IF NOT EXISTS idx_parent_rewards_learner ON public.parent_rewards(learner_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_family_rewards_learner ON public.family_rewards(learner_id, created_at DESC);
 
-ALTER TABLE public.parent_rewards ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.family_rewards ENABLE ROW LEVEL SECURITY;
 
-DROP POLICY IF EXISTS parent_rewards_select ON public.parent_rewards;
-CREATE POLICY parent_rewards_select ON public.parent_rewards
+DROP POLICY IF EXISTS family_rewards_select ON public.family_rewards;
+CREATE POLICY family_rewards_select ON public.family_rewards
   FOR SELECT TO authenticated
   USING (
     learner_id = auth.uid()::text OR
@@ -3340,8 +3347,8 @@ CREATE POLICY parent_rewards_select ON public.parent_rewards
     public.is_admin()
   );
 
-DROP POLICY IF EXISTS parent_rewards_write ON public.parent_rewards;
-CREATE POLICY parent_rewards_write ON public.parent_rewards
+DROP POLICY IF EXISTS family_rewards_write ON public.family_rewards;
+CREATE POLICY family_rewards_write ON public.family_rewards
   FOR ALL TO authenticated
   USING (
     learner_id = auth.uid()::text OR
@@ -3361,6 +3368,62 @@ CREATE POLICY parent_rewards_write ON public.parent_rewards
     ) OR
     public.is_admin()
   );
+
+-- D. learner_stats, badges, learner_badges, onboarding_state (present in live Supabase)
+CREATE TABLE IF NOT EXISTS public.learner_stats (
+  learner_id TEXT PRIMARY KEY,
+  xp INT NOT NULL DEFAULT 0,
+  coins INT NOT NULL DEFAULT 0,
+  hearts INT NOT NULL DEFAULT 5,
+  streak_days INT NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
+);
+
+ALTER TABLE public.learner_stats ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS learner_stats_select ON public.learner_stats;
+CREATE POLICY learner_stats_select ON public.learner_stats
+  FOR SELECT TO authenticated
+  USING (learner_id = auth.uid()::text OR public.is_admin());
+
+CREATE TABLE IF NOT EXISTS public.badges (
+  id TEXT PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT,
+  icon TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
+);
+
+ALTER TABLE public.badges ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS badges_select_all ON public.badges;
+CREATE POLICY badges_select_all ON public.badges FOR SELECT USING (true);
+
+CREATE TABLE IF NOT EXISTS public.learner_badges (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  learner_id TEXT NOT NULL,
+  badge_id TEXT NOT NULL REFERENCES public.badges(id) ON DELETE CASCADE,
+  awarded_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW()),
+  UNIQUE (learner_id, badge_id)
+);
+
+ALTER TABLE public.learner_badges ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS learner_badges_select ON public.learner_badges;
+CREATE POLICY learner_badges_select ON public.learner_badges
+  FOR SELECT TO authenticated
+  USING (learner_id = auth.uid()::text OR public.is_admin());
+
+CREATE TABLE IF NOT EXISTS public.onboarding_state (
+  user_id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  completed BOOLEAN NOT NULL DEFAULT false,
+  current_step TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
+);
+
+ALTER TABLE public.onboarding_state ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS onboarding_state_self ON public.onboarding_state;
+CREATE POLICY onboarding_state_self ON public.onboarding_state
+  FOR ALL TO authenticated
+  USING (user_id = auth.uid() OR public.is_admin())
+  WITH CHECK (user_id = auth.uid() OR public.is_admin());
 
 -- -------------------------------------------------------------
 -- 4. ADMIN & PARENT RPC FUNCTIONS
@@ -3390,12 +3453,10 @@ BEGIN
   SELECT COUNT(*)::INT INTO v_total_questions FROM public.questions;
   SELECT COUNT(*)::INT INTO v_pending_reviews
     FROM public.ai_question_candidates WHERE status = 'PENDING_REVIEW';
-  SELECT (
-    (SELECT COUNT(*)::INT FROM public.reports WHERE status = 'OPEN') +
-    (SELECT COUNT(*)::INT FROM public.problem_reports WHERE status = 'OPEN')
-  ) INTO v_open_reports;
+  SELECT COUNT(*)::INT INTO v_open_reports
+    FROM public.reports WHERE status = 'OPEN';
   SELECT COALESCE(SUM(amount_kes), 0) INTO v_total_revenue
-    FROM public.payment_transactions WHERE status = 'SUCCESS';
+    FROM public.mpesa_payments WHERE status = 'SUCCESS';
 
   RETURN jsonb_build_object(
     'total_learners', v_total_learners,
@@ -3473,7 +3534,7 @@ BEGIN
       updated_at = TIMEZONE('utc'::text, NOW())
   WHERE id = p_question_id;
 
-  INSERT INTO public.admin_audit_logs (admin_id, action, target_entity, details)
+  INSERT INTO public.admin_audit_log (admin_id, action, target_entity, details)
   VALUES (
     COALESCE(auth.uid()::text, 'service_role'),
     'SET_QUESTION_STATUS',
@@ -3549,10 +3610,10 @@ BEGIN
           AND a.created_at >= (NOW() - INTERVAL '7 days')
       ), 0) AS total_study_minutes
     FROM public.profiles p
-    LEFT JOIN public.parent_child_links l
-      ON l.child_learner_id = p.id AND l.status = 'ACTIVE'
+    LEFT JOIN public.parent_link_codes l
+      ON l.child_learner_id = p.id AND l.status IN ('ACTIVE', 'REDEEMED')
     WHERE p.parent_user_id = v_parent_uid
-       OR l.parent_user_id = v_parent_uid
+      OR l.parent_user_id = v_parent_uid
     ORDER BY p.id
   ) child_row;
 
@@ -3631,9 +3692,9 @@ BEGIN
   v_code := UPPER(SUBSTRING(REPLACE(gen_random_uuid()::text, '-', '') FROM 1 FOR 6));
   v_expires := TIMEZONE('utc'::text, NOW()) + INTERVAL '15 minutes';
 
-  INSERT INTO public.parent_child_links (
+  INSERT INTO public.parent_link_codes (
     parent_user_id,
-    link_code,
+    code,
     status,
     expires_at
   ) VALUES (
@@ -3673,23 +3734,23 @@ BEGIN
   END IF;
 
   SELECT * INTO v_link
-  FROM public.parent_child_links
-  WHERE link_code = v_clean_code
+  FROM public.parent_link_codes
+  WHERE code = v_clean_code
     AND status = 'PENDING'
     AND (expires_at IS NULL OR expires_at > TIMEZONE('utc'::text, NOW()))
   ORDER BY created_at DESC
   LIMIT 1;
 
   IF NOT FOUND THEN
+    INSERT INTO public.parent_link_failures (user_id, attempted_code)
+    VALUES (v_caller, v_clean_code);
     RAISE EXCEPTION 'Invalid or expired link code.';
   END IF;
 
-  -- If the caller is the child redeeming the parent's code, link caller as child_learner_id
   IF v_link.parent_user_id != v_caller THEN
-    UPDATE public.parent_child_links
+    UPDATE public.parent_link_codes
     SET child_learner_id = v_caller,
-        status = 'ACTIVE',
-        link_code = NULL
+        status = 'REDEEMED'
     WHERE id = v_link.id;
 
     UPDATE public.profiles
@@ -3700,9 +3761,8 @@ BEGIN
     SELECT COALESCE(display_name, 'Your child') INTO v_child_name
     FROM public.profiles WHERE id = v_caller;
   ELSE
-    UPDATE public.parent_child_links
-    SET status = 'ACTIVE',
-        link_code = NULL
+    UPDATE public.parent_link_codes
+    SET status = 'REDEEMED'
     WHERE id = v_link.id;
   END IF;
 
@@ -3867,14 +3927,17 @@ BEGIN
   DELETE FROM public.reports WHERE learner_id = v_target_id;
   GET DIAGNOSTICS v_deleted_reports = ROW_COUNT;
 
-  DELETE FROM public.problem_reports WHERE learner_id = v_target_id;
   DELETE FROM public.daily_lesson_usage WHERE student_id = v_target_id;
   DELETE FROM public.weekly_learner_summaries WHERE learner_id = v_target_id;
   DELETE FROM public.parent_controls WHERE learner_id = v_target_id;
-  DELETE FROM public.parent_rewards WHERE learner_id = v_target_id;
+  DELETE FROM public.family_rewards WHERE learner_id = v_target_id;
+  DELETE FROM public.learner_stats WHERE learner_id = v_target_id;
+  DELETE FROM public.learner_badges WHERE learner_id = v_target_id;
+  DELETE FROM public.analytics_events WHERE learner_id = v_target_id;
 
   IF v_target_id ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN
-    DELETE FROM public.parent_child_links WHERE child_learner_id = v_target_id::uuid;
+    DELETE FROM public.parent_link_codes WHERE child_learner_id = v_target_id::uuid;
+    DELETE FROM public.onboarding_state WHERE user_id = v_target_id::uuid;
     DELETE FROM public.profiles WHERE id = v_target_id::uuid;
   END IF;
 

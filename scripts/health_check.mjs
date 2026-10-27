@@ -174,7 +174,13 @@ async function liveChecks() {
       } else {
         const spec = await res.json();
         const paths = Object.keys(spec.paths || {});
-        const liveRelations = new Set(paths.filter(p => !p.startsWith('/rpc/')).map(p => p.slice(1).toLowerCase()));
+        const IGNORED_LIVE_RELATIONS = new Set(['', '_supabase_migrations']);
+        const liveRelations = new Set(
+          paths
+            .filter(p => !p.startsWith('/rpc/'))
+            .map(p => p.slice(1).toLowerCase())
+            .filter(r => !IGNORED_LIVE_RELATIONS.has(r))
+        );
         const liveFunctions = new Set(paths.filter(p => p.startsWith('/rpc/')).map(p => p.slice(5).toLowerCase()));
 
         const needRel = uniq([...definedRelations, ...usedRelations]);
