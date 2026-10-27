@@ -38,6 +38,7 @@ export interface AnonymousStudentProgress {
   parentPin?: string;
   learnerName?: string;
   religiousStream?: 'CRE' | 'IRE' | 'HRE';
+  mergedAt?: string;
 }
 
 export interface OnboardingState {
@@ -269,7 +270,8 @@ export function recordFirstLessonCompletion(
       coins: (current.guestProgress.coins || 0) + earnedCoins,
       streakDays: Math.max(1, current.guestProgress.streakDays || 1),
       completedMissionIds: updatedMissions,
-      firstLessonCompleted: true
+      firstLessonCompleted: true,
+      mergedAt: undefined
     }
   });
 }
@@ -335,11 +337,12 @@ export function resetOnboarding(): void {
 
 /**
  * Merges anonymous guest progress (earned XP, coins, streak, completed quest IDs)
- * into a registered StudentProfile.
+ * into a registered StudentProfile idempotently without duplication.
  */
 export function mergeGuestProgressIntoProfile(student: StudentProfile): StudentProfile {
   const state = getOnboardingState();
   const guest = state.guestProgress;
+  const alreadyMerged = Boolean(guest.mergedAt);
 
   const mergedMissions = Array.from(
     new Set([...(student.completedMissionIds || []), ...(guest.completedMissionIds || [])])
@@ -348,15 +351,25 @@ export function mergeGuestProgressIntoProfile(student: StudentProfile): StudentP
   const mergedStudent: StudentProfile = {
     ...student,
     gradeId: guest.gradeId || student.gradeId,
-    xp: (student.xp || 0) + (guest.xp || 0),
-    coins: (student.coins || 0) + (guest.coins || 0),
+    xp: (student.xp || 0) + (alreadyMerged ? 0 : (guest.xp || 0)),
+    coins: (student.coins || 0) + (alreadyMerged ? 0 : (guest.coins || 0)),
     streakDays: Math.max(student.streakDays || 0, guest.streakDays || (guest.firstLessonCompleted ? 1 : 0)),
     completedMissionIds: mergedMissions,
     hearts: Math.min(5, guest.hearts ?? student.hearts ?? 5),
     religiousStream: guest.religiousStream || state.religiousStream || student.religiousStream || 'CRE'
   };
 
-  // Mark onboarding complete so returning visits bypass the onboarding flow
+  // Mark onboarding complete and zero out unmerged delta so repeated calls never duplicate XP or coins
+  saveOnboardingState({
+    step: 'COMPLETED',
+    hasCompletedOnboarding: true,
+    guestProgress: {
+      ...guest,
+      xp: 0,
+      coins: 0,
+      mergedAt: guest.mergedAt || new Date().toISOString()
+    }
+  });
   markOnboardingCompleted();
 
   return mergedStudent;
@@ -405,5 +418,19 @@ export function clearPersistedUserProfile(): void {
     localStorage.removeItem(USER_STORAGE_KEY);
     localStorage.removeItem(PROFILE_STORAGE_KEY);
     localStorage.removeItem('jifuno_hearts');
+  } catch (_) {}
+}
+
+/**
+ * Permanently wipes all local learner data, guest state, and offline queues
+ * upon Right to be Forgotten / Consent Withdrawal deletion.
+ */
+export function purgeAllLocalLearnerData(): void {
+  clearPersistedUserProfile();
+  resetOnboarding();
+  try {
+    localStorage.removeItem('jifuno_offline_attempts_queue');
+    localStorage.removeItem('jifuno_offline_reports_queue');
+    localStorage.removeItem('jifuno_daily_goal_minutes');
   } catch (_) {}
 }

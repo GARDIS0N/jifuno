@@ -168,10 +168,32 @@ assert(cbeApiContent.includes('public async mergeAnonymousProgress'), 'cbeApi ex
 
 const apiRouterContent = fs.readFileSync(path.resolve(process.cwd(), 'server/apiRouter.ts'), 'utf8');
 assert(apiRouterContent.includes("apiRouter.post('/privacy/delete-data'"), 'apiRouter includes /privacy/delete-data endpoint');
+assert(apiRouterContent.includes("apiRouter.post('/privacy/withdraw-consent'"), 'apiRouter includes /privacy/withdraw-consent endpoint');
+assert(apiRouterContent.includes("apiRouter.post('/auth/recover'"), 'apiRouter includes /auth/recover account recovery endpoint');
 assert(apiRouterContent.includes("apiRouter.post('/auth/merge-anonymous'"), 'apiRouter includes /auth/merge-anonymous endpoint');
+assert(apiRouterContent.includes('isLinkedParent'), 'apiRouter verifies linked-parent relationship before deleting or withdrawing child data');
+
+const hardeningMigrationPath = path.resolve(
+  process.cwd(),
+  'supabase/migrations/20261027000001_audit_security_and_merge_hardening.sql'
+);
+assert(
+  fs.existsSync(hardeningMigrationPath),
+  'Migration file 20261027000001_audit_security_and_merge_hardening.sql exists'
+);
+const hardeningSql = fs.readFileSync(hardeningMigrationPath, 'utf8');
+assert(
+  hardeningSql.includes("USING ERRCODE = '42501'"),
+  'Hardening migration raises SQLSTATE 42501 on unauthorized delete_learner_data or merge_anonymous_progress'
+);
+assert(
+  hardeningSql.includes('CREATE OR REPLACE FUNCTION public.withdraw_learner_consent'),
+  'Hardening migration defines withdraw_learner_consent RPC'
+);
 
 const meProfileContent = fs.readFileSync(path.resolve(process.cwd(), 'src/components/student/MeProfileView.tsx'), 'utf8');
 assert(meProfileContent.includes('handleDeleteData'), 'MeProfileView includes handleDeleteData handler');
+assert(meProfileContent.includes('purgeAllLocalLearnerData'), 'MeProfileView purges all local learner data on deletion');
 assert(meProfileContent.includes('Omba Kufuta Data Yangu') || meProfileContent.includes('Delete My Learning Data'), 'MeProfileView renders data deletion UI button');
 
 // -----------------------------------------------------------------------------

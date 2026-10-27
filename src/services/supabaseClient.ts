@@ -88,6 +88,15 @@ export async function signOut() {
   return supabase.auth.signOut();
 }
 
+export async function resetPasswordForEmail(email: string, redirectTo?: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: redirectTo || (typeof window !== 'undefined' ? `${window.location.origin}/login` : 'https://jifuno.ke/login')
+  });
+}
+
 export async function getSession() {
   if (!isSupabaseConfigured()) return null;
   const { data } = await supabase.auth.getSession();

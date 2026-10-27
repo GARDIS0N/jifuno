@@ -256,7 +256,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       setIsAnswerChecked(false);
       setIsOptionCorrect(null);
     } else {
-      finishLevelCheck(placementScore + (isOptionCorrect ? 1 : 0), false);
+      finishLevelCheck(placementScore, false);
     }
   };
 
@@ -390,15 +390,15 @@ export const OnboardingFlow: React.FC<Props> = ({
         county: 'Nairobi',
         avatar: 'cheetah',
         level: 1,
-        xp: 25,
-        coins: 10,
+        xp: 0,
+        coins: 0,
         hearts: 5,
         maxHearts: 5,
         streakDays: 1,
         lastActiveDate: new Date().toISOString().split('T')[0],
         streakFrozen: false,
         unlockedWorldIds: ['world-math-kingdom'],
-        completedMissionIds: [firstQuest.id],
+        completedMissionIds: [],
         badges: ['badge-seedling-starter'],
         equippedTitle: 'CBC Explorer'
       };
@@ -435,15 +435,15 @@ export const OnboardingFlow: React.FC<Props> = ({
       county: 'Kenya',
       avatar: 'cheetah',
       level: 1,
-      xp: 25,
-      coins: 10,
+      xp: 0,
+      coins: 0,
       hearts: 5,
       maxHearts: 5,
       streakDays: 1,
       lastActiveDate: new Date().toISOString().split('T')[0],
       streakFrozen: false,
       unlockedWorldIds: ['world-math-kingdom'],
-      completedMissionIds: [firstQuest.id],
+      completedMissionIds: [],
       badges: ['badge-seedling-starter'],
       equippedTitle: 'CBC Explorer',
       religiousStream
@@ -519,7 +519,14 @@ export const OnboardingFlow: React.FC<Props> = ({
 
         {/* Progress Bar */}
         {stepConfig?.showProgressBar ? (
-          <div className="flex-1 max-w-[220px] mx-2">
+          <div
+            className="flex-1 max-w-[220px] mx-2"
+            role="progressbar"
+            aria-valuenow={progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Onboarding progress"
+          >
             <div className="w-full bg-slate-800/80 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700/60">
               <motion.div
                 className="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full shadow-sm shadow-emerald-500/30"

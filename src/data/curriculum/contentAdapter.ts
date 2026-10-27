@@ -146,6 +146,9 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
       { id: 'opt-true', text: 'True' },
       { id: 'opt-false', text: 'False' }
     ];
+    if (typeof correctBoolean === 'boolean') {
+      correctOptionId = correctBoolean ? 'opt-true' : 'opt-false';
+    }
   }
 
   // --- MULTIPLE_CHOICE, LISTEN_CHOOSE, SCENARIO, IMAGE_LABEL ---

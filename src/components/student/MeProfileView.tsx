@@ -8,6 +8,7 @@ import { CurriculumStrandsTab } from '../subject/CurriculumStrandsTab.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { parentService } from '../../services/parentService.js';
 import { ParentGate } from '../common/ParentGate.js';
+import { purgeAllLocalLearnerData } from '../../services/onboardingStorage.js';
 
 interface Props {
   student: StudentProfile;
@@ -98,6 +99,7 @@ export const MeProfileView: React.FC<Props> = ({
       setIsDeleting(true);
       sound.playClick();
       await cbeApi.deleteLearnerData(student.userId || student.id);
+      purgeAllLocalLearnerData();
       setDeleteSuccess(true);
       setTimeout(() => {
         onLogout();

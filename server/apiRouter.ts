@@ -667,9 +667,11 @@ apiRouter.post('/learning/process-review', async (req: Request, res: Response) =
 // -------------------------------------------------------------
 // Privacy & Data Deletion Path (COPPA / Kenya Data Protection Act)
 // -------------------------------------------------------------
+const mergedAnonymousPairs = new Set<string>();
+
 apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
   try {
-    const { learnerId } = req.body;
+    const { learnerId } = req.body || {};
     const callerUser = req.user;
     const targetId = learnerId || callerUser?.id;
 
@@ -677,14 +679,34 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Target learner ID is required for deletion' });
     }
 
+    if (!callerUser && !isDemoAuthEnabled()) {
+      return res.status(401).json({ error: 'Authentication required to delete learner data' });
+    }
+
+    const students = cbeDb.getAllStudents();
+    const targetStudent = students.find(s => s.id === targetId || s.userId === targetId);
+
     // Security Authorization Check:
-    // If authenticated, caller must be self, linked parent, or admin.
+    // Caller must be self, linked parent of the target child, or admin.
     if (callerUser) {
-      const isSelf = callerUser.id === targetId || callerUser.studentProfileId === targetId;
+      const isSelf =
+        callerUser.id === targetId ||
+        callerUser.studentProfileId === targetId ||
+        Boolean(targetStudent && callerUser.id === targetStudent.userId);
       const isAdmin = callerUser.role === 'ADMIN';
-      const isParent = callerUser.role === 'PARENT';
-      if (!isSelf && !isAdmin && !isParent) {
-        return res.status(403).json({ error: "Unauthorized: You may only delete your own or your child's data." });
+      const parentProfile = cbeDb.getParentProfile(callerUser.id);
+      const isLinkedParent =
+        callerUser.role === 'PARENT' &&
+        Boolean(
+          (targetStudent && targetStudent.parentUserId === callerUser.id) ||
+          parentProfile?.childrenStudentIds?.includes(targetId) ||
+          (targetStudent && parentProfile?.childrenStudentIds?.includes(targetStudent.id))
+        );
+
+      if (!isSelf && !isAdmin && !isLinkedParent) {
+        return res.status(403).json({
+          error: "Unauthorized: You may only delete your own or your linked child's data."
+        });
       }
     }
 
@@ -701,9 +723,7 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
       }
     }
 
-    // In-memory demo fallback cleanup
-    const students = cbeDb.getAllStudents();
-    const targetStudent = students.find(s => s.id === targetId || s.userId === targetId);
+    // In-memory fallback cleanup
     if (targetStudent) {
       cbeDb.updateStudent(targetStudent.id, {
         xp: 0,
@@ -727,14 +747,170 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
   }
 });
 
+// Consent Withdrawal Endpoint (Kenya Data Protection Act Section 32 & 40)
+apiRouter.post('/privacy/withdraw-consent', async (req: Request, res: Response) => {
+  try {
+    const { learnerId, reason } = req.body || {};
+    const callerUser = req.user;
+    const targetId = learnerId || callerUser?.id;
+
+    if (!targetId) {
+      return res.status(400).json({ error: 'Target user or learner ID is required to withdraw consent' });
+    }
+
+    if (!callerUser && !isDemoAuthEnabled()) {
+      return res.status(401).json({ error: 'Authentication required to withdraw consent' });
+    }
+
+    const students = cbeDb.getAllStudents();
+    const targetStudent = students.find(s => s.id === targetId || s.userId === targetId);
+
+    if (callerUser) {
+      const isSelf =
+        callerUser.id === targetId ||
+        callerUser.studentProfileId === targetId ||
+        Boolean(targetStudent && callerUser.id === targetStudent.userId);
+      const isAdmin = callerUser.role === 'ADMIN';
+      const parentProfile = cbeDb.getParentProfile(callerUser.id);
+      const isLinkedParent =
+        callerUser.role === 'PARENT' &&
+        Boolean(
+          (targetStudent && targetStudent.parentUserId === callerUser.id) ||
+          parentProfile?.childrenStudentIds?.includes(targetId) ||
+          (targetStudent && parentProfile?.childrenStudentIds?.includes(targetStudent.id))
+        );
+
+      if (!isSelf && !isAdmin && !isLinkedParent) {
+        return res.status(403).json({
+          error: "Unauthorized: Only the account owner, linked parent, or admin may withdraw consent."
+        });
+      }
+    }
+
+    if (targetStudent) {
+      cbeDb.updateStudent(targetStudent.id, {
+        xp: 0,
+        coins: 0,
+        level: 1,
+        hearts: 5,
+        streakDays: 0,
+        completedMissionIds: [],
+        badges: []
+      });
+    }
+
+    const targetUser = cbeDb.findUserById(targetStudent?.userId || targetId);
+    if (targetUser) {
+      targetUser.consentAgreedAt = undefined;
+      targetUser.consentVersion = undefined;
+    }
+
+    return res.json({
+      success: true,
+      consentWithdrawn: true,
+      dataPurged: true,
+      targetId,
+      reason: reason || 'Parent/guardian consent withdrawn',
+      withdrawnAt: new Date().toISOString()
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// Account Recovery Endpoint (Rate-limited, non-enumerating, honest email status)
+apiRouter.post('/auth/recover', authRateLimiter, async (req: Request, res: Response) => {
+  try {
+    const { email } = req.body || {};
+    if (!email || typeof email !== 'string' || !isValidEmail(email.trim())) {
+      return res.status(400).json({ error: 'A valid email address is required for account recovery' });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = cbeDb.findUserByEmail(normalizedEmail);
+    let emailDispatched = false;
+    let emailStatus = 'NOT_CONFIGURED';
+
+    if (existingUser) {
+      const emailAdapter = getEmailAdapter();
+      if (emailAdapter.isConfigured()) {
+        const sendRes = await emailAdapter.send({
+          to: normalizedEmail,
+          subject: 'Jifuno Account Recovery Instructions',
+          html: `<p>Hello ${escapeHtml(existingUser.name)},</p><p>A password recovery request was received for your Jifuno account. If you initiated this request, please sign in or contact privacy@jifuno.ac.ke.</p>`,
+          idempotencyKey: `recover-${normalizedEmail}-${new Date().toISOString().slice(0, 13)}`,
+          category: 'transactional_recovery'
+        });
+        emailDispatched = sendRes.delivered;
+        emailStatus = sendRes.status;
+      }
+    }
+
+    return res.json({
+      success: true,
+      emailDispatched,
+      emailStatus,
+      message: 'If an account matches that email address, recovery instructions have been processed.'
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
 // -------------------------------------------------------------
 // Anonymous to Real Account Progress Merging
 // -------------------------------------------------------------
 apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
   try {
-    const { anonLearnerId, targetLearnerId } = req.body;
+    const { anonLearnerId, targetLearnerId } = req.body || {};
     if (!anonLearnerId || !targetLearnerId) {
       return res.status(400).json({ error: 'anonLearnerId and targetLearnerId are required' });
+    }
+
+    if (anonLearnerId === targetLearnerId) {
+      return res.status(400).json({ error: 'anonLearnerId and targetLearnerId must be distinct' });
+    }
+
+    const callerUser = req.user;
+    if (!callerUser && !isDemoAuthEnabled()) {
+      return res.status(401).json({ error: 'Authentication required to merge anonymous progress' });
+    }
+
+    const targetStudent = cbeDb.getAllStudents().find(
+      s => s.id === targetLearnerId || s.userId === targetLearnerId
+    );
+
+    if (callerUser) {
+      const isSelf =
+        callerUser.id === targetLearnerId ||
+        callerUser.studentProfileId === targetLearnerId ||
+        Boolean(targetStudent && callerUser.id === targetStudent.userId);
+      const isAdmin = callerUser.role === 'ADMIN';
+      const parentProfile = cbeDb.getParentProfile(callerUser.id);
+      const isLinkedParent =
+        callerUser.role === 'PARENT' &&
+        Boolean(
+          (targetStudent && targetStudent.parentUserId === callerUser.id) ||
+          parentProfile?.childrenStudentIds?.includes(targetLearnerId) ||
+          (targetStudent && parentProfile?.childrenStudentIds?.includes(targetStudent.id))
+        );
+
+      if (!isSelf && !isAdmin && !isLinkedParent && !isDemoAuthEnabled()) {
+        return res.status(403).json({
+          error: 'Forbidden: You may only merge guest progress into your own or your linked child account.'
+        });
+      }
+    }
+
+    const mergeKey = `${anonLearnerId}->${targetLearnerId}`;
+    if (mergedAnonymousPairs.has(mergeKey)) {
+      return res.json({
+        success: true,
+        alreadyMerged: true,
+        merged_from: anonLearnerId,
+        merged_to: targetLearnerId,
+        message: 'Anonymous progress was already merged (idempotent no-op)'
+      });
     }
 
     if (isSupabaseConfigured()) {
@@ -744,6 +920,7 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
           p_target_learner_id: targetLearnerId
         });
         if (!error && data) {
+          mergedAnonymousPairs.add(mergeKey);
           return res.json({ success: true, result: data });
         }
       } catch (rpcErr) {
@@ -751,8 +928,32 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
       }
     }
 
+    // In-memory idempotent merge between anonStudent and targetStudent if both exist
+    const anonStudent = cbeDb.getAllStudents().find(
+      s => s.id === anonLearnerId || s.userId === anonLearnerId
+    );
+    if (anonStudent && targetStudent && anonStudent.id !== targetStudent.id) {
+      const mergedMissions = Array.from(
+        new Set([...(targetStudent.completedMissionIds || []), ...(anonStudent.completedMissionIds || [])])
+      );
+      cbeDb.updateStudent(targetStudent.id, {
+        xp: (targetStudent.xp || 0) + (anonStudent.xp || 0),
+        coins: (targetStudent.coins || 0) + (anonStudent.coins || 0),
+        streakDays: Math.max(targetStudent.streakDays || 0, anonStudent.streakDays || 0),
+        completedMissionIds: mergedMissions
+      });
+      cbeDb.updateStudent(anonStudent.id, {
+        xp: 0,
+        coins: 0,
+        completedMissionIds: []
+      });
+    }
+
+    mergedAnonymousPairs.add(mergeKey);
+
     return res.json({
       success: true,
+      alreadyMerged: false,
       merged_from: anonLearnerId,
       merged_to: targetLearnerId,
       message: 'Anonymous progress merged successfully'
@@ -1110,11 +1311,17 @@ function checkIsAdmin(req?: Request): boolean {
   return false;
 }
 
-apiRouter.get('/admin/questions', (_req: Request, res: Response) => {
+apiRouter.get('/admin/questions', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   res.json({ questions: cbeDb.getAllQuestions() });
 });
 
 apiRouter.post('/admin/questions', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   const newQ = req.body as Question;
   if (!newQ.prompt || !newQ.subStrandId) {
     return res.status(400).json({ error: 'Prompt and SubStrand are required' });
@@ -1126,6 +1333,9 @@ apiRouter.post('/admin/questions', (req: Request, res: Response) => {
 });
 
 apiRouter.put('/admin/questions/:id/status', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   const { status } = req.body as { status: ContentStatus };
   const updated = cbeDb.updateQuestion(paramStr(req.params.id), { contentStatus: status });
   if (!updated) return res.status(404).json({ error: 'Question not found' });
@@ -1914,7 +2124,8 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
         strong_topics: [
           { topic: 'substrand-place-value', accuracy_pct: 95.0, attempts: 14 }
         ],
-        email_sent: true
+        email_sent: false,
+        email_status: 'NOT_CONFIGURED'
       }
     });
   } catch (err: any) {

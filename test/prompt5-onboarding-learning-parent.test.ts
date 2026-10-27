@@ -17,7 +17,8 @@ import {
   mergeGuestProgressIntoProfile,
   clearPersistedUserProfile,
   savePersistedUserProfile,
-  getPersistedUserProfile
+  getPersistedUserProfile,
+  purgeAllLocalLearnerData
 } from '../src/services/onboardingStorage.js';
 import { getCurriculumGrade, getCurriculumGrades } from '../src/data/curriculum/index.js';
 import { generateParentGateChallenge, verifyParentGateAnswer } from '../src/utils/parentGate.js';
@@ -137,6 +138,12 @@ console.log('\n--- 1. Onboarding Flow & Grade Configuration ---');
   testAssert(merged.coins === 30, 'Merged student profile includes guest coins (10 base + 20 guest = 30)');
   testAssert(merged.completedMissionIds.includes('quest-g4-math-place-value'), 'Merged student profile includes guest completed missions');
   testAssert(merged.streakDays >= 1, 'Merged student profile credits active streak');
+
+  // Idempotent second merge call (e.g. on sign-in or parent-link) must NOT duplicate XP or coins
+  const mergedAgain = mergeGuestProgressIntoProfile(merged);
+  testAssert(mergedAgain.xp === 40, 'Repeated mergeGuestProgressIntoProfile call does not duplicate XP (remains 40)');
+  testAssert(mergedAgain.coins === 30, 'Repeated mergeGuestProgressIntoProfile call does not duplicate coins (remains 30)');
+  testAssert(mergedAgain.completedMissionIds.length === 1, 'Repeated mergeGuestProgressIntoProfile call does not duplicate completedMissionIds');
 }
 
 // -----------------------------------------------------------------------------
@@ -387,6 +394,15 @@ console.log('\n--- 5. Account Switching & Data Isolation ---');
   testAssert(loadedB.studentProfile?.gradeId === 'grade-5', 'Child B grade is grade-5 (isolated from child A grade-3)');
   testAssert(loadedB.studentProfile?.xp === 50, 'Child B XP is 50 (isolated from child A 250 XP)');
   testAssert(localStorage.getItem('jifuno_hearts') === '5', 'Child B has fresh 5 hearts');
+
+  // Full deletion / consent withdrawal purges all local state and offline queues
+  localStorage.setItem('jifuno_offline_attempts_queue', JSON.stringify([{ id: 'att-1' }]));
+  localStorage.setItem('jifuno_offline_reports_queue', JSON.stringify([{ id: 'rep-1' }]));
+  purgeAllLocalLearnerData();
+  testAssert(getPersistedUserProfile().user === null, 'purgeAllLocalLearnerData wipes persisted user');
+  testAssert(localStorage.getItem('jifuno_offline_attempts_queue') === null, 'purgeAllLocalLearnerData wipes offline attempts queue');
+  testAssert(localStorage.getItem('jifuno_offline_reports_queue') === null, 'purgeAllLocalLearnerData wipes offline reports queue');
+  testAssert(getOnboardingState().hasCompletedOnboarding === false, 'purgeAllLocalLearnerData resets onboarding completion state');
 }
 
 // -----------------------------------------------------------------------------

@@ -5,7 +5,7 @@ import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AVATARS } from '../../utils/avatars.js';
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
-import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
+import { signInWithEmail, signUpWithEmail, resetPasswordForEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
@@ -714,9 +714,32 @@ export const LoginPage: React.FC<Props> = ({
                         />
                         <span>Remember on this device</span>
                       </label>
-                      <span className="text-emerald-400/80 hover:text-emerald-300 cursor-pointer">
-                        Need help?
-                      </span>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          sound.playClick();
+                          setErrorMsg(null);
+                          setSuccessMsg(null);
+                          const targetEmail = loginEmail.trim();
+                          if (!targetEmail) {
+                            setErrorMsg('Enter your account email above, then tap "Forgot Password?" to recover your account.');
+                            return;
+                          }
+                          if (isSupabaseConfigured()) {
+                            const { error } = await resetPasswordForEmail(targetEmail);
+                            if (error) {
+                              setErrorMsg(error.message || 'Unable to send password recovery email.');
+                            } else {
+                              setSuccessMsg('If an account exists for that email, a password recovery link has been sent.');
+                            }
+                          } else {
+                            setSuccessMsg('Account recovery requested. Contact privacy@jifuno.ac.ke or use your 4-digit Parent PIN.');
+                          }
+                        }}
+                        className="text-emerald-400/80 hover:text-emerald-300 cursor-pointer underline"
+                      >
+                        Forgot Password?
+                      </button>
                     </div>
 
                     <button

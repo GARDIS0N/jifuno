@@ -22,7 +22,7 @@ export interface EmailMessage {
   text?: string;
   from?: string;
   idempotencyKey?: string;
-  category?: 'administrative_report' | 'learner_summary';
+  category?: 'administrative_report' | 'learner_summary' | 'transactional_recovery';
 }
 
 export type EmailDeliveryStatus =
