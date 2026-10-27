@@ -64,11 +64,26 @@ export async function signUpWithEmail(email: string, password: string, userData?
   if (!isSupabaseConfigured()) {
     return { data: null, error: new Error('Supabase is not configured') };
   }
+  const safeMetadata: Record<string, any> = { ...(userData || {}) };
+  if (typeof safeMetadata.role === 'string' && safeMetadata.role.toLowerCase().trim() === 'admin') {
+    safeMetadata.role = 'STUDENT';
+  }
+  if (!safeMetadata.anonymous_learner_id) {
+    try {
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('jifuno_onboarding_state') : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.anonymousUserId === 'string' && /^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(parsed.anonymousUserId)) {
+          safeMetadata.anonymous_learner_id = parsed.anonymousUserId;
+        }
+      }
+    } catch (_) {}
+  }
   return supabase.auth.signUp({
     email,
     password,
     options: {
-      data: userData
+      data: safeMetadata
     }
   });
 }
@@ -125,10 +140,14 @@ export async function linkAnonymousAccount(email: string, password: string, meta
     return { data: null, error: new Error('Supabase is not configured') };
   }
   try {
+    const safeMetadata: Record<string, any> = { ...(metadata || {}) };
+    if (typeof safeMetadata.role === 'string' && safeMetadata.role.toLowerCase().trim() === 'admin') {
+      safeMetadata.role = 'STUDENT';
+    }
     return await supabase.auth.updateUser({
       email,
       password,
-      data: metadata
+      data: safeMetadata
     });
   } catch (err: any) {
     return { data: null, error: err };
@@ -140,13 +159,42 @@ export async function linkAnonymousAccount(email: string, password: string, meta
  * to a target registered learner ID via database function.
  */
 export async function mergeAnonymousProgress(anonLearnerId: string, targetLearnerId: string) {
+  if (
+    typeof anonLearnerId !== 'string' ||
+    typeof targetLearnerId !== 'string' ||
+    !anonLearnerId.trim() ||
+    !targetLearnerId.trim()
+  ) {
+    return { success: false, error: 'Invalid input: anonLearnerId and targetLearnerId are required.' };
+  }
+
+  const cleanSource = anonLearnerId.trim();
+  const cleanTarget = targetLearnerId.trim();
+
+  if (cleanSource === cleanTarget) {
+    return { success: false, error: 'Self-merge rejected: source and target learner IDs must be distinct.' };
+  }
+
+  if (
+    /^student-/i.test(cleanSource) ||
+    /^user-/i.test(cleanSource) ||
+    /^usr-/i.test(cleanSource) ||
+    /^stu-/i.test(cleanSource) ||
+    !/^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(cleanSource)
+  ) {
+    return {
+      success: false,
+      error: 'Unauthorized source ID: source must be a valid anonymous guest session identifier.'
+    };
+  }
+
   if (!isSupabaseConfigured()) {
-    return { success: true, message: 'Local/mock progress merged' };
+    return { success: true, message: 'Local/mock progress merged', merged_from: cleanSource, merged_to: cleanTarget };
   }
   try {
     const { data, error } = await supabase.rpc('merge_anonymous_progress', {
-      p_anon_learner_id: anonLearnerId,
-      p_target_learner_id: targetLearnerId
+      p_anon_learner_id: cleanSource,
+      p_target_learner_id: cleanTarget
     });
     if (error) throw error;
     return data;

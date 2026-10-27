@@ -11,6 +11,7 @@
  *     REQUIRE_VERIFIED_LEGAL_IDENTITY=true): Fails closed with exit code 1 unless all four
  *     verified legal identity environment variables are set and free of PENDING/IN PROGRESS.
  */
+import path from 'node:path';
 import {
   LEGAL_VERSION,
   LAST_UPDATED_DATE,
@@ -22,61 +23,118 @@ import {
   legalContactLine
 } from '../src/content/legal/constants.js';
 
-const args = new Set(process.argv.slice(2));
-const isStrictReleaseGate =
-  args.has('--strict-release') ||
-  process.env.PRODUCTION_RELEASE === 'true' ||
-  process.env.REQUIRE_VERIFIED_LEGAL_IDENTITY === 'true';
-
-console.log('⚖️  Auditing Legal Configuration & Compliance...\n');
-
-const entity = getLegalEntityName();
-const email = getLegalContactEmail();
-const address = getLegalAddress();
-const odpc = getOdpcRegistrationNumber();
-const verifiedComplete = isLegalIdentityComplete();
-
-console.log(`  Legal Version:             ${LEGAL_VERSION}`);
-console.log(`  Last Updated:              ${LAST_UPDATED_DATE}`);
-console.log(`  Legal Entity:              ${entity}`);
-console.log(`  Contact Email:             ${email}`);
-console.log(`  Physical Address:          ${address}`);
-console.log(`  ODPC Registration:         ${odpc}`);
-console.log(`  Verified Owner Identity:   ${verifiedComplete ? 'YES (Verified)' : 'NO (BLOCKED — OWNER INPUT REQUIRED)'}`);
-console.log(`  Single Contact Line:       ${legalContactLine()}\n`);
-
-const combined = `${entity} ${email} ${address} ${odpc}`.toUpperCase();
-const hasTodoOrPlaceholder =
-  combined.includes('TODO') ||
-  combined.includes('PLACEHOLDER') ||
-  combined.includes('XXXXX');
-const hasPendingFallback =
-  combined.includes('PENDING') ||
-  combined.includes('IN PROGRESS') ||
-  !verifiedComplete;
-
-if (hasTodoOrPlaceholder) {
-  console.error('❌ [LEGAL CONFIG ERROR]: Explicit TODO or PLACEHOLDER marker detected in legal metadata!');
-  console.error('   Configure VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_CONTACT_EMAIL, VITE_LEGAL_ADDRESS, and VITE_ODPC_REGISTRATION_NUMBER.');
-  process.exit(1);
+export interface LegalConfigEvaluation {
+  passed: boolean;
+  strictRelease: boolean;
+  verifiedComplete: boolean;
+  hasTodoOrPlaceholder: boolean;
+  hasPendingFallback: boolean;
+  entity: string;
+  email: string;
+  address: string;
+  odpc: string;
+  errors: string[];
+  warnings: string[];
 }
 
-if (hasPendingFallback) {
-  if (isStrictReleaseGate) {
-    console.error('❌ [PRODUCTION RELEASE GATE BLOCKED]: Verified legal identity is incomplete.');
-    console.error('   Fallback values ("Registration in progress" / "ODPC/CR/PENDING") cannot be shipped as verified legal identity.');
+export function verifyLegalConfiguration(options?: { strictRelease?: boolean }): LegalConfigEvaluation {
+  const args = new Set(process.argv.slice(2));
+  const strictRelease =
+    options?.strictRelease ??
+    (args.has('--strict-release') ||
+      process.env.PRODUCTION_RELEASE === 'true' ||
+      process.env.REQUIRE_VERIFIED_LEGAL_IDENTITY === 'true');
+
+  const entity = getLegalEntityName();
+  const email = getLegalContactEmail();
+  const address = getLegalAddress();
+  const odpc = getOdpcRegistrationNumber();
+  const verifiedComplete = isLegalIdentityComplete();
+
+  const combined = `${entity} ${email} ${address} ${odpc}`.toUpperCase();
+  const hasTodoOrPlaceholder =
+    combined.includes('TODO') ||
+    combined.includes('PLACEHOLDER') ||
+    combined.includes('XXXXX');
+  const hasPendingFallback =
+    combined.includes('PENDING') ||
+    combined.includes('IN PROGRESS') ||
+    !verifiedComplete;
+
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  if (hasTodoOrPlaceholder) {
+    errors.push(
+      'Explicit TODO or PLACEHOLDER marker detected in legal metadata. Configure VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_CONTACT_EMAIL, VITE_LEGAL_ADDRESS, and VITE_ODPC_REGISTRATION_NUMBER.'
+    );
+  }
+
+  if (hasPendingFallback) {
+    if (strictRelease) {
+      errors.push(
+        'Verified legal identity is incomplete: [PENDING ...] fallback values cannot be shipped in a strict production release. Set VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_CONTACT_EMAIL, VITE_LEGAL_ADDRESS, and VITE_ODPC_REGISTRATION_NUMBER.'
+      );
+    } else {
+      warnings.push(
+        'Legal disclosures currently use transparent pending fallbacks. Set VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_CONTACT_EMAIL, VITE_LEGAL_ADDRESS, and VITE_ODPC_REGISTRATION_NUMBER and run `npm run check:legal:strict` or `npm run build:release` before public launch.'
+      );
+    }
+  }
+
+  return {
+    passed: errors.length === 0,
+    strictRelease,
+    verifiedComplete,
+    hasTodoOrPlaceholder,
+    hasPendingFallback,
+    entity,
+    email,
+    address,
+    odpc,
+    errors,
+    warnings
+  };
+}
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+
+if (isMain) {
+  console.log('⚖️  Auditing Legal Configuration & Compliance...\n');
+  const evaluation = verifyLegalConfiguration();
+
+  console.log(`  Legal Version:             ${LEGAL_VERSION}`);
+  console.log(`  Last Updated:              ${LAST_UPDATED_DATE}`);
+  console.log(`  Legal Entity:              ${evaluation.entity}`);
+  console.log(`  Contact Email:             ${evaluation.email}`);
+  console.log(`  Physical Address:          ${evaluation.address}`);
+  console.log(`  ODPC Registration:         ${evaluation.odpc}`);
+  console.log(`  Strict Release Mode:       ${evaluation.strictRelease ? 'YES (ENFORCED)' : 'NO (DEV / PREVIEW)'}`);
+  console.log(
+    `  Verified Owner Identity:   ${evaluation.verifiedComplete ? 'YES (Verified)' : 'NO (BLOCKED — OWNER INPUT REQUIRED)'}`
+  );
+  console.log(`  Single Contact Line:       ${legalContactLine()}\n`);
+
+  if (!evaluation.passed) {
+    for (const err of evaluation.errors) {
+      console.error(`❌ [PRODUCTION RELEASE GATE BLOCKED]: ${err}`);
+    }
     console.error('   Required owner environment variables before public production release:');
     console.error('     1. VITE_LEGAL_ENTITY_NAME (e.g. "Jifuno Learning Ltd.")');
     console.error('     2. VITE_LEGAL_CONTACT_EMAIL (e.g. "privacy@jifuno.ke")');
     console.error('     3. VITE_LEGAL_ADDRESS (Verified physical/postal address in Kenya)');
     console.error('     4. VITE_ODPC_REGISTRATION_NUMBER (Verified ODPC Data Controller registration number)');
     process.exit(1);
-  } else {
-    console.warn('⚠️  [OWNER ACTION REQUIRED BEFORE PUBLIC LAUNCH]:');
-    console.warn('   Legal disclosures currently use transparent pending fallbacks ("Registration in progress" / "ODPC/CR/PENDING").');
-    console.warn('   Set VITE_LEGAL_ENTITY_NAME, VITE_LEGAL_CONTACT_EMAIL, VITE_LEGAL_ADDRESS, and VITE_ODPC_REGISTRATION_NUMBER');
-    console.warn('   and run `npx tsx scripts/check_legal_config.ts --strict-release` before public launch.');
   }
-} else {
-  console.log('✅ Verified legal identity metadata is complete with zero placeholders or pending markers.');
+
+  if (evaluation.warnings.length > 0) {
+    for (const warn of evaluation.warnings) {
+      console.warn(`⚠️  [OWNER ACTION REQUIRED BEFORE PUBLIC LAUNCH]: ${warn}`);
+    }
+  } else {
+    console.log('✅ Verified legal identity metadata is complete with zero placeholders or pending markers.');
+  }
 }
+

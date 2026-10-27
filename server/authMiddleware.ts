@@ -26,6 +26,43 @@ export function toAppRole(role?: string): UserRole {
   return 'STUDENT';
 }
 
+export interface TrustedRoleResolutionInput {
+  dbProfileRole?: string | null;
+  hasAdminRoleRecord?: boolean;
+  appMetadataRole?: string | null;
+  userMetadataRole?: string | null;
+}
+
+/**
+ * Resolves the application UserRole from trusted sources only.
+ * CRITICAL SECURITY INVARIANT:
+ * - 'ADMIN' is ONLY granted when verified by a server-controlled authority:
+ *   1. public.profiles.role === 'admin'
+ *   2. membership in public.admin_roles (hasAdminRoleRecord === true)
+ *   3. auth.users.raw_app_meta_data.role === 'admin' (app_metadata is server-only in Supabase)
+ * - Editable client user_metadata (userMetadataRole) can NEVER grant 'ADMIN'.
+ */
+export function resolveTrustedAppRole(input: TrustedRoleResolutionInput): UserRole {
+  const dbRole = (input.dbProfileRole || '').toLowerCase().trim();
+  const appMetaRole = (input.appMetadataRole || '').toLowerCase().trim();
+  const userMetaRole = (input.userMetadataRole || '').toLowerCase().trim();
+
+  if (dbRole === 'admin' || input.hasAdminRoleRecord === true || appMetaRole === 'admin') {
+    return 'ADMIN';
+  }
+
+  if (dbRole === 'parent') return 'PARENT';
+  if (dbRole === 'teacher') return 'TEACHER';
+  if (dbRole === 'learner' || dbRole === 'student') return 'STUDENT';
+
+  // Fallback for initial profile creation before dbProfile row exists:
+  // ONLY allow non-privileged roles ('PARENT', 'TEACHER', 'STUDENT') from user_metadata.
+  // Any 'admin' claim in user_metadata is untrusted and downgraded to 'STUDENT'.
+  if (userMetaRole === 'parent') return 'PARENT';
+  if (userMetaRole === 'teacher') return 'TEACHER';
+  return 'STUDENT';
+}
+
 export function toDbRole(role: UserRole): 'learner' | 'parent' | 'teacher' | 'admin' {
   if (role === 'PARENT') return 'parent';
   if (role === 'TEACHER') return 'teacher';
@@ -105,6 +142,7 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
     const sbUser = userData.user;
     const userId = sbUser.id;
     const meta = sbUser.user_metadata || {};
+    const appMeta = sbUser.app_metadata || {};
 
     // Query public.profiles using the user-scoped client (honors RLS: id = auth.uid())
     const { data: dbProfile } = await client
@@ -113,8 +151,20 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
       .eq('id', userId)
       .maybeSingle();
 
-    // Map profile/metadata into App types
-    const appRole = toAppRole(dbProfile?.role || meta.role);
+    // Query public.admin_roles using the user-scoped client (honors RLS: user_id = auth.uid())
+    const { data: adminRoleRow } = await client
+      .from('admin_roles')
+      .select('user_id, role')
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    // Map profile/metadata into App types using ONLY trusted authorities for ADMIN
+    const appRole = resolveTrustedAppRole({
+      dbProfileRole: dbProfile?.role,
+      hasAdminRoleRecord: Boolean(adminRoleRow && adminRoleRow.role),
+      appMetadataRole: appMeta.role,
+      userMetadataRole: meta.role
+    });
     const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split('@')[0] || 'Learner';
     const gradeId = dbProfile?.grade_id || meta.gradeId || 'grade-4';
     const schoolName = dbProfile?.school_name || meta.schoolName || 'Primary School';
@@ -180,12 +230,13 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
     req.studentProfile = studentProfile;
     req.supabaseUser = sbUser;
 
-    // If profile didn't exist in Supabase DB yet, create it under RLS
+    // If profile didn't exist in Supabase DB yet, create it under RLS (never self-inserting 'admin')
     if (!dbProfile) {
+      const safeInitialDbRole = appRole === 'ADMIN' ? 'learner' : toDbRole(appRole);
       try {
         await client.from('profiles').insert({
           id: userId,
-          role: toDbRole(appRole),
+          role: safeInitialDbRole,
           display_name: displayName,
           grade_id: gradeId,
           school_name: schoolName,

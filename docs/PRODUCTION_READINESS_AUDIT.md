@@ -69,3 +69,37 @@
 3. **Vercel Environment Variable Inventory (`prj_ZFLuBv0jFClzUxnYEYwPJTAOmckd`)**:
    - **Configured**: `CRON_SECRET`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_BOT_TOKEN`, `ENABLE_AI_QUESTION_GENERATION`, `SUPABASE_ANON_KEY`, `SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_SUPABASE_URL`, `ALLOWED_ORIGIN`, `ALLOWED_ORIGINS`, `APP_URL`, `GEMINI_API_KEY`.
    - **Action Needed Before Production Cutover**: Add `SUPABASE_SERVICE_ROLE_KEY` (for server-side privileged cron/persistence routes) and the 4 verified legal identity variables (`VITE_LEGAL_ENTITY_NAME`, `VITE_LEGAL_CONTACT_EMAIL`, `VITE_LEGAL_ADDRESS`, `VITE_ODPC_REGISTRATION_NUMBER`).
+
+---
+
+## 4. Development vs. Production Release Build Gates
+
+| Mode | Command | Legal Gate Behaviour | Digital Asset Links Gate |
+| :--- | :--- | :--- | :--- |
+| **Development / Preview Build** | `npm run build` or `npm run build:dev` | Runs `scripts/check_legal_config.ts` in warning mode if `PRODUCTION_RELEASE` is not `'true'`. Fails on explicit `TODO`/`PLACEHOLDER`, warns on `[PENDING ...]` fallback values. | Local schema checked via `verifyLocalAssetLinks()` in test suite. |
+| **Strict Production Release Build** | `npm run build:release` or `PRODUCTION_RELEASE=true npm run build` | Invokes `scripts/check_legal_config.ts --strict-release` (`npm run check:legal:strict`). **Fails closed (`exit 1`)** if any of `VITE_LEGAL_ENTITY_NAME`, `VITE_LEGAL_CONTACT_EMAIL`, `VITE_LEGAL_ADDRESS`, or `VITE_ODPC_REGISTRATION_NUMBER` is missing or contains `[PENDING` / `IN PROGRESS`. | Run `npm run verify:assetlinks` and `npm run verify:assetlinks:remote`. **Fails closed (`exit 1`)** whenever `productionReady` is `false` (including when the Play App Signing SHA-256 fingerprint is still a placeholder). |
+
+---
+
+## 5. Staging Migration & Backup/Restore Procedure (Before Production Application)
+
+> **IMPORTANT:** Do **not** apply `20261027000001_audit_security_and_merge_hardening.sql` or `20261027000002_complete_schema_and_rpc_alignment.sql` directly to production until verified in a staging Supabase project with a tested backup and restore snapshot.
+
+1. **Pre-Migration Encrypted Snapshot**:
+   ```bash
+   npm run db:backup
+   ```
+   Verify the generated snapshot manifest and SHA-256 checksums under `backups/<timestamp>/manifest.json`.
+2. **Apply Migrations to Staging Project First**:
+   - Execute `supabase/migrations/20261027000001_audit_security_and_merge_hardening.sql` and `supabase/migrations/20261027000002_complete_schema_and_rpc_alignment.sql` against the staging database.
+   - Verify that:
+     - `public.is_admin()` returns `false` for an authenticated user whose `user_metadata.role` is `'admin'` when they lack a `public.profiles.role = 'admin'` or `public.admin_roles` entry.
+     - Ordinary users receive SQLSTATE `42501` if they attempt `UPDATE public.profiles SET role = 'admin'` or `INSERT INTO public.admin_roles`.
+     - `public.merge_anonymous_progress` rejects self-merges (`22023`), registered learner source IDs (`42501`), and missing/mismatched source ownership proofs (`42501`).
+3. **Verify Restore Drill on Staging**:
+   ```bash
+   npx tsx scripts/restore_db.ts --dry-run backups/<timestamp>
+   ```
+4. **Controlled Production Application**:
+   - Only after staging verification and owner sign-off, apply the two migrations during a low-traffic window (02:00–04:00 EAT) and run `node scripts/health_check.mjs --live`.
+

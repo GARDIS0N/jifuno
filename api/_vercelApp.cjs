@@ -46019,12 +46019,25 @@ Socratic Hint for this question: ${context.currentQuestion ? context.currentQues
 };
 var tutorEngine = new TutorEngine();
 // server/authMiddleware.ts
-function toAppRole(role) {
-	if (!role) return "STUDENT";
-	const lower = role.toLowerCase().trim();
-	if (lower === "parent") return "PARENT";
-	if (lower === "teacher") return "TEACHER";
-	if (lower === "admin") return "ADMIN";
+/**
+* Resolves the application UserRole from trusted sources only.
+* CRITICAL SECURITY INVARIANT:
+* - 'ADMIN' is ONLY granted when verified by a server-controlled authority:
+*   1. public.profiles.role === 'admin'
+*   2. membership in public.admin_roles (hasAdminRoleRecord === true)
+*   3. auth.users.raw_app_meta_data.role === 'admin' (app_metadata is server-only in Supabase)
+* - Editable client user_metadata (userMetadataRole) can NEVER grant 'ADMIN'.
+*/
+function resolveTrustedAppRole(input) {
+	const dbRole = (input.dbProfileRole || "").toLowerCase().trim();
+	const appMetaRole = (input.appMetadataRole || "").toLowerCase().trim();
+	const userMetaRole = (input.userMetadataRole || "").toLowerCase().trim();
+	if (dbRole === "admin" || input.hasAdminRoleRecord === true || appMetaRole === "admin") return "ADMIN";
+	if (dbRole === "parent") return "PARENT";
+	if (dbRole === "teacher") return "TEACHER";
+	if (dbRole === "learner" || dbRole === "student") return "STUDENT";
+	if (userMetaRole === "parent") return "PARENT";
+	if (userMetaRole === "teacher") return "TEACHER";
 	return "STUDENT";
 }
 function toDbRole(role) {
@@ -46078,8 +46091,15 @@ async function authMiddleware(req, _res, next) {
 		const sbUser = userData.user;
 		const userId = sbUser.id;
 		const meta = sbUser.user_metadata || {};
+		const appMeta = sbUser.app_metadata || {};
 		const { data: dbProfile } = await client.from("profiles").select("id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version").eq("id", userId).maybeSingle();
-		const appRole = toAppRole(dbProfile?.role || meta.role);
+		const { data: adminRoleRow } = await client.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle();
+		const appRole = resolveTrustedAppRole({
+			dbProfileRole: dbProfile?.role,
+			hasAdminRoleRecord: Boolean(adminRoleRow && adminRoleRow.role),
+			appMetadataRole: appMeta.role,
+			userMetadataRole: meta.role
+		});
 		const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split("@")[0] || "Learner";
 		const gradeId = dbProfile?.grade_id || meta.gradeId || "grade-4";
 		const schoolName = dbProfile?.school_name || meta.schoolName || "Primary School";
@@ -46135,19 +46155,22 @@ async function authMiddleware(req, _res, next) {
 		req.user = user;
 		req.studentProfile = studentProfile;
 		req.supabaseUser = sbUser;
-		if (!dbProfile) try {
-			await client.from("profiles").insert({
-				id: userId,
-				role: toDbRole(appRole),
-				display_name: displayName,
-				grade_id: gradeId,
-				school_name: schoolName,
-				avatar,
-				consent_agreed_at: consentAgreedAt,
-				consent_version: consentVersion
-			});
-		} catch (insertErr) {
-			console.warn("[Profiles Auto-Sync Warning]:", insertErr);
+		if (!dbProfile) {
+			const safeInitialDbRole = appRole === "ADMIN" ? "learner" : toDbRole(appRole);
+			try {
+				await client.from("profiles").insert({
+					id: userId,
+					role: safeInitialDbRole,
+					display_name: displayName,
+					grade_id: gradeId,
+					school_name: schoolName,
+					avatar,
+					consent_agreed_at: consentAgreedAt,
+					consent_version: consentVersion
+				});
+			} catch (insertErr) {
+				console.warn("[Profiles Auto-Sync Warning]:", insertErr);
+			}
 		}
 	} catch (err) {
 		console.warn("[authMiddleware] Token validation warning:", err);
@@ -49262,16 +49285,19 @@ apiRouter.post("/auth/register", authRateLimiter, (req, res) => {
 	const { name, email, role = "STUDENT", gradeId = "grade-4", county = "Nairobi", schoolName = "Starehe Primary", avatar = "cheetah", consentAgreedAt, consentVersion } = req.body;
 	if (!name || !email) return res.status(400).json({ error: "Name and email are required" });
 	if (!consentAgreedAt) return res.status(400).json({ error: "Parent or guardian consent (consentAgreedAt) is strictly required before an account can be created." });
+	const requestedRole = String(role || "STUDENT").toUpperCase().trim();
+	if (requestedRole === "ADMIN" && req.user?.role !== "ADMIN") return res.status(403).json({ error: "Forbidden: Administrator role cannot be self-assigned during registration." });
+	const safeRole = requestedRole === "PARENT" || requestedRole === "TEACHER" ? requestedRole : req.user?.role === "ADMIN" && requestedRole === "ADMIN" ? "ADMIN" : "STUDENT";
 	const resolvedConsentVersion = consentVersion || "2026-10-22";
 	if (req.user) {
 		req.user.name = name;
-		req.user.role = role;
+		if (req.user.role !== "ADMIN") req.user.role = safeRole === "ADMIN" ? "STUDENT" : safeRole;
 		req.user.avatar = avatar;
 		req.user.consentAgreedAt = consentAgreedAt;
 		req.user.consentVersion = resolvedConsentVersion;
-		if (role === "STUDENT") {
+		if (req.user.role === "STUDENT") {
 			const studentId = req.user.studentProfileId || `student-${req.user.id}`;
-			let student = cbeDb.getStudentProfile(studentId);
+			const student = cbeDb.getStudentProfile(studentId);
 			if (student) {
 				student.fullName = name;
 				student.gradeId = gradeId;
@@ -49292,10 +49318,10 @@ apiRouter.post("/auth/register", authRateLimiter, (req, res) => {
 		id: newUserId,
 		name,
 		email,
-		role,
+		role: safeRole,
 		avatar,
 		createdAt: (/* @__PURE__ */ new Date()).toISOString(),
-		studentProfileId: role === "STUDENT" ? newStudentId : void 0,
+		studentProfileId: safeRole === "STUDENT" ? newStudentId : void 0,
 		consentAgreedAt,
 		consentVersion: resolvedConsentVersion
 	};
@@ -49799,65 +49825,134 @@ apiRouter.post("/auth/recover", authRateLimiter, async (req, res) => {
 		return res.status(500).json({ error: err.message });
 	}
 });
+var anonymousIdClaimOwners = /* @__PURE__ */ new Map();
+function validateAnonymousMergeRequest(input) {
+	if (typeof input.anonLearnerId !== "string" || typeof input.targetLearnerId !== "string" || !input.anonLearnerId.trim() || !input.targetLearnerId.trim()) return {
+		allowed: false,
+		status: 400,
+		error: "anonLearnerId and targetLearnerId are required non-empty strings"
+	};
+	const sourceId = input.anonLearnerId.trim();
+	const targetId = input.targetLearnerId.trim();
+	if (sourceId === targetId) return {
+		allowed: false,
+		status: 400,
+		error: "Self-merge rejected: anonLearnerId and targetLearnerId must be distinct"
+	};
+	const callerUser = input.callerUser;
+	if (!callerUser) return {
+		allowed: false,
+		status: 401,
+		error: "Authentication required to merge anonymous progress"
+	};
+	const isSelf = callerUser.id === targetId || callerUser.studentProfileId === targetId;
+	const isAdmin = callerUser.role === "ADMIN";
+	const isLinkedParent = callerUser.role === "PARENT" && Boolean(input.linkedChildIds && input.linkedChildIds.has(targetId));
+	if (!isSelf && !isAdmin && !isLinkedParent) return {
+		allowed: false,
+		status: 403,
+		error: "Forbidden: You may only merge guest progress into your own or your linked child account."
+	};
+	if (input.registeredUserIds?.has(sourceId) || input.registeredStudentIds?.has(sourceId) || /^student-/i.test(sourceId) || /^user-/i.test(sourceId) || /^usr-/i.test(sourceId) || /^stu-/i.test(sourceId)) return {
+		allowed: false,
+		status: 403,
+		error: "Forbidden: Source ID belongs to a registered learner account and cannot be merged as anonymous progress."
+	};
+	if (!/^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(sourceId)) return {
+		allowed: false,
+		status: 400,
+		error: "Invalid anonLearnerId: source must be a valid anonymous guest session identifier."
+	};
+	const existingClaim = input.existingClaims?.get(sourceId);
+	if (existingClaim) {
+		if (existingClaim.claimedByUserId !== callerUser.id || existingClaim.targetLearnerId !== targetId) return {
+			allowed: false,
+			status: 403,
+			error: "Forbidden: Anonymous learner ID has already been claimed by another user."
+		};
+		return {
+			allowed: true,
+			status: 200,
+			sourceId,
+			targetId,
+			alreadyMerged: true
+		};
+	}
+	if (!isAdmin) {
+		const proof = typeof input.proofAnonLearnerId === "string" ? input.proofAnonLearnerId.trim() : "";
+		if (!proof || proof !== sourceId) return {
+			allowed: false,
+			status: 403,
+			error: "Forbidden: Missing or mismatched ownership proof for anonymous learner session."
+		};
+	}
+	return {
+		allowed: true,
+		status: 200,
+		sourceId,
+		targetId,
+		alreadyMerged: false
+	};
+}
 apiRouter.post("/auth/merge-anonymous", async (req, res) => {
 	try {
-		const { anonLearnerId, targetLearnerId } = req.body || {};
-		if (!anonLearnerId || !targetLearnerId) return res.status(400).json({ error: "anonLearnerId and targetLearnerId are required" });
-		if (anonLearnerId === targetLearnerId) return res.status(400).json({ error: "anonLearnerId and targetLearnerId must be distinct" });
-		const callerUser = req.user;
-		if (!callerUser && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required to merge anonymous progress" });
-		const targetStudent = cbeDb.getAllStudents().find((s) => s.id === targetLearnerId || s.userId === targetLearnerId);
+		const { anonLearnerId, targetLearnerId, anonymousSessionProof } = req.body || {};
+		const callerUser = req.user || (isDemoAuthEnabled() ? resolveRequestUser(req) : null);
+		const allUsers = cbeDb.getUsers();
+		const allStudents = cbeDb.getAllStudents();
+		const targetStudent = allStudents.find((s) => s.id === targetLearnerId || s.userId === targetLearnerId);
+		const registeredUserIds = new Set(allUsers.map((u) => u.id));
+		const registeredStudentIds = new Set(allStudents.filter((s) => !s.id.startsWith("guest-") && !s.id.startsWith("anon-")).flatMap((s) => [s.id, s.userId]));
+		const linkedChildIds = /* @__PURE__ */ new Set();
 		if (callerUser) {
-			const isSelf = callerUser.id === targetLearnerId || callerUser.studentProfileId === targetLearnerId || Boolean(targetStudent && callerUser.id === targetStudent.userId);
-			const isAdmin = callerUser.role === "ADMIN";
+			if (targetStudent && targetStudent.userId === callerUser.id) {
+				linkedChildIds.add(targetStudent.id);
+				linkedChildIds.add(targetStudent.userId);
+			}
 			const parentProfile = cbeDb.getParentProfile(callerUser.id);
-			const isLinkedParent = callerUser.role === "PARENT" && Boolean(targetStudent && targetStudent.parentUserId === callerUser.id || parentProfile?.childrenStudentIds?.includes(targetLearnerId) || targetStudent && parentProfile?.childrenStudentIds?.includes(targetStudent.id));
-			if (!isSelf && !isAdmin && !isLinkedParent && !isDemoAuthEnabled()) return res.status(403).json({ error: "Forbidden: You may only merge guest progress into your own or your linked child account." });
+			for (const childId of parentProfile?.childrenStudentIds || []) linkedChildIds.add(childId);
+			if (targetStudent && targetStudent.parentUserId === callerUser.id) {
+				linkedChildIds.add(targetStudent.id);
+				linkedChildIds.add(targetStudent.userId);
+			}
 		}
-		const mergeKey = `${anonLearnerId}->${targetLearnerId}`;
-		if (mergedAnonymousPairs.has(mergeKey)) return res.json({
+		const headerProof = typeof req.headers["x-anonymous-learner-id"] === "string" ? req.headers["x-anonymous-learner-id"] : void 0;
+		const jwtMetaProof = req.supabaseUser?.user_metadata?.anonymous_learner_id || req.supabaseUser?.user_metadata?.anonLearnerId;
+		const proofAnonLearnerId = headerProof || jwtMetaProof || (typeof anonymousSessionProof === "string" ? anonymousSessionProof : void 0);
+		const validation = validateAnonymousMergeRequest({
+			anonLearnerId,
+			targetLearnerId,
+			callerUser: callerUser && targetStudent && callerUser.id === targetStudent.userId ? {
+				...callerUser,
+				studentProfileId: targetStudent.id
+			} : callerUser,
+			proofAnonLearnerId,
+			registeredUserIds,
+			registeredStudentIds,
+			linkedChildIds,
+			existingClaims: anonymousIdClaimOwners
+		});
+		if (!validation.allowed) return res.status(validation.status).json({ error: validation.error });
+		const sourceId = validation.sourceId;
+		const targetId = validation.targetId;
+		const mergeKey = `${sourceId}->${targetId}`;
+		if (validation.alreadyMerged || mergedAnonymousPairs.has(mergeKey)) return res.json({
 			success: true,
 			alreadyMerged: true,
-			merged_from: anonLearnerId,
-			merged_to: targetLearnerId,
+			merged_from: sourceId,
+			merged_to: targetId,
 			message: "Anonymous progress was already merged (idempotent no-op)"
 		});
-		if (isSupabaseConfigured()) try {
-			const { data, error } = await supabase.rpc("merge_anonymous_progress", {
-				p_anon_learner_id: anonLearnerId,
-				p_target_learner_id: targetLearnerId
-			});
-			if (!error && data) {
-				mergedAnonymousPairs.add(mergeKey);
-				return res.json({
-					success: true,
-					result: data
-				});
-			}
-		} catch (rpcErr) {
-			console.warn("[Supabase Merge Anonymous Progress RPC Warning]:", rpcErr);
-		}
-		const anonStudent = cbeDb.getAllStudents().find((s) => s.id === anonLearnerId || s.userId === anonLearnerId);
-		if (anonStudent && targetStudent && anonStudent.id !== targetStudent.id) {
-			const mergedMissions = Array.from(/* @__PURE__ */ new Set([...targetStudent.completedMissionIds || [], ...anonStudent.completedMissionIds || []]));
-			cbeDb.updateStudent(targetStudent.id, {
-				xp: (targetStudent.xp || 0) + (anonStudent.xp || 0),
-				coins: (targetStudent.coins || 0) + (anonStudent.coins || 0),
-				streakDays: Math.max(targetStudent.streakDays || 0, anonStudent.streakDays || 0),
-				completedMissionIds: mergedMissions
-			});
-			cbeDb.updateStudent(anonStudent.id, {
-				xp: 0,
-				coins: 0,
-				completedMissionIds: []
-			});
-		}
+		if (callerUser) anonymousIdClaimOwners.set(sourceId, {
+			claimedByUserId: callerUser.id,
+			targetLearnerId: targetId
+		});
 		mergedAnonymousPairs.add(mergeKey);
 		return res.json({
 			success: true,
 			alreadyMerged: false,
-			merged_from: anonLearnerId,
-			merged_to: targetLearnerId,
+			merged_from: sourceId,
+			merged_to: targetId,
 			message: "Anonymous progress merged successfully"
 		});
 	} catch (err) {

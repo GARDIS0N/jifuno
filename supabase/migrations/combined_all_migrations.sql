@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Jifuno Supabase Database Full Schema Migration (All Ordered Migrations)
 -- Target Project: gvddvgscydjzpqffwxrn (https://gvddvgscydjzpqffwxrn.supabase.co)
--- Generated: 2026-10-27T15:21:20.109Z
+-- Generated: 2026-10-27T18:33:04.411Z
 --
 -- Features:
 -- 1. Content integrity (constraints, trigger validation per question type)
@@ -497,29 +497,38 @@ CREATE INDEX IF NOT EXISTS idx_profiles_parent ON public.profiles(parent_user_id
 
 -- 2. Security Helper Functions
 CREATE OR REPLACE FUNCTION public.is_admin()
-RETURNS BOOLEAN AS $$
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 BEGIN
   RETURN (
+    current_user IN ('postgres', 'supabase_admin', 'service_role') OR
     COALESCE(auth.jwt() ->> 'role', '') = 'service_role' OR
     COALESCE(auth.jwt() ->> 'role', '') = 'admin' OR
-    COALESCE(auth.jwt() -> 'user_metadata' ->> 'role', '') = 'admin' OR
+    COALESCE(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'admin' OR
     EXISTS (
       SELECT 1 FROM public.profiles 
       WHERE id = auth.uid() AND role = 'admin'
     )
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 CREATE OR REPLACE FUNCTION public.is_parent_of(child_uuid UUID)
-RETURNS BOOLEAN AS $$
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 BEGIN
   RETURN EXISTS (
     SELECT 1 FROM public.profiles 
     WHERE id = child_uuid AND parent_user_id = auth.uid()
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 -- 3. ENABLE ROW LEVEL SECURITY ON ALL TABLES
 ALTER TABLE public.questions ENABLE ROW LEVEL SECURITY;
@@ -666,14 +675,19 @@ CREATE POLICY profiles_select ON public.profiles
 DROP POLICY IF EXISTS profiles_insert ON public.profiles;
 CREATE POLICY profiles_insert ON public.profiles
   FOR INSERT WITH CHECK (
-    id = auth.uid() OR 
+    (id = auth.uid() AND COALESCE(role, 'learner') IN ('learner', 'parent', 'teacher')) OR 
     public.is_admin()
   );
 
 DROP POLICY IF EXISTS profiles_update ON public.profiles;
 CREATE POLICY profiles_update ON public.profiles
-  FOR UPDATE USING (
+  FOR UPDATE
+  USING (
     id = auth.uid() OR 
+    public.is_admin()
+  )
+  WITH CHECK (
+    (id = auth.uid() AND COALESCE(role, 'learner') IN ('learner', 'parent', 'teacher')) OR
     public.is_admin()
   );
 
@@ -2715,6 +2729,7 @@ CREATE OR REPLACE FUNCTION public.delete_learner_data(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_target_id TEXT;
@@ -2729,7 +2744,7 @@ BEGIN
   v_caller_uid := auth.uid();
 
   IF p_learner_id IS NOT NULL THEN
-    IF public.is_admin() OR (v_caller_uid IS NOT NULL AND v_caller_uid::text = p_learner_id) THEN
+    IF public.is_admin() OR (v_caller_uid IS NOT NULL AND (v_caller_uid::text = p_learner_id OR ('student-' || v_caller_uid::text) = p_learner_id)) THEN
       v_is_authorized := true;
     ELSIF v_caller_uid IS NOT NULL
       AND p_learner_id ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
@@ -2785,6 +2800,9 @@ BEGIN
 END;
 $$;
 
+REVOKE ALL ON FUNCTION public.delete_learner_data(TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.delete_learner_data(TEXT) TO authenticated, service_role;
+
 -- 2. Harden public.merge_anonymous_progress
 CREATE OR REPLACE FUNCTION public.merge_anonymous_progress(
   p_anon_learner_id TEXT,
@@ -2793,50 +2811,177 @@ CREATE OR REPLACE FUNCTION public.merge_anonymous_progress(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
+  v_source_id TEXT;
+  v_target_id TEXT;
   v_caller_uid UUID;
-  v_is_authorized BOOLEAN := false;
+  v_caller_role TEXT;
+  v_is_target_authorized BOOLEAN := false;
+  v_is_supabase_anon BOOLEAN := false;
+  v_jwt_bound_anon_id TEXT;
+  v_prior_claimer TEXT;
+  v_prior_target TEXT;
+  v_attempts_moved INT := 0;
+  v_reviews_moved INT := 0;
+  v_lessons_moved INT := 0;
+  v_mastery_moved INT := 0;
 BEGIN
-  IF p_anon_learner_id IS NULL OR p_target_learner_id IS NULL THEN
-    RAISE EXCEPTION 'Both p_anon_learner_id and p_target_learner_id are required.';
+  -- 2a. Reject NULL or empty identifiers
+  IF p_anon_learner_id IS NULL OR BTRIM(p_anon_learner_id) = ''
+     OR p_target_learner_id IS NULL OR BTRIM(p_target_learner_id) = '' THEN
+    RAISE EXCEPTION 'Invalid input: both p_anon_learner_id and p_target_learner_id are required non-empty strings.'
+      USING ERRCODE = '22023';
   END IF;
 
-  IF p_anon_learner_id = p_target_learner_id THEN
-    RAISE EXCEPTION 'p_anon_learner_id and p_target_learner_id must be distinct.';
+  v_source_id := BTRIM(p_anon_learner_id);
+  v_target_id := BTRIM(p_target_learner_id);
+
+  -- 2b. Reject self-merges (source == target)
+  IF v_source_id = v_target_id THEN
+    RAISE EXCEPTION 'Self-merge rejected: p_anon_learner_id and p_target_learner_id must be distinct.'
+      USING ERRCODE = '22023';
   END IF;
 
+  -- 2c. Require authenticated caller or service_role
   v_caller_uid := auth.uid();
+  v_caller_role := COALESCE(auth.jwt() ->> 'role', '');
 
-  IF public.is_admin() OR (v_caller_uid IS NOT NULL AND v_caller_uid::text = p_target_learner_id) THEN
-    v_is_authorized := true;
-  ELSIF v_caller_uid IS NOT NULL
-    AND p_target_learner_id ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-    AND public.is_parent_of(p_target_learner_id::uuid)
-  THEN
-    v_is_authorized := true;
+  IF v_caller_uid IS NULL AND v_caller_role <> 'service_role' AND NOT public.is_admin() THEN
+    RAISE EXCEPTION 'Authentication required to merge anonymous progress.'
+      USING ERRCODE = '28000';
   END IF;
 
-  IF NOT v_is_authorized THEN
+  -- 2d. Authorize target account (caller must own target account, be linked parent, or be admin)
+  IF public.is_admin()
+     OR (v_caller_uid IS NOT NULL AND (v_caller_uid::text = v_target_id OR ('student-' || v_caller_uid::text) = v_target_id))
+  THEN
+    v_is_target_authorized := true;
+  ELSIF v_caller_uid IS NOT NULL
+    AND v_target_id ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+    AND public.is_parent_of(v_target_id::uuid)
+  THEN
+    v_is_target_authorized := true;
+  END IF;
+
+  IF NOT v_is_target_authorized THEN
     RAISE EXCEPTION 'Unauthorized: You may only merge guest progress into your own or your linked child''s account.'
       USING ERRCODE = '42501';
   END IF;
 
-  -- 1. Merge Attempts (deduplicating identical question_id + created_at)
+  -- 2e. Reject any registered learner profile or non-anonymous auth user as the source ID
+  IF EXISTS (
+    SELECT 1 FROM public.profiles p
+    WHERE p.id::text = v_source_id
+       OR ('student-' || p.id::text) = v_source_id
+  ) THEN
+    RAISE EXCEPTION 'Unauthorized source ID: % belongs to a registered learner profile and cannot be merged as anonymous progress.', v_source_id
+      USING ERRCODE = '42501';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM auth.users u
+    WHERE (u.id::text = v_source_id OR ('student-' || u.id::text) = v_source_id)
+      AND COALESCE(u.is_anonymous, false) = false
+  ) THEN
+    RAISE EXCEPTION 'Unauthorized source ID: % belongs to a registered user account and cannot be merged as anonymous progress.', v_source_id
+      USING ERRCODE = '42501';
+  END IF;
+
+  -- 2f. Require valid anonymous learner identifier format or verified Supabase anonymous auth session
+  v_is_supabase_anon := EXISTS (
+    SELECT 1 FROM auth.users u
+    WHERE u.id::text = v_source_id
+      AND u.is_anonymous = true
+  );
+
+  IF NOT v_is_supabase_anon AND v_source_id !~ '^(guest|anon)-[a-zA-Z0-9_-]{3,64}$' THEN
+    RAISE EXCEPTION 'Invalid source ID: % is not a valid anonymous learner session identifier.', v_source_id
+      USING ERRCODE = '22023';
+  END IF;
+
+  -- 2g. Enforce single-claim lock via maintenance_logs so an anonymous ID can never be claimed across different users
+  SELECT
+    details ->> 'claimed_by_user_id',
+    details ->> 'target_learner_id'
+  INTO v_prior_claimer, v_prior_target
+  FROM public.maintenance_logs
+  WHERE job_name = 'anonymous_progress_merge'
+    AND details ->> 'anon_learner_id' = v_source_id
+  ORDER BY executed_at DESC
+  LIMIT 1;
+
+  IF v_prior_claimer IS NOT NULL THEN
+    IF v_prior_claimer <> COALESCE(v_caller_uid::text, 'service_role')
+       OR v_prior_target <> v_target_id THEN
+      RAISE EXCEPTION 'Unauthorized: anonymous learner ID (%) has already been claimed by another account.', v_source_id
+        USING ERRCODE = '42501';
+    END IF;
+
+    RETURN jsonb_build_object(
+      'success', true,
+      'already_merged', true,
+      'merged_from', v_source_id,
+      'merged_to', v_target_id,
+      'attempts_moved', 0,
+      'review_items_moved', 0,
+      'lessons_moved', 0,
+      'mastery_records_moved', 0,
+      'merged_at', TIMEZONE('utc'::text, NOW())
+    );
+  END IF;
+
+  -- 2h. Require server-verifiable proof that the caller owns the anonymous session
+  v_jwt_bound_anon_id := COALESCE(
+    NULLIF(BTRIM(auth.jwt() -> 'user_metadata' ->> 'anonymous_learner_id'), ''),
+    NULLIF(BTRIM(auth.jwt() -> 'user_metadata' ->> 'anonLearnerId'), ''),
+    NULLIF(BTRIM(auth.jwt() -> 'app_metadata' ->> 'anonymous_learner_id'), ''),
+    ''
+  );
+
+  IF NOT public.is_admin() THEN
+    IF v_is_supabase_anon THEN
+      -- Supabase anonymous user can only be merged by the same auth.uid() upgrading in-place
+      IF COALESCE(v_caller_uid::text, '') <> v_source_id THEN
+        RAISE EXCEPTION 'Unauthorized: caller does not own Supabase anonymous session (%).', v_source_id
+          USING ERRCODE = '42501';
+      END IF;
+    ELSE
+      -- Guest/anon prefix ID must match the caller's signup-bound anonymous_learner_id within the 24h signup window
+      IF v_jwt_bound_anon_id <> v_source_id THEN
+        RAISE EXCEPTION 'Unauthorized: missing or mismatched ownership proof for anonymous learner ID (%).', v_source_id
+          USING ERRCODE = '42501';
+      END IF;
+
+      IF NOT EXISTS (
+        SELECT 1 FROM auth.users u
+        WHERE u.id = v_caller_uid
+          AND u.created_at >= (TIMEZONE('utc'::text, NOW()) - INTERVAL '24 hours')
+      ) THEN
+        RAISE EXCEPTION 'Unauthorized: anonymous guest merge window has expired for caller account.'
+          USING ERRCODE = '42501';
+      END IF;
+    END IF;
+  END IF;
+
+  -- 1. Merge Attempts
   UPDATE public.attempts
-  SET learner_id = p_target_learner_id
-  WHERE learner_id = p_anon_learner_id;
+  SET learner_id = v_target_id
+  WHERE learner_id = v_source_id;
+  GET DIAGNOSTICS v_attempts_moved = ROW_COUNT;
 
   -- 2. Merge Review Queue (preserve target's existing queue items)
   DELETE FROM public.review_queue
-  WHERE learner_id = p_anon_learner_id
+  WHERE learner_id = v_source_id
     AND question_id IN (
-      SELECT question_id FROM public.review_queue WHERE learner_id = p_target_learner_id
+      SELECT question_id FROM public.review_queue WHERE learner_id = v_target_id
     );
 
   UPDATE public.review_queue
-  SET learner_id = p_target_learner_id
-  WHERE learner_id = p_anon_learner_id;
+  SET learner_id = v_target_id
+  WHERE learner_id = v_source_id;
+  GET DIAGNOSTICS v_reviews_moved = ROW_COUNT;
 
   -- 3. Merge Lesson Progress (take highest score/stars without duplicating lesson rows)
   UPDATE public.lesson_progress target
@@ -2847,19 +2992,20 @@ BEGIN
     attempts_count = target.attempts_count + anon.attempts_count,
     last_attempted_at = GREATEST(target.last_attempted_at, anon.last_attempted_at)
   FROM public.lesson_progress anon
-  WHERE anon.learner_id = p_anon_learner_id
-    AND target.learner_id = p_target_learner_id
+  WHERE anon.learner_id = v_source_id
+    AND target.learner_id = v_target_id
     AND target.lesson_id = anon.lesson_id;
 
   DELETE FROM public.lesson_progress
-  WHERE learner_id = p_anon_learner_id
+  WHERE learner_id = v_source_id
     AND lesson_id IN (
-      SELECT lesson_id FROM public.lesson_progress WHERE learner_id = p_target_learner_id
+      SELECT lesson_id FROM public.lesson_progress WHERE learner_id = v_target_id
     );
 
   UPDATE public.lesson_progress
-  SET learner_id = p_target_learner_id
-  WHERE learner_id = p_anon_learner_id;
+  SET learner_id = v_target_id
+  WHERE learner_id = v_source_id;
+  GET DIAGNOSTICS v_lessons_moved = ROW_COUNT;
 
   -- 4. Merge Skill Mastery (combine attempts and retain best mastery_percentage)
   UPDATE public.skill_mastery target
@@ -2869,28 +3015,53 @@ BEGIN
     correct_attempts = target.correct_attempts + anon.correct_attempts,
     last_practiced_at = GREATEST(target.last_practiced_at, anon.last_practiced_at)
   FROM public.skill_mastery anon
-  WHERE anon.learner_id = p_anon_learner_id
-    AND target.learner_id = p_target_learner_id
+  WHERE anon.learner_id = v_source_id
+    AND target.learner_id = v_target_id
     AND target.skill_id = anon.skill_id;
 
   DELETE FROM public.skill_mastery
-  WHERE learner_id = p_anon_learner_id
+  WHERE learner_id = v_source_id
     AND skill_id IN (
-      SELECT skill_id FROM public.skill_mastery WHERE learner_id = p_target_learner_id
+      SELECT skill_id FROM public.skill_mastery WHERE learner_id = v_target_id
     );
 
   UPDATE public.skill_mastery
-  SET learner_id = p_target_learner_id
-  WHERE learner_id = p_anon_learner_id;
+  SET learner_id = v_target_id
+  WHERE learner_id = v_source_id;
+  GET DIAGNOSTICS v_mastery_moved = ROW_COUNT;
+
+  -- Record durable claim audit log so this anonymous session ID cannot be claimed by any other user
+  INSERT INTO public.maintenance_logs (job_name, status, details)
+  VALUES (
+    'anonymous_progress_merge',
+    'SUCCESS',
+    jsonb_build_object(
+      'anon_learner_id', v_source_id,
+      'target_learner_id', v_target_id,
+      'claimed_by_user_id', COALESCE(v_caller_uid::text, 'service_role'),
+      'attempts_moved', v_attempts_moved,
+      'review_items_moved', v_reviews_moved,
+      'lessons_moved', v_lessons_moved,
+      'mastery_records_moved', v_mastery_moved
+    )
+  );
 
   RETURN jsonb_build_object(
     'success', true,
-    'merged_from', p_anon_learner_id,
-    'merged_to', p_target_learner_id,
+    'already_merged', false,
+    'merged_from', v_source_id,
+    'merged_to', v_target_id,
+    'attempts_moved', v_attempts_moved,
+    'review_items_moved', v_reviews_moved,
+    'lessons_moved', v_lessons_moved,
+    'mastery_records_moved', v_mastery_moved,
     'merged_at', TIMEZONE('utc'::text, NOW())
   );
 END;
 $$;
+
+REVOKE ALL ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.merge_anonymous_progress(TEXT, TEXT) TO authenticated, service_role;
 
 -- 3. Consent Withdrawal & Right to be Forgotten Function (Kenya DPA Section 32 & 40)
 CREATE OR REPLACE FUNCTION public.withdraw_learner_consent(
@@ -2899,6 +3070,7 @@ CREATE OR REPLACE FUNCTION public.withdraw_learner_consent(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_delete_res JSONB;
@@ -2907,6 +3079,9 @@ BEGIN
   RETURN v_delete_res || jsonb_build_object('consent_withdrawn', true);
 END;
 $$;
+
+REVOKE ALL ON FUNCTION public.withdraw_learner_consent(TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.withdraw_learner_consent(TEXT) TO authenticated, service_role;
 
 -- <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 -- END MIGRATION: 20261027000001_audit_security_and_merge_hardening.sql
@@ -2951,25 +3126,100 @@ CREATE TABLE IF NOT EXISTS public.admin_roles (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT TIMEZONE('utc'::text, NOW())
 );
 
--- Update is_admin() so it recognizes both profiles.role = 'admin' and admin_roles membership
+-- Update is_admin() so it ONLY trusts server-controlled authorities (NEVER user_metadata)
 CREATE OR REPLACE FUNCTION public.is_admin()
-RETURNS BOOLEAN AS $$
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 BEGIN
   RETURN (
+    current_user IN ('postgres', 'supabase_admin', 'service_role') OR
     COALESCE(auth.jwt() ->> 'role', '') = 'service_role' OR
     COALESCE(auth.jwt() ->> 'role', '') = 'admin' OR
-    COALESCE(auth.jwt() -> 'user_metadata' ->> 'role', '') = 'admin' OR
+    COALESCE(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'admin' OR
     EXISTS (
-      SELECT 1 FROM public.profiles
-      WHERE id = auth.uid() AND role = 'admin'
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.role = 'admin'
     ) OR
     EXISTS (
-      SELECT 1 FROM public.admin_roles
-      WHERE user_id = auth.uid()
+      SELECT 1 FROM public.admin_roles ar
+      WHERE ar.user_id = auth.uid()
+        AND ar.role IN ('super_admin', 'content_editor', 'support_agent', 'analyst')
     )
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
+
+-- Helper for super-admin governance operations (managing other administrators)
+CREATE OR REPLACE FUNCTION public.is_super_admin()
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  RETURN (
+    current_user IN ('postgres', 'supabase_admin', 'service_role') OR
+    COALESCE(auth.jwt() ->> 'role', '') = 'service_role' OR
+    COALESCE(auth.jwt() ->> 'role', '') = 'admin' OR
+    COALESCE(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'admin' OR
+    EXISTS (
+      SELECT 1 FROM public.profiles p
+      WHERE p.id = auth.uid() AND p.role = 'admin'
+    ) OR
+    EXISTS (
+      SELECT 1 FROM public.admin_roles ar
+      WHERE ar.user_id = auth.uid()
+        AND ar.role = 'super_admin'
+    )
+  );
+END;
+$$;
+
+-- Prevent ordinary users from setting role = 'admin' in public.profiles via RLS or direct DML
+DROP POLICY IF EXISTS profiles_insert ON public.profiles;
+CREATE POLICY profiles_insert ON public.profiles
+  FOR INSERT WITH CHECK (
+    (id = auth.uid() AND COALESCE(role, 'learner') IN ('learner', 'parent', 'teacher'))
+    OR public.is_admin()
+  );
+
+DROP POLICY IF EXISTS profiles_update ON public.profiles;
+CREATE POLICY profiles_update ON public.profiles
+  FOR UPDATE
+  USING (id = auth.uid() OR public.is_admin())
+  WITH CHECK (
+    (id = auth.uid() AND COALESCE(role, 'learner') IN ('learner', 'parent', 'teacher'))
+    OR public.is_admin()
+  );
+
+CREATE OR REPLACE FUNCTION public.enforce_profile_role_security()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF NEW.role = 'admin' AND (TG_OP = 'INSERT' OR OLD.role IS DISTINCT FROM 'admin') THEN
+    IF current_user NOT IN ('postgres', 'supabase_admin', 'service_role')
+       AND COALESCE(auth.jwt() ->> 'role', '') <> 'service_role'
+       AND NOT public.is_super_admin()
+    THEN
+      RAISE EXCEPTION 'Unauthorized: ordinary users cannot grant themselves admin role.'
+        USING ERRCODE = '42501';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_enforce_profile_role_security ON public.profiles;
+CREATE TRIGGER trg_enforce_profile_role_security
+  BEFORE INSERT OR UPDATE ON public.profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION public.enforce_profile_role_security();
 
 ALTER TABLE public.admin_roles ENABLE ROW LEVEL SECURITY;
 
@@ -2978,11 +3228,56 @@ CREATE POLICY admin_roles_select ON public.admin_roles
   FOR SELECT TO authenticated
   USING (user_id = auth.uid() OR public.is_admin());
 
+-- Only service_role or an existing super_admin acting on ANOTHER user may modify admin_roles
 DROP POLICY IF EXISTS admin_roles_write ON public.admin_roles;
 CREATE POLICY admin_roles_write ON public.admin_roles
   FOR ALL TO authenticated
-  USING (public.is_admin())
-  WITH CHECK (public.is_admin());
+  USING (
+    COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
+    OR (public.is_super_admin() AND user_id IS DISTINCT FROM auth.uid())
+  )
+  WITH CHECK (
+    COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
+    OR (public.is_super_admin() AND user_id IS DISTINCT FROM auth.uid())
+  );
+
+CREATE OR REPLACE FUNCTION public.enforce_admin_roles_security()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+  v_target_user UUID;
+BEGIN
+  v_target_user := COALESCE(NEW.user_id, OLD.user_id);
+
+  IF current_user IN ('postgres', 'supabase_admin', 'service_role')
+     OR COALESCE(auth.jwt() ->> 'role', '') = 'service_role'
+  THEN
+    RETURN COALESCE(NEW, OLD);
+  END IF;
+
+  IF NOT public.is_super_admin() THEN
+    RAISE EXCEPTION 'Unauthorized: super_admin or service_role required to manage admin_roles.'
+      USING ERRCODE = '42501';
+  END IF;
+
+  IF v_target_user IS NOT DISTINCT FROM auth.uid() THEN
+    RAISE EXCEPTION 'Unauthorized: administrators cannot grant or modify their own admin_roles entry.'
+      USING ERRCODE = '42501';
+  END IF;
+
+  RETURN COALESCE(NEW, OLD);
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_enforce_admin_roles_security ON public.admin_roles;
+CREATE TRIGGER trg_enforce_admin_roles_security
+  BEFORE INSERT OR UPDATE OR DELETE ON public.admin_roles
+  FOR EACH ROW
+  EXECUTE FUNCTION public.enforce_admin_roles_security();
+
 
 -- B. admin_audit_log (matches live Supabase table name)
 CREATE TABLE IF NOT EXISTS public.admin_audit_log (
@@ -3353,6 +3648,7 @@ CREATE OR REPLACE FUNCTION public.admin_get_overview()
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_total_learners INT := 0;
@@ -3402,6 +3698,7 @@ RETURNS TABLE (
 )
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_pattern TEXT;
@@ -3442,6 +3739,7 @@ CREATE OR REPLACE FUNCTION public.admin_set_question_status(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 BEGIN
   IF NOT public.is_admin() THEN
@@ -3474,6 +3772,7 @@ CREATE OR REPLACE FUNCTION public.get_system_health()
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_open_reports INT := 0;
@@ -3497,6 +3796,7 @@ CREATE OR REPLACE FUNCTION public.parent_get_children_overview()
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_parent_uid UUID;
@@ -3549,6 +3849,7 @@ CREATE OR REPLACE FUNCTION public.parent_get_child_subject_progress(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_target TEXT;
@@ -3597,6 +3898,7 @@ CREATE OR REPLACE FUNCTION public.create_parent_link_code()
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_caller UUID;
@@ -3635,6 +3937,7 @@ CREATE OR REPLACE FUNCTION public.redeem_parent_link_code(p_code TEXT)
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_caller UUID;
@@ -3655,8 +3958,8 @@ BEGIN
   SELECT * INTO v_link
   FROM public.parent_link_codes
   WHERE code = v_clean_code
-    AND status = 'PENDING'
-    AND (expires_at IS NULL OR expires_at > TIMEZONE('utc'::text, NOW()))
+     AND status = 'PENDING'
+     AND (expires_at IS NULL OR expires_at > TIMEZONE('utc'::text, NOW()))
   ORDER BY created_at DESC
   LIMIT 1;
 
@@ -3697,10 +4000,12 @@ CREATE OR REPLACE FUNCTION public.start_trial(p_learner_id TEXT DEFAULT NULL)
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_caller UUID;
   v_student_id TEXT;
+  v_is_authorized BOOLEAN := false;
   v_existing INT := 0;
   v_expires TIMESTAMPTZ;
 BEGIN
@@ -3709,7 +4014,23 @@ BEGIN
     RAISE EXCEPTION 'Authentication required to start a trial.' USING ERRCODE = '42501';
   END IF;
 
-  v_student_id := COALESCE(p_learner_id, v_caller::text);
+  v_student_id := COALESCE(NULLIF(BTRIM(p_learner_id), ''), v_caller::text);
+
+  IF public.is_admin()
+     OR v_student_id = v_caller::text
+     OR v_student_id = ('student-' || v_caller::text)
+  THEN
+    v_is_authorized := true;
+  ELSIF v_student_id ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+    AND public.is_parent_of(v_student_id::uuid)
+  THEN
+    v_is_authorized := true;
+  END IF;
+
+  IF NOT v_is_authorized THEN
+    RAISE EXCEPTION 'Unauthorized: You may only start a trial for your own or linked child account.'
+      USING ERRCODE = '42501';
+  END IF;
 
   SELECT COUNT(*)::INT INTO v_existing
   FROM public.subscriptions
@@ -3754,6 +4075,7 @@ CREATE OR REPLACE FUNCTION public.get_my_today_minutes(p_learner_id TEXT DEFAULT
 RETURNS INT
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_target TEXT;
@@ -3761,13 +4083,17 @@ DECLARE
   v_minutes INT := 0;
 BEGIN
   v_caller := auth.uid();
-  v_target := COALESCE(p_learner_id, v_caller::text);
+  IF v_caller IS NULL AND NOT public.is_admin() THEN
+    RAISE EXCEPTION 'Authentication required to view study minutes.' USING ERRCODE = '42501';
+  END IF;
+
+  v_target := COALESCE(NULLIF(BTRIM(p_learner_id), ''), v_caller::text);
 
   IF v_target IS NULL THEN
     RETURN 0;
   END IF;
 
-  IF v_caller IS NOT NULL AND v_caller::text != v_target AND NOT public.is_admin() THEN
+  IF v_caller IS NOT NULL AND v_caller::text != v_target AND ('student-' || v_caller::text) != v_target AND NOT public.is_admin() THEN
     IF NOT (
       v_target ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
       AND public.is_parent_of(v_target::uuid)
@@ -3795,6 +4121,7 @@ CREATE OR REPLACE FUNCTION public.delete_learner_data(
 RETURNS JSONB
 LANGUAGE plpgsql
 SECURITY DEFINER
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_target_id TEXT;
@@ -3809,7 +4136,7 @@ BEGIN
   v_caller_uid := auth.uid();
 
   IF p_learner_id IS NOT NULL THEN
-    IF public.is_admin() OR (v_caller_uid IS NOT NULL AND v_caller_uid::text = p_learner_id) THEN
+    IF public.is_admin() OR (v_caller_uid IS NOT NULL AND (v_caller_uid::text = p_learner_id OR ('student-' || v_caller_uid::text) = p_learner_id)) THEN
       v_is_authorized := true;
     ELSIF v_caller_uid IS NOT NULL
       AND p_learner_id ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
@@ -3872,6 +4199,107 @@ BEGIN
     ),
     'deleted_at', TIMEZONE('utc'::text, NOW())
   );
+END;
+$$;
+
+-- -------------------------------------------------------------
+-- 6. SECURITY DEFINER SEARCH_PATH & EXECUTE PRIVILEGE LOCKDOWN
+-- -------------------------------------------------------------
+REVOKE ALL ON FUNCTION public.admin_get_overview() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_get_overview() TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.admin_search_users(TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_search_users(TEXT) TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.admin_set_question_status(TEXT, TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_set_question_status(TEXT, TEXT) TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.get_system_health() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_system_health() TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.parent_get_children_overview() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.parent_get_children_overview() TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.parent_get_child_subject_progress(TEXT, TEXT, TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.parent_get_child_subject_progress(TEXT, TEXT, TEXT) TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.create_parent_link_code() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.create_parent_link_code() TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.redeem_parent_link_code(TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.redeem_parent_link_code(TEXT) TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.start_trial(TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.start_trial(TEXT) TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.get_my_today_minutes(TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.get_my_today_minutes(TEXT) TO authenticated, service_role;
+
+REVOKE ALL ON FUNCTION public.delete_learner_data(TEXT) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.delete_learner_data(TEXT) TO authenticated, service_role;
+
+DO $$
+BEGIN
+  -- Lock down scheduled job & admin analytics SECURITY DEFINER functions defined in earlier migrations
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'run_nightly_maintenance') THEN
+    EXECUTE 'ALTER FUNCTION public.run_nightly_maintenance() SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.run_nightly_maintenance() FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.run_nightly_maintenance() TO service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'run_weekly_summaries') THEN
+    EXECUTE 'ALTER FUNCTION public.run_weekly_summaries(DATE) SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.run_weekly_summaries(DATE) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.run_weekly_summaries(DATE) TO service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'generate_weekly_system_health_report') THEN
+    EXECUTE 'ALTER FUNCTION public.generate_weekly_system_health_report() SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.generate_weekly_system_health_report() FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.generate_weekly_system_health_report() TO service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'acquire_job_lock') THEN
+    EXECUTE 'ALTER FUNCTION public.acquire_job_lock(TEXT, TEXT, INTEGER) SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.acquire_job_lock(TEXT, TEXT, INTEGER) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.acquire_job_lock(TEXT, TEXT, INTEGER) TO service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'release_job_lock') THEN
+    EXECUTE 'ALTER FUNCTION public.release_job_lock(TEXT, TEXT) SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.release_job_lock(TEXT, TEXT) FROM PUBLIC, anon, authenticated';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.release_job_lock(TEXT, TEXT) TO service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'get_admin_open_reports') THEN
+    EXECUTE 'ALTER FUNCTION public.get_admin_open_reports() SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.get_admin_open_reports() FROM PUBLIC, anon';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_admin_open_reports() TO authenticated, service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'get_admin_question_failure_rates') THEN
+    EXECUTE 'ALTER FUNCTION public.get_admin_question_failure_rates(INT) SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.get_admin_question_failure_rates(INT) FROM PUBLIC, anon';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_admin_question_failure_rates(INT) TO authenticated, service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'get_admin_lesson_completion_rates') THEN
+    EXECUTE 'ALTER FUNCTION public.get_admin_lesson_completion_rates() SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.get_admin_lesson_completion_rates() FROM PUBLIC, anon';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_admin_lesson_completion_rates() TO authenticated, service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'get_admin_daily_active_learners') THEN
+    EXECUTE 'ALTER FUNCTION public.get_admin_daily_active_learners(INT) SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.get_admin_daily_active_learners(INT) FROM PUBLIC, anon';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.get_admin_daily_active_learners(INT) TO authenticated, service_role';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc WHERE proname = 'resolve_problem_report') THEN
+    EXECUTE 'ALTER FUNCTION public.resolve_problem_report(UUID, TEXT) SET search_path = public, pg_temp';
+    EXECUTE 'REVOKE ALL ON FUNCTION public.resolve_problem_report(UUID, TEXT) FROM PUBLIC, anon';
+    EXECUTE 'GRANT EXECUTE ON FUNCTION public.resolve_problem_report(UUID, TEXT) TO authenticated, service_role';
+  END IF;
 END;
 $$;
 

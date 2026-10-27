@@ -901,28 +901,64 @@ class CbeApiService {
   }
 
   public async mergeAnonymousProgress(anonLearnerId: string, targetLearnerId: string): Promise<any> {
+    if (
+      typeof anonLearnerId !== 'string' ||
+      typeof targetLearnerId !== 'string' ||
+      !anonLearnerId.trim() ||
+      !targetLearnerId.trim()
+    ) {
+      return { success: false, error: 'anonLearnerId and targetLearnerId are required non-empty strings' };
+    }
+
+    const cleanSource = anonLearnerId.trim();
+    const cleanTarget = targetLearnerId.trim();
+
+    if (cleanSource === cleanTarget) {
+      return { success: false, error: 'Self-merge rejected: anonLearnerId and targetLearnerId must be distinct' };
+    }
+
+    if (!/^(guest|anon)-[a-zA-Z0-9_-]{3,64}$/.test(cleanSource)) {
+      return { success: false, error: 'Unauthorized source ID: source must be a valid anonymous guest session identifier' };
+    }
+
     if (isSupabaseConfigured()) {
       try {
         const { data, error } = await supabase.rpc('merge_anonymous_progress', {
-          p_anon_learner_id: anonLearnerId,
-          p_target_learner_id: targetLearnerId
+          p_anon_learner_id: cleanSource,
+          p_target_learner_id: cleanTarget
         });
-        if (!error && data) {
+        if (error) {
+          return { success: false, error: error.message };
+        }
+        if (data) {
           return data;
         }
-      } catch (err) {
+      } catch (err: any) {
         console.warn('[Merge Anonymous Progress]: Supabase RPC exception:', err);
+        return { success: false, error: err.message };
       }
     }
 
+    let localAnonId = '';
     try {
-      return await this.request('/api/auth/merge-anonymous', {
-        method: 'POST',
-        body: JSON.stringify({ anonLearnerId, targetLearnerId })
-      });
-    } catch (_) {
-      return { success: true };
-    }
+      const raw = typeof localStorage !== 'undefined' ? localStorage.getItem('jifuno_onboarding_state') : null;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.anonymousUserId === 'string') {
+          localAnonId = parsed.anonymousUserId.trim();
+        }
+      }
+    } catch (_) {}
+
+    return await this.request('/api/auth/merge-anonymous', {
+      method: 'POST',
+      headers: localAnonId ? { 'x-anonymous-learner-id': localAnonId } : undefined,
+      body: JSON.stringify({
+        anonLearnerId: cleanSource,
+        targetLearnerId: cleanTarget,
+        anonymousSessionProof: localAnonId || undefined
+      })
+    });
   }
 
   // --- Step 6: Scheduled Jobs & Summaries ---

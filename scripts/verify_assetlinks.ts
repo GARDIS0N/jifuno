@@ -15,39 +15,9 @@ export interface AssetLinksVerificationResult {
 const SHA256_FINGERPRINT_REGEX = /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/i;
 const EXPECTED_PACKAGE_ID = 'ke.jifuno.app';
 
-export function verifyLocalAssetLinks(filePath?: string): AssetLinksVerificationResult {
-  const targetPath = filePath || path.resolve(process.cwd(), 'public', '.well-known', 'assetlinks.json');
+export function validateAssetLinksJson(parsed: any): AssetLinksVerificationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
-
-  if (!fs.existsSync(targetPath)) {
-    return {
-      validSchema: false,
-      packageName: null,
-      fingerprints: [],
-      hasPlaceholderFingerprint: false,
-      productionReady: false,
-      hostedVerified: null,
-      errors: [`Missing Digital Asset Links file at ${targetPath}`],
-      warnings
-    };
-  }
-
-  let parsed: any;
-  try {
-    parsed = JSON.parse(fs.readFileSync(targetPath, 'utf8'));
-  } catch (err: any) {
-    return {
-      validSchema: false,
-      packageName: null,
-      fingerprints: [],
-      hasPlaceholderFingerprint: false,
-      productionReady: false,
-      hostedVerified: null,
-      errors: [`Invalid JSON in ${targetPath}: ${err.message}`],
-      warnings
-    };
-  }
 
   if (!Array.isArray(parsed) || parsed.length === 0) {
     errors.push('assetlinks.json must be a non-empty JSON array.');
@@ -89,7 +59,13 @@ export function verifyLocalAssetLinks(filePath?: string): AssetLinksVerification
   let validFingerprintCount = 0;
 
   for (const fp of fingerprints) {
-    if (fp.includes('TODO') || fp.includes('REPLACE') || fp.includes('PLACEHOLDER')) {
+    const upper = fp.toUpperCase().trim();
+    if (
+      upper.includes('TODO') ||
+      upper.includes('REPLACE') ||
+      upper.includes('PLACEHOLDER') ||
+      upper.startsWith('00:00:00:00')
+    ) {
       hasPlaceholderFingerprint = true;
       warnings.push(
         `Placeholder fingerprint detected ("${fp}"). Obtain the actual Play App Signing SHA-256 certificate fingerprint from Google Play Console (Setup -> App signing) before claiming Play Store production readiness.`
@@ -114,6 +90,41 @@ export function verifyLocalAssetLinks(filePath?: string): AssetLinksVerification
     errors,
     warnings
   };
+}
+
+export function verifyLocalAssetLinks(filePath?: string): AssetLinksVerificationResult {
+  const targetPath = filePath || path.resolve(process.cwd(), 'public', '.well-known', 'assetlinks.json');
+
+  if (!fs.existsSync(targetPath)) {
+    return {
+      validSchema: false,
+      packageName: null,
+      fingerprints: [],
+      hasPlaceholderFingerprint: false,
+      productionReady: false,
+      hostedVerified: null,
+      errors: [`Missing Digital Asset Links file at ${targetPath}`],
+      warnings: []
+    };
+  }
+
+  let parsed: any;
+  try {
+    parsed = JSON.parse(fs.readFileSync(targetPath, 'utf8'));
+  } catch (err: any) {
+    return {
+      validSchema: false,
+      packageName: null,
+      fingerprints: [],
+      hasPlaceholderFingerprint: false,
+      productionReady: false,
+      hostedVerified: null,
+      errors: [`Invalid JSON in ${targetPath}: ${err.message}`],
+      warnings: []
+    };
+  }
+
+  return validateAssetLinksJson(parsed);
 }
 
 export async function verifyHostedAssetLinks(
@@ -145,17 +156,12 @@ export async function verifyHostedAssetLinks(
     }
 
     const body = await res.json();
-    const entry = Array.isArray(body) ? body[0] : null;
-    const pkg = entry?.target?.package_name;
-    const fps: string[] = Array.isArray(entry?.target?.sha256_cert_fingerprints)
-      ? entry.target.sha256_cert_fingerprints
-      : [];
-
-    const matchesPackage = pkg === EXPECTED_PACKAGE_ID;
-    const hasRealFp = fps.some((fp) => SHA256_FINGERPRINT_REGEX.test(fp));
+    const validation = validateAssetLinksJson(body);
+    const matchesPackage = validation.packageName === EXPECTED_PACKAGE_ID;
     const matchesFingerprint = expectedFingerprint
-      ? fps.map((f) => f.toUpperCase()).includes(expectedFingerprint.toUpperCase())
-      : hasRealFp;
+      ? validation.productionReady &&
+        validation.fingerprints.map((f) => f.toUpperCase()).includes(expectedFingerprint.toUpperCase())
+      : validation.productionReady;
 
     return {
       reachable: true,
@@ -164,7 +170,7 @@ export async function verifyHostedAssetLinks(
       matchesPackage,
       matchesFingerprint,
       error: !matchesPackage
-        ? `Hosted package_name "${pkg}" does not match "${EXPECTED_PACKAGE_ID}"`
+        ? `Hosted package_name "${validation.packageName}" does not match "${EXPECTED_PACKAGE_ID}"`
         : !matchesFingerprint
           ? 'Hosted assetlinks.json does not yet contain a verified production SHA-256 fingerprint'
           : undefined
@@ -179,19 +185,44 @@ export async function verifyHostedAssetLinks(
   }
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+
 if (isMain) {
-  const local = verifyLocalAssetLinks();
-  console.log('=== Digital Asset Links Verification ===');
-  console.log(`Package ID: ${local.packageName}`);
-  console.log(`Schema Valid: ${local.validSchema}`);
-  console.log(`Has Placeholder Fingerprint: ${local.hasPlaceholderFingerprint}`);
-  console.log(`Production Ready: ${local.productionReady}`);
-  if (local.warnings.length > 0) {
-    for (const w of local.warnings) console.warn(`[WARNING] ${w}`);
-  }
-  if (local.errors.length > 0) {
-    for (const e of local.errors) console.error(`[ERROR] ${e}`);
-    process.exit(1);
-  }
+  (async () => {
+    const args = new Set(process.argv.slice(2));
+    const remoteMode = args.has('--remote');
+    const local = verifyLocalAssetLinks();
+    console.log('=== Digital Asset Links Verification ===');
+    console.log(`Package ID: ${local.packageName}`);
+    console.log(`Schema Valid: ${local.validSchema}`);
+    console.log(`Has Placeholder Fingerprint: ${local.hasPlaceholderFingerprint}`);
+    console.log(`Production Ready: ${local.productionReady}`);
+    if (local.warnings.length > 0) {
+      for (const w of local.warnings) console.warn(`[WARNING] ${w}`);
+    }
+    if (local.errors.length > 0) {
+      for (const e of local.errors) console.error(`[ERROR] ${e}`);
+      process.exit(1);
+    }
+    if (!local.productionReady) {
+      console.error(
+        '[ERROR] Digital Asset Links verification failed: productionReady is false (placeholder SHA-256 fingerprint is still present).'
+      );
+      process.exit(1);
+    }
+
+    if (remoteMode) {
+      const remote = await verifyHostedAssetLinks();
+      console.log(`Hosted Reachable: ${remote.reachable}`);
+      console.log(`Hosted Matches Package: ${remote.matchesPackage}`);
+      console.log(`Hosted Matches Fingerprint: ${remote.matchesFingerprint}`);
+      if (!remote.reachable || !remote.matchesPackage || !remote.matchesFingerprint) {
+        console.error(`[ERROR] ${remote.error || 'Hosted assetlinks.json verification failed.'}`);
+        process.exit(1);
+      }
+    }
+  })();
 }
+

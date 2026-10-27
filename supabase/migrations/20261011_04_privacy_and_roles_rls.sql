@@ -26,29 +26,38 @@ CREATE INDEX IF NOT EXISTS idx_profiles_parent ON public.profiles(parent_user_id
 
 -- 2. Security Helper Functions
 CREATE OR REPLACE FUNCTION public.is_admin()
-RETURNS BOOLEAN AS $$
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 BEGIN
   RETURN (
+    current_user IN ('postgres', 'supabase_admin', 'service_role') OR
     COALESCE(auth.jwt() ->> 'role', '') = 'service_role' OR
     COALESCE(auth.jwt() ->> 'role', '') = 'admin' OR
-    COALESCE(auth.jwt() -> 'user_metadata' ->> 'role', '') = 'admin' OR
+    COALESCE(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'admin' OR
     EXISTS (
       SELECT 1 FROM public.profiles 
       WHERE id = auth.uid() AND role = 'admin'
     )
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 CREATE OR REPLACE FUNCTION public.is_parent_of(child_uuid UUID)
-RETURNS BOOLEAN AS $$
+RETURNS BOOLEAN
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
 BEGIN
   RETURN EXISTS (
     SELECT 1 FROM public.profiles 
     WHERE id = child_uuid AND parent_user_id = auth.uid()
   );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 -- 3. ENABLE ROW LEVEL SECURITY ON ALL TABLES
 ALTER TABLE public.questions ENABLE ROW LEVEL SECURITY;
@@ -195,14 +204,19 @@ CREATE POLICY profiles_select ON public.profiles
 DROP POLICY IF EXISTS profiles_insert ON public.profiles;
 CREATE POLICY profiles_insert ON public.profiles
   FOR INSERT WITH CHECK (
-    id = auth.uid() OR 
+    (id = auth.uid() AND COALESCE(role, 'learner') IN ('learner', 'parent', 'teacher')) OR 
     public.is_admin()
   );
 
 DROP POLICY IF EXISTS profiles_update ON public.profiles;
 CREATE POLICY profiles_update ON public.profiles
-  FOR UPDATE USING (
+  FOR UPDATE
+  USING (
     id = auth.uid() OR 
+    public.is_admin()
+  )
+  WITH CHECK (
+    (id = auth.uid() AND COALESCE(role, 'learner') IN ('learner', 'parent', 'teacher')) OR
     public.is_admin()
   );
 

@@ -29,8 +29,26 @@ jobs:
       - name: Static Schema Drift Check
         run: node scripts/health_check.mjs
 
-      - name: Legal Configuration Check
+      - name: Legal Configuration Check (Dev / Preview)
         run: npm run check:legal
+
+      - name: Strict Production Legal Release Gate Verification
+        run: |
+          if [ "${PRODUCTION_RELEASE:-false}" = "true" ]; then
+            npm run check:legal:strict
+          else
+            echo "Verifying strict legal release gate fails closed when owner legal identity is pending..."
+            if npm run check:legal:strict; then
+              echo "ERROR: check:legal:strict unexpectedly passed with pending legal values!"
+              exit 1
+            fi
+            echo "Verified: check:legal:strict exited non-zero on pending legal values."
+            VITE_LEGAL_ENTITY_NAME="Jifuno Learning Ltd." \
+            VITE_LEGAL_CONTACT_EMAIL="privacy@jifuno.ke" \
+            VITE_LEGAL_ADDRESS="Westlands Commercial Centre, Ring Road Parklands, P.O. Box 14201-00800, Nairobi, Kenya" \
+            VITE_ODPC_REGISTRATION_NUMBER="ODPC/DC/2026/08412" \
+            npm run check:legal:strict
+          fi
 
       - name: TypeScript Type Check
         run: npm run lint
@@ -40,3 +58,4 @@ jobs:
 
       - name: Production Build
         run: npm run build
+

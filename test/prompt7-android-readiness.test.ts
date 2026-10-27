@@ -149,12 +149,59 @@ async function runAll() {
     assert.ok(assetlinks[0].relation.includes('delegate_permission/common.handle_all_urls'));
     assert.ok(Array.isArray(assetlinks[0].target.sha256_cert_fingerprints));
 
-    const { verifyLocalAssetLinks } = await import('../scripts/verify_assetlinks.js');
+    const { verifyLocalAssetLinks, validateAssetLinksJson } = await import('../scripts/verify_assetlinks.js');
     const result = verifyLocalAssetLinks(assetlinksPath);
     assert.strictEqual(result.validSchema, true);
     assert.strictEqual(result.packageName, 'ke.jifuno.app');
     assert.strictEqual(result.hasPlaceholderFingerprint, true, 'Must detect placeholder fingerprint');
     assert.strictEqual(result.productionReady, false, 'Must not report productionReady = true while placeholder is present');
+
+    // Valid fingerprint test (in-memory fixture; never committed to assetlinks.json)
+    const validSampleFp = '14:6D:E9:83:C5:73:06:50:D8:EE:B9:95:2F:34:FC:64:16:A0:83:42:E6:1D:BE:A8:8A:04:96:B2:3F:CF:44:E5';
+    const validFixture = validateAssetLinksJson([
+      {
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: {
+          namespace: 'android_app',
+          package_name: 'ke.jifuno.app',
+          sha256_cert_fingerprints: [validSampleFp]
+        }
+      }
+    ]);
+    assert.strictEqual(validFixture.validSchema, true, 'Valid SHA-256 fingerprint must pass schema validation');
+    assert.strictEqual(validFixture.hasPlaceholderFingerprint, false, 'Valid SHA-256 must not be flagged as placeholder');
+    assert.strictEqual(validFixture.productionReady, true, 'Valid SHA-256 must report productionReady = true');
+
+    // Malformed fingerprint test
+    const malformedFixture = validateAssetLinksJson([
+      {
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: {
+          namespace: 'android_app',
+          package_name: 'ke.jifuno.app',
+          sha256_cert_fingerprints: ['NOT_A_VALID_SHA256_FINGERPRINT']
+        }
+      }
+    ]);
+    assert.strictEqual(malformedFixture.validSchema, false, 'Malformed fingerprint must fail schema validation');
+    assert.strictEqual(malformedFixture.productionReady, false, 'Malformed fingerprint must report productionReady = false');
+    assert.ok(malformedFixture.errors.length > 0, 'Malformed fingerprint must report errors');
+
+    // All-zero placeholder fingerprint test
+    const zeroPlaceholderFixture = validateAssetLinksJson([
+      {
+        relation: ['delegate_permission/common.handle_all_urls'],
+        target: {
+          namespace: 'android_app',
+          package_name: 'ke.jifuno.app',
+          sha256_cert_fingerprints: [
+            '00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00'
+          ]
+        }
+      }
+    ]);
+    assert.strictEqual(zeroPlaceholderFixture.hasPlaceholderFingerprint, true, 'All-zero fingerprint must be flagged as placeholder');
+    assert.strictEqual(zeroPlaceholderFixture.productionReady, false, 'All-zero fingerprint must report productionReady = false');
   });
 
   await test('Vercel configuration sets explicit Content-Type headers for assetlinks and manifest', () => {
