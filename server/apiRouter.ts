@@ -18,6 +18,7 @@ import {
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
 import { authMiddleware } from './authMiddleware.js';
+import { createScopedSupabaseClient } from './authMiddleware.js';
 import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
 import { runAllScheduledJobs } from './cronJobs.js';
 import { monitoringService } from './monitoring.js';
@@ -50,6 +51,15 @@ export const apiRouter = express.Router();
 // General API rate limiting & authentication
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+
+// Extracts the caller's Bearer token so database calls run as that user (RLS and
+// SECURITY DEFINER checks see the real auth.uid()) instead of as an anonymous client.
+function bearerToken(req: Request): string | null {
+  const header = req.headers.authorization;
+  if (!header || !header.startsWith('Bearer ')) return null;
+  const token = header.substring(7).trim();
+  return token || null;
+}
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
@@ -675,47 +685,60 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'Target learner ID is required for deletion' });
     }
 
-    // Security Authorization Check:
-    // If authenticated, caller must be self, linked parent, or admin.
+    const resetInMemoryLearner = () => {
+      const targetStudent = cbeDb.getAllStudents().find(s => s.id === targetId || s.userId === targetId);
+      if (targetStudent) {
+        cbeDb.updateStudent(targetStudent.id, {
+          xp: 0,
+          coins: 0,
+          level: 1,
+          hearts: 5,
+          streakDays: 0,
+          completedMissionIds: [],
+          badges: []
+        });
+      }
+    };
+
+    // Real Supabase session: run the RPC as the caller so the database decides who may
+    // delete what (self, linked parent or admin). A failure is reported as a failure;
+    // we never answer "deleted" for data that was not deleted.
+    const token = bearerToken(req);
+    const scoped = callerUser && token ? createScopedSupabaseClient(token) : null;
+    if (callerUser && scoped) {
+      const { data, error } = await scoped.rpc('delete_learner_data', { p_learner_id: targetId });
+      if (error) {
+        const denied = error.code === '42501';
+        console.warn('[Delete Learner Data RPC Error]:', error.code);
+        return res.status(denied ? 403 : 502).json({
+          success: false,
+          error: denied
+            ? "Unauthorized: You may only delete your own or your child's data."
+            : 'Data deletion failed. Please try again.'
+        });
+      }
+      resetInMemoryLearner();
+      return res.json({ success: true, result: data });
+    }
+
+    // Production with a configured backend: no valid session means nothing is deleted.
+    if (isSupabaseConfigured() && !isDemoAuthEnabled()) {
+      return res.status(401).json({ success: false, error: 'Sign in is required to delete learner data.' });
+    }
+
+    // Demo / local mode only (in-memory data, nothing persisted to Supabase).
     if (callerUser) {
       const isSelf = callerUser.id === targetId || callerUser.studentProfileId === targetId;
       const isAdmin = callerUser.role === 'ADMIN';
-      const isParent = callerUser.role === 'PARENT';
-      if (!isSelf && !isAdmin && !isParent) {
+      if (!isSelf && !isAdmin) {
         return res.status(403).json({ error: "Unauthorized: You may only delete your own or your child's data." });
       }
     }
-
-    if (isSupabaseConfigured()) {
-      try {
-        const { data, error } = await supabase.rpc('delete_learner_data', {
-          p_learner_id: targetId
-        });
-        if (!error && data) {
-          return res.json({ success: true, result: data });
-        }
-      } catch (rpcErr) {
-        console.warn('[Supabase Delete Learner Data RPC Warning]:', rpcErr);
-      }
-    }
-
-    // In-memory demo fallback cleanup
-    const students = cbeDb.getAllStudents();
-    const targetStudent = students.find(s => s.id === targetId || s.userId === targetId);
-    if (targetStudent) {
-      cbeDb.updateStudent(targetStudent.id, {
-        xp: 0,
-        coins: 0,
-        level: 1,
-        hearts: 5,
-        streakDays: 0,
-        completedMissionIds: [],
-        badges: []
-      });
-    }
+    resetInMemoryLearner();
 
     return res.json({
       success: true,
+      demo: true,
       message: 'Learner data permanently deleted.',
       deleted_learner_id: targetId,
       deleted_at: new Date().toISOString()
@@ -735,22 +758,40 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'anonLearnerId and targetLearnerId are required' });
     }
 
-    if (isSupabaseConfigured()) {
-      try {
-        const { data, error } = await supabase.rpc('merge_anonymous_progress', {
-          p_anon_learner_id: anonLearnerId,
-          p_target_learner_id: targetLearnerId
-        });
-        if (!error && data) {
-          return res.json({ success: true, result: data });
-        }
-      } catch (rpcErr) {
-        console.warn('[Supabase Merge Anonymous Progress RPC Warning]:', rpcErr);
+    const callerUser = req.user;
+    const token = bearerToken(req);
+    const scoped = callerUser && token ? createScopedSupabaseClient(token) : null;
+
+    // Real Supabase session: progress may only be merged INTO the caller's own account,
+    // and the RPC (running as the caller) re-checks that and that the source is a guest.
+    if (callerUser && scoped) {
+      if (targetLearnerId !== callerUser.id && callerUser.role !== 'ADMIN') {
+        return res.status(403).json({ success: false, error: 'You can only merge progress into your own account.' });
       }
+      const { data, error } = await scoped.rpc('merge_anonymous_progress', {
+        p_anon_learner_id: anonLearnerId,
+        p_target_learner_id: targetLearnerId
+      });
+      if (error) {
+        const denied = error.code === '42501';
+        console.warn('[Merge Anonymous Progress RPC Error]:', error.code);
+        return res.status(denied ? 403 : 502).json({
+          success: false,
+          error: denied ? 'This progress cannot be merged into your account.' : 'Progress merge failed. Please try again.'
+        });
+      }
+      return res.json({ success: true, result: data });
     }
 
+    // Production with a configured backend: no valid session means nothing is merged.
+    if (isSupabaseConfigured() && !isDemoAuthEnabled()) {
+      return res.status(401).json({ success: false, error: 'Sign in is required to merge progress.' });
+    }
+
+    // Demo / local mode only (nothing persisted to Supabase).
     return res.json({
       success: true,
+      demo: true,
       merged_from: anonLearnerId,
       merged_to: targetLearnerId,
       message: 'Anonymous progress merged successfully'
