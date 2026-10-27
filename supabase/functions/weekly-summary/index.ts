@@ -374,7 +374,7 @@ serve(async (req: Request) => {
             configured: true,
             queued: true,
             accepted: true,
-            delivered: true,
+            delivered: false,
             sent: true,
             status: 'ACCEPTED',
             provider: 'resend',
@@ -430,6 +430,11 @@ serve(async (req: Request) => {
       emailStatus.provider === 'resend' &&
       emailStatus.messageId
     );
+    const emailDispatchState = emailDispatched
+      ? 'dispatched'
+      : !resendApiKey || alreadyDispatched
+        ? 'not_attempted'
+        : 'failed';
 
     return new Response(
       JSON.stringify({
@@ -438,6 +443,7 @@ serve(async (req: Request) => {
         healthReport: healthStatus,
         email: emailStatus,
         emailStatus: emailStatus.status,
+        emailDispatchState,
         emailQueued: emailStatus.queued,
         emailAccepted: emailStatus.accepted,
         emailDispatched,

@@ -13,35 +13,49 @@ import {
   DailyLessonUsage
 } from '../src/types/subscription.js';
 
-const rawServerSupabaseUrl =
-  (typeof process !== 'undefined' ? (process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL) : '') || '';
-const supabaseUrl = rawServerSupabaseUrl.trim().replace(/^['"]|['"]$/g, '');
+function resolveServerSupabaseCredentials(): { url: string; key: string } {
+  const rawUrl =
+    (typeof process !== 'undefined' ? (process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL) : '') || '';
+  const url = rawUrl.trim().replace(/^['"]|['"]$/g, '');
 
-const rawServiceKey =
-  (typeof process !== 'undefined'
-    ? (process.env?.SUPABASE_SERVICE_ROLE_KEY ||
-       process.env?.SUPABASE_SERVICE_KEY ||
-       process.env?.SUPABASE_ANON_KEY ||
-       process.env?.VITE_SUPABASE_ANON_KEY)
-    : '') || '';
-const supabaseServiceKey = rawServiceKey.trim().replace(/^['"]|['"]$/g, '');
+  const rawKey =
+    (typeof process !== 'undefined'
+      ? (process.env?.SUPABASE_SERVICE_ROLE_KEY ||
+         process.env?.SUPABASE_SERVICE_KEY ||
+         process.env?.SUPABASE_ANON_KEY ||
+         process.env?.VITE_SUPABASE_ANON_KEY)
+      : '') || '';
+  const key = rawKey.trim().replace(/^['"]|['"]$/g, '');
 
-function initServerSupabaseClient(): SupabaseClient {
+  return { url, key };
+}
+
+let cachedServerClient: SupabaseClient | null = null;
+let cachedServerClientKey = '';
+
+function getOrInitServerSupabaseClient(): SupabaseClient {
+  const { url, key } = resolveServerSupabaseCredentials();
   if (
-    /^https?:\/\/[a-z0-9.-]+/i.test(supabaseUrl) &&
-    !supabaseUrl.includes('your-project') &&
-    supabaseServiceKey &&
-    !supabaseServiceKey.includes('your-key') &&
-    supabaseServiceKey.length > 20
+    /^https?:\/\/[a-z0-9.-]+/i.test(url) &&
+    !url.includes('your-project') &&
+    key &&
+    !key.includes('your-key') &&
+    key.length > 20
   ) {
+    const cacheKey = `${url}::${key}`;
+    if (cachedServerClient && cachedServerClientKey === cacheKey) {
+      return cachedServerClient;
+    }
     try {
-      return createClient(supabaseUrl, supabaseServiceKey, {
+      cachedServerClient = createClient(url, key, {
         auth: {
           persistSession: false,
           autoRefreshToken: false,
           detectSessionInUrl: false
         }
       });
+      cachedServerClientKey = cacheKey;
+      return cachedServerClient;
     } catch {
       return browserSupabase;
     }
@@ -49,7 +63,13 @@ function initServerSupabaseClient(): SupabaseClient {
   return browserSupabase;
 }
 
-export const supabaseServer: SupabaseClient = initServerSupabaseClient();
+export const supabaseServer: SupabaseClient = new Proxy({} as SupabaseClient, {
+  get(_target, prop, receiver) {
+    const client = getOrInitServerSupabaseClient();
+    const val = Reflect.get(client as any, prop, receiver);
+    return typeof val === 'function' ? val.bind(client) : val;
+  }
+});
 
 export function isPostgresPersistenceActive(): boolean {
   return isSupabaseConfigured() && process.env.NODE_ENV !== 'test';
@@ -453,12 +473,14 @@ export async function upsertReferralRecordToPostgres(rec: ReferralRecord): Promi
 
 // --- Shared Rate Limiter Store ---
 
+let rateLimitTableUnavailable = false;
+
 export async function checkAndIncrementRateLimitInPostgres(
   key: string,
   windowMs: number,
   max: number
 ): Promise<{ allowed: boolean; remaining: number; resetTime: number; retryAfterSeconds: number } | null> {
-  if (!isPostgresPersistenceActive()) return null;
+  if (!isPostgresPersistenceActive() || rateLimitTableUnavailable) return null;
   try {
     const now = Date.now();
     const { data, error } = await supabaseServer
@@ -468,7 +490,11 @@ export async function checkAndIncrementRateLimitInPostgres(
       .maybeSingle();
 
     if (error) {
-      console.warn('[PostgresStore] Rate limit query error:', error.message);
+      if (error.code === 'PGRST205' || error.message?.includes('schema cache')) {
+        rateLimitTableUnavailable = true;
+      } else {
+        console.warn('[PostgresStore] Rate limit query error:', error.message);
+      }
       return null;
     }
 

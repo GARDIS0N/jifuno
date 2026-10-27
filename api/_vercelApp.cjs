@@ -12388,8 +12388,7 @@ var grade6Curriculum = {
 		}
 	]
 };
-//#endregion
-//#region src/data/curriculum/comprehensiveCurriculum.ts
+// src/data/curriculum/comprehensiveCurriculum.ts
 var comprehensiveGrades = [
 	{
 		"id": "grade-3",
@@ -42069,8 +42068,7 @@ function getComprehensiveSubStrand(subStrandId) {
 function getComprehensiveQuest(questId) {
 	return comprehensiveQuestsMap.get(questId);
 }
-//#endregion
-//#region src/data/curriculum/contentAdapter.ts
+// src/data/curriculum/contentAdapter.ts
 /**
 * Universal content question adapter for Jifuno.
 * Transforms raw content-JSON questions (snake_case types, `answer` field, localized objects)
@@ -42165,6 +42163,7 @@ function normalizeContentQuestion(raw, defaultSubStrandId = "substrand-general")
 			id: "opt-false",
 			text: "False"
 		}];
+		if (typeof correctBoolean === "boolean") correctOptionId = correctBoolean ? "opt-true" : "opt-false";
 	}
 	if (type === "MULTIPLE_CHOICE" || type === "LISTEN_CHOOSE" || type === "SCENARIO" || type === "IMAGE_LABEL") {
 		const rawAnswer = raw.correctOptionId ?? raw.answer ?? raw.correctAnswer ?? raw.answerKey;
@@ -42291,8 +42290,7 @@ function hasUsableAnswerKey(q) {
 		default: return Boolean(q.correctOptionId || typeof q.correctBoolean === "boolean");
 	}
 }
-//#endregion
-//#region src/data/curriculum/index.ts
+// src/data/curriculum/index.ts
 var ALL_CURRICULUM_GRADES = [
 	grade3Curriculum,
 	grade4Curriculum,
@@ -42345,8 +42343,7 @@ function getQuest(questId) {
 function getQuestion(questionId) {
 	return questionsMap.get(questionId);
 }
-//#endregion
-//#region src/utils/learningEngine.ts
+// src/utils/learningEngine.ts
 /**
 * Jifuno Learning Engine: Mastery, Spaced Repetition & Recommendation
 * 
@@ -42795,8 +42792,7 @@ function getDueReviewItems(items, referenceTime = /* @__PURE__ */ new Date()) {
 		return new Date(item.next_review_at).getTime() <= refMs;
 	});
 }
-//#endregion
-//#region src/types/subscription.ts
+// src/types/subscription.ts
 var SUBSCRIPTION_PLANS = {
 	WEEKLY: {
 		id: "WEEKLY",
@@ -42911,8 +42907,7 @@ var FREE_TIER_ALLOWED_SUBJECTS = [
 	"ire",
 	"hre"
 ];
-//#endregion
-//#region src/services/entitlementService.ts
+// src/services/entitlementService.ts
 /**
 * Central Entitlement & Freemium Access Service
 *
@@ -43033,8 +43028,7 @@ function evaluateLearnerEntitlement(params) {
 		expiryDate: params.subscription?.expiryDate
 	};
 }
-//#endregion
-//#region src/services/supabaseClient.ts
+// src/services/supabaseClient.ts
 var rawSupabaseUrl = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
 var rawSupabaseAnonKey = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
 var isSupabaseConfigured = () => {
@@ -43057,28 +43051,44 @@ function createSafeBrowserSupabaseClient() {
 	} });
 }
 var supabase = createSafeBrowserSupabaseClient();
-//#endregion
-//#region server/postgresStore.ts
+// server/postgresStore.ts
 /**
 * Postgres Persistence Layer for Jifuno Production
 * Uses Supabase connection pooling / REST client to prevent connection exhaustion in serverless.
 * In test mode (NODE_ENV=test) or when offline, falls back to in-memory/JSON store.
 */
-var supabaseUrl = ((typeof process !== "undefined" ? process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL : "") || "").trim().replace(/^['"]|['"]$/g, "");
-var supabaseServiceKey = ((typeof process !== "undefined" ? process.env?.SUPABASE_SERVICE_ROLE_KEY || process.env?.SUPABASE_SERVICE_KEY || process.env?.SUPABASE_ANON_KEY || process.env?.VITE_SUPABASE_ANON_KEY : "") || "").trim().replace(/^['"]|['"]$/g, "");
-function initServerSupabaseClient() {
-	if (/^https?:\/\/[a-z0-9.-]+/i.test(supabaseUrl) && !supabaseUrl.includes("your-project") && supabaseServiceKey && !supabaseServiceKey.includes("your-key") && supabaseServiceKey.length > 20) try {
-		return createClient(supabaseUrl, supabaseServiceKey, { auth: {
-			persistSession: false,
-			autoRefreshToken: false,
-			detectSessionInUrl: false
-		} });
-	} catch {
-		return supabase;
+function resolveServerSupabaseCredentials() {
+	return {
+		url: ((typeof process !== "undefined" ? process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL : "") || "").trim().replace(/^['"]|['"]$/g, ""),
+		key: ((typeof process !== "undefined" ? process.env?.SUPABASE_SERVICE_ROLE_KEY || process.env?.SUPABASE_SERVICE_KEY || process.env?.SUPABASE_ANON_KEY || process.env?.VITE_SUPABASE_ANON_KEY : "") || "").trim().replace(/^['"]|['"]$/g, "")
+	};
+}
+var cachedServerClient = null;
+var cachedServerClientKey = "";
+function getOrInitServerSupabaseClient() {
+	const { url, key } = resolveServerSupabaseCredentials();
+	if (/^https?:\/\/[a-z0-9.-]+/i.test(url) && !url.includes("your-project") && key && !key.includes("your-key") && key.length > 20) {
+		const cacheKey = `${url}::${key}`;
+		if (cachedServerClient && cachedServerClientKey === cacheKey) return cachedServerClient;
+		try {
+			cachedServerClient = createClient(url, key, { auth: {
+				persistSession: false,
+				autoRefreshToken: false,
+				detectSessionInUrl: false
+			} });
+			cachedServerClientKey = cacheKey;
+			return cachedServerClient;
+		} catch {
+			return supabase;
+		}
 	}
 	return supabase;
 }
-var supabaseServer = initServerSupabaseClient();
+var supabaseServer = new Proxy({}, { get(_target, prop, receiver) {
+	const client = getOrInitServerSupabaseClient();
+	const val = Reflect.get(client, prop, receiver);
+	return typeof val === "function" ? val.bind(client) : val;
+} });
 function isPostgresPersistenceActive() {
 	return isSupabaseConfigured() && process.env.NODE_ENV !== "test";
 }
@@ -43237,13 +43247,15 @@ async function upsertReferralRecordToPostgres(rec) {
 		return false;
 	}
 }
+var rateLimitTableUnavailable = false;
 async function checkAndIncrementRateLimitInPostgres(key, windowMs, max) {
-	if (!isPostgresPersistenceActive()) return null;
+	if (!isPostgresPersistenceActive() || rateLimitTableUnavailable) return null;
 	try {
 		const now = Date.now();
 		const { data, error } = await supabaseServer.from("api_rate_limits").select("count, reset_time").eq("key", key).maybeSingle();
 		if (error) {
-			console.warn("[PostgresStore] Rate limit query error:", error.message);
+			if (error.code === "PGRST205" || error.message?.includes("schema cache")) rateLimitTableUnavailable = true;
+			else console.warn("[PostgresStore] Rate limit query error:", error.message);
 			return null;
 		}
 		let count = 1;
@@ -43281,13 +43293,12 @@ async function checkAndIncrementRateLimitInPostgres(key, windowMs, max) {
 		return null;
 	}
 }
-//#endregion
-//#region server/cbeDb.ts
-var DATA_DIR = path.join(process.cwd(), "data");
-var DB_FILE = path.join(DATA_DIR, "cbe_database.json");
+// server/cbeDb.ts
+var DATA_DIR$1 = process.env.JIFUNO_DATA_DIR ? path.resolve(process.env.JIFUNO_DATA_DIR) : path.join(process.cwd(), "data");
+var DB_FILE = path.join(DATA_DIR$1, "cbe_database.json");
 function ensureDirectory() {
 	try {
-		if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+		if (!fs.existsSync(DATA_DIR$1)) fs.mkdirSync(DATA_DIR$1, { recursive: true });
 	} catch {}
 }
 function generateInitialDatabase() {
@@ -45519,8 +45530,7 @@ var CbeDatabase = class {
 	}
 };
 var cbeDb = new CbeDatabase();
-//#endregion
-//#region src/utils/answerValidation.ts
+// src/utils/answerValidation.ts
 /**
 * Normalizes question data structure to ensure all required fields
 * (options array, correctOptionId, correctBoolean, prompt) are consistent.
@@ -45751,8 +45761,7 @@ function resolveCorrectAnswerText(rawQ) {
 	if (q.correctAnswer) return String(q.correctAnswer);
 	return "";
 }
-//#endregion
-//#region server/gameEngine.ts
+// server/gameEngine.ts
 function calculateLevelFromXp(xp) {
 	if (xp < 150) return 1;
 	if (xp < 350) return 2;
@@ -45816,9 +45825,13 @@ var GameEngine = class {
 		const totalQuestions = missionQuestions.length || answers.length || 1;
 		const scorePercentage = Math.round(correctCount / totalQuestions * 100);
 		const isPassing = scorePercentage >= 60;
+		const isRepeat = student.completedMissionIds.includes(mission.id);
 		let calculatedXp = 0;
 		let calculatedCoins = 0;
-		if (isPassing) {
+		if (isRepeat) {
+			calculatedXp = isPassing ? 5 : 2;
+			calculatedCoins = 0;
+		} else if (isPassing) {
 			calculatedXp += mission.xpReward;
 			calculatedCoins += mission.coinReward;
 			if (scorePercentage === 100) {
@@ -45856,11 +45869,12 @@ var GameEngine = class {
 		student.level = calculateLevelFromXp(student.xp);
 		student.equippedTitle = getTitleForLevel(student.level);
 		const leveledUp = student.level > oldLevel;
-		cbeDb.recordXpTransaction(student.id, calculatedXp, `Completed mission: ${mission.title} (${scorePercentage}%)`);
-		cbeDb.recordCoinTransaction(student.id, calculatedCoins, `Earned in mission: ${mission.title}`);
-		if (isPassing && !student.completedMissionIds.includes(mission.id)) student.completedMissionIds.push(mission.id);
+		if (calculatedXp > 0) cbeDb.recordXpTransaction(student.id, calculatedXp, `${isRepeat ? "Reviewed" : "Completed"} mission: ${mission.title} (${scorePercentage}%)`);
+		if (calculatedCoins > 0) cbeDb.recordCoinTransaction(student.id, calculatedCoins, `Earned in mission: ${mission.title}`);
+		if (isPassing && !isRepeat) student.completedMissionIds.push(mission.id);
 		const allWorlds = cbeDb.getGameWorlds();
 		for (const w of allWorlds) if (student.level >= w.requiredLevel && !student.unlockedWorldIds.includes(w.id)) student.unlockedWorldIds.push(w.id);
+		if (!student.badges) student.badges = [];
 		const unlockedAchievements = [];
 		if (mission.badgeUnlockId && !student.badges.includes(mission.badgeUnlockId)) {
 			student.badges.push(mission.badgeUnlockId);
@@ -45911,8 +45925,7 @@ var GameEngine = class {
 	}
 };
 var gameEngine = new GameEngine();
-//#endregion
-//#region server/tutorEngine.ts
+// server/tutorEngine.ts
 /**
 * Redacts personal identifiers (phone numbers, email addresses, 7+ digit sequences)
 * and truncates the string to 500 characters to safeguard child privacy before
@@ -46005,8 +46018,7 @@ Socratic Hint for this question: ${context.currentQuestion ? context.currentQues
 	}
 };
 var tutorEngine = new TutorEngine();
-//#endregion
-//#region server/authMiddleware.ts
+// server/authMiddleware.ts
 function toAppRole(role) {
 	if (!role) return "STUDENT";
 	const lower = role.toLowerCase().trim();
@@ -46142,8 +46154,7 @@ async function authMiddleware(req, _res, next) {
 	}
 	next();
 }
-//#endregion
-//#region server/rateLimiter.ts
+// server/rateLimiter.ts
 function createRateLimiter(options) {
 	const windowMs = options.windowMs;
 	const max = options.max ?? options.maxRequests ?? 60;
@@ -46240,8 +46251,7 @@ var tutorChatLimiter = createRateLimiter({
 	max: 20,
 	message: "Pole! You are sending messages too quickly. Please take a moment to read Mwalimu Rafiki's guidance."
 });
-//#endregion
-//#region server/alertWebhook.ts
+// server/alertWebhook.ts
 var alertCooldowns = /* @__PURE__ */ new Map();
 var COOLDOWN_MS = 9e5;
 async function sendSystemAlert(alert) {
@@ -46284,8 +46294,7 @@ async function sendSystemAlert(alert) {
 		return false;
 	}
 }
-//#endregion
-//#region server/darajaService.ts
+// server/darajaService.ts
 var DarajaService = class {
 	constructor() {
 		this.processedCallbacks = /* @__PURE__ */ new Set();
@@ -46312,6 +46321,17 @@ var DarajaService = class {
 		else if (clean.startsWith("7") || clean.startsWith("1")) clean = "254" + clean;
 		if (!/^254(7|1)\d{8}$/.test(clean)) throw new Error(`Invalid Kenyan phone number. Must be a valid Safaricom/Airtel number (e.g. 07XXXXXXXX or 2547XXXXXXXX).`);
 		return clean;
+	}
+	/**
+	* Masks a phone number for safe logging and compliance (e.g. 2547****1234 or 07****1234).
+	*/
+	maskPhoneNumber(phone) {
+		if (!phone) return "";
+		const str = String(phone).trim();
+		if (str.length <= 6) return "****";
+		const prefixLen = str.startsWith("254") ? 4 : str.startsWith("0") ? 2 : 3;
+		if (str.length <= prefixLen + 4) return `${str.slice(0, 2)}****${str.slice(-2)}`;
+		return `${str.slice(0, prefixLen)}****${str.slice(-4)}`;
 	}
 	/**
 	* Generates formatted timestamp YYYYMMDDHHmmss
@@ -46533,10 +46553,24 @@ var DarajaService = class {
 			] }
 		} } };
 	}
+	/**
+	* Sanitizes M-Pesa STK push callback payload by masking phone numbers before persisting.
+	*/
+	sanitizeCallbackPayload(payload) {
+		if (!payload || typeof payload !== "object") return payload;
+		try {
+			const copy = JSON.parse(JSON.stringify(payload));
+			if (copy?.Body?.stkCallback?.CallbackMetadata?.Item && Array.isArray(copy.Body.stkCallback.CallbackMetadata.Item)) {
+				for (const item of copy.Body.stkCallback.CallbackMetadata.Item) if (item && item.Name === "PhoneNumber" && item.Value !== void 0) item.Value = this.maskPhoneNumber(String(item.Value));
+			}
+			return copy;
+		} catch {
+			return payload;
+		}
+	}
 };
 var darajaService = new DarajaService();
-//#endregion
-//#region server/cronJobs.ts
+// server/cronJobs.ts
 /**
 * Jifuno Scheduled Jobs Engine
 * Executes operational background automation:
@@ -46661,17 +46695,21 @@ async function runAllScheduledJobs() {
 	let learnersAnonymized = 0;
 	for (const student of students) {
 		learnersScanned++;
-		if (student.lastActiveDate && student.lastActiveDate < inactiveCutoffStr) {
-			learnersAnonymized++;
-			cbeDb.updateStudent(student.id, {
+		if (student.lastActiveDate && student.lastActiveDate < inactiveCutoffStr && student.fullName !== "Anonymized Learner") {
+			if (cbeDb.updateStudent(student.id, {
 				fullName: "Anonymized Learner",
 				schoolName: void 0,
 				county: "Kenya"
-			});
+			})) learnersAnonymized++;
 		}
 	}
 	if (isSupabaseConfigured()) try {
-		const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("nightly-maintenance");
+		const cronSecret = (process.env.CRON_SECRET || "").trim();
+		const invokeOptions = cronSecret ? { headers: {
+			Authorization: `Bearer ${cronSecret}`,
+			"x-cron-secret": cronSecret
+		} } : void 0;
+		const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("nightly-maintenance", invokeOptions);
 		if (edgeErr || !edgeData?.success) await supabase.rpc("run_nightly_maintenance");
 	} catch {
 		try {
@@ -46715,8 +46753,7 @@ async function runAllScheduledJobs() {
 	});
 	return result;
 }
-//#endregion
-//#region server/monitoring.ts
+// server/monitoring.ts
 var MonitoringService = class {
 	constructor() {
 		this.startTime = Date.now();
@@ -46791,8 +46828,7 @@ var MonitoringService = class {
 	}
 };
 var monitoringService = new MonitoringService();
-//#endregion
-//#region src/services/contentQualityValidator.ts
+// src/services/contentQualityValidator.ts
 function normalizeText(text) {
 	return text.toLowerCase().replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim();
 }
@@ -46989,8 +47025,7 @@ function validateBulkContent(questions, existingQuestions = []) {
 		positionADistributionPct
 	};
 }
-//#endregion
-//#region src/services/contentImportEngine.ts
+// src/services/contentImportEngine.ts
 function parseJsonContent(rawJson) {
 	let parsed;
 	try {
@@ -47162,8 +47197,7 @@ function importContentBatch(questions, options = {}) {
 		validation
 	};
 }
-//#endregion
-//#region server/demoMode.ts
+// server/demoMode.ts
 /**
 * Demo Mode & Test Authentication Gates (Server-side)
 * Enforces production lockdown so unauthenticated role switching or passwordless login cannot occur.
@@ -47172,8 +47206,7 @@ function isDemoAuthEnabled() {
 	if (process.env.NODE_ENV !== "production") return true;
 	return process.env.ALLOW_DEMO_ACCOUNTS === "true";
 }
-//#endregion
-//#region server/ai/contentGapDetector.ts
+// server/ai/contentGapDetector.ts
 /**
 * Content Gap Detector for Jifuno AI Question Generation Engine
 * 
@@ -47281,8 +47314,7 @@ function detectContentGaps(options = {}) {
 		specificGradeId: gradeId
 	});
 }
-//#endregion
-//#region server/ai/geminiProviderAdapter.ts
+// server/ai/geminiProviderAdapter.ts
 /**
 * Secure Server-Side Gemini AI Provider Adapter
 * 
@@ -47315,6 +47347,13 @@ var GeminiProviderAdapter = class {
 	*/
 	hasValidKey() {
 		return this.isConfigured && this.client !== null;
+	}
+	/**
+	* Test hook to inject a mock client or override client state.
+	*/
+	setMockClient(mockClient) {
+		this.client = mockClient;
+		this.isConfigured = Boolean(mockClient);
 	}
 	/**
 	* Generates a batch of curriculum-grounded questions using structured JSON output.
@@ -47515,8 +47554,7 @@ async function generateQuestionsForTopic(topic, options = {}) {
 		}
 	};
 }
-//#endregion
-//#region server/ai/qualityGate.ts
+// server/ai/qualityGate.ts
 /**
 * Automated Quality Gate for AI-Generated CBE Questions
 * 
@@ -47814,8 +47852,7 @@ var qualityGate = new QualityGate();
 function validateCandidate(raw, target) {
 	return qualityGate.validateCandidate(raw, target);
 }
-//#endregion
-//#region server/ai/questionGenerator.ts
+// server/ai/questionGenerator.ts
 /**
 * Jifuno AI Question Generator Orchestrator
 * Connects Content Gap Detection -> Gemini Structured Generation -> Automated 10-Check Quality Gate.
@@ -47934,15 +47971,15 @@ async function runQuestionGenerationBatch(options = {}) {
 		rejectedCandidates
 	};
 }
-//#endregion
-//#region server/ai/scheduledGenerationJob.ts
+// server/ai/scheduledGenerationJob.ts
 /**
 * Jifuno Scheduled AI Question Generation Engine
 * Handles scheduled generation runs with distributed concurrency locking,
 * strict $0 budget caps, Supabase persistence with local JSON fallback,
 * and candidate review/publishing lifecycle.
 */
-var CANDIDATES_STORE_FILE = path.join(process.cwd(), "data", "ai_candidates_store.json");
+var DATA_DIR = process.env.JIFUNO_DATA_DIR ? path.resolve(process.env.JIFUNO_DATA_DIR) : path.join(process.cwd(), "data");
+var CANDIDATES_STORE_FILE = path.join(DATA_DIR, "ai_candidates_store.json");
 var localLockAcquired = false;
 var localLockAcquiredAt = 0;
 var LOCK_TIMEOUT_MS = 6e5;
@@ -48266,8 +48303,25 @@ async function publishAICandidate(candidateId, reviewerId) {
 		publishedQuestion
 	};
 }
-//#endregion
-//#region bot/supabaseAdmin.ts
+// bot/types.ts
+/**
+* Maps numeric grade (3-6) to authoritative Jifuno grade_id ('grade-3' to 'grade-6').
+*/
+function gradeNumberToGradeId(grade) {
+	return `grade-${Math.min(Math.max(grade, 3), 6)}`;
+}
+/**
+* Maps authoritative Jifuno grade_id ('grade-3' to 'grade-6') to integer (3-6).
+*/
+function gradeIdToGradeNumber(gradeId) {
+	const match = String(gradeId || "").match(/\d+/);
+	if (match) {
+		const num = parseInt(match[0], 10);
+		if (num >= 3 && num <= 6) return num;
+	}
+	return 4;
+}
+// bot/supabaseAdmin.ts
 /**
 * Server-Side Supabase Admin Client
 * Exclusively uses SUPABASE_SERVICE_ROLE_KEY to bypass Row Level Security
@@ -48290,61 +48344,65 @@ function isSupabaseAdminConfigured() {
 }
 var cachedAdminClient = null;
 function getSupabaseAdminClient() {
+	if (cachedAdminClient) return cachedAdminClient;
 	if (!isSupabaseAdminConfigured()) return null;
-	if (!cachedAdminClient) {
-		const url = getAdminUrl();
-		const key = getServiceRoleKey();
-		cachedAdminClient = createClient(url, key, { auth: {
-			persistSession: false,
-			autoRefreshToken: false,
-			detectSessionInUrl: false
-		} });
-	}
+	const url = getAdminUrl();
+	const key = getServiceRoleKey();
+	cachedAdminClient = createClient(url, key, { auth: {
+		persistSession: false,
+		autoRefreshToken: false,
+		detectSessionInUrl: false
+	} });
 	return cachedAdminClient;
 }
-//#endregion
-//#region bot/telegramDb.ts
+// bot/telegramDb.ts
 /**
 * Data Access Layer for Jifuno Telegram Bot
-* Persists subscribers and poll answers to Supabase tables `telegram_subscribers` and `telegram_polls`.
-* Maintains an in-memory replica as a fallback when Supabase credentials are not active.
+* Strictly operates on live Supabase tables:
+* - telegram_subscribers(chat_id bigint, first_name text, grade_id text, active boolean, streak int, best_streak int, answered_total int, correct_total int, last_answered_date date, created_at timestamptz)
+* - telegram_polls(poll_id text, chat_id bigint, question_id text, correct_index int, answered boolean, sent_at timestamptz)
 */
 var TelegramDatabase = class {
 	inMemorySubscribers = /* @__PURE__ */ new Map();
 	inMemoryPolls = /* @__PURE__ */ new Map();
 	/**
-	* Subscribes a user or reactivates an existing subscription.
-	* Default grade is 4 unless specified.
+	* Subscribes a user or reactivates an existing subscriber.
+	* Defaults grade_id to 'grade-4' unless specified.
 	*/
 	async subscribe(params) {
-		const grade = params.grade && params.grade >= 3 && params.grade <= 6 ? params.grade : 4;
+		const gradeId = params.gradeId || "grade-4";
 		const now = (/* @__PURE__ */ new Date()).toISOString();
 		const existing = this.inMemorySubscribers.get(params.chatId);
 		const subscriber = {
 			chat_id: params.chatId,
-			user_id: params.userId ?? existing?.user_id,
-			username: params.username ?? existing?.username,
-			first_name: params.firstName ?? existing?.first_name,
-			grade: existing ? existing.grade : grade,
-			is_active: true,
-			created_at: existing ? existing.created_at : now,
-			updated_at: now
+			first_name: params.firstName ?? existing?.first_name ?? null,
+			grade_id: existing ? existing.grade_id : gradeId,
+			active: true,
+			streak: existing ? existing.streak : 0,
+			best_streak: existing ? existing.best_streak : 0,
+			answered_total: existing ? existing.answered_total : 0,
+			correct_total: existing ? existing.correct_total : 0,
+			last_answered_date: existing ? existing.last_answered_date : null,
+			created_at: existing ? existing.created_at : now
 		};
 		this.inMemorySubscribers.set(params.chatId, subscriber);
 		const supabase = getSupabaseAdminClient();
 		if (supabase) try {
 			const { data, error } = await supabase.from("telegram_subscribers").upsert({
 				chat_id: subscriber.chat_id,
-				user_id: subscriber.user_id,
-				username: subscriber.username,
 				first_name: subscriber.first_name,
-				grade: subscriber.grade,
-				is_active: true,
-				updated_at: now
+				grade_id: subscriber.grade_id,
+				active: true,
+				streak: subscriber.streak,
+				best_streak: subscriber.best_streak,
+				answered_total: subscriber.answered_total,
+				correct_total: subscriber.correct_total,
+				last_answered_date: subscriber.last_answered_date,
+				created_at: subscriber.created_at
 			}, { onConflict: "chat_id" }).select().maybeSingle();
 			if (!error && data) {
-				subscriber.id = data.id;
-				this.inMemorySubscribers.set(params.chatId, subscriber);
+				this.inMemorySubscribers.set(params.chatId, data);
+				return data;
 			} else if (error) console.warn("[TelegramDB] Supabase subscribe notice:", error.message);
 		} catch (err) {
 			console.warn("[TelegramDB] Supabase subscribe exception:", err);
@@ -48352,21 +48410,14 @@ var TelegramDatabase = class {
 		return subscriber;
 	}
 	/**
-	* Unsubscribes a user (/stop). Sets is_active = false.
+	* Unsubscribes a user (/stop). Sets active = false.
 	*/
 	async unsubscribe(chatId) {
-		const now = (/* @__PURE__ */ new Date()).toISOString();
 		const existing = this.inMemorySubscribers.get(chatId);
-		if (existing) {
-			existing.is_active = false;
-			existing.updated_at = now;
-		}
+		if (existing) existing.active = false;
 		const supabase = getSupabaseAdminClient();
 		if (supabase) try {
-			const { error } = await supabase.from("telegram_subscribers").update({
-				is_active: false,
-				updated_at: now
-			}).eq("chat_id", chatId);
+			const { error } = await supabase.from("telegram_subscribers").update({ active: false }).eq("chat_id", chatId);
 			if (error) console.warn("[TelegramDB] Supabase unsubscribe notice:", error.message);
 		} catch (err) {
 			console.warn("[TelegramDB] Supabase unsubscribe exception:", err);
@@ -48374,36 +48425,42 @@ var TelegramDatabase = class {
 		return true;
 	}
 	/**
-	* Sets the user's CBC grade (3, 4, 5, or 6).
+	* Sets the user's CBC grade_id (e.g. 'grade-3', 'grade-4', 'grade-5', 'grade-6').
 	*/
-	async setGrade(chatId, grade) {
-		if (grade < 3 || grade > 6) throw new Error("Grade must be an integer between 3 and 6.");
-		const now = (/* @__PURE__ */ new Date()).toISOString();
+	async setGrade(chatId, gradeInput) {
+		let gradeId;
+		if (typeof gradeInput === "number") {
+			if (gradeInput < 3 || gradeInput > 6) throw new Error("Grade must be an integer between 3 and 6.");
+			gradeId = gradeNumberToGradeId(gradeInput);
+		} else {
+			const match = String(gradeInput).match(/\d+/);
+			const num = match ? parseInt(match[0], 10) : 4;
+			if (num < 3 || num > 6) throw new Error("Grade must be an integer between 3 and 6.");
+			gradeId = gradeNumberToGradeId(num);
+		}
 		let subscriber = this.inMemorySubscribers.get(chatId);
 		if (!subscriber) subscriber = await this.subscribe({
 			chatId,
-			grade
+			gradeId
 		});
 		else {
-			subscriber.grade = grade;
-			subscriber.updated_at = now;
+			subscriber.grade_id = gradeId;
 			this.inMemorySubscribers.set(chatId, subscriber);
 		}
 		const supabase = getSupabaseAdminClient();
 		if (supabase) try {
-			const { data, error } = await supabase.from("telegram_subscribers").update({
-				grade,
-				updated_at: now
-			}).eq("chat_id", chatId).select().maybeSingle();
-			if (!error && data) subscriber.id = data.id;
-			else if (error) console.warn("[TelegramDB] Supabase setGrade notice:", error.message);
+			const { data, error } = await supabase.from("telegram_subscribers").update({ grade_id: gradeId }).eq("chat_id", chatId).select().maybeSingle();
+			if (!error && data) {
+				subscriber = data;
+				this.inMemorySubscribers.set(chatId, subscriber);
+			} else if (error) console.warn("[TelegramDB] Supabase setGrade notice:", error.message);
 		} catch (err) {
 			console.warn("[TelegramDB] Supabase setGrade exception:", err);
 		}
 		return subscriber;
 	}
 	/**
-	* Retrieves a subscriber by chatId.
+	* Retrieves a subscriber by chat_id.
 	*/
 	async getSubscriber(chatId) {
 		const supabase = getSupabaseAdminClient();
@@ -48419,13 +48476,13 @@ var TelegramDatabase = class {
 		return this.inMemorySubscribers.get(chatId) || null;
 	}
 	/**
-	* Retrieves all active subscribers (optionally filtered by grade).
+	* Retrieves all active subscribers (optionally filtered by grade_id).
 	*/
-	async getActiveSubscribers(grade) {
+	async getActiveSubscribers(gradeId) {
 		const supabase = getSupabaseAdminClient();
 		if (supabase) try {
-			let query = supabase.from("telegram_subscribers").select("*").eq("is_active", true);
-			if (typeof grade === "number") query = query.eq("grade", grade);
+			let query = supabase.from("telegram_subscribers").select("*").eq("active", true);
+			if (gradeId) query = query.eq("grade_id", gradeId);
 			const { data, error } = await query;
 			if (!error && Array.isArray(data)) {
 				for (const item of data) this.inMemorySubscribers.set(item.chat_id, item);
@@ -48434,8 +48491,8 @@ var TelegramDatabase = class {
 		} catch (err) {
 			console.warn("[TelegramDB] Supabase getActiveSubscribers warning:", err);
 		}
-		const list = Array.from(this.inMemorySubscribers.values()).filter((s) => s.is_active);
-		if (typeof grade === "number") return list.filter((s) => s.grade === grade);
+		const list = Array.from(this.inMemorySubscribers.values()).filter((s) => s.active);
+		if (gradeId) return list.filter((s) => s.grade_id === gradeId);
 		return list;
 	}
 	/**
@@ -48446,11 +48503,10 @@ var TelegramDatabase = class {
 		const pollRecord = {
 			poll_id: record.pollId,
 			chat_id: record.chatId,
-			user_id: record.userId ?? null,
 			question_id: record.questionId,
-			correct_option_id: record.correctOptionId,
-			grade: record.grade,
-			created_at: now
+			correct_index: record.correctIndex,
+			answered: false,
+			sent_at: now
 		};
 		this.inMemoryPolls.set(record.pollId, pollRecord);
 		const supabase = getSupabaseAdminClient();
@@ -48458,16 +48514,13 @@ var TelegramDatabase = class {
 			const { data, error } = await supabase.from("telegram_polls").insert({
 				poll_id: pollRecord.poll_id,
 				chat_id: pollRecord.chat_id,
-				user_id: pollRecord.user_id,
 				question_id: pollRecord.question_id,
-				correct_option_id: pollRecord.correct_option_id,
-				grade: pollRecord.grade,
-				created_at: now
+				correct_index: pollRecord.correct_index,
+				answered: false,
+				sent_at: now
 			}).select().maybeSingle();
-			if (!error && data) {
-				pollRecord.id = data.id;
-				this.inMemoryPolls.set(record.pollId, pollRecord);
-			} else if (error) console.warn("[TelegramDB] Supabase recordPoll notice:", error.message);
+			if (!error && data) this.inMemoryPolls.set(record.pollId, data);
+			else if (error) console.warn("[TelegramDB] Supabase recordPoll notice:", error.message);
 		} catch (err) {
 			console.warn("[TelegramDB] Supabase recordPoll exception:", err);
 		}
@@ -48475,17 +48528,20 @@ var TelegramDatabase = class {
 	}
 	/**
 	* Records a user's answer to a Telegram poll.
-	* Compares `selectedOptionId` against `correct_option_id` to determine correctness.
+	* Updates `telegram_polls.answered = true`.
+	* Updates `telegram_subscribers` streak and score counters:
+	* - answered_total += 1
+	* - correct_total += 1 (if selectedOptionIndex === correct_index)
+	* - streak, best_streak, and last_answered_date
 	*/
-	async recordAnswer(pollId, userId, selectedOptionId) {
-		const now = (/* @__PURE__ */ new Date()).toISOString();
+	async recordAnswer(pollId, selectedOptionIndex) {
 		let poll = this.inMemoryPolls.get(pollId);
 		const supabase = getSupabaseAdminClient();
 		if (!poll && supabase) try {
 			const { data } = await supabase.from("telegram_polls").select("*").eq("poll_id", pollId).maybeSingle();
 			if (data) {
 				poll = data;
-				this.inMemoryPolls.set(pollId, data);
+				this.inMemoryPolls.set(pollId, poll);
 			}
 		} catch (err) {
 			console.warn("[TelegramDB] Supabase fetch poll error:", err);
@@ -48494,34 +48550,51 @@ var TelegramDatabase = class {
 			console.warn(`[TelegramDB] Poll record ${pollId} not found to record answer.`);
 			return {
 				isCorrect: false,
-				pollRecord: null
+				pollRecord: null,
+				subscriber: null
 			};
 		}
-		const isCorrect = selectedOptionId === poll.correct_option_id;
-		poll.user_id = userId;
-		poll.selected_option_id = selectedOptionId;
-		poll.is_correct = isCorrect;
-		poll.answered_at = now;
+		const isCorrect = selectedOptionIndex === poll.correct_index;
+		poll.answered = true;
 		this.inMemoryPolls.set(pollId, poll);
 		if (supabase) try {
-			await supabase.from("telegram_polls").update({
-				user_id: userId,
-				selected_option_id: selectedOptionId,
-				is_correct: isCorrect,
-				answered_at: now
-			}).eq("poll_id", pollId);
-			await supabase.from("attempts").insert({
-				learner_id: `tg-${userId}`,
-				question_id: poll.question_id,
-				is_correct: isCorrect,
-				time_ms: 0
-			});
+			await supabase.from("telegram_polls").update({ answered: true }).eq("poll_id", pollId);
 		} catch (err) {
-			console.warn("[TelegramDB] Supabase answer recording error:", err);
+			console.warn("[TelegramDB] Supabase poll update answered error:", err);
+		}
+		const subscriber = await this.getSubscriber(poll.chat_id);
+		if (subscriber) {
+			subscriber.answered_total += 1;
+			if (isCorrect) subscriber.correct_total += 1;
+			const todayStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+			const yesterdayStr = (/* @__PURE__ */ new Date(Date.now() - 864e5)).toISOString().split("T")[0];
+			if (subscriber.last_answered_date === yesterdayStr) subscriber.streak += 1;
+			else if (subscriber.last_answered_date === todayStr) {} else subscriber.streak = 1;
+			subscriber.best_streak = Math.max(subscriber.best_streak, subscriber.streak);
+			subscriber.last_answered_date = todayStr;
+			this.inMemorySubscribers.set(subscriber.chat_id, subscriber);
+			if (supabase) try {
+				await supabase.from("telegram_subscribers").update({
+					answered_total: subscriber.answered_total,
+					correct_total: subscriber.correct_total,
+					streak: subscriber.streak,
+					best_streak: subscriber.best_streak,
+					last_answered_date: subscriber.last_answered_date
+				}).eq("chat_id", subscriber.chat_id);
+				await supabase.from("attempts").insert({
+					learner_id: `tg-${subscriber.chat_id}`,
+					question_id: poll.question_id,
+					is_correct: isCorrect,
+					time_ms: 0
+				});
+			} catch (subErr) {
+				console.warn("[TelegramDB] Supabase subscriber counters update error:", subErr);
+			}
 		}
 		return {
 			isCorrect,
-			pollRecord: poll
+			pollRecord: poll,
+			subscriber
 		};
 	}
 	/**
@@ -48538,7 +48611,7 @@ var TelegramDatabase = class {
 		return this.inMemoryPolls.get(pollId) || null;
 	}
 	/**
-	* Clear in-memory maps (primarily for isolated test fixtures).
+	* Clears in-memory maps (for testing).
 	*/
 	clearInMemoryState() {
 		this.inMemorySubscribers.clear();
@@ -48546,34 +48619,35 @@ var TelegramDatabase = class {
 	}
 };
 var telegramDb = new TelegramDatabase();
-//#endregion
-//#region bot/questionSelector.ts
-function resolveCorrectIndex(question) {
-	if (!question.options || !Array.isArray(question.options)) return -1;
-	const targetId = String(question.correctOptionId || question.correct_option_id || "").toLowerCase().trim();
-	const directIdx = question.options.findIndex((opt) => String(opt.id || "").toLowerCase().trim() === targetId);
-	if (directIdx >= 0) return directIdx;
+// bot/questionSelector.ts
+function truncate(text, maxLen) {
+	if (!text) return "";
+	const trimmed = text.trim();
+	if (trimmed.length <= maxLen) return trimmed;
+	return trimmed.slice(0, maxLen - 3) + "...";
+}
+function resolveCorrectIndex(options, correctOptionId) {
+	if (!Array.isArray(options) || options.length === 0) return 0;
+	const targetId = String(correctOptionId || "").toLowerCase().trim();
+	if (!targetId) return 0;
+	const idIdx = options.findIndex((opt) => String(opt?.id || "").toLowerCase().trim() === targetId);
+	if (idIdx >= 0) return idIdx;
+	const textIdx = options.findIndex((opt) => String(typeof opt === "string" ? opt : opt?.text || "").toLowerCase().trim() === targetId);
+	if (textIdx >= 0) return textIdx;
 	const numMatch = targetId.match(/\d+/);
 	if (numMatch) {
 		const num = parseInt(numMatch[0], 10);
-		if (num >= 0 && num < question.options.length) return num;
-		if (num - 1 >= 0 && num - 1 < question.options.length) return num - 1;
+		if (num >= 0 && num < options.length) return num;
+		if (num - 1 >= 0 && num - 1 < options.length) return num - 1;
 	}
 	return 0;
 }
-/**
-* Question Selector for Jifuno Telegram Bot
-* Selects an authentic, published CBC multiple-choice question tailored to the subscriber's grade.
-* Formats the question strictly within Telegram Bot API limits:
-* - Poll question <= 300 characters
-* - Poll options <= 100 characters each (2 to 10 options)
-* - Quiz explanation <= 200 characters
-*/
 var FALLBACK_CBC_QUESTIONS = {
 	3: {
 		questionId: "tg-cbc-g3-math-01",
-		grade: 3,
-		subjectName: "Mathematical Activities",
+		gradeId: "grade-3",
+		gradeNumber: 3,
+		subjectName: "Grade 3 CBC Quiz",
 		prompt: "Amina bought 3 pencils for 10 shillings each. How much money did she spend in total?",
 		options: [
 			"KES 15",
@@ -48586,8 +48660,9 @@ var FALLBACK_CBC_QUESTIONS = {
 	},
 	4: {
 		questionId: "tg-cbc-g4-sci-01",
-		grade: 4,
-		subjectName: "Science and Technology",
+		gradeId: "grade-4",
+		gradeNumber: 4,
+		subjectName: "Grade 4 CBC Quiz",
 		prompt: "Which of the following animals is a vertebrate with scales and breathes through gills?",
 		options: [
 			"Frog",
@@ -48600,8 +48675,9 @@ var FALLBACK_CBC_QUESTIONS = {
 	},
 	5: {
 		questionId: "tg-cbc-g5-agr-01",
-		grade: 5,
-		subjectName: "Agriculture and Nutrition",
+		gradeId: "grade-5",
+		gradeNumber: 5,
+		subjectName: "Grade 5 CBC Quiz",
 		prompt: "Which soil type holds water the best and is sticky when wet?",
 		options: [
 			"Sandy soil",
@@ -48614,8 +48690,9 @@ var FALLBACK_CBC_QUESTIONS = {
 	},
 	6: {
 		questionId: "tg-cbc-g6-math-01",
-		grade: 6,
-		subjectName: "Mathematics",
+		gradeId: "grade-6",
+		gradeNumber: 6,
+		subjectName: "Grade 6 CBC Quiz",
 		prompt: "What is the perimeter of a rectangular farm measuring 15 metres long and 10 metres wide?",
 		options: [
 			"25 metres",
@@ -48628,63 +48705,67 @@ var FALLBACK_CBC_QUESTIONS = {
 	}
 };
 /**
-* Truncates text safely with ellipsis if needed.
+* Selects a CBC multiple-choice question for the given grade by querying
+* the live Supabase public.questions table with the service-role client.
+*
+* Filters:
+* - grade_id = 'grade-N'
+* - content_status = 'PUBLISHED'
+* - type = 'MULTIPLE_CHOICE'
+*
+* Falls back to verified static questions only when Supabase errors or returns no rows.
 */
-function truncate(text, maxLen) {
-	if (!text) return "";
-	const trimmed = text.trim();
-	if (trimmed.length <= maxLen) return trimmed;
-	return trimmed.slice(0, maxLen - 3) + "...";
-}
-/**
-* Selects a CBC question for the given grade.
-*/
-function getPublishedQuestionForGrade(grade) {
-	const normalizedGrade = Math.min(Math.max(grade, 3), 6);
-	try {
-		const allQuestions = cbeDb.getAllQuestions();
-		const gradePrefix = `grade-${normalizedGrade}`;
-		const gradeShortPrefix = `g${normalizedGrade}`;
-		const candidateQuestions = allQuestions.filter((q) => {
-			if (q.type !== "MULTIPLE_CHOICE") return false;
-			if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 10) return false;
-			if (!q.correctOptionId) return false;
-			const subStrand = q.subStrandId?.toLowerCase() || "";
-			const qId = q.id?.toLowerCase() || "";
-			return subStrand.includes(gradePrefix) || subStrand.includes(gradeShortPrefix) || qId.includes(gradePrefix) || qId.includes(gradeShortPrefix);
-		});
-		if (candidateQuestions.length > 0) {
-			const selected = candidateQuestions[Math.floor(Math.random() * candidateQuestions.length)];
-			const resolvedIndex = resolveCorrectIndex(selected);
-			if (resolvedIndex >= 0 && resolvedIndex < selected.options.length) {
-				const promptText = truncate(selected.storyScenario ? `${selected.storyScenario} ${selected.prompt}` : selected.prompt, 300);
-				const optionsText = selected.options.map((opt) => truncate(opt.text, 100));
+async function getPublishedQuestionForGrade(grade, clientOverride) {
+	let normalizedGrade;
+	let gradeId;
+	if (typeof grade === "number") {
+		normalizedGrade = Math.min(Math.max(grade, 3), 6);
+		gradeId = `grade-${normalizedGrade}`;
+	} else {
+		const match = String(grade || "").match(/\d+/);
+		normalizedGrade = match ? parseInt(match[0], 10) : 4;
+		normalizedGrade = Math.min(Math.max(normalizedGrade, 3), 6);
+		gradeId = `grade-${normalizedGrade}`;
+	}
+	const supabase = clientOverride || getSupabaseAdminClient();
+	if (supabase) try {
+		const { data, error } = await supabase.from("questions").select("id, grade_id, type, prompt, story_scenario, options, correct_option_id, explanation").eq("grade_id", gradeId).eq("content_status", "PUBLISHED").eq("type", "MULTIPLE_CHOICE");
+		if (!error && Array.isArray(data) && data.length > 0) {
+			const selected = data[Math.floor(Math.random() * data.length)];
+			let rawOptions = selected.options;
+			if (typeof rawOptions === "string") try {
+				rawOptions = JSON.parse(rawOptions);
+			} catch {}
+			if (Array.isArray(rawOptions) && rawOptions.length >= 2) {
+				const correctIndex = resolveCorrectIndex(rawOptions, selected.correct_option_id);
+				const optionsText = rawOptions.map((opt) => truncate(typeof opt === "string" ? opt : opt?.text || "", 100));
+				const promptText = truncate(selected.story_scenario ? `${selected.story_scenario} ${selected.prompt}` : selected.prompt, 300);
 				return {
 					questionId: selected.id,
-					grade: normalizedGrade,
+					gradeId: selected.grade_id || gradeId,
+					gradeNumber: normalizedGrade,
 					subjectName: `Grade ${normalizedGrade} CBC Quiz`,
 					prompt: promptText,
 					options: optionsText,
-					correctOptionIndex: resolvedIndex,
+					correctOptionIndex: correctIndex,
 					explanation: selected.explanation ? truncate(selected.explanation, 200) : void 0
 				};
 			}
-		}
+		} else if (error) console.warn(`[QuestionSelector] Supabase query error for ${gradeId}:`, error.message);
 	} catch (err) {
-		console.warn("[QuestionSelector] Error querying question bank, using verified fallback:", err);
+		console.warn(`[QuestionSelector] Error querying Supabase public.questions for ${gradeId}:`, err?.message || err);
 	}
 	return FALLBACK_CBC_QUESTIONS[normalizedGrade] || FALLBACK_CBC_QUESTIONS[4];
 }
-//#endregion
-//#region bot/telegramBot.ts
+// bot/telegramBot.ts
 /**
 * Jifuno Telegram Bot (CBC Daily Quizzes)
 * Implements:
-* - /start: Subscribes user (default Grade 4)
-* - /stop: Unsubscribes user
-* - /grade 3-6: Sets user's target CBC grade
+* - /start: Subscribes user (default grade_id = 'grade-4')
+* - /stop: Unsubscribes user (active = false)
+* - /grade 3-6: Sets user's target CBC grade ('grade-3' to 'grade-6')
 * - /quiz: Sends an on-demand quiz question
-* - poll_answer: Records user answer and checks correctness
+* - poll_answer: Records user answer, checks correctness, updates streak and score counters
 */
 function createBot(customToken, options) {
 	const token = customToken || process.env.TELEGRAM_BOT_TOKEN || "MOCK_BOT_TOKEN_FOR_TESTS";
@@ -48736,22 +48817,18 @@ function createBot(customToken, options) {
 	bot.command("start", async (ctx) => {
 		const chatId = ctx.chat?.id;
 		if (!chatId) return;
-		const userId = ctx.from?.id;
-		const username = ctx.from?.username || null;
 		const firstName = ctx.from?.first_name || null;
-		const subscriber = await telegramDb.subscribe({
+		const gradeNumber = gradeIdToGradeNumber((await telegramDb.subscribe({
 			chatId,
-			userId,
-			username,
 			firstName,
-			grade: 4
-		});
+			gradeId: "grade-4"
+		})).grade_id);
 		const welcomeMessage = [
 			`👋 Jambo ${firstName || "learner"}! Welcome to Jifuno CBC Daily Quiz! 🇰🇪`,
 			"",
 			"Learn. Play. Grow.",
 			"",
-			`You are now subscribed to receive daily CBC quiz questions for *Grade ${subscriber.grade}*.`,
+			`You are now subscribed to receive daily CBC quiz questions for *Grade ${gradeNumber}*.`,
 			"",
 			"📚 *Available Commands:*",
 			"• `/grade 3`, `/grade 4`, `/grade 5`, `/grade 6` — change your grade",
@@ -48776,10 +48853,10 @@ function createBot(customToken, options) {
 		const rawInput = typeof match === "string" ? match.trim() : "";
 		const gradeNumber = parseInt(rawInput, 10);
 		if (isNaN(gradeNumber) || gradeNumber < 3 || gradeNumber > 6) {
-			const currentGrade = (await telegramDb.getSubscriber(chatId))?.grade || 4;
+			const currentGradeNum = gradeIdToGradeNumber((await telegramDb.getSubscriber(chatId))?.grade_id || "grade-4");
 			await ctx.reply([
 				`ℹ️ *Grade Selection*`,
-				`Your current grade is: *Grade ${currentGrade}*`,
+				`Your current grade is: *Grade ${currentGradeNum}*`,
 				"",
 				"Please specify a valid CBC grade between 3 and 6.",
 				"Examples:",
@@ -48790,14 +48867,14 @@ function createBot(customToken, options) {
 			].join("\n"), { parse_mode: "Markdown" });
 			return;
 		}
-		const updated = await telegramDb.setGrade(chatId, gradeNumber);
-		await ctx.reply(`✅ Grade updated to *Grade ${updated?.grade || gradeNumber}*!\n\nYour daily CBC quizzes will now be tailored to Grade ${gradeNumber}.`, { parse_mode: "Markdown" });
+		const gradeId = gradeNumberToGradeId(gradeNumber);
+		await telegramDb.setGrade(chatId, gradeId);
+		await ctx.reply(`✅ Grade updated to *Grade ${gradeNumber}*!\n\nYour daily CBC quizzes will now be tailored to Grade ${gradeNumber}.`, { parse_mode: "Markdown" });
 	});
 	bot.command("quiz", async (ctx) => {
 		const chatId = ctx.chat?.id;
 		if (!chatId) return;
-		const grade = (await telegramDb.getSubscriber(chatId))?.grade || 4;
-		const question = getPublishedQuestionForGrade(grade);
+		const question = await getPublishedQuestionForGrade(gradeIdToGradeNumber((await telegramDb.getSubscriber(chatId))?.grade_id || "grade-4"));
 		try {
 			const sentPoll = await ctx.api.sendPoll(chatId, question.prompt, question.options, {
 				type: "quiz",
@@ -48808,10 +48885,8 @@ function createBot(customToken, options) {
 			if (sentPoll?.poll?.id) await telegramDb.recordPoll({
 				pollId: sentPoll.poll.id,
 				chatId,
-				userId: ctx.from?.id,
 				questionId: question.questionId,
-				correctOptionId: question.correctOptionIndex,
-				grade
+				correctIndex: question.correctOptionIndex
 			});
 		} catch (err) {
 			console.warn("[TelegramBot] Failed to send on-demand quiz poll:", err.message);
@@ -48838,18 +48913,16 @@ function createBot(customToken, options) {
 		const pollAnswer = ctx.pollAnswer;
 		if (!pollAnswer) return;
 		const pollId = pollAnswer.poll_id;
-		const userId = pollAnswer.user.id;
 		const selectedOption = pollAnswer.option_ids?.[0];
 		if (typeof selectedOption === "number") {
-			const result = await telegramDb.recordAnswer(pollId, userId, selectedOption);
-			console.log(`[TelegramBot] Recorded poll answer for poll ${pollId}, user ${userId}. Correct: ${result.isCorrect}`);
+			const result = await telegramDb.recordAnswer(pollId, selectedOption);
+			console.log(`[TelegramBot] Recorded answer for poll ${pollId}. Correct: ${result.isCorrect}. Streak: ${result.subscriber?.streak || 0}`);
 		}
 	});
 	return bot;
 }
 var bot = createBot();
-//#endregion
-//#region bot/webhookHandler.ts
+// bot/webhookHandler.ts
 /**
 * Webhook Verification & Request Handler
 * Verifies `X-Telegram-Bot-Api-Secret-Token` header on EVERY incoming request.
@@ -48925,23 +48998,24 @@ async function handleTelegramWebhook(req, res, customBot) {
 		}));
 	}
 }
-//#endregion
-//#region bot/dailyQuiz.ts
+// bot/dailyQuiz.ts
 /**
 * Daily CBC Quiz Dispatch Engine
-* Executed daily via Vercel Cron or manual scheduled trigger.
+* Executed daily via Vercel Cron (GET /jobs/telegram-daily-quiz) or manual POST trigger.
 * 
 * Process:
-* 1. Fetches all active subscribers from `telegram_subscribers`.
-* 2. Groups them by target CBC grade (3, 4, 5, 6).
-* 3. Selects an authentic published CBC question per grade.
+* 1. Fetches all active subscribers from live `telegram_subscribers` table (where active = true).
+* 2. Groups them by target CBC `grade_id` ('grade-3', 'grade-4', 'grade-5', 'grade-6').
+* 3. Selects a published CBC question for each grade.
 * 4. Dispatches the quiz poll via Telegram Bot API with `type: 'quiz'` and `is_anonymous: false`.
-* 5. Records each dispatched poll in `telegram_polls`.
+* 5. Records each dispatched poll into the live `telegram_polls` table:
+*    (poll_id, chat_id, question_id, correct_index, answered, sent_at).
 */
 async function sendDailyQuizPolls(customBot, options) {
 	const activeBot = customBot || bot;
 	const now = (/* @__PURE__ */ new Date()).toISOString();
-	const subscribers = await telegramDb.getActiveSubscribers(options?.targetGrade);
+	const filterGradeId = options?.targetGradeId || (options?.targetGrade ? gradeNumberToGradeId(options.targetGrade) : void 0);
+	const subscribers = await telegramDb.getActiveSubscribers(filterGradeId);
 	const result = {
 		success: true,
 		timestamp: now,
@@ -48956,13 +49030,14 @@ async function sendDailyQuizPolls(customBot, options) {
 	}
 	const subscribersByGrade = /* @__PURE__ */ new Map();
 	for (const sub of subscribers) {
-		const grade = sub.grade >= 3 && sub.grade <= 6 ? sub.grade : 4;
-		const list = subscribersByGrade.get(grade) || [];
+		const gradeId = sub.grade_id || "grade-4";
+		const list = subscribersByGrade.get(gradeId) || [];
 		list.push(sub);
-		subscribersByGrade.set(grade, list);
+		subscribersByGrade.set(gradeId, list);
 	}
-	for (const [grade, gradeSubscribers] of subscribersByGrade.entries()) {
-		const question = getPublishedQuestionForGrade(grade);
+	for (const [gradeId, gradeSubscribers] of subscribersByGrade.entries()) {
+		gradeIdToGradeNumber(gradeId);
+		const question = await getPublishedQuestionForGrade(gradeId);
 		for (const sub of gradeSubscribers) try {
 			const sentPoll = await activeBot.api.sendPoll(sub.chat_id, question.prompt, question.options, {
 				type: "quiz",
@@ -48974,10 +49049,8 @@ async function sendDailyQuizPolls(customBot, options) {
 				await telegramDb.recordPoll({
 					pollId: sentPoll.poll.id,
 					chatId: sub.chat_id,
-					userId: sub.user_id,
 					questionId: question.questionId,
-					correctOptionId: question.correctOptionIndex,
-					grade
+					correctIndex: question.correctOptionIndex
 				});
 				result.pollsSent++;
 			}
@@ -48997,8 +49070,146 @@ async function sendDailyQuizPolls(customBot, options) {
 	});
 	return result;
 }
-//#endregion
-//#region server/apiRouter.ts
+// server/email/emailAdapter.ts
+var EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+function isValidEmail(email) {
+	if (!email || typeof email !== "string") return false;
+	return EMAIL_REGEX.test(email.trim());
+}
+function escapeHtml(str) {
+	if (!str || typeof str !== "string") return "";
+	return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+var dispatchedIdempotencyKeys = /* @__PURE__ */ new Map();
+function hasDispatchedKey(key) {
+	return dispatchedIdempotencyKeys.has(key);
+}
+function recordDispatchedResult(key, result) {
+	dispatchedIdempotencyKeys.set(key, result);
+}
+/**
+* Null Email Adapter: Used when no provider API key is configured.
+* Strictly returns configured: false, accepted: false, delivered: false.
+*/
+var NullEmailAdapter = class {
+	isConfigured() {
+		return false;
+	}
+	async send(message) {
+		const timestamp = (/* @__PURE__ */ new Date()).toISOString();
+		return {
+			configured: false,
+			queued: false,
+			accepted: false,
+			delivered: false,
+			status: "NOT_CONFIGURED",
+			provider: "none",
+			recipient: message.to,
+			idempotencyKey: message.idempotencyKey,
+			error: "Email delivery skipped: RESEND_API_KEY environment variable is not configured.",
+			timestamp
+		};
+	}
+};
+/**
+* Resend Email Adapter: Connects to Resend's free tier HTTP API.
+* Distinguishes upstream HTTP acceptance from inbox delivery.
+*/
+var ResendEmailAdapter = class {
+	constructor(apiKey, fromAddress) {
+		this.apiKey = apiKey.trim();
+		this.fromAddress = fromAddress || process.env.EMAIL_FROM || "Jifuno Platform <alerts@jifuno.ke>";
+	}
+	isConfigured() {
+		return Boolean(this.apiKey && this.apiKey.length > 5);
+	}
+	async send(message) {
+		const timestamp = (/* @__PURE__ */ new Date()).toISOString();
+		if (!isValidEmail(message.to)) return {
+			configured: true,
+			queued: false,
+			accepted: false,
+			delivered: false,
+			status: "FAILED",
+			provider: "resend",
+			recipient: message.to,
+			idempotencyKey: message.idempotencyKey,
+			error: `Invalid recipient email address: "${message.to}"`,
+			timestamp
+		};
+		if (message.idempotencyKey && hasDispatchedKey(message.idempotencyKey)) return {
+			...dispatchedIdempotencyKeys.get(message.idempotencyKey),
+			status: "DUPLICATE_SUPPRESSED",
+			error: `Duplicate dispatch suppressed: idempotencyKey "${message.idempotencyKey}" was already accepted`,
+			timestamp
+		};
+		try {
+			const res = await fetch("https://api.resend.com/emails", {
+				method: "POST",
+				headers: {
+					"Authorization": `Bearer ${this.apiKey}`,
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					from: this.fromAddress,
+					to: [message.to],
+					subject: message.subject,
+					html: message.html,
+					text: message.text
+				})
+			});
+			const responseBody = await res.json().catch(() => ({}));
+			if (!res.ok) return {
+				configured: true,
+				queued: false,
+				accepted: false,
+				delivered: false,
+				status: "FAILED",
+				provider: "resend",
+				recipient: message.to,
+				idempotencyKey: message.idempotencyKey,
+				error: `Resend API Error ${res.status}: ${responseBody?.message || res.statusText}`,
+				timestamp
+			};
+			const result = {
+				configured: true,
+				queued: true,
+				accepted: true,
+				delivered: false,
+				status: "ACCEPTED",
+				provider: "resend",
+				recipient: message.to,
+				messageId: responseBody?.id || `msg-${Date.now()}`,
+				idempotencyKey: message.idempotencyKey,
+				timestamp
+			};
+			if (message.idempotencyKey) recordDispatchedResult(message.idempotencyKey, result);
+			return result;
+		} catch (err) {
+			return {
+				configured: true,
+				queued: false,
+				accepted: false,
+				delivered: false,
+				status: "FAILED",
+				provider: "resend",
+				recipient: message.to,
+				idempotencyKey: message.idempotencyKey,
+				error: `Network failure contacting email provider: ${err?.message || err}`,
+				timestamp
+			};
+		}
+	}
+};
+var activeAdapter = null;
+function getEmailAdapter() {
+	if (activeAdapter) return activeAdapter;
+	const resendApiKey = process.env.RESEND_API_KEY;
+	if (resendApiKey && resendApiKey.trim()) return new ResendEmailAdapter(resendApiKey);
+	return new NullEmailAdapter();
+}
+// server/apiRouter.ts
+var paramStr = (v) => Array.isArray(v) ? v[0] ?? "" : v ?? "";
 var apiRouter = express.Router();
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
@@ -49138,7 +49349,7 @@ apiRouter.get("/curriculum/lessons", (req, res) => {
 	res.json({ lessons: cbeDb.getLessons(subStrandId) });
 });
 apiRouter.get("/curriculum/lesson/:id", (req, res) => {
-	const lesson = cbeDb.getLessonById(req.params.id);
+	const lesson = cbeDb.getLessonById(paramStr(req.params.id));
 	if (!lesson) return res.status(404).json({ error: "Lesson not found" });
 	res.json({ lesson });
 });
@@ -49150,7 +49361,7 @@ apiRouter.get("/game/missions", (req, res) => {
 	res.json({ missions: cbeDb.getMissions(worldId) });
 });
 apiRouter.get("/game/mission/:id", (req, res) => {
-	const mission = cbeDb.getMissionById(req.params.id);
+	const mission = cbeDb.getMissionById(paramStr(req.params.id));
 	if (!mission) return res.status(404).json({ error: "Mission not found" });
 	const rawQuestions = cbeDb.getQuestionsForMission(mission.id);
 	const lesson = cbeDb.getLessonById(mission.lessonId);
@@ -49165,7 +49376,8 @@ apiRouter.post("/game/submit-session", answerCheckLimiter, (req, res) => {
 		const { studentId, missionId, answers, heartsRemaining } = req.body;
 		if (!studentId || !missionId || !Array.isArray(answers)) return res.status(400).json({ error: "Invalid submission payload" });
 		const mission = cbeDb.getMissionById(missionId);
-		const freemiumAccess = cbeDb.checkFreemiumAccess(studentId, mission?.subjectId);
+		const subjectId = mission?.learningAreaId || mission?.subjectId || mission?.subStrandId;
+		const freemiumAccess = cbeDb.checkFreemiumAccess(studentId, subjectId);
 		if (!freemiumAccess.allowed) return res.status(403).json({
 			error: freemiumAccess.reason === "SUBJECT_REQUIRES_PREMIUM" ? "This CBC subject requires a Jifuno Premium subscription." : "Daily free lesson cap reached (3 lessons/day). Upgrade to Premium for unlimited learning!",
 			freemium: freemiumAccess
@@ -49448,17 +49660,21 @@ apiRouter.post("/learning/process-review", async (req, res) => {
 		return res.status(500).json({ error: err.message });
 	}
 });
+var mergedAnonymousPairs = /* @__PURE__ */ new Set();
 apiRouter.post("/privacy/delete-data", async (req, res) => {
 	try {
-		const { learnerId } = req.body;
+		const { learnerId } = req.body || {};
 		const callerUser = req.user;
 		const targetId = learnerId || callerUser?.id;
 		if (!targetId) return res.status(400).json({ error: "Target learner ID is required for deletion" });
+		if (!callerUser && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required to delete learner data" });
+		const targetStudent = cbeDb.getAllStudents().find((s) => s.id === targetId || s.userId === targetId);
 		if (callerUser) {
-			const isSelf = callerUser.id === targetId || callerUser.studentProfileId === targetId;
+			const isSelf = callerUser.id === targetId || callerUser.studentProfileId === targetId || Boolean(targetStudent && callerUser.id === targetStudent.userId);
 			const isAdmin = callerUser.role === "ADMIN";
-			const isParent = callerUser.role === "PARENT";
-			if (!isSelf && !isAdmin && !isParent) return res.status(403).json({ error: "Unauthorized: You may only delete your own or your child's data." });
+			const parentProfile = cbeDb.getParentProfile(callerUser.id);
+			const isLinkedParent = callerUser.role === "PARENT" && Boolean(targetStudent && targetStudent.parentUserId === callerUser.id || parentProfile?.childrenStudentIds?.includes(targetId) || targetStudent && parentProfile?.childrenStudentIds?.includes(targetStudent.id));
+			if (!isSelf && !isAdmin && !isLinkedParent) return res.status(403).json({ error: "Unauthorized: You may only delete your own or your linked child's data." });
 		}
 		if (isSupabaseConfigured()) try {
 			const { data, error } = await supabase.rpc("delete_learner_data", { p_learner_id: targetId });
@@ -49469,7 +49685,6 @@ apiRouter.post("/privacy/delete-data", async (req, res) => {
 		} catch (rpcErr) {
 			console.warn("[Supabase Delete Learner Data RPC Warning]:", rpcErr);
 		}
-		const targetStudent = cbeDb.getAllStudents().find((s) => s.id === targetId || s.userId === targetId);
 		if (targetStudent) cbeDb.updateStudent(targetStudent.id, {
 			xp: 0,
 			coins: 0,
@@ -49489,24 +49704,136 @@ apiRouter.post("/privacy/delete-data", async (req, res) => {
 		return res.status(500).json({ error: err.message });
 	}
 });
+apiRouter.post("/privacy/withdraw-consent", async (req, res) => {
+	try {
+		const { learnerId, reason } = req.body || {};
+		const callerUser = req.user;
+		const targetId = learnerId || callerUser?.id;
+		if (!targetId) return res.status(400).json({ error: "Target user or learner ID is required to withdraw consent" });
+		if (!callerUser && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required to withdraw consent" });
+		const targetStudent = cbeDb.getAllStudents().find((s) => s.id === targetId || s.userId === targetId);
+		if (callerUser) {
+			const isSelf = callerUser.id === targetId || callerUser.studentProfileId === targetId || Boolean(targetStudent && callerUser.id === targetStudent.userId);
+			const isAdmin = callerUser.role === "ADMIN";
+			const parentProfile = cbeDb.getParentProfile(callerUser.id);
+			const isLinkedParent = callerUser.role === "PARENT" && Boolean(targetStudent && targetStudent.parentUserId === callerUser.id || parentProfile?.childrenStudentIds?.includes(targetId) || targetStudent && parentProfile?.childrenStudentIds?.includes(targetStudent.id));
+			if (!isSelf && !isAdmin && !isLinkedParent) return res.status(403).json({ error: "Unauthorized: Only the account owner, linked parent, or admin may withdraw consent." });
+		}
+		if (targetStudent) cbeDb.updateStudent(targetStudent.id, {
+			xp: 0,
+			coins: 0,
+			level: 1,
+			hearts: 5,
+			streakDays: 0,
+			completedMissionIds: [],
+			badges: []
+		});
+		const targetUser = cbeDb.findUserById(targetStudent?.userId || targetId);
+		if (targetUser) {
+			targetUser.consentAgreedAt = void 0;
+			targetUser.consentVersion = void 0;
+		}
+		return res.json({
+			success: true,
+			consentWithdrawn: true,
+			dataPurged: true,
+			targetId,
+			reason: reason || "Parent/guardian consent withdrawn",
+			withdrawnAt: (/* @__PURE__ */ new Date()).toISOString()
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/auth/recover", authRateLimiter, async (req, res) => {
+	try {
+		const { email } = req.body || {};
+		if (!email || typeof email !== "string" || !isValidEmail(email.trim())) return res.status(400).json({ error: "A valid email address is required for account recovery" });
+		const normalizedEmail = email.trim().toLowerCase();
+		const existingUser = cbeDb.findUserByEmail(normalizedEmail);
+		let emailDispatched = false;
+		let emailStatus = "NOT_CONFIGURED";
+		if (existingUser) {
+			const emailAdapter = getEmailAdapter();
+			if (emailAdapter.isConfigured()) {
+				const sendRes = await emailAdapter.send({
+					to: normalizedEmail,
+					subject: "Jifuno Account Recovery Instructions",
+					html: `<p>Hello ${escapeHtml(existingUser.name)},</p><p>A password recovery request was received for your Jifuno account. If you initiated this request, please sign in or contact privacy@jifuno.ac.ke.</p>`,
+					idempotencyKey: `recover-${normalizedEmail}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 13)}`,
+					category: "transactional_recovery"
+				});
+				emailDispatched = sendRes.delivered;
+				emailStatus = sendRes.status;
+			}
+		}
+		return res.json({
+			success: true,
+			emailDispatched,
+			emailStatus,
+			message: "If an account matches that email address, recovery instructions have been processed."
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
 apiRouter.post("/auth/merge-anonymous", async (req, res) => {
 	try {
-		const { anonLearnerId, targetLearnerId } = req.body;
+		const { anonLearnerId, targetLearnerId } = req.body || {};
 		if (!anonLearnerId || !targetLearnerId) return res.status(400).json({ error: "anonLearnerId and targetLearnerId are required" });
+		if (anonLearnerId === targetLearnerId) return res.status(400).json({ error: "anonLearnerId and targetLearnerId must be distinct" });
+		const callerUser = req.user;
+		if (!callerUser && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required to merge anonymous progress" });
+		const targetStudent = cbeDb.getAllStudents().find((s) => s.id === targetLearnerId || s.userId === targetLearnerId);
+		if (callerUser) {
+			const isSelf = callerUser.id === targetLearnerId || callerUser.studentProfileId === targetLearnerId || Boolean(targetStudent && callerUser.id === targetStudent.userId);
+			const isAdmin = callerUser.role === "ADMIN";
+			const parentProfile = cbeDb.getParentProfile(callerUser.id);
+			const isLinkedParent = callerUser.role === "PARENT" && Boolean(targetStudent && targetStudent.parentUserId === callerUser.id || parentProfile?.childrenStudentIds?.includes(targetLearnerId) || targetStudent && parentProfile?.childrenStudentIds?.includes(targetStudent.id));
+			if (!isSelf && !isAdmin && !isLinkedParent && !isDemoAuthEnabled()) return res.status(403).json({ error: "Forbidden: You may only merge guest progress into your own or your linked child account." });
+		}
+		const mergeKey = `${anonLearnerId}->${targetLearnerId}`;
+		if (mergedAnonymousPairs.has(mergeKey)) return res.json({
+			success: true,
+			alreadyMerged: true,
+			merged_from: anonLearnerId,
+			merged_to: targetLearnerId,
+			message: "Anonymous progress was already merged (idempotent no-op)"
+		});
 		if (isSupabaseConfigured()) try {
 			const { data, error } = await supabase.rpc("merge_anonymous_progress", {
 				p_anon_learner_id: anonLearnerId,
 				p_target_learner_id: targetLearnerId
 			});
-			if (!error && data) return res.json({
-				success: true,
-				result: data
-			});
+			if (!error && data) {
+				mergedAnonymousPairs.add(mergeKey);
+				return res.json({
+					success: true,
+					result: data
+				});
+			}
 		} catch (rpcErr) {
 			console.warn("[Supabase Merge Anonymous Progress RPC Warning]:", rpcErr);
 		}
+		const anonStudent = cbeDb.getAllStudents().find((s) => s.id === anonLearnerId || s.userId === anonLearnerId);
+		if (anonStudent && targetStudent && anonStudent.id !== targetStudent.id) {
+			const mergedMissions = Array.from(/* @__PURE__ */ new Set([...targetStudent.completedMissionIds || [], ...anonStudent.completedMissionIds || []]));
+			cbeDb.updateStudent(targetStudent.id, {
+				xp: (targetStudent.xp || 0) + (anonStudent.xp || 0),
+				coins: (targetStudent.coins || 0) + (anonStudent.coins || 0),
+				streakDays: Math.max(targetStudent.streakDays || 0, anonStudent.streakDays || 0),
+				completedMissionIds: mergedMissions
+			});
+			cbeDb.updateStudent(anonStudent.id, {
+				xp: 0,
+				coins: 0,
+				completedMissionIds: []
+			});
+		}
+		mergedAnonymousPairs.add(mergeKey);
 		return res.json({
 			success: true,
+			alreadyMerged: false,
 			merged_from: anonLearnerId,
 			merged_to: targetLearnerId,
 			message: "Anonymous progress merged successfully"
@@ -49516,7 +49843,7 @@ apiRouter.post("/auth/merge-anonymous", async (req, res) => {
 	}
 });
 apiRouter.get("/game/student/:id/stats", (req, res) => {
-	const student = cbeDb.getStudentProfile(req.params.id);
+	const student = cbeDb.getStudentProfile(paramStr(req.params.id));
 	if (!student) return res.status(404).json({ error: "Student not found" });
 	const masteries = cbeDb.getMasteriesForStudent(student.id);
 	const achievements = cbeDb.getAchievements().map((ach) => ({
@@ -49633,7 +49960,7 @@ apiRouter.get("/parent/children", (req, res) => {
 });
 apiRouter.put("/parent/child/:studentId/grade", async (req, res) => {
 	try {
-		const { studentId } = req.params;
+		const studentId = paramStr(req.params.studentId);
 		const { gradeId } = req.body;
 		if (!gradeId || ![
 			"grade-3",
@@ -49770,10 +50097,12 @@ function checkIsAdmin(req) {
 	if (req?.user) return req.user.role === "ADMIN";
 	return false;
 }
-apiRouter.get("/admin/questions", (_req, res) => {
+apiRouter.get("/admin/questions", (req, res) => {
+	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
 	res.json({ questions: cbeDb.getAllQuestions() });
 });
 apiRouter.post("/admin/questions", (req, res) => {
+	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
 	const newQ = req.body;
 	if (!newQ.prompt || !newQ.subStrandId) return res.status(400).json({ error: "Prompt and SubStrand are required" });
 	newQ.id = `q-custom-${Date.now()}`;
@@ -49785,8 +50114,9 @@ apiRouter.post("/admin/questions", (req, res) => {
 	});
 });
 apiRouter.put("/admin/questions/:id/status", (req, res) => {
+	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
 	const { status } = req.body;
-	const updated = cbeDb.updateQuestion(req.params.id, { contentStatus: status });
+	const updated = cbeDb.updateQuestion(paramStr(req.params.id), { contentStatus: status });
 	if (!updated) return res.status(404).json({ error: "Question not found" });
 	res.json({
 		success: true,
@@ -49886,7 +50216,7 @@ apiRouter.get("/admin/ai-candidates", async (req, res) => {
 });
 apiRouter.post("/admin/ai-candidates/:id/review", async (req, res) => {
 	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
-	const { id } = req.params;
+	const id = paramStr(req.params.id);
 	const { action, reason } = req.body || {};
 	if (action !== "APPROVE" && action !== "REJECT" && action !== "ARCHIVE") return res.status(400).json({ error: "Action must be APPROVE, REJECT, or ARCHIVE." });
 	try {
@@ -49902,7 +50232,7 @@ apiRouter.post("/admin/ai-candidates/:id/review", async (req, res) => {
 });
 apiRouter.post("/admin/ai-candidates/:id/publish", async (req, res) => {
 	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
-	const { id } = req.params;
+	const id = paramStr(req.params.id);
 	try {
 		const result = await publishAICandidate(id, req.user?.id || "admin");
 		if (!result.success) return res.status(400).json({ error: result.error });
@@ -50148,11 +50478,53 @@ apiRouter.get("/admin/analytics-summary", async (req, res) => {
 		}
 	});
 });
-apiRouter.post("/jobs/nightly-maintenance", async (_req, res) => {
+function safeCompareCronSecret(expected, candidate) {
+	if (!expected || !candidate) return false;
+	const expectedBuf = Buffer.from(expected, "utf8");
+	const candidateBuf = Buffer.from(candidate, "utf8");
+	if (expectedBuf.length !== candidateBuf.length) return false;
+	return crypto.timingSafeEqual(expectedBuf, candidateBuf);
+}
+/**
+* Verifies caller authorization for /jobs/* and /cron/* routes.
+* Vercel Cron initiates HTTP GET with `Authorization: Bearer <CRON_SECRET>`.
+* Strictly requires a configured CRON_SECRET and valid credentials (never logs the secret).
+*/
+function verifyCronJobAuth(req, res) {
+	const cronSecret = (process.env.CRON_SECRET || "").trim();
+	if (!cronSecret) {
+		res.status(401).json({ error: "Unauthorized: CRON_SECRET is not configured on the server." });
+		return false;
+	}
+	const authHeader = typeof req.headers?.authorization === "string" ? req.headers.authorization.trim() : "";
+	const bearerSecret = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+	const rawXSecret = req.headers?.["x-cron-secret"];
+	const headerSecret = typeof rawXSecret === "string" ? rawXSecret.trim() : "";
+	const isBearerValid = bearerSecret.length > 0 && safeCompareCronSecret(cronSecret, bearerSecret);
+	const isXHeaderValid = headerSecret.length > 0 && safeCompareCronSecret(cronSecret, headerSecret);
+	if (process.env.NODE_ENV === "production") {
+		if (!isBearerValid && !isXHeaderValid) {
+			res.status(401).json({ error: "Unauthorized: Authorization: Bearer CRON_SECRET is required in production." });
+			return false;
+		}
+		return true;
+	}
+	if (isBearerValid || isXHeaderValid) return true;
+	if (!bearerSecret && !headerSecret && req.user?.role === "ADMIN") return true;
+	res.status(401).json({ error: "Unauthorized: Valid CRON_SECRET credentials required." });
+	return false;
+}
+var handleNightlyMaintenance = async (req, res) => {
+	if (!verifyCronJobAuth(req, res)) return;
 	try {
 		if (isSupabaseConfigured()) {
 			try {
-				const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("nightly-maintenance");
+				const cronSecret = process.env.CRON_SECRET;
+				const invokeOptions = cronSecret ? { headers: {
+					"Authorization": `Bearer ${cronSecret}`,
+					"x-cron-secret": cronSecret
+				} } : void 0;
+				const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("nightly-maintenance", invokeOptions);
 				if (!edgeErr && edgeData && edgeData.success) return res.json({
 					success: true,
 					source: "edge-function",
@@ -50181,14 +50553,11 @@ apiRouter.post("/jobs/nightly-maintenance", async (_req, res) => {
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}
-});
-apiRouter.post("/cron/maintenance", async (req, res) => {
-	const cronSecret = process.env.CRON_SECRET;
-	if (cronSecret) {
-		const authHeader = req.headers.authorization;
-		const headerSecret = req.headers["x-cron-secret"];
-		if (authHeader !== `Bearer ${cronSecret}` && headerSecret !== cronSecret) return res.status(401).json({ error: "Unauthorized: Invalid CRON_SECRET." });
-	}
+};
+apiRouter.get("/jobs/nightly-maintenance", handleNightlyMaintenance);
+apiRouter.post("/jobs/nightly-maintenance", handleNightlyMaintenance);
+var handleCronMaintenance = async (req, res) => {
+	if (!verifyCronJobAuth(req, res)) return;
 	try {
 		const result = await runAllScheduledJobs();
 		return res.json(result);
@@ -50201,15 +50570,19 @@ apiRouter.post("/cron/maintenance", async (req, res) => {
 		});
 		return res.status(500).json({ error: err.message });
 	}
-});
-apiRouter.post("/jobs/ai-question-generation", async (req, res) => {
-	const cronSecret = process.env.CRON_SECRET;
-	const authHeader = req.headers.authorization;
-	const headerSecret = req.headers["x-cron-secret"];
-	const hasValidCronSecret = Boolean(cronSecret && (authHeader === `Bearer ${cronSecret}` || headerSecret === cronSecret));
-	const isAdmin = checkIsAdmin(req);
-	if (!hasValidCronSecret && !isAdmin && !isDemoAuthEnabled()) return res.status(401).json({ error: "Unauthorized: Admin authentication or valid CRON_SECRET required." });
-	const { maxQuestions, mockMode } = req.body || {};
+};
+apiRouter.get("/cron/maintenance", handleCronMaintenance);
+apiRouter.post("/cron/maintenance", handleCronMaintenance);
+var handleAiQuestionGeneration = async (req, res) => {
+	if (!verifyCronJobAuth(req, res)) return;
+	const cronSecret = (process.env.CRON_SECRET || "").trim();
+	const authHeader = typeof req.headers?.authorization === "string" ? req.headers.authorization.trim() : "";
+	const bearerSecret = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+	const hasValidCronSecret = Boolean(cronSecret && safeCompareCronSecret(cronSecret, bearerSecret));
+	const maxQuestionsRaw = req.body?.maxQuestions ?? req.query?.maxQuestions;
+	const maxQuestions = typeof maxQuestionsRaw === "number" ? maxQuestionsRaw : maxQuestionsRaw ? parseInt(String(maxQuestionsRaw), 10) : 20;
+	const mockModeRaw = req.body?.mockMode ?? req.query?.mockMode;
+	const mockMode = mockModeRaw === true || mockModeRaw === "true";
 	try {
 		const result = await executeScheduledQuestionGeneration({
 			triggerSource: hasValidCronSecret ? "CRON_WEEKLY" : "ADMIN_MANUAL",
@@ -50221,14 +50594,22 @@ apiRouter.post("/jobs/ai-question-generation", async (req, res) => {
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}
-});
-apiRouter.post("/jobs/weekly-summary", async (_req, res) => {
+};
+apiRouter.get("/jobs/ai-question-generation", handleAiQuestionGeneration);
+apiRouter.post("/jobs/ai-question-generation", handleAiQuestionGeneration);
+var handleWeeklySummary = async (req, res) => {
+	if (!verifyCronJobAuth(req, res)) return;
 	try {
 		let summariesResult = { summaries_generated: 1 };
 		let healthResult = null;
 		if (isSupabaseConfigured()) {
 			try {
-				const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("weekly-summary");
+				const cronSecret = process.env.CRON_SECRET;
+				const invokeOptions = cronSecret ? { headers: {
+					"Authorization": `Bearer ${cronSecret}`,
+					"x-cron-secret": cronSecret
+				} } : void 0;
+				const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("weekly-summary", invokeOptions);
 				if (!edgeErr && edgeData && edgeData.success) return res.json({
 					success: true,
 					source: "edge-function",
@@ -50260,36 +50641,61 @@ apiRouter.post("/jobs/weekly-summary", async (_req, res) => {
 			high_failure_questions: [],
 			subject_line: "Jifuno Weekly Platform Health: HEALTHY (24 active learners)"
 		};
+		const rawRecipient = process.env.ADMIN_HEALTH_EMAIL || process.env.ADMIN_ALERT_EMAIL || "admin@jifuno.ke";
+		const recipient = isValidEmail(rawRecipient) ? rawRecipient : "admin@jifuno.ke";
+		const systemHealth = escapeHtml(String(healthResult?.system_health || "HEALTHY"));
+		const activeLearners = Number(healthResult?.active_learners_count || 0);
+		const totalAttempts = Number(healthResult?.total_attempts || 0);
+		const avgAccuracy = Number(healthResult?.average_accuracy_pct || 100);
+		const openReports = Number(healthResult?.open_problem_reports || 0);
+		const idempotencyKey = `weekly-health-report-${(/* @__PURE__ */ new Date()).toISOString().split("T")[0]}`;
+		const emailResult = await getEmailAdapter().send({
+			to: recipient,
+			subject: healthResult?.subject_line || `Jifuno Weekly Platform Health Report: ${systemHealth}`,
+			html: `
+        <h2>Jifuno Weekly Platform Health Report</h2>
+        <p><strong>Status:</strong> ${systemHealth}</p>
+        <p><strong>Active Learners (Past 7 Days):</strong> ${activeLearners}</p>
+        <p><strong>Total Attempts Logged:</strong> ${totalAttempts}</p>
+        <p><strong>Platform Accuracy:</strong> ${avgAccuracy}%</p>
+        <p><strong>Open Problem Reports:</strong> ${openReports}</p>
+      `.trim(),
+			idempotencyKey,
+			category: "administrative_report"
+		});
 		return res.json({
 			success: true,
 			summaries: summariesResult,
 			healthReport: healthResult,
-			emailSent: true,
-			emailRecipient: process.env.ADMIN_ALERT_EMAIL || process.env.VITE_LEGAL_CONTACT_EMAIL || "alerts@jifuno.ke",
+			email: emailResult,
+			emailQueued: emailResult.queued,
+			emailAccepted: emailResult.accepted,
+			emailDispatched: emailResult.delivered,
+			emailRecipient: recipient,
 			executed_at: (/* @__PURE__ */ new Date()).toISOString()
 		});
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}
-});
+};
+apiRouter.get("/jobs/weekly-summary", handleWeeklySummary);
+apiRouter.post("/jobs/weekly-summary", handleWeeklySummary);
 apiRouter.post(["/telegram", "/telegram/webhook"], async (req, res) => {
 	return handleTelegramWebhook(req, res);
 });
-apiRouter.post("/jobs/telegram-daily-quiz", async (req, res) => {
-	const cronSecret = process.env.CRON_SECRET;
-	const authHeader = req.headers.authorization;
-	const headerSecret = req.headers["x-cron-secret"];
-	const hasValidCronSecret = Boolean(cronSecret && (authHeader === `Bearer ${cronSecret}` || headerSecret === cronSecret));
-	const isAdmin = checkIsAdmin(req);
-	if (!hasValidCronSecret && !isAdmin && !isDemoAuthEnabled()) return res.status(401).json({ error: "Unauthorized: Admin authentication or valid CRON_SECRET required." });
+var handleTelegramDailyQuiz = async (req, res) => {
+	if (!verifyCronJobAuth(req, res)) return;
 	try {
-		const { targetGrade } = req.body || {};
-		const result = await sendDailyQuizPolls(void 0, { targetGrade: typeof targetGrade === "number" ? targetGrade : void 0 });
+		const rawGrade = req.body?.targetGrade ?? req.query?.targetGrade;
+		const targetGrade = typeof rawGrade === "number" ? rawGrade : rawGrade ? parseInt(String(rawGrade), 10) : void 0;
+		const result = await sendDailyQuizPolls(void 0, { targetGrade: Number.isInteger(targetGrade) ? targetGrade : void 0 });
 		return res.json(result);
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}
-});
+};
+apiRouter.get("/jobs/telegram-daily-quiz", handleTelegramDailyQuiz);
+apiRouter.post("/jobs/telegram-daily-quiz", handleTelegramDailyQuiz);
 apiRouter.get("/admin/system-health", async (req, res) => {
 	if (!checkIsAdmin(req)) return res.status(403).json({ error: "Access denied: Admin role required." });
 	try {
@@ -50319,7 +50725,17 @@ apiRouter.get("/admin/system-health", async (req, res) => {
 });
 apiRouter.get("/parent/weekly-summary/:learnerId", async (req, res) => {
 	if (!req.user && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
-	const { learnerId } = req.params;
+	const learnerId = paramStr(req.params.learnerId);
+	if (!learnerId) return res.status(400).json({ error: "Missing learnerId parameter" });
+	if (req.user) {
+		const caller = req.user;
+		const parentProfile = cbeDb.getParentProfile(caller.id);
+		const student = cbeDb.getStudentProfile(learnerId);
+		const isSelf = caller.id === learnerId || caller.studentProfileId === learnerId || student && caller.id === student.userId;
+		const isAdmin = caller.role === "ADMIN";
+		const isLinkedParent = caller.role === "PARENT" && (student && student.parentUserId === caller.id || Boolean(parentProfile?.childrenStudentIds?.includes(learnerId)));
+		if (!isSelf && !isAdmin && !isLinkedParent && !isDemoAuthEnabled()) return res.status(403).json({ error: "Forbidden: You are not authorized to view this learner weekly summary." });
+	}
 	try {
 		if (isSupabaseConfigured()) {
 			const { data, error } = await supabase.from("weekly_learner_summaries").select("*").eq("learner_id", learnerId).order("week_start_date", { ascending: false }).limit(1).maybeSingle();
@@ -50346,7 +50762,8 @@ apiRouter.get("/parent/weekly-summary/:learnerId", async (req, res) => {
 				accuracy_pct: 95,
 				attempts: 14
 			}],
-			email_sent: true
+			email_sent: false,
+			email_status: "NOT_CONFIGURED"
 		} });
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
@@ -50377,7 +50794,7 @@ apiRouter.get("/subscriptions/current", (req, res) => {
 	});
 });
 apiRouter.get("/subscriptions/freemium-status/:studentId", (req, res) => {
-	const { studentId } = req.params;
+	const studentId = paramStr(req.params.studentId);
 	const subjectId = req.query.subjectId;
 	const status = cbeDb.checkFreemiumAccess(studentId, subjectId);
 	res.json(status);
@@ -50390,6 +50807,12 @@ apiRouter.post("/payments/mpesa/stkpush", authRateLimiter, async (req, res) => {
 		if (!phoneNumber || !planId) return res.status(400).json({ error: "Phone number and plan ID are required" });
 		const plan = SUBSCRIPTION_PLANS[planId];
 		if (!plan) return res.status(400).json({ error: `Invalid subscription plan: ${planId}` });
+		const existingPending = cbeDb.getPaymentTransactions(user.id).find((t) => t.status === "PENDING" && Date.now() - new Date(t.createdAt).getTime() < 6e4 && t.planId === planId);
+		if (existingPending) return res.status(409).json({
+			error: "An M-Pesa payment prompt is already pending on your phone. Please enter your PIN or wait 60 seconds before requesting a new prompt.",
+			checkoutRequestId: existingPending.checkoutRequestId,
+			isPending: true
+		});
 		const stkRes = await darajaService.initiateStkPush({
 			phoneNumber,
 			amount: plan.priceKes,
@@ -50472,7 +50895,7 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 				cbeDb.updatePaymentTransaction(tx.id, {
 					status: "FAILED",
 					failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount}`,
-					rawCallback: callbackData
+					rawCallback: darajaService.sanitizeCallbackPayload(callbackData)
 				});
 				sendSystemAlert({
 					level: "ERROR",
@@ -50489,7 +50912,7 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 				status: "SUCCESS",
 				mpesaReceiptNumber: parsed.mpesaReceiptNumber,
 				completedAt: (/* @__PURE__ */ new Date()).toISOString(),
-				rawCallback: callbackData
+				rawCallback: darajaService.sanitizeCallbackPayload(callbackData)
 			});
 			cbeDb.activateSubscription({
 				userId: tx.userId,
@@ -50506,7 +50929,7 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 		} else cbeDb.updatePaymentTransaction(tx.id, {
 			status: "FAILED",
 			failureReason: parsed.resultDesc,
-			rawCallback: callbackData
+			rawCallback: darajaService.sanitizeCallbackPayload(callbackData)
 		});
 		return res.json({
 			ResultCode: 0,
@@ -50521,7 +50944,7 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 	}
 });
 apiRouter.get("/payments/status/:checkoutRequestId", (req, res) => {
-	const { checkoutRequestId } = req.params;
+	const checkoutRequestId = paramStr(req.params.checkoutRequestId);
 	const tx = cbeDb.getTransactionByCheckoutId(checkoutRequestId);
 	if (!tx) return res.status(404).json({ error: "Transaction not found" });
 	const sub = tx.status === "SUCCESS" ? cbeDb.getSubscriptionForUser(tx.userId) : null;
@@ -50537,7 +50960,10 @@ apiRouter.get("/payments/status/:checkoutRequestId", (req, res) => {
 apiRouter.get("/payments/history", (req, res) => {
 	const user = resolveRequestUser(req);
 	if (!user) return res.status(401).json({ error: "Authentication required" });
-	const transactions = cbeDb.getPaymentTransactions(user.id);
+	const transactions = cbeDb.getPaymentTransactions(user.id).map((t) => ({
+		...t,
+		phoneNumber: darajaService.maskPhoneNumber(t.phoneNumber)
+	}));
 	res.json({ transactions });
 });
 apiRouter.get("/referrals/my-code", (req, res) => {
@@ -50597,8 +51023,7 @@ apiRouter.get("/health", async (_req, res) => {
 		}
 	});
 });
-//#endregion
-//#region server/corsMiddleware.ts
+// server/corsMiddleware.ts
 var DEFAULT_ALLOWED_ORIGINS = [
 	"http://localhost:5173",
 	"http://localhost:3000",
@@ -50636,8 +51061,7 @@ function getCorsMiddleware() {
 		optionsSuccessStatus: 200
 	});
 }
-//#endregion
-//#region server/securityHeaders.ts
+// server/securityHeaders.ts
 function securityHeadersMiddleware(_req, res, next) {
 	res.setHeader("X-Frame-Options", "DENY");
 	res.setHeader("X-Content-Type-Options", "nosniff");
@@ -50648,8 +51072,7 @@ function securityHeadersMiddleware(_req, res, next) {
 	if (process.env.NODE_ENV === "production") res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
 	next();
 }
-//#endregion
-//#region server/envCheck.ts
+// server/envCheck.ts
 /**
 * Production environment verification helper.
 * Validates presence of required server environment variables without ever logging secret values.
@@ -50672,8 +51095,7 @@ function checkRequiredServerEnv() {
 		missingOptional
 	};
 }
-//#endregion
-//#region server/vercelApp.ts
+// server/vercelApp.ts
 dotenv.config();
 dotenv.config({ path: ".env.local" });
 checkRequiredServerEnv();
@@ -50693,7 +51115,6 @@ app.get("/api/health", (_req, res) => res.json({
 }));
 app.use("/api", apiRouter);
 app.use(apiRouter);
-//#endregion
 
 module.exports = app;
 module.exports.default = app;

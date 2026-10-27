@@ -63,4 +63,9 @@ fs.writeFileSync(
 );
 
 fs.rmSync(path.join(process.cwd(), 'vercel-api'), { recursive: true, force: true });
-console.log('[Vercel API Bundle] Successfully generated clean api/_vercelApp.cjs and api/_vercelApp.d.ts.');
+
+// Smoke-test loading the generated CJS bundle to guarantee zero missing symbols at runtime
+execSync(`node -e "const app = require('./api/_vercelApp.cjs'); if (typeof app !== 'function') throw new Error('Invalid Express app export');"`, {
+  stdio: 'inherit'
+});
+console.log('[Vercel API Bundle] Successfully generated and verified clean api/_vercelApp.cjs and api/_vercelApp.d.ts.');

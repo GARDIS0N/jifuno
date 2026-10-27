@@ -88,8 +88,8 @@ async function commit(message) {
     dir: '.',
     message,
     author: {
-      name: 'GARDIS0N',
-      email: 'kibetbriankemboi006@gmail.com'
+      name: 'Gardison Kirui',
+      email: 'gardisonkirui11@gmail.com'
     }
   });
   return sha;

@@ -451,6 +451,69 @@ try {
       `[production] POST ${route} success response never echoes CRON_SECRET`
     );
   }
+
+  // 7.4 Verify bundled Vercel serverless handler (api/index.ts -> api/_vercelApp.cjs) enforces CRON_SECRET
+  const vercelHandlerMod = await import('../api/index.js');
+  const vercelHandler = vercelHandlerMod.default;
+  async function invokeVercelServerless(urlPath: string, method: 'GET' | 'POST', headers: Record<string, string> = {}) {
+    return new Promise<{ status: number; body: string }>((resolve) => {
+      let statusCode = 200;
+      const chunks: string[] = [];
+      const req: any = {
+        method,
+        url: urlPath,
+        originalUrl: urlPath,
+        headers: { ...headers },
+        socket: { remoteAddress: '127.0.0.1' },
+        connection: { remoteAddress: '127.0.0.1' },
+        body: { mockMode: true, maxQuestions: 1 },
+        query: {},
+        on: (ev: string, cb: () => void) => {
+          if (ev === 'end') cb();
+          return req;
+        }
+      };
+      const res: any = {
+        get statusCode() {
+          return statusCode;
+        },
+        set statusCode(val: number) {
+          statusCode = val;
+        },
+        setHeader: () => res,
+        getHeader: () => undefined,
+        status: (c: number) => {
+          statusCode = c;
+          return res;
+        },
+        write: (chunk: any) => {
+          chunks.push(typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('utf8'));
+          return true;
+        },
+        json: (payload: any) => {
+          resolve({ status: statusCode, body: JSON.stringify(payload) });
+        },
+        end: (payload?: any) => {
+          if (payload) chunks.push(typeof payload === 'string' ? payload : Buffer.from(payload).toString('utf8'));
+          resolve({ status: statusCode, body: chunks.join('') });
+        }
+      };
+      vercelHandler(req, res);
+    });
+  }
+
+  const resVercelUnauth = await invokeVercelServerless('/api/jobs/nightly-maintenance', 'POST', {});
+  assert(
+    resVercelUnauth.status === 401,
+    'Vercel serverless bundle (api/index.ts) rejects unauthenticated POST /api/jobs/nightly-maintenance with 401'
+  );
+  const resVercelWrong = await invokeVercelServerless('/api/jobs/weekly-summary', 'GET', {
+    authorization: 'Bearer wrong-token'
+  });
+  assert(
+    resVercelWrong.status === 401,
+    'Vercel serverless bundle (api/index.ts) rejects invalid Bearer token on GET /api/jobs/weekly-summary with 401'
+  );
 } finally {
   if (originalDbSnapshot) {
     fs.writeFileSync(dbFilePath, originalDbSnapshot);
