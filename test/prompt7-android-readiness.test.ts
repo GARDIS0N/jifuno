@@ -138,7 +138,7 @@ async function runAll() {
 
   console.log('\n--- SECTION 5: DIGITAL ASSET LINKS & SERVER HEADERS ---');
 
-  await test('Digital Asset Links configuration matches package name ke.jifuno.app', () => {
+  await test('Digital Asset Links configuration matches package name ke.jifuno.app and flags placeholder truthfully', async () => {
     const assetlinksPath = path.join(process.cwd(), 'public', '.well-known', 'assetlinks.json');
     assert.ok(fs.existsSync(assetlinksPath), 'assetlinks.json must exist');
     const assetlinks = JSON.parse(fs.readFileSync(assetlinksPath, 'utf8'));
@@ -148,6 +148,13 @@ async function runAll() {
     assert.strictEqual(assetlinks[0].target.namespace, 'android_app');
     assert.ok(assetlinks[0].relation.includes('delegate_permission/common.handle_all_urls'));
     assert.ok(Array.isArray(assetlinks[0].target.sha256_cert_fingerprints));
+
+    const { verifyLocalAssetLinks } = await import('../scripts/verify_assetlinks.js');
+    const result = verifyLocalAssetLinks(assetlinksPath);
+    assert.strictEqual(result.validSchema, true);
+    assert.strictEqual(result.packageName, 'ke.jifuno.app');
+    assert.strictEqual(result.hasPlaceholderFingerprint, true, 'Must detect placeholder fingerprint');
+    assert.strictEqual(result.productionReady, false, 'Must not report productionReady = true while placeholder is present');
   });
 
   await test('Vercel configuration sets explicit Content-Type headers for assetlinks and manifest', () => {

@@ -189,6 +189,21 @@ assert(
   'nightly-maintenance logs execution counts only - zero learner PII in logs'
 );
 
+assert(
+  nightlyFuncContent.includes('ALLOWED_ORIGINS') &&
+  nightlyFuncContent.includes('getCorsContext') &&
+  nightlyFuncContent.includes('status: 403'),
+  'nightly-maintenance restricts CORS to ALLOWED_ORIGINS and rejects disallowed origins with 403'
+);
+assert(
+  nightlyFuncContent.includes('verifyInactiveRetentionPolicy') &&
+  nightlyFuncContent.includes("neq('display_name', 'Anonymized Learner')") &&
+  nightlyFuncContent.includes('if (updateErr)') &&
+  nightlyFuncContent.includes('anonymizedCount += updatedRows.length') &&
+  nightlyFuncContent.includes('const partialFailure = dbErrors.length > 0'),
+  'nightly-maintenance verifies retention policy, checks every update error, counts actual updated rows, is idempotent, and reports partial failures'
+);
+
 const weeklyFuncPath = path.resolve(process.cwd(), 'supabase/functions/weekly-summary/index.ts');
 assert(fs.existsSync(weeklyFuncPath), 'Edge Function weekly-summary/index.ts exists');
 
@@ -208,13 +223,16 @@ assert(
 );
 assert(
   !weeklyFuncContent.includes("'Access-Control-Allow-Origin': '*'") &&
-  !weeklyFuncContent.includes('"Access-Control-Allow-Origin": "*"'),
-  'weekly-summary disallows wildcard CORS (*)'
+  !weeklyFuncContent.includes('"Access-Control-Allow-Origin": "*"') &&
+  weeklyFuncContent.includes('ALLOWED_ORIGINS') &&
+  weeklyFuncContent.includes('getCorsContext'),
+  'weekly-summary restricts CORS to ALLOWED_ORIGINS and disallows wildcard CORS (*)'
 );
 assert(
   weeklyFuncContent.includes('verifySchedulerAuth') &&
-  weeklyFuncContent.includes('CRON_SECRET'),
-  'weekly-summary verifies scheduler auth via CRON_SECRET / Bearer token'
+  weeklyFuncContent.includes('CRON_SECRET') &&
+  weeklyFuncContent.includes('timingSafeEqualStr'),
+  'weekly-summary verifies scheduler auth via constant-time CRON_SECRET check'
 );
 assert(
   !weeklyFuncContent.includes('SUPABASE_ANON_KEY') &&
@@ -227,9 +245,10 @@ assert(
   'weekly-summary sanitizes health report HTML against XSS injection'
 );
 assert(
-  weeklyFuncContent.includes('emailQueued: true') &&
-  weeklyFuncContent.includes('emailDispatched: false'),
-  'weekly-summary distinguishes email payload construction from confirmed dispatch'
+  weeklyFuncContent.includes('emailQueued: emailStatus.queued') &&
+  weeklyFuncContent.includes('const emailDispatched = Boolean(') &&
+  weeklyFuncContent.includes("status: 'NOT_CONFIGURED'"),
+  'weekly-summary distinguishes email payload construction from confirmed provider dispatch and reports NOT_CONFIGURED when unset'
 );
 
 const checkAnswerFuncPath = path.resolve(process.cwd(), 'supabase/functions/check-answer/index.ts');
@@ -277,9 +296,9 @@ assert(parentDashboardContent.includes('accuracy_percentage'), 'ParentDashboard 
 assert(parentDashboardContent.includes('Weekly Focus Topics'), 'ParentDashboard renders weak topics breakdown');
 
 // -----------------------------------------------------------------------------
-// 7. Security & Parent-Child Boundaries
+// 7. Security, Parent-Child Boundaries & All 4 Scheduled Job Auth Tests
 // -----------------------------------------------------------------------------
-console.log('\n--- 7. Security & Parent-Child Boundaries ---');
+console.log('\n--- 7. Security, Parent-Child Boundaries & Scheduled Job Auth ---');
 
 assert(
   apiRouterContent.includes("supabase.functions.invoke('nightly-maintenance', invokeOptions)") &&
@@ -303,6 +322,149 @@ assert(
   migrationContent.includes('parent_user_id = auth.uid()'),
   'weekly_learner_summaries table RLS restricts SELECT to learner, linked parent, or admin'
 );
+
+// Verify vercel.json crons match all 4 scheduled job handlers
+const vercelConfig = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'vercel.json'), 'utf8'));
+const vercelCronPaths = (vercelConfig.crons || []).map((c: any) => c.path);
+assert(
+  vercelCronPaths.includes('/api/jobs/nightly-maintenance') &&
+  vercelCronPaths.includes('/api/jobs/ai-question-generation') &&
+  vercelCronPaths.includes('/api/jobs/weekly-summary') &&
+  vercelCronPaths.includes('/api/jobs/telegram-daily-quiz'),
+  'vercel.json registers all four scheduled job routes'
+);
+
+// Live router tests for valid, invalid, and missing CRON_SECRET across all scheduled jobs
+const { apiRouter } = await import('../server/apiRouter.js');
+
+async function invokeJobRoute(
+  routePath: string,
+  method: 'GET' | 'POST',
+  headers: Record<string, string> = {},
+  body: Record<string, any> = {}
+): Promise<{ status: number; body: any }> {
+  return new Promise((resolve) => {
+    let statusCode = 200;
+    const req: any = {
+      method,
+      url: routePath,
+      headers: { ...headers },
+      body,
+      query: {}
+    };
+    const res: any = {
+      setHeader: () => {},
+      status: (c: number) => {
+        statusCode = c;
+        return res;
+      },
+      json: (payload: any) => {
+        resolve({ status: statusCode, body: payload });
+      },
+      end: (payload: any) => {
+        resolve({ status: statusCode, body: payload });
+      }
+    };
+    (apiRouter as any)(req, res, () => {
+      resolve({ status: 404, body: { error: 'Not found' } });
+    });
+  });
+}
+
+const scheduledRoutes = [
+  '/jobs/nightly-maintenance',
+  '/jobs/ai-question-generation',
+  '/jobs/weekly-summary',
+  '/jobs/telegram-daily-quiz',
+  '/cron/maintenance'
+];
+
+const savedNodeEnv = process.env.NODE_ENV;
+const savedCronSecret = process.env.CRON_SECRET;
+const testSecretValue = 'jifuno-super-secret-cron-token-2026';
+const dbFilePath = path.resolve(process.cwd(), 'data/cbe_database.json');
+const originalDbSnapshot = fs.existsSync(dbFilePath) ? fs.readFileSync(dbFilePath) : null;
+const aiCandidatesPath = path.resolve(process.cwd(), 'data/ai_candidates_store.json');
+const originalAiCandidatesSnapshot = fs.existsSync(aiCandidatesPath) ? fs.readFileSync(aiCandidatesPath) : null;
+
+try {
+  // 7.1 Missing CRON_SECRET env var -> every job fails closed with 401
+  delete process.env.CRON_SECRET;
+  for (const route of scheduledRoutes) {
+    const resMissingEnv = await invokeJobRoute(route, 'POST', {
+      authorization: `Bearer ${testSecretValue}`
+    });
+    assert(
+      resMissingEnv.status === 401,
+      `POST ${route} rejects (401) when CRON_SECRET environment variable is not configured`
+    );
+  }
+
+  // 7.2 Unauthenticated & invalid credentials rejected in both development and production
+  process.env.CRON_SECRET = testSecretValue;
+  for (const envMode of ['development', 'production']) {
+    process.env.NODE_ENV = envMode;
+    for (const route of scheduledRoutes) {
+      const resNoHeader = await invokeJobRoute(route, 'GET', {});
+      assert(
+        resNoHeader.status === 401,
+        `[${envMode}] GET ${route} rejects missing CRON_SECRET header with 401`
+      );
+
+      const resWrongBearer = await invokeJobRoute(route, 'POST', {
+        authorization: 'Bearer wrong-cron-secret-value'
+      });
+      assert(
+        resWrongBearer.status === 401,
+        `[${envMode}] POST ${route} rejects incorrect Bearer CRON_SECRET with 401`
+      );
+      assert(
+        !JSON.stringify(resWrongBearer.body || {}).includes(testSecretValue),
+        `[${envMode}] POST ${route} error response never leaks CRON_SECRET value`
+      );
+
+      const resWrongXHeader = await invokeJobRoute(route, 'POST', {
+        'x-cron-secret': 'wrong-cron-secret-value'
+      });
+      assert(
+        resWrongXHeader.status === 401,
+        `[${envMode}] POST ${route} rejects incorrect x-cron-secret header with 401`
+      );
+    }
+  }
+
+  // 7.3 Valid Bearer and x-cron-secret credentials accepted
+  process.env.NODE_ENV = 'production';
+  for (const route of scheduledRoutes) {
+    const resValidBearer = await invokeJobRoute(
+      route,
+      'POST',
+      { authorization: `Bearer ${testSecretValue}` },
+      { mockMode: true, maxQuestions: 2 }
+    );
+    assert(
+      resValidBearer.status === 200,
+      `[production] POST ${route} accepts valid Authorization: Bearer CRON_SECRET (HTTP 200)`
+    );
+    assert(
+      !JSON.stringify(resValidBearer.body || {}).includes(testSecretValue),
+      `[production] POST ${route} success response never echoes CRON_SECRET`
+    );
+  }
+} finally {
+  if (originalDbSnapshot) {
+    fs.writeFileSync(dbFilePath, originalDbSnapshot);
+  }
+  if (originalAiCandidatesSnapshot) {
+    fs.writeFileSync(aiCandidatesPath, originalAiCandidatesSnapshot);
+  }
+  process.env.NODE_ENV = savedNodeEnv;
+  if (savedCronSecret !== undefined) {
+    process.env.CRON_SECRET = savedCronSecret;
+  } else {
+    delete process.env.CRON_SECRET;
+  }
+}
 
 // -----------------------------------------------------------------------------
 // SUMMARY

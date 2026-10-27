@@ -74,8 +74,18 @@ Certificate fingerprints:
 
 Digital Asset Links establish bi-directional trust between the domain (`jifuno.ke`) and the Android application package (`ke.jifuno.app`).
 
-### Step 4.1: Update `public/.well-known/assetlinks.json`
-Add the extracted SHA-256 fingerprint(s) to `public/.well-known/assetlinks.json`:
+> [!IMPORTANT]
+> Never invent a SHA-256 fingerprint or treat the `TODO_SET_PLAY_STORE_SHA256_FINGERPRINT_FROM_PLAY_CONSOLE_APP_SIGNING` placeholder in `public/.well-known/assetlinks.json` as production-ready. Full-screen Trusted Web Activity (TWA) verification remains **NOT VERIFIED** until the real Google Play App Signing SHA-256 fingerprint is supplied and deployed.
+
+### Step 4.1: Obtain the Official SHA-256 Fingerprint from Google Play Console
+1. Sign in to [Google Play Console](https://play.google.com/console) and select the **Jifuno** application (`ke.jifuno.app`).
+2. Upload your signed `app-release-bundle.aab` to an **Internal testing** or **Closed testing** track so Google Play App Signing is initialized.
+3. In the left navigation menu, go to **Test and release > Setup > App signing** (or **Release > Setup > App integrity > App signing**).
+4. Under **App signing key certificate**, copy the **SHA-256 certificate fingerprint** (formatted as 32 colon-separated uppercase hex bytes, e.g., `14:6D:E9:...`).
+5. *(Optional for local USB testing)* Also copy the **Upload key certificate** SHA-256 fingerprint so local release builds and Play Store builds both verify.
+
+### Step 4.2: Update `public/.well-known/assetlinks.json`
+Replace `TODO_SET_PLAY_STORE_SHA256_FINGERPRINT_FROM_PLAY_CONSOLE_APP_SIGNING` in `public/.well-known/assetlinks.json` with the real fingerprint(s) from Google Play Console:
 
 ```json
 [
@@ -85,27 +95,26 @@ Add the extracted SHA-256 fingerprint(s) to `public/.well-known/assetlinks.json`
       "namespace": "android_app",
       "package_name": "ke.jifuno.app",
       "sha256_cert_fingerprints": [
-        "14:6D:E9:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX:XX"
+        "<PLAY_CONSOLE_APP_SIGNING_SHA256_FINGERPRINT>"
       ]
     }
   }
 ]
 ```
 
-> [!NOTE]
-> Once you upload the first `.aab` to Google Play Console, Google Play App Signing will generate an additional **App Signing Certificate** SHA-256 fingerprint. You must append that fingerprint to `sha256_cert_fingerprints` so both your local build and Play Store installs verify correctly.
-
-### Step 4.2: Verify Remote Asset Links
-Test that the asset links file is publicly accessible with the required `application/json` Content-Type:
-
-```bash
-curl -I https://jifuno.ke/.well-known/assetlinks.json
-```
-
-Verify using Google's Digital Asset Links API:
-```bash
-curl "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://jifuno.ke&relation=delegate_permission/common.handle_all_urls"
-```
+### Step 4.3: Verify Local & Hosted Asset Links
+1. Run the repository Digital Asset Links verifier to confirm the placeholder is removed and the 32-byte SHA-256 format is valid:
+   ```bash
+   npx tsx scripts/verify_assetlinks.ts
+   ```
+2. After deploying to production, verify that the hosted endpoint serves `application/json` with HTTP 200 and matches your Play Console fingerprint:
+   ```bash
+   curl -i https://jifuno.ke/.well-known/assetlinks.json
+   ```
+3. Verify statement resolution using Google's Digital Asset Links API:
+   ```bash
+   curl "https://digitalassetlinks.googleapis.com/v1/statements:list?source.web.site=https://jifuno.ke&relation=delegate_permission/common.handle_all_urls"
+   ```
 
 ---
 

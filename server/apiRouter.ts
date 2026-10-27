@@ -1772,34 +1772,60 @@ apiRouter.get('/admin/analytics-summary', async (req: Request, res: Response) =>
 // Step 6: Scheduled Maintenance Jobs & Summaries
 // -------------------------------------------------------------
 
+function safeCompareCronSecret(expected: string, candidate: string): boolean {
+  if (!expected || !candidate) return false;
+  const expectedBuf = Buffer.from(expected, 'utf8');
+  const candidateBuf = Buffer.from(candidate, 'utf8');
+  if (expectedBuf.length !== candidateBuf.length) return false;
+  return crypto.timingSafeEqual(expectedBuf, candidateBuf);
+}
+
 /**
- * Verifies caller authorization for /jobs/* routes.
+ * Verifies caller authorization for /jobs/* and /cron/* routes.
  * Vercel Cron initiates HTTP GET with `Authorization: Bearer <CRON_SECRET>`.
- * In production: strictly requires `Authorization: Bearer <CRON_SECRET>`. All other callers are rejected (401).
- * In development / test: permits valid CRON_SECRET, admin session, or demo mode fallback.
+ * Strictly requires a configured CRON_SECRET and valid credentials (never logs the secret).
  */
-function verifyCronJobAuth(req: Request, res: Response): boolean {
-  const cronSecret = process.env.CRON_SECRET;
-  const authHeader = req.headers.authorization;
-  const hasBearerCronSecret = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
+export function verifyCronJobAuth(req: Request, res: Response): boolean {
+  const cronSecret = (process.env.CRON_SECRET || '').trim();
+  if (!cronSecret) {
+    res.status(401).json({ error: 'Unauthorized: CRON_SECRET is not configured on the server.' });
+    return false;
+  }
+
+  const authHeader = typeof req.headers?.authorization === 'string'
+    ? req.headers.authorization.trim()
+    : '';
+  const bearerPrefix = 'Bearer ';
+  const bearerSecret = authHeader.startsWith(bearerPrefix)
+    ? authHeader.slice(bearerPrefix.length).trim()
+    : '';
+
+  const rawXSecret = req.headers?.['x-cron-secret'];
+  const headerSecret = typeof rawXSecret === 'string'
+    ? rawXSecret.trim()
+    : '';
+
+  const isBearerValid = bearerSecret.length > 0 && safeCompareCronSecret(cronSecret, bearerSecret);
+  const isXHeaderValid = headerSecret.length > 0 && safeCompareCronSecret(cronSecret, headerSecret);
 
   if (process.env.NODE_ENV === 'production') {
-    if (!hasBearerCronSecret) {
+    if (!isBearerValid && !isXHeaderValid) {
       res.status(401).json({ error: 'Unauthorized: Authorization: Bearer CRON_SECRET is required in production.' });
       return false;
     }
     return true;
   }
 
-  // Non-production fallback (testing and local dev)
-  const headerSecret = req.headers['x-cron-secret'];
-  const hasValidSecret = Boolean(cronSecret && (authHeader === `Bearer ${cronSecret}` || headerSecret === cronSecret));
-  const isAdmin = checkIsAdmin(req);
-  if (hasValidSecret || isAdmin || isDemoAuthEnabled() || !cronSecret) {
+  if (isBearerValid || isXHeaderValid) {
     return true;
   }
 
-  res.status(401).json({ error: 'Unauthorized: Admin authentication or valid CRON_SECRET required.' });
+  // Allow explicitly authenticated ADMIN user object in non-production only when no invalid secret was supplied
+  if (!bearerSecret && !headerSecret && req.user?.role === 'ADMIN') {
+    return true;
+  }
+
+  res.status(401).json({ error: 'Unauthorized: Valid CRON_SECRET credentials required.' });
   return false;
 }
 
@@ -1845,15 +1871,8 @@ apiRouter.get('/jobs/nightly-maintenance', handleNightlyMaintenance);
 apiRouter.post('/jobs/nightly-maintenance', handleNightlyMaintenance);
 
 // Production Unified Scheduled Automation Endpoint (Vercel Cron / External Trigger)
-apiRouter.post('/cron/maintenance', async (req: Request, res: Response) => {
-  const cronSecret = process.env.CRON_SECRET;
-  if (cronSecret) {
-    const authHeader = req.headers.authorization;
-    const headerSecret = req.headers['x-cron-secret'];
-    if (authHeader !== `Bearer ${cronSecret}` && headerSecret !== cronSecret) {
-      return res.status(401).json({ error: 'Unauthorized: Invalid CRON_SECRET.' });
-    }
-  }
+const handleCronMaintenance = async (req: Request, res: Response) => {
+  if (!verifyCronJobAuth(req, res)) return;
 
   try {
     const result = await runAllScheduledJobs();
@@ -1867,15 +1886,18 @@ apiRouter.post('/cron/maintenance', async (req: Request, res: Response) => {
     });
     return res.status(500).json({ error: err.message });
   }
-});
+};
+apiRouter.get('/cron/maintenance', handleCronMaintenance);
+apiRouter.post('/cron/maintenance', handleCronMaintenance);
 
 // Production Scheduled AI Question Generation Endpoint (GET & POST)
 const handleAiQuestionGeneration = async (req: Request, res: Response) => {
   if (!verifyCronJobAuth(req, res)) return;
 
-  const cronSecret = process.env.CRON_SECRET;
-  const authHeader = req.headers.authorization;
-  const hasValidCronSecret = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
+  const cronSecret = (process.env.CRON_SECRET || '').trim();
+  const authHeader = typeof req.headers?.authorization === 'string' ? req.headers.authorization.trim() : '';
+  const bearerSecret = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  const hasValidCronSecret = Boolean(cronSecret && safeCompareCronSecret(cronSecret, bearerSecret));
 
   const maxQuestionsRaw = req.body?.maxQuestions ?? req.query?.maxQuestions;
   const maxQuestions = typeof maxQuestionsRaw === 'number'

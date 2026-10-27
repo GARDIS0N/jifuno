@@ -245,16 +245,27 @@ console.log('\n--- 7. Partial Failure Reporting in Edge Function & API Router --
   );
 
   testAssert(
-    weeklyFuncContent.includes("if (!healthStatus.success) {") &&
-    weeklyFuncContent.includes("status: 'SKIPPED_REPORT_FAILED'"),
-    'Edge function skips email dispatch when health report generation fails with SKIPPED_REPORT_FAILED'
+    weeklyFuncContent.includes('if (!healthStatus.success) {') &&
+    weeklyFuncContent.includes("status: 'SKIPPED_REPORT_FAILED'") &&
+    weeklyFuncContent.includes('if (!summariesStatus.success) {') &&
+    weeklyFuncContent.includes("status: 'SKIPPED_SUMMARIES_FAILED'"),
+    'Edge function skips email dispatch and returns HTTP 500 when either health report or summaries RPC fails'
   );
 
   testAssert(
-    weeklyFuncContent.includes("email: emailStatus") &&
-    weeklyFuncContent.includes("emailQueued:") &&
-    weeklyFuncContent.includes("emailAccepted: emailStatus.accepted") &&
-    weeklyFuncContent.includes("emailDispatched: false"),
+    weeklyFuncContent.includes('const emailDispatched = Boolean(') &&
+    weeklyFuncContent.includes('emailStatus.configured') &&
+    weeklyFuncContent.includes('emailStatus.accepted') &&
+    weeklyFuncContent.includes("emailStatus.provider === 'resend'") &&
+    weeklyFuncContent.includes('emailStatus.messageId'),
+    'Edge function sets emailDispatched = true ONLY when a configured provider confirms acceptance with a messageId'
+  );
+
+  testAssert(
+    weeklyFuncContent.includes('email: emailStatus') &&
+    weeklyFuncContent.includes('emailQueued: emailStatus.queued') &&
+    weeklyFuncContent.includes('emailAccepted: emailStatus.accepted') &&
+    weeklyFuncContent.includes('emailDispatched,'),
     'Edge function response separates emailQueued, emailAccepted, and emailDispatched'
   );
 

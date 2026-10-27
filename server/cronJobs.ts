@@ -199,20 +199,30 @@ export async function runAllScheduledJobs(): Promise<ScheduledJobResult> {
 
   for (const student of students) {
     learnersScanned++;
-    if (student.lastActiveDate && student.lastActiveDate < inactiveCutoffStr) {
-      learnersAnonymized++;
-      cbeDb.updateStudent(student.id, {
+    if (
+      student.lastActiveDate &&
+      student.lastActiveDate < inactiveCutoffStr &&
+      student.fullName !== 'Anonymized Learner'
+    ) {
+      const updated = cbeDb.updateStudent(student.id, {
         fullName: 'Anonymized Learner',
         schoolName: undefined,
         county: 'Kenya'
       });
+      if (updated) {
+        learnersAnonymized++;
+      }
     }
   }
 
   // Supabase Edge Function & RPC integration if configured
   if (isSupabaseConfigured()) {
     try {
-      const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('nightly-maintenance');
+      const cronSecret = (process.env.CRON_SECRET || '').trim();
+      const invokeOptions = cronSecret
+        ? { headers: { Authorization: `Bearer ${cronSecret}`, 'x-cron-secret': cronSecret } }
+        : undefined;
+      const { data: edgeData, error: edgeErr } = await supabase.functions.invoke('nightly-maintenance', invokeOptions);
       if (edgeErr || !edgeData?.success) {
         await supabase.rpc('run_nightly_maintenance');
       }
