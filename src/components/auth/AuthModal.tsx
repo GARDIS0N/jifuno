@@ -5,6 +5,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { AVATARS } from '../../utils/avatars.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
+import { getOnboardingState } from '../../services/onboardingStorage.js';
 
 interface Props {
   isOpen: boolean;
@@ -112,6 +113,8 @@ export const AuthModal: React.FC<Props> = ({
           consentAgreedAt: consentTime,
           consentVersion: LEGAL_VERSION
         });
+
+        await mergeGuestProgress(res.user);
         sound.playCorrect();
         onAuthSuccess(res.user);
         onClose();
@@ -129,6 +132,7 @@ export const AuthModal: React.FC<Props> = ({
         consentAgreedAt: consentTime,
         consentVersion: LEGAL_VERSION
       });
+      await mergeGuestProgress(res.user);
       sound.playCorrect();
       onAuthSuccess(res.user);
       onClose();
@@ -136,6 +140,26 @@ export const AuthModal: React.FC<Props> = ({
       setErrorMsg(err.message || 'Registration failed');
     } finally {
       setLoading(false);
+    }
+  };
+
+  const mergeGuestProgress = async (user: User) => {
+    try {
+      const state = getOnboardingState();
+      if (
+        state.anonymousUserId &&
+        state.sessionProof &&
+        (state.guestProgress?.xp || state.guestProgress?.firstLessonCompleted)
+      ) {
+        const targetLearnerId = user.studentProfileId || `student-${user.id}` || user.id;
+        await cbeApi.mergeAnonymousProgress(
+          state.anonymousUserId,
+          targetLearnerId,
+          state.sessionProof
+        );
+      }
+    } catch (err) {
+      console.warn('[AuthModal] mergeGuestProgress notice:', err);
     }
   };
 
@@ -159,6 +183,7 @@ export const AuthModal: React.FC<Props> = ({
 
         if (sbData?.user) {
           const authMe = await cbeApi.getMe();
+          await mergeGuestProgress(authMe.user);
           sound.playCorrect();
           onAuthSuccess(authMe.user);
           onClose();
@@ -167,6 +192,7 @@ export const AuthModal: React.FC<Props> = ({
       }
 
       const res = await cbeApi.login(email.trim());
+      await mergeGuestProgress(res.user);
       sound.playCorrect();
       onAuthSuccess(res.user);
       onClose();

@@ -157,6 +157,14 @@ export const OnboardingFlow: React.FC<Props> = ({
     return () => window.removeEventListener('beforeunload', handleUnload);
   }, [currentStep, selectedGradeId]);
 
+  // Register anonymous guest session digest with backend/Supabase
+  useEffect(() => {
+    if (persistedState.anonymousUserId && persistedState.sessionProof) {
+      cbeApi.ensureGuestSessionRegistered(persistedState.anonymousUserId, persistedState.sessionProof)
+        .catch(err => console.warn('[OnboardingFlow] Guest session registration notice:', err));
+    }
+  }, [persistedState.anonymousUserId, persistedState.sessionProof]);
+
   // Config-driven enabled steps list
   const enabledSteps = useMemo(
     () => ONBOARDING_STEPS_CONFIG.filter(s => s.enabled),
@@ -403,6 +411,19 @@ export const OnboardingFlow: React.FC<Props> = ({
         equippedTitle: 'CBC Explorer'
       };
 
+      const targetLearnerId = regRes.user.studentProfileId || baseStudent.id || regRes.user.id;
+      if (persistedState.anonymousUserId && persistedState.sessionProof) {
+        try {
+          await cbeApi.mergeAnonymousProgress(
+            persistedState.anonymousUserId,
+            targetLearnerId,
+            persistedState.sessionProof
+          );
+        } catch (mErr) {
+          console.warn('[ParentSave] mergeAnonymousProgress notice:', mErr);
+        }
+      }
+
       const mergedProfile = mergeGuestProgressIntoProfile(baseStudent);
       onCompleteOnboarding(regRes.user, mergedProfile);
     } catch (err: any) {
@@ -488,7 +509,7 @@ export const OnboardingFlow: React.FC<Props> = ({
           <DuolingoLessonModal
             isOpen={true}
             missionId={firstQuest.id}
-            studentId="guest-learner"
+            studentId={persistedState.anonymousUserId || 'guest-learner'}
             studentName={learnerName || 'Learner'}
             initialHearts={5}
             onClose={handleFirstLessonClose}

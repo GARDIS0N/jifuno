@@ -47,6 +47,22 @@ import { supabase, isSupabaseConfigured, getSession } from './supabaseClient.js'
 import { offlineSyncService } from './offlineSync.js';
 import { evaluateAnswer } from '../utils/answerValidation.js';
 
+export async function sha256Hex(message: string): Promise<string> {
+  const clean = message.trim();
+  if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(clean);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toLowerCase();
+  }
+  try {
+    const nodeCrypto = await import('crypto');
+    return nodeCrypto.createHash('sha256').update(clean).digest('hex').toLowerCase();
+  } catch (_) {}
+  throw new Error('Cryptographic SHA-256 digest unavailable');
+}
+
 export interface AuthMeResponse {
   user: User;
   studentProfile?: StudentProfile;
@@ -900,23 +916,41 @@ class CbeApiService {
     }
   }
 
+  public async ensureGuestSessionRegistered(anonLearnerId: string, sessionProof: string): Promise<any> {
+    if (!anonLearnerId || !sessionProof) return { success: false, error: 'Missing parameters' };
+    try {
+      const proofHash = await sha256Hex(sessionProof);
+      return await this.registerGuestSession(anonLearnerId, proofHash);
+    } catch (err: any) {
+      console.warn('[ensureGuestSessionRegistered] Error:', err.message);
+      return { success: false, error: err.message };
+    }
+  }
+
   public async registerGuestSession(anonLearnerId: string, proofHash: string): Promise<any> {
     if (!anonLearnerId || !proofHash) return { success: false, error: 'Missing parameters' };
+    const cleanId = anonLearnerId.trim();
+    const cleanHash = proofHash.trim().toLowerCase();
+
     if (isSupabaseConfigured()) {
       try {
         const { data, error } = await supabase.rpc('register_anonymous_session', {
-          p_anon_learner_id: anonLearnerId.trim(),
-          p_proof_hash: proofHash.trim().toLowerCase(),
+          p_anon_learner_id: cleanId,
+          p_proof_hash: cleanHash,
           p_ttl_days: 7
         });
-        if (!error && data) return data;
+        if (error) {
+          console.warn('[Register Guest Session RPC Warning]:', error.message);
+          return { success: false, error: error.message };
+        }
+        if (data) return data;
       } catch (err: any) {
         console.warn('[Register Guest Session RPC Warning]:', err.message);
       }
     }
     return this.request('/api/auth/register-guest-session', {
       method: 'POST',
-      body: JSON.stringify({ anonLearnerId, proofHash })
+      body: JSON.stringify({ anonLearnerId: cleanId, proofHash: cleanHash })
     });
   }
 

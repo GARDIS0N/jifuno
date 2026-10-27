@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Jifuno Supabase Database Full Schema Migration (All Ordered Migrations)
 -- Target Project: gvddvgscydjzpqffwxrn (https://gvddvgscydjzpqffwxrn.supabase.co)
--- Generated: 2026-10-27T20:00:12.252Z
+-- Generated: 2026-10-27T21:36:16.638Z
 --
 -- Features:
 -- 1. Content integrity (constraints, trigger validation per question type)
@@ -2861,17 +2861,43 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
+  -- Look up existing session to prevent overwrites or hijacking
+  SELECT proof_hash, claimed_at
+  INTO v_existing_hash, v_existing_claimed_at
+  FROM public.anonymous_sessions
+  WHERE id = v_source_id;
+
+  IF v_existing_hash IS NOT NULL THEN
+    IF v_existing_claimed_at IS NOT NULL THEN
+      RAISE EXCEPTION 'Anonymous session has already been claimed and cannot be re-registered.'
+        USING ERRCODE = '42501';
+    END IF;
+
+    IF v_existing_hash <> v_hash THEN
+      RAISE EXCEPTION 'Anonymous session already exists with a different proof hash. Registration overwrite rejected.'
+        USING ERRCODE = '42501';
+    END IF;
+
+    -- Idempotent re-registration by legitimate guest session with same proof hash
+    RETURN jsonb_build_object(
+      'success', true,
+      'anon_learner_id', v_source_id,
+      'already_registered', true,
+      'registered_at', TIMEZONE('utc'::text, NOW())
+    );
+  END IF;
+
   INSERT INTO public.anonymous_sessions (id, proof_hash, expires_at)
   VALUES (
     v_source_id,
     v_hash,
     TIMEZONE('utc'::text, NOW()) + (v_ttl || ' days')::INTERVAL
-  )
-  ON CONFLICT (id) DO NOTHING;
+  );
 
   RETURN jsonb_build_object(
     'success', true,
     'anon_learner_id', v_source_id,
+    'already_registered', false,
     'registered_at', TIMEZONE('utc'::text, NOW())
   );
 END;

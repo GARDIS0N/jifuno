@@ -49827,7 +49827,7 @@ apiRouter.post("/auth/recover", authRateLimiter, async (req, res) => {
 });
 var anonymousGuestSessions = /* @__PURE__ */ new Map();
 var anonymousIdClaimOwners = /* @__PURE__ */ new Map();
-apiRouter.post("/auth/register-guest-session", (req, res) => {
+apiRouter.post("/auth/register-guest-session", async (req, res) => {
 	const { anonLearnerId, proofHash, ttlDays } = req.body || {};
 	if (typeof anonLearnerId !== "string" || typeof proofHash !== "string" || !/^(guest|anon)-[a-zA-Z0-9_-]{8,64}$/.test(anonLearnerId.trim()) || !/^[0-9a-f]{64}$/i.test(proofHash.trim())) return res.status(400).json({ error: "Invalid anonLearnerId or proofHash format" });
 	const cleanId = anonLearnerId.trim();
@@ -49836,15 +49836,35 @@ apiRouter.post("/auth/register-guest-session", (req, res) => {
 	const allUsers = cbeDb.getUsers();
 	const allStudents = cbeDb.getAllStudents();
 	if (allUsers.some((u) => u.id === cleanId) || allStudents.some((s) => s.id === cleanId || s.userId === cleanId)) return res.status(403).json({ error: "Source ID belongs to a registered learner account" });
-	if (!anonymousGuestSessions.has(cleanId)) anonymousGuestSessions.set(cleanId, {
+	const existing = anonymousGuestSessions.get(cleanId);
+	if (existing) {
+		if (existing.claimedByUserId || existing.claimedAt) return res.status(409).json({ error: "Anonymous session has already been claimed and cannot be re-registered" });
+		if (existing.proofHash.toLowerCase() !== cleanHash) return res.status(409).json({ error: "Anonymous session already exists with a different proof hash" });
+		return res.json({
+			success: true,
+			anonLearnerId: cleanId,
+			alreadyRegistered: true
+		});
+	}
+	anonymousGuestSessions.set(cleanId, {
 		id: cleanId,
 		proofHash: cleanHash,
 		createdAt: Date.now(),
 		expiresAt: Date.now() + days * 24 * 60 * 60 * 1e3
 	});
+	if (isSupabaseConfigured()) try {
+		await supabase.rpc("register_anonymous_session", {
+			p_anon_learner_id: cleanId,
+			p_proof_hash: cleanHash,
+			p_ttl_days: days
+		});
+	} catch (err) {
+		console.warn("[Register Guest Session Supabase sync warning]:", err.message);
+	}
 	return res.json({
 		success: true,
-		anonLearnerId: cleanId
+		anonLearnerId: cleanId,
+		alreadyRegistered: false
 	});
 });
 function validateAnonymousMergeRequest(input) {
@@ -50013,6 +50033,16 @@ apiRouter.post("/auth/merge-anonymous", async (req, res) => {
 				session.targetLearnerId = targetId;
 				session.claimedAt = (/* @__PURE__ */ new Date()).toISOString();
 			}
+		}
+		if (isSupabaseConfigured()) try {
+			const { error: sbError } = await supabase.rpc("merge_anonymous_progress", {
+				p_anon_learner_id: sourceId,
+				p_target_learner_id: targetId,
+				p_session_proof: resolvedProof || null
+			});
+			if (sbError) return res.status(403).json({ error: sbError.message });
+		} catch (sbErr) {
+			console.warn("[apiRouter merge-anonymous Supabase RPC warning]:", sbErr.message);
 		}
 		mergedAnonymousPairs.add(mergeKey);
 		return res.json({
