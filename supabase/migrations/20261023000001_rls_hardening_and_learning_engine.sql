@@ -10,6 +10,7 @@
 -- =================================================================================
 
 -- 1. Harden public.subscriptions RLS (prevent client self-upgrading to ACTIVE)
+ALTER TABLE IF EXISTS public.subscriptions ADD COLUMN IF NOT EXISTS student_ids TEXT[] DEFAULT '{}'::text[];
 ALTER TABLE IF EXISTS public.subscriptions ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "subscriptions_user_policy" ON public.subscriptions;
@@ -23,7 +24,8 @@ CREATE POLICY "subscriptions_select_own"
   TO authenticated
   USING (
     parent_user_id = auth.uid()
-    OR auth.uid()::text = ANY(student_ids)
+    OR student_id = auth.uid()::text
+    OR auth.uid()::text = ANY(COALESCE(student_ids, '{}'::text[]))
     OR public.is_admin()
   );
 
@@ -53,7 +55,7 @@ CREATE POLICY "payment_transactions_select_own"
   FOR SELECT
   TO authenticated
   USING (
-    user_id = auth.uid()::text
+    user_id::text = auth.uid()::text
     OR public.is_admin()
   );
 

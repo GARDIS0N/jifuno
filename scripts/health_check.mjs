@@ -57,14 +57,20 @@ const migrationFiles = walk(path.join(ROOT, 'supabase', 'migrations'), ['.sql'])
 );
 const sql = migrationFiles.map(read).join('\n');
 
+const SQL_KEYWORDS = new Set(['if', 'not', 'exists', 'or', 'replace', 'temp', 'temporary', 'unlogged']);
+
 const definedRelations = new Set(
   [
-    ...matchAll(sql, /create\s+table\s+(?:if\s+not\s+exists\s+)?(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi),
-    ...matchAll(sql, /create\s+(?:or\s+replace\s+)?(?:materialized\s+)?view\s+(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi)
-  ].map(s => s.toLowerCase())
+    ...matchAll(sql, /create\s+(?:unlogged\s+|temp(?:orary)?\s+)?table\s+(?:if\s+not\s+exists\s+)?(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi),
+    ...matchAll(sql, /create\s+(?:or\s+replace\s+)?(?:materialized\s+)?view\s+(?:if\s+not\s+exists\s+)?(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi)
+  ]
+    .map(s => s.toLowerCase())
+    .filter(s => !SQL_KEYWORDS.has(s))
 );
 const definedFunctions = new Set(
-  matchAll(sql, /create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi).map(s => s.toLowerCase())
+  matchAll(sql, /create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi)
+    .map(s => s.toLowerCase())
+    .filter(s => !SQL_KEYWORDS.has(s))
 );
 
 // ---------------------------------------------------------------- what the code expects

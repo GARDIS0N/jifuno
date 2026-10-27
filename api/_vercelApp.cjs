@@ -49371,10 +49371,19 @@ apiRouter.get("/game/mission/:id", (req, res) => {
 		questions: rawQuestions
 	});
 });
+var processedSessionSubmissions = /* @__PURE__ */ new Map();
 apiRouter.post("/game/submit-session", answerCheckLimiter, (req, res) => {
 	try {
-		const { studentId, missionId, answers, heartsRemaining } = req.body;
+		const { sessionId, studentId, missionId, answers, heartsRemaining } = req.body;
 		if (!studentId || !missionId || !Array.isArray(answers)) return res.status(400).json({ error: "Invalid submission payload" });
+		const idempotencyKey = typeof sessionId === "string" && sessionId.trim() ? `${studentId}:${missionId}:${sessionId.trim()}` : null;
+		if (idempotencyKey && processedSessionSubmissions.has(idempotencyKey)) {
+			const cached = processedSessionSubmissions.get(idempotencyKey);
+			return res.json({
+				...cached,
+				idempotent: true
+			});
+		}
 		const mission = cbeDb.getMissionById(missionId);
 		const subjectId = mission?.learningAreaId || mission?.subjectId || mission?.subStrandId;
 		const freemiumAccess = cbeDb.checkFreemiumAccess(studentId, subjectId);
@@ -49401,21 +49410,34 @@ apiRouter.post("/game/submit-session", answerCheckLimiter, (req, res) => {
 		if (studentId && Array.isArray(questionReviews)) questionReviews.forEach((qr) => {
 			if (!qr.isCorrect && qr.questionId) cbeDb.processReviewResult(studentId, qr.questionId, false);
 		});
-		return res.json({
+		const responsePayload = {
 			success: true,
+			idempotent: false,
 			result,
 			student,
 			questionReviews,
 			freemium: cbeDb.checkFreemiumAccess(studentId)
-		});
+		};
+		if (idempotencyKey) {
+			if (processedSessionSubmissions.size > 2e3) {
+				const oldestKey = processedSessionSubmissions.keys().next().value;
+				if (oldestKey) processedSessionSubmissions.delete(oldestKey);
+			}
+			processedSessionSubmissions.set(idempotencyKey, responsePayload);
+		}
+		return res.json(responsePayload);
 	} catch (error) {
 		console.error("[Session Submission Error]:", error);
 		return res.status(500).json({ error: error.message || "Submission failed" });
 	}
 });
-apiRouter.post("/check-answer", answerCheckLimiter, async (req, res) => {
+apiRouter.post(["/check-answer", "/learning/check-answer"], answerCheckLimiter, async (req, res) => {
 	try {
-		const { questionId, selectedAnswer, learnerId, timeMs, questionData } = req.body;
+		const questionId = req.body.questionId;
+		const selectedAnswer = req.body.selectedAnswer ?? req.body.userAnswer;
+		const learnerId = req.body.learnerId;
+		const timeMs = req.body.timeMs ?? req.body.timeSpentMs;
+		const questionData = req.body.questionData;
 		if (!questionId || selectedAnswer === void 0) return res.status(400).json({ error: "Missing questionId or selectedAnswer" });
 		if (isSupabaseConfigured()) try {
 			const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("check-answer", { body: req.body });

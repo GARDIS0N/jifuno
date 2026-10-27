@@ -26,6 +26,12 @@ jobs:
       - name: Content Integrity Audit
         run: npm run audit:questions
 
+      - name: Static Schema Drift Check
+        run: node scripts/health_check.mjs
+
+      - name: Legal Configuration Check
+        run: npm run check:legal
+
       - name: TypeScript Type Check
         run: npm run lint
 

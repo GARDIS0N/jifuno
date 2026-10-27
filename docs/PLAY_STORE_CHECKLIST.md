@@ -40,7 +40,7 @@ This operational checklist outlines the requirements for launching **Jifuno** (`
   - `Ages 9–12` (Grades 4–6 upper primary CBC competencies)
 - **Primary Category**: Education / Educational Games
 - **IARC Content Rating**: Everyone / PEGI 3 (No violence, no profanity, no crude humor, no user-to-user chat).
-- **Interactive Elements**: Digital purchases (managed via Google Play Billing).
+- **Interactive Elements**: None in initial Android v1.0 release (`playBilling.enabled: false` — companion/free Android app posture; no in-app purchases or external payment steering inside the Android TWA).
 
 ---
 
@@ -58,12 +58,12 @@ Google Play reviewers require credentials to review gated features without payme
 
 - **App Access Option**: *All or some functionality in my app is restricted*
 - **Test Account Credentials**:
-  - **Login Method**: Demo Account Selection or Direct Test Login
+  - **Login Method**: Demo Account Selection or Direct Test Login (when reviewer test credentials are provisioned in Supabase Auth)
   - **Account Name / Role**: `Reviewer Demo Parent`
-  - **Email**: `reviewer.demo@jifuno.ke`
+  - **Email**: `reviewer.demo@jifuno.ke` *(Owner must provision this test account in production Supabase Auth prior to Play Store submission)*
   - **PIN**: `1234`
   - **Notes for Reviewer**:
-    > "Jifuno includes an adult parent gate (requiring arithmetic challenge or PIN 1234) before accessing adult-only settings. To test student quests, choose any Grade (3–6) from the home screen. Offline sync operates automatically via service worker and IndexedDB."
+    > "Jifuno includes an adult parent gate (requiring arithmetic challenge or parent PIN) before accessing adult-only settings. To test student quests, choose any Grade (3–6) from the home screen. Offline sync operates automatically via service worker and IndexedDB."
 
 ---
 
@@ -73,14 +73,14 @@ Google Play Data Safety declarations must strictly match the repository implemen
 
 | Data Type | Collected? | Shared? | Handled Purpose | Ephemeral / Stored |
 | :--- | :--- | :--- | :--- | :--- |
-| **Personal Info (Name)** | Optional (Nickname only) | No | App functionality (display learner name) | Stored (until deletion) |
+| **Personal Info (Name)** | Optional (Nickname / display name) | No | App functionality (display learner name) | Stored (until deletion) |
 | **Email Address** | Parent email only | No | Account management & authentication | Stored securely with Supabase Auth |
-| **Phone Number** | Parent phone only (outside TWA) | No | Account login & verification | Stored encrypted; hidden in TWA |
+| **Phone Number** | Parent phone only (Web only; hidden in Android TWA) | No | Account login & verification | Stored in profile; hidden in TWA |
 | **Precise Location** | **No** | No | N/A (Permission omitted) | None |
 | **Approximate Location** | Optional (County level) | No | Curriculum context (e.g. Nakuru, Nairobi) | Stored |
-| **Financial / Payment Info** | In TWA: Google Play Billing only | No | Subscription fulfillment | Handled by Google Play |
-| **App Activity / Progress** | Yes (Lesson attempts, quiz scores) | No | Analytics & Spaced repetition learning | Stored; auto-purged after 24m inactivity |
-| **Crash logs & Diagnostics** | Yes (Anonymized error stack) | No | App reliability & debugging | Ephemeral |
+| **Financial / Payment Info** | **No** in Android TWA v1.0 (`playBilling.enabled: false`) | No | Companion/free Android app in v1.0 (M-Pesa checkout is hidden inside TWA) | None in Android TWA |
+| **App Activity / Progress** | Yes (Lesson attempts, quiz scores) | No | Analytics & Spaced repetition learning | Stored; anonymized after 24m inactivity |
+| **Crash logs & Diagnostics** | Yes (Sanitized error logs) | No | App reliability & debugging | Ephemeral |
 | **Device or other IDs** | **No** | No | N/A (Zero AD_ID or IMEI tracking) | None |
 
 - **Security Practices**:
@@ -107,11 +107,14 @@ Google requires all personal developer accounts to run a closed test before prod
 
 ---
 
-## 7. Play Billing vs TWA Shell Compliance
+## 7. Play Billing vs TWA Shell Compliance (Option A Enforced for v1.0)
 
-- In Kenya, Google requires Google Play Billing for in-app digital subscriptions; Kenya is not eligible for Alternative Billing.
-- Jifuno dynamically detects the TWA shell (`?source=twa` or `document.referrer.startsWith('android-app://')`).
-- Inside the TWA shell:
-  - All M-Pesa STK push forms and external purchase links are hidden.
-  - Zero links steer users to the website for payment.
-  - Digital Goods API integration hook is exposed for native Play Billing.
+- **Chosen Initial Release Posture (Option A — Companion/Free Android App)**:
+  - `twa-manifest.json` explicitly sets `"playBilling": { "enabled": false }`.
+  - Jifuno dynamically detects the TWA shell (`?source=twa`, `display-mode: standalone`, or `document.referrer.startsWith('android-app://')` via `src/utils/twaDetect.ts`).
+  - Inside the Android TWA shell:
+    - All M-Pesa STK push forms, pricing tables, and external purchase links are suppressed (`PricingUpgradeModal.tsx`, `ParentDashboard.tsx`).
+    - Zero links steer users to an external website for payment.
+    - No unimplemented Google Play Billing claims are made to users or reviewers.
+- **Future Option B (Native Google Play Billing)**:
+  - Before enabling in-app digital purchases on Android in a future version, Google Play Billing + Digital Goods API + backend purchase token verification must be fully implemented and tested before changing `playBilling.enabled` to `true`.

@@ -52,7 +52,13 @@ export function isLegalIdentityComplete(): boolean {
 
   if (!entity || !email || !address || !odpc) return false;
   const combined = `${entity} ${email} ${address} ${odpc}`.toUpperCase();
-  return !combined.includes('TODO') && !combined.includes('PLACEHOLDER') && !combined.includes('XXXXX');
+  return (
+    !combined.includes('TODO') &&
+    !combined.includes('PLACEHOLDER') &&
+    !combined.includes('XXXXX') &&
+    !combined.includes('PENDING') &&
+    !combined.includes('IN PROGRESS')
+  );
 }
 
 /**

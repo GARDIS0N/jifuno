@@ -60,7 +60,15 @@
     "test:step6": "tsx test/step6-scheduled-jobs.test.ts",
     "test:step7": "tsx test/step7-reliability.test.ts",
     "test:questions": "tsx scripts/audit_and_validate_questions.ts",
-    "audit:questions": "tsx scripts/audit_and_validate_questions.ts"
+    "audit:questions": "tsx scripts/audit_and_validate_questions.ts",
+    "check:legal": "tsx scripts/check_legal_config.ts",
+    "check:legal:strict": "tsx scripts/check_legal_config.ts --strict-release",
+    "health:check": "node scripts/health_check.mjs",
+    "verify:assetlinks": "tsx scripts/verify_assetlinks.ts",
+    "verify:assetlinks:remote": "tsx scripts/verify_assetlinks.ts --remote",
+    "db:backup": "tsx scripts/backup_db.ts",
+    "db:restore": "tsx scripts/restore_db.ts",
+    "test:load": "tsx scripts/loadtest/run_staging_loadtest.ts"
   },
   "dependencies": {
     "@google/genai": "^2.30.0",

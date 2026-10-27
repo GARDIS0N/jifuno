@@ -14,11 +14,18 @@ const migrationFiles = [
   '20261011_09_matching_pairs_and_content_integrity.sql',
   '20261011_10_language_cleanup.sql',
   '20261011_11_religious_stream_and_home_preferences.sql',
-  '20261012_12_legal_consent_tracking.sql'
+  '20261012_12_legal_consent_tracking.sql',
+  '20261022000001_mpesa_payment_constraints.sql',
+  '20261022000002_postgres_persistence_tables.sql',
+  '20261023000001_rls_hardening_and_learning_engine.sql',
+  '20261024_08_ai_question_generation.sql',
+  '20261025000001_telegram_bot_tables.sql',
+  '20261027000001_audit_security_and_merge_hardening.sql',
+  '20261027000002_complete_schema_and_rpc_alignment.sql'
 ];
 
 let combinedSQL = `-- =============================================================================
--- Jifuno Supabase Database Full Schema Migration (Steps 1 to 7)
+-- Jifuno Supabase Database Full Schema Migration (All Ordered Migrations)
 -- Target Project: gvddvgscydjzpqffwxrn (https://gvddvgscydjzpqffwxrn.supabase.co)
 -- Generated: ${new Date().toISOString()}
 --
@@ -30,6 +37,9 @@ let combinedSQL = `-- ==========================================================
 -- 5. Admin analytics views & role-guarded RPCs
 -- 6. Scheduled maintenance jobs & health reports (pg_cron / functions)
 -- 7. High-performance composite B-Tree indexes
+-- 8. M-Pesa payment idempotency constraints, subscriptions, rate limits & daily lesson caps
+-- 9. AI Question Generation locking, staging candidates & publication RPCs
+-- 10. Telegram Bot tables & Complete Admin/Parent RPC and schema alignment
 -- =============================================================================
 
 `;

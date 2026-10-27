@@ -278,11 +278,25 @@ apiRouter.get('/game/mission/:id', (req: Request, res: Response) => {
   });
 });
 
+const processedSessionSubmissions = new Map<string, any>();
+
 apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: Response) => {
   try {
-    const { studentId, missionId, answers, heartsRemaining } = req.body;
+    const { sessionId, studentId, missionId, answers, heartsRemaining } = req.body;
     if (!studentId || !missionId || !Array.isArray(answers)) {
       return res.status(400).json({ error: 'Invalid submission payload' });
+    }
+
+    const idempotencyKey = typeof sessionId === 'string' && sessionId.trim()
+      ? `${studentId}:${missionId}:${sessionId.trim()}`
+      : null;
+
+    if (idempotencyKey && processedSessionSubmissions.has(idempotencyKey)) {
+      const cached = processedSessionSubmissions.get(idempotencyKey);
+      return res.json({
+        ...cached,
+        idempotent: true
+      });
     }
 
     // Step 1: Freemium Access Gating
@@ -331,13 +345,24 @@ apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: R
       });
     }
 
-    return res.json({
+    const responsePayload = {
       success: true,
+      idempotent: false,
       result,
       student,
       questionReviews,
       freemium: cbeDb.checkFreemiumAccess(studentId)
-    });
+    };
+
+    if (idempotencyKey) {
+      if (processedSessionSubmissions.size > 2000) {
+        const oldestKey = processedSessionSubmissions.keys().next().value;
+        if (oldestKey) processedSessionSubmissions.delete(oldestKey);
+      }
+      processedSessionSubmissions.set(idempotencyKey, responsePayload);
+    }
+
+    return res.json(responsePayload);
   } catch (error: any) {
     console.error('[Session Submission Error]:', error);
     return res.status(500).json({ error: error.message || 'Submission failed' });
@@ -345,9 +370,13 @@ apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: R
 });
 
 // Single Shared Answer Validation Endpoint (Backend / Serverless Source of Truth)
-apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Response) => {
+apiRouter.post(['/check-answer', '/learning/check-answer'], answerCheckLimiter, async (req: Request, res: Response) => {
   try {
-    const { questionId, selectedAnswer, learnerId, timeMs, questionData } = req.body;
+    const questionId = req.body.questionId;
+    const selectedAnswer = req.body.selectedAnswer ?? req.body.userAnswer;
+    const learnerId = req.body.learnerId;
+    const timeMs = req.body.timeMs ?? req.body.timeSpentMs;
+    const questionData = req.body.questionData;
     if (!questionId || selectedAnswer === undefined) {
       return res.status(400).json({ error: 'Missing questionId or selectedAnswer' });
     }

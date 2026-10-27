@@ -252,6 +252,72 @@ async function runAll() {
     assert.ok(guide.includes('14 continuous days'), 'Guide covers closed testing requirement');
   });
 
+  console.log('\n--- SECTION 9: SCHEMA DRIFT, LEGAL GATE & PRODUCTION DELIVERABLES ---');
+
+  await test('Zero static schema drift gaps remain in scripts/health_known_gaps.json and combined_all_migrations.sql is up to date', () => {
+    const gaps = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'scripts', 'health_known_gaps.json'), 'utf8'));
+    assert.deepStrictEqual(gaps.relations, []);
+    assert.deepStrictEqual(gaps.functions, []);
+
+    const combinedSql = fs.readFileSync(path.join(process.cwd(), 'supabase', 'migrations', 'combined_all_migrations.sql'), 'utf8');
+    assert.ok(combinedSql.includes('20261027000002_complete_schema_and_rpc_alignment.sql'));
+    assert.ok(combinedSql.includes('CREATE OR REPLACE FUNCTION public.admin_get_overview()'));
+    assert.ok(combinedSql.includes('CREATE OR REPLACE FUNCTION public.parent_get_children_overview()'));
+    assert.ok(combinedSql.includes('CREATE OR REPLACE FUNCTION public.acquire_ai_generation_lock'));
+  });
+
+  await test('isLegalIdentityComplete rejects pending fallback values and passes only with verified owner env vars', async () => {
+    const { isLegalIdentityComplete } = await import('../src/content/legal/constants.js');
+    const saved = {
+      entity: process.env.VITE_LEGAL_ENTITY_NAME,
+      email: process.env.VITE_LEGAL_CONTACT_EMAIL,
+      address: process.env.VITE_LEGAL_ADDRESS,
+      odpc: process.env.VITE_ODPC_REGISTRATION_NUMBER
+    };
+    try {
+      delete process.env.VITE_LEGAL_ENTITY_NAME;
+      delete process.env.VITE_LEGAL_CONTACT_EMAIL;
+      delete process.env.VITE_LEGAL_ADDRESS;
+      delete process.env.VITE_ODPC_REGISTRATION_NUMBER;
+      assert.strictEqual(isLegalIdentityComplete(), false, 'Unset legal env vars must return false');
+
+      process.env.VITE_LEGAL_ENTITY_NAME = 'Jifuno Learning Ltd. (Registration in progress)';
+      process.env.VITE_LEGAL_CONTACT_EMAIL = 'privacy@jifuno.ke';
+      process.env.VITE_LEGAL_ADDRESS = 'Nairobi, Kenya';
+      process.env.VITE_ODPC_REGISTRATION_NUMBER = 'ODPC/CR/PENDING';
+      assert.strictEqual(isLegalIdentityComplete(), false, 'Pending fallback values must return false');
+
+      process.env.VITE_LEGAL_ENTITY_NAME = 'Jifuno Learning Ltd.';
+      process.env.VITE_LEGAL_CONTACT_EMAIL = 'privacy@jifuno.ke';
+      process.env.VITE_LEGAL_ADDRESS = 'Westlands Road, P.O. Box 12345-00100, Nairobi, Kenya';
+      process.env.VITE_ODPC_REGISTRATION_NUMBER = 'ODPC/CR/2026/08492';
+      assert.strictEqual(isLegalIdentityComplete(), true, 'Verified legal values must return true');
+    } finally {
+      if (saved.entity !== undefined) process.env.VITE_LEGAL_ENTITY_NAME = saved.entity; else delete process.env.VITE_LEGAL_ENTITY_NAME;
+      if (saved.email !== undefined) process.env.VITE_LEGAL_CONTACT_EMAIL = saved.email; else delete process.env.VITE_LEGAL_CONTACT_EMAIL;
+      if (saved.address !== undefined) process.env.VITE_LEGAL_ADDRESS = saved.address; else delete process.env.VITE_LEGAL_ADDRESS;
+      if (saved.odpc !== undefined) process.env.VITE_ODPC_REGISTRATION_NUMBER = saved.odpc; else delete process.env.VITE_ODPC_REGISTRATION_NUMBER;
+    }
+  });
+
+  await test('All 8 mandatory production readiness documentation deliverables exist in docs/', () => {
+    const requiredDocs = [
+      'PRODUCTION_READINESS_AUDIT.md',
+      'PRODUCTION_IMPLEMENTATION_PLAN.md',
+      'PRODUCTION_BUDGET.md',
+      'DATABASE_RECOVERY_RUNBOOK.md',
+      'LOAD_TESTING.md',
+      'CHILD_PRIVACY_AND_DATA_MAP.md',
+      'PLAY_STORE_RELEASE_RUNBOOK.md',
+      'PRODUCTION_CHANGELOG.md'
+    ];
+    for (const docName of requiredDocs) {
+      const fullPath = path.join(process.cwd(), 'docs', docName);
+      assert.ok(fs.existsSync(fullPath), `Missing required documentation deliverable: docs/${docName}`);
+      assert.ok(fs.statSync(fullPath).size > 500, `docs/${docName} must be non-empty`);
+    }
+  });
+
   console.log(`\n🎉 ALL ${totalTests} ANDROID PACKAGING & GOOGLE PLAY READINESS TESTS PASSED!\n`);
 }
 

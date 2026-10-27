@@ -23,6 +23,7 @@ isair-jarvis*
 Desktop/
 supabase/.temp/
 backups/
+health-report.md
 # External scratch & non-jifuno projects
 cursor-wander/
 ai-video-generator/
