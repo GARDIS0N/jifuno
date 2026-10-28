@@ -1,9 +1,11 @@
 import {createRoot} from 'react-dom/client';
 import { AppErrorBoundary } from './components/common/AppErrorBoundary.js';
 import { registerServiceWorker } from './serviceWorkerRegistration.js';
+import { initPostHog } from './services/posthog.js';
 import './index.css';
 
 registerServiceWorker();
+initPostHog();
 
 const root = createRoot(document.getElementById('root')!);
 

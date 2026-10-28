@@ -9,6 +9,8 @@
  * - Day-1 return
  */
 
+import { capturePostHogEvent } from './posthog.js';
+
 export type OnboardingAnalyticsEventName =
   | 'onboarding_started'
   | 'grade_selected'
@@ -81,6 +83,14 @@ export function trackEvent(
   } catch (err) {
     console.warn('[Analytics] Failed to save event to local storage:', err);
   }
+
+  // Forward to PostHog analytics (no-op if unconfigured or offline)
+  try {
+    capturePostHogEvent(event, {
+      ...properties,
+      anonymousUserId: payload.anonymousUserId
+    });
+  } catch (_) {}
 
   // Attempt non-blocking serverless sync if online (fire-and-forget)
   try {

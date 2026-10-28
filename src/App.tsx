@@ -9,6 +9,7 @@ import { AITutorModal } from './components/tutor/AITutorModal.js';
 import { LoginPage } from './components/auth/LoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
+import { identifyPostHogUser, resetPostHogUser } from './services/posthog.js';
 
 const ParentDashboard = React.lazy(() =>
   import('./components/parent/ParentDashboard.js').then(m => ({ default: m.ParentDashboard }))
@@ -363,12 +364,17 @@ export function App() {
                 savePersistedUserProfile(authRes.user);
               }
               markOnboardingCompleted();
+              identifyPostHogUser(authRes.user.id, {
+                role: authRes.user.role,
+                gradeId: authRes.studentProfile?.gradeId
+              });
             }
           } catch (err) {
             console.warn('[Supabase Auth onAuthStateChange Error]:', err);
           }
         }
       } else if (event === 'SIGNED_OUT') {
+        resetPostHogUser();
         clearPersistedUserProfile();
         setCurrentUser(null);
         setStudentProfile(null);
@@ -465,6 +471,10 @@ export function App() {
               savePersistedUserProfile(authRes.user);
             }
             markOnboardingCompleted();
+            identifyPostHogUser(authRes.user.id, {
+              role: authRes.user.role,
+              gradeId: authRes.studentProfile?.gradeId
+            });
             setCurrentView('DASHBOARD');
             return;
           }
@@ -543,6 +553,7 @@ export function App() {
     try {
       sessionStorage.removeItem('jifuno_guest_mode');
     } catch {}
+    resetPostHogUser();
     clearPersistedUserProfile();
     setCurrentUser(null);
     setStudentProfile(null);
@@ -575,6 +586,7 @@ export function App() {
     setSelectedGradeId(profile.gradeId);
     savePersistedUserProfile(user, profile);
     markOnboardingCompleted();
+    identifyPostHogUser(user.id, { role: user.role, gradeId: profile.gradeId });
     setCurrentView('DASHBOARD');
   };
 
@@ -808,6 +820,7 @@ export function App() {
               } catch {}
               setCurrentUser(user);
               markOnboardingCompleted();
+              identifyPostHogUser(user.id, { role: user.role });
               if (user.studentProfileId) {
                 cbeApi.getStudentStats(user.studentProfileId).then(res => {
                   if (res.student) {
@@ -1180,6 +1193,7 @@ export function App() {
         onAuthSuccess={(user) => {
           setCurrentUser(user);
           markOnboardingCompleted();
+          identifyPostHogUser(user.id, { role: user.role });
           initApp();
         }}
         onOpenLoginPage={() => {
