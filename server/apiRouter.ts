@@ -41,6 +41,7 @@ import {
 } from './ai/scheduledGenerationJob.js';
 import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
+import { enforceRoutePolicy } from './routePolicy.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 
 export const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
@@ -50,6 +51,7 @@ export const apiRouter = express.Router();
 // General API rate limiting & authentication
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+apiRouter.use(enforceRoutePolicy); // deny-by-default route access policy (see server/routePolicy.ts)
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
@@ -698,14 +700,12 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
     }
 
     // Security Authorization Check:
-    // If authenticated, caller must be self, linked parent, or admin.
-    if (callerUser) {
-      const isSelf = callerUser.id === targetId || callerUser.studentProfileId === targetId;
-      const isAdmin = callerUser.role === 'ADMIN';
-      const isParent = callerUser.role === 'PARENT';
-      if (!isSelf && !isAdmin && !isParent) {
-        return res.status(403).json({ error: "Unauthorized: You may only delete your own or your child's data." });
-      }
+    // Caller must be signed in and be the learner, their linked parent, or an admin.
+    if (!callerUser && !isDemoAuthEnabled()) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+    if (!canAccessStudent(req, targetId)) {
+      return res.status(403).json({ error: "Unauthorized: You may only delete your own or your linked child's data." });
     }
 
     if (isSupabaseConfigured()) {
@@ -1929,6 +1929,9 @@ apiRouter.get('/subscriptions/current', (req: Request, res: Response) => {
   if (!targetId) {
     return res.status(400).json({ error: 'User or student ID required' });
   }
+  if (targetId !== user?.id && !canAccessStudent(req, targetId)) {
+    return res.status(403).json({ error: 'Not allowed to view this subscription' });
+  }
   const subscription = cbeDb.getSubscriptionForUser(targetId);
   const freemiumAccess = cbeDb.checkFreemiumAccess(targetId);
 
@@ -2123,6 +2126,13 @@ apiRouter.get('/payments/status/:checkoutRequestId', (req: Request, res: Respons
   const tx = cbeDb.getTransactionByCheckoutId(checkoutRequestId);
   if (!tx) {
     return res.status(404).json({ error: 'Transaction not found' });
+  }
+  const payer = req.user;
+  if (payer && payer.role !== 'ADMIN' && tx.userId !== payer.id) {
+    return res.status(403).json({ error: 'Not allowed to view this transaction' });
+  }
+  if (!payer && !isDemoAuthEnabled()) {
+    return res.status(401).json({ error: 'Authentication required' });
   }
 
   const sub = tx.status === 'SUCCESS' ? cbeDb.getSubscriptionForUser(tx.userId) : null;
