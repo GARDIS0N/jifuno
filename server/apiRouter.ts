@@ -54,15 +54,34 @@ apiRouter.use(authMiddleware);
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
   if (req.user) return req.user;
-  const headerUserId = req.headers['x-user-id'] || req.headers['x-learner-id'];
-  if (typeof headerUserId === 'string' && headerUserId.trim()) {
-    const found = cbeDb.findUserById(headerUserId.trim());
-    if (found) return found;
-  }
+  // SECURITY: unauthenticated identity headers are only honored in demo/dev mode.
+  // In production they would let any caller impersonate any user.
   if (isDemoAuthEnabled()) {
+    const headerUserId = req.headers['x-user-id'] || req.headers['x-learner-id'];
+    if (typeof headerUserId === 'string' && headerUserId.trim()) {
+      const found = cbeDb.findUserById(headerUserId.trim());
+      if (found) return found;
+    }
     return cbeDb.findUserById('user-student-amina') || cbeDb.getUsers()[0] || null;
   }
   return null;
+}
+
+/**
+ * Ownership check for student-scoped endpoints.
+ * Allows: the student themselves, their linked parent, or an admin.
+ * Unauthenticated callers are only allowed in demo/dev mode.
+ */
+function canAccessStudent(req: Request, studentId: string): boolean {
+  const user = req.user;
+  if (!user) return isDemoAuthEnabled();
+  if (user.role === 'ADMIN') return true;
+  if (user.id === studentId || user.studentProfileId === studentId) return true;
+  if (user.role === 'PARENT') {
+    const parent = cbeDb.getParentProfile(user.id);
+    return !!parent?.childrenStudentIds?.includes(studentId);
+  }
+  return false;
 }
 
 // -------------------------------------------------------------
@@ -282,6 +301,9 @@ apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: R
     const { studentId, missionId, answers, heartsRemaining } = req.body;
     if (!studentId || !missionId || !Array.isArray(answers)) {
       return res.status(400).json({ error: 'Invalid submission payload' });
+    }
+    if (typeof studentId !== 'string' || !canAccessStudent(req, studentId)) {
+      return res.status(403).json({ error: 'Not allowed to submit for this student' });
     }
 
     // Step 1: Freemium Access Gating
@@ -761,6 +783,9 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
 });
 
 apiRouter.get('/game/student/:id/stats', (req: Request, res: Response) => {
+  if (!canAccessStudent(req, paramStr(req.params.id))) {
+    return res.status(403).json({ error: 'Not allowed to view this student' });
+  }
   const student = cbeDb.getStudentProfile(paramStr(req.params.id));
   if (!student) return res.status(404).json({ error: 'Student not found' });
 
@@ -782,6 +807,9 @@ apiRouter.get('/game/student/:id/stats', (req: Request, res: Response) => {
 // Power-up Shop
 apiRouter.post('/game/shop/buy', (req: Request, res: Response) => {
   const { studentId, item } = req.body;
+  if (typeof studentId !== 'string' || !canAccessStudent(req, studentId)) {
+    return res.status(403).json({ error: 'Not allowed to modify this student' });
+  }
   const student = cbeDb.getStudentProfile(studentId);
   if (!student) return res.status(404).json({ error: 'Student not found' });
 
@@ -827,6 +855,9 @@ apiRouter.post('/game/student/hearts', (req: Request, res: Response) => {
   const { studentId, hearts } = req.body as { studentId: string; hearts: number };
   if (!studentId || typeof hearts !== 'number') {
     return res.status(400).json({ error: 'studentId and hearts required' });
+  }
+  if (!canAccessStudent(req, studentId)) {
+    return res.status(403).json({ error: 'Not allowed to modify this student' });
   }
   const safeHearts = Math.min(5, Math.max(0, hearts));
   const student = cbeDb.getStudentProfile(studentId);
@@ -1108,11 +1139,17 @@ function checkIsAdmin(req?: Request): boolean {
   return false;
 }
 
-apiRouter.get('/admin/questions', (_req: Request, res: Response) => {
+apiRouter.get('/admin/questions', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Admin access required' });
+  }
   res.json({ questions: cbeDb.getAllQuestions() });
 });
 
 apiRouter.post('/admin/questions', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Admin access required' });
+  }
   const newQ = req.body as Question;
   if (!newQ.prompt || !newQ.subStrandId) {
     return res.status(400).json({ error: 'Prompt and SubStrand are required' });
@@ -1124,6 +1161,9 @@ apiRouter.post('/admin/questions', (req: Request, res: Response) => {
 });
 
 apiRouter.put('/admin/questions/:id/status', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
+    return res.status(403).json({ error: 'Admin access required' });
+  }
   const { status } = req.body as { status: ContentStatus };
   const updated = cbeDb.updateQuestion(paramStr(req.params.id), { contentStatus: status });
   if (!updated) return res.status(404).json({ error: 'Question not found' });
