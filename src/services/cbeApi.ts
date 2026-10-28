@@ -948,10 +948,14 @@ class CbeApiService {
         console.warn('[Register Guest Session RPC Warning]:', err.message);
       }
     }
-    return this.request('/api/auth/register-guest-session', {
-      method: 'POST',
-      body: JSON.stringify({ anonLearnerId: cleanId, proofHash: cleanHash })
-    });
+    try {
+      return await this.request('/api/auth/register-guest-session', {
+        method: 'POST',
+        body: JSON.stringify({ anonLearnerId: cleanId, proofHash: cleanHash })
+      });
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to register guest session' };
+    }
   }
 
   public async mergeAnonymousProgress(
@@ -1011,15 +1015,19 @@ class CbeApiService {
       }
     }
 
-    return await this.request('/api/auth/merge-anonymous', {
-      method: 'POST',
-      headers: resolvedProof ? { 'x-anonymous-session-proof': resolvedProof } : undefined,
-      body: JSON.stringify({
-        anonLearnerId: cleanSource,
-        targetLearnerId: cleanTarget,
-        sessionProof: resolvedProof || undefined
-      })
-    });
+    try {
+      return await this.request('/api/auth/merge-anonymous', {
+        method: 'POST',
+        headers: resolvedProof ? { 'x-anonymous-session-proof': resolvedProof } : undefined,
+        body: JSON.stringify({
+          anonLearnerId: cleanSource,
+          targetLearnerId: cleanTarget,
+          sessionProof: resolvedProof || undefined
+        })
+      });
+    } catch (err: any) {
+      return { success: false, error: err.message || 'Failed to merge anonymous progress' };
+    }
   }
 
   // --- Step 6: Scheduled Jobs & Summaries ---

@@ -16,6 +16,11 @@ export function checkRequiredServerEnv(): { missingRequired: string[]; missingOp
     missingRequired.push('SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY)');
   }
 
+  const hasServiceRoleKey = Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY);
+  if (!hasServiceRoleKey) {
+    missingOptional.push('SUPABASE_SERVICE_ROLE_KEY (required for persistent PostgreSQL storage; safe in-memory fallback is active)');
+  }
+
   if (process.env.ENABLE_AI_TUTOR_LLM === 'true') {
     if (!process.env.GEMINI_API_KEY) {
       missingRequired.push('GEMINI_API_KEY');

@@ -65,17 +65,18 @@ serve(async (req: Request) => {
       });
     }
 
-    const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SUPABASE_ANON_KEY');
+    const supabaseUrl = (Deno.env.get('SUPABASE_URL') ?? '').trim();
+    const serviceRoleKey = (Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '').trim();
 
-    if (!supabaseKey) {
-      return new Response(JSON.stringify({ error: 'Database service not configured' }), {
+    if (!supabaseUrl || !serviceRoleKey) {
+      console.error('[check-answer] Configuration Error: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required.');
+      return new Response(JSON.stringify({ error: 'Database service not configured: SUPABASE_SERVICE_ROLE_KEY is required' }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
       });
     }
 
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const supabase = createClient(supabaseUrl, serviceRoleKey);
 
     // Retrieve question if not provided in payload
     let question = questionData;

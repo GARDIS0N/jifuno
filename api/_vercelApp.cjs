@@ -43028,29 +43028,6 @@ function evaluateLearnerEntitlement(params) {
 		expiryDate: params.subscription?.expiryDate
 	};
 }
-// src/services/supabaseClient.ts
-var rawSupabaseUrl = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
-var rawSupabaseAnonKey = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
-var isSupabaseConfigured = () => {
-	const url = ((typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || rawSupabaseUrl || "").trim().replace(/^['"]|['"]$/g, "");
-	const key = ((typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || rawSupabaseAnonKey || "").trim().replace(/^['"]|['"]$/g, "");
-	return Boolean(url && /^https?:\/\/[a-z0-9.-]+/i.test(url) && !url.includes("your-project") && key && !key.includes("your-key") && key.length > 20);
-};
-function createSafeBrowserSupabaseClient() {
-	if (isSupabaseConfigured()) try {
-		return createClient(rawSupabaseUrl, rawSupabaseAnonKey, { auth: {
-			persistSession: true,
-			autoRefreshToken: true,
-			detectSessionInUrl: true
-		} });
-	} catch {}
-	return createClient("https://unconfigured.supabase.co", "unconfigured-anon-key", { auth: {
-		persistSession: false,
-		autoRefreshToken: false,
-		detectSessionInUrl: false
-	} });
-}
-var supabase = createSafeBrowserSupabaseClient();
 // server/postgresStore.ts
 /**
 * Postgres Persistence Layer for Jifuno Production
@@ -43060,37 +43037,41 @@ var supabase = createSafeBrowserSupabaseClient();
 function resolveServerSupabaseCredentials() {
 	return {
 		url: ((typeof process !== "undefined" ? process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL : "") || "").trim().replace(/^['"]|['"]$/g, ""),
-		key: ((typeof process !== "undefined" ? process.env?.SUPABASE_SERVICE_ROLE_KEY || process.env?.SUPABASE_SERVICE_KEY || process.env?.SUPABASE_ANON_KEY || process.env?.VITE_SUPABASE_ANON_KEY : "") || "").trim().replace(/^['"]|['"]$/g, "")
+		key: ((typeof process !== "undefined" ? process.env?.SUPABASE_SERVICE_ROLE_KEY || process.env?.SUPABASE_SERVICE_KEY : "") || "").trim().replace(/^['"]|['"]$/g, "")
 	};
+}
+function isServerPostgresConfigured() {
+	const { url, key } = resolveServerSupabaseCredentials();
+	return Boolean(url && /^https?:\/\/[a-z0-9.-]+/i.test(url) && !url.includes("your-project") && key && !key.includes("your-key") && key.length > 20);
 }
 var cachedServerClient = null;
 var cachedServerClientKey = "";
 function getOrInitServerSupabaseClient() {
+	if (!isServerPostgresConfigured()) return null;
 	const { url, key } = resolveServerSupabaseCredentials();
-	if (/^https?:\/\/[a-z0-9.-]+/i.test(url) && !url.includes("your-project") && key && !key.includes("your-key") && key.length > 20) {
-		const cacheKey = `${url}::${key}`;
-		if (cachedServerClient && cachedServerClientKey === cacheKey) return cachedServerClient;
-		try {
-			cachedServerClient = createClient(url, key, { auth: {
-				persistSession: false,
-				autoRefreshToken: false,
-				detectSessionInUrl: false
-			} });
-			cachedServerClientKey = cacheKey;
-			return cachedServerClient;
-		} catch {
-			return supabase;
-		}
+	const cacheKey = `${url}::${key}`;
+	if (cachedServerClient && cachedServerClientKey === cacheKey) return cachedServerClient;
+	try {
+		cachedServerClient = createClient(url, key, { auth: {
+			persistSession: false,
+			autoRefreshToken: false,
+			detectSessionInUrl: false
+		} });
+		cachedServerClientKey = cacheKey;
+		return cachedServerClient;
+	} catch (err) {
+		console.error("[PostgresStore] Failed to initialize privileged Supabase server client:", err.message);
+		return null;
 	}
-	return supabase;
 }
 var supabaseServer = new Proxy({}, { get(_target, prop, receiver) {
 	const client = getOrInitServerSupabaseClient();
+	if (!client) throw new Error("Server configuration error: SUPABASE_SERVICE_ROLE_KEY is required for privileged server database access");
 	const val = Reflect.get(client, prop, receiver);
 	return typeof val === "function" ? val.bind(client) : val;
 } });
 function isPostgresPersistenceActive() {
-	return isSupabaseConfigured() && process.env.NODE_ENV !== "test";
+	return isServerPostgresConfigured() && process.env.NODE_ENV !== "test";
 }
 async function upsertUserToPostgres(user) {
 	if (!isPostgresPersistenceActive()) return false;
@@ -46018,6 +45999,29 @@ Socratic Hint for this question: ${context.currentQuestion ? context.currentQues
 	}
 };
 var tutorEngine = new TutorEngine();
+// src/services/supabaseClient.ts
+var rawSupabaseUrl = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
+var rawSupabaseAnonKey = (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
+var isSupabaseConfigured = () => {
+	const url = ((typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || rawSupabaseUrl || "").trim().replace(/^['"]|['"]$/g, "");
+	const key = ((typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || rawSupabaseAnonKey || "").trim().replace(/^['"]|['"]$/g, "");
+	return Boolean(url && /^https?:\/\/[a-z0-9.-]+/i.test(url) && !url.includes("your-project") && key && !key.includes("your-key") && key.length > 20);
+};
+function createSafeBrowserSupabaseClient() {
+	if (isSupabaseConfigured()) try {
+		return createClient(rawSupabaseUrl, rawSupabaseAnonKey, { auth: {
+			persistSession: true,
+			autoRefreshToken: true,
+			detectSessionInUrl: true
+		} });
+	} catch {}
+	return createClient("https://unconfigured.supabase.co", "unconfigured-anon-key", { auth: {
+		persistSession: false,
+		autoRefreshToken: false,
+		detectSessionInUrl: false
+	} });
+}
+var supabase = createSafeBrowserSupabaseClient();
 // server/authMiddleware.ts
 /**
 * Resolves the application UserRole from trusted sources only.
@@ -51296,6 +51300,7 @@ function checkRequiredServerEnv() {
 	const missingOptional = [];
 	if (!Boolean(process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL)) missingRequired.push("SUPABASE_URL (or VITE_SUPABASE_URL)");
 	if (!Boolean(process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_ANON_KEY)) missingRequired.push("SUPABASE_ANON_KEY (or VITE_SUPABASE_ANON_KEY)");
+	if (!Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY)) missingOptional.push("SUPABASE_SERVICE_ROLE_KEY (required for persistent PostgreSQL storage; safe in-memory fallback is active)");
 	if (process.env.ENABLE_AI_TUTOR_LLM === "true") {
 		if (!process.env.GEMINI_API_KEY) missingRequired.push("GEMINI_API_KEY");
 	} else if (!process.env.GEMINI_API_KEY) missingOptional.push("GEMINI_API_KEY (optional when ENABLE_AI_TUTOR_LLM is off)");

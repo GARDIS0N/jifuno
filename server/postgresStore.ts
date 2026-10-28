@@ -4,7 +4,6 @@
  * In test mode (NODE_ENV=test) or when offline, falls back to in-memory/JSON store.
  */
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
-import { supabase as browserSupabase, isSupabaseConfigured } from '../src/services/supabaseClient.js';
 import { StudentProfile, User } from '../src/types/cbe.js';
 import {
   SubscriptionRecord,
@@ -13,66 +12,79 @@ import {
   DailyLessonUsage
 } from '../src/types/subscription.js';
 
-function resolveServerSupabaseCredentials(): { url: string; key: string } {
+export function resolveServerSupabaseCredentials(): { url: string; key: string } {
   const rawUrl =
     (typeof process !== 'undefined' ? (process.env?.SUPABASE_URL || process.env?.VITE_SUPABASE_URL) : '') || '';
   const url = rawUrl.trim().replace(/^['"]|['"]$/g, '');
 
+  // Strictly require server-only service role credentials for privileged database access.
+  // NEVER fall back to SUPABASE_ANON_KEY or VITE_SUPABASE_ANON_KEY.
   const rawKey =
     (typeof process !== 'undefined'
       ? (process.env?.SUPABASE_SERVICE_ROLE_KEY ||
-         process.env?.SUPABASE_SERVICE_KEY ||
-         process.env?.SUPABASE_ANON_KEY ||
-         process.env?.VITE_SUPABASE_ANON_KEY)
+         process.env?.SUPABASE_SERVICE_KEY)
       : '') || '';
   const key = rawKey.trim().replace(/^['"]|['"]$/g, '');
 
   return { url, key };
 }
 
-let cachedServerClient: SupabaseClient | null = null;
-let cachedServerClientKey = '';
-
-function getOrInitServerSupabaseClient(): SupabaseClient {
+export function isServerPostgresConfigured(): boolean {
   const { url, key } = resolveServerSupabaseCredentials();
-  if (
+  return Boolean(
+    url &&
     /^https?:\/\/[a-z0-9.-]+/i.test(url) &&
     !url.includes('your-project') &&
     key &&
     !key.includes('your-key') &&
     key.length > 20
-  ) {
-    const cacheKey = `${url}::${key}`;
-    if (cachedServerClient && cachedServerClientKey === cacheKey) {
-      return cachedServerClient;
-    }
-    try {
-      cachedServerClient = createClient(url, key, {
-        auth: {
-          persistSession: false,
-          autoRefreshToken: false,
-          detectSessionInUrl: false
-        }
-      });
-      cachedServerClientKey = cacheKey;
-      return cachedServerClient;
-    } catch {
-      return browserSupabase;
-    }
+  );
+}
+
+let cachedServerClient: SupabaseClient | null = null;
+let cachedServerClientKey = '';
+
+function getOrInitServerSupabaseClient(): SupabaseClient | null {
+  if (!isServerPostgresConfigured()) {
+    return null;
   }
-  return browserSupabase;
+  const { url, key } = resolveServerSupabaseCredentials();
+  const cacheKey = `${url}::${key}`;
+  if (cachedServerClient && cachedServerClientKey === cacheKey) {
+    return cachedServerClient;
+  }
+  try {
+    cachedServerClient = createClient(url, key, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false
+      }
+    });
+    cachedServerClientKey = cacheKey;
+    return cachedServerClient;
+  } catch (err: any) {
+    console.error('[PostgresStore] Failed to initialize privileged Supabase server client:', err.message);
+    return null;
+  }
 }
 
 export const supabaseServer: SupabaseClient = new Proxy({} as SupabaseClient, {
   get(_target, prop, receiver) {
     const client = getOrInitServerSupabaseClient();
+    if (!client) {
+      throw new Error(
+        'Server configuration error: SUPABASE_SERVICE_ROLE_KEY is required for privileged server database access'
+      );
+    }
     const val = Reflect.get(client as any, prop, receiver);
     return typeof val === 'function' ? val.bind(client) : val;
   }
 });
 
 export function isPostgresPersistenceActive(): boolean {
-  return isSupabaseConfigured() && process.env.NODE_ENV !== 'test';
+  // Requires verified server service-role credentials; never activates via client anon key alone.
+  return isServerPostgresConfigured() && process.env.NODE_ENV !== 'test';
 }
 
 // --- Users & Profiles ---
