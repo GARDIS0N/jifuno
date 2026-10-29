@@ -37,7 +37,7 @@
   3. `public.is_admin()` previously evaluated `auth.jwt() -> 'user_metadata' ->> 'role' = 'admin'` to `true`.
   4. The user gained administrative privileges over user accounts, RLS bypass, and question bank moderation.
 - **Potential Impact**: Complete compromise of application access controls, unauthorized access to child records, and unapproved curriculum modifications.
-- **Remediation**:
+- **Recommended Remediation**:
   - Removed reliance on `user_metadata` in `public.is_admin()`.
   - Re-anchored authorization exclusively to the server-managed `public.admin_roles` table, trusted `app_metadata` (`auth.jwt() -> 'app_metadata' ->> 'role' = 'admin'`), or service role (`auth.role() = 'service_role'`).
   - Added RLS policy preventing non-admins from modifying `admin_roles`.
@@ -59,7 +59,7 @@
   2. The attacker authenticated to their own new account and called `public.merge_anonymous_progress(anon_learner_id, my_authenticated_learner_id)`.
   3. The RPC previously verified destination ownership only, immediately transferring attempts, mastery, and review records from the victim to the attacker.
 - **Potential Impact**: Progress theft, unauthorized access to student learning history, and corruption of CBE mastery profiles.
-- **Remediation**:
+- **Recommended Remediation**:
   - Implemented client-side cryptographic proof generation (256-bit unguessable token via `crypto.getRandomValues`).
   - Stored only a SHA-256 hash in `public.anonymous_sessions` via `public.register_anonymous_session()`.
   - Updated `public.merge_anonymous_progress()` to require the unhashed raw token proof, validating that `session_hash = digest(proof, 'sha256')`, checking expiry, enforcing an atomic one-time claim, and marking the session claimed.
@@ -81,7 +81,7 @@
   1. In staging or self-hosted deployments where `SUPABASE_SERVICE_ROLE_KEY` was omitted, the server client initialized using `SUPABASE_ANON_KEY` or `VITE_SUPABASE_ANON_KEY`.
   2. Server attempts to write privileged logs or system summaries silently failed against RLS or operated under degraded permissions without warning.
 - **Potential Impact**: Silent data loss, incomplete backups, and unexpected security downgrades on server-to-database connections.
-- **Remediation**:
+- **Recommended Remediation**:
   - Removed `SUPABASE_ANON_KEY` and `VITE_SUPABASE_ANON_KEY` fallbacks for server persistence.
   - Required `SUPABASE_SERVICE_ROLE_KEY` for server-side PostgreSQL persistence.
   - Fails closed safely with clear configuration diagnostics while preventing secret leaks.
@@ -103,7 +103,7 @@
   2. Functions without an explicit `SET search_path` could be tricked into executing malicious objects placed in the `public` schema.
   3. Sensitive functions (`publish_ai_candidate_question`, `acquire_ai_generation_lock`) had default `PUBLIC` execution grants.
 - **Potential Impact**: Privilege escalation, SQL injection via schema search order manipulation, and unauthorized trigger of AI batch operations.
-- **Remediation**:
+- **Recommended Remediation**:
   - Explicitly configured `SET search_path = public, pg_temp;` on all 22 `SECURITY DEFINER` functions.
   - Revoked `PUBLIC` execution on administrative functions, granting execution only to `authenticated` or `service_role` under strict RLS.
 - **Owner**: Lead Database / Security Engineer
@@ -123,7 +123,7 @@
   1. Development legal configuration permitted transparent placeholder values (e.g., `ODPC/CR/PENDING`, `Registration in progress`).
   2. Standard builds (`npm run build`) warned on missing values but did not block the build process.
 - **Potential Impact**: Launching to production with placeholder or unverified company registration numbers, violating Kenya Data Protection Act 2019 statutory disclosure requirements.
-- **Remediation**:
+- **Recommended Remediation**:
   - Created `--strict-release` flag (`npm run check:legal:strict` and `npm run build:release`).
   - Strict mode fails closed with non-zero exit code 1 if required legal identity variables are pending.
 - **Owner**: Compliance / Security Lead
@@ -143,7 +143,7 @@
   1. `verify:assetlinks` output a warning when `TODO_SET_PLAY_STORE_SHA256_FINGERPRINT...` was present, but exited with code 0 because `errors.length === 0`.
   2. CI or deployment pipelines could misinterpret exit code 0 as production-ready.
 - **Potential Impact**: Releasing an Android TWA where Digital Asset Links verification fails, forcing Chromium to render the browser URL address bar and breaking app immersion.
-- **Remediation**:
+- **Recommended Remediation**:
   - Updated `scripts/verify_assetlinks.ts` to exit non-zero (code 1) when `productionReady === false`.
 - **Owner**: Mobile Security Engineer
 - **Status**: **RESOLVED** (Gate operational and failing closed as required).
@@ -162,7 +162,7 @@
   1. Standard session replay tools capture full-text inputs, potentially recording learner answers, parent phone numbers, and credentials.
   2. Unhandled server errors could send raw request headers (cookies, authorization tokens, cron secrets) to external logging services.
 - **Potential Impact**: Violation of COPPA and Kenya Data Protection Act 2019 (Section 30 child data processing rules).
-- **Remediation**:
+- **Recommended Remediation**:
   - Enforced `maskAllText: true`, `maskAllInputs: true` on Sentry Replay.
   - Implemented recursive PII scrubbing (`sanitizeData`) for phone numbers, parent PINs, passwords, learner full names, and tokens.
   - Sanitized server request headers (`sanitizeServerData`) stripping `authorization`, `cookie`, and `x-cron-secret`.
@@ -184,7 +184,7 @@
   1. The production CSP `connect-src` directive allowed Supabase, Gemini, and Safaricom domains, but omitted Sentry and PostHog.
   2. In production browsers, error reports to `*.ingest.sentry.io` and analytics to `*.posthog.com` were blocked by the browser CSP.
 - **Potential Impact**: Silent failure of error telemetry in production browsers, obscuring frontend crashes and learner UX issues.
-- **Remediation**:
+- **Recommended Remediation**:
   - Added `https://*.sentry.io https://*.ingest.sentry.io https://*.posthog.com https://us.i.posthog.com` to `connect-src` in both `vercel.json` and `server/securityHeaders.ts`.
 - **Owner**: Lead Frontend / Security Engineer
 - **Status**: **RESOLVED**
@@ -202,7 +202,7 @@
 - **Evidence & Reproduction**:
   1. Scheduled job endpoints could be invoked by unauthorized external HTTP requests if headers were not validated.
 - **Potential Impact**: Resource exhaustion, unauthorized execution of maintenance tasks, and depletion of Gemini AI generation quotas.
-- **Remediation**:
+- **Recommended Remediation**:
   - Enforced constant-time `verifyCronJobAuth` checking `Authorization: Bearer <CRON_SECRET>` or `x-cron-secret` on all 5 scheduled routes.
 - **Owner**: Lead Backend Engineer
 - **Status**: **RESOLVED**
@@ -221,7 +221,7 @@
   1. In Kenyan primary households, multiple children frequently share a single mobile device.
   2. Logging out of a student session retained local storage items (cached student ID, remaining hearts, attempt queues).
 - **Potential Impact**: Next learner session inherits previous sibling's hearts, progress, or diagnostic level check results.
-- **Remediation**:
+- **Recommended Remediation**:
   - Created `purgeAllLocalLearnerData()` called on logout, wiping stored student profiles, hearts, and offline queues.
 - **Owner**: Lead Frontend Engineer
 - **Status**: **RESOLVED**
