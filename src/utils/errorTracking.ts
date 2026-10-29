@@ -1,8 +1,16 @@
 /**
- * Jifuno Error Tracking & Observability Service (Sentry Free Tier Compatible)
+ * Jifuno Error Tracking & Observability Service (Sentry SDK Integrated)
+ * 
  * Safely captures unhandled exceptions, question runner errors, and network issues.
  * Works seamlessly in production with Sentry, and falls back to structured console logs in development.
  */
+
+import {
+  initFrontendSentry,
+  isFrontendSentryConfigured,
+  sentryLogger,
+  Sentry
+} from '../services/sentry.js';
 
 export interface ErrorContext {
   learnerId?: string;
@@ -17,11 +25,11 @@ export interface Breadcrumb {
   message: string;
   level?: 'info' | 'warning' | 'error';
   timestamp?: string;
+  data?: Record<string, any>;
 }
 
 class ErrorTrackingService {
   private isInitialized = false;
-  private dsn: string | null = null;
   private breadcrumbs: Breadcrumb[] = [];
   private readonly MAX_BREADCRUMBS = 20;
 
@@ -29,16 +37,15 @@ class ErrorTrackingService {
     if (this.isInitialized) return;
 
     try {
-      this.dsn = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SENTRY_DSN) || null;
+      initFrontendSentry();
 
-      if (this.dsn) {
-        // Sentry DSN provided
-        console.log('[ErrorTracking] Sentry initialized with DSN:', this.dsn.replace(/:[^:]*@/, ':***@'));
+      if (isFrontendSentryConfigured()) {
+        console.log('[ErrorTracking] Sentry monitoring initialized successfully.');
       } else {
         console.log('[ErrorTracking] Sentry DSN not configured; running in local observability mode.');
       }
 
-      // Global window error listener
+      // Global window error listener for unhandled errors
       if (typeof window !== 'undefined') {
         window.addEventListener('error', (event) => {
           this.captureException(event.error || new Error(event.message), {
@@ -68,6 +75,14 @@ class ErrorTrackingService {
     if (this.breadcrumbs.length > this.MAX_BREADCRUMBS) {
       this.breadcrumbs.shift();
     }
+
+    // Forward breadcrumb to Sentry SDK
+    sentryLogger.breadcrumb(
+      breadcrumb.category,
+      breadcrumb.message,
+      breadcrumb.data || {},
+      (breadcrumb.level === 'error' ? 'error' : breadcrumb.level === 'warning' ? 'warning' : 'info')
+    );
   }
 
   public captureException(error: Error | unknown, context?: ErrorContext): string {
@@ -83,17 +98,16 @@ class ErrorTrackingService {
       timestamp: new Date().toISOString()
     };
 
-    // Forward to Sentry if active
-    if (this.dsn && typeof window !== 'undefined' && (window as any).Sentry) {
-      try {
-        (window as any).Sentry.captureException(errObj, {
-          extra: payload
-        });
-      } catch (_) {}
-    }
+    // Forward to Sentry SDK
+    sentryLogger.error(errObj, {
+      errorId,
+      ...context
+    });
 
     // Always log structured error in development / test
-    console.error(`[ErrorTracking][${errorId}] Exception:`, errObj.message, payload);
+    if (typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production') {
+      console.error(`[ErrorTracking][${errorId}] Exception:`, errObj.message, payload);
+    }
 
     return errorId;
   }
@@ -106,26 +120,23 @@ class ErrorTrackingService {
       timestamp: new Date().toISOString()
     };
 
-    if (this.dsn && typeof window !== 'undefined' && (window as any).Sentry) {
-      try {
-        (window as any).Sentry.captureMessage(message, level);
-      } catch (_) {}
-    }
-
     if (level === 'error') {
+      sentryLogger.error(new Error(message), context?.extra || {});
       console.error(`[ErrorTracking] ${message}`, payload);
     } else if (level === 'warning') {
+      sentryLogger.warn(message, context?.extra || {});
       console.warn(`[ErrorTracking] ${message}`, payload);
     } else {
+      sentryLogger.info(message, context?.extra || {});
       console.info(`[ErrorTracking] ${message}`, payload);
     }
   }
 
-  public setUser(user: { id?: string; email?: string; role?: string } | null) {
-    if (this.dsn && typeof window !== 'undefined' && (window as any).Sentry) {
-      try {
-        (window as any).Sentry.setUser(user);
-      } catch (_) {}
+  public setUser(user: { id?: string; email?: string; role?: string; gradeId?: string } | null) {
+    if (!user) {
+      sentryLogger.clearUser();
+    } else if (user.id) {
+      sentryLogger.setUser(user.id, { role: user.role, gradeId: user.gradeId });
     }
   }
 }

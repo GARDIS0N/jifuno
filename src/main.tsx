@@ -2,10 +2,14 @@ import {createRoot} from 'react-dom/client';
 import { AppErrorBoundary } from './components/common/AppErrorBoundary.js';
 import { registerServiceWorker } from './serviceWorkerRegistration.js';
 import { initPostHog } from './services/posthog.js';
+import { initFrontendSentry } from './services/sentry.js';
+import { errorTracker } from './utils/errorTracking.js';
 import './index.css';
 
 registerServiceWorker();
 initPostHog();
+initFrontendSentry();
+errorTracker.init();
 
 const root = createRoot(document.getElementById('root')!);
 

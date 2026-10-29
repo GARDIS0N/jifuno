@@ -4,12 +4,14 @@ import { apiRouter } from './apiRouter.js';
 import { getCorsMiddleware } from './corsMiddleware.js';
 import { securityHeadersMiddleware } from './securityHeaders.js';
 import { checkRequiredServerEnv } from './envCheck.js';
+import { initBackendSentry, setupSentryExpressHandler } from './sentry.js';
 
 dotenv.config();
 dotenv.config({ path: '.env.local' });
 
 // Log presence of required server environment variables on startup
 checkRequiredServerEnv();
+initBackendSentry();
 
 const app = express();
 
@@ -25,5 +27,8 @@ app.get('/api/health', (_req, res) => res.json({ status: 'ok', app: 'Jifuno CBE 
 // Mount Jifuno CBE API routes under both /api and root rewrite
 app.use('/api', apiRouter);
 app.use(apiRouter);
+
+// Register Sentry Express error handler
+setupSentryExpressHandler(app);
 
 export default app;

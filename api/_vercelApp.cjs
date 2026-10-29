@@ -49235,6 +49235,147 @@ function getEmailAdapter() {
 	if (resendApiKey && resendApiKey.trim()) return new ResendEmailAdapter(resendApiKey);
 	return new NullEmailAdapter();
 }
+// server/sentry.ts
+/**
+* Jifuno Backend Sentry Logging & Error Monitoring Service
+* 
+* Configured following Sentry SDK v11 best practices for Node.js / Express:
+* - Structured logging with info, warn, error, and breadcrumb helpers
+* - Automated sanitization of authorization headers, tokens, cookies, and learner/parent PII
+* - Safe dormancy when SENTRY_DSN is not configured (offline / local dev tolerance)
+* - Express error handler integration
+*/
+var SENSITIVE_KEY_PATTERN = /password|pin|phone|secret|token|auth|cookie|national_id|id_number|birth/i;
+var SENSITIVE_HEADERS = [
+	"authorization",
+	"cookie",
+	"x-cron-secret",
+	"x-telegram-bot-api-secret-token"
+];
+var isBackendSentryInitialized = false;
+function getBackendSentryDsn() {
+	const raw = process.env.SENTRY_DSN || "";
+	return typeof raw === "string" ? raw.trim().replace(/^['"]|['"]$/g, "") : "";
+}
+function isBackendSentryConfigured() {
+	const dsn = getBackendSentryDsn();
+	return Boolean(dsn && dsn.startsWith("https://") && dsn.includes("@") && !dsn.includes("your-sentry-dsn") && !dsn.includes("examplePublicKey"));
+}
+/**
+* Recursively sanitizes objects to scrub sensitive credentials, headers, and PII.
+*/
+function sanitizeServerData(data, depth = 0) {
+	if (depth > 5 || data === null || data === void 0) return data;
+	if (typeof data !== "object") return data;
+	if (Array.isArray(data)) return data.map((item) => sanitizeServerData(item, depth + 1));
+	const clean = {};
+	for (const [key, value] of Object.entries(data)) if (SENSITIVE_KEY_PATTERN.test(key) || SENSITIVE_HEADERS.includes(key.toLowerCase())) clean[key] = "[REDACTED]";
+	else if (typeof value === "object" && value !== null) clean[key] = sanitizeServerData(value, depth + 1);
+	else clean[key] = value;
+	return clean;
+}
+/**
+* Initializes Sentry for the Express / Node backend API.
+*/
+function initBackendSentry() {
+	if (isBackendSentryInitialized) return;
+	if (!isBackendSentryConfigured()) return;
+	try {
+		const isProduction = process.env.NODE_ENV === "production";
+		const dsn = getBackendSentryDsn();
+		Sentry.init({
+			dsn,
+			environment: process.env.NODE_ENV || "production",
+			tracesSampleRate: isProduction ? .2 : 1,
+			beforeSend(event) {
+				if (event.request?.headers) event.request.headers = sanitizeServerData(event.request.headers);
+				if (event.extra) event.extra = sanitizeServerData(event.extra);
+				if (event.tags) event.tags = sanitizeServerData(event.tags);
+				return event;
+			},
+			beforeBreadcrumb(breadcrumb) {
+				if (breadcrumb.data) breadcrumb.data = sanitizeServerData(breadcrumb.data);
+				if (breadcrumb.message && SENSITIVE_KEY_PATTERN.test(breadcrumb.message)) breadcrumb.message = "[REDACTED_LOG]";
+				return breadcrumb;
+			}
+		});
+		isBackendSentryInitialized = true;
+		console.log("[Sentry Server] Backend error and performance monitoring active.");
+	} catch (err) {
+		console.warn("[Sentry Server] Initialization error:", err);
+	}
+}
+/**
+* Mounts Sentry's Express error handling middleware to capture unhandled API errors.
+*/
+function setupSentryExpressHandler(app) {
+	if (isBackendSentryInitialized && isBackendSentryConfigured()) try {
+		Sentry.setupExpressErrorHandler(app);
+		console.log("[Sentry Server] Express error handler registered.");
+	} catch (err) {
+		console.warn("[Sentry Server] Could not attach Express error handler:", err);
+	}
+}
+/**
+* Structured server-side logger with Sentry integration.
+*/
+var serverLogger = {
+	info(message, meta = {}) {
+		const cleanMeta = sanitizeServerData(meta);
+		if (isBackendSentryInitialized && isBackendSentryConfigured()) {
+			Sentry.addBreadcrumb({
+				category: cleanMeta.category || "api.info",
+				message,
+				data: cleanMeta,
+				level: "info"
+			});
+			if (cleanMeta.captureMessage) Sentry.captureMessage(message, {
+				level: "info",
+				extra: cleanMeta
+			});
+		}
+		if (process.env.NODE_ENV !== "production" || meta.alwaysLog) console.log(`[INFO] ${message}`, cleanMeta);
+	},
+	warn(message, meta = {}) {
+		const cleanMeta = sanitizeServerData(meta);
+		if (isBackendSentryInitialized && isBackendSentryConfigured()) {
+			Sentry.addBreadcrumb({
+				category: cleanMeta.category || "api.warn",
+				message,
+				data: cleanMeta,
+				level: "warning"
+			});
+			Sentry.captureMessage(message, {
+				level: "warning",
+				extra: cleanMeta
+			});
+		}
+		console.warn(`[WARN] ${message}`, cleanMeta);
+	},
+	error(error, meta = {}) {
+		const cleanMeta = sanitizeServerData(meta);
+		const errObj = error instanceof Error ? error : new Error(String(error));
+		let sentryEventId = "";
+		if (isBackendSentryInitialized && isBackendSentryConfigured()) sentryEventId = Sentry.captureException(errObj, {
+			extra: cleanMeta,
+			tags: cleanMeta.tags || {}
+		});
+		console.error(`[ERROR] ${errObj.message}`, {
+			sentryEventId,
+			stack: errObj.stack,
+			...cleanMeta
+		});
+		return sentryEventId || `local-err-${Date.now()}`;
+	},
+	breadcrumb(category, message, data = {}, level = "info") {
+		if (isBackendSentryInitialized && isBackendSentryConfigured()) Sentry.addBreadcrumb({
+			category,
+			message,
+			data: sanitizeServerData(data),
+			level
+		});
+	}
+};
 // server/apiRouter.ts
 var paramStr = (v) => Array.isArray(v) ? v[0] ?? "" : v ?? "";
 var apiRouter = express.Router();
@@ -51241,6 +51382,29 @@ apiRouter.get("/health", async (_req, res) => {
 		}
 	});
 });
+apiRouter.get("/debug/sentry-test", (req, res) => {
+	serverLogger.breadcrumb("diagnostic", "Testing Sentry server logger breadcrumb", {
+		endpoint: "/api/debug/sentry-test",
+		ip: req.ip
+	});
+	serverLogger.info("Sentry diagnostic test info log triggered", { test: true });
+	if (req.query.triggerError === "true") {
+		const errorId = serverLogger.error(/* @__PURE__ */ new Error("Sentry test exception triggered via /api/debug/sentry-test"), {
+			source: "diagnostic-endpoint",
+			query: req.query
+		});
+		return res.status(500).json({
+			status: "error",
+			message: "Sentry test exception triggered",
+			errorId
+		});
+	}
+	return res.json({
+		status: "ok",
+		message: "Sentry logging verified. Pass ?triggerError=true to test exception capture.",
+		sentryConfigured: isBackendSentryConfigured()
+	});
+});
 // server/corsMiddleware.ts
 var DEFAULT_ALLOWED_ORIGINS = [
 	"http://localhost:5173",
@@ -51318,6 +51482,7 @@ function checkRequiredServerEnv() {
 dotenv.config();
 dotenv.config({ path: ".env.local" });
 checkRequiredServerEnv();
+initBackendSentry();
 var app = express();
 app.use(securityHeadersMiddleware);
 app.use(getCorsMiddleware());
@@ -51334,6 +51499,7 @@ app.get("/api/health", (_req, res) => res.json({
 }));
 app.use("/api", apiRouter);
 app.use(apiRouter);
+setupSentryExpressHandler(app);
 
 module.exports = app;
 module.exports.default = app;

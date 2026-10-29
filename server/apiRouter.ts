@@ -43,6 +43,7 @@ import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 import { getEmailAdapter, escapeHtml, isValidEmail } from './email/emailAdapter.js';
+import { serverLogger, isBackendSentryConfigured } from './sentry.js';
 
 export const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
 
@@ -2826,3 +2827,33 @@ apiRouter.get('/health', async (_req: Request, res: Response) => {
     }
   });
 });
+
+// -------------------------------------------------------------
+// Sentry Logging & Verification Diagnostic Endpoint
+// -------------------------------------------------------------
+apiRouter.get('/debug/sentry-test', (req: Request, res: Response) => {
+  serverLogger.breadcrumb('diagnostic', 'Testing Sentry server logger breadcrumb', {
+    endpoint: '/api/debug/sentry-test',
+    ip: req.ip
+  });
+  serverLogger.info('Sentry diagnostic test info log triggered', { test: true });
+
+  if (req.query.triggerError === 'true') {
+    const errorId = serverLogger.error(new Error('Sentry test exception triggered via /api/debug/sentry-test'), {
+      source: 'diagnostic-endpoint',
+      query: req.query
+    });
+    return res.status(500).json({
+      status: 'error',
+      message: 'Sentry test exception triggered',
+      errorId
+    });
+  }
+
+  return res.json({
+    status: 'ok',
+    message: 'Sentry logging verified. Pass ?triggerError=true to test exception capture.',
+    sentryConfigured: isBackendSentryConfigured()
+  });
+});
+

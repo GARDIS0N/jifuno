@@ -29,11 +29,15 @@ import {
   cleanPrompt,
 } from './server/intentRouter.js';
 
+import { checkRequiredServerEnv } from './server/envCheck.js';
+import { initBackendSentry, setupSentryExpressHandler } from './server/sentry.js';
+
 dotenv.config();
 dotenv.config({ path: '.env.local' });
 
 // Log presence of required server environment variables on startup
 checkRequiredServerEnv();
+initBackendSentry();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -4268,6 +4272,9 @@ async function setupServer() {
       res.sendFile(path.resolve(__dirname, 'dist', 'index.html'));
     });
   }
+
+  // Register Sentry Express error handler
+  setupSentryExpressHandler(app);
 
   server.listen(PORT, '0.0.0.0', () => {
     console.log(`[JARVIS HUD] Systems operational on port ${PORT}`);

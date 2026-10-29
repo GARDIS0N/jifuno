@@ -10,6 +10,7 @@ import { LoginPage } from './components/auth/LoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
 import { identifyPostHogUser, resetPostHogUser } from './services/posthog.js';
+import { sentryLogger } from './services/sentry.js';
 
 const ParentDashboard = React.lazy(() =>
   import('./components/parent/ParentDashboard.js').then(m => ({ default: m.ParentDashboard }))
@@ -368,6 +369,10 @@ export function App() {
                 role: authRes.user.role,
                 gradeId: authRes.studentProfile?.gradeId
               });
+              sentryLogger.setUser(authRes.user.id, {
+                role: authRes.user.role,
+                gradeId: authRes.studentProfile?.gradeId
+              });
             }
           } catch (err) {
             console.warn('[Supabase Auth onAuthStateChange Error]:', err);
@@ -375,6 +380,7 @@ export function App() {
         }
       } else if (event === 'SIGNED_OUT') {
         resetPostHogUser();
+        sentryLogger.clearUser();
         clearPersistedUserProfile();
         setCurrentUser(null);
         setStudentProfile(null);
@@ -554,6 +560,7 @@ export function App() {
       sessionStorage.removeItem('jifuno_guest_mode');
     } catch {}
     resetPostHogUser();
+    sentryLogger.clearUser();
     clearPersistedUserProfile();
     setCurrentUser(null);
     setStudentProfile(null);
@@ -587,6 +594,8 @@ export function App() {
     savePersistedUserProfile(user, profile);
     markOnboardingCompleted();
     identifyPostHogUser(user.id, { role: user.role, gradeId: profile.gradeId });
+    sentryLogger.setUser(user.id, { role: user.role, gradeId: profile.gradeId });
+    sentryLogger.breadcrumb('onboarding', 'Completed onboarding flow');
     setCurrentView('DASHBOARD');
   };
 
@@ -601,6 +610,13 @@ export function App() {
 
       const earnedXp = isAlreadyCompleted ? 5 : (result?.xpEarned ?? 25);
       const earnedCoins = isAlreadyCompleted ? 0 : (result?.coinsEarned ?? 10);
+
+      sentryLogger.breadcrumb('learning', `Completed mission: ${missionId}`, {
+        missionId,
+        earnedXp,
+        earnedCoins,
+        isAlreadyCompleted
+      });
 
       const updatedStudent: StudentProfile = {
         ...studentProfile,
