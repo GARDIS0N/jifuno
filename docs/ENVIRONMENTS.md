@@ -44,6 +44,7 @@ This document describes the environment separation, deployment lifecycle, config
 | `SUPABASE_SERVICE_ROLE_KEY` | Server (`/api/*`) | Yes (Prod) | Privileged service key for persistent PostgreSQL storage, migrations, and cron operations (NEVER expose to client; no anon fallback) |
 | `GEMINI_API_KEY` | Server (`/api/*`) | Yes | Google Gemini key for Socratic AI Tutor & Question Generation |
 | `CRON_SECRET` | Server (`/api/*`) | Yes (Prod) | Secret token in `Authorization: Bearer <token>` to authenticate scheduled cron jobs |
+| `ALERT_WEBHOOK_URL` | Server (`/api/*`) | Recommended | Webhook for error rate spikes and uptime alerts (WhatsApp/Slack/Discord) |
 | `ALLOWED_ORIGINS` | Server (`/api/*`) | Recommended | Comma-separated allowlist of CORS origins |
 | `APP_URL` | Server & Browser | No | Canonical production URL (default: `https://jifuno.vercel.app`) |
 | `VITE_SENTRY_DSN` | Browser (`VITE_`) | Recommended | Sentry React DSN with automatic child text/input masking |
