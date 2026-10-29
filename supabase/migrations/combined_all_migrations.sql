@@ -1,7 +1,7 @@
 -- =============================================================================
 -- Jifuno Supabase Database Full Schema Migration (All Ordered Migrations)
 -- Target Project: gvddvgscydjzpqffwxrn (https://gvddvgscydjzpqffwxrn.supabase.co)
--- Generated: 2026-10-27T21:36:16.638Z
+-- Generated: 2026-10-29T10:07:44.160Z
 --
 -- Features:
 -- 1. Content integrity (constraints, trigger validation per question type)
