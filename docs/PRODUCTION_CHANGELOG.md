@@ -45,3 +45,24 @@
   - Added automated local/remote Digital Asset Links validator (`npm run verify:assetlinks`) and aligned Play Store documentation to Option A (`playBilling.enabled: false`).
 - **[`.github/workflows/ci.yml`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/.github/workflows/ci.yml)**:
   - Added `node scripts/health_check.mjs` and `npm run check:legal` to the CI pipeline.
+
+### 4. Blocking Security Corrections & Full-Stack Observability
+- **Administrator Authorization Lockdown**:
+  - Deprecated caller-editable `user_metadata.role = 'admin'` in `public.is_admin()`.
+  - Re-anchored authorization exclusively to server-controlled sources (`admin_roles` table, trusted `app_metadata`, or service role).
+  - Explicitly set `search_path = public, pg_temp` across all 22 `SECURITY DEFINER` functions in migrations `20261027000001` and `20261027000002`.
+- **Cryptographic Anonymous Session Verification**:
+  - Implemented client-side high-entropy cryptographic token generation (`crypto.getRandomValues`) with SHA-256 server-side hashing in `public.register_anonymous_session()`.
+  - Updated `public.merge_anonymous_progress()` to require unhashed session proof verification, enforcing atomic one-time claims, expiry validation, and cross-account merge rejection.
+  - Added comprehensive negative regression test suites (`test/blocking-security-corrections.test.ts`, `test/guest-session-security-flow.test.ts`).
+- **Server Credential Fallback Lockdown**:
+  - Removed insecure `SUPABASE_ANON_KEY` / `VITE_SUPABASE_ANON_KEY` fallback from `server/postgresStore.ts` and `supabase/functions/weekly-summary/index.ts`.
+  - Privileged server operations fail closed with clear diagnostic logging if `SUPABASE_SERVICE_ROLE_KEY` is not present.
+- **Client Product Analytics (PostHog)**:
+  - Instrumented `posthog-js` with automated child PII scrubbing and graceful dormancy when unconfigured.
+- **Full-Stack Error Monitoring & Structured Logging (Sentry)**:
+  - Instrumented `@sentry/react` (client) with full text and input masking (`maskAllText: true`, `maskAllInputs: true`) and recursive PII redaction for COPPA/KDPA compliance.
+  - Instrumented `@sentry/node` (server) with Express error-handling middleware and sensitive header stripping (`authorization`, `cookie`, `x-cron-secret`).
+  - Added structured loggers `sentryLogger` and `serverLogger` (`info`, `warn`, `error`, `breadcrumb`).
+  - Added diagnostic test endpoint `GET /api/debug/sentry-test` for end-to-end verification.
+

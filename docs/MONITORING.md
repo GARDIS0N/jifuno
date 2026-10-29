@@ -19,5 +19,25 @@ live database, created by hand). Add a migration for each, then delete its entry
 `node scripts/health_check.mjs --update-baseline` only to accept a gap deliberately.
 
 ## Admin access
-`public.is_admin()` returns true for the service role, a JWT role/user_metadata of `admin`, or a row in
-`profiles` with `role = 'admin'`. It does **not** read `admin_roles`.
+`public.is_admin()` verifies administrator authorization exclusively via server-controlled sources:
+- Service role invocation (`auth.role() = 'service_role'`)
+- Trusted app metadata (`auth.jwt() -> 'app_metadata' ->> 'role' = 'admin'`)
+- Server-managed `admin_roles` table (`EXISTS (SELECT 1 FROM public.admin_roles WHERE user_id = auth.uid())`)
+
+It strictly rejects caller-editable `user_metadata` to prevent privilege escalation.
+
+## Observability & Error Monitoring (Sentry)
+Full-stack error monitoring and structured logging is instrumented across Frontend and Backend with COPPA/KDPA child privacy compliance:
+- **Frontend SDK**: `@sentry/react` with text and input masking (`maskAllText: true`, `maskAllInputs: true`) and recursive PII scrubbing.
+- **Backend SDK**: `@sentry/node` with request header sanitization (stripping `authorization`, `cookie`, `x-cron-secret`).
+- **Loggers**: `sentryLogger` (client) and `serverLogger` (server) provide structured logging (`info`, `warn`, `error`, `breadcrumb`).
+- **Health Check / Test Route**: `GET /api/debug/sentry-test` (add `?triggerError=true` to test error reporting).
+- **Environment Variables**: `VITE_SENTRY_DSN` (client), `SENTRY_DSN` (server), `SENTRY_ORG` (`jifuno`).
+- **Safe Dormancy**: When DSNs are not set, Sentry remains dormant with zero runtime impact.
+
+## Product Analytics (PostHog)
+Client-side product analytics is instrumented via `posthog-js` with strict child privacy:
+- Redacts learner personal details before event capture.
+- Environment variables: `VITE_POSTHOG_KEY`, `VITE_POSTHOG_HOST`.
+- Remains dormant in tests and when unconfigured.
+

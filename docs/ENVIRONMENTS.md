@@ -39,15 +39,23 @@ This document describes the environment separation, deployment lifecycle, config
 | Variable | Scope | Required | Purpose |
 | :--- | :--- | :--- | :--- |
 | `VITE_SUPABASE_URL` | Browser (`VITE_`) | Yes | Supabase API endpoint for browser client |
-| `VITE_SUPABASE_ANON_KEY` | Browser (`VITE_`) | Yes | Supabase anonymous public key |
-| `SUPABASE_URL` | Serverless (`/api/*`) | Yes | Supabase endpoint for server operations |
-| `SUPABASE_ANON_KEY` | Serverless (`/api/*`) | Yes | Supabase anonymous key for server operations |
-| `SUPABASE_SERVICE_ROLE_KEY` | Serverless (`/api/*`) | Optional | Admin key for privileged cron/backup operations (NEVER expose to client) |
-| `GEMINI_API_KEY` | Serverless (`/api/*`) | Yes | Google Gemini key for Socratic AI Tutor |
-| `ALERT_WEBHOOK_URL` | Serverless (`/api/*`) | Recommended | Webhook for error rate spikes and uptime alerts (WhatsApp/Slack/Discord) |
-| `CRON_SECRET` | Serverless (`/api/*`) | Recommended | Secret token in `Authorization: Bearer <token>` to trigger `/api/cron/*` |
-| `ALLOWED_ORIGINS` | Serverless (`/api/*`) | No | Comma-separated list of CORS origins |
+| `VITE_SUPABASE_ANON_KEY` | Browser (`VITE_`) | Yes | Supabase anonymous public key under RLS |
+| `SUPABASE_URL` | Server (`/api/*`) | Yes | Supabase endpoint for server operations |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server (`/api/*`) | Yes (Prod) | Privileged service key for persistent PostgreSQL storage, migrations, and cron operations (NEVER expose to client; no anon fallback) |
+| `GEMINI_API_KEY` | Server (`/api/*`) | Yes | Google Gemini key for Socratic AI Tutor & Question Generation |
+| `CRON_SECRET` | Server (`/api/*`) | Yes (Prod) | Secret token in `Authorization: Bearer <token>` to authenticate scheduled cron jobs |
+| `ALLOWED_ORIGINS` | Server (`/api/*`) | Recommended | Comma-separated allowlist of CORS origins |
 | `APP_URL` | Server & Browser | No | Canonical production URL (default: `https://jifuno.vercel.app`) |
+| `VITE_SENTRY_DSN` | Browser (`VITE_`) | Recommended | Sentry React DSN with automatic child text/input masking |
+| `SENTRY_DSN` | Server (`/api/*`) | Recommended | Sentry Node DSN with sensitive header sanitization |
+| `SENTRY_ORG` | Server / CI | Optional | Sentry organization slug (`jifuno`) |
+| `VITE_POSTHOG_KEY` | Browser (`VITE_`) | Optional | PostHog project API key for privacy-safe product analytics |
+| `VITE_POSTHOG_HOST` | Browser (`VITE_`) | Optional | PostHog host URL (default: `https://us.i.posthog.com`) |
+| `VITE_LEGAL_ENTITY_NAME` | Browser / Build | Release Gate | Verified registered business entity name |
+| `VITE_LEGAL_CONTACT_EMAIL` | Browser / Build | Release Gate | Verified legal & privacy contact email |
+| `VITE_LEGAL_ADDRESS` | Browser / Build | Release Gate | Verified physical registered business address |
+| `VITE_ODPC_REGISTRATION_NUMBER`| Browser / Build | Release Gate | Office of the Data Protection Commissioner certificate/registration number |
+| `PLAY_STORE_FINGERPRINT` | Build / AssetLinks| Release Gate | 32-byte colon-separated SHA-256 fingerprint from Google Play Console |
 
 ---
 
