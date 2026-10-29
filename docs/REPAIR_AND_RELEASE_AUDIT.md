@@ -109,6 +109,9 @@ Apply in chronological filename order via `supabase db push` or the Supabase SQL
 16. `20261024_08_ai_question_generation.sql`
 17. `20261025000001_telegram_bot_tables.sql`
 18. `20261027000001_audit_security_and_merge_hardening.sql`
+19. `20261027000002_complete_schema_and_rpc_alignment.sql`
+
+All 19 migrations are also consolidated into `supabase/migrations/combined_all_migrations.sql` (173,861 bytes) for unified execution.
 
 ---
 
@@ -117,21 +120,24 @@ Apply in chronological filename order via `supabase db push` or the Supabase SQL
 These items cannot be completed from source code alone and require manual dashboard configuration:
 
 1. **Supabase Live Project & Edge Function Secrets**:
-   - Apply the migrations in `supabase/migrations/` to the production Supabase project and set `CRON_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, and `RESEND_API_KEY` in Supabase Edge Function secrets.
+   - Apply the migrations in `supabase/migrations/` (or `combined_all_migrations.sql`) to the staging/production Supabase project and set `CRON_SECRET`, `SUPABASE_SERVICE_ROLE_KEY`, and `RESEND_API_KEY` in Supabase Edge Function secrets.
 2. **Vercel Git Author Verification & Legacy Project Cleanup**:
-   - Link the Git commit author email in Vercel Hobby Account Settings (or trigger deployment from the Vercel Dashboard after merging PR #35) and disconnect the obsolete `jarvis-ai-assistant` Vercel project (`prj_iSoiUxsbKOfEBgVvexA8qK1VfgIs`), keeping only `jifuno` (`prj_ZFLuBv0jFClzUxnYEYwPJTAOmckd`).
-3. **Google Play Console App Signing Key & 14-Day Closed Testing**:
-   - After the first `.aab` upload, copy the SHA-256 fingerprint from *Play Console > Setup > App Integrity > App Signing* into `public/.well-known/assetlinks.json`, and complete the 12-tester / 14-continuous-day closed testing track.
+   - Link the Git commit author email in Vercel Account Settings and disconnect the obsolete `jarvis-ai-assistant` Vercel project, keeping only `jifuno` (`prj_ZFLuBv0jFClzUxnYEYwPJTAOmckd`).
+3. **Google Play Console App Signing Key & Closed Testing**:
+   - Copy the SHA-256 fingerprint from *Play Console > Setup > App Integrity > App Signing* into `public/.well-known/assetlinks.json` (or set `PLAY_STORE_FINGERPRINT`), and complete the required closed testing track.
 4. **Live Safaricom Daraja Paybill/Till**:
    - Switch `MPESA_ENV=production` and provide live Consumer Key, Consumer Secret, Passkey, and `MPESA_CALLBACK_SECRET` once production Paybill approval is obtained from Safaricom.
 5. **Resend Sender Domain Verification**:
    - Verify `jifuno.ke` DNS records (DKIM, SPF) in Resend and set `RESEND_API_KEY` to enable live weekly health and recovery emails.
+6. **Sentry Project DSNs**:
+   - Configure `VITE_SENTRY_DSN` and `SENTRY_DSN` from the Sentry `jifuno` organization.
 
 ---
 
 ## 7. Final Test, Lint & Build Execution Summary
 
-- **`npm test` (`tsx scripts/run_tests_isolated.ts`)**: **40 / 40 test suites passed** (0 failures).
+- **`npm test` (`tsx scripts/run_tests_isolated.ts`)**: **55 / 55 test suites passed** (0 failures).
 - **`npm run lint` (`tsc --noEmit`)**: **0 errors** (Exit code 0).
-- **`npm run build` (`tsx scripts/check_legal_config.ts && tsx scripts/audit_and_validate_questions.ts && vite build`)**: **Succeeded** in 8.98s (`2476 modules transformed`, 0 secret references in `dist/assets/*.js`).
+- **`npm run build` (`tsx scripts/check_legal_config.ts && tsx scripts/audit_and_validate_questions.ts && tsx scripts/prepare_vercel_server.ts && vite build`)**: **Succeeded** in ~9.2s (SSR bundle `api/_vercelApp.cjs` and client bundle verified, 0 secret leaks).
+- **`npm run test:load`**: Concurrency benchmarks at 25, 50, and 100 VUs passed with 0% error rate; backup and restore drill verified in <50ms.
 - **Checksum of `data/cbe_database.json`**: `8DF13A41DF319B96F88AFB88F9EA3334F0157376F0DEBAECEF5F1293D238BAE3` (100% intact).
