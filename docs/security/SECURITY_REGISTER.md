@@ -21,6 +21,8 @@
 | **SEC-008** | Content Security Policy Blocking Observability | `vercel.json`, `server/securityHeaders.ts` | **P2 Medium** | 2026-10-29 | **RESOLVED** | 2026-10-29 |
 | **SEC-009** | Unauthenticated Scheduled Cron Invocation | `/api/jobs/*`, `server/apiRouter.ts` | **P2 Medium** | 2026-10-27 | **RESOLVED** | 2026-10-29 |
 | **SEC-010** | Sibling Profile Leak on Shared Household Devices | `MeProfileView.tsx`, `onboardingStorage.ts` | **P2 Medium** | 2026-10-27 | **RESOLVED** | 2026-10-29 |
+| **SEC-011** | Unclassified API Routes & Missing Deny-by-Default Policy | `server/routePolicy.ts`, `server/apiRouter.ts` | **P1 High** | 2026-10-28 | **RESOLVED** | 2026-10-31 |
+| **SEC-012** | Insecure Wildcard CORS Preview Regex & Blanket Table Privileges | `server/corsMiddleware.ts`, `20261028000001` migration | **P1 High** | 2026-10-28 | **RESOLVED** | 2026-10-31 |
 
 ---
 
@@ -228,3 +230,48 @@
 - **Regression-Test Evidence**: `test/prompt5-onboarding-learning-parent.test.ts`.
 - **Residual Risk**: Low. Sibling sessions are strictly isolated.
 - **Verification Date**: 2026-10-29
+
+---
+
+### SEC-011: Unclassified API Routes & Missing Deny-by-Default Authorization Policy
+- **Finding ID**: `SEC-011`
+- **Discovery Date**: 2026-10-28
+- **Severity**: **P1 — High**
+- **Affected Component**: `server/routePolicy.ts`, `server/apiRouter.ts`, `test/route-policy.test.ts`
+- **Evidence & Reproduction**:
+  1. Previously, Express routes lacked centralized declarative classification.
+  2. Developers adding a new endpoint might omit authentication or role checks, allowing unauthenticated requests to slip through.
+  3. `x-user-id` and `x-learner-id` headers could be spoofed outside demo mode if unauthenticated.
+- **Potential Impact**: Unprotected administrative or learner endpoints exposed without authorization; privilege escalation via header spoofing.
+- **Recommended Remediation**:
+  - Implemented deny-by-default `server/routePolicy.ts` mapping all 81 API routes to explicit access tiers (`public`, `user`, `teacher`, `admin`, `secret`).
+  - Mounted `enforceRoutePolicy` middleware on `apiRouter` to reject unclassified or unauthorized requests in production.
+  - Added student ownership checks (`canAccessStudent`) on stats, shop, hearts, and submit-session.
+  - Restricted identity headers (`x-user-id`, `x-learner-id`) strictly to demo mode.
+- **Owner**: Lead Security / Backend Engineer
+- **Status**: **RESOLVED**
+- **Regression-Test Evidence**: `test/route-policy.test.ts` (all 21 assertions pass across 81 routes).
+- **Residual Risk**: None. CI strictly prevents unclassified endpoints from shipping.
+- **Verification Date**: 2026-10-31
+
+---
+
+### SEC-012: Insecure Wildcard CORS Preview Regex & Blanket Table Privileges for `anon` Role
+- **Finding ID**: `SEC-012`
+- **Discovery Date**: 2026-10-28
+- **Severity**: **P1 — High**
+- **Affected Component**: `server/corsMiddleware.ts`, `supabase/migrations/20261028000001_harden_anon_table_grants.sql`
+- **Evidence & Reproduction**:
+  1. A wildcard regex `/^https:\/\/jifuno.*\.vercel\.app$/` in CORS allowed any attacker-created Vercel deployment matching the prefix (e.g. `jifuno-malicious.vercel.app`) to make cross-origin requests.
+  2. The database `anon` role held default blanket table grants on public relations.
+- **Potential Impact**: Cross-origin data leakage from compromised preview subdomains; excessive table-level privileges for anonymous visitors.
+- **Recommended Remediation**:
+  - Pinned CORS preview origin matching strictly to `VERCEL_TEAM_SLUG` regex: `^https://jifuno(?:-[a-z0-9]+)*-${teamSlug}\\.vercel\\.app$`.
+  - Restricted localhost origins to non-production environments only.
+  - Created migration `20261028000001_harden_anon_table_grants.sql` revoking all table grants from `anon` and granting only necessary least-privilege SELECTs/INSERTs.
+- **Owner**: Lead Security Engineer
+- **Status**: **RESOLVED**
+- **Regression-Test Evidence**: `test/phase1-security-and-resilience.test.ts` & `test/route-policy.test.ts`.
+- **Residual Risk**: Low. Requires configuring `VERCEL_TEAM_SLUG` in Vercel project environment variables.
+- **Verification Date**: 2026-10-31
+

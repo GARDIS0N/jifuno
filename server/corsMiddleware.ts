@@ -21,11 +21,18 @@ export function getCorsMiddleware() {
       // Allow requests with no origin (e.g., server-to-server, curl, same-origin)
       if (!origin) return callback(null, true);
 
-      // Allow exact match, localhost ports, or Vercel preview URLs
+      // Allow exact match, localhost ports (non-production only), or this team's Vercel previews.
+      // SECURITY: a bare /^https:\/\/jifuno.*\.vercel\.app$/ would match attacker-owned projects
+      // such as jifuno-evil.vercel.app, so previews must be pinned to the team slug.
+      const isProd = process.env.NODE_ENV === 'production';
+      const teamSlug = (process.env.VERCEL_TEAM_SLUG || '').trim().toLowerCase();
+      const previewRegex = teamSlug && /^[a-z0-9-]+$/.test(teamSlug)
+        ? new RegExp(`^https://jifuno(?:-[a-z0-9]+)*-${teamSlug}\\.vercel\\.app$`)
+        : null;
       const isAllowed =
         allowedOrigins.includes(origin) ||
-        /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) ||
-        /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin);
+        (previewRegex !== null && previewRegex.test(origin)) ||
+        (!isProd && /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin));
 
       if (isAllowed) {
         return callback(null, true);

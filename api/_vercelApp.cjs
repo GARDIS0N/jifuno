@@ -49376,20 +49376,169 @@ var serverLogger = {
 		});
 	}
 };
+// server/routePolicy.ts
+var p = (method, path, access) => ({
+	method,
+	path,
+	access
+});
+var ROUTE_POLICIES = [
+	p("GET", "/auth/me", "user"),
+	p("POST", "/auth/switch-role", "public"),
+	p("POST", "/auth/login", "public"),
+	p("POST", "/auth/register", "public"),
+	p("POST", "/auth/recover", "public"),
+	p("POST", "/auth/register-guest-session", "public"),
+	p("POST", "/auth/merge-anonymous", "user"),
+	p("GET", "/curriculum/grades", "public"),
+	p("GET", "/curriculum/learning-areas", "public"),
+	p("GET", "/curriculum/strands", "public"),
+	p("GET", "/curriculum/sub-strands", "public"),
+	p("GET", "/curriculum/lessons", "public"),
+	p("GET", "/curriculum/lesson/:id", "public"),
+	p("GET", "/curriculum/coverage-report", "public"),
+	p("GET", "/game/worlds", "public"),
+	p("GET", "/game/missions", "public"),
+	p("GET", "/game/mission/:id", "public"),
+	p("POST", "/check-answer", "public"),
+	p("POST", "/learning/check-answer", "public"),
+	p("POST", "/attempts/log", "public"),
+	p("POST", "/reports", "public"),
+	p("GET", "/learning/recommended-lesson", "public"),
+	p("GET", "/learning/adaptive-questions", "public"),
+	p("POST", "/learning/diagnostic-baseline", "public"),
+	p("GET", "/learning/review-queue", "public"),
+	p("POST", "/learning/process-review", "public"),
+	p("POST", "/tutor/chat", "public"),
+	p("POST", "/game/submit-session", "user"),
+	p("GET", "/game/student/:id/stats", "user"),
+	p("POST", "/game/shop/buy", "user"),
+	p("POST", "/game/student/hearts", "user"),
+	p("POST", "/privacy/delete-data", "user"),
+	p("POST", "/privacy/withdraw-consent", "user"),
+	p("GET", "/parent/children", "user"),
+	p("PUT", "/parent/child/:studentId/grade", "user"),
+	p("POST", "/parent/children", "user"),
+	p("GET", "/parent/weekly-summary/:learnerId", "user"),
+	p("GET", "/teacher/classes", "teacher"),
+	p("POST", "/teacher/classes", "teacher"),
+	p("POST", "/teacher/assign", "teacher"),
+	p("GET", "/admin/questions", "admin"),
+	p("POST", "/admin/questions", "admin"),
+	p("PUT", "/admin/questions/:id/status", "admin"),
+	p("GET", "/admin/content/schema", "admin"),
+	p("POST", "/admin/content/import-validate", "admin"),
+	p("POST", "/admin/content/import-publish", "admin"),
+	p("GET", "/admin/ai-candidates", "admin"),
+	p("POST", "/admin/ai-candidates/:id/review", "admin"),
+	p("POST", "/admin/ai-candidates/:id/publish", "admin"),
+	p("GET", "/admin/ai-gaps", "admin"),
+	p("GET", "/admin/reports", "admin"),
+	p("PUT", "/admin/reports/:id", "admin"),
+	p("GET", "/admin/failure-rates", "admin"),
+	p("GET", "/admin/lesson-completion-rates", "admin"),
+	p("GET", "/admin/daily-active-learners", "admin"),
+	p("GET", "/admin/analytics-summary", "admin"),
+	p("GET", "/admin/system-health", "admin"),
+	p("GET", "/analytics/events", "admin"),
+	p("GET", "/jobs/nightly-maintenance", "secret"),
+	p("POST", "/jobs/nightly-maintenance", "secret"),
+	p("GET", "/cron/maintenance", "secret"),
+	p("POST", "/cron/maintenance", "secret"),
+	p("GET", "/jobs/ai-question-generation", "secret"),
+	p("POST", "/jobs/ai-question-generation", "secret"),
+	p("GET", "/jobs/weekly-summary", "secret"),
+	p("POST", "/jobs/weekly-summary", "secret"),
+	p("GET", "/jobs/telegram-daily-quiz", "secret"),
+	p("POST", "/jobs/telegram-daily-quiz", "secret"),
+	p("POST", "/telegram", "secret"),
+	p("POST", "/telegram/webhook", "secret"),
+	p("POST", "/payments/mpesa/callback", "secret"),
+	p("GET", "/subscriptions/plans", "public"),
+	p("GET", "/subscriptions/current", "user"),
+	p("GET", "/subscriptions/freemium-status/:studentId", "public"),
+	p("POST", "/payments/mpesa/stkpush", "user"),
+	p("GET", "/payments/status/:checkoutRequestId", "user"),
+	p("GET", "/payments/history", "user"),
+	p("GET", "/referrals/my-code", "user"),
+	p("POST", "/referrals/apply", "user"),
+	p("GET", "/health", "public"),
+	p("GET", "/debug/sentry-test", "public")
+];
+function toRegex(path) {
+	const escaped = path.split("/").map((seg) => seg.startsWith(":") ? "[^/]+" : seg.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("/");
+	return new RegExp(`^${escaped}/?$`);
+}
+var COMPILED = ROUTE_POLICIES.map((policy) => ({
+	...policy,
+	re: toRegex(policy.path)
+}));
+function findRoutePolicy(method, path) {
+	const m = method.toUpperCase() === "HEAD" ? "GET" : method.toUpperCase();
+	return COMPILED.find((c) => c.method === m && c.re.test(path));
+}
+/** Express middleware enforcing the policy table. Mount after authMiddleware. */
+function enforceRoutePolicy(req, res, next) {
+	if (req.method === "OPTIONS") return next();
+	const reqPath = typeof req.path === "string" ? req.path : String(req.url || "").split("?")[0];
+	const policy = findRoutePolicy(req.method, reqPath);
+	const demo = isDemoAuthEnabled();
+	if (!policy) {
+		if (demo) {
+			console.warn(`[RoutePolicy] Unclassified route ${req.method} ${reqPath} (allowed only because demo/dev mode is on)`);
+			return next();
+		}
+		return res.status(403).json({ error: "Route not permitted" });
+	}
+	switch (policy.access) {
+		case "public":
+		case "secret": return next();
+		case "user":
+			if (req.user || demo) return next();
+			return res.status(401).json({ error: "Authentication required" });
+		case "teacher":
+			if (demo) return next();
+			if (!req.user) return res.status(401).json({ error: "Authentication required" });
+			if (req.user.role === "TEACHER" || req.user.role === "ADMIN") return next();
+			return res.status(403).json({ error: "Teacher access required" });
+		case "admin":
+			if (demo) return next();
+			if (!req.user) return res.status(401).json({ error: "Authentication required" });
+			if (req.user.role === "ADMIN") return next();
+			return res.status(403).json({ error: "Admin access required" });
+		default: return res.status(403).json({ error: "Route not permitted" });
+	}
+}
 // server/apiRouter.ts
 var paramStr = (v) => Array.isArray(v) ? v[0] ?? "" : v ?? "";
 var apiRouter = express.Router();
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+apiRouter.use(enforceRoutePolicy);
 function resolveRequestUser(req) {
 	if (req.user) return req.user;
-	const headerUserId = req.headers["x-user-id"] || req.headers["x-learner-id"];
-	if (typeof headerUserId === "string" && headerUserId.trim()) {
-		const found = cbeDb.findUserById(headerUserId.trim());
-		if (found) return found;
+	if (isDemoAuthEnabled()) {
+		const headerUserId = req.headers["x-user-id"] || req.headers["x-learner-id"];
+		if (typeof headerUserId === "string" && headerUserId.trim()) {
+			const found = cbeDb.findUserById(headerUserId.trim());
+			if (found) return found;
+		}
+		return cbeDb.findUserById("user-student-amina") || cbeDb.getUsers()[0] || null;
 	}
-	if (isDemoAuthEnabled()) return cbeDb.findUserById("user-student-amina") || cbeDb.getUsers()[0] || null;
 	return null;
+}
+/**
+* Ownership check for student-scoped endpoints.
+* Allows: the student themselves, their linked parent, or an admin.
+* Unauthenticated callers are only allowed in demo/dev mode.
+*/
+function canAccessStudent(req, studentId) {
+	const user = req.user;
+	if (!user) return isDemoAuthEnabled();
+	if (user.role === "ADMIN") return true;
+	if (user.id === studentId || user.studentProfileId === studentId) return true;
+	if (user.role === "PARENT") return !!cbeDb.getParentProfile(user.id)?.childrenStudentIds?.includes(studentId);
+	return false;
 }
 apiRouter.get("/auth/me", (req, res) => {
 	const user = resolveRequestUser(req);
@@ -49547,6 +49696,7 @@ apiRouter.post("/game/submit-session", answerCheckLimiter, (req, res) => {
 	try {
 		const { sessionId, studentId, missionId, answers, heartsRemaining } = req.body;
 		if (!studentId || !missionId || !Array.isArray(answers)) return res.status(400).json({ error: "Invalid submission payload" });
+		if (typeof studentId !== "string" || !canAccessStudent(req, studentId)) return res.status(403).json({ error: "Not allowed to submit for this student" });
 		const idempotencyKey = typeof sessionId === "string" && sessionId.trim() ? `${studentId}:${missionId}:${sessionId.trim()}` : null;
 		if (idempotencyKey && processedSessionSubmissions.has(idempotencyKey)) {
 			const cached = processedSessionSubmissions.get(idempotencyKey);
@@ -50202,6 +50352,7 @@ apiRouter.post("/auth/merge-anonymous", async (req, res) => {
 	}
 });
 apiRouter.get("/game/student/:id/stats", (req, res) => {
+	if (!canAccessStudent(req, paramStr(req.params.id))) return res.status(403).json({ error: "Not allowed to view this student" });
 	const student = cbeDb.getStudentProfile(paramStr(req.params.id));
 	if (!student) return res.status(404).json({ error: "Student not found" });
 	const masteries = cbeDb.getMasteriesForStudent(student.id);
@@ -50219,6 +50370,7 @@ apiRouter.get("/game/student/:id/stats", (req, res) => {
 });
 apiRouter.post("/game/shop/buy", (req, res) => {
 	const { studentId, item } = req.body;
+	if (typeof studentId !== "string" || !canAccessStudent(req, studentId)) return res.status(403).json({ error: "Not allowed to modify this student" });
 	const student = cbeDb.getStudentProfile(studentId);
 	if (!student) return res.status(404).json({ error: "Student not found" });
 	let cost = 0;
@@ -50264,6 +50416,7 @@ apiRouter.post("/game/shop/buy", (req, res) => {
 apiRouter.post("/game/student/hearts", (req, res) => {
 	const { studentId, hearts } = req.body;
 	if (!studentId || typeof hearts !== "number") return res.status(400).json({ error: "studentId and hearts required" });
+	if (!canAccessStudent(req, studentId)) return res.status(403).json({ error: "Not allowed to modify this student" });
 	const safeHearts = Math.min(5, Math.max(0, hearts));
 	const student = cbeDb.getStudentProfile(studentId);
 	if (student) cbeDb.updateStudent(student.id, { hearts: safeHearts });
@@ -51306,6 +51459,9 @@ apiRouter.get("/payments/status/:checkoutRequestId", (req, res) => {
 	const checkoutRequestId = paramStr(req.params.checkoutRequestId);
 	const tx = cbeDb.getTransactionByCheckoutId(checkoutRequestId);
 	if (!tx) return res.status(404).json({ error: "Transaction not found" });
+	const payer = resolveRequestUser(req);
+	if (payer && payer.id !== tx.userId && payer.role !== "ADMIN") return res.status(403).json({ error: "Not allowed to view this transaction" });
+	if (!payer && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
 	const sub = tx.status === "SUCCESS" ? cbeDb.getSubscriptionForUser(tx.userId) : null;
 	return res.json({
 		status: tx.status,
@@ -51419,7 +51575,10 @@ function getCorsMiddleware() {
 	return cors({
 		origin: (origin, callback) => {
 			if (!origin) return callback(null, true);
-			if (allowedOrigins.includes(origin) || /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
+			const isProd = process.env.NODE_ENV === "production";
+			const teamSlug = (process.env.VERCEL_TEAM_SLUG || "").trim().toLowerCase();
+			const previewRegex = teamSlug && /^[a-z0-9-]+$/.test(teamSlug) ? new RegExp(`^https://jifuno(?:-[a-z0-9]+)*-${teamSlug}\\.vercel\\.app$`) : null;
+			if (allowedOrigins.includes(origin) || previewRegex !== null && previewRegex.test(origin) || !isProd && /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
 			else {
 				console.warn(`[CORS Policy]: Origin "${origin}" is not allowed.`);
 				return callback(/* @__PURE__ */ new Error(`CORS Error: Origin ${origin} is not allowed.`));
