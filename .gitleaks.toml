@@ -1,0 +1,9 @@
+title = "Jifuno Gitleaks Configuration"
+
+[allowlist]
+description = "Allowlist test suites, mock fixtures, and local scratch files"
+paths = [
+  '''(?i)test/.*''',
+  '''(?i)scratch/.*''',
+  '''(?i)tests/.*'''
+]

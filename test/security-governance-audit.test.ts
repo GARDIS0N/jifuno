@@ -94,7 +94,7 @@ async function runSuite() {
     },
     arrayOfItems: [
       { pin: '9999', note: 'Allowed note' },
-      'Token ghp_123456789012345678901234567890123456'
+      'Token mock_test_token_9999'
     ]
   };
 

@@ -192,7 +192,7 @@ console.log('\n--- 6. Idempotency & Duplicate Suppression on Job Retries ---');
   clearIdempotencyCache();
 
   // Test ResendEmailAdapter with idempotency cache
-  const resendAdapter = new ResendEmailAdapter('re_dummy_test_key_12345');
+  const resendAdapter = new ResendEmailAdapter('resend_mock_test_key_12345');
   setEmailAdapter(resendAdapter);
 
   // Manually pre-seed an accepted dispatch for idempotencyKey
