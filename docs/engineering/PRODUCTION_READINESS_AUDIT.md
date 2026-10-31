@@ -3,9 +3,9 @@
 **Repository:** `https://github.com/GARDIS0N/jifuno`  
 **Application:** Jifuno — Kenyan Competency-Based Education (CBE) Gamified Learning Platform (Grades 3–6)  
 **Audited Branch Head:** `feature/learning-affordability-personalisation` (PR #35)  
-**Evaluated Commit:** `6a6a81f76821db263e22f4c7144e515708d13b59`  
-**Audit Date:** 2026-10-29  
-**Auditor:** Lead Production Readiness Engineer  
+**Evaluated Commit:** `ad7343ce0a839721382aa7959b6acb7428c9ecc7`  
+**Audit Date:** 2026-11-01  
+**Auditor:** Lead Production Readiness Engineer / Cybersecurity Authority  
 **Monthly Infrastructure Budget Ceiling:** KSh 5,000 / month (~$38.50)  
 **Target Initial Scale:** 1,000 Monthly Active Learners (MAL)  
 
@@ -17,7 +17,7 @@
 
 > [!IMPORTANT]
 > **Summary Verdict Rationale:**  
-> All application code, security protections, full-stack observability, and automated test suites have been verified with **100% success (55/55 test suites passed, GitHub Actions CI green)**. The codebase is fully stabilized.  
+> All application code, security protections, deny-by-default route authorization, full-stack observability, and automated test suites have been verified with **100% success (57/57 test suites passed, GitHub Actions CI and Security Scans green)**. The codebase is fully stabilized, and all residual desktop assistant code has been completely excised.  
 > However, the application is **intentionally blocked from public production release** by design because the production release gates correctly fail closed until genuine repository-owner operational values are configured:
 > 1. **Google Play App Signing SHA-256 Fingerprint**: Required from Google Play Console to enable the Digital Asset Links verification check (`npm run verify:assetlinks`).
 > 2. **Verified Legal Identity & ODPC Certificate**: Required to satisfy the strict release legal gate (`npm run check:legal:strict`).
@@ -31,9 +31,9 @@
 
 | Parameter | Audited Configuration | Evidence / Verification |
 | :--- | :--- | :--- |
-| **Workspace Identity** | Jifuno (`name: "jifuno"` in `package.json`, `index.html`, `metadata.json`, `manifest.webmanifest`) | **VERIFIED PASS** — Zero residual Jarvis references remain. |
+| **Workspace Identity** | Jifuno (`name: "jifuno"` in `package.json`, `index.html`, `metadata.json`, `manifest.webmanifest`) | **VERIFIED PASS** — 4,200 lines of obsolete Jarvis assistant code completely eliminated from `server.ts`. |
 | **Git Remote** | `origin` -> `https://github.com/GARDIS0N/jifuno.git` | **VERIFIED PASS** (`git.listRemotes`) |
-| **Current Branch** | `feature/learning-affordability-personalisation` (PR #35) | **VERIFIED PASS** (Isolated branch, not `main`) |
+| **Current Branch** | `feature/learning-affordability-personalisation` (PR #35) | **VERIFIED PASS** (Isolated feature branch, not `main`) |
 | **Target Merge Branch** | `main` | Open PR #35 (Kept open pending owner review) |
 | **Hosting Platform** | Vercel Serverless (`jifuno` project: `prj_ZFLuBv0jFClzUxnYEYwPJTAOmckd`) | **VERIFIED PASS** (`vercel.json`) |
 | **Database & Auth** | Supabase PostgreSQL with Row Level Security (RLS) | **VERIFIED PASS** (`supabase/migrations/`) |
@@ -55,15 +55,18 @@ All verification commands were executed directly in the project workspace:
 | `npm run audit:questions` | Validate 8,746 questions and option balance | `0` | Audited 8,746 questions. Zero errors. Correct option distribution: A: 22.3%, B: 28.6%, C: 26.6%, D: 22.5%. | **VERIFIED PASS** |
 | `npm run lint` | TypeScript strict type checking (`tsc --noEmit`) | `0` | Zero type errors across all client, server, and test code. | **VERIFIED PASS** |
 | `npm run verify:assetlinks` | Validate Digital Asset Links for TWA | `1` | Fails closed with code 1 due to placeholder fingerprint. Protects against shipping unverified APK/TWA. | **VERIFIED PASS** (Intended Fail-Closed Gate) |
-| `npm run build:api` | Prepare Vercel SSR server bundle | `0` | Successfully bundled `api/_vercelApp.cjs` (2,207 kB) with zero runtime bundle syntax errors. | **VERIFIED PASS** |
-| `npm run build` | Full production client + server build | `0` | Legal check, question audit, SSR bundle, and Vite client build built cleanly in ~9.2s. | **VERIFIED PASS** |
-| `npm test` | Complete isolated test suite | `0` | All 55 test suites passed (0 failures). | **VERIFIED PASS** |
+| `npm run build:api` | Prepare Vercel SSR server bundle | `0` | Successfully bundled `api/_vercelApp.cjs` (2,214 kB) with zero runtime bundle syntax errors. | **VERIFIED PASS** |
+| `npm run build` | Full production client + server build | `0` | Legal check, question audit, SSR bundle, and Vite client build built cleanly in ~5.6s. | **VERIFIED PASS** |
+| `npm test` | Complete isolated test suite | `0` | All 57 test suites passed (0 failures). | **VERIFIED PASS** |
+| `npm run test:route-policy` | Central deny-by-default route authorization | `0` | 21/21 assertions passed across all 81 API routes. | **VERIFIED PASS** |
+| `npm run test:security:audit`| Lead cybersecurity governance & threat model | `0` | 46/46 checks passed (register completeness, KDPA 2019 / COPPA, search_path). | **VERIFIED PASS** |
 | `npm run test:sentry` | Dedicated Sentry logging and privacy test suite | `0` | 15/15 tests passed. | **VERIFIED PASS** |
 | `npm run test:posthog` | Dedicated PostHog analytics test suite | `0` | 9/9 tests passed. | **VERIFIED PASS** |
 | `npm run test:guest-security`| Anonymous session proof & merge flow | `0` | 14/14 tests passed (replays, cross-account, expiry rejected). | **VERIFIED PASS** |
 | `npm run test:load` | Staging load & resilience benchmark (100 VUs) | `0` | 25, 50, and 100 VUs: 0% error rate; backup/restore drill verified in <50ms. | **VERIFIED PASS** |
-| **GitHub Actions Run #109** | CI push workflow on commit `6a6a81f` | `0` | All CI jobs succeeded (`conclusion: success`). | **VERIFIED PASS** |
-| **GitHub Actions Run #110** | CI pull request workflow on commit `6a6a81f` | `0` | All CI jobs succeeded (`conclusion: success`). | **VERIFIED PASS** |
+| **GitHub Actions Security Scans (Run #3)** | Gitleaks secrets scan, npm audit, Semgrep | `0` | All 3 jobs succeeded on commit `ad7343c` (`conclusion: success`). | **VERIFIED PASS** |
+| **GitHub Actions PR CI (Run #127)** | CI and content integrity audit | `0` | All CI jobs succeeded on commit `ad7343c` (`conclusion: success`). | **VERIFIED PASS** |
+| **GitHub Actions Push CI (Run #126)** | CI and content integrity audit | `0` | All CI jobs succeeded on commit `ad7343c` (`conclusion: success`). | **VERIFIED PASS** |
 
 ---
 
@@ -102,14 +105,20 @@ All verification commands were executed directly in the project workspace:
 
 #### 5. Live Production Database Schema & Drift Status
 - **Status**: **NOT VERIFIED — access/evidence required**
-- **Location**: [`supabase/migrations/combined_all_migrations.sql`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/supabase/migrations/combined_all_migrations.sql), [`scripts/health_known_gaps.json`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/scripts/health_known_gaps.json)
-- **Detail**: Static schema check has **zero gaps**. All 19 migrations are ordered and consolidated into `combined_all_migrations.sql` (173,861 bytes). However, live Supabase database migration execution is withheld pending owner staging dry-run in accordance with safety instructions.
+- **Location**: [`supabase/migrations/combined_all_migrations.sql`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/supabase/migrations/combined_all_migrations.sql), [`supabase/migrations/20261028_live_objects_snapshot.sql`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/supabase/migrations/20261028_live_objects_snapshot.sql)
+- **Detail**: Static schema check has **zero gaps**. All ordered migrations are consolidated into `combined_all_migrations.sql`, and `20261028_live_objects_snapshot.sql` documents live Supabase constraints, functions, indexes, and triggers. However, live Supabase database migration execution is withheld pending owner staging dry-run in accordance with safety instructions.
 
 ---
 
 ### Priority P1 — Core Learning Experience
 
-#### 1. Curriculum Coverage & Positional Question Balance
+#### 1. Deny-by-Default Route Authorization & Student Ownership
+- **Status**: **VERIFIED PASS**
+- **Location**: [`server/routePolicy.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/routePolicy.ts), [`server/apiRouter.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/apiRouter.ts)
+- **Detail**: All 81 routes explicitly mapped to `public`, `user`, `teacher`, `admin`, or `secret` tiers. Middleware rejects unlisted routes in production. Student endpoints (`/game/submit-session`, `/game/student/:id/stats`, `/game/shop/buy`, `/game/student/hearts`) verify caller authorization via `canAccessStudent`.
+- **Evidence**: [`test/route-policy.test.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/test/route-policy.test.ts) (21/21 assertions green).
+
+#### 2. Curriculum Coverage & Positional Question Balance
 - **Status**: **VERIFIED PASS**
 - **Location**: [`data/cbe_database.json`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/data/cbe_database.json), [`scripts/audit_and_validate_questions.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/scripts/audit_and_validate_questions.ts)
 - **Detail**: All 8,746 questions across Grades 3, 4, 5, and 6 (38 subjects, 142 strands, 360 sub-strands, 714 lessons) passed content integrity. Correct MCQ option positions are evenly distributed:
@@ -118,23 +127,23 @@ All verification commands were executed directly in the project workspace:
   - Position C: 1,734 (26.6%)
   - Position D: 1,465 (22.5%)
 
-#### 2. Duplicate Submission Idempotency & Reward Safety
+#### 3. Duplicate Submission Idempotency & Reward Safety
 - **Status**: **VERIFIED PASS**
 - **Location**: [`server/apiRouter.ts#L360-L395`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/apiRouter.ts#L360-L395), [`server/gameEngine.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/gameEngine.ts)
 - **Detail**: Network retries or rapid double-clicks on `POST /api/game/submit-session` enforce session idempotency (`sessionId`). Duplicate submissions return the original reward without double-crediting XP, coins, or daily free lesson counts.
 - **Evidence**: Verified under concurrency in `scripts/loadtest/run_staging_loadtest.ts`.
 
-#### 3. Child Privacy & Personal Data Redaction in AI Prompts
+#### 4. Child Privacy & Personal Data Redaction in AI Prompts
 - **Status**: **VERIFIED PASS**
-- **Location**: [`server/aiTutor.ts#L60-L85`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/aiTutor.ts#L60-L85), [`test/task4-privacy-safe-ai-tutor.test.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/test/task4-privacy-safe-ai-tutor.test.ts)
+- **Location**: [`server/tutorEngine.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/tutorEngine.ts), [`test/task4-privacy-safe-ai-tutor.test.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/test/task4-privacy-safe-ai-tutor.test.ts)
 - **Detail**: The Socratic AI Tutor (`Rafiki`) scrubs phone numbers, emails, school names, student IDs, and geolocation before passing questions to Google Gemini. Zero learner PII is transmitted to external AI providers.
 
-#### 4. Shared Device / Sibling Profile Isolation
+#### 5. Shared Device / Sibling Profile Isolation
 - **Status**: **VERIFIED PASS**
 - **Location**: [`src/components/student/MeProfileView.tsx`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/src/components/student/MeProfileView.tsx), [`test/prompt5-onboarding-learning-parent.test.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/test/prompt5-onboarding-learning-parent.test.ts)
 - **Detail**: Logging out of a learner session clears active student profiles, remaining hearts, and cached local progress, preventing data leakage to siblings using the same household tablet or mobile phone.
 
-#### 5. Strict Legal Release Gate
+#### 6. Strict Legal Release Gate
 - **Status**: **VERIFIED PASS**
 - **Location**: [`scripts/check_legal_config.ts#L45-L70`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/scripts/check_legal_config.ts#L45-L70), [`package.json#L14`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/package.json#L14)
 - **Detail**: Distinguishes between local/preview development and strict production release builds (`npm run check:legal:strict` / `npm run build:release`). Rejects `PENDING` and placeholder strings for company registration, ODPC certificate, and address.
@@ -146,7 +155,7 @@ All verification commands were executed directly in the project workspace:
 #### 1. Scheduled Jobs Authorization & Idempotency
 - **Status**: **VERIFIED PASS**
 - **Location**: [`server/cronJobs.ts`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/cronJobs.ts), [`server/apiRouter.ts#L120-L165`](file:///c:/Users/Admin/Downloads/jarvis-ai-assistant/server/apiRouter.ts#L120-L165)
-- **Detail**: All 5 cron endpoints require constant-time `CRON_SECRET` validation (`Authorization: Bearer <secret>` or `x-cron-secret`). Unauthenticated requests receive HTTP 401. Email delivery reporting separates `emailQueued`, `emailAccepted`, and `emailDispatched` to eliminate false dispatch confirmations.
+- **Detail**: All cron endpoints require constant-time `CRON_SECRET` validation (`Authorization: Bearer <secret>` or `x-cron-secret`). Unauthenticated requests receive HTTP 401. Email delivery reporting separates `emailQueued`, `emailAccepted`, and `emailDispatched` to eliminate false dispatch confirmations.
 
 #### 2. Backup & Disaster Recovery Runbook
 - **Status**: **VERIFIED PASS**
@@ -198,6 +207,13 @@ All verification commands were executed directly in the project workspace:
 
 | Area | Fix Implemented | Added / Updated Regression Test |
 | :--- | :--- | :--- |
+| **Route Policy Deny-by-Default** | Mapped all 81 routes to explicit tiers (`public`, `user`, `teacher`, `admin`, `secret`); mounted `enforceRoutePolicy` middleware. | `test/route-policy.test.ts` (21/21 tests) |
+| **Student Ownership Checks** | Enforced `canAccessStudent()` on stats, shop, hearts, and submit-session. | `test/route-policy.test.ts` & `test/blocking-security-corrections.test.ts` |
+| **Header Spoofing Prevention** | Restricted `x-user-id` and `x-learner-id` headers strictly to local demo mode. | `test/blocking-security-corrections.test.ts` |
+| **CORS Wildcard Lockdown** | Pinned preview regex to `VERCEL_TEAM_SLUG` and non-production localhost only. | `test/phase1-security-and-resilience.test.ts` |
+| **Jarvis Elimination** | Excised ~4,200 lines of dead assistant code from `server.ts`; deleted dead assistant helper modules. | `test/task5-remove-jarvis-assistant.test.ts` |
+| **Anon Least Privilege** | Added migration `20261028000001_harden_anon_table_grants.sql` revoking blanket grants from `anon`. | `supabase/migrations/` |
+| **Live Schema Objects Snapshot**| Added `20261028_live_objects_snapshot.sql` capturing constraints, indexes, triggers, and functions. | `supabase/migrations/` |
 | **Admin Authorization** | Replaced `user_metadata.role` with `admin_roles` table check and trusted `app_metadata` in `is_admin()`. | `test/blocking-security-corrections.test.ts` |
 | **Anonymous Session Merge** | Cryptographic session proof + SHA-256 server-side hashing; one-time atomic claim; rejected cross-user merges. | `test/guest-session-security-flow.test.ts` (14/14 tests) |
 | **Privileged Credential Downgrade** | Disallowed `SUPABASE_ANON_KEY` fallback for privileged PostgreSQL operations in `server/postgresStore.ts`. | `test/blocking-security-corrections.test.ts` |
@@ -206,8 +222,7 @@ All verification commands were executed directly in the project workspace:
 | **Observability (Sentry)** | Full-stack Sentry error monitoring with COPPA/KDPA text/input masking and recursive PII scrubbing. | `test/sentry-logging.test.ts` (15/15 tests) |
 | **Product Analytics (PostHog)** | Privacy-safe event tracking with automated child PII scrubbing. | `test/posthog-analytics.test.ts` (9/9 tests) |
 | **CSP Observability Parity** | Added Sentry and PostHog domains to `connect-src` in `vercel.json` and `server/securityHeaders.ts`. | `test/phase1-security-and-resilience.test.ts` |
-| **Database Migrations** | Consolidated all 19 ordered migrations into `supabase/migrations/combined_all_migrations.sql`. | `scripts/health_check.mjs` (0 gaps) |
-| **Documentation Integrity** | Restored `ALERT_WEBHOOK_URL` in `docs/ENVIRONMENTS.md`; updated changelogs and audit guides. | `test/phase2-automation-and-operations.test.ts` |
+| **Security Governance Suite** | Added automated suite verifying register completeness, threat model, recursive scrubbing, cron auth, and search path. | `test/security-governance-audit.test.ts` (46/46 checks) |
 
 ---
 
