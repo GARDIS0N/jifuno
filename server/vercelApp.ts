@@ -12,6 +12,7 @@ dotenv.config({ path: '.env.local' });
 checkRequiredServerEnv();
 
 const app = express();
+app.disable('x-powered-by');
 
 // Global middleware
 app.use(securityHeadersMiddleware);
