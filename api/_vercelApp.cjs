@@ -46023,26 +46023,46 @@ function createSafeBrowserSupabaseClient() {
 }
 var supabase = createSafeBrowserSupabaseClient();
 // server/authMiddleware.ts
+function isAdminRole(role) {
+	if (!role || typeof role !== "string") return false;
+	const lower = role.toLowerCase().trim();
+	return lower === "admin" || lower === "super_admin";
+}
 /**
 * Resolves the application UserRole from trusted sources only.
 * CRITICAL SECURITY INVARIANT:
 * - 'ADMIN' is ONLY granted when verified by a server-controlled authority:
-*   1. public.profiles.role === 'admin'
-*   2. membership in public.admin_roles (hasAdminRoleRecord === true)
-*   3. auth.users.raw_app_meta_data.role === 'admin' (app_metadata is server-only in Supabase)
+*   1. public.profiles.role IN ('admin', 'super_admin')
+*   2. public.admin_roles.role IN ('admin', 'super_admin') (or hasAdminRoleRecord === true)
+*   3. auth.users.raw_app_meta_data.role IN ('admin', 'super_admin') (app_metadata is server-only in Supabase)
 * - Editable client user_metadata (userMetadataRole) can NEVER grant 'ADMIN'.
 */
 function resolveTrustedAppRole(input) {
 	const dbRole = (input.dbProfileRole || "").toLowerCase().trim();
 	const appMetaRole = (input.appMetadataRole || "").toLowerCase().trim();
+	const adminRole = (input.adminRole || "").toLowerCase().trim();
 	const userMetaRole = (input.userMetadataRole || "").toLowerCase().trim();
-	if (dbRole === "admin" || input.hasAdminRoleRecord === true || appMetaRole === "admin") return "ADMIN";
+	if (isAdminRole(dbRole) || isAdminRole(appMetaRole) || isAdminRole(adminRole) || input.hasAdminRoleRecord === true && (!adminRole || isAdminRole(adminRole))) return "ADMIN";
 	if (dbRole === "parent") return "PARENT";
 	if (dbRole === "teacher") return "TEACHER";
 	if (dbRole === "learner" || dbRole === "student") return "STUDENT";
 	if (userMetaRole === "parent") return "PARENT";
 	if (userMetaRole === "teacher") return "TEACHER";
 	return "STUDENT";
+}
+function resolveSpecificRoleName(input) {
+	const adminRole = (input.adminRole || "").toLowerCase().trim();
+	const dbRole = (input.dbProfileRole || "").toLowerCase().trim();
+	const appMetaRole = (input.appMetadataRole || "").toLowerCase().trim();
+	const userMetaRole = (input.userMetadataRole || "").toLowerCase().trim();
+	if (isAdminRole(adminRole)) return adminRole;
+	if (isAdminRole(dbRole)) return dbRole;
+	if (isAdminRole(appMetaRole)) return appMetaRole;
+	if (input.hasAdminRoleRecord === true && !adminRole) return "admin";
+	if (adminRole) return adminRole;
+	if (dbRole) return dbRole;
+	if (userMetaRole === "parent" || userMetaRole === "teacher" || userMetaRole === "student" || userMetaRole === "learner") return userMetaRole;
+	return "learner";
 }
 function toDbRole(role) {
 	if (role === "PARENT") return "parent";
@@ -46054,13 +46074,15 @@ function getSupabaseUrl() {
 	return (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL : "") || "";
 }
 function getSupabaseAnonKey() {
-	return (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY : "") || "";
+	return (typeof process !== "undefined" ? process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY || process.env?.SUPABASE_SERVICE_ROLE_KEY : "") || "";
+}
+function getSupabaseServiceRoleKey() {
+	return (typeof process !== "undefined" ? process.env?.SUPABASE_SERVICE_ROLE_KEY : "") || "";
 }
 function createScopedSupabaseClient(token) {
-	if (!isSupabaseConfigured()) return null;
 	const url = getSupabaseUrl().trim().replace(/^['"]|['"]$/g, "");
 	const key = getSupabaseAnonKey().trim().replace(/^['"]|['"]$/g, "");
-	if (!url || !key || !/^https?:\/\//i.test(url)) return null;
+	if (!url || !key || !/^https?:\/\//i.test(url) || url.includes("your-project") || key.includes("your-key") || key.length <= 20) return null;
 	try {
 		return createClient(url, key, {
 			auth: {
@@ -46074,36 +46096,79 @@ function createScopedSupabaseClient(token) {
 		return null;
 	}
 }
+function createServiceSupabaseClient() {
+	const url = getSupabaseUrl().trim().replace(/^['"]|['"]$/g, "");
+	const key = getSupabaseServiceRoleKey().trim().replace(/^['"]|['"]$/g, "");
+	if (!url || !key || !/^https?:\/\//i.test(url) || url.includes("your-project") || key.includes("your-key") || key.length <= 20) return null;
+	try {
+		return createClient(url, key, { auth: {
+			persistSession: false,
+			autoRefreshToken: false,
+			detectSessionInUrl: false
+		} });
+	} catch {
+		return null;
+	}
+}
 /**
-* Authentication Middleware:
+*Authentication Middleware:
 * Inspects `req.headers.authorization`. If a Bearer token is present and valid,
-* resolves the Supabase Auth user and their `public.profiles` database record.
-* Attaches `req.user`, `req.studentProfile`, etc.
-* If no token or invalid, passes along without error, allowing route handlers
-* to fall back to the active demo/in-memory session.
+* resolves the Supabase Auth user and their `public.profiles` and `public.admin_roles` records.
+* Attaches `req.user`, `req.resolvedRole`, `req.studentProfile`, etc.
+* If no token or invalid, records `req.authError` and passes along, allowing route handlers
+* to return distinct 401/403 responses or fall back to demo sessions where appropriate.
 */
 async function authMiddleware(req, _res, next) {
 	const authHeader = req.headers.authorization;
-	if (!authHeader || !authHeader.startsWith("Bearer ")) return next();
+	if (!authHeader || !authHeader.startsWith("Bearer ")) {
+		req.authError = "MISSING_TOKEN";
+		return next();
+	}
 	const token = authHeader.substring(7).trim();
-	if (!token || !isSupabaseConfigured()) return next();
+	if (!token) {
+		req.authError = "MISSING_TOKEN";
+		return next();
+	}
+	const client = createScopedSupabaseClient(token);
+	if (!client) {
+		if (!isSupabaseConfigured()) req.authError = "SUPABASE_UNCONFIGURED";
+		else req.authError = "INVALID_TOKEN";
+		return next();
+	}
 	try {
-		const client = createScopedSupabaseClient(token);
-		if (!client) return next();
 		const { data: userData, error: userError } = await client.auth.getUser(token);
-		if (userError || !userData?.user) return next();
+		if (userError || !userData?.user) {
+			req.authError = "INVALID_TOKEN";
+			return next();
+		}
 		const sbUser = userData.user;
 		const userId = sbUser.id;
 		const meta = sbUser.user_metadata || {};
 		const appMeta = sbUser.app_metadata || {};
-		const { data: dbProfile } = await client.from("profiles").select("id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version").eq("id", userId).maybeSingle();
-		const { data: adminRoleRow } = await client.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle();
-		const appRole = resolveTrustedAppRole({
+		let { data: dbProfile } = await client.from("profiles").select("id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version").eq("id", userId).maybeSingle();
+		let { data: adminRoleRow } = await client.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle();
+		if (!dbProfile || !adminRoleRow) {
+			const serviceClient = createServiceSupabaseClient();
+			if (serviceClient) {
+				if (!dbProfile) {
+					const { data: srvProfile } = await serviceClient.from("profiles").select("id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version").eq("id", userId).maybeSingle();
+					if (srvProfile) dbProfile = srvProfile;
+				}
+				if (!adminRoleRow) {
+					const { data: srvAdminRole } = await serviceClient.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle();
+					if (srvAdminRole) adminRoleRow = srvAdminRole;
+				}
+			}
+		}
+		const roleInput = {
 			dbProfileRole: dbProfile?.role,
-			hasAdminRoleRecord: Boolean(adminRoleRow && adminRoleRow.role),
+			adminRole: adminRoleRow?.role,
+			hasAdminRoleRecord: Boolean(adminRoleRow && isAdminRole(adminRoleRow.role)),
 			appMetadataRole: appMeta.role,
 			userMetadataRole: meta.role
-		});
+		};
+		const appRole = resolveTrustedAppRole(roleInput);
+		const resolvedRole = resolveSpecificRoleName(roleInput);
 		const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split("@")[0] || "Learner";
 		const gradeId = dbProfile?.grade_id || meta.gradeId || "grade-4";
 		const schoolName = dbProfile?.school_name || meta.schoolName || "Primary School";
@@ -46157,6 +46222,8 @@ async function authMiddleware(req, _res, next) {
 		}
 		if (!cbeDb.findUserById(userId)) cbeDb.createUser(user);
 		req.user = user;
+		req.resolvedRole = resolvedRole;
+		req.authError = void 0;
 		req.studentProfile = studentProfile;
 		req.supabaseUser = sbUser;
 		if (!dbProfile) {
@@ -46177,6 +46244,7 @@ async function authMiddleware(req, _res, next) {
 			}
 		}
 	} catch (err) {
+		req.authError = "INVALID_TOKEN";
 		console.warn("[authMiddleware] Token validation warning:", err);
 	}
 	next();
@@ -49501,11 +49569,16 @@ function enforceRoutePolicy(req, res, next) {
 			if (!req.user) return res.status(401).json({ error: "Authentication required" });
 			if (req.user.role === "TEACHER" || req.user.role === "ADMIN") return next();
 			return res.status(403).json({ error: "Teacher access required" });
-		case "admin":
+		case "admin": {
 			if (demo) return next();
-			if (!req.user) return res.status(401).json({ error: "Authentication required" });
-			if (req.user.role === "ADMIN") return next();
-			return res.status(403).json({ error: "Admin access required" });
+			if (!req.user) {
+				const hasAuthHeader = typeof req.headers?.authorization === "string" && req.headers.authorization.trim().length > 0;
+				return res.status(401).json({ error: hasAuthHeader ? "Unauthorized (401): Invalid or expired Supabase access token." : "Unauthorized (401): Missing authentication token. Please sign in as admin or super_admin." });
+			}
+			const effectiveRole = String(req.resolvedRole || req.user.role || "").toLowerCase().trim();
+			if (effectiveRole === "admin" || effectiveRole === "super_admin" || req.user.role === "ADMIN") return next();
+			return res.status(403).json({ error: `Forbidden (403): Insufficient role '${effectiveRole || "unknown"}'. Roles 'admin' or 'super_admin' are required.` });
+		}
 		default: return res.status(403).json({ error: "Route not permitted" });
 	}
 }
@@ -50606,7 +50679,23 @@ apiRouter.post("/teacher/assign", (req, res) => {
 	res.json({ success: ok });
 });
 function checkIsAdmin(req) {
-	if (req?.user) return req.user.role === "ADMIN";
+	if (req?.user) return req.user.role === "ADMIN" || isAdminRole(req.resolvedRole) || isAdminRole(req.user.role);
+	return false;
+}
+/**
+* Verifies admin authentication ('admin' or 'super_admin') for admin endpoints.
+* Returns 401 for missing/invalid authentication and 403 for insufficient role,
+* with distinct error messages.
+*/
+function verifyAdminRouteAuth(req, res) {
+	if (checkIsAdmin(req) || isDemoAuthEnabled()) return true;
+	if (!req.user) {
+		const hasAuthHeader = typeof req.headers?.authorization === "string" && req.headers.authorization.trim().length > 0;
+		res.status(401).json({ error: hasAuthHeader ? "Unauthorized (401): Invalid or expired Supabase access token." : "Unauthorized (401): Missing authentication token. Please sign in as admin or super_admin." });
+		return false;
+	}
+	const effectiveRole = String(req.resolvedRole || req.user.role || "unknown").toLowerCase().trim();
+	res.status(403).json({ error: `Forbidden (403): Insufficient role '${effectiveRole}'. Roles 'admin' or 'super_admin' are required.` });
 	return false;
 }
 apiRouter.get("/admin/questions", (req, res) => {
@@ -50712,7 +50801,7 @@ apiRouter.post("/admin/content/import-publish", (req, res) => {
 	}
 });
 apiRouter.get("/admin/ai-candidates", async (req, res) => {
-	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	if (!verifyAdminRouteAuth(req, res)) return;
 	try {
 		const { status, grade, subject, limit } = req.query;
 		const candidates = await getAICandidates({
@@ -50727,7 +50816,7 @@ apiRouter.get("/admin/ai-candidates", async (req, res) => {
 	}
 });
 apiRouter.post("/admin/ai-candidates/:id/review", async (req, res) => {
-	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	if (!verifyAdminRouteAuth(req, res)) return;
 	const id = paramStr(req.params.id);
 	const { action, reason } = req.body || {};
 	if (action !== "APPROVE" && action !== "REJECT" && action !== "ARCHIVE") return res.status(400).json({ error: "Action must be APPROVE, REJECT, or ARCHIVE." });
@@ -50743,7 +50832,7 @@ apiRouter.post("/admin/ai-candidates/:id/review", async (req, res) => {
 	}
 });
 apiRouter.post("/admin/ai-candidates/:id/publish", async (req, res) => {
-	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	if (!verifyAdminRouteAuth(req, res)) return;
 	const id = paramStr(req.params.id);
 	try {
 		const result = await publishAICandidate(id, req.user?.id || "admin");
@@ -50754,7 +50843,7 @@ apiRouter.post("/admin/ai-candidates/:id/publish", async (req, res) => {
 	}
 });
 apiRouter.get("/admin/ai-gaps", (req, res) => {
-	if (!checkIsAdmin(req) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Access denied: Admin role required." });
+	if (!verifyAdminRouteAuth(req, res)) return;
 	const { grade, subject, threshold } = req.query;
 	const gaps = detectContentGaps({
 		gradeFilter: grade ? Number(grade) : void 0,
@@ -50998,33 +51087,53 @@ function safeCompareCronSecret(expected, candidate) {
 	return crypto.timingSafeEqual(expectedBuf, candidateBuf);
 }
 /**
-* Verifies caller authorization for /jobs/* and /cron/* routes.
-* Vercel Cron initiates HTTP GET with `Authorization: Bearer <CRON_SECRET>`.
-* Strictly requires a configured CRON_SECRET and valid credentials (never logs the secret).
+* Verifies caller authorization for routes that accept EITHER:
+*   1. A scheduled cron shared secret (`Authorization: Bearer <CRON_SECRET>` or `x-cron-secret: <CRON_SECRET>`, compared in constant time), OR
+*   2. A verified Supabase user session whose looked-up role is `admin` or `super_admin`.
+*
+* Returns:
+*   - 401 Unauthorized (with distinct message) when auth credentials are missing or invalid/expired
+*   - 403 Forbidden (with distinct message) when the user is authenticated but has an insufficient role
 */
-function verifyCronJobAuth(req, res) {
+function verifyAdminOrCronAuth(req, res) {
 	const cronSecret = (process.env.CRON_SECRET || "").trim();
-	if (!cronSecret) {
-		res.status(401).json({ error: "Unauthorized: CRON_SECRET is not configured on the server." });
-		return false;
-	}
 	const authHeader = typeof req.headers?.authorization === "string" ? req.headers.authorization.trim() : "";
 	const bearerSecret = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
 	const rawXSecret = req.headers?.["x-cron-secret"];
 	const headerSecret = typeof rawXSecret === "string" ? rawXSecret.trim() : "";
-	const isBearerValid = bearerSecret.length > 0 && safeCompareCronSecret(cronSecret, bearerSecret);
-	const isXHeaderValid = headerSecret.length > 0 && safeCompareCronSecret(cronSecret, headerSecret);
-	if (process.env.NODE_ENV === "production") {
-		if (!isBearerValid && !isXHeaderValid) {
-			res.status(401).json({ error: "Unauthorized: Authorization: Bearer CRON_SECRET is required in production." });
-			return false;
-		}
-		return true;
+	const isBearerCronValid = Boolean(cronSecret && bearerSecret.length > 0 && safeCompareCronSecret(cronSecret, bearerSecret));
+	const isXHeaderCronValid = Boolean(cronSecret && headerSecret.length > 0 && safeCompareCronSecret(cronSecret, headerSecret));
+	if (isBearerCronValid || isXHeaderCronValid) return {
+		authorized: true,
+		triggerSource: "CRON_WEEKLY"
+	};
+	if (req.user) {
+		if (checkIsAdmin(req)) return {
+			authorized: true,
+			triggerSource: "ADMIN_MANUAL"
+		};
+		const effectiveRole = String(req.resolvedRole || req.user.role || "unknown").toLowerCase().trim();
+		res.status(403).json({ error: `Forbidden (403): Insufficient role '${effectiveRole}'. Roles 'admin' or 'super_admin' are required.` });
+		return { authorized: false };
 	}
-	if (isBearerValid || isXHeaderValid) return true;
-	if (!bearerSecret && !headerSecret && req.user?.role === "ADMIN") return true;
-	res.status(401).json({ error: "Unauthorized: Valid CRON_SECRET credentials required." });
-	return false;
+	if (headerSecret.length > 0) {
+		res.status(401).json({ error: cronSecret ? "Unauthorized (401): Invalid x-cron-secret header." : "Unauthorized (401): CRON_SECRET is not configured on the server." });
+		return { authorized: false };
+	}
+	if (bearerSecret.length > 0) {
+		res.status(401).json({ error: cronSecret ? "Unauthorized (401): Invalid or expired Bearer token (failed Supabase token verification and did not match CRON_SECRET)." : "Unauthorized (401): Invalid or expired Bearer token (and CRON_SECRET is not configured on the server)." });
+		return { authorized: false };
+	}
+	res.status(401).json({ error: "Unauthorized (401): Missing authentication. Provide Authorization: Bearer <supabase_access_token> (admin/super_admin) or valid CRON_SECRET." });
+	return { authorized: false };
+}
+/**
+* Verifies caller authorization for /jobs/* and /cron/* routes.
+* Vercel Cron initiates HTTP GET with `Authorization: Bearer <CRON_SECRET>`.
+* Also permits authenticated `admin` / `super_admin` users.
+*/
+function verifyCronJobAuth(req, res) {
+	return verifyAdminOrCronAuth(req, res).authorized;
 }
 var handleNightlyMaintenance = async (req, res) => {
 	if (!verifyCronJobAuth(req, res)) return;
@@ -51086,18 +51195,15 @@ var handleCronMaintenance = async (req, res) => {
 apiRouter.get("/cron/maintenance", handleCronMaintenance);
 apiRouter.post("/cron/maintenance", handleCronMaintenance);
 var handleAiQuestionGeneration = async (req, res) => {
-	if (!verifyCronJobAuth(req, res)) return;
-	const cronSecret = (process.env.CRON_SECRET || "").trim();
-	const authHeader = typeof req.headers?.authorization === "string" ? req.headers.authorization.trim() : "";
-	const bearerSecret = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
-	const hasValidCronSecret = Boolean(cronSecret && safeCompareCronSecret(cronSecret, bearerSecret));
+	const authCheck = verifyAdminOrCronAuth(req, res);
+	if (!authCheck.authorized) return;
 	const maxQuestionsRaw = req.body?.maxQuestions ?? req.query?.maxQuestions;
 	const maxQuestions = typeof maxQuestionsRaw === "number" ? maxQuestionsRaw : maxQuestionsRaw ? parseInt(String(maxQuestionsRaw), 10) : 20;
 	const mockModeRaw = req.body?.mockMode ?? req.query?.mockMode;
 	const mockMode = mockModeRaw === true || mockModeRaw === "true";
 	try {
 		const result = await executeScheduledQuestionGeneration({
-			triggerSource: hasValidCronSecret ? "CRON_WEEKLY" : "ADMIN_MANUAL",
+			triggerSource: authCheck.triggerSource || "ADMIN_MANUAL",
 			maxQuestions: typeof maxQuestions === "number" ? Math.min(maxQuestions, 20) : 20,
 			mockMode: Boolean(mockMode)
 		});

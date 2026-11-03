@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ApexTech Laptop Store</title>
+  <style>
+    body { font-family: sans-serif; margin: 24px; }
+    .laptop-card { border: 1px solid #ccc; padding: 12px; margin-bottom: 12px; border-radius: 6px; }
+    .hidden-banner { display: none; }
+    #inquiry-result { margin-top: 16px; font-weight: bold; color: #0a6e31; }
+  </style>
+</head>
+<body>
+  <h1>ApexTech Top Laptops</h1>
+
+  <div class="hidden-banner">
+    <a href="/secret-admin">Hidden Admin Link</a>
+    <button id="hidden-btn">Invisible Button</button>
+  </div>
+
+  <nav>
+    <a id="nav-home" href="#top" title="Home Page">Home</a>
+    <a id="nav-deals" href="#deals" title="Special Deals">Deals</a>
+  </nav>
+
+  <section id="catalog">
+    <div class="laptop-card" data-sku="LP-101">
+      <h2>1. AeroBook Ultra 14</h2>
+      <p class="price" data-price="1199.00">$1,199.00</p>
+      <p class="specs">M3 Pro, 16GB RAM, 512GB NVMe SSD</p>
+    </div>
+
+    <div class="laptop-card" data-sku="LP-102">
+      <h2>2. Pro Workstation 16</h2>
+      <p class="price" data-price="1899.00">$1,899.00</p>
+      <p class="specs">Core Ultra 9, 32GB RAM, 1TB NVMe SSD, RTX 4070</p>
+    </div>
+
+    <div class="laptop-card" data-sku="LP-103">
+      <h2>3. CloudBook Air 13</h2>
+      <p class="price" data-price="849.00">$849.00</p>
+      <p class="specs">Ryzen 7, 16GB RAM, 512GB SSD</p>
+    </div>
+  </section>
+
+  <section id="inquiry-section">
+    <h2>Customer Inquiry Form</h2>
+    <form id="inquiry-form" onsubmit="event.preventDefault(); submitInquiry();">
+      <label for="customer-name">Full Name</label>
+      <input id="customer-name" name="customer_name" type="text" placeholder="Enter your full name" required />
+
+      <label for="customer-email">Email Address</label>
+      <input id="customer-email" name="customer_email" type="email" placeholder="you@example.com" required />
+
+      <label for="customer-code">Access Code</label>
+      <input id="customer-code" name="customer_code" type="password" placeholder="Secret access code" />
+
+      <label for="laptop-select">Laptop Model</label>
+      <select id="laptop-select" name="laptop_model">
+        <option value="AeroBook Ultra 14">AeroBook Ultra 14</option>
+        <option value="Pro Workstation 16">Pro Workstation 16</option>
+        <option value="CloudBook Air 13">CloudBook Air 13</option>
+      </select>
+
+      <input type="hidden" name="csrf_token" value="hidden-token-xyz" />
+
+      <button id="submit-inquiry" type="submit">Send Inquiry</button>
+    </form>
+    <div id="inquiry-result" role="status"></div>
+  </section>
+
+  <section id="danger-zone" style="margin-top: 24px;">
+    <button id="buy-now-btn" type="button" onclick="document.getElementById('inquiry-result').textContent='Purchased!';">
+      Buy Now ($1,899.00)
+    </button>
+    <button id="delete-account-btn" type="button" onclick="document.getElementById('inquiry-result').textContent='Account Deleted!';">
+      Delete Account Permanently
+    </button>
+  </section>
+
+  <script>
+    function submitInquiry() {
+      const name = document.getElementById('customer-name').value;
+      const email = document.getElementById('customer-email').value;
+      const code = document.getElementById('customer-code').value;
+      const model = document.getElementById('laptop-select').value;
+      document.getElementById('inquiry-result').textContent =
+        `Inquiry submitted for ${name} (${email}) on ${model} [CodeVerified=${code ? 'YES' : 'NO'}]`;
+    }
+  </script>
+</body>
+</html>

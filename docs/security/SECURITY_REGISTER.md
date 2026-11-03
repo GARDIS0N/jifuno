@@ -275,3 +275,26 @@
 - **Residual Risk**: Low. Requires configuring `VERCEL_TEAM_SLUG` in Vercel project environment variables.
 - **Verification Date**: 2026-10-31
 
+---
+
+### SEC-013: Admin AI Review Queue Missing Bearer Token & `super_admin` / `CRON_SECRET` Dual-Auth Separation
+- **Finding ID**: `SEC-013`
+- **Discovery Date**: 2026-11-03
+- **Severity**: **P1 — High**
+- **Affected Component**: `src/services/adminService.ts`, `server/authMiddleware.ts`, `server/apiRouter.ts`, `server/routePolicy.ts`
+- **Evidence & Reproduction**:
+  1. In `src/services/adminService.ts`, `triggerAIGeneration()`, `getAICandidates()`, `getContentGaps()`, `reviewAICandidate()`, and `publishAICandidate()` called `fetch(...)` without attaching `Authorization: Bearer <session.access_token>`, causing admin requests to arrive unauthenticated.
+  2. In `server/authMiddleware.ts`, `toAppRole()` and `resolveTrustedAppRole()` checked `=== 'admin'` without accepting `'super_admin'` explicitly, and lacked a service-role fallback if RLS blocked profile/role reads.
+  3. In `server/apiRouter.ts`, `verifyCronJobAuth()` in `production` mode only accepted `CRON_SECRET` and rejected authenticated `admin`/`super_admin` sessions on `/api/jobs/ai-question-generation`, returning an ambiguous 401 message instead of distinguishing 401 (missing/invalid credentials) from 403 (insufficient role).
+- **Potential Impact**: Legitimate `super_admin` operators were blocked with 401 when triggering AI question runs or refreshing the AI Review Queue in production, while ambiguous status codes obscured whether failures were caused by missing tokens, invalid tokens, or insufficient privileges.
+- **Recommended Remediation**:
+  - Updated `AdminService` (`src/services/adminService.ts`) to attach `Authorization: Bearer <session.access_token>` on all 5 `/api/admin/ai-*` and `/api/jobs/ai-question-generation` requests without ever exposing `CRON_SECRET` in client code.
+  - Updated `server/authMiddleware.ts` (`isAdminRole`, `resolveTrustedAppRole`, `resolveSpecificRoleName`) to accept both `admin` and `super_admin` roles verified via Supabase (`auth.getUser(token)` + `profiles` / `admin_roles` lookup with service-role fallback).
+  - Updated `verifyAdminOrCronAuth` and `verifyAdminRouteAuth` (`server/apiRouter.ts`, `server/routePolicy.ts`) to preserve constant-time `CRON_SECRET` comparison (`Authorization: Bearer` or `x-cron-secret`) while accepting verified `admin`/`super_admin` tokens and returning distinct 401 vs 403 responses.
+- **Owner**: Lead Security / Backend Engineer
+- **Status**: **RESOLVED**
+- **Regression-Test Evidence**: `test/ai-question-generation.test.ts`, `test/step6-scheduled-jobs.test.ts`, `test/route-policy.test.ts`, `test/blocking-security-corrections.test.ts`.
+- **Residual Risk**: Low. Requires `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `CRON_SECRET` configured in Vercel.
+- **Verification Date**: 2026-11-03
+
+

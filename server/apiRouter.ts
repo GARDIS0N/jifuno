@@ -17,7 +17,7 @@ import {
 } from '../src/utils/learningEngine.js';
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
-import { authMiddleware } from './authMiddleware.js';
+import { authMiddleware, isAdminRole } from './authMiddleware.js';
 import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
 import { runAllScheduledJobs } from './cronJobs.js';
 import { monitoringService } from './monitoring.js';
@@ -1662,8 +1662,39 @@ function checkIsAdmin(): boolean;
 function checkIsAdmin(req: Request): boolean;
 function checkIsAdmin(req?: Request): boolean {
   if (req?.user) {
-    return req.user.role === 'ADMIN';
+    return (
+      req.user.role === 'ADMIN' ||
+      isAdminRole(req.resolvedRole) ||
+      isAdminRole(req.user.role)
+    );
   }
+  return false;
+}
+
+/**
+ * Verifies admin authentication ('admin' or 'super_admin') for admin endpoints.
+ * Returns 401 for missing/invalid authentication and 403 for insufficient role,
+ * with distinct error messages.
+ */
+export function verifyAdminRouteAuth(req: Request, res: Response): boolean {
+  if (checkIsAdmin(req) || isDemoAuthEnabled()) {
+    return true;
+  }
+
+  if (!req.user) {
+    const hasAuthHeader = typeof req.headers?.authorization === 'string' && req.headers.authorization.trim().length > 0;
+    res.status(401).json({
+      error: hasAuthHeader
+        ? 'Unauthorized (401): Invalid or expired Supabase access token.'
+        : 'Unauthorized (401): Missing authentication token. Please sign in as admin or super_admin.'
+    });
+    return false;
+  }
+
+  const effectiveRole = String(req.resolvedRole || req.user.role || 'unknown').toLowerCase().trim();
+  res.status(403).json({
+    error: `Forbidden (403): Insufficient role '${effectiveRole}'. Roles 'admin' or 'super_admin' are required.`
+  });
   return false;
 }
 
@@ -1787,9 +1818,7 @@ apiRouter.post('/admin/content/import-publish', (req: Request, res: Response) =>
 // AI Question Engine: Review Queue, Candidates, & Gap Analytics
 // -------------------------------------------------------------
 apiRouter.get('/admin/ai-candidates', async (req: Request, res: Response) => {
-  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
-    return res.status(403).json({ error: 'Access denied: Admin role required.' });
-  }
+  if (!verifyAdminRouteAuth(req, res)) return;
 
   try {
     const { status, grade, subject, limit } = req.query;
@@ -1806,9 +1835,7 @@ apiRouter.get('/admin/ai-candidates', async (req: Request, res: Response) => {
 });
 
 apiRouter.post('/admin/ai-candidates/:id/review', async (req: Request, res: Response) => {
-  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
-    return res.status(403).json({ error: 'Access denied: Admin role required.' });
-  }
+  if (!verifyAdminRouteAuth(req, res)) return;
 
   const id = paramStr(req.params.id);
   const { action, reason } = req.body || {};
@@ -1829,9 +1856,7 @@ apiRouter.post('/admin/ai-candidates/:id/review', async (req: Request, res: Resp
 });
 
 apiRouter.post('/admin/ai-candidates/:id/publish', async (req: Request, res: Response) => {
-  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
-    return res.status(403).json({ error: 'Access denied: Admin role required.' });
-  }
+  if (!verifyAdminRouteAuth(req, res)) return;
 
   const id = paramStr(req.params.id);
   try {
@@ -1846,9 +1871,7 @@ apiRouter.post('/admin/ai-candidates/:id/publish', async (req: Request, res: Res
 });
 
 apiRouter.get('/admin/ai-gaps', (req: Request, res: Response) => {
-  if (!checkIsAdmin(req) && !isDemoAuthEnabled()) {
-    return res.status(403).json({ error: 'Access denied: Admin role required.' });
-  }
+  if (!verifyAdminRouteAuth(req, res)) return;
 
   const { grade, subject, threshold } = req.query;
   const gaps = detectContentGaps({
@@ -2136,17 +2159,22 @@ function safeCompareCronSecret(expected: string, candidate: string): boolean {
   return crypto.timingSafeEqual(expectedBuf, candidateBuf);
 }
 
+export interface AdminOrCronAuthResult {
+  authorized: boolean;
+  triggerSource?: 'CRON_WEEKLY' | 'ADMIN_MANUAL';
+}
+
 /**
- * Verifies caller authorization for /jobs/* and /cron/* routes.
- * Vercel Cron initiates HTTP GET with `Authorization: Bearer <CRON_SECRET>`.
- * Strictly requires a configured CRON_SECRET and valid credentials (never logs the secret).
+ * Verifies caller authorization for routes that accept EITHER:
+ *   1. A scheduled cron shared secret (`Authorization: Bearer <CRON_SECRET>` or `x-cron-secret: <CRON_SECRET>`, compared in constant time), OR
+ *   2. A verified Supabase user session whose looked-up role is `admin` or `super_admin`.
+ *
+ * Returns:
+ *   - 401 Unauthorized (with distinct message) when auth credentials are missing or invalid/expired
+ *   - 403 Forbidden (with distinct message) when the user is authenticated but has an insufficient role
  */
-export function verifyCronJobAuth(req: Request, res: Response): boolean {
+export function verifyAdminOrCronAuth(req: Request, res: Response): AdminOrCronAuthResult {
   const cronSecret = (process.env.CRON_SECRET || '').trim();
-  if (!cronSecret) {
-    res.status(401).json({ error: 'Unauthorized: CRON_SECRET is not configured on the server.' });
-    return false;
-  }
 
   const authHeader = typeof req.headers?.authorization === 'string'
     ? req.headers.authorization.trim()
@@ -2161,28 +2189,58 @@ export function verifyCronJobAuth(req: Request, res: Response): boolean {
     ? rawXSecret.trim()
     : '';
 
-  const isBearerValid = bearerSecret.length > 0 && safeCompareCronSecret(cronSecret, bearerSecret);
-  const isXHeaderValid = headerSecret.length > 0 && safeCompareCronSecret(cronSecret, headerSecret);
+  // 1. Constant-time CRON_SECRET verification (Authorization: Bearer or x-cron-secret)
+  const isBearerCronValid = Boolean(cronSecret && bearerSecret.length > 0 && safeCompareCronSecret(cronSecret, bearerSecret));
+  const isXHeaderCronValid = Boolean(cronSecret && headerSecret.length > 0 && safeCompareCronSecret(cronSecret, headerSecret));
 
-  if (process.env.NODE_ENV === 'production') {
-    if (!isBearerValid && !isXHeaderValid) {
-      res.status(401).json({ error: 'Unauthorized: Authorization: Bearer CRON_SECRET is required in production.' });
-      return false;
+  if (isBearerCronValid || isXHeaderCronValid) {
+    return { authorized: true, triggerSource: 'CRON_WEEKLY' };
+  }
+
+  // 2. Verified Supabase user session check (accepts roles 'admin' and 'super_admin')
+  if (req.user) {
+    if (checkIsAdmin(req)) {
+      return { authorized: true, triggerSource: 'ADMIN_MANUAL' };
     }
-    return true;
+    const effectiveRole = String(req.resolvedRole || req.user.role || 'unknown').toLowerCase().trim();
+    res.status(403).json({
+      error: `Forbidden (403): Insufficient role '${effectiveRole}'. Roles 'admin' or 'super_admin' are required.`
+    });
+    return { authorized: false };
   }
 
-  if (isBearerValid || isXHeaderValid) {
-    return true;
+  // 3. Missing or invalid credentials -> 401 with distinct diagnostic message
+  if (headerSecret.length > 0) {
+    res.status(401).json({
+      error: cronSecret
+        ? 'Unauthorized (401): Invalid x-cron-secret header.'
+        : 'Unauthorized (401): CRON_SECRET is not configured on the server.'
+    });
+    return { authorized: false };
   }
 
-  // Allow explicitly authenticated ADMIN user object in non-production only when no invalid secret was supplied
-  if (!bearerSecret && !headerSecret && req.user?.role === 'ADMIN') {
-    return true;
+  if (bearerSecret.length > 0) {
+    res.status(401).json({
+      error: cronSecret
+        ? 'Unauthorized (401): Invalid or expired Bearer token (failed Supabase token verification and did not match CRON_SECRET).'
+        : 'Unauthorized (401): Invalid or expired Bearer token (and CRON_SECRET is not configured on the server).'
+    });
+    return { authorized: false };
   }
 
-  res.status(401).json({ error: 'Unauthorized: Valid CRON_SECRET credentials required.' });
-  return false;
+  res.status(401).json({
+    error: 'Unauthorized (401): Missing authentication. Provide Authorization: Bearer <supabase_access_token> (admin/super_admin) or valid CRON_SECRET.'
+  });
+  return { authorized: false };
+}
+
+/**
+ * Verifies caller authorization for /jobs/* and /cron/* routes.
+ * Vercel Cron initiates HTTP GET with `Authorization: Bearer <CRON_SECRET>`.
+ * Also permits authenticated `admin` / `super_admin` users.
+ */
+export function verifyCronJobAuth(req: Request, res: Response): boolean {
+  return verifyAdminOrCronAuth(req, res).authorized;
 }
 
 // Nightly Maintenance Job: Refresh failure rate view and expire old review items (GET & POST)
@@ -2248,12 +2306,8 @@ apiRouter.post('/cron/maintenance', handleCronMaintenance);
 
 // Production Scheduled AI Question Generation Endpoint (GET & POST)
 const handleAiQuestionGeneration = async (req: Request, res: Response) => {
-  if (!verifyCronJobAuth(req, res)) return;
-
-  const cronSecret = (process.env.CRON_SECRET || '').trim();
-  const authHeader = typeof req.headers?.authorization === 'string' ? req.headers.authorization.trim() : '';
-  const bearerSecret = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-  const hasValidCronSecret = Boolean(cronSecret && safeCompareCronSecret(cronSecret, bearerSecret));
+  const authCheck = verifyAdminOrCronAuth(req, res);
+  if (!authCheck.authorized) return;
 
   const maxQuestionsRaw = req.body?.maxQuestions ?? req.query?.maxQuestions;
   const maxQuestions = typeof maxQuestionsRaw === 'number'
@@ -2265,7 +2319,7 @@ const handleAiQuestionGeneration = async (req: Request, res: Response) => {
 
   try {
     const result = await executeScheduledQuestionGeneration({
-      triggerSource: hasValidCronSecret ? 'CRON_WEEKLY' : 'ADMIN_MANUAL',
+      triggerSource: authCheck.triggerSource || 'ADMIN_MANUAL',
       maxQuestions: typeof maxQuestions === 'number' ? Math.min(maxQuestions, 20) : 20,
       mockMode: Boolean(mockMode)
     });

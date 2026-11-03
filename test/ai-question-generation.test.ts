@@ -26,6 +26,7 @@ import {
 } from '../server/ai/scheduledGenerationJob.js';
 import { cbeDb } from '../server/cbeDb.js';
 import { apiRouter } from '../server/apiRouter.js';
+import { resolveTrustedAppRole, isAdminRole } from '../server/authMiddleware.js';
 
 console.log('===========================================================');
 console.log('🧪 JIFUNO: AI QUESTION GENERATION ENGINE TEST SUITE');
@@ -44,7 +45,13 @@ function assert(condition: boolean, msg: string) {
   }
 }
 
-async function invokeRouter(pathStr: string, method: 'GET' | 'POST', headers: Record<string, string> = {}, body: any = {}) {
+async function invokeRouter(
+  pathStr: string,
+  method: 'GET' | 'POST',
+  headers: Record<string, string> = {},
+  body: any = {},
+  extras: { user?: any; resolvedRole?: string } = {}
+) {
   return new Promise<{ status: number; body: any }>((resolve) => {
     let resolvedStatus = 200;
     let bodyData: any = null;
@@ -54,7 +61,9 @@ async function invokeRouter(pathStr: string, method: 'GET' | 'POST', headers: Re
       url: pathStr,
       headers: { ...headers },
       body,
-      query: {}
+      query: {},
+      ...(extras.user ? { user: extras.user } : {}),
+      ...(extras.resolvedRole ? { resolvedRole: extras.resolvedRole } : {})
     };
 
     const res: any = {
@@ -447,19 +456,59 @@ async function runTests() {
     process.env.NODE_ENV = 'production';
     process.env.CRON_SECRET = 'cron-secret-guard-token-test';
 
-    // 1. Unauthenticated request in production -> 401
+    // 1. Unauthenticated request in production -> 401 with distinct missing-auth message
     const unauthRes = await invokeRouter('/jobs/ai-question-generation', 'GET');
     assert(unauthRes.status === 401, 'Rejects unauthenticated scheduled invocation in production (401)');
+    assert(String(unauthRes.body?.error || '').includes('Missing authentication'), '401 message clearly indicates missing authentication');
 
-    // 2. Bad secret header -> 401
+    // 2. Bad secret / invalid Bearer token -> 401 with distinct invalid-token message
     const badSecretRes = await invokeRouter(
       '/jobs/ai-question-generation',
       'GET',
       { authorization: 'Bearer wrong-secret' }
     );
     assert(badSecretRes.status === 401, 'Rejects invalid cron secret header (401)');
+    assert(String(badSecretRes.body?.error || '').includes('Invalid or expired'), '401 message clearly indicates invalid/expired token');
+    assert(unauthRes.body?.error !== badSecretRes.body?.error, 'Missing auth and invalid token have distinct 401 messages');
 
-    // 3. Valid Bearer secret header -> 200
+    // 3. Authenticated user with insufficient role (e.g. learner / support) -> 403 Forbidden with distinct message
+    const insufficientRoleRes = await invokeRouter(
+      '/jobs/ai-question-generation',
+      'POST',
+      {},
+      { mockMode: true },
+      { user: { id: 'usr-student-1', role: 'STUDENT' }, resolvedRole: 'learner' }
+    );
+    assert(insufficientRoleRes.status === 403, 'Returns 403 Forbidden when authenticated user has insufficient role');
+    assert(
+      String(insufficientRoleRes.body?.error || '').includes("Insufficient role 'learner'") &&
+      String(insufficientRoleRes.body?.error || '').includes("'admin' or 'super_admin'"),
+      '403 message clearly identifies insufficient role vs 401 auth failure'
+    );
+
+    // 4. Authenticated super_admin user -> 200 OK in production
+    const superAdminRes = await invokeRouter(
+      '/jobs/ai-question-generation',
+      'POST',
+      {},
+      { mockMode: true, maxQuestions: 2 },
+      { user: { id: 'usr-super-admin', role: 'ADMIN' }, resolvedRole: 'super_admin' }
+    );
+    assert(superAdminRes.status === 200 && superAdminRes.body?.success === true, 'Accepts authenticated super_admin user in production (200)');
+
+    // 5. Authenticated admin user -> 200 OK even when CRON_SECRET is unset
+    delete process.env.CRON_SECRET;
+    const adminNoCronRes = await invokeRouter(
+      '/jobs/ai-question-generation',
+      'POST',
+      {},
+      { mockMode: true, maxQuestions: 2 },
+      { user: { id: 'usr-admin', role: 'ADMIN' }, resolvedRole: 'admin' }
+    );
+    assert(adminNoCronRes.status === 200 && adminNoCronRes.body?.success === true, 'Accepts authenticated admin user even when CRON_SECRET is not set');
+    process.env.CRON_SECRET = 'cron-secret-guard-token-test';
+
+    // 6. Valid Bearer CRON_SECRET header -> 200 OK
     const validSecretRes = await invokeRouter(
       '/jobs/ai-question-generation',
       'POST',
@@ -468,6 +517,37 @@ async function runTests() {
     );
     assert(validSecretRes.status === 200, 'Accepts valid Authorization: Bearer CRON_SECRET for generation trigger');
     assert(validSecretRes.body?.success === true, 'Trigger execution completes successfully with valid secret');
+
+    // 7. Valid x-cron-secret header -> 200 OK
+    const validXHeaderRes = await invokeRouter(
+      '/jobs/ai-question-generation',
+      'POST',
+      { 'x-cron-secret': 'cron-secret-guard-token-test' },
+      { mockMode: true, maxQuestions: 2 }
+    );
+    assert(validXHeaderRes.status === 200 && validXHeaderRes.body?.success === true, 'Accepts valid x-cron-secret header for generation trigger');
+
+    // 8. Verify role resolution helpers accept both 'admin' and 'super_admin'
+    assert(isAdminRole('admin') && isAdminRole('super_admin') && !isAdminRole('support'), 'isAdminRole accepts admin and super_admin only');
+    assert(
+      resolveTrustedAppRole({ dbProfileRole: 'super_admin' }) === 'ADMIN' &&
+      resolveTrustedAppRole({ adminRole: 'super_admin' }) === 'ADMIN' &&
+      resolveTrustedAppRole({ adminRole: 'admin' }) === 'ADMIN',
+      'resolveTrustedAppRole resolves both admin and super_admin to ADMIN'
+    );
+
+    // 9. Verify frontend adminService sends Authorization: Bearer <token> and never references CRON_SECRET
+    const adminServiceSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/services/adminService.ts'), 'utf8');
+    assert(
+      adminServiceSrc.includes('Authorization = `Bearer ${session.access_token}`') &&
+      adminServiceSrc.includes('await this.getAuthHeaders'),
+      'Frontend adminService attaches Supabase session access_token as Authorization: Bearer <token>'
+    );
+    assert(
+      !adminServiceSrc.includes('process.env.CRON_SECRET') &&
+      !adminServiceSrc.includes('VITE_CRON_SECRET'),
+      'Frontend adminService does not hardcode or expose CRON_SECRET in client code'
+    );
 
     // Restore env
     process.env.NODE_ENV = savedEnv;

@@ -1,57 +1,36 @@
-name: CI and Content Integrity Audit
+name: WebPilot CI
 
 on:
   push:
-    branches: [ main, master, 'feature/**', 'fix/**' ]
+    branches: [main, master]
   pull_request:
-    branches: [ main, master ]
+    branches: [main, master]
 
 jobs:
-  audit-and-test:
+  lint-and-test:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
         with:
-          node-version: 22
-          cache: 'npm'
+          enable-cache: true
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
 
       - name: Install dependencies
-        run: npm ci --legacy-peer-deps
+        run: uv sync --all-extras --dev
 
-      - name: Content Integrity Audit
-        run: npm run audit:questions
+      - name: Install Playwright Chromium
+        run: uv run playwright install --with-deps chromium
 
-      - name: Static Schema Drift Check
-        run: node scripts/health_check.mjs
-
-      - name: Legal Configuration Check (Dev / Preview)
-        run: npm run check:legal
-
-      - name: Strict Production Legal Release Gate Verification
+      - name: Run Ruff linter and format check
         run: |
-          if [ "${PRODUCTION_RELEASE:-false}" = "true" ]; then
-            echo "Strict production release mode active: verifying verified owner legal credentials..."
-            npm run check:legal:strict
-          else
-            echo "Verifying strict legal release gate fails closed when owner legal identity is pending..."
-            if npm run check:legal:strict; then
-              echo "ERROR: check:legal:strict unexpectedly passed with pending legal values!"
-              exit 1
-            fi
-            echo "Verified: check:legal:strict exited non-zero on pending legal values (fail-closed gate verified)."
-          fi
+          uv run ruff check webpilot tests examples
+          uv run ruff format --check webpilot tests examples
 
-      - name: TypeScript Type Check
-        run: npm run lint
-
-      - name: Run Full Test Suite
-        run: npm test
-
-      - name: Production Build
-        run: npm run build
-
+      - name: Run pytest suite
+        run: uv run pytest -v

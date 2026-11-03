@@ -178,11 +178,24 @@ export function enforceRoutePolicy(req: Request, res: Response, next: NextFuncti
       if (!req.user) return res.status(401).json({ error: 'Authentication required' });
       if (req.user.role === 'TEACHER' || req.user.role === 'ADMIN') return next();
       return res.status(403).json({ error: 'Teacher access required' });
-    case 'admin':
+    case 'admin': {
       if (demo) return next();
-      if (!req.user) return res.status(401).json({ error: 'Authentication required' });
-      if (req.user.role === 'ADMIN') return next();
-      return res.status(403).json({ error: 'Admin access required' });
+      if (!req.user) {
+        const hasAuthHeader = typeof req.headers?.authorization === 'string' && req.headers.authorization.trim().length > 0;
+        return res.status(401).json({
+          error: hasAuthHeader
+            ? 'Unauthorized (401): Invalid or expired Supabase access token.'
+            : 'Unauthorized (401): Missing authentication token. Please sign in as admin or super_admin.'
+        });
+      }
+      const effectiveRole = String(req.resolvedRole || req.user.role || '').toLowerCase().trim();
+      if (effectiveRole === 'admin' || effectiveRole === 'super_admin' || req.user.role === 'ADMIN') {
+        return next();
+      }
+      return res.status(403).json({
+        error: `Forbidden (403): Insufficient role '${effectiveRole || 'unknown'}'. Roles 'admin' or 'super_admin' are required.`
+      });
+    }
     default:
       return res.status(403).json({ error: 'Route not permitted' });
   }

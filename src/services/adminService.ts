@@ -5,7 +5,7 @@
  * Never uses service keys in the client.
  */
 
-import { supabase, isSupabaseConfigured } from './supabaseClient.js';
+import { supabase, isSupabaseConfigured, getSession } from './supabaseClient.js';
 import { Question, ContentStatus, QuestionType, DifficultyLevel } from '../types/cbe.js';
 import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
 
@@ -886,6 +886,23 @@ export class AdminService {
   }
 
   /**
+   * Builds request headers including the signed-in admin's Supabase session access token
+   * (`Authorization: Bearer <token>`). Never uses or exposes CRON_SECRET in client code.
+   */
+  private async getAuthHeaders(extraHeaders: Record<string, string> = {}): Promise<Record<string, string>> {
+    const headers: Record<string, string> = { ...extraHeaders };
+    if (isSupabaseConfigured()) {
+      try {
+        const session = await getSession();
+        if (session?.access_token) {
+          headers.Authorization = `Bearer ${session.access_token}`;
+        }
+      } catch (_) {}
+    }
+    return headers;
+  }
+
+  /**
    * Fetches AI question candidates queue
    */
   public async getAICandidates(filter?: { status?: string; grade?: number; subject?: string }): Promise<{ candidates: AdminAICandidateItem[]; error?: AdminServiceError }> {
@@ -895,10 +912,20 @@ export class AdminService {
       if (filter?.grade) params.set('grade', String(filter.grade));
       if (filter?.subject && filter.subject !== 'ALL') params.set('subject', filter.subject);
 
-      const res = await fetch(`/api/admin/ai-candidates?${params.toString()}`);
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/ai-candidates?${params.toString()}`, {
+        headers,
+        credentials: 'same-origin'
+      });
       if (res.ok) {
         const json = await res.json();
         return { candidates: json.candidates || [] };
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        return {
+          candidates: [],
+          error: { isAccessDenied: false, message: errJson.error || `Failed to load AI candidates (HTTP ${res.status})` }
+        };
       }
     } catch (_) {}
 
@@ -910,14 +937,22 @@ export class AdminService {
    */
   public async reviewAICandidate(candidateId: string, action: 'APPROVE' | 'REJECT', reason?: string): Promise<{ success: boolean; candidate?: AdminAICandidateItem; error?: AdminServiceError }> {
     try {
+      const headers = await this.getAuthHeaders({ 'Content-Type': 'application/json' });
       const res = await fetch(`/api/admin/ai-candidates/${candidateId}/review`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
+        credentials: 'same-origin',
         body: JSON.stringify({ action, reason })
       });
       if (res.ok) {
         const json = await res.json();
         return { success: true, candidate: json.candidate };
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        return {
+          success: false,
+          error: { isAccessDenied: false, message: errJson.error || `Failed to update candidate status (HTTP ${res.status})` }
+        };
       }
     } catch (_) {}
     return { success: false, error: { isAccessDenied: false, message: 'Failed to update candidate status' } };
@@ -928,16 +963,18 @@ export class AdminService {
    */
   public async publishAICandidate(candidateId: string): Promise<{ success: boolean; error?: AdminServiceError }> {
     try {
+      const headers = await this.getAuthHeaders({ 'Content-Type': 'application/json' });
       const res = await fetch(`/api/admin/ai-candidates/${candidateId}/publish`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
+        headers,
+        credentials: 'same-origin'
       });
       if (res.ok) {
         const json = await res.json();
         return { success: json.success };
       } else {
         const errJson = await res.json().catch(() => ({}));
-        return { success: false, error: { isAccessDenied: false, message: errJson.error || 'Failed to publish' } };
+        return { success: false, error: { isAccessDenied: false, message: errJson.error || `Failed to publish (HTTP ${res.status})` } };
       }
     } catch (_) {}
     return { success: false, error: { isAccessDenied: false, message: 'Network error publishing candidate' } };
@@ -948,10 +985,20 @@ export class AdminService {
    */
   public async getContentGaps(): Promise<{ report: AdminContentGapReport | null; error?: AdminServiceError }> {
     try {
-      const res = await fetch('/api/admin/ai-gaps');
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/ai-gaps', {
+        headers,
+        credentials: 'same-origin'
+      });
       if (res.ok) {
         const json = await res.json();
         return { report: json };
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        return {
+          report: null,
+          error: { isAccessDenied: false, message: errJson.error || `Failed to load content gaps (HTTP ${res.status})` }
+        };
       }
     } catch (_) {}
     return { report: null };
@@ -962,16 +1009,18 @@ export class AdminService {
    */
   public async triggerAIGeneration(mockMode?: boolean): Promise<{ success: boolean; message?: string; error?: AdminServiceError }> {
     try {
+      const headers = await this.getAuthHeaders({ 'Content-Type': 'application/json' });
       const res = await fetch('/api/jobs/ai-question-generation', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
+        credentials: 'same-origin',
         body: JSON.stringify({ maxQuestions: 20, mockMode })
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (res.ok && json.success) {
         return { success: true, message: json.skipped ? json.reason : `Batch run complete. Generated: ${json.runResult?.generation?.totalGenerated || 0}, Passed: ${json.runResult?.generation?.totalPassed || 0}` };
       } else {
-        return { success: false, error: { isAccessDenied: false, message: json.error || 'Run failed' } };
+        return { success: false, error: { isAccessDenied: false, message: json.error || `Run failed (HTTP ${res.status})` } };
       }
     } catch (err: any) {
       return { success: false, error: { isAccessDenied: false, message: err.message } };

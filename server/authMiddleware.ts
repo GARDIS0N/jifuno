@@ -13,8 +13,18 @@ declare global {
       parentProfile?: ParentProfile;
       teacherProfile?: TeacherProfile;
       supabaseUser?: any;
+      resolvedRole?: string;
+      authError?: 'MISSING_TOKEN' | 'INVALID_TOKEN' | 'SUPABASE_UNCONFIGURED';
     }
   }
+}
+
+export const ACCEPTED_ADMIN_ROLES = ['admin', 'super_admin'] as const;
+
+export function isAdminRole(role?: string | null): boolean {
+  if (!role || typeof role !== 'string') return false;
+  const lower = role.toLowerCase().trim();
+  return lower === 'admin' || lower === 'super_admin';
 }
 
 export function toAppRole(role?: string): UserRole {
@@ -22,12 +32,13 @@ export function toAppRole(role?: string): UserRole {
   const lower = role.toLowerCase().trim();
   if (lower === 'parent') return 'PARENT';
   if (lower === 'teacher') return 'TEACHER';
-  if (lower === 'admin') return 'ADMIN';
+  if (isAdminRole(lower)) return 'ADMIN';
   return 'STUDENT';
 }
 
 export interface TrustedRoleResolutionInput {
   dbProfileRole?: string | null;
+  adminRole?: string | null;
   hasAdminRoleRecord?: boolean;
   appMetadataRole?: string | null;
   userMetadataRole?: string | null;
@@ -37,17 +48,23 @@ export interface TrustedRoleResolutionInput {
  * Resolves the application UserRole from trusted sources only.
  * CRITICAL SECURITY INVARIANT:
  * - 'ADMIN' is ONLY granted when verified by a server-controlled authority:
- *   1. public.profiles.role === 'admin'
- *   2. membership in public.admin_roles (hasAdminRoleRecord === true)
- *   3. auth.users.raw_app_meta_data.role === 'admin' (app_metadata is server-only in Supabase)
+ *   1. public.profiles.role IN ('admin', 'super_admin')
+ *   2. public.admin_roles.role IN ('admin', 'super_admin') (or hasAdminRoleRecord === true)
+ *   3. auth.users.raw_app_meta_data.role IN ('admin', 'super_admin') (app_metadata is server-only in Supabase)
  * - Editable client user_metadata (userMetadataRole) can NEVER grant 'ADMIN'.
  */
 export function resolveTrustedAppRole(input: TrustedRoleResolutionInput): UserRole {
   const dbRole = (input.dbProfileRole || '').toLowerCase().trim();
   const appMetaRole = (input.appMetadataRole || '').toLowerCase().trim();
+  const adminRole = (input.adminRole || '').toLowerCase().trim();
   const userMetaRole = (input.userMetadataRole || '').toLowerCase().trim();
 
-  if (dbRole === 'admin' || input.hasAdminRoleRecord === true || appMetaRole === 'admin') {
+  if (
+    isAdminRole(dbRole) ||
+    isAdminRole(appMetaRole) ||
+    isAdminRole(adminRole) ||
+    (input.hasAdminRoleRecord === true && (!adminRole || isAdminRole(adminRole)))
+  ) {
     return 'ADMIN';
   }
 
@@ -61,6 +78,24 @@ export function resolveTrustedAppRole(input: TrustedRoleResolutionInput): UserRo
   if (userMetaRole === 'parent') return 'PARENT';
   if (userMetaRole === 'teacher') return 'TEACHER';
   return 'STUDENT';
+}
+
+export function resolveSpecificRoleName(input: TrustedRoleResolutionInput): string {
+  const adminRole = (input.adminRole || '').toLowerCase().trim();
+  const dbRole = (input.dbProfileRole || '').toLowerCase().trim();
+  const appMetaRole = (input.appMetadataRole || '').toLowerCase().trim();
+  const userMetaRole = (input.userMetadataRole || '').toLowerCase().trim();
+
+  if (isAdminRole(adminRole)) return adminRole;
+  if (isAdminRole(dbRole)) return dbRole;
+  if (isAdminRole(appMetaRole)) return appMetaRole;
+  if (input.hasAdminRoleRecord === true && !adminRole) return 'admin';
+  if (adminRole) return adminRole;
+  if (dbRole) return dbRole;
+  if (userMetaRole === 'parent' || userMetaRole === 'teacher' || userMetaRole === 'student' || userMetaRole === 'learner') {
+    return userMetaRole;
+  }
+  return 'learner';
 }
 
 export function toDbRole(role: UserRole): 'learner' | 'parent' | 'teacher' | 'admin' {
@@ -79,16 +114,26 @@ function getSupabaseUrl(): string {
 
 function getSupabaseAnonKey(): string {
   return (
-    (typeof process !== 'undefined' ? (process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY) : '') ||
+    (typeof process !== 'undefined'
+      ? (process.env?.VITE_SUPABASE_ANON_KEY || process.env?.SUPABASE_ANON_KEY || process.env?.SUPABASE_SERVICE_ROLE_KEY)
+      : '') ||
+    ''
+  );
+}
+
+function getSupabaseServiceRoleKey(): string {
+  return (
+    (typeof process !== 'undefined' ? process.env?.SUPABASE_SERVICE_ROLE_KEY : '') ||
     ''
   );
 }
 
 export function createScopedSupabaseClient(token?: string): SupabaseClient | null {
-  if (!isSupabaseConfigured()) return null;
   const url = getSupabaseUrl().trim().replace(/^['"]|['"]$/g, '');
   const key = getSupabaseAnonKey().trim().replace(/^['"]|['"]$/g, '');
-  if (!url || !key || !/^https?:\/\//i.test(url)) return null;
+  if (!url || !key || !/^https?:\/\//i.test(url) || url.includes('your-project') || key.includes('your-key') || key.length <= 20) {
+    return null;
+  }
 
   try {
     return createClient(url, key, {
@@ -110,32 +155,62 @@ export function createScopedSupabaseClient(token?: string): SupabaseClient | nul
   }
 }
 
+export function createServiceSupabaseClient(): SupabaseClient | null {
+  const url = getSupabaseUrl().trim().replace(/^['"]|['"]$/g, '');
+  const key = getSupabaseServiceRoleKey().trim().replace(/^['"]|['"]$/g, '');
+  if (!url || !key || !/^https?:\/\//i.test(url) || url.includes('your-project') || key.includes('your-key') || key.length <= 20) {
+    return null;
+  }
+
+  try {
+    return createClient(url, key, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false
+      }
+    });
+  } catch {
+    return null;
+  }
+}
+
 /**
- * Authentication Middleware:
+ *Authentication Middleware:
  * Inspects `req.headers.authorization`. If a Bearer token is present and valid,
- * resolves the Supabase Auth user and their `public.profiles` database record.
- * Attaches `req.user`, `req.studentProfile`, etc.
- * If no token or invalid, passes along without error, allowing route handlers
- * to fall back to the active demo/in-memory session.
+ * resolves the Supabase Auth user and their `public.profiles` and `public.admin_roles` records.
+ * Attaches `req.user`, `req.resolvedRole`, `req.studentProfile`, etc.
+ * If no token or invalid, records `req.authError` and passes along, allowing route handlers
+ * to return distinct 401/403 responses or fall back to demo sessions where appropriate.
  */
 export async function authMiddleware(req: Request, _res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    req.authError = 'MISSING_TOKEN';
     return next();
   }
 
   const token = authHeader.substring(7).trim();
-  if (!token || !isSupabaseConfigured()) {
+  if (!token) {
+    req.authError = 'MISSING_TOKEN';
+    return next();
+  }
+
+  const client = createScopedSupabaseClient(token);
+  if (!client) {
+    if (!isSupabaseConfigured()) {
+      req.authError = 'SUPABASE_UNCONFIGURED';
+    } else {
+      req.authError = 'INVALID_TOKEN';
+    }
     return next();
   }
 
   try {
-    const client = createScopedSupabaseClient(token);
-    if (!client) return next();
-
     const { data: userData, error: userError } = await client.auth.getUser(token);
     if (userError || !userData?.user) {
       // Invalid or expired token
+      req.authError = 'INVALID_TOKEN';
       return next();
     }
 
@@ -145,26 +220,53 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
     const appMeta = sbUser.app_metadata || {};
 
     // Query public.profiles using the user-scoped client (honors RLS: id = auth.uid())
-    const { data: dbProfile } = await client
+    let { data: dbProfile } = await client
       .from('profiles')
       .select('id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version')
       .eq('id', userId)
       .maybeSingle();
 
     // Query public.admin_roles using the user-scoped client (honors RLS: user_id = auth.uid())
-    const { data: adminRoleRow } = await client
+    let { data: adminRoleRow } = await client
       .from('admin_roles')
       .select('user_id, role')
       .eq('user_id', userId)
       .maybeSingle();
 
-    // Map profile/metadata into App types using ONLY trusted authorities for ADMIN
-    const appRole = resolveTrustedAppRole({
+    // Fallback to service-role client if configured and RLS blocked/omitted either row
+    if (!dbProfile || !adminRoleRow) {
+      const serviceClient = createServiceSupabaseClient();
+      if (serviceClient) {
+        if (!dbProfile) {
+          const { data: srvProfile } = await serviceClient
+            .from('profiles')
+            .select('id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version')
+            .eq('id', userId)
+            .maybeSingle();
+          if (srvProfile) dbProfile = srvProfile;
+        }
+        if (!adminRoleRow) {
+          const { data: srvAdminRole } = await serviceClient
+            .from('admin_roles')
+            .select('user_id, role')
+            .eq('user_id', userId)
+            .maybeSingle();
+          if (srvAdminRole) adminRoleRow = srvAdminRole;
+        }
+      }
+    }
+
+    const roleInput: TrustedRoleResolutionInput = {
       dbProfileRole: dbProfile?.role,
-      hasAdminRoleRecord: Boolean(adminRoleRow && adminRoleRow.role),
+      adminRole: adminRoleRow?.role,
+      hasAdminRoleRecord: Boolean(adminRoleRow && isAdminRole(adminRoleRow.role)),
       appMetadataRole: appMeta.role,
       userMetadataRole: meta.role
-    });
+    };
+
+    // Map profile/metadata into App types using ONLY trusted authorities for ADMIN ('admin' and 'super_admin')
+    const appRole = resolveTrustedAppRole(roleInput);
+    const resolvedRole = resolveSpecificRoleName(roleInput);
     const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split('@')[0] || 'Learner';
     const gradeId = dbProfile?.grade_id || meta.gradeId || 'grade-4';
     const schoolName = dbProfile?.school_name || meta.schoolName || 'Primary School';
@@ -227,6 +329,8 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
     }
 
     req.user = user;
+    req.resolvedRole = resolvedRole;
+    req.authError = undefined;
     req.studentProfile = studentProfile;
     req.supabaseUser = sbUser;
 
@@ -249,6 +353,7 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
       }
     }
   } catch (err) {
+    req.authError = 'INVALID_TOKEN';
     console.warn('[authMiddleware] Token validation warning:', err);
   }
 

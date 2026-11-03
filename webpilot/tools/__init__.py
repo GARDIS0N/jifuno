@@ -1,0 +1,51 @@
+"""Tools and action registry module for WebPilot."""
+
+from webpilot.tools.service import (
+    ConfirmationCallback,
+    RegisteredAction,
+    ToolRegistry,
+    Tools,
+    detect_irreversible_action,
+    flatten_sensitive_data,
+    mask_sensitive_data,
+    substitute_sensitive_data,
+)
+from webpilot.tools.views import (
+    ActionResult,
+    ClickElementParams,
+    CloseTabParams,
+    DoneParams,
+    ExtractContentParams,
+    GoBackParams,
+    GoToUrlParams,
+    InputTextParams,
+    OpenTabParams,
+    ScrollParams,
+    SendKeysParams,
+    SwitchTabParams,
+    WaitParams,
+)
+
+__all__ = [
+    "ActionResult",
+    "ClickElementParams",
+    "CloseTabParams",
+    "ConfirmationCallback",
+    "DoneParams",
+    "ExtractContentParams",
+    "GoBackParams",
+    "GoToUrlParams",
+    "InputTextParams",
+    "OpenTabParams",
+    "RegisteredAction",
+    "ScrollParams",
+    "SendKeysParams",
+    "SwitchTabParams",
+    "ToolRegistry",
+    "Tools",
+    "WaitParams",
+    "detect_irreversible_action",
+    "flatten_sensitive_data",
+    "mask_sensitive_data",
+    "substitute_sensitive_data",
+]
