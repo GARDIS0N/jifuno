@@ -41,6 +41,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
 const app = express();
+app.disable('x-powered-by');
 app.use(monitoringMiddleware);
 app.use(securityHeadersMiddleware);
 app.use(getCorsMiddleware());
