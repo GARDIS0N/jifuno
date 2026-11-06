@@ -1,19 +1,18 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, UserRole, Grade } from '../../types/cbe.js';
+import { User, UserRole, Grade, StudentProfile } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AVATARS } from '../../utils/avatars.js';
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
 import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
-import { getOnboardingState } from '../../services/onboardingStorage.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
 
 interface Props {
   currentUser: User | null;
   grades: Grade[];
-  onLoginSuccess: (user: User) => void;
+  onLoginSuccess: (user: User, studentProfile?: StudentProfile) => void;
   onCancel?: () => void;
   onNavigateLegal?: (doc: 'privacy' | 'terms') => void;
 }
@@ -143,38 +142,26 @@ export const LoginPage: React.FC<Props> = ({
       setLoading(true);
       setErrorMsg(null);
 
-      // Check against onboarding storage if this user previously saved progress on this device
-      const onboardingState = getOnboardingState();
-      const guestProgress = onboardingState.guestProgress;
-      const registeredPhone = guestProgress?.parentPhone?.replace(/\s+/g, '');
-      const registeredPin = guestProgress?.parentPin;
-
-      // If registered locally and PIN does not match
-      if (registeredPhone && registeredPhone === cleanPhone) {
-        if (registeredPin && registeredPin !== loginPin) {
-          setErrorMsg('Incorrect PIN. Please check your 4-digit PIN and try again.');
-          sound.playIncorrect();
-          setLoading(false);
-          return;
-        }
-      }
-
-      const fakeEmail = `${cleanPhone.replace(/[^0-9]/g, '')}@parent.jifuno.ke`;
-
-      // Try login via CBE API
-      const res = await cbeApi.login(fakeEmail);
+      // The server checks phone + PIN (hashed, with lockout). Never compare the PIN in the browser,
+      // and never fall back to a local user if the server says no.
+      const res = await cbeApi.parentLogin(cleanPhone, loginPin);
       sound.playCorrect();
-      const displayName = guestProgress?.learnerName || res.user.name || `Learner (${cleanPhone})`;
-      setSuccessMsg(`Hongera! Welcome back, ${displayName}!`);
+      setSuccessMsg(`Hongera! Welcome back, ${res.user.name}!`);
       setTimeout(() => {
-        onLoginSuccess({
-          ...res.user,
-          name: displayName
-        });
+        onLoginSuccess(res.user, res.studentProfile);
       }, 400);
     } catch (err: any) {
       sound.playIncorrect();
-      setErrorMsg(err.message || 'Login failed. Please verify phone number and PIN.');
+      const msg = String(err?.message || '');
+      if (msg.includes('Too many')) {
+        setErrorMsg('Too many wrong PINs. Please wait 15 minutes and try again.');
+      } else if (msg.includes('not correct')) {
+        setErrorMsg('Phone number or PIN is not correct. Please check and try again.');
+      } else if (/HTTP Error|Failed to fetch|NetworkError/i.test(msg)) {
+        setErrorMsg("We couldn't reach Jifuno. Check your connection and try again.");
+      } else {
+        setErrorMsg(msg || 'Login failed. Please verify phone number and PIN.');
+      }
     } finally {
       setLoading(false);
     }

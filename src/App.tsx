@@ -813,14 +813,19 @@ export function App() {
           <LoginPage
             currentUser={currentUser}
             grades={grades}
-            onLoginSuccess={(user) => {
+            onLoginSuccess={(user, loginProfile) => {
               setIsGuestMode(false);
               try {
                 sessionStorage.removeItem('jifuno_guest_mode');
               } catch {}
               setCurrentUser(user);
               markOnboardingCompleted();
-              if (user.studentProfileId) {
+              if (loginProfile) {
+                // Parent PIN login already returned the profile; no extra authenticated call needed
+                setStudentProfile(loginProfile);
+                setSelectedGradeId(loginProfile.gradeId);
+                savePersistedUserProfile(user, loginProfile);
+              } else if (user.studentProfileId) {
                 cbeApi.getStudentStats(user.studentProfileId).then(res => {
                   if (res.student) {
                     setStudentProfile(res.student);
