@@ -11,7 +11,9 @@ from webpilot import Agent, BrowserConfig, BrowserSession, create_chat_model
 
 async def main(use_local_fixture: bool = True, headless: bool = True) -> None:
     """Fill out a customer inquiry form using secret placeholders so raw secrets never hit the LLM."""
-    fixture_path = (Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "test_shop.html").as_uri()
+    fixture_path = (
+        Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "test_shop.html"
+    ).as_uri()
     target_url = fixture_path if use_local_fixture else "https://httpbin.org/forms/post"
 
     # Secrets are passed to the LLM only as <secret>customer_email</secret> and <secret>api_token</secret>
@@ -47,7 +49,11 @@ async def main(use_local_fixture: bool = True, headless: bool = True) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run WebPilot form filling example.")
-    parser.add_argument("--live", action="store_true", help="Run against live httpbin form instead of local fixture.")
+    parser.add_argument(
+        "--live",
+        action="store_true",
+        help="Run against live httpbin form instead of local fixture.",
+    )
     parser.add_argument("--no-headless", action="store_true", help="Show browser window.")
     args = parser.parse_args()
     asyncio.run(main(use_local_fixture=not args.live, headless=not args.no_headless))

@@ -34,7 +34,9 @@ class ClickElementParams(BaseModel):
 class InputTextParams(BaseModel):
     """Parameters for the input_text action."""
 
-    index: int = Field(..., description="The numeric [index] of the input, textarea, or select element.")
+    index: int = Field(
+        ..., description="The numeric [index] of the input, textarea, or select element."
+    )
     text: str = Field(
         ...,
         description="Text to enter (supports <secret>key</secret> placeholders for sensitive_data).",

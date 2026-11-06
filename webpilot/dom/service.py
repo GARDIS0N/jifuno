@@ -265,7 +265,12 @@ class _StaticHTMLDOMParser(HTMLParser):
         if tag_l == "input" and attr_dict.get("type", "").lower() == "hidden":
             is_interactive = False
         elif tag_l in self.INTERACTIVE_TAGS:
-            if tag_l == "a" and "href" not in attr_dict and "onclick" not in attr_dict and "role" not in attr_dict:
+            if (
+                tag_l == "a"
+                and "href" not in attr_dict
+                and "onclick" not in attr_dict
+                and "role" not in attr_dict
+            ):
                 is_interactive = False
             else:
                 is_interactive = True
@@ -274,9 +279,7 @@ class _StaticHTMLDOMParser(HTMLParser):
 
         if is_interactive:
             self._counter += 1
-            filtered_attrs = {
-                k: v for k, v in attr_dict.items() if k in KEY_ATTRIBUTES and v != ""
-            }
+            filtered_attrs = {k: v for k, v in attr_dict.items() if k in KEY_ATTRIBUTES and v != ""}
             item: dict[str, Any] = {
                 "index": self._counter,
                 "tag": tag_l,
@@ -291,7 +294,9 @@ class _StaticHTMLDOMParser(HTMLParser):
                     tag=tag_l,
                     text=filtered_attrs.get("value", ""),
                     attributes=filtered_attrs,
-                    css_selector=f"#{filtered_attrs['id']}" if "id" in filtered_attrs else f'[data-webpilot-id="{item["index"]}"]',
+                    css_selector=f"#{filtered_attrs['id']}"
+                    if "id" in filtered_attrs
+                    else f'[data-webpilot-id="{item["index"]}"]',
                 )
                 self.elements.append(node)
             else:
@@ -329,7 +334,9 @@ class _StaticHTMLDOMParser(HTMLParser):
                 tag=item["tag"],
                 text=text,
                 attributes=attrs,
-                css_selector=f"#{attrs['id']}" if "id" in attrs else f'[data-webpilot-id="{item["index"]}"]',
+                css_selector=f"#{attrs['id']}"
+                if "id" in attrs
+                else f'[data-webpilot-id="{item["index"]}"]',
             )
             self.elements.append(node)
 

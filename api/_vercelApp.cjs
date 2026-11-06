@@ -45035,6 +45035,134 @@ var CbeDatabase = class {
 	getParentProfile(userId) {
 		return this.data.parents.find((p) => p.userId === userId || p.id === userId);
 	}
+	ensureParentProfile(userId, fullName, phone) {
+		let existing = this.getParentProfile(userId);
+		if (!existing) {
+			const user = this.findUserById(userId);
+			const linkedStudents = this.data.students.filter((s) => s.parentUserId === userId || s.userId === userId).map((s) => s.id);
+			existing = {
+				id: `parent-${userId}`,
+				userId,
+				fullName: fullName || user?.name || "Parent / Guardian",
+				phone,
+				childrenStudentIds: Array.from(new Set(linkedStudents))
+			};
+			this.data.parents.push(existing);
+			if (user && !user.parentProfileId) user.parentProfileId = existing.id;
+			this.save();
+		} else if (phone && !existing.phone) {
+			existing.phone = phone;
+			this.save();
+		}
+		return existing;
+	}
+	getLearnersForGuardian(parentUserId) {
+		if (!parentUserId || !parentUserId.trim()) return [];
+		const parent = this.getParentProfile(parentUserId);
+		const childIds = new Set(parent?.childrenStudentIds || []);
+		return this.data.students.filter((s) => s.parentUserId === parentUserId || childIds.has(s.id) || s.userId === parentUserId).map((s) => this.sanitizeStudentForClient(s));
+	}
+	isGuardianOfStudent(parentUserId, studentId) {
+		if (!parentUserId || !studentId) return false;
+		const student = this.getStudentProfile(studentId);
+		if (!student) return false;
+		if (student.parentUserId === parentUserId || student.userId === parentUserId) return true;
+		const parent = this.getParentProfile(parentUserId);
+		return Boolean(parent?.childrenStudentIds?.includes(student.id) || parent?.childrenStudentIds?.includes(studentId));
+	}
+	sanitizeStudentForClient(student) {
+		const clone = {
+			...student,
+			hasLearnerPin: Boolean(student.learnerPinHash || student.hasLearnerPin)
+		};
+		delete clone.learnerPinHash;
+		delete clone.pinFailedAttempts;
+		return clone;
+	}
+	hashLearnerPin(pin) {
+		const clean = String(pin || "").trim();
+		if (!/^\d{4}$/.test(clean)) throw new Error("Learner PIN must be exactly 4 digits.");
+		const salt = crypto.randomBytes(16).toString("hex");
+		return `scrypt$${salt}$${crypto.scryptSync(clean, salt, 32).toString("hex")}`;
+	}
+	verifyLearnerPinHash(pin, storedHash) {
+		if (!storedHash || typeof storedHash !== "string") return false;
+		const clean = String(pin || "").trim();
+		if (!/^\d{4}$/.test(clean)) return false;
+		const parts = storedHash.split("$");
+		if (parts.length !== 3 || parts[0] !== "scrypt") return false;
+		const [, salt, expectedHex] = parts;
+		try {
+			const actualBuf = crypto.scryptSync(clean, salt, 32);
+			const expectedBuf = Buffer.from(expectedHex, "hex");
+			if (actualBuf.length !== expectedBuf.length) return false;
+			return crypto.timingSafeEqual(actualBuf, expectedBuf);
+		} catch {
+			return false;
+		}
+	}
+	setLearnerPin(studentId, pin) {
+		const student = this.getStudentProfile(studentId);
+		if (!student) return void 0;
+		student.learnerPinHash = this.hashLearnerPin(pin);
+		student.hasLearnerPin = true;
+		student.pinFailedAttempts = 0;
+		student.pinLockedUntil = null;
+		this.save();
+		return this.sanitizeStudentForClient(student);
+	}
+	verifyLearnerPin(studentId, pin) {
+		const student = this.getStudentProfile(studentId);
+		if (!student) return {
+			allowed: false,
+			locked: false,
+			remainingAttempts: 0,
+			error: "Learner profile not found."
+		};
+		const nowMs = Date.now();
+		if (student.pinLockedUntil) {
+			const lockMs = new Date(student.pinLockedUntil).getTime();
+			if (!Number.isNaN(lockMs) && lockMs > nowMs) return {
+				allowed: false,
+				locked: true,
+				remainingAttempts: 0,
+				lockedUntil: student.pinLockedUntil,
+				error: "Too many incorrect PIN attempts. Profile is locked for 15 minutes or until reset by a parent."
+			};
+			student.pinLockedUntil = null;
+			student.pinFailedAttempts = 0;
+		}
+		if (!student.learnerPinHash) return {
+			allowed: true,
+			locked: false,
+			remainingAttempts: 5,
+			student: this.sanitizeStudentForClient(student)
+		};
+		if (!(typeof pin === "string" && this.verifyLearnerPinHash(pin, student.learnerPinHash))) {
+			const attempts = (student.pinFailedAttempts || 0) + 1;
+			student.pinFailedAttempts = attempts;
+			const isNowLocked = attempts >= 5;
+			if (isNowLocked) student.pinLockedUntil = new Date(nowMs + 9e5).toISOString();
+			this.save();
+			return {
+				allowed: false,
+				locked: isNowLocked,
+				remainingAttempts: Math.max(0, 5 - attempts),
+				lockedUntil: student.pinLockedUntil || null,
+				error: isNowLocked ? "Too many incorrect PIN attempts. Profile is locked for 15 minutes or until reset by a parent." : `Incorrect 4-digit Learner PIN (${Math.max(0, 5 - attempts)} attempt${5 - attempts === 1 ? "" : "s"} remaining).`
+			};
+		}
+		student.pinFailedAttempts = 0;
+		student.pinLockedUntil = null;
+		student.lastActiveDate = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
+		this.save();
+		return {
+			allowed: true,
+			locked: false,
+			remainingAttempts: 5,
+			student: this.sanitizeStudentForClient(student)
+		};
+	}
 	getTeacherProfile(userId) {
 		return this.data.teachers.find((t) => t.userId === userId || t.id === userId);
 	}
@@ -49165,7 +49293,6 @@ async function sendDailyQuizPolls(customBot, options) {
 	});
 	return result;
 }
-// server/email/emailAdapter.ts
 var EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
 function isValidEmail(email) {
 	if (!email || typeof email !== "string") return false;
@@ -49182,6 +49309,28 @@ function hasDispatchedKey(key) {
 function recordDispatchedResult(key, result) {
 	dispatchedIdempotencyKeys.set(key, result);
 }
+var MAX_DELIVERY_LOG_ENTRIES = 250;
+var emailDeliveryLogs = [];
+function recordEmailDeliveryLog(message, result) {
+	const entry = {
+		id: `email-log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+		recipient: message.to,
+		subject: message.subject,
+		category: message.category || "transactional_recovery",
+		status: result.status,
+		provider: result.provider,
+		messageId: result.messageId,
+		idempotencyKey: result.idempotencyKey || message.idempotencyKey,
+		error: result.error,
+		timestamp: result.timestamp
+	};
+	emailDeliveryLogs.unshift(entry);
+	if (emailDeliveryLogs.length > MAX_DELIVERY_LOG_ENTRIES) emailDeliveryLogs.length = MAX_DELIVERY_LOG_ENTRIES;
+	return entry;
+}
+function getEmailDeliveryLogs() {
+	return [...emailDeliveryLogs];
+}
 /**
 * Null Email Adapter: Used when no provider API key is configured.
 * Strictly returns configured: false, accepted: false, delivered: false.
@@ -49192,7 +49341,7 @@ var NullEmailAdapter = class {
 	}
 	async send(message) {
 		const timestamp = (/* @__PURE__ */ new Date()).toISOString();
-		return {
+		const result = {
 			configured: false,
 			queued: false,
 			accepted: false,
@@ -49204,6 +49353,8 @@ var NullEmailAdapter = class {
 			error: "Email delivery skipped: RESEND_API_KEY environment variable is not configured.",
 			timestamp
 		};
+		recordEmailDeliveryLog(message, result);
+		return result;
 	}
 };
 /**
@@ -49213,48 +49364,15 @@ var NullEmailAdapter = class {
 var ResendEmailAdapter = class {
 	constructor(apiKey, fromAddress) {
 		this.apiKey = apiKey.trim();
-		this.fromAddress = fromAddress || process.env.EMAIL_FROM || "Jifuno Platform <alerts@jifuno.ke>";
+		this.fromAddress = fromAddress || process.env.EMAIL_FROM || "Jifuno <notifications@jifuno.com>";
 	}
 	isConfigured() {
 		return Boolean(this.apiKey && this.apiKey.length > 5);
 	}
 	async send(message) {
 		const timestamp = (/* @__PURE__ */ new Date()).toISOString();
-		if (!isValidEmail(message.to)) return {
-			configured: true,
-			queued: false,
-			accepted: false,
-			delivered: false,
-			status: "FAILED",
-			provider: "resend",
-			recipient: message.to,
-			idempotencyKey: message.idempotencyKey,
-			error: `Invalid recipient email address: "${message.to}"`,
-			timestamp
-		};
-		if (message.idempotencyKey && hasDispatchedKey(message.idempotencyKey)) return {
-			...dispatchedIdempotencyKeys.get(message.idempotencyKey),
-			status: "DUPLICATE_SUPPRESSED",
-			error: `Duplicate dispatch suppressed: idempotencyKey "${message.idempotencyKey}" was already accepted`,
-			timestamp
-		};
-		try {
-			const res = await fetch("https://api.resend.com/emails", {
-				method: "POST",
-				headers: {
-					"Authorization": `Bearer ${this.apiKey}`,
-					"Content-Type": "application/json"
-				},
-				body: JSON.stringify({
-					from: this.fromAddress,
-					to: [message.to],
-					subject: message.subject,
-					html: message.html,
-					text: message.text
-				})
-			});
-			const responseBody = await res.json().catch(() => ({}));
-			if (!res.ok) return {
+		if (!isValidEmail(message.to)) {
+			const invalidResult = {
 				configured: true,
 				queued: false,
 				accepted: false,
@@ -49263,9 +49381,55 @@ var ResendEmailAdapter = class {
 				provider: "resend",
 				recipient: message.to,
 				idempotencyKey: message.idempotencyKey,
-				error: `Resend API Error ${res.status}: ${responseBody?.message || res.statusText}`,
+				error: `Invalid recipient email address: "${message.to}"`,
 				timestamp
 			};
+			recordEmailDeliveryLog(message, invalidResult);
+			return invalidResult;
+		}
+		if (message.idempotencyKey && hasDispatchedKey(message.idempotencyKey)) {
+			const dupResult = {
+				...dispatchedIdempotencyKeys.get(message.idempotencyKey),
+				status: "DUPLICATE_SUPPRESSED",
+				error: `Duplicate dispatch suppressed: idempotencyKey "${message.idempotencyKey}" was already accepted`,
+				timestamp
+			};
+			recordEmailDeliveryLog(message, dupResult);
+			return dupResult;
+		}
+		try {
+			const senderFrom = message.from && message.from.trim() || this.fromAddress;
+			const res = await fetch("https://api.resend.com/emails", {
+				method: "POST",
+				headers: {
+					"Authorization": `Bearer ${this.apiKey}`,
+					"Content-Type": "application/json"
+				},
+				body: JSON.stringify({
+					from: senderFrom,
+					to: [message.to],
+					subject: message.subject,
+					html: message.html,
+					text: message.text
+				})
+			});
+			const responseBody = await res.json().catch(() => ({}));
+			if (!res.ok) {
+				const failedResult = {
+					configured: true,
+					queued: false,
+					accepted: false,
+					delivered: false,
+					status: "FAILED",
+					provider: "resend",
+					recipient: message.to,
+					idempotencyKey: message.idempotencyKey,
+					error: `Resend API Error ${res.status}: ${responseBody?.message || res.statusText}`,
+					timestamp
+				};
+				recordEmailDeliveryLog(message, failedResult);
+				return failedResult;
+			}
 			const result = {
 				configured: true,
 				queued: true,
@@ -49279,9 +49443,10 @@ var ResendEmailAdapter = class {
 				timestamp
 			};
 			if (message.idempotencyKey) recordDispatchedResult(message.idempotencyKey, result);
+			recordEmailDeliveryLog(message, result);
 			return result;
 		} catch (err) {
-			return {
+			const errResult = {
 				configured: true,
 				queued: false,
 				accepted: false,
@@ -49293,6 +49458,8 @@ var ResendEmailAdapter = class {
 				error: `Network failure contacting email provider: ${err?.message || err}`,
 				timestamp
 			};
+			recordEmailDeliveryLog(message, errResult);
+			return errResult;
 		}
 	}
 };
@@ -49302,6 +49469,757 @@ function getEmailAdapter() {
 	const resendApiKey = process.env.RESEND_API_KEY;
 	if (resendApiKey && resendApiKey.trim()) return new ResendEmailAdapter(resendApiKey);
 	return new NullEmailAdapter();
+}
+// server/email/emailTemplates.ts
+var PRODUCTION_SITE_URL = "https://jifuno.com";
+var DEFAULT_APP_URL = "https://jifuno.ke";
+/**
+* Ensures only safe http:// or https:// URLs are placed in email href attributes.
+* Rejects javascript:, data:, vbscript:, and malformed URLs.
+*/
+function sanitizeEmailUrl(rawUrl, fallbackPath = "", baseSiteUrl = DEFAULT_APP_URL) {
+	const fallback = `${baseSiteUrl.replace(/\/+$/, "")}${fallbackPath}`;
+	if (!rawUrl || typeof rawUrl !== "string") return fallback;
+	const trimmed = rawUrl.trim();
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.toString();
+		return fallback;
+	} catch {
+		return fallback;
+	}
+}
+/**
+* Wraps email content in a responsive, mobile-first Jifuno HTML layout
+* featuring Forest Green (#14532D), Sunshine Yellow (#FACC15), and Cream (#FFFDF2),
+* with a symbol-based brand mark and zero tracking pixels or external image dependencies.
+*/
+function renderJifunoEmailLayout(options) {
+	const safePreheader = escapeHtml(options.preheader);
+	const safeBadge = escapeHtml(options.badgeText);
+	const safeHeading = escapeHtml(options.heading);
+	const safeCtaLabel = options.ctaLabel ? escapeHtml(options.ctaLabel) : "";
+	const safeCtaUrl = options.ctaUrl ? escapeHtml(sanitizeEmailUrl(options.ctaUrl)) : "";
+	const safeFooterNote = options.footerNote ? escapeHtml(options.footerNote) : "You are receiving this transactional email because of activity on your Jifuno Parent & Guardian account.";
+	const ctaSection = safeCtaLabel && safeCtaUrl ? `
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 28px 0 20px 0; width: 100%;">
+                <tr>
+                  <td align="center">
+                    <a href="${safeCtaUrl}" class="jifuno-cta-btn" style="display: inline-block; background-color: #14532D; background-image: linear-gradient(135deg, #14532D 0%, #059669 100%); color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; text-decoration: none; padding: 14px 32px; border-radius: 14px; border-bottom: 3px solid #FACC15; box-shadow: 0 4px 12px rgba(20, 83, 45, 0.22);">
+                      ${safeCtaLabel}
+                    </a>
+                  </td>
+                </tr>
+              </table>` : "";
+	return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>${safeHeading}</title>
+  <style type="text/css">
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    body { margin: 0; padding: 0; background-color: #FFFDF2; width: 100% !important; }
+    @media only screen and (max-width: 600px) {
+      .jifuno-wrapper { padding: 16px 10px !important; }
+      .jifuno-card { border-radius: 18px !important; }
+      .jifuno-header { padding: 24px 20px !important; }
+      .jifuno-content { padding: 24px 20px !important; }
+      .jifuno-heading { font-size: 22px !important; line-height: 28px !important; }
+      .jifuno-cta-btn { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FFFDF2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #14532D;">
+  <!-- Hidden Preheader -->
+  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0; font-size: 1px; line-height: 1px; color: #FFFDF2;">
+    ${safePreheader}
+  </div>
+
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #FFFDF2;">
+    <tr>
+      <td align="center" class="jifuno-wrapper" style="padding: 32px 16px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="jifuno-card" style="max-width: 600px; width: 100%; background-color: #ffffff; border-radius: 24px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 8px 28px rgba(20, 83, 45, 0.08);">
+          <!-- Sunshine Yellow Accent Bar (#FACC15 / #fbbf24) -->
+          <tr>
+            <td style="background-color: #FACC15; background-image: linear-gradient(90deg, #FACC15 0%, #fbbf24 50%, #059669 100%); height: 6px; font-size: 0; line-height: 0;">&nbsp;</td>
+          </tr>
+
+          <!-- Forest Green Brand Header (#14532D) with Symbol-Based Logo -->
+          <tr>
+            <td class="jifuno-header" style="background-color: #14532D; background-image: linear-gradient(135deg, #14532D 0%, #059669 100%); padding: 28px 32px; text-align: left;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td width="48" valign="middle">
+                    <div style="width: 40px; height: 40px; border-radius: 12px; background-color: #FACC15; color: #14532D; font-size: 22px; font-weight: 900; line-height: 40px; text-align: center;">
+                      &#9733;
+                    </div>
+                  </td>
+                  <td valign="middle" style="padding-left: 12px;">
+                    <span style="display: inline-block; background-color: #FACC15; color: #14532D; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px;">
+                      ${safeBadge}
+                    </span>
+                    <div style="margin-top: 6px; font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px;">
+                      Jifuno <span style="color: #FACC15;">.</span>
+                    </div>
+                    <div style="font-size: 12px; color: #fef08a; font-weight: 600; margin-top: 2px;">
+                      Learn. Play. Grow. — Kenyan CBC Learning (Grades 3–6)
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Main Body Content -->
+          <tr>
+            <td class="jifuno-content" style="padding: 32px;">
+              <h1 class="jifuno-heading" style="margin: 0 0 16px 0; font-size: 24px; line-height: 32px; font-weight: 800; color: #14532D;">
+                ${safeHeading}
+              </h1>
+              <div style="font-size: 15px; line-height: 24px; color: #334155;">
+                ${options.bodyHtml}
+              </div>
+              ${ctaSection}
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #FFFDF2; border-top: 1px solid #e2e8f0; padding: 20px 32px; text-align: center;">
+              <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 18px; color: #64748b;">
+                ${safeFooterNote}
+              </p>
+              <p style="margin: 0; font-size: 12px; line-height: 18px; color: #94a3b8;">
+                &copy; ${(/* @__PURE__ */ new Date()).getFullYear()} Jifuno &bull; <a href="https://jifuno.com" style="color: #14532D; text-decoration: underline;">jifuno.com</a> &bull; Need help? <a href="mailto:notifications@jifuno.com" style="color: #14532D; text-decoration: underline;">notifications@jifuno.com</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+/**
+* 1. Verify Email (Parent Registration Verification)
+*/
+function buildParentVerificationEmail(params) {
+	const safeName = escapeHtml((params.parentName || "Parent / Guardian").trim());
+	const expiresMinutes = typeof params.expiresInMinutes === "number" && params.expiresInMinutes > 0 ? params.expiresInMinutes : 60;
+	const verifyUrl = sanitizeEmailUrl(params.verificationUrl, "/login?verify=parent", PRODUCTION_SITE_URL);
+	const safeCode = params.verificationCode ? escapeHtml(params.verificationCode.trim()) : "";
+	return {
+		subject: "Verify your Jifuno Parent & Guardian Account",
+		html: renderJifunoEmailLayout({
+			preheader: "Verify your Jifuno Parent & Guardian email address to activate your family account.",
+			badgeText: "Parent Verification",
+			heading: "Verify Your Parent Account",
+			bodyHtml: `
+    <p style="margin: 0 0 14px 0;">Habari <strong>${safeName}</strong>,</p>
+    <p style="margin: 0 0 14px 0;">
+      Thank you for creating your Jifuno Parent &amp; Guardian account! Please verify your email address to secure your family account and manage your children's CBC learning profiles.
+    </p>
+    ${safeCode ? `
+      <div style="margin: 20px 0; padding: 16px; background-color: #FFFDF2; border: 1px solid #FACC15; border-radius: 14px; text-align: center;">
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #14532D; margin-bottom: 6px;">
+          Verification Code
+        </div>
+        <div style="font-size: 28px; font-weight: 800; letter-spacing: 6px; color: #14532D; font-family: 'Courier New', Courier, monospace;">
+          ${safeCode}
+        </div>
+      </div>` : ""}
+    <p style="margin: 0 0 10px 0; font-size: 13px; color: #64748b;">
+      This verification link expires in <strong>${expiresMinutes} minutes</strong>. If you did not create a Jifuno account, you can safely ignore this email.
+    </p>
+  `.trim(),
+			ctaLabel: "Verify Email Address",
+			ctaUrl: verifyUrl,
+			footerNote: "Sent by Jifuno to confirm parent/guardian consent and email ownership."
+		}),
+		text: [
+			`Habari ${params.parentName || "Parent / Guardian"},`,
+			"",
+			"Thank you for creating your Jifuno Parent & Guardian account!",
+			"Please verify your email address to secure your family account and manage your children's CBC learning profiles.",
+			safeCode ? `\nVerification Code: ${params.verificationCode?.trim()}` : "",
+			`\nVerify your email: ${verifyUrl}`,
+			`\nThis verification link expires in ${expiresMinutes} minutes. If you did not create a Jifuno account, you can safely ignore this email.`
+		].filter(Boolean).join("\n"),
+		templateType: "parent_verification"
+	};
+}
+/**
+* 2. Reset Password Email
+*/
+function buildPasswordResetEmail(params) {
+	const safeName = escapeHtml((params.recipientName || "Parent / Guardian").trim());
+	const expiresMinutes = typeof params.expiresInMinutes === "number" && params.expiresInMinutes > 0 ? params.expiresInMinutes : 30;
+	const resetUrl = sanitizeEmailUrl(params.resetUrl, "/login?mode=reset-password", PRODUCTION_SITE_URL);
+	return {
+		subject: "Reset your Jifuno Password",
+		html: renderJifunoEmailLayout({
+			preheader: "Reset your Jifuno Parent & Guardian password securely.",
+			badgeText: "Account Recovery",
+			heading: "Reset Your Jifuno Password",
+			bodyHtml: `
+    <p style="margin: 0 0 14px 0;">Habari <strong>${safeName}</strong>,</p>
+    <p style="margin: 0 0 14px 0;">
+      We received a request to reset the password for your Jifuno Parent &amp; Guardian account. Click the button below to choose a new password.
+    </p>
+    <div style="margin: 18px 0; padding: 14px 16px; background-color: #FFFDF2; border-left: 4px solid #14532D; border-radius: 10px; font-size: 13px; color: #14532D;">
+      For your family's security, this password reset link is valid for <strong>${expiresMinutes} minutes</strong> and can only be used once.
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #64748b;">
+      If you did not request a password reset, no changes have been made to your account. You can safely ignore this message.
+    </p>
+  `.trim(),
+			ctaLabel: "Reset Password",
+			ctaUrl: resetUrl,
+			footerNote: "You received this email because a password recovery request was submitted for your Jifuno account."
+		}),
+		text: [
+			`Habari ${params.recipientName || "Parent / Guardian"},`,
+			"",
+			"We received a request to reset the password for your Jifuno Parent & Guardian account.",
+			`Reset your password using this link (valid for ${expiresMinutes} minutes):`,
+			resetUrl,
+			"",
+			"If you did not request a password reset, no changes have been made to your account."
+		].join("\n"),
+		templateType: "password_reset"
+	};
+}
+/**
+* 3. Welcome Parent Email
+*/
+function buildWelcomeEmail(params) {
+	const safeName = escapeHtml((params.parentName || "Parent / Guardian").trim());
+	const dashboardUrl = sanitizeEmailUrl(params.dashboardUrl, "/parent", PRODUCTION_SITE_URL);
+	const learners = Array.isArray(params.learnerNames) ? params.learnerNames.map((n) => n.trim()).filter(Boolean) : [];
+	return {
+		subject: "Welcome to Jifuno! Learn. Play. Grow.",
+		html: renderJifunoEmailLayout({
+			preheader: "Karibu Jifuno! Your Parent & Guardian family learning account is ready.",
+			badgeText: "Karibu Jifuno",
+			heading: "Welcome to Jifuno! Learn. Play. Grow.",
+			bodyHtml: `
+    <p style="margin: 0 0 14px 0;">Karibu Jifuno, <strong>${safeName}</strong>!</p>
+    <p style="margin: 0 0 14px 0;">
+      Welcome to Kenya's interactive Competency-Based Curriculum (CBC) learning adventure for Grades 3 to 6. With one Parent &amp; Guardian account, you can manage multiple learner profiles under a single family login.
+    </p>
+    ${learners.length > 0 ? `
+      <div style="margin: 18px 0; padding: 16px; background-color: #FFFDF2; border: 1px solid #FACC15; border-radius: 14px;">
+        <div style="font-size: 13px; font-weight: 800; color: #14532D; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
+          Learner Profiles Ready
+        </div>
+        <ul style="margin: 0; padding-left: 20px; color: #14532D; font-weight: 600;">
+          ${learners.map((name) => `<li style="margin-bottom: 4px;">${escapeHtml(name)}</li>`).join("")}
+        </ul>
+      </div>` : ""}
+    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 18px 0; background-color: #FFFDF2; border: 1px solid #FACC15; border-radius: 14px; padding: 16px;">
+      <tr>
+        <td>
+          <div style="font-size: 14px; font-weight: 700; color: #14532D; margin-bottom: 8px;">
+            Getting Started with Your Family Account:
+          </div>
+          <div style="font-size: 13px; line-height: 21px; color: #1e293b;">
+            1. <strong>Add Learner Profiles:</strong> Set each child's name, Grade (3–6), avatar, and optional 4-digit Learner PIN.<br/>
+            2. <strong>Who is Learning Today?:</strong> Children pick their own card to track XP, coins, streaks, and CBC mastery independently.<br/>
+            3. <strong>Parent Dashboard:</strong> Review progress and manage learner PINs anytime.
+          </div>
+        </td>
+      </tr>
+    </table>
+  `.trim(),
+			ctaLabel: "Open Family Dashboard",
+			ctaUrl: dashboardUrl,
+			footerNote: "Thank you for joining Jifuno — empowering Kenyan learners in Grades 3–6."
+		}),
+		text: [
+			`Karibu Jifuno, ${params.parentName || "Parent / Guardian"}!`,
+			"",
+			"Welcome to Kenya's interactive CBC learning adventure for Grades 3 to 6.",
+			learners.length > 0 ? `Learner Profiles: ${learners.join(", ")}` : "",
+			"",
+			"1. Add Learner Profiles for each child (Grades 3-6) with an optional 4-digit Learner PIN.",
+			"2. Let your children choose their profile on \"Who is learning today?\" to track XP, coins, and streaks.",
+			"3. Monitor their CBC mastery from your Parent Dashboard.",
+			"",
+			`Open Jifuno: ${dashboardUrl}`
+		].filter(Boolean).join("\n"),
+		templateType: "welcome"
+	};
+}
+/**
+* 4. Password Changed Confirmation Email
+*/
+function buildPasswordChangedEmail(params) {
+	const safeName = escapeHtml((params.recipientName || "Parent / Guardian").trim());
+	const timestamp = escapeHtml(params.occurredAt || (/* @__PURE__ */ new Date()).toISOString());
+	const actionUrl = sanitizeEmailUrl(params.actionUrl, "/login?mode=reset-password", PRODUCTION_SITE_URL);
+	return {
+		subject: "Your Jifuno Password Was Changed",
+		html: renderJifunoEmailLayout({
+			preheader: "Security confirmation: Your Jifuno Parent & Guardian password was updated.",
+			badgeText: "Security Confirmation",
+			heading: "Your Password Was Changed",
+			bodyHtml: `
+    <p style="margin: 0 0 14px 0;">Habari <strong>${safeName}</strong>,</p>
+    <p style="margin: 0 0 14px 0;">
+      This email confirms that the password for your Jifuno Parent &amp; Guardian account was changed on <strong>${timestamp}</strong>.
+    </p>
+    <div style="margin: 18px 0; padding: 14px 16px; background-color: #FEF9C3; border-left: 4px solid #FACC15; border-radius: 10px; font-size: 13px; color: #14532D;">
+      If you made this change, no further action is needed. If you did not authorize this password change, please reset your password immediately.
+    </div>
+  `.trim(),
+			ctaLabel: "Review Account Security",
+			ctaUrl: actionUrl,
+			footerNote: "Important security confirmation for your Jifuno Parent & Guardian account."
+		}),
+		text: [
+			`Habari ${params.recipientName || "Parent / Guardian"},`,
+			"",
+			`The password for your Jifuno Parent & Guardian account was changed on ${params.occurredAt || (/* @__PURE__ */ new Date()).toISOString()}.`,
+			"",
+			"If you made this change, no further action is needed.",
+			"If you did not authorize this change, reset your password immediately:",
+			actionUrl
+		].join("\n"),
+		templateType: "password_changed"
+	};
+}
+/**
+* 5. Email Change Confirmation Email
+*/
+function buildEmailChangeEmail(params) {
+	const safeName = escapeHtml((params.recipientName || "Parent / Guardian").trim());
+	const safeCurrent = params.currentEmail ? escapeHtml(params.currentEmail.trim()) : "";
+	const safeNew = escapeHtml((params.newEmail || "").trim());
+	const expiresMinutes = typeof params.expiresInMinutes === "number" && params.expiresInMinutes > 0 ? params.expiresInMinutes : 60;
+	const confirmUrl = sanitizeEmailUrl(params.confirmationUrl, "/login?mode=email-change", PRODUCTION_SITE_URL);
+	return {
+		subject: "Confirm your Jifuno Email Address Change",
+		html: renderJifunoEmailLayout({
+			preheader: "Confirm your new email address for your Jifuno Parent & Guardian account.",
+			badgeText: "Email Update",
+			heading: "Confirm Email Address Change",
+			bodyHtml: `
+    <p style="margin: 0 0 14px 0;">Habari <strong>${safeName}</strong>,</p>
+    <p style="margin: 0 0 14px 0;">
+      Please confirm updating your Jifuno Parent &amp; Guardian email address${safeCurrent ? ` from <strong>${safeCurrent}</strong>` : ""} to <strong>${safeNew}</strong>.
+    </p>
+    <p style="margin: 0; font-size: 13px; color: #64748b;">
+      This confirmation link expires in <strong>${expiresMinutes} minutes</strong>. If you did not request this email change, do not click the button and review your account security immediately.
+    </p>
+  `.trim(),
+			ctaLabel: "Confirm New Email Address",
+			ctaUrl: confirmUrl,
+			footerNote: "Sent by Jifuno to verify changes to your Parent & Guardian contact email."
+		}),
+		text: [
+			`Habari ${params.recipientName || "Parent / Guardian"},`,
+			"",
+			`Please confirm changing your Jifuno Parent & Guardian email address${params.currentEmail ? ` from ${params.currentEmail}` : ""} to ${params.newEmail}:`,
+			confirmUrl,
+			"",
+			`This link expires in ${expiresMinutes} minutes. If you did not request this change, ignore this email.`
+		].join("\n"),
+		templateType: "email_change"
+	};
+}
+/**
+* 6. Magic Link Sign-In Email
+*/
+function buildMagicLinkEmail(params) {
+	const safeName = escapeHtml((params.recipientName || "Parent / Guardian").trim());
+	const safeEmail = params.email ? escapeHtml(params.email.trim()) : "";
+	const expiresMinutes = typeof params.expiresInMinutes === "number" && params.expiresInMinutes > 0 ? params.expiresInMinutes : 15;
+	const magicUrl = sanitizeEmailUrl(params.magicLinkUrl, "/login?mode=magic-link", PRODUCTION_SITE_URL);
+	return {
+		subject: "Sign in to Jifuno",
+		html: renderJifunoEmailLayout({
+			preheader: "Your secure one-click sign-in link for Jifuno.",
+			badgeText: "Magic Link Sign-In",
+			heading: "Sign In to Your Jifuno Account",
+			bodyHtml: `
+    <p style="margin: 0 0 14px 0;">Habari <strong>${safeName}</strong>,</p>
+    <p style="margin: 0 0 14px 0;">
+      Click the button below to sign in directly to your Jifuno Parent &amp; Guardian account${safeEmail ? ` (<strong>${safeEmail}</strong>)` : ""}.
+    </p>
+    <p style="margin: 0; font-size: 13px; color: #64748b;">
+      This magic sign-in link expires in <strong>${expiresMinutes} minutes</strong> and can only be used once. If you did not request it, you can safely ignore this email.
+    </p>
+  `.trim(),
+			ctaLabel: "Sign In to Jifuno",
+			ctaUrl: magicUrl,
+			footerNote: "You received this email because a passwordless sign-in link was requested for your Jifuno account."
+		}),
+		text: [
+			`Habari ${params.recipientName || "Parent / Guardian"},`,
+			"",
+			`Use this one-time link to sign in to your Jifuno account (valid for ${expiresMinutes} minutes):`,
+			magicUrl,
+			"",
+			"If you did not request this link, you can safely ignore this email."
+		].join("\n"),
+		templateType: "magic_link"
+	};
+}
+/**
+* 7. Learning Progress Summary Email (Parent-Directed, Opt-In Only, Privacy-Safe Subject)
+*
+* Child Privacy Rules:
+* - Never includes child's name, grade, or scores in the email subject line.
+* - Directed strictly to the parent/guardian.
+*/
+function buildLearningProgressEmail(params) {
+	const safeParentName = escapeHtml((params.parentName || "Parent / Guardian").trim());
+	const quests = Math.max(0, Math.floor(Number(params.completedQuests) || 0));
+	const minutes = Math.max(0, Math.floor(Number(params.studyMinutes) || 0));
+	const safeSubjectArea = escapeHtml((params.focusSubject || "CBC Core Competencies").trim());
+	const dashboardUrl = sanitizeEmailUrl(params.dashboardUrl, "/parent", PRODUCTION_SITE_URL);
+	return {
+		subject: "Jifuno Weekly Family Learning Summary",
+		html: renderJifunoEmailLayout({
+			preheader: "Your opt-in weekly Jifuno family learning summary is ready.",
+			badgeText: "Parent Progress Summary",
+			heading: "Weekly Family Learning Summary",
+			bodyHtml: `
+    <p style="margin: 0 0 14px 0;">Habari <strong>${safeParentName}</strong>,</p>
+    <p style="margin: 0 0 14px 0;">
+      Here is your weekly Jifuno family learning summary:
+    </p>
+    <div style="margin: 18px 0; padding: 16px; background-color: #FFFDF2; border: 1px solid #FACC15; border-radius: 14px; font-size: 14px; line-height: 22px; color: #14532D;">
+      <div><strong>Completed Quests:</strong> ${quests}</div>
+      <div><strong>Active Learning Time:</strong> ${minutes} mins</div>
+      <div><strong>Focus Learning Area:</strong> ${safeSubjectArea}</div>
+    </div>
+    <p style="margin: 0; font-size: 12px; color: #64748b;">
+      To protect child privacy, individual learner details are available only inside your authenticated Parent Dashboard.
+    </p>
+  `.trim(),
+			ctaLabel: "View Progress in Parent Dashboard",
+			ctaUrl: dashboardUrl,
+			footerNote: "You are receiving this parent-directed summary because you opted into weekly learning updates."
+		}),
+		text: [
+			`Habari ${params.parentName || "Parent / Guardian"},`,
+			"",
+			"Here is your weekly Jifuno family learning summary:",
+			`- Completed Quests: ${quests}`,
+			`- Active Learning Time: ${minutes} mins`,
+			`- Focus Learning Area: ${params.focusSubject || "CBC Core Competencies"}`,
+			"",
+			`View full details in your Parent Dashboard: ${dashboardUrl}`
+		].join("\n"),
+		templateType: "learning_progress"
+	};
+}
+/**
+* 8. Account Security Notification Email (PIN Change & Lockout Alerts)
+*/
+function buildSecurityNotificationEmail(params) {
+	const safeName = escapeHtml((params.recipientName || "Parent / Guardian").trim());
+	const safeEventTitle = escapeHtml((params.eventTitle || "Account Security Update").trim());
+	const safeEventDescription = escapeHtml((params.eventDescription || "A security-sensitive setting was updated on your Jifuno account.").trim());
+	const safeLearnerName = params.learnerName ? escapeHtml(params.learnerName.trim()) : "";
+	const timestamp = escapeHtml(params.occurredAt || (/* @__PURE__ */ new Date()).toISOString());
+	const actionUrl = sanitizeEmailUrl(params.actionUrl, "/login", PRODUCTION_SITE_URL);
+	const bodyHtml = `
+    <p style="margin: 0 0 14px 0;">Habari <strong>${safeName}</strong>,</p>
+    <p style="margin: 0 0 14px 0;">
+      This is an automated security notification regarding your Jifuno family account.
+    </p>
+    <div style="margin: 18px 0; padding: 16px; background-color: #FEF9C3; border-left: 4px solid #FACC15; border-radius: 12px;">
+      <div style="font-size: 14px; font-weight: 800; color: #14532D; margin-bottom: 6px;">
+        ${safeEventTitle}
+      </div>
+      <div style="font-size: 14px; color: #1e293b; margin-bottom: 8px;">
+        ${safeEventDescription}
+      </div>
+      ${safeLearnerName ? `<div style="font-size: 12px; color: #14532D; font-weight: 700;">Learner Profile: ${safeLearnerName}</div>` : ""}
+      <div style="font-size: 12px; color: #64748b; margin-top: 4px;">
+        Time (UTC): ${timestamp}
+      </div>
+    </div>
+    <p style="margin: 0; font-size: 13px; color: #64748b;">
+      If you made this change, no further action is needed. If you do not recognize this activity, please sign in to your Jifuno Parent Dashboard immediately to review your password and learner PINs.
+    </p>
+  `.trim();
+	const html = renderJifunoEmailLayout({
+		preheader: `Security notice for your Jifuno account: ${params.eventTitle || "Account Security Update"}`,
+		badgeText: "Security Alert",
+		heading: safeEventTitle,
+		bodyHtml,
+		ctaLabel: "Review Account Security",
+		ctaUrl: actionUrl,
+		footerNote: "Important security notification for your Jifuno Parent & Guardian account."
+	});
+	const text = [
+		`Habari ${params.recipientName || "Parent / Guardian"},`,
+		"",
+		`Security Notification: ${params.eventTitle}`,
+		params.eventDescription,
+		params.learnerName ? `Learner Profile: ${params.learnerName}` : "",
+		`Time (UTC): ${params.occurredAt || (/* @__PURE__ */ new Date()).toISOString()}`,
+		"",
+		"If you did not authorize this activity, please review your Jifuno account settings immediately:",
+		actionUrl
+	].filter(Boolean).join("\n");
+	return {
+		subject: `Jifuno Security Alert: ${params.eventTitle}`,
+		html,
+		text,
+		templateType: "security_notification"
+	};
+}
+// server/email/transactionalEmailService.ts
+/**
+* Persists a sanitized email delivery log entry to Supabase `email_delivery_logs`
+* when Supabase is configured. Never logs secrets, tokens, or raw HTML bodies.
+*/
+async function persistDeliveryLogToSupabase(templateType, subject, result) {
+	if (!isSupabaseConfigured()) return;
+	try {
+		await supabase.from("email_delivery_logs").insert({
+			recipient_email: result.recipient,
+			template_type: templateType,
+			subject,
+			status: result.status,
+			provider: result.provider,
+			provider_message_id: result.messageId || null,
+			idempotency_key: result.idempotencyKey || null,
+			error_message: result.error || null,
+			dispatched_at: result.timestamp
+		});
+	} catch {}
+}
+/**
+* Optionally invokes the `send-email` Supabase Edge Function when
+* `USE_SUPABASE_EMAIL_EDGE_FUNCTION=true` and `SUPABASE_URL` is configured,
+* falling back cleanly to the local ResendEmailAdapter / NullEmailAdapter.
+*/
+async function dispatchRenderedTemplate(to, rendered, idempotencyKey, templateParams) {
+	const cleanRecipient = (to || "").trim();
+	if (!isValidEmail(cleanRecipient)) {
+		const timestamp = (/* @__PURE__ */ new Date()).toISOString();
+		const invalidRes = {
+			configured: getEmailAdapter().isConfigured(),
+			queued: false,
+			accepted: false,
+			delivered: false,
+			status: "FAILED",
+			provider: getEmailAdapter().isConfigured() ? "resend" : "none",
+			recipient: cleanRecipient,
+			idempotencyKey,
+			error: `Invalid recipient email address: "${cleanRecipient}"`,
+			timestamp
+		};
+		recordEmailDeliveryLog({
+			to: cleanRecipient,
+			subject: rendered.subject,
+			category: rendered.templateType,
+			idempotencyKey
+		}, invalidRes);
+		return invalidRes;
+	}
+	const useEdgeFunction = String(process.env.USE_SUPABASE_EMAIL_EDGE_FUNCTION || "").toLowerCase() === "true";
+	const supabaseUrl = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "").trim();
+	const edgeSecret = (process.env.CRON_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+	if (useEdgeFunction && supabaseUrl && edgeSecret) try {
+		const endpoint = `${supabaseUrl.replace(/\/+$/, "")}/functions/v1/send-email`;
+		const body = await (await fetch(endpoint, {
+			method: "POST",
+			headers: {
+				Authorization: `Bearer ${edgeSecret}`,
+				"Content-Type": "application/json"
+			},
+			body: JSON.stringify({
+				to: cleanRecipient,
+				template: rendered.templateType,
+				params: templateParams || {},
+				idempotencyKey
+			})
+		})).json().catch(() => ({}));
+		if (body?.email && typeof body.email.status === "string") {
+			const edgeResult = {
+				configured: Boolean(body.email.configured),
+				queued: Boolean(body.email.queued),
+				accepted: Boolean(body.email.accepted),
+				delivered: Boolean(body.email.delivered),
+				status: body.email.status,
+				provider: body.email.provider || "resend-edge",
+				recipient: cleanRecipient,
+				messageId: body.email.messageId,
+				idempotencyKey: body.email.idempotencyKey || idempotencyKey,
+				error: body.email.error,
+				timestamp: body.email.timestamp || (/* @__PURE__ */ new Date()).toISOString()
+			};
+			recordEmailDeliveryLog({
+				to: cleanRecipient,
+				subject: rendered.subject,
+				category: rendered.templateType,
+				idempotencyKey
+			}, edgeResult);
+			return edgeResult;
+		}
+	} catch {}
+	const adapter = getEmailAdapter();
+	const fromAddress = (process.env.EMAIL_FROM || "").trim() || "Jifuno <notifications@jifuno.com>";
+	const result = await adapter.send({
+		to: cleanRecipient,
+		from: fromAddress,
+		subject: rendered.subject,
+		html: rendered.html,
+		text: rendered.text,
+		idempotencyKey,
+		category: rendered.templateType
+	});
+	await persistDeliveryLogToSupabase(rendered.templateType, rendered.subject, result);
+	return result;
+}
+/**
+* 1. Send Parent Registration Verification Email
+*/
+async function sendParentVerificationEmail(input) {
+	const rendered = buildParentVerificationEmail(input);
+	const defaultKey = input.idempotencyKey || `parent-verify-${input.to.trim().toLowerCase()}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 13)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		parentName: input.parentName,
+		verificationUrl: input.verificationUrl,
+		verificationCode: input.verificationCode,
+		expiresInMinutes: input.expiresInMinutes
+	});
+}
+/**
+* 2. Send Password Reset Email
+*/
+async function sendPasswordResetEmail(input) {
+	const rendered = buildPasswordResetEmail(input);
+	const defaultKey = input.idempotencyKey || `recover-${input.to.trim().toLowerCase()}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 13)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		recipientName: input.recipientName,
+		resetUrl: input.resetUrl,
+		expiresInMinutes: input.expiresInMinutes
+	});
+}
+/**
+* 3. Send Welcome Parent Email
+*/
+async function sendWelcomeEmail(input) {
+	const rendered = buildWelcomeEmail(input);
+	const defaultKey = input.idempotencyKey || `welcome-${input.to.trim().toLowerCase()}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		parentName: input.parentName,
+		learnerNames: input.learnerNames,
+		dashboardUrl: input.dashboardUrl
+	});
+}
+/**
+* 4. Send Password Changed Confirmation Email
+*/
+async function sendPasswordChangedEmail(input) {
+	const rendered = buildPasswordChangedEmail(input);
+	const defaultKey = input.idempotencyKey || `password-changed-${input.to.trim().toLowerCase()}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 16)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		recipientName: input.recipientName,
+		occurredAt: input.occurredAt,
+		actionUrl: input.actionUrl
+	});
+}
+/**
+* 5. Send Email Address Change Confirmation Email
+*/
+async function sendEmailChangeConfirmationEmail(input) {
+	const rendered = buildEmailChangeEmail(input);
+	const defaultKey = input.idempotencyKey || `email-change-${input.to.trim().toLowerCase()}-${input.newEmail.trim().toLowerCase()}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 13)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		recipientName: input.recipientName,
+		currentEmail: input.currentEmail,
+		newEmail: input.newEmail,
+		confirmationUrl: input.confirmationUrl,
+		expiresInMinutes: input.expiresInMinutes
+	});
+}
+/**
+* 6. Send Magic Link Sign-In Email
+*/
+async function sendMagicLinkEmail(input) {
+	const rendered = buildMagicLinkEmail(input);
+	const defaultKey = input.idempotencyKey || `magic-link-${input.to.trim().toLowerCase()}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 16)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		recipientName: input.recipientName,
+		email: input.email || input.to,
+		magicLinkUrl: input.magicLinkUrl,
+		expiresInMinutes: input.expiresInMinutes
+	});
+}
+/**
+* 7. Send Learning Progress Email (Strictly Parent-Directed & Opt-In Gated)
+*
+* Phase 4 Child Privacy & Delivery Controls:
+* Do NOT send learning progress emails unless:
+* 1. LEARNING_PROGRESS_EMAILS_ENABLED === 'true'
+* 2. parentOptIn === true
+* 3. consentVerified === true
+* 4. dataAvailable === true
+*/
+async function sendLearningProgressEmail(input) {
+	const rendered = buildLearningProgressEmail(input);
+	const featureEnabled = String(process.env.LEARNING_PROGRESS_EMAILS_ENABLED || "").toLowerCase() === "true";
+	if (!featureEnabled || !input.parentOptIn || !input.consentVerified || !input.dataAvailable) {
+		const timestamp = (/* @__PURE__ */ new Date()).toISOString();
+		const reasons = [];
+		if (!featureEnabled) reasons.push("LEARNING_PROGRESS_EMAILS_ENABLED is not enabled");
+		if (!input.parentOptIn) reasons.push("parentOptIn is false");
+		if (!input.consentVerified) reasons.push("parental consent is not verified");
+		if (!input.dataAvailable) reasons.push("learning progress data is not verified/available");
+		const skippedRes = {
+			configured: getEmailAdapter().isConfigured(),
+			queued: false,
+			accepted: false,
+			delivered: false,
+			status: "SKIPPED_OPT_IN_REQUIRED",
+			provider: getEmailAdapter().isConfigured() ? "resend" : "none",
+			recipient: (input.to || "").trim(),
+			idempotencyKey: input.idempotencyKey,
+			error: `Learning progress email skipped: ${reasons.join("; ")}.`,
+			timestamp
+		};
+		recordEmailDeliveryLog({
+			to: (input.to || "").trim(),
+			subject: rendered.subject,
+			category: "learning_progress",
+			idempotencyKey: input.idempotencyKey
+		}, skippedRes);
+		return skippedRes;
+	}
+	const defaultKey = input.idempotencyKey || `learning-progress-${input.to.trim().toLowerCase()}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		parentName: input.parentName,
+		completedQuests: input.completedQuests,
+		studyMinutes: input.studyMinutes,
+		focusSubject: input.focusSubject,
+		dashboardUrl: input.dashboardUrl
+	});
+}
+/**
+* 8. Send Account Security Notification Email
+*/
+async function sendSecurityNotificationEmail(input) {
+	const rendered = buildSecurityNotificationEmail(input);
+	const defaultKey = input.idempotencyKey || `security-${input.to.trim().toLowerCase()}-${input.eventTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 16)}`;
+	return dispatchRenderedTemplate(input.to, rendered, defaultKey, {
+		recipientName: input.recipientName,
+		eventTitle: input.eventTitle,
+		eventDescription: input.eventDescription,
+		occurredAt: input.occurredAt,
+		learnerName: input.learnerName,
+		actionUrl: input.actionUrl
+	});
 }
 // server/sentry.ts
 /**
@@ -49455,7 +50373,11 @@ var ROUTE_POLICIES = [
 	p("POST", "/auth/switch-role", "public"),
 	p("POST", "/auth/login", "public"),
 	p("POST", "/auth/register", "public"),
+	p("POST", "/auth/send-verification-email", "user"),
 	p("POST", "/auth/recover", "public"),
+	p("POST", "/auth/password-changed", "user"),
+	p("POST", "/auth/email-change", "user"),
+	p("POST", "/auth/magic-link", "public"),
 	p("POST", "/auth/register-guest-session", "public"),
 	p("POST", "/auth/merge-anonymous", "user"),
 	p("GET", "/curriculum/grades", "public"),
@@ -49487,6 +50409,11 @@ var ROUTE_POLICIES = [
 	p("GET", "/parent/children", "user"),
 	p("PUT", "/parent/child/:studentId/grade", "user"),
 	p("POST", "/parent/children", "user"),
+	p("GET", "/parent/learners", "user"),
+	p("POST", "/parent/learners", "user"),
+	p("POST", "/parent/learners/:studentId/pin", "user"),
+	p("POST", "/parent/learners/:studentId/verify-pin", "user"),
+	p("POST", "/parent/learning-progress-email", "user"),
 	p("GET", "/parent/weekly-summary/:learnerId", "user"),
 	p("GET", "/teacher/classes", "teacher"),
 	p("POST", "/teacher/classes", "teacher"),
@@ -49508,6 +50435,7 @@ var ROUTE_POLICIES = [
 	p("GET", "/admin/daily-active-learners", "admin"),
 	p("GET", "/admin/analytics-summary", "admin"),
 	p("GET", "/admin/system-health", "admin"),
+	p("GET", "/admin/email-logs", "admin"),
 	p("GET", "/analytics/events", "admin"),
 	p("GET", "/jobs/nightly-maintenance", "secret"),
 	p("POST", "/jobs/nightly-maintenance", "secret"),
@@ -49610,7 +50538,7 @@ function canAccessStudent(req, studentId) {
 	if (!user) return isDemoAuthEnabled();
 	if (user.role === "ADMIN") return true;
 	if (user.id === studentId || user.studentProfileId === studentId) return true;
-	if (user.role === "PARENT") return !!cbeDb.getParentProfile(user.id)?.childrenStudentIds?.includes(studentId);
+	if (cbeDb.isGuardianOfStudent(user.id, studentId)) return true;
 	return false;
 }
 apiRouter.get("/auth/me", (req, res) => {
@@ -49648,7 +50576,7 @@ apiRouter.post("/auth/login", authRateLimiter, (req, res) => {
 		user
 	});
 });
-apiRouter.post("/auth/register", authRateLimiter, (req, res) => {
+apiRouter.post("/auth/register", authRateLimiter, async (req, res) => {
 	const { name, email, role = "STUDENT", gradeId = "grade-4", county = "Nairobi", schoolName = "Starehe Primary", avatar = "cheetah", consentAgreedAt, consentVersion } = req.body;
 	if (!name || !email) return res.status(400).json({ error: "Name and email are required" });
 	if (!consentAgreedAt) return res.status(400).json({ error: "Parent or guardian consent (consentAgreedAt) is strictly required before an account can be created." });
@@ -49656,6 +50584,7 @@ apiRouter.post("/auth/register", authRateLimiter, (req, res) => {
 	if (requestedRole === "ADMIN" && req.user?.role !== "ADMIN") return res.status(403).json({ error: "Forbidden: Administrator role cannot be self-assigned during registration." });
 	const safeRole = requestedRole === "PARENT" || requestedRole === "TEACHER" ? requestedRole : req.user?.role === "ADMIN" && requestedRole === "ADMIN" ? "ADMIN" : "STUDENT";
 	const resolvedConsentVersion = consentVersion || "2026-10-22";
+	const cleanEmail = String(email).trim().toLowerCase();
 	if (req.user) {
 		req.user.name = name;
 		if (req.user.role !== "ADMIN") req.user.role = safeRole === "ADMIN" ? "STUDENT" : safeRole;
@@ -49673,9 +50602,25 @@ apiRouter.post("/auth/register", authRateLimiter, (req, res) => {
 				student.avatar = avatar;
 			}
 		}
+		let welcomeEmailStatus = "NOT_CONFIGURED";
+		let verificationEmailStatus = "NOT_CONFIGURED";
+		if (isValidEmail(cleanEmail)) {
+			welcomeEmailStatus = (await sendWelcomeEmail({
+				to: cleanEmail,
+				parentName: name
+			})).status;
+			if (req.user.role === "PARENT") verificationEmailStatus = (await sendParentVerificationEmail({
+				to: cleanEmail,
+				parentName: name
+			})).status;
+		}
 		return res.json({
 			success: true,
-			user: req.user
+			user: req.user,
+			emailStatus: {
+				welcome: welcomeEmailStatus,
+				verification: verificationEmailStatus
+			}
 		});
 	}
 	if (cbeDb.findUserByEmail(email)) return res.status(409).json({ error: "An account with this email address already exists. Please log in." });
@@ -49717,10 +50662,50 @@ apiRouter.post("/auth/register", authRateLimiter, (req, res) => {
 		};
 		cbeDb.createStudent(newStudent);
 	}
+	let welcomeEmailStatus = "NOT_CONFIGURED";
+	let verificationEmailStatus = "NOT_CONFIGURED";
+	if (isValidEmail(cleanEmail)) {
+		welcomeEmailStatus = (await sendWelcomeEmail({
+			to: cleanEmail,
+			parentName: name
+		})).status;
+		if (safeRole === "PARENT") verificationEmailStatus = (await sendParentVerificationEmail({
+			to: cleanEmail,
+			parentName: name
+		})).status;
+	}
 	return res.json({
 		success: true,
-		user: newUser
+		user: newUser,
+		emailStatus: {
+			welcome: welcomeEmailStatus,
+			verification: verificationEmailStatus
+		}
 	});
+});
+apiRouter.post("/auth/send-verification-email", authRateLimiter, async (req, res) => {
+	try {
+		const caller = resolveRequestUser(req);
+		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required to send a verification email." });
+		const targetEmail = (caller?.email || req.body?.email || "").trim().toLowerCase();
+		const targetName = (caller?.name || req.body?.parentName || "Parent / Guardian").trim();
+		if (!isValidEmail(targetEmail)) return res.status(400).json({ error: "A valid account email address is required." });
+		if (caller && caller.role !== "ADMIN" && caller.email && caller.email.toLowerCase() !== targetEmail) return res.status(403).json({ error: "Forbidden: You may only request a verification email for your own account." });
+		const result = await sendParentVerificationEmail({
+			to: targetEmail,
+			parentName: targetName,
+			verificationUrl: req.body?.verificationUrl,
+			verificationCode: req.body?.verificationCode
+		});
+		return res.json({
+			success: result.accepted || result.status === "NOT_CONFIGURED",
+			emailDispatched: result.accepted,
+			emailStatus: result.status,
+			email: result
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
 });
 apiRouter.get("/curriculum/grades", (_req, res) => {
 	res.json({ grades: cbeDb.getGrades() });
@@ -50163,31 +51148,141 @@ apiRouter.post("/privacy/withdraw-consent", async (req, res) => {
 });
 apiRouter.post("/auth/recover", authRateLimiter, async (req, res) => {
 	try {
-		const { email } = req.body || {};
+		const { email, resetUrl } = req.body || {};
 		if (!email || typeof email !== "string" || !isValidEmail(email.trim())) return res.status(400).json({ error: "A valid email address is required for account recovery" });
 		const normalizedEmail = email.trim().toLowerCase();
 		const existingUser = cbeDb.findUserByEmail(normalizedEmail);
 		let emailDispatched = false;
+		let emailAccepted = false;
 		let emailStatus = "NOT_CONFIGURED";
 		if (existingUser) {
-			const emailAdapter = getEmailAdapter();
-			if (emailAdapter.isConfigured()) {
-				const sendRes = await emailAdapter.send({
-					to: normalizedEmail,
-					subject: "Jifuno Account Recovery Instructions",
-					html: `<p>Hello ${escapeHtml(existingUser.name)},</p><p>A password recovery request was received for your Jifuno account. If you initiated this request, please sign in or contact privacy@jifuno.ac.ke.</p>`,
-					idempotencyKey: `recover-${normalizedEmail}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 13)}`,
-					category: "transactional_recovery"
-				});
-				emailDispatched = sendRes.delivered;
-				emailStatus = sendRes.status;
-			}
+			const sendRes = await sendPasswordResetEmail({
+				to: normalizedEmail,
+				recipientName: existingUser.name,
+				resetUrl: typeof resetUrl === "string" ? resetUrl : void 0,
+				idempotencyKey: `recover-${normalizedEmail}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 13)}`
+			});
+			emailAccepted = sendRes.accepted;
+			emailDispatched = sendRes.delivered;
+			emailStatus = sendRes.status;
 		}
 		return res.json({
 			success: true,
+			emailAccepted,
 			emailDispatched,
 			emailStatus,
 			message: "If an account matches that email address, recovery instructions have been processed."
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/auth/password-changed", authRateLimiter, async (req, res) => {
+	try {
+		const caller = resolveRequestUser(req);
+		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required to send password change confirmation." });
+		const targetEmail = (caller?.email || req.body?.email || "").trim().toLowerCase();
+		const targetName = (caller?.name || req.body?.recipientName || "Parent / Guardian").trim();
+		if (!isValidEmail(targetEmail)) return res.status(400).json({ error: "A valid account email address is required." });
+		if (caller && caller.role !== "ADMIN" && caller.email && caller.email.toLowerCase() !== targetEmail) return res.status(403).json({ error: "Forbidden: You may only trigger a password change notification for your own account." });
+		const sendRes = await sendPasswordChangedEmail({
+			to: targetEmail,
+			recipientName: targetName,
+			occurredAt: req.body?.occurredAt,
+			actionUrl: req.body?.actionUrl
+		});
+		return res.json({
+			success: sendRes.accepted || sendRes.status === "NOT_CONFIGURED",
+			emailAccepted: sendRes.accepted,
+			emailDispatched: sendRes.delivered,
+			emailStatus: sendRes.status
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/auth/email-change", authRateLimiter, async (req, res) => {
+	try {
+		const caller = resolveRequestUser(req);
+		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required to request an email address change." });
+		const currentEmail = (caller?.email || req.body?.currentEmail || "").trim().toLowerCase();
+		const newEmail = String(req.body?.newEmail || "").trim().toLowerCase();
+		const recipientName = (caller?.name || req.body?.recipientName || "Parent / Guardian").trim();
+		if (!isValidEmail(newEmail)) return res.status(400).json({ error: "A valid newEmail address is required." });
+		if (caller && caller.role !== "ADMIN" && caller.email && caller.email.toLowerCase() !== currentEmail) return res.status(403).json({ error: "Forbidden: You may only request an email change for your own account." });
+		const sendRes = await sendEmailChangeConfirmationEmail({
+			to: newEmail,
+			recipientName,
+			currentEmail,
+			newEmail,
+			confirmationUrl: req.body?.confirmationUrl
+		});
+		return res.json({
+			success: sendRes.accepted || sendRes.status === "NOT_CONFIGURED",
+			emailAccepted: sendRes.accepted,
+			emailDispatched: sendRes.delivered,
+			emailStatus: sendRes.status
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/auth/magic-link", authRateLimiter, async (req, res) => {
+	try {
+		const { email, magicLinkUrl } = req.body || {};
+		if (!email || typeof email !== "string" || !isValidEmail(email.trim())) return res.status(400).json({ error: "A valid email address is required for magic link sign-in." });
+		const normalizedEmail = email.trim().toLowerCase();
+		const existingUser = cbeDb.findUserByEmail(normalizedEmail);
+		let emailAccepted = false;
+		let emailDispatched = false;
+		let emailStatus = "NOT_CONFIGURED";
+		if (existingUser) {
+			const sendRes = await sendMagicLinkEmail({
+				to: normalizedEmail,
+				recipientName: existingUser.name,
+				email: normalizedEmail,
+				magicLinkUrl: typeof magicLinkUrl === "string" ? magicLinkUrl : void 0
+			});
+			emailAccepted = sendRes.accepted;
+			emailDispatched = sendRes.delivered;
+			emailStatus = sendRes.status;
+		}
+		return res.json({
+			success: true,
+			emailAccepted,
+			emailDispatched,
+			emailStatus,
+			message: "If an account matches that email address, a sign-in link has been processed."
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/parent/learning-progress-email", async (req, res) => {
+	try {
+		const caller = resolveRequestUser(req);
+		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required." });
+		const targetEmail = (caller?.email || req.body?.email || "").trim().toLowerCase();
+		const parentName = (caller?.name || req.body?.parentName || "Parent / Guardian").trim();
+		if (!isValidEmail(targetEmail)) return res.status(400).json({ error: "A valid parent email address is required." });
+		if (caller && caller.role !== "ADMIN" && caller.email && caller.email.toLowerCase() !== targetEmail) return res.status(403).json({ error: "Forbidden: Learning progress emails may only be sent to the authenticated parent email." });
+		const sendRes = await sendLearningProgressEmail({
+			to: targetEmail,
+			parentName,
+			completedQuests: Number(req.body?.completedQuests) || 0,
+			studyMinutes: Number(req.body?.studyMinutes) || 0,
+			focusSubject: req.body?.focusSubject,
+			dashboardUrl: req.body?.dashboardUrl,
+			parentOptIn: req.body?.parentOptIn === true,
+			consentVerified: Boolean(caller?.consentAgreedAt || req.body?.consentVerified === true),
+			dataAvailable: req.body?.dataAvailable === true
+		});
+		return res.json({
+			success: sendRes.accepted,
+			emailAccepted: sendRes.accepted,
+			emailDispatched: sendRes.delivered,
+			emailStatus: sendRes.status,
+			error: sendRes.error
 		});
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
@@ -50524,23 +51619,33 @@ apiRouter.post("/tutor/chat", tutorChatLimiter, async (req, res) => {
 apiRouter.get("/parent/children", (req, res) => {
 	const user = req.user;
 	if (!user && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
-	const parent = user?.parentProfileId ? cbeDb.getParentProfile(user.id) : isDemoAuthEnabled() ? cbeDb.getParentProfile("user-parent-mama") : void 0;
-	if (!parent) return res.json({ children: [] });
-	const children = (parent?.childrenStudentIds || (isDemoAuthEnabled() ? ["student-amina-01"] : [])).map((id) => {
-		const student = cbeDb.getStudentProfile(id);
-		if (!student) return null;
+	const parentUserId = user?.id || (isDemoAuthEnabled() ? "user-parent-mama" : "");
+	const parent = parentUserId ? cbeDb.getParentProfile(parentUserId) : void 0;
+	const learners = parentUserId ? cbeDb.getLearnersForGuardian(parentUserId) : [];
+	if (!parent && learners.length === 0) return res.json({ children: [] });
+	const children = learners.map((student) => {
 		const masteries = cbeDb.getMasteriesForStudent(student.id);
 		const sessions = cbeDb.getSessionResultsForStudent(student.id);
 		return {
-			student,
+			student: cbeDb.sanitizeStudentForClient(student),
 			masteries,
 			recentSessions: sessions.slice(-5),
 			totalStudyMinutes: sessions.length * 15 + 45
 		};
-	}).filter(Boolean);
+	});
 	res.json({
 		parent,
 		children
+	});
+});
+apiRouter.get("/parent/learners", (req, res) => {
+	const user = req.user;
+	if (!user && !isDemoAuthEnabled()) return res.status(401).json({ error: "Guardian authentication required to view learner profiles." });
+	const parentUserId = user?.id || "user-parent-mama";
+	const learners = cbeDb.getLearnersForGuardian(parentUserId);
+	return res.json({
+		guardianUserId: parentUserId,
+		learners
 	});
 });
 apiRouter.put("/parent/child/:studentId/grade", async (req, res) => {
@@ -50558,8 +51663,7 @@ apiRouter.put("/parent/child/:studentId/grade", async (req, res) => {
 		const student = cbeDb.getStudentProfile(studentId);
 		if (!student) return res.status(404).json({ error: "Student profile not found" });
 		if (caller && caller.role !== "ADMIN") {
-			const parentProfile = cbeDb.getParentProfile(caller.id);
-			const isLinkedParent = caller.role === "PARENT" && (student.parentUserId === caller.id || parentProfile?.childrenStudentIds.includes(studentId));
+			const isLinkedParent = cbeDb.isGuardianOfStudent(caller.id, studentId);
 			const isSelf = caller.id === student.userId || caller.studentProfileId === studentId;
 			if (!isLinkedParent && !isSelf && !isDemoAuthEnabled()) return res.status(403).json({ error: "Forbidden: Only a linked parent or guardian can change this learner grade." });
 		}
@@ -50572,27 +51676,30 @@ apiRouter.put("/parent/child/:studentId/grade", async (req, res) => {
 		}
 		return res.json({
 			success: true,
-			student: updated,
+			student: cbeDb.sanitizeStudentForClient(updated),
 			message: `Learner grade updated to ${gradeId.replace("grade-", "Grade ")}`
 		});
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}
 });
-apiRouter.post("/parent/children", (req, res) => {
+function handleCreateGuardianLearner(req, res) {
 	try {
 		const caller = resolveRequestUser(req);
 		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
 		const parentUserId = caller?.id || "user-parent-mama";
-		const parent = cbeDb.getParentProfile(parentUserId);
-		const { fullName, gradeId = "grade-4", county = "Nairobi", avatar = "🦁" } = req.body;
-		if (!fullName || typeof fullName !== "string" || !fullName.trim()) return res.status(400).json({ error: "Child fullName is required" });
+		const parent = cbeDb.ensureParentProfile(parentUserId, caller?.name);
+		const { fullName, displayName, gradeId = "grade-4", county = "Nairobi", avatar = "🦁", learnerPin, pin, schoolName = "Kenya CBC Academy" } = req.body || {};
+		const resolvedName = typeof fullName === "string" && fullName.trim() ? fullName.trim() : typeof displayName === "string" && displayName.trim() ? displayName.trim() : "";
+		if (!resolvedName) return res.status(400).json({ error: "Child fullName is required" });
 		if (![
 			"grade-3",
 			"grade-4",
 			"grade-5",
 			"grade-6"
 		].includes(gradeId)) return res.status(400).json({ error: "Invalid gradeId (must be grade-3 to grade-6)" });
+		const rawPin = typeof learnerPin === "string" && learnerPin.trim() ? learnerPin.trim() : typeof pin === "string" && pin.trim() ? pin.trim() : "";
+		if (rawPin && !/^\d{4}$/.test(rawPin)) return res.status(400).json({ error: "Learner PIN must be exactly 4 digits" });
 		const existingIds = parent?.childrenStudentIds || [];
 		const activeSub = cbeDb.getSubscriptionForUser(parentUserId);
 		const planId = activeSub?.planId || "FAMILY_MONTHLY";
@@ -50607,9 +51714,9 @@ apiRouter.post("/parent/children", (req, res) => {
 		const createdStudent = {
 			id: newStudentId,
 			userId: `user-${newStudentId}`,
-			fullName: fullName.trim(),
+			fullName: resolvedName,
 			gradeId,
-			schoolName: "Kenya CBC Academy",
+			schoolName: typeof schoolName === "string" && schoolName.trim() ? schoolName.trim() : "Kenya CBC Academy",
 			county,
 			avatar,
 			level: 1,
@@ -50627,6 +51734,7 @@ apiRouter.post("/parent/children", (req, res) => {
 			parentUserId
 		};
 		cbeDb.createStudent(createdStudent);
+		if (rawPin) cbeDb.setLearnerPin(createdStudent.id, rawPin);
 		if (parent) parent.childrenStudentIds = limitCheck.studentIds;
 		if (activeSub) {
 			activeSub.studentIds = limitCheck.studentIds;
@@ -50634,12 +51742,104 @@ apiRouter.post("/parent/children", (req, res) => {
 		}
 		return res.status(201).json({
 			success: true,
-			student: createdStudent,
+			student: cbeDb.sanitizeStudentForClient(createdStudent),
 			childrenStudentIds: limitCheck.studentIds
 		});
 	} catch (err) {
 		return res.status(500).json({ error: err.message });
 	}
+}
+apiRouter.post("/parent/children", handleCreateGuardianLearner);
+apiRouter.post("/parent/learners", handleCreateGuardianLearner);
+apiRouter.post("/parent/learners/:studentId/pin", async (req, res) => {
+	try {
+		const studentId = paramStr(req.params.studentId);
+		const { pin, learnerPin } = req.body || {};
+		const rawPin = typeof learnerPin === "string" && learnerPin.trim() ? learnerPin.trim() : typeof pin === "string" ? pin.trim() : "";
+		if (!/^\d{4}$/.test(rawPin)) return res.status(400).json({ error: "Learner PIN must be exactly 4 numeric digits." });
+		const caller = resolveRequestUser(req);
+		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
+		const student = cbeDb.getStudentProfile(studentId);
+		if (!student) return res.status(404).json({ error: "Learner profile not found" });
+		if (caller && caller.role !== "ADMIN") {
+			if (!cbeDb.isGuardianOfStudent(caller.id, studentId) && !isDemoAuthEnabled()) return res.status(403).json({ error: "Forbidden: Only the linked parent or guardian can change this learner PIN." });
+		}
+		const updated = cbeDb.setLearnerPin(studentId, rawPin);
+		const guardianUser = caller || (student.parentUserId ? cbeDb.findUserById(student.parentUserId) : void 0);
+		let securityEmailStatus = "NOT_CONFIGURED";
+		if (guardianUser?.email && isValidEmail(guardianUser.email)) securityEmailStatus = (await sendSecurityNotificationEmail({
+			to: guardianUser.email.trim().toLowerCase(),
+			recipientName: guardianUser.name,
+			eventTitle: "Learner PIN Updated",
+			eventDescription: `The 4-digit Learner PIN for ${student.fullName} was updated from your Parent & Guardian account.`,
+			learnerName: student.fullName
+		})).status;
+		return res.json({
+			success: true,
+			hasLearnerPin: true,
+			student: updated,
+			securityEmailStatus,
+			message: "Learner PIN updated securely."
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.post("/parent/learners/:studentId/verify-pin", authRateLimiter, async (req, res) => {
+	try {
+		const studentId = paramStr(req.params.studentId);
+		const { pin, learnerPin } = req.body || {};
+		const rawPin = typeof learnerPin === "string" && learnerPin.trim() ? learnerPin.trim() : typeof pin === "string" ? pin.trim() : "";
+		const caller = resolveRequestUser(req);
+		if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Guardian session required. Please ask a parent or guardian to sign in on this device." });
+		const student = cbeDb.getStudentProfile(studentId);
+		if (!student) return res.status(404).json({ error: "Learner profile not found" });
+		if (caller && caller.role !== "ADMIN") {
+			const isGuardian = cbeDb.isGuardianOfStudent(caller.id, studentId);
+			const isSelf = caller.id === student.userId || caller.studentProfileId === studentId;
+			if (!isGuardian && !isSelf && !isDemoAuthEnabled()) return res.status(403).json({ error: "Forbidden: This learner profile belongs to another family." });
+		}
+		const verification = cbeDb.verifyLearnerPin(studentId, rawPin);
+		if (verification.locked) {
+			const guardianUser = caller || (student.parentUserId ? cbeDb.findUserById(student.parentUserId) : void 0);
+			let securityEmailStatus = "NOT_CONFIGURED";
+			if (guardianUser?.email && isValidEmail(guardianUser.email)) securityEmailStatus = (await sendSecurityNotificationEmail({
+				to: guardianUser.email.trim().toLowerCase(),
+				recipientName: guardianUser.name,
+				eventTitle: "Learner Profile Temporarily Locked",
+				eventDescription: `${student.fullName}'s learner profile was temporarily locked for 5 minutes after 5 consecutive incorrect 4-digit PIN attempts.`,
+				learnerName: student.fullName
+			})).status;
+			return res.status(429).json({
+				success: false,
+				locked: true,
+				lockedUntil: verification.lockedUntil,
+				remainingAttempts: 0,
+				securityEmailStatus,
+				error: verification.error
+			});
+		}
+		if (!verification.allowed) return res.status(401).json({
+			success: false,
+			locked: false,
+			remainingAttempts: verification.remainingAttempts,
+			error: verification.error || "Incorrect 4-digit Learner PIN."
+		});
+		return res.json({
+			success: true,
+			student: verification.student
+		});
+	} catch (err) {
+		return res.status(500).json({ error: err.message });
+	}
+});
+apiRouter.get("/admin/email-logs", (req, res) => {
+	if (!req.user || !isAdminRole(req.user.role)) return res.status(403).json({ error: "Forbidden: Administrator role required to view email delivery logs." });
+	return res.json({
+		success: true,
+		configured: getEmailAdapter().isConfigured(),
+		logs: getEmailDeliveryLogs()
+	});
 });
 apiRouter.get("/teacher/classes", (_req, res) => {
 	const enhancedClasses = cbeDb.getAllClasses().map((cls) => {

@@ -59,6 +59,10 @@ export interface StudentProfile {
   parentUserId?: string;
   classId?: string;
   religiousStream?: 'CRE' | 'IRE' | 'HRE';
+  hasLearnerPin?: boolean;
+  learnerPinHash?: string;
+  pinFailedAttempts?: number;
+  pinLockedUntil?: string | null;
 }
 
 export interface ParentProfile {

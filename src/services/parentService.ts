@@ -8,6 +8,7 @@
 import { supabase, isSupabaseConfigured } from './supabaseClient.js';
 import { StudentProfile, StrandMastery, LearningSessionResult } from '../types/cbe.js';
 import { DEMO_MODE_ENABLED, isDemoMode } from '../utils/demoMode.js';
+import { cbeApi } from './cbeApi.js';
 
 export interface ChildSubjectProgress {
   subjectId: string;
@@ -142,22 +143,30 @@ export class ParentService {
               schoolName: item.school_name || 'Kenya CBC School',
               county: item.county || 'Nairobi',
               completedMissionIds: item.completed_mission_ids || [],
-              lastActiveDate: item.last_active_date || new Date().toISOString()
+              lastActiveDate: item.last_active_date || new Date().toISOString(),
+              hasLearnerPin: Boolean(item.has_learner_pin || item.hasLearnerPin)
             },
             masteries: [],
             recentSessions: [],
             totalStudyMinutes: Number(item.total_study_minutes || item.study_minutes || item.minutes_this_week || 0)
           }));
-          return { children: mapped };
+          if (mapped.length > 0) {
+            return { children: mapped };
+          }
         }
 
         if (rpcError && (rpcError.code === '42501' || rpcError.message?.includes('42501'))) {
           return { children: [], error: handleSupabaseError(rpcError) };
         }
 
-        // 2. Secondary fallback: profiles table query by parent_user_id
+        // 2. Secondary fallback: learner_profiles and profiles tables by parent_user_id
         const { data: userAuth } = await supabase.auth.getUser();
         if (userAuth?.user) {
+          const { data: learnerRows } = await supabase
+            .from('learner_profiles')
+            .select('*')
+            .eq('parent_user_id', userAuth.user.id);
+
           const { data: childProfiles, error: linkErr } = await supabase
             .from('profiles')
             .select('*')
@@ -167,8 +176,9 @@ export class ParentService {
             if (linkErr.code === '42501') return { children: [], error: handleSupabaseError(linkErr) };
           }
 
-          if (childProfiles && childProfiles.length > 0) {
-            const mapped: ParentChildData[] = childProfiles.map((p: any) => ({
+          const combinedRows = [...(learnerRows || []), ...(childProfiles || [])];
+          if (combinedRows.length > 0) {
+            const mapped: ParentChildData[] = combinedRows.map((p: any) => ({
               student: {
                 id: p.id,
                 userId: p.id,
@@ -188,7 +198,8 @@ export class ParentService {
                 schoolName: p.school_name || 'Kenya CBC School',
                 county: p.county || 'Nairobi',
                 completedMissionIds: [],
-                lastActiveDate: new Date().toISOString()
+                lastActiveDate: new Date().toISOString(),
+                hasLearnerPin: Boolean(p.pin_hash || p.has_learner_pin || p.hasLearnerPin)
               },
               masteries: [],
               recentSessions: [],
@@ -196,13 +207,20 @@ export class ParentService {
             }));
             return { children: mapped };
           }
-
-          // User is authenticated, but has no linked children
-          return { children: [] };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { children: [], error: handleSupabaseError(err) };
       }
+    }
+
+    // 3. Fallback to Backend API (/api/parent/children)
+    try {
+      const apiRes = await cbeApi.getParentChildren();
+      if (apiRes && Array.isArray(apiRes.children) && apiRes.children.length > 0) {
+        return { children: apiRes.children };
+      }
+    } catch {
+      // Fall through to demo/empty default
     }
 
     // Demo role fallback ONLY when DEMO_MODE_ENABLED is true
@@ -815,6 +833,134 @@ export class ParentService {
     } catch {}
 
     return 14;
+  }
+
+  /**
+   * Create a new learner profile under the authenticated parent/guardian account
+   * (with optional 4-digit Learner PIN hashed on server/Supabase).
+   */
+  public async createLearnerProfile(params: {
+    fullName: string;
+    gradeId: string;
+    avatar?: string;
+    learnerPin?: string;
+    county?: string;
+    schoolName?: string;
+  }): Promise<StudentProfile> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase.rpc('parent_create_learner_profile', {
+          p_display_name: params.fullName,
+          p_grade_id: params.gradeId,
+          p_avatar: params.avatar || '🦁',
+          p_pin: params.learnerPin || null,
+          p_school_name: params.schoolName || 'Kenya CBC Academy'
+        });
+        if (!error && data && data.id) {
+          return {
+            id: data.id,
+            userId: data.id,
+            fullName: data.full_name || params.fullName,
+            gradeId: data.grade_id || params.gradeId,
+            schoolName: data.school_name || params.schoolName || 'Kenya CBC Academy',
+            county: params.county || 'Nairobi',
+            avatar: data.avatar || params.avatar || '🦁',
+            level: Number(data.level || 1),
+            xp: Number(data.xp || 0),
+            coins: Number(data.coins || 50),
+            hearts: Number(data.hearts || 5),
+            maxHearts: 5,
+            streakDays: Number(data.streak_days || 1),
+            lastActiveDate: new Date().toISOString().split('T')[0],
+            streakFrozen: false,
+            unlockedWorldIds: ['world-math-kingdom'],
+            completedMissionIds: [],
+            badges: [],
+            equippedTitle: 'Safari Scout',
+            hasLearnerPin: Boolean(data.has_learner_pin)
+          };
+        }
+      } catch (err) {
+        console.warn('[ParentService]: RPC parent_create_learner_profile fallback to API:', err);
+      }
+    }
+
+    const res = await cbeApi.addChildLearner(params);
+    return res.student;
+  }
+
+  /**
+   * Set or update a learner's 4-digit PIN (Guardian ownership verified).
+   */
+  public async setLearnerPin(
+    studentId: string,
+    pin: string
+  ): Promise<{ success: boolean; message: string }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase.rpc('parent_set_learner_pin', {
+          p_learner_id: studentId,
+          p_new_pin: pin
+        });
+        if (!error && data?.success) {
+          return { success: true, message: 'Learner PIN updated securely.' };
+        }
+      } catch (err) {
+        console.warn('[ParentService]: RPC parent_set_learner_pin fallback to API:', err);
+      }
+    }
+
+    const res = await cbeApi.setLearnerPin(studentId, pin);
+    return {
+      success: res.success,
+      message: res.message || 'Learner PIN updated securely.'
+    };
+  }
+
+  /**
+   * Update a learner's grade (Grade 3 to Grade 6).
+   */
+  public async updateChildGrade(
+    studentId: string,
+    gradeId: string
+  ): Promise<{ success: boolean; student?: StudentProfile; message: string }> {
+    const res = await cbeApi.updateChildGrade(studentId, gradeId);
+    return res;
+  }
+
+  /**
+   * Verify a learner's 4-digit PIN within an active guardian session.
+   */
+  public async verifyLearnerPin(
+    studentId: string,
+    pin?: string
+  ): Promise<{
+    success: boolean;
+    locked?: boolean;
+    remainingAttempts?: number;
+    error?: string;
+    student?: StudentProfile;
+  }> {
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase.rpc('verify_learner_pin', {
+          p_learner_id: studentId,
+          p_pin: pin || ''
+        });
+        if (!error && data && typeof data.success === 'boolean') {
+          return {
+            success: data.success,
+            locked: Boolean(data.locked),
+            remainingAttempts: data.remaining_attempts,
+            error: data.error
+          };
+        }
+      } catch (err) {
+        console.warn('[ParentService]: RPC verify_learner_pin fallback to API:', err);
+      }
+    }
+
+    return cbeApi.verifyLearnerPin(studentId, pin);
   }
 }
 

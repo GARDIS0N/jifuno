@@ -11,8 +11,14 @@ from webpilot import Agent, BrowserConfig, BrowserSession, create_chat_model
 
 async def main(use_local_fixture: bool = False, headless: bool = True) -> None:
     """Find the price of the top 3 laptops and return them as JSON."""
-    fixture_path = (Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "test_shop.html").as_uri()
-    target_url = fixture_path if use_local_fixture else "https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops"
+    fixture_path = (
+        Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "test_shop.html"
+    ).as_uri()
+    target_url = (
+        fixture_path
+        if use_local_fixture
+        else "https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops"
+    )
 
     task = (
         f"Go to {target_url}, find the price and name of the top 3 laptops on this site, "

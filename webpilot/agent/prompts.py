@@ -89,7 +89,5 @@ def build_step_observation_prompt(
         sections.append(f"Previous Step Results:\n{recent_action_summary}")
 
     sections.append(dom_state.to_compact_text())
-    sections.append(
-        "\nDecide the next action(s) and respond with JSON matching AgentOutput."
-    )
+    sections.append("\nDecide the next action(s) and respond with JSON matching AgentOutput.")
     return "\n\n".join(sections)

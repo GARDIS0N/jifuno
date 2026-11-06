@@ -105,8 +105,7 @@ def substitute_sensitive_data(
 
     if isinstance(value, list):
         return [
-            substitute_sensitive_data(v, sensitive_data, current_url=current_url)
-            for v in value
+            substitute_sensitive_data(v, sensitive_data, current_url=current_url) for v in value
         ]
 
     return value
@@ -346,7 +345,9 @@ class ToolRegistry:
                 action_name=action_name,
                 params=safe_logged_params,
                 success=False,
-                error=mask_sensitive_data(f"Invalid parameters for '{action_name}': {exc}", sensitive_data),
+                error=mask_sensitive_data(
+                    f"Invalid parameters for '{action_name}': {exc}", sensitive_data
+                ),
             )
 
         try:
@@ -360,7 +361,9 @@ class ToolRegistry:
             result.action_name = action_name
             result.params = safe_logged_params
             if result.extracted_content:
-                result.extracted_content = mask_sensitive_data(result.extracted_content, sensitive_data)
+                result.extracted_content = mask_sensitive_data(
+                    result.extracted_content, sensitive_data
+                )
             if result.error:
                 result.error = mask_sensitive_data(result.error, sensitive_data)
             return result
@@ -412,8 +415,7 @@ class ToolRegistry:
             elif p_name == "page":
                 call_kwargs[p_name] = await browser.get_current_page()
             elif p_name == "params" or (
-                isinstance(param.annotation, type)
-                and issubclass(param.annotation, BaseModel)
+                isinstance(param.annotation, type) and issubclass(param.annotation, BaseModel)
             ):
                 call_kwargs[p_name] = validated_model
             elif p_name in model_dump:
@@ -536,7 +538,8 @@ class ToolRegistry:
             tab_id = await browser.open_tab(params.url)
             return ActionResult(
                 success=True,
-                extracted_content=f"Opened new tab {tab_id}" + (f" at {params.url}" if params.url else ""),
+                extracted_content=f"Opened new tab {tab_id}"
+                + (f" at {params.url}" if params.url else ""),
             )
 
         @self.action(
@@ -568,7 +571,9 @@ class ToolRegistry:
             else:
                 page = await browser.get_current_page()
                 try:
-                    page_text = await page.evaluate("() => document.body ? document.body.innerText : ''")
+                    page_text = await page.evaluate(
+                        "() => document.body ? document.body.innerText : ''"
+                    )
                 except Exception:
                     page_text = ""
 

@@ -3,14 +3,12 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
 
 import pytest
 
 from webpilot.browser import BrowserConfig, BrowserSession, DomainSecurityError
 from webpilot.dom import DOMElementNode, DOMState
 from webpilot.tools import (
-    ActionResult,
     ToolRegistry,
     detect_irreversible_action,
     mask_sensitive_data,

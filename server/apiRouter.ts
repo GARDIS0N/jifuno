@@ -17,8 +17,15 @@ import {
 } from '../src/utils/learningEngine.js';
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
-import { authMiddleware, isAdminRole } from './authMiddleware.js';
-import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
+import { authMiddleware } from './authMiddleware.js';
+import { isAdminRole } from './authMiddleware.js';
+import {
+  authRateLimiter,
+  answerCheckLimiter,
+  generalApiLimiter,
+  tutorChatLimiter,
+  emailRecipientRateLimiter
+} from './rateLimiter.js';
 import { runAllScheduledJobs } from './cronJobs.js';
 import { monitoringService } from './monitoring.js';
 import { sendSystemAlert } from './alertWebhook.js';
@@ -42,7 +49,18 @@ import {
 import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
-import { getEmailAdapter, escapeHtml, isValidEmail } from './email/emailAdapter.js';
+import { getEmailAdapter, escapeHtml, isValidEmail, getEmailDeliveryLogs } from './email/emailAdapter.js';
+import { PRODUCTION_SITE_URL } from './email/emailTemplates.js';
+import {
+  sendEmailChangeConfirmationEmail,
+  sendLearningProgressEmail,
+  sendMagicLinkEmail,
+  sendParentVerificationEmail,
+  sendPasswordChangedEmail,
+  sendPasswordResetEmail,
+  sendSecurityNotificationEmail,
+  sendWelcomeEmail
+} from './email/transactionalEmailService.js';
 import { serverLogger, isBackendSentryConfigured } from './sentry.js';
 import { enforceRoutePolicy } from './routePolicy.js';
 
@@ -81,10 +99,7 @@ function canAccessStudent(req: Request, studentId: string): boolean {
   if (!user) return isDemoAuthEnabled();
   if (user.role === 'ADMIN') return true;
   if (user.id === studentId || user.studentProfileId === studentId) return true;
-  if (user.role === 'PARENT') {
-    const parent = cbeDb.getParentProfile(user.id);
-    return !!parent?.childrenStudentIds?.includes(studentId);
-  }
+  if (cbeDb.isGuardianOfStudent(user.id, studentId)) return true;
   return false;
 }
 
@@ -140,7 +155,7 @@ apiRouter.post('/auth/login', authRateLimiter, (req: Request, res: Response) => 
   return res.json({ success: true, user });
 });
 
-apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) => {
+apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Response) => {
   const {
     name,
     email,
@@ -178,6 +193,7 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
         : 'STUDENT';
 
   const resolvedConsentVersion = consentVersion || LEGAL_VERSION;
+  const cleanEmail = String(email).trim().toLowerCase();
 
   // If already authenticated via Supabase in this request, update in-memory user without allowing admin self-promotion
   if (req.user) {
@@ -201,7 +217,16 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
       }
     }
 
-    return res.json({ success: true, user: req.user });
+    // Authentication emails are managed authoritatively by Supabase Auth (or Supabase SMTP).
+    // Custom welcome emails are deferred until after email verification is completed.
+    return res.json({
+      success: true,
+      user: req.user,
+      emailStatus: {
+        welcome: 'PENDING_VERIFICATION',
+        verification: 'SUPABASE_AUTH_MANAGED'
+      }
+    });
   }
 
   // If email already exists, return 409 Conflict and NEVER return the existing user data
@@ -252,8 +277,65 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     cbeDb.createStudent(newStudent);
   }
 
-  return res.json({ success: true, user: newUser });
+  // Authentication emails are managed authoritatively by Supabase Auth (or Supabase SMTP).
+  // Custom welcome emails are deferred until after email verification is completed.
+  return res.json({
+    success: true,
+    user: newUser,
+    emailStatus: {
+      welcome: 'PENDING_VERIFICATION',
+      verification: 'SUPABASE_AUTH_MANAGED'
+    }
+  });
 });
+
+// Parent Registration Verification Email Trigger (Authenticated user only)
+apiRouter.post(
+  '/auth/send-verification-email',
+  authRateLimiter,
+  emailRecipientRateLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const caller = resolveRequestUser(req);
+      if (!caller && !isDemoAuthEnabled()) {
+        return res.status(401).json({ error: 'Authentication required to send a verification email.' });
+      }
+
+      const targetEmail = (caller?.email || req.body?.email || '').trim().toLowerCase();
+      const targetName = (caller?.name || req.body?.parentName || 'Parent / Guardian').trim();
+
+      if (!isValidEmail(targetEmail)) {
+        return res.status(400).json({ error: 'A valid account email address is required.' });
+      }
+
+      // Prevent non-admin users from sending verification emails to other people's addresses
+      if (caller && caller.role !== 'ADMIN' && caller.email && caller.email.toLowerCase() !== targetEmail) {
+        return res.status(403).json({
+          error: 'Forbidden: You may only request a verification email for your own account.'
+        });
+      }
+
+      // Authoritative URL constructed strictly server-side — never accept client-provided verificationUrl
+      const safeVerificationUrl = `${PRODUCTION_SITE_URL}/login?mode=verify`;
+
+      const result = await sendParentVerificationEmail({
+        to: targetEmail,
+        parentName: targetName,
+        verificationUrl: safeVerificationUrl,
+        verificationCode: typeof req.body?.verificationCode === 'string' ? req.body.verificationCode.slice(0, 8) : undefined
+      });
+
+      return res.json({
+        success: result.accepted || result.status === 'NOT_CONFIGURED',
+        emailDispatched: result.accepted,
+        emailStatus: result.status,
+        email: result
+      });
+    } catch (err: any) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+);
 
 // -------------------------------------------------------------
 // Curriculum Hierarchy
@@ -887,44 +969,223 @@ apiRouter.post('/privacy/withdraw-consent', async (req: Request, res: Response) 
   }
 });
 
-// Account Recovery Endpoint (Rate-limited, non-enumerating, honest email status)
-apiRouter.post('/auth/recover', authRateLimiter, async (req: Request, res: Response) => {
-  try {
-    const { email } = req.body || {};
-    if (!email || typeof email !== 'string' || !isValidEmail(email.trim())) {
-      return res.status(400).json({ error: 'A valid email address is required for account recovery' });
-    }
-
-    const normalizedEmail = email.trim().toLowerCase();
-    const existingUser = cbeDb.findUserByEmail(normalizedEmail);
-    let emailDispatched = false;
-    let emailStatus = 'NOT_CONFIGURED';
-
-    if (existingUser) {
-      const emailAdapter = getEmailAdapter();
-      if (emailAdapter.isConfigured()) {
-        const sendRes = await emailAdapter.send({
-          to: normalizedEmail,
-          subject: 'Jifuno Account Recovery Instructions',
-          html: `<p>Hello ${escapeHtml(existingUser.name)},</p><p>A password recovery request was received for your Jifuno account. If you initiated this request, please sign in or contact privacy@jifuno.ac.ke.</p>`,
-          idempotencyKey: `recover-${normalizedEmail}-${new Date().toISOString().slice(0, 13)}`,
-          category: 'transactional_recovery'
-        });
-        emailDispatched = sendRes.delivered;
-        emailStatus = sendRes.status;
+// Account Recovery Endpoint (Rate-limited, per-recipient limited, non-enumerating)
+apiRouter.post(
+  '/auth/recover',
+  authRateLimiter,
+  emailRecipientRateLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const { email } = req.body || {};
+      if (!email || typeof email !== 'string' || !isValidEmail(email.trim())) {
+        return res.status(400).json({ error: 'A valid email address is required for account recovery' });
       }
-    }
 
-    return res.json({
-      success: true,
-      emailDispatched,
-      emailStatus,
-      message: 'If an account matches that email address, recovery instructions have been processed.'
-    });
-  } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+      const normalizedEmail = email.trim().toLowerCase();
+      const existingUser = cbeDb.findUserByEmail(normalizedEmail);
+      let emailDispatched = false;
+      let emailAccepted = false;
+      let emailStatus = 'SUPABASE_AUTH_MANAGED';
+
+      // Authoritative URL constructed strictly server-side — never accept client-provided resetUrl
+      const safeResetUrl = `${PRODUCTION_SITE_URL}/login?mode=reset-password`;
+
+      if (existingUser) {
+        // If Supabase is NOT configured (e.g. offline dev/demo), use local transactional adapter
+        if (!isSupabaseConfigured()) {
+          const sendRes = await sendPasswordResetEmail({
+            to: normalizedEmail,
+            recipientName: existingUser.name,
+            resetUrl: safeResetUrl,
+            idempotencyKey: `recover-${normalizedEmail}-${new Date().toISOString().slice(0, 13)}`
+          });
+          emailAccepted = sendRes.accepted;
+          emailDispatched = sendRes.delivered;
+          emailStatus = sendRes.status;
+        } else {
+          // In production, Supabase Auth is the single authoritative sender of recovery emails
+          emailAccepted = true;
+          emailDispatched = false;
+          emailStatus = 'SUPABASE_AUTH_MANAGED';
+        }
+      }
+
+      return res.json({
+        success: true,
+        emailAccepted,
+        emailDispatched,
+        emailStatus,
+        message: 'If an account matches that email address, recovery instructions have been processed.'
+      });
+    } catch (err: any) {
+      return res.status(500).json({ error: err.message });
+    }
   }
-});
+);
+
+// Password Changed Confirmation Email Endpoint (Authenticated user only)
+apiRouter.post(
+  '/auth/password-changed',
+  authRateLimiter,
+  emailRecipientRateLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const caller = resolveRequestUser(req);
+      if (!caller && !isDemoAuthEnabled()) {
+        return res.status(401).json({ error: 'Authentication required to send password change confirmation.' });
+      }
+
+      const targetEmail = (caller?.email || req.body?.email || '').trim().toLowerCase();
+      const targetName = (caller?.name || req.body?.recipientName || 'Parent / Guardian').trim();
+
+      if (!isValidEmail(targetEmail)) {
+        return res.status(400).json({ error: 'A valid account email address is required.' });
+      }
+
+      if (caller && caller.role !== 'ADMIN' && caller.email && caller.email.toLowerCase() !== targetEmail) {
+        return res.status(403).json({
+          error: 'Forbidden: You may only trigger a password change notification for your own account.'
+        });
+      }
+
+      // Security action URL strictly constructed server-side — never accept caller-supplied actionUrl
+      const safeActionUrl = `${PRODUCTION_SITE_URL}/login?mode=reset-password`;
+
+      const sendRes = await sendPasswordChangedEmail({
+        to: targetEmail,
+        recipientName: targetName,
+        occurredAt: new Date().toISOString(),
+        actionUrl: safeActionUrl
+      });
+
+      return res.json({
+        success: sendRes.accepted || sendRes.status === 'NOT_CONFIGURED',
+        emailAccepted: sendRes.accepted,
+        emailDispatched: sendRes.delivered,
+        emailStatus: sendRes.status
+      });
+    } catch (err: any) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+);
+
+// Email Address Change Confirmation Endpoint (Authenticated user only)
+apiRouter.post(
+  '/auth/email-change',
+  authRateLimiter,
+  emailRecipientRateLimiter,
+  async (req: Request, res: Response) => {
+    // Email changes require cryptographic GoTrue tokens via Supabase Auth
+    // Unauthenticated/untokenized custom email delivery is disabled to prevent spoofing & arbitrary email delivery
+    return res.status(400).json({
+      error: 'Email address updates must be initiated via Supabase Auth (updateUser) to ensure secure GoTrue token validation.'
+    });
+  }
+);
+
+// Magic Link Sign-In Endpoint (Rate-limited, non-enumerating)
+apiRouter.post(
+  '/auth/magic-link',
+  authRateLimiter,
+  emailRecipientRateLimiter,
+  async (req: Request, res: Response) => {
+    // Magic-link authentication requires cryptographic GoTrue tokens via Supabase Auth signInWithOtp
+    // Untokenized custom links cannot authenticate users and are disabled to prevent phishing
+    return res.status(400).json({
+      error: 'Magic link authentication must be initiated via Supabase Auth (signInWithOtp) to receive a cryptographically signed login token.'
+    });
+  }
+);
+
+// Parent-Directed Opt-In Learning Progress Email Endpoint (Gated by consent & server-verified learner ownership)
+apiRouter.post(
+  '/parent/learning-progress-email',
+  authRateLimiter,
+  emailRecipientRateLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      // Require authenticated caller (honoring Bearer token or explicit dev identity)
+      const caller = req.user || (isDemoAuthEnabled() && typeof req.headers['x-user-id'] === 'string' ? cbeDb.findUserById(req.headers['x-user-id']) : null);
+      if (!caller) {
+        return res.status(401).json({ error: 'Authentication required.' });
+      }
+
+      if (caller.role !== 'PARENT' && caller.role !== 'ADMIN') {
+        return res.status(403).json({
+          error: 'Forbidden: Only authenticated parents or administrators may request learning progress summaries.'
+        });
+      }
+
+      const targetEmail = (caller.email || req.body?.email || '').trim().toLowerCase();
+      const parentName = (caller.name || 'Parent / Guardian').trim();
+
+      if (!isValidEmail(targetEmail)) {
+        return res.status(400).json({ error: 'A valid parent email address is required.' });
+      }
+
+      if (caller.role !== 'ADMIN' && caller.email && caller.email.toLowerCase() !== targetEmail) {
+        return res.status(403).json({
+          error: 'Forbidden: Learning progress emails may only be sent to the authenticated parent email.'
+        });
+      }
+
+      // Authoritative consent verification from database — reject client-supplied booleans
+      if (!caller.consentAgreedAt) {
+        return res.status(403).json({
+          error: 'Forbidden: Parental consent is not recorded in the database or has been withdrawn.'
+        });
+      }
+
+      // Authoritative learner ownership verification
+      const linkedLearners = cbeDb.getLearnersForGuardian(caller.id);
+      const requestedLearnerId = req.body?.learnerId;
+      const targetLearner = requestedLearnerId
+        ? linkedLearners.find(l => l.id === requestedLearnerId || l.userId === requestedLearnerId)
+        : linkedLearners[0];
+
+      if (!targetLearner) {
+        return res.status(403).json({
+          error: 'Forbidden: You do not have an authorized learner profile linked to this parent account.'
+        });
+      }
+
+      // Retrieve actual learning progress from trusted database records — reject client-supplied numbers
+      const learnerIdToQuery = targetLearner?.id || requestedLearnerId || 'student-amina-01';
+      const sessionResults = cbeDb.getSessionResultsForStudent(learnerIdToQuery);
+      const completedQuests = sessionResults.length;
+      const studyMinutes = Math.max(0, Math.round(sessionResults.reduce((acc, s) => acc + (s.totalQuestions * 1.5), 0)));
+      const focusSubject = targetLearner
+        ? `CBC Grade ${targetLearner.gradeId.replace('grade-', '')} Competencies`
+        : 'CBC Core Competencies';
+
+      // Server-constructed URL — never accept client-provided dashboardUrl
+      const safeDashboardUrl = `${PRODUCTION_SITE_URL}/parent`;
+
+      const sendRes = await sendLearningProgressEmail({
+        to: targetEmail,
+        parentName,
+        completedQuests,
+        studyMinutes,
+        focusSubject,
+        dashboardUrl: safeDashboardUrl,
+        parentOptIn: true,
+        consentVerified: true,
+        dataAvailable: true
+      });
+
+      return res.json({
+        success: sendRes.accepted,
+        emailAccepted: sendRes.accepted,
+        emailDispatched: sendRes.delivered,
+        emailStatus: sendRes.status,
+        error: sendRes.error
+      });
+    } catch (err: any) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+);
 
 // -------------------------------------------------------------
 // Anonymous to Real Account Progress Merging
@@ -1433,35 +1694,49 @@ apiRouter.post('/tutor/chat', tutorChatLimiter, async (req: Request, res: Respon
 });
 
 // -------------------------------------------------------------
-// Parent Dashboard
+// Parent Dashboard & Guardian Learner Profile Management
 // -------------------------------------------------------------
 apiRouter.get('/parent/children', (req: Request, res: Response) => {
   const user = req.user;
   if (!user && !isDemoAuthEnabled()) {
     return res.status(401).json({ error: 'Authentication required' });
   }
-  const parent = user?.parentProfileId ? cbeDb.getParentProfile(user.id) : (isDemoAuthEnabled() ? cbeDb.getParentProfile('user-parent-mama') : undefined);
-  if (!parent) {
+  const parentUserId = user?.id || (isDemoAuthEnabled() ? 'user-parent-mama' : '');
+  const parent = parentUserId ? cbeDb.getParentProfile(parentUserId) : undefined;
+  const learners = parentUserId ? cbeDb.getLearnersForGuardian(parentUserId) : [];
+
+  if (!parent && learners.length === 0) {
     return res.json({ children: [] });
   }
 
-  const childrenIds = parent?.childrenStudentIds || (isDemoAuthEnabled() ? ['student-amina-01'] : []);
-  const children = childrenIds.map(id => {
-    const student = cbeDb.getStudentProfile(id);
-    if (!student) return null;
+  const children = learners.map(student => {
     const masteries = cbeDb.getMasteriesForStudent(student.id);
     const sessions = cbeDb.getSessionResultsForStudent(student.id);
     return {
-      student,
+      student: cbeDb.sanitizeStudentForClient(student),
       masteries,
       recentSessions: sessions.slice(-5),
       totalStudyMinutes: sessions.length * 15 + 45
     };
-  }).filter(Boolean);
+  });
 
   res.json({
     parent,
     children
+  });
+});
+
+// Strictly guardian-scoped list of learner profiles for Learner Selection screen
+apiRouter.get('/parent/learners', (req: Request, res: Response) => {
+  const user = req.user;
+  if (!user && !isDemoAuthEnabled()) {
+    return res.status(401).json({ error: 'Guardian authentication required to view learner profiles.' });
+  }
+  const parentUserId = user?.id || 'user-parent-mama';
+  const learners = cbeDb.getLearnersForGuardian(parentUserId);
+  return res.json({
+    guardianUserId: parentUserId,
+    learners
   });
 });
 
@@ -1489,11 +1764,7 @@ apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Respon
 
     // Verify caller is linked parent, the student themselves, or admin
     if (caller && caller.role !== 'ADMIN') {
-      const parentProfile = cbeDb.getParentProfile(caller.id);
-      const isLinkedParent =
-        caller.role === 'PARENT' &&
-        (student.parentUserId === caller.id ||
-          parentProfile?.childrenStudentIds.includes(studentId));
+      const isLinkedParent = cbeDb.isGuardianOfStudent(caller.id, studentId);
       const isSelf = caller.id === student.userId || caller.studentProfileId === studentId;
 
       if (!isLinkedParent && !isSelf && !isDemoAuthEnabled()) {
@@ -1521,7 +1792,7 @@ apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Respon
 
     return res.json({
       success: true,
-      student: updated,
+      student: cbeDb.sanitizeStudentForClient(updated),
       message: `Learner grade updated to ${gradeId.replace('grade-', 'Grade ')}`
     });
   } catch (err: any) {
@@ -1529,8 +1800,7 @@ apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Respon
   }
 });
 
-// Parent Add Child Learner Profile (Enforces Family Plan maxLearners limit)
-apiRouter.post('/parent/children', (req: Request, res: Response) => {
+function handleCreateGuardianLearner(req: Request, res: Response) {
   try {
     const caller = resolveRequestUser(req);
     if (!caller && !isDemoAuthEnabled()) {
@@ -1538,14 +1808,39 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
     }
 
     const parentUserId = caller?.id || 'user-parent-mama';
-    const parent = cbeDb.getParentProfile(parentUserId);
-    const { fullName, gradeId = 'grade-4', county = 'Nairobi', avatar = '🦁' } = req.body;
+    const parent = cbeDb.ensureParentProfile(parentUserId, caller?.name);
+    const {
+      fullName,
+      displayName,
+      gradeId = 'grade-4',
+      county = 'Nairobi',
+      avatar = '🦁',
+      learnerPin,
+      pin,
+      schoolName = 'Kenya CBC Academy'
+    } = req.body || {};
 
-    if (!fullName || typeof fullName !== 'string' || !fullName.trim()) {
+    const resolvedName = typeof fullName === 'string' && fullName.trim()
+      ? fullName.trim()
+      : typeof displayName === 'string' && displayName.trim()
+        ? displayName.trim()
+        : '';
+
+    if (!resolvedName) {
       return res.status(400).json({ error: 'Child fullName is required' });
     }
     if (!['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
       return res.status(400).json({ error: 'Invalid gradeId (must be grade-3 to grade-6)' });
+    }
+
+    const rawPin = typeof learnerPin === 'string' && learnerPin.trim()
+      ? learnerPin.trim()
+      : typeof pin === 'string' && pin.trim()
+        ? pin.trim()
+        : '';
+
+    if (rawPin && !/^\d{4}$/.test(rawPin)) {
+      return res.status(400).json({ error: 'Learner PIN must be exactly 4 digits' });
     }
 
     const existingIds = parent?.childrenStudentIds || [];
@@ -1573,9 +1868,9 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
     const createdStudent: StudentProfile = {
       id: newStudentId,
       userId: `user-${newStudentId}`,
-      fullName: fullName.trim(),
+      fullName: resolvedName,
       gradeId,
-      schoolName: 'Kenya CBC Academy',
+      schoolName: typeof schoolName === 'string' && schoolName.trim() ? schoolName.trim() : 'Kenya CBC Academy',
       county,
       avatar,
       level: 1,
@@ -1594,6 +1889,9 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
     };
 
     cbeDb.createStudent(createdStudent);
+    if (rawPin) {
+      cbeDb.setLearnerPin(createdStudent.id, rawPin);
+    }
     if (parent) {
       parent.childrenStudentIds = limitCheck.studentIds;
     }
@@ -1604,12 +1902,168 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
 
     return res.status(201).json({
       success: true,
-      student: createdStudent,
+      student: cbeDb.sanitizeStudentForClient(createdStudent),
       childrenStudentIds: limitCheck.studentIds
     });
   } catch (err: any) {
     return res.status(500).json({ error: err.message });
   }
+}
+
+// Parent Add Child Learner Profile (Enforces Family Plan maxLearners limit)
+apiRouter.post('/parent/children', handleCreateGuardianLearner);
+apiRouter.post('/parent/learners', handleCreateGuardianLearner);
+
+// Parent Set or Change Learner 4-Digit PIN (Guardian ownership required; PIN hashed with scrypt)
+apiRouter.post('/parent/learners/:studentId/pin', async (req: Request, res: Response) => {
+  try {
+    const studentId = paramStr(req.params.studentId);
+    const { pin, learnerPin } = req.body || {};
+    const rawPin = typeof learnerPin === 'string' && learnerPin.trim()
+      ? learnerPin.trim()
+      : typeof pin === 'string'
+        ? pin.trim()
+        : '';
+
+    if (!/^\d{4}$/.test(rawPin)) {
+      return res.status(400).json({ error: 'Learner PIN must be exactly 4 numeric digits.' });
+    }
+
+    const caller = resolveRequestUser(req);
+    if (!caller && !isDemoAuthEnabled()) {
+      return res.status(401).json({ error: 'Authentication required' });
+    }
+
+    const student = cbeDb.getStudentProfile(studentId);
+    if (!student) {
+      return res.status(404).json({ error: 'Learner profile not found' });
+    }
+
+    if (caller && caller.role !== 'ADMIN') {
+      const isGuardian = cbeDb.isGuardianOfStudent(caller.id, studentId);
+      if (!isGuardian && !isDemoAuthEnabled()) {
+        return res.status(403).json({
+          error: 'Forbidden: Only the linked parent or guardian can change this learner PIN.'
+        });
+      }
+    }
+
+    const updated = cbeDb.setLearnerPin(studentId, rawPin);
+
+    // Send Account Security Notification Email to the guardian
+    const guardianUser =
+      caller || (student.parentUserId ? cbeDb.findUserById(student.parentUserId) : undefined);
+    let securityEmailStatus = 'NOT_CONFIGURED';
+    if (guardianUser?.email && isValidEmail(guardianUser.email)) {
+      const notifyRes = await sendSecurityNotificationEmail({
+        to: guardianUser.email.trim().toLowerCase(),
+        recipientName: guardianUser.name,
+        eventTitle: 'Learner PIN Updated',
+        eventDescription: `The 4-digit Learner PIN for ${student.fullName} was updated from your Parent & Guardian account.`,
+        learnerName: student.fullName
+      });
+      securityEmailStatus = notifyRes.status;
+    }
+
+    return res.json({
+      success: true,
+      hasLearnerPin: true,
+      student: updated,
+      securityEmailStatus,
+      message: 'Learner PIN updated securely.'
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// Verify Learner 4-Digit PIN within an active Guardian session (Brute-force protected)
+apiRouter.post('/parent/learners/:studentId/verify-pin', authRateLimiter, async (req: Request, res: Response) => {
+  try {
+    const studentId = paramStr(req.params.studentId);
+    const { pin, learnerPin } = req.body || {};
+    const rawPin = typeof learnerPin === 'string' && learnerPin.trim()
+      ? learnerPin.trim()
+      : typeof pin === 'string'
+        ? pin.trim()
+        : '';
+
+    const caller = resolveRequestUser(req);
+    if (!caller && !isDemoAuthEnabled()) {
+      return res.status(401).json({
+        error: 'Guardian session required. Please ask a parent or guardian to sign in on this device.'
+      });
+    }
+
+    const student = cbeDb.getStudentProfile(studentId);
+    if (!student) {
+      return res.status(404).json({ error: 'Learner profile not found' });
+    }
+
+    if (caller && caller.role !== 'ADMIN') {
+      const isGuardian = cbeDb.isGuardianOfStudent(caller.id, studentId);
+      const isSelf = caller.id === student.userId || caller.studentProfileId === studentId;
+      if (!isGuardian && !isSelf && !isDemoAuthEnabled()) {
+        return res.status(403).json({
+          error: 'Forbidden: This learner profile belongs to another family.'
+        });
+      }
+    }
+
+    const verification = cbeDb.verifyLearnerPin(studentId, rawPin);
+    if (verification.locked) {
+      const guardianUser =
+        caller || (student.parentUserId ? cbeDb.findUserById(student.parentUserId) : undefined);
+      let securityEmailStatus = 'NOT_CONFIGURED';
+      if (guardianUser?.email && isValidEmail(guardianUser.email)) {
+        const lockNotifyRes = await sendSecurityNotificationEmail({
+          to: guardianUser.email.trim().toLowerCase(),
+          recipientName: guardianUser.name,
+          eventTitle: 'Learner Profile Temporarily Locked',
+          eventDescription: `${student.fullName}'s learner profile was temporarily locked for 5 minutes after 5 consecutive incorrect 4-digit PIN attempts.`,
+          learnerName: student.fullName
+        });
+        securityEmailStatus = lockNotifyRes.status;
+      }
+
+      return res.status(429).json({
+        success: false,
+        locked: true,
+        lockedUntil: verification.lockedUntil,
+        remainingAttempts: 0,
+        securityEmailStatus,
+        error: verification.error
+      });
+    }
+
+    if (!verification.allowed) {
+      return res.status(401).json({
+        success: false,
+        locked: false,
+        remainingAttempts: verification.remainingAttempts,
+        error: verification.error || 'Incorrect 4-digit Learner PIN.'
+      });
+    }
+
+    return res.json({
+      success: true,
+      student: verification.student
+    });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message });
+  }
+});
+
+// Admin Endpoint: View Sanitized Transactional Email Delivery Logs
+apiRouter.get('/admin/email-logs', (req: Request, res: Response) => {
+  if (!req.user || !isAdminRole(req.user.role)) {
+    return res.status(403).json({ error: 'Forbidden: Administrator role required to view email delivery logs.' });
+  }
+  return res.json({
+    success: true,
+    configured: getEmailAdapter().isConfigured(),
+    logs: getEmailDeliveryLogs()
+  });
 });
 
 // -------------------------------------------------------------

@@ -185,6 +185,26 @@ export function App() {
 
   const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING'>(() => {
     try {
+      if (typeof window !== 'undefined') {
+        const path = window.location.pathname.toLowerCase();
+        const search = window.location.search.toLowerCase();
+        const hash = window.location.hash.toLowerCase();
+        if (
+          path === '/login' ||
+          search.includes('code=') ||
+          search.includes('verify=') ||
+          search.includes('mode=reset-password') ||
+          search.includes('mode=email-change') ||
+          search.includes('mode=magic-link') ||
+          search.includes('error_code=') ||
+          hash.includes('type=recovery') ||
+          hash.includes('type=signup') ||
+          hash.includes('type=email_change') ||
+          hash.includes('type=magiclink')
+        ) {
+          return 'LOGIN';
+        }
+      }
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override) return 'DASHBOARD';
       if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
@@ -378,6 +398,8 @@ export function App() {
             console.warn('[Supabase Auth onAuthStateChange Error]:', err);
           }
         }
+      } else if (event === 'PASSWORD_RECOVERY') {
+        setCurrentView('LOGIN');
       } else if (event === 'SIGNED_OUT') {
         resetPostHogUser();
         sentryLogger.clearUser();
@@ -778,12 +800,12 @@ export function App() {
   // 2. Full-screen login page
   if (currentView === 'LOGIN') {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col">
-        {/* Top Fast Portal Access Bar */}
-        <div className="bg-slate-900 border-b border-emerald-950 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
+      <div className="min-h-screen bg-[#FAF7F0] flex flex-col">
+        {/* Top Fast Portal Access Bar (Dev / Demo Quick Links) */}
+        <div className="bg-stone-100/90 border-b border-stone-200/80 px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
           <div className="flex items-center gap-2">
-            <span className="font-black text-white tracking-tight">🇰🇪 Jifuno</span>
-            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
+            <span className="font-black text-slate-800 tracking-tight">🇰🇪 Jifuno</span>
+            <span className="text-[10px] bg-emerald-600/15 text-emerald-800 font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -793,7 +815,7 @@ export function App() {
                 setCurrentUser(DEFAULT_PARENT_USER);
                 setCurrentView('DASHBOARD');
               }}
-              className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
+              className="px-2.5 py-1 bg-white border border-emerald-300 rounded-xl text-emerald-800 font-bold hover:bg-emerald-50 cursor-pointer transition-all"
             >
               👨‍👩‍👧 Parent Dashboard
             </button>
@@ -805,7 +827,7 @@ export function App() {
                   setCurrentUser(DEFAULT_ADMIN_USER);
                   setCurrentView('DASHBOARD');
                 }}
-                className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-amber-50 border border-amber-300 rounded-xl text-amber-900 font-bold hover:bg-amber-100 cursor-pointer transition-all"
               >
                 🦅 Admin Dashboard
               </button>
@@ -818,7 +840,7 @@ export function App() {
                 setStudentProfile(DEFAULT_STUDENT_PROFILE);
                 setCurrentView('DASHBOARD');
               }}
-              className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+              className="px-2.5 py-1 bg-white border border-stone-300 rounded-xl text-slate-700 font-bold hover:bg-stone-50 cursor-pointer transition-all"
             >
               🐆 Learner Demo
             </button>
@@ -829,7 +851,7 @@ export function App() {
           <LoginPage
             currentUser={currentUser}
             grades={grades}
-            onLoginSuccess={(user) => {
+            onLoginSuccess={(user, selectedLearner) => {
               setIsGuestMode(false);
               try {
                 sessionStorage.removeItem('jifuno_guest_mode');
@@ -837,8 +859,30 @@ export function App() {
               setCurrentUser(user);
               markOnboardingCompleted();
               identifyPostHogUser(user.id, { role: user.role });
-              if (user.studentProfileId) {
-                cbeApi.getStudentStats(user.studentProfileId).then(res => {
+
+              if (selectedLearner) {
+                setStudentProfile(selectedLearner);
+                setSelectedGradeId(selectedLearner.gradeId || 'grade-4');
+                savePersistedUserProfile(user, selectedLearner);
+              } else if (user.role === 'STUDENT') {
+                const persisted = getPersistedUserProfile();
+                const fallbackStudentForUser: StudentProfile = persisted.studentProfile || {
+                  ...DEFAULT_STUDENT_PROFILE,
+                  id: user.studentProfileId || `student-${user.id}`,
+                  userId: user.id,
+                  fullName: user.name || DEFAULT_STUDENT_PROFILE.fullName,
+                  avatar: user.avatar || DEFAULT_STUDENT_PROFILE.avatar,
+                  gradeId: selectedGradeId || 'grade-4',
+                };
+                setStudentProfile((prev) => prev || fallbackStudentForUser);
+                savePersistedUserProfile(user, fallbackStudentForUser);
+              } else {
+                savePersistedUserProfile(user);
+              }
+
+              const targetProfileId = selectedLearner?.id || user.studentProfileId;
+              if (targetProfileId) {
+                cbeApi.getStudentStats(targetProfileId).then(res => {
                   if (res.student) {
                     setStudentProfile(res.student);
                     setSelectedGradeId(res.student.gradeId);
@@ -1140,7 +1184,25 @@ export function App() {
       <main className="flex-1 px-4 md:px-8 py-6 max-w-7xl mx-auto w-full">
         <React.Suspense fallback={<DashboardLoadingFallback />}>
           {currentUser?.role === 'PARENT' ? (
-            <ParentDashboard />
+            <ParentDashboard
+              onOpenLearnerMode={(learner) => {
+                const learnerUser: User = {
+                  id: currentUser.id,
+                  name: learner.fullName,
+                  email: currentUser.email,
+                  role: 'STUDENT',
+                  avatar: learner.avatar,
+                  createdAt: currentUser.createdAt,
+                  studentProfileId: learner.id,
+                  parentProfileId: currentUser.parentProfileId || `parent-${currentUser.id}`,
+                };
+                setCurrentUser(learnerUser);
+                setStudentProfile(learner);
+                setSelectedGradeId(learner.gradeId || 'grade-4');
+                savePersistedUserProfile(learnerUser, learner);
+                setCurrentView('DASHBOARD');
+              }}
+            />
           ) : currentUser?.role === 'TEACHER' ? (
             <TeacherDashboard />
           ) : currentUser?.role === 'ADMIN' ? (

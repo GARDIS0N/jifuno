@@ -8,6 +8,7 @@ import {
   ParentServiceError,
   ChildSubjectProgress
 } from '../../services/parentService.js';
+import { StudentProfile } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { getAvatar } from '../../utils/avatars.js';
@@ -25,7 +26,11 @@ const SUBJECT_CATALOG = [
   { id: 'creative-arts-g4', name: 'Creative Arts & Sports', icon: '🎨', color: 'from-orange-400 to-orange-600' }
 ];
 
-export const ParentDashboard: React.FC = () => {
+export interface ParentDashboardProps {
+  onOpenLearnerMode?: (student: StudentProfile) => void;
+}
+
+export const ParentDashboard: React.FC<ParentDashboardProps> = ({ onOpenLearnerMode }) => {
   const [activeTab, setActiveTab] = useState<ParentNavTab>('HOME');
   const [children, setChildren] = useState<ParentChildData[]>([]);
   const [selectedChildIdx, setSelectedChildIdx] = useState(0);
@@ -64,6 +69,20 @@ export const ParentDashboard: React.FC = () => {
   const [copiedCode, setCopiedCode] = useState(false);
   const [updatingGrade, setUpdatingGrade] = useState(false);
   const [gradeUpdateMsg, setGradeUpdateMsg] = useState<string | null>(null);
+
+  // Add Learner Profile directly (no child email required)
+  const [newLearnerName, setNewLearnerName] = useState('');
+  const [newLearnerGrade, setNewLearnerGrade] = useState('grade-4');
+  const [newLearnerAvatar, setNewLearnerAvatar] = useState('🦁');
+  const [newLearnerPin, setNewLearnerPin] = useState('');
+  const [addingLearner, setAddingLearner] = useState(false);
+  const [addLearnerMsg, setAddLearnerMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  // Change Learner 4-digit PIN
+  const [isEditingPin, setIsEditingPin] = useState(false);
+  const [updatedLearnerPin, setUpdatedLearnerPin] = useState('');
+  const [savingPin, setSavingPin] = useState(false);
+  const [pinUpdateMsg, setPinUpdateMsg] = useState<string | null>(null);
 
   useEffect(() => {
     loadChildren();
@@ -246,6 +265,85 @@ export const ParentDashboard: React.FC = () => {
     }
   };
 
+  const handleCreateLearnerProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAddLearnerMsg(null);
+    const cleanName = newLearnerName.trim();
+    if (!cleanName) {
+      setAddLearnerMsg({ ok: false, text: "Please enter the learner's first name or nickname." });
+      return;
+    }
+    const cleanPin = newLearnerPin.replace(/\D/g, '').trim();
+    if (cleanPin.length !== 4) {
+      setAddLearnerMsg({ ok: false, text: 'Please set a 4-digit Learner PIN (e.g. 1234).' });
+      return;
+    }
+
+    setAddingLearner(true);
+    sound.playClick();
+    try {
+      const created = await parentService.createLearnerProfile({
+        fullName: cleanName,
+        gradeId: newLearnerGrade,
+        avatar: newLearnerAvatar,
+        learnerPin: cleanPin
+      });
+      sound.playCorrect();
+      const newEntry: ParentChildData = {
+        student: created,
+        masteries: [],
+        recentSessions: [],
+        totalStudyMinutes: 0
+      };
+      setChildren(prev => {
+        const next = [...prev, newEntry];
+        setSelectedChildIdx(next.length - 1);
+        return next;
+      });
+      setNewLearnerName('');
+      setNewLearnerPin('');
+      setAddLearnerMsg({ ok: true, text: `${created.fullName} added to your family account!` });
+    } catch (err: any) {
+      sound.playIncorrect();
+      setAddLearnerMsg({ ok: false, text: err?.message || 'Unable to add learner profile.' });
+    } finally {
+      setAddingLearner(false);
+    }
+  };
+
+  const handleSaveLearnerPin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeChild) return;
+    const cleanPin = updatedLearnerPin.replace(/\D/g, '').trim();
+    if (cleanPin.length !== 4) {
+      setPinUpdateMsg('PIN must be 4 digits');
+      return;
+    }
+    setSavingPin(true);
+    setPinUpdateMsg(null);
+    sound.playClick();
+    try {
+      await parentService.setLearnerPin(activeChild.student.id, cleanPin);
+      sound.playCorrect();
+      setChildren(prev =>
+        prev.map((c, idx) =>
+          idx === selectedChildIdx
+            ? { ...c, student: { ...c.student, hasLearnerPin: true } }
+            : c
+        )
+      );
+      setPinUpdateMsg('Learner PIN updated!');
+      setUpdatedLearnerPin('');
+      setIsEditingPin(false);
+      setTimeout(() => setPinUpdateMsg(null), 3000);
+    } catch (err: any) {
+      sound.playIncorrect();
+      setPinUpdateMsg(err?.message || 'Failed to update PIN');
+    } finally {
+      setSavingPin(false);
+    }
+  };
+
   // Skeletons
   if (loading) {
     return (
@@ -402,9 +500,76 @@ export const ParentDashboard: React.FC = () => {
                   <span className="text-[10px] text-emerald-600 font-bold mt-0.5">{gradeUpdateMsg}</span>
                 )}
               </div>
+
+              {/* Change Learner PIN button */}
+              <div className="flex flex-col items-end">
+                <span className="text-[10px] font-bold text-slate-500 uppercase">Learner PIN</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setIsEditingPin(!isEditingPin);
+                    setPinUpdateMsg(null);
+                  }}
+                  className="text-xs font-bold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg px-2.5 py-1 shadow-sm cursor-pointer"
+                >
+                  🔒 Change PIN
+                </button>
+                {pinUpdateMsg && (
+                  <span className="text-[10px] text-emerald-600 font-bold mt-0.5">{pinUpdateMsg}</span>
+                )}
+              </div>
+
+              {onOpenLearnerMode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    onOpenLearnerMode(activeChild.student);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs cursor-pointer"
+                >
+                  ▶️ Learner View
+                </button>
+              )}
+
               <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
             </div>
           </div>
+
+          {isEditingPin && (
+            <form
+              onSubmit={handleSaveLearnerPin}
+              className="p-4 rounded-2xl bg-white border border-emerald-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div>
+                <h3 className="text-xs font-extrabold text-slate-900">
+                  Update 4-Digit Learner PIN for {activeChild.student.fullName}
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Your child uses this 4-digit PIN to select their avatar. Saving a new PIN also unlocks their profile.
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <input
+                  type="password"
+                  inputMode="numeric"
+                  maxLength={4}
+                  value={updatedLearnerPin}
+                  onChange={e => setUpdatedLearnerPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                  placeholder="4-digit PIN"
+                  className="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-center font-mono tracking-widest text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                />
+                <button
+                  type="submit"
+                  disabled={savingPin || updatedLearnerPin.length !== 4}
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold disabled:opacity-50 cursor-pointer"
+                >
+                  {savingPin ? 'Saving...' : 'Save PIN'}
+                </button>
+              </div>
+            </form>
+          )}
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             {/* 1. Minutes */}
@@ -872,9 +1037,110 @@ export const ParentDashboard: React.FC = () => {
         </ParentGate>
       )}
 
-      {/* 7. LINK A CHILD TAB (create_parent_link_code & redeem_parent_link_code) */}
+      {/* 7. ADD OR LINK A CHILD TAB */}
       {activeTab === 'LINK' && (
         <div className="space-y-6 max-w-lg mx-auto">
+          {/* Card 0: Add New Learner Profile Directly (No child email needed) */}
+          <div className="bg-white border-2 border-emerald-500/30 rounded-3xl p-6 shadow-sm space-y-4">
+            <div className="text-center space-y-1">
+              <span className="text-4xl">🦁</span>
+              <h2 className="text-lg font-black text-slate-900">Add Child Learner Profile</h2>
+              <p className="text-xs text-slate-500">
+                Create an independent learning profile under your parent account. No child email address is required.
+              </p>
+            </div>
+
+            {addLearnerMsg && (
+              <div
+                className={`p-3 rounded-xl text-xs font-bold text-center ${
+                  addLearnerMsg.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                }`}
+              >
+                {addLearnerMsg.text}
+              </div>
+            )}
+
+            <form onSubmit={handleCreateLearnerProfile} className="space-y-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Child&apos;s First Name or Nickname
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={newLearnerName}
+                  onChange={e => setNewLearnerName(e.target.value)}
+                  placeholder="e.g. Baraka or Wanjiku"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    CBC Grade
+                  </label>
+                  <select
+                    value={newLearnerGrade}
+                    onChange={e => setNewLearnerGrade(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none"
+                  >
+                    <option value="grade-3">Grade 3</option>
+                    <option value="grade-4">Grade 4</option>
+                    <option value="grade-5">Grade 5</option>
+                    <option value="grade-6">Grade 6</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    4-Digit Learner PIN
+                  </label>
+                  <input
+                    type="password"
+                    inputMode="numeric"
+                    maxLength={4}
+                    required
+                    value={newLearnerPin}
+                    onChange={e => setNewLearnerPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                    placeholder="e.g. 1234"
+                    className="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm font-mono tracking-widest text-slate-900 focus:border-emerald-600 outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  Avatar
+                </label>
+                <div className="grid grid-cols-6 gap-1.5">
+                  {['🦁', '🐆', '🐘', '🦒', '🦓', '🦉'].map(em => (
+                    <button
+                      key={em}
+                      type="button"
+                      onClick={() => setNewLearnerAvatar(em)}
+                      className={`py-2 rounded-xl text-xl border ${
+                        newLearnerAvatar === em
+                          ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-300'
+                          : 'bg-slate-50 border-slate-200'
+                      }`}
+                    >
+                      {em}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={addingLearner}
+                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+              >
+                {addingLearner ? 'Creating Learner Profile...' : '+ Create Learner Profile'}
+              </button>
+            </form>
+          </div>
+
           {/* Card 1: Generate Parent Link Code (create_parent_link_code) */}
           <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div className="text-center space-y-1">

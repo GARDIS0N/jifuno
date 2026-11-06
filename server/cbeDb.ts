@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import {
   User,
   StudentProfile,
@@ -1583,6 +1584,182 @@ export class CbeDatabase {
   // --- Parents & Teachers ---
   public getParentProfile(userId: string): ParentProfile | undefined {
     return this.data.parents.find(p => p.userId === userId || p.id === userId);
+  }
+
+  public ensureParentProfile(userId: string, fullName?: string, phone?: string): ParentProfile {
+    let existing = this.getParentProfile(userId);
+    if (!existing) {
+      const user = this.findUserById(userId);
+      const linkedStudents = this.data.students
+        .filter(s => s.parentUserId === userId || s.userId === userId)
+        .map(s => s.id);
+      existing = {
+        id: `parent-${userId}`,
+        userId,
+        fullName: fullName || user?.name || 'Parent / Guardian',
+        phone,
+        childrenStudentIds: Array.from(new Set(linkedStudents))
+      };
+      this.data.parents.push(existing);
+      if (user && !user.parentProfileId) {
+        user.parentProfileId = existing.id;
+      }
+      this.save();
+    } else if (phone && !existing.phone) {
+      existing.phone = phone;
+      this.save();
+    }
+    return existing;
+  }
+
+  public getLearnersForGuardian(parentUserId: string): StudentProfile[] {
+    if (!parentUserId || !parentUserId.trim()) return [];
+    const parent = this.getParentProfile(parentUserId);
+    const childIds = new Set<string>(parent?.childrenStudentIds || []);
+    return this.data.students
+      .filter(s => s.parentUserId === parentUserId || childIds.has(s.id) || s.userId === parentUserId)
+      .map(s => this.sanitizeStudentForClient(s));
+  }
+
+  public isGuardianOfStudent(parentUserId: string, studentId: string): boolean {
+    if (!parentUserId || !studentId) return false;
+    const student = this.getStudentProfile(studentId);
+    if (!student) return false;
+    if (student.parentUserId === parentUserId || student.userId === parentUserId) {
+      return true;
+    }
+    const parent = this.getParentProfile(parentUserId);
+    return Boolean(parent?.childrenStudentIds?.includes(student.id) || parent?.childrenStudentIds?.includes(studentId));
+  }
+
+  public sanitizeStudentForClient(student: StudentProfile): StudentProfile {
+    const clone: StudentProfile = {
+      ...student,
+      hasLearnerPin: Boolean(student.learnerPinHash || student.hasLearnerPin)
+    };
+    delete clone.learnerPinHash;
+    delete clone.pinFailedAttempts;
+    return clone;
+  }
+
+  public hashLearnerPin(pin: string): string {
+    const clean = String(pin || '').trim();
+    if (!/^\d{4}$/.test(clean)) {
+      throw new Error('Learner PIN must be exactly 4 digits.');
+    }
+    const salt = crypto.randomBytes(16).toString('hex');
+    const derived = crypto.scryptSync(clean, salt, 32).toString('hex');
+    return `scrypt$${salt}$${derived}`;
+  }
+
+  public verifyLearnerPinHash(pin: string, storedHash?: string): boolean {
+    if (!storedHash || typeof storedHash !== 'string') return false;
+    const clean = String(pin || '').trim();
+    if (!/^\d{4}$/.test(clean)) return false;
+    const parts = storedHash.split('$');
+    if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
+    const [, salt, expectedHex] = parts;
+    try {
+      const actualBuf = crypto.scryptSync(clean, salt, 32);
+      const expectedBuf = Buffer.from(expectedHex, 'hex');
+      if (actualBuf.length !== expectedBuf.length) return false;
+      return crypto.timingSafeEqual(actualBuf, expectedBuf);
+    } catch {
+      return false;
+    }
+  }
+
+  public setLearnerPin(studentId: string, pin: string): StudentProfile | undefined {
+    const student = this.getStudentProfile(studentId);
+    if (!student) return undefined;
+    const hash = this.hashLearnerPin(pin);
+    student.learnerPinHash = hash;
+    student.hasLearnerPin = true;
+    student.pinFailedAttempts = 0;
+    student.pinLockedUntil = null;
+    this.save();
+    return this.sanitizeStudentForClient(student);
+  }
+
+  public verifyLearnerPin(
+    studentId: string,
+    pin?: string
+  ): {
+    allowed: boolean;
+    locked: boolean;
+    remainingAttempts: number;
+    lockedUntil?: string | null;
+    error?: string;
+    student?: StudentProfile;
+  } {
+    const student = this.getStudentProfile(studentId);
+    if (!student) {
+      return {
+        allowed: false,
+        locked: false,
+        remainingAttempts: 0,
+        error: 'Learner profile not found.'
+      };
+    }
+
+    const nowMs = Date.now();
+    if (student.pinLockedUntil) {
+      const lockMs = new Date(student.pinLockedUntil).getTime();
+      if (!Number.isNaN(lockMs) && lockMs > nowMs) {
+        return {
+          allowed: false,
+          locked: true,
+          remainingAttempts: 0,
+          lockedUntil: student.pinLockedUntil,
+          error: 'Too many incorrect PIN attempts. Profile is locked for 15 minutes or until reset by a parent.'
+        };
+      }
+      // Lockout window expired
+      student.pinLockedUntil = null;
+      student.pinFailedAttempts = 0;
+    }
+
+    // If no PIN is configured on this profile, allow immediate switch within guardian session
+    if (!student.learnerPinHash) {
+      return {
+        allowed: true,
+        locked: false,
+        remainingAttempts: 5,
+        student: this.sanitizeStudentForClient(student)
+      };
+    }
+
+    const isValid = typeof pin === 'string' && this.verifyLearnerPinHash(pin, student.learnerPinHash);
+    if (!isValid) {
+      const attempts = (student.pinFailedAttempts || 0) + 1;
+      student.pinFailedAttempts = attempts;
+      const isNowLocked = attempts >= 5;
+      if (isNowLocked) {
+        student.pinLockedUntil = new Date(nowMs + 15 * 60 * 1000).toISOString();
+      }
+      this.save();
+      return {
+        allowed: false,
+        locked: isNowLocked,
+        remainingAttempts: Math.max(0, 5 - attempts),
+        lockedUntil: student.pinLockedUntil || null,
+        error: isNowLocked
+          ? 'Too many incorrect PIN attempts. Profile is locked for 15 minutes or until reset by a parent.'
+          : `Incorrect 4-digit Learner PIN (${Math.max(0, 5 - attempts)} attempt${5 - attempts === 1 ? '' : 's'} remaining).`
+      };
+    }
+
+    student.pinFailedAttempts = 0;
+    student.pinLockedUntil = null;
+    student.lastActiveDate = new Date().toISOString().split('T')[0];
+    this.save();
+
+    return {
+      allowed: true,
+      locked: false,
+      remainingAttempts: 5,
+      student: this.sanitizeStudentForClient(student)
+    };
   }
 
   public getTeacherProfile(userId: string): TeacherProfile | undefined {

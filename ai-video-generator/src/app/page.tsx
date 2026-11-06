@@ -7,6 +7,7 @@ import { HiggsfieldGallery } from '@/components/HiggsfieldGallery';
 import { StudioLightboxModal } from '@/components/StudioLightboxModal';
 import { AspectRatio, QualityPreset, VideoMode, VideoGenerationJob } from '@/types/video';
 import { getModelById } from '@/lib/models-catalog';
+import { runClientGeneration } from '@/lib/client-generator';
 
 const STORAGE_KEY = 'apex_motion_higgsfield_history_v2';
 
@@ -198,30 +199,48 @@ export default function StudioPage() {
     setIsSubmitting(true);
     const model = getModelById(selectedModelId);
 
-    try {
-      const parsedSeed = seed.trim() ? Number(seed.trim()) : undefined;
+    const parsedSeed = seed.trim() ? Number(seed.trim()) : undefined;
+    const requestPayload = {
+      prompt: prompt.trim(),
+      negativePrompt: negativePrompt.trim() || undefined,
+      aspectRatio,
+      duration,
+      qualityPreset,
+      provider: model.providerType,
+      modelId: model.modelIdentifier,
+      mode,
+      startImage: mode === 'image-to-video' ? startImage : undefined,
+      seed: parsedSeed,
+      inferenceSteps,
+    };
 
+    let serverSuccess = false;
+
+    try {
       const response = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt: prompt.trim(),
-          negativePrompt: negativePrompt.trim() || undefined,
-          aspectRatio,
-          duration,
-          qualityPreset,
-          provider: model.providerType,
-          modelId: model.modelIdentifier,
-          mode,
-          startImage: mode === 'image-to-video' ? startImage : undefined,
-          seed: parsedSeed,
-          inferenceSteps,
-        }),
+        body: JSON.stringify(requestPayload),
       });
 
-      const data = await response.json();
+      if (response.ok) {
+        const data = await response.json();
+        if (data.job) {
+          serverSuccess = true;
+          const initialJob: VideoGenerationJob = data.job;
+          setActiveJob(initialJob);
 
-      if (!response.ok || data.error) {
+          if (initialJob.status === 'completed' || initialJob.status === 'failed') {
+            setIsSubmitting(false);
+            saveToHistory(initialJob);
+          } else {
+            startPolling(initialJob.id);
+          }
+          return;
+        }
+      } else if (response.status !== 404) {
+        // Legitimate server rejection (e.g. rate limit)
+        const data = await response.json().catch(() => ({}));
         const errorJob: VideoGenerationJob = {
           id: `err-${Date.now()}`,
           status: 'failed',
@@ -247,42 +266,43 @@ export default function StudioPage() {
         setIsSubmitting(false);
         return;
       }
+    } catch {
+      // Server API unreachable (e.g. static hosting on GitHub Pages)
+      console.info('Server API unreachable. Executing in browser client mode.');
+    }
 
-      const initialJob: VideoGenerationJob = data.job;
-      setActiveJob(initialJob);
-
-      if (initialJob.status === 'completed' || initialJob.status === 'failed') {
+    // Client-side execution fallback (GitHub Pages / offline mode)
+    if (!serverSuccess) {
+      try {
+        const completedJob = await runClientGeneration(requestPayload, (progressJob) => {
+          setActiveJob(progressJob);
+        });
+        saveToHistory(completedJob);
+      } catch (err: unknown) {
+        const errorMsg = err instanceof Error ? err.message : 'Client generation error.';
+        const failedJob: VideoGenerationJob = {
+          id: `err-${Date.now()}`,
+          status: 'failed',
+          progress: 0,
+          prompt,
+          aspectRatio,
+          duration,
+          isDemo: true,
+          createdAt: new Date().toISOString(),
+          completedAt: new Date().toISOString(),
+          provider: model.providerType,
+          model: model.name,
+          error: {
+            code: 'PROVIDER_ERROR',
+            message: errorMsg,
+            actionableSteps: ['Try refreshing the page or switching presets.'],
+          },
+        };
+        setActiveJob(failedJob);
+        saveToHistory(failedJob);
+      } finally {
         setIsSubmitting(false);
-        saveToHistory(initialJob);
-      } else {
-        startPolling(initialJob.id);
       }
-    } catch (err: unknown) {
-      const errorMsg = err instanceof Error ? err.message : 'Network error.';
-      const failedJob: VideoGenerationJob = {
-        id: `err-${Date.now()}`,
-        status: 'failed',
-        progress: 0,
-        prompt,
-        aspectRatio,
-        duration,
-        isDemo: model.providerType === 'demo',
-        createdAt: new Date().toISOString(),
-        completedAt: new Date().toISOString(),
-        provider: model.providerType,
-        model: model.name,
-        error: {
-          code: 'PROVIDER_ERROR',
-          message: errorMsg,
-          actionableSteps: [
-            'Verify your network connection.',
-            'Switch to Demo Mode to test offline UI components.',
-          ],
-        },
-      };
-      setActiveJob(failedJob);
-      saveToHistory(failedJob);
-      setIsSubmitting(false);
     }
   };
 

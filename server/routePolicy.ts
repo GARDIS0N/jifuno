@@ -35,7 +35,11 @@ export const ROUTE_POLICIES: RoutePolicy[] = [
   p('POST', '/auth/switch-role', 'public'), // 404s unless demo mode (checked in handler)
   p('POST', '/auth/login', 'public'), // 404s unless demo mode (checked in handler)
   p('POST', '/auth/register', 'public'),
+  p('POST', '/auth/send-verification-email', 'user'),
   p('POST', '/auth/recover', 'public'),
+  p('POST', '/auth/password-changed', 'user'),
+  p('POST', '/auth/email-change', 'user'),
+  p('POST', '/auth/magic-link', 'public'),
   p('POST', '/auth/register-guest-session', 'public'),
   p('POST', '/auth/merge-anonymous', 'user'),
 
@@ -73,10 +77,15 @@ export const ROUTE_POLICIES: RoutePolicy[] = [
   p('POST', '/privacy/delete-data', 'user'),
   p('POST', '/privacy/withdraw-consent', 'user'),
 
-  // --- Parent ---
+  // --- Parent & Guardian Learner Management ---
   p('GET', '/parent/children', 'user'),
   p('PUT', '/parent/child/:studentId/grade', 'user'),
   p('POST', '/parent/children', 'user'),
+  p('GET', '/parent/learners', 'user'),
+  p('POST', '/parent/learners', 'user'),
+  p('POST', '/parent/learners/:studentId/pin', 'user'),
+  p('POST', '/parent/learners/:studentId/verify-pin', 'user'),
+  p('POST', '/parent/learning-progress-email', 'user'),
   p('GET', '/parent/weekly-summary/:learnerId', 'user'),
 
   // --- Teacher ---
@@ -102,6 +111,7 @@ export const ROUTE_POLICIES: RoutePolicy[] = [
   p('GET', '/admin/daily-active-learners', 'admin'),
   p('GET', '/admin/analytics-summary', 'admin'),
   p('GET', '/admin/system-health', 'admin'),
+  p('GET', '/admin/email-logs', 'admin'),
   p('GET', '/analytics/events', 'admin'),
 
   // --- Scheduled jobs & webhooks (shared-secret checked in handler) ---

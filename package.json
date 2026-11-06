@@ -68,6 +68,7 @@
     "verify:assetlinks:remote": "tsx scripts/verify_assetlinks.ts --remote",
     "db:backup": "tsx scripts/backup_db.ts",
     "db:restore": "tsx scripts/restore_db.ts",
+    "deploy:video:gh-pages": "node scripts/deploy_ai_video_gh_pages.cjs",
     "test:load": "tsx scripts/loadtest/run_staging_loadtest.ts"
   },
   "dependencies": {

@@ -18,7 +18,9 @@ OutT = TypeVar("OutT", bound=BaseModel)
 class ActionInvocation(BaseModel):
     """Represents a single tool call chosen by the LLM."""
 
-    action: str = Field(..., description="Registered action name (e.g. 'go_to_url', 'click_element', 'done').")
+    action: str = Field(
+        ..., description="Registered action name (e.g. 'go_to_url', 'click_element', 'done')."
+    )
     params: dict[str, Any] = Field(
         default_factory=dict,
         description="Dictionary of parameters for the action.",

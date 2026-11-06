@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Verify your Jifuno Parent &amp; Guardian Account</title>
+  <style type="text/css">
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    body { margin: 0; padding: 0; background-color: #FFFDF2; width: 100% !important; }
+    @media only screen and (max-width: 600px) {
+      .jifuno-wrapper { padding: 16px 10px !important; }
+      .jifuno-card { border-radius: 18px !important; }
+      .jifuno-header { padding: 24px 20px !important; }
+      .jifuno-content { padding: 24px 20px !important; }
+      .jifuno-heading { font-size: 22px !important; line-height: 28px !important; }
+      .jifuno-cta-btn { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+    }
+  </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #FFFDF2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #14532D;">
+  <div style="display: none; max-height: 0; overflow: hidden; opacity: 0; font-size: 1px; line-height: 1px; color: #FFFDF2;">
+    Verify your email address to activate your Jifuno Parent &amp; Guardian account.
+  </div>
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #FFFDF2;">
+    <tr>
+      <td align="center" class="jifuno-wrapper" style="padding: 32px 16px;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" class="jifuno-card" style="max-width: 600px; width: 100%; background-color: #ffffff; border-radius: 24px; overflow: hidden; border: 1px solid #e5e7eb; box-shadow: 0 8px 24px rgba(20, 83, 45, 0.08);">
+          <!-- Sunshine Yellow Accent Bar -->
+          <tr>
+            <td style="background-color: #FACC15; height: 6px; font-size: 0; line-height: 0;">&nbsp;</td>
+          </tr>
+          <!-- Forest Green Header with Symbol-Based Brand Mark -->
+          <tr>
+            <td class="jifuno-header" style="background-color: #14532D; padding: 28px 32px; text-align: left;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td width="48" valign="middle">
+                    <div style="width: 40px; height: 40px; border-radius: 12px; background-color: #FACC15; color: #14532D; font-size: 22px; font-weight: 900; line-height: 40px; text-align: center;">
+                      &#9733;
+                    </div>
+                  </td>
+                  <td valign="middle" style="padding-left: 12px;">
+                    <div style="font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: -0.4px;">
+                      Jifuno <span style="color: #FACC15;">.</span>
+                    </div>
+                    <div style="font-size: 12px; color: #fef08a; font-weight: 600; letter-spacing: 0.4px;">
+                      Learn. Play. Grow.
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Body Content -->
+          <tr>
+            <td class="jifuno-content" style="padding: 32px;">
+              <span style="display: inline-block; background-color: #FEF9C3; color: #14532D; border: 1px solid #FACC15; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;">
+                Parent Verification
+              </span>
+              <h1 class="jifuno-heading" style="margin: 0 0 16px 0; font-size: 24px; line-height: 32px; font-weight: 800; color: #14532D;">
+                Verify Your Parent Account
+              </h1>
+              <p style="margin: 0 0 14px 0; font-size: 15px; line-height: 24px; color: #334155;">
+                Habari <strong>{{PARENT_NAME}}</strong>,
+              </p>
+              <p style="margin: 0 0 18px 0; font-size: 15px; line-height: 24px; color: #334155;">
+                Thank you for creating a Jifuno Parent &amp; Guardian account! Please confirm your email address so you can set up and manage your children's Grades 3–6 CBC learning profiles under one family account.
+              </p>
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 24px 0; width: 100%;">
+                <tr>
+                  <td align="center">
+                    <a href="{{ .ConfirmationURL }}" class="jifuno-cta-btn" style="display: inline-block; background-color: #14532D; color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none; padding: 14px 32px; border-radius: 14px; border-bottom: 3px solid #FACC15;">
+                      Verify Email Address
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <div style="margin: 20px 0; padding: 16px; background-color: #FFFDF2; border: 1px solid #FACC15; border-radius: 14px; text-align: center;">
+                <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #14532D; margin-bottom: 6px;">
+                  One-Time Verification Code
+                </div>
+                <div style="font-size: 26px; font-weight: 800; letter-spacing: 6px; color: #14532D; font-family: 'Courier New', Courier, monospace;">
+                  {{ .Token }}
+                </div>
+              </div>
+              <p style="margin: 0; font-size: 13px; line-height: 20px; color: #64748b;">
+                If you did not create a Jifuno account, you can safely ignore this email.
+              </p>
+            </td>
+          </tr>
+          <!-- Footer -->
+          <tr>
+            <td style="background-color: #FFFDF2; border-top: 1px solid #e5e7eb; padding: 20px 32px; text-align: center;">
+              <p style="margin: 0 0 6px 0; font-size: 12px; color: #475569;">
+                Jifuno — Learn. Play. Grow. &bull; Kenyan CBC Learning Platform (Grades 3–6)
+              </p>
+              <p style="margin: 0; font-size: 12px; color: #64748b;">
+                <a href="https://jifuno.com" style="color: #14532D; text-decoration: underline;">jifuno.com</a> &bull; Need help? <a href="mailto:notifications@jifuno.com" style="color: #14532D; text-decoration: underline;">notifications@jifuno.com</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

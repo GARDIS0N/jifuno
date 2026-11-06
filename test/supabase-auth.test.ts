@@ -108,6 +108,92 @@ assert(apiRouterSrc.includes("import { authMiddleware } from './authMiddleware.j
 assert(apiRouterSrc.includes("apiRouter.use(authMiddleware);"), 'apiRouter mounts authMiddleware on API routes');
 assert(apiRouterSrc.includes("resolveRequestUser(req)") || apiRouterSrc.includes("req.user"), '/auth/me prefers authenticated req.user with fallback');
 
+// -------------------------------------------------------------
+// 6. Progressive 4-Step Authentication Redesign Verification
+// -------------------------------------------------------------
+console.log('\n--- 6. Progressive 4-Step Authentication Redesign ---');
+
+const progressHeaderSrc = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/auth/AuthProgressHeader.tsx'),
+  'utf8'
+);
+const roleSelectorSrc = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/auth/RoleSelectorStep.tsx'),
+  'utf8'
+);
+const identifierStepSrc = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/auth/IdentifierStep.tsx'),
+  'utf8'
+);
+const passwordStepSrc = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/auth/PasswordStep.tsx'),
+  'utf8'
+);
+const successStepSrc = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/components/auth/AuthSuccessStep.tsx'),
+  'utf8'
+);
+const supabaseClientSrc = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/services/supabaseClient.ts'),
+  'utf8'
+);
+
+assert(
+  progressHeaderSrc.includes('role="progressbar"') && progressHeaderSrc.includes('Back'),
+  'AuthProgressHeader provides accessible step progressbar and Back button'
+);
+assert(
+  roleSelectorSrc.includes("I'm a Parent / Guardian") &&
+    roleSelectorSrc.includes("I'm a Learner") &&
+    roleSelectorSrc.includes('Already have an account? Log in.'),
+  'Step 1 (RoleSelectorStep) displays Welcome to Jifuno, Parent/Learner options, and subtle login link'
+);
+assert(
+  identifierStepSrc.includes('inputMode="email"') &&
+    identifierStepSrc.includes('inputMode="tel"'),
+  'Step 2 (IdentifierStep) provides mobile-optimized email and phone inputs'
+);
+assert(
+  passwordStepSrc.includes('Forgot password?') &&
+    passwordStepSrc.includes('Send Reset Link') &&
+    passwordStepSrc.includes('Terms of Service') &&
+    passwordStepSrc.includes('Privacy Policy'),
+  'Step 3 (PasswordStep) supports password entry, Forgot Password recovery, and DPA 2019 consent'
+);
+assert(
+  successStepSrc.includes('Parent Portal') &&
+    successStepSrc.includes('Learner Dashboard') &&
+    successStepSrc.includes('Teacher Dashboard'),
+  'Step 4 (AuthSuccessStep) confirms authentication and displays role-specific dashboard destination'
+);
+assert(
+  supabaseClientSrc.includes('export async function signInWithGoogle') &&
+    supabaseClientSrc.includes("provider: 'google'"),
+  'supabaseClient exports signInWithGoogle using Supabase OAuth'
+);
+assert(
+  loginPageSrc.includes('bg-[#FAF7F0]') &&
+    loginPageSrc.includes("screenView === 'WELCOME'") &&
+    loginPageSrc.includes("screenView === 'PARENT_CHOICE'") &&
+    loginPageSrc.includes("screenView === 'ADD_LEARNER'") &&
+    loginPageSrc.includes("screenView === 'LEARNER_SELECT'"),
+  'LoginPage implements 6-screen progressive disclosure on clean cream/white brand canvas'
+);
+assert(
+  appSrc.includes('fallbackStudentForUser'),
+  'App.tsx hydrates studentProfile immediately on STUDENT login for seamless StudentDashboard redirection'
+);
+assert(
+  loginPageSrc.includes('cbeApi.mergeAnonymousProgress') &&
+    loginPageSrc.includes('state.sessionProof'),
+  'LoginPage merges anonymous guest progress with cryptographic sessionProof on sign-in and registration'
+);
+assert(
+  supabaseClientSrc.includes("safeMetadata.role.toLowerCase().trim() === 'admin'") &&
+    supabaseClientSrc.includes("safeMetadata.role = 'STUDENT'"),
+  'signUpWithEmail enforces client-side anti-escalation guard stripping admin role metadata'
+);
+
 console.log('\n===========================================================');
 console.log(`RESULTS: ${passed} PASSED, ${failed} FAILED`);
 console.log('===========================================================');

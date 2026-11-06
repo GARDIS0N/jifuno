@@ -16,7 +16,7 @@ from playwright.async_api import (
     Locator,
     Page,
     Playwright,
-     async_playwright,
+    async_playwright,
 )
 
 from webpilot.browser.views import BrowserConfig, DomainSecurityError, ScrollInfo, TabInfo
@@ -106,7 +106,9 @@ class BrowserSession:
                 return False
 
         if self.config.allowed_domains:
-            return any(_hostname_matches(hostname, allowed) for allowed in self.config.allowed_domains)
+            return any(
+                _hostname_matches(hostname, allowed) for allowed in self.config.allowed_domains
+            )
 
         return True
 
@@ -118,13 +120,46 @@ class BrowserSession:
                 f"(allowed={self.config.allowed_domains}, blocked={self.config.blocked_domains})."
             )
 
+    def _resolve_executable_path(self, chromium: object) -> str | None:
+        """Return configured executable_path or fallback to system Chrome/Chromium if Playwright's bundle is absent."""
+        if self.config.chrome_executable_path:
+            return self.config.chrome_executable_path
+        if self.config.channel:
+            return None
+        try:
+            default_exec = getattr(chromium, "executable_path", None)
+            if default_exec and Path(default_exec).exists():
+                return None
+        except Exception:
+            pass
+
+        candidates = (
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+            r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+            r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+            "/usr/bin/google-chrome",
+            "/usr/bin/chromium",
+            "/usr/bin/chromium-browser",
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        )
+        for candidate in candidates:
+            if Path(candidate).exists():
+                return candidate
+        return None
+
     async def launch(self) -> Page:
         """Launch Playwright Chromium (or persistent Chrome profile) and return the active Page."""
-        if self._context is not None and self._active_page is not None and not self._active_page.is_closed():
+        if (
+            self._context is not None
+            and self._active_page is not None
+            and not self._active_page.is_closed()
+        ):
             return self._active_page
 
         self._playwright = await async_playwright().start()
         chromium = self._playwright.chromium
+        exec_path = self._resolve_executable_path(chromium)
 
         launch_args = [
             "--disable-blink-features=AutomationControlled",
@@ -140,7 +175,7 @@ class BrowserSession:
             self._context = await chromium.launch_persistent_context(
                 user_data_dir=str(profile_dir),
                 headless=self.config.headless,
-                executable_path=self.config.chrome_executable_path,
+                executable_path=exec_path,
                 channel=self.config.channel,
                 viewport=viewport,
                 slow_mo=self.config.slow_mo_ms,
@@ -149,7 +184,7 @@ class BrowserSession:
         else:
             self._browser = await chromium.launch(
                 headless=self.config.headless,
-                executable_path=self.config.chrome_executable_path,
+                executable_path=exec_path,
                 channel=self.config.channel,
                 slow_mo=self.config.slow_mo_ms,
                 args=launch_args,
@@ -188,14 +223,13 @@ class BrowserSession:
     async def navigate(
         self,
         url: str,
-        wait_until: Literal["commit", "domcontentloaded", "load", "networkidle"] = "domcontentloaded",
+        wait_until: Literal[
+            "commit", "domcontentloaded", "load", "networkidle"
+        ] = "domcontentloaded",
     ) -> Page:
         """Navigate the current tab to a URL after checking domain safety policies."""
         target_url = url.strip()
-        if (
-            "://" not in target_url
-            and not target_url.startswith(("about:", "data:", "file:"))
-        ):
+        if "://" not in target_url and not target_url.startswith(("about:", "data:", "file:")):
             target_url = f"https://{target_url}"
 
         self.ensure_url_allowed(target_url)

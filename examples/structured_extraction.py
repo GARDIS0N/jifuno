@@ -28,8 +28,14 @@ class TopLaptopsReport(BaseModel):
 
 async def main(use_local_fixture: bool = True, headless: bool = True) -> None:
     """Extract laptop listings directly into a validated TopLaptopsReport Pydantic model."""
-    fixture_path = (Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "test_shop.html").as_uri()
-    target_url = fixture_path if use_local_fixture else "https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops"
+    fixture_path = (
+        Path(__file__).resolve().parent.parent / "tests" / "fixtures" / "test_shop.html"
+    ).as_uri()
+    target_url = (
+        fixture_path
+        if use_local_fixture
+        else "https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops"
+    )
 
     task = (
         f"Open {target_url}, read the store title and the top 3 laptops with their USD prices "
@@ -57,7 +63,9 @@ async def main(use_local_fixture: bool = True, headless: bool = True) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run WebPilot structured extraction example.")
-    parser.add_argument("--live", action="store_true", help="Run against live test site instead of local fixture.")
+    parser.add_argument(
+        "--live", action="store_true", help="Run against live test site instead of local fixture."
+    )
     parser.add_argument("--no-headless", action="store_true", help="Show browser window.")
     args = parser.parse_args()
     asyncio.run(main(use_local_fixture=not args.live, headless=not args.no_headless))

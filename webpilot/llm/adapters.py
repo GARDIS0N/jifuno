@@ -225,12 +225,7 @@ class GeminiChatModel(ChatModel):
         temperature: float = 0.0,
     ) -> None:
         super().__init__(model=model, temperature=temperature)
-        self._api_key = (
-            api_key
-            or os.getenv("GEMINI_API_KEY")
-            or os.getenv("GOOGLE_API_KEY")
-            or ""
-        )
+        self._api_key = api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
 
     async def ainvoke(
         self,
@@ -282,12 +277,12 @@ class GeminiChatModel(ChatModel):
             "generationConfig": generation_config,
         }
         if system_parts:
-            payload["systemInstruction"] = {
-                "parts": [{"text": "\n\n".join(system_parts)}]
-            }
+            payload["systemInstruction"] = {"parts": [{"text": "\n\n".join(system_parts)}]}
 
         model_name = self.model.removeprefix("models/")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+        )
 
         async with httpx.AsyncClient(timeout=60.0) as client:
             resp = await client.post(

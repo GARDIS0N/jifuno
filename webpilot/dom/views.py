@@ -84,7 +84,9 @@ class DOMState(BaseModel):
         """Format the DOMState as compact, LLM-friendly text."""
         lines: list[str] = []
         if self.pixels_above > 0:
-            lines.append(f"... ({self.pixels_above} pixels above viewport - scroll up to see more) ...")
+            lines.append(
+                f"... ({self.pixels_above} pixels above viewport - scroll up to see more) ..."
+            )
 
         if self.elements:
             lines.append("Interactive Elements:")
@@ -94,7 +96,9 @@ class DOMState(BaseModel):
             lines.append("Interactive Elements: (none found)")
 
         if self.pixels_below > 0:
-            lines.append(f"... ({self.pixels_below} pixels below viewport - scroll down to see more) ...")
+            lines.append(
+                f"... ({self.pixels_below} pixels below viewport - scroll down to see more) ..."
+            )
 
         if self.page_text.strip():
             trimmed = self.page_text.strip()

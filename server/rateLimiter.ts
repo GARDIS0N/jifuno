@@ -2,11 +2,13 @@ import { Request, Response, NextFunction } from 'express';
 import { checkAndIncrementRateLimitInPostgres, isPostgresPersistenceActive } from './postgresStore.js';
 
 interface RateLimitOptions {
+  name?: string;
   windowMs: number;
   max?: number;
   maxRequests?: number;
   message?: string;
   statusCode?: number;
+  keyGenerator?: (req: Request) => string;
 }
 
 interface RateLimitRecord {
@@ -15,6 +17,7 @@ interface RateLimitRecord {
 }
 
 export function createRateLimiter(options: RateLimitOptions) {
+  const limiterName = options.name || 'general';
   const windowMs = options.windowMs;
   const max = options.max ?? options.maxRequests ?? 60;
   const message = options.message || 'Too many requests. Please wait a moment and try again.';
@@ -44,9 +47,15 @@ export function createRateLimiter(options: RateLimitOptions) {
       req.socket?.remoteAddress ||
       'unknown-client';
 
-    // Key by user ID if authenticated, else IP
-    const identity = req.user?.id ? `user:${req.user.id}` : `ip:${ip}`;
-    const key = `${req.baseUrl || 'api'}:${identity}`;
+    // Key by custom keyGenerator if provided, else user ID if authenticated, else IP
+    const identity = options.keyGenerator
+      ? options.keyGenerator(req)
+      : req.user?.id
+        ? `user:${req.user.id}`
+        : `ip:${ip}`;
+
+    // Fully namespaced key prevents collisions between different limiters in shared stores
+    const key = `${limiterName}:${req.baseUrl || 'api'}:${identity}`;
     const now = Date.now();
 
     // 1. Shared persistent rate limiting via Postgres when active
@@ -108,6 +117,7 @@ export function createRateLimiter(options: RateLimitOptions) {
  * Protects 4-digit PINs and password verification from brute force
  */
 export const authRateLimiter = createRateLimiter({
+  name: 'auth',
   windowMs: 60 * 1000,
   max: 10,
   message: 'Too many authentication attempts. For child safety, please wait 1 minute before trying again.'
@@ -118,6 +128,7 @@ export const authRateLimiter = createRateLimiter({
  * Prevents rapid automated spamming of answers
  */
 export const answerCheckLimiter = createRateLimiter({
+  name: 'answer',
   windowMs: 60 * 1000,
   max: 60,
   message: 'You are answering very quickly! Take your time to read Rafiki’s hints and questions.'
@@ -127,6 +138,7 @@ export const answerCheckLimiter = createRateLimiter({
  * General API limiter: 120 requests per minute per IP
  */
 export const generalApiLimiter = createRateLimiter({
+  name: 'general',
   windowMs: 60 * 1000,
   max: 120,
   message: 'API rate limit exceeded. Please wait a moment.'
@@ -137,7 +149,30 @@ export const generalApiLimiter = createRateLimiter({
  * Safeguards AI tutor endpoint from high-frequency automated flooding
  */
 export const tutorChatLimiter = createRateLimiter({
+  name: 'tutor',
   windowMs: 60 * 1000,
   max: 20,
   message: 'Pole! You are sending messages too quickly. Please take a moment to read Mwalimu Rafiki\'s guidance.'
+});
+
+/**
+ * Per-recipient email rate limiter: max 5 emails per recipient per 15 minutes.
+ * Prevents inbox flooding and spam abuse independently of IP address.
+ */
+export const emailRecipientRateLimiter = createRateLimiter({
+  name: 'email-rcpt',
+  windowMs: 15 * 60 * 1000,
+  max: 5,
+  message: 'Too many email requests for this account. Please wait a few minutes before trying again.',
+  keyGenerator: (req: Request) => {
+    const rawEmail = req.body?.email || req.body?.to || req.body?.newEmail || req.user?.email || '';
+    const cleanEmail = typeof rawEmail === 'string' ? rawEmail.trim().toLowerCase() : '';
+    if (cleanEmail) return `rcpt:${cleanEmail}`;
+    const ip =
+      (req.headers?.['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+      req.ip ||
+      req.socket?.remoteAddress ||
+      'unknown-client';
+    return `ip:${ip}`;
+  }
 });

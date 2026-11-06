@@ -44,7 +44,9 @@ class MockScriptedChatModel(ChatModel):
         if not self._outputs:
             fallback = AgentOutput(
                 thought="No more scripted steps; finishing.",
-                actions=[ActionInvocation(action="done", params={"text": "Finished", "success": True})],
+                actions=[
+                    ActionInvocation(action="done", params={"text": "Finished", "success": True})
+                ],
             )
             raw_json = fallback.model_dump_json()
         else:
@@ -179,11 +181,15 @@ async def test_mocked_llm_end_to_end_agent_form_and_extraction() -> None:
 @pytest.mark.asyncio
 async def test_mcp_server_jsonrpc_tools_list_and_call() -> None:
     """MCP server should list webpilot_run_task and execute tasks via JSON-RPC."""
-    init_resp = await handle_mcp_jsonrpc_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
+    init_resp = await handle_mcp_jsonrpc_request(
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize"}
+    )
     assert init_resp is not None
     assert init_resp["result"]["serverInfo"]["name"] == "webpilot-mcp"
 
-    list_resp = await handle_mcp_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    list_resp = await handle_mcp_jsonrpc_request(
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+    )
     assert list_resp is not None
     tools = list_resp["result"]["tools"]
     assert any(t["name"] == "webpilot_run_task" for t in tools)

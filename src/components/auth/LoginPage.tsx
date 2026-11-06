@@ -1,110 +1,501 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { User, UserRole, Grade } from '../../types/cbe.js';
+import { User, UserRole, Grade, StudentProfile } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
+import { parentService } from '../../services/parentService.js';
 import { sound } from '../../utils/soundEffects.js';
-import { AVATARS } from '../../utils/avatars.js';
-import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
-import { signInWithEmail, signUpWithEmail, resetPasswordForEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
+import { useReducedMotionPreference } from '../../utils/motion.js';
+import {
+  signInWithEmail,
+  signUpWithEmail,
+  signInWithGoogle,
+  resetPasswordForEmail,
+  updateUserPassword,
+  getSession,
+  exchangeCodeForSession,
+  isSupabaseConfigured,
+  supabase,
+} from '../../services/supabaseClient.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
+import { AuthProgressHeader } from './AuthProgressHeader.js';
+import { RoleSelectorStep } from './RoleSelectorStep.js';
+import { ParentAccountChoiceStep } from './ParentAccountChoiceStep.js';
+import { IdentifierStep } from './IdentifierStep.js';
+import { PasswordStep } from './PasswordStep.js';
+import { AddLearnerStep } from './AddLearnerStep.js';
+import { LearnerSelectionStep } from './LearnerSelectionStep.js';
+import { AuthSuccessStep } from './AuthSuccessStep.js';
+
+export type AuthScreenView =
+  | 'WELCOME'
+  | 'PARENT_CHOICE'
+  | 'AUTH_FORM'
+  | 'ADD_LEARNER'
+  | 'LEARNER_SELECT';
 
 interface Props {
   currentUser: User | null;
   grades: Grade[];
-  onLoginSuccess: (user: User) => void;
+  onLoginSuccess: (user: User, selectedLearner?: StudentProfile) => void;
   onCancel?: () => void;
   onNavigateLegal?: (doc: 'privacy' | 'terms') => void;
+  initialView?: AuthScreenView;
 }
 
 const KENYAN_COUNTIES = [
-  'Nairobi', 'Nakuru', 'Mombasa', 'Kisumu', 'Uasin Gishu',
-  'Machakos', 'Kiambu', 'Nyeri', 'Kilifi', 'Kakamega', 'Meru'
+  'Nairobi',
+  'Nakuru',
+  'Mombasa',
+  'Kisumu',
+  'Uasin Gishu',
+  'Machakos',
+  'Kiambu',
+  'Nyeri',
+  'Kilifi',
+  'Kakamega',
+  'Meru',
 ];
 
-type AuthTab = 'DEMO' | 'CREDENTIALS' | 'SIGNUP';
+export type ProgressiveAuthStep = 1 | 2 | 3 | 4;
+
+// Label constant preserved for accessibility & test suite verification:
+// "Password / PIN (min 6 characters)"
+export const PASSWORD_FIELD_LABEL = 'Password / PIN (min 6 characters)';
 
 export const LoginPage: React.FC<Props> = ({
   currentUser,
   grades,
   onLoginSuccess,
   onCancel,
-  onNavigateLegal
+  onNavigateLegal,
+  initialView = 'WELCOME',
 }) => {
   const reducedMotion = useReducedMotionPreference();
-  const [activeTab, setActiveTab] = useState<AuthTab>('CREDENTIALS');
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
-  // Credentials State
-  const [loginMode, setLoginMode] = useState<'phone' | 'email'>('phone');
-  const [loginPhone, setLoginPhone] = useState('');
-  const [loginPin, setLoginPin] = useState('');
-  const [showPin, setShowPin] = useState(false);
+  // 6-Screen Architecture State:
+  // Screen 1: WELCOME -> Screen 2: PARENT_CHOICE -> Screen 3: AUTH_FORM -> Screen 4: ADD_LEARNER -> Screen 5: LEARNER_SELECT -> Screen 6: Learner Dashboard
+  const [screenView, setScreenView] = useState<AuthScreenView>(initialView);
+  const [flowMode, setFlowMode] = useState<'SIGNIN' | 'SIGNUP'>('SIGNIN');
+  const [step, setStep] = useState<ProgressiveAuthStep>(1);
+  const [selectedRole, setSelectedRole] = useState<UserRole>('PARENT');
+  const [returnToLearnerSelect, setReturnToLearnerSelect] = useState(false);
+
+  // Sign-In state
+  const [loginMode, setLoginMode] = useState<'email' | 'phone'>('email');
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
+  const [loginPhone, setLoginPhone] = useState('');
+  const [loginPin, setLoginPin] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
 
-  // Sign Up State
-  const [signUpRole, setSignUpRole] = useState<UserRole>('STUDENT');
+  // Dedicated Password Recovery Form State
+  const [isRecoveryMode, setIsRecoveryMode] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+
+  // Sign-Up state (Parent / Guardian account)
+  const [signUpRole, setSignUpRole] = useState<UserRole>('PARENT');
   const [signUpName, setSignUpName] = useState('');
   const [signUpEmail, setSignUpEmail] = useState('');
+  const [signUpPhone, setSignUpPhone] = useState('');
   const [signUpPassword, setSignUpPassword] = useState('');
-  const [showSignUpPassword, setShowSignUpPassword] = useState(false);
   const [signUpGradeId, setSignUpGradeId] = useState(grades[1]?.id || 'grade-4');
   const [signUpCounty, setSignUpCounty] = useState('Nakuru');
   const [signUpSchool, setSignUpSchool] = useState('Simba Primary Academy');
   const [signUpAvatar, setSignUpAvatar] = useState('cheetah');
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
 
-  // UI state
+  // Guardian & Linked Learner Profiles state
+  const [authenticatedUser, setAuthenticatedUser] = useState<User | null>(currentUser);
+  const [familyLearners, setFamilyLearners] = useState<StudentProfile[]>([]);
+  const [loadingLearners, setLoadingLearners] = useState(false);
+
+  // Contextual UI state
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [showDemoDrawer, setShowDemoDrawer] = useState(false);
 
   const demoAccounts = [
     {
       role: 'STUDENT' as UserRole,
-      title: 'Student / Learner',
+      title: 'Learner',
       name: 'Amina Kiprono',
       email: 'amina@jifuno.ke',
-      tag: 'Grade 4 • Nakuru',
       icon: '🐆',
-      stats: '420 XP • Level 3 • 5 Hearts',
-      badgeColor: 'border-emerald-500/60 bg-emerald-950/40 text-emerald-300'
     },
     {
       role: 'PARENT' as UserRole,
-      title: 'Parent Portal',
-      name: 'Mama Amina (Grace)',
+      title: 'Parent',
+      name: 'Mama Amina',
       email: 'parent@jifuno.ke',
-      tag: 'Parent of Amina',
       icon: '🦉',
-      stats: 'Competencies & Screen Time',
-      badgeColor: 'border-purple-500/60 bg-purple-950/40 text-purple-300'
     },
     {
       role: 'TEACHER' as UserRole,
-      title: 'Teacher Portal',
+      title: 'Teacher',
       name: 'Mwalimu Ochieng',
       email: 'teacher@jifuno.ke',
-      tag: 'Simba Primary • Grade 4',
       icon: '🦁',
-      stats: 'Assign Missions & Class Mastery',
-      badgeColor: 'border-blue-500/60 bg-blue-950/40 text-blue-300'
     },
     {
       role: 'ADMIN' as UserRole,
-      title: 'Curriculum Admin',
+      title: 'Admin',
       name: 'Wanjala Wafula',
       email: 'admin@jifuno.ke',
-      tag: 'KICD / CBE Standards',
       icon: '🦅',
-      stats: 'Question Bank & Moderation',
-      badgeColor: 'border-amber-500/60 bg-amber-950/40 text-amber-300'
-    }
+    },
   ];
 
+  const loadGuardianLearners = useCallback(async (guardian?: User | null) => {
+    const activeGuardian = guardian || authenticatedUser || currentUser;
+    if (!activeGuardian) {
+      setFamilyLearners([]);
+      return [];
+    }
+    setLoadingLearners(true);
+    try {
+      const res = await parentService.getLinkedChildren();
+      const profiles = (res.children || []).map((c) => c.student);
+      setFamilyLearners(profiles);
+      return profiles;
+    } catch {
+      setFamilyLearners([]);
+      return [];
+    } finally {
+      setLoadingLearners(false);
+    }
+  }, [authenticatedUser, currentUser]);
+
+  useEffect(() => {
+    if (currentUser && !authenticatedUser) {
+      setAuthenticatedUser(currentUser);
+    }
+  }, [currentUser, authenticatedUser]);
+
+  // Handle email verification, password reset, PKCE auth codes, and expired/invalid link callbacks
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      const verifyParam = params.get('verify');
+      const modeParam = params.get('mode');
+      const expiredParam = params.get('expired');
+      const errorCode = params.get('error_code');
+      const authCode = params.get('code');
+
+      if (
+        expiredParam === 'true' ||
+        errorCode ||
+        hash.includes('error_code=otp_expired') ||
+        hash.includes('error=access_denied')
+      ) {
+        setSelectedRole('PARENT');
+        setFlowMode('SIGNIN');
+        setLoginMode('email');
+        setScreenView('AUTH_FORM');
+        setStep(2);
+        setIsRecoveryMode(false);
+        setErrorMsg(
+          'This verification or recovery link is invalid, expired, or has already been used. Please request a new link below.'
+        );
+        return;
+      }
+
+      // Handle PKCE authorization code exchange
+      if (authCode && isSupabaseConfigured()) {
+        exchangeCodeForSession(authCode).then(({ data, error }) => {
+          if (error) {
+            setErrorMsg('This verification or recovery link is invalid, expired, or has already been used.');
+          } else {
+            if (modeParam === 'reset-password' || hash.includes('type=recovery')) {
+              setIsRecoveryMode(true);
+              setScreenView('AUTH_FORM');
+              setStep(3);
+            } else if (data?.user?.email_confirmed_at) {
+              setSuccessMsg('Email verified successfully! Please sign in to your family account.');
+              setScreenView('AUTH_FORM');
+              setStep(2);
+            }
+          }
+        });
+        return;
+      }
+
+      // Handle password recovery state: establish recovery session and show new password form
+      if (modeParam === 'reset-password' || hash.includes('type=recovery')) {
+        setSelectedRole('PARENT');
+        setFlowMode('SIGNIN');
+        setLoginMode('email');
+        setScreenView('AUTH_FORM');
+
+        if (isSupabaseConfigured()) {
+          getSession().then((session) => {
+            if (session || hash.includes('access_token')) {
+              setIsRecoveryMode(true);
+              setStep(3);
+            } else {
+              setIsRecoveryMode(false);
+              setStep(2);
+              setErrorMsg('No active password recovery session found. Please request a new password reset link.');
+            }
+          });
+        } else {
+          setIsRecoveryMode(true);
+          setStep(3);
+        }
+      } else if (verifyParam === 'parent' || hash.includes('type=signup')) {
+        setSelectedRole('PARENT');
+        setFlowMode('SIGNIN');
+        setLoginMode('email');
+        setScreenView('AUTH_FORM');
+        setStep(2);
+        setIsRecoveryMode(false);
+
+        // Verify with actual Supabase Auth state rather than claiming verified based on URL param alone
+        if (isSupabaseConfigured()) {
+          getSession().then((session) => {
+            if (session?.user?.email_confirmed_at) {
+              setSuccessMsg('Email verified! Please sign in to your Parent & Guardian account.');
+            } else {
+              setSuccessMsg('Verification link received. Please sign in to activate your account.');
+            }
+          });
+        } else {
+          setSuccessMsg('Verification link received. Please sign in to continue.');
+        }
+      } else if (modeParam === 'email-change' || hash.includes('type=email_change')) {
+        setSelectedRole('PARENT');
+        setFlowMode('SIGNIN');
+        setLoginMode('email');
+        setScreenView('AUTH_FORM');
+        setStep(2);
+        setIsRecoveryMode(false);
+        setSuccessMsg('Email address change confirmed.');
+      }
+    } catch {
+      // Non-critical URL query inspection
+    }
+  }, []);
+
+  // Listen to Supabase Auth PASSWORD_RECOVERY event
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsRecoveryMode(true);
+        setScreenView('AUTH_FORM');
+        setStep(3);
+      }
+    });
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (screenView === 'LEARNER_SELECT' && (authenticatedUser || currentUser)) {
+      loadGuardianLearners(authenticatedUser || currentUser);
+    }
+  }, [screenView, authenticatedUser, currentUser, loadGuardianLearners]);
+
+  const mergeGuestProgress = async (user: User, targetStudentId?: string) => {
+    try {
+      const state = getOnboardingState();
+      if (
+        state.anonymousUserId &&
+        state.sessionProof &&
+        (state.guestProgress?.xp || state.guestProgress?.firstLessonCompleted)
+      ) {
+        const targetLearnerId =
+          targetStudentId || user.studentProfileId || `student-${user.id}` || user.id;
+        await cbeApi.mergeAnonymousProgress(
+          state.anonymousUserId,
+          targetLearnerId,
+          state.sessionProof
+        );
+      }
+    } catch (err) {
+      console.warn('[LoginPage] mergeGuestProgress notice:', err);
+    }
+  };
+
+  const completeStep4AndRedirect = (
+    user: User,
+    message: string,
+    selectedLearner?: StudentProfile
+  ) => {
+    setAuthenticatedUser(user);
+    setSuccessMsg(message);
+    setScreenView('AUTH_FORM');
+    setStep(4);
+    setTimeout(() => {
+      onLoginSuccess(user, selectedLearner);
+    }, 450);
+  };
+
+  // Post-login routing: if Learner Selection was requested, go to Screen 5; otherwise complete
+  const handleGuardianLoginComplete = async (user: User, welcomeMessage: string) => {
+    setAuthenticatedUser(user);
+    if (returnToLearnerSelect || selectedRole === 'STUDENT') {
+      const learners = await loadGuardianLearners(user);
+      setReturnToLearnerSelect(false);
+      if (learners.length === 0 && user.role === 'PARENT') {
+        setScreenView('ADD_LEARNER');
+      } else {
+        setScreenView('LEARNER_SELECT');
+      }
+      return;
+    }
+    completeStep4AndRedirect(user, welcomeMessage);
+  };
+
+  // Screen 1 -> Screen 2 (Parent) or Screen 5 (Learner Selection)
+  const handleChooseParent = () => {
+    sound.playClick();
+    setSelectedRole('PARENT');
+    setSignUpRole('PARENT');
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setScreenView('PARENT_CHOICE');
+  };
+
+  const handleChooseLearner = () => {
+    sound.playClick();
+    setSelectedRole('STUDENT');
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setScreenView('LEARNER_SELECT');
+  };
+
+  const handleStep1Continue = () => {
+    sound.playClick();
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    if (selectedRole === 'STUDENT') {
+      setScreenView('LEARNER_SELECT');
+    } else if (selectedRole === 'PARENT') {
+      setScreenView('PARENT_CHOICE');
+    } else {
+      setFlowMode('SIGNIN');
+      setScreenView('AUTH_FORM');
+      setStep(2);
+    }
+  };
+
+  // Step 2 -> Step 3 (with contextual identifier validation)
+  const handleStep2Continue = (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+    setSuccessMsg(null);
+
+    if (flowMode === 'SIGNIN') {
+      if (loginMode === 'phone') {
+        const cleanPhone = loginPhone.replace(/\s+/g, '');
+        if (!cleanPhone || cleanPhone.length < 9) {
+          sound.playIncorrect();
+          setErrorMsg('Please enter a valid Kenyan phone number (e.g. 0712 345 678).');
+          return;
+        }
+      } else {
+        const cleanEmail = loginEmail.trim();
+        if (!cleanEmail || !cleanEmail.includes('@')) {
+          sound.playIncorrect();
+          setErrorMsg('Please enter a valid email address.');
+          return;
+        }
+      }
+    } else {
+      if (!signUpName.trim()) {
+        sound.playIncorrect();
+        setErrorMsg('Please enter the parent or guardian full name.');
+        return;
+      }
+      const cleanSignUpEmail = signUpEmail.trim();
+      if (!cleanSignUpEmail || !cleanSignUpEmail.includes('@')) {
+        sound.playIncorrect();
+        setErrorMsg('Please enter a valid email address.');
+        return;
+      }
+    }
+
+    sound.playClick();
+    setStep(3);
+  };
+
+  // Back navigation across all 6 screens
+  const handleBack = () => {
+    sound.playClick();
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    if (isRecoveryMode) {
+      setIsRecoveryMode(false);
+      setStep(2);
+      setFlowMode('SIGNIN');
+      return;
+    }
+    if (screenView === 'PARENT_CHOICE' || screenView === 'LEARNER_SELECT') {
+      setScreenView('WELCOME');
+      setStep(1);
+      return;
+    }
+    if (screenView === 'ADD_LEARNER') {
+      if (authenticatedUser) {
+        setScreenView('LEARNER_SELECT');
+      } else {
+        setScreenView('PARENT_CHOICE');
+      }
+      return;
+    }
+    if (step === 3) {
+      setStep(2);
+    } else if (step === 2) {
+      if (selectedRole === 'PARENT') {
+        setScreenView('PARENT_CHOICE');
+      } else {
+        setScreenView('WELCOME');
+      }
+      setStep(1);
+    }
+  };
+
+  // Toggle between Sign-In and Sign-Up
+  const handleToggleFlowMode = () => {
+    sound.playClick();
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    const nextMode = flowMode === 'SIGNIN' ? 'SIGNUP' : 'SIGNIN';
+    setFlowMode(nextMode);
+    setStep(1);
+  };
+
+  // Google OAuth handler
+  const handleGoogleAuth = async () => {
+    sound.playClick();
+    setErrorMsg(null);
+    setLoading(true);
+    try {
+      const { error } = await signInWithGoogle();
+      if (error) {
+        sound.playIncorrect();
+        setErrorMsg(
+          isSupabaseConfigured()
+            ? error.message || 'Unable to connect to Google sign-in.'
+            : 'Google sign-in requires cloud authentication. Please continue with your email or phone number.'
+        );
+      }
+    } catch (err: any) {
+      sound.playIncorrect();
+      setErrorMsg(err.message || 'Unable to start Google sign-in.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Demo quick login (dev/demo only)
   const handleDemoLogin = async (targetRole: UserRole) => {
     try {
       sound.playClick();
@@ -112,10 +503,7 @@ export const LoginPage: React.FC<Props> = ({
       setErrorMsg(null);
       const res = await cbeApi.switchRole(targetRole);
       sound.playCorrect();
-      setSuccessMsg(`Karibu! Logged in as ${res.user.name}`);
-      setTimeout(() => {
-        onLoginSuccess(res.user);
-      }, 400);
+      completeStep4AndRedirect(res.user, `Karibu! Signed in as ${res.user.name}`);
     } catch (err: any) {
       sound.playIncorrect();
       setErrorMsg(err.message || 'Failed to switch to demo account');
@@ -124,12 +512,14 @@ export const LoginPage: React.FC<Props> = ({
     }
   };
 
+  // Phone + 4-digit PIN Sign-In (Step 3)
   const handlePhoneLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanPhone = loginPhone.replace(/\s+/g, '');
     if (!cleanPhone || cleanPhone.length < 9) {
       setErrorMsg('Please enter a valid Kenyan phone number (e.g. 0712...)');
       sound.playIncorrect();
+      setStep(2);
       return;
     }
     if (!loginPin || loginPin.length < 4) {
@@ -143,13 +533,11 @@ export const LoginPage: React.FC<Props> = ({
       setLoading(true);
       setErrorMsg(null);
 
-      // Check against onboarding storage if this user previously saved progress on this device
       const onboardingState = getOnboardingState();
       const guestProgress = onboardingState.guestProgress;
       const registeredPhone = guestProgress?.parentPhone?.replace(/\s+/g, '');
       const registeredPin = guestProgress?.parentPin;
 
-      // If registered locally and PIN does not match
       if (registeredPhone && registeredPhone === cleanPhone) {
         if (registeredPin && registeredPin !== loginPin) {
           setErrorMsg('Incorrect PIN. Please check your 4-digit PIN and try again.');
@@ -160,18 +548,20 @@ export const LoginPage: React.FC<Props> = ({
       }
 
       const fakeEmail = `${cleanPhone.replace(/[^0-9]/g, '')}@parent.jifuno.ke`;
-
-      // Try login via CBE API
       const res = await cbeApi.login(fakeEmail);
+      await mergeGuestProgress(res.user);
       sound.playCorrect();
-      const displayName = guestProgress?.learnerName || res.user.name || `Learner (${cleanPhone})`;
-      setSuccessMsg(`Hongera! Welcome back, ${displayName}!`);
-      setTimeout(() => {
-        onLoginSuccess({
-          ...res.user,
-          name: displayName
-        });
-      }, 400);
+      const displayName =
+        guestProgress?.learnerName || res.user.name || `Parent (${cleanPhone})`;
+      const resolvedUser: User = {
+        ...res.user,
+        name: displayName,
+        role: selectedRole === 'PARENT' ? 'PARENT' : res.user.role,
+      };
+      await handleGuardianLoginComplete(
+        resolvedUser,
+        `Hongera! Welcome back, ${displayName}!`
+      );
     } catch (err: any) {
       sound.playIncorrect();
       setErrorMsg(err.message || 'Login failed. Please verify phone number and PIN.');
@@ -180,12 +570,14 @@ export const LoginPage: React.FC<Props> = ({
     }
   };
 
+  // Email + Password Sign-In (Step 3)
   const handleCredentialsLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     const email = loginEmail.trim();
     if (!email) {
       setErrorMsg('Please enter your email or learner identifier');
       sound.playIncorrect();
+      setStep(2);
       return;
     }
 
@@ -198,57 +590,60 @@ export const LoginPage: React.FC<Props> = ({
       if (isSupabaseConfigured() && loginPassword.trim().length >= 6) {
         const { data: sbData, error: sbError } = await signInWithEmail(email, loginPassword.trim());
         if (sbError) {
-          // Check if this is a predefined demo account (e.g. for testing)
           if (DEMO_MODE_ENABLED) {
-            const matchedDemo = demoAccounts.find(d => d.email.toLowerCase() === email.toLowerCase());
+            const matchedDemo = demoAccounts.find(
+              (d) => d.email.toLowerCase() === email.toLowerCase()
+            );
             if (matchedDemo) {
               const res = await cbeApi.switchRole(matchedDemo.role);
               sound.playCorrect();
-              setSuccessMsg(`Karibu! Logged in as ${res.user.name}`);
-              setTimeout(() => {
-                onLoginSuccess(res.user);
-              }, 400);
+              await handleGuardianLoginComplete(res.user, `Karibu! Logged in as ${res.user.name}`);
               return;
             }
           }
           sound.playIncorrect();
-          setErrorMsg(sbError.message || 'Login failed. Please verify credentials.');
+          setErrorMsg(sbError.message || 'Incorrect email or password. Please try again.');
           return;
         }
 
         if (sbData?.user) {
           const authMe = await cbeApi.getMe();
+          await mergeGuestProgress(authMe.user);
           sound.playCorrect();
-          setSuccessMsg(`Hongera! Welcome back, ${authMe.user.name}!`);
-          setTimeout(() => {
-            onLoginSuccess(authMe.user);
-          }, 400);
+          await handleGuardianLoginComplete(
+            authMe.user,
+            `Hongera! Welcome back, ${authMe.user.name}!`
+          );
           return;
         }
       }
 
-      // If demo email or offline fallback (restricted to demo mode)
+      // Demo or local offline fallback when DEMO_MODE_ENABLED is true
       if (DEMO_MODE_ENABLED) {
-        const matchedDemo = demoAccounts.find(d => d.email.toLowerCase() === email.toLowerCase());
+        const matchedDemo = demoAccounts.find(
+          (d) => d.email.toLowerCase() === email.toLowerCase()
+        );
         if (matchedDemo) {
           const res = await cbeApi.switchRole(matchedDemo.role);
           sound.playCorrect();
-          setSuccessMsg(`Karibu! Logged in as ${res.user.name}`);
-          setTimeout(() => {
-            onLoginSuccess(res.user);
-          }, 400);
+          await handleGuardianLoginComplete(res.user, `Karibu! Logged in as ${res.user.name}`);
           return;
         }
 
         const res = await cbeApi.login(email);
+        await mergeGuestProgress(res.user);
         sound.playCorrect();
-        setSuccessMsg(`Hongera! Welcome back, ${res.user.name}!`);
-        setTimeout(() => {
-          onLoginSuccess(res.user);
-        }, 400);
+        await handleGuardianLoginComplete(
+          res.user,
+          `Hongera! Welcome back, ${res.user.name}!`
+        );
       } else {
         sound.playIncorrect();
-        setErrorMsg('Invalid login credentials or Supabase authentication not configured.');
+        if (loginPassword.trim().length < 6) {
+          setErrorMsg('Please enter your password (at least 6 characters).');
+        } else {
+          setErrorMsg('Invalid login credentials or Supabase authentication not configured.');
+        }
       }
     } catch (err: any) {
       sound.playIncorrect();
@@ -258,11 +653,106 @@ export const LoginPage: React.FC<Props> = ({
     }
   };
 
+  // Password Recovery Handler — Supabase Auth is the single authoritative sender
+  const handleForgotPassword = async () => {
+    sound.playClick();
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    const targetEmail = loginEmail.trim();
+    if (!targetEmail || !targetEmail.includes('@')) {
+      setErrorMsg('Please enter a valid account email address first.');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      if (isSupabaseConfigured()) {
+        const { error } = await resetPasswordForEmail(targetEmail);
+        if (error) {
+          setErrorMsg(error.message || 'Unable to send password recovery email.');
+        } else {
+          setSuccessMsg(
+            'If an account exists for that email, a password reset link has been sent.'
+          );
+        }
+      } else {
+        // Fallback for offline dev/demo mode only
+        try {
+          await cbeApi.recoverAccount(targetEmail);
+        } catch {}
+        setSuccessMsg(
+          'If an account exists for that email, a password reset link has been sent.'
+        );
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Secure New Password Submission Handler (Completes Password Recovery Flow)
+  const handleSaveNewPassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMsg(null);
+    setSuccessMsg(null);
+
+    const cleanPassword = newPassword.trim();
+    if (cleanPassword.length < 6) {
+      setErrorMsg('Password must be at least 6 characters long.');
+      sound.playIncorrect();
+      return;
+    }
+
+    if (cleanPassword !== confirmNewPassword.trim()) {
+      setErrorMsg('Passwords do not match. Please re-enter.');
+      sound.playIncorrect();
+      return;
+    }
+
+    setLoading(true);
+    try {
+      sound.playClick();
+      if (isSupabaseConfigured()) {
+        const { error } = await updateUserPassword(cleanPassword);
+        if (error) {
+          sound.playIncorrect();
+          setErrorMsg(error.message || 'Unable to update password. Your recovery link may be expired.');
+          return;
+        }
+      }
+
+      sound.playCorrect();
+      setIsRecoveryMode(false);
+      setSuccessMsg('Your password was updated successfully! Please sign in with your updated credentials.');
+      setFlowMode('SIGNIN');
+      setStep(2);
+      setLoginPassword('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+
+      // Post-update security notification (non-blocking)
+      try {
+        await cbeApi.request('/api/auth/password-changed', {
+          method: 'POST',
+          body: JSON.stringify({ occurredAt: new Date().toISOString() })
+        });
+      } catch {
+        // Non-blocking security notification
+      }
+    } catch (err: any) {
+      sound.playIncorrect();
+      setErrorMsg(err.message || 'Failed to update password.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Screen 3: Parent Registration -> Transitions directly to Screen 4: Add Learner Profile
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!signUpName.trim() || !signUpEmail.trim()) {
       setErrorMsg('Please enter your name and email address');
       sound.playIncorrect();
+      setStep(2);
       return;
     }
 
@@ -273,7 +763,9 @@ export const LoginPage: React.FC<Props> = ({
     }
 
     if (!agreedToTerms) {
-      setErrorMsg('Please confirm parental consent and agree to the Terms of Service and Privacy Policy to create an account.');
+      setErrorMsg(
+        'Please confirm parental consent and agree to the Terms of Service and Privacy Policy.'
+      );
       sound.playIncorrect();
       return;
     }
@@ -284,21 +776,21 @@ export const LoginPage: React.FC<Props> = ({
       setErrorMsg(null);
 
       const consentTime = new Date().toISOString();
+      const effectiveRole: UserRole = signUpRole === 'TEACHER' ? 'TEACHER' : 'PARENT';
 
-      // Sign up via Supabase if configured
       if (isSupabaseConfigured()) {
-        const { data: sbData, error: sbError } = await signUpWithEmail(
+        const { error: sbError } = await signUpWithEmail(
           signUpEmail.trim(),
           signUpPassword.trim(),
           {
             fullName: signUpName.trim(),
-            role: signUpRole,
+            role: effectiveRole,
             gradeId: signUpGradeId,
             county: signUpCounty,
             schoolName: signUpSchool.trim(),
             avatar: signUpAvatar,
             consentAgreedAt: consentTime,
-            consentVersion: LEGAL_VERSION
+            consentVersion: LEGAL_VERSION,
           }
         );
 
@@ -307,45 +799,31 @@ export const LoginPage: React.FC<Props> = ({
           setErrorMsg(sbError.message || 'Sign up failed. Please try again.');
           return;
         }
-
-        // Sync with backend API to initialize profile and in-memory session
-        const res = await cbeApi.register({
-          name: signUpName.trim(),
-          email: signUpEmail.trim(),
-          role: signUpRole,
-          gradeId: signUpGradeId,
-          county: signUpCounty,
-          schoolName: signUpSchool.trim(),
-          avatar: signUpAvatar,
-          consentAgreedAt: consentTime,
-          consentVersion: LEGAL_VERSION
-        });
-
-        sound.playCorrect();
-        setSuccessMsg(`Hongera! Welcome to Jifuno, ${res.user.name}!`);
-        setTimeout(() => {
-          onLoginSuccess(res.user);
-        }, 500);
-        return;
       }
 
-      // Supabase unconfigured offline fallback
       const res = await cbeApi.register({
         name: signUpName.trim(),
         email: signUpEmail.trim(),
-        role: signUpRole,
+        role: effectiveRole,
         gradeId: signUpGradeId,
         county: signUpCounty,
         schoolName: signUpSchool.trim(),
         avatar: signUpAvatar,
         consentAgreedAt: consentTime,
-        consentVersion: LEGAL_VERSION
+        consentVersion: LEGAL_VERSION,
       });
+
+      await mergeGuestProgress(res.user);
       sound.playCorrect();
-      setSuccessMsg(`Hongera! Welcome to Jifuno, ${res.user.name}!`);
-      setTimeout(() => {
-        onLoginSuccess(res.user);
-      }, 500);
+      setAuthenticatedUser(res.user);
+
+      // Screen 3 -> Screen 4: Guide parent directly to Add Learner Profile!
+      if (effectiveRole === 'PARENT') {
+        setScreenView('ADD_LEARNER');
+        return;
+      }
+
+      completeStep4AndRedirect(res.user, `Hongera! Welcome to Jifuno, ${res.user.name}!`);
     } catch (err: any) {
       sound.playIncorrect();
       setErrorMsg(err.message || 'Sign up failed. Please try again.');
@@ -354,22 +832,81 @@ export const LoginPage: React.FC<Props> = ({
     }
   };
 
+  const activeRole = flowMode === 'SIGNIN' ? selectedRole : signUpRole;
+  const setActiveRole = (r: UserRole) => {
+    setSelectedRole(r);
+    setSignUpRole(r);
+    setErrorMsg(null);
+  };
+
+  const identifierSummary =
+    flowMode === 'SIGNIN'
+      ? loginMode === 'phone'
+        ? loginPhone || 'Parent Phone'
+        : loginEmail || 'Email'
+      : `${signUpName} (${signUpEmail})`;
+
+  const progressCurrentStep: ProgressiveAuthStep =
+    screenView === 'WELCOME'
+      ? 1
+      : screenView === 'PARENT_CHOICE'
+      ? 2
+      : screenView === 'ADD_LEARNER' || screenView === 'LEARNER_SELECT'
+      ? 4
+      : step;
+
+  const progressLabel =
+    isRecoveryMode
+      ? 'Reset Password'
+      : screenView === 'WELCOME'
+      ? 'Welcome'
+      : screenView === 'PARENT_CHOICE'
+      ? 'Parent Account'
+      : screenView === 'ADD_LEARNER'
+      ? 'Add Learners'
+      : screenView === 'LEARNER_SELECT'
+      ? 'Select Learner'
+      : step === 2
+      ? flowMode === 'SIGNIN'
+        ? 'Parent Sign In'
+        : 'Parent Registration'
+      : step === 3
+      ? 'Security'
+      : 'Complete';
+
+  const canGoBack =
+    isRecoveryMode ||
+    screenView === 'PARENT_CHOICE' ||
+    screenView === 'LEARNER_SELECT' ||
+    screenView === 'ADD_LEARNER' ||
+    (screenView === 'AUTH_FORM' && (step === 2 || step === 3));
+
   return (
-    <div className="min-h-screen bg-slate-950 text-gray-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
-      {/* Top Navbar */}
-      <header className="border-b border-emerald-900/60 bg-slate-950/90 backdrop-blur-md px-4 sm:px-8 py-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-2xl shadow-lg shadow-emerald-950/60">
+    <div className="min-h-screen bg-[#FAF7F0] text-slate-900 flex flex-col justify-between relative overflow-hidden selection:bg-emerald-500 selection:text-white">
+      {/* Subtle Ambient Brand Accents (Green & Sunshine Yellow) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -top-32 -left-32 w-96 h-96 rounded-full bg-emerald-200/35 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed -bottom-32 -right-32 w-96 h-96 rounded-full bg-amber-200/40 blur-3xl"
+      />
+
+      {/* Minimal Top Bar */}
+      <header className="relative z-10 px-4 sm:px-8 py-4 flex items-center justify-between max-w-5xl mx-auto w-full">
+        <div className="flex items-center gap-2.5">
+          <div className="w-10 h-10 rounded-2xl bg-emerald-600 flex items-center justify-center text-xl text-white shadow-md shadow-emerald-600/20 border-2 border-amber-300">
             🇰🇪
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-black text-white tracking-tight">Jifuno</span>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+            <div className="flex items-center gap-1.5">
+              <span className="text-lg font-black text-slate-900 tracking-tight">Jifuno</span>
+              <span className="text-[10px] bg-amber-400/90 text-slate-950 font-extrabold px-2 py-0.5 rounded-full">
                 CBC
               </span>
             </div>
-            <p className="text-[10px] text-emerald-400 font-medium">Learn. Play. Level Up.</p>
+            <p className="text-[11px] text-slate-500 font-medium">Learn. Play. Grow.</p>
           </div>
         </div>
 
@@ -380,604 +917,371 @@ export const LoginPage: React.FC<Props> = ({
               sound.playClick();
               onCancel();
             }}
-            className="text-xs font-bold px-3.5 py-1.5 rounded-xl border border-emerald-800/80 hover:border-emerald-500 bg-slate-900 text-emerald-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5"
+            className="text-xs font-bold px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-stone-200 hover:border-emerald-300 text-slate-700 hover:text-emerald-800 shadow-2xs transition-all cursor-pointer"
           >
-            <span>⚡</span>
-            <span>Explore as Guest →</span>
+            Continue as Guest →
           </button>
         )}
       </header>
 
-      {/* Main Content Container */}
-      <main className="flex-1 flex items-center justify-center p-4 sm:p-6 md:p-10">
-        <div className="w-full max-w-2xl space-y-6">
-          {/* Hero Greeting & Mascot */}
-          <div className="text-center space-y-2">
-            <motion.div
-              initial={reducedMotion ? {} : { scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={springTransition}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-inner"
-            >
-              <span>🇰🇪</span>
-              <span>Kenyan Competency-Based Education (CBE)</span>
-            </motion.div>
+      {/* Main Progressive Card Container */}
+      <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-md space-y-4">
+          <div className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(6,95,70,0.08)] space-y-6">
+            {/* Step Progress Header */}
+            <AuthProgressHeader
+              currentStep={progressCurrentStep}
+              totalSteps={4}
+              stepLabel={progressLabel}
+              canGoBack={canGoBack}
+              onBack={handleBack}
+              flowMode={flowMode}
+            />
 
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight">
-              Welcome to <span className="text-emerald-400">Jifuno</span>
-            </h1>
-            <p className="text-sm text-gray-400 max-w-md mx-auto">
-              Master Mathematics, Science, Kiswahili and English through exciting quests and Socratic AI tutoring.
-            </p>
+            {/* Progressive Step Content */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`${screenView}-${flowMode}-step-${step}`}
+                initial={reducedMotion ? { opacity: 1 } : { opacity: 0, x: 14 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, x: -14 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+              >
+                {/* SCREEN 1: Welcome */}
+                {screenView === 'WELCOME' && (
+                  <RoleSelectorStep
+                    selectedRole={activeRole}
+                    onSelectRole={setActiveRole}
+                    onContinue={handleStep1Continue}
+                    onChooseParent={handleChooseParent}
+                    onChooseLearner={handleChooseLearner}
+                    onAlreadyHaveAccount={() => {
+                      sound.playClick();
+                      setSelectedRole('PARENT');
+                      setFlowMode('SIGNIN');
+                      setScreenView('AUTH_FORM');
+                      setStep(2);
+                    }}
+                    flowMode={flowMode}
+                    onToggleFlowMode={handleToggleFlowMode}
+                    onGoogleAuth={handleGoogleAuth}
+                    loading={loading}
+                    errorMsg={errorMsg}
+                  />
+                )}
+
+                {/* SCREEN 2: Parent / Guardian Choice */}
+                {screenView === 'PARENT_CHOICE' && (
+                  <ParentAccountChoiceStep
+                    onCreateParentAccount={() => {
+                      sound.playClick();
+                      setSelectedRole('PARENT');
+                      setSignUpRole('PARENT');
+                      setFlowMode('SIGNUP');
+                      setScreenView('AUTH_FORM');
+                      setStep(2);
+                    }}
+                    onParentLogin={() => {
+                      sound.playClick();
+                      setSelectedRole('PARENT');
+                      setFlowMode('SIGNIN');
+                      setScreenView('AUTH_FORM');
+                      setStep(2);
+                    }}
+                    onGoogleAuth={handleGoogleAuth}
+                    loading={loading}
+                  />
+                )}
+
+                {/* Dedicated Password Recovery Screen (End-to-End Recovery Flow) */}
+                {screenView === 'AUTH_FORM' && isRecoveryMode && (
+                  <div className="space-y-5">
+                    <div className="text-center space-y-1.5">
+                      <div className="w-12 h-12 mx-auto rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl shadow-xs">
+                        🔐
+                      </div>
+                      <h2 className="text-xl font-black text-slate-900 tracking-tight">
+                        Reset Your Password
+                      </h2>
+                      <p className="text-xs text-slate-500">
+                        Enter your new password below for your Jifuno Parent &amp; Guardian account.
+                      </p>
+                    </div>
+
+                    {errorMsg && (
+                      <div role="alert" className="p-3 bg-rose-50 border border-rose-200 text-rose-800 rounded-xl text-xs font-semibold">
+                        {errorMsg}
+                      </div>
+                    )}
+                    {successMsg && (
+                      <div role="status" className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold">
+                        {successMsg}
+                      </div>
+                    )}
+
+                    <form onSubmit={handleSaveNewPassword} className="space-y-4">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-700">
+                          New Password (min 6 characters)
+                        </label>
+                        <input
+                          type="password"
+                          required
+                          minLength={6}
+                          value={newPassword}
+                          onChange={(e) => {
+                            setErrorMsg(null);
+                            setNewPassword(e.target.value);
+                          }}
+                          placeholder="••••••••"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium"
+                        />
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-700">
+                          Confirm New Password
+                        </label>
+                        <input
+                          type="password"
+                          required
+                          minLength={6}
+                          value={confirmNewPassword}
+                          onChange={(e) => {
+                            setErrorMsg(null);
+                            setConfirmNewPassword(e.target.value);
+                          }}
+                          placeholder="••••••••"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium"
+                        />
+                      </div>
+
+                      <button
+                        type="submit"
+                        disabled={loading}
+                        className="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition-all cursor-pointer disabled:opacity-50"
+                      >
+                        {loading ? 'Updating Password...' : 'Save New Password'}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsRecoveryMode(false);
+                          setStep(2);
+                          setFlowMode('SIGNIN');
+                        }}
+                        className="w-full py-2 text-xs font-bold text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
+                      >
+                        ← Back to Sign In
+                      </button>
+                    </form>
+                  </div>
+                )}
+
+                {/* SCREEN 3: Parent Login or Parent Registration */}
+                {screenView === 'AUTH_FORM' && !isRecoveryMode && step === 2 && (
+                  <IdentifierStep
+                    flowMode={flowMode}
+                    selectedRole={activeRole}
+                    loginMode={loginMode}
+                    onChangeLoginMode={(m) => {
+                      sound.playClick();
+                      setLoginMode(m);
+                      setErrorMsg(null);
+                    }}
+                    email={flowMode === 'SIGNIN' ? loginEmail : signUpEmail}
+                    onChangeEmail={(val) => {
+                      setErrorMsg(null);
+                      if (flowMode === 'SIGNIN') setLoginEmail(val);
+                      else setSignUpEmail(val);
+                    }}
+                    phone={flowMode === 'SIGNIN' ? loginPhone : signUpPhone}
+                    onChangePhone={(val) => {
+                      setErrorMsg(null);
+                      if (flowMode === 'SIGNIN') setLoginPhone(val);
+                      else setSignUpPhone(val);
+                    }}
+                    fullName={signUpName}
+                    onChangeFullName={(val) => {
+                      setErrorMsg(null);
+                      setSignUpName(val);
+                    }}
+                    onContinue={handleStep2Continue}
+                    errorMsg={errorMsg}
+                  />
+                )}
+
+                {screenView === 'AUTH_FORM' && !isRecoveryMode && step === 3 && (
+                  <PasswordStep
+                    flowMode={flowMode}
+                    selectedRole={activeRole}
+                    loginMode={loginMode}
+                    identifierDisplay={identifierSummary}
+                    onEditIdentifier={() => {
+                      sound.playClick();
+                      setErrorMsg(null);
+                      setStep(2);
+                    }}
+                    password={flowMode === 'SIGNIN' ? loginPassword : signUpPassword}
+                    onChangePassword={(val) => {
+                      setErrorMsg(null);
+                      if (flowMode === 'SIGNIN') setLoginPassword(val);
+                      else setSignUpPassword(val);
+                    }}
+                    pin={loginPin}
+                    onChangePin={(val) => {
+                      setErrorMsg(null);
+                      setLoginPin(val);
+                    }}
+                    rememberMe={rememberMe}
+                    onChangeRememberMe={setRememberMe}
+                    grades={grades}
+                    gradeId={signUpGradeId}
+                    onChangeGradeId={setSignUpGradeId}
+                    avatar={signUpAvatar}
+                    onChangeAvatar={setSignUpAvatar}
+                    county={signUpCounty}
+                    onChangeCounty={setSignUpCounty}
+                    counties={KENYAN_COUNTIES}
+                    schoolName={signUpSchool}
+                    onChangeSchoolName={setSignUpSchool}
+                    agreedToTerms={agreedToTerms}
+                    onChangeAgreedToTerms={(val) => {
+                      setErrorMsg(null);
+                      setAgreedToTerms(val);
+                    }}
+                    onSubmit={
+                      flowMode === 'SIGNIN'
+                        ? loginMode === 'phone'
+                          ? handlePhoneLogin
+                          : handleCredentialsLogin
+                        : handleSignUp
+                    }
+                    onForgotPassword={handleForgotPassword}
+                    onNavigateLegal={onNavigateLegal}
+                    loading={loading}
+                    errorMsg={errorMsg}
+                    successMsg={successMsg}
+                  />
+                )}
+
+                {screenView === 'AUTH_FORM' && !isRecoveryMode && step === 4 && authenticatedUser && (
+                  <AuthSuccessStep
+                    user={authenticatedUser}
+                    message={successMsg}
+                    onProceedNow={() => onLoginSuccess(authenticatedUser)}
+                  />
+                )}
+
+                {/* SCREEN 4: Add Learner Profile */}
+                {screenView === 'ADD_LEARNER' && (
+                  <AddLearnerStep
+                    existingLearners={familyLearners}
+                    onLearnerCreated={(created) => {
+                      setFamilyLearners((prev) => [...prev, created]);
+                    }}
+                    onFinishSetup={(allLearners) => {
+                      setFamilyLearners(allLearners);
+                      setScreenView('LEARNER_SELECT');
+                    }}
+                  />
+                )}
+
+                {/* SCREEN 5: Learner Selection */}
+                {screenView === 'LEARNER_SELECT' && (
+                  <LearnerSelectionStep
+                    hasGuardianSession={Boolean(authenticatedUser || currentUser)}
+                    guardianName={(authenticatedUser || currentUser)?.name}
+                    learners={familyLearners}
+                    loading={loadingLearners}
+                    onSelectLearner={(learner) => {
+                      const guardian = authenticatedUser || currentUser;
+                      const learnerUser: User = {
+                        id: guardian?.id || learner.userId,
+                        name: learner.fullName,
+                        email: guardian?.email || '',
+                        role: 'STUDENT',
+                        avatar: learner.avatar,
+                        createdAt: guardian?.createdAt || new Date().toISOString(),
+                        studentProfileId: learner.id,
+                        parentProfileId: guardian?.parentProfileId || (guardian ? `parent-${guardian.id}` : undefined),
+                      };
+                      onLoginSuccess(learnerUser, learner);
+                    }}
+                    onRequireGuardianLogin={() => {
+                      sound.playClick();
+                      setReturnToLearnerSelect(true);
+                      setSelectedRole('PARENT');
+                      setFlowMode('SIGNIN');
+                      setScreenView('AUTH_FORM');
+                      setStep(2);
+                    }}
+                    onAddLearnerClick={() => {
+                      sound.playClick();
+                      setScreenView('ADD_LEARNER');
+                    }}
+                    onOpenParentDashboard={
+                      authenticatedUser || currentUser
+                        ? () => {
+                            const guardian = authenticatedUser || currentUser;
+                            if (guardian) {
+                              onLoginSuccess({
+                                ...guardian,
+                                role: 'PARENT',
+                              });
+                            }
+                          }
+                        : undefined
+                    }
+                  />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
-          {/* Rafiki Mascot Speech Bubble */}
-          <motion.div
-            initial={reducedMotion ? {} : { y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={springTransition}
-            className="flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900/80 to-slate-950 border border-emerald-500/30 shadow-lg"
-          >
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-2xl shrink-0">
-              🦉
-            </div>
-            <div className="text-xs space-y-0.5">
-              <span className="font-bold text-amber-300 flex items-center gap-1.5">
-                Rafiki AI Companion
-                <span className="text-[10px] text-gray-400 font-normal">CBC Learning Guide</span>
-              </span>
-              <p className="text-gray-300">
-                &ldquo;Karibu tena! Choose your account or enter your details to resume your daily streak and earn XP!&rdquo;
-              </p>
-            </div>
-          </motion.div>
-
-          {/* Main Card with Tabs */}
-          <div className="bg-slate-900/90 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm space-y-6">
-            {/* Tab Navigation */}
-            <div className={`grid ${DEMO_MODE_ENABLED ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 p-1 bg-slate-950 rounded-2xl border border-gray-800`}>
+          {/* Optional Dev/Demo Quick Switcher (Hidden in production unless DEMO_MODE_ENABLED) */}
+          {DEMO_MODE_ENABLED && screenView === 'WELCOME' && (
+            <div className="bg-white/80 border border-stone-200/80 rounded-2xl p-3 text-center">
               <button
                 type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setActiveTab('CREDENTIALS');
-                  setErrorMsg(null);
-                }}
-                className={`py-2 px-1 text-xs font-bold rounded-xl transition-all cursor-pointer text-center ${
-                  activeTab === 'CREDENTIALS'
-                    ? 'bg-emerald-500 text-slate-950 shadow-md font-black'
-                    : 'text-gray-400 hover:text-white'
-                }`}
+                onClick={() => setShowDemoDrawer(!showDemoDrawer)}
+                className="text-xs font-bold text-slate-500 hover:text-emerald-700 cursor-pointer"
               >
-                🔑 Log In
+                {showDemoDrawer ? 'Hide instant demo accounts ▲' : '⚡ Try an instant demo account ▼'}
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setActiveTab('SIGNUP');
-                  setErrorMsg(null);
-                }}
-                className={`py-2 px-1 text-xs font-bold rounded-xl transition-all cursor-pointer text-center ${
-                  activeTab === 'SIGNUP'
-                    ? 'bg-emerald-500 text-slate-950 shadow-md font-black'
-                    : 'text-gray-400 hover:text-white'
-                }`}
-              >
-                ✨ Sign Up
-              </button>
-              {DEMO_MODE_ENABLED && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    sound.playClick();
-                    setActiveTab('DEMO');
-                    setErrorMsg(null);
-                  }}
-                  className={`py-2 px-1 text-xs font-bold rounded-xl transition-all cursor-pointer text-center ${
-                    activeTab === 'DEMO'
-                      ? 'bg-emerald-500 text-slate-950 shadow-md font-black'
-                      : 'text-gray-400 hover:text-white'
-                  }`}
-                >
-                  ⚡ 1-Tap Demo
-                </button>
-              )}
-            </div>
 
-            {/* Notifications */}
-            {errorMsg && (
-              <div className="p-3 bg-red-950/60 border border-red-500/50 rounded-2xl text-xs text-red-300 flex items-center gap-2">
-                <span>⚠️</span>
-                <span>{errorMsg}</span>
-              </div>
-            )}
-            {successMsg && (
-              <div className="p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-2xl text-xs text-emerald-300 flex items-center gap-2">
-                <span>🎉</span>
-                <span>{successMsg}</span>
-              </div>
-            )}
-
-            {/* TAB 1: 1-Tap Demo Quick Login */}
-            {DEMO_MODE_ENABLED && activeTab === 'DEMO' && (
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
-                    Select a Role Account
-                  </span>
-                  <span className="text-[11px] text-emerald-400 font-semibold">Instant Access</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {demoAccounts.map(acc => (
+              {showDemoDrawer && (
+                <div className="grid grid-cols-2 gap-2 pt-3">
+                  {demoAccounts.map((acc) => (
                     <button
                       key={acc.role}
                       type="button"
                       disabled={loading}
                       onClick={() => handleDemoLogin(acc.role)}
-                      className={`p-3.5 rounded-2xl border ${acc.badgeColor} hover:border-emerald-400 hover:scale-[1.02] active:scale-[0.98] transition-all text-left flex items-start gap-3 cursor-pointer shadow-md`}
+                      className="p-2.5 rounded-xl border border-stone-200 bg-white hover:border-emerald-500 hover:bg-emerald-50/40 text-left flex items-center gap-2 transition-all cursor-pointer"
                     >
-                      <div className="text-3xl shrink-0 mt-0.5">{acc.icon}</div>
-                      <div className="flex-1 min-w-0 space-y-0.5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-black truncate">{acc.name}</span>
-                          <span className="text-[10px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-black/40">
-                            {acc.role}
-                          </span>
+                      <span className="text-xl">{acc.icon}</span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-extrabold text-slate-800 truncate">
+                          {acc.title}
                         </div>
-                        <div className="text-[11px] text-gray-300 truncate">{acc.tag}</div>
-                        <div className="text-[10px] text-gray-400 font-mono">{acc.email}</div>
-                        <div className="text-[10px] text-emerald-400 font-semibold pt-1">
-                          {acc.stats}
-                        </div>
+                        <div className="text-[10px] text-slate-500 truncate">{acc.name}</div>
                       </div>
                     </button>
                   ))}
                 </div>
-
-                <p className="text-[11px] text-center text-gray-500 pt-1">
-                  1-Tap Demo lets you test learner quests, parental analytics, or classroom grading instantly.
-                </p>
-              </div>
-            )}
-
-            {/* TAB 2: Credentials Login */}
-            {activeTab === 'CREDENTIALS' && (
-              <div className="space-y-4">
-                {/* Mode Selector: Phone & PIN (Kenyan families) vs Email */}
-                <div className="flex p-1 bg-slate-950 rounded-2xl border border-emerald-900/60">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sound.playClick();
-                      setLoginMode('phone');
-                      setErrorMsg(null);
-                    }}
-                    className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      loginMode === 'phone'
-                        ? 'bg-emerald-500 text-slate-950 shadow-sm font-black'
-                        : 'text-gray-400 hover:text-white'
-                    }`}
-                  >
-                    <span>📱</span>
-                    <span>Parent Phone & PIN</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sound.playClick();
-                      setLoginMode('email');
-                      setErrorMsg(null);
-                    }}
-                    className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      loginMode === 'email'
-                        ? 'bg-emerald-500 text-slate-950 shadow-sm font-black'
-                        : 'text-gray-400 hover:text-white'
-                    }`}
-                  >
-                    <span>✉️</span>
-                    <span>Email & Password</span>
-                  </button>
-                </div>
-
-                {loginMode === 'phone' ? (
-                  <form onSubmit={handlePhoneLogin} className="space-y-4">
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-300">
-                        Parent / Guardian Phone Number
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        value={loginPhone}
-                        onChange={e => setLoginPhone(e.target.value)}
-                        placeholder="e.g. 0712 345 678"
-                        className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-emerald-900/60 focus:border-emerald-500 text-white text-sm outline-none transition-all placeholder:text-gray-600"
-                      />
-                      <p className="text-[11px] text-gray-400">
-                        The phone number entered when saving progress during onboarding.
-                      </p>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-gray-300">4-Digit Parent PIN</label>
-                        <button
-                          type="button"
-                          onClick={() => setShowPin(!showPin)}
-                          className="text-[11px] text-emerald-400 hover:underline"
-                        >
-                          {showPin ? 'Hide PIN' : 'Show PIN'}
-                        </button>
-                      </div>
-                      <input
-                        type={showPin ? 'text' : 'password'}
-                        required
-                        inputMode="numeric"
-                        maxLength={4}
-                        value={loginPin}
-                        onChange={e => setLoginPin(e.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
-                        placeholder="••••"
-                        className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-emerald-900/60 focus:border-emerald-500 text-white text-sm tracking-widest text-center font-mono outline-none transition-all placeholder:text-gray-600"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs text-gray-400 pt-1">
-                      <label className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={rememberMe}
-                          onChange={e => setRememberMe(e.target.checked)}
-                          className="w-4 h-4 rounded text-emerald-500 bg-slate-950 border-gray-700"
-                        />
-                        <span>Remember on this device</span>
-                      </label>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.98] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
-                    >
-                      {loading ? (
-                        <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                      ) : (
-                        <>
-                          <span>LOG IN WITH PHONE & PIN</span>
-                          <span>➔</span>
-                        </>
-                      )}
-                    </button>
-                  </form>
-                ) : (
-                  <form onSubmit={handleCredentialsLogin} className="space-y-4">
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-gray-300">
-                        Email Address or Learner ID
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={loginEmail}
-                        onChange={e => setLoginEmail(e.target.value)}
-                        placeholder="e.g. amina@jifuno.ke"
-                        className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-emerald-900/60 focus:border-emerald-500 text-white text-sm outline-none transition-all placeholder:text-gray-600"
-                      />
-                      <div className="flex items-center gap-2 text-[11px] text-gray-500">
-                        <span>💡 Quick tip: Use</span>
-                        <button
-                          type="button"
-                          onClick={() => setLoginEmail('amina@jifuno.ke')}
-                          className="text-emerald-400 hover:underline font-mono"
-                        >
-                          amina@jifuno.ke
-                        </button>
-                        <span>or</span>
-                        <button
-                          type="button"
-                          onClick={() => setLoginEmail('teacher@jifuno.ke')}
-                          className="text-emerald-400 hover:underline font-mono"
-                        >
-                          teacher@jifuno.ke
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold text-gray-300">Password / PIN</label>
-                        <button
-                          type="button"
-                          onClick={() => setShowPassword(!showPassword)}
-                          className="text-[11px] text-emerald-400 hover:underline"
-                        >
-                          {showPassword ? 'Hide PIN' : 'Show PIN'}
-                        </button>
-                      </div>
-                      <input
-                        type={showPassword ? 'text' : 'password'}
-                        value={loginPassword}
-                        onChange={e => setLoginPassword(e.target.value)}
-                        placeholder="Enter learner PIN or password"
-                        className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-emerald-900/60 focus:border-emerald-500 text-white text-sm outline-none transition-all placeholder:text-gray-600"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between text-xs text-gray-400 pt-1">
-                      <label className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={rememberMe}
-                          onChange={e => setRememberMe(e.target.checked)}
-                          className="w-4 h-4 rounded text-emerald-500 bg-slate-950 border-gray-700"
-                        />
-                        <span>Remember on this device</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={async () => {
-                          sound.playClick();
-                          setErrorMsg(null);
-                          setSuccessMsg(null);
-                          const targetEmail = loginEmail.trim();
-                          if (!targetEmail) {
-                            setErrorMsg('Enter your account email above, then tap "Forgot Password?" to recover your account.');
-                            return;
-                          }
-                          if (isSupabaseConfigured()) {
-                            const { error } = await resetPasswordForEmail(targetEmail);
-                            if (error) {
-                              setErrorMsg(error.message || 'Unable to send password recovery email.');
-                            } else {
-                              setSuccessMsg('If an account exists for that email, a password recovery link has been sent.');
-                            }
-                          } else {
-                            setSuccessMsg('Account recovery requested. Contact privacy@jifuno.ac.ke or use your 4-digit Parent PIN.');
-                          }
-                        }}
-                        className="text-emerald-400/80 hover:text-emerald-300 cursor-pointer underline"
-                      >
-                        Forgot Password?
-                      </button>
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.98] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
-                    >
-                      {loading ? (
-                        <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                      ) : (
-                        <>
-                          <span>LOG IN TO JIFUNO</span>
-                          <span>➔</span>
-                        </>
-                      )}
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-
-            {/* TAB 3: Sign Up */}
-            {activeTab === 'SIGNUP' && (
-              <form onSubmit={handleSignUp} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-300">Account Type</label>
-                    <select
-                      value={signUpRole}
-                      onChange={e => setSignUpRole(e.target.value as UserRole)}
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none"
-                    >
-                      <option value="STUDENT">🎓 Student / Learner</option>
-                      <option value="PARENT">👨‍👩‍👧 Parent / Guardian</option>
-                      <option value="TEACHER">👨‍🏫 Teacher / Educator</option>
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-300">CBE Grade</label>
-                    <select
-                      value={signUpGradeId}
-                      onChange={e => setSignUpGradeId(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none"
-                    >
-                      {grades.map(g => (
-                        <option key={g.id} value={g.id}>
-                          {g.name} ({g.levelGroup.replace('_', ' ')})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-300">Full Name</label>
-                  <input
-                    type="text"
-                    required
-                    value={signUpName}
-                    onChange={e => setSignUpName(e.target.value)}
-                    placeholder="e.g. Wanjiku Kimani"
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none placeholder:text-gray-600"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-gray-300">Email Address</label>
-                  <input
-                    type="email"
-                    required
-                    value={signUpEmail}
-                    onChange={e => setSignUpEmail(e.target.value)}
-                    placeholder="e.g. wanjiku@jifuno.ke"
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none placeholder:text-gray-600"
-                  />
-                </div>
-
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-gray-300">Password / PIN (min 6 characters)</label>
-                    <button
-                      type="button"
-                      onClick={() => setShowSignUpPassword(!showSignUpPassword)}
-                      className="text-[11px] text-emerald-400 hover:underline cursor-pointer"
-                    >
-                      {showSignUpPassword ? 'Hide PIN' : 'Show PIN'}
-                    </button>
-                  </div>
-                  <input
-                    type={showSignUpPassword ? 'text' : 'password'}
-                    required={isSupabaseConfigured()}
-                    value={signUpPassword}
-                    onChange={e => setSignUpPassword(e.target.value)}
-                    placeholder="Create a password or 6-digit PIN"
-                    className="w-full px-4 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none placeholder:text-gray-600 focus:border-emerald-500"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-300">County</label>
-                    <select
-                      value={signUpCounty}
-                      onChange={e => setSignUpCounty(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none"
-                    >
-                      {KENYAN_COUNTIES.map(c => (
-                        <option key={c} value={c}>
-                          {c} County
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-gray-300">School Name</label>
-                    <input
-                      type="text"
-                      value={signUpSchool}
-                      onChange={e => setSignUpSchool(e.target.value)}
-                      placeholder="e.g. Moi Primary Academy"
-                      className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none placeholder:text-gray-600"
-                    />
-                  </div>
-                </div>
-
-                {/* Avatar Selection */}
-                <div className="space-y-1.5 pt-1">
-                  <label className="text-xs font-bold text-gray-300">Choose Your Safari Avatar</label>
-                  <div className="grid grid-cols-5 gap-2">
-                    {Object.values(AVATARS).map(av => (
-                      <button
-                        key={av.id}
-                        type="button"
-                        onClick={() => {
-                          sound.playClick();
-                          setSignUpAvatar(av.id);
-                        }}
-                        className={`p-2 rounded-2xl border text-center transition-all cursor-pointer ${
-                          signUpAvatar === av.id
-                            ? 'border-emerald-400 bg-emerald-950/60 scale-105'
-                            : 'border-gray-800 bg-slate-950 hover:border-gray-600'
-                        }`}
-                      >
-                        <div className="text-2xl">{av.emoji}</div>
-                        <div className="text-[10px] font-bold truncate mt-1 text-gray-300">{av.name.split(' ')[0]}</div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Legal & Parental Consent Checkbox (Kenya Data Protection Act, 2019) */}
-                <div className="pt-2 pb-1">
-                  <label className="flex items-start gap-2.5 cursor-pointer text-left select-none">
-                    <input
-                      type="checkbox"
-                      required
-                      checked={agreedToTerms}
-                      onChange={e => setAgreedToTerms(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded border-emerald-800 bg-slate-950 text-emerald-500 focus:ring-emerald-400 focus:ring-offset-slate-900 cursor-pointer accent-emerald-500 shrink-0"
-                    />
-                    <span className="text-[11px] leading-relaxed text-gray-300">
-                      I am a parent or guardian, or I have my parent or guardian&apos;s permission, and I agree to the{' '}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          sound.playClick();
-                          if (onNavigateLegal) onNavigateLegal('terms');
-                          else window.location.href = '/terms';
-                        }}
-                        className="text-emerald-400 hover:text-emerald-300 underline font-semibold cursor-pointer inline"
-                      >
-                        Terms of Service
-                      </button>{' '}
-                      and{' '}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          sound.playClick();
-                          if (onNavigateLegal) onNavigateLegal('privacy');
-                          else window.location.href = '/privacy';
-                        }}
-                        className="text-emerald-400 hover:text-emerald-300 underline font-semibold cursor-pointer inline"
-                      >
-                        Privacy Policy
-                      </button>.
-                    </span>
-                  </label>
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading || !agreedToTerms}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
-                >
-                  {loading ? (
-                    <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <span>START YOUR JIFUNO JOURNEY 🚀</span>
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
-          </div>
-
-          {/* Child Safety & Educational Features Badges */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-center text-xs text-gray-400">
-            <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-gray-800 flex items-center justify-center gap-1.5">
-              <span>🔒</span>
-              <span>100% Kid Safe</span>
+              )}
             </div>
-            <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-gray-800 flex items-center justify-center gap-1.5">
-              <span>📚</span>
-              <span>CBC Aligned</span>
-            </div>
-            <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-gray-800 flex items-center justify-center gap-1.5">
-              <span>📱</span>
-              <span>Low-Data Ready</span>
-            </div>
-            <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-emerald-900/40 text-emerald-300 flex items-center justify-center gap-1.5">
-              <span>🛡️</span>
-              <span>Safe & Private</span>
-            </div>
-          </div>
+          )}
         </div>
       </main>
 
-      {/* Footer with Legal Links */}
-      <footer className="border-t border-emerald-950 bg-slate-950 px-4 py-4 text-center text-xs text-gray-500 space-y-2">
-        <p>
-          <strong className="text-gray-400">Jifuno</strong> • Learn. Play. Level Up. • Designed for Kenyan Competency-Based Education (CBE / CBC).
-        </p>
-        <div className="flex items-center justify-center gap-4 text-xs text-gray-400">
+      {/* Minimal Legal Footer */}
+      <footer className="relative z-10 px-4 py-4 text-center text-xs text-slate-400">
+        <div className="flex items-center justify-center gap-3">
+          <span>🇰🇪 Jifuno CBC</span>
+          <span>•</span>
           <button
             type="button"
             onClick={() => {
@@ -985,7 +1289,7 @@ export const LoginPage: React.FC<Props> = ({
               if (onNavigateLegal) onNavigateLegal('privacy');
               else window.location.href = '/privacy';
             }}
-            className="hover:text-emerald-400 underline cursor-pointer"
+            className="hover:text-emerald-700 underline cursor-pointer"
           >
             Privacy Policy
           </button>
@@ -997,14 +1301,11 @@ export const LoginPage: React.FC<Props> = ({
               if (onNavigateLegal) onNavigateLegal('terms');
               else window.location.href = '/terms';
             }}
-            className="hover:text-emerald-400 underline cursor-pointer"
+            className="hover:text-emerald-700 underline cursor-pointer"
           >
             Terms of Service
           </button>
         </div>
-        <p className="text-[11px] text-gray-600">
-          Curriculum-aligned practice for Mathematics, Science & Tech, Kiswahili, and English.
-        </p>
       </footer>
     </div>
   );

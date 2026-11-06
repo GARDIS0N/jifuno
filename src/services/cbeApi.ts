@@ -181,6 +181,32 @@ class CbeApiService {
     }
   }
 
+  public async recoverAccount(email: string): Promise<{
+    success: boolean;
+    emailDispatched: boolean;
+    emailStatus: string;
+    message: string;
+  }> {
+    return this.request('/api/auth/recover', {
+      method: 'POST',
+      body: JSON.stringify({ email })
+    });
+  }
+
+  public async sendVerificationEmail(payload?: {
+    email?: string;
+    parentName?: string;
+  }): Promise<{
+    success: boolean;
+    emailDispatched: boolean;
+    emailStatus: string;
+  }> {
+    return this.request('/api/auth/send-verification-email', {
+      method: 'POST',
+      body: JSON.stringify(payload || {})
+    });
+  }
+
   // --- Curriculum ---
   public async getGrades(): Promise<{ grades: Grade[] }> {
     try {
@@ -554,10 +580,43 @@ class CbeApiService {
     gradeId: string;
     county?: string;
     avatar?: string;
+    learnerPin?: string;
+    schoolName?: string;
   }): Promise<{ success: boolean; student: StudentProfile; childrenStudentIds: string[] }> {
     return this.request('/api/parent/children', {
       method: 'POST',
       body: JSON.stringify(payload)
+    });
+  }
+
+  public async getParentLearners(): Promise<{ guardianUserId: string; learners: StudentProfile[] }> {
+    return this.request('/api/parent/learners');
+  }
+
+  public async setLearnerPin(
+    studentId: string,
+    pin: string
+  ): Promise<{ success: boolean; hasLearnerPin: boolean; student: StudentProfile; message: string }> {
+    return this.request(`/api/parent/learners/${encodeURIComponent(studentId)}/pin`, {
+      method: 'POST',
+      body: JSON.stringify({ pin })
+    });
+  }
+
+  public async verifyLearnerPin(
+    studentId: string,
+    pin?: string
+  ): Promise<{
+    success: boolean;
+    locked?: boolean;
+    lockedUntil?: string | null;
+    remainingAttempts?: number;
+    error?: string;
+    student?: StudentProfile;
+  }> {
+    return this.request(`/api/parent/learners/${encodeURIComponent(studentId)}/verify-pin`, {
+      method: 'POST',
+      body: JSON.stringify({ pin: pin || '' })
     });
   }
 

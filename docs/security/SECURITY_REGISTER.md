@@ -3,7 +3,7 @@
 **Application:** Jifuno — Kenyan Competency-Based Education (CBE) Gamified Learning Platform (Grades 3–6)  
 **Repository:** `GARDIS0N/jifuno`  
 **Security Authority:** Lead Cybersecurity Analyst  
-**Last Updated:** 2026-10-29  
+**Last Updated:** 2026-11-05  
 
 ---
 
@@ -23,6 +23,8 @@
 | **SEC-010** | Sibling Profile Leak on Shared Household Devices | `MeProfileView.tsx`, `onboardingStorage.ts` | **P2 Medium** | 2026-10-27 | **RESOLVED** | 2026-10-29 |
 | **SEC-011** | Unclassified API Routes & Missing Deny-by-Default Policy | `server/routePolicy.ts`, `server/apiRouter.ts` | **P1 High** | 2026-10-28 | **RESOLVED** | 2026-10-31 |
 | **SEC-012** | Insecure Wildcard CORS Preview Regex & Blanket Table Privileges | `server/corsMiddleware.ts`, `20261028000001` migration | **P1 High** | 2026-10-28 | **RESOLVED** | 2026-10-31 |
+| **SEC-013** | Admin AI Review Queue Missing Bearer Token & `super_admin` Dual-Auth | `src/services/adminService.ts`, `server/authMiddleware.ts`, `server/apiRouter.ts` | **P1 High** | 2026-11-03 | **RESOLVED** | 2026-11-03 |
+| **SEC-014** | Progressive Authentication Redesign & Guest Merge / Role Hydration Integrity | `src/components/auth/*`, `src/services/supabaseClient.ts`, `src/App.tsx` | **P2 Medium** | 2026-11-05 | **RESOLVED** | 2026-11-05 |
 
 ---
 
@@ -296,5 +298,75 @@
 - **Regression-Test Evidence**: `test/ai-question-generation.test.ts`, `test/step6-scheduled-jobs.test.ts`, `test/route-policy.test.ts`, `test/blocking-security-corrections.test.ts`.
 - **Residual Risk**: Low. Requires `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `CRON_SECRET` configured in Vercel.
 - **Verification Date**: 2026-11-03
+
+---
+
+### SEC-014: Progressive Authentication Redesign, Guest Merge Consistency & Learner Dashboard Hydration
+- **Finding ID**: `SEC-014`
+- **Discovery Date**: 2026-11-05
+- **Severity**: **P2 — Medium**
+- **Affected Component**: `src/components/auth/LoginPage.tsx`, `src/components/auth/AuthModal.tsx`, `src/components/auth/AuthProgressHeader.tsx`, `src/components/auth/RoleSelectorStep.tsx`, `src/components/auth/IdentifierStep.tsx`, `src/components/auth/PasswordStep.tsx`, `src/components/auth/AuthSuccessStep.tsx`, `src/services/supabaseClient.ts`, `src/App.tsx`
+- **Evidence & Reproduction**:
+  1. `LoginPage.tsx` previously did not invoke `mergeGuestProgress` (`cbeApi.mergeAnonymousProgress` with `state.sessionProof`) on sign-in or sign-up (unlike `AuthModal.tsx`), risking unmerged local onboarding XP when a user registered via the full-screen `LoginPage`.
+  2. In `src/App.tsx`, `onLoginSuccess` did not immediately hydrate `studentProfile` when a `STUDENT` signed in after logging out (`studentProfile === null`), causing the view router to fall through until asynchronous `getStudentStats` resolved.
+  3. The previous single-screen authentication form exposed 8+ simultaneous inputs and demo tabs, increasing user error rates and accidental field submissions on mobile devices.
+- **Potential Impact**: Loss of anonymous onboarding progress when registering via `LoginPage`, delayed or blank dashboard state for returning learners, and high mobile friction.
+- **Recommended Remediation**:
+  - Redesigned `LoginPage.tsx` and `AuthModal.tsx` into a 4-step progressive disclosure flow (`RoleSelectorStep` -> `IdentifierStep` -> `PasswordStep` -> `AuthSuccessStep`) with contextual validation at each step, Kenya DPA 2019 parental consent enforcement, and `DEMO_MODE_ENABLED` gating.
+  - Added `mergeGuestProgress` (`cbeApi.mergeAnonymousProgress` with `state.sessionProof`) to `LoginPage.tsx` across phone, email, and sign-up flows.
+  - Added `signInWithGoogle` to `src/services/supabaseClient.ts` using `supabase.auth.signInWithOAuth({ provider: 'google' })` with safe fallback when Supabase is unconfigured.
+  - Updated `src/App.tsx` `onLoginSuccess` to immediately hydrate `studentProfile` for `STUDENT` accounts while asynchronously syncing latest server stats.
+- **Owner**: Lead Frontend / Security Engineer
+- **Status**: **RESOLVED**
+- **Regression-Test Evidence**: `test/supabase-auth.test.ts`, `test/production-admin-lockdown.test.ts`, `test/guest-session-security-flow.test.ts`, `test/task2-demo-auth-lockdown.test.ts`, `test/security-governance-audit.test.ts`.
+- **Residual Risk**: Low. Google OAuth requires Google provider credentials enabled in the Supabase Dashboard.
+- **Verification Date**: 2026-11-05
+
+---
+
+### SEC-015: Guardian Multi-Learner Profile Architecture, Salted `scrypt` / `pgcrypto` PIN Hashing & Brute-Force Lockout
+- **Finding ID**: `SEC-015`
+- **Discovery Date**: 2026-11-05
+- **Severity**: **P1 — High**
+- **Affected Component**: `supabase/migrations/20261105000001_guardian_multi_learner_profiles.sql`, `server/cbeDb.ts`, `server/apiRouter.ts`, `server/routePolicy.ts`, `src/services/cbeApi.ts`, `src/services/parentService.ts`, `src/components/auth/LoginPage.tsx`, `src/components/auth/ParentAccountChoiceStep.tsx`, `src/components/auth/AddLearnerStep.tsx`, `src/components/auth/LearnerSelectionStep.tsx`, `src/components/parent/ParentDashboard.tsx`
+- **Evidence & Reproduction**:
+  1. In Supabase PostgreSQL, `public.profiles.id` referenced `auth.users(id)` 1:1, preventing a single Parent/Guardian account from creating multiple independent child learner profiles without provisioning separate child email accounts (which violates Kenya DPA 2019 child data minimization principles).
+  2. Learners selecting their profile on a shared family tablet/phone needed a 4-digit Learner PIN that is never stored or returned in plaintext, requires an active guardian session, and is protected against brute-force guessing.
+- **Potential Impact**: Creating separate email accounts for children increases child PII exposure; unhashed or unthrottled 4-digit PINs would be vulnerable to trivial enumeration or cross-family access.
+- **Recommended Remediation**:
+  - Created `supabase/migrations/20261105000001_guardian_multi_learner_profiles.sql` introducing `public.learner_profiles` (`parent_user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE`) with Row Level Security (`parent_user_id = auth.uid() OR public.is_admin()`), helper `public.is_guardian_of_learner(TEXT)`, and RPCs `parent_create_learner_profile`, `parent_set_learner_pin`, and `verify_learner_pin` using `extensions.crypt(pin, extensions.gen_salt('bf', 10))`.
+  - Implemented server-side salted `crypto.scryptSync` + `crypto.timingSafeEqual` PIN hashing in `server/cbeDb.ts` (`hashLearnerPin`, `verifyLearnerPinHash`, `sanitizeStudentForClient`) and brute-force lockout (5 consecutive failed PIN attempts lock the learner profile for 15 minutes with HTTP `429 Too Many Requests`; parent PIN reset immediately clears lockout).
+  - Enforced strict guardian session & family ownership checks on `GET /api/parent/learners`, `POST /api/parent/learners`, `POST /api/parent/learners/:studentId/pin`, and `POST /api/parent/learners/:studentId/verify-pin` in `server/apiRouter.ts` and `server/routePolicy.ts`.
+  - Implemented the 6-screen progressive authentication and learner selection flow (`RoleSelectorStep` -> `ParentAccountChoiceStep` -> `IdentifierStep`/`PasswordStep` -> `AddLearnerStep` -> `LearnerSelectionStep` -> `StudentDashboard`) and Parent Dashboard learner management controls.
+- **Owner**: Lead Full-Stack & Application Security Engineer
+- **Status**: **RESOLVED**
+- **Regression-Test Evidence**: `test/guardian-learner-auth-redesign.test.ts` (21/21 passed), `test/route-policy.test.ts` (21/21 passed across 85 routes), `test/supabase-auth.test.ts` (39/39 passed).
+- **Residual Risk**: Low. Apply migration `20261105000001_guardian_multi_learner_profiles.sql` to production Supabase when authorized.
+- **Verification Date**: 2026-11-05
+
+---
+
+### SEC-016: Resend Transactional Email Integration, Edge Function Auth, HTML/URL Sanitization & Delivery Audit Logging
+- **Finding ID**: `SEC-016`
+- **Discovery Date**: 2026-11-05
+- **Severity**: **P2 — Medium**
+- **Affected Component**: `server/email/emailAdapter.ts`, `server/email/emailTemplates.ts`, `server/email/transactionalEmailService.ts`, `supabase/functions/send-email/index.ts`, `supabase/migrations/20261105000002_email_delivery_logs.sql`, `server/apiRouter.ts`, `server/routePolicy.ts`
+- **Evidence & Reproduction**:
+  1. Parent registration verification, password reset, welcome emails, and account security notifications (Learner PIN changes and 5-attempt PIN brute-force lockouts) required a unified, Jifuno-branded responsive Resend transactional email service and Supabase Edge Function (`send-email`).
+  2. Transactional email templates must escape all dynamic user strings (`escapeHtml`) and validate CTA links (`sanitizeEmailUrl`) to prevent HTML/script injection or `javascript:` URI injection in email clients, and must never expose `RESEND_API_KEY` in frontend code.
+- **Potential Impact**: Unverified parent email addresses, delayed security awareness when a learner PIN is modified or locked out, or HTML injection in transactional emails if user-supplied names are unescaped.
+- **Recommended Remediation**:
+  - Created `server/email/emailTemplates.ts` and `server/email/transactionalEmailService.ts` implementing 4 responsive Jifuno-branded email workflows (`parent_verification`, `password_reset`, `welcome`, `security_notification`) in emerald green (`#059669` / `#065f46`) and sunshine yellow (`#fbbf24` / `#f59e0b`) with plain-text fallbacks, `escapeHtml`, and `sanitizeEmailUrl`.
+  - Created Supabase Edge Function `supabase/functions/send-email/index.ts` reading `RESEND_API_KEY` and `EMAIL_FROM` strictly from `Deno.env`, enforcing an origin allowlist, and requiring either constant-time `CRON_SECRET` / `INTERNAL_EMAIL_SECRET` or a verified Supabase JWT (with anti-spoofing check restricting non-admin callers to their own verified email address).
+  - Created migration `supabase/migrations/20261105000002_email_delivery_logs.sql` (`public.email_delivery_logs` with RLS enabled) and bounded in-memory delivery logging (`getEmailDeliveryLogs()`) in `server/email/emailAdapter.ts`.
+  - Wired email workflows into `POST /api/auth/register`, `POST /api/auth/send-verification-email`, `POST /api/auth/recover`, `POST /api/parent/learners/:studentId/pin`, and `POST /api/parent/learners/:studentId/verify-pin`.
+- **Owner**: Lead Full-Stack & Application Security Engineer
+- **Status**: **RESOLVED**
+- **Regression-Test Evidence**: `test/resend-email-integration.test.ts`, `test/weekly-summary-email-status.test.ts`, `test/route-policy.test.ts`.
+- **Residual Risk**: Low. Set `RESEND_API_KEY` and `EMAIL_FROM` in Supabase Edge Function secrets and Vercel environment variables.
+- **Verification Date**: 2026-11-05
+
+
+
 
 

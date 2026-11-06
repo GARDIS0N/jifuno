@@ -161,7 +161,9 @@ class Agent(Generic[OutT]):
                 if attempt < self.llm_retries:
                     await asyncio.sleep(0.25 * (attempt + 1))
 
-        raise RuntimeError(f"LLM failed after {self.llm_retries + 1} attempts: {last_exc}") from last_exc
+        raise RuntimeError(
+            f"LLM failed after {self.llm_retries + 1} attempts: {last_exc}"
+        ) from last_exc
 
     def _format_last_results(self, results: list[ActionResult]) -> str:
         """Format the results of the previous step's actions for the next prompt."""
@@ -325,7 +327,13 @@ class Agent(Generic[OutT]):
                         break
 
                     # If navigation occurred, stop executing remaining queued actions in this step
-                    if invocation.action in ("go_to_url", "go_back", "switch_tab", "open_tab", "close_tab"):
+                    if invocation.action in (
+                        "go_to_url",
+                        "go_back",
+                        "switch_tab",
+                        "open_tab",
+                        "close_tab",
+                    ):
                         break
 
                 if step_had_error and not any(r.success for r in step_results):

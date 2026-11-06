@@ -38,6 +38,7 @@ function createSafeBrowserSupabaseClient(): SupabaseClient {
     try {
       return createClient(rawSupabaseUrl, rawSupabaseAnonKey, {
         auth: {
+          flowType: 'pkce',
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true
@@ -49,6 +50,7 @@ function createSafeBrowserSupabaseClient(): SupabaseClient {
   }
   return createClient('https://unconfigured.supabase.co', 'unconfigured-anon-key', {
     auth: {
+      flowType: 'pkce',
       persistSession: false,
       autoRefreshToken: false,
       detectSessionInUrl: false
@@ -87,6 +89,21 @@ export async function signInWithEmail(email: string, password: string) {
   });
 }
 
+export async function signInWithGoogle(redirectTo?: string) {
+  if (!isSupabaseConfigured()) {
+    return {
+      data: null,
+      error: new Error('Google sign-in requires Supabase authentication to be configured.')
+    };
+  }
+  return supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: redirectTo || (typeof window !== 'undefined' ? window.location.origin : 'https://jifuno.ke')
+    }
+  });
+}
+
 export async function signOut() {
   if (!isSupabaseConfigured()) return { error: null };
   return supabase.auth.signOut();
@@ -97,14 +114,67 @@ export async function resetPasswordForEmail(email: string, redirectTo?: string) 
     return { data: null, error: new Error('Supabase is not configured') };
   }
   return supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: redirectTo || (typeof window !== 'undefined' ? `${window.location.origin}/login` : 'https://jifuno.ke/login')
+    redirectTo:
+      redirectTo ||
+      (typeof window !== 'undefined'
+        ? `${window.location.origin}/login?mode=reset-password`
+        : 'https://jifuno.com/login?mode=reset-password')
   });
+}
+
+export async function signInWithMagicLink(email: string, redirectTo?: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.signInWithOtp({
+    email,
+    options: {
+      emailRedirectTo:
+        redirectTo ||
+        (typeof window !== 'undefined'
+          ? `${window.location.origin}/login?mode=magic-link`
+          : 'https://jifuno.com/login?mode=magic-link')
+    }
+  });
+}
+
+export async function updateUserPassword(newPassword: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.updateUser({ password: newPassword });
+}
+
+export async function updateUserEmail(newEmail: string, redirectTo?: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.updateUser(
+    { email: newEmail },
+    {
+      emailRedirectTo:
+        redirectTo ||
+        (typeof window !== 'undefined'
+          ? `${window.location.origin}/login?mode=email-change`
+          : 'https://jifuno.com/login?mode=email-change')
+    }
+  );
 }
 
 export async function getSession() {
   if (!isSupabaseConfigured()) return null;
   const { data } = await supabase.auth.getSession();
   return data.session;
+}
+
+/**
+ * Exchanges PKCE authorization code for a session on redirect callback.
+ */
+export async function exchangeCodeForSession(authCode: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: { session: null, user: null }, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.exchangeCodeForSession(authCode);
 }
 
 /**
