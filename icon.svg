@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="128" fill="#0B0E17"/>
+  <rect x="32" y="32" width="448" height="448" rx="96" stroke="url(#paint0_linear)" stroke-width="8"/>
+  <path d="M160 176H352C369.673 176 384 190.327 384 208V304C384 321.673 369.673 336 352 336H160C142.327 336 128 321.673 128 304V208C128 190.327 142.327 176 160 176Z" fill="#161B26" stroke="#4F46E5" stroke-width="12"/>
+  <circle cx="208" cy="224" r="16" fill="#818CF8"/>
+  <circle cx="304" cy="224" r="16" fill="#06B6D4"/>
+  <polygon points="232,256 296,288 232,320" fill="url(#paint1_linear)"/>
+  <defs>
+    <linearGradient id="paint0_linear" x1="32" y1="32" x2="480" y2="480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="paint1_linear" x1="232" y1="256" x2="296" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "ApexMotion AI Video Studio",
+  "short_name": "ApexMotion",
+  "description": "Realistic AI Text-to-Video Generator Studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090A0F",
+  "theme_color": "#090A0F",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
