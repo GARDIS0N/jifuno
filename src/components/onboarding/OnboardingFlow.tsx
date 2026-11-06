@@ -451,8 +451,10 @@ export const OnboardingFlow: React.FC<Props> = ({
         role: 'STUDENT',
         gradeId: selectedGradeId,
         consentAgreedAt: new Date().toISOString(),
-        consentVersion: LEGAL_VERSION
-      });
+        consentVersion: LEGAL_VERSION,
+        parentPhone: cleanPhone,
+        parentPin
+      }, { strict: true });
 
       trackEvent('save_progress_completed', {
         hasPhone: true,
@@ -471,24 +473,41 @@ export const OnboardingFlow: React.FC<Props> = ({
         county: 'Nairobi',
         avatar: 'cheetah',
         level: 1,
-        xp: 25,
-        coins: 10,
+        // XP, coins and the completed quest come from guest progress via the merge below,
+        // and only if the child actually finished the first lesson.
+        xp: 0,
+        coins: 0,
         hearts: 5,
         maxHearts: 5,
         streakDays: 1,
         lastActiveDate: new Date().toISOString().split('T')[0],
         streakFrozen: false,
         unlockedWorldIds: ['world-math-kingdom'],
-        completedMissionIds: [firstQuest.id],
-        badges: ['badge-seedling-starter'],
+        completedMissionIds: [],
+        badges: [],
         equippedTitle: 'CBC Explorer'
       };
 
       const mergedProfile = mergeGuestProgressIntoProfile(baseStudent);
+      if (mergedProfile.completedMissionIds.includes(firstQuest.id)) {
+        mergedProfile.badges = Array.from(new Set([...(mergedProfile.badges || []), 'badge-seedling-starter']));
+      }
+
       onCompleteOnboarding(regRes.user, mergedProfile);
     } catch (err: any) {
-      console.warn('[ParentSave] Fallback to guest progress merge:', err);
-      finishOnboardingAsGuest();
+      // Do not silently continue as a guest: the parent would believe progress was saved.
+      console.warn('[ParentSave] Registration failed:', err);
+      const msg = String(err?.message || '');
+      const alreadyExists = msg.includes('already exists');
+      setParentStepError(
+        alreadyExists
+          ? (language === 'sw'
+              ? 'Nambari hii tayari ina akaunti. Tafadhali ingia badala yake.'
+              : 'This phone number already has an account. Please log in instead.')
+          : (language === 'sw'
+              ? 'Hatukuweza kuhifadhi sasa. Angalia mtandao wako kisha ujaribu tena.'
+              : "We couldn't save right now. Check your connection and try again.")
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -516,21 +535,25 @@ export const OnboardingFlow: React.FC<Props> = ({
       county: 'Kenya',
       avatar: 'cheetah',
       level: 1,
-      xp: 25,
-      coins: 10,
+      // XP, coins and the completed quest come from guest progress via the merge below
+      xp: 0,
+      coins: 0,
       hearts: 5,
       maxHearts: 5,
       streakDays: 1,
       lastActiveDate: new Date().toISOString().split('T')[0],
       streakFrozen: false,
       unlockedWorldIds: ['world-math-kingdom'],
-      completedMissionIds: [firstQuest.id],
-      badges: ['badge-seedling-starter'],
+      completedMissionIds: [],
+      badges: [],
       equippedTitle: 'CBC Explorer',
       religiousStream
     };
 
     const merged = mergeGuestProgressIntoProfile(baseStudent);
+    if (merged.completedMissionIds.includes(firstQuest.id)) {
+      merged.badges = Array.from(new Set([...(merged.badges || []), 'badge-seedling-starter']));
+    }
     onCompleteOnboarding(guestUser, merged);
   };
 

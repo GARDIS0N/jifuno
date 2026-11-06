@@ -65,6 +65,12 @@ function resolveRequestUser(req: Request): User | null {
   return null;
 }
 
+// Never expose the stored parent PIN hash to clients
+function withoutSecrets(u: User): User {
+  const { parentPinHash: _hash, ...safe } = u;
+  return safe;
+}
+
 // -------------------------------------------------------------
 // Authentication & Roles
 // -------------------------------------------------------------
@@ -83,7 +89,7 @@ apiRouter.get('/auth/me', (req: Request, res: Response) => {
   }
 
   res.json({
-    user,
+    user: withoutSecrets(user),
     studentProfile,
     parentProfile,
     teacherProfile
@@ -97,7 +103,7 @@ apiRouter.post('/auth/switch-role', (req: Request, res: Response) => {
   const { role } = req.body as { role: UserRole };
   const targetUser = cbeDb.getUsers().find(u => u.role === role);
   if (targetUser) {
-    return res.json({ success: true, user: targetUser });
+    return res.json({ success: true, user: withoutSecrets(targetUser) });
   }
   return res.status(404).json({ error: `User with role ${role} not found` });
 });
@@ -114,7 +120,7 @@ apiRouter.post('/auth/login', authRateLimiter, (req: Request, res: Response) => 
   if (!user) {
     return res.status(401).json({ error: 'User not found. Use a demo account or sign up!' });
   }
-  return res.json({ success: true, user });
+  return res.json({ success: true, user: withoutSecrets(user) });
 });
 
 apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) => {
@@ -127,11 +133,29 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     schoolName = 'Starehe Primary',
     avatar = 'cheetah',
     consentAgreedAt,
-    consentVersion
+    consentVersion,
+    parentPhone,
+    parentPin
   } = req.body;
 
   if (!name || !email) {
     return res.status(400).json({ error: 'Name and email are required' });
+  }
+
+  // Optional parent recovery details (sent by the onboarding handoff)
+  let cleanParentPhone: string | undefined;
+  let parentPinHash: string | undefined;
+  if (parentPhone !== undefined || parentPin !== undefined) {
+    cleanParentPhone = String(parentPhone ?? '').replace(/[^0-9+]/g, '');
+    if (cleanParentPhone.replace(/\D/g, '').length < 9) {
+      return res.status(400).json({ error: 'A valid parent phone number is required' });
+    }
+    if (!/^[0-9]{4}$/.test(String(parentPin ?? ''))) {
+      return res.status(400).json({ error: 'Parent PIN must be exactly 4 digits' });
+    }
+    const salt = crypto.randomBytes(16).toString('hex');
+    const hash = crypto.scryptSync(String(parentPin), salt, 32).toString('hex');
+    parentPinHash = `${salt}:${hash}`;
   }
 
   // Reject new accounts without parent or guardian consent
@@ -150,6 +174,10 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     req.user.avatar = avatar;
     req.user.consentAgreedAt = consentAgreedAt;
     req.user.consentVersion = resolvedConsentVersion;
+    if (parentPinHash) {
+      req.user.parentPhone = cleanParentPhone;
+      req.user.parentPinHash = parentPinHash;
+    }
 
     if (role === 'STUDENT') {
       const studentId = req.user.studentProfileId || `student-${req.user.id}`;
@@ -163,7 +191,7 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
       }
     }
 
-    return res.json({ success: true, user: req.user });
+    return res.json({ success: true, user: withoutSecrets(req.user) });
   }
 
   // If email already exists, return 409 Conflict and NEVER return the existing user data
@@ -184,7 +212,9 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     createdAt: new Date().toISOString(),
     studentProfileId: role === 'STUDENT' ? newStudentId : undefined,
     consentAgreedAt,
-    consentVersion: resolvedConsentVersion
+    consentVersion: resolvedConsentVersion,
+    parentPhone: cleanParentPhone,
+    parentPinHash
   };
 
   cbeDb.createUser(newUser);
@@ -214,7 +244,7 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     cbeDb.createStudent(newStudent);
   }
 
-  return res.json({ success: true, user: newUser });
+  return res.json({ success: true, user: withoutSecrets(newUser) });
 });
 
 // -------------------------------------------------------------
