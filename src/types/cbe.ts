@@ -37,6 +37,8 @@ export interface User {
   // Parent recovery contact (server-side only; never sent back to clients)
   parentPhone?: string;
   parentPinHash?: string;
+  pinFailedAttempts?: number;
+  pinLockedUntil?: string;
 }
 
 export interface StudentProfile {
