@@ -6,6 +6,7 @@ import {
   getOnboardingState,
   setOnboardingStep,
   setOnboardingGrade,
+  setOnboardingLearnerName,
   setOnboardingInterests,
   setOnboardingGoal,
   recordPlacementResult,
@@ -39,6 +40,10 @@ interface Props {
   language?: 'en' | 'sw';
   onNavigateLegal?: (doc: 'privacy' | 'terms') => void;
 }
+
+type ParentSubStep = 'PHONE' | 'PIN' | 'CONSENT';
+
+const PIN_LENGTH = 4;
 
 const GRADES = [
   {
@@ -92,7 +97,7 @@ export const OnboardingFlow: React.FC<Props> = ({
   const [currentStep, setCurrentStep] = useState<OnboardingStepId>(() => {
     const s = persistedState.step;
     const validSteps: OnboardingStepId[] = [
-      'WELCOME', 'GRADE', 'INTERESTS', 'LEVEL_CHECK',
+      'WELCOME', 'GRADE', 'NAME', 'INTERESTS', 'LEVEL_CHECK',
       'FIRST_LESSON', 'DAILY_GOAL', 'SAVE_PROGRESS', 'PARENT_STEP', 'HOME'
     ];
     if (validSteps.includes(s as OnboardingStepId)) {
@@ -105,7 +110,10 @@ export const OnboardingFlow: React.FC<Props> = ({
   const [selectedInterests, setSelectedInterestsState] = useState<string[]>(
     persistedState.selectedInterests?.length ? persistedState.selectedInterests : ['math', 'science']
   );
-  const [religiousStream, setReligiousStream] = useState<'CRE' | 'IRE' | 'HRE'>('CRE');
+  // The Religious Education track is no longer asked during onboarding. Parents can
+  // change it later in the profile screen; until then the default stream applies.
+  const religiousStream: 'CRE' | 'IRE' | 'HRE' =
+    persistedState.guestProgress?.religiousStream || persistedState.religiousStream || 'CRE';
   const [selectedGoal, setSelectedGoal] = useState<number>(persistedState.dailyGoalMinutes || 10);
 
   // Level check diagnostic state
@@ -116,11 +124,15 @@ export const OnboardingFlow: React.FC<Props> = ({
   const [isOptionCorrect, setIsOptionCorrect] = useState<boolean | null>(null);
   const [placementScore, setPlacementScore] = useState(0);
 
-  // Parent guardian handoff state
+  // Learner name (collected early, child-facing)
   const [learnerName, setLearnerName] = useState(persistedState.guestProgress?.learnerName || '');
+
+  // Parent guardian handoff state. The parent step is split into three
+  // one-question screens: PHONE -> PIN (create, then confirm) -> CONSENT.
+  const [parentSubStep, setParentSubStep] = useState<ParentSubStep>('PHONE');
   const [parentPhone, setParentPhone] = useState(persistedState.guestProgress?.parentPhone || '');
-  const [parentPin, setParentPin] = useState(persistedState.guestProgress?.parentPin || '');
-  const [hasParentConsent, setHasParentConsent] = useState(false);
+  const [parentPin, setParentPin] = useState('');
+  const [parentPinConfirm, setParentPinConfirm] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [parentStepError, setParentStepError] = useState<string | null>(null);
 
@@ -201,25 +213,30 @@ export const OnboardingFlow: React.FC<Props> = ({
     goToStep(getNextStepId('GRADE'));
   };
 
-  // Step 3: Toggle Interests -> Level Check
-  const handleToggleInterest = (id: string) => {
-    sound.playClick();
-    setSelectedInterestsState(prev => {
-      if (prev.includes(id)) {
-        if (prev.length === 1) return prev; // Keep at least one
-        return prev.filter(item => item !== id);
-      } else {
-        if (prev.length >= 3) return [...prev.slice(1), id]; // Max 3
-        return [...prev, id];
-      }
-    });
+  // Step 3: Name (optional) -> Interests
+  const handleConfirmName = (e?: React.FormEvent) => {
+    e?.preventDefault();
+    const cleanName = learnerName.trim();
+    setLearnerName(cleanName);
+    setOnboardingLearnerName(cleanName);
+    goToStep(getNextStepId('NAME'));
   };
 
-  const handleConfirmInterests = () => {
-    setOnboardingInterests(selectedInterests);
+  const handleSkipName = () => {
+    setLearnerName('');
+    setOnboardingLearnerName('');
+    goToStep(getNextStepId('NAME'));
+  };
+
+  // Step 4: Pick ONE starting subject -> Level Check. Only the first interest
+  // drives the level check and first quest, so we ask for just one.
+  const handleSelectInterest = (id: string) => {
+    sound.playClick();
+    setSelectedInterestsState([id]);
+    setOnboardingInterests([id]);
     trackEvent('interests_selected', {
-      interests: selectedInterests,
-      topInterest: selectedInterests[0]
+      interests: [id],
+      topInterest: id
     });
     goToStep(getNextStepId('INTERESTS'));
   };
@@ -332,9 +349,10 @@ export const OnboardingFlow: React.FC<Props> = ({
     finishOnboardingAsGuest();
   };
 
-  // Step 8: Parent Guardian Step Submission
-  const handleParentSave = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Step 8: Parent Guardian handoff, one question per screen.
+  // 8a. Phone number (plus the child's name only if it was skipped earlier)
+  const handleParentPhoneContinue = (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (!learnerName.trim()) {
       setParentStepError(language === 'sw' ? 'Tafadhali ingiza jina la mwanafunzi' : "Please enter the child's name or nickname");
       return;
@@ -346,13 +364,76 @@ export const OnboardingFlow: React.FC<Props> = ({
       return;
     }
 
-    if (!parentPin || parentPin.length < 4) {
-      setParentStepError(language === 'sw' ? 'Tafadhali chagua PIN ya tarakimu 4' : 'Please enter a 4-digit Parent PIN');
+    sound.playClick();
+    setParentStepError(null);
+    setParentSubStep('PIN');
+  };
+
+  // 8b. PIN keypad: create, then confirm
+  const isConfirmingPin = parentPin.length === PIN_LENGTH;
+  const activePin = isConfirmingPin ? parentPinConfirm : parentPin;
+
+  const handlePinDigit = (digit: string) => {
+    if (parentSubStep !== 'PIN') return;
+    sound.playClick();
+    setParentStepError(null);
+
+    if (!isConfirmingPin) {
+      setParentPin(prev => (prev.length < PIN_LENGTH ? prev + digit : prev));
       return;
     }
 
-    if (!hasParentConsent) {
-      setParentStepError(language === 'sw' ? 'Tafadhali kubali idhini ya mlezi kuhifadhi matokeo' : 'Please check the parent/guardian permission box');
+    const nextConfirm = parentPinConfirm.length < PIN_LENGTH ? parentPinConfirm + digit : parentPinConfirm;
+    setParentPinConfirm(nextConfirm);
+
+    if (nextConfirm.length === PIN_LENGTH) {
+      if (nextConfirm === parentPin) {
+        setParentSubStep('CONSENT');
+      } else {
+        sound.playIncorrect();
+        setParentPinConfirm('');
+        setParentStepError(
+          language === 'sw'
+            ? 'PIN hazilingani. Jaribu tena.'
+            : "The PINs didn't match. Please try again."
+        );
+      }
+    }
+  };
+
+  const handlePinBackspace = () => {
+    if (parentSubStep !== 'PIN') return;
+    sound.playClick();
+    setParentStepError(null);
+    if (isConfirmingPin) {
+      if (parentPinConfirm.length > 0) {
+        setParentPinConfirm(prev => prev.slice(0, -1));
+      } else {
+        // Nothing typed yet on the confirm screen: step back into editing the PIN
+        setParentPin(prev => prev.slice(0, -1));
+      }
+    } else {
+      setParentPin(prev => prev.slice(0, -1));
+    }
+  };
+
+  // Allow a physical keyboard on desktop while the keypad is showing
+  useEffect(() => {
+    if (currentStep !== 'PARENT_STEP' || parentSubStep !== 'PIN') return;
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (/^[0-9]$/.test(ev.key)) handlePinDigit(ev.key);
+      else if (ev.key === 'Backspace') handlePinBackspace();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
+  // 8c. Single, explicit parent/guardian agreement, then save
+  const handleParentSave = async () => {
+    const cleanPhone = parentPhone.replace(/\s+/g, '');
+    if (!cleanPhone || cleanPhone.length < 9 || parentPin.length < PIN_LENGTH || !learnerName.trim()) {
+      setParentSubStep('PHONE');
+      setParentStepError(language === 'sw' ? 'Tafadhali kamilisha hatua za awali' : 'Please finish the earlier steps first');
       return;
     }
 
@@ -456,6 +537,16 @@ export const OnboardingFlow: React.FC<Props> = ({
   // Back button navigation (config-driven)
   const handleBack = () => {
     sound.playClick();
+
+    // Inside the parent step, back moves between its small screens first
+    if (currentStep === 'PARENT_STEP' && parentSubStep !== 'PHONE') {
+      setParentStepError(null);
+      setParentPin('');
+      setParentPinConfirm('');
+      setParentSubStep(parentSubStep === 'CONSENT' ? 'PIN' : 'PHONE');
+      return;
+    }
+
     const prev = getPrevStepId(currentStep);
     if (prev) {
       goToStep(prev);
@@ -520,7 +611,14 @@ export const OnboardingFlow: React.FC<Props> = ({
         {/* Progress Bar */}
         {stepConfig?.showProgressBar ? (
           <div className="flex-1 max-w-[220px] mx-2">
-            <div className="w-full bg-slate-800/80 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700/60">
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              aria-label={language === 'sw' ? 'Maendeleo ya kuanza' : 'Setup progress'}
+              className="w-full bg-slate-800/80 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700/60"
+            >
               <motion.div
                 className="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full shadow-sm shadow-emerald-500/30"
                 initial={false}
@@ -665,7 +763,66 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 3: INTEREST PICKER */}
+          {/* STEP 3: NAME (optional, child-facing) */}
+          {currentStep === 'NAME' && (
+            <motion.div
+              key="name-step"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              transition={springTransition}
+              className="space-y-5"
+            >
+              <div className="text-center space-y-3">
+                <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-amber-500/25 via-emerald-500/20 to-teal-500/25 border-2 border-emerald-400/50 flex items-center justify-center text-4xl">
+                  🦉
+                </div>
+                <h2 className="text-2xl font-black text-white">
+                  {language === 'sw' ? 'Rafiki akuitaje nani?' : 'What should Rafiki call you?'}
+                </h2>
+                <p className="text-xs text-gray-400">
+                  {language === 'sw'
+                    ? 'Jina la kwanza au jina la utani linatosha.'
+                    : 'A first name or nickname is fine.'}
+                </p>
+              </div>
+
+              <form onSubmit={handleConfirmName} className="space-y-3">
+                <label htmlFor="learner-name" className="sr-only">
+                  {language === 'sw' ? 'Jina la kwanza la mwanafunzi' : "Child's first name or nickname"}
+                </label>
+                <input
+                  id="learner-name"
+                  type="text"
+                  value={learnerName}
+                  onChange={e => setLearnerName(e.target.value)}
+                  placeholder={language === 'sw' ? 'Mfano: Amina' : 'e.g. Amina'}
+                  maxLength={30}
+                  autoComplete="off"
+                  className="w-full min-h-[56px] px-4 rounded-2xl bg-slate-900 border-2 border-slate-800 text-white placeholder-gray-500 text-lg font-bold text-center focus:outline-none focus:border-emerald-400 transition-colors"
+                />
+
+                <button
+                  type="submit"
+                  disabled={!learnerName.trim()}
+                  className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                >
+                  <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
+                  <span>➔</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleSkipName}
+                  className="w-full py-2 text-xs sm:text-sm font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                >
+                  {language === 'sw' ? 'Ruka kwa sasa' : 'Skip for now'}
+                </button>
+              </form>
+            </motion.div>
+          )}
+
+          {/* STEP 4: INTEREST PICKER (one choice, advances on tap) */}
           {currentStep === 'INTERESTS' && (
             <motion.div
               key="interests-step"
@@ -677,23 +834,23 @@ export const OnboardingFlow: React.FC<Props> = ({
             >
               <div className="text-center space-y-1">
                 <h2 className="text-2xl font-black text-white">
-                  {language === 'sw' ? 'Unapenda kujifunza nini?' : 'What do you love exploring?'}
+                  {language === 'sw' ? 'Ungependa kuanza na nini?' : 'What do you want to start with?'}
                 </h2>
                 <p className="text-xs text-gray-400">
                   {language === 'sw'
-                    ? 'Chagua masomo unayopenda zaidi (1 hadi 3)'
-                    : 'Pick 1 to 3 subjects you enjoy most'}
+                    ? 'Chagua moja. Utajaribu zingine baadaye.'
+                    : 'Pick one. You can try the others later.'}
                 </p>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 pt-1">
                 {INTEREST_SUBJECTS.map(subj => {
-                  const isSelected = selectedInterests.includes(subj.id);
+                  const isSelected = selectedInterests[0] === subj.id;
                   return (
                     <button
                       key={subj.id}
                       type="button"
-                      onClick={() => handleToggleInterest(subj.id)}
+                      onClick={() => handleSelectInterest(subj.id)}
                       className={`w-full min-h-[58px] p-3.5 rounded-2xl border-2 text-left transition-all active:scale-98 cursor-pointer flex items-center justify-between ${
                         isSelected
                           ? `${subj.bgClass} ${subj.borderClass} ring-1 ring-emerald-400/40`
@@ -711,85 +868,15 @@ export const OnboardingFlow: React.FC<Props> = ({
                           </div>
                         </div>
                       </div>
-
-                      <div className={`w-6 h-6 rounded-lg flex items-center justify-center border ${
-                        isSelected
-                          ? 'bg-emerald-500 border-emerald-400 text-slate-950 text-xs font-black'
-                          : 'border-slate-700 bg-slate-950'
-                      }`}>
-                        {isSelected ? '✓' : ''}
-                      </div>
+                      <span className="text-lg text-emerald-400 font-bold">➔</span>
                     </button>
                   );
                 })}
               </div>
-
-              {/* Religious Education Track (Family Choice) */}
-              <div className="pt-2 space-y-2">
-                <div className="text-xs font-bold text-gray-300">
-                  {language === 'sw' ? 'Mwelekeo wa Dini (Chaguo la Familia):' : 'Religious Education Track:'}
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sound.playClick();
-                      setReligiousStream('CRE');
-                    }}
-                    className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                      religiousStream === 'CRE'
-                        ? 'bg-blue-950/80 border-blue-400 text-blue-300'
-                        : 'bg-slate-900 border-slate-800 text-gray-400'
-                    }`}
-                  >
-                    Christian (CRE)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sound.playClick();
-                      setReligiousStream('IRE');
-                    }}
-                    className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                      religiousStream === 'IRE'
-                        ? 'bg-emerald-950/80 border-emerald-400 text-emerald-300'
-                        : 'bg-slate-900 border-slate-800 text-gray-400'
-                    }`}
-                  >
-                    Islamic (IRE)
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sound.playClick();
-                      setReligiousStream('HRE');
-                    }}
-                    className={`py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                      religiousStream === 'HRE'
-                        ? 'bg-amber-950/80 border-amber-400 text-amber-300'
-                        : 'bg-slate-900 border-slate-800 text-gray-400'
-                    }`}
-                  >
-                    Hindu (HRE)
-                  </button>
-                </div>
-              </div>
-
-              <div className="pt-3">
-                <button
-                  type="button"
-                  onClick={handleConfirmInterests}
-                  disabled={selectedInterests.length === 0}
-                  className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                >
-                  <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
-                  <span>➔</span>
-                </button>
-              </div>
             </motion.div>
           )}
 
-          {/* STEP 4: QUICK LEVEL CHECK */}
+          {/* STEP 5: QUICK LEVEL CHECK */}
           {currentStep === 'LEVEL_CHECK' && (
             <motion.div
               key="level-check-step"
@@ -888,7 +975,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 6: DAILY GOAL & STREAK START */}
+          {/* STEP 7: DAILY GOAL & STREAK START */}
           {currentStep === 'DAILY_GOAL' && (
             <motion.div
               key="daily-goal-step"
@@ -957,7 +1044,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 7: SAVE PROGRESS PROMPT (DELAYED SIGN-UP) */}
+          {/* STEP 8: SAVE PROGRESS PROMPT (DELAYED SIGN-UP) */}
           {currentStep === 'SAVE_PROGRESS' && (
             <motion.div
               key="save-progress-step"
@@ -1010,129 +1097,236 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 8: PARENT / GUARDIAN HANDOFF */}
+          {/* STEP 9: PARENT / GUARDIAN HANDOFF (three small screens: phone, PIN, agreement) */}
           {currentStep === 'PARENT_STEP' && (
             <motion.div
-              key="parent-step"
+              key={`parent-step-${parentSubStep}`}
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={springTransition}
               className="space-y-4"
             >
-              <div className="text-center space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold mb-1">
+              <div className="text-center space-y-2">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
                   <span>👨‍👩‍👧</span>
                   <span>{language === 'sw' ? 'Sehemu ya Mzazi / Mlezi' : 'Parent / Guardian Zone'}</span>
                 </div>
-                <h2 className="text-xl sm:text-2xl font-black text-white">
-                  {language === 'sw' ? 'Hifadhi Akaunti ya Mwanafunzi' : 'Lock in Learner Progress'}
-                </h2>
-                <p className="text-xs text-gray-400">
-                  {language === 'sw'
-                    ? 'Weka nambari ya simu na PIN ya tarakimu 4 kulinda akaunti'
-                    : 'Enter your phone number & a 4-digit PIN to secure this account'}
-                </p>
+                <div
+                  className="flex items-center justify-center gap-1.5"
+                  aria-label={
+                    language === 'sw'
+                      ? `Hatua ${['PHONE', 'PIN', 'CONSENT'].indexOf(parentSubStep) + 1} kati ya 3`
+                      : `Step ${['PHONE', 'PIN', 'CONSENT'].indexOf(parentSubStep) + 1} of 3`
+                  }
+                >
+                  {(['PHONE', 'PIN', 'CONSENT'] as ParentSubStep[]).map(s => (
+                    <span
+                      key={s}
+                      className={`h-1.5 rounded-full transition-all ${
+                        s === parentSubStep ? 'w-6 bg-emerald-400' : 'w-1.5 bg-slate-700'
+                      }`}
+                    />
+                  ))}
+                </div>
               </div>
 
               {parentStepError && (
-                <div className="p-3 rounded-xl bg-rose-950/80 border border-rose-500/60 text-rose-300 text-xs font-bold flex items-center gap-2">
+                <div
+                  role="alert"
+                  className="p-3 rounded-xl bg-rose-950/80 border border-rose-500/60 text-rose-300 text-xs font-bold flex items-center gap-2"
+                >
                   <span>⚠️</span>
                   <span>{parentStepError}</span>
                 </div>
               )}
 
-              <form onSubmit={handleParentSave} className="space-y-3 pt-1">
-                {/* Child Name / Nickname */}
-                <div>
-                  <label className="block text-xs font-bold text-gray-300 mb-1">
-                    {language === 'sw' ? 'Jina la Kwanza la Mwanafunzi' : "Child's First Name or Nickname"}
-                  </label>
-                  <input
-                    type="text"
-                    value={learnerName}
-                    onChange={e => setLearnerName(e.target.value)}
-                    placeholder={language === 'sw' ? 'Mfano: Amina' : 'e.g. Amina'}
-                    className="w-full min-h-[50px] px-4 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors"
-                    maxLength={30}
-                    required
-                  />
-                </div>
+              {/* 9a. Phone number */}
+              {parentSubStep === 'PHONE' && (
+                <form onSubmit={handleParentPhoneContinue} className="space-y-4">
+                  <div className="text-center space-y-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-white">
+                      {language === 'sw' ? 'Nambari ya simu ya mzazi' : "What's the parent's phone number?"}
+                    </h2>
+                    <p className="text-xs text-gray-400">
+                      {language === 'sw'
+                        ? 'Tunaitumia kuhifadhi maendeleo ya mwanafunzi'
+                        : "We use it to save your child's progress"}
+                    </p>
+                  </div>
 
-                {/* Parent Phone */}
-                <div>
-                  <label className="block text-xs font-bold text-gray-300 mb-1">
-                    {language === 'sw' ? 'Nambari ya Simu ya Mzazi (Kenya)' : 'Parent Phone Number (Kenya)'}
-                  </label>
+                  {/* Only shown if the child skipped the name earlier */}
+                  {!learnerName.trim() && (
+                    <div>
+                      <label htmlFor="parent-step-child-name" className="block text-xs font-bold text-gray-300 mb-1">
+                        {language === 'sw' ? 'Jina la Kwanza la Mwanafunzi' : "Child's First Name or Nickname"}
+                      </label>
+                      <input
+                        id="parent-step-child-name"
+                        type="text"
+                        value={learnerName}
+                        onChange={e => setLearnerName(e.target.value)}
+                        placeholder={language === 'sw' ? 'Mfano: Amina' : 'e.g. Amina'}
+                        className="w-full min-h-[50px] px-4 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors"
+                        maxLength={30}
+                      />
+                    </div>
+                  )}
+
                   <div className="relative">
+                    <label htmlFor="parent-phone" className="sr-only">
+                      {language === 'sw' ? 'Nambari ya Simu ya Mzazi (Kenya)' : 'Parent Phone Number (Kenya)'}
+                    </label>
                     <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">
                       🇰🇪 +254
                     </span>
                     <input
+                      id="parent-phone"
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel-national"
+                      autoFocus
                       value={parentPhone}
                       onChange={e => setParentPhone(e.target.value)}
                       placeholder="0712 345 678"
-                      className="w-full min-h-[50px] pl-20 pr-4 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors"
-                      required
+                      className="w-full min-h-[56px] pl-20 pr-4 rounded-2xl bg-slate-900 border-2 border-slate-800 text-white placeholder-gray-500 text-lg font-bold focus:outline-none focus:border-emerald-400 transition-colors"
                     />
                   </div>
-                </div>
 
-                {/* 4-digit PIN */}
-                <div>
-                  <label className="block text-xs font-bold text-gray-300 mb-1">
-                    {language === 'sw' ? 'PIN Rahisi ya Mzazi (Tarakimu 4)' : 'Parent 4-Digit PIN'}
-                  </label>
-                  <input
-                    type="password"
-                    inputMode="numeric"
-                    maxLength={4}
-                    value={parentPin}
-                    onChange={e => setParentPin(e.target.value.replace(/[^0-9]/g, ''))}
-                    placeholder="1234"
-                    className="w-full min-h-[50px] px-4 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-gray-500 text-sm tracking-widest text-center font-mono focus:outline-none focus:border-emerald-400 transition-colors"
-                    required
-                  />
-                  <p className="text-[11px] text-gray-500 mt-1">
-                    {language === 'sw'
-                      ? 'PIN hii itatumika kurejesha au kuingia kwenye simu nyingine'
-                      : 'Used to sign in or recover progress on other devices'}
-                  </p>
-                </div>
+                  <button
+                    type="submit"
+                    className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                  >
+                    <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
+                    <span>➔</span>
+                  </button>
 
-                {/* Child Safety & Consent Box */}
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-                  <label className="flex items-start gap-2.5 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={hasParentConsent}
-                      onChange={e => setHasParentConsent(e.target.checked)}
-                      className="mt-0.5 w-4 h-4 rounded border-slate-700 text-emerald-500 focus:ring-emerald-400 cursor-pointer"
-                    />
-                    <span className="text-xs text-gray-300 leading-tight">
+                  <button
+                    type="button"
+                    onClick={finishOnboardingAsGuest}
+                    className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                  >
+                    {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                  </button>
+                </form>
+              )}
+
+              {/* 9b. Parent PIN keypad: create, then confirm */}
+              {parentSubStep === 'PIN' && (
+                <div className="space-y-4">
+                  <div className="text-center space-y-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-white">
+                      {isConfirmingPin
+                        ? language === 'sw' ? 'Weka PIN tena' : 'Type the PIN again'
+                        : language === 'sw' ? 'Tengeneza PIN ya mzazi' : 'Make a 4-digit parent PIN'}
+                    </h2>
+                    <p className="text-xs text-gray-400">
+                      {language === 'sw'
+                        ? 'PIN hii itatumika kurejesha au kuingia kwenye simu nyingine'
+                        : 'Used to sign in or recover progress on other devices'}
+                    </p>
+                  </div>
+
+                  {/* PIN dots */}
+                  <div
+                    className="flex items-center justify-center gap-4 py-2"
+                    role="img"
+                    aria-label={
+                      language === 'sw'
+                        ? `${activePin.length} kati ya ${PIN_LENGTH} tarakimu`
+                        : `${activePin.length} of ${PIN_LENGTH} digits entered`
+                    }
+                  >
+                    {Array.from({ length: PIN_LENGTH }).map((_, i) => (
+                      <span
+                        key={i}
+                        className={`w-5 h-5 rounded-full border-2 transition-all ${
+                          i < activePin.length
+                            ? 'bg-emerald-400 border-emerald-300 scale-110'
+                            : 'bg-slate-900 border-slate-600'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Keypad */}
+                  <div className="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+                    {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(d => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => handlePinDigit(d)}
+                        className="min-h-[60px] rounded-2xl bg-slate-900 border-2 border-slate-800 hover:border-slate-600 text-white text-2xl font-black active:scale-95 transition-all cursor-pointer"
+                      >
+                        {d}
+                      </button>
+                    ))}
+                    <span aria-hidden="true" />
+                    <button
+                      type="button"
+                      onClick={() => handlePinDigit('0')}
+                      className="min-h-[60px] rounded-2xl bg-slate-900 border-2 border-slate-800 hover:border-slate-600 text-white text-2xl font-black active:scale-95 transition-all cursor-pointer"
+                    >
+                      0
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handlePinBackspace}
+                      aria-label={language === 'sw' ? 'Futa tarakimu' : 'Delete last digit'}
+                      className="min-h-[60px] rounded-2xl bg-slate-900 border-2 border-slate-800 hover:border-slate-600 text-gray-300 text-2xl font-black active:scale-95 transition-all cursor-pointer"
+                    >
+                      ⌫
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={finishOnboardingAsGuest}
+                    className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                  >
+                    {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                  </button>
+                </div>
+              )}
+
+              {/* 9c. One clear parent/guardian agreement, then save */}
+              {parentSubStep === 'CONSENT' && (
+                <div className="space-y-4">
+                  <div className="text-center space-y-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-white">
+                      {language === 'sw' ? 'Hatua ya mwisho' : 'Last step'}
+                    </h2>
+                    <p className="text-xs text-gray-400">
+                      {language === 'sw'
+                        ? 'Mzazi au mlezi anahitaji kukubali'
+                        : 'A parent or guardian needs to agree'}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2 text-center">
+                    <p className="text-sm text-gray-200 leading-snug">
                       {language === 'sw'
                         ? 'Mimi ni mzazi/mlezi na ninakubali kuhifadhi matokeo ya mwanafunzi kulingana na sheria ya Kenya DPA (2019).'
                         : 'I am a parent or guardian and give permission to save learning progress under the Kenya Data Protection Act.'}
-                    </span>
-                  </label>
-                  <p className="text-[10px] text-emerald-400/80">
-                    🛡️ {language === 'sw' ? 'Hakuna matangazo au uuzaji wa data.' : 'Zero ads. Minimum data. Progress only.'}
-                  </p>
-                </div>
+                    </p>
+                    <p className="text-[11px] text-emerald-400/80">
+                      🛡️ {language === 'sw' ? 'Hakuna matangazo au uuzaji wa data.' : 'Zero ads. Minimum data. Progress only.'}
+                    </p>
+                  </div>
 
-                {/* Submit Action */}
-                <div className="pt-2 space-y-2">
                   <button
-                    type="submit"
+                    type="button"
+                    onClick={handleParentSave}
                     disabled={isSubmitting}
-                    className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full min-h-[60px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                   >
                     {isSubmitting ? (
                       <span>{language === 'sw' ? 'Inahifadhi...' : 'Saving...'}</span>
                     ) : (
                       <>
-                        <span>{language === 'sw' ? 'Hifadhi na Anza Masomo' : 'Save & Start Learning'}</span>
+                        <span>
+                          {language === 'sw' ? 'Mimi ni mzazi. Nakubali' : "I'm the parent. I agree"}
+                        </span>
                         <span>➔</span>
                       </>
                     )}
@@ -1146,7 +1340,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
                   </button>
                 </div>
-              </form>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

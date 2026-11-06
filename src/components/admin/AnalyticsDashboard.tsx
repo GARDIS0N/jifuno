@@ -77,7 +77,7 @@ export const AnalyticsDashboard: React.FC = () => {
     onboardingFunnel: [
       { step: 'WELCOME', label: 'Welcome / Start', count: 1250, conversionRatePct: 100 },
       { step: 'GRADE', label: 'Grade Picker', count: 1180, conversionRatePct: 94.4 },
-      { step: 'INTERESTS', label: 'Interests & RE', count: 1090, conversionRatePct: 87.2 },
+      { step: 'INTERESTS', label: 'Interests', count: 1090, conversionRatePct: 87.2 },
       { step: 'LEVEL_CHECK', label: 'Quick Diagnostic', count: 990, conversionRatePct: 79.2 },
       { step: 'FIRST_LESSON', label: 'First Completed Quest', count: 880, conversionRatePct: 70.4 },
       { step: 'DAILY_GOAL', label: 'Daily Goal & Streak', count: 830, conversionRatePct: 66.4 },

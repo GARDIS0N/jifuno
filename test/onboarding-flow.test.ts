@@ -65,16 +65,17 @@ console.log('🧪 Starting Jifuno Onboarding Flow Test Suite...\n');
 // Test 1: Config-Driven Step Schema
 // -------------------------------------------------------------
 console.log('Test 1: Config-Driven Step Schema & Copy');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG.length, 9, 'Should have exactly 9 steps in the default flow');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG.length, 10, 'Should have exactly 10 steps in the default flow');
 assert.strictEqual(ONBOARDING_STEPS_CONFIG[0].id, 'WELCOME', 'Step 1 must be WELCOME');
 assert.strictEqual(ONBOARDING_STEPS_CONFIG[1].id, 'GRADE', 'Step 2 must be GRADE');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG[2].id, 'INTERESTS', 'Step 3 must be INTERESTS');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG[3].id, 'LEVEL_CHECK', 'Step 4 must be LEVEL_CHECK');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG[4].id, 'FIRST_LESSON', 'Step 5 must be FIRST_LESSON');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG[5].id, 'DAILY_GOAL', 'Step 6 must be DAILY_GOAL');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG[6].id, 'SAVE_PROGRESS', 'Step 7 must be SAVE_PROGRESS');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG[7].id, 'PARENT_STEP', 'Step 8 must be PARENT_STEP');
-assert.strictEqual(ONBOARDING_STEPS_CONFIG[8].id, 'HOME', 'Step 9 must be HOME');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[2].id, 'NAME', 'Step 3 must be NAME');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[3].id, 'INTERESTS', 'Step 4 must be INTERESTS');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[4].id, 'LEVEL_CHECK', 'Step 5 must be LEVEL_CHECK');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[5].id, 'FIRST_LESSON', 'Step 6 must be FIRST_LESSON');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[6].id, 'DAILY_GOAL', 'Step 7 must be DAILY_GOAL');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[7].id, 'SAVE_PROGRESS', 'Step 8 must be SAVE_PROGRESS');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[8].id, 'PARENT_STEP', 'Step 9 must be PARENT_STEP');
+assert.strictEqual(ONBOARDING_STEPS_CONFIG[9].id, 'HOME', 'Step 10 must be HOME');
 
 // Check bilingual copy presence
 for (const step of ONBOARDING_STEPS_CONFIG) {

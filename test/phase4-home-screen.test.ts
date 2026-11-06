@@ -181,13 +181,15 @@ test('Religious Education displays Hindu (HRE) when family chooses HRE', () => {
   assert.ok(pathViewSource.includes("color: '#d97706'"), 'HRE uses warm amber color');
 });
 
-test('Family choice is available in OnboardingFlow and MeProfileView', () => {
-  assert.ok(onboardingSource.includes('Religious Education Track:'), 'Religious Education choice present in onboarding');
-  assert.ok(onboardingSource.includes('Christian (CRE)'), 'CRE present in onboarding');
-  assert.ok(onboardingSource.includes('Islamic (IRE)'), 'IRE present in onboarding');
-  assert.ok(onboardingSource.includes('Hindu (HRE)'), 'HRE present in onboarding');
+test('Family choice lives in MeProfileView; onboarding no longer asks for it', () => {
+  // Onboarding was trimmed to one question per screen, so the Religious Education
+  // track is no longer collected there. Parents change it in the profile screen.
+  assert.ok(!onboardingSource.includes('Religious Education Track:'), 'Onboarding must not show the Religious Education picker');
+  assert.ok(!onboardingSource.includes('setReligiousStream'), 'Onboarding must not keep Religious Education picker state');
+  assert.ok(onboardingSource.includes("'CRE'"), 'Onboarding keeps the CRE default stream for new profiles');
 
   assert.ok(meSource.includes('Religious Education (Family Choice)'), 'Religious Education selector present in MeProfileView');
+  assert.ok(meSource.includes("'IRE'") && meSource.includes("'HRE'"), 'MeProfileView offers the IRE and HRE tracks');
 });
 
 test('Migration 20261011_11 exists and adds religious_stream column to profiles table', () => {
