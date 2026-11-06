@@ -7,6 +7,7 @@ import { StudentDashboard } from './components/student/StudentDashboard.js';
 import { AuthModal } from './components/auth/AuthModal.js';
 import { AITutorModal } from './components/tutor/AITutorModal.js';
 import { LoginPage } from './components/auth/LoginPage.js';
+import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
 
@@ -633,6 +634,21 @@ export function App() {
           <p className="text-xs text-emerald-300">Learn. Play. Level Up.</p>
         </div>
       </div>
+    );
+  }
+
+  // Dedicated production admin sign-in. The page itself verifies the signed-in
+  // Supabase user against admin_roles before granting access to the dashboard.
+  if (isVisitingAdminRoute() && currentUser?.role !== 'ADMIN') {
+    return (
+      <AdminLoginPage
+        onLoginSuccess={(user) => {
+          setCurrentUser(user);
+          setAdminAccessDenied(false);
+          savePersistedUserProfile(user);
+          setCurrentView('DASHBOARD');
+        }}
+      />
     );
   }
 
