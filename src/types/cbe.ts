@@ -34,6 +34,9 @@ export interface User {
   // Legal consent tracking (Terms & Privacy under Kenya Data Protection Act)
   consentAgreedAt?: string;
   consentVersion?: string;
+  // Parent recovery contact (server-side only; never sent back to clients)
+  parentPhone?: string;
+  parentPinHash?: string;
 }
 
 export interface StudentProfile {

@@ -142,13 +142,17 @@ class CbeApiService {
     avatar?: string;
     consentAgreedAt?: string;
     consentVersion?: string;
-  }): Promise<{ success: boolean; user: User }> {
+    parentPhone?: string;
+    parentPin?: string;
+  }, options: { strict?: boolean } = {}): Promise<{ success: boolean; user: User }> {
     try {
       return await this.request('/api/auth/register', {
         method: 'POST',
         body: JSON.stringify(payload)
       });
-    } catch {
+    } catch (err) {
+      // Strict callers (e.g. onboarding save) must see failures instead of a fake local user
+      if (options.strict) throw err;
       return {
         success: true,
         user: {
