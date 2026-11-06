@@ -544,6 +544,7 @@ export function App() {
     try {
       sessionStorage.removeItem('jifuno_guest_mode');
     } catch {}
+    cbeApi.clearParentSession();
     clearPersistedUserProfile();
     setCurrentUser(null);
     setStudentProfile(null);

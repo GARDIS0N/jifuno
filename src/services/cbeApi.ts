@@ -67,10 +67,42 @@ export interface StudentStatsResponse {
   recentSessions: LearningSessionResult[];
 }
 
+const PARENT_SESSION_KEY = 'jifuno_parent_session';
+
+interface StoredParentSession {
+  token: string;
+  expiresAt: string;
+}
+
+function readParentSession(): StoredParentSession | null {
+  try {
+    const raw = localStorage.getItem(PARENT_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as StoredParentSession;
+    if (!parsed?.token || !parsed.expiresAt || new Date(parsed.expiresAt).getTime() <= Date.now()) {
+      localStorage.removeItem(PARENT_SESSION_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
 class CbeApiService {
+  /** Forgets the parent PIN session token (call on logout). */
+  public clearParentSession(): void {
+    try {
+      localStorage.removeItem(PARENT_SESSION_KEY);
+    } catch (_) {}
+  }
+
   private async request<T>(endpoint: string, options?: RequestInit): Promise<T> {
     let authHeader: Record<string, string> = {};
-    if (isSupabaseConfigured()) {
+    const parentSession = readParentSession();
+    if (parentSession) {
+      authHeader = { Authorization: `Bearer ${parentSession.token}` };
+    } else if (isSupabaseConfigured()) {
       try {
         const session = await getSession();
         if (session?.access_token) {
@@ -174,11 +206,27 @@ class CbeApiService {
     success: boolean;
     user: User;
     studentProfile?: StudentProfile;
+    token: string;
+    expiresAt: string;
   }> {
-    return this.request('/api/auth/parent-login', {
+    // Drop any previous session so a failed attempt cannot leave an old token attached to this request.
+    this.clearParentSession();
+    const res = await this.request<{
+      success: boolean;
+      user: User;
+      studentProfile?: StudentProfile;
+      token: string;
+      expiresAt: string;
+    }>('/api/auth/parent-login', {
       method: 'POST',
       body: JSON.stringify({ parentPhone, parentPin })
     });
+    if (res.token && res.expiresAt) {
+      try {
+        localStorage.setItem(PARENT_SESSION_KEY, JSON.stringify({ token: res.token, expiresAt: res.expiresAt }));
+      } catch (_) {}
+    }
+    return res;
   }
 
   // --- Curriculum ---

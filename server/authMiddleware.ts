@@ -3,6 +3,7 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { cbeDb } from './cbeDb.js';
 import { User, StudentProfile, ParentProfile, TeacherProfile, UserRole } from '../src/types/cbe.js';
 import { isSupabaseConfigured } from '../src/services/supabaseClient.js';
+import { looksLikeParentSessionToken, verifyParentSessionToken } from './parentSession.js';
 
 // Extend Express Request to include user & profile
 declare global {
@@ -88,6 +89,20 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
   }
 
   const token = authHeader.substring(7).trim();
+
+  // Parent PIN sessions: our own signed token, checked without Supabase.
+  if (token && looksLikeParentSessionToken(token)) {
+    const session = verifyParentSessionToken(token);
+    const parentUser = session ? cbeDb.findUserById(session.userId) : undefined;
+    if (parentUser) {
+      req.user = parentUser;
+      if (parentUser.studentProfileId) {
+        req.studentProfile = cbeDb.getStudentProfile(parentUser.studentProfileId);
+      }
+    }
+    return next();
+  }
+
   if (!token || !isSupabaseConfigured()) {
     return next();
   }

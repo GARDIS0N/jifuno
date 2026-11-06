@@ -1,4 +1,5 @@
 process.env.NODE_ENV = 'test';
+process.env.PARENT_SESSION_SECRET = 'test-parent-session-secret-0123456789abcdef';
 
 import express from 'express';
 import { AddressInfo } from 'net';
