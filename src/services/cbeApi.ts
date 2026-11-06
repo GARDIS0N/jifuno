@@ -169,6 +169,18 @@ class CbeApiService {
     }
   }
 
+  /** Parent recovery login with phone + 4-digit PIN. Throws on wrong PIN, lockout (423) or network failure. */
+  public async parentLogin(parentPhone: string, parentPin: string): Promise<{
+    success: boolean;
+    user: User;
+    studentProfile?: StudentProfile;
+  }> {
+    return this.request('/api/auth/parent-login', {
+      method: 'POST',
+      body: JSON.stringify({ parentPhone, parentPin })
+    });
+  }
+
   // --- Curriculum ---
   public async getGrades(): Promise<{ grades: Grade[] }> {
     try {

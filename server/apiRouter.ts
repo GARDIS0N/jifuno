@@ -28,6 +28,14 @@ import { darajaService } from './darajaService.js';
 import { isDemoAuthEnabled } from './demoMode.js';
 import { LEGAL_VERSION } from '../src/content/legal/constants.js';
 import {
+  normalizeParentPhone,
+  isValidPin,
+  hashPin,
+  isPhoneClaimedByOther,
+  loginWithParentPin,
+  mirrorRecoveryToPostgres
+} from './parentRecovery.js';
+import {
   SubscriptionPlanId,
   SUBSCRIPTION_PLANS,
   PaymentTransaction,
@@ -67,7 +75,7 @@ function resolveRequestUser(req: Request): User | null {
 
 // Never expose the stored parent PIN hash to clients
 function withoutSecrets(u: User): User {
-  const { parentPinHash: _hash, ...safe } = u;
+  const { parentPinHash: _hash, pinFailedAttempts: _fails, pinLockedUntil: _lock, ...safe } = u;
   return safe;
 }
 
@@ -123,7 +131,7 @@ apiRouter.post('/auth/login', authRateLimiter, (req: Request, res: Response) => 
   return res.json({ success: true, user: withoutSecrets(user) });
 });
 
-apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) => {
+apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Response) => {
   const {
     name,
     email,
@@ -146,16 +154,14 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
   let cleanParentPhone: string | undefined;
   let parentPinHash: string | undefined;
   if (parentPhone !== undefined || parentPin !== undefined) {
-    cleanParentPhone = String(parentPhone ?? '').replace(/[^0-9+]/g, '');
-    if (cleanParentPhone.replace(/\D/g, '').length < 9) {
+    cleanParentPhone = normalizeParentPhone(String(parentPhone ?? ''));
+    if (cleanParentPhone.length < 9) {
       return res.status(400).json({ error: 'A valid parent phone number is required' });
     }
-    if (!/^[0-9]{4}$/.test(String(parentPin ?? ''))) {
+    if (!isValidPin(parentPin)) {
       return res.status(400).json({ error: 'Parent PIN must be exactly 4 digits' });
     }
-    const salt = crypto.randomBytes(16).toString('hex');
-    const hash = crypto.scryptSync(String(parentPin), salt, 32).toString('hex');
-    parentPinHash = `${salt}:${hash}`;
+    parentPinHash = hashPin(parentPin);
   }
 
   // Reject new accounts without parent or guardian consent
@@ -174,9 +180,20 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     req.user.avatar = avatar;
     req.user.consentAgreedAt = consentAgreedAt;
     req.user.consentVersion = resolvedConsentVersion;
-    if (parentPinHash) {
+    if (parentPinHash && cleanParentPhone) {
+      // Never let one account overwrite the recovery PIN of another
+      if (await isPhoneClaimedByOther(cleanParentPhone, req.user.id)) {
+        return res.status(409).json({ error: 'This phone number already has an account. Please log in instead.' });
+      }
       req.user.parentPhone = cleanParentPhone;
       req.user.parentPinHash = parentPinHash;
+      if (cbeDb.findUserById(req.user.id)) cbeDb.save();
+      await mirrorRecoveryToPostgres({
+        phone: cleanParentPhone,
+        userId: req.user.id,
+        pinHash: parentPinHash,
+        failedAttempts: 0
+      });
     }
 
     if (role === 'STUDENT') {
@@ -198,6 +215,10 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
   const existing = cbeDb.findUserByEmail(email);
   if (existing) {
     return res.status(409).json({ error: 'An account with this email address already exists. Please log in.' });
+  }
+
+  if (cleanParentPhone && (await isPhoneClaimedByOther(cleanParentPhone, `user-pending`))) {
+    return res.status(409).json({ error: 'This phone number already has an account. Please log in instead.' });
   }
 
   const newUserId = `user-${Date.now()}`;
@@ -244,7 +265,32 @@ apiRouter.post('/auth/register', authRateLimiter, (req: Request, res: Response) 
     cbeDb.createStudent(newStudent);
   }
 
+  if (parentPinHash && cleanParentPhone) {
+    await mirrorRecoveryToPostgres({
+      phone: cleanParentPhone,
+      userId: newUserId,
+      pinHash: parentPinHash,
+      failedAttempts: 0
+    });
+  }
+
   return res.json({ success: true, user: withoutSecrets(newUser) });
+});
+
+// Parent recovery login: phone + 4-digit PIN (per-IP rate limit here, per-account lockout inside)
+apiRouter.post('/auth/parent-login', authRateLimiter, async (req: Request, res: Response) => {
+  const { parentPhone, parentPin } = req.body || {};
+  const result = await loginWithParentPin(parentPhone, parentPin);
+  if (!result.ok) {
+    if (result.retryAfterSeconds) res.setHeader('Retry-After', result.retryAfterSeconds);
+    return res.status(result.status).json({
+      error: result.error,
+      ...(result.retryAfterSeconds ? { retryAfterSeconds: result.retryAfterSeconds } : {})
+    });
+  }
+  const user = result.user;
+  const studentProfile = user.studentProfileId ? cbeDb.getStudentProfile(user.studentProfileId) : undefined;
+  return res.json({ success: true, user: withoutSecrets(user), studentProfile });
 });
 
 // -------------------------------------------------------------
