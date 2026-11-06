@@ -10,6 +10,7 @@ import { OnboardingStepId } from '../config/onboardingConfig.js';
 export type OnboardingStep =
   | 'WELCOME'
   | 'GRADE'
+  | 'NAME'
   | 'INTERESTS'
   | 'LEVEL_CHECK'
   | 'FIRST_LESSON'
@@ -216,6 +217,19 @@ export function setOnboardingGoal(minutes: number): OnboardingState {
     guestProgress: {
       ...current.guestProgress,
       dailyGoalMinutes: minutes
+    }
+  });
+}
+
+/**
+ * Stores the learner's first name or nickname (collected early, child-facing).
+ */
+export function setOnboardingLearnerName(learnerName: string): OnboardingState {
+  const current = getOnboardingState();
+  return saveOnboardingState({
+    guestProgress: {
+      ...current.guestProgress,
+      learnerName: learnerName.trim()
     }
   });
 }

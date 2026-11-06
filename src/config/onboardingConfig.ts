@@ -8,6 +8,7 @@
 export type OnboardingStepId =
   | 'WELCOME'
   | 'GRADE'
+  | 'NAME'
   | 'INTERESTS'
   | 'LEVEL_CHECK'
   | 'FIRST_LESSON'
@@ -87,18 +88,33 @@ export const ONBOARDING_STEPS_CONFIG: OnboardingStepConfig[] = [
     }
   },
   {
+    id: 'NAME',
+    enabled: true,
+    skippable: false, // The step has its own inline "Skip for now" link
+    allowBack: true,
+    showProgressBar: true,
+    title: {
+      en: "What should Rafiki call you?",
+      sw: "Rafiki akuitaje nani?"
+    },
+    subtitle: {
+      en: "A first name or nickname is fine.",
+      sw: "Jina la kwanza au jina la utani linatosha."
+    }
+  },
+  {
     id: 'INTERESTS',
     enabled: true,
     skippable: false,
     allowBack: true,
     showProgressBar: true,
     title: {
-      en: "What do you love exploring?",
-      sw: "Unapenda kujifunza nini zaidi?"
+      en: "What do you want to start with?",
+      sw: "Ungependa kuanza na nini?"
     },
     subtitle: {
-      en: "Pick 2 or 3 subjects to start your journey.",
-      sw: "Chagua masomo 2 au 3 kuanza safari yako."
+      en: "Pick one. You can try the others later.",
+      sw: "Chagua moja. Utajaribu zingine baadaye."
     }
   },
   {
