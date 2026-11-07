@@ -18,7 +18,7 @@ import {
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
 import { authMiddleware } from './authMiddleware.js';
-import { issueParentSessionToken } from './parentSession.js';
+import { issueParentSessionToken, roleCanUseParentSession } from './parentSession.js';
 import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
 import { runAllScheduledJobs } from './cronJobs.js';
 import { monitoringService } from './monitoring.js';
@@ -290,6 +290,10 @@ apiRouter.post('/auth/parent-login', authRateLimiter, async (req: Request, res: 
     });
   }
   const user = result.user;
+  if (!roleCanUseParentSession(user.role)) {
+    // Same response as a wrong PIN so the account type is not revealed.
+    return res.status(401).json({ error: 'Phone number or PIN is not correct.' });
+  }
   const session = issueParentSessionToken(user.id);
   if (!session) {
     // No PARENT_SESSION_SECRET: refuse rather than hand out a session that cannot be verified.

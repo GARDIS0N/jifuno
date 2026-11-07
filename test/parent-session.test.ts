@@ -115,6 +115,28 @@ try {
   const gh = await call('GET', '/auth/me', undefined, ghost.token);
   assert(notParent(gh), 'validly signed token for an unknown user does not authenticate');
 
+  console.log('\n--- 4b. Teacher and admin accounts can never get a PIN session ---');
+  const { cbeDb } = await import('../server/cbeDb.js');
+  const { hashPin } = await import('../server/parentRecovery.js');
+  for (const [role, privPhone] of [['ADMIN', '0712888001'], ['TEACHER', '0712888002']] as const) {
+    const privUser = {
+      id: `user-priv-${role.toLowerCase()}`,
+      name: `Priv ${role}`,
+      email: `${privPhone}@parent.jifuno.ke`,
+      role: role as any,
+      avatar: 'eagle',
+      createdAt: new Date().toISOString(),
+      parentPhone: privPhone,
+      parentPinHash: hashPin('2580')
+    };
+    cbeDb.createUser(privUser as any);
+    const privLogin = await call('POST', '/auth/parent-login', { parentPhone: privPhone, parentPin: '2580' });
+    assert(privLogin.status === 401 && !privLogin.json.token, `${role} account with a PIN gets no token from parent-login`);
+    const forged = issueParentSessionToken(privUser.id)!;
+    const privMe = await call('GET', '/auth/me', undefined, forged.token);
+    assert(notParent(privMe) && privMe.json.user?.role !== role, `a validly signed token for a ${role} account is not accepted`);
+  }
+
   console.log('\n--- 5. Login refuses without a secret ---');
   delete process.env.PARENT_SESSION_SECRET;
   const noSecret = await call('POST', '/auth/parent-login', { parentPhone: phone, parentPin: '1357' });

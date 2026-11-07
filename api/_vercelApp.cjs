@@ -3684,6 +3684,13 @@ function issueParentSessionToken(userId, options = {}) {
 		expiresAt: new Date(exp).toISOString()
 	};
 }
+/**
+* A PIN session proves only "knows the parent's phone and PIN", so it is limited to learner and parent
+* accounts. Teacher and admin accounts must sign in through Supabase, never through a PIN token.
+*/
+function roleCanUseParentSession(role) {
+	return role === "STUDENT" || role === "PARENT";
+}
 function looksLikeParentSessionToken(token) {
 	return token.startsWith(`pst.`);
 }
@@ -3763,7 +3770,7 @@ async function authMiddleware(req, _res, next) {
 	if (token && looksLikeParentSessionToken(token)) {
 		const session = verifyParentSessionToken(token);
 		const parentUser = session ? cbeDb.findUserById(session.userId) : void 0;
-		if (parentUser) {
+		if (parentUser && roleCanUseParentSession(parentUser.role)) {
 			req.user = parentUser;
 			if (parentUser.studentProfileId) req.studentProfile = cbeDb.getStudentProfile(parentUser.studentProfileId);
 		}
@@ -7040,6 +7047,7 @@ apiRouter.post("/auth/parent-login", authRateLimiter, async (req, res) => {
 		});
 	}
 	const user = result.user;
+	if (!roleCanUseParentSession(user.role)) return res.status(401).json({ error: "Phone number or PIN is not correct." });
 	const session = issueParentSessionToken(user.id);
 	if (!session) {
 		console.error("[ParentLogin] PARENT_SESSION_SECRET is missing or shorter than 32 characters; cannot issue a session.");

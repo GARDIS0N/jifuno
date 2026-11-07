@@ -51,6 +51,14 @@ export function issueParentSessionToken(
   };
 }
 
+/**
+ * A PIN session proves only "knows the parent's phone and PIN", so it is limited to learner and parent
+ * accounts. Teacher and admin accounts must sign in through Supabase, never through a PIN token.
+ */
+export function roleCanUseParentSession(role: unknown): boolean {
+  return role === 'STUDENT' || role === 'PARENT';
+}
+
 export function looksLikeParentSessionToken(token: string): boolean {
   return token.startsWith(`${PARENT_SESSION_PREFIX}.`);
 }
