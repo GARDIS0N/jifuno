@@ -206,18 +206,33 @@ export async function upsertStudentProfileToPostgres(profile: StudentProfile): P
 
 // --- Subscriptions ---
 
+// Ids are interpolated into a PostgREST filter below, so only accept plain id characters.
+const SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+
+/**
+ * Load the newest subscription that belongs to a parent user id OR covers a learner id.
+ * Reads public.server_subscriptions (see supabase/migrations/20261108000001_server_subscriptions.sql);
+ * the parent-dashboard table public.subscriptions has a different shape and is not used here.
+ */
 export async function fetchSubscriptionFromPostgres(userIdOrStudentId: string): Promise<SubscriptionRecord | null> {
   if (!isPostgresPersistenceActive()) return null;
   try {
     const cleanId = userIdOrStudentId.startsWith('student-')
       ? userIdOrStudentId.replace('student-', '')
       : userIdOrStudentId;
+    const ids = Array.from(new Set([userIdOrStudentId, cleanId, `student-${cleanId}`])).filter(id => SAFE_ID.test(id));
+    if (ids.length === 0) return null;
+
+    const filters = [
+      ...ids.map(id => `parent_user_id.eq.${id}`),
+      ...ids.map(id => `student_ids.cs.{${id}}`)
+    ].join(',');
 
     const { data, error } = await supabaseServer
-      .from('subscriptions')
+      .from('server_subscriptions')
       .select('*')
-      .or(`parent_user_id.eq.${userIdOrStudentId},parent_user_id.eq.${cleanId},student_id.eq.${userIdOrStudentId},student_id.eq.${cleanId}`)
-      .order('created_at', { ascending: false })
+      .or(filters)
+      .order('updated_at', { ascending: false })
       .limit(1)
       .maybeSingle();
 
@@ -225,14 +240,15 @@ export async function fetchSubscriptionFromPostgres(userIdOrStudentId: string): 
 
     return {
       id: data.id,
-      userId: data.parent_user_id || data.student_id,
-      studentIds: data.student_id ? [data.student_id] : [],
+      userId: data.parent_user_id,
+      studentIds: data.student_ids || [],
       planId: data.plan_id,
       status: data.status,
       startDate: data.start_date,
       expiryDate: data.expiry_date,
       gracePeriodExpiryDate: data.grace_period_end || data.expiry_date,
-      autoRenew: true,
+      autoRenew: data.auto_renew !== false,
+      lastPaymentId: data.last_payment_id || undefined,
       createdAt: data.created_at,
       updatedAt: data.updated_at
     };
@@ -246,18 +262,26 @@ export async function upsertSubscriptionToPostgres(sub: SubscriptionRecord): Pro
   if (!isPostgresPersistenceActive()) return false;
   try {
     const { error } = await supabaseServer
-      .from('subscriptions')
-      .upsert({
-        id: sub.id,
-        parent_user_id: sub.userId,
-        student_id: (sub.studentIds && sub.studentIds[0]) || null,
-        plan_id: sub.planId,
-        status: sub.status,
-        start_date: sub.startDate,
-        expiry_date: sub.expiryDate,
-        grace_period_end: sub.gracePeriodExpiryDate || null,
-        updated_at: new Date().toISOString()
-      });
+      .from('server_subscriptions')
+      .upsert(
+        {
+          id: sub.id,
+          parent_user_id: sub.userId,
+          student_ids: sub.studentIds || [],
+          plan_id: sub.planId,
+          status: sub.status,
+          start_date: sub.startDate,
+          expiry_date: sub.expiryDate,
+          grace_period_end: sub.gracePeriodExpiryDate || null,
+          auto_renew: sub.autoRenew !== false,
+          last_payment_id: sub.lastPaymentId || null,
+          updated_at: new Date().toISOString()
+        },
+        { onConflict: 'parent_user_id' }
+      );
+    if (error) {
+      console.warn('[PostgresStore] Failed to upsert subscription:', error.message);
+    }
     return !error;
   } catch (err) {
     console.warn('[PostgresStore] Failed to upsert subscription:', err);

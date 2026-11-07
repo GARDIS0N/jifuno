@@ -783,22 +783,36 @@ async function upsertStudentProfileToPostgres(profile) {
 		return false;
 	}
 }
+var SAFE_ID = /^[A-Za-z0-9_-]{1,128}$/;
+/**
+* Load the newest subscription that belongs to a parent user id OR covers a learner id.
+* Reads public.server_subscriptions (see supabase/migrations/20261108000001_server_subscriptions.sql);
+* the parent-dashboard table public.subscriptions has a different shape and is not used here.
+*/
 async function fetchSubscriptionFromPostgres(userIdOrStudentId) {
 	if (!isPostgresPersistenceActive()) return null;
 	try {
 		const cleanId = userIdOrStudentId.startsWith("student-") ? userIdOrStudentId.replace("student-", "") : userIdOrStudentId;
-		const { data, error } = await supabaseServer.from("subscriptions").select("*").or(`parent_user_id.eq.${userIdOrStudentId},parent_user_id.eq.${cleanId},student_id.eq.${userIdOrStudentId},student_id.eq.${cleanId}`).order("created_at", { ascending: false }).limit(1).maybeSingle();
+		const ids = Array.from(/* @__PURE__ */ new Set([
+			userIdOrStudentId,
+			cleanId,
+			`student-${cleanId}`
+		])).filter((id) => SAFE_ID.test(id));
+		if (ids.length === 0) return null;
+		const filters = [...ids.map((id) => `parent_user_id.eq.${id}`), ...ids.map((id) => `student_ids.cs.{${id}}`)].join(",");
+		const { data, error } = await supabaseServer.from("server_subscriptions").select("*").or(filters).order("updated_at", { ascending: false }).limit(1).maybeSingle();
 		if (error || !data) return null;
 		return {
 			id: data.id,
-			userId: data.parent_user_id || data.student_id,
-			studentIds: data.student_id ? [data.student_id] : [],
+			userId: data.parent_user_id,
+			studentIds: data.student_ids || [],
 			planId: data.plan_id,
 			status: data.status,
 			startDate: data.start_date,
 			expiryDate: data.expiry_date,
 			gracePeriodExpiryDate: data.grace_period_end || data.expiry_date,
-			autoRenew: true,
+			autoRenew: data.auto_renew !== false,
+			lastPaymentId: data.last_payment_id || void 0,
 			createdAt: data.created_at,
 			updatedAt: data.updated_at
 		};
@@ -810,17 +824,20 @@ async function fetchSubscriptionFromPostgres(userIdOrStudentId) {
 async function upsertSubscriptionToPostgres(sub) {
 	if (!isPostgresPersistenceActive()) return false;
 	try {
-		const { error } = await supabaseServer.from("subscriptions").upsert({
+		const { error } = await supabaseServer.from("server_subscriptions").upsert({
 			id: sub.id,
 			parent_user_id: sub.userId,
-			student_id: sub.studentIds && sub.studentIds[0] || null,
+			student_ids: sub.studentIds || [],
 			plan_id: sub.planId,
 			status: sub.status,
 			start_date: sub.startDate,
 			expiry_date: sub.expiryDate,
 			grace_period_end: sub.gracePeriodExpiryDate || null,
+			auto_renew: sub.autoRenew !== false,
+			last_payment_id: sub.lastPaymentId || null,
 			updated_at: (/* @__PURE__ */ new Date()).toISOString()
-		});
+		}, { onConflict: "parent_user_id" });
+		if (error) console.warn("[PostgresStore] Failed to upsert subscription:", error.message);
 		return !error;
 	} catch (err) {
 		console.warn("[PostgresStore] Failed to upsert subscription:", err);
@@ -3825,6 +3842,43 @@ function verifyParentSessionToken(token, options = {}) {
 		return null;
 	}
 }
+// server/subscriptionSync.ts
+/**
+* Keep this serverless instance's in-memory subscriptions in step with Postgres.
+*
+* Subscriptions are written by whichever instance handled the M-Pesa callback, but access checks
+* (cbeDb.getSubscriptionForUser / checkFreemiumAccess) read this instance's memory. Without a sync a
+* paying customer can be served as "free" by an instance that never saw the payment.
+*
+* Called once per authenticated request; a short per-user TTL keeps it to about one query a minute.
+*/
+var SYNC_TTL_MS = 6e4;
+var MAX_TRACKED_USERS = 5e3;
+var lastSyncedAt = /* @__PURE__ */ new Map();
+async function syncSubscriptionFromPostgres(userId, studentProfileId) {
+	if (!userId || !isPostgresPersistenceActive()) return;
+	const now = Date.now();
+	const last = lastSyncedAt.get(userId);
+	if (last !== void 0 && now - last < SYNC_TTL_MS) return;
+	if (lastSyncedAt.size >= MAX_TRACKED_USERS) {
+		for (const [key, at] of lastSyncedAt) if (now - at >= SYNC_TTL_MS) lastSyncedAt.delete(key);
+		if (lastSyncedAt.size >= MAX_TRACKED_USERS) lastSyncedAt.clear();
+	}
+	lastSyncedAt.set(userId, now);
+	try {
+		for (const id of [userId, studentProfileId]) {
+			if (!id) continue;
+			const stored = await fetchSubscriptionFromPostgres(id);
+			if (stored) {
+				cbeDb.upsertSubscription(stored, { persist: false });
+				return;
+			}
+		}
+	} catch (err) {
+		lastSyncedAt.delete(userId);
+		console.warn("[subscriptionSync] Failed to sync subscription:", err);
+	}
+}
 // server/authMiddleware.ts
 function toAppRole(role) {
 	if (!role) return "STUDENT";
@@ -3896,6 +3950,7 @@ async function authMiddleware(req, _res, next) {
 		if (parentUser && roleCanUseParentSession(parentUser.role)) {
 			req.user = parentUser;
 			if (parentUser.studentProfileId) req.studentProfile = cbeDb.getStudentProfile(parentUser.studentProfileId);
+			await syncSubscriptionFromPostgres(parentUser.id, parentUser.studentProfileId);
 		}
 		return next();
 	}
@@ -3965,6 +4020,7 @@ async function authMiddleware(req, _res, next) {
 		req.user = user;
 		req.studentProfile = studentProfile;
 		req.supabaseUser = sbUser;
+		await syncSubscriptionFromPostgres(userId, studentProfileId);
 		if (!dbProfile) try {
 			await client.from("profiles").insert({
 				id: userId,

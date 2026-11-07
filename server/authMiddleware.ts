@@ -4,6 +4,7 @@ import { cbeDb } from './cbeDb.js';
 import { User, StudentProfile, ParentProfile, TeacherProfile, UserRole } from '../src/types/cbe.js';
 import { isSupabaseConfigured } from '../src/services/supabaseClient.js';
 import { looksLikeParentSessionToken, roleCanUseParentSession, verifyParentSessionToken } from './parentSession.js';
+import { syncSubscriptionFromPostgres } from './subscriptionSync.js';
 
 // Extend Express Request to include user & profile
 declare global {
@@ -115,6 +116,7 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
       if (parentUser.studentProfileId) {
         req.studentProfile = cbeDb.getStudentProfile(parentUser.studentProfileId);
       }
+      await syncSubscriptionFromPostgres(parentUser.id, parentUser.studentProfileId);
     }
     return next();
   }
@@ -210,6 +212,8 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
     req.user = user;
     req.studentProfile = studentProfile;
     req.supabaseUser = sbUser;
+
+    await syncSubscriptionFromPostgres(userId, studentProfileId);
 
     // If profile didn't exist in Supabase DB yet, create it under RLS
     if (!dbProfile) {
