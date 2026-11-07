@@ -27,6 +27,22 @@ export function toAppRole(role?: string): UserRole {
   return 'STUDENT';
 }
 
+/**
+ * Decides the app role for a signed-in user.
+ *
+ * The role stored in public.profiles is the only source of truth for ADMIN and TEACHER.
+ * `user_metadata` is writable by the user themselves (anyone with the public anon key can
+ * sign up, or sign in anonymously, with `options.data = { role: 'admin' }`), so it must never
+ * grant a privileged role. When no profile row exists yet, a claimed role is honoured only for
+ * PARENT or STUDENT, which mirrors protect_profile_privileged_columns() in the database
+ * (API callers may only create 'learner' or 'parent' profiles).
+ */
+export function resolveTrustedRole(dbRole: string | null | undefined, metaRole: unknown): UserRole {
+  if (dbRole) return toAppRole(dbRole);
+  const claimed = typeof metaRole === 'string' ? toAppRole(metaRole) : 'STUDENT';
+  return claimed === 'PARENT' ? 'PARENT' : 'STUDENT';
+}
+
 export function toDbRole(role: UserRole): 'learner' | 'parent' | 'teacher' | 'admin' {
   if (role === 'PARENT') return 'parent';
   if (role === 'TEACHER') return 'teacher';
@@ -129,7 +145,7 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
       .maybeSingle();
 
     // Map profile/metadata into App types
-    const appRole = toAppRole(dbProfile?.role || meta.role);
+    const appRole = resolveTrustedRole(dbProfile?.role, meta.role);
     const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split('@')[0] || 'Learner';
     const gradeId = dbProfile?.grade_id || meta.gradeId || 'grade-4';
     const schoolName = dbProfile?.school_name || meta.schoolName || 'Primary School';

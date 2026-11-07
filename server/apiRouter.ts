@@ -63,15 +63,54 @@ apiRouter.use(authMiddleware);
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
   if (req.user) return req.user;
-  const headerUserId = req.headers['x-user-id'] || req.headers['x-learner-id'];
-  if (typeof headerUserId === 'string' && headerUserId.trim()) {
-    const found = cbeDb.findUserById(headerUserId.trim());
-    if (found) return found;
-  }
+  // The x-user-id / x-learner-id headers are a demo and load-test convenience only. Honoured in
+  // production they would let any caller act as any known user (including the seeded demo
+  // accounts), so they are ignored unless demo auth is enabled.
   if (isDemoAuthEnabled()) {
+    const headerUserId = req.headers['x-user-id'] || req.headers['x-learner-id'];
+    if (typeof headerUserId === 'string' && headerUserId.trim()) {
+      const found = cbeDb.findUserById(headerUserId.trim());
+      if (found) return found;
+    }
     return cbeDb.findUserById('user-student-amina') || cbeDb.getUsers()[0] || null;
   }
   return null;
+}
+
+// Demo and test builds keep the unauthenticated demo flows working; production never does.
+function requireRoleOrDemo(req: Request, res: Response, roles: UserRole[]): boolean {
+  if (isDemoAuthEnabled()) return true;
+  const caller = req.user;
+  if (!caller) {
+    res.status(401).json({ error: 'Authentication required' });
+    return false;
+  }
+  if (!roles.includes(caller.role)) {
+    res.status(403).json({ error: 'Access denied: insufficient role.' });
+    return false;
+  }
+  return true;
+}
+
+// A caller may change a learner's game state only for their own record, or as an admin.
+function requireStudentAccess(req: Request, res: Response, studentId: string): boolean {
+  if (isDemoAuthEnabled()) return true;
+  const caller = req.user;
+  if (!caller) {
+    res.status(401).json({ error: 'Authentication required' });
+    return false;
+  }
+  if (caller.role === 'ADMIN') return true;
+  const student = cbeDb.getStudentProfile(studentId);
+  const isSelf =
+    caller.id === studentId ||
+    caller.studentProfileId === studentId ||
+    (!!student && student.userId === caller.id);
+  if (!isSelf) {
+    res.status(403).json({ error: 'Access denied: you can only change your own learner.' });
+    return false;
+  }
+  return true;
 }
 
 // Never expose the stored parent PIN hash to clients
@@ -875,6 +914,7 @@ apiRouter.get('/game/student/:id/stats', (req: Request, res: Response) => {
 // Power-up Shop
 apiRouter.post('/game/shop/buy', (req: Request, res: Response) => {
   const { studentId, item } = req.body;
+  if (!requireStudentAccess(req, res, studentId)) return;
   const student = cbeDb.getStudentProfile(studentId);
   if (!student) return res.status(404).json({ error: 'Student not found' });
 
@@ -921,6 +961,7 @@ apiRouter.post('/game/student/hearts', (req: Request, res: Response) => {
   if (!studentId || typeof hearts !== 'number') {
     return res.status(400).json({ error: 'studentId and hearts required' });
   }
+  if (!requireStudentAccess(req, res, studentId)) return;
   const safeHearts = Math.min(5, Math.max(0, hearts));
   const student = cbeDb.getStudentProfile(studentId);
   if (student) {
@@ -1149,7 +1190,8 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
 // -------------------------------------------------------------
 // Teacher Dashboard
 // -------------------------------------------------------------
-apiRouter.get('/teacher/classes', (_req: Request, res: Response) => {
+apiRouter.get('/teacher/classes', (req: Request, res: Response) => {
+  if (!requireRoleOrDemo(req, res, ['TEACHER', 'ADMIN'])) return;
   const classes = cbeDb.getAllClasses();
   const enhancedClasses = classes.map(cls => {
     const students = cls.studentIds.map(id => cbeDb.getStudentProfile(id)).filter(Boolean);
@@ -1164,6 +1206,7 @@ apiRouter.get('/teacher/classes', (_req: Request, res: Response) => {
 });
 
 apiRouter.post('/teacher/classes', (req: Request, res: Response) => {
+  if (!requireRoleOrDemo(req, res, ['TEACHER', 'ADMIN'])) return;
   const { name, gradeId } = req.body;
   if (!name) return res.status(400).json({ error: 'Class name is required' });
 
@@ -1201,11 +1244,17 @@ function checkIsAdmin(req?: Request): boolean {
   return false;
 }
 
-apiRouter.get('/admin/questions', (_req: Request, res: Response) => {
+apiRouter.get('/admin/questions', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req)) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   res.json({ questions: cbeDb.getAllQuestions() });
 });
 
 apiRouter.post('/admin/questions', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req)) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   const newQ = req.body as Question;
   if (!newQ.prompt || !newQ.subStrandId) {
     return res.status(400).json({ error: 'Prompt and SubStrand are required' });
@@ -1217,6 +1266,9 @@ apiRouter.post('/admin/questions', (req: Request, res: Response) => {
 });
 
 apiRouter.put('/admin/questions/:id/status', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req)) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
   const { status } = req.body as { status: ContentStatus };
   const updated = cbeDb.updateQuestion(paramStr(req.params.id), { contentStatus: status });
   if (!updated) return res.status(404).json({ error: 'Question not found' });

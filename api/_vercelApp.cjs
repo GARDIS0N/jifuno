@@ -3725,6 +3725,20 @@ function toAppRole(role) {
 	if (lower === "admin") return "ADMIN";
 	return "STUDENT";
 }
+/**
+* Decides the app role for a signed-in user.
+*
+* The role stored in public.profiles is the only source of truth for ADMIN and TEACHER.
+* `user_metadata` is writable by the user themselves (anyone with the public anon key can
+* sign up, or sign in anonymously, with `options.data = { role: 'admin' }`), so it must never
+* grant a privileged role. When no profile row exists yet, a claimed role is honoured only for
+* PARENT or STUDENT, which mirrors protect_profile_privileged_columns() in the database
+* (API callers may only create 'learner' or 'parent' profiles).
+*/
+function resolveTrustedRole(dbRole, metaRole) {
+	if (dbRole) return toAppRole(dbRole);
+	return (typeof metaRole === "string" ? toAppRole(metaRole) : "STUDENT") === "PARENT" ? "PARENT" : "STUDENT";
+}
 function toDbRole(role) {
 	if (role === "PARENT") return "parent";
 	if (role === "TEACHER") return "teacher";
@@ -3786,7 +3800,7 @@ async function authMiddleware(req, _res, next) {
 		const userId = sbUser.id;
 		const meta = sbUser.user_metadata || {};
 		const { data: dbProfile } = await client.from("profiles").select("id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version").eq("id", userId).maybeSingle();
-		const appRole = toAppRole(dbProfile?.role || meta.role);
+		const appRole = resolveTrustedRole(dbProfile?.role, meta.role);
 		const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split("@")[0] || "Learner";
 		const gradeId = dbProfile?.grade_id || meta.gradeId || "grade-4";
 		const schoolName = dbProfile?.school_name || meta.schoolName || "Primary School";
@@ -6889,13 +6903,43 @@ apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
 function resolveRequestUser(req) {
 	if (req.user) return req.user;
-	const headerUserId = req.headers["x-user-id"] || req.headers["x-learner-id"];
-	if (typeof headerUserId === "string" && headerUserId.trim()) {
-		const found = cbeDb.findUserById(headerUserId.trim());
-		if (found) return found;
+	if (isDemoAuthEnabled()) {
+		const headerUserId = req.headers["x-user-id"] || req.headers["x-learner-id"];
+		if (typeof headerUserId === "string" && headerUserId.trim()) {
+			const found = cbeDb.findUserById(headerUserId.trim());
+			if (found) return found;
+		}
+		return cbeDb.findUserById("user-student-amina") || cbeDb.getUsers()[0] || null;
 	}
-	if (isDemoAuthEnabled()) return cbeDb.findUserById("user-student-amina") || cbeDb.getUsers()[0] || null;
 	return null;
+}
+function requireRoleOrDemo(req, res, roles) {
+	if (isDemoAuthEnabled()) return true;
+	const caller = req.user;
+	if (!caller) {
+		res.status(401).json({ error: "Authentication required" });
+		return false;
+	}
+	if (!roles.includes(caller.role)) {
+		res.status(403).json({ error: "Access denied: insufficient role." });
+		return false;
+	}
+	return true;
+}
+function requireStudentAccess(req, res, studentId) {
+	if (isDemoAuthEnabled()) return true;
+	const caller = req.user;
+	if (!caller) {
+		res.status(401).json({ error: "Authentication required" });
+		return false;
+	}
+	if (caller.role === "ADMIN") return true;
+	const student = cbeDb.getStudentProfile(studentId);
+	if (!(caller.id === studentId || caller.studentProfileId === studentId || !!student && student.userId === caller.id)) {
+		res.status(403).json({ error: "Access denied: you can only change your own learner." });
+		return false;
+	}
+	return true;
 }
 function withoutSecrets(u) {
 	const { parentPinHash: _hash, pinFailedAttempts: _fails, pinLockedUntil: _lock, ...safe } = u;
@@ -7477,6 +7521,7 @@ apiRouter.get("/game/student/:id/stats", (req, res) => {
 });
 apiRouter.post("/game/shop/buy", (req, res) => {
 	const { studentId, item } = req.body;
+	if (!requireStudentAccess(req, res, studentId)) return;
 	const student = cbeDb.getStudentProfile(studentId);
 	if (!student) return res.status(404).json({ error: "Student not found" });
 	let cost = 0;
@@ -7522,6 +7567,7 @@ apiRouter.post("/game/shop/buy", (req, res) => {
 apiRouter.post("/game/student/hearts", (req, res) => {
 	const { studentId, hearts } = req.body;
 	if (!studentId || typeof hearts !== "number") return res.status(400).json({ error: "studentId and hearts required" });
+	if (!requireStudentAccess(req, res, studentId)) return;
 	const safeHearts = Math.min(5, Math.max(0, hearts));
 	const student = cbeDb.getStudentProfile(studentId);
 	if (student) cbeDb.updateStudent(student.id, { hearts: safeHearts });
@@ -7673,7 +7719,8 @@ apiRouter.post("/parent/children", (req, res) => {
 		return res.status(500).json({ error: err.message });
 	}
 });
-apiRouter.get("/teacher/classes", (_req, res) => {
+apiRouter.get("/teacher/classes", (req, res) => {
+	if (!requireRoleOrDemo(req, res, ["TEACHER", "ADMIN"])) return;
 	const enhancedClasses = cbeDb.getAllClasses().map((cls) => {
 		const students = cls.studentIds.map((id) => cbeDb.getStudentProfile(id)).filter(Boolean);
 		const assignedMissions = cls.assignedMissionIds.map((id) => cbeDb.getMissionById(id)).filter(Boolean);
@@ -7686,6 +7733,7 @@ apiRouter.get("/teacher/classes", (_req, res) => {
 	res.json({ classes: enhancedClasses });
 });
 apiRouter.post("/teacher/classes", (req, res) => {
+	if (!requireRoleOrDemo(req, res, ["TEACHER", "ADMIN"])) return;
 	const { name, gradeId } = req.body;
 	if (!name) return res.status(400).json({ error: "Class name is required" });
 	const newClass = {
@@ -7714,10 +7762,12 @@ function checkIsAdmin(req) {
 	if (req?.user) return req.user.role === "ADMIN";
 	return false;
 }
-apiRouter.get("/admin/questions", (_req, res) => {
+apiRouter.get("/admin/questions", (req, res) => {
+	if (!checkIsAdmin(req)) return res.status(403).json({ error: "Access denied: Admin role required." });
 	res.json({ questions: cbeDb.getAllQuestions() });
 });
 apiRouter.post("/admin/questions", (req, res) => {
+	if (!checkIsAdmin(req)) return res.status(403).json({ error: "Access denied: Admin role required." });
 	const newQ = req.body;
 	if (!newQ.prompt || !newQ.subStrandId) return res.status(400).json({ error: "Prompt and SubStrand are required" });
 	newQ.id = `q-custom-${Date.now()}`;
@@ -7729,6 +7779,7 @@ apiRouter.post("/admin/questions", (req, res) => {
 	});
 });
 apiRouter.put("/admin/questions/:id/status", (req, res) => {
+	if (!checkIsAdmin(req)) return res.status(403).json({ error: "Access denied: Admin role required." });
 	const { status } = req.body;
 	const updated = cbeDb.updateQuestion(paramStr(req.params.id), { contentStatus: status });
 	if (!updated) return res.status(404).json({ error: "Question not found" });
