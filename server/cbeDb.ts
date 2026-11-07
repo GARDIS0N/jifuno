@@ -1957,20 +1957,23 @@ export class CbeDatabase {
     return undefined;
   }
 
-  public upsertSubscription(sub: SubscriptionRecord): SubscriptionRecord {
+  // `persist: false` skips the fire-and-forget Postgres write so a caller can await it itself
+  // (see activateSubscriptionDurable). Default behaviour is unchanged.
+  public upsertSubscription(sub: SubscriptionRecord, opts?: { persist?: boolean }): SubscriptionRecord {
     if (!this.data.subscriptions) this.data.subscriptions = [];
+    const persist = opts?.persist !== false;
     const index = this.data.subscriptions.findIndex(s => s.id === sub.id || s.userId === sub.userId);
     if (index >= 0) {
       this.data.subscriptions[index] = { ...this.data.subscriptions[index], ...sub, updatedAt: new Date().toISOString() };
       this.save();
-      if (isPostgresPersistenceActive()) {
+      if (persist && isPostgresPersistenceActive()) {
         upsertSubscriptionToPostgres(this.data.subscriptions[index]).catch(err => console.warn('[CbeDatabase] Postgres subscription upsert warning:', err));
       }
       return this.data.subscriptions[index];
     } else {
       this.data.subscriptions.push(sub);
       this.save();
-      if (isPostgresPersistenceActive()) {
+      if (persist && isPostgresPersistenceActive()) {
         upsertSubscriptionToPostgres(sub).catch(err => console.warn('[CbeDatabase] Postgres subscription upsert warning:', err));
       }
       return sub;
@@ -1983,7 +1986,7 @@ export class CbeDatabase {
     studentIds: string[];
     referralBonusDays?: number;
     paymentId?: string;
-  }): SubscriptionRecord {
+  }, opts?: { persist?: boolean }): SubscriptionRecord {
     const plan = SUBSCRIPTION_PLANS[params.planId] || SUBSCRIPTION_PLANS.MONTHLY;
     const now = new Date();
     const durationDays = plan.durationDays + (params.referralBonusDays || 0);
@@ -2012,7 +2015,19 @@ export class CbeDatabase {
       updatedAt: now.toISOString()
     };
 
-    return this.upsertSubscription(record);
+    return this.upsertSubscription(record, opts);
+  }
+
+  /**
+   * Activate a subscription and WAIT for the Postgres write. On serverless hosts (Vercel) the
+   * function can be frozen as soon as the response is sent, so a fire-and-forget write may never
+   * land. `persisted` is false when Postgres is active but the write failed.
+   */
+  public async activateSubscriptionDurable(params: Parameters<CbeDatabase['activateSubscription']>[0]): Promise<{ record: SubscriptionRecord; persisted: boolean }> {
+    const record = this.activateSubscription(params, { persist: false });
+    if (!isPostgresPersistenceActive()) return { record, persisted: true };
+    const persisted = await upsertSubscriptionToPostgres(record);
+    return { record, persisted };
   }
 
   // --- Payment Transactions ---
@@ -2029,38 +2044,72 @@ export class CbeDatabase {
     return this.data.paymentTransactions.find(t => t.checkoutRequestId === checkoutRequestId);
   }
 
-  public recordPaymentTransaction(tx: PaymentTransaction): PaymentTransaction {
+  public recordPaymentTransaction(tx: PaymentTransaction, opts?: { persist?: boolean }): PaymentTransaction {
     if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
+    const persist = opts?.persist !== false;
     const index = this.data.paymentTransactions.findIndex(
       t => t.id === tx.id || t.checkoutRequestId === tx.checkoutRequestId
     );
     if (index >= 0) {
       this.data.paymentTransactions[index] = { ...this.data.paymentTransactions[index], ...tx };
       this.save();
-      if (isPostgresPersistenceActive()) {
+      if (persist && isPostgresPersistenceActive()) {
         insertPaymentTransactionToPostgres(this.data.paymentTransactions[index]).catch(err => console.warn('[CbeDatabase] Postgres payment upsert warning:', err));
       }
       return this.data.paymentTransactions[index];
     } else {
       this.data.paymentTransactions.push(tx);
       this.save();
-      if (isPostgresPersistenceActive()) {
+      if (persist && isPostgresPersistenceActive()) {
         insertPaymentTransactionToPostgres(tx).catch(err => console.warn('[CbeDatabase] Postgres payment insert warning:', err));
       }
       return tx;
     }
   }
 
-  public updatePaymentTransaction(id: string, updates: Partial<PaymentTransaction>): PaymentTransaction | undefined {
+  public updatePaymentTransaction(id: string, updates: Partial<PaymentTransaction>, opts?: { persist?: boolean }): PaymentTransaction | undefined {
     if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
     const tx = this.data.paymentTransactions.find(t => t.id === id || t.checkoutRequestId === id);
     if (!tx) return undefined;
     Object.assign(tx, updates);
     this.save();
-    if (isPostgresPersistenceActive()) {
+    if (opts?.persist !== false && isPostgresPersistenceActive()) {
       updatePaymentTransactionInPostgres(id, updates).catch(err => console.warn('[CbeDatabase] Postgres payment update warning:', err));
     }
     return tx;
+  }
+
+  /** Record a payment and WAIT for the Postgres write (see activateSubscriptionDurable). */
+  public async recordPaymentTransactionDurable(tx: PaymentTransaction): Promise<{ tx: PaymentTransaction; persisted: boolean }> {
+    const saved = this.recordPaymentTransaction(tx, { persist: false });
+    if (!isPostgresPersistenceActive()) return { tx: saved, persisted: true };
+    const persisted = await insertPaymentTransactionToPostgres(saved);
+    return { tx: saved, persisted };
+  }
+
+  /** Update a payment and WAIT for the Postgres write (see activateSubscriptionDurable). */
+  public async updatePaymentTransactionDurable(id: string, updates: Partial<PaymentTransaction>): Promise<{ tx: PaymentTransaction | undefined; persisted: boolean }> {
+    const tx = this.updatePaymentTransaction(id, updates, { persist: false });
+    if (!tx || !isPostgresPersistenceActive()) return { tx, persisted: true };
+    const persisted = await updatePaymentTransactionInPostgres(id, updates);
+    return { tx, persisted };
+  }
+
+  /**
+   * Merge a payment read from Postgres into this instance's memory (no write-back). Used because
+   * the STK push and Safaricom's callback can be served by different serverless instances.
+   */
+  public hydratePaymentTransaction(stored: PaymentTransaction): PaymentTransaction {
+    if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
+    const index = this.data.paymentTransactions.findIndex(
+      t => t.id === stored.id || t.checkoutRequestId === stored.checkoutRequestId
+    );
+    if (index >= 0) {
+      this.data.paymentTransactions[index] = { ...this.data.paymentTransactions[index], ...stored };
+      return this.data.paymentTransactions[index];
+    }
+    this.data.paymentTransactions.push(stored);
+    return stored;
   }
 
   // --- Freemium Access Control ---
