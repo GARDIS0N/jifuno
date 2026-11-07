@@ -783,6 +783,30 @@ async function upsertStudentProfileToPostgres(profile) {
 		return false;
 	}
 }
+async function fetchSubscriptionFromPostgres(userIdOrStudentId) {
+	if (!isPostgresPersistenceActive()) return null;
+	try {
+		const cleanId = userIdOrStudentId.startsWith("student-") ? userIdOrStudentId.replace("student-", "") : userIdOrStudentId;
+		const { data, error } = await supabaseServer.from("subscriptions").select("*").or(`parent_user_id.eq.${userIdOrStudentId},parent_user_id.eq.${cleanId},student_id.eq.${userIdOrStudentId},student_id.eq.${cleanId}`).order("created_at", { ascending: false }).limit(1).maybeSingle();
+		if (error || !data) return null;
+		return {
+			id: data.id,
+			userId: data.parent_user_id || data.student_id,
+			studentIds: data.student_id ? [data.student_id] : [],
+			planId: data.plan_id,
+			status: data.status,
+			startDate: data.start_date,
+			expiryDate: data.expiry_date,
+			gracePeriodExpiryDate: data.grace_period_end || data.expiry_date,
+			autoRenew: true,
+			createdAt: data.created_at,
+			updatedAt: data.updated_at
+		};
+	} catch (err) {
+		console.warn("[PostgresStore] Failed to fetch subscription:", err);
+		return null;
+	}
+}
 async function upsertSubscriptionToPostgres(sub) {
 	if (!isPostgresPersistenceActive()) return false;
 	try {
@@ -826,6 +850,32 @@ async function insertPaymentTransactionToPostgres(tx) {
 	} catch (err) {
 		console.warn("[PostgresStore] Failed to insert payment transaction:", err);
 		return false;
+	}
+}
+async function fetchPaymentTransactionByCheckoutId(checkoutRequestId) {
+	if (!isPostgresPersistenceActive()) return null;
+	try {
+		const { data, error } = await supabaseServer.from("payment_transactions").select("*").eq("checkout_request_id", checkoutRequestId).maybeSingle();
+		if (error || !data) return null;
+		return {
+			id: data.id,
+			checkoutRequestId: data.checkout_request_id,
+			merchantRequestId: data.merchant_request_id,
+			userId: data.user_id,
+			studentId: data.student_id,
+			planId: data.plan_id,
+			amountKes: data.amount_kes,
+			phoneNumber: data.phone_number,
+			status: data.status,
+			paymentMethod: data.payment_method || "MPESA",
+			mpesaReceiptNumber: data.mpesa_receipt_number || void 0,
+			failureReason: data.failure_reason || void 0,
+			createdAt: data.created_at,
+			completedAt: data.completed_at || void 0
+		};
+	} catch (err) {
+		console.warn("[PostgresStore] Failed to fetch transaction:", err);
+		return null;
 	}
 }
 async function updatePaymentTransactionInPostgres(id, updates) {
@@ -3001,8 +3051,9 @@ var CbeDatabase = class {
 			if (effectiveStatus === "ACTIVE" || effectiveStatus === "GRACE_PERIOD") return s;
 		}
 	}
-	upsertSubscription(sub) {
+	upsertSubscription(sub, opts) {
 		if (!this.data.subscriptions) this.data.subscriptions = [];
+		const persist = opts?.persist !== false;
 		const index = this.data.subscriptions.findIndex((s) => s.id === sub.id || s.userId === sub.userId);
 		if (index >= 0) {
 			this.data.subscriptions[index] = {
@@ -3011,16 +3062,16 @@ var CbeDatabase = class {
 				updatedAt: (/* @__PURE__ */ new Date()).toISOString()
 			};
 			this.save();
-			if (isPostgresPersistenceActive()) upsertSubscriptionToPostgres(this.data.subscriptions[index]).catch((err) => console.warn("[CbeDatabase] Postgres subscription upsert warning:", err));
+			if (persist && isPostgresPersistenceActive()) upsertSubscriptionToPostgres(this.data.subscriptions[index]).catch((err) => console.warn("[CbeDatabase] Postgres subscription upsert warning:", err));
 			return this.data.subscriptions[index];
 		} else {
 			this.data.subscriptions.push(sub);
 			this.save();
-			if (isPostgresPersistenceActive()) upsertSubscriptionToPostgres(sub).catch((err) => console.warn("[CbeDatabase] Postgres subscription upsert warning:", err));
+			if (persist && isPostgresPersistenceActive()) upsertSubscriptionToPostgres(sub).catch((err) => console.warn("[CbeDatabase] Postgres subscription upsert warning:", err));
 			return sub;
 		}
 	}
-	activateSubscription(params) {
+	activateSubscription(params, opts) {
 		const plan = SUBSCRIPTION_PLANS[params.planId] || SUBSCRIPTION_PLANS.MONTHLY;
 		const now = /* @__PURE__ */ new Date();
 		const durationDays = plan.durationDays + (params.referralBonusDays || 0);
@@ -3042,7 +3093,23 @@ var CbeDatabase = class {
 			createdAt: now.toISOString(),
 			updatedAt: now.toISOString()
 		};
-		return this.upsertSubscription(record);
+		return this.upsertSubscription(record, opts);
+	}
+	/**
+	* Activate a subscription and WAIT for the Postgres write. On serverless hosts (Vercel) the
+	* function can be frozen as soon as the response is sent, so a fire-and-forget write may never
+	* land. `persisted` is false when Postgres is active but the write failed.
+	*/
+	async activateSubscriptionDurable(params) {
+		const record = this.activateSubscription(params, { persist: false });
+		if (!isPostgresPersistenceActive()) return {
+			record,
+			persisted: true
+		};
+		return {
+			record,
+			persisted: await upsertSubscriptionToPostgres(record)
+		};
 	}
 	getPaymentTransactions(userId) {
 		if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
@@ -3053,8 +3120,9 @@ var CbeDatabase = class {
 		if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
 		return this.data.paymentTransactions.find((t) => t.checkoutRequestId === checkoutRequestId);
 	}
-	recordPaymentTransaction(tx) {
+	recordPaymentTransaction(tx, opts) {
 		if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
+		const persist = opts?.persist !== false;
 		const index = this.data.paymentTransactions.findIndex((t) => t.id === tx.id || t.checkoutRequestId === tx.checkoutRequestId);
 		if (index >= 0) {
 			this.data.paymentTransactions[index] = {
@@ -3062,23 +3130,64 @@ var CbeDatabase = class {
 				...tx
 			};
 			this.save();
-			if (isPostgresPersistenceActive()) insertPaymentTransactionToPostgres(this.data.paymentTransactions[index]).catch((err) => console.warn("[CbeDatabase] Postgres payment upsert warning:", err));
+			if (persist && isPostgresPersistenceActive()) insertPaymentTransactionToPostgres(this.data.paymentTransactions[index]).catch((err) => console.warn("[CbeDatabase] Postgres payment upsert warning:", err));
 			return this.data.paymentTransactions[index];
 		} else {
 			this.data.paymentTransactions.push(tx);
 			this.save();
-			if (isPostgresPersistenceActive()) insertPaymentTransactionToPostgres(tx).catch((err) => console.warn("[CbeDatabase] Postgres payment insert warning:", err));
+			if (persist && isPostgresPersistenceActive()) insertPaymentTransactionToPostgres(tx).catch((err) => console.warn("[CbeDatabase] Postgres payment insert warning:", err));
 			return tx;
 		}
 	}
-	updatePaymentTransaction(id, updates) {
+	updatePaymentTransaction(id, updates, opts) {
 		if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
 		const tx = this.data.paymentTransactions.find((t) => t.id === id || t.checkoutRequestId === id);
 		if (!tx) return void 0;
 		Object.assign(tx, updates);
 		this.save();
-		if (isPostgresPersistenceActive()) updatePaymentTransactionInPostgres(id, updates).catch((err) => console.warn("[CbeDatabase] Postgres payment update warning:", err));
+		if (opts?.persist !== false && isPostgresPersistenceActive()) updatePaymentTransactionInPostgres(id, updates).catch((err) => console.warn("[CbeDatabase] Postgres payment update warning:", err));
 		return tx;
+	}
+	/** Record a payment and WAIT for the Postgres write (see activateSubscriptionDurable). */
+	async recordPaymentTransactionDurable(tx) {
+		const saved = this.recordPaymentTransaction(tx, { persist: false });
+		if (!isPostgresPersistenceActive()) return {
+			tx: saved,
+			persisted: true
+		};
+		return {
+			tx: saved,
+			persisted: await insertPaymentTransactionToPostgres(saved)
+		};
+	}
+	/** Update a payment and WAIT for the Postgres write (see activateSubscriptionDurable). */
+	async updatePaymentTransactionDurable(id, updates) {
+		const tx = this.updatePaymentTransaction(id, updates, { persist: false });
+		if (!tx || !isPostgresPersistenceActive()) return {
+			tx,
+			persisted: true
+		};
+		return {
+			tx,
+			persisted: await updatePaymentTransactionInPostgres(id, updates)
+		};
+	}
+	/**
+	* Merge a payment read from Postgres into this instance's memory (no write-back). Used because
+	* the STK push and Safaricom's callback can be served by different serverless instances.
+	*/
+	hydratePaymentTransaction(stored) {
+		if (!this.data.paymentTransactions) this.data.paymentTransactions = [];
+		const index = this.data.paymentTransactions.findIndex((t) => t.id === stored.id || t.checkoutRequestId === stored.checkoutRequestId);
+		if (index >= 0) {
+			this.data.paymentTransactions[index] = {
+				...this.data.paymentTransactions[index],
+				...stored
+			};
+			return this.data.paymentTransactions[index];
+		}
+		this.data.paymentTransactions.push(stored);
+		return stored;
 	}
 	checkFreemiumAccess(studentId, subjectId, options) {
 		const sub = this.getSubscriptionForUser(studentId);
@@ -8408,6 +8517,57 @@ apiRouter.get("/subscriptions/freemium-status/:studentId", (req, res) => {
 	const status = cbeDb.checkFreemiumAccess(studentId, subjectId);
 	res.json(status);
 });
+/**
+* Look a payment up by Daraja checkout id. Postgres is the source of truth when active: the STK
+* push and Safaricom's callback can be served by different serverless instances, so this
+* instance's memory may not know the payment (or may hold a stale PENDING copy of it).
+*/
+async function loadPaymentTransaction(checkoutRequestId) {
+	if (isPostgresPersistenceActive()) {
+		const stored = await fetchPaymentTransactionByCheckoutId(checkoutRequestId);
+		if (stored) return cbeDb.hydratePaymentTransaction(stored);
+	}
+	return cbeDb.getTransactionByCheckoutId(checkoutRequestId);
+}
+/**
+* Decide which learner a subscription payment is for, and make sure the caller may pay for them.
+* Parents have no learner profile of their own, so without this a parent's payment fell through
+* to the demo learner.
+*/
+function resolvePaymentLearner(user, requestedStudentId) {
+	const demo = isDemoAuthEnabled();
+	if (requestedStudentId) {
+		const student = cbeDb.getStudentProfile(requestedStudentId);
+		if (!student) return {
+			error: "Learner not found",
+			status: 404
+		};
+		if (user.role !== "ADMIN" && !demo) {
+			const parentProfile = cbeDb.getParentProfile(user.id);
+			const isLinkedParent = user.role === "PARENT" && (student.parentUserId === user.id || Boolean(parentProfile?.childrenStudentIds.includes(requestedStudentId)));
+			const isSelf = user.id === student.userId || user.studentProfileId === requestedStudentId;
+			if (!isLinkedParent && !isSelf) return {
+				error: "Forbidden: you can only pay for your own learner or your linked child.",
+				status: 403
+			};
+		}
+		return { studentId: requestedStudentId };
+	}
+	if (user.role === "STUDENT" && user.studentProfileId) return { studentId: user.studentProfileId };
+	if (user.role === "PARENT") {
+		const children = cbeDb.getParentProfile(user.id)?.childrenStudentIds || [];
+		if (children.length === 1) return { studentId: children[0] };
+		if (children.length > 1) return {
+			error: "studentId is required: choose which child this subscription is for.",
+			status: 400
+		};
+	}
+	if (demo) return {};
+	return {
+		error: "No learner found for this payment. Add a child first, or pass studentId.",
+		status: 400
+	};
+}
 apiRouter.post("/payments/mpesa/stkpush", authRateLimiter, async (req, res) => {
 	try {
 		const user = resolveRequestUser(req);
@@ -8416,12 +8576,14 @@ apiRouter.post("/payments/mpesa/stkpush", authRateLimiter, async (req, res) => {
 		if (!phoneNumber || !planId) return res.status(400).json({ error: "Phone number and plan ID are required" });
 		const plan = SUBSCRIPTION_PLANS[planId];
 		if (!plan) return res.status(400).json({ error: `Invalid subscription plan: ${planId}` });
+		const learner = resolvePaymentLearner(user, studentId);
+		if ("error" in learner) return res.status(learner.status).json({ error: learner.error });
 		const stkRes = await darajaService.initiateStkPush({
 			phoneNumber,
 			amount: plan.priceKes,
 			planId,
 			userId: user.id,
-			studentId,
+			studentId: learner.studentId,
 			accountReference: "JifunoCBE",
 			transactionDesc: `${plan.name.en} Subscription`
 		});
@@ -8431,7 +8593,7 @@ apiRouter.post("/payments/mpesa/stkpush", authRateLimiter, async (req, res) => {
 			checkoutRequestId: stkRes.checkoutRequestId,
 			merchantRequestId: stkRes.merchantRequestId,
 			userId: user.id,
-			studentId: studentId || user.studentProfileId,
+			studentId: learner.studentId,
 			planId,
 			amountKes: plan.priceKes,
 			phoneNumber: darajaService.normalizePhoneNumber(phoneNumber),
@@ -8439,7 +8601,13 @@ apiRouter.post("/payments/mpesa/stkpush", authRateLimiter, async (req, res) => {
 			paymentMethod: "MPESA",
 			createdAt: (/* @__PURE__ */ new Date()).toISOString()
 		};
-		cbeDb.recordPaymentTransaction(transaction);
+		const { persisted } = await cbeDb.recordPaymentTransactionDurable(transaction);
+		if (!persisted) sendSystemAlert({
+			level: "ERROR",
+			title: "M-Pesa transaction not saved",
+			message: `STK push ${stkRes.checkoutRequestId} was sent but the payment row could not be written to Postgres. The callback may not find it.`,
+			dedupeKey: `tx-not-saved-${stkRes.checkoutRequestId}`
+		});
 		return res.json({
 			success: true,
 			checkoutRequestId: stkRes.checkoutRequestId,
@@ -8476,7 +8644,7 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 		}
 		const callbackData = req.body;
 		const parsed = darajaService.parseCallback(callbackData);
-		const tx = cbeDb.getTransactionByCheckoutId(parsed.checkoutRequestId);
+		const tx = await loadPaymentTransaction(parsed.checkoutRequestId);
 		if (!tx) {
 			if (parsed.isSuccessful) sendSystemAlert({
 				level: "ERROR",
@@ -8495,7 +8663,7 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 		});
 		if (parsed.isSuccessful) {
 			if (parsed.amount !== void 0 && Math.round(parsed.amount) !== Math.round(tx.amountKes)) {
-				cbeDb.updatePaymentTransaction(tx.id, {
+				await cbeDb.updatePaymentTransactionDurable(tx.id, {
 					status: "FAILED",
 					failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount}`,
 					rawCallback: callbackData
@@ -8511,17 +8679,35 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 					ResultDesc: "Rejected (Amount Mismatch)"
 				});
 			}
-			cbeDb.updatePaymentTransaction(tx.id, {
+			if (tx.studentId || isDemoAuthEnabled()) {
+				const { persisted } = await cbeDb.activateSubscriptionDurable({
+					userId: tx.userId,
+					planId: tx.planId,
+					studentIds: tx.studentId ? [tx.studentId] : [],
+					paymentId: tx.id
+				});
+				if (!persisted) sendSystemAlert({
+					level: "ERROR",
+					title: "Subscription not saved",
+					message: `Payment ${tx.id} succeeded but the subscription could not be written to Postgres. Check it manually.`,
+					dedupeKey: `sub-not-saved-${tx.id}`
+				});
+			} else sendSystemAlert({
+				level: "ERROR",
+				title: "Paid M-Pesa transaction has no learner",
+				message: `Payment ${tx.id} (receipt ${parsed.mpesaReceiptNumber || "UNKNOWN"}) succeeded but has no learner attached. Subscription NOT activated - resolve manually.`,
+				dedupeKey: `no-learner-${tx.id}`
+			});
+			if (!(await cbeDb.updatePaymentTransactionDurable(tx.id, {
 				status: "SUCCESS",
 				mpesaReceiptNumber: parsed.mpesaReceiptNumber,
 				completedAt: (/* @__PURE__ */ new Date()).toISOString(),
 				rawCallback: callbackData
-			});
-			cbeDb.activateSubscription({
-				userId: tx.userId,
-				planId: tx.planId,
-				studentIds: tx.studentId ? [tx.studentId] : [],
-				paymentId: tx.id
+			})).persisted) sendSystemAlert({
+				level: "ERROR",
+				title: "Payment status not saved",
+				message: `Payment ${tx.id} succeeded but its SUCCESS status could not be written to Postgres.`,
+				dedupeKey: `status-not-saved-${tx.id}`
 			});
 			sendSystemAlert({
 				level: "INFO",
@@ -8529,7 +8715,7 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 				message: `M-Pesa payment of KES ${parsed.amount} received. Receipt: ${parsed.mpesaReceiptNumber}`,
 				dedupeKey: `mpesa-${parsed.mpesaReceiptNumber}`
 			});
-		} else cbeDb.updatePaymentTransaction(tx.id, {
+		} else await cbeDb.updatePaymentTransactionDurable(tx.id, {
 			status: "FAILED",
 			failureReason: parsed.resultDesc,
 			rawCallback: callbackData
@@ -8546,11 +8732,14 @@ apiRouter.post("/payments/mpesa/callback", async (req, res) => {
 		});
 	}
 });
-apiRouter.get("/payments/status/:checkoutRequestId", (req, res) => {
-	const checkoutRequestId = paramStr(req.params.checkoutRequestId);
-	const tx = cbeDb.getTransactionByCheckoutId(checkoutRequestId);
+apiRouter.get("/payments/status/:checkoutRequestId", async (req, res) => {
+	const tx = await loadPaymentTransaction(paramStr(req.params.checkoutRequestId));
 	if (!tx) return res.status(404).json({ error: "Transaction not found" });
-	const sub = tx.status === "SUCCESS" ? cbeDb.getSubscriptionForUser(tx.userId) : null;
+	let sub = tx.status === "SUCCESS" ? cbeDb.getSubscriptionForUser(tx.userId) : null;
+	if (tx.status === "SUCCESS" && !sub && isPostgresPersistenceActive()) {
+		const stored = await fetchSubscriptionFromPostgres(tx.userId);
+		if (stored) sub = cbeDb.upsertSubscription(stored, { persist: false });
+	}
 	return res.json({
 		status: tx.status,
 		checkoutRequestId: tx.checkoutRequestId,
