@@ -50,6 +50,7 @@ import {
 } from './ai/scheduledGenerationJob.js';
 import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
+import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 
 export const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
@@ -2053,6 +2054,56 @@ apiRouter.get('/subscriptions/freemium-status/:studentId', (req: Request, res: R
   res.json(status);
 });
 
+
+/**
+ * Look a payment up by Daraja checkout id. Postgres is the source of truth when active: the STK
+ * push and Safaricom's callback can be served by different serverless instances, so this
+ * instance's memory may not know the payment (or may hold a stale PENDING copy of it).
+ */
+async function loadPaymentTransaction(checkoutRequestId: string): Promise<PaymentTransaction | undefined> {
+  if (isPostgresPersistenceActive()) {
+    const stored = await fetchPaymentTransactionByCheckoutId(checkoutRequestId);
+    if (stored) return cbeDb.hydratePaymentTransaction(stored);
+  }
+  return cbeDb.getTransactionByCheckoutId(checkoutRequestId);
+}
+
+/**
+ * Decide which learner a subscription payment is for, and make sure the caller may pay for them.
+ * Parents have no learner profile of their own, so without this a parent's payment fell through
+ * to the demo learner.
+ */
+function resolvePaymentLearner(
+  user: User,
+  requestedStudentId?: string
+): { studentId?: string } | { error: string; status: number } {
+  const demo = isDemoAuthEnabled();
+
+  if (requestedStudentId) {
+    const student = cbeDb.getStudentProfile(requestedStudentId);
+    if (!student) return { error: 'Learner not found', status: 404 };
+    if (user.role !== 'ADMIN' && !demo) {
+      const parentProfile = cbeDb.getParentProfile(user.id);
+      const isLinkedParent =
+        user.role === 'PARENT' &&
+        (student.parentUserId === user.id || Boolean(parentProfile?.childrenStudentIds.includes(requestedStudentId)));
+      const isSelf = user.id === student.userId || user.studentProfileId === requestedStudentId;
+      if (!isLinkedParent && !isSelf) {
+        return { error: 'Forbidden: you can only pay for your own learner or your linked child.', status: 403 };
+      }
+    }
+    return { studentId: requestedStudentId };
+  }
+
+  if (user.role === 'STUDENT' && user.studentProfileId) return { studentId: user.studentProfileId };
+  if (user.role === 'PARENT') {
+    const children = cbeDb.getParentProfile(user.id)?.childrenStudentIds || [];
+    if (children.length === 1) return { studentId: children[0] };
+    if (children.length > 1) return { error: 'studentId is required: choose which child this subscription is for.', status: 400 };
+  }
+  if (demo) return {};
+  return { error: 'No learner found for this payment. Add a child first, or pass studentId.', status: 400 };
+}
 // 4. Initiate Safaricom Daraja M-Pesa STK Push
 apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, res: Response) => {
   try {
@@ -2075,12 +2126,17 @@ apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, 
       return res.status(400).json({ error: `Invalid subscription plan: ${planId}` });
     }
 
+    const learner = resolvePaymentLearner(user, studentId);
+    if ('error' in learner) {
+      return res.status(learner.status).json({ error: learner.error });
+    }
+
     const stkRes = await darajaService.initiateStkPush({
       phoneNumber,
       amount: plan.priceKes,
       planId,
       userId: user.id,
-      studentId,
+      studentId: learner.studentId,
       accountReference: 'JifunoCBE',
       transactionDesc: `${plan.name.en} Subscription`
     });
@@ -2094,7 +2150,7 @@ apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, 
       checkoutRequestId: stkRes.checkoutRequestId,
       merchantRequestId: stkRes.merchantRequestId,
       userId: user.id,
-      studentId: studentId || user.studentProfileId,
+      studentId: learner.studentId,
       planId,
       amountKes: plan.priceKes,
       phoneNumber: darajaService.normalizePhoneNumber(phoneNumber),
@@ -2103,7 +2159,16 @@ apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, 
       createdAt: new Date().toISOString()
     };
 
-    cbeDb.recordPaymentTransaction(transaction);
+    // Await the write: the callback may land on another instance that can only see Postgres.
+    const { persisted } = await cbeDb.recordPaymentTransactionDurable(transaction);
+    if (!persisted) {
+      sendSystemAlert({
+        level: 'ERROR',
+        title: 'M-Pesa transaction not saved',
+        message: `STK push ${stkRes.checkoutRequestId} was sent but the payment row could not be written to Postgres. The callback may not find it.`,
+        dedupeKey: `tx-not-saved-${stkRes.checkoutRequestId}`
+      });
+    }
 
     return res.json({
       success: true,
@@ -2145,7 +2210,7 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
     const callbackData = req.body;
     const parsed = darajaService.parseCallback(callbackData);
 
-    const tx = cbeDb.getTransactionByCheckoutId(parsed.checkoutRequestId);
+    const tx = await loadPaymentTransaction(parsed.checkoutRequestId);
 
     // If successful callback has no matching transaction, raise an ERROR alert and do not credit anything
     if (!tx) {
@@ -2168,7 +2233,7 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
     if (parsed.isSuccessful) {
       // Verify amount matches expected plan price
       if (parsed.amount !== undefined && Math.round(parsed.amount) !== Math.round(tx.amountKes)) {
-        cbeDb.updatePaymentTransaction(tx.id, {
+        await cbeDb.updatePaymentTransactionDurable(tx.id, {
           status: 'FAILED',
           failureReason: `Amount mismatch: expected KES ${tx.amountKes}, received KES ${parsed.amount}`,
           rawCallback: callbackData
@@ -2184,21 +2249,48 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
         return res.json({ ResultCode: 0, ResultDesc: 'Rejected (Amount Mismatch)' });
       }
 
-      // Valid payment: update status and activate subscription
-      cbeDb.updatePaymentTransaction(tx.id, {
+      // Valid payment. Activate the subscription FIRST and wait for it, then settle the payment:
+      // if this instance dies in between, the payment is still PENDING and a retried callback
+      // finishes the job, instead of a SUCCESS payment with no subscription.
+      if (tx.studentId || isDemoAuthEnabled()) {
+        const { persisted } = await cbeDb.activateSubscriptionDurable({
+          userId: tx.userId,
+          planId: tx.planId,
+          studentIds: tx.studentId ? [tx.studentId] : [],
+          paymentId: tx.id
+        });
+        if (!persisted) {
+          sendSystemAlert({
+            level: 'ERROR',
+            title: 'Subscription not saved',
+            message: `Payment ${tx.id} succeeded but the subscription could not be written to Postgres. Check it manually.`,
+            dedupeKey: `sub-not-saved-${tx.id}`
+          });
+        }
+      } else {
+        // Never fall back to a demo learner: the customer has paid, so flag it for a human.
+        sendSystemAlert({
+          level: 'ERROR',
+          title: 'Paid M-Pesa transaction has no learner',
+          message: `Payment ${tx.id} (receipt ${parsed.mpesaReceiptNumber || 'UNKNOWN'}) succeeded but has no learner attached. Subscription NOT activated - resolve manually.`,
+          dedupeKey: `no-learner-${tx.id}`
+        });
+      }
+
+      const settled = await cbeDb.updatePaymentTransactionDurable(tx.id, {
         status: 'SUCCESS',
         mpesaReceiptNumber: parsed.mpesaReceiptNumber,
         completedAt: new Date().toISOString(),
         rawCallback: callbackData
       });
-
-      // Activate / Extend Subscription
-      cbeDb.activateSubscription({
-        userId: tx.userId,
-        planId: tx.planId,
-        studentIds: tx.studentId ? [tx.studentId] : [],
-        paymentId: tx.id
-      });
+      if (!settled.persisted) {
+        sendSystemAlert({
+          level: 'ERROR',
+          title: 'Payment status not saved',
+          message: `Payment ${tx.id} succeeded but its SUCCESS status could not be written to Postgres.`,
+          dedupeKey: `status-not-saved-${tx.id}`
+        });
+      }
 
       // Alert with NO parent phone number
       sendSystemAlert({
@@ -2208,7 +2300,7 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
         dedupeKey: `mpesa-${parsed.mpesaReceiptNumber}`
       });
     } else {
-      cbeDb.updatePaymentTransaction(tx.id, {
+      await cbeDb.updatePaymentTransactionDurable(tx.id, {
         status: 'FAILED',
         failureReason: parsed.resultDesc,
         rawCallback: callbackData
@@ -2223,14 +2315,19 @@ apiRouter.post('/payments/mpesa/callback', async (req: Request, res: Response) =
 });
 
 // 6. Polling: Check transaction status (never trust client)
-apiRouter.get('/payments/status/:checkoutRequestId', (req: Request, res: Response) => {
+apiRouter.get('/payments/status/:checkoutRequestId', async (req: Request, res: Response) => {
   const checkoutRequestId = paramStr(req.params.checkoutRequestId);
-  const tx = cbeDb.getTransactionByCheckoutId(checkoutRequestId);
+  const tx = await loadPaymentTransaction(checkoutRequestId);
   if (!tx) {
     return res.status(404).json({ error: 'Transaction not found' });
   }
 
-  const sub = tx.status === 'SUCCESS' ? cbeDb.getSubscriptionForUser(tx.userId) : null;
+  let sub = tx.status === 'SUCCESS' ? cbeDb.getSubscriptionForUser(tx.userId) : null;
+  if (tx.status === 'SUCCESS' && !sub && isPostgresPersistenceActive()) {
+    // The callback may have been served by another instance; pick the subscription up from Postgres.
+    const stored = await fetchSubscriptionFromPostgres(tx.userId);
+    if (stored) sub = cbeDb.upsertSubscription(stored, { persist: false });
+  }
 
   return res.json({
     status: tx.status,
