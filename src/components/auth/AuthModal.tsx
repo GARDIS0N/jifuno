@@ -6,6 +6,9 @@ import { AVATARS } from '../../utils/avatars.js';
 import { PasswordResetFlow } from './PasswordResetFlow.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
+import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
+import { friendlyAuthError } from '../../utils/authMessages.js';
+import { ArrowRight, BookOpen, KeyRound, LogOut, X } from 'lucide-react';
 
 interface Props {
   isOpen: boolean;
@@ -59,7 +62,7 @@ export const AuthModal: React.FC<Props> = ({
       onAuthSuccess(res.user);
       onClose();
     } catch (err: any) {
-      setErrorMsg(err.message || 'Failed to switch role');
+      setErrorMsg('That demo account is not available.');
     } finally {
       setLoading(false);
     }
@@ -98,7 +101,7 @@ export const AuthModal: React.FC<Props> = ({
         });
 
         if (sbError) {
-          setErrorMsg(sbError.message || 'Registration failed');
+          setErrorMsg(friendlyAuthError(sbError, 'signup'));
           return;
         }
 
@@ -134,7 +137,7 @@ export const AuthModal: React.FC<Props> = ({
       onAuthSuccess(res.user);
       onClose();
     } catch (err: any) {
-      setErrorMsg(err.message || 'Registration failed');
+      setErrorMsg(friendlyAuthError(err, 'signup'));
     } finally {
       setLoading(false);
     }
@@ -154,7 +157,7 @@ export const AuthModal: React.FC<Props> = ({
       if (isSupabaseConfigured() && password.trim().length >= 6) {
         const { data: sbData, error: sbError } = await signInWithEmail(email.trim(), password.trim());
         if (sbError) {
-          setErrorMsg(sbError.message || 'Login failed. Please verify credentials.');
+          setErrorMsg(friendlyAuthError(sbError, 'signin'));
           return;
         }
 
@@ -172,22 +175,22 @@ export const AuthModal: React.FC<Props> = ({
       onAuthSuccess(res.user);
       onClose();
     } catch (err: any) {
-      setErrorMsg(err.message || 'Login failed');
+      setErrorMsg(friendlyAuthError(err, 'signin'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in overflow-y-auto">
       <div className="bg-slate-900 border-2 border-emerald-500/50 rounded-3xl p-6 w-full max-w-lg shadow-2xl space-y-5 my-6">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-emerald-900/60 pb-3">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">🦁</span>
+            <BookOpen className="w-6 h-6 text-emerald-400" aria-hidden="true" />
             <div>
               <h3 className="text-lg font-black text-white">Welcome to Jifuno</h3>
-              <p className="text-xs text-emerald-400">Start your Jifuno journey • Learn. Play. Level Up.</p>
+              <p className="text-xs text-emerald-400">Learn. Play. Level Up.</p>
             </div>
           </div>
           <button
@@ -196,9 +199,10 @@ export const AuthModal: React.FC<Props> = ({
               sound.playClick();
               onClose();
             }}
+            aria-label="Close"
             className="text-gray-400 hover:text-white font-bold"
           >
-            ✕
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -222,15 +226,17 @@ export const AuthModal: React.FC<Props> = ({
           >
             New Student Sign Up
           </button>
-          <button
-            type="button"
-            onClick={() => setMode('QUICK_SWITCH')}
-            className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'QUICK_SWITCH' ? 'bg-emerald-600 text-white' : 'text-gray-400 hover:text-white'
-            }`}
-          >
-            Demo Accounts
-          </button>
+          {DEMO_MODE_ENABLED && (
+            <button
+              type="button"
+              onClick={() => setMode('QUICK_SWITCH')}
+              className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${
+                mode === 'QUICK_SWITCH' ? 'bg-emerald-600 text-white' : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              Demo Accounts
+            </button>
+          )}
         </div>
 
         {errorMsg && (
@@ -240,7 +246,7 @@ export const AuthModal: React.FC<Props> = ({
         )}
 
         {/* Mode 1: Quick Role Switcher for Test / Demo */}
-        {mode === 'QUICK_SWITCH' && (
+        {DEMO_MODE_ENABLED && mode === 'QUICK_SWITCH' && (
           <div className="space-y-3">
             <p className="text-xs text-gray-400">
               Select any pre-configured Kenyan CBE demo persona to test that role's complete experience:
@@ -331,7 +337,7 @@ export const AuthModal: React.FC<Props> = ({
                   }}
                   className="w-full py-2.5 rounded-xl border border-rose-500/40 hover:bg-rose-950/40 text-rose-300 font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
-                  <span>🚪</span>
+                  <LogOut className="w-4 h-4" aria-hidden="true" />
                   <span>Log Out to Welcome Screen / Ondoka</span>
                 </button>
               </div>
@@ -493,9 +499,9 @@ export const AuthModal: React.FC<Props> = ({
             <button
               type="submit"
               disabled={loading || !agreedToTerms}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm shadow-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              START YOUR JIFUNO JOURNEY 🚀
+              Create my account
             </button>
           </form>
         )}
@@ -553,7 +559,7 @@ export const AuthModal: React.FC<Props> = ({
               disabled={loading}
               className="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-xl transition-all cursor-pointer"
             >
-              LOG IN TO JIFUNO ➔
+              Log in
             </button>
 
             <button
@@ -579,8 +585,9 @@ export const AuthModal: React.FC<Props> = ({
               }}
               className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center justify-center gap-1.5 mx-auto cursor-pointer hover:underline"
             >
-              <span>🔑</span>
-              <span>Open Dedicated Log In Page ➔</span>
+              <KeyRound className="w-4 h-4" aria-hidden="true" />
+              <span>Open the full log in page</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
         )}

@@ -116,7 +116,7 @@ async function runTestSuite() {
     'AdminLoginPage contains the specified supporting copy'
   );
   check(
-    adminLoginSource.includes('Administrator accounts cannot be registered publicly'),
+    adminLoginSource.includes('Administrator access is restricted. To request access, contact the Jifuno Super Administrator.'),
     'AdminLoginPage explicitly blocks public administrator registration'
   );
   check(
