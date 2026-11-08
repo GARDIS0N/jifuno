@@ -9,6 +9,9 @@ import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../se
 import { PasswordResetFlow } from './PasswordResetFlow.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
+import { friendlyAuthError } from '../../utils/authMessages.js';
+import { JifunoLogo } from '../common/JifunoLogo.js';
+import { ArrowRight, BookOpen, CircleCheck, Lock, Mail, ShieldCheck, Smartphone, TriangleAlert } from 'lucide-react';
 
 interface Props {
   currentUser: User | null;
@@ -201,7 +204,7 @@ export const LoginPage: React.FC<Props> = ({
             }
           }
           sound.playIncorrect();
-          setErrorMsg(sbError.message || 'Login failed. Please verify credentials.');
+          setErrorMsg(friendlyAuthError(sbError, 'signin'));
           return;
         }
 
@@ -237,11 +240,11 @@ export const LoginPage: React.FC<Props> = ({
         }, 400);
       } else {
         sound.playIncorrect();
-        setErrorMsg('Invalid login credentials or Supabase authentication not configured.');
+        setErrorMsg(friendlyAuthError(null, 'signin'));
       }
     } catch (err: any) {
       sound.playIncorrect();
-      setErrorMsg(err.message || 'Login failed. Please verify credentials.');
+      setErrorMsg(friendlyAuthError(err, 'signin'));
     } finally {
       setLoading(false);
     }
@@ -293,7 +296,7 @@ export const LoginPage: React.FC<Props> = ({
 
         if (sbError) {
           sound.playIncorrect();
-          setErrorMsg(sbError.message || 'Sign up failed. Please try again.');
+          setErrorMsg(friendlyAuthError(sbError, 'signup'));
           return;
         }
 
@@ -337,7 +340,7 @@ export const LoginPage: React.FC<Props> = ({
       }, 500);
     } catch (err: any) {
       sound.playIncorrect();
-      setErrorMsg(err.message || 'Sign up failed. Please try again.');
+      setErrorMsg(friendlyAuthError(err, 'signup'));
     } finally {
       setLoading(false);
     }
@@ -346,11 +349,9 @@ export const LoginPage: React.FC<Props> = ({
   return (
     <div className="min-h-screen bg-slate-950 text-gray-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
       {/* Top Navbar */}
-      <header className="border-b border-emerald-900/60 bg-slate-950/90 backdrop-blur-md px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="border-b border-emerald-900/60 bg-slate-950 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-2xl shadow-lg shadow-emerald-950/60">
-            🇰🇪
-          </div>
+          <JifunoLogo size="md" />
           <div>
             <div className="flex items-center gap-2">
               <span className="text-lg font-black text-white tracking-tight">Jifuno</span>
@@ -371,8 +372,8 @@ export const LoginPage: React.FC<Props> = ({
             }}
             className="text-xs font-bold px-3.5 py-1.5 rounded-xl border border-emerald-800/80 hover:border-emerald-500 bg-slate-900 text-emerald-300 hover:text-white transition-all cursor-pointer flex items-center gap-1.5"
           >
-            <span>⚡</span>
-            <span>Explore as Guest →</span>
+            <span>Explore as Guest</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         )}
       </header>
@@ -388,7 +389,7 @@ export const LoginPage: React.FC<Props> = ({
               transition={springTransition}
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/40 border border-emerald-500/40 text-emerald-300 text-xs font-semibold shadow-inner"
             >
-              <span>🇰🇪</span>
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Kenyan Competency-Based Education (CBE)</span>
             </motion.div>
 
@@ -405,7 +406,7 @@ export const LoginPage: React.FC<Props> = ({
             initial={reducedMotion ? {} : { y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={springTransition}
-            className="flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-slate-900/80 to-slate-950 border border-emerald-500/30 shadow-lg"
+            className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-950/60 border border-emerald-500/30"
           >
             <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-2xl shrink-0">
               🦉
@@ -422,7 +423,7 @@ export const LoginPage: React.FC<Props> = ({
           </motion.div>
 
           {/* Main Card with Tabs */}
-          <div className="bg-slate-900/90 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm space-y-6">
+          <div className="bg-slate-900/90 border-2 border-emerald-500/40 rounded-3xl p-5 sm:p-7 shadow-xl space-y-6">
             {/* Tab Navigation */}
             <div className={`grid ${DEMO_MODE_ENABLED ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 p-1 bg-slate-950 rounded-2xl border border-gray-800`}>
               <button
@@ -438,7 +439,7 @@ export const LoginPage: React.FC<Props> = ({
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                🔑 Log In
+                Log In
               </button>
               <button
                 type="button"
@@ -453,7 +454,7 @@ export const LoginPage: React.FC<Props> = ({
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                ✨ Sign Up
+                Sign Up
               </button>
               {DEMO_MODE_ENABLED && (
                 <button
@@ -469,7 +470,7 @@ export const LoginPage: React.FC<Props> = ({
                       : 'text-gray-400 hover:text-white'
                   }`}
                 >
-                  ⚡ 1-Tap Demo
+                  Demo accounts
                 </button>
               )}
             </div>
@@ -477,13 +478,13 @@ export const LoginPage: React.FC<Props> = ({
             {/* Notifications */}
             {errorMsg && (
               <div className="p-3 bg-red-950/60 border border-red-500/50 rounded-2xl text-xs text-red-300 flex items-center gap-2">
-                <span>⚠️</span>
+                <TriangleAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{errorMsg}</span>
               </div>
             )}
             {successMsg && (
               <div className="p-3 bg-emerald-950/60 border border-emerald-500/50 rounded-2xl text-xs text-emerald-300 flex items-center gap-2">
-                <span>🎉</span>
+                <CircleCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{successMsg}</span>
               </div>
             )}
@@ -549,7 +550,7 @@ export const LoginPage: React.FC<Props> = ({
                         : 'text-gray-400 hover:text-white'
                     }`}
                   >
-                    <span>📱</span>
+                    <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Parent Phone & PIN</span>
                   </button>
                   <button
@@ -565,7 +566,7 @@ export const LoginPage: React.FC<Props> = ({
                         : 'text-gray-400 hover:text-white'
                     }`}
                   >
-                    <span>✉️</span>
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Email & Password</span>
                   </button>
                 </div>
@@ -627,14 +628,14 @@ export const LoginPage: React.FC<Props> = ({
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.98] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {loading ? (
                         <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                       ) : (
                         <>
                           <span>LOG IN WITH PHONE & PIN</span>
-                          <span>➔</span>
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </>
                       )}
                     </button>
@@ -661,11 +662,12 @@ export const LoginPage: React.FC<Props> = ({
                         required
                         value={loginEmail}
                         onChange={e => setLoginEmail(e.target.value)}
-                        placeholder="e.g. amina@jifuno.ke"
+                        placeholder="you@example.com"
                         className="w-full px-4 py-3 rounded-2xl bg-slate-950 border border-emerald-900/60 focus:border-emerald-500 text-white text-sm outline-none transition-all placeholder:text-gray-600"
                       />
+                      {DEMO_MODE_ENABLED && (
                       <div className="flex items-center gap-2 text-[11px] text-gray-500">
-                        <span>💡 Quick tip: Use</span>
+                        <span>Demo accounts:</span>
                         <button
                           type="button"
                           onClick={() => setLoginEmail('amina@jifuno.ke')}
@@ -682,6 +684,7 @@ export const LoginPage: React.FC<Props> = ({
                           teacher@jifuno.ke
                         </button>
                       </div>
+                      )}
                     </div>
 
                     <div className="space-y-1.5">
@@ -730,14 +733,14 @@ export const LoginPage: React.FC<Props> = ({
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.98] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                      className="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {loading ? (
                         <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                       ) : (
                         <>
                           <span>LOG IN TO JIFUNO</span>
-                          <span>➔</span>
+                          <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </>
                       )}
                     </button>
@@ -757,9 +760,9 @@ export const LoginPage: React.FC<Props> = ({
                       onChange={e => setSignUpRole(e.target.value as UserRole)}
                       className="w-full px-3.5 py-2.5 rounded-2xl bg-slate-950 border border-emerald-900/60 text-white text-xs outline-none"
                     >
-                      <option value="STUDENT">🎓 Student / Learner</option>
-                      <option value="PARENT">👨‍👩‍👧 Parent / Guardian</option>
-                      <option value="TEACHER">👨‍🏫 Teacher / Educator</option>
+                      <option value="STUDENT">Student / Learner</option>
+                      <option value="PARENT">Parent / Guardian</option>
+                      {DEMO_MODE_ENABLED && <option value="TEACHER">Teacher / Educator</option>}
                     </select>
                   </div>
 
@@ -921,13 +924,13 @@ export const LoginPage: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={loading || !agreedToTerms}
-                  className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/20 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+                  className="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm tracking-wide transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
                 >
                   {loading ? (
                     <div className="w-5 h-5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <>
-                      <span>START YOUR JIFUNO JOURNEY 🚀</span>
+                      <span>Create my account</span>
                     </>
                   )}
                 </button>
@@ -938,20 +941,20 @@ export const LoginPage: React.FC<Props> = ({
           {/* Child Safety & Educational Features Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 text-center text-xs text-gray-400">
             <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-gray-800 flex items-center justify-center gap-1.5">
-              <span>🔒</span>
-              <span>100% Kid Safe</span>
+              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Parent-gated settings</span>
             </div>
             <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-gray-800 flex items-center justify-center gap-1.5">
-              <span>📚</span>
-              <span>CBC Aligned</span>
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>CBC aligned</span>
             </div>
             <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-gray-800 flex items-center justify-center gap-1.5">
-              <span>📱</span>
-              <span>Low-Data Ready</span>
+              <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Low-data ready</span>
             </div>
             <div className="p-2.5 rounded-2xl bg-slate-900/50 border border-emerald-900/40 text-emerald-300 flex items-center justify-center gap-1.5">
-              <span>🛡️</span>
-              <span>Safe & Private</span>
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Private by design</span>
             </div>
           </div>
         </div>

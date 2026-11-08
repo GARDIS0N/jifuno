@@ -53,6 +53,22 @@ import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 
+// Internal errors are logged for operators and never echoed to callers. A raw message can carry
+// database, provider or file-system details that ordinary users should not see.
+function sendServerError(res: Response, err: unknown, fallback = 'Something went wrong. Please try again.') {
+  console.error('[api] request failed:', err);
+  return res.status(500).json({ error: fallback });
+}
+
+// Public sign-up can only create learner or parent accounts. Teacher access is provisioned by Jifuno
+// staff, and administrator access by the Super Administrator, so neither is a value a caller can pick.
+const PUBLIC_SIGNUP_ROLES: UserRole[] = ['STUDENT', 'PARENT'];
+function isAllowedSignupRole(role: unknown): role is UserRole {
+  if (typeof role !== 'string') return false;
+  if (PUBLIC_SIGNUP_ROLES.includes(role as UserRole)) return true;
+  return role === 'TEACHER' && isDemoAuthEnabled();
+}
+
 export const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
 
 export const apiRouter = express.Router();
@@ -191,6 +207,10 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
     return res.status(400).json({ error: 'Name and email are required' });
   }
 
+  if (!isAllowedSignupRole(role)) {
+    return res.status(400).json({ error: 'This account type is not available for sign-up.' });
+  }
+
   // Optional parent recovery details (sent by the onboarding handoff)
   let cleanParentPhone: string | undefined;
   let parentPinHash: string | undefined;
@@ -217,7 +237,11 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
   // If already authenticated via Supabase in this request, update in-memory user
   if (req.user) {
     req.user.name = name;
-    req.user.role = role as UserRole;
+    // The role resolved from the verified session is authoritative. Register never changes it
+    // for privileged accounts.
+    if (req.user.role !== 'ADMIN' && req.user.role !== 'TEACHER') {
+      req.user.role = role as UserRole;
+    }
     req.user.avatar = avatar;
     req.user.consentAgreedAt = consentAgreedAt;
     req.user.consentVersion = resolvedConsentVersion;
@@ -472,7 +496,7 @@ apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: R
     });
   } catch (error: any) {
     console.error('[Session Submission Error]:', error);
-    return res.status(500).json({ error: error.message || 'Submission failed' });
+    return sendServerError(res, error, 'Submission failed');
   }
 });
 
@@ -564,7 +588,7 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
       mistakeRecovery
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message || 'Check answer failed' });
+    return sendServerError(res, err, 'Check answer failed');
   }
 });
 
@@ -590,7 +614,7 @@ apiRouter.post('/attempts/log', async (req: Request, res: Response) => {
 
     return res.json({ success: true });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -630,7 +654,7 @@ apiRouter.post('/reports', async (req: Request, res: Response) => {
       }
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -655,7 +679,7 @@ apiRouter.get('/learning/recommended-lesson', async (req: Request, res: Response
 
     return res.json({ success: true, recommendation });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -711,7 +735,7 @@ apiRouter.get('/learning/adaptive-questions', (req: Request, res: Response) => {
       items: safeQuestions
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -729,7 +753,7 @@ apiRouter.post('/learning/diagnostic-baseline', (req: Request, res: Response) =>
     });
     return res.json({ success: true, evaluation });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -739,7 +763,7 @@ apiRouter.get('/curriculum/coverage-report', (_req: Request, res: Response) => {
     const report = generateCurriculumCoverageReport();
     return res.json({ success: true, report });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -764,7 +788,7 @@ apiRouter.get('/learning/review-queue', async (req: Request, res: Response) => {
     const localDue = getDueReviewItems(cbeDb.getReviewQueue(learnerId));
     return res.json({ success: true, items: localDue });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -792,7 +816,7 @@ apiRouter.post('/learning/process-review', async (req: Request, res: Response) =
 
     return res.json({ success: true, updated: true, item: localItem });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -855,7 +879,7 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
       deleted_at: new Date().toISOString()
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -890,7 +914,7 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
       message: 'Anonymous progress merged successfully'
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -1102,7 +1126,7 @@ apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Respon
       message: `Learner grade updated to ${gradeId.replace('grade-', 'Grade ')}`
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -1185,7 +1209,7 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
       childrenStudentIds: limitCheck.studentIds
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -1228,6 +1252,7 @@ apiRouter.post('/teacher/classes', (req: Request, res: Response) => {
 });
 
 apiRouter.post('/teacher/assign', (req: Request, res: Response) => {
+  if (!requireRoleOrDemo(req, res, ['TEACHER', 'ADMIN'])) return;
   const { classId, missionId } = req.body;
   if (!classId || !missionId) return res.status(400).json({ error: 'Class ID and Mission ID are required' });
   const ok = cbeDb.assignMissionToClass(classId, missionId);
@@ -1397,7 +1422,7 @@ apiRouter.get('/admin/ai-candidates', async (req: Request, res: Response) => {
     });
     return res.json({ candidates });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -1420,7 +1445,7 @@ apiRouter.post('/admin/ai-candidates/:id/review', async (req: Request, res: Resp
     }
     return res.json({ success: true, candidate: updated });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -1437,7 +1462,7 @@ apiRouter.post('/admin/ai-candidates/:id/publish', async (req: Request, res: Res
     }
     return res.json(result);
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -1790,7 +1815,7 @@ const handleNightlyMaintenance = async (req: Request, res: Response) => {
       executed_at: new Date().toISOString()
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 };
 apiRouter.get('/jobs/nightly-maintenance', handleNightlyMaintenance);
@@ -1817,7 +1842,7 @@ apiRouter.post('/cron/maintenance', async (req: Request, res: Response) => {
       message: err.message,
       metadata: { error: err.stack }
     });
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -1849,7 +1874,7 @@ const handleAiQuestionGeneration = async (req: Request, res: Response) => {
     }
     return res.json(result);
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 };
 apiRouter.get('/jobs/ai-question-generation', handleAiQuestionGeneration);
@@ -1909,7 +1934,7 @@ const handleWeeklySummary = async (req: Request, res: Response) => {
       executed_at: new Date().toISOString()
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 };
 apiRouter.get('/jobs/weekly-summary', handleWeeklySummary);
@@ -1939,7 +1964,7 @@ const handleTelegramDailyQuiz = async (req: Request, res: Response) => {
     });
     return res.json(result);
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 };
 apiRouter.get('/jobs/telegram-daily-quiz', handleTelegramDailyQuiz);
@@ -1973,7 +1998,7 @@ apiRouter.get('/admin/system-health', async (req: Request, res: Response) => {
       }
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -2034,7 +2059,7 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
       }
     });
   } catch (err: any) {
-    return res.status(500).json({ error: err.message });
+    return sendServerError(res, err);
   }
 });
 
@@ -2211,7 +2236,13 @@ apiRouter.post('/payments/mpesa/stkpush', authRateLimiter, async (req: Request, 
       planName: plan.name
     });
   } catch (err: any) {
-    return res.status(400).json({ error: err.message || 'STK Push initiation failed' });
+    // Only the phone-number check is worded for parents. Provider and credential errors stay in the logs.
+    const message = String(err?.message || '');
+    if (message.startsWith('Invalid Kenyan phone number')) {
+      return res.status(400).json({ error: message });
+    }
+    console.error('[api] STK push initiation failed:', err);
+    return res.status(400).json({ error: 'We could not start the M-Pesa payment. Please try again in a moment.' });
   }
 });
 

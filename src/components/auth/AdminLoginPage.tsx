@@ -18,6 +18,7 @@ import { adminService } from '../../services/adminService.js';
 import { sound } from '../../utils/soundEffects.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
 import { savePersistedUserProfile, clearPersistedUserProfile } from '../../services/onboardingStorage.js';
+import { Check, CircleCheck, Eye, EyeOff, KeyRound, Lock, Mail, ShieldCheck, TriangleAlert } from 'lucide-react';
 
 interface Props {
   onLoginSuccess: (user: User) => void;
@@ -70,6 +71,9 @@ export function evaluatePasswordStrength(pwd: string): PasswordStrengthInfo {
     hasNumberOrSymbol
   };
 }
+
+const SIGN_IN_FAILED_MESSAGE =
+  'We could not sign you in. Check your email and password. If you need access, contact the Jifuno Super Administrator.';
 
 export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome }) => {
   const [email, setEmail] = useState('');
@@ -315,7 +319,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
       const { data, error } = await signInWithEmail(cleanEmail, password);
       if (error || !data?.user) {
         sound.playIncorrect();
-        setErrorMsg('Invalid email or password. Please verify your credentials and try again.');
+        setErrorMsg(SIGN_IN_FAILED_MESSAGE);
         return;
       }
 
@@ -328,10 +332,8 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
         // Immediately revoke unauthorized session so non-admins don't retain an active token
         await signOut();
         clearPersistedUserProfile();
-        setErrorMsg(
-          roleError?.message ||
-            'Access Denied: Your account does not have verified administrative privileges. This sign-in attempt has been logged.'
-        );
+        if (roleError) console.warn('[admin-login] role check failed');
+        setErrorMsg(SIGN_IN_FAILED_MESSAGE);
         return;
       }
 
@@ -353,7 +355,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
       onLoginSuccess(adminUser);
     } catch (err: any) {
       sound.playIncorrect();
-      setErrorMsg(err?.message || 'A network error occurred while connecting to authentication services.');
+      setErrorMsg('We could not reach Jifuno right now. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -442,7 +444,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
       <header className="w-full bg-[#14532D] text-white px-6 py-4 flex items-center justify-between border-b border-emerald-950/40 shadow-sm">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-[#FACC15] text-[#14532D] font-black flex items-center justify-center text-xl shadow-inner">
-            🦅
+            <ShieldCheck className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -473,7 +475,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
         {/* Left Side: Jifuno Brand & Governance Message (Desktop) */}
         <section className="hidden md:flex flex-col flex-1 space-y-6 max-w-lg">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#14532D] text-xs font-bold w-fit border border-emerald-200">
-            <span>🛡️</span>
+            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Restricted Governance Portal</span>
           </div>
 
@@ -488,7 +490,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
           <div className="space-y-3 pt-2">
             <div className="flex items-start gap-3">
               <div className="w-6 h-6 rounded-lg bg-emerald-100 text-[#14532D] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                ✓
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div>
                 <strong className="text-xs font-bold text-slate-800 block">Curriculum & Competency Management</strong>
@@ -498,17 +500,17 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
 
             <div className="flex items-start gap-3">
               <div className="w-6 h-6 rounded-lg bg-emerald-100 text-[#14532D] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                ✓
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div>
                 <strong className="text-xs font-bold text-slate-800 block">Multi-Tier Role-Based Security</strong>
-                <span className="text-xs text-slate-500">Independent Postgres RLS enforcement across Super Admin, Content Editor, and Analyst roles.</span>
+                <span className="text-xs text-slate-500">Each staff member sees only what their role needs, across Super Admin, Content Editor, and Analyst access.</span>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
               <div className="w-6 h-6 rounded-lg bg-emerald-100 text-[#14532D] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                ✓
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div>
                 <strong className="text-xs font-bold text-slate-800 block">Child Data Protection (DPA 2019)</strong>
@@ -529,7 +531,13 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
             {/* Form Header */}
             <div className="text-center sm:text-left mb-6">
               <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#14532D] flex items-center justify-center text-2xl mb-3 mx-auto sm:mx-0 shadow-sm">
-                {isRecoveryMode ? '🔑' : isForgotMode ? '✉️' : '🔒'}
+                {isRecoveryMode ? (
+                  <KeyRound className="w-6 h-6" aria-hidden="true" />
+                ) : isForgotMode ? (
+                  <Mail className="w-6 h-6" aria-hidden="true" />
+                ) : (
+                  <Lock className="w-6 h-6" aria-hidden="true" />
+                )}
               </div>
               <h1 className="text-xl sm:text-2xl font-black text-[#14532D] tracking-tight">
                 {isRecoveryMode
@@ -554,7 +562,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                 data-testid="admin-auth-error"
                 className="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2.5 animate-in fade-in duration-200"
               >
-                <span className="text-base shrink-0 mt-0.5">⚠️</span>
+                <TriangleAlert className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-relaxed">{errorMsg}</span>
               </div>
             )}
@@ -566,7 +574,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                 data-testid="admin-auth-success"
                 className="mb-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-start gap-2.5 animate-in fade-in duration-200"
               >
-                <span className="text-base shrink-0 mt-0.5">✅</span>
+                <CircleCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-relaxed">{successMsg}</span>
               </div>
             )}
@@ -626,7 +634,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                         aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1 cursor-pointer transition-colors"
                       >
-                        {showNewPassword ? '🙈' : '👁️'}
+                        {showNewPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                       </button>
                     </div>
                   </div>
@@ -722,7 +730,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                         aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1 cursor-pointer transition-colors"
                       >
-                        {showConfirmPassword ? '🙈' : '👁️'}
+                        {showConfirmPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                       </button>
                     </div>
 
@@ -850,7 +858,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1 cursor-pointer transition-colors"
                     >
-                      {showPassword ? '🙈' : '👁️'}
+                      {showPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                     </button>
                   </div>
                 </div>
@@ -887,7 +895,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
             {/* Public Registration Notice */}
             <div className="mt-6 pt-4 border-t border-slate-100 text-center">
               <p className="text-[11px] text-slate-400 leading-relaxed">
-                Administrator accounts cannot be registered publicly. To request access, contact your Jifuno Super Administrator.
+                Administrator access is restricted. To request access, contact the Jifuno Super Administrator.
               </p>
             </div>
           </div>
@@ -896,7 +904,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
 
       {/* Subtle Footer */}
       <footer className="w-full py-4 px-6 text-center text-xs text-slate-400 border-t border-emerald-900/10">
-        <span>🇰🇪 Jifuno Admin Control • Version 1.2.0 • Strictly Authorized Personnel Only</span>
+        <span>Jifuno Admin Control. Authorized personnel only.</span>
       </footer>
     </div>
   );
