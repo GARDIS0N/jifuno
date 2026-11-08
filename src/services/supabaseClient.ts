@@ -221,6 +221,74 @@ export async function resetPasswordForEmail(email: string, redirectTo?: string) 
   });
 }
 
+// --- One-time-code (OTP) password reset ---
+// Reset emails carry a numeric code (template variable {{ .Token }}) instead of a link.
+// Codes expire after 10 minutes: set "Email OTP Expiration" to 600 seconds in Supabase
+// (Authentication > Providers > Email), which is the server-side enforcement.
+export const PASSWORD_RESET_CODE_TTL_MS = 10 * 60 * 1000;
+const OTP_RESET_FLAG = 'jifuno_otp_reset_pending';
+
+/** True while a code-verified session exists but the new password has not been set yet. */
+export function isOtpResetInProgress(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.sessionStorage.getItem(OTP_RESET_FLAG) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function setOtpResetInProgress(active: boolean): void {
+  try {
+    if (typeof window === 'undefined') return;
+    if (active) window.sessionStorage.setItem(OTP_RESET_FLAG, '1');
+    else window.sessionStorage.removeItem(OTP_RESET_FLAG);
+  } catch {
+    // sessionStorage unavailable; the in-memory flow still works
+  }
+}
+
+/** Emails a one-time reset code (no link). */
+export async function sendPasswordResetCode(email: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.resetPasswordForEmail(email.trim());
+}
+
+/** Verifies the emailed code. On success a temporary session exists until the password is set. */
+export async function verifyPasswordResetCode(email: string, code: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  setOtpResetInProgress(true);
+  const result = await supabase.auth.verifyOtp({
+    email: email.trim(),
+    token: code.trim(),
+    type: 'recovery'
+  });
+  if (result.error || !result.data?.session) setOtpResetInProgress(false);
+  return result;
+}
+
+/** Sets the new password, then signs the temporary session out so the user logs in fresh. */
+export async function completePasswordReset(newPassword: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  const result = await supabase.auth.updateUser({ password: newPassword });
+  if (!result.error) {
+    setOtpResetInProgress(false);
+    await supabase.auth.signOut();
+  }
+  return result;
+}
+
+/** Abandons a reset: drops the temporary session and clears the guard flag. */
+export async function cancelPasswordReset() {
+  setOtpResetInProgress(false);
+  if (isSupabaseConfigured()) await supabase.auth.signOut();
+}
+
 export async function updateUserPassword(newPassword: string) {
   if (!isSupabaseConfigured()) {
     return { data: null, error: new Error('Supabase is not configured') };

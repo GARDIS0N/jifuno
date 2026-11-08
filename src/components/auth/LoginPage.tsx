@@ -6,6 +6,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { AVATARS } from '../../utils/avatars.js';
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
 import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
+import { PasswordResetFlow } from './PasswordResetFlow.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
 
@@ -44,6 +45,7 @@ export const LoginPage: React.FC<Props> = ({
   const [loginPassword, setLoginPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
+  const [isResetting, setIsResetting] = useState(false);
 
   // Sign Up State
   const [signUpRole, setSignUpRole] = useState<UserRole>('STUDENT');
@@ -637,6 +639,17 @@ export const LoginPage: React.FC<Props> = ({
                       )}
                     </button>
                   </form>
+                ) : isResetting ? (
+                  <PasswordResetFlow
+                    variant="dark"
+                    initialEmail={loginEmail}
+                    onCancel={() => setIsResetting(false)}
+                    onDone={(message) => {
+                      setIsResetting(false);
+                      setLoginPassword('');
+                      setSuccessMsg(message);
+                    }}
+                  />
                 ) : (
                   <form onSubmit={handleCredentialsLogin} className="space-y-4">
                     <div className="space-y-1.5">
@@ -701,9 +714,17 @@ export const LoginPage: React.FC<Props> = ({
                         />
                         <span>Remember on this device</span>
                       </label>
-                      <span className="text-emerald-400/80 hover:text-emerald-300 cursor-pointer">
-                        Need help?
-                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setErrorMsg(null);
+                          setSuccessMsg(null);
+                          setIsResetting(true);
+                        }}
+                        className="text-emerald-400/80 hover:text-emerald-300 cursor-pointer"
+                      >
+                        Forgot password?
+                      </button>
                     </div>
 
                     <button
