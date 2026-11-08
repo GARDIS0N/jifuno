@@ -50,7 +50,7 @@ import {
 } from './ai/scheduledGenerationJob.js';
 import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
-import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive } from './postgresStore.js';
+import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 
 export const paramStr = (v: string | string[] | undefined): string => (Array.isArray(v) ? v[0] ?? '' : v ?? '');
@@ -447,7 +447,7 @@ apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: R
         is_correct: questionReviews.find((r: any) => r.questionId === ans.questionId)?.isCorrect ?? false,
         time_ms: (ans.timeSpentSeconds || 0) * 1000
       }));
-      supabase.from('attempts').insert(attemptRecords).then(
+      supabaseServer.from('attempts').insert(attemptRecords).then(
         () => {},
         (e: any) => console.warn('[Batch Attempt Log Error]:', e)
       );
@@ -510,7 +510,7 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
     // Log to Supabase attempts table
     if (isSupabaseConfigured() && learnerId) {
       try {
-        await supabase.from('attempts').insert({
+        await supabaseServer.from('attempts').insert({
           learner_id: learnerId,
           question_id: questionId,
           is_correct: isCorrect,
@@ -576,7 +576,7 @@ apiRouter.post('/attempts/log', async (req: Request, res: Response) => {
     }
 
     if (isSupabaseConfigured()) {
-      const { error } = await supabase.from('attempts').insert({
+      const { error } = await supabaseServer.from('attempts').insert({
         learner_id: learnerId,
         question_id: questionId,
         is_correct: isCorrect,
