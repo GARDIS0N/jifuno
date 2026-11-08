@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { PasswordResetFlow } from './PasswordResetFlow.js';
 import { User } from '../../types/cbe.js';
 import {
   supabase,
@@ -6,7 +7,6 @@ import {
   signOut,
   getSession,
   isSupabaseConfigured,
-  resetPasswordForEmail,
   updateUserPassword,
   exchangeCodeForSession,
   verifyRecoveryTokenHash,
@@ -359,49 +359,6 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
     }
   };
 
-  const handleSendRecoveryLink = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setErrorMsg(null);
-    setSuccessMsg(null);
-
-    const cleanEmail = email.trim();
-    if (!cleanEmail) {
-      setErrorMsg('Please enter your administrator email address.');
-      return;
-    }
-
-    setLoading(true);
-    sound.playClick();
-
-    try {
-      if (isSupabaseConfigured()) {
-        const redirectUrl =
-          typeof window !== 'undefined'
-            ? `${window.location.origin}/admin/login?mode=reset-password`
-            : 'https://jifuno.com/admin/login?mode=reset-password';
-
-        const { error } = await resetPasswordForEmail(cleanEmail, redirectUrl);
-        if (error) {
-          if (error.message?.includes('429') || error.message?.toLowerCase().includes('rate limit')) {
-            setErrorMsg('Too many recovery requests. Please wait a few minutes before trying again.');
-            return;
-          }
-        }
-      }
-
-      // Safe, non-enumerating confirmation message
-      sound.playCorrect();
-      setSuccessMsg(
-        'If an authorized administrator account matches that email address, recovery instructions have been sent. Open the reset link in your email to set a new password.'
-      );
-    } catch (err: any) {
-      sound.playIncorrect();
-      setErrorMsg(err?.message || 'Failed to dispatch recovery request. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   const handleSaveNewPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
@@ -585,7 +542,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                 {isRecoveryMode
                   ? 'Choose a strong, unique password for your Jifuno administrator account.'
                   : isForgotMode
-                  ? 'Enter your administrator email to receive secure recovery instructions.'
+                  ? 'Enter your administrator email to receive a one-time code (valid for 10 minutes).'
                   : 'Sign in to manage and oversee the Jifuno learning platform.'}
               </p>
             </div>
@@ -817,56 +774,21 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
               )
             ) : isForgotMode ? (
               /* Form View 2: Forgot Password Recovery Form */
-              <form onSubmit={handleSendRecoveryLink} className="space-y-4" data-testid="admin-forgot-password-form">
-                <div>
-                  <label
-                    htmlFor="admin-recovery-email"
-                    className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
-                  >
-                    Administrator Email Address
-                  </label>
-                  <input
-                    id="admin-recovery-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    autoFocus
-                    autoComplete="email"
-                    placeholder="admin@jifuno.ke"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-sm bg-slate-50/50"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full py-3.5 px-4 bg-[#14532D] hover:bg-emerald-800 text-white font-bold rounded-2xl shadow-md hover:shadow-lg transition-all text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                >
-                  {loading ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Dispatching Link...</span>
-                    </>
-                  ) : (
-                    <span>Send Password Recovery Link</span>
-                  )}
-                </button>
-
-                <div className="text-center pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsForgotMode(false);
-                      setErrorMsg(null);
-                      setSuccessMsg(null);
-                    }}
-                    className="text-xs text-slate-600 hover:text-[#14532D] font-bold underline cursor-pointer"
-                  >
-                    ← Back to Administrator Sign In
-                  </button>
-                </div>
-              </form>
+              <PasswordResetFlow
+                variant="light"
+                initialEmail={email}
+                onCancel={() => {
+                  setIsForgotMode(false);
+                  setErrorMsg(null);
+                  setSuccessMsg(null);
+                }}
+                onDone={(message) => {
+                  setIsForgotMode(false);
+                  setErrorMsg(null);
+                  setPassword('');
+                  setSuccessMsg(message);
+                }}
+              />
             ) : (
               /* Form View 3: Normal Administrator Credentials Login */
               <form onSubmit={handleCredentialsLogin} className="space-y-4" data-testid="admin-login-form">

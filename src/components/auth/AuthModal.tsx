@@ -3,6 +3,7 @@ import { User, UserRole, Grade } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AVATARS } from '../../utils/avatars.js';
+import { PasswordResetFlow } from './PasswordResetFlow.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { signInWithEmail, signUpWithEmail, isSupabaseConfigured } from '../../services/supabaseClient.js';
 
@@ -32,7 +33,7 @@ export const AuthModal: React.FC<Props> = ({
   onLogout,
   onNavigateLegal
 }) => {
-  const [mode, setMode] = useState<'QUICK_SWITCH' | 'REGISTER' | 'LOGIN'>('LOGIN');
+  const [mode, setMode] = useState<'QUICK_SWITCH' | 'REGISTER' | 'LOGIN' | 'RESET'>('LOGIN');
   const [role, setRole] = useState<UserRole>('STUDENT');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -500,6 +501,19 @@ export const AuthModal: React.FC<Props> = ({
         )}
 
         {/* Mode 3: Log In */}
+        {mode === 'RESET' && (
+          <PasswordResetFlow
+            variant="dark"
+            initialEmail={email}
+            onCancel={() => setMode('LOGIN')}
+            onDone={() => {
+              setPassword('');
+              setErrorMsg(null);
+              setMode('LOGIN');
+            }}
+          />
+        )}
+
         {mode === 'LOGIN' && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
@@ -540,6 +554,17 @@ export const AuthModal: React.FC<Props> = ({
               className="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-xl transition-all cursor-pointer"
             >
               LOG IN TO JIFUNO ➔
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setErrorMsg(null);
+                setMode('RESET');
+              }}
+              className="block mx-auto text-xs text-emerald-400 hover:underline cursor-pointer"
+            >
+              Forgot password?
             </button>
           </form>
         )}

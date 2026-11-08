@@ -7,6 +7,8 @@ import {
   signOut,
   getSession,
   isPasswordRecoveryFlow,
+  isOtpResetInProgress,
+  cancelPasswordReset,
   clearPasswordRecoveryFlow
 } from './services/supabaseClient.js';
 import { sound } from './utils/soundEffects.js';
@@ -428,6 +430,9 @@ export function App() {
       }
 
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+        // A code-verified reset session must never log the user in before they set a new password
+        if (isOtpResetInProgress()) return;
+
         // CRITICAL: Never hijack a password recovery session into the dashboard before the user updates their password
         if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
           setAdminAccessDenied(false);
@@ -506,6 +511,10 @@ export function App() {
   const initApp = async () => {
     try {
       setLoading(true);
+      // Abandoned code-reset (page reloaded before a new password was set): drop the temporary session
+      if (isOtpResetInProgress()) {
+        await cancelPasswordReset();
+      }
       const [gRes, session] = await Promise.all([
         cbeApi.getGrades(),
         isSupabaseConfigured() ? getSession() : Promise.resolve(null)
