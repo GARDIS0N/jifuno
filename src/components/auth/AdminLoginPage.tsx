@@ -1,18 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { User } from '../../types/cbe.js';
 import {
+  supabase,
   signInWithEmail,
   signOut,
-  resetPasswordForEmail,
-  updateUserPassword,
   getSession,
-  exchangeCodeForSession,
   isSupabaseConfigured
 } from '../../services/supabaseClient.js';
 import { adminService } from '../../services/adminService.js';
 import { sound } from '../../utils/soundEffects.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
 import { savePersistedUserProfile, clearPersistedUserProfile } from '../../services/onboardingStorage.js';
+
+async function resetPasswordForEmail(email: string, redirectTo: string) {
+  return supabase.auth.resetPasswordForEmail(email, { redirectTo });
+}
+
+async function updateUserPassword(password: string) {
+  return supabase.auth.updateUser({ password });
+}
+
+async function exchangeCodeForSession(authCode: string) {
+  return supabase.auth.exchangeCodeForSession(authCode);
+}
 
 interface Props {
   onLoginSuccess: (user: User) => void;
@@ -55,7 +65,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
 
       // Handle PKCE auth code on admin recovery
       if (authCode && isSupabaseConfigured()) {
-        exchangeCodeForSession(authCode).then(({ data, error }) => {
+        exchangeCodeForSession(authCode).then(({ data, error }: { data: any; error: any }) => {
           if (error) {
             setErrorMsg('This password reset link is invalid or has expired. Please request a new one.');
           } else if (data?.session) {
