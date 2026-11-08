@@ -23,6 +23,7 @@ import { AnalyticsDashboard } from './AnalyticsDashboard.js';
 
 interface Props {
   currentUser?: User | null;
+  onSignOut?: () => void;
 }
 
 export type AdminSection =
@@ -42,7 +43,7 @@ export type AdminSection =
   | 'NOTIFICATIONS'
   | 'ROLES_AUDIT';
 
-export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
+export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const [activeSection, setActiveSection] = useState<AdminSection>('OVERVIEW');
   const [roleInfo, setRoleInfo] = useState<AdminRoleInfo | null>(null);
   const [systemHealth, setSystemHealth] = useState<{ status: 'HEALTHY' | 'DEGRADED' | 'DOWN'; latencyMs: number }>({ status: 'HEALTHY', latencyMs: 35 });
@@ -441,6 +442,18 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser }) => {
           <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-500/40 text-purple-300">
             {roleInfo?.role || 'Admin'}
           </span>
+
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="text-xs font-bold px-3 py-1 rounded-lg bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-700/50 transition-all cursor-pointer flex items-center gap-1.5"
+              title="Sign out of Admin Control"
+            >
+              <span>🚪</span>
+              <span>Sign Out</span>
+            </button>
+          )}
         </div>
       </header>
 

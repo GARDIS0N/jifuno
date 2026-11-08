@@ -136,15 +136,36 @@ const DEFAULT_ADMIN_USER: User = {
   createdAt: '2026-09-01T08:00:00Z'
 };
 
-export function isVisitingAdminRoute(): boolean {
+export function isVisitingAdminLoginRoute(): boolean {
   if (typeof window === 'undefined') return false;
   try {
+    const path = window.location.pathname.toLowerCase();
+    const hash = (window.location.hash || '').toLowerCase();
+    return (
+      path === '/admin/login' ||
+      path.startsWith('/admin/login/') ||
+      hash === '#admin/login' ||
+      hash === '#admin-login'
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function isVisitingAdminDashboardRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (isVisitingAdminLoginRoute()) return false;
     const path = window.location.pathname.toLowerCase();
     const hash = (window.location.hash || '').toLowerCase();
     return path === '/admin' || path.startsWith('/admin/') || hash === '#admin';
   } catch {
     return false;
   }
+}
+
+export function isVisitingAdminRoute(): boolean {
+  return isVisitingAdminLoginRoute() || isVisitingAdminDashboardRoute();
 }
 
 export function getInitialRoleOverride(demoEnabled: boolean = DEMO_MODE_ENABLED): UserRole | null {
@@ -182,8 +203,11 @@ export function App() {
     }
   });
 
-  const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING'>(() => {
+  const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING' | 'ADMIN_LOGIN'>(() => {
     try {
+      if (typeof window !== 'undefined' && isVisitingAdminLoginRoute()) {
+        return 'ADMIN_LOGIN';
+      }
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override) return 'DASHBOARD';
       if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
@@ -279,16 +303,37 @@ export function App() {
   useEffect(() => {
     const handlePopState = () => {
       setLegalDoc(getInitialLegalDoc());
-      if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
+      if (isVisitingAdminLoginRoute()) {
+        getSession().then(async session => {
+          if (session?.user) {
+            const { roleInfo } = await adminService.getAdminRoles(session.user.id);
+            if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
+              setAdminAccessDenied(false);
+              setCurrentView('DASHBOARD');
+              return;
+            }
+          }
+          setAdminAccessDenied(false);
+          setCurrentView('ADMIN_LOGIN');
+        });
+        return;
+      }
+
+      if (isVisitingAdminDashboardRoute() && !DEMO_MODE_ENABLED) {
         getSession().then(async session => {
           if (!session?.user) {
-            setAdminAccessDenied(true);
+            if (typeof window !== 'undefined') {
+              window.history.replaceState({}, '', '/admin/login');
+            }
+            setAdminAccessDenied(false);
+            setCurrentView('ADMIN_LOGIN');
           } else {
             const { roleInfo } = await adminService.getAdminRoles(session.user.id);
             if (!roleInfo || roleInfo.role === null || roleInfo.userId !== session.user.id) {
               setAdminAccessDenied(true);
             } else {
               setAdminAccessDenied(false);
+              setCurrentView('DASHBOARD');
             }
           }
         });
@@ -343,10 +388,15 @@ export function App() {
                 setCurrentUser(adminUser);
                 setAdminAccessDenied(false);
                 savePersistedUserProfile(adminUser);
+                if (isVisitingAdminLoginRoute() && typeof window !== 'undefined') {
+                  window.history.replaceState({}, '', '/admin');
+                }
                 setCurrentView('DASHBOARD');
                 return;
               } else {
-                setAdminAccessDenied(true);
+                if (isVisitingAdminDashboardRoute()) {
+                  setAdminAccessDenied(true);
+                }
                 return;
               }
             }
@@ -369,12 +419,21 @@ export function App() {
             console.warn('[Supabase Auth onAuthStateChange Error]:', err);
           }
         }
+      } else if (event === 'PASSWORD_RECOVERY') {
+        if (isVisitingAdminRoute()) {
+          setCurrentView('ADMIN_LOGIN');
+        } else {
+          setCurrentView('LOGIN');
+        }
       } else if (event === 'SIGNED_OUT') {
         clearPersistedUserProfile();
         setCurrentUser(null);
         setStudentProfile(null);
-        if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
-          setAdminAccessDenied(true);
+        if (isVisitingAdminRoute()) {
+          if (typeof window !== 'undefined') {
+            window.history.pushState({}, '', '/admin/login');
+          }
+          setCurrentView('ADMIN_LOGIN');
         }
       }
     });
@@ -418,10 +477,42 @@ export function App() {
         return;
       }
 
+      // Admin Login Route (/admin/login)
+      if (isVisitingAdminLoginRoute()) {
+        if (session?.user) {
+          const { roleInfo } = await adminService.getAdminRoles(session.user.id);
+          if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
+            const adminUser: User = {
+              id: session.user.id,
+              email: session.user.email || 'admin@jifuno.ke',
+              name: session.user.user_metadata?.name || 'Administrator',
+              role: 'ADMIN',
+              avatar: 'eagle',
+              createdAt: session.user.created_at || new Date().toISOString()
+            };
+            setCurrentUser(adminUser);
+            setAdminAccessDenied(false);
+            savePersistedUserProfile(adminUser);
+            if (typeof window !== 'undefined') {
+              window.history.replaceState({}, '', '/admin');
+            }
+            setCurrentView('DASHBOARD');
+            return;
+          }
+        }
+        setAdminAccessDenied(false);
+        setCurrentView('ADMIN_LOGIN');
+        return;
+      }
+
       // In production builds, verify admin access if visitor opened /admin or #admin
-      if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
+      if (isVisitingAdminDashboardRoute() && !DEMO_MODE_ENABLED) {
         if (!session?.user) {
-          setAdminAccessDenied(true);
+          if (typeof window !== 'undefined') {
+            window.history.replaceState({}, '', '/admin/login');
+          }
+          setAdminAccessDenied(false);
+          setCurrentView('ADMIN_LOGIN');
           return;
         }
 
@@ -552,6 +643,25 @@ export function App() {
     setCurrentView('LOGIN');
   };
 
+  const handleAdminLogout = async () => {
+    sound.playClick();
+    if (isSupabaseConfigured()) {
+      try {
+        await signOut();
+      } catch (err) {
+        console.warn('[Admin SignOut Warning]:', err);
+      }
+    }
+    cbeApi.clearParentSession();
+    clearPersistedUserProfile();
+    setCurrentUser(null);
+    setAdminAccessDenied(false);
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/admin/login');
+    }
+    setCurrentView('ADMIN_LOGIN');
+  };
+
   const handleToggleMute = () => {
     const next = !isMuted;
     setIsMuted(next);
@@ -638,21 +748,6 @@ export function App() {
     );
   }
 
-  // Dedicated production admin sign-in. The page itself verifies the signed-in
-  // Supabase user against admin_roles before granting access to the dashboard.
-  if (isVisitingAdminRoute() && currentUser?.role !== 'ADMIN') {
-    return (
-      <AdminLoginPage
-        onLoginSuccess={(user) => {
-          setCurrentUser(user);
-          setAdminAccessDenied(false);
-          savePersistedUserProfile(user);
-          setCurrentView('DASHBOARD');
-        }}
-      />
-    );
-  }
-
   // Admin access denied screen for unauthorized visitors trying to access /admin
   if (adminAccessDenied) {
     return (
@@ -670,14 +765,14 @@ export function App() {
               type="button"
               onClick={() => {
                 setAdminAccessDenied(false);
-                setCurrentView('LOGIN');
-                try {
-                  window.history.pushState({}, '', '/');
-                } catch {}
+                if (typeof window !== 'undefined') {
+                  window.history.pushState({}, '', '/admin/login');
+                }
+                setCurrentView('ADMIN_LOGIN');
               }}
               className="w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm transition-all cursor-pointer"
             >
-              Sign In
+              Admin Sign In
             </button>
             <button
               type="button"
@@ -695,6 +790,33 @@ export function App() {
           </div>
         </div>
       </div>
+    );
+  }
+
+  // Dedicated Administrator Login Page (/admin/login)
+  if (currentView === 'ADMIN_LOGIN') {
+    return (
+      <AdminLoginPage
+        onLoginSuccess={(adminUser) => {
+          setIsGuestMode(false);
+          try {
+            sessionStorage.removeItem('jifuno_guest_mode');
+          } catch {}
+          setCurrentUser(adminUser);
+          setAdminAccessDenied(false);
+          savePersistedUserProfile(adminUser);
+          if (typeof window !== 'undefined') {
+            window.history.pushState({}, '', '/admin');
+          }
+          setCurrentView('DASHBOARD');
+        }}
+        onNavigateHome={() => {
+          if (typeof window !== 'undefined') {
+            window.history.pushState({}, '', '/');
+          }
+          setCurrentView('LOGIN');
+        }}
+      />
     );
   }
 
@@ -1133,7 +1255,7 @@ export function App() {
           ) : currentUser?.role === 'TEACHER' ? (
             <TeacherDashboard />
           ) : currentUser?.role === 'ADMIN' ? (
-            <AdminDashboard currentUser={currentUser} />
+            <AdminDashboard currentUser={currentUser} onSignOut={handleAdminLogout} />
           ) : (
             <div className="text-center py-20">
               <p className="text-gray-400 text-sm">Please log in or select a demo account.</p>
