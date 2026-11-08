@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { User, StudentProfile, Grade, UserRole } from './types/cbe.js';
 import { cbeApi } from './services/cbeApi.js';
-import { supabase, isSupabaseConfigured, signOut, getSession } from './services/supabaseClient.js';
+import {
+  supabase,
+  isSupabaseConfigured,
+  signOut,
+  getSession,
+  isPasswordRecoveryFlow,
+  clearPasswordRecoveryFlow
+} from './services/supabaseClient.js';
 import { sound } from './utils/soundEffects.js';
 import { StudentDashboard } from './components/student/StudentDashboard.js';
 import { AuthModal } from './components/auth/AuthModal.js';
@@ -144,9 +151,28 @@ export function isVisitingAdminLoginRoute(): boolean {
     return (
       path === '/admin/login' ||
       path.startsWith('/admin/login/') ||
+      path === '/admin/reset-password' ||
+      path === '/admin/recovery' ||
       hash === '#admin/login' ||
-      hash === '#admin-login'
+      hash === '#admin-login' ||
+      hash.startsWith('#admin/login?')
     );
+  } catch {
+    return false;
+  }
+}
+
+export function isVisitingAdminPasswordRecoveryRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const path = window.location.pathname.toLowerCase();
+    if (path === '/admin/reset-password' || path === '/admin/recovery') {
+      return true;
+    }
+    if (isVisitingAdminLoginRoute() && isPasswordRecoveryFlow()) {
+      return true;
+    }
+    return false;
   } catch {
     return false;
   }
@@ -171,6 +197,7 @@ export function isVisitingAdminRoute(): boolean {
 export function getInitialRoleOverride(demoEnabled: boolean = DEMO_MODE_ENABLED): UserRole | null {
   if (typeof window === 'undefined' || !demoEnabled) return null;
   try {
+    if (isVisitingAdminLoginRoute() || isVisitingAdminPasswordRecoveryRoute()) return null;
     const params = new URLSearchParams(window.location.search);
     const r = (params.get('role') || params.get('view') || '').toUpperCase();
     if (r === 'PARENT' || r === 'ADMIN' || r === 'TEACHER' || r === 'STUDENT') {
@@ -205,7 +232,11 @@ export function App() {
 
   const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING' | 'ADMIN_LOGIN'>(() => {
     try {
-      if (typeof window !== 'undefined' && isVisitingAdminLoginRoute()) {
+      if (typeof window !== 'undefined' && (isVisitingAdminLoginRoute() || isVisitingAdminPasswordRecoveryRoute())) {
+        return 'ADMIN_LOGIN';
+      }
+      if (typeof window !== 'undefined' && isPasswordRecoveryFlow()) {
+        // If a password recovery link landed on root (/), check if admin login route was intended
         return 'ADMIN_LOGIN';
       }
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
@@ -304,8 +335,13 @@ export function App() {
     const handlePopState = () => {
       setLegalDoc(getInitialLegalDoc());
       if (isVisitingAdminLoginRoute()) {
+        if (isPasswordRecoveryFlow()) {
+          setAdminAccessDenied(false);
+          setCurrentView('ADMIN_LOGIN');
+          return;
+        }
         getSession().then(async session => {
-          if (session?.user) {
+          if (session?.user && !isPasswordRecoveryFlow()) {
             const { roleInfo } = await adminService.getAdminRoles(session.user.id);
             if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
               setAdminAccessDenied(false);
@@ -371,7 +407,37 @@ export function App() {
     if (!isSupabaseConfigured()) return;
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setAdminAccessDenied(false);
+        if (isVisitingAdminRoute()) {
+          setCurrentView('ADMIN_LOGIN');
+          return;
+        }
+        if (session?.user) {
+          const { roleInfo } = await adminService.getAdminRoles(session.user.id);
+          if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
+            if (typeof window !== 'undefined') {
+              window.history.replaceState({}, '', '/admin/login?mode=reset-password');
+            }
+            setCurrentView('ADMIN_LOGIN');
+            return;
+          }
+        }
+        setCurrentView('ADMIN_LOGIN');
+        return;
+      }
+
       if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+        // CRITICAL: Never hijack a password recovery session into the dashboard before the user updates their password
+        if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
+          setAdminAccessDenied(false);
+          if (typeof window !== 'undefined' && !isVisitingAdminLoginRoute()) {
+            window.history.replaceState({}, '', '/admin/login?mode=reset-password');
+          }
+          setCurrentView('ADMIN_LOGIN');
+          return;
+        }
+
         if (session?.user) {
           try {
             if (isVisitingAdminRoute() && !DEMO_MODE_ENABLED) {
@@ -419,12 +485,6 @@ export function App() {
             console.warn('[Supabase Auth onAuthStateChange Error]:', err);
           }
         }
-      } else if (event === 'PASSWORD_RECOVERY') {
-        if (isVisitingAdminRoute()) {
-          setCurrentView('ADMIN_LOGIN');
-        } else {
-          setCurrentView('LOGIN');
-        }
       } else if (event === 'SIGNED_OUT') {
         clearPersistedUserProfile();
         setCurrentUser(null);
@@ -453,33 +513,19 @@ export function App() {
 
       setGrades(gRes.grades);
 
-      // Check role override first (e.g. ?role=parent, ?role=admin, #parent, #admin, /parent, /admin)
-      const roleOverride = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
-      if (roleOverride) {
-        if (roleOverride === 'PARENT') {
-          setCurrentUser(DEFAULT_PARENT_USER);
-        } else if (roleOverride === 'ADMIN') {
-          setCurrentUser(DEFAULT_ADMIN_USER);
-        } else if (roleOverride === 'TEACHER') {
-          setCurrentUser({
-            id: 'user-teacher-demo',
-            name: 'Mwalimu Otieno',
-            email: 'teacher@jifuno.ke',
-            role: 'TEACHER',
-            avatar: 'giraffe',
-            createdAt: '2026-09-01T08:00:00Z'
-          });
-        } else {
-          setCurrentUser(DEFAULT_STUDENT_USER);
-          setStudentProfile(DEFAULT_STUDENT_PROFILE);
+      // Password Recovery Session Guard (must run BEFORE role overrides or normal session redirect)
+      if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
+        setAdminAccessDenied(false);
+        if (typeof window !== 'undefined' && !isVisitingAdminLoginRoute()) {
+          window.history.replaceState({}, '', '/admin/login?mode=reset-password');
         }
-        setCurrentView('DASHBOARD');
+        setCurrentView('ADMIN_LOGIN');
         return;
       }
 
       // Admin Login Route (/admin/login)
       if (isVisitingAdminLoginRoute()) {
-        if (session?.user) {
+        if (session?.user && !isPasswordRecoveryFlow()) {
           const { roleInfo } = await adminService.getAdminRoles(session.user.id);
           if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
             const adminUser: User = {
@@ -502,6 +548,30 @@ export function App() {
         }
         setAdminAccessDenied(false);
         setCurrentView('ADMIN_LOGIN');
+        return;
+      }
+
+      // Check role override (e.g. ?role=parent, ?role=admin, #parent, #admin, /parent, /admin)
+      const roleOverride = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
+      if (roleOverride) {
+        if (roleOverride === 'PARENT') {
+          setCurrentUser(DEFAULT_PARENT_USER);
+        } else if (roleOverride === 'ADMIN') {
+          setCurrentUser(DEFAULT_ADMIN_USER);
+        } else if (roleOverride === 'TEACHER') {
+          setCurrentUser({
+            id: 'user-teacher-demo',
+            name: 'Mwalimu Otieno',
+            email: 'teacher@jifuno.ke',
+            role: 'TEACHER',
+            avatar: 'giraffe',
+            createdAt: '2026-09-01T08:00:00Z'
+          });
+        } else {
+          setCurrentUser(DEFAULT_STUDENT_USER);
+          setStudentProfile(DEFAULT_STUDENT_PROFILE);
+        }
+        setCurrentView('DASHBOARD');
         return;
       }
 
@@ -645,6 +715,7 @@ export function App() {
 
   const handleAdminLogout = async () => {
     sound.playClick();
+    clearPasswordRecoveryFlow();
     if (isSupabaseConfigured()) {
       try {
         await signOut();
@@ -736,6 +807,33 @@ export function App() {
     );
   }
 
+  // Dedicated Administrator Login Page (/admin/login and /admin/login?mode=reset-password)
+  if (currentView === 'ADMIN_LOGIN') {
+    return (
+      <AdminLoginPage
+        onLoginSuccess={(adminUser) => {
+          setIsGuestMode(false);
+          try {
+            sessionStorage.removeItem('jifuno_guest_mode');
+          } catch {}
+          setCurrentUser(adminUser);
+          setAdminAccessDenied(false);
+          savePersistedUserProfile(adminUser);
+          if (typeof window !== 'undefined') {
+            window.history.pushState({}, '', '/admin');
+          }
+          setCurrentView('DASHBOARD');
+        }}
+        onNavigateHome={() => {
+          if (typeof window !== 'undefined') {
+            window.history.pushState({}, '', '/');
+          }
+          setCurrentView('LOGIN');
+        }}
+      />
+    );
+  }
+
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center space-y-4 text-emerald-400">
@@ -790,33 +888,6 @@ export function App() {
           </div>
         </div>
       </div>
-    );
-  }
-
-  // Dedicated Administrator Login Page (/admin/login)
-  if (currentView === 'ADMIN_LOGIN') {
-    return (
-      <AdminLoginPage
-        onLoginSuccess={(adminUser) => {
-          setIsGuestMode(false);
-          try {
-            sessionStorage.removeItem('jifuno_guest_mode');
-          } catch {}
-          setCurrentUser(adminUser);
-          setAdminAccessDenied(false);
-          savePersistedUserProfile(adminUser);
-          if (typeof window !== 'undefined') {
-            window.history.pushState({}, '', '/admin');
-          }
-          setCurrentView('DASHBOARD');
-        }}
-        onNavigateHome={() => {
-          if (typeof window !== 'undefined') {
-            window.history.pushState({}, '', '/');
-          }
-          setCurrentView('LOGIN');
-        }}
-      />
     );
   }
 

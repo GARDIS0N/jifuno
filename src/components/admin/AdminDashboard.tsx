@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   adminService,
   AdminRoleInfo,
+  AdminRoleAssignment,
   AdminOverviewStats,
   DailyActiveItem,
   HardestQuestionItem,
@@ -9,8 +10,10 @@ import {
   ProblemReportItem,
   AdminUserItem,
   MpesaPaymentItem,
+  AdminSubscriptionItem,
   GameSettingsConfig,
   NotificationCampaignDraft,
+  AdminEmailLogItem,
   AuditLogEntry,
   AdminServiceError,
   AdminAICandidateItem,
@@ -43,15 +46,53 @@ export type AdminSection =
   | 'NOTIFICATIONS'
   | 'ROLES_AUDIT';
 
+function downloadCsvFile(filename: string, headers: string[], rows: (string | number | undefined | null)[][]) {
+  const escapeCsv = (val: string | number | undefined | null) => {
+    const str = val === undefined || val === null ? '' : String(val);
+    if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+  };
+  const csvContent = [
+    headers.map(escapeCsv).join(','),
+    ...rows.map(r => r.map(escapeCsv).join(','))
+  ].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function downloadJsonFile(filename: string, payload: unknown) {
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
 export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const [activeSection, setActiveSection] = useState<AdminSection>('OVERVIEW');
   const [roleInfo, setRoleInfo] = useState<AdminRoleInfo | null>(null);
+  const [initializingRole, setInitializingRole] = useState<boolean>(true);
   const [systemHealth, setSystemHealth] = useState<{ status: 'HEALTHY' | 'DEGRADED' | 'DOWN'; latencyMs: number }>({ status: 'HEALTHY', latencyMs: 35 });
   const [errorNotice, setErrorNotice] = useState<AdminServiceError | null>(null);
+  const [actionToast, setActionToast] = useState<string | null>(null);
 
   // 1. Overview
   const [overview, setOverview] = useState<AdminOverviewStats | null>(null);
   const [dau, setDau] = useState<DailyActiveItem[]>([]);
+  const [dauDays, setDauDays] = useState<number>(14);
   const [loadingOverview, setLoadingOverview] = useState(true);
 
   // 2. Content (Questions Table)
@@ -60,13 +101,44 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [typeFilter, setTypeFilter] = useState('ALL');
   const [searchQuestion, setSearchQuestion] = useState('');
+  const [questionPage, setQuestionPage] = useState(1);
   const [selectedQuestions, setSelectedQuestions] = useState<string[]>([]);
   const [bulkStatus, setBulkStatus] = useState<ContentStatus>('PUBLISHED');
   const [loadingQuestions, setLoadingQuestions] = useState(false);
 
   // Question Form Modal
   const [isQuestionModalOpen, setIsQuestionModalOpen] = useState(false);
-  const [editingQuestion, setEditingQuestion] = useState<Partial<Question> | null>(null);
+  const [isEditingExistingQuestion, setIsEditingExistingQuestion] = useState(false);
+  const [savingQuestion, setSavingQuestion] = useState(false);
+  const [editingQuestion, setEditingQuestion] = useState<{
+    id: string;
+    prompt: string;
+    subStrandId: string;
+    type: QuestionType;
+    difficulty: DifficultyLevel;
+    contentStatus: ContentStatus;
+    optionA: string;
+    optionB: string;
+    optionC: string;
+    optionD: string;
+    correctOptionId: string;
+    explanation: string;
+    socraticHint: string;
+  }>({
+    id: '',
+    prompt: '',
+    subStrandId: 'substrand-numbers',
+    type: 'MULTIPLE_CHOICE',
+    difficulty: 'EASY',
+    contentStatus: 'PUBLISHED',
+    optionA: '',
+    optionB: '',
+    optionC: '',
+    optionD: '',
+    correctOptionId: 'opt-a',
+    explanation: '',
+    socraticHint: ''
+  });
 
   // 3. Question Analytics
   const [hardestQuestions, setHardestQuestions] = useState<HardestQuestionItem[]>([]);
@@ -78,13 +150,20 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const [reportFilter, setReportFilter] = useState<'OPEN' | 'RESOLVED' | 'DISMISSED' | 'ALL'>('OPEN');
   const [loadingReports, setLoadingReports] = useState(false);
 
-  // 5. Users Search
+  // 5. Users Directory & Search
+  const [allUsers, setAllUsers] = useState<AdminUserItem[]>([]);
   const [userQuery, setUserQuery] = useState('');
+  const [userRoleFilter, setUserRoleFilter] = useState<string>('ALL');
+  const [userGradeFilter, setUserGradeFilter] = useState<string>('ALL');
   const [searchResults, setSearchResults] = useState<AdminUserItem[]>([]);
   const [searchingUsers, setSearchingUsers] = useState(false);
+  const [selectedUserDetail, setSelectedUserDetail] = useState<AdminUserItem | null>(null);
 
-  // 6. Payments
+  // 6. Payments & Subscriptions
   const [payments, setPayments] = useState<MpesaPaymentItem[]>([]);
+  const [subscriptions, setSubscriptions] = useState<AdminSubscriptionItem[]>([]);
+  const [paymentStatusFilter, setPaymentStatusFilter] = useState<string>('ALL');
+  const [paymentSearch, setPaymentSearch] = useState<string>('');
   const [loadingPayments, setLoadingPayments] = useState(false);
 
   // 7. Game Settings
@@ -92,16 +171,18 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const [savingSettings, setSavingSettings] = useState(false);
   const [settingsSavedMsg, setSettingsSavedMsg] = useState(false);
 
-  // 8. Notifications
+  // 8. Notifications & Email Logs
   const [campaigns, setCampaigns] = useState<NotificationCampaignDraft[]>([]);
+  const [emailLogs, setEmailLogs] = useState<AdminEmailLogItem[]>([]);
   const [newCampaignTitle, setNewCampaignTitle] = useState('');
   const [newCampaignBody, setNewCampaignBody] = useState('');
   const [newCampaignChannel, setNewCampaignChannel] = useState<'PUSH' | 'SMS' | 'BOTH'>('PUSH');
   const [newCampaignAudience, setNewCampaignAudience] = useState<'ALL_PARENTS' | 'ACTIVE_LEARNERS' | 'INACTIVE_7_DAYS' | 'GRADE_4_PARENTS'>('ALL_PARENTS');
   const [isNewCampaignOpen, setIsNewCampaignOpen] = useState(false);
 
-  // 9. Audit Logs
+  // 9. Audit Logs & Admin Roles
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>([]);
+  const [adminRoleList, setAdminRoleList] = useState<AdminRoleAssignment[]>([]);
   const [loadingAudit, setLoadingAudit] = useState(false);
 
   // 10. AI Question Review Queue & Content Gap Lab
@@ -114,11 +195,20 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const [generatingAi, setGeneratingAi] = useState(false);
   const [aiMessage, setAiMessage] = useState<string | null>(null);
 
-  const loadAiCandidates = async () => {
+  const showToast = (msg: string) => {
+    setActionToast(msg);
+    setTimeout(() => {
+      setActionToast(prev => (prev === msg ? null : prev));
+    }, 3500);
+  };
+
+  const loadAiCandidates = async (overrideStatus?: string, overrideGrade?: string) => {
     setLoadingAiCandidates(true);
+    const st = overrideStatus ?? aiStatusFilter;
+    const gr = overrideGrade ?? aiGradeFilter;
     const res = await adminService.getAICandidates({
-      status: aiStatusFilter,
-      grade: aiGradeFilter !== 'ALL' ? Number(aiGradeFilter) : undefined
+      status: st,
+      grade: gr !== 'ALL' ? Number(gr) : undefined
     });
     setLoadingAiCandidates(false);
     if (res.error) setErrorNotice(res.error);
@@ -141,6 +231,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     } else {
       sound.playCorrect();
       setAiCandidates(prev => prev.map(c => c.id === candidateId ? { ...c, status: action === 'APPROVE' ? 'APPROVED' : 'REJECTED', rejection_reason: reason } : c));
+      showToast(action === 'APPROVE' ? 'Candidate approved for publication.' : 'Candidate rejected.');
     }
   };
 
@@ -154,6 +245,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
       setAiCandidates(prev => prev.map(c => c.id === candidateId ? { ...c, status: 'PUBLISHED' } : c));
       setAiMessage('Question successfully published to live CBE curriculum bank!');
       setTimeout(() => setAiMessage(null), 4000);
+      loadQuestions();
     }
   };
 
@@ -178,6 +270,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   }, []);
 
   const initAdmin = async () => {
+    setInitializingRole(true);
     try {
       const [roleRes, healthRes] = await Promise.all([
         adminService.getAdminRoles(currentUser?.id),
@@ -196,18 +289,22 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
       }
     } catch (err: any) {
       console.error('Failed to init admin dashboard:', err);
+    } finally {
+      setInitializingRole(false);
     }
   };
 
-  const loadOverview = async () => {
+  const loadOverview = async (days: number = dauDays) => {
     setLoadingOverview(true);
-    const [ovRes, dauRes] = await Promise.all([
+    const [ovRes, dauRes, healthRes] = await Promise.all([
       adminService.getOverview(),
-      adminService.getDailyActiveLearners()
+      adminService.getDailyActiveLearners(days),
+      adminService.getSystemHealth()
     ]);
     if (ovRes.error) setErrorNotice(ovRes.error);
     setOverview(ovRes.stats);
     setDau(dauRes.dau);
+    setSystemHealth(healthRes);
     setLoadingOverview(false);
   };
 
@@ -243,11 +340,24 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     setLoadingReports(false);
   };
 
+  const loadUsers = async () => {
+    setSearchingUsers(true);
+    const res = await adminService.listUsers();
+    setSearchingUsers(false);
+    if (res.error) setErrorNotice(res.error);
+    setAllUsers(res.users);
+    setSearchResults(res.users);
+  };
+
   const loadPayments = async () => {
     setLoadingPayments(true);
-    const res = await adminService.getMpesaPayments();
-    if (res.error) setErrorNotice(res.error);
-    setPayments(res.payments);
+    const [payRes, subRes] = await Promise.all([
+      adminService.getMpesaPayments(),
+      adminService.getSubscriptions()
+    ]);
+    if (payRes.error) setErrorNotice(payRes.error);
+    setPayments(payRes.payments);
+    setSubscriptions(subRes.subscriptions);
     setLoadingPayments(false);
   };
 
@@ -258,16 +368,24 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   };
 
   const loadNotifications = async () => {
-    const res = await adminService.getNotificationCampaigns();
-    if (res.error) setErrorNotice(res.error);
-    setCampaigns(res.campaigns);
+    const [campRes, emailRes] = await Promise.all([
+      adminService.getNotificationCampaigns(),
+      adminService.getEmailLogs()
+    ]);
+    if (campRes.error) setErrorNotice(campRes.error);
+    setCampaigns(campRes.campaigns);
+    setEmailLogs(emailRes.logs);
   };
 
   const loadAuditLogs = async () => {
     setLoadingAudit(true);
-    const res = await adminService.getAuditLogs();
-    if (res.error) setErrorNotice(res.error);
-    setAuditLogs(res.logs);
+    const [auditRes, rolesRes] = await Promise.all([
+      adminService.getAuditLogs(),
+      adminService.listAdminRoles()
+    ]);
+    if (auditRes.error) setErrorNotice(auditRes.error);
+    setAuditLogs(auditRes.logs);
+    setAdminRoleList(rolesRes.roles);
     setLoadingAudit(false);
   };
 
@@ -275,8 +393,11 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const handleSelectSection = (sec: AdminSection) => {
     sound.playClick();
     setActiveSection(sec);
-    if (sec === 'QUESTION_ANALYTICS') loadAnalytics();
+    if (sec === 'OVERVIEW') loadOverview();
+    if (sec === 'CONTENT' || sec === 'QUESTIONS') loadQuestions();
+    if (sec === 'QUESTION_ANALYTICS' || sec === 'FAILURES' || sec === 'COMPLETIONS' || sec === 'DAILY_ACTIVE') loadAnalytics();
     if (sec === 'REPORTS') loadReports();
+    if (sec === 'USERS') loadUsers();
     if (sec === 'PAYMENTS') loadPayments();
     if (sec === 'GAME_SETTINGS') loadGameSettings();
     if (sec === 'NOTIFICATIONS') loadNotifications();
@@ -296,6 +417,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     } else {
       sound.playCorrect();
       setQuestions(prev => prev.map(q => q.id === qId ? { ...q, contentStatus: st } : q));
+      showToast(`Question ${qId} status updated to ${st}.`);
     }
   };
 
@@ -307,21 +429,135 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
       setErrorNotice(res.error);
     } else {
       sound.playCorrect();
+      const count = selectedQuestions.length;
       setQuestions(prev => prev.map(q => selectedQuestions.includes(q.id) ? { ...q, contentStatus: bulkStatus } : q));
       setSelectedQuestions([]);
+      showToast(`Updated ${count} question(s) to ${bulkStatus}.`);
+    }
+  };
+
+  const openCreateQuestionModal = () => {
+    sound.playClick();
+    setIsEditingExistingQuestion(false);
+    setEditingQuestion({
+      id: `q-custom-${Date.now()}`,
+      prompt: '',
+      subStrandId: 'substrand-numbers',
+      type: 'MULTIPLE_CHOICE',
+      difficulty: 'EASY',
+      contentStatus: 'PUBLISHED',
+      optionA: '',
+      optionB: '',
+      optionC: '',
+      optionD: '',
+      correctOptionId: 'opt-a',
+      explanation: '',
+      socraticHint: ''
+    });
+    setIsQuestionModalOpen(true);
+  };
+
+  const openEditQuestionModal = (q: Question) => {
+    sound.playClick();
+    setIsEditingExistingQuestion(true);
+    const opts = q.options || [];
+    setEditingQuestion({
+      id: q.id,
+      prompt: q.prompt || '',
+      subStrandId: q.subStrandId || 'substrand-numbers',
+      type: q.type || 'MULTIPLE_CHOICE',
+      difficulty: q.difficulty || 'EASY',
+      contentStatus: q.contentStatus || 'PUBLISHED',
+      optionA: opts[0]?.text || '',
+      optionB: opts[1]?.text || '',
+      optionC: opts[2]?.text || '',
+      optionD: opts[3]?.text || '',
+      correctOptionId: q.correctOptionId || opts[0]?.id || 'opt-a',
+      explanation: q.explanation || '',
+      socraticHint: q.socraticHint || ''
+    });
+    setIsQuestionModalOpen(true);
+  };
+
+  const handleSaveQuestionModal = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingQuestion.prompt.trim()) return;
+    setSavingQuestion(true);
+    sound.playClick();
+
+    const options = [
+      { id: 'opt-a', text: editingQuestion.optionA.trim() || 'Option A' },
+      { id: 'opt-b', text: editingQuestion.optionB.trim() || 'Option B' },
+      { id: 'opt-c', text: editingQuestion.optionC.trim() || 'Option C' },
+      { id: 'opt-d', text: editingQuestion.optionD.trim() || 'Option D' }
+    ];
+
+    const payload: Partial<Question> = {
+      id: editingQuestion.id,
+      prompt: editingQuestion.prompt.trim(),
+      subStrandId: editingQuestion.subStrandId.trim() || 'substrand-numbers',
+      type: editingQuestion.type,
+      difficulty: editingQuestion.difficulty,
+      contentStatus: editingQuestion.contentStatus,
+      options,
+      correctOptionId: editingQuestion.correctOptionId,
+      explanation: editingQuestion.explanation.trim() || 'Correct! Well done.',
+      socraticHint: editingQuestion.socraticHint.trim() || 'Read the question carefully and check each choice.'
+    };
+
+    const res = await adminService.saveQuestion(payload, isEditingExistingQuestion);
+    setSavingQuestion(false);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      const saved = res.question || (payload as Question);
+      if (isEditingExistingQuestion) {
+        setQuestions(prev => prev.map(q => q.id === saved.id ? { ...q, ...saved } : q));
+        showToast(`Question "${saved.id}" updated.`);
+      } else {
+        setQuestions(prev => [saved, ...prev]);
+        showToast(`New question "${saved.id}" created.`);
+      }
+      setIsQuestionModalOpen(false);
     }
   };
 
   const handleSearchUsers = async (q: string) => {
     setUserQuery(q);
-    if (q.trim().length >= 3) {
+    const trimmed = q.trim();
+    if (trimmed.length >= 3) {
       setSearchingUsers(true);
-      const res = await adminService.searchUsers(q);
+      const res = await adminService.searchUsers(trimmed);
       setSearchingUsers(false);
       if (res.error) setErrorNotice(res.error);
-      setSearchResults(res.users);
+      // Merge with full profile details from allUsers when available
+      const allMap = new Map<string, AdminUserItem>(allUsers.map(u => [u.id, u]));
+      const merged = res.users.map(u => {
+        const existing = allMap.get(u.id);
+        return existing ? { ...existing, ...u, email: u.email !== '—' ? u.email : existing.email } : u;
+      });
+      // Also include local matches from allUsers not returned by RPC
+      const mergedIds = new Set(merged.map(u => u.id));
+      const localMatches = allUsers.filter(u =>
+        !mergedIds.has(u.id) && (
+          u.name.toLowerCase().includes(trimmed.toLowerCase()) ||
+          u.email.toLowerCase().includes(trimmed.toLowerCase()) ||
+          u.role.toLowerCase().includes(trimmed.toLowerCase())
+        )
+      );
+      setSearchResults([...merged, ...localMatches]);
+    } else if (trimmed.length > 0) {
+      const lower = trimmed.toLowerCase();
+      setSearchResults(
+        allUsers.filter(u =>
+          u.name.toLowerCase().includes(lower) ||
+          u.email.toLowerCase().includes(lower) ||
+          u.role.toLowerCase().includes(lower)
+        )
+      );
     } else {
-      setSearchResults([]);
+      setSearchResults(allUsers);
     }
   };
 
@@ -337,8 +573,14 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     } else {
       sound.playCorrect();
       setSettingsSavedMsg(true);
+      showToast('Game XP & Hearts configuration saved to database.');
       setTimeout(() => setSettingsSavedMsg(false), 3000);
     }
+  };
+
+  const handleResetGameSettingsDefaults = () => {
+    sound.playClick();
+    setGameSettings(adminService.defaultGameSettings());
   };
 
   const handleCreateCampaign = async (e: React.FormEvent) => {
@@ -359,7 +601,20 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
       setNewCampaignTitle('');
       setNewCampaignBody('');
       setIsNewCampaignOpen(false);
+      showToast('Notification campaign draft saved.');
       loadNotifications();
+    }
+  };
+
+  const handleCampaignStatusChange = async (campaignId: string, status: 'DRAFT' | 'SCHEDULED' | 'SENT' | 'CANCELLED') => {
+    sound.playClick();
+    const res = await adminService.updateNotificationCampaignStatus(campaignId, status);
+    if (res.error) {
+      setErrorNotice(res.error);
+    } else {
+      sound.playCorrect();
+      setCampaigns(prev => prev.map(c => c.id === campaignId ? { ...c, status } : c));
+      showToast(`Campaign status updated to ${status}.`);
     }
   };
 
@@ -370,6 +625,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
       setErrorNotice(res.error);
     } else {
       sound.playCorrect();
+      showToast(`Report marked as ${action}.`);
       loadReports();
     }
   };
@@ -387,7 +643,16 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     return true;
   };
 
-  const isUnauthorized = currentUser && currentUser.role !== 'ADMIN' || !roleInfo || roleInfo.role === null || errorNotice?.isAccessDenied;
+  if (initializingRole) {
+    return (
+      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 space-y-3" data-testid="admin-dashboard-loading">
+        <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+        <p className="text-xs font-semibold text-slate-400">Verifying administrator privileges...</p>
+      </div>
+    );
+  }
+
+  const isUnauthorized = currentUser && currentUser.role !== 'ADMIN' || !roleInfo || roleInfo.role === null;
   if (isUnauthorized) {
     return (
       <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
@@ -407,29 +672,67 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
 
   const activeTab = activeSection;
 
+  // Filtered questions & pagination
+  const filteredQuestions = questions
+    .filter(q => statusFilter === 'ALL' || q.contentStatus === statusFilter)
+    .filter(q => typeFilter === 'ALL' || q.type === typeFilter)
+    .filter(q => gradeFilter === 'ALL' || (q as any).gradeId === gradeFilter || q.id.toLowerCase().includes(gradeFilter.toLowerCase()) || q.subStrandId.toLowerCase().includes(gradeFilter.replace('grade-', 'g')))
+    .filter(q => !searchQuestion || q.prompt.toLowerCase().includes(searchQuestion.toLowerCase()) || q.id.toLowerCase().includes(searchQuestion.toLowerCase()));
+
+  const QUESTIONS_PER_PAGE = 30;
+  const totalQuestionPages = Math.max(1, Math.ceil(filteredQuestions.length / QUESTIONS_PER_PAGE));
+  const safeQuestionPage = Math.min(questionPage, totalQuestionPages);
+  const paginatedQuestions = filteredQuestions.slice((safeQuestionPage - 1) * QUESTIONS_PER_PAGE, safeQuestionPage * QUESTIONS_PER_PAGE);
+
+  // Filtered users
+  const displayedUsers = searchResults
+    .filter(u => {
+      if (userRoleFilter === 'ALL') return true;
+      if (userRoleFilter === 'learner') return u.role === 'learner' || u.role === 'student';
+      return u.role.toLowerCase() === userRoleFilter.toLowerCase();
+    })
+    .filter(u => {
+      if (userGradeFilter === 'ALL') return true;
+      return u.grade_id === userGradeFilter;
+    });
+
+  // Filtered payments
+  const displayedPayments = payments
+    .filter(p => paymentStatusFilter === 'ALL' || p.status === paymentStatusFilter)
+    .filter(p => {
+      if (!paymentSearch.trim()) return true;
+      const q = paymentSearch.toLowerCase();
+      return (
+        (p.mpesa_receipt_number || '').toLowerCase().includes(q) ||
+        (p.checkout_request_id || '').toLowerCase().includes(q) ||
+        (p.phone_number || '').toLowerCase().includes(q) ||
+        (p.plan_id || '').toLowerCase().includes(q)
+      );
+    });
+
   return (
     <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
       {/* Top Dense Admin Header */}
-      <header className="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 px-4 md:px-6 py-2.5 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-lg">
+          <div className="w-8 h-8 rounded-lg bg-[#14532D] border border-emerald-500/40 flex items-center justify-center text-lg shadow">
             🦅
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-black text-white tracking-tight">Jifuno Admin Control</span>
-              <span className="text-[10px] bg-slate-800 text-slate-300 font-mono px-2 py-0.5 rounded border border-slate-700">
+              <span className="text-[10px] bg-slate-800 text-[#FACC15] font-mono px-2 py-0.5 rounded border border-slate-700">
                 v1.2.0-cbe
               </span>
             </div>
             <span className="text-[11px] text-slate-400">
-              Kenyan CBC Curriculum & Operations Panel
+              Kenyan CBC Curriculum &amp; Operations Panel
             </span>
           </div>
         </div>
 
         {/* System Health Badge (get_system_health) */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1 rounded-xl text-xs">
             <span className={`w-2.5 h-2.5 rounded-full ${
               systemHealth.status === 'HEALTHY' ? 'bg-emerald-400 animate-pulse' : systemHealth.status === 'DEGRADED' ? 'bg-amber-400' : 'bg-rose-500'
@@ -457,7 +760,18 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
         </div>
       </header>
 
-      {/* 42501 Error Banner */}
+      {/* Action Toast Notification */}
+      {actionToast && (
+        <div className="mx-4 md:mx-6 mt-3 p-3 rounded-xl text-xs font-bold bg-emerald-950/90 border border-emerald-500/60 text-emerald-200 flex items-center justify-between shadow-lg">
+          <div className="flex items-center gap-2">
+            <span>✓</span>
+            <span>{actionToast}</span>
+          </div>
+          <button type="button" onClick={() => setActionToast(null)} className="text-emerald-300 hover:text-white cursor-pointer">✕</button>
+        </div>
+      )}
+
+      {/* 42501 / Service Error Banner */}
       {errorNotice && (
         <div className={`mx-4 md:mx-6 mt-3 p-3 rounded-xl text-xs font-semibold flex items-center justify-between ${
           errorNotice.isAccessDenied ? 'bg-amber-950/80 border border-amber-600 text-amber-200' : 'bg-rose-950/80 border border-rose-600 text-rose-200'
@@ -466,14 +780,14 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
             <span>🛡️</span>
             <span>{errorNotice.message}</span>
           </div>
-          <button type="button" onClick={() => setErrorNotice(null)} className="text-slate-400 hover:text-white">✕</button>
+          <button type="button" onClick={() => setErrorNotice(null)} className="text-slate-400 hover:text-white cursor-pointer">✕</button>
         </div>
       )}
 
       {/* Main Admin Workspace (Sidebar + Dense Content) */}
       <div className="flex-1 flex flex-col md:flex-row">
-        {/* Dense Left Nav */}
-        <nav className="w-full md:w-56 bg-slate-900/60 border-r border-slate-800/80 p-2 space-y-1">
+        {/* Responsive Left / Top Nav */}
+        <nav className="w-full md:w-56 bg-slate-900/60 border-b md:border-b-0 md:border-r border-slate-800/80 p-2 flex md:flex-col gap-1 overflow-x-auto">
           {[
             { id: 'OVERVIEW' as const, label: 'Overview & DAU', icon: '📊' },
             { id: 'CONTENT' as const, label: 'Content Bank', icon: '📝' },
@@ -491,14 +805,14 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
               key={tab.id}
               type="button"
               onClick={() => handleSelectSection(tab.id)}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all text-left cursor-pointer ${
+              className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all text-left cursor-pointer ${
                 activeSection === tab.id
                   ? 'bg-emerald-600 text-white shadow-sm'
                   : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
               }`}
             >
               <span>{tab.icon}</span>
-              <span>{tab.label}</span>
+              <span className="whitespace-nowrap">{tab.label}</span>
             </button>
           ))}
         </nav>
@@ -508,68 +822,136 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
           {/* 1. OVERVIEW SECTION (admin_get_overview + get_admin_daily_active_learners) */}
           {activeSection === 'OVERVIEW' && (
             <div className="space-y-6">
+              {/* Overview Header & Refresh */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-black text-white">Live Platform Operations Overview</h2>
+                  <p className="text-xs text-slate-400">Real-time metrics queried directly from Supabase Postgres (`admin_get_overview`)</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => loadOverview(dauDays)}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                  >
+                    🔄 Refresh Overview
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSection('CONTENT')}
+                    className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer"
+                  >
+                    📝 Manage Questions
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSelectSection('USERS')}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                  >
+                    👥 Users Directory
+                  </button>
+                </div>
+              </div>
+
               {/* Cards from admin_get_overview */}
               {loadingOverview ? (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {[1, 2, 3, 4].map(i => <div key={i} className="h-24 bg-slate-900 rounded-2xl animate-pulse" />)}
                 </div>
               ) : overview && (
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Learners</span>
-                    <div className="text-2xl font-black text-emerald-400 my-1">{overview.totalLearners}</div>
-                    <span className="text-[11px] text-slate-500">Active Today: {overview.activeToday}</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">Learners &amp; Parents</span>
+                    <div className="text-2xl font-black text-emerald-400 my-1">
+                      {overview.totalLearners} <span className="text-xs font-semibold text-slate-400">learners</span>
+                    </div>
+                    <span className="text-[11px] text-slate-400 block">
+                      Parents: {overview.totalParents ?? 0} • Active Today (DAU): {overview.activeToday}
+                    </span>
                   </div>
 
                   <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                     <span className="text-[10px] font-bold text-slate-400 uppercase">Question Bank</span>
-                    <div className="text-2xl font-black text-amber-400 my-1">{overview.totalQuestions}</div>
-                    <span className="text-[11px] text-slate-500">Pending Review: {overview.pendingReviews}</span>
+                    <div className="text-2xl font-black text-amber-400 my-1">{overview.totalQuestions.toLocaleString()}</div>
+                    <span className="text-[11px] text-slate-400 block">
+                      In Review: {overview.pendingReviews} • Curriculum Aligned
+                    </span>
                   </div>
 
                   <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                     <span className="text-[10px] font-bold text-slate-400 uppercase">Open Issue Reports</span>
                     <div className="text-2xl font-black text-rose-400 my-1">{overview.openReports}</div>
-                    <span className="text-[11px] text-slate-500">Learner reported bugs</span>
+                    <span className="text-[11px] text-slate-400 block">
+                      WAU: {overview.wau ?? 0} • MAU: {overview.mau ?? 0}
+                    </span>
                   </div>
 
                   <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <span className="text-[10px] font-bold text-slate-400 uppercase">Revenue</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase">30d Revenue &amp; Subscriptions</span>
                     <div className="text-2xl font-black text-emerald-300 my-1">KES {overview.totalRevenueKes.toLocaleString()}</div>
-                    <span className="text-[11px] text-slate-500">M-Pesa Verified</span>
+                    <span className="text-[11px] text-slate-400 block">
+                      Active Subs: {overview.activeSubscriptions ?? 0} • Trialing: {overview.trialingSubscriptions ?? 0}
+                    </span>
                   </div>
                 </div>
               )}
 
               {/* DAU Chart (get_admin_daily_active_learners) */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-black text-white">7-Day Daily Active Learners (DAU)</h3>
-                  <span className="text-xs text-emerald-400 font-bold">from get_admin_daily_active_learners</span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-black text-white">Daily Active Learners (DAU)</h3>
+                    <span className="text-xs text-emerald-400 font-bold">from get_admin_daily_active_learners</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={dauDays}
+                      onChange={e => {
+                        const d = Number(e.target.value);
+                        setDauDays(d);
+                        loadOverview(d);
+                      }}
+                      className="p-1.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                      aria-label="Select DAU time window"
+                    >
+                      <option value={7}>Last 7 Days</option>
+                      <option value={14}>Last 14 Days</option>
+                      <option value={30}>Last 30 Days</option>
+                    </select>
+                  </div>
                 </div>
 
-                <div className="h-44 flex items-end justify-between gap-2 pt-6 px-2 border-b border-slate-800">
-                  {dau.map(d => {
-                    const heightPct = Math.min(100, Math.max(15, (d.active_learners_count / 350) * 100));
-                    return (
-                      <div key={d.activity_date} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
-                        <span className="text-[10px] font-bold text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity">
-                          {d.active_learners_count}
-                        </span>
-                        <div
-                          className="w-full bg-gradient-to-t from-emerald-600 to-teal-400 rounded-t-lg transition-all"
-                          style={{ height: `${heightPct}%` }}
-                        />
-                        <span className="text-[10px] font-mono text-slate-500">{d.activity_date.slice(5)}</span>
-                      </div>
-                    );
-                  })}
-                </div>
+                {dau.length === 0 ? (
+                  <div className="h-36 flex flex-col items-center justify-center border border-dashed border-slate-800 rounded-xl text-xs text-slate-400 p-4">
+                    <span>No learner question attempts recorded in the past {dauDays} days yet.</span>
+                    <span className="text-[11px] text-slate-500 mt-1">Activity bars will populate automatically as learners complete missions.</span>
+                  </div>
+                ) : (
+                  <div className="h-44 flex items-end justify-between gap-2 pt-6 px-2 border-b border-slate-800">
+                    {dau.map(d => {
+                      const maxVal = Math.max(10, ...dau.map(x => x.active_learners_count));
+                      const heightPct = Math.min(100, Math.max(15, (d.active_learners_count / maxVal) * 100));
+                      return (
+                        <div key={d.activity_date} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+                          <span className="text-[10px] font-bold text-slate-300">
+                            {d.active_learners_count}
+                          </span>
+                          <div
+                            className="w-full bg-gradient-to-t from-emerald-600 to-teal-400 rounded-t-lg transition-all"
+                            style={{ height: `${heightPct}%` }}
+                            title={`${d.activity_date}: ${d.active_learners_count} learners, ${d.total_attempts} attempts (${d.success_rate_pct}% accuracy)`}
+                          />
+                          <span className="text-[10px] font-mono text-slate-500">{String(d.activity_date).slice(5)}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             </div>
           )}
 
-          {/* 2. CONTENT SECTION (Questions Table with filters, search, bulk status) */}
+          {/* 2. CONTENT SECTION (Questions Table with filters, search, bulk status, create/edit modal) */}
           {(activeSection === 'CONTENT' || activeSection === 'QUESTIONS') && (
             <div className="space-y-4">
               {/* Filter controls */}
@@ -579,14 +961,21 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     type="text"
                     placeholder="Search prompt or question ID..."
                     value={searchQuestion}
-                    onChange={e => setSearchQuestion(e.target.value)}
+                    onChange={e => {
+                      setSearchQuestion(e.target.value);
+                      setQuestionPage(1);
+                    }}
                     className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs w-56 text-white"
                   />
 
                   <select
                     value={statusFilter}
-                    onChange={e => setStatusFilter(e.target.value)}
+                    onChange={e => {
+                      setStatusFilter(e.target.value);
+                      setQuestionPage(1);
+                    }}
                     className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    aria-label="Filter questions by status"
                   >
                     <option value="ALL">All Statuses</option>
                     <option value="PUBLISHED">PUBLISHED</option>
@@ -597,8 +986,12 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
 
                   <select
                     value={gradeFilter}
-                    onChange={e => setGradeFilter(e.target.value)}
+                    onChange={e => {
+                      setGradeFilter(e.target.value);
+                      setQuestionPage(1);
+                    }}
                     className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    aria-label="Filter questions by grade"
                   >
                     <option value="ALL">All Grades</option>
                     <option value="grade-3">Grade 3</option>
@@ -606,12 +999,47 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     <option value="grade-5">Grade 5</option>
                     <option value="grade-6">Grade 6</option>
                   </select>
+
+                  <select
+                    value={typeFilter}
+                    onChange={e => {
+                      setTypeFilter(e.target.value);
+                      setQuestionPage(1);
+                    }}
+                    className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    aria-label="Filter questions by type"
+                  >
+                    <option value="ALL">All Question Types</option>
+                    <option value="MULTIPLE_CHOICE">MULTIPLE_CHOICE</option>
+                    <option value="TRUE_FALSE">TRUE_FALSE</option>
+                    <option value="FILL_BLANK">FILL_BLANK</option>
+                    <option value="MATCHING">MATCHING</option>
+                    <option value="ORDERING">ORDERING</option>
+                    <option value="NUMERIC">NUMERIC</option>
+                  </select>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={openCreateQuestionModal}
+                    className="px-3 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl cursor-pointer"
+                  >
+                    + New Question
+                  </button>
+                  <button
+                    type="button"
+                    onClick={loadQuestions}
+                    className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 cursor-pointer"
+                  >
+                    🔄 Refresh
+                  </button>
                 </div>
 
                 {/* Bulk Status Change */}
                 {selectedQuestions.length > 0 && (
-                  <div className="flex items-center gap-2 bg-slate-950 p-1 rounded-xl border border-slate-700">
-                    <span className="text-xs text-slate-300 font-bold px-2">{selectedQuestions.length} selected</span>
+                  <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-xl border border-emerald-700/60">
+                    <span className="text-xs text-emerald-300 font-bold px-2">{selectedQuestions.length} selected</span>
                     <select
                       value={bulkStatus}
                       onChange={e => setBulkStatus(e.target.value as ContentStatus)}
@@ -633,17 +1061,47 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 )}
               </div>
 
+              {/* Pagination & Count Bar */}
+              <div className="flex flex-wrap items-center justify-between text-xs text-slate-400 px-1">
+                <span>
+                  Showing <strong className="text-white">{paginatedQuestions.length}</strong> of <strong className="text-white">{filteredQuestions.length.toLocaleString()}</strong> matching questions (Page {safeQuestionPage} of {totalQuestionPages})
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={safeQuestionPage <= 1}
+                    onClick={() => setQuestionPage(p => Math.max(1, p - 1))}
+                    className="px-2.5 py-1 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-300 disabled:opacity-40 cursor-pointer"
+                  >
+                    ← Prev
+                  </button>
+                  <button
+                    type="button"
+                    disabled={safeQuestionPage >= totalQuestionPages}
+                    onClick={() => setQuestionPage(p => Math.min(totalQuestionPages, p + 1))}
+                    className="px-2.5 py-1 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-300 disabled:opacity-40 cursor-pointer"
+                  >
+                    Next →
+                  </button>
+                </div>
+              </div>
+
               {/* Dense Questions Table */}
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
                       <th className="p-3 w-8">
                         <input
                           type="checkbox"
-                          checked={selectedQuestions.length > 0 && selectedQuestions.length === questions.length}
+                          checked={paginatedQuestions.length > 0 && paginatedQuestions.every(q => selectedQuestions.includes(q.id))}
                           onChange={e => {
-                            setSelectedQuestions(e.target.checked ? questions.map(q => q.id) : []);
+                            if (e.target.checked) {
+                              setSelectedQuestions(prev => Array.from(new Set([...prev, ...paginatedQuestions.map(q => q.id)])));
+                            } else {
+                              const pageIds = new Set(paginatedQuestions.map(q => q.id));
+                              setSelectedQuestions(prev => prev.filter(id => !pageIds.has(id)));
+                            }
                           }}
                         />
                       </th>
@@ -655,12 +1113,16 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800">
-                    {questions
-                      .filter(q => statusFilter === 'ALL' || q.contentStatus === statusFilter)
-                      .filter(q => gradeFilter === 'ALL' || (q as any).gradeId === gradeFilter || q.id.toLowerCase().includes(gradeFilter.toLowerCase()))
-                      .filter(q => !searchQuestion || q.prompt.toLowerCase().includes(searchQuestion.toLowerCase()) || q.id.includes(searchQuestion))
-                      .slice(0, 30)
-                      .map(q => (
+                    {loadingQuestions ? (
+                      <tr>
+                        <td colSpan={6} className="p-8 text-center text-slate-400">Loading curriculum question bank...</td>
+                      </tr>
+                    ) : paginatedQuestions.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="p-8 text-center text-slate-500">No questions match your current filter criteria.</td>
+                      </tr>
+                    ) : (
+                      paginatedQuestions.map(q => (
                         <tr key={q.id} className="hover:bg-slate-850">
                           <td className="p-3">
                             <input
@@ -689,7 +1151,14 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                               {q.contentStatus}
                             </span>
                           </td>
-                          <td className="p-3 text-right space-x-1">
+                          <td className="p-3 text-right whitespace-nowrap space-x-1">
+                            <button
+                              type="button"
+                              onClick={() => openEditQuestionModal(q)}
+                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-bold rounded border border-slate-700 cursor-pointer"
+                            >
+                              Edit
+                            </button>
                             <button
                               type="button"
                               onClick={() => handleSetQuestionStatus(q.id, 'PUBLISHED')}
@@ -706,10 +1175,182 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                             </button>
                           </td>
                         </tr>
-                      ))}
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>
+
+              {/* Create / Edit Question Modal */}
+              {isQuestionModalOpen && (
+                <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+                  <form
+                    onSubmit={handleSaveQuestionModal}
+                    className="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-xl w-full space-y-4 shadow-2xl"
+                  >
+                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                      <h3 className="text-sm font-black text-white">
+                        {isEditingExistingQuestion ? `Edit Question (${editingQuestion.id})` : 'Create New CBC Question'}
+                      </h3>
+                      <button
+                        type="button"
+                        onClick={() => setIsQuestionModalOpen(false)}
+                        className="text-slate-400 hover:text-white text-sm cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+
+                    <div className="space-y-3 text-xs">
+                      <div>
+                        <label className="font-bold text-slate-300 block mb-1">Question Prompt</label>
+                        <textarea
+                          required
+                          rows={2}
+                          value={editingQuestion.prompt}
+                          onChange={e => setEditingQuestion({ ...editingQuestion, prompt: e.target.value })}
+                          placeholder="Enter the curriculum question prompt..."
+                          className="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                          <label className="font-bold text-slate-300 block mb-1">Sub-Strand ID</label>
+                          <input
+                            type="text"
+                            value={editingQuestion.subStrandId}
+                            onChange={e => setEditingQuestion({ ...editingQuestion, subStrandId: e.target.value })}
+                            className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold text-slate-300 block mb-1">Difficulty</label>
+                          <select
+                            value={editingQuestion.difficulty}
+                            onChange={e => setEditingQuestion({ ...editingQuestion, difficulty: e.target.value as DifficultyLevel })}
+                            className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                          >
+                            <option value="BEGINNER">BEGINNER</option>
+                            <option value="EASY">EASY</option>
+                            <option value="MEDIUM">MEDIUM</option>
+                            <option value="HARD">HARD</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="font-bold text-slate-300 block mb-1">Status</label>
+                          <select
+                            value={editingQuestion.contentStatus}
+                            onChange={e => setEditingQuestion({ ...editingQuestion, contentStatus: e.target.value as ContentStatus })}
+                            className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                          >
+                            <option value="PUBLISHED">PUBLISHED</option>
+                            <option value="REVIEW">REVIEW</option>
+                            <option value="DRAFT">DRAFT</option>
+                            <option value="ARCHIVED">ARCHIVED</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div>
+                          <label className="font-bold text-slate-400 block mb-1">Option A (opt-a)</label>
+                          <input
+                            type="text"
+                            value={editingQuestion.optionA}
+                            onChange={e => setEditingQuestion({ ...editingQuestion, optionA: e.target.value })}
+                            placeholder="First option..."
+                            className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold text-slate-400 block mb-1">Option B (opt-b)</label>
+                          <input
+                            type="text"
+                            value={editingQuestion.optionB}
+                            onChange={e => setEditingQuestion({ ...editingQuestion, optionB: e.target.value })}
+                            placeholder="Second option..."
+                            className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold text-slate-400 block mb-1">Option C (opt-c)</label>
+                          <input
+                            type="text"
+                            value={editingQuestion.optionC}
+                            onChange={e => setEditingQuestion({ ...editingQuestion, optionC: e.target.value })}
+                            placeholder="Third option..."
+                            className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                          />
+                        </div>
+                        <div>
+                          <label className="font-bold text-slate-400 block mb-1">Option D (opt-d)</label>
+                          <input
+                            type="text"
+                            value={editingQuestion.optionD}
+                            onChange={e => setEditingQuestion({ ...editingQuestion, optionD: e.target.value })}
+                            placeholder="Fourth option..."
+                            className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="font-bold text-slate-300 block mb-1">Correct Option</label>
+                        <select
+                          value={editingQuestion.correctOptionId}
+                          onChange={e => setEditingQuestion({ ...editingQuestion, correctOptionId: e.target.value })}
+                          className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                        >
+                          <option value="opt-a">Option A (opt-a)</option>
+                          <option value="opt-b">Option B (opt-b)</option>
+                          <option value="opt-c">Option C (opt-c)</option>
+                          <option value="opt-d">Option D (opt-d)</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="font-bold text-slate-300 block mb-1">Pedagogical Explanation</label>
+                        <input
+                          type="text"
+                          value={editingQuestion.explanation}
+                          onChange={e => setEditingQuestion({ ...editingQuestion, explanation: e.target.value })}
+                          placeholder="Explain why the answer is correct..."
+                          className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="font-bold text-slate-300 block mb-1">Socratic Hint</label>
+                        <input
+                          type="text"
+                          value={editingQuestion.socraticHint}
+                          onChange={e => setEditingQuestion({ ...editingQuestion, socraticHint: e.target.value })}
+                          placeholder="Guiding clue for learners..."
+                          className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+                      <button
+                        type="button"
+                        onClick={() => setIsQuestionModalOpen(false)}
+                        className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={savingQuestion}
+                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl cursor-pointer"
+                      >
+                        {savingQuestion ? 'Saving...' : isEditingExistingQuestion ? 'Save Question Changes' : 'Create Question'}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              )}
             </div>
           )}
 
@@ -722,7 +1363,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-xl">🤖</span>
-                      <h3 className="text-base font-black text-white">AI Question Generation & Review Queue</h3>
+                      <h3 className="text-base font-black text-white">AI Question Generation &amp; Review Queue</h3>
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
                         Zero Cost (KSh 0) • Free Tier
                       </span>
@@ -776,7 +1417,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 {/* Content Gap Detector Summary */}
                 {contentGapReport && (
                   <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-black text-amber-400 uppercase tracking-wide">Content Gap Detector</span>
                         <span className="text-[11px] text-slate-400">({contentGapReport.totalSubStrandsEvaluated} sub-strands audited)</span>
@@ -787,7 +1428,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                      {contentGapReport.targets.map(t => (
+                      {(contentGapReport.targets || []).map(t => (
                         <div key={`${t.grade}-${t.subStrandId}`} className="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">
@@ -821,6 +1462,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                       onChange={e => {
                         const val = e.target.value as any;
                         setAiStatusFilter(val);
+                        loadAiCandidates(val, aiGradeFilter);
                       }}
                       className="p-1.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
                     >
@@ -833,7 +1475,11 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
 
                     <select
                       value={aiGradeFilter}
-                      onChange={e => setAiGradeFilter(e.target.value)}
+                      onChange={e => {
+                        const val = e.target.value;
+                        setAiGradeFilter(val);
+                        loadAiCandidates(aiStatusFilter, val);
+                      }}
                       className="p-1.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
                     >
                       <option value="ALL">All Grades</option>
@@ -930,8 +1576,8 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
 
                         {/* Options */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                          {cand.options.map((opt, idx) => {
-                            const isCorrect = opt.trim() === cand.correct_answer.trim();
+                          {(Array.isArray(cand.options) ? cand.options : []).map((opt, idx) => {
+                            const isCorrect = typeof opt === 'string' && opt.trim() === String(cand.correct_answer || '').trim();
                             return (
                               <div
                                 key={idx}
@@ -1032,6 +1678,57 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
           {/* 3. QUESTION ANALYTICS SECTION (Hardest questions & completion rates) */}
           {(activeSection === 'QUESTION_ANALYTICS' || activeSection === 'FAILURES' || activeSection === 'COMPLETIONS' || activeSection === 'DAILY_ACTIVE') && (
             <div className="space-y-6">
+              {/* Toolbar with Refresh & Export */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-black text-white">Question Difficulty &amp; Lesson Completion Analytics</h3>
+                  <p className="text-xs text-slate-400">Identify high-friction curriculum items and track quest completion rates</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={loadAnalytics}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                  >
+                    🔄 Refresh
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadCsvFile(
+                        `jifuno-question-analytics-${new Date().toISOString().slice(0, 10)}.csv`,
+                        ['Question ID', 'Prompt', 'Sub-Strand', 'Difficulty', 'Attempts', 'Failures', 'Failure Rate %', 'Avg Time (ms)'],
+                        hardestQuestions.map(h => [
+                          h.question_id,
+                          h.prompt,
+                          h.sub_strand_id,
+                          h.difficulty,
+                          h.total_attempts,
+                          h.failed_attempts,
+                          h.failure_rate_pct,
+                          h.avg_time_ms
+                        ])
+                      )
+                    }
+                    className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer"
+                  >
+                    ⬇ Export CSV
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadJsonFile(`jifuno-question-analytics-${new Date().toISOString().slice(0, 10)}.json`, {
+                        hardestQuestions,
+                        lessonCompletions
+                      })
+                    }
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                  >
+                    ⬇ Export JSON
+                  </button>
+                </div>
+              </div>
+
               {/* Hardest Questions */}
               <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
                 <div className="flex items-center justify-between">
@@ -1105,9 +1802,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
           {/* 4. REPORTS QUEUE SECTION */}
           {activeSection === 'REPORTS' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <h3 className="text-sm font-black text-white">Learner Problem Reports</h3>
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   {(['OPEN', 'RESOLVED', 'DISMISSED', 'ALL'] as const).map(st => (
                     <button
                       key={st}
@@ -1123,46 +1820,76 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                       {st}
                     </button>
                   ))}
+                  <button
+                    type="button"
+                    onClick={() => loadReports(reportFilter)}
+                    className="px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 cursor-pointer"
+                  >
+                    🔄 Refresh
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadCsvFile(
+                        `jifuno-problem-reports-${new Date().toISOString().slice(0, 10)}.csv`,
+                        ['Report ID', 'Question ID', 'Prompt', 'Learner ID', 'Note', 'Status', 'Created At'],
+                        reports.map(r => [r.report_id, r.question_id, r.prompt, r.learner_id, r.note, r.status, r.created_at])
+                      )
+                    }
+                    className="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white cursor-pointer"
+                  >
+                    ⬇ Export CSV
+                  </button>
                 </div>
               </div>
 
-              <div className="space-y-3">
-                {reports.map(rep => (
-                  <div key={rep.report_id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-bold text-white text-xs">{rep.prompt}</span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
-                        rep.status === 'OPEN' ? 'bg-rose-950 text-rose-300 border border-rose-800' : 'bg-slate-800 text-slate-400'
-                      }`}>
-                        {rep.status}
-                      </span>
-                    </div>
-
-                    <div className="bg-slate-950 p-3 rounded-xl text-xs text-amber-200/90 border border-amber-900/40">
-                      <strong>Learner Note: </strong>{rep.note}
-                    </div>
-
-                    {rep.status === 'OPEN' && (
-                      <div className="flex justify-end gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleResolveReport(rep.report_id, 'DISMISSED')}
-                          className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg cursor-pointer"
-                        >
-                          Dismiss
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleResolveReport(rep.report_id, 'RESOLVED')}
-                          className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg cursor-pointer"
-                        >
-                          Resolve & Mark Fixed
-                        </button>
+              {loadingReports ? (
+                <div className="p-8 text-center text-slate-400 text-xs bg-slate-900 rounded-2xl border border-slate-800">
+                  Loading problem reports...
+                </div>
+              ) : reports.length === 0 ? (
+                <div className="p-8 text-center text-slate-500 text-xs bg-slate-900 rounded-2xl border border-dashed border-slate-800">
+                  No learner problem reports with status "{reportFilter}".
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {reports.map(rep => (
+                    <div key={rep.report_id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-white text-xs">{rep.prompt}</span>
+                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${
+                          rep.status === 'OPEN' ? 'bg-rose-950 text-rose-300 border border-rose-800' : 'bg-slate-800 text-slate-400'
+                        }`}>
+                          {rep.status}
+                        </span>
                       </div>
-                    )}
-                  </div>
-                ))}
-              </div>
+
+                      <div className="bg-slate-950 p-3 rounded-xl text-xs text-amber-200/90 border border-amber-900/40">
+                        <strong>Learner Note: </strong>{rep.note}
+                      </div>
+
+                      {rep.status === 'OPEN' && (
+                        <div className="flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleResolveReport(rep.report_id, 'DISMISSED')}
+                            className="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold rounded-lg cursor-pointer"
+                          >
+                            Dismiss
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleResolveReport(rep.report_id, 'RESOLVED')}
+                            className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg cursor-pointer"
+                          >
+                            Resolve &amp; Mark Fixed
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -1173,66 +1900,317 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
             </div>
           )}
 
-          {/* 5. USERS SEARCH SECTION (admin_search_users, min 3 chars) */}
+          {/* 5. USERS DIRECTORY & MANAGEMENT SECTION (Learners & Parents/Guardians) */}
           {activeSection === 'USERS' && (
             <div className="space-y-4">
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
-                <label className="text-xs font-bold text-slate-300">Live User Directory Search (min 3 chars)</label>
-                <input
-                  type="text"
-                  placeholder="Type student name, parent email, or role..."
-                  value={userQuery}
-                  onChange={e => handleSearchUsers(e.target.value)}
-                  className="w-full p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
-                />
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-black text-white">Learners &amp; Parents/Guardians Directory</h3>
+                    <p className="text-xs text-slate-400">
+                      Search, filter by role or grade, and inspect learner progress or parent-linked children
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={loadUsers}
+                      className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                    >
+                      🔄 Refresh Directory
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        downloadCsvFile(
+                          `jifuno-users-${new Date().toISOString().slice(0, 10)}.csv`,
+                          ['User ID', 'Name', 'Email', 'Role', 'Grade', 'XP', 'Coins', 'Streak Days', 'Joined'],
+                          displayedUsers.map(u => [
+                            u.id,
+                            u.name,
+                            u.email,
+                            u.role,
+                            u.grade_id || '',
+                            u.xp ?? 0,
+                            u.coins ?? 0,
+                            u.streak_days ?? 0,
+                            u.created_at
+                          ])
+                        )
+                      }
+                      className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer"
+                    >
+                      ⬇ Export CSV
+                    </button>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Type student name, parent email, or role..."
+                    value={userQuery}
+                    onChange={e => handleSearchUsers(e.target.value)}
+                    className="flex-1 min-w-[220px] p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                  />
+
+                  <select
+                    value={userRoleFilter}
+                    onChange={e => setUserRoleFilter(e.target.value)}
+                    className="p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    aria-label="Filter users by role"
+                  >
+                    <option value="ALL">All Roles</option>
+                    <option value="learner">Learners</option>
+                    <option value="parent">Parents / Guardians</option>
+                    <option value="teacher">Teachers</option>
+                    <option value="admin">Admins</option>
+                  </select>
+
+                  <select
+                    value={userGradeFilter}
+                    onChange={e => setUserGradeFilter(e.target.value)}
+                    className="p-2.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    aria-label="Filter users by grade"
+                  >
+                    <option value="ALL">All Grades</option>
+                    <option value="grade-3">Grade 3</option>
+                    <option value="grade-4">Grade 4</option>
+                    <option value="grade-5">Grade 5</option>
+                    <option value="grade-6">Grade 6</option>
+                  </select>
+                </div>
               </div>
 
               {searchingUsers ? (
-                <div className="text-center py-6 text-slate-500 text-xs">Searching user registry...</div>
-              ) : searchResults.length > 0 ? (
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                <div className="text-center py-6 text-slate-500 text-xs">Loading user directory...</div>
+              ) : displayedUsers.length > 0 ? (
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
                         <th className="p-3">Name</th>
                         <th className="p-3">Email</th>
                         <th className="p-3">Role</th>
+                        <th className="p-3">Grade / Progress</th>
                         <th className="p-3">Joined</th>
+                        <th className="p-3 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800">
-                      {searchResults.map(u => (
+                      {displayedUsers.map(u => (
                         <tr key={u.id} className="hover:bg-slate-850">
                           <td className="p-3 font-bold text-white">{u.name}</td>
                           <td className="p-3 font-mono text-slate-300">{u.email}</td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300">
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              u.role === 'parent'
+                                ? 'bg-amber-950 text-amber-300 border border-amber-800'
+                                : u.role === 'admin'
+                                ? 'bg-purple-950 text-purple-300 border border-purple-800'
+                                : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                            }`}>
                               {u.role}
                             </span>
                           </td>
-                          <td className="p-3 text-slate-500">{u.created_at.slice(0, 10)}</td>
+                          <td className="p-3 text-slate-300">
+                            {u.grade_id ? (
+                              <span className="font-mono text-[11px]">
+                                {u.grade_id} • {u.xp ?? 0} XP • {u.coins ?? 0} 🪙
+                              </span>
+                            ) : (
+                              <span className="text-slate-500 text-[11px]">—</span>
+                            )}
+                          </td>
+                          <td className="p-3 text-slate-500">{String(u.created_at).slice(0, 10)}</td>
+                          <td className="p-3 text-right">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                sound.playClick();
+                                setSelectedUserDetail(u);
+                              }}
+                              className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-bold rounded-lg border border-slate-700 cursor-pointer"
+                            >
+                              View Profile
+                            </button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-              ) : userQuery.length >= 3 ? (
+              ) : (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
-                  No users found matching "{userQuery}".
+                  No users found matching your current search/filter criteria.
                 </div>
-              ) : null}
+              )}
+
+              {/* User Profile & Linked Learners Modal */}
+              {selectedUserDetail && (
+                <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+                  <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl text-xs">
+                    <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                      <div>
+                        <h4 className="text-sm font-black text-white">{selectedUserDetail.name}</h4>
+                        <span className="font-mono text-[11px] text-slate-400">{selectedUserDetail.email}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedUserDetail(null)}
+                        className="text-slate-400 hover:text-white text-sm cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 bg-slate-950 p-4 rounded-xl border border-slate-800">
+                      <div>
+                        <span className="text-slate-500 block">User ID</span>
+                        <span className="font-mono text-slate-200 break-all">{selectedUserDetail.id}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block">Account Role</span>
+                        <span className="font-bold text-emerald-400 uppercase">{selectedUserDetail.role}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block">Grade / Curriculum</span>
+                        <span className="font-bold text-white">{selectedUserDetail.grade_id || 'Not assigned'}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block">Joined Date</span>
+                        <span className="text-slate-200">{String(selectedUserDetail.created_at).slice(0, 10)}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block">XP &amp; Savanna Coins</span>
+                        <span className="font-bold text-amber-300">{selectedUserDetail.xp ?? 0} XP • {selectedUserDetail.coins ?? 0} Coins</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-500 block">Streak &amp; Hearts</span>
+                        <span className="font-bold text-rose-300">🔥 {selectedUserDetail.streak_days ?? 0}d • ❤️ {selectedUserDetail.hearts ?? 5}</span>
+                      </div>
+                    </div>
+
+                    {/* Linked Children / Parent Relationship */}
+                    <div className="space-y-2">
+                      <span className="font-bold text-slate-300 block">Family / Linked Learners</span>
+                      {(() => {
+                        const linkedChildren = allUsers.filter(u => u.parent_user_id === selectedUserDetail.id);
+                        const parentAccount = selectedUserDetail.parent_user_id
+                          ? allUsers.find(u => u.id === selectedUserDetail.parent_user_id)
+                          : null;
+
+                        if (linkedChildren.length > 0) {
+                          return (
+                            <div className="space-y-1.5">
+                              {linkedChildren.map(child => (
+                                <div key={child.id} className="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between">
+                                  <div>
+                                    <span className="font-bold text-white">{child.name}</span>
+                                    <span className="text-slate-400 ml-2">({child.grade_id || 'Learner'})</span>
+                                  </div>
+                                  <span className="text-emerald-400 font-mono">{child.xp ?? 0} XP</span>
+                                </div>
+                              ))}
+                            </div>
+                          );
+                        }
+                        if (parentAccount) {
+                          return (
+                            <div className="p-2.5 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between">
+                              <span>Parent / Guardian: <strong className="text-white">{parentAccount.name}</strong></span>
+                              <span className="font-mono text-slate-400">{parentAccount.email}</span>
+                            </div>
+                          );
+                        }
+                        return (
+                          <div className="p-3 bg-slate-950 border border-slate-800 rounded-xl text-slate-500">
+                            No linked parent/child accounts recorded for this profile.
+                          </div>
+                        );
+                      })()}
+                    </div>
+
+                    <div className="flex justify-end pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedUserDetail(null)}
+                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl cursor-pointer"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
-          {/* 6. PAYMENTS SECTION (mpesa_payments table, failed payments highlighted) */}
+          {/* 6. PAYMENTS & SUBSCRIPTIONS SECTION (mpesa_payments & subscriptions tables) */}
           {activeSection === 'PAYMENTS' && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-white">M-Pesa Payment Transactions</h3>
-                <span className="text-xs text-slate-500">from mpesa_payments</span>
+            <div className="space-y-6">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-black text-white">M-Pesa Payment Transactions &amp; Subscriptions</h3>
+                  <span className="text-xs text-slate-400">Live payment records from `mpesa_payments` and `subscriptions`</span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Search receipt, phone, or plan..."
+                    value={paymentSearch}
+                    onChange={e => setPaymentSearch(e.target.value)}
+                    className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white w-52"
+                  />
+
+                  <select
+                    value={paymentStatusFilter}
+                    onChange={e => setPaymentStatusFilter(e.target.value)}
+                    className="p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+                    aria-label="Filter M-Pesa payments by status"
+                  >
+                    <option value="ALL">All Statuses</option>
+                    <option value="SUCCESS">SUCCESS</option>
+                    <option value="PENDING">PENDING</option>
+                    <option value="FAILED">FAILED</option>
+                    <option value="CANCELLED">CANCELLED</option>
+                  </select>
+
+                  <button
+                    type="button"
+                    onClick={loadPayments}
+                    className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                  >
+                    🔄 Refresh
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadCsvFile(
+                        `jifuno-mpesa-payments-${new Date().toISOString().slice(0, 10)}.csv`,
+                        ['ID', 'Receipt / Checkout ID', 'Phone', 'Amount (KES)', 'Plan', 'Status', 'Failure Reason', 'Created At'],
+                        displayedPayments.map(p => [
+                          p.id,
+                          p.mpesa_receipt_number || p.checkout_request_id,
+                          p.phone_number,
+                          p.amount_kes,
+                          p.plan_id || 'SUBSCRIPTION',
+                          p.status,
+                          p.failure_reason || '',
+                          p.created_at
+                        ])
+                      )
+                    }
+                    className="px-3 py-2 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer"
+                  >
+                    ⬇ Export CSV
+                  </button>
+                </div>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
@@ -1245,31 +2223,89 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800">
-                    {payments.map(p => (
-                      <tr key={p.id} className={p.status === 'FAILED' ? 'bg-rose-950/20' : 'hover:bg-slate-850'}>
-                        <td className="p-3 font-mono font-bold text-white">
-                          {p.mpesa_receipt_number || p.checkout_request_id}
-                        </td>
-                        <td className="p-3 font-mono text-slate-400">{p.phone_number}</td>
-                        <td className="p-3 font-bold text-emerald-400">KES {p.amount_kes}</td>
-                        <td className="p-3 font-mono text-slate-300">{p.plan_id || 'SUBSCRIPTION'}</td>
-                        <td className="p-3">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                            p.status === 'SUCCESS'
-                              ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
-                              : 'bg-rose-950 text-rose-300 border border-rose-800'
-                          }`}>
-                            {p.status}
-                          </span>
-                          {p.failure_reason && (
-                            <p className="text-[10px] text-rose-400 mt-1 max-w-xs">{p.failure_reason}</p>
-                          )}
-                        </td>
-                        <td className="p-3 text-slate-500">{p.created_at.slice(0, 16).replace('T', ' ')}</td>
+                    {loadingPayments ? (
+                      <tr>
+                        <td colSpan={6} className="p-8 text-center text-slate-400">Loading M-Pesa payment records...</td>
                       </tr>
-                    ))}
+                    ) : displayedPayments.length === 0 ? (
+                      <tr>
+                        <td colSpan={6} className="p-8 text-center text-slate-500">
+                          No M-Pesa payment records match the selected filter.
+                        </td>
+                      </tr>
+                    ) : (
+                      displayedPayments.map(p => (
+                        <tr key={p.id} className={p.status === 'FAILED' ? 'bg-rose-950/20' : 'hover:bg-slate-850'}>
+                          <td className="p-3 font-mono font-bold text-white">
+                            {p.mpesa_receipt_number || p.checkout_request_id}
+                          </td>
+                          <td className="p-3 font-mono text-slate-400">{p.phone_number}</td>
+                          <td className="p-3 font-bold text-emerald-400">KES {p.amount_kes}</td>
+                          <td className="p-3 font-mono text-slate-300">{p.plan_id || 'SUBSCRIPTION'}</td>
+                          <td className="p-3">
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              p.status === 'SUCCESS'
+                                ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                                : p.status === 'PENDING'
+                                ? 'bg-amber-950 text-amber-300 border border-amber-800'
+                                : 'bg-rose-950 text-rose-300 border border-rose-800'
+                            }`}>
+                              {p.status}
+                            </span>
+                            {p.failure_reason && (
+                              <p className="text-[10px] text-rose-400 mt-1 max-w-xs">{p.failure_reason}</p>
+                            )}
+                          </td>
+                          <td className="p-3 text-slate-500">{String(p.created_at).slice(0, 16).replace('T', ' ')}</td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
+              </div>
+
+              {/* Active Family Subscriptions Table */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-black text-white">Family Subscriptions (`public.subscriptions`)</h4>
+                  <span className="text-xs text-slate-400">{subscriptions.length} subscription record(s)</span>
+                </div>
+                {subscriptions.length === 0 ? (
+                  <div className="p-6 text-center text-slate-500 text-xs bg-slate-950 rounded-xl border border-dashed border-slate-800">
+                    No active or trialing subscription records in `public.subscriptions` yet.
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                          <th className="p-2.5">Parent ID</th>
+                          <th className="p-2.5">Plan</th>
+                          <th className="p-2.5">Status</th>
+                          <th className="p-2.5">Period End / Trial End</th>
+                          <th className="p-2.5">Updated</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800">
+                        {subscriptions.map(sub => (
+                          <tr key={sub.parent_id} className="hover:bg-slate-850">
+                            <td className="p-2.5 font-mono text-white">{sub.parent_id}</td>
+                            <td className="p-2.5 font-bold uppercase text-amber-300">{sub.plan}</td>
+                            <td className="p-2.5">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 uppercase">
+                                {sub.status}
+                              </span>
+                            </td>
+                            <td className="p-2.5 text-slate-400">
+                              {sub.current_period_end || sub.trial_ends_at || '—'}
+                            </td>
+                            <td className="p-2.5 text-slate-500">{String(sub.updated_at).slice(0, 10)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -1279,8 +2315,8 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
             <form onSubmit={handleSaveGameSettings} className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4 max-w-xl">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                 <div>
-                  <h3 className="text-sm font-black text-white">Game Reward & Hearts Calibration</h3>
-                  <p className="text-xs text-slate-500">Configure gamification rates across child sessions</p>
+                  <h3 className="text-sm font-black text-white">Game Reward &amp; Hearts Calibration</h3>
+                  <p className="text-xs text-slate-500">Configure gamification rates across child sessions (`public.game_settings`)</p>
                 </div>
                 {settingsSavedMsg && (
                   <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 px-2 py-1 rounded">
@@ -1289,9 +2325,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Base XP per Correct</label>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Base XP per Correct (`xp_correct`)</label>
                   <input
                     type="number"
                     min="1"
@@ -1302,7 +2338,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Speed Bonus XP</label>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Speed / Participation Bonus XP</label>
                   <input
                     type="number"
                     min="0"
@@ -1313,7 +2349,18 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-bold text-slate-300 block mb-1">Max Hearts</label>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Streak Bonus XP</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={gameSettings.streakBonusXp}
+                    onChange={e => setGameSettings({ ...gameSettings, streakBonusXp: Number(e.target.value) })}
+                    className="w-full p-2 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white font-bold"
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-bold text-slate-300 block mb-1">Max Hearts (`max_hearts`)</label>
                   <input
                     type="number"
                     min="1"
@@ -1324,7 +2371,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                   />
                 </div>
 
-                <div>
+                <div className="sm:col-span-2">
                   <label className="text-xs font-bold text-slate-300 block mb-1">Heart Recharge (Minutes)</label>
                   <input
                     type="number"
@@ -1336,31 +2383,49 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={savingSettings}
-                className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl cursor-pointer"
-              >
-                {savingSettings ? 'Saving...' : 'Update Game Settings'}
-              </button>
+              <div className="flex items-center gap-3 pt-2">
+                <button
+                  type="submit"
+                  disabled={savingSettings}
+                  className="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl cursor-pointer"
+                >
+                  {savingSettings ? 'Saving...' : 'Update Game Settings'}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleResetGameSettingsDefaults}
+                  className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs rounded-xl border border-slate-700 cursor-pointer"
+                >
+                  Reset Defaults
+                </button>
+              </div>
             </form>
           )}
 
-          {/* 8. NOTIFICATIONS SECTION */}
+          {/* 8. NOTIFICATIONS & COMMUNICATIONS SECTION */}
           {activeSection === 'NOTIFICATIONS' && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-black text-white">Parent & Learner Notification Campaigns</h3>
-                  <p className="text-xs text-slate-500">Draft push and SMS notification broadcasts</p>
+                  <h3 className="text-sm font-black text-white">Parent &amp; Learner Notification Campaigns</h3>
+                  <p className="text-xs text-slate-500">Draft push and SMS notification broadcasts (`public.notification_campaigns`)</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setIsNewCampaignOpen(!isNewCampaignOpen)}
-                  className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl cursor-pointer"
-                >
-                  + New Campaign
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={loadNotifications}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700 cursor-pointer"
+                  >
+                    🔄 Refresh
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsNewCampaignOpen(!isNewCampaignOpen)}
+                    className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-xl cursor-pointer"
+                  >
+                    + New Campaign
+                  </button>
+                </div>
               </div>
 
               {isNewCampaignOpen && (
@@ -1398,7 +2463,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                       >
                         <option value="PUSH">App Push Notification</option>
                         <option value="SMS">SMS Message</option>
-                        <option value="BOTH">Both Push & SMS</option>
+                        <option value="BOTH">Both Push &amp; SMS</option>
                       </select>
                     </div>
                     <div>
@@ -1416,44 +2481,210 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     </div>
                   </div>
                   <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={() => setIsNewCampaignOpen(false)} className="px-3 py-1 text-xs text-slate-400">Cancel</button>
-                    <button type="submit" className="px-4 py-1.5 bg-emerald-600 text-white font-bold text-xs rounded-lg">Save Draft</button>
+                    <button type="button" onClick={() => setIsNewCampaignOpen(false)} className="px-3 py-1 text-xs text-slate-400 cursor-pointer">Cancel</button>
+                    <button type="submit" className="px-4 py-1.5 bg-emerald-600 text-white font-bold text-xs rounded-lg cursor-pointer">Save Draft</button>
                   </div>
                 </form>
               )}
 
               <div className="space-y-3">
-                {campaigns.map(camp => (
-                  <div key={camp.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex items-center justify-between gap-4">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-white">{camp.title}</span>
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
-                          {camp.channel} • {camp.audience}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-400">{camp.body}</p>
-                    </div>
-                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-emerald-400">
-                      {camp.status}
-                    </span>
+                {campaigns.length === 0 ? (
+                  <div className="p-8 text-center text-slate-500 text-xs bg-slate-900 rounded-2xl border border-dashed border-slate-800">
+                    No notification campaigns created yet. Click "+ New Campaign" above to create a broadcast draft.
                   </div>
-                ))}
+                ) : (
+                  campaigns.map(camp => (
+                    <div key={camp.id} className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                      <div className="space-y-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-bold text-white">{camp.title}</span>
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+                            {camp.channel} • {camp.audience}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-400">{camp.body}</p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-emerald-400">
+                          {camp.status}
+                        </span>
+                        {camp.status === 'DRAFT' && (
+                          <button
+                            type="button"
+                            onClick={() => handleCampaignStatusChange(camp.id, 'SCHEDULED')}
+                            className="px-2.5 py-1 bg-sky-900/60 hover:bg-sky-700 text-sky-200 text-[10px] font-bold rounded-lg border border-sky-700 cursor-pointer"
+                          >
+                            Schedule
+                          </button>
+                        )}
+                        {camp.status !== 'CANCELLED' && camp.status !== 'SENT' && (
+                          <button
+                            type="button"
+                            onClick={() => handleCampaignStatusChange(camp.id, 'CANCELLED')}
+                            className="px-2.5 py-1 bg-slate-800 hover:bg-rose-950 text-slate-300 hover:text-rose-200 text-[10px] font-bold rounded-lg border border-slate-700 cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {/* Transactional Email Logs */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-black text-white">Transactional Email Delivery Logs (`/api/admin/email-logs`)</h4>
+                  <span className="text-xs text-slate-400">{emailLogs.length} recent event(s)</span>
+                </div>
+                {emailLogs.length === 0 ? (
+                  <div className="p-6 text-center text-slate-500 text-xs bg-slate-950 rounded-xl border border-dashed border-slate-800">
+                    No transactional email dispatch logs recorded in the current server buffer.
+                  </div>
+                ) : (
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                          <th className="p-2.5">Recipient</th>
+                          <th className="p-2.5">Subject</th>
+                          <th className="p-2.5">Type</th>
+                          <th className="p-2.5">Status</th>
+                          <th className="p-2.5">Sent At</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800">
+                        {emailLogs.map(log => (
+                          <tr key={log.id} className="hover:bg-slate-850">
+                            <td className="p-2.5 font-mono text-white">{log.to}</td>
+                            <td className="p-2.5 text-slate-300">{log.subject}</td>
+                            <td className="p-2.5 font-mono text-slate-400">{log.type}</td>
+                            <td className="p-2.5">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">
+                                {log.status}
+                              </span>
+                            </td>
+                            <td className="p-2.5 text-slate-500">{String(log.sentAt).slice(0, 16).replace('T', ' ')}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </div>
             </div>
           )}
 
           {/* 9. ROLES AND AUDIT LOG (super_admin only) */}
           {activeSection === 'ROLES_AUDIT' && (
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="text-sm font-black text-white">Immutable Admin Audit Trail</h3>
-                  <span className="text-xs text-purple-400 font-bold">super_admin privilege</span>
+            <div className="space-y-6">
+              {/* Administrator Account Management Card */}
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-black text-white">Signed-In Administrator Account</span>
+                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-700">
+                      {roleInfo?.role || 'super_admin'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 font-mono">
+                    {currentUser?.email || 'Authenticated Admin'} • ID: {roleInfo?.userId || currentUser?.id || '—'}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {(roleInfo?.permissions || []).map(perm => (
+                      <span key={perm} className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-950 text-emerald-400 border border-slate-800">
+                        ✓ {perm}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playClick();
+                      window.location.href = '/admin/login?mode=reset-password';
+                    }}
+                    className="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold rounded-xl border border-slate-700 cursor-pointer"
+                  >
+                    🔑 Change Password
+                  </button>
+                  {onSignOut && (
+                    <button
+                      type="button"
+                      onClick={onSignOut}
+                      className="px-3 py-2 bg-rose-950/80 hover:bg-rose-900 text-rose-200 text-xs font-bold rounded-xl border border-rose-800/60 cursor-pointer"
+                    >
+                      🚪 Sign Out
+                    </button>
+                  )}
                 </div>
               </div>
 
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+              {/* Active Admin Roles Table */}
+              {adminRoleList.length > 0 && (
+                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+                  <h4 className="text-sm font-black text-white">Verified Administrator Roles (`public.admin_roles`)</h4>
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
+                          <th className="p-2.5">User ID</th>
+                          <th className="p-2.5">Role</th>
+                          <th className="p-2.5">Granted At</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800">
+                        {adminRoleList.map(r => (
+                          <tr key={r.user_id} className="hover:bg-slate-850">
+                            <td className="p-2.5 font-mono text-white">{r.user_id}</td>
+                            <td className="p-2.5">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-800">
+                                {r.role}
+                              </span>
+                            </td>
+                            <td className="p-2.5 text-slate-400">{String(r.created_at).slice(0, 16).replace('T', ' ')}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* Audit Trail Header & Export */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 className="text-sm font-black text-white">Immutable Admin Audit Trail (`public.admin_audit_log`)</h3>
+                  <span className="text-xs text-purple-400 font-bold">super_admin privilege</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={loadAuditLogs}
+                    className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+                  >
+                    🔄 Refresh
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadCsvFile(
+                        `jifuno-admin-audit-log-${new Date().toISOString().slice(0, 10)}.csv`,
+                        ['Log ID', 'Admin', 'Action', 'Target Entity', 'Details', 'Timestamp'],
+                        auditLogs.map(l => [l.id, l.admin_name, l.action, l.target_entity, l.details, l.created_at])
+                      )
+                    }
+                    className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer"
+                  >
+                    ⬇ Export CSV
+                  </button>
+                </div>
+              </div>
+
+              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-950 text-slate-400 border-b border-slate-800">
@@ -1465,15 +2696,27 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-800">
-                    {auditLogs.map(log => (
-                      <tr key={log.id} className="hover:bg-slate-850">
-                        <td className="p-3 font-bold text-white">{log.admin_name}</td>
-                        <td className="p-3 font-mono text-emerald-400">{log.action}</td>
-                        <td className="p-3 font-mono text-slate-300">{log.target_entity}</td>
-                        <td className="p-3 text-slate-400">{log.details}</td>
-                        <td className="p-3 text-slate-500">{log.created_at.slice(0, 16).replace('T', ' ')}</td>
+                    {loadingAudit ? (
+                      <tr>
+                        <td colSpan={5} className="p-8 text-center text-slate-400">Loading audit logs...</td>
                       </tr>
-                    ))}
+                    ) : auditLogs.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="p-8 text-center text-slate-500">
+                          No administrative actions recorded in `public.admin_audit_log` yet.
+                        </td>
+                      </tr>
+                    ) : (
+                      auditLogs.map(log => (
+                        <tr key={log.id} className="hover:bg-slate-850">
+                          <td className="p-3 font-bold text-white">{log.admin_name}</td>
+                          <td className="p-3 font-mono text-emerald-400">{log.action}</td>
+                          <td className="p-3 font-mono text-slate-300">{log.target_entity}</td>
+                          <td className="p-3 text-slate-400 max-w-md truncate" title={log.details}>{log.details}</td>
+                          <td className="p-3 text-slate-500">{String(log.created_at).slice(0, 16).replace('T', ' ')}</td>
+                        </tr>
+                      ))
+                    )}
                   </tbody>
                 </table>
               </div>

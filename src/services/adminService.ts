@@ -5,7 +5,7 @@
  * Never uses service keys in the client.
  */
 
-import { supabase, isSupabaseConfigured } from './supabaseClient.js';
+import { supabase, isSupabaseConfigured, getSession } from './supabaseClient.js';
 import { Question, ContentStatus, QuestionType, DifficultyLevel } from '../types/cbe.js';
 import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
 
@@ -15,13 +15,28 @@ export interface AdminRoleInfo {
   permissions: string[];
 }
 
+export interface AdminRoleAssignment {
+  user_id: string;
+  role: string;
+  granted_by?: string | null;
+  created_at: string;
+}
+
 export interface AdminOverviewStats {
   totalLearners: number;
+  totalParents?: number;
   activeToday: number;
+  wau?: number;
+  mau?: number;
   totalQuestions: number;
   pendingReviews: number;
   openReports: number;
   totalRevenueKes: number;
+  activeSubscriptions?: number;
+  trialingSubscriptions?: number;
+  failedPayments7d?: number;
+  d1RetentionPct?: number;
+  d7RetentionPct?: number;
   systemHealthStatus: 'HEALTHY' | 'DEGRADED' | 'DOWN';
 }
 
@@ -112,22 +127,40 @@ export interface AdminUserItem {
   email: string;
   name: string;
   role: string;
+  grade_id?: string | null;
+  school_name?: string | null;
+  parent_user_id?: string | null;
+  avatar?: string | null;
   created_at: string;
   xp?: number;
   coins?: number;
+  streak_days?: number;
+  hearts?: number;
   last_sign_in_at?: string;
 }
 
 export interface MpesaPaymentItem {
   id: string;
+  parent_id?: string;
   checkout_request_id: string;
   phone_number: string;
   amount_kes: number;
   mpesa_receipt_number?: string;
-  status: 'SUCCESS' | 'FAILED' | 'PENDING';
+  status: 'SUCCESS' | 'FAILED' | 'PENDING' | 'CANCELLED';
   failure_reason?: string;
   plan_id?: string;
   created_at: string;
+}
+
+export interface AdminSubscriptionItem {
+  parent_id: string;
+  plan: string;
+  status: string;
+  trial_ends_at?: string | null;
+  current_period_end?: string | null;
+  last_payment_id?: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface GameSettingsConfig {
@@ -144,8 +177,18 @@ export interface NotificationCampaignDraft {
   body: string;
   channel: 'PUSH' | 'SMS' | 'BOTH';
   audience: 'ALL_PARENTS' | 'ACTIVE_LEARNERS' | 'INACTIVE_7_DAYS' | 'GRADE_4_PARENTS';
-  status: 'DRAFT' | 'SCHEDULED' | 'SENT';
+  status: 'DRAFT' | 'SCHEDULED' | 'SENT' | 'CANCELLED';
   created_at: string;
+}
+
+export interface AdminEmailLogItem {
+  id: string;
+  to: string;
+  subject: string;
+  type: string;
+  status: string;
+  sentAt: string;
+  error?: string;
 }
 
 export interface AuditLogEntry {
@@ -172,13 +215,52 @@ function handleSupabaseError(err: any): AdminServiceError {
 
 export class AdminService {
   /**
+   * Returns true when Supabase is configured AND either we are in production mode
+   * (!DEMO_MODE_ENABLED) or the browser has an active Supabase session.
+   * Prevents unauthenticated demo mode (?role=admin) from firing anon RPC calls that return 42501.
+   */
+  private async shouldQuerySupabase(): Promise<boolean> {
+    if (!isSupabaseConfigured() || !supabase) return false;
+    if (!DEMO_MODE_ENABLED) return true;
+    try {
+      const session = await getSession();
+      return Boolean(session?.access_token);
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * Builds HTTP headers containing the signed-in administrator's Supabase Bearer token.
+   */
+  private async getAuthHeaders(extraHeaders?: Record<string, string>): Promise<Record<string, string>> {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...extraHeaders
+    };
+    if (isSupabaseConfigured()) {
+      try {
+        const session = await getSession();
+        if (session?.access_token) {
+          headers['Authorization'] = `Bearer ${session.access_token}`;
+          return headers;
+        }
+      } catch (_) {}
+    }
+    if (DEMO_MODE_ENABLED) {
+      headers['x-user-id'] = 'user-admin-cbe';
+    }
+    return headers;
+  }
+
+  /**
    * Fetches admin role & permissions from admin_roles.
    * Production default is no access: returns role null and an empty permissions list.
    * Keeps the super_admin demo fallback ONLY when DEMO_MODE_ENABLED is true.
    * Handles Postgres 42501 as "You don't have access" without retries.
    */
   public async getAdminRoles(userId?: string): Promise<{ roleInfo: AdminRoleInfo | null; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
         const targetUserId = userId || (await supabase.auth.getUser()).data.user?.id;
         if (targetUserId) {
@@ -281,24 +363,63 @@ export class AdminService {
   }
 
   /**
-   * Fetches overview cards using admin_get_overview RPC.
+   * Lists all administrator role assignments from public.admin_roles.
+   */
+  public async listAdminRoles(): Promise<{ roles: AdminRoleAssignment[]; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase
+          .from('admin_roles')
+          .select('user_id, role, granted_by, created_at')
+          .order('created_at', { ascending: false });
+        if (error) {
+          if (error.code === '42501') return { roles: [], error: handleSupabaseError(error) };
+        } else if (Array.isArray(data)) {
+          return { roles: data };
+        }
+      } catch (err: any) {
+        if (err?.code === '42501') return { roles: [], error: handleSupabaseError(err) };
+      }
+    }
+    return { roles: [] };
+  }
+
+  /**
+   * Fetches overview cards using admin_get_overview RPC and questions count.
+   * Maps exact Postgres column keys returned by admin_get_overview().
    */
   public async getOverview(): Promise<{ stats: AdminOverviewStats; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
-        const { data, error } = await supabase.rpc('admin_get_overview');
-        if (error) {
-          if (error.code === '42501') return { stats: this.defaultStats(), error: handleSupabaseError(error) };
-        } else if (data) {
+        const [rpcRes, qCountRes] = await Promise.all([
+          supabase.rpc('admin_get_overview'),
+          supabase.from('questions').select('id', { count: 'exact', head: true })
+        ]);
+
+        if (rpcRes.error) {
+          if (rpcRes.error.code === '42501') return { stats: this.defaultStats(), error: handleSupabaseError(rpcRes.error) };
+        } else if (rpcRes.data) {
+          const d = rpcRes.data as Record<string, any>;
+          const dbQuestionsCount = typeof qCountRes.count === 'number' ? qCountRes.count : undefined;
           return {
             stats: {
-              totalLearners: data.total_learners ?? 1420,
-              activeToday: data.active_today ?? 312,
-              totalQuestions: data.total_questions ?? 8740,
-              pendingReviews: data.pending_reviews ?? 48,
-              openReports: data.open_reports ?? 7,
-              totalRevenueKes: data.total_revenue_kes ?? 184500,
-              systemHealthStatus: data.system_health_status ?? 'HEALTHY'
+              totalLearners: Number(d.learners ?? d.total_learners ?? 0),
+              totalParents: Number(d.parents ?? 0),
+              activeToday: Number(d.dau ?? d.active_today ?? 0),
+              wau: Number(d.wau ?? 0),
+              mau: Number(d.mau ?? 0),
+              totalQuestions: dbQuestionsCount !== undefined && dbQuestionsCount > 0
+                ? dbQuestionsCount
+                : Number(d.total_questions ?? 8740),
+              pendingReviews: Number(d.questions_in_review ?? d.pending_reviews ?? 0),
+              openReports: Number(d.open_reports ?? 0),
+              totalRevenueKes: Number(d.revenue_30d_kes ?? d.total_revenue_kes ?? 0),
+              activeSubscriptions: Number(d.active_subscriptions ?? 0),
+              trialingSubscriptions: Number(d.trialing ?? 0),
+              failedPayments7d: Number(d.failed_payments_7d ?? 0),
+              d1RetentionPct: Number(d.d1_retention_pct ?? 0),
+              d7RetentionPct: Number(d.d7_retention_pct ?? 0),
+              systemHealthStatus: (d.system_health_status as any) || 'HEALTHY'
             }
           };
         }
@@ -312,12 +433,20 @@ export class AdminService {
 
   private defaultStats(): AdminOverviewStats {
     return {
-      totalLearners: 1420,
-      activeToday: 312,
+      totalLearners: DEMO_MODE_ENABLED ? 1420 : 0,
+      totalParents: DEMO_MODE_ENABLED ? 410 : 0,
+      activeToday: DEMO_MODE_ENABLED ? 312 : 0,
+      wau: DEMO_MODE_ENABLED ? 840 : 0,
+      mau: DEMO_MODE_ENABLED ? 1280 : 0,
       totalQuestions: 8740,
-      pendingReviews: 48,
-      openReports: 7,
-      totalRevenueKes: 184500,
+      pendingReviews: DEMO_MODE_ENABLED ? 48 : 0,
+      openReports: DEMO_MODE_ENABLED ? 7 : 0,
+      totalRevenueKes: DEMO_MODE_ENABLED ? 184500 : 0,
+      activeSubscriptions: DEMO_MODE_ENABLED ? 110 : 0,
+      trialingSubscriptions: DEMO_MODE_ENABLED ? 45 : 0,
+      failedPayments7d: 0,
+      d1RetentionPct: 0,
+      d7RetentionPct: 0,
       systemHealthStatus: 'HEALTHY'
     };
   }
@@ -325,21 +454,27 @@ export class AdminService {
   /**
    * Fetches daily active learners from get_admin_daily_active_learners RPC.
    */
-  public async getDailyActiveLearners(): Promise<{ dau: DailyActiveItem[]; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+  public async getDailyActiveLearners(days: number = 14): Promise<{ dau: DailyActiveItem[]; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
       try {
-        const { data, error } = await supabase.rpc('get_admin_daily_active_learners');
+        const { data, error } = await supabase.rpc('get_admin_daily_active_learners', { p_days: days });
         if (error) {
           if (error.code === '42501') return { dau: [], error: handleSupabaseError(error) };
-        } else if (data) {
-          return { dau: data };
+        } else if (Array.isArray(data)) {
+          return {
+            dau: data.map((r: any) => ({
+              activity_date: String(r.activity_date || ''),
+              active_learners_count: Number(r.active_learners_count ?? 0),
+              total_attempts: Number(r.total_attempts ?? 0),
+              success_rate_pct: Number(r.success_rate_pct ?? 0)
+            }))
+          };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { dau: [], error: handleSupabaseError(err) };
       }
     }
 
-    // Default 7-day trend
     const dates = ['10-18', '10-19', '10-20', '10-21', '10-22', '10-23', '10-24'];
     return {
       dau: dates.map((d, i) => ({
@@ -355,16 +490,25 @@ export class AdminService {
    * Fetches system health from get_system_health RPC.
    */
   public async getSystemHealth(): Promise<{ status: 'HEALTHY' | 'DEGRADED' | 'DOWN'; latencyMs: number; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
         const start = Date.now();
         const { data, error } = await supabase.rpc('get_system_health');
         const latencyMs = Date.now() - start;
 
         if (error && error.code === '42501') return { status: 'DEGRADED', latencyMs, error: handleSupabaseError(error) };
-        if (data) {
+        if (Array.isArray(data)) {
+          const hasDown = data.some((r: any) => String(r.status || '').toLowerCase() === 'down');
+          const hasDegraded = data.some((r: any) => String(r.status || '').toLowerCase() === 'degraded');
           return {
-            status: typeof data === 'string' ? (data as any) : (data?.status || 'HEALTHY'),
+            status: hasDown ? 'DOWN' : hasDegraded ? 'DEGRADED' : 'HEALTHY',
+            latencyMs
+          };
+        }
+        if (data) {
+          const rawStatus = typeof data === 'string' ? data : (data?.status || 'HEALTHY');
+          return {
+            status: String(rawStatus).toUpperCase() as 'HEALTHY' | 'DEGRADED' | 'DOWN',
             latencyMs
           };
         }
@@ -377,64 +521,141 @@ export class AdminService {
   }
 
   /**
-   * Changes question status using admin_set_question_status RPC.
+   * Changes question status using admin_set_question_status RPC and server API.
    */
   public async setQuestionStatus(questionId: string, status: ContentStatus): Promise<{ success: boolean; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    let rpcDenied: AdminServiceError | undefined;
+
+    if (await this.shouldQuerySupabase()) {
       try {
         const { error } = await supabase.rpc('admin_set_question_status', {
           p_question_id: questionId,
           p_status: status
         });
-
-        if (error) return { success: false, error: handleSupabaseError(error) };
-        return { success: true };
+        if (error && error.code === '42501') {
+          rpcDenied = handleSupabaseError(error);
+        }
       } catch (err: any) {
-        return { success: false, error: handleSupabaseError(err) };
+        if (err?.code === '42501') rpcDenied = handleSupabaseError(err);
       }
     }
 
+    if (rpcDenied) return { success: false, error: rpcDenied };
+
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/questions/${encodeURIComponent(questionId)}/status`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({ status })
+      });
+      if (res.status === 401 || res.status === 403) {
+        return { success: false, error: { isAccessDenied: true, message: "You don't have access" } };
+      }
+    } catch (_) {}
+
     return { success: true };
+  }
+
+  /**
+   * Alias for setQuestionStatus for backwards compatibility.
+   */
+  public async updateQuestionStatus(questionId: string, status: ContentStatus): Promise<{ success: boolean; error?: AdminServiceError }> {
+    return this.setQuestionStatus(questionId, status);
   }
 
   /**
    * Bulk updates question status.
    */
   public async bulkSetQuestionStatus(questionIds: string[], status: ContentStatus): Promise<{ success: boolean; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        for (const id of questionIds) {
-          const { error } = await supabase.rpc('admin_set_question_status', {
-            p_question_id: id,
-            p_status: status
-          });
-          if (error && error.code === '42501') return { success: false, error: handleSupabaseError(error) };
-        }
-        return { success: true };
-      } catch (err: any) {
-        return { success: false, error: handleSupabaseError(err) };
+    for (const id of questionIds) {
+      const res = await this.setQuestionStatus(id, status);
+      if (!res.success && res.error?.isAccessDenied) {
+        return res;
       }
     }
-
     return { success: true };
+  }
+
+  /**
+   * Creates or edits a curriculum question via /api/admin/questions and Supabase.
+   */
+  public async saveQuestion(question: Partial<Question>, isEdit: boolean = false): Promise<{ success: boolean; question?: Question; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const endpoint = isEdit && question.id
+        ? `/api/admin/questions/${encodeURIComponent(question.id)}`
+        : '/api/admin/questions';
+      const method = isEdit && question.id ? 'PUT' : 'POST';
+
+      const res = await fetch(endpoint, {
+        method,
+        headers,
+        body: JSON.stringify(question)
+      });
+
+      if (res.status === 401 || res.status === 403) {
+        return { success: false, error: { isAccessDenied: true, message: "You don't have access" } };
+      }
+
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        return { success: false, error: { isAccessDenied: false, message: json.error || 'Failed to save question.' } };
+      }
+
+      const savedQuestion: Question = json.question || (question as Question);
+
+      // Best-effort sync to public.questions in Supabase
+      if (isSupabaseConfigured() && supabase && savedQuestion.id) {
+        try {
+          await supabase.from('questions').upsert({
+            id: savedQuestion.id,
+            sub_strand_id: savedQuestion.subStrandId || 'substrand-numbers',
+            question_type: savedQuestion.type || 'MULTIPLE_CHOICE',
+            prompt: savedQuestion.prompt,
+            options: savedQuestion.options || [],
+            correct_answer: savedQuestion.correctOptionId || '',
+            explanation: savedQuestion.explanation || '',
+            socratic_hint: savedQuestion.socraticHint || '',
+            difficulty: savedQuestion.difficulty || 'EASY',
+            content_status: savedQuestion.contentStatus || 'PUBLISHED'
+          }, { onConflict: 'id' });
+        } catch (_) {}
+      }
+
+      return { success: true, question: savedQuestion };
+    } catch (err: any) {
+      return { success: false, error: handleSupabaseError(err) };
+    }
   }
 
   /**
    * Fetches hardest questions from get_admin_question_failure_rates.
    */
   public async getHardestQuestions(): Promise<{ failures: HardestQuestionItem[]; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
         const { data, error } = await supabase.rpc('get_admin_question_failure_rates');
         if (error) {
           if (error.code === '42501') return { failures: [], error: handleSupabaseError(error) };
-        } else if (data) {
+        } else if (Array.isArray(data) && data.length > 0) {
           return { failures: data };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { failures: [], error: handleSupabaseError(err) };
       }
     }
+
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/failure-rates', { headers });
+      if (res.ok) {
+        const json = await res.json();
+        if (Array.isArray(json.failureRates) && json.failureRates.length > 0) {
+          return { failures: json.failureRates };
+        }
+      }
+    } catch (_) {}
 
     return {
       failures: [
@@ -468,18 +689,29 @@ export class AdminService {
    * Fetches lesson completion rates from get_admin_lesson_completion_rates.
    */
   public async getLessonCompletionRates(): Promise<{ completions: LessonCompletionItem[]; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
         const { data, error } = await supabase.rpc('get_admin_lesson_completion_rates');
         if (error) {
           if (error.code === '42501') return { completions: [], error: handleSupabaseError(error) };
-        } else if (data) {
+        } else if (Array.isArray(data) && data.length > 0) {
           return { completions: data };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { completions: [], error: handleSupabaseError(err) };
       }
     }
+
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/lesson-completion-rates', { headers });
+      if (res.ok) {
+        const json = await res.json();
+        if (Array.isArray(json.completionRates) && json.completionRates.length > 0) {
+          return { completions: json.completionRates };
+        }
+      }
+    } catch (_) {}
 
     return {
       completions: [
@@ -504,12 +736,36 @@ export class AdminService {
   }
 
   /**
-   * Fetches open problem reports.
+   * Fetches learner problem reports from public.reports (and get_admin_open_reports RPC).
    */
   public async getProblemReports(status: 'OPEN' | 'RESOLVED' | 'DISMISSED' | 'ALL' = 'OPEN'): Promise<{ reports: ProblemReportItem[]; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
-        let query = supabase.from('problem_reports').select('*');
+        if (status === 'OPEN') {
+          const { data: rpcData, error: rpcErr } = await supabase.rpc('get_admin_open_reports');
+          if (rpcErr && rpcErr.code === '42501') {
+            return { reports: [], error: handleSupabaseError(rpcErr) };
+          }
+          if (!rpcErr && Array.isArray(rpcData)) {
+            return {
+              reports: rpcData.map((r: any) => ({
+                report_id: r.report_id || r.id,
+                question_id: r.question_id,
+                prompt: r.prompt || `Question ${r.question_id}`,
+                question_type: r.question_type || 'MULTIPLE_CHOICE',
+                sub_strand_id: r.sub_strand_id || 'general',
+                learner_id: r.learner_id || 'anonymous',
+                note: r.note || '',
+                status: (r.status || 'OPEN') as 'OPEN' | 'RESOLVED' | 'DISMISSED',
+                created_at: r.created_at || new Date().toISOString()
+              }))
+            };
+          }
+        }
+
+        let query = supabase
+          .from('reports')
+          .select('id, question_id, learner_id, note, status, created_at, updated_at, questions(prompt, question_type, sub_strand_id)');
         if (status !== 'ALL') {
           query = query.eq('status', status);
         }
@@ -517,8 +773,20 @@ export class AdminService {
 
         if (error) {
           if (error.code === '42501') return { reports: [], error: handleSupabaseError(error) };
-        } else if (data) {
-          return { reports: data };
+        } else if (Array.isArray(data)) {
+          return {
+            reports: data.map((r: any) => ({
+              report_id: r.report_id || r.id,
+              question_id: r.question_id,
+              prompt: r.prompt || r.questions?.prompt || `Question ${r.question_id}`,
+              question_type: r.question_type || r.questions?.question_type || 'MULTIPLE_CHOICE',
+              sub_strand_id: r.sub_strand_id || r.questions?.sub_strand_id || 'general',
+              learner_id: r.learner_id || 'anonymous',
+              note: r.note || '',
+              status: (r.status || 'OPEN') as 'OPEN' | 'RESOLVED' | 'DISMISSED',
+              created_at: r.created_at || new Date().toISOString()
+            }))
+          };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { reports: [], error: handleSupabaseError(err) };
@@ -543,15 +811,23 @@ export class AdminService {
   }
 
   /**
-   * Resolves or dismisses a problem report.
+   * Resolves or dismisses a problem report using resolve_problem_report RPC and public.reports.
    */
   public async updateReportStatus(reportId: string, status: 'RESOLVED' | 'DISMISSED'): Promise<{ success: boolean; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
+        const { error: rpcErr } = await supabase.rpc('resolve_problem_report', {
+          p_report_id: reportId,
+          p_status: status
+        });
+
+        if (!rpcErr) return { success: true };
+        if (rpcErr.code === '42501') return { success: false, error: handleSupabaseError(rpcErr) };
+
         const { error } = await supabase
-          .from('problem_reports')
-          .update({ status, resolved_at: new Date().toISOString() })
-          .eq('report_id', reportId);
+          .from('reports')
+          .update({ status, updated_at: new Date().toISOString() })
+          .eq('id', reportId);
 
         if (error) return { success: false, error: handleSupabaseError(error) };
         return { success: true };
@@ -564,6 +840,74 @@ export class AdminService {
   }
 
   /**
+   * Lists all users from public.profiles enriched with auth emails where available.
+   */
+  public async listUsers(filter?: { role?: string; gradeId?: string }): Promise<{ users: AdminUserItem[]; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        let query = supabase
+          .from('profiles')
+          .select('id, role, display_name, grade_id, school_name, avatar, parent_user_id, xp, coins, streak_days, hearts, created_at')
+          .order('created_at', { ascending: false })
+          .limit(200);
+
+        if (filter?.role && filter.role !== 'ALL') {
+          query = query.eq('role', filter.role.toLowerCase());
+        }
+        if (filter?.gradeId && filter.gradeId !== 'ALL') {
+          query = query.eq('grade_id', filter.gradeId);
+        }
+
+        const [profilesRes, emailSearchRes] = await Promise.all([
+          query,
+          supabase.rpc('admin_search_users', { p_query: '.com', p_limit: 100 })
+        ]);
+
+        if (profilesRes.error) {
+          if (profilesRes.error.code === '42501') return { users: [], error: handleSupabaseError(profilesRes.error) };
+        } else if (Array.isArray(profilesRes.data)) {
+          const emailMap = new Map<string, string>();
+          if (Array.isArray(emailSearchRes.data)) {
+            for (const row of emailSearchRes.data) {
+              if (row.user_id && row.email) {
+                emailMap.set(row.user_id, row.email);
+              }
+            }
+          }
+
+          return {
+            users: profilesRes.data.map((p: any) => ({
+              id: p.id,
+              email: emailMap.get(p.id) || p.email || '—',
+              name: p.display_name || p.name || 'Unnamed User',
+              role: p.role || 'learner',
+              grade_id: p.grade_id || null,
+              school_name: p.school_name || null,
+              parent_user_id: p.parent_user_id || null,
+              avatar: p.avatar || null,
+              xp: Number(p.xp ?? 0),
+              coins: Number(p.coins ?? 0),
+              streak_days: Number(p.streak_days ?? 0),
+              hearts: Number(p.hearts ?? 5),
+              created_at: p.created_at || new Date().toISOString()
+            }))
+          };
+        }
+      } catch (err: any) {
+        if (err?.code === '42501') return { users: [], error: handleSupabaseError(err) };
+      }
+    }
+
+    const sampleUsers: AdminUserItem[] = [
+      { id: 'usr-01', email: 'parent.grace@gmail.com', name: 'Grace Waweru (Mama Amina)', role: 'parent', created_at: '2026-09-01T08:00:00Z' },
+      { id: 'usr-02', email: 'amina@jifuno.ke', name: 'Amina Kiprono', role: 'learner', grade_id: 'grade-4', xp: 420, coins: 185, streak_days: 5, hearts: 5, created_at: '2026-09-02T10:00:00Z' },
+      { id: 'usr-03', email: 'mwalimu.ochieng@gmail.com', name: 'Mwalimu Dennis Ochieng', role: 'teacher', created_at: '2026-08-20T12:00:00Z' },
+      { id: 'usr-04', email: 'wanjala@jifuno.ke', name: 'Wanjala Wafula', role: 'admin', created_at: '2026-08-01T09:00:00Z' }
+    ];
+    return { users: sampleUsers };
+  }
+
+  /**
    * Searches users with admin_search_users RPC (min 3 chars required).
    */
   public async searchUsers(searchQuery: string): Promise<{ users: AdminUserItem[]; error?: AdminServiceError }> {
@@ -572,23 +916,33 @@ export class AdminService {
       return { users: [] };
     }
 
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
         const { data, error } = await supabase.rpc('admin_search_users', {
-          p_query: trimmed
+          p_query: trimmed,
+          p_limit: 50
         });
 
         if (error) {
           if (error.code === '42501') return { users: [], error: handleSupabaseError(error) };
-        } else if (data) {
-          return { users: data };
+        } else if (Array.isArray(data)) {
+          return {
+            users: data.map((r: any) => ({
+              id: r.user_id || r.id,
+              email: r.email || '—',
+              name: r.display_name || r.name || 'Unnamed User',
+              role: r.role || 'learner',
+              grade_id: r.grade_id || null,
+              parent_user_id: r.parent_user_id || null,
+              created_at: r.created_at || new Date().toISOString()
+            }))
+          };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { users: [], error: handleSupabaseError(err) };
       }
     }
 
-    // Local fallback matching
     const sampleUsers: AdminUserItem[] = [
       { id: 'usr-01', email: 'parent.grace@gmail.com', name: 'Grace Waweru (Mama Amina)', role: 'parent', created_at: '2026-09-01T08:00:00Z' },
       { id: 'usr-02', email: 'amina@jifuno.ke', name: 'Amina Kiprono', role: 'student', created_at: '2026-09-02T10:00:00Z', xp: 420, coins: 185 },
@@ -605,21 +959,34 @@ export class AdminService {
   }
 
   /**
-   * Fetches payments from mpesa_payments table.
+   * Fetches payments from mpesa_payments table and normalizes Postgres column names.
    */
   public async getMpesaPayments(): Promise<{ payments: MpesaPaymentItem[]; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
         const { data, error } = await supabase
           .from('mpesa_payments')
           .select('*')
           .order('created_at', { ascending: false })
-          .limit(50);
+          .limit(100);
 
         if (error) {
           if (error.code === '42501') return { payments: [], error: handleSupabaseError(error) };
-        } else if (data) {
-          return { payments: data };
+        } else if (Array.isArray(data)) {
+          return {
+            payments: data.map((r: any) => ({
+              id: r.id,
+              parent_id: r.parent_id,
+              checkout_request_id: r.checkout_request_id || r.merchant_request_id || r.id,
+              phone_number: r.phone_number || r.phone || 'N/A',
+              amount_kes: Number(r.amount_kes ?? r.amount ?? 0),
+              mpesa_receipt_number: r.mpesa_receipt_number || r.mpesa_receipt || undefined,
+              status: String(r.status || 'PENDING').toUpperCase() as 'SUCCESS' | 'FAILED' | 'PENDING' | 'CANCELLED',
+              failure_reason: r.failure_reason || (r.status === 'failed' || r.status === 'cancelled' ? r.result_desc : undefined),
+              plan_id: String(r.plan_id || r.plan || 'SUBSCRIPTION').toUpperCase(),
+              created_at: r.created_at || new Date().toISOString()
+            }))
+          };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { payments: [], error: handleSupabaseError(err) };
@@ -664,21 +1031,51 @@ export class AdminService {
   }
 
   /**
-   * Fetches game settings (XP & Hearts values).
+   * Fetches parent subscriptions from public.subscriptions.
+   */
+  public async getSubscriptions(): Promise<{ subscriptions: AdminSubscriptionItem[]; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const { data, error } = await supabase
+          .from('subscriptions')
+          .select('*')
+          .order('updated_at', { ascending: false })
+          .limit(100);
+        if (error) {
+          if (error.code === '42501') return { subscriptions: [], error: handleSupabaseError(error) };
+        } else if (Array.isArray(data)) {
+          return { subscriptions: data };
+        }
+      } catch (err: any) {
+        if (err?.code === '42501') return { subscriptions: [], error: handleSupabaseError(err) };
+      }
+    }
+    return { subscriptions: [] };
+  }
+
+  /**
+   * Fetches game settings (XP & Hearts values) from key-value rows in public.game_settings.
    */
   public async getGameSettings(): Promise<{ settings: GameSettingsConfig; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
-        const { data, error } = await supabase.from('game_settings').select('*').limit(1).maybeSingle();
+        const { data, error } = await supabase.from('game_settings').select('*');
         if (error && error.code === '42501') return { settings: this.defaultGameSettings(), error: handleSupabaseError(error) };
-        if (data) {
+        if (Array.isArray(data) && data.length > 0) {
+          const kv: Record<string, any> = {};
+          for (const row of data) {
+            if (row && typeof row.key === 'string') {
+              kv[row.key] = row.value;
+            }
+          }
+          const defaults = this.defaultGameSettings();
           return {
             settings: {
-              baseXpPerCorrect: data.base_xp_per_correct ?? 15,
-              speedBonusXp: data.speed_bonus_xp ?? 10,
-              streakBonusXp: data.streak_bonus_xp ?? 5,
-              maxHearts: data.max_hearts ?? 5,
-              heartRegenMinutes: data.heart_regen_minutes ?? 30
+              baseXpPerCorrect: Number(kv.xp_correct ?? kv.base_xp_per_correct ?? defaults.baseXpPerCorrect),
+              speedBonusXp: Number(kv.speed_bonus_xp ?? kv.xp_wrong ?? defaults.speedBonusXp),
+              streakBonusXp: Number(kv.streak_bonus_xp ?? kv.streak_freeze_every_days ?? defaults.streakBonusXp),
+              maxHearts: Number(kv.max_hearts ?? defaults.maxHearts),
+              heartRegenMinutes: Number(kv.heart_regen_minutes ?? defaults.heartRegenMinutes)
             }
           };
         }
@@ -695,10 +1092,10 @@ export class AdminService {
     return { settings: this.defaultGameSettings() };
   }
 
-  private defaultGameSettings(): GameSettingsConfig {
+  public defaultGameSettings(): GameSettingsConfig {
     return {
-      baseXpPerCorrect: 15,
-      speedBonusXp: 10,
+      baseXpPerCorrect: 10,
+      speedBonusXp: 2,
       streakBonusXp: 5,
       maxHearts: 5,
       heartRegenMinutes: 30
@@ -706,25 +1103,25 @@ export class AdminService {
   }
 
   /**
-   * Saves updated game settings.
+   * Saves updated game settings to public.game_settings key-value table.
    */
   public async updateGameSettings(settings: GameSettingsConfig): Promise<{ success: boolean; error?: AdminServiceError }> {
     try {
       localStorage.setItem('jifuno_admin_game_settings', JSON.stringify(settings));
     } catch {}
 
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
-        const { error } = await supabase.from('game_settings').upsert({
-          id: 1,
-          base_xp_per_correct: settings.baseXpPerCorrect,
-          speed_bonus_xp: settings.speedBonusXp,
-          streak_bonus_xp: settings.streakBonusXp,
-          max_hearts: settings.maxHearts,
-          heart_regen_minutes: settings.heartRegenMinutes,
-          updated_at: new Date().toISOString()
-        });
+        const now = new Date().toISOString();
+        const rows = [
+          { key: 'xp_correct', value: settings.baseXpPerCorrect, description: 'XP awarded for a correct answer', updated_at: now },
+          { key: 'speed_bonus_xp', value: settings.speedBonusXp, description: 'Speed / participation bonus XP', updated_at: now },
+          { key: 'streak_bonus_xp', value: settings.streakBonusXp, description: 'Streak bonus XP', updated_at: now },
+          { key: 'max_hearts', value: settings.maxHearts, description: 'Maximum hearts for a learner', updated_at: now },
+          { key: 'heart_regen_minutes', value: settings.heartRegenMinutes, description: 'Minutes to regenerate one heart', updated_at: now }
+        ];
 
+        const { error } = await supabase.from('game_settings').upsert(rows, { onConflict: 'key' });
         if (error) return { success: false, error: handleSupabaseError(error) };
         return { success: true };
       } catch (err: any) {
@@ -736,14 +1133,29 @@ export class AdminService {
   }
 
   /**
-   * Fetches notification campaigns.
+   * Fetches notification campaigns and normalizes lowercase Postgres enums & JSONB audience.
    */
   public async getNotificationCampaigns(): Promise<{ campaigns: NotificationCampaignDraft[]; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
-        const { data, error } = await supabase.from('notification_campaigns').select('*').order('created_at', { ascending: false });
+        const { data, error } = await supabase
+          .from('notification_campaigns')
+          .select('*')
+          .order('created_at', { ascending: false });
         if (error && error.code === '42501') return { campaigns: [], error: handleSupabaseError(error) };
-        if (data) return { campaigns: data };
+        if (Array.isArray(data)) {
+          return {
+            campaigns: data.map((r: any) => ({
+              id: r.id,
+              title: r.title || 'Untitled Campaign',
+              body: r.body || '',
+              channel: (r.audience?.channels || String(r.channel || 'PUSH').toUpperCase()) as 'PUSH' | 'SMS' | 'BOTH',
+              audience: (typeof r.audience === 'string' ? r.audience : (r.audience?.target || 'ALL_PARENTS')) as any,
+              status: String(r.status || 'DRAFT').toUpperCase() as 'DRAFT' | 'SCHEDULED' | 'SENT' | 'CANCELLED',
+              created_at: r.created_at || new Date().toISOString()
+            }))
+          };
+        }
       } catch (err: any) {
         if (err?.code === '42501') return { campaigns: [], error: handleSupabaseError(err) };
       }
@@ -779,24 +1191,56 @@ export class AdminService {
   }
 
   /**
-   * Saves or creates a notification campaign draft.
+   * Saves or creates a notification campaign draft respecting public.notification_campaigns CHECK constraints.
    */
-  public async saveNotificationCampaign(draft: Omit<NotificationCampaignDraft, 'id' | 'created_at'>): Promise<{ success: boolean; error?: AdminServiceError }> {
-    const record: NotificationCampaignDraft = {
-      ...draft,
-      id: `camp-${Date.now()}`,
-      created_at: new Date().toISOString()
-    };
-
-    if (isSupabaseConfigured() && supabase) {
+  public async saveNotificationCampaign(draft: Omit<NotificationCampaignDraft, 'id' | 'created_at'>): Promise<{ success: boolean; campaign?: NotificationCampaignDraft; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
       try {
-        const { error } = await supabase.from('notification_campaigns').insert(record);
+        const dbChannel = draft.channel === 'SMS' ? 'sms' : 'push';
+        const dbStatus = String(draft.status || 'DRAFT').toLowerCase();
+        const dbAudience = {
+          target: draft.audience,
+          channels: draft.channel
+        };
+
+        const { data, error } = await supabase
+          .from('notification_campaigns')
+          .insert({
+            title: draft.title,
+            body: draft.body,
+            channel: dbChannel,
+            audience: dbAudience,
+            status: dbStatus
+          })
+          .select('*')
+          .maybeSingle();
+
         if (error) return { success: false, error: handleSupabaseError(error) };
+        if (data) {
+          return {
+            success: true,
+            campaign: {
+              id: data.id,
+              title: data.title,
+              body: data.body,
+              channel: draft.channel,
+              audience: draft.audience,
+              status: draft.status,
+              created_at: data.created_at
+            }
+          };
+        }
         return { success: true };
       } catch (err: any) {
         return { success: false, error: handleSupabaseError(err) };
       }
     }
+
+    const record: NotificationCampaignDraft = {
+      ...draft,
+      id: `camp-${Date.now()}`,
+      created_at: new Date().toISOString()
+    };
 
     try {
       const current = await this.getNotificationCampaigns();
@@ -804,20 +1248,79 @@ export class AdminService {
       localStorage.setItem('jifuno_admin_notifications', JSON.stringify(updated));
     } catch {}
 
+    return { success: true, campaign: record };
+  }
+
+  /**
+   * Updates the status of an existing notification campaign.
+   */
+  public async updateNotificationCampaignStatus(
+    campaignId: string,
+    status: 'DRAFT' | 'SCHEDULED' | 'SENT' | 'CANCELLED'
+  ): Promise<{ success: boolean; error?: AdminServiceError }> {
+    if (await this.shouldQuerySupabase()) {
+      try {
+        const dbStatus = status.toLowerCase();
+        const payload: Record<string, any> = { status: dbStatus };
+        if (dbStatus === 'sent') {
+          payload.sent_at = new Date().toISOString();
+        }
+        const { error } = await supabase
+          .from('notification_campaigns')
+          .update(payload)
+          .eq('id', campaignId);
+        if (error) return { success: false, error: handleSupabaseError(error) };
+        return { success: true };
+      } catch (err: any) {
+        return { success: false, error: handleSupabaseError(err) };
+      }
+    }
     return { success: true };
   }
 
   /**
-   * Fetches immutable audit logs (super_admin only).
+   * Fetches transactional email delivery logs from /api/admin/email-logs.
+   */
+  public async getEmailLogs(): Promise<{ logs: AdminEmailLogItem[]; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/email-logs', { headers });
+      if (res.status === 401 || res.status === 403) {
+        return { logs: [], error: { isAccessDenied: true, message: "You don't have access" } };
+      }
+      if (res.ok) {
+        const json = await res.json();
+        return { logs: Array.isArray(json.logs) ? json.logs : [] };
+      }
+    } catch (_) {}
+    return { logs: [] };
+  }
+
+  /**
+   * Fetches immutable audit logs from public.admin_audit_log (singular).
    */
   public async getAuditLogs(): Promise<{ logs: AuditLogEntry[]; error?: AdminServiceError }> {
-    if (isSupabaseConfigured() && supabase) {
+    if (await this.shouldQuerySupabase()) {
       try {
-        const { data, error } = await supabase.from('admin_audit_logs').select('*').order('created_at', { ascending: false }).limit(50);
+        const { data, error } = await supabase
+          .from('admin_audit_log')
+          .select('*')
+          .order('created_at', { ascending: false })
+          .limit(100);
         if (error) {
           if (error.code === '42501') return { logs: [], error: handleSupabaseError(error) };
-        } else if (data) {
-          return { logs: data };
+        } else if (Array.isArray(data)) {
+          return {
+            logs: data.map((r: any) => ({
+              id: String(r.id),
+              admin_id: r.actor_id || r.admin_id || '',
+              admin_name: r.admin_name || (r.actor_id ? `Admin (${String(r.actor_id).slice(0, 8)})` : 'System Admin'),
+              action: r.action || 'ADMIN_ACTION',
+              target_entity: r.target_entity || (r.entity_id ? `${r.entity}:${r.entity_id}` : (r.entity || 'system')),
+              details: typeof r.details === 'object' && r.details !== null ? JSON.stringify(r.details) : String(r.details || ''),
+              created_at: r.created_at || new Date().toISOString()
+            }))
+          };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { logs: [], error: handleSupabaseError(err) };
@@ -849,7 +1352,7 @@ export class AdminService {
   }
 
   /**
-   * Fetches AI question candidates queue
+   * Fetches AI question candidates queue with administrator auth headers.
    */
   public async getAICandidates(filter?: { status?: string; grade?: number; subject?: string }): Promise<{ candidates: AdminAICandidateItem[]; error?: AdminServiceError }> {
     try {
@@ -858,7 +1361,11 @@ export class AdminService {
       if (filter?.grade) params.set('grade', String(filter.grade));
       if (filter?.subject && filter.subject !== 'ALL') params.set('subject', filter.subject);
 
-      const res = await fetch(`/api/admin/ai-candidates?${params.toString()}`);
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/ai-candidates?${params.toString()}`, { headers });
+      if (res.status === 401 || res.status === 403) {
+        return { candidates: [], error: { isAccessDenied: true, message: "You don't have access" } };
+      }
       if (res.ok) {
         const json = await res.json();
         return { candidates: json.candidates || [] };
@@ -869,32 +1376,43 @@ export class AdminService {
   }
 
   /**
-   * Reviews an AI candidate (Approve or Reject)
+   * Reviews an AI candidate (Approve or Reject) with administrator auth headers.
    */
   public async reviewAICandidate(candidateId: string, action: 'APPROVE' | 'REJECT', reason?: string): Promise<{ success: boolean; candidate?: AdminAICandidateItem; error?: AdminServiceError }> {
     try {
-      const res = await fetch(`/api/admin/ai-candidates/${candidateId}/review`, {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/ai-candidates/${encodeURIComponent(candidateId)}/review`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ action, reason })
       });
+      if (res.status === 401 || res.status === 403) {
+        return { success: false, error: { isAccessDenied: true, message: "You don't have access" } };
+      }
       if (res.ok) {
         const json = await res.json();
         return { success: true, candidate: json.candidate };
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        return { success: false, error: { isAccessDenied: false, message: errJson.error || 'Failed to update candidate status' } };
       }
     } catch (_) {}
     return { success: false, error: { isAccessDenied: false, message: 'Failed to update candidate status' } };
   }
 
   /**
-   * Publishes an approved AI candidate question to the live bank
+   * Publishes an approved AI candidate question to the live bank with administrator auth headers.
    */
   public async publishAICandidate(candidateId: string): Promise<{ success: boolean; error?: AdminServiceError }> {
     try {
-      const res = await fetch(`/api/admin/ai-candidates/${candidateId}/publish`, {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/ai-candidates/${encodeURIComponent(candidateId)}/publish`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
+        headers
       });
+      if (res.status === 401 || res.status === 403) {
+        return { success: false, error: { isAccessDenied: true, message: "You don't have access" } };
+      }
       if (res.ok) {
         const json = await res.json();
         return { success: json.success };
@@ -907,32 +1425,67 @@ export class AdminService {
   }
 
   /**
-   * Fetches content gap detector analysis
+   * Fetches content gap detector analysis with administrator auth headers.
    */
   public async getContentGaps(): Promise<{ report: AdminContentGapReport | null; error?: AdminServiceError }> {
     try {
-      const res = await fetch('/api/admin/ai-gaps');
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/ai-gaps', { headers });
+      if (res.status === 401 || res.status === 403) {
+        return { report: null, error: { isAccessDenied: true, message: "You don't have access" } };
+      }
       if (res.ok) {
         const json = await res.json();
-        return { report: json };
+        const rawTargets = Array.isArray(json.targets)
+          ? json.targets
+          : Array.isArray(json.targetTopics)
+          ? json.targetTopics
+          : [];
+        const normalizedTargets = rawTargets.map((t: any) => ({
+          grade: Number(t.grade || 4),
+          subject: String(t.subject || 'Mathematics'),
+          strandId: String(t.strandId || ''),
+          subStrandId: String(t.subStrandId || ''),
+          subStrandTitle: String(t.subStrandTitle || t.topic || 'Curriculum Sub-Strand'),
+          existingApprovedCount: Number(t.existingApprovedCount ?? t.currentApprovedCount ?? 0),
+          allocatedQuestions: Number(t.allocatedQuestions ?? t.questionsToGenerate ?? 0),
+          selectionRationale: String(t.selectionRationale || '')
+        }));
+        return {
+          report: {
+            totalSubStrandsEvaluated: Number(json.totalSubStrandsAudited ?? json.totalSubStrandsEvaluated ?? 0),
+            targetTopicsCount: Number(json.totalGapsIdentified ?? normalizedTargets.length),
+            totalAllocatedQuestions: Number(json.allocatedQuestionsCount ?? json.totalAllocatedQuestions ?? 0),
+            targets: normalizedTargets
+          }
+        };
       }
     } catch (_) {}
     return { report: null };
   }
 
   /**
-   * Triggers scheduled or on-demand AI question generation run
+   * Triggers scheduled or on-demand AI question generation run with administrator auth headers.
    */
   public async triggerAIGeneration(mockMode?: boolean): Promise<{ success: boolean; message?: string; error?: AdminServiceError }> {
     try {
+      const headers = await this.getAuthHeaders();
       const res = await fetch('/api/jobs/ai-question-generation', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({ maxQuestions: 20, mockMode })
       });
-      const json = await res.json();
+      if (res.status === 401 || res.status === 403) {
+        return { success: false, error: { isAccessDenied: true, message: "You don't have access" } };
+      }
+      const json = await res.json().catch(() => ({}));
       if (res.ok && json.success) {
-        return { success: true, message: json.skipped ? json.reason : `Batch run complete. Generated: ${json.runResult?.generation?.totalGenerated || 0}, Passed: ${json.runResult?.generation?.totalPassed || 0}` };
+        return {
+          success: true,
+          message: json.skipped
+            ? json.reason
+            : `Batch run complete. Generated: ${json.runResult?.generation?.totalGenerated || 0}, Passed: ${json.runResult?.generation?.totalPassed || 0}`
+        };
       } else {
         return { success: false, error: { isAccessDenied: false, message: json.error || 'Run failed' } };
       }

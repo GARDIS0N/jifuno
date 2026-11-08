@@ -22,7 +22,7 @@ const lines = rawEsm.split('\n');
 const cjsHeader = [
   'const _express = require("express"); const express = _express.default || _express;',
   'const _dotenv = require("dotenv"); const dotenv = _dotenv.default || _dotenv;',
-  'const _crypto = require("crypto"); const crypto = _crypto.default || _crypto;',
+  'const _crypto = require("crypto"); const crypto = _crypto.default || _crypto; const { randomUUID } = crypto; const crypto$1 = crypto;',
   'const _fs = require("fs"); const fs = _fs.default || _fs;',
   'const _path = require("path"); const path = _path.default || _path;',
   'const { createClient } = require("@supabase/supabase-js");',

@@ -1,5 +1,76 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
+/**
+ * Capture the initial browser URL state BEFORE `@supabase/supabase-js` (`detectSessionInUrl: true`)
+ * parses and strips `#access_token=...&type=recovery` or `?code=...` from `window.location`.
+ */
+interface InitialUrlSnapshot {
+  pathname: string;
+  search: string;
+  hash: string;
+}
+
+const INITIAL_URL_SNAPSHOT: InitialUrlSnapshot = (() => {
+  if (typeof window === 'undefined' || !window.location) {
+    return { pathname: '', search: '', hash: '' };
+  }
+  return {
+    pathname: window.location.pathname || '',
+    search: window.location.search || '',
+    hash: window.location.hash || ''
+  };
+})();
+
+function detectRecoveryFromUrlParts(search: string, hash: string): boolean {
+  const s = (search || '').toLowerCase();
+  const h = (hash || '').toLowerCase();
+  return (
+    s.includes('mode=reset-password') ||
+    s.includes('type=recovery') ||
+    h.includes('type=recovery') ||
+    h.includes('mode=reset-password')
+  );
+}
+
+function parseInitialRecoveryError(search: string, hash: string): string | null {
+  try {
+    const searchParams = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+    const rawHash = hash.startsWith('#') ? hash.slice(1) : hash;
+    const hashParams = new URLSearchParams(rawHash.includes('=') ? rawHash : '');
+
+    const errorCode = searchParams.get('error_code') || hashParams.get('error_code') || '';
+    const errorType = searchParams.get('error') || hashParams.get('error') || '';
+    const errorDesc = searchParams.get('error_description') || hashParams.get('error_description') || '';
+
+    if (errorCode || errorType === 'access_denied' || errorType === 'unauthorized_client' || errorDesc) {
+      if (errorCode === 'otp_expired' || errorDesc.toLowerCase().includes('expired')) {
+        return 'This password reset link has expired or has already been used. Please request a new password reset link.';
+      }
+      if (errorDesc) {
+        // Sanitize description so tokens or raw URLs are never echoed
+        const cleaned = errorDesc.replace(/\+/g, ' ').replace(/https?:\/\/\S+/gi, '').trim();
+        if (cleaned.length > 0 && cleaned.length < 180) {
+          return `${cleaned}. Please request a new password reset link.`;
+        }
+      }
+      return 'This password reset link is invalid, expired, or has already been used. Please request a new password reset link.';
+    }
+  } catch {
+    // Ignore malformed query/hash
+  }
+  return null;
+}
+
+let passwordRecoveryPending: boolean = detectRecoveryFromUrlParts(
+  INITIAL_URL_SNAPSHOT.search,
+  INITIAL_URL_SNAPSHOT.hash
+);
+
+let initialRecoveryError: string | null = parseInitialRecoveryError(
+  INITIAL_URL_SNAPSHOT.search,
+  INITIAL_URL_SNAPSHOT.hash
+);
+
 const rawSupabaseUrl = (
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SUPABASE_URL) || 
   (typeof process !== 'undefined' ? (process.env?.VITE_SUPABASE_URL || process.env?.SUPABASE_URL) : '') ||
@@ -58,6 +129,59 @@ function createSafeBrowserSupabaseClient(): SupabaseClient {
 
 export const supabase: SupabaseClient = createSafeBrowserSupabaseClient();
 
+// Subscribe immediately at module load so PASSWORD_RECOVERY is captured even if emitted before React mounts
+if (isSupabaseConfigured() && typeof window !== 'undefined') {
+  try {
+    supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        passwordRecoveryPending = true;
+      }
+    });
+  } catch {
+    // Non-critical listener setup
+  }
+}
+
+/**
+ * Returns true if the current browser session or URL is in a password recovery flow.
+ */
+export function isPasswordRecoveryFlow(loc?: { pathname?: string; search?: string; hash?: string }): boolean {
+  if (loc) {
+    return detectRecoveryFromUrlParts(loc.search || '', loc.hash || '');
+  }
+  if (passwordRecoveryPending) {
+    return true;
+  }
+  if (typeof window !== 'undefined' && window.location) {
+    if (detectRecoveryFromUrlParts(window.location.search || '', window.location.hash || '')) {
+      passwordRecoveryPending = true;
+      return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Marks the active password recovery flow as completed or cancelled.
+ */
+export function clearPasswordRecoveryFlow(): void {
+  passwordRecoveryPending = false;
+  initialRecoveryError = null;
+  INITIAL_URL_SNAPSHOT.search = '';
+  INITIAL_URL_SNAPSHOT.hash = '';
+}
+
+/**
+ * Returns any recovery error captured from the initial URL hash/search (e.g. otp_expired).
+ */
+export function getInitialRecoveryError(): string | null {
+  if (initialRecoveryError) return initialRecoveryError;
+  if (typeof window !== 'undefined' && window.location) {
+    return parseInitialRecoveryError(window.location.search || '', window.location.hash || '');
+  }
+  return null;
+}
+
 // --- Supabase Authentication Utilities ---
 
 export async function signUpWithEmail(email: string, password: string, userData?: Record<string, any>) {
@@ -80,6 +204,46 @@ export async function signInWithEmail(email: string, password: string) {
   return supabase.auth.signInWithPassword({
     email,
     password
+  });
+}
+
+export async function resetPasswordForEmail(email: string, redirectTo?: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  const resolvedRedirect =
+    redirectTo ||
+    (typeof window !== 'undefined'
+      ? `${window.location.origin}/admin/login?mode=reset-password`
+      : 'https://jifuno.com/admin/login?mode=reset-password');
+  return supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: resolvedRedirect
+  });
+}
+
+export async function updateUserPassword(newPassword: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.updateUser({
+    password: newPassword
+  });
+}
+
+export async function exchangeCodeForSession(authCode: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.exchangeCodeForSession(authCode.trim());
+}
+
+export async function verifyRecoveryTokenHash(tokenHash: string) {
+  if (!isSupabaseConfigured()) {
+    return { data: null, error: new Error('Supabase is not configured') };
+  }
+  return supabase.auth.verifyOtp({
+    token_hash: tokenHash.trim(),
+    type: 'recovery'
   });
 }
 
@@ -190,4 +354,3 @@ export async function getLearnerProfile(userId?: string) {
     return null;
   }
 }
-

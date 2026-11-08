@@ -351,6 +351,127 @@ async function runTestSuite() {
     'App.tsx renders parent LoginPage cleanly without routing conflicts'
   );
 
+  // -------------------------------------------------------------------------
+  // 7. Phase 2: Administrator Password Recovery End-to-End Verification
+  // -------------------------------------------------------------------------
+  console.log('\n--- 7. Phase 2: Administrator Password Recovery Verification ---');
+  const { isVisitingAdminPasswordRecoveryRoute } = await import('../src/App.js');
+  const { isPasswordRecoveryFlow } = await import('../src/services/supabaseClient.js');
+
+  function withRecoveryLocation(pathname: string, search: string, hash: string, fn: () => void) {
+    const originalWindow = globalThis.window;
+    (globalThis as any).window = {
+      location: {
+        pathname,
+        search,
+        hash,
+        origin: 'https://jifuno.com'
+      }
+    };
+    try {
+      fn();
+    } finally {
+      (globalThis as any).window = originalWindow;
+    }
+  }
+
+  withRecoveryLocation('/admin/login', '?mode=reset-password', '', () => {
+    check(
+      isVisitingAdminPasswordRecoveryRoute() === true,
+      'isVisitingAdminPasswordRecoveryRoute detects /admin/login?mode=reset-password'
+    );
+    check(
+      isPasswordRecoveryFlow() === true,
+      'isPasswordRecoveryFlow detects ?mode=reset-password'
+    );
+  });
+
+  withRecoveryLocation('/admin/login', '?code=pkce-auth-code-12345', '', () => {
+    check(
+      isVisitingAdminPasswordRecoveryRoute() === true,
+      'isVisitingAdminPasswordRecoveryRoute detects PKCE ?code= on /admin/login'
+    );
+  });
+
+  withRecoveryLocation('/admin/login', '', '#access_token=tok123&type=recovery', () => {
+    check(
+      isVisitingAdminPasswordRecoveryRoute() === true,
+      'isVisitingAdminPasswordRecoveryRoute detects #access_token=...&type=recovery hash'
+    );
+  });
+
+  withRecoveryLocation('/admin/login', '?token_hash=th_123&type=recovery', '', () => {
+    check(
+      isVisitingAdminPasswordRecoveryRoute() === true,
+      'isVisitingAdminPasswordRecoveryRoute detects ?token_hash=...&type=recovery'
+    );
+  });
+
+  check(
+    adminLoginSource.includes('Set a New Password'),
+    'AdminLoginPage contains dedicated "Set a New Password" heading'
+  );
+  check(
+    adminLoginSource.includes('New Password') && adminLoginSource.includes('Confirm New Password'),
+    'AdminLoginPage contains New Password and Confirm New Password fields'
+  );
+  check(
+    adminLoginSource.includes('showNewPassword') && adminLoginSource.includes('showConfirmPassword'),
+    'AdminLoginPage provides independent password visibility toggles on the recovery form'
+  );
+  check(
+    adminLoginSource.includes('evaluatePasswordStrength') && adminLoginSource.includes('passwordsMatch'),
+    'AdminLoginPage provides live password strength guidance and password matching validation'
+  );
+  check(
+    adminLoginSource.includes('Update Password'),
+    'AdminLoginPage renders the "Update Password" submit button'
+  );
+  check(
+    appSource.includes('isVisitingAdminPasswordRecoveryRoute()'),
+    'App.tsx routes recovery sessions to the password update screen instead of redirecting to /admin dashboard'
+  );
+
+  // -------------------------------------------------------------------------
+  // 8. Phase 3: Admin Service & Dashboard Database Alignment
+  // -------------------------------------------------------------------------
+  console.log('\n--- 8. Phase 3: Admin Service & Dashboard Database Alignment ---');
+  const adminServiceSource = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/services/adminService.ts'),
+    'utf8'
+  );
+
+  check(
+    adminServiceSource.includes("supabase.rpc('admin_set_question_status'"),
+    'adminService calls Postgres RPC admin_set_question_status'
+  );
+  check(
+    adminServiceSource.includes("supabase.rpc('resolve_problem_report'") &&
+      adminServiceSource.includes(".from('reports')"),
+    'adminService queries public.reports and calls resolve_problem_report RPC'
+  );
+  check(
+    adminServiceSource.includes(".from('admin_audit_log')"),
+    'adminService queries public.admin_audit_log (singular)'
+  );
+  check(
+    adminServiceSource.includes("onConflict: 'key'") &&
+      adminServiceSource.includes("key: 'xp_correct'"),
+    'adminService upserts key-value pairs into public.game_settings'
+  );
+  check(
+    adminServiceSource.includes('getAuthHeaders') &&
+      adminServiceSource.includes('/api/admin/ai-candidates') &&
+      adminServiceSource.includes('/api/jobs/ai-question-generation'),
+    'adminService attaches Supabase Bearer auth headers to admin AI and job endpoints'
+  );
+  check(
+    adminDashboardSource.includes('isQuestionModalOpen') &&
+      adminDashboardSource.includes('selectedUserDetail') &&
+      adminDashboardSource.includes('downloadCsvFile'),
+    'AdminDashboard includes Question Create/Edit modal, User Profile modal, and CSV export functionality'
+  );
+
   console.log('\n===================================================================');
   console.log(`ADMIN LOGIN & AUTH SUITE: ${passed} PASSED, ${failed} FAILED`);
   console.log('===================================================================');

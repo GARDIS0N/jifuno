@@ -15,8 +15,23 @@ declare global {
       parentProfile?: ParentProfile;
       teacherProfile?: TeacherProfile;
       supabaseUser?: any;
+      resolvedRole?: string;
     }
   }
+}
+
+export const ACCEPTED_ADMIN_ROLES = ['admin', 'super_admin', 'content_editor', 'support', 'finance', 'analyst'] as const;
+
+export function isAdminRole(role?: string | null): boolean {
+  if (!role || typeof role !== 'string') return false;
+  const lower = role.toLowerCase().trim();
+  return lower === 'admin' || lower === 'super_admin';
+}
+
+export function isAdminTableRole(role?: string | null): boolean {
+  if (!role || typeof role !== 'string') return false;
+  const lower = role.toLowerCase().trim();
+  return (ACCEPTED_ADMIN_ROLES as readonly string[]).includes(lower);
 }
 
 export function toAppRole(role?: string): UserRole {
@@ -24,7 +39,7 @@ export function toAppRole(role?: string): UserRole {
   const lower = role.toLowerCase().trim();
   if (lower === 'parent') return 'PARENT';
   if (lower === 'teacher') return 'TEACHER';
-  if (lower === 'admin') return 'ADMIN';
+  if (isAdminRole(lower)) return 'ADMIN';
   return 'STUDENT';
 }
 
@@ -42,6 +57,26 @@ export function resolveTrustedRole(dbRole: string | null | undefined, metaRole: 
   if (dbRole) return toAppRole(dbRole);
   const claimed = typeof metaRole === 'string' ? toAppRole(metaRole) : 'STUDENT';
   return claimed === 'PARENT' ? 'PARENT' : 'STUDENT';
+}
+
+export interface TrustedRoleResolutionInput {
+  dbProfileRole?: string | null;
+  adminRole?: string | null;
+  hasAdminRoleRecord?: boolean;
+  appMetadataRole?: string | null;
+  userMetadataRole?: string | null;
+}
+
+export function resolveTrustedAppRole(input: TrustedRoleResolutionInput): UserRole {
+  if (
+    isAdminRole(input.dbProfileRole) ||
+    isAdminTableRole(input.adminRole) ||
+    isAdminRole(input.appMetadataRole) ||
+    (input.hasAdminRoleRecord === true && (!input.adminRole || isAdminTableRole(input.adminRole)))
+  ) {
+    return 'ADMIN';
+  }
+  return resolveTrustedRole(input.dbProfileRole, input.userMetadataRole);
 }
 
 export function toDbRole(role: UserRole): 'learner' | 'parent' | 'teacher' | 'admin' {
@@ -94,10 +129,10 @@ export function createScopedSupabaseClient(token?: string): SupabaseClient | nul
 /**
  * Authentication Middleware:
  * Inspects `req.headers.authorization`. If a Bearer token is present and valid,
- * resolves the Supabase Auth user and their `public.profiles` database record.
- * Attaches `req.user`, `req.studentProfile`, etc.
+ * resolves the Supabase Auth user and their `public.profiles` and `public.admin_roles` database records.
+ * Attaches `req.user`, `req.studentProfile`, `req.resolvedRole`, etc.
  * If no token or invalid, passes along without error, allowing route handlers
- * to fall back to the active demo/in-memory session.
+ * to fall back to the active demo/in-memory session or reject with 401/403.
  */
 export async function authMiddleware(req: Request, _res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
@@ -138,16 +173,30 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
     const sbUser = userData.user;
     const userId = sbUser.id;
     const meta = sbUser.user_metadata || {};
+    const appMeta = sbUser.app_metadata || {};
 
-    // Query public.profiles using the user-scoped client (honors RLS: id = auth.uid())
-    const { data: dbProfile } = await client
-      .from('profiles')
-      .select('id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version')
-      .eq('id', userId)
-      .maybeSingle();
+    // Query public.profiles and public.admin_roles using the user-scoped client (honors RLS: id/user_id = auth.uid())
+    const [{ data: dbProfile }, { data: adminRoleRow }] = await Promise.all([
+      client
+        .from('profiles')
+        .select('id, role, display_name, grade_id, school_name, avatar, parent_user_id, consent_agreed_at, consent_version')
+        .eq('id', userId)
+        .maybeSingle(),
+      client
+        .from('admin_roles')
+        .select('user_id, role')
+        .eq('user_id', userId)
+        .maybeSingle()
+    ]);
 
-    // Map profile/metadata into App types
-    const appRole = resolveTrustedRole(dbProfile?.role, meta.role);
+    // Map profile/metadata into App types via resolveTrustedRole + verified admin_roles check
+    const baseRole = resolveTrustedRole(dbProfile?.role, meta.role);
+    const hasVerifiedAdminRecord = Boolean(adminRoleRow && isAdminTableRole(adminRoleRow.role));
+    const appRole: UserRole =
+      hasVerifiedAdminRecord || isAdminRole(appMeta.role)
+        ? 'ADMIN'
+        : baseRole;
+
     const displayName = dbProfile?.display_name || meta.fullName || meta.name || sbUser.email?.split('@')[0] || 'Learner';
     const gradeId = dbProfile?.grade_id || meta.gradeId || 'grade-4';
     const schoolName = dbProfile?.school_name || meta.schoolName || 'Primary School';
@@ -207,20 +256,24 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
     const existingCbeUser = cbeDb.findUserById(userId);
     if (!existingCbeUser) {
       cbeDb.createUser(user);
+    } else if (existingCbeUser.role !== appRole) {
+      existingCbeUser.role = appRole;
     }
 
     req.user = user;
+    req.resolvedRole = adminRoleRow?.role || dbProfile?.role || toDbRole(appRole);
     req.studentProfile = studentProfile;
     req.supabaseUser = sbUser;
 
     await syncSubscriptionFromPostgres(userId, studentProfileId);
 
-    // If profile didn't exist in Supabase DB yet, create it under RLS
+    // If profile didn't exist in Supabase DB yet, create it under RLS (never self-inserts 'admin')
     if (!dbProfile) {
       try {
+        const safeProfileRole = appRole === 'PARENT' ? 'parent' : 'learner';
         await client.from('profiles').insert({
           id: userId,
-          role: toDbRole(appRole),
+          role: safeProfileRole,
           display_name: displayName,
           grade_id: gradeId,
           school_name: schoolName,

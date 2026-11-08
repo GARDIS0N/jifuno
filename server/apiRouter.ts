@@ -323,10 +323,11 @@ apiRouter.post('/auth/parent-login', authRateLimiter, async (req: Request, res: 
   const { parentPhone, parentPin } = req.body || {};
   const result = await loginWithParentPin(parentPhone, parentPin);
   if (!result.ok) {
-    if (result.retryAfterSeconds) res.setHeader('Retry-After', result.retryAfterSeconds);
-    return res.status(result.status).json({
-      error: result.error,
-      ...(result.retryAfterSeconds ? { retryAfterSeconds: result.retryAfterSeconds } : {})
+    const failResult = result as Extract<typeof result, { ok: false }>;
+    if (failResult.retryAfterSeconds) res.setHeader('Retry-After', failResult.retryAfterSeconds);
+    return res.status(failResult.status).json({
+      error: failResult.error,
+      ...(failResult.retryAfterSeconds ? { retryAfterSeconds: failResult.retryAfterSeconds } : {})
     });
   }
   const user = result.user;
@@ -1242,6 +1243,12 @@ function checkIsAdmin(req?: Request): boolean {
   if (req?.user) {
     return req.user.role === 'ADMIN';
   }
+  if (req && isDemoAuthEnabled()) {
+    const resolved = resolveRequestUser(req);
+    if (resolved && resolved.role === 'ADMIN') {
+      return true;
+    }
+  }
   return false;
 }
 
@@ -1272,6 +1279,17 @@ apiRouter.put('/admin/questions/:id/status', (req: Request, res: Response) => {
   }
   const { status } = req.body as { status: ContentStatus };
   const updated = cbeDb.updateQuestion(paramStr(req.params.id), { contentStatus: status });
+  if (!updated) return res.status(404).json({ error: 'Question not found' });
+  res.json({ success: true, question: updated });
+});
+
+apiRouter.put('/admin/questions/:id', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req)) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
+  const id = paramStr(req.params.id);
+  const updates = req.body as Partial<Question>;
+  const updated = cbeDb.updateQuestion(id, updates);
   if (!updated) return res.status(404).json({ error: 'Question not found' });
   res.json({ success: true, question: updated });
 });
@@ -1716,19 +1734,23 @@ function verifyCronJobAuth(req: Request, res: Response): boolean {
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = req.headers.authorization;
   const hasBearerCronSecret = Boolean(cronSecret && authHeader === `Bearer ${cronSecret}`);
+  const isAdmin = checkIsAdmin(req);
 
   if (process.env.NODE_ENV === 'production') {
-    if (!hasBearerCronSecret) {
-      res.status(401).json({ error: 'Unauthorized: Authorization: Bearer CRON_SECRET is required in production.' });
+    if (hasBearerCronSecret || isAdmin) {
+      return true;
+    }
+    if (req.user && !isAdmin) {
+      res.status(403).json({ error: 'Access denied: Admin role required.' });
       return false;
     }
-    return true;
+    res.status(401).json({ error: 'Unauthorized: Authorization: Bearer CRON_SECRET is required in production.' });
+    return false;
   }
 
   // Non-production fallback (testing and local dev)
   const headerSecret = req.headers['x-cron-secret'];
   const hasValidSecret = Boolean(cronSecret && (authHeader === `Bearer ${cronSecret}` || headerSecret === cronSecret));
-  const isAdmin = checkIsAdmin(req);
   if (hasValidSecret || isAdmin || isDemoAuthEnabled() || !cronSecret) {
     return true;
   }
@@ -1953,6 +1975,17 @@ apiRouter.get('/admin/system-health', async (req: Request, res: Response) => {
   } catch (err: any) {
     return res.status(500).json({ error: err.message });
   }
+});
+
+// Admin Email Delivery Logs
+apiRouter.get('/admin/email-logs', (req: Request, res: Response) => {
+  if (!checkIsAdmin(req)) {
+    return res.status(403).json({ error: 'Access denied: Admin role required.' });
+  }
+  return res.json({
+    success: true,
+    logs: []
+  });
 });
 
 // Parent Portal Weekly Learning Summary for a Learner

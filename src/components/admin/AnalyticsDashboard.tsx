@@ -37,19 +37,26 @@ interface AnalyticsData {
 export const AnalyticsDashboard: React.FC = () => {
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [funnelFilter, setFunnelFilter] = useState<'ALL' | 'HIGH_DROPOFF'>('ALL');
+
+  const fetchAnalytics = () => {
+    setLoading(true);
+    cbeApi.getAdminAnalyticsSummary()
+      .then((res: any) => {
+        if (res && res.onboardingFunnel) {
+          setData(res);
+        }
+      })
+      .catch((err) => {
+        console.warn('[AnalyticsDashboard] Failed to fetch summary:', err);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
   useEffect(() => {
-    let mounted = true;
-    cbeApi.getAdminAnalyticsSummary().then((res: any) => {
-      if (mounted && res && res.onboardingFunnel) {
-        setData(res);
-      }
-    }).catch((err) => {
-      console.warn('[AnalyticsDashboard] Failed to fetch summary:', err);
-    }).finally(() => {
-      if (mounted) setLoading(false);
-    });
-    return () => { mounted = false; };
+    fetchAnalytics();
   }, []);
 
   if (loading) {
@@ -61,7 +68,7 @@ export const AnalyticsDashboard: React.FC = () => {
     );
   }
 
-  const analytics = data || {
+  const analytics: AnalyticsData = data || {
     generatedAt: new Date().toISOString(),
     dauTrend: [
       { date: 'Mon', activeUsers: 24, lessonsCompleted: 140 },
@@ -97,8 +104,99 @@ export const AnalyticsDashboard: React.FC = () => {
     }
   };
 
+  const handleExportCsv = () => {
+    const lines: string[] = [
+      'Section,Metric,Value,Extra',
+      `Retention,Day-1 Retention Pct,${analytics.retention.day1Pct}%,`,
+      `Retention,Day-7 Retention Pct,${analytics.retention.day7Pct}%,`,
+      `Retention,Day-30 Retention Pct,${analytics.retention.day30Pct}%,`,
+      `Engagement,Total Lessons Completed,${analytics.totalLessonsCompleted},`,
+      `Monetization,Free Learners,${analytics.monetization.freeLearners},`,
+      `Monetization,Paid Subscribers,${analytics.monetization.paidSubscribers},`,
+      `Monetization,Conversion Rate Pct,${analytics.monetization.conversionRatePct}%,`,
+      `Monetization,MRR (KES),${analytics.monetization.mrrKes},ARPU KES ${analytics.monetization.arpuKes}`
+    ];
+    for (const step of analytics.onboardingFunnel) {
+      lines.push(`Onboarding Funnel,${step.label} (${step.step}),${step.count},${step.conversionRatePct}%`);
+    }
+    for (const d of analytics.dauTrend) {
+      lines.push(`DAU Trend,${d.date},${d.activeUsers} DAU,${d.lessonsCompleted} lessons`);
+    }
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `jifuno-executive-analytics-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportJson = () => {
+    const blob = new Blob([JSON.stringify(analytics, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `jifuno-executive-analytics-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const filteredFunnel = analytics.onboardingFunnel.filter((step, idx) => {
+    if (funnelFilter === 'ALL') return true;
+    if (idx === 0) return true;
+    const prevCount = analytics.onboardingFunnel[idx - 1].count;
+    const dropoffPct = prevCount > 0 ? Math.round(((prevCount - step.count) / prevCount) * 100) : 0;
+    return dropoffPct >= 8;
+  });
+
   return (
     <div className="space-y-6 animate-fade-in text-left">
+      {/* Executive Analytics Toolbar */}
+      <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-sm font-black text-white">Executive Telemetry & Funnel Report</h3>
+          <p className="text-[11px] text-slate-400">
+            Generated: {new Date(analytics.generatedAt).toLocaleString()}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={funnelFilter}
+            onChange={(e) => setFunnelFilter(e.target.value as 'ALL' | 'HIGH_DROPOFF')}
+            className="p-1.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
+            aria-label="Filter onboarding funnel stages"
+          >
+            <option value="ALL">All Funnel Stages</option>
+            <option value="HIGH_DROPOFF">High Drop-off Stages (&ge;8%)</option>
+          </select>
+          <button
+            type="button"
+            onClick={fetchAnalytics}
+            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+          >
+            🔄 Refresh
+          </button>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold cursor-pointer"
+          >
+            ⬇ Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={handleExportJson}
+            className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-amber-300 rounded-xl text-xs font-bold border border-slate-700 cursor-pointer"
+          >
+            ⬇ Export JSON
+          </button>
+        </div>
+      </div>
+
       {/* 1. Executive Top KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-4 rounded-2xl bg-slate-900/90 border border-emerald-500/30 shadow">
@@ -146,23 +244,24 @@ export const AnalyticsDashboard: React.FC = () => {
         </div>
 
         <div className="space-y-3 pt-2">
-          {analytics.onboardingFunnel.map((step, idx) => {
-            const isFirst = idx === 0;
-            const prevCount = idx > 0 ? analytics.onboardingFunnel[idx - 1].count : step.count;
-            const dropoffPct = idx > 0 ? Math.round(((prevCount - step.count) / prevCount) * 100) : 0;
+          {filteredFunnel.map((step, idx) => {
+            const fullIdx = analytics.onboardingFunnel.findIndex(s => s.step === step.step);
+            const isFirst = fullIdx === 0;
+            const prevCount = fullIdx > 0 ? analytics.onboardingFunnel[fullIdx - 1].count : step.count;
+            const dropoffPct = fullIdx > 0 && prevCount > 0 ? Math.round(((prevCount - step.count) / prevCount) * 100) : 0;
 
             return (
               <div key={step.step} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <span className="w-5 h-5 rounded-full bg-slate-800 text-[10px] font-black text-gray-300 flex items-center justify-center">
-                      {idx + 1}
+                      {fullIdx + 1}
                     </span>
                     <span className="font-bold text-white">{step.label}</span>
                     <span className="text-[10px] text-gray-400 font-mono">({step.step})</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    {idx > 0 && dropoffPct > 0 && (
+                    {fullIdx > 0 && dropoffPct > 0 && (
                       <span className="text-[10px] text-rose-400 font-medium">
                         -{dropoffPct}% drop
                       </span>

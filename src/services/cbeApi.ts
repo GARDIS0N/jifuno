@@ -46,6 +46,7 @@ import {
 import { supabase, isSupabaseConfigured, getSession } from './supabaseClient.js';
 import { offlineSyncService } from './offlineSync.js';
 import { evaluateAnswer } from '../utils/answerValidation.js';
+import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
 
 export interface AuthMeResponse {
   user: User;
@@ -99,7 +100,8 @@ class CbeApiService {
 
   private async request<T>(endpoint: string, options?: RequestInit): Promise<T> {
     let authHeader: Record<string, string> = {};
-    const parentSession = readParentSession();
+    const isAdminOrJobEndpoint = endpoint.startsWith('/api/admin') || endpoint.startsWith('/api/jobs');
+    const parentSession = !isAdminOrJobEndpoint ? readParentSession() : null;
     if (parentSession) {
       authHeader = { Authorization: `Bearer ${parentSession.token}` };
     } else if (isSupabaseConfigured()) {
@@ -109,6 +111,9 @@ class CbeApiService {
           authHeader = { Authorization: `Bearer ${session.access_token}` };
         }
       } catch (_) {}
+    }
+    if (isAdminOrJobEndpoint && DEMO_MODE_ENABLED && !authHeader.Authorization) {
+      authHeader['x-user-id'] = 'user-admin-cbe';
     }
 
     const res = await fetch(endpoint, {
@@ -641,6 +646,13 @@ class CbeApiService {
   public async createAdminQuestion(q: Partial<Question>): Promise<{ success: boolean; question: Question }> {
     return this.request('/api/admin/questions', {
       method: 'POST',
+      body: JSON.stringify(q)
+    });
+  }
+
+  public async updateAdminQuestion(id: string, q: Partial<Question>): Promise<{ success: boolean; question: Question }> {
+    return this.request(`/api/admin/questions/${encodeURIComponent(id)}`, {
+      method: 'PUT',
       body: JSON.stringify(q)
     });
   }
