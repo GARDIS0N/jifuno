@@ -70,6 +70,16 @@ async function runVisualVerification() {
       return res.result?.value;
     }
 
+    async function waitForSelector(sel, timeoutMs = 8000) {
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        const found = await evalJs(`Boolean(document.querySelector('${sel}'))`);
+        if (found) return true;
+        await new Promise(r => setTimeout(r, 250));
+      }
+      return false;
+    }
+
     async function captureScreenshot(fileName) {
       const res = await send('Page.captureScreenshot', { format: 'png' });
       const buffer = Buffer.from(res.data, 'base64');
@@ -81,21 +91,35 @@ async function runVisualVerification() {
 
     // 1. CHARACTER INSPECTION GALLERY (?dev=characters)
     console.log('\n--- 1. Verifying Character Inspection Gallery ---');
-    await send('Page.navigate', { url: 'http://localhost:5173/?dev=characters' });
-    await new Promise(r => setTimeout(r, 2500));
+    await send('Page.navigate', { url: 'http://localhost:3000/?dev=characters' });
+    let page1Loaded = false;
+    for (let i = 0; i < 40; i++) {
+      const text = await evalJs(`document.body.innerText || ''`);
+      if (text.includes('Character') || text.includes('Kasuku') || text.includes('Gallery') || text.includes('Jifuno')) {
+        page1Loaded = true;
+        break;
+      }
+      await new Promise(r => setTimeout(r, 250));
+    }
+    const page1Text = await evalJs(`document.body.innerText.substring(0, 200)`);
+    console.log('Page 1 sample text:', page1Text);
+    await new Promise(r => setTimeout(r, 1500));
     await captureScreenshot('grade3_character_gallery_360x800.png');
 
     // 2. GRADE 3 ONBOARDING WELCOME
     console.log('\n--- 2. Verifying Grade 3 Onboarding Welcome Screen ---');
-    await send('Page.navigate', { url: 'http://localhost:5173/?onboarding=1' });
-    await new Promise(r => setTimeout(r, 2000));
+    await send('Page.navigate', { url: 'http://localhost:3000/?onboarding=1' });
+    await new Promise(r => setTimeout(r, 1500));
     await evalJs(`
       localStorage.clear();
       sessionStorage.clear();
       localStorage.setItem('jifuno_onboarding_step', JSON.stringify({ step: 'WELCOME', gradeId: 'grade-3' }));
       location.reload();
     `);
-    await new Promise(r => setTimeout(r, 2500));
+    await waitForSelector('button, h1', 6000);
+    const page2Text = await evalJs(`document.body.innerText.substring(0, 200)`);
+    console.log('Page 2 sample text:', page2Text);
+    await new Promise(r => setTimeout(r, 2000));
     await captureScreenshot('grade3_onboarding_welcome_360x800.png');
 
     // 3. GRADE 3 HOME PLAYGROUND
@@ -117,9 +141,9 @@ async function runVisualVerification() {
       }));
       localStorage.setItem('jifuno_grade', '3');
       localStorage.setItem('jifuno_onboarding_step', JSON.stringify({ step: 'HOME', gradeId: 'grade-3' }));
-      location.href = 'http://localhost:5173/';
+      location.href = 'http://localhost:3000/';
     `);
-    await new Promise(r => setTimeout(r, 3000));
+    await new Promise(r => setTimeout(r, 4000));
     await captureScreenshot('grade3_home_playground_360x800.png');
 
     // Verify computed styles on root and theme variables
@@ -146,11 +170,34 @@ async function runVisualVerification() {
     console.log('\n🎨 Live Computed Styles on Root Element:');
     console.log(JSON.stringify(computedStyles, null, 2));
 
-    // 4. GRADE 3 LESSON & QUIZ MODAL
-    console.log('\n--- 4. Verifying Grade 3 Lesson & Quiz Modal ---');
+    // 4. GRADE 3 SUBJECT HUB
+    console.log('\n--- 4. Verifying Grade 3 Subject Hub ---');
     await evalJs(`
-      const questBtn = document.querySelector('button[type="button"]') || Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('ANZA'));
-      // Open quest via clicking the continue hero button or starting quest
+      // Find and click Subjects tab / button if available
+      const subjectNavBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Masomo') || b.innerText.includes('Subjects'));
+      if (subjectNavBtn) subjectNavBtn.click();
+    `);
+    await new Promise(r => setTimeout(r, 2500));
+    await captureScreenshot('grade3_subject_hub_360x800.png');
+
+    // 5. GRADE 3 ME / PROFILE VIEW
+    console.log('\n--- 5. Verifying Grade 3 Me / Profile View ---');
+    await evalJs(`
+      const profileNavBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Mimi') || b.innerText.includes('Profile') || b.innerText.includes('Me'));
+      if (profileNavBtn) profileNavBtn.click();
+    `);
+    await new Promise(r => setTimeout(r, 2500));
+    await captureScreenshot('grade3_me_profile_360x800.png');
+
+    // 6. GRADE 3 LESSON & QUIZ MODAL
+    console.log('\n--- 6. Verifying Grade 3 Lesson & Quiz Modal ---');
+    await evalJs(`
+      // Navigate back to Learn / Quests
+      const learnNavBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Jifunze') || b.innerText.includes('Learn') || b.innerText.includes('Home'));
+      if (learnNavBtn) learnNavBtn.click();
+    `);
+    await new Promise(r => setTimeout(r, 1500));
+    await evalJs(`
       const continueBtn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('ENDELEA') || b.innerText.includes('START') || b.innerText.includes('ANZA') || b.innerText.includes('Kusoma'));
       if (continueBtn) continueBtn.click();
     `);
