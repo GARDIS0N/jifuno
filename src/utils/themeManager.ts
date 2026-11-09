@@ -68,10 +68,10 @@ export function getCurrentGradeTheme(): GradeTheme {
  * Primary theme meta-colors for mobile address bar (PWA / Chrome)
  */
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
-  '3': '#5B3FD9',
-  '4': '#4F35C2',
-  '5': '#5A48D8',
-  '6': '#4B3FC4',
+  '3': '#5B2EFF',
+  '4': '#6A4DFF',
+  '5': '#6B4DFF',
+  '6': '#4A34E0',
 };
 
 /**
@@ -175,6 +175,9 @@ export interface GradeUITokens {
   shadowTile: string;
   motionSpeed: number;
   motionEase: string;
+  onBackground: string;
+  cta: string;
+  onCta: string;
 }
 
 export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
@@ -200,6 +203,9 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         shadowTile: '0 10px 24px rgba(79, 53, 194, 0.18)',
         motionSpeed: 1.0,
         motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        onBackground: '#FFFFFF',
+        cta: '#FFC400',
+        onCta: '#1A1A2E',
       };
     case '5':
       return {
@@ -222,6 +228,9 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         shadowTile: '5px 5px 0 #0D0D0D',
         motionSpeed: 0.85,
         motionEase: 'cubic-bezier(0.2, 0, 0, 1)',
+        onBackground: '#FFFFFF',
+        cta: '#FFD60A',
+        onCta: '#0D0D0D',
       };
     case '6':
       return {
@@ -244,6 +253,9 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         shadowTile: '0 4px 16px rgba(22, 22, 34, 0.10)',
         motionSpeed: 0.8,
         motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        onBackground: '#161622',
+        cta: '#4A34E0',
+        onCta: '#FFFFFF',
       };
     case '3':
     default:
@@ -263,10 +275,13 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         radiusButton: '9999px',
         borderWidth: '0px',
         borderLine: 'transparent',
-        shadowCard: '0 10px 25px -5px rgba(108, 92, 231, 0.12), 0 8px 10px -6px rgba(108, 92, 231, 0.08)',
-        shadowTile: '0 8px 20px -4px rgba(255, 162, 77, 0.25)',
+        shadowCard: '0 6px 0 rgba(0, 0, 0, 0.15)',
+        shadowTile: '0 6px 0 rgba(0, 0, 0, 0.15)',
         motionSpeed: 1.2,
         motionEase: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        onBackground: '#1A1A2E',
+        cta: '#5B2EFF',
+        onCta: '#FFFFFF',
       };
   }
 }
