@@ -70,7 +70,7 @@ export function getCurrentGradeTheme(): GradeTheme {
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
   '3': '#5B3FD9',
   '4': '#4F35C2',
-  '5': '#6C5CE7',
+  '5': '#5A48D8',
   '6': '#5B4FD1',
 };
 
@@ -211,15 +211,15 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         isGrade6: false,
         mascotName: undefined,
         hasMascot: false,
-        fontDisplay: "'Lilita One', cursive, sans-serif",
+        fontDisplay: "'Lilita One', 'Rubik', cursive, sans-serif",
         fontBody: "'Rubik', sans-serif",
         radiusCard: '16px',
-        radiusTile: '16px',
+        radiusTile: '14px',
         radiusButton: '14px',
         borderWidth: '3px',
         borderLine: '#0D0D0D',
-        shadowCard: '4px 4px 0 #0D0D0D',
-        shadowTile: '4px 4px 0 #0D0D0D',
+        shadowCard: '5px 5px 0 #0D0D0D',
+        shadowTile: '5px 5px 0 #0D0D0D',
         motionSpeed: 0.85,
         motionEase: 'cubic-bezier(0.2, 0, 0, 1)',
       };

@@ -51,6 +51,8 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               ? 'rounded-full bg-white border-2 border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFF1DC]'
               : grade === '4'
               ? 'rounded-[18px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] hover:bg-[#F6EBDD]'
+              : grade === '5'
+              ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] text-[#1A1A1A] font-black hover:bg-[#F5C437] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none'
               : 'rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white'
           }`}
           aria-label={language === 'sw' ? 'Rudi' : 'Back'}
@@ -135,7 +137,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               </div>
             </div>
           ) : grade === '5' ? (
-            /* Grade 5: Arcade XP Bar with floating tag */
+            /* Grade 5: Arcade Striped Yellow XP Bar with +XP pop badge */
             <div
               role="progressbar"
               aria-valuemin={0}
@@ -144,15 +146,19 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               aria-label="Grade 5 XP Progress"
               className="space-y-1"
             >
-              <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-[#6CC1E8] px-0.5">
+              <div className="flex items-center justify-between text-[11px] font-black uppercase tracking-wider text-[#1A1A1A] px-0.5">
                 <span>LVL 1 • {activeIndex * 20} XP</span>
-                <span className="bg-[#E9442F] text-white px-1.5 py-0.2 rounded text-[9px] font-black">
+                <span className="bg-[#E9442F] text-white px-2 py-0.2 rounded-[4px] border-2 border-[#0D0D0D] text-[9px] font-black shadow-[1px_1px_0_#0D0D0D]">
                   +XP
                 </span>
               </div>
-              <div className="w-full bg-slate-900 h-2.5 rounded-none border-2 border-black overflow-hidden shadow-[2px_2px_0px_#000]">
+              <div className="w-full bg-[#0D0D0D] h-3.5 rounded-[8px] border-2 border-[#0D0D0D] overflow-hidden shadow-[2px_2px_0_#0D0D0D] p-0.5">
                 <motion.div
-                  className="bg-gradient-to-r from-[#6CC1E8] to-[#F5C437] h-full"
+                  className="h-full rounded-[4px]"
+                  style={{
+                    backgroundColor: '#F5C437',
+                    backgroundImage: 'repeating-linear-gradient(45deg, #F5C437, #F5C437 8px, #E5B220 8px, #E5B220 16px)'
+                  }}
                   initial={false}
                   animate={{ width: `${progressPercent}%` }}
                   transition={{ duration: 0.25 }}
@@ -198,6 +204,8 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               ? 'text-[#5B3FD9] bg-[#FFE3BD] border border-[#E2CFAE] rounded-full hover:bg-[#FFE3BD]/80'
               : grade === '4'
               ? 'text-[#4F35C2] bg-[#EBDCC6] border border-[#DCC9AC] rounded-[14px] hover:bg-[#EBDCC6]/80'
+              : grade === '5'
+              ? 'text-[#1A1A1A] bg-[#F5C437] border-2 border-[#0D0D0D] rounded-[12px] shadow-[2px_2px_0_#0D0D0D] hover:bg-[#E5B220]'
               : 'text-amber-400 hover:text-amber-300 hover:underline rounded-xl bg-amber-500/10 border border-amber-500/20'
           }`}
         >

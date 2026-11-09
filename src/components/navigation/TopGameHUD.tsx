@@ -59,10 +59,12 @@ export const TopGameHUD: React.FC<Props> = ({
           {/* Stats: Streak with Small Daily Goal Ring + Hearts HUD + Utility Controls (Right) */}
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Streak Flame + Daily Goal Ring */}
-            <button
-              type="button"
+            <div
               onClick={() => handleMetricClick('STREAK')}
               className="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-2xl bg-amber-950/40 border border-amber-600/50 hover:border-amber-400 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 group active:scale-95"
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleMetricClick('STREAK'); }}
               aria-label={`Streak: ${student.streakDays} days. Daily goal: 70%. Tap for info.`}
             >
               <StreakFlame streakDays={student.streakDays} streakFrozen={student.streakFrozen} />
@@ -91,7 +93,7 @@ export const TopGameHUD: React.FC<Props> = ({
                   />
                 </svg>
               </div>
-            </button>
+            </div>
 
             {/* Hearts Energy */}
             <button

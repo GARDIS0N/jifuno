@@ -5,23 +5,26 @@ export interface KenyanAvatarInfo {
   id: string;
   name: string;
   location: string;
+  region?: string;
   hobby: string;
+  description?: string;
   primaryColor: string;
 }
 
 export const KENYAN_AVATAR_LIST: KenyanAvatarInfo[] = [
-  { id: 'amina', name: 'Amina', location: 'Nairobi', hobby: 'Maths & Puzzles', primaryColor: '#6C5CE7' },
-  { id: 'kip', name: 'Kip', location: 'Eldoret', hobby: 'Athletics & Science', primaryColor: '#2DBE6C' },
-  { id: 'wanjiku', name: 'Wanjiku', location: 'Nyeri', hobby: 'Storybooks & Poetry', primaryColor: '#FFC93C' },
-  { id: 'omondi', name: 'Omondi', location: 'Kisumu', hobby: 'Robotics & Invention', primaryColor: '#0984E3' },
-  { id: 'nekesa', name: 'Nekesa', location: 'Kakamega', hobby: 'Nature & Farming', primaryColor: '#FFA24D' },
-  { id: 'juma', name: 'Juma', location: 'Mombasa', hobby: 'Coding & Swimming', primaryColor: '#0D9488' },
-  { id: 'achieng', name: 'Achieng', location: 'Homa Bay', hobby: 'Art & Craft', primaryColor: '#E84393' },
-  { id: 'mwangi', name: 'Mwangi', location: 'Nakuru', hobby: 'Chess & Gaming', primaryColor: '#5B4FD1' },
+  { id: 'amina', name: 'Amina', location: 'Nairobi', region: 'Nairobi', hobby: 'Maths & Puzzles', description: 'Maths & Puzzles', primaryColor: '#6C5CE7' },
+  { id: 'kip', name: 'Kip', location: 'Eldoret', region: 'Rift Valley', hobby: 'Athletics & Science', description: 'Athletics & Science', primaryColor: '#2DBE6C' },
+  { id: 'wanjiku', name: 'Wanjiku', location: 'Nyeri', region: 'Central Kenya', hobby: 'Storybooks & Poetry', description: 'Storybooks & Poetry', primaryColor: '#FFC93C' },
+  { id: 'omondi', name: 'Omondi', location: 'Kisumu', region: 'Lake Region', hobby: 'Robotics & Invention', description: 'Robotics & Invention', primaryColor: '#0984E3' },
+  { id: 'nekesa', name: 'Nekesa', location: 'Kakamega', region: 'Western Kenya', hobby: 'Nature & Farming', description: 'Nature & Farming', primaryColor: '#FFA24D' },
+  { id: 'juma', name: 'Juma', location: 'Mombasa', region: 'Coast', hobby: 'Coding & Swimming', description: 'Coding & Swimming', primaryColor: '#0D9488' },
+  { id: 'achieng', name: 'Achieng', location: 'Homa Bay', region: 'South Nyanza', hobby: 'Art & Craft', description: 'Art & Craft', primaryColor: '#E84393' },
+  { id: 'mwangi', name: 'Mwangi', location: 'Nakuru', region: 'Rift Valley', hobby: 'Chess & Gaming', description: 'Chess & Gaming', primaryColor: '#5B4FD1' },
 ];
 
 interface Props {
   avatarId?: string;
+  characterId?: string;
   size?: number | string;
   className?: string;
   grade?: GradeTheme;
@@ -35,26 +38,30 @@ interface Props {
  */
 export const KenyanAvatar: React.FC<Props> = ({
   avatarId = 'amina',
+  characterId,
   size = 64,
   className = '',
   grade = '3',
   level
 }) => {
-  const normId = avatarId.toLowerCase();
+  const normId = (characterId || avatarId).toLowerCase();
 
   // Container styling matching grade shape tokens
   const containerStyle = grade === '5'
-    ? 'border-2 border-[#0D0D0D] rounded-xl shadow-[2px_2px_0_#0D0D0D]'
+    ? 'border-[3px] border-[#0D0D0D] rounded-[14px] bg-white shadow-[4px_4px_0_#0D0D0D]'
     : grade === '6'
     ? 'border border-[#E1E1E6] rounded-2xl shadow-sm'
     : grade === '4'
     ? 'rounded-2xl shadow-sm'
     : 'rounded-full shadow-md';
 
+  const numericSize = typeof size === 'number' ? size : parseInt(String(size), 10) || 64;
+  const effectiveSize = grade === '5' && numericSize < 64 && numericSize > 40 ? 64 : size;
+
   return (
     <div
       className={`relative inline-flex items-center justify-center overflow-hidden bg-card ${containerStyle} ${className}`}
-      style={{ width: size, height: size }}
+      style={{ width: effectiveSize, height: effectiveSize, minWidth: effectiveSize, minHeight: effectiveSize }}
       role="img"
       aria-label={`Kenyan learner avatar ${avatarId}`}
     >
@@ -65,7 +72,8 @@ export const KenyanAvatar: React.FC<Props> = ({
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        {/* Background Tone */}
+        {/* Background Tone with solid non-transparent fallback */}
+        <rect width="100" height="100" fill="#F4ECE1" />
         <circle cx="50" cy="50" r="48" fill="#F4ECE1" />
 
         {normId === 'kip' ? (
@@ -196,8 +204,8 @@ export const KenyanAvatar: React.FC<Props> = ({
 
       {/* Grade 5 Arcade Level Pill */}
       {grade === '5' && level && (
-        <div className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-[#F5C437] text-[#1A1A1A] font-black text-[9px] rounded border border-[#0D0D0D]">
-          LV.{level}
+        <div className="absolute -bottom-1 -right-1 px-1.5 py-0.5 bg-[#F5C437] text-[#1A1A1A] font-black text-[10px] rounded-[6px] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D] tracking-tight leading-none z-10 select-none">
+          LV {level}
         </div>
       )}
     </div>

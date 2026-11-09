@@ -208,45 +208,48 @@ html[data-grade="4"] {
 }
 
 /* --------------------------------------------------------------------------
-   GRADE 5: BOLD AND GAME-LIKE
-   Personality: Competitive, confident, energetic and game-inspired.
+   GRADE 5: BOLD AND GAME-LIKE (ARCADE)
+   Personality: Bold, loud, game-like. High contrast, thick outlines, hard shadows.
    -------------------------------------------------------------------------- */
 html[data-grade="5"] {
   --grade-id: "5";
 
   /* Core Palette */
-  --primary: #6C5CE7;
-  --primary-dark: #5A4BD8;
+  --primary: #5A48D8;
+  --primary-dark: #4634BE;
   --secondary: #0D0D0D;
   --accent: #E9442F;
-  --reward: #F5C437;
-  --success: #1FA843;
-  --error: #E9442F;
-  --background: #F3EDE4;
+  --accent-red: #E9442F;
+  --accent-yellow: #F5C437;
+  --accent-blue: #4AB3E6;
+  --background: #EADFCF; /* Deeper warm beige */
+  --surface: #D9CBB5;
   --card: #FFFFFF;
   --text: #1A1A1A;
   --foreground: #1A1A1A;
-  --text-muted: #4D4D4D;
+  --text-muted: #444444;
   --line: #0D0D0D;
+  --reward: #F5C437;
+  --success: #1FA843;
+  --error: #E9442F;
 
-  /* Additional Accents: #E9442F, #F5C437, #6CC1E8 */
-  --accent-alt: #6CC1E8;
+  /* Additional Accents */
+  --accent-alt: #4AB3E6;
 
   /* Learning Activity Tiles */
-  --tile-1: #E9442F;
-  --tile-2: #F5C437;
-  --tile-3: #6CC1E8;
-  --tile-4: #8F8CFF;
-  --tile-5: #3CCFA4;
+  --tile-1: #E9442F; /* Red */
+  --tile-2: #F5C437; /* Yellow */
+  --tile-3: #4AB3E6; /* Sky Blue */
+  --tile-4: #7A70F0; /* Purple */
+  --tile-5: #17B890; /* Teal, Kiswahili always */
 
   /* Semantic UI Tokens */
-  --surface: #EAE1D5;
-  --surface-hover: #E0D5C7;
-  --muted: #E3DACD;
-  --muted-foreground: #4D4D4D;
-  --border: #D8CCBD;
+  --surface-hover: #CEBF9F;
+  --muted: #D9CBB5;
+  --muted-foreground: #444444;
+  --border: #0D0D0D;
   --input: #FFFFFF;
-  --ring: #6C5CE7;
+  --ring: #5A48D8;
   --success-foreground: #FFFFFF;
   --error-foreground: #FFFFFF;
   --reward-foreground: #1A1A1A;
@@ -254,41 +257,41 @@ html[data-grade="5"] {
   /* Charts */
   --chart-1: #E9442F;
   --chart-2: #F5C437;
-  --chart-3: #6CC1E8;
+  --chart-3: #4AB3E6;
 
   /* Subject Identity: Kiswahili MUST retain its teal identity across all grades */
-  --subject-kiswahili: #0D9488;
-  --subject-kiswahili-light: #14B8A6;
+  --subject-kiswahili: #17B890;
+  --subject-kiswahili-light: #20D4A7;
   --subject-kiswahili-dark: #0F766E;
-  --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
-  --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
+  --subject-kiswahili-bg: rgba(23, 184, 144, 0.15);
+  --subject-kiswahili-border: #0D0D0D;
 
-  /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
+  /* Typography, Shape, Border, Shadow & Motion Tokens */
   --radius-card: 16px;
-  --radius-tile: 16px;
+  --radius-tile: 14px;
   --radius-button: 14px;
   --border-width: 3px;
   --border-line: #0D0D0D;
-  --shadow-card: 4px 4px 0 #0D0D0D;
-  --shadow-tile: 4px 4px 0 #0D0D0D;
-  --font-display: 'Lilita One', cursive, sans-serif;
+  --shadow-card: 5px 5px 0 #0D0D0D;
+  --shadow-tile: 5px 5px 0 #0D0D0D;
+  --font-display: 'Lilita One', 'Rubik', cursive, sans-serif;
   --font-body: 'Rubik', sans-serif;
   --motion-speed: 0.85;
   --motion-ease: cubic-bezier(0.2, 0, 0, 1);
 
   /* Legacy Mappings */
   --color-primary: var(--primary);
-  --color-primary-hover: #5A4BD8;
-  --color-dark-accent: #4B3FAD;
+  --color-primary-hover: var(--primary-dark);
+  --color-dark-accent: #3728A0;
   --color-light-tint: var(--surface);
   --color-text: var(--text);
-  --color-text-muted: var(--muted-foreground);
+  --color-text-muted: var(--text-muted);
   --color-bg: var(--background);
-  --color-header-bg: rgba(243, 237, 228, 0.95);
+  --color-header-bg: #0D0D0D;
   --color-card-bg: var(--card);
   --color-card-hover: var(--surface);
-  --color-border: var(--border);
-  --color-border-subtle: rgba(108, 92, 231, 0.15);
+  --color-border: var(--line);
+  --color-border-subtle: rgba(13, 13, 13, 0.25);
   --color-user-bubble: var(--primary);
   --color-user-text: #FFFFFF;
   --color-assistant-bubble: #FFFFFF;

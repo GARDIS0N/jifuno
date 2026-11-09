@@ -50,6 +50,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
 
   const isG3 = gradeUI.isGrade3;
   const isG4 = gradeUI.isGrade4;
+  const isG5 = gradeUI.isGrade5;
 
   return (
     <div className="w-full space-y-4">
@@ -60,6 +61,8 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
               ? 'bg-[#FFE3BD] border-2 border-[#E2CFAE] rounded-2xl p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
               : isG4
               ? 'bg-[#EBDCC6] border border-[#DCC9AC] rounded-[18px] p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
+              : isG5
+              ? 'bg-[#F5C437] border-[3px] border-[#0D0D0D] rounded-[14px] p-3.5 text-sm text-[#1A1A1A] font-black flex items-start gap-2.5 shadow-[4px_4px_0_#0D0D0D]'
               : 'bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2'
           }
         >
@@ -72,6 +75,8 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
         className={
           isG3 || isG4
             ? 'text-xl md:text-2xl font-black text-[#1A1A2E] leading-snug font-display'
+            : isG5
+            ? 'text-xl md:text-2xl font-black text-[#1A1A1A] leading-snug uppercase font-display tracking-tight'
             : 'text-xl md:text-2xl font-black text-white leading-snug'
         }
       >
@@ -147,7 +152,41 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
             );
           }
 
-          // Grades 5, 6: Preserve existing styles exactly
+          if (isG5) {
+            // Grade 5: Chunky Arcade buttons with square letter blocks, translate-down on press, hard offset shadows
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={disabled}
+                onClick={() => {
+                  sound.playClick();
+                  onSelectAnswer(opt.id);
+                }}
+                className={`flex items-center gap-3.5 p-4 rounded-[14px] border-[3px] border-[#0D0D0D] text-left font-bold transition-all duration-100 transform active:translate-x-[3px] active:translate-y-[3px] min-h-[58px] ${
+                  isSelected
+                    ? 'bg-[#F5C437] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] ring-4 ring-[#0D0D0D]/20'
+                    : 'bg-white text-[#1A1A1A] shadow-[5px_5px_0_#0D0D0D] hover:bg-[#D9CBB5]/30 active:shadow-[1px_1px_0_#0D0D0D]'
+                } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
+              >
+                <div
+                  className={`w-11 h-11 rounded-[10px] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] flex items-center justify-center font-black text-lg shrink-0 transition-all ${
+                    isSelected ? 'bg-[#0D0D0D] text-[#F5C437]' : 'bg-[#5A48D8] text-white'
+                  }`}
+                  style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+                >
+                  {letter}
+                </div>
+                <div className="flex-1">
+                  <span className="text-base sm:text-lg font-bold text-[#1A1A1A] leading-snug">
+                    <VocabularyExplainer text={opt.text} />
+                  </span>
+                </div>
+              </button>
+            );
+          }
+
+          // Grade 6: Clean modern style preserved exactly
           return (
             <button
               key={opt.id}

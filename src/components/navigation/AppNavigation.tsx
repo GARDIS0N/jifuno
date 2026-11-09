@@ -60,7 +60,7 @@ export const AppNavigation: React.FC<Props> = ({
       : gradeUI.isGrade4
       ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-lg border-t-2 border-[#4CC9A8]/40 rounded-t-3xl px-2 py-1.5 shadow-lg flex items-center justify-around select-none safe-area-pb'
       : gradeUI.isGrade5
-      ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0D0D0D] border-t-3 border-[#0D0D0D] px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.4)] flex items-center justify-around select-none safe-area-pb text-white'
+      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-full px-3 py-1.5 shadow-[5px_5px_0_#0D0D0D] flex items-center justify-around select-none safe-area-pb text-white'
       : 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622]/95 backdrop-blur-md border border-[#2D2D3D] rounded-2xl px-3 py-1.5 shadow-xl flex items-center justify-around select-none safe-area-pb text-white';
 
   return (
@@ -157,6 +157,37 @@ export const AppNavigation: React.FC<Props> = ({
           const isActive = currentTab === t.id;
           const isUnlocked = !student || isFeatureUnlocked(t.id, student);
           const label = language === 'sw' ? t.labelSw : t.labelEn;
+
+          if (gradeUI.isGrade5) {
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => handleTabClick(t.id)}
+                className={`flex-1 flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition-all cursor-pointer min-h-[50px] ${
+                  isActive
+                    ? 'bg-[#F5C437] text-[#1A1A1A] font-black border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] translate-y-[-1px]'
+                    : isUnlocked
+                    ? 'text-white/80 hover:text-white font-bold'
+                    : 'text-white/40 opacity-50'
+                }`}
+                aria-label={label}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <div className="w-7 h-6 flex items-center justify-center text-lg relative">
+                  {t.icon}
+                  {!isUnlocked && (
+                    <span className="absolute -top-1 -right-1 text-[9px] bg-red-600 rounded-full">
+                      🔒
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] uppercase font-black tracking-tight truncate max-w-[64px]" style={{ fontFamily: "'Lilita One', 'Rubik', sans-serif" }}>
+                  {label}
+                </span>
+              </button>
+            );
+          }
 
           return (
             <button

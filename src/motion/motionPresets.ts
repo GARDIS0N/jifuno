@@ -212,8 +212,83 @@ export function getPulseAnimation(reducedMotion = false) {
 }
 
 /**
+ * Grade 5 Arcade Motion Presets (Transform & Opacity only, Snappy & Punchy)
+ */
+export const arcadeMotion = {
+  slamIn: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+      : {
+          initial: { opacity: 0, scale: 1.3, y: -16 },
+          animate: { opacity: 1, scale: 1, y: 0 },
+          transition: { duration: 0.22, ease: [0.2, 0, 0, 1] }
+        },
+
+  pressDown: {
+    whileTap: { x: 3, y: 3 },
+    transition: { duration: 0.05 }
+  },
+
+  xpPop: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.2 } }
+      : {
+          initial: { scale: 0.6, opacity: 0, y: 10 },
+          animate: { scale: [0.6, 1.25, 1], opacity: 1, y: -16 },
+          transition: { duration: 0.32, ease: [0.2, 0, 0, 1] }
+        },
+
+  comboPunch: (reducedMotion = false) =>
+    reducedMotion
+      ? { animate: { opacity: [0.7, 1] }, transition: { duration: 0.15 } }
+      : {
+          animate: { scale: [1, 1.35, 0.95, 1], rotate: [0, -6, 5, 0] },
+          transition: { duration: 0.25, ease: [0.2, 0, 0, 1] }
+        },
+
+  shakeSmall: (reducedMotion = false) =>
+    reducedMotion
+      ? { animate: { opacity: [1, 0.6, 1] }, transition: { duration: 0.25 } }
+      : {
+          animate: { x: [0, -6, 6, -4, 4, -2, 2, 0] },
+          transition: { duration: 0.25, ease: 'easeInOut' }
+        },
+
+  heartCrack: (reducedMotion = false) =>
+    reducedMotion
+      ? { animate: { opacity: [1, 0.4] }, transition: { duration: 0.25 } }
+      : {
+          animate: { scale: [1, 1.25, 0.85], rotate: [0, -8, 8, 0], opacity: [1, 0.9, 0.4] },
+          transition: { duration: 0.3 }
+        },
+
+  blinkPrompt: {
+    animate: { opacity: [1, 0.15, 1] },
+    transition: { duration: 0.85, repeat: Infinity, ease: 'linear' }
+  },
+
+  blockSlide: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+      : {
+          initial: { x: -35, opacity: 0 },
+          animate: { x: 0, opacity: 1 },
+          transition: { duration: 0.22, ease: [0.2, 0, 0, 1] }
+        },
+
+  tileFlip: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+      : {
+          initial: { scale: 0.9, opacity: 0 },
+          animate: { scale: 1, opacity: 1 },
+          transition: { duration: 0.2, ease: [0.2, 0, 0, 1] }
+        }
+};
+
+/**
  * Triggers particle celebration (confetti) respecting grade personality:
- * - Grades 3, 5: colorful burst in Kenyan & grade palette
+ * - Grades 3, 5: colorful burst in Kenyan & grade palette (capped <= 80)
  * - Grade 4: gentle storybook (no loud confetti)
  * - Grade 6: STRICTLY ZERO CONFETTI (subtle clean progress checkmark only)
  */
@@ -224,17 +299,17 @@ export function triggerGradeCelebration(grade: GradeTheme = '3', reducedMotion =
 
   try {
     const colors = grade === '5'
-      ? ['#E9442F', '#F5C437', '#6CC1E8', '#8F8CFF', '#3CCFA4']
+      ? ['#E9442F', '#F5C437', '#4AB3E6', '#7A70F0', '#17B890']
       : ['#6C5CE7', '#FFA24D', '#FFC93C', '#2DBE6C', '#FF5A6E', '#3CCFA4'];
 
     confetti({
-      particleCount: grade === '3' ? 65 : 45,
+      particleCount: grade === '3' ? 65 : 60, // strictly capped <= 80
       spread: 70,
       origin: { y: 0.65 },
       colors,
-      ticks: 180,
-      gravity: 1.1,
-      scalar: grade === '3' ? 1.1 : 0.9,
+      ticks: 160,
+      gravity: 1.15,
+      scalar: grade === '3' ? 1.1 : 0.95,
       disableForReducedMotion: true
     });
   } catch {

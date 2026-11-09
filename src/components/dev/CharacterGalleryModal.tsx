@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Kasuku, KasukuMood } from '../mascot/Kasuku.js';
 import { Mbweha, MbwehaMood } from '../mascot/Mbweha.js';
 import { Character } from '../common/Character.js';
+import { KenyanAvatar, KENYAN_AVATAR_LIST } from '../illustrations/KenyanAvatars.js';
 
 const KASUKU_MOODS: { mood: KasukuMood; label: string; sampleText: string }[] = [
   { mood: 'happy', label: 'Happy (Idle / Blink)', sampleText: 'Jambo, rafiki!' },
@@ -27,11 +28,12 @@ interface Props {
 }
 
 export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
-  const [bgStyle, setBgStyle] = useState<'sand' | 'parchment' | 'dark' | 'white'>('parchment');
+  const [bgStyle, setBgStyle] = useState<'sand' | 'parchment' | 'beige' | 'dark' | 'white'>('beige');
 
   const bgClasses = {
     sand: 'bg-[#FFF1DC] text-[#1A1A2E]',
     parchment: 'bg-[#F6EBDD] text-[#1A1A2E]',
+    beige: 'bg-[#EADFCF] text-[#1A1A1A]',
     dark: 'bg-[#0F172A] text-white',
     white: 'bg-white text-slate-900'
   };
@@ -73,6 +75,15 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 }`}
               >
                 Parchment (#F6EBDD)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBgStyle('beige')}
+                className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
+                  bgStyle === 'beige' ? 'bg-[#5A48D8] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                }`}
+              >
+                Grade 5 Beige (#EADFCF)
               </button>
               <button
                 type="button"
@@ -193,7 +204,56 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
           </div>
         </section>
 
-        {/* SECTION 3: RAFIKI (Savanna Owl / App Guide) */}
+        {/* SECTION 3: GRADE 5 PLAYER IDENTITIES (8 Diverse Kenyan Avatars - NO MASCOT) */}
+        <section className="space-y-4 mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-black flex items-center gap-2">
+                <span>🕹️ Grade 5 Player Identities (No Mascot)</span>
+                <span className="text-xs px-2.5 py-0.5 rounded-md bg-[#5A48D8] text-white font-black border border-[#0D0D0D]">
+                  8 Kenyan Kids • 160px & 64px Scales
+                </span>
+              </h2>
+              <p className="text-xs opacity-70 mt-0.5">
+                Arcade Player Identities in square outlined frames with LV badges. Verified non-transparent fills.
+              </p>
+            </div>
+            <span className="text-xs font-mono font-bold px-2 py-1 rounded bg-[#F5C437] text-[#0D0D0D] border-2 border-[#0D0D0D]">
+              GRADE 5 THEME
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {KENYAN_AVATAR_LIST.map(av => (
+              <div
+                key={av.id}
+                className="p-5 rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A] flex flex-col items-center text-center"
+              >
+                {/* 160px Preview */}
+                <div className="min-h-[170px] flex items-center justify-center p-2">
+                  <KenyanAvatar characterId={av.id} size={150} level={5} />
+                </div>
+
+                {/* 64px HUD Scale Comparison */}
+                <div className="flex items-center gap-2 mt-2 p-1.5 rounded-lg bg-[#EADFCF] border-2 border-[#0D0D0D]">
+                  <KenyanAvatar characterId={av.id} size={52} level={1} />
+                  <div className="text-left">
+                    <div className="text-[10px] font-black uppercase text-[#0D0D0D]">HUD Scale (64px)</div>
+                    <div className="text-[9px] font-bold text-[#5A48D8]">LV 1 Active</div>
+                  </div>
+                </div>
+
+                <div className="mt-3 pt-2 border-t-2 border-[#0D0D0D] w-full">
+                  <div className="font-black text-sm uppercase text-[#1A1A1A]">{av.name}</div>
+                  <div className="text-[11px] font-bold text-[#5A48D8]">{av.region}</div>
+                  <div className="text-[10px] text-[#444444] mt-0.5">{av.description}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* SECTION 4: RAFIKI (Savanna Owl / App Guide) */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-black flex items-center gap-2">

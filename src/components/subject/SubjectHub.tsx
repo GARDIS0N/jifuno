@@ -17,6 +17,7 @@ import { CurriculumIcon } from '../common/CurriculumIcon.js';
 import { Kasuku } from '../mascot/Kasuku.js';
 import { Mbweha } from '../mascot/Mbweha.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
+import { KenyanAvatar } from '../illustrations/KenyanAvatars.js';
 
 interface Props {
   gradeId: string;
@@ -54,6 +55,7 @@ export const SubjectHub: React.FC<Props> = ({
 
   const isG3 = gradeId === 'grade-3' || grade?.id === 'grade-3';
   const isG4 = gradeId === 'grade-4' || grade?.id === 'grade-4';
+  const isG5 = gradeId === 'grade-5' || grade?.id === 'grade-5';
 
   // Search results if query active
   const searchResults = useMemo(() => {
@@ -150,7 +152,9 @@ export const SubjectHub: React.FC<Props> = ({
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Search CBC topic, strand, or quest (e.g. Shillings, Seedlings, Fractions)..."
             className={`w-full pl-10 pr-4 py-2.5 text-xs md:text-sm font-semibold focus:outline-none transition-colors ${
-              isG3
+              isG5
+                ? 'bg-white border-[3px] border-[#0D0D0D] rounded-[14px] text-[#1A1A1A] placeholder-[#444444] focus:border-[#5A48D8] shadow-[3px_3px_0_#0D0D0D]'
+                : isG3
                 ? 'bg-white border-2 border-[#E2CFAE] rounded-full text-[#1A1A2E] placeholder-[#4A4A6A] focus:border-[#5B3FD9] focus:ring-2 focus:ring-[#5B3FD9]/20 shadow-sm'
                 : isG4
                 ? 'bg-white border-2 border-[#DCC9AC] rounded-[18px] text-[#1A1A2E] placeholder-[#4A4A6A] focus:border-[#4F35C2] focus:ring-2 focus:ring-[#4F35C2]/20 shadow-sm'
@@ -171,7 +175,9 @@ export const SubjectHub: React.FC<Props> = ({
         {/* Filters & Parent Stream Button */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
           <div className={`p-1 flex items-center gap-1 border ${
-            isG3
+            isG5
+              ? 'bg-[#D9CBB5] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
+              : isG3
               ? 'bg-[#FFE3BD] border-[#E2CFAE] rounded-full'
               : isG4
               ? 'bg-[#EBDCC6] border-[#DCC9AC] rounded-[18px]'
@@ -184,7 +190,11 @@ export const SubjectHub: React.FC<Props> = ({
                 setFilter('ALL');
               }}
               className={`px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                isG3
+                isG5
+                  ? filter === 'ALL'
+                    ? 'bg-[#F5C437] text-[#0D0D0D] font-black border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] rounded-[10px]'
+                    : 'text-[#1A1A1A] font-bold hover:bg-black/5 rounded-[10px]'
+                  : isG3
                   ? filter === 'ALL'
                     ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
                     : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
@@ -206,7 +216,11 @@ export const SubjectHub: React.FC<Props> = ({
                 setFilter('RECOMMENDED');
               }}
               className={`px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                isG3
+                isG5
+                  ? filter === 'RECOMMENDED'
+                    ? 'bg-[#F5C437] text-[#0D0D0D] font-black border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] rounded-[10px]'
+                    : 'text-[#1A1A1A] font-bold hover:bg-black/5 rounded-[10px]'
+                  : isG3
                   ? filter === 'RECOMMENDED'
                     ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
                     : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
@@ -228,7 +242,11 @@ export const SubjectHub: React.FC<Props> = ({
                 setFilter('PRACTICE');
               }}
               className={`px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                isG3
+                isG5
+                  ? filter === 'PRACTICE'
+                    ? 'bg-[#F5C437] text-[#0D0D0D] font-black border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] rounded-[10px]'
+                    : 'text-[#1A1A1A] font-bold hover:bg-black/5 rounded-[10px]'
+                  : isG3
                   ? filter === 'PRACTICE'
                     ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
                     : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
@@ -253,7 +271,9 @@ export const SubjectHub: React.FC<Props> = ({
             }}
             title="Parent Stream Settings (CRE/IRE/HRE)"
             className={`p-2.5 border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-              isG3
+              isG5
+                ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[3px_3px_0_#0D0D0D] hover:bg-[#F5C437]'
+                : isG3
                 ? 'rounded-full bg-white border-[#E2CFAE] text-[#1A1A2E] hover:border-[#5B3FD9]'
                 : isG4
                 ? 'rounded-[18px] bg-white border-[#DCC9AC] text-[#1A1A2E] hover:border-[#4F35C2]'
@@ -269,21 +289,23 @@ export const SubjectHub: React.FC<Props> = ({
       {/* Search Results Display */}
       {searchQuery.trim() && (
         <div className={`p-5 space-y-3 border-2 ${
-          isG3
+          isG5
+            ? 'bg-white border-[3px] border-[#0D0D0D] rounded-[16px] text-[#1A1A1A] shadow-[5px_5px_0_#0D0D0D]'
+            : isG3
             ? 'bg-white border-[#E2CFAE] rounded-3xl text-[#1A1A2E] shadow-sm'
             : isG4
             ? 'bg-white border-[#DCC9AC] rounded-[22px] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.12)]'
             : 'bg-slate-950/90 border-emerald-900/80 rounded-3xl'
         }`}>
           <div className={`flex items-center justify-between text-xs font-bold border-b pb-2 ${
-            isG3 ? 'border-[#E2CFAE] text-[#5B3FD9]' : isG4 ? 'border-[#DCC9AC] text-[#4F35C2]' : 'border-emerald-900/60 text-emerald-300'
+            isG5 ? 'border-[#0D0D0D] text-[#5A48D8] font-black uppercase' : isG3 ? 'border-[#E2CFAE] text-[#5B3FD9]' : isG4 ? 'border-[#DCC9AC] text-[#4F35C2]' : 'border-emerald-900/60 text-emerald-300'
           }`}>
             <span>Search Results for "{searchQuery}" ({searchResults.length} matches)</span>
-            <span className={isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}>Curriculum Grade: {grade.name.en}</span>
+            <span className={isG5 || isG3 || isG4 ? 'text-[#444444]' : 'text-gray-400'}>Curriculum Grade: {grade.name.en}</span>
           </div>
 
           {searchResults.length === 0 ? (
-            <p className={`text-xs py-4 text-center ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+            <p className={`text-xs py-4 text-center ${isG5 || isG3 || isG4 ? 'text-[#444444]' : 'text-gray-400'}`}>
               No matching CBC quests or topics found. Try "Fractions", "Hali ya Hewa", or "Seedlings".
             </p>
           ) : (
@@ -291,22 +313,24 @@ export const SubjectHub: React.FC<Props> = ({
               {searchResults.map((result: any) => (
                 <div
                   key={result.quest.id}
-                  className={`p-3 rounded-2xl flex items-center justify-between gap-3 transition-colors border ${
-                    isG3
-                      ? 'bg-[#FFF1DC] border-[#E2CFAE] hover:border-[#5B3FD9] text-[#1A1A2E]'
+                  className={`p-3 flex items-center justify-between gap-3 transition-colors border ${
+                    isG5
+                      ? 'bg-[#EADFCF] border-2 border-[#0D0D0D] text-[#1A1A1A] rounded-[12px] shadow-[2px_2px_0_#0D0D0D]'
+                      : isG3
+                      ? 'bg-[#FFF1DC] border-[#E2CFAE] hover:border-[#5B3FD9] text-[#1A1A2E] rounded-2xl'
                       : isG4
                       ? 'bg-[#F6EBDD] border-[#DCC9AC] hover:border-[#4F35C2] text-[#1A1A2E] rounded-[18px]'
-                      : 'bg-slate-900/90 border-emerald-900/60 hover:border-emerald-500/80 text-white'
+                      : 'bg-slate-900/90 border-emerald-900/60 hover:border-emerald-500/80 text-white rounded-2xl'
                   }`}
                 >
                   <div className="truncate">
-                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG3 ? 'text-[#5B3FD9]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-400'}`}>
+                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG5 ? 'text-[#5A48D8]' : isG3 ? 'text-[#5B3FD9]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-400'}`}>
                       <CurriculumIcon name={result.subject.icon} size={15} />
                       <span>{result.subject.title.en}</span>
                       <span className="opacity-50">•</span>
-                      <span className={`truncate ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>{result.subStrand.title.en}</span>
+                      <span className={`truncate ${isG5 || isG3 || isG4 ? 'text-[#444444]' : 'text-gray-400'}`}>{result.subStrand.title.en}</span>
                     </div>
-                    <div className={`text-xs font-bold mt-0.5 truncate ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                    <div className={`text-xs font-bold mt-0.5 truncate ${isG5 ? 'text-[#1A1A1A] uppercase' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
                       {result.quest.title.en}
                     </div>
                   </div>
@@ -315,7 +339,9 @@ export const SubjectHub: React.FC<Props> = ({
                     type="button"
                     onClick={() => handleQuestStart(result.quest.id)}
                     className={`px-3 py-1.5 font-black text-xs shrink-0 cursor-pointer ${
-                      isG3
+                      isG5
+                        ? 'bg-[#E9442F] hover:bg-[#d63824] text-white border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] rounded-[10px] active:translate-x-[1px] active:translate-y-[1px]'
+                        : isG3
                         ? 'bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-sm rounded-full'
                         : isG4
                         ? 'bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.18)] rounded-[14px]'
@@ -338,14 +364,61 @@ export const SubjectHub: React.FC<Props> = ({
           animate={{ opacity: 1, y: 0 }}
           transition={reducedMotion ? { duration: 0 } : springTransition}
           className={`border-2 shadow-xl overflow-hidden ${
-            isG3
+            isG5
+              ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A] flex flex-col'
+              : isG3
               ? 'p-4 md:p-5 rounded-[28px] bg-[#FFE3BD] border-[#FF8A1F] text-[#1A1A2E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
               : isG4
               ? 'rounded-[22px] bg-white border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.18)] flex flex-col'
               : 'p-4 md:p-5 rounded-3xl bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-slate-950 border-emerald-500/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
           }`}
         >
-          {isG4 ? (
+          {isG5 ? (
+            <div className="w-full flex flex-col">
+              <div className="bg-[#0D0D0D] text-white px-4 py-2.5 flex items-center justify-between border-b-[3px] border-[#0D0D0D]">
+                <div className="flex items-center gap-2">
+                  <span className="text-xl">🕹️</span>
+                  <span className="font-black text-xs sm:text-sm uppercase tracking-wider text-[#F5C437]">
+                    LEVEL SELECT: RECOMMENDED STAGE
+                  </span>
+                </div>
+                <span className="text-xs font-bold bg-[#E9442F] px-2.5 py-0.5 rounded text-white border border-white/20 uppercase">
+                  ACTIVE MISSION
+                </span>
+              </div>
+              <div className="p-4 sm:p-5 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-3.5">
+                  <div className="shrink-0">
+                    <KenyanAvatar characterId="amina" size={64} level={5} />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#F5C437] text-[#0D0D0D] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]">
+                        STAGE 01
+                      </span>
+                      <span className="text-xs font-black text-[#5A48D8] uppercase tracking-wide">
+                        {recommendedQuest.subject.title.en} • {recommendedQuest.strand.title.en}
+                      </span>
+                    </div>
+                    <h4 className="text-base sm:text-lg font-black text-[#1A1A1A] uppercase">
+                      {recommendedQuest.quest.title.en} ({recommendedQuest.quest.title.sw})
+                    </h4>
+                    <p className="text-xs text-[#444444] font-medium line-clamp-1">
+                      {recommendedQuest.quest.storyContext.en}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleQuestStart(recommendedQuest.quest.id)}
+                  className="w-full sm:w-auto px-6 py-3 font-black text-xs uppercase tracking-wide rounded-[14px] bg-[#E9442F] hover:bg-[#d63824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D] shrink-0 cursor-pointer flex items-center justify-center gap-2 min-h-[48px] transition-all"
+                >
+                  <span>PLAY MISSION</span>
+                  <span>➔</span>
+                </button>
+              </div>
+            </div>
+          ) : isG4 ? (
             <div className="w-full flex flex-col">
               <div className="relative">
                 <StorybookScene sceneId="mtkenya" height={130} parallax waveColor="#FFFFFF" />
@@ -444,7 +517,11 @@ export const SubjectHub: React.FC<Props> = ({
               animate={{ opacity: 1, y: 0 }}
               transition={reducedMotion ? { duration: 0 } : springTransition}
               className={`p-5 transition-all flex flex-col justify-between gap-4 relative overflow-hidden group ${
-                isG3
+                isG5
+                  ? isPlaceholder
+                    ? 'rounded-[16px] border-[3px] border-dashed border-[#0D0D0D]/50 bg-white/80 opacity-75 text-[#1A1A1A]'
+                    : 'rounded-[16px] border-[3px] border-[#0D0D0D] bg-white text-[#1A1A1A] shadow-[5px_5px_0_#0D0D0D] hover:shadow-[7px_7px_0_#0D0D0D] hover:-translate-y-0.5'
+                  : isG3
                   ? isPlaceholder
                     ? 'rounded-[28px] border-2 border-dashed border-[#E2CFAE] bg-white/80 opacity-75 text-[#1A1A2E]'
                     : 'rounded-[28px] border-2 border-[#E2CFAE] hover:border-[#5B3FD9] bg-white text-[#1A1A2E] shadow-sm hover:shadow-md'
@@ -462,19 +539,25 @@ export const SubjectHub: React.FC<Props> = ({
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ${
-                        isG3 || isG4 ? 'border-2 text-[#1A1A2E] shadow-sm' : 'border shadow-inner text-white'
+                      className={`w-12 h-12 flex items-center justify-center text-2xl ${
+                        isG5
+                          ? 'rounded-[14px] border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D]'
+                          : isG3 || isG4
+                          ? 'rounded-2xl border-2 text-[#1A1A2E] shadow-sm'
+                          : 'rounded-2xl border shadow-inner text-white'
                       }`}
                       style={{
                         backgroundColor: `${subject.color}20`,
-                        borderColor: subject.color
+                        borderColor: isG5 ? '#0D0D0D' : subject.color
                       }}
                     >
                       <CurriculumIcon name={subject.icon} size={24} />
                     </div>
                     <div>
                       <h4 className={`text-sm font-black transition-colors ${
-                        isG3
+                        isG5
+                          ? 'text-[#1A1A1A] uppercase tracking-wide group-hover:text-[#5A48D8]'
+                          : isG3
                           ? 'text-[#1A1A2E] group-hover:text-[#5B3FD9]'
                           : isG4
                           ? 'text-[#1A1A2E] group-hover:text-[#4F35C2]'
@@ -483,7 +566,7 @@ export const SubjectHub: React.FC<Props> = ({
                         {subject.title.en}
                       </h4>
                       <p className={`text-xs font-semibold ${
-                        isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-emerald-400/80 font-medium'
+                        isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-emerald-400/80 font-medium'
                       }`}>
                         {subject.title.sw}
                       </p>
@@ -494,23 +577,23 @@ export const SubjectHub: React.FC<Props> = ({
                   <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
                     <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                       <path
-                        className={isG3 ? 'text-[#FFE3BD]' : isG4 ? 'text-[#EBDCC6]' : 'text-slate-800'}
-                        strokeWidth="3.5"
+                        className={isG5 ? 'text-[#D9CBB5]' : isG3 ? 'text-[#FFE3BD]' : isG4 ? 'text-[#EBDCC6]' : 'text-slate-800'}
+                        strokeWidth={isG5 ? '4' : '3.5'}
                         stroke="currentColor"
                         fill="none"
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        style={{ color: subject.color }}
+                        style={{ color: isG5 ? '#F5C437' : subject.color }}
                         strokeDasharray={`${progressPercent}, 100`}
-                        strokeWidth="3.5"
+                        strokeWidth={isG5 ? '4' : '3.5'}
                         strokeLinecap="round"
                         stroke="currentColor"
                         fill="none"
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                     </svg>
-                    <span className={`absolute text-[10px] font-black ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                    <span className={`absolute text-[10px] font-black ${isG5 || isG3 || isG4 ? 'text-[#1A1A1A]' : 'text-white'}`}>
                       {progressPercent}%
                     </span>
                   </div>
@@ -518,16 +601,16 @@ export const SubjectHub: React.FC<Props> = ({
 
                 {/* Subtitle / Description */}
                 <p className={`text-xs mt-3 line-clamp-2 leading-relaxed ${
-                  isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
+                  isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
                 }`}>
                   {subject.description.en}
                 </p>
               </div>
 
               {/* Status and Action Buttons */}
-              <div className={`space-y-3 pt-2 border-t ${isG3 ? 'border-[#E2CFAE]' : isG4 ? 'border-[#DCC9AC]' : 'border-emerald-950'}`}>
+              <div className={`space-y-3 pt-2 border-t ${isG5 ? 'border-[#0D0D0D]' : isG3 ? 'border-[#E2CFAE]' : isG4 ? 'border-[#DCC9AC]' : 'border-emerald-950'}`}>
                 <div className={`flex items-center justify-between text-[11px] font-medium ${
-                  isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
+                  isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
                 }`}>
                   <span>
                     🐾 {subject.strands.length} {subject.strands.length === 1 ? 'Strand' : 'Strands'}
@@ -537,7 +620,9 @@ export const SubjectHub: React.FC<Props> = ({
                   </span>
                   {isOptional && (
                     <span className={`text-[10px] px-2 py-0.5 font-bold ${
-                      isG3
+                      isG5
+                        ? 'bg-[#F5C437] text-[#0D0D0D] border border-[#0D0D0D] rounded'
+                        : isG3
                         ? 'bg-[#FFE3BD] text-[#1A1A2E] rounded-full'
                         : isG4
                         ? 'bg-[#EBDCC6] text-[#4F35C2] rounded-full'
@@ -556,7 +641,9 @@ export const SubjectHub: React.FC<Props> = ({
                       onSelectSubject(subject.id);
                     }}
                     className={`py-2.5 px-3 font-bold text-xs transition-all cursor-pointer text-center ${
-                      isG3
+                      isG5
+                        ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                        : isG3
                         ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
                         : isG4
                         ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
@@ -577,7 +664,9 @@ export const SubjectHub: React.FC<Props> = ({
                       }
                     }}
                     className={`py-2.5 px-3 font-black text-xs transition-all shadow-md cursor-pointer text-center disabled:opacity-40 disabled:cursor-not-allowed ${
-                      isG3
+                      isG5
+                        ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#F5C437] hover:bg-[#e4b52c] text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                        : isG3
                         ? 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/20'
                         : isG4
                         ? 'rounded-[16px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'

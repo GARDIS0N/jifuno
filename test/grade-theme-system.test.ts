@@ -84,16 +84,22 @@ runTest('Grade 4 palette matches approved specifications', () => {
 
 runTest('Grade 5 palette matches approved specifications', () => {
   assert(cssContent.includes('html[data-grade="5"]'), 'Grade 5 selector must exist');
+  assert(cssContent.includes('--primary: #5A48D8;'), 'Grade 5 primary must be #5A48D8');
   assert(cssContent.includes('--secondary: #0D0D0D;'), 'Grade 5 secondary must be #0D0D0D');
   assert(cssContent.includes('--accent: #E9442F;'), 'Grade 5 accent must be #E9442F');
   assert(cssContent.includes('--reward: #F5C437;'), 'Grade 5 reward must be #F5C437');
   assert(cssContent.includes('--success: #1FA843;'), 'Grade 5 success must be #1FA843');
   assert(cssContent.includes('--error: #E9442F;'), 'Grade 5 error must be #E9442F');
-  assert(cssContent.includes('--background: #F3EDE4;'), 'Grade 5 background must be #F3EDE4');
+  assert(cssContent.includes('--background: #EADFCF;'), 'Grade 5 background must be #EADFCF');
+  assert(cssContent.includes('--surface: #D9CBB5;'), 'Grade 5 surface must be #D9CBB5');
   assert(cssContent.includes('--text: #1A1A1A;'), 'Grade 5 text must be #1A1A1A');
+  assert(cssContent.includes('--text-muted: #444444;'), 'Grade 5 text-muted must be #444444');
+  assert(cssContent.includes('--line: #0D0D0D;'), 'Grade 5 line must be #0D0D0D');
   assert(cssContent.includes('--tile-1: #E9442F;'), 'Grade 5 Tile 1 must be #E9442F');
   assert(cssContent.includes('--tile-2: #F5C437;'), 'Grade 5 Tile 2 must be #F5C437');
-  assert(cssContent.includes('--tile-3: #6CC1E8;'), 'Grade 5 Tile 3 must be #6CC1E8');
+  assert(cssContent.includes('--tile-3: #4AB3E6;'), 'Grade 5 Tile 3 must be #4AB3E6');
+  assert(cssContent.includes('--tile-4: #7A70F0;'), 'Grade 5 Tile 4 must be #7A70F0');
+  assert(cssContent.includes('--tile-5: #17B890;'), 'Grade 5 Tile 5 must be #17B890');
 });
 
 runTest('Grade 6 palette matches approved specifications', () => {
@@ -267,8 +273,8 @@ runTest('Dark text on Tile 2 Teal (#3CCFA4) exceeds WCAG AA (4.5:1)', () => {
 
 runTest('Grade Text on Backgrounds exceeds WCAG AA (4.5:1) for all 4 grades', () => {
   const g3Ratio = getContrastRatio('#1A1A2E', '#FFF8F0');
-  const g4Ratio = getContrastRatio('#1A1A2E', '#FBF7F2');
-  const g5Ratio = getContrastRatio('#1A1A1A', '#F3EDE4');
+  const g4Ratio = getContrastRatio('#1A1A2E', '#F6EBDD');
+  const g5Ratio = getContrastRatio('#1A1A1A', '#EADFCF');
   const g6Ratio = getContrastRatio('#161622', '#FAFAFA');
 
   assert(g3Ratio >= 4.5, `Grade 3 contrast ${g3Ratio.toFixed(2)} must be >= 4.5:1`);

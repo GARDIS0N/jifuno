@@ -10,6 +10,7 @@ import { parentService } from '../../services/parentService.js';
 import { ParentGate } from '../common/ParentGate.js';
 import { Mbweha } from '../mascot/Mbweha.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
+import { KenyanAvatar, KENYAN_AVATAR_LIST } from '../illustrations/KenyanAvatars.js';
 
 interface Props {
   student: StudentProfile;
@@ -50,6 +51,7 @@ export const MeProfileView: React.FC<Props> = ({
   const currentGrade = grades.find(g => g.id === student.gradeId) || grades[1] || grades[0];
   const isG3 = student.gradeId === 'grade-3' || student.gradeId === '3' || currentGrade?.id === 'grade-3' || currentGrade?.id === '3';
   const isG4 = student.gradeId === 'grade-4' || student.gradeId === '4' || currentGrade?.id === 'grade-4' || currentGrade?.id === '4';
+  const isG5 = student.gradeId === 'grade-5' || student.gradeId === '5' || currentGrade?.id === 'grade-5' || currentGrade?.id === '5';
   const reducedMotion = useReducedMotionPreference();
   const [dailyGoalMinutes, setDailyGoalMinutes] = useState<number>(10);
   const [isChangingAvatar, setIsChangingAvatar] = useState(false);
@@ -143,12 +145,27 @@ export const MeProfileView: React.FC<Props> = ({
     <div className="w-full max-w-3xl mx-auto space-y-6 text-left py-2 px-2 sm:px-0">
       {/* 1. Main Profile Card */}
       <div className={`shadow-xl flex flex-col border-2 overflow-hidden ${
-        isG3
+        isG5
+          ? 'p-6 rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A]'
+          : isG3
           ? 'p-6 rounded-[28px] bg-white border-[#E2CFAE] text-[#1A1A2E]'
           : isG4
           ? 'rounded-[22px] bg-white border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.18)]'
           : 'p-6 rounded-[28px] bg-card border-primary/40'
       }`}>
+        {isG5 && (
+          <div className="bg-[#0D0D0D] text-white px-4 py-2 flex items-center justify-between -mx-6 -mt-6 mb-5 border-b-[3px] border-[#0D0D0D]">
+            <div className="flex items-center gap-2">
+              <span className="text-xl">🎮</span>
+              <span className="font-black text-xs uppercase tracking-wider text-[#F5C437]">
+                PLAYER IDENTITY CARD
+              </span>
+            </div>
+            <span className="text-xs font-bold bg-[#E9442F] px-2.5 py-0.5 rounded text-white border border-white/20">
+              GRADE 5
+            </span>
+          </div>
+        )}
         {isG4 && (
           <div className="relative">
             <StorybookScene sceneId="mtkenya" height={130} parallax waveColor="#FFFFFF" />
@@ -159,28 +176,40 @@ export const MeProfileView: React.FC<Props> = ({
         )}
         <div className={`flex flex-col sm:flex-row items-center sm:items-start gap-5 ${isG4 ? 'p-6 pt-2 bg-white' : ''}`}>
           <div className="relative group">
-            <div
-              className={`w-20 h-20 rounded-3xl bg-gradient-to-tr ${avatarInfo.bgGradient} flex items-center justify-center text-4xl shadow-xl shrink-0 cursor-pointer ${
-                isG3
-                  ? 'ring-4 ring-[#5B3FD9]/30'
-                  : isG4
-                  ? 'ring-4 ring-[#4F35C2]/30 rounded-[22px]'
-                  : 'ring-4 ring-emerald-500/30'
-              }`}
-              onClick={() => setIsChangingAvatar(!isChangingAvatar)}
-              title="Tap to change avatar"
-            >
-              {avatarInfo.emoji}
-            </div>
+            {isG5 ? (
+              <div
+                className="cursor-pointer"
+                onClick={() => setIsChangingAvatar(!isChangingAvatar)}
+                title="Tap to change player avatar"
+              >
+                <KenyanAvatar characterId={student.avatar || 'amina'} size={80} level={student.level} />
+              </div>
+            ) : (
+              <div
+                className={`w-20 h-20 rounded-3xl bg-gradient-to-tr ${avatarInfo.bgGradient} flex items-center justify-center text-4xl shadow-xl shrink-0 cursor-pointer ${
+                  isG3
+                    ? 'ring-4 ring-[#5B3FD9]/30'
+                    : isG4
+                    ? 'ring-4 ring-[#4F35C2]/30 rounded-[22px]'
+                    : 'ring-4 ring-emerald-500/30'
+                }`}
+                onClick={() => setIsChangingAvatar(!isChangingAvatar)}
+                title="Tap to change avatar"
+              >
+                {avatarInfo.emoji}
+              </div>
+            )}
             <button
               type="button"
               onClick={() => setIsChangingAvatar(!isChangingAvatar)}
-              className={`absolute -bottom-2 -right-2 text-[10px] font-black px-2 py-0.5 rounded-full shadow-md cursor-pointer ${
-                isG3
-                  ? 'bg-[#5B3FD9] text-white border border-[#3F28A8]'
+              className={`absolute -bottom-2 -right-2 text-[10px] font-black px-2 py-0.5 shadow-md cursor-pointer ${
+                isG5
+                  ? 'bg-[#F5C437] text-[#0D0D0D] border-2 border-[#0D0D0D] rounded-md shadow-[2px_2px_0_#0D0D0D]'
+                  : isG3
+                  ? 'bg-[#5B3FD9] text-white border border-[#3F28A8] rounded-full'
                   : isG4
                   ? 'bg-[#4F35C2] text-white border border-[#35238F] rounded-[12px]'
-                  : 'bg-slate-900 border border-emerald-400 text-emerald-300'
+                  : 'bg-slate-900 border border-emerald-400 text-emerald-300 rounded-full'
               }`}
             >
               ✏️ {language === 'sw' ? 'Badili' : 'Edit'}
@@ -189,23 +218,25 @@ export const MeProfileView: React.FC<Props> = ({
 
           <div className="flex-1 text-center sm:text-left space-y-1.5">
             <div className="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-              <h2 className={`text-xl md:text-2xl font-black ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>{student.fullName}</h2>
-              <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${
-                isG3
-                  ? 'bg-[#FFE3BD] text-[#1A1A2E] border-[#E2CFAE]'
+              <h2 className={`text-xl md:text-2xl font-black ${isG5 ? 'text-[#1A1A1A] uppercase tracking-wide' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>{student.fullName}</h2>
+              <span className={`text-xs font-bold px-2.5 py-0.5 border ${
+                isG5
+                  ? 'bg-[#F5C437] text-[#0D0D0D] border-2 border-[#0D0D0D] rounded-md shadow-[2px_2px_0_#0D0D0D] font-black uppercase'
+                  : isG3
+                  ? 'bg-[#FFE3BD] text-[#1A1A2E] border-[#E2CFAE] rounded-full'
                   : isG4
                   ? 'bg-[#EBDCC6] text-[#1A1A2E] border-[#DCC9AC] rounded-[14px]'
-                  : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                  : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 rounded-full'
               }`}>
                 Level {student.level}
               </span>
             </div>
 
-            <p className={`text-xs font-bold ${isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#4F35C2]' : 'text-amber-400'}`}>
-              🏅 {student.equippedTitle || 'Savanna Explorer'}
+            <p className={`text-xs font-bold ${isG5 ? 'text-[#5A48D8] font-black uppercase' : isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#4F35C2]' : 'text-amber-400'}`}>
+              🏅 {student.equippedTitle || (isG5 ? 'ARCADE MASTER' : 'Savanna Explorer')}
             </p>
 
-            <p className={`text-xs ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+            <p className={`text-xs ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
               🏫 {student.schoolName} • 📍 {student.county} County, Kenya
             </p>
           </div>
@@ -215,42 +246,46 @@ export const MeProfileView: React.FC<Props> = ({
       {/* 2. PROMINENT XP & COINS REWARDS SHOWCASE (Moved from Top HUD) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Experience Points (XP) */}
-        <div className={`p-4 rounded-3xl border-2 shadow-lg text-center space-y-1 ${
-          isG3
-            ? 'bg-white border-[#17B890]/50 text-[#1A1A2E]'
+        <div className={`p-4 border-2 shadow-lg text-center space-y-1 ${
+          isG5
+            ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] text-[#1A1A1A]'
+            : isG3
+            ? 'rounded-3xl border-2 shadow-lg text-center space-y-1 bg-white border-[#17B890]/50 text-[#1A1A2E]'
             : isG4
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
-            : 'bg-emerald-950/40 border-emerald-600/50'
+            : 'rounded-3xl border-2 bg-emerald-950/40 border-emerald-600/50'
         }`}>
           <span className="text-2xl block">⚡</span>
           <span className={`text-xl sm:text-2xl font-black block ${
-            isG3 ? 'text-[#17B890]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-400'
+            isG5 ? 'text-[#5A48D8]' : isG3 ? 'text-[#17B890]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-400'
           }`}>
             {student.xp}
           </span>
-          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
+          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
             {language === 'sw' ? 'Jumla ya XP' : 'Total XP'}
           </span>
-          <span className={`text-[10px] block ${isG3 ? 'text-[#17B890]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-300/80'}`}>
+          <span className={`text-[10px] block ${isG5 ? 'text-[#5A48D8] font-bold' : isG3 ? 'text-[#17B890]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-300/80'}`}>
             Level {student.level} Rank
           </span>
         </div>
 
         {/* Shilingi Coins */}
-        <div className={`p-4 rounded-3xl border-2 shadow-lg text-center space-y-1 ${
-          isG3
-            ? 'bg-white border-[#FFB800]/60 text-[#1A1A2E]'
+        <div className={`p-4 border-2 shadow-lg text-center space-y-1 ${
+          isG5
+            ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] text-[#1A1A1A]'
+            : isG3
+            ? 'rounded-3xl border-2 shadow-lg text-center space-y-1 bg-white border-[#FFB800]/60 text-[#1A1A2E]'
             : isG4
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
-            : 'bg-yellow-950/40 border-yellow-600/50'
+            : 'rounded-3xl border-2 bg-yellow-950/40 border-yellow-600/50'
         }`}>
           <span className="text-2xl block">🪙</span>
           <span className={`text-xl sm:text-2xl font-black block ${
-            isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-yellow-400'
+            isG5 ? 'text-[#0D0D0D]' : isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-yellow-400'
           }`}>
             {student.coins}
           </span>
-          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
+          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
             {language === 'sw' ? 'Sarafu za Dukani' : 'Shilingi Coins'}
           </span>
           {onOpenShop && (
@@ -258,7 +293,7 @@ export const MeProfileView: React.FC<Props> = ({
               type="button"
               onClick={onOpenShop}
               className={`text-[10px] font-bold underline cursor-pointer ${
-                isG3 ? 'text-[#FF8A1F] hover:text-[#5B3FD9]' : isG4 ? 'text-[#F28C28] hover:text-[#4F35C2]' : 'text-yellow-300 hover:text-white'
+                isG5 ? 'text-[#0D0D0D] hover:text-[#5A48D8]' : isG3 ? 'text-[#FF8A1F] hover:text-[#5B3FD9]' : isG4 ? 'text-[#F28C28] hover:text-[#4F35C2]' : 'text-yellow-300 hover:text-white'
               }`}
             >
               {language === 'sw' ? 'Enda Dukani ➔' : 'Spend in Dukani ➔'}
@@ -267,45 +302,49 @@ export const MeProfileView: React.FC<Props> = ({
         </div>
 
         {/* Streak Days */}
-        <div className={`p-4 rounded-3xl border-2 shadow-lg text-center space-y-1 ${
-          isG3
-            ? 'bg-white border-[#FF8A1F]/50 text-[#1A1A2E]'
+        <div className={`p-4 border-2 shadow-lg text-center space-y-1 ${
+          isG5
+            ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] text-[#1A1A1A]'
+            : isG3
+            ? 'rounded-3xl border-2 shadow-lg text-center space-y-1 bg-white border-[#FF8A1F]/50 text-[#1A1A2E]'
             : isG4
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
-            : 'bg-amber-950/40 border-amber-600/50'
+            : 'rounded-3xl border-2 bg-amber-950/40 border-amber-600/50'
         }`}>
           <span className="text-2xl block">🔥</span>
           <span className={`text-xl sm:text-2xl font-black block ${
-            isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-amber-400'
+            isG5 ? 'text-[#E9442F]' : isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-amber-400'
           }`}>
             {student.streakDays}d
           </span>
-          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
+          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
             {language === 'sw' ? 'Mfululizo' : 'Daily Streak'}
           </span>
-          <span className={`text-[10px] block ${isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-amber-300/80'}`}>
+          <span className={`text-[10px] block ${isG5 ? 'text-[#E9442F] font-bold' : isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-amber-300/80'}`}>
             {student.streakDays > 0 ? 'Burning Bright' : 'Start Today!'}
           </span>
         </div>
 
         {/* Energy Hearts */}
-        <div className={`p-4 rounded-3xl border-2 shadow-lg text-center space-y-1 ${
-          isG3
-            ? 'bg-white border-[#FF4D6A]/50 text-[#1A1A2E]'
+        <div className={`p-4 border-2 shadow-lg text-center space-y-1 ${
+          isG5
+            ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] text-[#1A1A1A]'
+            : isG3
+            ? 'rounded-3xl border-2 shadow-lg text-center space-y-1 bg-white border-[#FF4D6A]/50 text-[#1A1A2E]'
             : isG4
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
-            : 'bg-rose-950/40 border-rose-600/50'
+            : 'rounded-3xl border-2 bg-rose-950/40 border-rose-600/50'
         }`}>
           <span className="text-2xl block">❤️</span>
           <span className={`text-xl sm:text-2xl font-black block ${
-            isG3 ? 'text-[#FF4D6A]' : isG4 ? 'text-[#E8707A]' : 'text-rose-400'
+            isG5 ? 'text-[#E9442F]' : isG3 ? 'text-[#FF4D6A]' : isG4 ? 'text-[#E8707A]' : 'text-rose-400'
           }`}>
             {student.hearts} / {student.maxHearts}
           </span>
-          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
+          <span className={`text-[10px] font-bold uppercase tracking-wider block ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-300'}`}>
             {language === 'sw' ? 'Nishati ya Moyo' : 'Lesson Hearts'}
           </span>
-          <span className={`text-[10px] block ${isG3 ? 'text-[#FF4D6A]' : isG4 ? 'text-[#E8707A]' : 'text-rose-300/80'}`}>
+          <span className={`text-[10px] block ${isG5 ? 'text-[#E9442F] font-bold' : isG3 ? 'text-[#FF4D6A]' : isG4 ? 'text-[#E8707A]' : 'text-rose-300/80'}`}>
             {student.hearts === student.maxHearts ? 'Full Energy' : 'Refill in Shop'}
           </span>
         </div>
@@ -313,52 +352,90 @@ export const MeProfileView: React.FC<Props> = ({
 
       {/* Avatar Picker Drawer */}
       {isChangingAvatar && (
-        <div className="p-4 rounded-3xl bg-slate-900 border border-emerald-500/50 space-y-3 animate-fade-in">
+        <div className={`p-4 space-y-3 animate-fade-in ${
+          isG5
+            ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A]'
+            : 'rounded-3xl bg-slate-900 border border-emerald-500/50'
+        }`}>
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-emerald-300 uppercase tracking-wider">
-              {language === 'sw' ? 'Chagua Picha ya Mnyama:' : 'Choose Your Savanna Avatar:'}
+            <span className={`text-xs font-bold uppercase tracking-wider ${
+              isG5 ? 'text-[#0D0D0D] font-black' : 'text-emerald-300'
+            }`}>
+              {isG5
+                ? (language === 'sw' ? 'CHAGUA MCHEZAJI WAKO (AVATAR):' : 'CHOOSE YOUR PLAYER AVATAR:')
+                : (language === 'sw' ? 'Chagua Picha ya Mnyama:' : 'Choose Your Savanna Avatar:')}
             </span>
             <button
               type="button"
               onClick={() => setIsChangingAvatar(false)}
-              className="text-xs text-gray-400 hover:text-white cursor-pointer"
+              className={`text-xs cursor-pointer ${
+                isG5 ? 'text-[#0D0D0D] font-bold hover:text-[#E9442F]' : 'text-gray-400 hover:text-white'
+              }`}
             >
               ✕ {language === 'sw' ? 'Funga' : 'Close'}
             </button>
           </div>
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-            {Object.values(AVATARS).map(av => (
-              <button
-                key={av.id}
-                type="button"
-                onClick={() => handleSelectAvatar(av.id)}
-                className={`p-3 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
-                  student.avatar === av.id
-                    ? 'border-emerald-400 bg-emerald-950/60 ring-2 ring-emerald-400'
-                    : 'border-slate-800 bg-slate-950 hover:border-emerald-700'
-                }`}
-              >
-                <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${av.bgGradient} flex items-center justify-center text-xl shadow-md`}>
-                  {av.emoji}
-                </div>
-                <span className="text-[10px] font-bold text-white mt-1 truncate max-w-[60px]">
-                  {av.name.split(' ')[0]}
-                </span>
-              </button>
-            ))}
-          </div>
+          {isG5 ? (
+            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2.5">
+              {KENYAN_AVATAR_LIST.map(av => (
+                <button
+                  key={av.id}
+                  type="button"
+                  onClick={() => handleSelectAvatar(av.id)}
+                  className={`p-2 rounded-[14px] border-[3px] flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                    student.avatar === av.id
+                      ? 'border-[#0D0D0D] bg-[#F5C437] shadow-[3px_3px_0_#0D0D0D]'
+                      : 'border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] shadow-[2px_2px_0_#0D0D0D]'
+                  }`}
+                >
+                  <KenyanAvatar characterId={av.id} size={48} level={student.level} />
+                  <span className="text-[10px] font-black text-[#1A1A1A] mt-1 uppercase truncate max-w-[56px]">
+                    {av.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+              {Object.values(AVATARS).map(av => (
+                <button
+                  key={av.id}
+                  type="button"
+                  onClick={() => handleSelectAvatar(av.id)}
+                  className={`p-3 rounded-2xl border-2 flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                    student.avatar === av.id
+                      ? 'border-emerald-400 bg-emerald-950/60 ring-2 ring-emerald-400'
+                      : 'border-slate-800 bg-slate-950 hover:border-emerald-700'
+                  }`}
+                >
+                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${av.bgGradient} flex items-center justify-center text-xl shadow-md`}>
+                    {av.emoji}
+                  </div>
+                  <span className="text-[10px] font-bold text-white mt-1 truncate max-w-[60px]">
+                    {av.name.split(' ')[0]}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
       {/* 3. Grade Selection */}
-      <div className={`p-5 rounded-[28px] border-2 space-y-3 ${
-        isG3 ? 'bg-white border-[#E2CFAE] text-[#1A1A2E]' : 'bg-card border-border'
+      <div className={`p-5 space-y-3 ${
+        isG5
+          ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A]'
+          : isG3
+          ? 'rounded-[28px] bg-white border-2 border-[#E2CFAE] text-[#1A1A2E]'
+          : isG4
+          ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.10)]'
+          : 'rounded-[28px] bg-card border-2 border-border'
       }`}>
-        <h3 className={`text-sm font-black flex items-center gap-2 ${isG3 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
+        <h3 className={`text-sm font-black flex items-center gap-2 ${isG5 ? 'text-[#1A1A1A] uppercase' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
           <span>📚</span>
           <span>{language === 'sw' ? 'Darasa la Mtaala wa CBC' : 'CBC Grade Level'}</span>
         </h3>
-        <p className={`text-xs ${isG3 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
+        <p className={`text-xs ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
           {language === 'sw'
             ? 'Masomo, dhana na changamoto zimepangwa kulingana na muundo wa KICD.'
             : 'Curriculum strands, competencies, and quests are tailored for this grade level.'}
@@ -372,18 +449,26 @@ export const MeProfileView: React.FC<Props> = ({
                 sound.playClick();
                 onGradeChange(g.id);
               }}
-              className={`p-3 rounded-2xl border-2 text-center transition-all cursor-pointer min-h-[56px] flex flex-col items-center justify-center ${
+              className={`p-3 border-2 text-center transition-all cursor-pointer min-h-[56px] flex flex-col items-center justify-center ${
                 student.gradeId === g.id
-                  ? isG3
-                    ? 'border-[#5B3FD9] bg-[#5B3FD9]/15 text-[#5B3FD9] ring-2 ring-[#5B3FD9]'
-                    : 'border-primary bg-primary/20 text-primary ring-2 ring-primary'
+                  ? isG5
+                    ? 'rounded-[12px] border-[3px] border-[#0D0D0D] bg-[#F5C437] text-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] font-black'
+                    : isG3
+                    ? 'rounded-2xl border-[#5B3FD9] bg-[#5B3FD9]/15 text-[#5B3FD9] ring-2 ring-[#5B3FD9]'
+                    : isG4
+                    ? 'rounded-[18px] border-[#4F35C2] bg-[#4F35C2]/15 text-[#4F35C2] ring-2 ring-[#4F35C2]'
+                    : 'rounded-2xl border-primary bg-primary/20 text-primary ring-2 ring-primary'
+                  : isG5
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] text-[#444444] hover:bg-[#D9CBB5]'
                   : isG3
-                    ? 'border-[#E2CFAE] bg-[#FFF1DC] text-[#4A4A6A] hover:border-[#5B3FD9]/50'
-                    : 'border-border bg-surface text-muted-foreground hover:border-primary/50'
+                  ? 'rounded-2xl border-[#E2CFAE] bg-[#FFF1DC] text-[#4A4A6A] hover:border-[#5B3FD9]/50'
+                  : isG4
+                  ? 'rounded-[18px] border-[#DCC9AC] bg-[#F6EBDD] text-[#4A4A6A] hover:border-[#4F35C2]/50'
+                  : 'rounded-2xl border-border bg-surface text-muted-foreground hover:border-primary/50'
               }`}
             >
-              <span className={`text-sm font-black ${isG3 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>{g.name}</span>
-              <span className={`text-[10px] ${isG3 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>{g.ageRange}</span>
+              <span className={`text-sm font-black ${isG5 ? 'text-[#1A1A1A]' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>{g.name}</span>
+              <span className={`text-[10px] ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>{g.ageRange}</span>
             </button>
           ))}
         </div>
@@ -391,17 +476,19 @@ export const MeProfileView: React.FC<Props> = ({
 
       {/* Religious Education Stream Selection (Family Choice) */}
       <div className={`p-5 border-2 space-y-3 ${
-        isG3
+        isG5
+          ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A]'
+          : isG3
           ? 'rounded-[28px] bg-white border-[#E2CFAE] text-[#1A1A2E]'
           : isG4
           ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.10)]'
           : 'rounded-[28px] bg-card border-border'
       }`}>
-        <h3 className={`text-sm font-black flex items-center gap-2 ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
+        <h3 className={`text-sm font-black flex items-center gap-2 ${isG5 ? 'text-[#1A1A1A] uppercase' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
           <span>⛪</span>
           <span>{language === 'sw' ? 'Elimu ya Dini (Chaguo la Familia)' : 'Religious Education (Family Choice)'}</span>
         </h3>
-        <p className={`text-xs ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
+        <p className={`text-xs ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
           {language === 'sw'
             ? 'Chagua somo la dini la familia yako (Kikristo, Kiislamu au Kihindu) litakaloonekana kwenye masomo yako.'
             : 'Select your family\'s religious education track to display in your curriculum.'}
@@ -427,11 +514,15 @@ export const MeProfileView: React.FC<Props> = ({
                 }}
                 className={`p-3 border-2 text-center transition-all cursor-pointer min-h-[56px] flex flex-col items-center justify-center ${
                   isSelected
-                    ? isG3
+                    ? isG5
+                      ? 'rounded-[12px] border-[3px] border-[#0D0D0D] bg-[#17B890] text-[#0D0D0D] font-black shadow-[3px_3px_0_#0D0D0D]'
+                      : isG3
                       ? 'rounded-2xl border-[#17B890] bg-[#17B890]/20 text-[#1A1A2E] ring-2 ring-[#17B890]'
                       : isG4
                       ? 'rounded-[18px] border-[#14A98A] bg-[#14A98A]/20 text-[#1A1A2E] ring-2 ring-[#14A98A]'
                       : 'rounded-2xl border-emerald-400 bg-emerald-950/60 text-emerald-300 ring-2 ring-emerald-400'
+                    : isG5
+                    ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] text-[#444444] hover:bg-[#D9CBB5]'
                     : isG3
                     ? 'rounded-2xl border-[#E2CFAE] bg-[#FFF1DC] text-[#4A4A6A] hover:border-[#17B890]/50'
                     : isG4
@@ -440,7 +531,7 @@ export const MeProfileView: React.FC<Props> = ({
                 }`}
               >
                 <span className="text-xl">{re.icon}</span>
-                <span className={`text-xs font-black mt-1 ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>{re.label}</span>
+                <span className={`text-xs font-black mt-1 ${isG5 ? 'text-[#1A1A1A]' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>{re.label}</span>
               </button>
             );
           })}
@@ -449,17 +540,19 @@ export const MeProfileView: React.FC<Props> = ({
 
       {/* 4. Daily Learning Goal */}
       <div className={`p-5 border-2 space-y-3 ${
-        isG3
+        isG5
+          ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A]'
+          : isG3
           ? 'rounded-[28px] bg-white border-[#E2CFAE] text-[#1A1A2E]'
           : isG4
           ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.10)]'
           : 'rounded-[28px] bg-card border-border'
       }`}>
-        <h3 className={`text-sm font-black flex items-center gap-2 ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
+        <h3 className={`text-sm font-black flex items-center gap-2 ${isG5 ? 'text-[#1A1A1A] uppercase' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
           <span>🎯</span>
           <span>{language === 'sw' ? 'Lengo la Kila Siku' : 'Daily Learning Goal'}</span>
         </h3>
-        <p className={`text-xs ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
+        <p className={`text-xs ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
           {language === 'sw'
             ? 'Je, unakusudia kufanya mazoezi kwa dakika ngapi kila siku?'
             : 'How many minutes of learning do you aim to complete each day?'}
@@ -472,11 +565,15 @@ export const MeProfileView: React.FC<Props> = ({
               onClick={() => handleGoalChange(min)}
               className={`p-3 border-2 text-center transition-all cursor-pointer min-h-[52px] ${
                 dailyGoalMinutes === min
-                  ? isG3
+                  ? isG5
+                    ? 'rounded-[12px] border-[3px] border-[#0D0D0D] bg-[#5A48D8] text-white font-black shadow-[3px_3px_0_#0D0D0D]'
+                    : isG3
                     ? 'rounded-2xl border-[#5B3FD9] bg-[#5B3FD9]/15 text-[#5B3FD9] ring-1 ring-[#5B3FD9]'
                     : isG4
                     ? 'rounded-[18px] border-[#4F35C2] bg-[#4F35C2]/15 text-[#4F35C2] ring-2 ring-[#4F35C2]'
                     : 'rounded-2xl border-primary bg-primary/20 text-primary ring-1 ring-primary'
+                  : isG5
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] text-[#444444] hover:bg-[#D9CBB5]'
                   : isG3
                   ? 'rounded-2xl border-[#E2CFAE] bg-[#FFF1DC] text-[#4A4A6A] hover:border-[#5B3FD9]/50'
                   : isG4
@@ -484,8 +581,8 @@ export const MeProfileView: React.FC<Props> = ({
                   : 'rounded-2xl border-border bg-surface text-muted-foreground hover:border-primary/50'
               }`}
             >
-              <div className={`text-base font-black ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>{min} Min</div>
-              <div className={`text-[10px] mt-0.5 ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
+              <div className={`text-base font-black ${isG5 ? 'text-inherit' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>{min} Min</div>
+              <div className={`text-[10px] mt-0.5 ${isG5 ? 'text-inherit opacity-80' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>
                 {min === 5 ? 'Easy' : min === 10 ? 'Regular' : 'Intense'}
               </div>
             </button>
@@ -699,25 +796,27 @@ export const MeProfileView: React.FC<Props> = ({
 
       {/* 6. Preferences: Language, Sound, Motion */}
       <div className={`p-5 border-2 space-y-4 ${
-        isG3
+        isG5
+          ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A]'
+          : isG3
           ? 'rounded-[28px] bg-white border-[#E2CFAE] text-[#1A1A2E]'
           : isG4
           ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.10)]'
           : 'rounded-[28px] bg-card border border-border'
       }`}>
-        <h3 className={`text-sm font-black flex items-center gap-2 ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
+        <h3 className={`text-sm font-black flex items-center gap-2 ${isG5 ? 'text-[#1A1A1A] uppercase' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
           <span>⚙️</span>
           <span>{language === 'sw' ? 'Mipangilio ya Programu' : 'App Preferences'}</span>
         </h3>
 
-        <div className={`divide-y ${isG3 ? 'divide-[#E2CFAE]' : isG4 ? 'divide-[#DCC9AC]' : 'divide-emerald-950/60'}`}>
+        <div className={`divide-y ${isG5 ? 'divide-[#0D0D0D]' : isG3 ? 'divide-[#E2CFAE]' : isG4 ? 'divide-[#DCC9AC]' : 'divide-emerald-950/60'}`}>
           {/* Language Toggle */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className={`text-xs font-bold block ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+              <span className={`text-xs font-bold block ${isG5 ? 'text-[#1A1A1A]' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
                 {language === 'sw' ? 'Lugha ya Mfumo' : 'Interface Language'}
               </span>
-              <span className={`text-[11px] ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+              <span className={`text-[11px] ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
                 {language === 'en' ? 'English (Default)' : 'Kiswahili'}
               </span>
             </div>
@@ -725,7 +824,9 @@ export const MeProfileView: React.FC<Props> = ({
               type="button"
               onClick={onToggleLanguage}
               className={`px-3.5 py-1.5 font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
-                isG3
+                isG5
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                  : isG3
                   ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
                   : isG4
                   ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
@@ -739,8 +840,8 @@ export const MeProfileView: React.FC<Props> = ({
           {/* Sound Toggle */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className={`text-xs font-bold block ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>Sound Effects</span>
-              <span className={`text-[11px] ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+              <span className={`text-xs font-bold block ${isG5 ? 'text-[#1A1A1A]' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>Sound Effects</span>
+              <span className={`text-[11px] ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
                 {isMuted ? 'Muted' : 'Enabled'}
               </span>
             </div>
@@ -748,7 +849,9 @@ export const MeProfileView: React.FC<Props> = ({
               type="button"
               onClick={onToggleMute}
               className={`px-3.5 py-1.5 font-bold text-xs cursor-pointer transition-all flex items-center gap-1.5 min-h-[44px] ${
-                isG3
+                isG5
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                  : isG3
                   ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
                   : isG4
                   ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
@@ -763,8 +866,8 @@ export const MeProfileView: React.FC<Props> = ({
           {/* Reduced Motion Toggle */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className={`text-xs font-bold block ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>Smooth Animations</span>
-              <span className={`text-[11px] ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+              <span className={`text-xs font-bold block ${isG5 ? 'text-[#1A1A1A]' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>Smooth Animations</span>
+              <span className={`text-[11px] ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
                 {reducedMotion ? 'Reduced for battery' : 'Full Motion'}
               </span>
             </div>
@@ -772,7 +875,9 @@ export const MeProfileView: React.FC<Props> = ({
               type="button"
               onClick={handleToggleMotion}
               className={`px-3.5 py-1.5 font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
-                isG3
+                isG5
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                  : isG3
                   ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
                   : isG4
                   ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
@@ -786,8 +891,8 @@ export const MeProfileView: React.FC<Props> = ({
           {/* Data Saver Mode Toggle */}
           <div className="py-3 flex items-center justify-between gap-4">
             <div>
-              <span className={`text-xs font-bold block ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>Data Saver Mode</span>
-              <span className={`text-[11px] ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+              <span className={`text-xs font-bold block ${isG5 ? 'text-[#1A1A1A]' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>Data Saver Mode</span>
+              <span className={`text-[11px] ${isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
                 {dataSaver ? 'Active (Minimal bandwidth & images)' : 'Standard'}
               </span>
             </div>
@@ -795,7 +900,11 @@ export const MeProfileView: React.FC<Props> = ({
               type="button"
               onClick={handleToggleDataSaver}
               className={`px-3.5 py-1.5 border font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
-                isG3
+                isG5
+                  ? dataSaver
+                    ? 'rounded-[12px] bg-[#17B890] border-2 border-[#0D0D0D] text-[#0D0D0D] font-black shadow-[2px_2px_0_#0D0D0D]'
+                    : 'rounded-[12px] bg-[#EADFCF] border-2 border-[#0D0D0D] text-[#1A1A1A] hover:bg-[#D9CBB5] shadow-[2px_2px_0_#0D0D0D]'
+                  : isG3
                   ? dataSaver
                     ? 'rounded-full bg-[#17B890]/20 border-2 border-[#17B890] text-[#1A1A2E]'
                     : 'rounded-full bg-[#FFF1DC] border-2 border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFE3BD]'
@@ -816,14 +925,16 @@ export const MeProfileView: React.FC<Props> = ({
 
       {/* 7. Child Safety & Data Protection Notice */}
       <div className={`p-4 border-2 text-xs space-y-3 leading-relaxed ${
-        isG3
+        isG5
+          ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#444444]'
+          : isG3
           ? 'rounded-[28px] bg-white border-[#E2CFAE] text-[#4A4A6A]'
           : isG4
           ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] text-[#4A4A6A]'
           : 'rounded-[28px] bg-slate-900/80 border border-emerald-900/60 text-gray-400'
       }`}>
         <div>
-          <span className={`font-bold flex items-center gap-1.5 ${isG3 ? 'text-[#17B890]' : 'text-emerald-400'}`}>
+          <span className={`font-bold flex items-center gap-1.5 ${isG5 ? 'text-[#17B890] font-black' : isG3 ? 'text-[#17B890]' : 'text-emerald-400'}`}>
             <span>🛡️</span>
             <span>Child Privacy & Kenya Data Protection Act</span>
           </span>
@@ -839,12 +950,12 @@ export const MeProfileView: React.FC<Props> = ({
                 else window.location.href = '/privacy';
               }}
               className={`underline font-semibold cursor-pointer ${
-                isG3 ? 'text-[#5B3FD9] hover:text-[#3F28A8]' : 'text-emerald-400 hover:text-emerald-300'
+                isG5 ? 'text-[#5A48D8] font-black' : isG3 ? 'text-[#5B3FD9] hover:text-[#3F28A8]' : 'text-emerald-400 hover:text-emerald-300'
               }`}
             >
               Privacy Policy
             </button>
-            <span className={isG3 ? 'text-[#E2CFAE]' : 'text-gray-600'}>•</span>
+            <span className={isG5 ? 'text-[#0D0D0D]' : isG3 ? 'text-[#E2CFAE]' : 'text-gray-600'}>•</span>
             <button
               type="button"
               onClick={() => {
@@ -853,7 +964,7 @@ export const MeProfileView: React.FC<Props> = ({
                 else window.location.href = '/terms';
               }}
               className={`underline font-semibold cursor-pointer ${
-                isG3 ? 'text-[#5B3FD9] hover:text-[#3F28A8]' : 'text-emerald-400 hover:text-emerald-300'
+                isG5 ? 'text-[#5A48D8] font-black' : isG3 ? 'text-[#5B3FD9] hover:text-[#3F28A8]' : 'text-emerald-400 hover:text-emerald-300'
               }`}
             >
               Terms of Service
@@ -924,7 +1035,9 @@ export const MeProfileView: React.FC<Props> = ({
           type="button"
           onClick={onOpenAuthModal}
           className={`flex-1 py-3 border-2 font-bold text-xs transition-all cursor-pointer text-center min-h-[48px] ${
-            isG3
+            isG5
+              ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] font-black shadow-[4px_4px_0_#0D0D0D] hover:bg-[#F5C437] active:translate-x-[1px] active:translate-y-[1px]'
+              : isG3
               ? 'rounded-full bg-white border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFF1DC]'
               : 'rounded-2xl bg-slate-900 hover:bg-slate-800 border border-emerald-800 text-gray-300'
           }`}
@@ -936,7 +1049,9 @@ export const MeProfileView: React.FC<Props> = ({
           type="button"
           onClick={onLogout}
           className={`flex-1 py-3 border-2 font-bold text-xs transition-all cursor-pointer text-center min-h-[48px] ${
-            isG3
+            isG5
+              ? 'rounded-[14px] bg-[#E9442F] text-white border-[3px] border-[#0D0D0D] font-black shadow-[4px_4px_0_#0D0D0D] hover:bg-[#d63824] active:translate-x-[1px] active:translate-y-[1px]'
+              : isG3
               ? 'rounded-full bg-white border-[#FF4D6A] text-[#FF4D6A] hover:bg-[#FF4D6A]/10'
               : 'rounded-2xl bg-rose-950/40 hover:bg-rose-950/80 border border-rose-800/80 text-rose-300'
           }`}
