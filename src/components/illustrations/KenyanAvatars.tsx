@@ -46,11 +46,11 @@ export const KenyanAvatar: React.FC<Props> = ({
 }) => {
   const normId = (characterId || avatarId).toLowerCase();
 
-  // Container styling matching grade shape tokens
+  // Container styling matching grade shape tokens (Grade 6 is circular, clean hairline border)
   const containerStyle = grade === '5'
     ? 'border-[3px] border-[#0D0D0D] rounded-[14px] bg-white shadow-[4px_4px_0_#0D0D0D]'
     : grade === '6'
-    ? 'border border-[#E1E1E6] rounded-2xl shadow-sm'
+    ? 'border border-[#D6D6E2] rounded-full bg-white shadow-xs'
     : grade === '4'
     ? 'rounded-2xl shadow-sm'
     : 'rounded-full shadow-md';

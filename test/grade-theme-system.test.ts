@@ -104,19 +104,26 @@ runTest('Grade 5 palette matches approved specifications', () => {
 
 runTest('Grade 6 palette matches approved specifications', () => {
   assert(cssContent.includes('html[data-grade="6"]'), 'Grade 6 selector must exist');
-  assert(cssContent.includes('--primary: #5B4FD1;'), 'Grade 6 primary must be #5B4FD1');
-  assert(cssContent.includes('--secondary: #E8975F;'), 'Grade 6 secondary must be #E8975F');
-  assert(cssContent.includes('--accent: #6CC1E8;'), 'Grade 6 accent must be #6CC1E8');
-  assert(cssContent.includes('--reward: #F5C437;'), 'Grade 6 reward must be #F5C437');
-  assert(cssContent.includes('--success: #1FA843;'), 'Grade 6 success must be #1FA843');
-  assert(cssContent.includes('--error: #E5484D;'), 'Grade 6 error must be #E5484D');
-  assert(cssContent.includes('--background: #FAFAFA;'), 'Grade 6 background must be #FAFAFA');
+  assert(cssContent.includes('--primary: #4B3FC4;'), 'Grade 6 primary must be #4B3FC4');
+  assert(cssContent.includes('--primary-dark: #3B2FA8;'), 'Grade 6 primary-dark must be #3B2FA8');
+  assert(cssContent.includes('--secondary: #E07A3C;'), 'Grade 6 secondary must be #E07A3C');
+  assert(cssContent.includes('--accent: #3FA9E0;'), 'Grade 6 accent must be #3FA9E0');
+  assert(cssContent.includes('--reward: #F2B705;'), 'Grade 6 reward must be #F2B705');
+  assert(cssContent.includes('--success: #178F45;'), 'Grade 6 success must be #178F45');
+  assert(cssContent.includes('--error: #D63A40;'), 'Grade 6 error must be #D63A40');
+  assert(cssContent.includes('--background: #F4F4F8;'), 'Grade 6 background must be #F4F4F8');
+  assert(cssContent.includes('--surface: #E8E8F0;'), 'Grade 6 surface must be #E8E8F0');
   assert(cssContent.includes('--text: #161622;'), 'Grade 6 text must be #161622');
-  assert(cssContent.includes('--chart-1: #E09A67;'), 'Grade 6 Chart 1 must be #E09A67');
-  assert(cssContent.includes('--chart-2: #9B84D8;'), 'Grade 6 Chart 2 must be #9B84D8');
-  assert(cssContent.includes('--chart-3: #C9C9CF;'), 'Grade 6 Chart 3 must be #C9C9CF');
-  assert(cssContent.includes('--tile-1: #9B84D8;'), 'Grade 6 Tile 1 must be #9B84D8');
-  assert(cssContent.includes('--tile-2: #E8975F;'), 'Grade 6 Tile 2 must be #E8975F');
+  assert(cssContent.includes('--text-muted: #4B4B63;'), 'Grade 6 text-muted must be #4B4B63');
+  assert(cssContent.includes('--line: #D6D6E2;'), 'Grade 6 line must be #D6D6E2');
+  assert(cssContent.includes('--chart-1: #D9823F;'), 'Grade 6 Chart 1 must be #D9823F');
+  assert(cssContent.includes('--chart-2: #8E72E0;'), 'Grade 6 Chart 2 must be #8E72E0');
+  assert(cssContent.includes('--chart-3: #B8B8C4;'), 'Grade 6 Chart 3 must be #B8B8C4');
+  assert(cssContent.includes('--tile-1: #8E72E0;'), 'Grade 6 Tile 1 must be #8E72E0');
+  assert(cssContent.includes('--tile-2: #E07A3C;'), 'Grade 6 Tile 2 must be #E07A3C');
+  assert(cssContent.includes('--tile-3: #3FA9E0;'), 'Grade 6 Tile 3 must be #3FA9E0');
+  assert(cssContent.includes('--tile-4: #17B890;'), 'Grade 6 Tile 4 must be #17B890');
+  assert(cssContent.includes('--tile-5: #B8B8C4;'), 'Grade 6 Tile 5 must be #B8B8C4');
 });
 
 runTest('Required semantic CSS variables are defined', () => {

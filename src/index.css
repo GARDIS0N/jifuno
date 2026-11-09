@@ -310,47 +310,48 @@ html[data-grade="5"] {
 }
 
 /* --------------------------------------------------------------------------
-   GRADE 6: CLEAN AND MODERN
-   Personality: Modern, focused, organised and slightly more sophisticated.
+   GRADE 6: CLEAN AND MODERN (ANALYTICS & MATURITY)
+   Personality: Clean, modern and mature, like a premium app for older kids.
+   Restraint, deep indigo headers, strong accents, crisp white cards, clear data visuals.
    -------------------------------------------------------------------------- */
 html[data-grade="6"] {
   --grade-id: "6";
 
   /* Core Palette */
-  --primary: #5B4FD1;
-  --primary-dark: #4B3FC2;
-  --secondary: #E8975F;
-  --accent: #6CC1E8;
-  --reward: #F5C437;
-  --success: #1FA843;
-  --error: #E5484D;
-  --background: #FAFAFA;
+  --primary: #4B3FC4;
+  --primary-dark: #3B2FA8;
+  --secondary: #E07A3C;
+  --accent: #3FA9E0;
+  --background: #F4F4F8;
+  --surface: #E8E8F0;
   --card: #FFFFFF;
   --text: #161622;
   --foreground: #161622;
-  --text-muted: #525266;
-  --line: #E1E1E6;
+  --text-muted: #4B4B63;
+  --line: #D6D6E2;
+  --reward: #F2B705;
+  --success: #178F45;
+  --error: #D63A40;
 
-  /* Chart Colours: #E09A67, #9B84D8, #C9C9CF */
-  --chart-1: #E09A67;
-  --chart-2: #9B84D8;
-  --chart-3: #C9C9CF;
+  /* Chart Colours: #D9823F (apricot), #8E72E0 (lavender), #B8B8C4 (grey) */
+  --chart-1: #D9823F;
+  --chart-2: #8E72E0;
+  --chart-3: #B8B8C4;
 
-  /* Learning Activity Tiles */
-  --tile-1: #9B84D8;
-  --tile-2: #E8975F;
-  --tile-3: #6CC1E8;
-  --tile-4: #3CCFA4;
-  --tile-5: #C9C9CF;
+  /* Learning Activity Tiles: Dark text (#161622) on all tiles */
+  --tile-1: #8E72E0; /* Lavender */
+  --tile-2: #E07A3C; /* Apricot */
+  --tile-3: #3FA9E0; /* Sky Blue */
+  --tile-4: #17B890; /* Teal, Kiswahili always */
+  --tile-5: #B8B8C4; /* Grey */
 
   /* Semantic UI Tokens */
-  --surface: #F0F0F3;
-  --surface-hover: #E4E4EA;
-  --muted: #E8E8EE;
-  --muted-foreground: #525266;
-  --border: #E1E1E6;
+  --surface-hover: #DCDCE6;
+  --muted: #E8E8F0;
+  --muted-foreground: #4B4B63;
+  --border: #D6D6E2;
   --input: #FFFFFF;
-  --ring: #5B4FD1;
+  --ring: #4B3FC4;
   --success-foreground: #FFFFFF;
   --error-foreground: #FFFFFF;
   --reward-foreground: #161622;
@@ -362,32 +363,32 @@ html[data-grade="6"] {
   --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
   --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
 
-  /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
+  /* Typography, Shape, Border, Shadow & Motion Tokens */
   --radius-card: 18px;
   --radius-tile: 16px;
-  --radius-button: 12px;
+  --radius-button: 14px;
   --border-width: 1px;
-  --border-line: #E1E1E6;
-  --shadow-card: 0 2px 8px -2px rgba(22, 22, 34, 0.06), 0 1px 4px -1px rgba(22, 22, 34, 0.04);
-  --shadow-tile: 0 2px 6px -1px rgba(22, 22, 34, 0.05);
-  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --motion-speed: 0.75;
-  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --border-line: #D6D6E2;
+  --shadow-card: 0 4px 16px rgba(22, 22, 34, 0.10);
+  --shadow-tile: 0 4px 16px rgba(22, 22, 34, 0.10);
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
+  --motion-speed: 0.8;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Legacy Mappings */
   --color-primary: var(--primary);
-  --color-primary-hover: #4B3FC2;
-  --color-dark-accent: #3E34A2;
+  --color-primary-hover: var(--primary-dark);
+  --color-dark-accent: #2E2388;
   --color-light-tint: var(--surface);
   --color-text: var(--text);
-  --color-text-muted: var(--muted-foreground);
+  --color-text-muted: var(--text-muted);
   --color-bg: var(--background);
-  --color-header-bg: rgba(250, 250, 250, 0.95);
+  --color-header-bg: #3B2FA8;
   --color-card-bg: var(--card);
   --color-card-hover: var(--surface);
-  --color-border: var(--border);
-  --color-border-subtle: rgba(91, 79, 209, 0.15);
+  --color-border: var(--line);
+  --color-border-subtle: rgba(75, 63, 196, 0.15);
   --color-user-bubble: var(--primary);
   --color-user-text: #FFFFFF;
   --color-assistant-bubble: #FFFFFF;

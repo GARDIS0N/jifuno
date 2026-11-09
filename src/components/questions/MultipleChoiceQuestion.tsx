@@ -63,7 +63,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
               ? 'bg-[#EBDCC6] border border-[#DCC9AC] rounded-[18px] p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
               : isG5
               ? 'bg-[#F5C437] border-[3px] border-[#0D0D0D] rounded-[14px] p-3.5 text-sm text-[#1A1A1A] font-black flex items-start gap-2.5 shadow-[4px_4px_0_#0D0D0D]'
-              : 'bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2'
+              : 'bg-[#E8E8F0] border border-[#D6D6E2] rounded-[16px] p-3.5 text-sm text-[#161622] font-medium flex items-start gap-2.5 shadow-xs'
           }
         >
           <span className="text-base shrink-0">📖</span>
@@ -77,7 +77,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
             ? 'text-xl md:text-2xl font-black text-[#1A1A2E] leading-snug font-display'
             : isG5
             ? 'text-xl md:text-2xl font-black text-[#1A1A1A] leading-snug uppercase font-display tracking-tight'
-            : 'text-xl md:text-2xl font-black text-white leading-snug'
+            : 'text-xl md:text-2xl font-black text-[#161622] leading-snug font-display'
         }
       >
         <VocabularyExplainer text={question.prompt} />
@@ -186,7 +186,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
             );
           }
 
-          // Grade 6: Clean modern style preserved exactly
+          // Grade 6: Clean modern mature style (White cards, 1px border #D6D6E2, radio-like letter chip, dark #161622 text)
           return (
             <button
               key={opt.id}
@@ -196,23 +196,23 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                 sound.playClick();
                 onSelectAnswer(opt.id);
               }}
-              className={`flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left font-medium transition-all transform active:scale-98 min-h-[56px] ${
+              className={`flex items-center gap-3.5 p-3.5 sm:p-4 rounded-[14px] text-left transition-all min-h-[56px] ${
                 isSelected
-                  ? 'border-emerald-400 bg-emerald-950 text-white shadow-xl shadow-emerald-950/80 ring-2 ring-emerald-400'
-                  : 'border-slate-700 bg-slate-900/95 text-white hover:border-emerald-400 hover:bg-slate-800'
+                  ? 'border-2 border-[#4B3FC4] bg-[#4B3FC4]/6 text-[#161622] shadow-xs'
+                  : 'border border-[#D6D6E2] bg-white text-[#161622] hover:border-[#4B3FC4] hover:bg-[#F4F4F8] shadow-xs'
               } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
             >
               <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shrink-0 transition-colors ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-all ${
                   isSelected
-                    ? 'bg-emerald-400 text-slate-950 font-black shadow-md'
-                    : 'bg-slate-800 border border-slate-600 text-emerald-300'
+                    ? 'bg-[#4B3FC4] text-white shadow-xs'
+                    : 'bg-[#E8E8F0] border border-[#D6D6E2] text-[#161622]'
                 }`}
               >
                 {letter}
               </div>
               <div className="flex-1">
-                <span className="text-lg font-bold text-white leading-snug">
+                <span className="text-base sm:text-lg font-bold text-[#161622] leading-snug">
                   <VocabularyExplainer text={opt.text} />
                 </span>
               </div>

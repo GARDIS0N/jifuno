@@ -71,7 +71,7 @@ const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
   '3': '#5B3FD9',
   '4': '#4F35C2',
   '5': '#5A48D8',
-  '6': '#5B4FD1',
+  '6': '#4B3FC4',
 };
 
 /**
@@ -233,17 +233,17 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         isGrade6: true,
         mascotName: undefined,
         hasMascot: false,
-        fontDisplay: "'Plus Jakarta Sans', 'Inter', sans-serif",
-        fontBody: "'Inter', sans-serif",
+        fontDisplay: "'Plus Jakarta Sans', sans-serif",
+        fontBody: "'Inter', 'Plus Jakarta Sans', sans-serif",
         radiusCard: '18px',
         radiusTile: '16px',
-        radiusButton: '12px',
+        radiusButton: '14px',
         borderWidth: '1px',
-        borderLine: '#E1E1E6',
-        shadowCard: '0 2px 8px -2px rgba(22, 22, 34, 0.06), 0 1px 4px -1px rgba(22, 22, 34, 0.04)',
-        shadowTile: '0 2px 6px -1px rgba(22, 22, 34, 0.05)',
-        motionSpeed: 0.75,
-        motionEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        borderLine: '#D6D6E2',
+        shadowCard: '0 4px 16px rgba(22, 22, 34, 0.10)',
+        shadowTile: '0 4px 16px rgba(22, 22, 34, 0.10)',
+        motionSpeed: 0.8,
+        motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
       };
     case '3':
     default:

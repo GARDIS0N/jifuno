@@ -3,6 +3,7 @@ import { Kasuku, KasukuMood } from '../mascot/Kasuku.js';
 import { Mbweha, MbwehaMood } from '../mascot/Mbweha.js';
 import { Character } from '../common/Character.js';
 import { KenyanAvatar, KENYAN_AVATAR_LIST } from '../illustrations/KenyanAvatars.js';
+import { StudentPencilIllustration } from '../illustrations/StudentPencilIllustration.js';
 
 const KASUKU_MOODS: { mood: KasukuMood; label: string; sampleText: string }[] = [
   { mood: 'happy', label: 'Happy (Idle / Blink)', sampleText: 'Jambo, rafiki!' },
@@ -28,12 +29,13 @@ interface Props {
 }
 
 export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
-  const [bgStyle, setBgStyle] = useState<'sand' | 'parchment' | 'beige' | 'dark' | 'white'>('beige');
+  const [bgStyle, setBgStyle] = useState<'sand' | 'parchment' | 'beige' | 'light6' | 'dark' | 'white'>('light6');
 
   const bgClasses = {
     sand: 'bg-[#FFF1DC] text-[#1A1A2E]',
     parchment: 'bg-[#F6EBDD] text-[#1A1A2E]',
     beige: 'bg-[#EADFCF] text-[#1A1A1A]',
+    light6: 'bg-[#F4F4F8] text-[#161622]',
     dark: 'bg-[#0F172A] text-white',
     white: 'bg-white text-slate-900'
   };
@@ -84,6 +86,15 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 }`}
               >
                 Grade 5 Beige (#EADFCF)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBgStyle('light6')}
+                className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
+                  bgStyle === 'light6' ? 'bg-[#4B3FC4] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                }`}
+              >
+                Grade 6 Academy (#F4F4F8)
               </button>
               <button
                 type="button"
@@ -253,7 +264,101 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
           </div>
         </section>
 
-        {/* SECTION 4: RAFIKI (Savanna Owl / App Guide) */}
+                {/* SECTION 4: GRADE 6 SCHOLAR & TEEN AVATARS (NO MASCOT) */}
+        <section className="space-y-4 mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-black flex items-center gap-2">
+                <span>🎓 Grade 6 CBC Scholar & Teen Avatars (No Mascot)</span>
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#4B3FC4] text-white font-extrabold border border-[#3B2FA8]">
+                  Editorial Illustration & Circular Avatars
+                </span>
+              </h2>
+              <p className="text-xs opacity-70 mt-0.5">
+                Mature Scholar personality: Student with Giant 2B Pencil (≥220px on onboarding & empty states) + 8 diverse circular teen avatars.
+              </p>
+            </div>
+            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#E8E8F0] text-[#161622] border border-[#D6D6E2]">
+              GRADE 6 ACADEMY
+            </span>
+          </div>
+
+          {/* Spot Editorial Illustration Showcase (Student with Giant 2B Pencil) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 rounded-[18px] bg-white border border-[#D6D6E2] shadow-[0_4px_16px_rgba(22,22,34,0.08)] flex flex-col items-center text-center">
+              <div className="min-h-[240px] flex items-center justify-center p-2">
+                <StudentPencilIllustration size={230} />
+              </div>
+              <div className="mt-4 pt-3 border-t border-[#D6D6E2] w-full text-left">
+                <div className="flex items-center justify-between">
+                  <span className="font-extrabold text-sm text-[#161622]">Student with Giant 2B Pencil</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#4B3FC4]/10 text-[#4B3FC4]">230px Onboarding Scale</span>
+                </div>
+                <p className="text-xs text-[#4B4B63] mt-1">
+                  Original editorial vector SVG: deep indigo blazer (#3B2FA8), gold accents (#F2B705), apricot notepad (#D9823F), circular spectacles, and "GRADE 6 • CBC ACADEMY" banner.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-6 rounded-[18px] bg-white border border-[#D6D6E2] shadow-[0_4px_16px_rgba(22,22,34,0.08)] flex flex-col items-center text-center">
+              <div className="min-h-[240px] flex items-center justify-center p-2">
+                <StudentPencilIllustration size={220} variant="empty" />
+              </div>
+              <div className="mt-4 pt-3 border-t border-[#D6D6E2] w-full text-left">
+                <div className="flex items-center justify-between">
+                  <span className="font-extrabold text-sm text-[#161622]">Empty State / Revision Cleared</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#178F45]/10 text-[#178F45]">Empty State Scale</span>
+                </div>
+                <p className="text-xs text-[#4B4B63] mt-1">
+                  Editorial variant for zero reviews pending, completed assessment modules, and milestone checkpoints.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* 8 Circular Kenyan Teen Avatars */}
+          <div className="mt-6">
+            <h3 className="text-sm font-extrabold text-[#161622] mb-3 flex items-center gap-2">
+              <span>8 Diverse Kenyan Teen Avatars (120px Profile & 48px Header Scales)</span>
+              <span className="text-[10px] px-2 py-0.5 rounded bg-[#E8E8F0] text-[#4B4B63]">Circular Framing • Hairline #D6D6E2 Border</span>
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {KENYAN_AVATAR_LIST.map(av => (
+                <div
+                  key={av.id}
+                  className="p-5 rounded-[18px] bg-white border border-[#D6D6E2] shadow-[0_4px_16px_rgba(22,22,34,0.08)] text-[#161622] flex flex-col items-center text-center"
+                >
+                  {/* 120px Profile Scale */}
+                  <div className="min-h-[140px] flex items-center justify-center p-2">
+                    <div className="rounded-full border border-[#D6D6E2] bg-white p-1 shadow-xs">
+                      <KenyanAvatar characterId={av.id} size={120} level={6} />
+                    </div>
+                  </div>
+
+                  {/* 48px Header Scale Comparison */}
+                  <div className="flex items-center gap-2.5 mt-2 p-2 rounded-[14px] bg-[#F4F4F8] border border-[#D6D6E2] w-full">
+                    <div className="rounded-full border border-[#D6D6E2] bg-white p-0.5">
+                      <KenyanAvatar characterId={av.id} size={44} level={6} />
+                    </div>
+                    <div className="text-left">
+                      <div className="text-[10px] font-extrabold uppercase text-[#161622]">Header HUD (48px)</div>
+                      <div className="text-[9px] font-semibold text-[#4B3FC4]">Grade 6 Scholar</div>
+                    </div>
+                  </div>
+
+                  <div className="mt-3 pt-2 border-t border-[#D6D6E2] w-full">
+                    <div className="font-extrabold text-sm text-[#161622]">{av.name}</div>
+                    <div className="text-[11px] font-semibold text-[#4B3FC4]">{av.region}</div>
+                    <div className="text-[10px] text-[#4B4B63] mt-0.5">{av.description}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 5: RAFIKI (Savanna Owl / App Guide) */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-black flex items-center gap-2">

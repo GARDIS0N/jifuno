@@ -273,7 +273,7 @@ export const arcadeMotion = {
       : {
           initial: { x: -35, opacity: 0 },
           animate: { x: 0, opacity: 1 },
-          transition: { duration: 0.22, ease: [0.2, 0, 0, 1] }
+          transition: { duration: 0.22, ease: [0.2, 0, 0, 1] as const }
         },
 
   tileFlip: (reducedMotion = false) =>
@@ -282,7 +282,97 @@ export const arcadeMotion = {
       : {
           initial: { scale: 0.9, opacity: 0 },
           animate: { scale: 1, opacity: 1 },
-          transition: { duration: 0.2, ease: [0.2, 0, 0, 1] }
+          transition: { duration: 0.2, ease: [0.2, 0, 0, 1] as const }
+        }
+};
+
+/**
+ * Grade 6 Mature Scholar Motion Presets (Restraint, Subtle, 150-300ms, Ease-Out, No Confetti)
+ * Presets: fadeSlide, sharedElement, countUp, barGrow, ringFill, tooltipPop, checkDraw, cardLift, skeletonShimmer, tabIndicatorSlide
+ */
+export const grade6Motion = {
+  fadeSlide: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+      : {
+          initial: { opacity: 0, y: 12 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] as const }
+        },
+
+  sharedElement: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+      : {
+          initial: { opacity: 0, scale: 0.98 },
+          animate: { opacity: 1, scale: 1 },
+          transition: { duration: 0.24, ease: [0.16, 1, 0.3, 1] as const }
+        },
+
+  countUp: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.12 } }
+      : {
+          initial: { opacity: 0, y: 4 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.2, ease: 'easeOut' }
+        },
+
+  barGrow: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0.6 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+      : {
+          initial: { scaleY: 0, originY: 1 },
+          animate: { scaleY: 1, originY: 1 },
+          transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] as const }
+        },
+
+  ringFill: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { pathLength: 1 }, animate: { pathLength: 1 } }
+      : {
+          initial: { pathLength: 0 },
+          animate: { pathLength: 1 },
+          transition: { duration: 0.3, ease: 'easeOut' }
+        },
+
+  tooltipPop: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.1 } }
+      : {
+          initial: { opacity: 0, scale: 0.88, y: 4 },
+          animate: { opacity: 1, scale: 1, y: 0 },
+          transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] as const }
+        },
+
+  checkDraw: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.15 } }
+      : {
+          initial: { pathLength: 0, opacity: 0 },
+          animate: { pathLength: 1, opacity: 1 },
+          transition: { duration: 0.3, ease: 'easeOut' }
+        },
+
+  cardLift: {
+    whileHover: { y: -2, transition: { duration: 0.18, ease: 'easeOut' } },
+    whileTap: { y: 0, scale: 0.99, transition: { duration: 0.08 } }
+  },
+
+  skeletonShimmer: (reducedMotion = false) =>
+    reducedMotion
+      ? { animate: { opacity: 0.7 } }
+      : {
+          animate: { opacity: [0.45, 0.85, 0.45] },
+          transition: { duration: 1.4, repeat: Infinity, ease: 'easeInOut' }
+        },
+
+  tabIndicatorSlide: (reducedMotion = false) =>
+    reducedMotion
+      ? { transition: { duration: 0 } }
+      : {
+          layout: true,
+          transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] as const }
         }
 };
 

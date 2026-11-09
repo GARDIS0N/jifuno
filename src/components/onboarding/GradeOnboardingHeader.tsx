@@ -53,7 +53,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               ? 'rounded-[18px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] hover:bg-[#F6EBDD]'
               : grade === '5'
               ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] text-[#1A1A1A] font-black hover:bg-[#F5C437] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none'
-              : 'rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white'
+              : 'rounded-[14px] bg-white border border-[#D6D6E2] hover:border-[#4B3FC4] text-[#161622] hover:bg-[#E8E8F0] shadow-xs'
           }`}
           aria-label={language === 'sw' ? 'Rudi' : 'Back'}
         >
@@ -175,16 +175,16 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               aria-label="Grade 6 Assessment Progress"
               className="space-y-1"
             >
-              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-300">
-                <span className="text-[10px] uppercase tracking-wider font-bold text-[#5B4FD1]">CBC Prep</span>
-                <span>{progressPercent}%</span>
+              <div className="flex items-center justify-between text-[11px] font-semibold text-[#4B4B63]">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#4B3FC4]">CBC Prep</span>
+                <span style={{ fontVariantNumeric: 'tabular-nums' }}>{progressPercent}%</span>
               </div>
-              <div className="w-full bg-slate-800 h-1.5 rounded-sm overflow-hidden">
+              <div className="w-full bg-[#E8E8F0] h-1.5 rounded-full overflow-hidden">
                 <motion.div
-                  className="bg-[#5B4FD1] h-full rounded-sm"
+                  className="bg-[#4B3FC4] h-full rounded-full"
                   initial={false}
                   animate={{ width: `${progressPercent}%` }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
                 />
               </div>
             </div>
@@ -206,7 +206,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               ? 'text-[#4F35C2] bg-[#EBDCC6] border border-[#DCC9AC] rounded-[14px] hover:bg-[#EBDCC6]/80'
               : grade === '5'
               ? 'text-[#1A1A1A] bg-[#F5C437] border-2 border-[#0D0D0D] rounded-[12px] shadow-[2px_2px_0_#0D0D0D] hover:bg-[#E5B220]'
-              : 'text-amber-400 hover:text-amber-300 hover:underline rounded-xl bg-amber-500/10 border border-amber-500/20'
+              : 'text-[#4B3FC4] bg-[#E8E8F0] border border-[#D6D6E2] rounded-[12px] hover:bg-[#E8E8F0]/80 font-bold'
           }`}
         >
           {language === 'sw' ? 'Ruka' : 'Skip'}

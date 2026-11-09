@@ -61,6 +61,8 @@ export const AppNavigation: React.FC<Props> = ({
       ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-lg border-t-2 border-[#4CC9A8]/40 rounded-t-3xl px-2 py-1.5 shadow-lg flex items-center justify-around select-none safe-area-pb'
       : gradeUI.isGrade5
       ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-full px-3 py-1.5 shadow-[5px_5px_0_#0D0D0D] flex items-center justify-around select-none safe-area-pb text-white'
+      : gradeUI.isGrade6
+      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622] border border-[#2D2D3D] rounded-full px-2.5 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.35)] flex items-center justify-around select-none safe-area-pb text-white'
       : 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622]/95 backdrop-blur-md border border-[#2D2D3D] rounded-2xl px-3 py-1.5 shadow-xl flex items-center justify-around select-none safe-area-pb text-white';
 
   return (
@@ -183,6 +185,37 @@ export const AppNavigation: React.FC<Props> = ({
                   )}
                 </div>
                 <span className="text-[10px] uppercase font-black tracking-tight truncate max-w-[64px]" style={{ fontFamily: "'Lilita One', 'Rubik', sans-serif" }}>
+                  {label}
+                </span>
+              </button>
+            );
+          }
+
+          if (gradeUI.isGrade6) {
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => handleTabClick(t.id)}
+                className={`flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full transition-all cursor-pointer min-h-[48px] ${
+                  isActive
+                    ? 'bg-white text-[#161622] font-extrabold shadow-sm'
+                    : isUnlocked
+                    ? 'text-[#B8B8C4] hover:text-white font-medium'
+                    : 'text-[#B8B8C4]/40 opacity-40'
+                }`}
+                aria-label={label}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                <div className="w-6 h-5 flex items-center justify-center text-base relative">
+                  {t.icon}
+                  {!isUnlocked && (
+                    <span className="absolute -top-1 -right-1 text-[8px] bg-red-600 rounded-full px-0.5">
+                      🔒
+                    </span>
+                  )}
+                </div>
+                <span className="text-[10px] tracking-tight truncate max-w-[64px] font-semibold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                   {label}
                 </span>
               </button>
