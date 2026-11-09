@@ -371,9 +371,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-slate-950 text-white select-none animate-fade-in overflow-hidden">
+    <div className="fixed inset-0 z-50 flex flex-col bg-background text-foreground select-none animate-fade-in overflow-hidden transition-colors">
       {/* 1. Full-Screen Focus Top Bar */}
-      <div className="px-4 md:px-8 py-3.5 border-b border-emerald-900/60 bg-slate-950/90 flex items-center justify-between gap-4 shrink-0">
+      <div className="px-4 md:px-8 py-3.5 border-b border-border bg-card/90 flex items-center justify-between gap-4 shrink-0">
         {/* Close Button (56px touch target) */}
         <button
           type="button"
@@ -383,16 +383,16 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               onClose();
             }
           }}
-          className="w-14 h-14 min-w-[56px] min-h-[56px] text-gray-400 hover:text-white text-2xl font-black rounded-2xl hover:bg-slate-900 transition-all cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="w-14 h-14 min-w-[56px] min-h-[56px] text-muted-foreground hover:text-foreground text-2xl font-black rounded-2xl hover:bg-surface-hover transition-all cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label="Exit Lesson"
         >
           ✕
         </button>
 
         {/* Smooth Animated Progress Bar */}
-        <div className="flex-1 max-w-xl mx-2 bg-slate-900 rounded-full h-3.5 overflow-hidden border border-emerald-950 shadow-inner">
+        <div className="flex-1 max-w-xl mx-2 bg-surface rounded-full h-3.5 overflow-hidden border border-border shadow-inner">
           <motion.div
-            className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full"
+            className="h-full bg-primary rounded-full"
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
             transition={{ type: 'spring', damping: 20, stiffness: 200 }}

@@ -2198,7 +2198,7 @@ export const comprehensiveCurriculumData: any[] = [
           "sw": "Mtaala wa Shughuli za Lugha ya Kiswahili kwa Grade 3"
         },
         "icon": "Languages",
-        "color": "#f59e0b",
+        "color": "#0D9488",
         "bannerGradient": "from-emerald-600 to-teal-800",
         "order": 3,
         "prerequisiteIds": [],
@@ -9686,7 +9686,7 @@ export const comprehensiveCurriculumData: any[] = [
           "sw": "Mtaala wa Kiswahili Sanifu kwa Grade 4"
         },
         "icon": "Languages",
-        "color": "#f59e0b",
+        "color": "#0D9488",
         "bannerGradient": "from-emerald-600 to-teal-800",
         "order": 3,
         "prerequisiteIds": [],
@@ -25769,7 +25769,7 @@ export const comprehensiveCurriculumData: any[] = [
           "sw": "Mtaala wa Kiswahili Sanifu kwa Grade 5"
         },
         "icon": "Languages",
-        "color": "#f59e0b",
+        "color": "#0D9488",
         "bannerGradient": "from-emerald-600 to-teal-800",
         "order": 10,
         "prerequisiteIds": [],
@@ -29116,7 +29116,7 @@ export const comprehensiveCurriculumData: any[] = [
           "sw": "Mtaala wa Kiswahili Sanifu kwa Grade 6"
         },
         "icon": "Languages",
-        "color": "#f59e0b",
+        "color": "#0D9488",
         "bannerGradient": "from-emerald-600 to-teal-800",
         "order": 3,
         "prerequisiteIds": [],

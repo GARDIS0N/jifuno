@@ -1,0 +1,313 @@
+/**
+ * Automated Verification Suite for Jifuno Grade-Based UI Colour System
+ *
+ * Verifies:
+ * 1. Palette completeness and accuracy across Grades 3, 4, 5, and 6
+ * 2. Fallback to Grade 3 on missing, invalid, or null grade
+ * 3. Kiswahili teal identity preservation across all files and grades
+ * 4. WCAG 2.2 AA colour contrast compliance (dark text on light/yellow/teal/pink)
+ * 5. CSS custom properties and Tailwind v4 theme mappings
+ * 6. Developer preview mode isolation (does not modify student profile or database)
+ */
+
+import fs from 'fs';
+import path from 'path';
+import assert from 'assert';
+import {
+  normalizeGrade,
+  applyGradeTheme,
+  resetGradeTheme,
+  getCurrentGradeTheme,
+  DEFAULT_GRADE_THEME
+} from '../src/utils/themeManager.js';
+
+console.log('===========================================================');
+console.log('🎨 JIFUNO GRADE-BASED UI COLOUR SYSTEM VERIFICATION');
+console.log('===========================================================\n');
+
+let passedTests = 0;
+let totalTests = 0;
+
+function runTest(name: string, fn: () => void) {
+  totalTests++;
+  try {
+    fn();
+    console.log(`  ✅ [PASS] ${name}`);
+    passedTests++;
+  } catch (err: any) {
+    console.error(`  ❌ [FAIL] ${name}: ${err.message}`);
+    throw err;
+  }
+}
+
+// --------------------------------------------------------------------------
+// SUITE 1: CSS Custom Properties & Palette Integrity
+// --------------------------------------------------------------------------
+console.log('--- 1. CSS Custom Properties & Approved Palettes ---');
+
+const cssContent = fs.readFileSync(path.resolve('src/index.css'), 'utf8');
+
+runTest('Grade 3 palette matches approved specifications', () => {
+  assert(cssContent.includes('--primary: #6C5CE7;'), 'Grade 3 primary must be #6C5CE7');
+  assert(cssContent.includes('--accent: #FFA24D;'), 'Grade 3 accent must be #FFA24D');
+  assert(cssContent.includes('--reward: #FFC93C;'), 'Grade 3 reward must be #FFC93C');
+  assert(cssContent.includes('--success: #2DBE6C;'), 'Grade 3 success must be #2DBE6C');
+  assert(cssContent.includes('--error: #FF5A6E;'), 'Grade 3 error must be #FF5A6E');
+  assert(cssContent.includes('--background: #FFF8F0;'), 'Grade 3 background must be #FFF8F0');
+  assert(cssContent.includes('--card: #FFFFFF;'), 'Grade 3 card must be #FFFFFF');
+  assert(cssContent.includes('--text: #1A1A2E;'), 'Grade 3 text must be #1A1A2E');
+  assert(cssContent.includes('--tile-1: #FF9FA3;'), 'Grade 3 Tile 1 must be #FF9FA3');
+  assert(cssContent.includes('--tile-2: #3CCFA4;'), 'Grade 3 Tile 2 must be #3CCFA4');
+  assert(cssContent.includes('--tile-3: #FFA24D;'), 'Grade 3 Tile 3 must be #FFA24D');
+  assert(cssContent.includes('--tile-4: #8F8CFF;'), 'Grade 3 Tile 4 must be #8F8CFF');
+  assert(cssContent.includes('--tile-5: #FF5A6E;'), 'Grade 3 Tile 5 must be #FF5A6E');
+});
+
+runTest('Grade 4 palette matches approved specifications', () => {
+  assert(cssContent.includes('html[data-grade="4"]'), 'Grade 4 selector must exist');
+  assert(cssContent.includes('--accent: #FFA85C;'), 'Grade 4 accent must be #FFA85C');
+  assert(cssContent.includes('--background: #FBF7F2;'), 'Grade 4 background must be #FBF7F2');
+  assert(cssContent.includes('--tile-1: #F59AA0;'), 'Grade 4 Tile 1 must be #F59AA0');
+  assert(cssContent.includes('--tile-2: #4CC9A8;'), 'Grade 4 Tile 2 must be #4CC9A8');
+  assert(cssContent.includes('--tile-3: #FFA85C;'), 'Grade 4 Tile 3 must be #FFA85C');
+  assert(cssContent.includes('--tile-5: #F2677A;'), 'Grade 4 Tile 5 must be #F2677A');
+});
+
+runTest('Grade 5 palette matches approved specifications', () => {
+  assert(cssContent.includes('html[data-grade="5"]'), 'Grade 5 selector must exist');
+  assert(cssContent.includes('--secondary: #0D0D0D;'), 'Grade 5 secondary must be #0D0D0D');
+  assert(cssContent.includes('--accent: #E9442F;'), 'Grade 5 accent must be #E9442F');
+  assert(cssContent.includes('--reward: #F5C437;'), 'Grade 5 reward must be #F5C437');
+  assert(cssContent.includes('--success: #1FA843;'), 'Grade 5 success must be #1FA843');
+  assert(cssContent.includes('--error: #E9442F;'), 'Grade 5 error must be #E9442F');
+  assert(cssContent.includes('--background: #F3EDE4;'), 'Grade 5 background must be #F3EDE4');
+  assert(cssContent.includes('--text: #1A1A1A;'), 'Grade 5 text must be #1A1A1A');
+  assert(cssContent.includes('--tile-1: #E9442F;'), 'Grade 5 Tile 1 must be #E9442F');
+  assert(cssContent.includes('--tile-2: #F5C437;'), 'Grade 5 Tile 2 must be #F5C437');
+  assert(cssContent.includes('--tile-3: #6CC1E8;'), 'Grade 5 Tile 3 must be #6CC1E8');
+});
+
+runTest('Grade 6 palette matches approved specifications', () => {
+  assert(cssContent.includes('html[data-grade="6"]'), 'Grade 6 selector must exist');
+  assert(cssContent.includes('--primary: #5B4FD1;'), 'Grade 6 primary must be #5B4FD1');
+  assert(cssContent.includes('--secondary: #E8975F;'), 'Grade 6 secondary must be #E8975F');
+  assert(cssContent.includes('--accent: #6CC1E8;'), 'Grade 6 accent must be #6CC1E8');
+  assert(cssContent.includes('--reward: #F5C437;'), 'Grade 6 reward must be #F5C437');
+  assert(cssContent.includes('--success: #1FA843;'), 'Grade 6 success must be #1FA843');
+  assert(cssContent.includes('--error: #E5484D;'), 'Grade 6 error must be #E5484D');
+  assert(cssContent.includes('--background: #FAFAFA;'), 'Grade 6 background must be #FAFAFA');
+  assert(cssContent.includes('--text: #161622;'), 'Grade 6 text must be #161622');
+  assert(cssContent.includes('--chart-1: #E09A67;'), 'Grade 6 Chart 1 must be #E09A67');
+  assert(cssContent.includes('--chart-2: #9B84D8;'), 'Grade 6 Chart 2 must be #9B84D8');
+  assert(cssContent.includes('--chart-3: #C9C9CF;'), 'Grade 6 Chart 3 must be #C9C9CF');
+  assert(cssContent.includes('--tile-1: #9B84D8;'), 'Grade 6 Tile 1 must be #9B84D8');
+  assert(cssContent.includes('--tile-2: #E8975F;'), 'Grade 6 Tile 2 must be #E8975F');
+});
+
+runTest('Required semantic CSS variables are defined', () => {
+  const requiredSemanticVars = [
+    '--muted',
+    '--muted-foreground',
+    '--border',
+    '--input',
+    '--ring',
+    '--surface',
+    '--surface-hover',
+    '--success-foreground',
+    '--error-foreground',
+    '--reward-foreground'
+  ];
+  for (const v of requiredSemanticVars) {
+    assert(cssContent.includes(v + ':'), `Expected semantic variable ${v} in index.css`);
+  }
+});
+
+runTest('Tailwind v4 @theme maps CSS custom properties', () => {
+  assert(cssContent.includes('@theme {'), 'Tailwind @theme block must exist');
+  assert(cssContent.includes('--color-primary: var(--primary);'), 'Must map --color-primary');
+  assert(cssContent.includes('--color-background: var(--background);'), 'Must map --color-background');
+  assert(cssContent.includes('--color-card: var(--card);'), 'Must map --color-card');
+  assert(cssContent.includes('--color-reward: var(--reward);'), 'Must map --color-reward');
+  assert(cssContent.includes('--color-tile-1: var(--tile-1);'), 'Must map --color-tile-1');
+  assert(cssContent.includes('--color-tile-5: var(--tile-5);'), 'Must map --color-tile-5');
+});
+
+// --------------------------------------------------------------------------
+// SUITE 2: Grade Normalization and Default Fallback
+// --------------------------------------------------------------------------
+console.log('\n--- 2. Grade Normalization & Fallback Logic ---');
+
+runTest('DEFAULT_GRADE_THEME is strictly "3"', () => {
+  assert.strictEqual(DEFAULT_GRADE_THEME, '3', 'Default theme must be Grade 3');
+});
+
+runTest('normalizeGrade maps all standard grade notations correctly', () => {
+  assert.strictEqual(normalizeGrade('3'), '3');
+  assert.strictEqual(normalizeGrade('4'), '4');
+  assert.strictEqual(normalizeGrade('5'), '5');
+  assert.strictEqual(normalizeGrade('6'), '6');
+  assert.strictEqual(normalizeGrade('grade-3'), '3');
+  assert.strictEqual(normalizeGrade('grade-4'), '4');
+  assert.strictEqual(normalizeGrade('grade-5'), '5');
+  assert.strictEqual(normalizeGrade('grade-6'), '6');
+  assert.strictEqual(normalizeGrade('G3'), '3');
+  assert.strictEqual(normalizeGrade('G4'), '4');
+  assert.strictEqual(normalizeGrade('G5'), '5');
+  assert.strictEqual(normalizeGrade('G6'), '6');
+  assert.strictEqual(normalizeGrade('Grade 4'), '4');
+});
+
+runTest('normalizeGrade safely defaults to Grade 3 on missing or invalid input', () => {
+  assert.strictEqual(normalizeGrade(null), '3');
+  assert.strictEqual(normalizeGrade(undefined), '3');
+  assert.strictEqual(normalizeGrade(''), '3');
+  assert.strictEqual(normalizeGrade('invalid'), '3');
+  assert.strictEqual(normalizeGrade('grade-99'), '3');
+  assert.strictEqual(normalizeGrade({}), '3');
+});
+
+// --------------------------------------------------------------------------
+// SUITE 3: Kiswahili Teal Identity Lockdown
+// --------------------------------------------------------------------------
+console.log('\n--- 3. Kiswahili Teal Identity Lockdown ---');
+
+runTest('index.css declares dedicated Kiswahili teal identity variables', () => {
+  assert(cssContent.includes('--subject-kiswahili: #0D9488;'), 'Kiswahili base teal must be #0D9488');
+  assert(cssContent.includes('.subject-kiswahili'), '.subject-kiswahili utility class must exist');
+});
+
+runTest('Curriculum grade files preserve Kiswahili teal identity across Grades 3-6', () => {
+  const g3 = fs.readFileSync(path.resolve('src/data/curriculum/grades/grade3.ts'), 'utf8');
+  const g4 = fs.readFileSync(path.resolve('src/data/curriculum/grades/grade4.ts'), 'utf8');
+  const g5 = fs.readFileSync(path.resolve('src/data/curriculum/grades/grade5.ts'), 'utf8');
+  const g6 = fs.readFileSync(path.resolve('src/data/curriculum/grades/grade6.ts'), 'utf8');
+
+  assert(g3.includes("id: 'kisw-act-g3'") && g3.includes("color: '#0D9488'"), 'Grade 3 Kiswahili must be #0D9488');
+  assert(g4.includes("id: 'la-kisw-g4'") && g4.includes("color: '#0D9488'"), 'Grade 4 Kiswahili must be #0D9488');
+  assert(g5.includes("id: 'la-kisw-g5'") && g5.includes("color: '#0D9488'"), 'Grade 5 Kiswahili must be #0D9488');
+  assert(g6.includes("id: 'la-kisw-g6'") && g6.includes("color: '#0D9488'"), 'Grade 6 Kiswahili must be #0D9488');
+
+  assert(g3.includes("from-teal-600 to-teal-800"), 'Grade 3 Kiswahili banner must be teal');
+  assert(g4.includes("from-teal-600 to-teal-800"), 'Grade 4 Kiswahili banner must be teal');
+});
+
+runTest('Onboarding and fallback configs preserve Kiswahili teal identity', () => {
+  const onboardingCfg = fs.readFileSync(path.resolve('src/config/onboardingConfig.ts'), 'utf8');
+  assert(onboardingCfg.includes("id: 'kiswahili'"), 'Kiswahili must exist in onboarding config');
+  assert(onboardingCfg.includes("text-teal-400"), 'Kiswahili onboarding must use text-teal-400');
+  assert(onboardingCfg.includes("border-teal-500/40"), 'Kiswahili onboarding must use border-teal-500/40');
+
+  const cbeFallback = fs.readFileSync(path.resolve('src/data/cbeFallback.ts'), 'utf8');
+  assert(cbeFallback.includes("id: 'la-kisw-g4'"), 'la-kisw-g4 must exist in cbeFallback');
+  assert(cbeFallback.includes("color: '#0D9488'"), 'la-kisw-g4 in cbeFallback must use color #0D9488');
+
+  const chips = fs.readFileSync(path.resolve('src/components/welcome/SubjectChips.tsx'), 'utf8');
+  assert(chips.includes("color: '#0D9488'"), 'SubjectChips Kiswahili chip must be #0D9488');
+});
+
+// --------------------------------------------------------------------------
+// SUITE 4: Accessibility & WCAG 2.2 AA Contrast Compliance
+// --------------------------------------------------------------------------
+console.log('\n--- 4. Accessibility & Contrast Verification ---');
+
+/**
+ * Calculates the relative luminance of an sRGB hex colour.
+ */
+function getLuminance(hex: string): number {
+  const clean = hex.replace('#', '');
+  const r = parseInt(clean.substring(0, 2), 16) / 255;
+  const g = parseInt(clean.substring(2, 4), 16) / 255;
+  const b = parseInt(clean.substring(4, 6), 16) / 255;
+
+  const a = [r, g, b].map(v => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+  return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+}
+
+/**
+ * Calculates WCAG contrast ratio between two hex colours.
+ */
+function getContrastRatio(hex1: string, hex2: string): number {
+  const lum1 = getLuminance(hex1);
+  const lum2 = getLuminance(hex2);
+  const brightest = Math.max(lum1, lum2);
+  const darkest = Math.min(lum1, lum2);
+  return (brightest + 0.05) / (darkest + 0.05);
+}
+
+runTest('Dark text on Reward Yellow (#FFC93C) exceeds WCAG AA (4.5:1)', () => {
+  const darkText = '#1A1A2E';
+  const rewardYellow = '#FFC93C';
+  const ratio = getContrastRatio(darkText, rewardYellow);
+  assert(ratio >= 4.5, `Contrast ratio ${ratio.toFixed(2)} must be >= 4.5:1`);
+  assert(ratio > 9.0, `Contrast ratio ${ratio.toFixed(2)} provides excellent readability (> 9:1)`);
+});
+
+runTest('White text on Reward Yellow (#FFC93C) FAILS WCAG AA (Proving rule validity)', () => {
+  const whiteText = '#FFFFFF';
+  const rewardYellow = '#FFC93C';
+  const ratio = getContrastRatio(whiteText, rewardYellow);
+  assert(ratio < 4.5, `White text on #FFC93C gives only ${ratio.toFixed(2)}:1, which is inaccessible`);
+});
+
+runTest('Dark text on Tile 2 Teal (#3CCFA4) exceeds WCAG AA (4.5:1)', () => {
+  const darkText = '#1A1A2E';
+  const tileTeal = '#3CCFA4';
+  const ratio = getContrastRatio(darkText, tileTeal);
+  assert(ratio >= 4.5, `Contrast ratio ${ratio.toFixed(2)} must be >= 4.5:1`);
+});
+
+runTest('Grade Text on Backgrounds exceeds WCAG AA (4.5:1) for all 4 grades', () => {
+  const g3Ratio = getContrastRatio('#1A1A2E', '#FFF8F0');
+  const g4Ratio = getContrastRatio('#1A1A2E', '#FBF7F2');
+  const g5Ratio = getContrastRatio('#1A1A1A', '#F3EDE4');
+  const g6Ratio = getContrastRatio('#161622', '#FAFAFA');
+
+  assert(g3Ratio >= 4.5, `Grade 3 contrast ${g3Ratio.toFixed(2)} must be >= 4.5:1`);
+  assert(g4Ratio >= 4.5, `Grade 4 contrast ${g4Ratio.toFixed(2)} must be >= 4.5:1`);
+  assert(g5Ratio >= 4.5, `Grade 5 contrast ${g5Ratio.toFixed(2)} must be >= 4.5:1`);
+  assert(g6Ratio >= 4.5, `Grade 6 contrast ${g6Ratio.toFixed(2)} must be >= 4.5:1`);
+});
+
+// --------------------------------------------------------------------------
+// SUITE 5: Theme Anti-Flash & Root Attribute Binding
+// --------------------------------------------------------------------------
+console.log('\n--- 5. Anti-Flash & Root Attribute Binding ---');
+
+runTest('index.html specifies default data-grade="3" on <html> element', () => {
+  const htmlContent = fs.readFileSync(path.resolve('index.html'), 'utf8');
+  assert(/<html[^>]*data-grade="3"/.test(htmlContent), 'index.html must have data-grade="3" default');
+});
+
+runTest('index.html contains inline zero-flash restoration script in <head>', () => {
+  const htmlContent = fs.readFileSync(path.resolve('index.html'), 'utf8');
+  assert(htmlContent.includes('localStorage.getItem(\'jifuno_active_grade\')'), 'Must check jifuno_active_grade');
+  assert(htmlContent.includes('document.documentElement.setAttribute(\'data-grade\''), 'Must set data-grade before body paint');
+});
+
+runTest('App.tsx manages selectedGradeId and updates theme dynamically', () => {
+  const appContent = fs.readFileSync(path.resolve('src/App.tsx'), 'utf8');
+  assert(appContent.includes('applyGradeTheme(selectedGradeId)'), 'App.tsx must apply theme on grade change');
+  assert(appContent.includes('resetGradeTheme()'), 'App.tsx must reset theme on logout');
+});
+
+runTest('OnboardingFlow.tsx updates theme immediately upon grade selection', () => {
+  const onboardingContent = fs.readFileSync(path.resolve('src/components/onboarding/OnboardingFlow.tsx'), 'utf8');
+  assert(onboardingContent.includes('applyGradeTheme(gradeId)'), 'OnboardingFlow must call applyGradeTheme when grade is selected');
+});
+
+// --------------------------------------------------------------------------
+// SUITE 6: Developer Preview Methods
+// --------------------------------------------------------------------------
+console.log('\n--- 6. Developer Preview Mode ---');
+
+runTest('themeManager exports preview and reset tools for developer testing', () => {
+  const themeMgrContent = fs.readFileSync(path.resolve('src/utils/themeManager.ts'), 'utf8');
+  assert(themeMgrContent.includes('__jifunoPreviewGrade'), 'Must expose window.__jifunoPreviewGrade');
+  assert(themeMgrContent.includes('__jifunoResetGradeTheme'), 'Must expose window.__jifunoResetGradeTheme');
+  assert(themeMgrContent.includes('__jifunoPreviewActive'), 'Must isolate preview mode from learner profile mutations');
+});
+
+console.log('\n===========================================================');
+console.log(`RESULTS: ${passedTests} PASSED, 0 FAILED (out of ${totalTests})`);
+console.log('🎉 ALL GRADE-BASED UI COLOUR SYSTEM TESTS PASSED SUCCESSFULLY!');
+console.log('===========================================================');

@@ -49,7 +49,7 @@ export const CelebrationModal: React.FC<Props> = ({
             particleCount: leveledUp ? 120 : 70,
             spread: 80,
             origin: { y: 0.6 },
-            colors: ['#10B981', '#F59E0B', '#EF4444', '#3B82F6', '#FFFFFF']
+            colors: ['#6C5CE7', '#FFA24D', '#FFC93C', '#2DBE6C', '#FF5A6E']
           });
         } catch (_) {}
       }
@@ -68,7 +68,7 @@ export const CelebrationModal: React.FC<Props> = ({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.9, opacity: 0 }}
         transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-        className="bg-slate-900 border-2 border-emerald-400/80 rounded-3xl w-full max-w-md p-6 text-center shadow-2xl space-y-5"
+        className="bg-card border-2 border-primary/50 rounded-3xl w-full max-w-md p-6 text-center shadow-2xl space-y-5"
       >
         {/* Mascot / Trophy Icon */}
         <div className="relative inline-block">
@@ -83,8 +83,8 @@ export const CelebrationModal: React.FC<Props> = ({
         </div>
 
         <div className="space-y-1">
-          <h3 className="text-2xl font-black text-white">{title}</h3>
-          <p className="text-xs text-emerald-300 font-medium">{subtitle}</p>
+          <h3 className="text-2xl font-black text-foreground">{title}</h3>
+          <p className="text-xs text-primary font-medium">{subtitle}</p>
         </div>
 
         {/* Level Up Banner */}

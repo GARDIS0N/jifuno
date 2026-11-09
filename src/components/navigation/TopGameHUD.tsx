@@ -43,14 +43,14 @@ export const TopGameHUD: React.FC<Props> = ({
   return (
     <>
       {/* Top Strip HUD (Logo, Streak, Hearts, Mute & Parent Area) */}
-      <header className="sticky top-0 z-30 bg-slate-950/95 backdrop-blur-md border-b border-emerald-900/60 px-3 sm:px-6 py-2.5 transition-all">
+      <header className="sticky top-0 z-30 bg-card/95 backdrop-blur-md border-b border-border px-3 sm:px-6 py-2.5 transition-colors">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Jifuno Logo (Left) */}
           <div className="flex items-center gap-2 select-none shrink-0">
             <JifunoLogo size="sm" />
             <div className="flex items-center gap-1.5">
-              <span className="text-base sm:text-lg font-black tracking-tight text-white">Jifuno</span>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded-full border border-emerald-500/30 hidden xs:inline-block">
+              <span className="text-base sm:text-lg font-black tracking-tight text-foreground">Jifuno</span>
+              <span className="text-[10px] bg-primary/20 text-primary font-bold px-1.5 py-0.5 rounded-full border border-primary/30 hidden xs:inline-block">
                 CBC
               </span>
             </div>
@@ -118,7 +118,7 @@ export const TopGameHUD: React.FC<Props> = ({
                   sound.playClick();
                   onOpenParentArea();
                 }}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-gray-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all active:scale-95"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-surface border border-border hover:border-primary/50 text-muted-foreground hover:text-foreground font-bold text-xs cursor-pointer shadow-sm transition-all active:scale-95"
                 title="Parent & Teacher Area"
               >
                 <span>👨‍👩‍👧</span>

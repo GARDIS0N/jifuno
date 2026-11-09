@@ -10,7 +10,7 @@ export const SubjectChips: React.FC<Props> = ({ language }) => {
   const subjects = [
     { id: 'math', icon: '🧮', nameEn: 'Mathematics', nameSw: 'Hisabati', color: '#10B981' },
     { id: 'sci', icon: '🔬', nameEn: 'Science & Tech', nameSw: 'Sayansi na Teknolojia', color: '#06B6D4' },
-    { id: 'swa', icon: '🦁', nameEn: 'Kiswahili', nameSw: 'Kiswahili', color: '#F59E0B' },
+    { id: 'swa', icon: '🦁', nameEn: 'Kiswahili', nameSw: 'Kiswahili', color: '#0D9488' },
     { id: 'eng', icon: '🦉', nameEn: 'English Language', nameSw: 'Lugha ya Kiingereza', color: '#6366F1' },
     { id: 'agri', icon: '🌱', nameEn: 'Agriculture & Nutrition', nameSw: 'Kilimo na Lishe', color: '#84CC16' },
     { id: 'arts', icon: '🎨', nameEn: 'Creative Arts', nameSw: 'Sanaa za Ubunifu', color: '#EC4899' }

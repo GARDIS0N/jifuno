@@ -19,6 +19,7 @@ import { LoginPage } from './components/auth/LoginPage.js';
 import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
+import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
 
 const ParentDashboard = React.lazy(() =>
   import('./components/parent/ParentDashboard.js').then(m => ({ default: m.ParentDashboard }))
@@ -226,7 +227,7 @@ export function App() {
 
   const [isGuestMode, setIsGuestMode] = useState<boolean>(() => {
     try {
-      return sessionStorage.getItem('jifuno_guest_mode') === 'true';
+      return DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true';
     } catch {
       return false;
     }
@@ -243,7 +244,7 @@ export function App() {
       }
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override) return 'DASHBOARD';
-      if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
+      if (DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         return 'DASHBOARD';
       }
       if (isReturningUser()) {
@@ -271,7 +272,7 @@ export function App() {
       };
       if (override === 'STUDENT') return DEFAULT_STUDENT_USER;
 
-      if (sessionStorage.getItem('jifuno_guest_mode') === 'true') {
+      if (DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         const persisted = getPersistedUserProfile();
         return persisted.user || DEFAULT_STUDENT_USER;
       }
@@ -282,7 +283,7 @@ export function App() {
   const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(() => {
     try {
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
-      if (override === 'STUDENT' || sessionStorage.getItem('jifuno_guest_mode') === 'true') {
+      if (override === 'STUDENT' || (DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true')) {
         const persisted = getPersistedUserProfile();
         return persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
       }
@@ -294,10 +295,14 @@ export function App() {
   const [selectedGradeId, setSelectedGradeId] = useState<string>(() => {
     if (isReturningUser()) {
       const persisted = getPersistedUserProfile();
-      return persisted.studentProfile?.gradeId || 'grade-4';
+      return persisted.studentProfile?.gradeId || 'grade-3';
     }
-    return 'grade-4';
+    return 'grade-3';
   });
+
+  useEffect(() => {
+    applyGradeTheme(selectedGradeId);
+  }, [selectedGradeId]);
   const [loading, setLoading] = useState(false);
 
   // Sound mute state
@@ -644,10 +649,10 @@ export function App() {
         }
       }
 
-      // Check if user previously chosen Guest / Demo mode in this session
+      // Check if user previously chosen Guest / Demo mode in this session (demo only)
       let guestApproved = false;
       try {
-        guestApproved = sessionStorage.getItem('jifuno_guest_mode') === 'true';
+        guestApproved = DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true';
       } catch {}
 
       if (guestApproved) {
@@ -704,6 +709,7 @@ export function App() {
 
   const handleLogout = async () => {
     sound.playClick();
+    resetGradeTheme();
     if (isSupabaseConfigured()) {
       try {
         await signOut();
@@ -724,6 +730,7 @@ export function App() {
 
   const handleAdminLogout = async () => {
     sound.playClick();
+    resetGradeTheme();
     clearPasswordRecoveryFlow();
     if (isSupabaseConfigured()) {
       try {
@@ -910,19 +917,19 @@ export function App() {
             <span className="font-black text-white tracking-tight">🇰🇪 Jifuno</span>
             <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setCurrentUser(DEFAULT_PARENT_USER);
-                setCurrentView('DASHBOARD');
-              }}
-              className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
-            >
-              👨‍👩‍👧 Parent Dashboard
-            </button>
-            {DEMO_MODE_ENABLED && (
+          {DEMO_MODE_ENABLED && (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  setCurrentUser(DEFAULT_PARENT_USER);
+                  setCurrentView('DASHBOARD');
+                }}
+                className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
+              >
+                👨‍👩‍👧 Parent Dashboard
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -934,20 +941,20 @@ export function App() {
               >
                 🦅 Admin Dashboard
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setCurrentUser(DEFAULT_STUDENT_USER);
-                setStudentProfile(DEFAULT_STUDENT_PROFILE);
-                setCurrentView('DASHBOARD');
-              }}
-              className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
-            >
-              🐆 Learner Demo
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  setCurrentUser(DEFAULT_STUDENT_USER);
+                  setStudentProfile(DEFAULT_STUDENT_PROFILE);
+                  setCurrentView('DASHBOARD');
+                }}
+                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+              >
+                🐆 Learner Demo
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="flex-1">
@@ -972,19 +979,19 @@ export function App() {
             <span className="font-black text-white tracking-tight">🇰🇪 Jifuno</span>
             <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setCurrentUser(DEFAULT_PARENT_USER);
-                setCurrentView('DASHBOARD');
-              }}
-              className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
-            >
-              👨‍👩‍👧 Parent Dashboard
-            </button>
-            {DEMO_MODE_ENABLED && (
+          {DEMO_MODE_ENABLED && (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  setCurrentUser(DEFAULT_PARENT_USER);
+                  setCurrentView('DASHBOARD');
+                }}
+                className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
+              >
+                👨‍👩‍👧 Parent Dashboard
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -996,20 +1003,20 @@ export function App() {
               >
                 🦅 Admin Dashboard
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setCurrentUser(DEFAULT_STUDENT_USER);
-                setStudentProfile(DEFAULT_STUDENT_PROFILE);
-                setCurrentView('DASHBOARD');
-              }}
-              className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
-            >
-              🐆 Learner Demo
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  setCurrentUser(DEFAULT_STUDENT_USER);
+                  setStudentProfile(DEFAULT_STUDENT_PROFILE);
+                  setCurrentView('DASHBOARD');
+                }}
+                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+              >
+                🐆 Learner Demo
+              </button>
+            </div>
+          )}
         </div>
 
         <div className="flex-1">
@@ -1040,17 +1047,21 @@ export function App() {
               setCurrentView('DASHBOARD');
             }}
             onCancel={() => {
-              setIsGuestMode(true);
-              try {
-                sessionStorage.setItem('jifuno_guest_mode', 'true');
-              } catch {}
-              const persisted = getPersistedUserProfile();
-              const demoUser = persisted.user || DEFAULT_STUDENT_USER;
-              const demoProfile = persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
-              setCurrentUser(demoUser);
-              setStudentProfile(demoProfile);
-              setSelectedGradeId(demoProfile.gradeId);
-              setCurrentView('DASHBOARD');
+              if (DEMO_MODE_ENABLED) {
+                setIsGuestMode(true);
+                try {
+                  sessionStorage.setItem('jifuno_guest_mode', 'true');
+                } catch {}
+                const persisted = getPersistedUserProfile();
+                const demoUser = persisted.user || DEFAULT_STUDENT_USER;
+                const demoProfile = persisted.studentProfile || DEFAULT_STUDENT_PROFILE;
+                setCurrentUser(demoUser);
+                setStudentProfile(demoProfile);
+                setSelectedGradeId(demoProfile.gradeId);
+                setCurrentView('DASHBOARD');
+              } else {
+                setCurrentView('ONBOARDING');
+              }
             }}
             onNavigateLegal={(doc) => navigateToLegal(doc)}
           />
@@ -1059,12 +1070,12 @@ export function App() {
     );
   }
 
-  const currentGrade = grades.find(g => g.id === selectedGradeId) || grades[1] || grades[0];
+  const currentGrade = grades.find(g => g.id === selectedGradeId) || grades[0] || grades[1];
 
   // 3. Dedicated Learner View: Full-Screen Pure Game HUD + Path / Practice / Shop / Profile (Zero header duplication)
   if (currentUser?.role === 'STUDENT' && studentProfile) {
     return (
-      <div className="min-h-screen bg-slate-950 text-gray-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-black">
+      <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary selection:text-white">
         <StudentDashboard
           student={studentProfile}
           currentUser={currentUser}
@@ -1241,18 +1252,20 @@ export function App() {
                 </button>
               )}
 
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setCurrentUser(DEFAULT_PARENT_USER);
-                }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-emerald-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
-                title="Open Parent Dashboard"
-              >
-                <span>👨‍👩‍👧</span>
-                <span className="hidden sm:inline">Parent Dashboard</span>
-              </button>
+              {DEMO_MODE_ENABLED && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentUser(DEFAULT_PARENT_USER);
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-emerald-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                  title="Open Parent Dashboard"
+                >
+                  <span>👨‍👩‍👧</span>
+                  <span className="hidden sm:inline">Parent Dashboard</span>
+                </button>
+              )}
 
               {DEMO_MODE_ENABLED && (
                 <button
@@ -1271,21 +1284,21 @@ export function App() {
             </div>
           ) : (
             <div className="flex items-center gap-2">
-              {/* Quick Persona Switcher in Header */}
-              <div className="flex items-center gap-1 bg-slate-900 border border-emerald-900/60 p-1 rounded-2xl text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sound.playClick();
-                    setCurrentUser(DEFAULT_PARENT_USER);
-                  }}
-                  className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
-                    currentUser?.role === 'PARENT' ? 'bg-emerald-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
-                  }`}
-                >
-                  👨‍👩‍👧 Parent
-                </button>
-                {DEMO_MODE_ENABLED && (
+              {/* Quick Persona Switcher in Header (Demo Only) */}
+              {DEMO_MODE_ENABLED && (
+                <div className="flex items-center gap-1 bg-slate-900 border border-emerald-900/60 p-1 rounded-2xl text-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playClick();
+                      setCurrentUser(DEFAULT_PARENT_USER);
+                    }}
+                    className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                      currentUser?.role === 'PARENT' ? 'bg-emerald-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    👨‍👩‍👧 Parent
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -1298,19 +1311,19 @@ export function App() {
                   >
                     🦅 Admin
                   </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    sound.playClick();
-                    setCurrentUser(DEFAULT_STUDENT_USER);
-                    if (!studentProfile) setStudentProfile(DEFAULT_STUDENT_PROFILE);
-                  }}
-                  className="px-2.5 py-1 rounded-xl font-bold text-slate-400 hover:text-white transition-all cursor-pointer"
-                >
-                  🐆 Learner
-                </button>
-              </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playClick();
+                      setCurrentUser(DEFAULT_STUDENT_USER);
+                      if (!studentProfile) setStudentProfile(DEFAULT_STUDENT_PROFILE);
+                    }}
+                    className="px-2.5 py-1 rounded-xl font-bold text-slate-400 hover:text-white transition-all cursor-pointer"
+                  >
+                    🐆 Learner
+                  </button>
+                </div>
+              )}
 
               {/* Log Out / Exit Button */}
               <button

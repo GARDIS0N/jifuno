@@ -50,21 +50,21 @@ export const PracticeHubView: React.FC<Props> = ({
       {/* Practice Modes */}
       <div className="space-y-4">
         {/* Mode 1: Refill Hearts Practice */}
-        <div className="p-5 rounded-3xl bg-slate-950 border-2 border-rose-900/60 hover:border-rose-500 transition-all shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-3xl bg-card border-2 border-border hover:border-rose-400 transition-all shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-rose-950 border border-rose-500/50 flex items-center justify-center text-2xl shrink-0">
               ❤️
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-black text-white">
+                <h4 className="text-sm font-black text-foreground">
                   {language === 'sw' ? 'Mazoezi ya Kupata Mioyo' : 'Heart Refill Practice'}
                 </h4>
                 <span className="text-[10px] bg-rose-500/20 text-rose-300 font-bold px-2 py-0.5 rounded-full border border-rose-500/30">
                   +1 Heart ❤️
                 </span>
               </div>
-              <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                 {language === 'sw'
                   ? 'Kamilisha maswali 3 rahisi ya msingi kurejesha moyo 1 na kuendelea na masomo.'
                   : 'Answer 3 foundational questions correctly to restore 1 learning heart.'}
@@ -85,14 +85,14 @@ export const PracticeHubView: React.FC<Props> = ({
         </div>
 
         {/* Mode 2: Mistake Review */}
-        <div className="p-5 rounded-3xl bg-slate-950 border border-emerald-900/70 hover:border-emerald-600 transition-all shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-950 border border-amber-500/50 flex items-center justify-center text-2xl shrink-0">
               🔄
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-black text-white">
+                <h4 className="text-sm font-black text-foreground">
                   {language === 'sw' ? 'Kurekebisha Makosa (Mistake Review)' : 'Mistake Review'}
                 </h4>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
@@ -128,14 +128,14 @@ export const PracticeHubView: React.FC<Props> = ({
         </div>
 
         {/* Mode 3: Daily CBC Challenge */}
-        <div className="p-5 rounded-3xl bg-slate-950 border border-emerald-900/70 hover:border-emerald-600 transition-all shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-950 border border-indigo-500/50 flex items-center justify-center text-2xl shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-primary/20 border border-primary/50 flex items-center justify-center text-2xl shrink-0">
               ⚡
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-black text-white">
+                <h4 className="text-sm font-black text-foreground">
                   {language === 'sw' ? 'Changamoto ya Siku' : 'Daily Savanna Challenge'}
                 </h4>
                 <span className="text-[10px] bg-indigo-500/20 text-indigo-300 font-bold px-2 py-0.5 rounded-full border border-indigo-500/30">

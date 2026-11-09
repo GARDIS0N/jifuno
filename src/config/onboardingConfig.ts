@@ -238,9 +238,9 @@ export const INTEREST_SUBJECTS: InterestSubjectOption[] = [
     taglineEn: 'Lugha yetu, methali, na ngeli za Kiswahili',
     taglineSw: 'Lugha yetu, methali, na ngeli za Kiswahili',
     icon: '🇰🇪',
-    colorClass: 'text-rose-400',
-    bgClass: 'bg-rose-950/40 hover:bg-rose-900/40',
-    borderClass: 'border-rose-500/40 hover:border-rose-400'
+    colorClass: 'text-teal-400',
+    bgClass: 'bg-teal-950/40 hover:bg-teal-900/40',
+    borderClass: 'border-teal-500/40 hover:border-teal-400'
   },
   {
     id: 'science',

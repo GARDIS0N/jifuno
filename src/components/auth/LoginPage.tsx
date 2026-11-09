@@ -347,19 +347,19 @@ export const LoginPage: React.FC<Props> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-gray-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-primary selection:text-white transition-colors">
       {/* Top Navbar */}
-      <header className="border-b border-emerald-900/60 bg-slate-950 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="border-b border-border bg-card/90 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <JifunoLogo size="md" />
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-black text-white tracking-tight">Jifuno</span>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+              <span className="text-lg font-black text-foreground tracking-tight">Jifuno</span>
+              <span className="text-[10px] bg-primary/20 text-primary font-bold px-2 py-0.5 rounded-full border border-primary/30">
                 CBC
               </span>
             </div>
-            <p className="text-[10px] text-emerald-400 font-medium">Learn. Play. Level Up.</p>
+            <p className="text-[10px] text-primary font-medium">Learn. Play. Level Up.</p>
           </div>
         </div>
 
@@ -623,6 +623,20 @@ export const LoginPage: React.FC<Props> = ({
                         />
                         <span>Remember on this device</span>
                       </label>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (loginPhone) {
+                            const normalized = loginPhone.replace(/\D/g, '');
+                            const derivedEmail = normalized ? `${normalized}@parent.jifuno.ke` : '';
+                            setLoginEmail(derivedEmail);
+                          }
+                          setIsResetting(true);
+                        }}
+                        className="text-emerald-400 hover:text-emerald-300 font-semibold cursor-pointer"
+                      >
+                        Forgot PIN?
+                      </button>
                     </div>
 
                     <button
@@ -961,7 +975,7 @@ export const LoginPage: React.FC<Props> = ({
       </main>
 
       {/* Footer with Legal Links */}
-      <footer className="border-t border-emerald-950 bg-slate-950 px-4 py-4 text-center text-xs text-gray-500 space-y-2">
+      <footer className="border-t border-border bg-card/80 px-4 py-4 text-center text-xs text-muted-foreground space-y-2">
         <p>
           <strong className="text-gray-400">Jifuno</strong> • Learn. Play. Level Up. • Designed for Kenyan Competency-Based Education (CBE / CBC).
         </p>

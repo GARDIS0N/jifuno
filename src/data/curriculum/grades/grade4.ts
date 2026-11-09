@@ -614,8 +614,8 @@ export const grade4Subjects: CurriculumSubject[] = [
       sw: 'Kusikiliza na kuzungumza, kusoma, sarufi ya ngeli, na kuandika insha.'
     },
     icon: 'Feather',
-    color: '#f59e0b',
-    bannerGradient: 'from-amber-600 to-orange-800',
+    color: '#0D9488',
+    bannerGradient: 'from-teal-600 to-teal-800',
     order: 3,
     prerequisiteIds: [],
     sourceStatus: 'OFFICIAL_KICD',
