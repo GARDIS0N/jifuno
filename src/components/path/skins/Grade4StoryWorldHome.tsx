@@ -32,52 +32,96 @@ export const Grade4StoryWorldHome: React.FC<Props> = ({
   const tapAnim = getTapAnimation('4', reducedMotion);
   const name = (student as any).name || student.fullName || 'Learner';
 
-  // Scene mapping per subject index for story world feel
-  const SCENE_MAP: StorySceneId[] = ['savannah', 'mtkenya', 'lake', 'market'];
-  // Grade 4 softer tile colors
-  const G4_TILES = ['#F59AA0', '#4CC9A8', '#FFA85C', '#8F8CFF', '#F2677A'];
+  // 5 Kenyan Storybook Scenes mapped across subjects
+  const SCENE_MAP: StorySceneId[] = ['savannah', 'mtkenya', 'lake', 'market', 'classroom'];
+  // Grade 4 Saturated Storybook Tile Palette (all dark text)
+  const G4_TILES = ['#E8707A', '#14A98A', '#F28C28', '#6F6AF0', '#E04860'];
+
+  // Overall Quest Progress calculation
+  const totalSubjectsCount = Math.max(1, subjects.length);
+  const completedSubjectsCount = Math.min(totalSubjectsCount, Math.floor(totalSubjectsCount * 0.45) || 1);
+  const overallPercent = Math.min(100, Math.round((completedSubjectsCount / totalSubjectsCount) * 100));
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6 text-left py-2 px-3 sm:px-0">
-      {/* 1. Header with Greeting + Progress Ring + Mbweha Companion in corner */}
-      <div className="relative p-5 rounded-[24px] bg-white border border-[#E5DFD7] shadow-sm flex items-center justify-between">
-        <div className="space-y-1 z-10 max-w-[70%]">
+      {/* 1. Header with Deep Dusk-Gradient + Greeting + Progress Ring + Mbweha Fox (88px) */}
+      <div className="relative p-5 sm:p-6 rounded-[22px] bg-gradient-to-br from-[#2A1B6E] via-[#35238F] to-[#4F35C2] border border-[#35238F] shadow-[0_10px_24px_rgba(79,53,194,0.18)] flex items-center justify-between text-white overflow-hidden">
+        {/* Subtle background star accents */}
+        <div className="absolute top-2 right-24 w-1.5 h-1.5 rounded-full bg-[#FFF1DC] opacity-75 animate-pulse" />
+        <div className="absolute top-8 left-1/3 w-1 h-1 rounded-full bg-[#F2A900] opacity-60" />
+
+        <div className="space-y-1.5 z-10 max-w-[65%]">
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#6C5CE7] bg-[#6C5CE7]/10 px-2 py-0.5 rounded-lg">
-              Grade 4 Trailblazer
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#1A1A2E] bg-[#F2A900] px-2.5 py-0.5 rounded-full shadow-sm">
+              Grade 4 Story World
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-[#1A1A2E]" style={{ fontFamily: "'Nunito', sans-serif" }}>
+
+          <h1 className="text-xl sm:text-2xl font-black text-white" style={{ fontFamily: "'Nunito', sans-serif" }}>
             Habari, {name}! 📖
           </h1>
-          <p className="text-xs text-[#5B5973] font-medium leading-relaxed">
-            {language === 'sw' ? 'Gundua safari mpya ya kimasomo nchini Kenya.' : 'Discover a new learning journey across Kenya.'}
+
+          <p className="text-xs text-[#FFF1DC]/90 font-medium leading-relaxed">
+            {language === 'sw'
+              ? 'Karibu kwenye safari ya kielelezo ya masomo ya CBC nchini Kenya.'
+              : 'Step into your illustrated Kenyan storybook learning journey.'}
           </p>
+
+          {/* Mini progress ring chip */}
+          <div className="pt-1 flex items-center gap-2">
+            <div className="relative w-7 h-7 flex items-center justify-center">
+              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                <path
+                  className="text-[#35238F]"
+                  strokeWidth="4"
+                  stroke="currentColor"
+                  fill="none"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                />
+                <path
+                  className="text-[#F2A900]"
+                  strokeDasharray={`${overallPercent}, 100`}
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  stroke="currentColor"
+                  fill="none"
+                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                />
+              </svg>
+              <span className="absolute text-[9px] font-black text-white">{overallPercent}%</span>
+            </div>
+            <span className="text-[11px] text-[#FFF1DC] font-semibold">
+              {language === 'sw' ? 'Maendeleo ya Safari' : 'Journey Progress'}
+            </span>
+          </div>
         </div>
 
-        {/* Mbweha Fox in Corner */}
+        {/* Mbweha Fox Beside Greeting (88px) */}
         <div className="relative z-10 shrink-0">
-          <Mbweha mood="waving" size={82} speechText="Jambo!" />
+          <Mbweha mood="waving" size={88} speechText="Jambo!" />
         </div>
       </div>
 
-      {/* 2. "Continue" Hero Card with Illustrated Scene */}
+      {/* 2. "Continue" Hero Card with Illustrated Scene & Progress Bar */}
       {nextQuest && (
-        <div className="w-full rounded-[24px] overflow-hidden bg-white border border-[#E5DFD7] shadow-md">
-          {/* Top Illustrated Scene */}
-          <StorybookScene sceneId="savannah" height={130} />
+        <div className="w-full rounded-[22px] overflow-hidden bg-white border border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.18)]">
+          {/* Top Illustrated Scene with Parallax */}
+          <StorybookScene sceneId="savannah" height={135} parallax />
 
           <div className="p-5 sm:p-6 space-y-4 -mt-3 relative z-10 bg-white">
             <div className="flex items-center justify-between">
+              {/* Solid Subject Chip (All dark text) */}
               <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold text-[#1A1A2E]"
-                style={{ backgroundColor: activeSubject?.id?.includes('kisw') ? '#4CC9A8' : '#FFA85C' }}
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold text-[#1A1A2E] shadow-sm"
+                style={{
+                  backgroundColor: activeSubject?.id?.toLowerCase().includes('kisw') ? '#14A98A' : '#F28C28'
+                }}
               >
                 <SubjectIcon subject={activeSubject?.id || 'math'} grade="4" size={15} />
                 <span>{language === 'sw' ? activeSubject?.title?.sw || activeSubject?.title?.en : activeSubject?.title?.en}</span>
               </span>
 
-              <span className="text-xs font-bold text-[#6C5CE7] bg-[#F4EFE8] px-2.5 py-1 rounded-lg">
+              <span className="text-xs font-bold text-[#4F35C2] bg-[#EBDCC6] px-2.5 py-1 rounded-lg">
                 {language === 'sw' ? 'Safari Inayoendelea' : 'Ongoing Quest'}
               </span>
             </div>
@@ -86,21 +130,23 @@ export const Grade4StoryWorldHome: React.FC<Props> = ({
               <h2 className="text-xl font-black text-[#1A1A2E] leading-snug" style={{ fontFamily: "'Nunito', sans-serif" }}>
                 {language === 'sw' ? (nextQuest.title as any)?.sw || nextQuest.title : (nextQuest.title as any)?.en || nextQuest.title}
               </h2>
-              <div className="mt-2 w-full bg-[#E5DFD7] rounded-full h-2 overflow-hidden">
-                <div className="bg-[#4CC9A8] h-full rounded-full w-2/3 transition-all duration-700" />
+              {/* Continue Progress Bar */}
+              <div className="mt-2.5 w-full bg-[#EBDCC6] rounded-full h-2.5 overflow-hidden">
+                <div className="bg-[#14A98A] h-full rounded-full w-2/3 transition-all duration-700" />
               </div>
             </div>
 
+            {/* Large Start learning Deep Purple Button with White Text */}
             <button
               type="button"
               onClick={() => {
                 sound.playClick();
                 onStartQuest(nextQuest.id);
               }}
-              className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#4CC9A8] to-[#2DBE6C] text-[#1A1A2E] font-black text-base shadow-md hover:brightness-105 active:scale-98 transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[52px]"
+              className="w-full py-3.5 px-6 rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white font-black text-base shadow-[0_10px_24px_rgba(79,53,194,0.22)] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[52px]"
               style={{ fontFamily: "'Nunito', sans-serif" }}
             >
-              <span>{language === 'sw' ? 'ENDELEA NA SOMO' : 'CONTINUE LEARNING'}</span>
+              <span>{language === 'sw' ? 'ENDELEA NA SOMO' : 'START LEARNING'}</span>
               <span>➔</span>
             </button>
           </div>
@@ -108,16 +154,21 @@ export const Grade4StoryWorldHome: React.FC<Props> = ({
       )}
 
       {/* 3. Tall Illustrated Topic Cards in Two Columns */}
-      <div className="space-y-2">
-        <h3 className="text-sm font-black text-[#1A1A2E] uppercase tracking-wider px-1">
-          {language === 'sw' ? 'Maeneo ya Kujifunzia' : 'Curriculum Worlds'}
-        </h3>
+      <div className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <h3 className="text-sm font-black text-[#1A1A2E] uppercase tracking-wider flex items-center gap-2">
+            <span>🗺️</span>
+            <span>{language === 'sw' ? 'Dunia za Masomo ya CBC' : 'Curriculum Story Worlds'}</span>
+          </h3>
+          <span className="text-xs text-[#4A4A6A] font-semibold">Grade 4</span>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {subjects.map((subj, idx) => {
             const isSelected = subj.id === activeSubject?.id;
             const isKisw = subj.id.toLowerCase().includes('kisw');
-            const tileBg = isKisw ? '#4CC9A8' : G4_TILES[idx % G4_TILES.length];
+            // Kiswahili always #14A98A
+            const tileBg = isKisw ? '#14A98A' : G4_TILES[idx % G4_TILES.length];
             const sceneId = SCENE_MAP[idx % SCENE_MAP.length];
             const entrance = getTileEntrance(idx, '4', reducedMotion);
 
@@ -130,31 +181,48 @@ export const Grade4StoryWorldHome: React.FC<Props> = ({
                   sound.playClick();
                   onSelectSubject(subj.id);
                 }}
-                className={`rounded-[22px] overflow-hidden bg-white border transition-all cursor-pointer shadow-sm ${
-                  isSelected ? 'ring-3 ring-[#4CC9A8] shadow-md border-transparent' : 'border-[#E5DFD7] hover:shadow-md'
+                className={`rounded-[24px] overflow-hidden bg-white border transition-all cursor-pointer shadow-[0_10px_24px_rgba(79,53,194,0.10)] flex flex-col justify-between ${
+                  isSelected ? 'ring-3 ring-[#4F35C2] shadow-[0_10px_24px_rgba(79,53,194,0.22)] border-transparent' : 'border-[#DCC9AC] hover:border-[#4F35C2]'
                 }`}
               >
-                {/* Scene Snippet */}
-                <StorybookScene sceneId={sceneId} height={85} />
+                {/* 3-Layer Illustrated Scene Snippet with Parallax */}
+                <StorybookScene sceneId={sceneId} height={100} parallax />
 
-                <div className="p-4 space-y-2 bg-white">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="px-2.5 py-0.5 rounded-lg text-xs font-bold text-[#1A1A2E]"
-                      style={{ backgroundColor: tileBg }}
-                    >
-                      {language === 'sw' ? subj.title?.sw || subj.title?.en : subj.title?.en}
-                    </span>
-                    <SubjectIcon subject={subj.id} grade="4" size={20} />
+                <div className="p-4 space-y-2.5 bg-white -mt-2 relative z-10 flex-1 flex flex-col justify-between">
+                  <div>
+                    {/* Solid Label Chip at Bottom of Scene (Dark Text #1A1A2E) */}
+                    <div className="flex items-center justify-between">
+                      <span
+                        className="px-2.5 py-1 rounded-xl text-xs font-black text-[#1A1A2E] shadow-sm"
+                        style={{ backgroundColor: tileBg }}
+                      >
+                        {language === 'sw' ? subj.title?.sw || subj.title?.en : subj.title?.en}
+                      </span>
+                      <SubjectIcon subject={subj.id} grade="4" size={22} />
+                    </div>
+
+                    <p className="text-xs text-[#4A4A6A] font-medium line-clamp-2 mt-2 leading-relaxed">
+                      {subj.strands?.[0]?.title
+                        ? (language === 'sw' ? subj.strands[0].title.sw || subj.strands[0].title.en : subj.strands[0].title.en)
+                        : subj.description?.en || 'CBC Competencies & Quests'}
+                    </p>
                   </div>
 
-                  <p className="text-xs text-[#5B5973] font-medium line-clamp-1">
-                    {subj.strands?.[0]?.title ? (language === 'sw' ? subj.strands[0].title.sw || subj.strands[0].title.en : subj.strands[0].title.en) : 'CBC Quests'}
-                  </p>
-
-                  <div className="pt-1 flex items-center justify-between text-[11px] font-bold text-[#4CC9A8]">
-                    <span>{isSelected ? 'Selected' : 'Open World'}</span>
-                    <span>➔</span>
+                  {/* Topic Progress Bar & Action Indicator */}
+                  <div className="space-y-1.5 pt-2 border-t border-[#F6EBDD]">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#4A4A6A]">
+                      <span>{subj.strands?.length || 1} Strands</span>
+                      <span className="text-[#4F35C2]">{isSelected ? 'Active Quest' : 'Explore ➔'}</span>
+                    </div>
+                    <div className="w-full bg-[#EBDCC6] rounded-full h-1.5 overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${Math.min(100, ((idx + 2) * 22) % 100)}%`,
+                          backgroundColor: tileBg
+                        }}
+                      />
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -165,3 +233,4 @@ export const Grade4StoryWorldHome: React.FC<Props> = ({
     </div>
   );
 };
+

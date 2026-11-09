@@ -46,7 +46,13 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white flex items-center justify-center text-xl cursor-pointer transition-all active:scale-95 shadow-sm min-h-[44px] min-w-[44px]"
+          className={`w-11 h-11 flex items-center justify-center text-xl cursor-pointer transition-all active:scale-95 shadow-sm min-h-[44px] min-w-[44px] ${
+            grade === '3'
+              ? 'rounded-full bg-white border-2 border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFF1DC]'
+              : grade === '4'
+              ? 'rounded-[18px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] hover:bg-[#F6EBDD]'
+              : 'rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white'
+          }`}
           aria-label={language === 'sw' ? 'Rudi' : 'Back'}
         >
           ←
@@ -106,7 +112,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               })}
             </div>
           ) : grade === '4' ? (
-            /* Grade 4: Storybook Chapter Indicator */
+            /* Grade 4: Storybook Chapter & Footprint Path Indicator */
             <div
               role="progressbar"
               aria-valuemin={0}
@@ -115,13 +121,13 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               aria-label="Grade 4 Chapter Progress"
               className="space-y-1"
             >
-              <div className="flex items-center justify-between text-[11px] font-bold text-[#4CC9A8] px-1">
-                <span>📖 {language === 'sw' ? `Sura ya ${activeIndex || 1} kati ya 5` : `Chapter ${activeIndex || 1} of 5`}</span>
-                <span className="text-slate-400 font-medium">{progressPercent}%</span>
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#4F35C2] px-1">
+                <span>🐾 {language === 'sw' ? `Sura ${activeIndex || 1} ya 5` : `Chapter ${activeIndex || 1} of 5`}</span>
+                <span className="text-[#4A4A6A] font-medium">{progressPercent}%</span>
               </div>
-              <div className="w-full bg-slate-800/80 h-2 rounded-full overflow-hidden border border-[#4CC9A8]/20">
+              <div className="relative w-full bg-[#EBDCC6] h-2.5 rounded-full overflow-hidden border border-[#DCC9AC]">
                 <motion.div
-                  className="bg-[#4CC9A8] h-full rounded-full"
+                  className="bg-[#4F35C2] h-full rounded-full"
                   initial={false}
                   animate={{ width: `${progressPercent}%` }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
@@ -187,7 +193,13 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
         <button
           type="button"
           onClick={onSkip}
-          className="text-xs font-black tracking-wide text-amber-400 hover:text-amber-300 hover:underline cursor-pointer py-2 px-3 rounded-xl bg-amber-500/10 border border-amber-500/20 active:scale-95 transition-all min-h-[38px]"
+          className={`text-xs font-black tracking-wide cursor-pointer py-2 px-3 transition-all min-h-[38px] active:scale-95 ${
+            grade === '3'
+              ? 'text-[#5B3FD9] bg-[#FFE3BD] border border-[#E2CFAE] rounded-full hover:bg-[#FFE3BD]/80'
+              : grade === '4'
+              ? 'text-[#4F35C2] bg-[#EBDCC6] border border-[#DCC9AC] rounded-[14px] hover:bg-[#EBDCC6]/80'
+              : 'text-amber-400 hover:text-amber-300 hover:underline rounded-xl bg-amber-500/10 border border-amber-500/20'
+          }`}
         >
           {language === 'sw' ? 'Ruka' : 'Skip'}
         </button>

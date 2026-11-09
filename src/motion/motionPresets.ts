@@ -39,7 +39,7 @@ export const GRADE_MOTION_PERSONALITIES: Record<GradeTheme, MotionPersonality> =
     ease: [0.16, 1, 0.3, 1], // Smooth gentle float
     stiffness: 300,
     damping: 26,
-    useConfetti: true,
+    useConfetti: false, // Storybook constraint: gentle ease-out, no loud confetti
   },
   '5': {
     grade: '5',
@@ -213,19 +213,18 @@ export function getPulseAnimation(reducedMotion = false) {
 
 /**
  * Triggers particle celebration (confetti) respecting grade personality:
- * - Grades 3, 4, 5: colorful burst in Kenyan & grade palette
+ * - Grades 3, 5: colorful burst in Kenyan & grade palette
+ * - Grade 4: gentle storybook (no loud confetti)
  * - Grade 6: STRICTLY ZERO CONFETTI (subtle clean progress checkmark only)
  */
 export function triggerGradeCelebration(grade: GradeTheme = '3', reducedMotion = false) {
-  if (reducedMotion || grade === '6') {
-    return; // Grade 6 uses subtle clean checkmark, no confetti
+  if (reducedMotion || grade === '6' || grade === '4') {
+    return; // Grade 4 uses gentle storybook sparkles, Grade 6 uses clean checkmark
   }
 
   try {
     const colors = grade === '5'
       ? ['#E9442F', '#F5C437', '#6CC1E8', '#8F8CFF', '#3CCFA4']
-      : grade === '4'
-      ? ['#4CC9A8', '#FFA85C', '#8F8CFF', '#F59AA0', '#FFC93C']
       : ['#6C5CE7', '#FFA24D', '#FFC93C', '#2DBE6C', '#FF5A6E', '#3CCFA4'];
 
     confetti({

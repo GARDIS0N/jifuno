@@ -69,7 +69,7 @@ export function getCurrentGradeTheme(): GradeTheme {
  */
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
   '3': '#5B3FD9',
-  '4': '#6C5CE7',
+  '4': '#4F35C2',
   '5': '#6C5CE7',
   '6': '#5B4FD1',
 };
@@ -189,15 +189,15 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         isGrade6: false,
         mascotName: 'Mbweha the Fox',
         hasMascot: true,
-        fontDisplay: 'Nunito, sans-serif',
-        fontBody: 'Nunito, sans-serif',
-        radiusCard: '24px',
-        radiusTile: '22px',
-        radiusButton: '20px',
+        fontDisplay: "'Nunito', 'Quicksand', sans-serif",
+        fontBody: "'Nunito', sans-serif",
+        radiusCard: '22px',
+        radiusTile: '24px',
+        radiusButton: '18px',
         borderWidth: '0px',
         borderLine: 'transparent',
-        shadowCard: '0 8px 24px -4px rgba(108, 92, 231, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04)',
-        shadowTile: '0 6px 16px -3px rgba(76, 201, 168, 0.2)',
+        shadowCard: '0 10px 24px rgba(79, 53, 194, 0.18)',
+        shadowTile: '0 10px 24px rgba(79, 53, 194, 0.18)',
         motionSpeed: 1.0,
         motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
       };

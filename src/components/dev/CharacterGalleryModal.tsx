@@ -14,9 +14,12 @@ const KASUKU_MOODS: { mood: KasukuMood; label: string; sampleText: string }[] = 
 ];
 
 const MBWEHA_MOODS: { mood: MbwehaMood; label: string; sampleText: string }[] = [
-  { mood: 'calm', label: 'Calm / Grounded', sampleText: 'Niko hapa kusaidia.' },
-  { mood: 'waving', label: 'Waving / Welcoming', sampleText: 'Karibu msafiri!' },
-  { mood: 'peeking', label: 'Peeking Over Card', sampleText: 'Tuko tayari?' }
+  { mood: 'calm', label: 'Calm / Grounded (Idle)', sampleText: 'Niko hapa kusaidia.' },
+  { mood: 'waving', label: 'Waving (Welcome / Hello)', sampleText: 'Karibu msafiri!' },
+  { mood: 'peeking', label: 'Peeking (Over Cards / Horizon)', sampleText: 'Tuko tayari?' },
+  { mood: 'thinking', label: 'Thinking (Clues / Lessons)', sampleText: 'Hebu tusome kwa makini...' },
+  { mood: 'cheering', label: 'Cheering (Quest Complete / Win)', sampleText: 'Hongera sana! Umefaulu!' },
+  { mood: 'curious', label: 'Curious (Quests / Exploration)', sampleText: 'Kuna nini hapa?' }
 ];
 
 interface Props {
@@ -24,10 +27,11 @@ interface Props {
 }
 
 export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
-  const [bgStyle, setBgStyle] = useState<'sand' | 'dark' | 'white'>('sand');
+  const [bgStyle, setBgStyle] = useState<'sand' | 'parchment' | 'dark' | 'white'>('parchment');
 
   const bgClasses = {
     sand: 'bg-[#FFF1DC] text-[#1A1A2E]',
+    parchment: 'bg-[#F6EBDD] text-[#1A1A2E]',
     dark: 'bg-[#0F172A] text-white',
     white: 'bg-white text-slate-900'
   };
@@ -60,6 +64,15 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 }`}
               >
                 Warm Sand (#FFF1DC)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBgStyle('parchment')}
+                className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
+                  bgStyle === 'parchment' ? 'bg-[#4F35C2] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                }`}
+              >
+                Parchment (#F6EBDD)
               </button>
               <button
                 type="button"
@@ -150,12 +163,12 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
         <section className="space-y-4 mb-10">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-black flex items-center gap-2">
-              <span>Mbweha The Fox</span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#E98024] text-slate-950 font-black">
+              <span>Mbweha The Bat-Eared Fox</span>
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#4F35C2] text-white font-black">
                 Grade 4 Official Companion
               </span>
             </h2>
-            <span className="text-xs opacity-60 font-mono font-bold">Size: 180px • Key Moods</span>
+            <span className="text-xs opacity-60 font-mono font-bold">Size: 140px • All 6 Story Moods • Scarf #4F35C2</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -164,10 +177,10 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 key={mood}
                 className="p-5 rounded-3xl bg-white/40 dark:bg-black/30 border border-current/15 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow"
               >
-                <div className="min-h-[220px] flex items-center justify-center">
+                <div className="min-h-[180px] flex items-center justify-center">
                   <Mbweha
                     mood={mood}
-                    size={180}
+                    size={140}
                     speechText={sampleText}
                   />
                 </div>

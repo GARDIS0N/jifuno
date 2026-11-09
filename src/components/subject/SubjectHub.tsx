@@ -15,6 +15,8 @@ import { ParentStreamModal, getStreamPreferences } from '../parent/ParentStreamM
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
 import { CurriculumIcon } from '../common/CurriculumIcon.js';
 import { Kasuku } from '../mascot/Kasuku.js';
+import { Mbweha } from '../mascot/Mbweha.js';
+import { StorybookScene } from '../illustrations/StorybookScenes.js';
 
 interface Props {
   gradeId: string;
@@ -51,6 +53,7 @@ export const SubjectHub: React.FC<Props> = ({
   }, [gradeId]);
 
   const isG3 = gradeId === 'grade-3' || grade?.id === 'grade-3';
+  const isG4 = gradeId === 'grade-4' || grade?.id === 'grade-4';
 
   // Search results if query active
   const searchResults = useMemo(() => {
@@ -149,6 +152,8 @@ export const SubjectHub: React.FC<Props> = ({
             className={`w-full pl-10 pr-4 py-2.5 text-xs md:text-sm font-semibold focus:outline-none transition-colors ${
               isG3
                 ? 'bg-white border-2 border-[#E2CFAE] rounded-full text-[#1A1A2E] placeholder-[#4A4A6A] focus:border-[#5B3FD9] focus:ring-2 focus:ring-[#5B3FD9]/20 shadow-sm'
+                : isG4
+                ? 'bg-white border-2 border-[#DCC9AC] rounded-[18px] text-[#1A1A2E] placeholder-[#4A4A6A] focus:border-[#4F35C2] focus:ring-2 focus:ring-[#4F35C2]/20 shadow-sm'
                 : 'bg-slate-950/90 border border-emerald-900/80 rounded-2xl text-white placeholder-gray-500 focus:border-emerald-400'
             }`}
           />
@@ -166,7 +171,11 @@ export const SubjectHub: React.FC<Props> = ({
         {/* Filters & Parent Stream Button */}
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
           <div className={`p-1 flex items-center gap-1 border ${
-            isG3 ? 'bg-[#FFE3BD] border-[#E2CFAE] rounded-full' : 'bg-slate-950/90 border-emerald-900/80 rounded-2xl'
+            isG3
+              ? 'bg-[#FFE3BD] border-[#E2CFAE] rounded-full'
+              : isG4
+              ? 'bg-[#EBDCC6] border-[#DCC9AC] rounded-[18px]'
+              : 'bg-slate-950/90 border-emerald-900/80 rounded-2xl'
           }`}>
             <button
               type="button"
@@ -179,6 +188,10 @@ export const SubjectHub: React.FC<Props> = ({
                   ? filter === 'ALL'
                     ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
                     : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
+                  : isG4
+                  ? filter === 'ALL'
+                    ? 'bg-[#4F35C2] text-white shadow-sm rounded-[14px]'
+                    : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-[14px]'
                   : filter === 'ALL'
                   ? 'bg-emerald-500 text-slate-950 shadow-sm rounded-xl'
                   : 'text-gray-400 hover:text-white rounded-xl'
@@ -197,6 +210,10 @@ export const SubjectHub: React.FC<Props> = ({
                   ? filter === 'RECOMMENDED'
                     ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
                     : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
+                  : isG4
+                  ? filter === 'RECOMMENDED'
+                    ? 'bg-[#4F35C2] text-white shadow-sm rounded-[14px]'
+                    : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-[14px]'
                   : filter === 'RECOMMENDED'
                   ? 'bg-emerald-500 text-slate-950 shadow-sm rounded-xl'
                   : 'text-gray-400 hover:text-white rounded-xl'
@@ -215,6 +232,10 @@ export const SubjectHub: React.FC<Props> = ({
                   ? filter === 'PRACTICE'
                     ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
                     : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
+                  : isG4
+                  ? filter === 'PRACTICE'
+                    ? 'bg-[#4F35C2] text-white shadow-sm rounded-[14px]'
+                    : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-[14px]'
                   : filter === 'PRACTICE'
                   ? 'bg-emerald-500 text-slate-950 shadow-sm rounded-xl'
                   : 'text-gray-400 hover:text-white rounded-xl'
@@ -234,6 +255,8 @@ export const SubjectHub: React.FC<Props> = ({
             className={`p-2.5 border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
               isG3
                 ? 'rounded-full bg-white border-[#E2CFAE] text-[#1A1A2E] hover:border-[#5B3FD9]'
+                : isG4
+                ? 'rounded-[18px] bg-white border-[#DCC9AC] text-[#1A1A2E] hover:border-[#4F35C2]'
                 : 'rounded-2xl bg-slate-950/90 border-emerald-900/80 hover:border-emerald-600 text-emerald-300'
             }`}
           >
@@ -248,17 +271,19 @@ export const SubjectHub: React.FC<Props> = ({
         <div className={`p-5 space-y-3 border-2 ${
           isG3
             ? 'bg-white border-[#E2CFAE] rounded-3xl text-[#1A1A2E] shadow-sm'
+            : isG4
+            ? 'bg-white border-[#DCC9AC] rounded-[22px] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.12)]'
             : 'bg-slate-950/90 border-emerald-900/80 rounded-3xl'
         }`}>
           <div className={`flex items-center justify-between text-xs font-bold border-b pb-2 ${
-            isG3 ? 'border-[#E2CFAE] text-[#5B3FD9]' : 'border-emerald-900/60 text-emerald-300'
+            isG3 ? 'border-[#E2CFAE] text-[#5B3FD9]' : isG4 ? 'border-[#DCC9AC] text-[#4F35C2]' : 'border-emerald-900/60 text-emerald-300'
           }`}>
             <span>Search Results for "{searchQuery}" ({searchResults.length} matches)</span>
-            <span className={isG3 ? 'text-[#4A4A6A]' : 'text-gray-400'}>Curriculum Grade: {grade.name.en}</span>
+            <span className={isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}>Curriculum Grade: {grade.name.en}</span>
           </div>
 
           {searchResults.length === 0 ? (
-            <p className={`text-xs py-4 text-center ${isG3 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+            <p className={`text-xs py-4 text-center ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
               No matching CBC quests or topics found. Try "Fractions", "Hali ya Hewa", or "Seedlings".
             </p>
           ) : (
@@ -269,17 +294,19 @@ export const SubjectHub: React.FC<Props> = ({
                   className={`p-3 rounded-2xl flex items-center justify-between gap-3 transition-colors border ${
                     isG3
                       ? 'bg-[#FFF1DC] border-[#E2CFAE] hover:border-[#5B3FD9] text-[#1A1A2E]'
+                      : isG4
+                      ? 'bg-[#F6EBDD] border-[#DCC9AC] hover:border-[#4F35C2] text-[#1A1A2E] rounded-[18px]'
                       : 'bg-slate-900/90 border-emerald-900/60 hover:border-emerald-500/80 text-white'
                   }`}
                 >
                   <div className="truncate">
-                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG3 ? 'text-[#5B3FD9]' : 'text-emerald-400'}`}>
+                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG3 ? 'text-[#5B3FD9]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-400'}`}>
                       <CurriculumIcon name={result.subject.icon} size={15} />
                       <span>{result.subject.title.en}</span>
                       <span className="opacity-50">•</span>
-                      <span className={`truncate ${isG3 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>{result.subStrand.title.en}</span>
+                      <span className={`truncate ${isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>{result.subStrand.title.en}</span>
                     </div>
-                    <div className={`text-xs font-bold mt-0.5 truncate ${isG3 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                    <div className={`text-xs font-bold mt-0.5 truncate ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
                       {result.quest.title.en}
                     </div>
                   </div>
@@ -287,8 +314,12 @@ export const SubjectHub: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={() => handleQuestStart(result.quest.id)}
-                    className={`px-3 py-1.5 rounded-full font-black text-xs shrink-0 cursor-pointer ${
-                      isG3 ? 'bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-sm' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl'
+                    className={`px-3 py-1.5 font-black text-xs shrink-0 cursor-pointer ${
+                      isG3
+                        ? 'bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-sm rounded-full'
+                        : isG4
+                        ? 'bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.18)] rounded-[14px]'
+                        : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl'
                     }`}
                   >
                     Play ➔
@@ -300,60 +331,101 @@ export const SubjectHub: React.FC<Props> = ({
         </div>
       )}
 
-      {/* Adaptive Recommendation Banner if available */}
+      {/* Adaptive Recommendation Banner / Story World Hero */}
       {recommendedQuest && filter !== 'PRACTICE' && !searchQuery && (
         <motion.div
           initial={reducedMotion ? {} : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={reducedMotion ? { duration: 0 } : springTransition}
-          className={`p-4 md:p-5 border-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xl ${
+          className={`border-2 shadow-xl overflow-hidden ${
             isG3
-              ? 'rounded-[28px] bg-[#FFE3BD] border-[#FF8A1F] text-[#1A1A2E]'
-              : 'rounded-3xl bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-slate-950 border-emerald-500/60'
+              ? 'p-4 md:p-5 rounded-[28px] bg-[#FFE3BD] border-[#FF8A1F] text-[#1A1A2E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
+              : isG4
+              ? 'rounded-[22px] bg-white border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.18)] flex flex-col'
+              : 'p-4 md:p-5 rounded-3xl bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-slate-950 border-emerald-500/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
           }`}
         >
-          <div className="flex items-center gap-3.5">
-            {isG3 ? (
-              <div className="shrink-0 -my-2">
-                <Kasuku mood="happy" size={72} />
+          {isG4 ? (
+            <div className="w-full flex flex-col">
+              <div className="relative">
+                <StorybookScene sceneId="mtkenya" height={130} parallax waveColor="#FFFFFF" />
+                <div className="absolute -bottom-2 right-4 z-10 pointer-events-none">
+                  <Mbweha mood="curious" size={88} />
+                </div>
               </div>
-            ) : (
-              <div className="w-12 h-12 rounded-2xl bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-2xl shrink-0 text-amber-300">
-                <CurriculumIcon name={recommendedQuest.subject.icon} size={24} />
+              <div className="p-4 sm:p-5 pt-1 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#14A98A] text-[#1A1A2E]">
+                      🐾 Mbweha's Story Trail
+                    </span>
+                    <span className="text-xs font-bold text-[#4F35C2]">
+                      {recommendedQuest.subject.title.en} • {recommendedQuest.strand.title.en}
+                    </span>
+                  </div>
+                  <h4 className="text-base sm:text-lg font-black text-[#1A1A2E]">
+                    {recommendedQuest.quest.title.en} ({recommendedQuest.quest.title.sw})
+                  </h4>
+                  <p className="text-xs text-[#4A4A6A] font-medium line-clamp-1">
+                    {recommendedQuest.quest.storyContext.en}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleQuestStart(recommendedQuest.quest.id)}
+                  className="w-full sm:w-auto px-6 py-3 font-black text-xs uppercase tracking-wide rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)] shrink-0 cursor-pointer flex items-center justify-center gap-2 min-h-[48px] transition-all"
+                >
+                  <span>ENDELEA NA SAFARI</span>
+                  <span>➔</span>
+                </button>
               </div>
-            )}
-            <div>
-              <div className="flex items-center gap-2">
-                <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                  isG3 ? 'bg-[#FF8A1F] text-[#1A1A2E]' : 'bg-amber-400 text-slate-950 rounded-md'
-                }`}>
-                  {isG3 ? "Kasuku's Pick" : "Rafiki's Pick"}
-                </span>
-                <span className={`text-xs font-bold ${isG3 ? 'text-[#5B3FD9]' : 'text-emerald-300'}`}>
-                  {recommendedQuest.subject.title.en} • {recommendedQuest.strand.title.en}
-                </span>
-              </div>
-              <h4 className={`text-sm md:text-base font-black mt-0.5 ${isG3 ? 'text-[#1A1A2E]' : 'text-white'}`}>
-                {recommendedQuest.quest.title.en} ({recommendedQuest.quest.title.sw})
-              </h4>
-              <p className={`text-[11px] line-clamp-1 ${isG3 ? 'text-[#4A4A6A] font-medium' : 'text-gray-300'}`}>
-                {recommendedQuest.quest.storyContext.en}
-              </p>
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="flex items-center gap-3.5">
+                {isG3 ? (
+                  <div className="shrink-0 -my-2">
+                    <Kasuku mood="happy" size={72} />
+                  </div>
+                ) : (
+                  <div className="w-12 h-12 rounded-2xl bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-2xl shrink-0 text-amber-300">
+                    <CurriculumIcon name={recommendedQuest.subject.icon} size={24} />
+                  </div>
+                )}
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
+                      isG3 ? 'bg-[#FF8A1F] text-[#1A1A2E]' : 'bg-amber-400 text-slate-950 rounded-md'
+                    }`}>
+                      {isG3 ? "Kasuku's Pick" : "Rafiki's Pick"}
+                    </span>
+                    <span className={`text-xs font-bold ${isG3 ? 'text-[#5B3FD9]' : 'text-emerald-300'}`}>
+                      {recommendedQuest.subject.title.en} • {recommendedQuest.strand.title.en}
+                    </span>
+                  </div>
+                  <h4 className={`text-sm md:text-base font-black mt-0.5 ${isG3 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                    {recommendedQuest.quest.title.en} ({recommendedQuest.quest.title.sw})
+                  </h4>
+                  <p className={`text-[11px] line-clamp-1 ${isG3 ? 'text-[#4A4A6A] font-medium' : 'text-gray-300'}`}>
+                    {recommendedQuest.quest.storyContext.en}
+                  </p>
+                </div>
+              </div>
 
-          <button
-            type="button"
-            onClick={() => handleQuestStart(recommendedQuest.quest.id)}
-            className={`w-full sm:w-auto px-6 py-3 font-black text-xs tracking-wide shadow-md transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5 ${
-              isG3
-                ? 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/30 min-h-[48px]'
-                : 'rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950'
-            }`}
-          >
-            <span>{isG3 ? 'ANZA SASA' : 'CONTINUE QUEST'}</span>
-            <span>🚀</span>
-          </button>
+              <button
+                type="button"
+                onClick={() => handleQuestStart(recommendedQuest.quest.id)}
+                className={`w-full sm:w-auto px-6 py-3 font-black text-xs tracking-wide shadow-md transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5 ${
+                  isG3
+                    ? 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/30 min-h-[48px]'
+                    : 'rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950'
+                }`}
+              >
+                <span>{isG3 ? 'ANZA SASA' : 'CONTINUE QUEST'}</span>
+                <span>🚀</span>
+              </button>
+            </>
+          )}
         </motion.div>
       )}
 
@@ -376,6 +448,10 @@ export const SubjectHub: React.FC<Props> = ({
                   ? isPlaceholder
                     ? 'rounded-[28px] border-2 border-dashed border-[#E2CFAE] bg-white/80 opacity-75 text-[#1A1A2E]'
                     : 'rounded-[28px] border-2 border-[#E2CFAE] hover:border-[#5B3FD9] bg-white text-[#1A1A2E] shadow-sm hover:shadow-md'
+                  : isG4
+                  ? isPlaceholder
+                    ? 'rounded-[22px] border-2 border-dashed border-[#DCC9AC] bg-white/80 opacity-75 text-[#1A1A2E]'
+                    : 'rounded-[22px] border-2 border-[#DCC9AC] hover:border-[#4F35C2] bg-white text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.10)] hover:shadow-[0_10px_24px_rgba(79,53,194,0.18)]'
                   : isPlaceholder
                     ? 'rounded-3xl border-2 border-dashed border-gray-700/80 bg-slate-950/80 opacity-75 shadow-lg'
                     : 'rounded-3xl border-2 border-emerald-900/60 hover:border-emerald-500/60 hover:shadow-emerald-950/40 bg-slate-950/80 shadow-lg'
@@ -387,7 +463,7 @@ export const SubjectHub: React.FC<Props> = ({
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl ${
-                        isG3 ? 'border-2 text-[#1A1A2E] shadow-sm' : 'border shadow-inner text-white'
+                        isG3 || isG4 ? 'border-2 text-[#1A1A2E] shadow-sm' : 'border shadow-inner text-white'
                       }`}
                       style={{
                         backgroundColor: `${subject.color}20`,
@@ -400,12 +476,14 @@ export const SubjectHub: React.FC<Props> = ({
                       <h4 className={`text-sm font-black transition-colors ${
                         isG3
                           ? 'text-[#1A1A2E] group-hover:text-[#5B3FD9]'
+                          : isG4
+                          ? 'text-[#1A1A2E] group-hover:text-[#4F35C2]'
                           : 'text-white group-hover:text-emerald-300'
                       }`}>
                         {subject.title.en}
                       </h4>
                       <p className={`text-xs font-semibold ${
-                        isG3 ? 'text-[#4A4A6A]' : 'text-emerald-400/80 font-medium'
+                        isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-emerald-400/80 font-medium'
                       }`}>
                         {subject.title.sw}
                       </p>
@@ -416,7 +494,7 @@ export const SubjectHub: React.FC<Props> = ({
                   <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
                     <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                       <path
-                        className={isG3 ? 'text-[#FFE3BD]' : 'text-slate-800'}
+                        className={isG3 ? 'text-[#FFE3BD]' : isG4 ? 'text-[#EBDCC6]' : 'text-slate-800'}
                         strokeWidth="3.5"
                         stroke="currentColor"
                         fill="none"
@@ -432,7 +510,7 @@ export const SubjectHub: React.FC<Props> = ({
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                     </svg>
-                    <span className={`absolute text-[10px] font-black ${isG3 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                    <span className={`absolute text-[10px] font-black ${isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
                       {progressPercent}%
                     </span>
                   </div>
@@ -440,19 +518,19 @@ export const SubjectHub: React.FC<Props> = ({
 
                 {/* Subtitle / Description */}
                 <p className={`text-xs mt-3 line-clamp-2 leading-relaxed ${
-                  isG3 ? 'text-[#4A4A6A]' : 'text-gray-400'
+                  isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
                 }`}>
                   {subject.description.en}
                 </p>
               </div>
 
               {/* Status and Action Buttons */}
-              <div className={`space-y-3 pt-2 border-t ${isG3 ? 'border-[#E2CFAE]' : 'border-emerald-950'}`}>
+              <div className={`space-y-3 pt-2 border-t ${isG3 ? 'border-[#E2CFAE]' : isG4 ? 'border-[#DCC9AC]' : 'border-emerald-950'}`}>
                 <div className={`flex items-center justify-between text-[11px] font-medium ${
-                  isG3 ? 'text-[#4A4A6A]' : 'text-gray-400'
+                  isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
                 }`}>
                   <span>
-                    {subject.strands.length} {subject.strands.length === 1 ? 'Strand' : 'Strands'}
+                    🐾 {subject.strands.length} {subject.strands.length === 1 ? 'Strand' : 'Strands'}
                   </span>
                   <span>
                     {stats.completedCount}/{stats.totalQuests} {stats.totalQuests === 1 ? 'Quest' : 'Quests'}
@@ -461,6 +539,8 @@ export const SubjectHub: React.FC<Props> = ({
                     <span className={`text-[10px] px-2 py-0.5 font-bold ${
                       isG3
                         ? 'bg-[#FFE3BD] text-[#1A1A2E] rounded-full'
+                        : isG4
+                        ? 'bg-[#EBDCC6] text-[#4F35C2] rounded-full'
                         : 'bg-slate-800 text-amber-300 rounded-md'
                     }`}>
                       Optional
@@ -478,6 +558,8 @@ export const SubjectHub: React.FC<Props> = ({
                     className={`py-2.5 px-3 font-bold text-xs transition-all cursor-pointer text-center ${
                       isG3
                         ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
+                        : isG4
+                        ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
                         : 'rounded-xl border border-emerald-800/80 hover:bg-emerald-950/60 text-emerald-200'
                     }`}
                   >
@@ -497,6 +579,8 @@ export const SubjectHub: React.FC<Props> = ({
                     className={`py-2.5 px-3 font-black text-xs transition-all shadow-md cursor-pointer text-center disabled:opacity-40 disabled:cursor-not-allowed ${
                       isG3
                         ? 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/20'
+                        : isG4
+                        ? 'rounded-[16px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
                         : 'rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950'
                     }`}
                   >

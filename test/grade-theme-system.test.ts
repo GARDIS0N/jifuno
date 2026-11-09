@@ -70,12 +70,16 @@ runTest('Grade 3 palette matches approved specifications', () => {
 
 runTest('Grade 4 palette matches approved specifications', () => {
   assert(cssContent.includes('html[data-grade="4"]'), 'Grade 4 selector must exist');
-  assert(cssContent.includes('--accent: #FFA85C;'), 'Grade 4 accent must be #FFA85C');
-  assert(cssContent.includes('--background: #FBF7F2;'), 'Grade 4 background must be #FBF7F2');
-  assert(cssContent.includes('--tile-1: #F59AA0;'), 'Grade 4 Tile 1 must be #F59AA0');
-  assert(cssContent.includes('--tile-2: #4CC9A8;'), 'Grade 4 Tile 2 must be #4CC9A8');
-  assert(cssContent.includes('--tile-3: #FFA85C;'), 'Grade 4 Tile 3 must be #FFA85C');
-  assert(cssContent.includes('--tile-5: #F2677A;'), 'Grade 4 Tile 5 must be #F2677A');
+  assert(cssContent.includes('--primary: #4F35C2;'), 'Grade 4 primary must be #4F35C2');
+  assert(cssContent.includes('--primary-dark: #35238F;'), 'Grade 4 primary-dark must be #35238F');
+  assert(cssContent.includes('--secondary: #0E9F8E;'), 'Grade 4 secondary must be #0E9F8E');
+  assert(cssContent.includes('--background: #F6EBDD;'), 'Grade 4 background must be #F6EBDD');
+  assert(cssContent.includes('--surface: #EBDCC6;'), 'Grade 4 surface must be #EBDCC6');
+  assert(cssContent.includes('--tile-1: #E8707A;'), 'Grade 4 Tile 1 must be #E8707A');
+  assert(cssContent.includes('--tile-2: #14A98A;'), 'Grade 4 Tile 2 must be #14A98A');
+  assert(cssContent.includes('--tile-3: #F28C28;'), 'Grade 4 Tile 3 must be #F28C28');
+  assert(cssContent.includes('--tile-4: #6F6AF0;'), 'Grade 4 Tile 4 must be #6F6AF0');
+  assert(cssContent.includes('--tile-5: #E04860;'), 'Grade 4 Tile 5 must be #E04860');
 });
 
 runTest('Grade 5 palette matches approved specifications', () => {

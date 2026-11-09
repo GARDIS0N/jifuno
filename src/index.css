@@ -111,77 +111,85 @@ html[data-grade="4"] {
   --grade-id: "4";
 
   /* Core Palette */
-  --primary: #6C5CE7;
-  --primary-dark: #5A4BD8;
-  --secondary: #6C5CE7;
-  --accent: #FFA85C;
-  --reward: #FFC93C;
-  --success: #2DBE6C;
-  --error: #FF5A6E;
-  --background: #FBF7F2;
+  --primary: #4F35C2;
+  --primary-dark: #35238F;
+  --secondary: #0E9F8E;
+  --accent: #F28C28;
+  --reward: #F2A900;
+  --success: #1E9E52;
+  --error: #D92D45;
+  --background: #F6EBDD; /* warm parchment */
+  --surface: #EBDCC6;
   --card: #FFFFFF;
   --text: #1A1A2E;
   --foreground: #1A1A2E;
-  --text-muted: #5B5973;
-  --line: #E5DFD7;
+  --text-muted: #4A4A6A;
+  --line: #DCC9AC;
 
   /* Learning Activity Tiles */
-  --tile-1: #F59AA0;
-  --tile-2: #4CC9A8;
-  --tile-3: #FFA85C;
-  --tile-4: #8F8CFF;
-  --tile-5: #F2677A;
+  --tile-1: #E8707A; /* rose */
+  --tile-2: #14A98A; /* teal, Kiswahili always */
+  --tile-3: #F28C28; /* amber */
+  --tile-4: #6F6AF0; /* periwinkle */
+  --tile-5: #E04860; /* coral */
+
+  /* Deep Scene Gradients (for storybook hero panels) */
+  --scene-dusk-from: #2A1B6E;
+  --scene-dusk-to: #4F35C2;
+  --scene-savannah-from: #C2410C;
+  --scene-savannah-to: #F59E0B;
+  --scene-lake-from: #0B6E6E;
+  --scene-lake-to: #14A98A;
 
   /* Semantic UI Tokens */
-  --surface: #F4EFE8;
-  --surface-hover: #EAE4DC;
-  --muted: #EDE7DF;
-  --muted-foreground: #5B5973;
-  --border: #E5DFD7;
+  --surface-hover: #E3D1B8;
+  --muted: #EBDCC6;
+  --muted-foreground: #4A4A6A;
+  --border: #DCC9AC;
   --input: #FFFFFF;
-  --ring: #6C5CE7;
+  --ring: #4F35C2;
   --success-foreground: #FFFFFF;
   --error-foreground: #FFFFFF;
-  --reward-foreground: #1A1A2E;
+  --reward-foreground: #1A1A2E; /* Mandatory WCAG AA: Dark text on #F2A900 */
 
   /* Charts */
-  --chart-1: #FFA85C;
-  --chart-2: #6C5CE7;
-  --chart-3: #4CC9A8;
+  --chart-1: #F28C28;
+  --chart-2: #4F35C2;
+  --chart-3: #14A98A;
 
   /* Subject Identity: Kiswahili MUST retain its teal identity across all grades */
-  --subject-kiswahili: #0D9488;
-  --subject-kiswahili-light: #14B8A6;
-  --subject-kiswahili-dark: #0F766E;
-  --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
-  --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
+  --subject-kiswahili: #14A98A;
+  --subject-kiswahili-light: #20D4A7;
+  --subject-kiswahili-dark: #0B6E6E;
+  --subject-kiswahili-bg: rgba(20, 169, 138, 0.14);
+  --subject-kiswahili-border: rgba(20, 169, 138, 0.4);
 
-  /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
-  --radius-card: 24px;
-  --radius-tile: 22px;
-  --radius-button: 20px;
+  /* Typography, Shape, Border, Shadow & Motion Tokens */
+  --radius-card: 22px;
+  --radius-tile: 24px;
+  --radius-button: 18px;
   --border-width: 0px;
   --border-line: transparent;
-  --shadow-card: 0 8px 24px -4px rgba(108, 92, 231, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
-  --shadow-tile: 0 6px 16px -3px rgba(76, 201, 168, 0.2);
-  --font-display: 'Nunito', sans-serif;
+  --shadow-card: 0 10px 24px rgba(79, 53, 194, 0.18);
+  --shadow-tile: 0 10px 24px rgba(79, 53, 194, 0.18);
+  --font-display: 'Nunito', 'Quicksand', sans-serif;
   --font-body: 'Nunito', sans-serif;
   --motion-speed: 1.0;
   --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Legacy Mappings */
   --color-primary: var(--primary);
-  --color-primary-hover: #5A4BD8;
-  --color-dark-accent: #4B3FAD;
+  --color-primary-hover: var(--primary-dark);
+  --color-dark-accent: var(--primary-dark);
   --color-light-tint: var(--surface);
   --color-text: var(--text);
-  --color-text-muted: var(--muted-foreground);
+  --color-text-muted: var(--text-muted);
   --color-bg: var(--background);
-  --color-header-bg: rgba(251, 247, 242, 0.95);
+  --color-header-bg: #2A1B6E;
   --color-card-bg: var(--card);
   --color-card-hover: var(--surface);
-  --color-border: var(--border);
-  --color-border-subtle: rgba(108, 92, 231, 0.15);
+  --color-border: var(--line);
+  --color-border-subtle: rgba(79, 53, 194, 0.15);
   --color-user-bubble: var(--primary);
   --color-user-text: #FFFFFF;
   --color-assistant-bubble: #FFFFFF;

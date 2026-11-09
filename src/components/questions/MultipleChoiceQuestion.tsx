@@ -21,6 +21,14 @@ const GRADE_3_CIRCLE_COLORS = [
   'bg-[#FF4D6A] text-[#1A1A2E]'  // E+: Coral (tile-5)
 ];
 
+const GRADE_4_CIRCLE_COLORS = [
+  'bg-[#E8707A] text-[#1A1A2E]', // A: Rose (tile-1)
+  'bg-[#14A98A] text-[#1A1A2E]', // B: Teal (tile-2, Kiswahili)
+  'bg-[#F28C28] text-[#1A1A2E]', // C: Amber (tile-3)
+  'bg-[#6F6AF0] text-[#1A1A2E]', // D: Periwinkle (tile-4)
+  'bg-[#E04860] text-[#1A1A2E]'  // E+: Coral (tile-5)
+];
+
 export const MultipleChoiceQuestion: React.FC<Props> = ({
   question,
   selectedAnswer,
@@ -41,6 +49,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
   }, [question.options, effectiveAttemptId, question.id, question.type]);
 
   const isG3 = gradeUI.isGrade3;
+  const isG4 = gradeUI.isGrade4;
 
   return (
     <div className="w-full space-y-4">
@@ -49,6 +58,8 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
           className={
             isG3
               ? 'bg-[#FFE3BD] border-2 border-[#E2CFAE] rounded-2xl p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
+              : isG4
+              ? 'bg-[#EBDCC6] border border-[#DCC9AC] rounded-[18px] p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
               : 'bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2'
           }
         >
@@ -59,7 +70,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
 
       <h3
         className={
-          isG3
+          isG3 || isG4
             ? 'text-xl md:text-2xl font-black text-[#1A1A2E] leading-snug font-display'
             : 'text-xl md:text-2xl font-black text-white leading-snug'
         }
@@ -104,7 +115,39 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
             );
           }
 
-          // Grades 4, 5, 6: Preserve existing styles exactly
+          if (isG4) {
+            // Grade 4: Large rounded rows (rounded-[20px], min 58px) with colored letter chips, gentle depress feel
+            const circleColor = GRADE_4_CIRCLE_COLORS[idx % GRADE_4_CIRCLE_COLORS.length];
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={disabled}
+                onClick={() => {
+                  sound.playClick();
+                  onSelectAnswer(opt.id);
+                }}
+                className={`flex items-center gap-3.5 p-4 rounded-[20px] border-2 text-left font-bold transition-all duration-150 transform active:translate-y-0.5 active:scale-[0.99] min-h-[58px] ${
+                  isSelected
+                    ? 'border-[#4F35C2] bg-[#EBDCC6] text-[#1A1A2E] shadow-sm ring-3 ring-[#4F35C2]/20'
+                    : 'border-[#DCC9AC] bg-white text-[#1A1A2E] shadow-sm hover:border-[#4F35C2] hover:bg-[#EBDCC6]/30'
+                } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
+              >
+                <div
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm shrink-0 shadow-sm transition-transform duration-100 ${circleColor}`}
+                >
+                  {letter}
+                </div>
+                <div className="flex-1">
+                  <span className="text-base sm:text-lg font-bold text-[#1A1A2E] leading-snug">
+                    <VocabularyExplainer text={opt.text} />
+                  </span>
+                </div>
+              </button>
+            );
+          }
+
+          // Grades 5, 6: Preserve existing styles exactly
           return (
             <button
               key={opt.id}
