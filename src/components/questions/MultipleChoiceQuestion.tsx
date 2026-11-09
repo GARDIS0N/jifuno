@@ -14,19 +14,19 @@ interface Props {
 }
 
 const GRADE_3_CIRCLE_COLORS = [
-  'bg-[#FF6B8A] text-[#1A1A2E]', // A: Pink (tile-1)
-  'bg-[#17B890] text-[#1A1A2E]', // B: Teal (tile-2)
-  'bg-[#FF8A1F] text-[#1A1A2E]', // C: Orange (tile-3)
-  'bg-[#7B79FF] text-[#1A1A2E]', // D: Periwinkle (tile-4)
-  'bg-[#FF4D6A] text-[#1A1A2E]'  // E+: Coral (tile-5)
+  'bg-[#FF3D81] text-[#1A1A2E]', // A: Pink (tile-1)
+  'bg-[#00C2A0] text-[#1A1A2E]', // B: Teal (tile-2, Kiswahili)
+  'bg-[#FF8A00] text-[#1A1A2E]', // C: Orange (tile-3)
+  'bg-[#9B7BFF] text-[#1A1A2E]', // D: Periwinkle (tile-4)
+  'bg-[#FF4B4B] text-[#1A1A2E]'  // E+: Coral (tile-5)
 ];
 
 const GRADE_4_CIRCLE_COLORS = [
-  'bg-[#E8707A] text-[#1A1A2E]', // A: Rose (tile-1)
-  'bg-[#14A98A] text-[#1A1A2E]', // B: Teal (tile-2, Kiswahili)
-  'bg-[#F28C28] text-[#1A1A2E]', // C: Amber (tile-3)
-  'bg-[#6F6AF0] text-[#1A1A2E]', // D: Periwinkle (tile-4)
-  'bg-[#E04860] text-[#1A1A2E]'  // E+: Coral (tile-5)
+  'bg-[#FF5C7A] text-[#1A1A2E]', // A: Rose (tile-1)
+  'bg-[#00B89C] text-[#1A1A2E]', // B: Teal (tile-2, Kiswahili)
+  'bg-[#FF9A1F] text-[#1A1A2E]', // C: Amber (tile-3)
+  'bg-[#8F7BFF] text-[#1A1A2E]', // D: Periwinkle (tile-4)
+  'bg-[#F2455E] text-[#1A1A2E]'  // E+: Coral (tile-5)
 ];
 
 export const MultipleChoiceQuestion: React.FC<Props> = ({
@@ -58,12 +58,12 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
         <div
           className={
             isG3
-              ? 'bg-[#FFE3BD] border-2 border-[#E2CFAE] rounded-2xl p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
+              ? 'bg-white border-2 border-[#5B2EFF] rounded-2xl p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
               : isG4
-              ? 'bg-[#EBDCC6] border border-[#DCC9AC] rounded-[18px] p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
+              ? 'bg-white border-2 border-[#6A4DFF] rounded-[18px] p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
               : isG5
-              ? 'bg-[#F5C437] border-[3px] border-[#0D0D0D] rounded-[14px] p-3.5 text-sm text-[#1A1A1A] font-black flex items-start gap-2.5 shadow-[4px_4px_0_#0D0D0D]'
-              : 'bg-[#E8E8F0] border border-[#D6D6E2] rounded-[16px] p-3.5 text-sm text-[#161622] font-medium flex items-start gap-2.5 shadow-xs'
+              ? 'bg-[#FFD60A] border-[3px] border-[#0D0D0D] rounded-[14px] p-3.5 text-sm text-[#0D0D0D] font-black flex items-start gap-2.5 shadow-[4px_4px_0_#0D0D0D]'
+              : 'bg-white border border-[#4A34E0] rounded-[16px] p-3.5 text-sm text-[#161622] font-medium flex items-start gap-2.5 shadow-xs'
           }
         >
           <span className="text-base shrink-0">📖</span>
@@ -102,8 +102,8 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                 }}
                 className={`flex items-center gap-3.5 p-4 rounded-[28px] border-2 text-left font-bold transition-all duration-150 transform active:scale-[0.96] min-h-[64px] ${
                   isSelected
-                    ? 'border-[#5B3FD9] bg-[#FFE3BD] text-[#1A1A2E] shadow-md ring-4 ring-[#5B3FD9]/20'
-                    : 'border-[#E2CFAE] bg-white text-[#1A1A2E] shadow-sm hover:border-[#5B3FD9] hover:bg-[#FFE3BD]/30'
+                    ? 'border-[#5B2EFF] bg-[#FFC21A] text-[#1A1A2E] shadow-md ring-4 ring-[#5B2EFF]/25'
+                    : 'border-[#E2CFAE] bg-white text-[#1A1A2E] shadow-sm hover:border-[#5B2EFF] hover:bg-[#FFC21A]/20'
                 } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <div
@@ -134,8 +134,8 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                 }}
                 className={`flex items-center gap-3.5 p-4 rounded-[20px] border-2 text-left font-bold transition-all duration-150 transform active:translate-y-0.5 active:scale-[0.99] min-h-[58px] ${
                   isSelected
-                    ? 'border-[#4F35C2] bg-[#EBDCC6] text-[#1A1A2E] shadow-sm ring-3 ring-[#4F35C2]/20'
-                    : 'border-[#DCC9AC] bg-white text-[#1A1A2E] shadow-sm hover:border-[#4F35C2] hover:bg-[#EBDCC6]/30'
+                    ? 'border-[#6A4DFF] bg-[#4F3CD0] text-white shadow-md ring-3 ring-[#FFC400]/40'
+                    : 'border-[#DCC9AC] bg-white text-[#1A1A2E] shadow-sm hover:border-[#6A4DFF] hover:bg-[#4F3CD0]/10'
                 } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <div
@@ -144,7 +144,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                   {letter}
                 </div>
                 <div className="flex-1">
-                  <span className="text-base sm:text-lg font-bold text-[#1A1A2E] leading-snug">
+                  <span className={`text-base sm:text-lg font-bold leading-snug ${isSelected ? 'text-white' : 'text-[#1A1A2E]'}`}>
                     <VocabularyExplainer text={opt.text} />
                   </span>
                 </div>
@@ -165,20 +165,20 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                 }}
                 className={`flex items-center gap-3.5 p-4 rounded-[14px] border-[3px] border-[#0D0D0D] text-left font-bold transition-all duration-100 transform active:translate-x-[3px] active:translate-y-[3px] min-h-[58px] ${
                   isSelected
-                    ? 'bg-[#F5C437] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] ring-4 ring-[#0D0D0D]/20'
-                    : 'bg-white text-[#1A1A1A] shadow-[5px_5px_0_#0D0D0D] hover:bg-[#D9CBB5]/30 active:shadow-[1px_1px_0_#0D0D0D]'
+                    ? 'bg-[#FFD60A] text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] ring-4 ring-[#0D0D0D]/20'
+                    : 'bg-white text-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] hover:bg-[#FFD60A]/20 active:shadow-[1px_1px_0_#0D0D0D]'
                 } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <div
                   className={`w-11 h-11 rounded-[10px] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] flex items-center justify-center font-black text-lg shrink-0 transition-all ${
-                    isSelected ? 'bg-[#0D0D0D] text-[#F5C437]' : 'bg-[#5A48D8] text-white'
+                    isSelected ? 'bg-[#0D0D0D] text-[#FFD60A]' : 'bg-[#6B4DFF] text-white'
                   }`}
                   style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
                 >
                   {letter}
                 </div>
                 <div className="flex-1">
-                  <span className="text-base sm:text-lg font-bold text-[#1A1A1A] leading-snug">
+                  <span className="text-base sm:text-lg font-bold text-[#0D0D0D] leading-snug">
                     <VocabularyExplainer text={opt.text} />
                   </span>
                 </div>
@@ -198,15 +198,15 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
               }}
               className={`flex items-center gap-3.5 p-3.5 sm:p-4 rounded-[14px] text-left transition-all min-h-[56px] ${
                 isSelected
-                  ? 'border-2 border-[#4B3FC4] bg-[#4B3FC4]/6 text-[#161622] shadow-xs'
-                  : 'border border-[#D6D6E2] bg-white text-[#161622] hover:border-[#4B3FC4] hover:bg-[#F4F4F8] shadow-xs'
+                  ? 'border-2 border-[#4A34E0] bg-[#CFC7FF] text-[#161622] shadow-xs'
+                  : 'border border-[#D6D6E2] bg-white text-[#161622] hover:border-[#4A34E0] hover:bg-[#CFC7FF]/30 shadow-xs'
               } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
             >
               <div
                 className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-sm shrink-0 transition-all ${
                   isSelected
-                    ? 'bg-[#4B3FC4] text-white shadow-xs'
-                    : 'bg-[#E8E8F0] border border-[#D6D6E2] text-[#161622]'
+                    ? 'bg-[#4A34E0] text-white shadow-xs'
+                    : 'bg-[#CFC7FF] border border-[#D6D6E2] text-[#161622]'
                 }`}
               >
                 {letter}
