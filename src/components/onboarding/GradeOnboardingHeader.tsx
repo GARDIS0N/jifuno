@@ -1,0 +1,199 @@
+import React from 'react';
+import { motion } from 'motion/react';
+import { GradeTheme } from '../../utils/themeManager.js';
+import { OnboardingStepId, ONBOARDING_STEPS_CONFIG } from '../../config/onboardingConfig.js';
+
+interface HeaderProps {
+  currentStep: OnboardingStepId;
+  grade: GradeTheme;
+  progressPercent: number;
+  onBack: () => void;
+  onSkip: () => void;
+  language?: 'en' | 'sw';
+}
+
+export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
+  currentStep,
+  grade,
+  progressPercent,
+  onBack,
+  onSkip,
+  language = 'en'
+}) => {
+  const stepConfig = ONBOARDING_STEPS_CONFIG.find(s => s.id === currentStep);
+
+  // Map onboarding steps to a 1-5 indexed scale for grade indicators
+  const stepScale: Record<OnboardingStepId, number> = {
+    WELCOME: 0,
+    GRADE: 0,
+    NAME: 1,
+    INTERESTS: 2,
+    LEVEL_CHECK: 3,
+    FIRST_LESSON: 4,
+    DAILY_GOAL: 4,
+    SAVE_PROGRESS: 5,
+    PARENT_STEP: 5,
+    HOME: 5
+  };
+
+  const activeIndex = stepScale[currentStep] ?? 0;
+  const isPostGrade = currentStep !== 'WELCOME' && currentStep !== 'GRADE';
+
+  return (
+    <header className="flex items-center justify-between gap-3 pt-2 pb-3 w-full">
+      {/* Back button */}
+      {stepConfig?.allowBack ? (
+        <button
+          type="button"
+          onClick={onBack}
+          className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white flex items-center justify-center text-xl cursor-pointer transition-all active:scale-95 shadow-sm min-h-[44px] min-w-[44px]"
+          aria-label={language === 'sw' ? 'Rudi' : 'Back'}
+        >
+          ←
+        </button>
+      ) : (
+        <div className="w-11 h-11" />
+      )}
+
+      {/* Grade-tailored Progress Bar */}
+      {stepConfig?.showProgressBar ? (
+        <div className="flex-1 max-w-[240px] mx-2">
+          {!isPostGrade ? (
+            /* Universal default bar before grade is picked */
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              aria-label={language === 'sw' ? 'Maendeleo ya kuanza' : 'Setup progress'}
+              className="w-full bg-slate-800/80 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700/60"
+            >
+              <motion.div
+                className="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full shadow-sm shadow-emerald-500/30"
+                initial={false}
+                animate={{ width: `${progressPercent}%` }}
+                transition={{ duration: 0.3 }}
+              />
+            </div>
+          ) : grade === '3' ? (
+            /* Grade 3: Star Light-Up Progress Bar */
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              aria-label="Grade 3 Star Progress"
+              className="flex items-center justify-center gap-1.5 py-1"
+            >
+              {[1, 2, 3, 4, 5].map(starNum => {
+                const isLit = activeIndex >= starNum;
+                return (
+                  <motion.span
+                    key={starNum}
+                    initial={false}
+                    animate={{
+                      scale: isLit ? [1, 1.25, 1] : 1,
+                      filter: isLit ? 'drop-shadow(0 0 6px rgba(255, 201, 60, 0.7))' : 'none'
+                    }}
+                    transition={{ duration: 0.35 }}
+                    className={`text-lg transition-colors ${
+                      isLit ? 'text-[#FFC93C]' : 'text-slate-700 opacity-40'
+                    }`}
+                  >
+                    ★
+                  </motion.span>
+                );
+              })}
+            </div>
+          ) : grade === '4' ? (
+            /* Grade 4: Storybook Chapter Indicator */
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              aria-label="Grade 4 Chapter Progress"
+              className="space-y-1"
+            >
+              <div className="flex items-center justify-between text-[11px] font-bold text-[#4CC9A8] px-1">
+                <span>📖 {language === 'sw' ? `Sura ya ${activeIndex || 1} kati ya 5` : `Chapter ${activeIndex || 1} of 5`}</span>
+                <span className="text-slate-400 font-medium">{progressPercent}%</span>
+              </div>
+              <div className="w-full bg-slate-800/80 h-2 rounded-full overflow-hidden border border-[#4CC9A8]/20">
+                <motion.div
+                  className="bg-[#4CC9A8] h-full rounded-full"
+                  initial={false}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.35, ease: 'easeOut' }}
+                />
+              </div>
+            </div>
+          ) : grade === '5' ? (
+            /* Grade 5: Arcade XP Bar with floating tag */
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              aria-label="Grade 5 XP Progress"
+              className="space-y-1"
+            >
+              <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-[#6CC1E8] px-0.5">
+                <span>LVL 1 • {activeIndex * 20} XP</span>
+                <span className="bg-[#E9442F] text-white px-1.5 py-0.2 rounded text-[9px] font-black">
+                  +XP
+                </span>
+              </div>
+              <div className="w-full bg-slate-900 h-2.5 rounded-none border-2 border-black overflow-hidden shadow-[2px_2px_0px_#000]">
+                <motion.div
+                  className="bg-gradient-to-r from-[#6CC1E8] to-[#F5C437] h-full"
+                  initial={false}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.25 }}
+                />
+              </div>
+            </div>
+          ) : (
+            /* Grade 6: Clean Geometric Hairline Progress Bar */
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={progressPercent}
+              aria-label="Grade 6 Assessment Progress"
+              className="space-y-1"
+            >
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-300">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-[#5B4FD1]">CBC Prep</span>
+                <span>{progressPercent}%</span>
+              </div>
+              <div className="w-full bg-slate-800 h-1.5 rounded-sm overflow-hidden">
+                <motion.div
+                  className="bg-[#5B4FD1] h-full rounded-sm"
+                  initial={false}
+                  animate={{ width: `${progressPercent}%` }}
+                  transition={{ duration: 0.3 }}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="flex-1" />
+      )}
+
+      {/* Skip button for skippable steps */}
+      {stepConfig?.skippable ? (
+        <button
+          type="button"
+          onClick={onSkip}
+          className="text-xs font-black tracking-wide text-amber-400 hover:text-amber-300 hover:underline cursor-pointer py-2 px-3 rounded-xl bg-amber-500/10 border border-amber-500/20 active:scale-95 transition-all min-h-[38px]"
+        >
+          {language === 'sw' ? 'Ruka' : 'Skip'}
+        </button>
+      ) : (
+        <div className="w-11 h-11" />
+      )}
+    </header>
+  );
+};

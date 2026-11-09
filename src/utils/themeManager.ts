@@ -127,13 +127,185 @@ export function resetGradeTheme(): void {
   }
 }
 
+import { useState, useEffect } from 'react';
+
 /**
  * Initializes the grade theme on application startup.
  * Called before or during React hydration to guarantee zero theme flash.
+ * Also checks for URL query ?grade=3|4|5|6 for dev previews.
  */
 export function initGradeTheme(persistedGrade?: unknown): GradeTheme {
+  // Check URL query parameter first for developer preview (?grade=3|4|5|6)
+  if (typeof window !== 'undefined') {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryGrade = urlParams.get('grade');
+      if (queryGrade && ['3', '4', '5', '6'].includes(queryGrade)) {
+        (window as unknown as { __jifunoPreviewActive?: boolean }).__jifunoPreviewActive = true;
+        return applyGradeTheme(queryGrade, true);
+      }
+    } catch {
+      // Ignore URL parsing errors
+    }
+  }
+
   const grade = persistedGrade ? normalizeGrade(persistedGrade) : getCurrentGradeTheme();
   return applyGradeTheme(grade);
+}
+
+export type GradeSkin = 'mascot-playground' | 'illustrated-story' | 'arcade-game' | 'clean-dashboard';
+
+export interface GradeUITokens {
+  grade: GradeTheme;
+  skin: GradeSkin;
+  isGrade3: boolean;
+  isGrade4: boolean;
+  isGrade5: boolean;
+  isGrade6: boolean;
+  mascotName?: string;
+  hasMascot: boolean;
+  fontDisplay: string;
+  fontBody: string;
+  radiusCard: string;
+  radiusTile: string;
+  radiusButton: string;
+  borderWidth: string;
+  borderLine: string;
+  shadowCard: string;
+  shadowTile: string;
+  motionSpeed: number;
+  motionEase: string;
+}
+
+export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
+  switch (grade) {
+    case '4':
+      return {
+        grade: '4',
+        skin: 'illustrated-story',
+        isGrade3: false,
+        isGrade4: true,
+        isGrade5: false,
+        isGrade6: false,
+        mascotName: 'Mbweha the Fox',
+        hasMascot: true,
+        fontDisplay: 'Nunito, sans-serif',
+        fontBody: 'Nunito, sans-serif',
+        radiusCard: '24px',
+        radiusTile: '22px',
+        radiusButton: '20px',
+        borderWidth: '0px',
+        borderLine: 'transparent',
+        shadowCard: '0 8px 24px -4px rgba(108, 92, 231, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04)',
+        shadowTile: '0 6px 16px -3px rgba(76, 201, 168, 0.2)',
+        motionSpeed: 1.0,
+        motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
+      };
+    case '5':
+      return {
+        grade: '5',
+        skin: 'arcade-game',
+        isGrade3: false,
+        isGrade4: false,
+        isGrade5: true,
+        isGrade6: false,
+        mascotName: undefined,
+        hasMascot: false,
+        fontDisplay: "'Lilita One', cursive, sans-serif",
+        fontBody: "'Rubik', sans-serif",
+        radiusCard: '16px',
+        radiusTile: '16px',
+        radiusButton: '14px',
+        borderWidth: '3px',
+        borderLine: '#0D0D0D',
+        shadowCard: '4px 4px 0 #0D0D0D',
+        shadowTile: '4px 4px 0 #0D0D0D',
+        motionSpeed: 0.85,
+        motionEase: 'cubic-bezier(0.2, 0, 0, 1)',
+      };
+    case '6':
+      return {
+        grade: '6',
+        skin: 'clean-dashboard',
+        isGrade3: false,
+        isGrade4: false,
+        isGrade5: false,
+        isGrade6: true,
+        mascotName: undefined,
+        hasMascot: false,
+        fontDisplay: "'Plus Jakarta Sans', 'Inter', sans-serif",
+        fontBody: "'Inter', sans-serif",
+        radiusCard: '18px',
+        radiusTile: '16px',
+        radiusButton: '12px',
+        borderWidth: '1px',
+        borderLine: '#E1E1E6',
+        shadowCard: '0 2px 8px -2px rgba(22, 22, 34, 0.06), 0 1px 4px -1px rgba(22, 22, 34, 0.04)',
+        shadowTile: '0 2px 6px -1px rgba(22, 22, 34, 0.05)',
+        motionSpeed: 0.75,
+        motionEase: 'cubic-bezier(0.4, 0, 0.2, 1)',
+      };
+    case '3':
+    default:
+      return {
+        grade: '3',
+        skin: 'mascot-playground',
+        isGrade3: true,
+        isGrade4: false,
+        isGrade5: false,
+        isGrade6: false,
+        mascotName: 'Kasuku the Parrot',
+        hasMascot: true,
+        fontDisplay: "'Fredoka', cursive, sans-serif",
+        fontBody: "'Nunito', sans-serif",
+        radiusCard: '28px',
+        radiusTile: '32px',
+        radiusButton: '9999px',
+        borderWidth: '0px',
+        borderLine: 'transparent',
+        shadowCard: '0 10px 25px -5px rgba(108, 92, 231, 0.12), 0 8px 10px -6px rgba(108, 92, 231, 0.08)',
+        shadowTile: '0 8px 20px -4px rgba(255, 162, 77, 0.25)',
+        motionSpeed: 1.2,
+        motionEase: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      };
+  }
+}
+
+/**
+ * React hook that subscribes to the active grade theme on document.documentElement.
+ * Updates immediately whenever the grade changes, providing full grade tokens and helpers.
+ */
+export function useGradeUI(): GradeUITokens {
+  const [activeGrade, setActiveGrade] = useState<GradeTheme>(getCurrentGradeTheme);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+
+    // Check initial
+    const current = getCurrentGradeTheme();
+    if (current !== activeGrade) {
+      setActiveGrade(current);
+    }
+
+    // Observe changes to data-grade on <html>
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === 'attributes' && m.attributeName === 'data-grade') {
+          const newGrade = getCurrentGradeTheme();
+          setActiveGrade(newGrade);
+        }
+      }
+    });
+
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-grade']
+    });
+
+    return () => observer.disconnect();
+  }, [activeGrade]);
+
+  return getGradeUITokens(activeGrade);
 }
 
 // ============================================================================

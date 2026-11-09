@@ -1,0 +1,244 @@
+/**
+ * Jifuno Motion System & Animation Presets
+ *
+ * Lightweight, 60fps GPU-accelerated motion presets using motion/react and canvas-confetti.
+ * Strictly respects prefers-reduced-motion and in-app toggle: collapses to fades or static transforms.
+ * Only animates transform and opacity for smooth performance on entry-level Android devices.
+ */
+
+import confetti from 'canvas-confetti';
+import { GradeTheme } from '../utils/themeManager.js';
+
+export interface MotionPersonality {
+  grade: GradeTheme;
+  multiplier: number;
+  tapScale: number;
+  tapWobble: boolean;
+  ease: string | number[];
+  stiffness: number;
+  damping: number;
+  useConfetti: boolean;
+}
+
+export const GRADE_MOTION_PERSONALITIES: Record<GradeTheme, MotionPersonality> = {
+  '3': {
+    grade: '3',
+    multiplier: 1.2,
+    tapScale: 0.92,
+    tapWobble: true,
+    ease: [0.34, 1.56, 0.64, 1], // Bouncy spring overshoot
+    stiffness: 420,
+    damping: 20,
+    useConfetti: true,
+  },
+  '4': {
+    grade: '4',
+    multiplier: 1.0,
+    tapScale: 0.96,
+    tapWobble: false,
+    ease: [0.16, 1, 0.3, 1], // Smooth gentle float
+    stiffness: 300,
+    damping: 26,
+    useConfetti: true,
+  },
+  '5': {
+    grade: '5',
+    multiplier: 0.85,
+    tapScale: 0.94,
+    tapWobble: false,
+    ease: [0.2, 0, 0, 1], // Snappy hard-stop arcade
+    stiffness: 500,
+    damping: 32,
+    useConfetti: true,
+  },
+  '6': {
+    grade: '6',
+    multiplier: 0.75,
+    tapScale: 0.98,
+    tapWobble: false,
+    ease: [0.4, 0, 0.2, 1], // Subtle, crisp, restrained
+    stiffness: 350,
+    damping: 30,
+    useConfetti: false, // Strict: no confetti in Grade 6
+  },
+};
+
+/**
+ * Returns tap animation properties tailored to the grade and reduced-motion mode.
+ */
+export function getTapAnimation(grade: GradeTheme = '3', reducedMotion = false) {
+  if (reducedMotion) {
+    return {
+      whileTap: { opacity: 0.85 },
+      transition: { duration: 0.08 }
+    };
+  }
+
+  const p = GRADE_MOTION_PERSONALITIES[grade] || GRADE_MOTION_PERSONALITIES['3'];
+  return {
+    whileTap: {
+      scale: p.tapScale,
+      rotate: p.tapWobble ? [-1.5, 1.5, 0] : 0,
+    },
+    whileHover: {
+      scale: 1.02,
+      transition: { duration: 0.15 }
+    },
+    transition: {
+      type: 'spring' as const,
+      stiffness: p.stiffness,
+      damping: p.damping
+    }
+  };
+}
+
+/**
+ * Staggered tile entrance presets for grids and lists.
+ */
+export function getTileEntrance(index = 0, grade: GradeTheme = '3', reducedMotion = false) {
+  if (reducedMotion) {
+    return {
+      initial: { opacity: 0 },
+      animate: { opacity: 1 },
+      transition: { duration: 0.15, delay: Math.min(index * 0.04, 0.2) }
+    };
+  }
+
+  const p = GRADE_MOTION_PERSONALITIES[grade] || GRADE_MOTION_PERSONALITIES['3'];
+  const delay = Math.min(index * 0.05 * p.multiplier, 0.35);
+
+  if (grade === '5') {
+    // Grade 5: Arcade block-slide pop
+    return {
+      initial: { opacity: 0, y: 24, scale: 0.92 },
+      animate: { opacity: 1, y: 0, scale: 1 },
+      transition: { duration: 0.22, delay, ease: [0.2, 0, 0, 1] }
+    };
+  }
+
+  if (grade === '6') {
+    // Grade 6: Clean hairline fade-up
+    return {
+      initial: { opacity: 0, y: 12 },
+      animate: { opacity: 1, y: 0 },
+      transition: { duration: 0.2, delay, ease: [0.4, 0, 0.2, 1] }
+    };
+  }
+
+  // Grade 3 & 4: Spring float
+  return {
+    initial: { opacity: 0, y: 20, scale: 0.95 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    transition: {
+      type: 'spring' as const,
+      stiffness: p.stiffness,
+      damping: p.damping,
+      delay
+    }
+  };
+}
+
+/**
+ * Card slide-up modal / sheet entrance
+ */
+export function getCardSlideUp(grade: GradeTheme = '3', reducedMotion = false) {
+  if (reducedMotion) {
+    return {
+      initial: { opacity: 0 },
+      animate: { opacity: 1 },
+      exit: { opacity: 0 },
+      transition: { duration: 0.15 }
+    };
+  }
+
+  const p = GRADE_MOTION_PERSONALITIES[grade] || GRADE_MOTION_PERSONALITIES['3'];
+
+  return {
+    initial: { opacity: 0, y: 40, scale: 0.96 },
+    animate: { opacity: 1, y: 0, scale: 1 },
+    exit: { opacity: 0, y: 30, scale: 0.96 },
+    transition: {
+      type: 'spring' as const,
+      stiffness: p.stiffness,
+      damping: p.damping
+    }
+  };
+}
+
+/**
+ * Wrong answer shake animation (kind, non-punitive, GPU-bound).
+ */
+export function getShakeAnimation(reducedMotion = false) {
+  if (reducedMotion) {
+    return {
+      animate: { opacity: [1, 0.7, 1] },
+      transition: { duration: 0.25 }
+    };
+  }
+
+  return {
+    animate: {
+      x: [0, -8, 8, -6, 6, -2, 2, 0]
+    },
+    transition: {
+      duration: 0.4,
+      ease: 'easeInOut'
+    }
+  };
+}
+
+/**
+ * Hint pulse animation
+ */
+export function getPulseAnimation(reducedMotion = false) {
+  if (reducedMotion) {
+    return {
+      animate: { opacity: [1, 0.7, 1] },
+      transition: { duration: 0.8, repeat: Infinity }
+    };
+  }
+
+  return {
+    animate: {
+      scale: [1, 1.05, 1],
+      opacity: [1, 0.9, 1]
+    },
+    transition: {
+      duration: 1.2,
+      repeat: Infinity,
+      ease: 'easeInOut'
+    }
+  };
+}
+
+/**
+ * Triggers particle celebration (confetti) respecting grade personality:
+ * - Grades 3, 4, 5: colorful burst in Kenyan & grade palette
+ * - Grade 6: STRICTLY ZERO CONFETTI (subtle clean progress checkmark only)
+ */
+export function triggerGradeCelebration(grade: GradeTheme = '3', reducedMotion = false) {
+  if (reducedMotion || grade === '6') {
+    return; // Grade 6 uses subtle clean checkmark, no confetti
+  }
+
+  try {
+    const colors = grade === '5'
+      ? ['#E9442F', '#F5C437', '#6CC1E8', '#8F8CFF', '#3CCFA4']
+      : grade === '4'
+      ? ['#4CC9A8', '#FFA85C', '#8F8CFF', '#F59AA0', '#FFC93C']
+      : ['#6C5CE7', '#FFA24D', '#FFC93C', '#2DBE6C', '#FF5A6E', '#3CCFA4'];
+
+    confetti({
+      particleCount: grade === '3' ? 65 : 45,
+      spread: 70,
+      origin: { y: 0.65 },
+      colors,
+      ticks: 180,
+      gravity: 1.1,
+      scalar: grade === '3' ? 1.1 : 0.9,
+      disableForReducedMotion: true
+    });
+  } catch {
+    // Safe fallback if canvas not available
+  }
+}

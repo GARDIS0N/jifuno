@@ -3,6 +3,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { JifunoLogo } from '../common/JifunoLogo.js';
 import { StudentProfile } from '../../types/cbe.js';
 import { isFeatureUnlocked, getFeatureLockReason } from '../../config/progressiveUnlock.js';
+import { useGradeUI } from '../../utils/themeManager.js';
 
 export type AppTab = 'LEARN' | 'PRACTICE' | 'SHOP' | 'ME';
 
@@ -49,6 +50,18 @@ export const AppNavigation: React.FC<Props> = ({
     }
     onSelectTab(tab);
   };
+
+  const gradeUI = useGradeUI();
+
+  // Grade-Specific Mobile Nav Bar Container Classes
+  const mobileNavContainerClass =
+    gradeUI.isGrade3
+      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-card/95 backdrop-blur-xl border-2 border-primary/30 rounded-full px-3 py-1.5 shadow-2xl flex items-center justify-around select-none safe-area-pb'
+      : gradeUI.isGrade4
+      ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-lg border-t-2 border-[#4CC9A8]/40 rounded-t-3xl px-2 py-1.5 shadow-lg flex items-center justify-around select-none safe-area-pb'
+      : gradeUI.isGrade5
+      ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0D0D0D] border-t-3 border-[#0D0D0D] px-2 py-1.5 shadow-[0_-4px_16px_rgba(0,0,0,0.4)] flex items-center justify-around select-none safe-area-pb text-white'
+      : 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622]/95 backdrop-blur-md border border-[#2D2D3D] rounded-2xl px-3 py-1.5 shadow-xl flex items-center justify-around select-none safe-area-pb text-white';
 
   return (
     <>
@@ -135,9 +148,9 @@ export const AppNavigation: React.FC<Props> = ({
         </div>
       </aside>
 
-      {/* Mobile Bottom Tab Bar (< 768px) */}
+      {/* Mobile Bottom Tab Bar (< 768px) with Grade Layout Variants */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-lg border-t border-border px-2 py-1.5 flex items-center justify-around select-none safe-area-pb transition-colors"
+        className={`${mobileNavContainerClass} transition-colors`}
         aria-label="Mobile Navigation"
       >
         {TABS.map(t => {
