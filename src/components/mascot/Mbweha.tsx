@@ -18,7 +18,7 @@ interface Props {
  *
  * Fallback fills:
  * - fur: #F28C28
- * - belly: #FFF1DC
+ * - belly: #FFFFFF
  * - ear tips and tail tip: #1A1A2E
  * - eye: #1A1A2E
  * - scarf: #4F35C2 (signature deep purple storybook scarf)
@@ -82,11 +82,11 @@ export const Mbweha: React.FC<Props> = ({
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 6 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          className="z-20 px-3.5 py-1.5 rounded-[16px] bg-[#F6EBDD] border border-[#DCC9AC] shadow-sm text-[#1A1A2E] text-xs font-bold max-w-[200px] text-center mb-1.5 relative leading-snug"
+          className="z-20 px-3.5 py-1.5 rounded-[16px] bg-white border-2 border-[#4F3CD0] shadow-md text-[#1A1A2E] text-xs font-bold max-w-[200px] text-center mb-1.5 relative leading-snug"
           style={{ fontFamily: "'Nunito', sans-serif" }}
         >
           {speechText}
-          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-[#F6EBDD] border-r border-b border-[#DCC9AC] rotate-45" />
+          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 bg-white border-r-2 border-b-2 border-[#4F3CD0] rotate-45" />
         </motion.div>
       )}
 
@@ -112,16 +112,16 @@ export const Mbweha: React.FC<Props> = ({
           {/* Large Bat-Ears with #1A1A2E Tips (Signature Kenyan Bat-Eared Fox) */}
           {/* Left Ear */}
           <g transform={mood === 'curious' ? 'rotate(-3 48 65)' : undefined}>
-            <path d="M48 65 C28 30 28 8 44 6 C56 5 66 32 64 65 Z" fill="#F28C28" />
+            <path d="M48 65 C28 30 28 8 44 6 C56 5 66 32 64 65 Z" fill="#FF9A1F" />
             <path d="M37 20 C33 13 36 7 44 6 C50 6 56 12 55 20 Z" fill="#1A1A2E" />
-            <path d="M47 58 C36 34 36 18 45 15 C52 13 60 35 58 58 Z" fill="#FFE3BD" />
+            <path d="M47 58 C36 34 36 18 45 15 C52 13 60 35 58 58 Z" fill="#FFFFFF" />
           </g>
 
           {/* Right Ear */}
           <g transform={mood === 'curious' ? 'rotate(5 102 65)' : undefined}>
-            <path d="M102 65 C122 30 122 8 106 6 C94 5 84 32 86 65 Z" fill="#F28C28" />
+            <path d="M102 65 C122 30 122 8 106 6 C94 5 84 32 86 65 Z" fill="#FF9A1F" />
             <path d="M113 20 C117 13 114 7 106 6 C100 6 94 12 95 20 Z" fill="#1A1A2E" />
-            <path d="M103 58 C114 34 114 18 105 15 C98 13 90 35 92 58 Z" fill="#FFE3BD" />
+            <path d="M103 58 C114 34 114 18 105 15 C98 13 90 35 92 58 Z" fill="#FFFFFF" />
           </g>
 
           {/* Bushy Tail with #1A1A2E Tip */}
@@ -143,28 +143,28 @@ export const Mbweha: React.FC<Props> = ({
           {!isPeeking && (
             <path
               d="M48 98 C48 80 102 80 102 98 C102 128 92 140 75 140 C58 140 48 128 48 98 Z"
-              fill="#F28C28"
+              fill="#FF9A1F"
             />
           )}
 
-          {/* Belly Ruff / Chest #FFF1DC */}
+          {/* Belly Ruff / Chest #FFFFFF */}
           {!isPeeking && (
             <path
               d="M62 94 C62 86 88 86 88 94 C88 120 75 130 75 130 C75 130 62 120 62 94 Z"
-              fill="#FFF1DC"
+              fill="#FFFFFF"
             />
           )}
 
           {/* Head */}
           <g transform={mood === 'thinking' ? 'rotate(-4 75 74)' : mood === 'curious' ? 'rotate(5 75 74)' : undefined}>
-            <circle cx="75" cy="74" r="28" fill="#F28C28" />
+            <circle cx="75" cy="74" r="28" fill="#FF9A1F" />
 
-            {/* White Cheek Tufts #FFF1DC */}
-            <path d="M48 76 C38 76 40 88 52 86 C58 84 56 76 48 76 Z" fill="#FFF1DC" />
-            <path d="M102 76 C112 76 110 88 98 86 C92 84 94 76 102 76 Z" fill="#FFF1DC" />
+            {/* White Cheek Tufts #FFFFFF */}
+            <path d="M48 76 C38 76 40 88 52 86 C58 84 56 76 48 76 Z" fill="#FFFFFF" />
+            <path d="M102 76 C112 76 110 88 98 86 C92 84 94 76 102 76 Z" fill="#FFFFFF" />
 
-            {/* Snout #FFF1DC */}
-            <ellipse cx="75" cy="80" rx="10" ry="7" fill="#FFF1DC" />
+            {/* Snout #FFFFFF */}
+            <ellipse cx="75" cy="80" rx="10" ry="7" fill="#FFFFFF" />
             {/* Nose #1A1A2E */}
             <path d="M72 76 Q75 74 78 76 L75 80 Z" fill="#1A1A2E" />
 
@@ -213,23 +213,23 @@ export const Mbweha: React.FC<Props> = ({
             />
           </g>
 
-          {/* Signature Storybook Scarf #4F35C2 wrapped around neck */}
+          {/* Signature Storybook Scarf #6A4DFF wrapped around neck */}
           <g>
             {/* Scarf Collar Band */}
             <path
               d="M56 88 Q75 93 94 88 Q96 95 90 98 Q75 101 60 98 Q54 95 56 88 Z"
-              fill="#4F35C2"
+              fill="#6A4DFF"
             />
             {/* Scarf Fold Lines */}
-            <path d="M62 90 Q75 94 88 90" stroke="#35238F" strokeWidth="1" strokeLinecap="round" />
+            <path d="M62 90 Q75 94 88 90" stroke="#4429C7" strokeWidth="1" strokeLinecap="round" />
             {/* Scarf Hanging Tails */}
             <path
               d="M84 94 L87 112 Q89 116 93 115 L96 93 Z"
-              fill="#4F35C2"
+              fill="#6A4DFF"
             />
             <path
               d="M89 96 L91 108 L95 107 L94 95 Z"
-              fill="#35238F"
+              fill="#4429C7"
             />
           </g>
 
@@ -237,39 +237,39 @@ export const Mbweha: React.FC<Props> = ({
           {mood === 'waving' ? (
             <>
               {/* Left Paw Resting */}
-              <ellipse cx="64" cy="134" rx="6" ry="4" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1" />
+              <ellipse cx="64" cy="134" rx="6" ry="4" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1" />
               {/* Right Waving Paw */}
               <motion.g
                 style={{ transformOrigin: '88px 105px' }}
                 animate={waveAnim}
               >
-                <ellipse cx="96" cy="96" rx="6.5" ry="7" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1.5" />
+                <ellipse cx="96" cy="96" rx="6.5" ry="7" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1.5" />
               </motion.g>
             </>
           ) : mood === 'thinking' ? (
             <>
               {/* Left Paw Resting */}
-              <ellipse cx="64" cy="134" rx="6" ry="4" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1" />
+              <ellipse cx="64" cy="134" rx="6" ry="4" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1" />
               {/* Right Paw to Chin */}
-              <ellipse cx="82" cy="88" rx="6" ry="5.5" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1.2" />
+              <ellipse cx="82" cy="88" rx="6" ry="5.5" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1.2" />
             </>
           ) : mood === 'cheering' ? (
             <>
               {/* Both Paws Raised in Air */}
-              <ellipse cx="54" cy="85" rx="6.5" ry="7" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1.5" />
-              <ellipse cx="96" cy="85" rx="6.5" ry="7" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1.5" />
+              <ellipse cx="54" cy="85" rx="6.5" ry="7" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1.5" />
+              <ellipse cx="96" cy="85" rx="6.5" ry="7" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1.5" />
             </>
           ) : isPeeking ? (
             <>
               {/* Cute Paws Resting on Bottom Ledge */}
-              <ellipse cx="60" cy="104" rx="8" ry="5.5" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1.2" />
-              <ellipse cx="90" cy="104" rx="8" ry="5.5" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1.2" />
+              <ellipse cx="60" cy="104" rx="8" ry="5.5" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1.2" />
+              <ellipse cx="90" cy="104" rx="8" ry="5.5" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1.2" />
             </>
           ) : (
             <>
               {/* Standard Paws Resting Calmly */}
-              <ellipse cx="65" cy="136" rx="6" ry="4" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1" />
-              <ellipse cx="85" cy="136" rx="6" ry="4" fill="#FFF1DC" stroke="#F28C28" strokeWidth="1" />
+              <ellipse cx="65" cy="136" rx="6" ry="4" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1" />
+              <ellipse cx="85" cy="136" rx="6" ry="4" fill="#FFFFFF" stroke="#FF9A1F" strokeWidth="1" />
             </>
           )}
         </svg>

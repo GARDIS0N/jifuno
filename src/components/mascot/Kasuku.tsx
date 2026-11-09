@@ -16,7 +16,7 @@ interface Props {
 /**
  * Kasuku the Parrot — Grade 3 Mascot Guide
  * 100% Original SVG illustration of a playful Kenyan parrot companion.
- * Fallback fills: body #17B890, belly #FFE3BD, wing #5B3FD9, beak and feet #FFB800, eye #1A1A2E, cheek #FF6B8A.
+ * Fallback fills: body #00C2A0, belly #FFFFFF, wing #5B2EFF, beak and feet #FFB800, eye #1A1A2E, cheek #FF3D81.
  * Moods: happy (idle bob + blink every 3-5s), waving, cheering, thinking, oops (gentle, never scary), sleepy, celebrating.
  */
 export const Kasuku: React.FC<Props> = ({
@@ -144,8 +144,8 @@ export const Kasuku: React.FC<Props> = ({
         {/* Body (Deep Teal #17B890) */}
         <ellipse cx="82" cy="94" rx="42" ry="46" fill="#17B890" />
 
-        {/* Chest Belly Patch (Warm Sand Peach #FFE3BD) */}
-        <ellipse cx="88" cy="100" rx="26" ry="32" fill="#FFE3BD" />
+        {/* Chest Belly Patch (Crisp White #FFFFFF) */}
+        <ellipse cx="88" cy="100" rx="26" ry="32" fill="#FFFFFF" />
 
         {/* Left Wing (Deep Purple #5B3FD9) */}
         {mood === 'cheering' || mood === 'celebrating' ? (

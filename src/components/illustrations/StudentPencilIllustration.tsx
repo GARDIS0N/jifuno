@@ -42,12 +42,12 @@ export const StudentPencilIllustration: React.FC<Props> = ({
       >
         <defs>
           <linearGradient id="pencilBodyGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#4B3FC4" />
-            <stop offset="100%" stopColor="#3B2FA8" />
+            <stop offset="0%" stopColor="#4A34E0" />
+            <stop offset="100%" stopColor="#2F1FB0" />
           </linearGradient>
           <linearGradient id="pencilWoodGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#F5D0A9" />
-            <stop offset="100%" stopColor="#E07A3C" />
+            <stop offset="100%" stopColor="#FF7A2F" />
           </linearGradient>
           <linearGradient id="skinToneGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#7A4B2A" />
@@ -55,20 +55,20 @@ export const StudentPencilIllustration: React.FC<Props> = ({
           </linearGradient>
           <linearGradient id="jacketGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#E8E8F0" />
+            <stop offset="100%" stopColor="#CFC7FF" />
           </linearGradient>
           <linearGradient id="accentBadgeGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#E07A3C" />
-            <stop offset="100%" stopColor="#D9823F" />
+            <stop offset="0%" stopColor="#FF7A2F" />
+            <stop offset="100%" stopColor="#FFB800" />
           </linearGradient>
           <linearGradient id="haloGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#4B3FC4" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#E07A3C" stopOpacity="0.04" />
+            <stop offset="0%" stopColor="#4A34E0" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#FF7A2F" stopOpacity="0.08" />
           </linearGradient>
         </defs>
 
         {/* 1. Backdrop Studio Disc (Solid Opaque base) */}
-        <circle cx="140" cy="140" r="126" fill="#F4F4F8" />
+        <circle cx="140" cy="140" r="126" fill="#E3DEFF" />
         <circle cx="140" cy="140" r="126" fill="url(#haloGrad)" />
         <circle cx="140" cy="140" r="126" stroke="#D6D6E2" strokeWidth="1.5" strokeDasharray="4 4" />
 

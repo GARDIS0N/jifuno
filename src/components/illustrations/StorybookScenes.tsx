@@ -67,17 +67,17 @@ export const StorybookScene: React.FC<Props> = ({
           <>
             <defs>
               <linearGradient id="mkDuskSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#2A1B6E" />
-                <stop offset="60%" stopColor="#4F35C2" />
-                <stop offset="100%" stopColor="#F6EBDD" />
+                <stop offset="0%" stopColor="#1E1480" />
+                <stop offset="60%" stopColor="#4429C7" />
+                <stop offset="100%" stopColor="#5B3FE0" />
               </linearGradient>
             </defs>
             {/* Layer 1: Far Sky & Distant Mountain Ridges */}
             <motion.g animate={farDrift}>
               <rect width="400" height="200" fill="url(#mkDuskSky)" />
               {/* Soft Evening Star & Moon */}
-              <circle cx="320" cy="40" r="14" fill="#F2A900" fillOpacity="0.4" />
-              <circle cx="320" cy="40" r="8" fill="#FFF1DC" />
+              <circle cx="320" cy="40" r="14" fill="#FFC400" fillOpacity="0.4" />
+              <circle cx="320" cy="40" r="8" fill="#FFFFFF" />
               <circle cx="90" cy="35" r="1.5" fill="#FFFFFF" fillOpacity="0.8" />
               <circle cx="160" cy="25" r="1.2" fill="#FFFFFF" fillOpacity="0.8" />
               {/* Distant Mountain Ridge */}
@@ -104,13 +104,13 @@ export const StorybookScene: React.FC<Props> = ({
           <>
             <defs>
               <linearGradient id="lakeTealSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0B6E6E" />
-                <stop offset="60%" stopColor="#14A98A" />
-                <stop offset="100%" stopColor="#F6EBDD" />
+                <stop offset="0%" stopColor="#006E78" />
+                <stop offset="60%" stopColor="#00B89C" />
+                <stop offset="100%" stopColor="#00C2A0" />
               </linearGradient>
               <linearGradient id="lakeWaterDeep" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#14A98A" />
-                <stop offset="100%" stopColor="#0B6E6E" />
+                <stop offset="0%" stopColor="#00C2A0" />
+                <stop offset="100%" stopColor="#006E78" />
               </linearGradient>
             </defs>
             {/* Layer 1: Far Sky & Escarpment Silhouette */}
@@ -146,9 +146,9 @@ export const StorybookScene: React.FC<Props> = ({
           <>
             <defs>
               <linearGradient id="marketDuskSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4F35C2" />
-                <stop offset="50%" stopColor="#E8707A" />
-                <stop offset="100%" stopColor="#F6EBDD" />
+                <stop offset="0%" stopColor="#1E1480" />
+                <stop offset="50%" stopColor="#6A4DFF" />
+                <stop offset="100%" stopColor="#5B3FE0" />
               </linearGradient>
             </defs>
             {/* Layer 1: Far Sky & Distant Trees */}
@@ -193,25 +193,25 @@ export const StorybookScene: React.FC<Props> = ({
           <>
             <defs>
               <linearGradient id="classroomWall" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#4F35C2" />
-                <stop offset="50%" stopColor="#35238F" />
-                <stop offset="100%" stopColor="#F6EBDD" />
+                <stop offset="0%" stopColor="#1E1480" />
+                <stop offset="50%" stopColor="#4429C7" />
+                <stop offset="100%" stopColor="#5B3FE0" />
               </linearGradient>
             </defs>
             {/* Layer 1: Far Classroom Wall & Chalkboard */}
             <motion.g animate={farDrift}>
               <rect width="400" height="200" fill="url(#classroomWall)" />
               {/* Large Green Classroom Chalkboard */}
-              <rect x="70" y="30" width="260" height="95" rx="6" fill="#0B6E6E" stroke="#DCC9AC" strokeWidth="3" />
+              <rect x="70" y="30" width="260" height="95" rx="6" fill="#006E78" stroke="#FFC400" strokeWidth="3" />
               {/* Chalk Notes on Board */}
               <text x="200" y="55" fill="#FFFFFF" fontSize="12" fontWeight="bold" textAnchor="middle" fontFamily="'Nunito', sans-serif">
                 JIFUNO CBC • GRADE 4
               </text>
-              <text x="200" y="74" fill="#FFF1DC" fontSize="9" textAnchor="middle" fontFamily="'Nunito', sans-serif">
+              <text x="200" y="74" fill="#FFFFFF" fontSize="9" textAnchor="middle" fontFamily="'Nunito', sans-serif">
                 Hekima, Ujuzi na Ubunifu
               </text>
-              <line x1="120" y1="84" x2="280" y2="84" stroke="#F2A900" strokeWidth="1" strokeDasharray="3,3" />
-              <text x="200" y="105" fill="#F2A900" fontSize="10" fontWeight="bold" textAnchor="middle">
+              <line x1="120" y1="84" x2="280" y2="84" stroke="#FFC400" strokeWidth="1" strokeDasharray="3,3" />
+              <text x="200" y="105" fill="#FFC400" fontSize="10" fontWeight="bold" textAnchor="middle">
                 ⭐ Level Up Today! ⭐
               </text>
             </motion.g>
@@ -219,7 +219,7 @@ export const StorybookScene: React.FC<Props> = ({
             {/* Layer 2: Midground Bookshelf & Window */}
             <motion.g animate={midDrift}>
               {/* Window to Sunlit Savanna on Left */}
-              <rect x="15" y="35" width="40" height="70" rx="3" fill="#EBDCC6" stroke="#DCC9AC" strokeWidth="2" />
+              <rect x="15" y="35" width="40" height="70" rx="3" fill="#4F3CD0" stroke="#6A4DFF" strokeWidth="2" />
               <line x1="35" y1="35" x2="35" y2="105" stroke="#DCC9AC" strokeWidth="1.5" />
               <line x1="15" y1="70" x2="55" y2="70" stroke="#DCC9AC" strokeWidth="1.5" />
               {/* Globe on Teacher's Table on Right */}
@@ -243,17 +243,17 @@ export const StorybookScene: React.FC<Props> = ({
           <>
             <defs>
               <linearGradient id="savSunset" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#C2410C" />
-                <stop offset="45%" stopColor="#F59E0B" />
-                <stop offset="100%" stopColor="#F6EBDD" />
+                <stop offset="0%" stopColor="#E8501A" />
+                <stop offset="45%" stopColor="#FF8A00" />
+                <stop offset="100%" stopColor="#FFB300" />
               </linearGradient>
             </defs>
             {/* Layer 1: Far Sky & Sunset Horizon */}
             <motion.g animate={farDrift}>
               <rect width="400" height="200" fill="url(#savSunset)" />
               {/* Giant Warm Setting Sun */}
-              <circle cx="270" cy="65" r="32" fill="#FDE047" fillOpacity="0.5" />
-              <circle cx="270" cy="65" r="20" fill="#FFF1DC" />
+              <circle cx="270" cy="65" r="32" fill="#FFC400" fillOpacity="0.6" />
+              <circle cx="270" cy="65" r="20" fill="#FFFFFF" />
               {/* Distant Hills Silhouette */}
               <path d="M50 142 Q160 108 260 134 T420 122 L420 200 L-20 200 Z" fill="#C2410C" fillOpacity="0.35" />
             </motion.g>
