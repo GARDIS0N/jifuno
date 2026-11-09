@@ -56,14 +56,14 @@ export const AppNavigation: React.FC<Props> = ({
   // Grade-Specific Mobile Nav Bar Container Classes
   const mobileNavContainerClass =
     gradeUI.isGrade3
-      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-card/95 backdrop-blur-xl border-2 border-primary/30 rounded-full px-3 py-1.5 shadow-2xl flex items-center justify-around select-none safe-area-pb'
+      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-card border-2 border-primary rounded-full px-3 py-1.5 shadow-2xl flex items-center justify-around select-none safe-area-pb'
       : gradeUI.isGrade4
-      ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-lg border-t-2 border-[#4CC9A8]/40 rounded-t-3xl px-2 py-1.5 shadow-lg flex items-center justify-around select-none safe-area-pb'
+      ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t-2 border-[#00B89C] rounded-t-3xl px-2 py-1.5 shadow-lg flex items-center justify-around select-none safe-area-pb'
       : gradeUI.isGrade5
       ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-full px-3 py-1.5 shadow-[5px_5px_0_#0D0D0D] flex items-center justify-around select-none safe-area-pb text-white'
       : gradeUI.isGrade6
       ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622] border border-[#2D2D3D] rounded-full px-2.5 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.35)] flex items-center justify-around select-none safe-area-pb text-white'
-      : 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622]/95 backdrop-blur-md border border-[#2D2D3D] rounded-2xl px-3 py-1.5 shadow-xl flex items-center justify-around select-none safe-area-pb text-white';
+      : 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622] border border-[#2D2D3D] rounded-2xl px-3 py-1.5 shadow-xl flex items-center justify-around select-none safe-area-pb text-white';
 
   return (
     <>
@@ -76,7 +76,7 @@ export const AppNavigation: React.FC<Props> = ({
       )}
 
       {/* Desktop Left Sidebar (Duolingo Style: >= 768px) */}
-      <aside className="hidden md:flex flex-col justify-between w-64 lg:w-72 bg-card/95 border-r border-border p-5 min-h-screen fixed left-0 top-0 z-40 select-none transition-colors">
+      <aside className="hidden md:flex flex-col justify-between w-64 lg:w-72 bg-card border-r border-border p-5 min-h-screen fixed left-0 top-0 z-40 select-none transition-colors">
         <div className="space-y-7">
           {/* Brand Logo Header */}
           <div className="flex items-center gap-3 px-3 py-2">

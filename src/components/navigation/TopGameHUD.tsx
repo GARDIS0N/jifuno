@@ -43,7 +43,7 @@ export const TopGameHUD: React.FC<Props> = ({
   return (
     <>
       {/* Top Strip HUD (Logo, Streak, Hearts, Mute & Parent Area) */}
-      <header className="sticky top-0 z-30 bg-card/95 backdrop-blur-md border-b border-border px-3 sm:px-6 py-2.5 transition-colors">
+      <header className="sticky top-0 z-30 bg-card border-b border-border px-3 sm:px-6 py-2.5 transition-colors">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           {/* Jifuno Logo (Left) */}
           <div className="flex items-center gap-2 select-none shrink-0">

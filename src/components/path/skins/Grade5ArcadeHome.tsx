@@ -48,15 +48,15 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
   const name = (student as any).name || student.fullName || 'PLAYER 1';
   const playerLevel = Math.max(1, Math.floor((student.xp || 100) / 100));
 
-  // Grade 5 arcade tile palette:
-  // Tile 1: #E9442F (Red), Tile 2: #F5C437 (Yellow), Tile 3: #4AB3E6 (Sky Blue),
-  // Tile 4: #7A70F0 (Purple), Tile 5: #17B890 (Teal, Kiswahili always)
+  // Grade 5 arcade tile palette (vivid arcade night):
+  // Tile 1: #FF3B1F (Red), Tile 2: #FFD60A (Yellow), Tile 3: #1FB6FF (Sky Blue),
+  // Tile 4: #8A5CFF (Purple), Tile 5: #00D1A0 (Teal, Kiswahili always)
   const G5_TILES = [
-    { bg: '#E9442F', name: 'red', needsChip: true },
-    { bg: '#F5C437', name: 'yellow', needsChip: false },
-    { bg: '#4AB3E6', name: 'blue', needsChip: false },
-    { bg: '#7A70F0', name: 'purple', needsChip: true },
-    { bg: '#17B890', name: 'teal', needsChip: false }
+    { bg: '#FF3B1F', name: 'red', needsChip: true },
+    { bg: '#FFD60A', name: 'yellow', needsChip: false },
+    { bg: '#1FB6FF', name: 'blue', needsChip: false },
+    { bg: '#8A5CFF', name: 'purple', needsChip: true },
+    { bg: '#00D1A0', name: 'teal', needsChip: false }
   ];
 
   return (
@@ -80,11 +80,11 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
                 >
                   {name}
                 </span>
-                <span className="px-2 py-0.5 bg-[#F5C437] text-[#1A1A1A] font-black text-xs rounded-[6px] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D] leading-none">
+                <span className="px-2 py-0.5 bg-[#FFD60A] text-[#0D0D0D] font-black text-xs rounded-[6px] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D] leading-none">
                   LV {playerLevel}
                 </span>
               </div>
-              <p className="text-xs font-bold text-[#EADFCF]/80 mt-0.5">
+              <p className="text-xs font-bold text-white/90 mt-0.5">
                 {student.xp || 150} / {playerLevel * 100 + 100} XP
               </p>
             </div>
@@ -132,14 +132,14 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
 
       {/* 2. TODAY'S MISSION CARD (Bold Yellow with Black Outline and Big Red PLAY Button) */}
       {nextQuest && (
-        <div className="p-5 sm:p-6 rounded-[16px] bg-[#F5C437] border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] space-y-4 text-[#1A1A1A]">
+        <div className="p-5 sm:p-6 rounded-[16px] bg-[#FFD60A] border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] space-y-4 text-[#1A1A1A]">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] text-xs font-black uppercase text-[#1A1A1A] bg-white border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D]">
               <SubjectIcon subject={activeSubject?.id || 'math'} grade="5" size={16} />
               <span>{language === 'sw' ? activeSubject?.title?.sw || activeSubject?.title?.en : activeSubject?.title?.en}</span>
             </span>
 
-            <span className="px-2.5 py-1 bg-[#E9442F] text-white text-[11px] font-black uppercase tracking-wider rounded-[6px] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D]">
+            <span className="px-2.5 py-1 bg-[#FF3B1F] text-white text-[11px] font-black uppercase tracking-wider rounded-[6px] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D]">
               ⚡ TODAY'S MISSION
             </span>
           </div>
@@ -151,7 +151,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
             >
               {language === 'sw' ? (nextQuest.title as any)?.sw || nextQuest.title : (nextQuest.title as any)?.en || nextQuest.title}
             </h2>
-            <p className="text-xs sm:text-sm text-[#1A1A1A] font-bold mt-1 opacity-90">
+            <p className="text-xs sm:text-sm text-[#1A1A1A] font-bold mt-1">
               Clear 5 objectives to level up & unlock the daily bonus chest!
             </p>
           </div>
@@ -162,7 +162,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
               sound.playClick();
               onStartQuest(nextQuest.id);
             }}
-            className="w-full py-4 px-6 rounded-[14px] bg-[#E9442F] hover:bg-[#D43824] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#0D0D0D] text-white font-black text-xl border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] transition-all cursor-pointer flex items-center justify-center gap-3 min-h-[58px]"
+            className="w-full py-4 px-6 rounded-[14px] bg-[#0D0D0D] hover:bg-[#26225E] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#0D0D0D] text-[#FFD60A] font-black text-xl border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] transition-all cursor-pointer flex items-center justify-center gap-3 min-h-[58px]"
             style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
           >
             <span className="text-2xl">▶</span>
@@ -173,7 +173,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
       )}
 
       {/* 3. DAILY CHALLENGE BANNER */}
-      <div className="p-4 rounded-[14px] bg-[#4AB3E6] border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] flex items-center justify-between text-[#1A1A1A]">
+      <div className="p-4 rounded-[14px] bg-[#1FB6FF] border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] flex items-center justify-between text-[#1A1A1A]">
         <div className="flex items-center gap-3">
           <span className="text-2xl">⚡</span>
           <div>
@@ -183,12 +183,12 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
             >
               SPEEDRUN CHALLENGE: 3 STREAK
             </span>
-            <span className="text-xs font-bold text-[#1A1A1A]/90">
+            <span className="text-xs font-bold text-[#1A1A1A]">
               Complete any 2 quests today to earn +50 Bonus XP & 5 Coins!
             </span>
           </div>
         </div>
-        <span className="px-3 py-1 bg-[#F5C437] text-[#1A1A1A] font-black text-xs rounded-lg border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D] shrink-0">
+        <span className="px-3 py-1 bg-[#FFD60A] text-[#1A1A1A] font-black text-xs rounded-lg border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D] shrink-0">
           ACTIVE
         </span>
       </div>
@@ -197,12 +197,12 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
       <div className="space-y-3">
         <div className="flex items-center justify-between px-1">
           <h3
-            className="text-base sm:text-lg font-black text-[#1A1A1A] uppercase tracking-wider"
+            className="text-base sm:text-lg font-black text-white uppercase tracking-wider"
             style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
           >
             SELECT BATTLE ARENA
           </h3>
-          <span className="text-xs font-black uppercase text-[#444444]">
+          <span className="text-xs font-black uppercase text-[#FFD60A] bg-[#26225E] px-2.5 py-0.5 rounded-md border border-[#0D0D0D]">
             {subjects.length} ARENAS
           </span>
         </div>
@@ -212,9 +212,9 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
             const isSelected = subj.id === activeSubject?.id;
             const isKisw = subj.id.toLowerCase().includes('kisw');
 
-            // Force Kiswahili to Teal (--tile-5 #17B890)
+            // Force Kiswahili to Teal (--tile-5 #00D1A0)
             const tileConfig = isKisw
-              ? { bg: '#17B890', name: 'teal', needsChip: false }
+              ? { bg: '#00D1A0', name: 'teal', needsChip: false }
               : G5_TILES[idx % G5_TILES.length];
 
             const entrance = getTileEntrance(idx, '5', reducedMotion);
@@ -323,7 +323,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
               <div
                 key={entry.rank}
                 className={`flex items-center justify-between p-2.5 rounded-[12px] border-2 border-[#0D0D0D] transition-colors ${
-                  isUser ? 'bg-[#F5C437]/30 shadow-[2px_2px_0_#0D0D0D]' : 'bg-[#EADFCF]/40'
+                  isUser ? 'bg-[#FFD60A] shadow-[2px_2px_0_#0D0D0D]' : 'bg-white'
                 }`}
               >
                 <div className="flex items-center gap-2.5">

@@ -47,7 +47,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
 
   // Approved Deep, Saturated Grade 3 Activity Tiles
   // Tile 1 #FF6B8A (pink), Tile 2 #17B890 (teal, Kiswahili always), Tile 3 #FF8A1F (orange), Tile 4 #7B79FF (periwinkle), Tile 5 #FF4D6A (coral)
-  const TILE_PALETTE = ['#FF6B8A', '#17B890', '#FF8A1F', '#7B79FF', '#FF4D6A'];
+  const TILE_PALETTE = ['#FF3D81', '#00C2A0', '#FF8A00', '#9B7BFF', '#FF4B4B'];
 
   return (
     <div className="w-full max-w-2xl mx-auto space-y-5 text-left py-1 px-3 sm:px-0 relative overflow-hidden">
@@ -57,33 +57,33 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
           <motion.div
             animate={{ y: [0, -18, 0], rotate: [0, 45, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-4 right-6 w-10 h-10 rounded-full bg-[#FF8A1F]/15"
+            className="absolute top-4 right-6 w-10 h-10 rounded-full bg-[#FF8A00]/20"
           />
           <motion.div
             animate={{ y: [0, 14, 0], rotate: [0, -30, 0] }}
             transition={{ duration: 8.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-44 left-2 w-8 h-8 rounded-xl bg-[#17B890]/15"
+            className="absolute top-44 left-2 w-8 h-8 rounded-xl bg-[#00C2A0]/20"
           />
           <motion.div
             animate={{ y: [0, -20, 0], scale: [1, 1.1, 1] }}
             transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-96 right-4 w-12 h-12 rounded-full bg-[#FF6B8A]/12"
+            className="absolute top-96 right-4 w-12 h-12 rounded-full bg-[#FF3D81]/20"
           />
           <motion.div
             animate={{ y: [0, 16, 0], rotate: [0, 60, 0] }}
             transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute bottom-20 left-6 w-9 h-9 rounded-2xl bg-[#7B79FF]/15"
+            className="absolute bottom-20 left-6 w-9 h-9 rounded-2xl bg-[#9B7BFF]/20"
           />
           <motion.div
             animate={{ y: [0, -12, 0], scale: [1, 1.15, 1] }}
             transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute bottom-4 right-16 w-7 h-7 rounded-full bg-[#FFB800]/20"
+            className="absolute bottom-4 right-16 w-7 h-7 rounded-full bg-[#FFB800]/25"
           />
         </div>
       )}
 
-      {/* 1. Deep Purple Header Band (#5B3FD9 to #3F28A8) */}
-      <div className="relative z-10 p-5 rounded-[28px] bg-gradient-to-r from-[#5B3FD9] via-[#4D32C5] to-[#3F28A8] text-white shadow-[0_6px_0_rgba(0,0,0,0.18)] space-y-3">
+      {/* 1. Deep Purple Header Band (#5B2EFF to #3A14C9) */}
+      <div className="relative z-10 p-5 rounded-[28px] bg-gradient-to-r from-[#5B2EFF] via-[#4A1FE0] to-[#3A14C9] text-white shadow-[0_6px_0_rgba(0,0,0,0.18)] space-y-3">
         <div className="flex items-center justify-between gap-3">
           {/* Greeting & Avatar */}
           <div className="flex items-center gap-3">
@@ -103,29 +103,29 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
             </div>
           </div>
 
-          {/* Star Counter Chip with Sparkle Loop + Streak Flame */}
+          {/* Star Counter Chip with Sparkle Loop + Streak Flame on Dark Chip #2A0F8F */}
           <div className="flex items-center gap-2">
-            {/* Yellow Star Counter Chip */}
+            {/* Dark Chip #2A0F8F with Yellow Star */}
             <motion.div
               whileHover={{ scale: 1.05 }}
               animate={reducedMotion ? {} : { scale: [1, 1.04, 1] }}
               transition={{ duration: 2.4, repeat: Infinity }}
-              className="flex items-center gap-1.5 bg-[#FFB800] text-[#1A1A2E] px-3 py-1.5 rounded-full font-black text-sm shadow-md border border-white/40"
+              className="flex items-center gap-1.5 bg-[#2A0F8F] text-[#FFB800] px-3 py-1.5 rounded-full font-black text-sm shadow-md border border-[#3A14C9]"
             >
               <HUDStar size={18} />
               <span>{student.xp || 150}</span>
               <span className="text-xs">⭐</span>
             </motion.div>
 
-            {/* Streak Flame Badge with Pulse & "+1" */}
-            <div className="flex items-center gap-1 bg-white/20 backdrop-blur-md px-2.5 py-1.5 rounded-full border border-white/30 text-white font-black text-xs">
+            {/* Streak Flame Badge on Dark Chip */}
+            <div className="flex items-center gap-1 bg-[#2A0F8F] px-2.5 py-1.5 rounded-full border border-[#3A14C9] text-white font-black text-xs">
               <StreakFlame streakDays={student.streakDays || 3} />
-              <span className="text-[#FFB800] text-[10px] bg-[#1A1A2E]/40 px-1 rounded-sm">+1</span>
+              <span className="text-[#FFB800] text-[10px] bg-[#1A1A2E] px-1 rounded-sm">+1</span>
             </div>
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm font-semibold text-white/90">
+        <p className="text-xs sm:text-sm font-semibold text-white">
           {language === 'sw'
             ? 'Uko tayari kucheza na kujifunza leo?'
             : 'Ready to play and learn today? Choose a quest below!'}
@@ -142,14 +142,14 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
 
           <motion.div
             whileHover={reducedMotion ? {} : { scale: 1.008 }}
-            className="w-full p-5 sm:p-6 rounded-[28px] bg-gradient-to-br from-[#5B3FD9] to-[#3F28A8] text-white shadow-[0_6px_0_rgba(0,0,0,0.18)] space-y-4 relative z-10"
+            className="w-full p-5 sm:p-6 rounded-[28px] bg-gradient-to-br from-[#5B2EFF] to-[#3A14C9] text-white shadow-[0_6px_0_rgba(0,0,0,0.18)] space-y-4 relative z-10"
           >
             <div className="flex items-center justify-between pr-28">
               <span
                 className="flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black uppercase text-[#1A1A2E] shadow-sm"
                 style={{
                   backgroundColor: activeSubject?.id?.toLowerCase().includes('kisw')
-                    ? '#17B890'
+                    ? '#00C2A0'
                     : '#FFB800'
                 }}
               >
@@ -161,7 +161,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
                 </span>
               </span>
 
-              <span className="text-xs font-black text-[#FFB800] bg-white/15 px-2.5 py-0.5 rounded-full border border-[#FFB800]/40">
+              <span className="text-xs font-black text-[#FFB800] bg-[#2A0F8F] px-2.5 py-0.5 rounded-full border border-[#FFB800]/40">
                 ⚡ {language === 'sw' ? 'Somo Linalofuata' : 'Next Up'}
               </span>
             </div>
@@ -175,18 +175,18 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
                   ? (nextQuest.title as any)?.sw || nextQuest.title
                   : (nextQuest.title as any)?.en || nextQuest.title}
               </h2>
-              <p className="text-xs text-[#FFE3BD] font-bold mt-1">
+              <p className="text-xs text-[#FFD84D] font-bold mt-1">
                 {language === 'sw' ? 'Tuzo: +20 XP • Nyota 3' : 'Reward: +20 XP • 3 Stars'}
               </p>
             </div>
 
             {/* Bright Yellow Progress Bar (#FFB800) */}
             <div className="space-y-1">
-              <div className="flex justify-between text-[11px] font-black text-white/90">
+              <div className="flex justify-between text-[11px] font-black text-white">
                 <span>Maendeleo (Progress)</span>
                 <span>65%</span>
               </div>
-              <div className="w-full h-3 rounded-full bg-white/20 overflow-hidden p-0.5">
+              <div className="w-full h-3 rounded-full bg-[#3A14C9] overflow-hidden p-0.5">
                 <div
                   className="h-full rounded-full bg-[#FFB800] shadow-sm transition-all"
                   style={{ width: '65%' }}
@@ -221,7 +221,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
           >
             {language === 'sw' ? 'Chagua Somo la Kucheza' : 'Pick a Subject to Play'}
           </h3>
-          <span className="text-xs font-black text-[#5B3FD9] bg-[#FFE3BD] px-2.5 py-0.5 rounded-full">
+          <span className="text-xs font-black text-white bg-[#5B2EFF] px-2.5 py-0.5 rounded-full shadow-sm">
             {subjects.length} Masomo
           </span>
         </div>
@@ -231,8 +231,8 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
             const isSelected = subj.id === activeSubject?.id;
             const isKisw = subj.id.toLowerCase().includes('kisw');
 
-            // Strict Rule: Kiswahili is ALWAYS Teal (#17B890)
-            const tileBg = isKisw ? '#17B890' : TILE_PALETTE[idx % TILE_PALETTE.length];
+            // Strict Rule: Kiswahili is ALWAYS Teal (#00C2A0 in Grade 3)
+            const tileBg = isKisw ? '#00C2A0' : TILE_PALETTE[idx % TILE_PALETTE.length];
 
             // Alternating ±1.5deg tilt that straightens on press/hover
             const tiltDegree = idx % 2 === 0 ? -1.5 : 1.5;
@@ -248,7 +248,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
                   onSelectSubject(subj.id);
                 }}
                 className={`p-4 rounded-[32px] text-left transition-all cursor-pointer flex flex-col justify-between min-h-[150px] relative overflow-hidden shadow-[0_6px_0_rgba(0,0,0,0.14)] ${
-                  isSelected ? 'ring-4 ring-[#5B3FD9] ring-offset-2 scale-[1.02]' : ''
+                  isSelected ? 'ring-4 ring-[#5B2EFF] ring-offset-2 scale-[1.02]' : ''
                 }`}
                 style={{
                   backgroundColor: tileBg,
@@ -258,7 +258,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
               >
                 {/* Top Row: Icon Bubble + Completion Checkmark */}
                 <div className="flex items-center justify-between w-full">
-                  <div className="w-14 h-14 rounded-full bg-white/90 shadow-md flex items-center justify-center shrink-0 border border-black/10">
+                  <div className="w-14 h-14 rounded-full bg-white shadow-md flex items-center justify-center shrink-0 border border-black/10">
                     <SubjectIcon subject={subj.id} grade="3" size={32} />
                   </div>
 
@@ -281,7 +281,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
                   >
                     {language === 'sw' ? subj.title?.sw || subj.title?.en : subj.title?.en}
                   </span>
-                  <span className="text-xs font-bold text-[#1A1A2E]/75 mt-0.5 block">
+                  <span className="text-xs font-bold text-[#3D3D5C] mt-0.5 block">
                     {subj.strands?.length || 1} {language === 'sw' ? 'Mada (Units)' : 'Units'}
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
       </div>
 
       {/* 4. "My Badges" Row on Home */}
-      <div className="p-4 sm:p-5 rounded-[28px] bg-white border border-[#E2CFAE] shadow-[0_4px_0_rgba(0,0,0,0.08)] space-y-3 relative z-10">
+      <div className="p-4 sm:p-5 rounded-[28px] bg-white border border-[#FFC21A] shadow-[0_4px_0_rgba(0,0,0,0.08)] space-y-3 relative z-10">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-xl">🏅</span>
@@ -303,7 +303,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
               {language === 'sw' ? 'Nishani Zangu' : 'My Badges'}
             </h3>
           </div>
-          <span className="text-xs font-black text-[#5B3FD9] bg-[#FFE3BD] px-2.5 py-0.5 rounded-full">
+          <span className="text-xs font-black text-white bg-[#5B2EFF] px-2.5 py-0.5 rounded-full shadow-sm">
             {JIFUNO_BADGES.length} Total
           </span>
         </div>

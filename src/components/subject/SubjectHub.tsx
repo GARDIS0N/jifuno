@@ -179,13 +179,13 @@ export const SubjectHub: React.FC<Props> = ({
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
           <div className={`p-1 flex items-center gap-1 border ${
             isG6
-              ? 'bg-[#E8E8F0] border-[#D6D6E2] rounded-[14px]'
+              ? 'bg-[#CFC7FF] border-[#D6D6E2] rounded-[14px]'
               : isG5
-              ? 'bg-[#D9CBB5] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
+              ? 'bg-[#26225E] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
               : isG3
-              ? 'bg-[#FFE3BD] border-[#E2CFAE] rounded-full'
+              ? 'bg-[#FFC21A] border-[#FFC21A] rounded-full'
               : isG4
-              ? 'bg-[#EBDCC6] border-[#DCC9AC] rounded-[18px]'
+              ? 'bg-[#4F3CD0] border-[#4F3CD0] rounded-[18px]'
               : 'bg-slate-950/90 border-emerald-900/80 rounded-2xl'
           }`}>
             <button
@@ -336,22 +336,22 @@ export const SubjectHub: React.FC<Props> = ({
                   key={result.quest.id}
                   className={`p-3 flex items-center justify-between gap-3 transition-colors border ${
                     isG6
-                      ? 'bg-[#F4F4F8] border-[#D6D6E2] hover:border-[#4B3FC4] text-[#161622] rounded-[14px]'
+                      ? 'bg-white border-[#D6D6E2] hover:border-[#4A34E0] text-[#161622] rounded-[14px]'
                       : isG5
-                      ? 'bg-[#EADFCF] border-2 border-[#0D0D0D] text-[#1A1A1A] rounded-[12px] shadow-[2px_2px_0_#0D0D0D]'
+                      ? 'bg-white border-2 border-[#0D0D0D] text-[#1A1A1A] rounded-[12px] shadow-[2px_2px_0_#0D0D0D]'
                       : isG3
-                      ? 'bg-[#FFF1DC] border-[#E2CFAE] hover:border-[#5B3FD9] text-[#1A1A2E] rounded-2xl'
+                      ? 'bg-white border-[#FFC21A] hover:border-[#5B2EFF] text-[#1A1A2E] rounded-2xl'
                       : isG4
-                      ? 'bg-[#F6EBDD] border-[#DCC9AC] hover:border-[#4F35C2] text-[#1A1A2E] rounded-[18px]'
+                      ? 'bg-white border-[#4F3CD0] hover:border-[#6A4DFF] text-[#1A1A2E] rounded-[18px]'
                       : 'bg-slate-900/90 border-emerald-900/60 hover:border-emerald-500/80 text-white rounded-2xl'
                   }`}
                 >
                   <div className="truncate">
-                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG6 ? 'text-[#4B3FC4]' : isG5 ? 'text-[#5A48D8]' : isG3 ? 'text-[#5B3FD9]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-400'}`}>
+                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG6 ? 'text-[#4A34E0]' : isG5 ? 'text-[#6B4DFF]' : isG3 ? 'text-[#5B2EFF]' : isG4 ? 'text-[#6A4DFF]' : 'text-emerald-400'}`}>
                       <CurriculumIcon name={result.subject.icon} size={15} />
                       <span>{result.subject.title.en}</span>
                       <span className="opacity-50">•</span>
-                      <span className={`truncate ${isG6 ? 'text-[#4B4B63]' : isG5 || isG3 || isG4 ? 'text-[#444444]' : 'text-gray-400'}`}>{result.subStrand.title.en}</span>
+                      <span className={`truncate ${isG6 ? 'text-[#3F3F5C]' : isG5 || isG3 || isG4 ? 'text-[#3D3D5C]' : 'text-gray-400'}`}>{result.subStrand.title.en}</span>
                     </div>
                     <div className={`text-xs font-bold mt-0.5 truncate ${isG6 ? 'text-[#161622] font-extrabold' : isG5 ? 'text-[#1A1A1A] uppercase' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
                       {result.quest.title.en}
@@ -363,13 +363,13 @@ export const SubjectHub: React.FC<Props> = ({
                     onClick={() => handleQuestStart(result.quest.id)}
                     className={`px-3 py-1.5 font-black text-xs shrink-0 cursor-pointer ${
                       isG6
-                        ? 'bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-xs rounded-[10px] font-bold'
+                        ? 'bg-[#4A34E0] hover:bg-[#2F1FB0] text-white shadow-xs rounded-[10px] font-bold'
                         : isG5
-                        ? 'bg-[#E9442F] hover:bg-[#d63824] text-white border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] rounded-[10px] active:translate-x-[1px] active:translate-y-[1px]'
+                        ? 'bg-[#FFD60A] hover:bg-[#E5C008] text-[#0D0D0D] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] rounded-[10px] active:translate-x-[1px] active:translate-y-[1px]'
                         : isG3
-                        ? 'bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-sm rounded-full'
+                        ? 'bg-[#5B2EFF] hover:bg-[#3A14C9] text-white shadow-sm rounded-full'
                         : isG4
-                        ? 'bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.18)] rounded-[14px]'
+                        ? 'bg-[#FFC400] hover:bg-[#FFA500] text-[#1A1A2E] shadow-[0_5px_0_#C29300] rounded-[14px]'
                         : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl'
                     }`}
                   >
@@ -394,9 +394,9 @@ export const SubjectHub: React.FC<Props> = ({
               : isG5
               ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A] flex flex-col'
               : isG3
-              ? 'p-4 md:p-5 rounded-[28px] bg-[#FFE3BD] border-[#FF8A1F] text-[#1A1A2E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
+              ? 'p-4 md:p-5 rounded-[28px] bg-[#FFC21A] border-[#FF6A00] text-[#1A1A2E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
               : isG4
-              ? 'rounded-[22px] bg-white border-[#DCC9AC] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.18)] flex flex-col'
+              ? 'rounded-[22px] bg-white border-[#4F3CD0] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.18)] flex flex-col'
               : 'p-4 md:p-5 rounded-3xl bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-slate-950 border-emerald-500/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
           }`}
         >
@@ -409,21 +409,21 @@ export const SubjectHub: React.FC<Props> = ({
                     CBC ACADEMY • ACTIVE MODULE
                   </span>
                 </div>
-                <span className="text-[10px] font-bold bg-[#4B3FC4] px-2.5 py-0.5 rounded-full text-white uppercase tracking-wider">
+                <span className="text-[10px] font-bold bg-[#4A34E0] px-2.5 py-0.5 rounded-full text-white uppercase tracking-wider">
                   Grade 6 Prep
                 </span>
               </div>
               <div className="p-5 bg-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-full border border-[#D6D6E2] bg-[#F4F4F8] flex items-center justify-center text-xl shrink-0 text-[#161622] shadow-xs">
+                  <div className="w-12 h-12 rounded-full border border-[#D6D6E2] bg-[#E3DEFF] flex items-center justify-center text-xl shrink-0 text-[#161622] shadow-xs">
                     <CurriculumIcon name={recommendedQuest.subject.icon} size={24} />
                   </div>
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E8E8F0] text-[#161622] border border-[#D6D6E2]">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#CFC7FF] text-[#161622] border border-[#D6D6E2]">
                         MODULE 01
                       </span>
-                      <span className="text-xs font-bold text-[#4B3FC4]">
+                      <span className="text-xs font-bold text-[#4A34E0]">
                         {recommendedQuest.subject.title.en} • {recommendedQuest.strand.title.en}
                       </span>
                     </div>
@@ -591,20 +591,20 @@ export const SubjectHub: React.FC<Props> = ({
               className={`p-5 transition-all flex flex-col justify-between gap-4 relative overflow-hidden group ${
                 isG6
                   ? isPlaceholder
-                    ? 'rounded-[18px] border border-dashed border-[#D6D6E2] bg-white/80 opacity-75 text-[#161622]'
-                    : 'rounded-[18px] border border-[#D6D6E2] hover:border-[#4B3FC4] bg-white text-[#161622] shadow-[0_4px_16px_rgba(22,22,34,0.08)] hover:shadow-[0_6px_20px_rgba(22,22,34,0.12)] hover:-translate-y-0.5'
+                    ? 'rounded-[18px] border border-dashed border-[#D6D6E2] bg-white text-[#161622]'
+                    : 'rounded-[18px] border border-[#D6D6E2] hover:border-[#4A34E0] bg-white text-[#161622] shadow-[0_4px_16px_rgba(22,22,34,0.08)] hover:shadow-[0_6px_20px_rgba(22,22,34,0.12)] hover:-translate-y-0.5'
                   : isG5
                   ? isPlaceholder
-                    ? 'rounded-[16px] border-[3px] border-dashed border-[#0D0D0D]/50 bg-white/80 opacity-75 text-[#1A1A1A]'
+                    ? 'rounded-[16px] border-[3px] border-dashed border-[#0D0D0D] bg-white text-[#1A1A1A]'
                     : 'rounded-[16px] border-[3px] border-[#0D0D0D] bg-white text-[#1A1A1A] shadow-[5px_5px_0_#0D0D0D] hover:shadow-[7px_7px_0_#0D0D0D] hover:-translate-y-0.5'
                   : isG3
                   ? isPlaceholder
-                    ? 'rounded-[28px] border-2 border-dashed border-[#E2CFAE] bg-white/80 opacity-75 text-[#1A1A2E]'
-                    : 'rounded-[28px] border-2 border-[#E2CFAE] hover:border-[#5B3FD9] bg-white text-[#1A1A2E] shadow-sm hover:shadow-md'
+                    ? 'rounded-[28px] border-2 border-dashed border-[#FFC21A] bg-white text-[#1A1A2E]'
+                    : 'rounded-[28px] border-2 border-[#FFC21A] hover:border-[#5B2EFF] bg-white text-[#1A1A2E] shadow-sm hover:shadow-md'
                   : isG4
                   ? isPlaceholder
-                    ? 'rounded-[22px] border-2 border-dashed border-[#DCC9AC] bg-white/80 opacity-75 text-[#1A1A2E]'
-                    : 'rounded-[22px] border-2 border-[#DCC9AC] hover:border-[#4F35C2] bg-white text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.10)] hover:shadow-[0_10px_24px_rgba(79,53,194,0.18)]'
+                    ? 'rounded-[22px] border-2 border-dashed border-[#4F3CD0] bg-white text-[#1A1A2E]'
+                    : 'rounded-[22px] border-2 border-[#4F3CD0] hover:border-[#6A4DFF] bg-white text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.10)] hover:shadow-[0_10px_24px_rgba(79,53,194,0.18)]'
                   : isPlaceholder
                     ? 'rounded-3xl border-2 border-dashed border-gray-700/80 bg-slate-950/80 opacity-75 shadow-lg'
                     : 'rounded-3xl border-2 border-emerald-900/60 hover:border-emerald-500/60 hover:shadow-emerald-950/40 bg-slate-950/80 shadow-lg'
@@ -657,14 +657,14 @@ export const SubjectHub: React.FC<Props> = ({
                   <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
                     <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                       <path
-                        className={isG6 ? 'text-[#E8E8F0]' : isG5 ? 'text-[#D9CBB5]' : isG3 ? 'text-[#FFE3BD]' : isG4 ? 'text-[#EBDCC6]' : 'text-slate-800'}
+                        className={isG6 ? 'text-[#CFC7FF]' : isG5 ? 'text-[#26225E]' : isG3 ? 'text-[#FFC21A]' : isG4 ? 'text-[#4F3CD0]' : 'text-slate-800'}
                         strokeWidth={isG6 ? '3.5' : isG5 ? '4' : '3.5'}
                         stroke="currentColor"
                         fill="none"
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                       <path
-                        style={{ color: isG6 ? subject.color : isG5 ? '#F5C437' : subject.color }}
+                        style={{ color: isG6 ? subject.color : isG5 ? '#FFD60A' : subject.color }}
                         strokeDasharray={`${progressPercent}, 100`}
                         strokeWidth={isG6 ? '3.5' : isG5 ? '4' : '3.5'}
                         strokeLinecap="round"
@@ -701,13 +701,13 @@ export const SubjectHub: React.FC<Props> = ({
                   {isOptional && (
                     <span className={`text-[10px] px-2 py-0.5 font-bold ${
                       isG6
-                        ? 'bg-[#E8E8F0] text-[#161622] border border-[#D6D6E2] rounded-[10px]'
+                        ? 'bg-[#CFC7FF] text-[#161622] border border-[#D6D6E2] rounded-[10px]'
                         : isG5
-                        ? 'bg-[#F5C437] text-[#0D0D0D] border border-[#0D0D0D] rounded'
+                        ? 'bg-[#FFD60A] text-[#0D0D0D] border border-[#0D0D0D] rounded'
                         : isG3
-                        ? 'bg-[#FFE3BD] text-[#1A1A2E] rounded-full'
+                        ? 'bg-[#FFC21A] text-[#1A1A2E] rounded-full'
                         : isG4
-                        ? 'bg-[#EBDCC6] text-[#4F35C2] rounded-full'
+                        ? 'bg-[#4F3CD0] text-white rounded-full'
                         : 'bg-slate-800 text-amber-300 rounded-md'
                     }`}>
                       Optional
@@ -724,13 +724,13 @@ export const SubjectHub: React.FC<Props> = ({
                     }}
                     className={`py-2.5 px-3 font-bold text-xs transition-all cursor-pointer text-center ${
                       isG6
-                        ? 'rounded-[14px] border border-[#D6D6E2] bg-[#F4F4F8] hover:bg-[#E8E8F0] text-[#161622] shadow-xs'
+                        ? 'rounded-[14px] border border-[#D6D6E2] bg-white hover:bg-[#CFC7FF]/30 text-[#161622] shadow-xs'
                         : isG5
-                        ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                        ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white hover:bg-[#26225E]/20 text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
                         : isG3
-                        ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
+                        ? 'rounded-full border-2 border-[#FFC21A] bg-white hover:bg-[#FFC21A]/20 text-[#1A1A2E]'
                         : isG4
-                        ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
+                        ? 'rounded-[16px] border-2 border-[#4F3CD0] bg-white hover:bg-[#4F3CD0]/20 text-[#1A1A2E]'
                         : 'rounded-xl border border-emerald-800/80 hover:bg-emerald-950/60 text-emerald-200'
                     }`}
                   >

@@ -33,38 +33,38 @@ export const Grade6DashboardHome: React.FC<Props> = ({
   const [chartView, setChartView] = useState<'weekly' | 'monthly'>('weekly');
   const [activeBarIndex, setActiveBarIndex] = useState<number | null>(3); // Default hover Thursday
 
-  // Grade 6 Chart Colors: #D9823F (apricot), #8E72E0 (lavender), #B8B8C4 (grey)
+  // Grade 6 Chart Colors: #FF7A2F, #8A5CFF, #A3A3B5
   const weeklyData = [
-    { day: 'Mon', minutes: 35, height: 60, color: '#8E72E0' },
-    { day: 'Tue', minutes: 50, height: 85, color: '#D9823F' },
-    { day: 'Wed', minutes: 25, height: 42, color: '#8E72E0' },
-    { day: 'Thu', minutes: 60, height: 100, color: '#17B890' }, // High focus day
-    { day: 'Fri', minutes: 40, height: 68, color: '#D9823F' },
-    { day: 'Sat', minutes: 30, height: 50, color: '#B8B8C4' },
-    { day: 'Sun', minutes: 38, height: 64, color: '#8E72E0' },
+    { day: 'Mon', minutes: 35, height: 60, color: '#8A5CFF' },
+    { day: 'Tue', minutes: 50, height: 85, color: '#FF7A2F' },
+    { day: 'Wed', minutes: 25, height: 42, color: '#8A5CFF' },
+    { day: 'Thu', minutes: 60, height: 100, color: '#00B894' }, // High focus day
+    { day: 'Fri', minutes: 40, height: 68, color: '#FF7A2F' },
+    { day: 'Sat', minutes: 30, height: 50, color: '#A3A3B5' },
+    { day: 'Sun', minutes: 38, height: 64, color: '#8A5CFF' },
   ];
 
   const monthlyData = [
-    { day: 'W1', minutes: 180, height: 75, color: '#8E72E0' },
-    { day: 'W2', minutes: 240, height: 100, color: '#D9823F' },
-    { day: 'W3', minutes: 210, height: 88, color: '#17B890' },
-    { day: 'W4', minutes: 160, height: 66, color: '#B8B8C4' },
+    { day: 'W1', minutes: 180, height: 75, color: '#8A5CFF' },
+    { day: 'W2', minutes: 240, height: 100, color: '#FF7A2F' },
+    { day: 'W3', minutes: 210, height: 88, color: '#00B894' },
+    { day: 'W4', minutes: 160, height: 66, color: '#A3A3B5' },
   ];
 
   const currentChartData = chartView === 'weekly' ? weeklyData : monthlyData;
 
   // Grade 6 Subject Tile border mapping:
-  // Tile 1 #8E72E0, Tile 2 #E07A3C, Tile 3 #3FA9E0, Tile 4 #17B890, Tile 5 #B8B8C4
+  // Tile 1 #A78BFF, Tile 2 #FF7A2F, Tile 3 #23A9F2, Tile 4 #00B894, Tile 5 #B9B9C8
   const subjectTileColors: Record<string, string> = {
-    'kiswahili': '#17B890', // Kiswahili teal identity locked
-    'math': '#E07A3C',
-    'english': '#8E72E0',
-    'science': '#3FA9E0',
-    'social': '#B8B8C4',
-    'cre': '#8E72E0',
-    'ire': '#17B890',
-    'agriculture': '#E07A3C',
-    'creative-arts': '#8E72E0',
+    'kiswahili': '#00B894', // Kiswahili teal identity locked
+    'math': '#FF7A2F',
+    'english': '#A78BFF',
+    'science': '#23A9F2',
+    'social': '#B9B9C8',
+    'cre': '#A78BFF',
+    'ire': '#00B894',
+    'agriculture': '#FF7A2F',
+    'creative-arts': '#A78BFF',
   };
 
   return (
@@ -74,8 +74,8 @@ export const Grade6DashboardHome: React.FC<Props> = ({
         {...grade6Motion.fadeSlide(reducedMotion)}
         className="p-5 rounded-[18px] text-white shadow-[0_4px_16px_rgba(22,22,34,0.12)] flex items-center justify-between relative overflow-hidden"
         style={{
-          background: 'linear-gradient(135deg, #3B2FA8 0%, #4B3FC4 100%)',
-          border: '1px solid rgba(255, 255, 255, 0.12)'
+          background: 'linear-gradient(135deg, #2F1FB0 0%, #4A34E0 100%)',
+          border: '1px solid rgba(255, 255, 255, 0.2)'
         }}
       >
         {/* Subtle geometric background overlay */}
@@ -95,15 +95,15 @@ export const Grade6DashboardHome: React.FC<Props> = ({
               grade="6"
               className="ring-2 ring-white/30"
             />
-            <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-[#178F45] border-2 border-[#3B2FA8] rounded-full" title="Online" />
+            <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-[#0E9F4F] border-2 border-[#2F1FB0] rounded-full" title="Online" />
           </div>
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold text-white/90 bg-white/15 px-2 py-0.5 rounded-full backdrop-blur-xs tracking-wider uppercase">
+              <span className="text-[10px] font-bold text-white bg-[#FF7A2F] px-2 py-0.5 rounded-full tracking-wider uppercase shadow-xs">
                 {language === 'sw' ? 'Gredi ya 6 • Msomi' : 'Grade 6 • Scholar'}
               </span>
-              <span className="text-[11px] text-white/80 font-medium hidden sm:inline">
+              <span className="text-[11px] text-white/90 font-medium hidden sm:inline">
                 {language === 'sw' ? 'Muhula wa 1' : 'Term 1 Dashboard'}
               </span>
             </div>
@@ -119,10 +119,10 @@ export const Grade6DashboardHome: React.FC<Props> = ({
         {/* Small Goal / Streak Chip with dark text on white chip */}
         <div className="z-10 text-right">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#161622] shadow-xs text-xs font-bold">
-            <span className="text-[#E07A3C]">🔥</span>
+            <span className="text-[#FF7A2F]">🔥</span>
             <span style={{ fontVariantNumeric: 'tabular-nums' }}>{student.streakDays || 5}d Streak</span>
           </div>
-          <span className="text-[10px] text-white/80 block mt-1 font-medium">
+          <span className="text-[10px] text-white/90 block mt-1 font-medium">
             Goal: 85% Met
           </span>
         </div>
@@ -135,19 +135,19 @@ export const Grade6DashboardHome: React.FC<Props> = ({
           className="p-5 rounded-[18px] bg-white border border-[#D6D6E2] shadow-[0_4px_16px_rgba(22,22,34,0.08)] space-y-4"
         >
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4B3FC4] bg-[#4B3FC4]/8 px-2.5 py-1 rounded-md">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4A34E0] bg-[#E3DEFF] px-2.5 py-1 rounded-md">
               <SubjectIcon subject={activeSubject?.id || 'math'} grade="6" size={15} />
               <span>{language === 'sw' ? activeSubject?.title?.sw || activeSubject?.title?.en : activeSubject?.title?.en}</span>
             </span>
 
-            <span className="text-xs text-[#4B4B63] font-medium">
+            <span className="text-xs text-[#3F3F5C] font-medium">
               Module 2 of 4 • In Progress
             </span>
           </div>
 
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-1">
-              <span className="text-[11px] uppercase tracking-wider font-bold text-[#4B4B63] block">
+              <span className="text-[11px] uppercase tracking-wider font-bold text-[#3F3F5C] block">
                 {language === 'sw' ? 'Endelea na Somo' : 'Continue Learning'}
               </span>
               <h2
@@ -156,7 +156,7 @@ export const Grade6DashboardHome: React.FC<Props> = ({
               >
                 {language === 'sw' ? (nextQuest.title as any)?.sw || nextQuest.title : (nextQuest.title as any)?.en || nextQuest.title}
               </h2>
-              <p className="text-xs text-[#4B4B63] leading-relaxed">
+              <p className="text-xs text-[#3F3F5C] leading-relaxed">
                 Kenyan CBC Formative Assessment • Master strand concepts through guided practice
               </p>
             </div>
@@ -167,13 +167,13 @@ export const Grade6DashboardHome: React.FC<Props> = ({
                 <path
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   fill="none"
-                  stroke="#E8E8F0"
+                  stroke="#CFC7FF"
                   strokeWidth="3.5"
                 />
                 <path
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                   fill="none"
-                  stroke="#4B3FC4"
+                  stroke="#4A34E0"
                   strokeWidth="3.5"
                   strokeDasharray="65, 100"
                   strokeLinecap="round"
@@ -191,7 +191,7 @@ export const Grade6DashboardHome: React.FC<Props> = ({
               sound.playClick();
               onStartQuest(nextQuest.id);
             }}
-            className="w-full py-3.5 px-6 rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] active:bg-[#2E2388] text-white font-bold text-sm shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[48px]"
+            className="w-full py-3.5 px-6 rounded-[14px] bg-[#4A34E0] hover:bg-[#2F1FB0] active:bg-[#2F1FB0] text-white font-bold text-sm shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[48px]"
           >
             <span>{language === 'sw' ? 'Endelea na Shughuli' : 'Resume Quest'}</span>
             <span className="text-base">➔</span>
@@ -203,10 +203,10 @@ export const Grade6DashboardHome: React.FC<Props> = ({
       <div className="grid grid-cols-3 gap-3">
         {/* Stat 1: Lessons Completed */}
         <div className="p-3.5 rounded-[16px] bg-white border border-[#D6D6E2] shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[#4B3FC4]" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-[#4A34E0]" />
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-semibold text-[#4B4B63]">Lessons</span>
-            <span className="w-5 h-5 rounded-md bg-[#4B3FC4]/10 text-[#4B3FC4] flex items-center justify-center text-[10px] font-bold">
+            <span className="text-[11px] font-semibold text-[#3F3F5C]">Lessons</span>
+            <span className="w-5 h-5 rounded-md bg-[#4A34E0]/10 text-[#4A34E0] flex items-center justify-center text-[10px] font-bold">
               📚
             </span>
           </div>
@@ -216,17 +216,17 @@ export const Grade6DashboardHome: React.FC<Props> = ({
           >
             {student.completedMissionIds?.length || 14}
           </span>
-          <span className="text-[10px] text-[#178F45] font-semibold mt-1 block flex items-center gap-0.5">
+          <span className="text-[10px] text-[#0E9F4F] font-semibold mt-1 block flex items-center gap-0.5">
             <span>↑</span> 4 this week
           </span>
         </div>
 
         {/* Stat 2: Study Hours */}
         <div className="p-3.5 rounded-[16px] bg-white border border-[#D6D6E2] shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[#E07A3C]" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-[#FF7A2F]" />
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-semibold text-[#4B4B63]">Hours</span>
-            <span className="w-5 h-5 rounded-md bg-[#E07A3C]/10 text-[#E07A3C] flex items-center justify-center text-[10px] font-bold">
+            <span className="text-[11px] font-semibold text-[#3F3F5C]">Hours</span>
+            <span className="w-5 h-5 rounded-md bg-[#FF7A2F]/10 text-[#FF7A2F] flex items-center justify-center text-[10px] font-bold">
               ⏱️
             </span>
           </div>
@@ -236,17 +236,17 @@ export const Grade6DashboardHome: React.FC<Props> = ({
           >
             3.8h
           </span>
-          <span className="text-[10px] text-[#4B4B63] font-medium mt-1 block">
+          <span className="text-[10px] text-[#3F3F5C] font-medium mt-1 block">
             Avg 35m/day
           </span>
         </div>
 
         {/* Stat 3: Streak */}
         <div className="p-3.5 rounded-[16px] bg-white border border-[#D6D6E2] shadow-xs relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-[#F2B705]" />
+          <div className="absolute top-0 left-0 right-0 h-1 bg-[#FFB800]" />
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[11px] font-semibold text-[#4B4B63]">Streak</span>
-            <span className="w-5 h-5 rounded-md bg-[#F2B705]/15 text-[#161622] flex items-center justify-center text-[10px] font-bold">
+            <span className="text-[11px] font-semibold text-[#3F3F5C]">Streak</span>
+            <span className="w-5 h-5 rounded-md bg-[#FFB800]/15 text-[#161622] flex items-center justify-center text-[10px] font-bold">
               🔥
             </span>
           </div>
@@ -256,7 +256,7 @@ export const Grade6DashboardHome: React.FC<Props> = ({
           >
             {student.streakDays || 5} Days
           </span>
-          <span className="text-[10px] text-[#178F45] font-semibold mt-1 block">
+          <span className="text-[10px] text-[#0E9F4F] font-semibold mt-1 block">
             Active Status
           </span>
         </div>
@@ -272,7 +272,7 @@ export const Grade6DashboardHome: React.FC<Props> = ({
             <p className="text-xs text-[#4B4B63]">Minutes practiced per day • CBC Target 45m</p>
           </div>
 
-          <div className="flex items-center bg-[#E8E8F0] p-0.5 rounded-lg text-[11px] font-semibold text-[#4B4B63]">
+          <div className="flex items-center bg-[#CFC7FF] p-0.5 rounded-lg text-[11px] font-semibold text-[#3F3F5C]">
             <button
               type="button"
               onClick={() => {
@@ -360,17 +360,17 @@ export const Grade6DashboardHome: React.FC<Props> = ({
         </div>
 
         {/* Chart Legend / Color Breakdown */}
-        <div className="flex items-center justify-center gap-4 pt-1 border-t border-[#D6D6E2]/60 text-[10px] text-[#4B4B63] font-medium">
+        <div className="flex items-center justify-center gap-4 pt-1 border-t border-[#D6D6E2]/60 text-[10px] text-[#3F3F5C] font-medium">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#8E72E0]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#8A5CFF]" />
             <span>Core Subjects</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#D9823F]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FF7A2F]" />
             <span>STEM / Practice</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#17B890]" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#00B894]" />
             <span>Kiswahili</span>
           </div>
         </div>
@@ -379,10 +379,10 @@ export const Grade6DashboardHome: React.FC<Props> = ({
       {/* 5. Subject Cards in 2-Column Grid with Thin Line Icons & Tile Color Edge */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#4B4B63]">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#3F3F5C]">
             {language === 'sw' ? 'Maeneo ya Kujifunzia ya CBC' : 'Curriculum Learning Areas'}
           </h3>
-          <span className="text-[11px] text-[#4B4B63] font-medium">
+          <span className="text-[11px] text-[#3F3F5C] font-medium">
             {subjects.length} Subjects
           </span>
         </div>
@@ -391,7 +391,7 @@ export const Grade6DashboardHome: React.FC<Props> = ({
           {subjects.map((subj, idx) => {
             const isSelected = subj.id === activeSubject?.id;
             const entrance = getTileEntrance(idx, '6', reducedMotion);
-            const edgeColor = subjectTileColors[subj.id] || '#8E72E0';
+            const edgeColor = subjectTileColors[subj.id] || '#A78BFF';
 
             return (
               <motion.button
@@ -405,8 +405,8 @@ export const Grade6DashboardHome: React.FC<Props> = ({
                 }}
                 className={`p-3.5 rounded-[16px] bg-white border text-left transition-all cursor-pointer flex items-center justify-between shadow-xs relative overflow-hidden group min-h-[58px] ${
                   isSelected
-                    ? 'border-[#4B3FC4] ring-2 ring-[#4B3FC4]/20'
-                    : 'border-[#D6D6E2] hover:border-[#B8B8C4]'
+                    ? 'border-[#4A34E0] ring-2 ring-[#4A34E0]/20'
+                    : 'border-[#D6D6E2] hover:border-[#A3A3B5]'
                 }`}
               >
                 {/* 4px Colored Left Edge */}
@@ -416,21 +416,21 @@ export const Grade6DashboardHome: React.FC<Props> = ({
                 />
 
                 <div className="flex items-center gap-3 pl-1.5">
-                  <div className="w-9 h-9 rounded-xl bg-[#E8E8F0] flex items-center justify-center text-[#4B3FC4] shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#CFC7FF]/50 flex items-center justify-center text-[#4A34E0] shrink-0">
                     <SubjectIcon subject={subj.id} grade="6" size={18} />
                   </div>
                   <div>
                     <span className="text-sm font-bold text-[#161622] block truncate max-w-[160px]">
                       {language === 'sw' ? subj.title?.sw || subj.title?.en : subj.title?.en}
                     </span>
-                    <span className="text-[11px] text-[#4B4B63] block">
+                    <span className="text-[11px] text-[#3F3F5C] block">
                       {subj.strands?.length || 1} Strands • Active
                     </span>
                   </div>
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className={`text-xs font-semibold ${isSelected ? 'text-[#4B3FC4]' : 'text-[#4B4B63]'}`}>
+                  <span className={`text-xs font-semibold ${isSelected ? 'text-[#4A34E0]' : 'text-[#3F3F5C]'}`}>
                     {isSelected ? 'Active' : '➔'}
                   </span>
                 </div>
