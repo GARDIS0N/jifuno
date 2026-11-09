@@ -8,6 +8,12 @@ import { evaluateAnswer, resolveCorrectAnswerText, normalizeQuestion, hasUsableA
 import { validateQuestion } from '../../utils/questionValidator.js';
 import { QuestionErrorBoundary } from '../common/QuestionErrorBoundary.js';
 import { ReportProblemModal } from '../common/ReportProblemModal.js';
+import { useGradeUI } from '../../utils/themeManager.js';
+import { triggerGradeCelebration } from '../../motion/motionPresets.js';
+import { useReducedMotionPreference } from '../../utils/motion.js';
+import { Kasuku } from '../mascot/Kasuku.js';
+import { Mbweha } from '../mascot/Mbweha.js';
+import { HUDHeart } from '../illustrations/GameBadges.js';
 
 interface Props {
   isOpen: boolean;
@@ -34,6 +40,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   onOpenPractice,
   language = 'en'
 }) => {
+  const gradeUI = useGradeUI();
+  const reducedMotion = useReducedMotionPreference();
+
   const getInitialHearts = (): number => {
     return Math.min(5, Math.max(1, initialHearts ?? 5));
   };
@@ -190,6 +199,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     if (correct) {
       sound.playCorrect();
       setSolvedCount(prev => prev + 1);
+      triggerGradeCelebration(gradeUI.grade, reducedMotion);
     } else {
       sound.playIncorrect();
       setMistakesCount(prev => prev + 1);
@@ -407,8 +417,10 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 ? 'bg-rose-950/70 border-rose-500 text-rose-300 animate-pulse'
                 : 'bg-rose-950/40 border-rose-700/60 text-rose-400'
             }`}
+            aria-label={`❤️ ${hearts} hearts`}
           >
-            <span className="text-xl">❤️</span>
+            <HUDHeart grade={gradeUI.grade} size={20} filled={true} />
+            <span className="sr-only">❤️</span>
             <span className="text-base font-black">{hearts}</span>
           </div>
         </div>
@@ -571,6 +583,40 @@ export const DuolingoLessonModal: React.FC<Props> = ({
           ) : currentQ ? (
             /* Active Question Challenge */
             <div className="space-y-4 animate-fade-in pb-24 w-full">
+              {/* Grade Mascot / Companion Reaction Banner (Phase 2) */}
+              {gradeUI.isGrade3 && (
+                <div className="flex items-center justify-center -mb-1">
+                  <Kasuku
+                    mood={answerSubmitted ? (isCurrentCorrect ? 'cheering' : 'oops') : 'happy'}
+                    size={64}
+                    speechText={
+                      answerSubmitted
+                        ? isCurrentCorrect
+                          ? (language === 'sw' ? 'Safi sana! Umepatia!' : 'Awesome job!')
+                          : (language === 'sw' ? 'Jaribu tena! Unaweza!' : "Keep trying! You've got this!")
+                        : undefined
+                    }
+                  />
+                </div>
+              )}
+
+              {gradeUI.isGrade4 && (
+                <div className="flex items-center justify-end -mb-2 pr-2">
+                  <Mbweha
+                    mood={answerSubmitted && isCurrentCorrect ? 'waving' : 'calm'}
+                    size={50}
+                  />
+                </div>
+              )}
+
+              {gradeUI.isGrade5 && solvedCount >= 2 && (
+                <div className="flex items-center justify-center -mb-1">
+                  <span className="px-3 py-1 bg-[#F5C437] text-[#0D0D0D] font-black text-xs rounded border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] uppercase tracking-wider">
+                    🔥 {solvedCount}X COMBO!
+                  </span>
+                </div>
+              )}
+
               {/* Question Header: Read Aloud + Single Hint Button with Coin Cost */}
               <div className="flex items-center justify-between gap-3 pt-1">
                 <button

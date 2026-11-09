@@ -13,6 +13,11 @@ import { CurriculumIcon } from '../common/CurriculumIcon.js';
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
 import { recommendNextLesson } from '../../utils/learningEngine.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
+import { useGradeUI } from '../../utils/themeManager.js';
+import { Grade3PlaygroundHome } from './skins/Grade3PlaygroundHome.js';
+import { Grade4StoryWorldHome } from './skins/Grade4StoryWorldHome.js';
+import { Grade5ArcadeHome } from './skins/Grade5ArcadeHome.js';
+import { Grade6DashboardHome } from './skins/Grade6DashboardHome.js';
 
 interface Props {
   student: StudentProfile;
@@ -228,8 +233,76 @@ export const LearningPathView: React.FC<Props> = ({
     ? getLocalized(nextLessonItem?.quest.title, 'sw') || 'Kujifunza'
     : getLocalized(nextLessonItem?.quest.title, 'en') || 'Learning';
 
+  const gradeUI = useGradeUI();
+  const [showFullQuestMap, setShowFullQuestMap] = useState(false);
+
+  // Per-Grade UI Skins (Phase 2)
+  if (!showFullQuestMap) {
+    const commonSkinProps = {
+      student,
+      subjects: filteredSubjects,
+      activeSubject,
+      nextQuest: nextLessonItem ? nextLessonItem.quest : null,
+      onSelectSubject: handleSelectSubject,
+      onStartQuest,
+      language
+    };
+
+    let skinComponent: React.ReactNode = null;
+    if (gradeUI.grade === '3') {
+      skinComponent = <Grade3PlaygroundHome {...commonSkinProps} />;
+    } else if (gradeUI.grade === '4') {
+      skinComponent = <Grade4StoryWorldHome {...commonSkinProps} />;
+    } else if (gradeUI.grade === '5') {
+      skinComponent = <Grade5ArcadeHome {...commonSkinProps} />;
+    } else if (gradeUI.grade === '6') {
+      skinComponent = <Grade6DashboardHome {...commonSkinProps} />;
+    }
+
+    if (skinComponent) {
+      return (
+        <div className="w-full space-y-4">
+          {skinComponent}
+          <div className="max-w-2xl mx-auto px-3 sm:px-0 pt-2 pb-8 text-center">
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setShowFullQuestMap(true);
+              }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-card border border-border hover:border-primary/50 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer shadow-xs"
+            >
+              <span>🗺️</span>
+              <span>{language === 'sw' ? 'Tazama Njia Kamili ya Maswali (Mtaala)' : 'Explore Complete Curriculum Quest Map'}</span>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+      );
+    }
+  }
+
   return (
     <div className="w-full max-w-2xl mx-auto space-y-6 text-left py-2 px-3 sm:px-0">
+      {/* Return to Dashboard header when viewing full map */}
+      {showFullQuestMap && (
+        <div className="flex items-center justify-between pb-1">
+          <button
+            type="button"
+            onClick={() => {
+              sound.playClick();
+              setShowFullQuestMap(false);
+            }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-card border border-border text-xs font-bold text-foreground hover:bg-surface transition-all cursor-pointer shadow-xs"
+          >
+            <span>←</span>
+            <span>{language === 'sw' ? 'Rudi Kwenye Dashibodi' : 'Back to Dashboard'}</span>
+          </button>
+          <span className="text-xs font-bold text-muted-foreground">
+            {getLocalized(grade.name, language)}
+          </span>
+        </div>
+      )}
       {/* =========================================================================
           1. ONE LARGE CONTINUE CARD DIRECTLY UNDER TOP BAR
           Merges Rafiki mascot into the card with short speech bubble and big START button.
