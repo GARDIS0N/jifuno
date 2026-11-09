@@ -57,6 +57,19 @@ html[data-grade="3"] {
   --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
   --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
 
+  /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
+  --radius-card: 28px;
+  --radius-tile: 32px;
+  --radius-button: 9999px;
+  --border-width: 0px;
+  --border-line: transparent;
+  --shadow-card: 0 10px 25px -5px rgba(108, 92, 231, 0.12), 0 8px 10px -6px rgba(108, 92, 231, 0.08);
+  --shadow-tile: 0 8px 20px -4px rgba(255, 162, 77, 0.25);
+  --font-display: 'Fredoka', cursive, sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --motion-speed: 1.2;
+  --motion-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+
   /* Legacy Backward-Compatibility Mappings */
   --color-primary: var(--primary);
   --color-primary-hover: #5A4BD8;
@@ -136,6 +149,19 @@ html[data-grade="4"] {
   --subject-kiswahili-dark: #0F766E;
   --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
   --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
+
+  /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
+  --radius-card: 24px;
+  --radius-tile: 22px;
+  --radius-button: 20px;
+  --border-width: 0px;
+  --border-line: transparent;
+  --shadow-card: 0 8px 24px -4px rgba(108, 92, 231, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+  --shadow-tile: 0 6px 16px -3px rgba(76, 201, 168, 0.2);
+  --font-display: 'Nunito', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --motion-speed: 1.0;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Legacy Mappings */
   --color-primary: var(--primary);
@@ -220,6 +246,19 @@ html[data-grade="5"] {
   --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
   --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
 
+  /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
+  --radius-card: 16px;
+  --radius-tile: 16px;
+  --radius-button: 14px;
+  --border-width: 3px;
+  --border-line: #0D0D0D;
+  --shadow-card: 4px 4px 0 #0D0D0D;
+  --shadow-tile: 4px 4px 0 #0D0D0D;
+  --font-display: 'Lilita One', cursive, sans-serif;
+  --font-body: 'Rubik', sans-serif;
+  --motion-speed: 0.85;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+
   /* Legacy Mappings */
   --color-primary: var(--primary);
   --color-primary-hover: #5A4BD8;
@@ -300,6 +339,19 @@ html[data-grade="6"] {
   --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
   --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
 
+  /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
+  --radius-card: 18px;
+  --radius-tile: 16px;
+  --radius-button: 12px;
+  --border-width: 1px;
+  --border-line: #E1E1E6;
+  --shadow-card: 0 2px 8px -2px rgba(22, 22, 34, 0.06), 0 1px 4px -1px rgba(22, 22, 34, 0.04);
+  --shadow-tile: 0 2px 6px -1px rgba(22, 22, 34, 0.05);
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --motion-speed: 0.75;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
   /* Legacy Mappings */
   --color-primary: var(--primary);
   --color-primary-hover: #4B3FC2;
@@ -371,13 +423,20 @@ html[data-grade="6"] {
   --color-kiswahili: var(--subject-kiswahili);
   --color-kiswahili-light: var(--subject-kiswahili-light);
   --color-kiswahili-dark: var(--subject-kiswahili-dark);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+
+  --radius-card: var(--radius-card);
+  --radius-tile: var(--radius-tile);
+  --radius-button: var(--radius-button);
 }
 
 /* --------------------------------------------------------------------------
    GLOBAL BODY & ACCESSIBILITY STYLES
    -------------------------------------------------------------------------- */
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--background);
   color: var(--foreground);
   margin: 0;
@@ -387,6 +446,34 @@ body {
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Grade-Based Dynamic Shape & Shadow Classes */
+.card-grade {
+  border-radius: var(--radius-card);
+  border-width: var(--border-width);
+  border-style: solid;
+  border-color: var(--border-line, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.tile-grade {
+  border-radius: var(--radius-tile);
+  border-width: var(--border-width);
+  border-style: solid;
+  border-color: var(--border-line, transparent);
+  box-shadow: var(--shadow-tile);
+}
+
+.button-grade {
+  border-radius: var(--radius-button);
+  border-width: var(--border-width);
+  border-style: solid;
+  border-color: var(--border-line, transparent);
 }
 
 /* Touch friendly minimums & mobile viewport keyboard handling */
