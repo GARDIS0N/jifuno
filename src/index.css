@@ -7,94 +7,97 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   GRADE 3: BRIGHT AND PLAYFUL (Default fallback for root and data-grade="3")
-   Personality: Fun, colourful, welcoming and energetic.
+   GRADE 3: BRIGHT, JOYFUL, DEEP & PLAYFUL (Default fallback for root and data-grade="3")
+   Personality: The most joyful, vivid, playful experience. DEEP, SATURATED colors. Nothing pale or washed out.
    -------------------------------------------------------------------------- */
 :root,
 html[data-grade="3"] {
   --grade-id: "3";
 
-  /* Core Palette */
-  --primary: #6C5CE7;
-  --secondary: #6C5CE7;
-  --accent: #FFA24D;
-  --reward: #FFC93C;
-  --success: #2DBE6C;
-  --error: #FF5A6E;
-  --background: #FFF8F0;
+  /* Core Palette (Vivid, saturated, deep) */
+  --primary: #5B3FD9;
+  --primary-dark: #3F28A8;
+  --secondary: #FF8A1F;
+  --accent: #FF8A1F;
+  --background: #FFF1DC; /* warm sand */
+  --surface: #FFE3BD;
   --card: #FFFFFF;
   --text: #1A1A2E;
   --foreground: #1A1A2E;
+  --text-muted: #4A4A6A;
+  --muted-foreground: #4A4A6A;
+  --line: #E2CFAE;
+  --border: #E2CFAE;
+  --border-line: transparent;
+  --reward: #FFB800;
+  --success: #1FA85A;
+  --error: #D92D45;
 
-  /* Learning Activity Tiles */
-  --tile-1: #FF9FA3;
-  --tile-2: #3CCFA4;
-  --tile-3: #FFA24D;
-  --tile-4: #8F8CFF;
-  --tile-5: #FF5A6E;
+  /* Learning Activity Tiles (Fully saturated) */
+  --tile-1: #FF6B8A; /* pink */
+  --tile-2: #17B890; /* teal, Kiswahili always */
+  --tile-3: #FF8A1F; /* orange */
+  --tile-4: #7B79FF; /* periwinkle */
+  --tile-5: #FF4D6A; /* coral */
 
   /* Semantic UI Tokens */
-  --surface: #FFF2E5;
-  --surface-hover: #FFEAD6;
-  --muted: #F5ECE1;
-  --muted-foreground: #595775;
-  --border: #F0DEC8;
+  --surface-hover: #FADBB0;
+  --muted: #F8DFC0;
   --input: #FFFFFF;
-  --ring: #6C5CE7;
+  --ring: #5B3FD9;
   --success-foreground: #FFFFFF;
   --error-foreground: #FFFFFF;
-  --reward-foreground: #1A1A2E; /* Mandatory WCAG AA: never white text on #FFC93C */
+  --reward-foreground: #1A1A2E; /* Mandatory WCAG AA: Dark text on #FFB800 */
 
   /* Charts */
-  --chart-1: #FFA24D;
-  --chart-2: #6C5CE7;
-  --chart-3: #3CCFA4;
+  --chart-1: #FF8A1F;
+  --chart-2: #5B3FD9;
+  --chart-3: #17B890;
 
   /* Subject Identity: Kiswahili MUST retain its teal identity across all grades */
-  --subject-kiswahili: #0D9488;
-  --subject-kiswahili-light: #14B8A6;
+  --subject-kiswahili: #17B890;
+  --subject-kiswahili-light: #20D4A7;
   --subject-kiswahili-dark: #0F766E;
-  --subject-kiswahili-bg: rgba(13, 148, 136, 0.12);
-  --subject-kiswahili-border: rgba(13, 148, 136, 0.4);
+  --subject-kiswahili-bg: rgba(23, 184, 144, 0.14);
+  --subject-kiswahili-border: rgba(23, 184, 144, 0.4);
 
   /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
   --radius-card: 28px;
   --radius-tile: 32px;
   --radius-button: 9999px;
   --border-width: 0px;
-  --border-line: transparent;
-  --shadow-card: 0 10px 25px -5px rgba(108, 92, 231, 0.12), 0 8px 10px -6px rgba(108, 92, 231, 0.08);
-  --shadow-tile: 0 8px 20px -4px rgba(255, 162, 77, 0.25);
-  --font-display: 'Fredoka', cursive, sans-serif;
+  --shadow-card: 0 6px 0 rgba(0, 0, 0, 0.15);
+  --shadow-tile: 0 6px 0 rgba(0, 0, 0, 0.15);
+  --font-display: 'Fredoka', 'Baloo 2', cursive, sans-serif;
   --font-body: 'Nunito', sans-serif;
   --motion-speed: 1.2;
   --motion-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Legacy Backward-Compatibility Mappings */
   --color-primary: var(--primary);
-  --color-primary-hover: #5A4BD8;
-  --color-dark-accent: #4B3FAD;
+  --color-primary-hover: var(--primary-dark);
+  --color-dark-accent: var(--primary-dark);
   --color-light-tint: var(--surface);
   --color-text: var(--text);
-  --color-text-muted: var(--muted-foreground);
+  --color-text-muted: var(--text-muted);
   --color-bg: var(--background);
-  --color-header-bg: rgba(255, 248, 240, 0.95);
+  --color-header-bg: #5B3FD9;
   --color-card-bg: var(--card);
   --color-card-hover: var(--surface);
-  --color-border: var(--border);
-  --color-border-subtle: rgba(108, 92, 231, 0.15);
+  --color-border: var(--line);
+  --color-border-subtle: rgba(91, 63, 217, 0.15);
   --color-user-bubble: var(--primary);
   --color-user-text: #FFFFFF;
   --color-assistant-bubble: #FFFFFF;
-  --color-assistant-bubble-border: var(--border);
+  --color-assistant-bubble-border: var(--line);
   --color-assistant-text: var(--foreground);
   --color-jarvis-bubble: var(--color-assistant-bubble);
   --color-jarvis-bubble-border: var(--color-assistant-bubble-border);
   --color-jarvis-text: var(--color-assistant-text);
   --color-input-bg: var(--input);
-  --color-input-border: var(--border);
+  --color-input-border: var(--line);
   --color-input-text: var(--foreground);
-  --color-input-placeholder: var(--muted-foreground);
+  --color-input-placeholder: var(--text-muted);
   --color-warning-bg: #FEF3C7;
   --color-warning-border: #F59E0B;
   --color-warning-text: #92400E;
@@ -109,6 +112,7 @@ html[data-grade="4"] {
 
   /* Core Palette */
   --primary: #6C5CE7;
+  --primary-dark: #5A4BD8;
   --secondary: #6C5CE7;
   --accent: #FFA85C;
   --reward: #FFC93C;
@@ -118,6 +122,8 @@ html[data-grade="4"] {
   --card: #FFFFFF;
   --text: #1A1A2E;
   --foreground: #1A1A2E;
+  --text-muted: #5B5973;
+  --line: #E5DFD7;
 
   /* Learning Activity Tiles */
   --tile-1: #F59AA0;
@@ -202,6 +208,7 @@ html[data-grade="5"] {
 
   /* Core Palette */
   --primary: #6C5CE7;
+  --primary-dark: #5A4BD8;
   --secondary: #0D0D0D;
   --accent: #E9442F;
   --reward: #F5C437;
@@ -211,6 +218,8 @@ html[data-grade="5"] {
   --card: #FFFFFF;
   --text: #1A1A1A;
   --foreground: #1A1A1A;
+  --text-muted: #4D4D4D;
+  --line: #0D0D0D;
 
   /* Additional Accents: #E9442F, #F5C437, #6CC1E8 */
   --accent-alt: #6CC1E8;
@@ -298,6 +307,7 @@ html[data-grade="6"] {
 
   /* Core Palette */
   --primary: #5B4FD1;
+  --primary-dark: #4B3FC2;
   --secondary: #E8975F;
   --accent: #6CC1E8;
   --reward: #F5C437;
@@ -307,6 +317,8 @@ html[data-grade="6"] {
   --card: #FFFFFF;
   --text: #161622;
   --foreground: #161622;
+  --text-muted: #525266;
+  --line: #E1E1E6;
 
   /* Chart Colours: #E09A67, #9B84D8, #C9C9CF */
   --chart-1: #E09A67;
@@ -390,6 +402,7 @@ html[data-grade="6"] {
    -------------------------------------------------------------------------- */
 @theme {
   --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-reward: var(--reward);
@@ -401,10 +414,13 @@ html[data-grade="6"] {
   --color-background: var(--background);
   --color-card: var(--card);
   --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
+  --color-muted-foreground: var(--text-muted);
+  --color-border: var(--line);
+  --color-line: var(--line);
+  --color-border-line: var(--line);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-surface: var(--surface);

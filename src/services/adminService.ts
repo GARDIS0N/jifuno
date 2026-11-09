@@ -266,7 +266,7 @@ export class AdminService {
         if (targetUserId) {
           const { data, error } = await supabase
             .from('admin_roles')
-            .select('*')
+            .select('id, user_id, role, permissions, is_active, created_at, updated_at')
             .eq('user_id', targetUserId)
             .maybeSingle();
 
@@ -966,7 +966,7 @@ export class AdminService {
       try {
         const { data, error } = await supabase
           .from('mpesa_payments')
-          .select('*')
+          .select('id, parent_id, checkout_request_id, merchant_request_id, phone_number, amount_kes, mpesa_receipt_number, status, failure_reason, result_desc, plan_id, created_at')
           .order('created_at', { ascending: false })
           .limit(100);
 
@@ -1038,13 +1038,22 @@ export class AdminService {
       try {
         const { data, error } = await supabase
           .from('subscriptions')
-          .select('*')
+          .select('id, parent_id, plan_id, status, current_period_start, current_period_end, created_at, updated_at')
           .order('updated_at', { ascending: false })
           .limit(100);
         if (error) {
           if (error.code === '42501') return { subscriptions: [], error: handleSupabaseError(error) };
         } else if (Array.isArray(data)) {
-          return { subscriptions: data };
+          return {
+            subscriptions: data.map((d: any) => ({
+              parent_id: d.parent_id,
+              plan: d.plan_id || 'monthly',
+              status: d.status || 'active',
+              current_period_end: d.current_period_end,
+              created_at: d.created_at,
+              updated_at: d.updated_at
+            }))
+          };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { subscriptions: [], error: handleSupabaseError(err) };
@@ -1059,7 +1068,7 @@ export class AdminService {
   public async getGameSettings(): Promise<{ settings: GameSettingsConfig; error?: AdminServiceError }> {
     if (await this.shouldQuerySupabase()) {
       try {
-        const { data, error } = await supabase.from('game_settings').select('*');
+        const { data, error } = await supabase.from('game_settings').select('key, value');
         if (error && error.code === '42501') return { settings: this.defaultGameSettings(), error: handleSupabaseError(error) };
         if (Array.isArray(data) && data.length > 0) {
           const kv: Record<string, any> = {};
@@ -1140,7 +1149,7 @@ export class AdminService {
       try {
         const { data, error } = await supabase
           .from('notification_campaigns')
-          .select('*')
+          .select('id, title, body, channel, audience, status, created_at')
           .order('created_at', { ascending: false });
         if (error && error.code === '42501') return { campaigns: [], error: handleSupabaseError(error) };
         if (Array.isArray(data)) {
@@ -1212,7 +1221,7 @@ export class AdminService {
             audience: dbAudience,
             status: dbStatus
           })
-          .select('*')
+          .select('id, title, body, channel, audience, status, created_at')
           .maybeSingle();
 
         if (error) return { success: false, error: handleSupabaseError(error) };
@@ -1304,7 +1313,7 @@ export class AdminService {
       try {
         const { data, error } = await supabase
           .from('admin_audit_log')
-          .select('*')
+          .select('id, actor_id, admin_id, admin_name, action, target_entity, entity_id, entity, details, created_at')
           .order('created_at', { ascending: false })
           .limit(100);
         if (error) {

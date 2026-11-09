@@ -68,7 +68,7 @@ export function getCurrentGradeTheme(): GradeTheme {
  * Primary theme meta-colors for mobile address bar (PWA / Chrome)
  */
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
-  '3': '#6C5CE7',
+  '3': '#5B3FD9',
   '4': '#6C5CE7',
   '5': '#6C5CE7',
   '6': '#5B4FD1',

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { StudentProfile } from '../../types/cbe.js';
 import {
@@ -33,8 +33,17 @@ export const SubjectHub: React.FC<Props> = ({
   const reducedMotion = useReducedMotionPreference();
   const [filter, setFilter] = useState<FilterMode>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
+  const [debouncedQuery, setDebouncedQuery] = useState('');
   const [isParentModalOpen, setIsParentModalOpen] = useState(false);
   const [streamPrefs, setStreamPrefs] = useState(getStreamPreferences());
+
+  // Debounce search query to prevent laggy keystrokes on budget Android devices
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   const grade = useMemo(() => {
     return getCurriculumGrade(gradeId) || getCurriculumGrade('grade-4')!;
@@ -42,9 +51,9 @@ export const SubjectHub: React.FC<Props> = ({
 
   // Search results if query active
   const searchResults = useMemo(() => {
-    if (!searchQuery.trim()) return [];
-    return searchCurriculumTopics(searchQuery, grade.id);
-  }, [searchQuery, grade.id]);
+    if (!debouncedQuery.trim()) return [];
+    return searchCurriculumTopics(debouncedQuery, grade.id);
+  }, [debouncedQuery, grade.id]);
 
   // Calculate subject progress stats
   const subjectStats = useMemo(() => {

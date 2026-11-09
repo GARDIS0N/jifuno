@@ -3,6 +3,7 @@ import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
 import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
+import { useGradeUI } from '../../utils/themeManager.js';
 
 interface Props {
   question: Question;
@@ -12,6 +13,14 @@ interface Props {
   attemptId?: string;
 }
 
+const GRADE_3_CIRCLE_COLORS = [
+  'bg-[#FF6B8A] text-[#1A1A2E]', // A: Pink (tile-1)
+  'bg-[#17B890] text-[#1A1A2E]', // B: Teal (tile-2)
+  'bg-[#FF8A1F] text-[#1A1A2E]', // C: Orange (tile-3)
+  'bg-[#7B79FF] text-[#1A1A2E]', // D: Periwinkle (tile-4)
+  'bg-[#FF4D6A] text-[#1A1A2E]'  // E+: Coral (tile-5)
+];
+
 export const MultipleChoiceQuestion: React.FC<Props> = ({
   question,
   selectedAnswer,
@@ -19,6 +28,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
   disabled,
   attemptId
 }) => {
+  const gradeUI = useGradeUI();
   const [localAttemptId] = useState(() => `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`);
   const effectiveAttemptId = attemptId || localAttemptId;
 
@@ -30,24 +40,71 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
     );
   }, [question.options, effectiveAttemptId, question.id, question.type]);
 
+  const isG3 = gradeUI.isGrade3;
+
   return (
     <div className="w-full space-y-4">
       {question.storyScenario && (
-        <div className="bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2">
-          <span className="text-base">📖</span>
+        <div
+          className={
+            isG3
+              ? 'bg-[#FFE3BD] border-2 border-[#E2CFAE] rounded-2xl p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
+              : 'bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2'
+          }
+        >
+          <span className="text-base shrink-0">📖</span>
           <span>{question.storyScenario}</span>
         </div>
       )}
 
-      <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+      <h3
+        className={
+          isG3
+            ? 'text-xl md:text-2xl font-black text-[#1A1A2E] leading-snug font-display'
+            : 'text-xl md:text-2xl font-black text-white leading-snug'
+        }
+      >
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
         {displayOptions.map((opt, idx) => {
           const isSelected = selectedAnswer === opt.id;
           const letter = String.fromCharCode(65 + idx); // A, B, C, D
 
+          if (isG3) {
+            // Grade 3: Huge pill (min 64px), rounded 28px, squish animation, colored A/B/C/D circle with dark text
+            const circleColor = GRADE_3_CIRCLE_COLORS[idx % GRADE_3_CIRCLE_COLORS.length];
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                disabled={disabled}
+                onClick={() => {
+                  sound.playClick();
+                  onSelectAnswer(opt.id);
+                }}
+                className={`flex items-center gap-3.5 p-4 rounded-[28px] border-2 text-left font-bold transition-all duration-150 transform active:scale-[0.96] min-h-[64px] ${
+                  isSelected
+                    ? 'border-[#5B3FD9] bg-[#FFE3BD] text-[#1A1A2E] shadow-md ring-4 ring-[#5B3FD9]/20'
+                    : 'border-[#E2CFAE] bg-white text-[#1A1A2E] shadow-sm hover:border-[#5B3FD9] hover:bg-[#FFE3BD]/30'
+                } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
+              >
+                <div
+                  className={`w-11 h-11 rounded-2xl flex items-center justify-center font-black text-base shrink-0 shadow-sm transition-transform duration-100 ${circleColor}`}
+                >
+                  {letter}
+                </div>
+                <div className="flex-1">
+                  <span className="text-base sm:text-lg font-bold text-[#1A1A2E] leading-snug">
+                    <VocabularyExplainer text={opt.text} />
+                  </span>
+                </div>
+              </button>
+            );
+          }
+
+          // Grades 4, 5, 6: Preserve existing styles exactly
           return (
             <button
               key={opt.id}

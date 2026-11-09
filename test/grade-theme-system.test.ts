@@ -48,19 +48,24 @@ console.log('--- 1. CSS Custom Properties & Approved Palettes ---');
 const cssContent = fs.readFileSync(path.resolve('src/index.css'), 'utf8');
 
 runTest('Grade 3 palette matches approved specifications', () => {
-  assert(cssContent.includes('--primary: #6C5CE7;'), 'Grade 3 primary must be #6C5CE7');
-  assert(cssContent.includes('--accent: #FFA24D;'), 'Grade 3 accent must be #FFA24D');
-  assert(cssContent.includes('--reward: #FFC93C;'), 'Grade 3 reward must be #FFC93C');
-  assert(cssContent.includes('--success: #2DBE6C;'), 'Grade 3 success must be #2DBE6C');
-  assert(cssContent.includes('--error: #FF5A6E;'), 'Grade 3 error must be #FF5A6E');
-  assert(cssContent.includes('--background: #FFF8F0;'), 'Grade 3 background must be #FFF8F0');
+  assert(cssContent.includes('--primary: #5B3FD9;'), 'Grade 3 primary must be #5B3FD9');
+  assert(cssContent.includes('--primary-dark: #3F28A8;'), 'Grade 3 primary-dark must be #3F28A8');
+  assert(cssContent.includes('--secondary: #FF8A1F;'), 'Grade 3 secondary must be #FF8A1F');
+  assert(cssContent.includes('--accent: #FF8A1F;'), 'Grade 3 accent must be #FF8A1F');
+  assert(cssContent.includes('--reward: #FFB800;'), 'Grade 3 reward must be #FFB800');
+  assert(cssContent.includes('--success: #1FA85A;'), 'Grade 3 success must be #1FA85A');
+  assert(cssContent.includes('--error: #D92D45;'), 'Grade 3 error must be #D92D45');
+  assert(cssContent.includes('--background: #FFF1DC;'), 'Grade 3 background must be #FFF1DC');
+  assert(cssContent.includes('--surface: #FFE3BD;'), 'Grade 3 surface must be #FFE3BD');
   assert(cssContent.includes('--card: #FFFFFF;'), 'Grade 3 card must be #FFFFFF');
   assert(cssContent.includes('--text: #1A1A2E;'), 'Grade 3 text must be #1A1A2E');
-  assert(cssContent.includes('--tile-1: #FF9FA3;'), 'Grade 3 Tile 1 must be #FF9FA3');
-  assert(cssContent.includes('--tile-2: #3CCFA4;'), 'Grade 3 Tile 2 must be #3CCFA4');
-  assert(cssContent.includes('--tile-3: #FFA24D;'), 'Grade 3 Tile 3 must be #FFA24D');
-  assert(cssContent.includes('--tile-4: #8F8CFF;'), 'Grade 3 Tile 4 must be #8F8CFF');
-  assert(cssContent.includes('--tile-5: #FF5A6E;'), 'Grade 3 Tile 5 must be #FF5A6E');
+  assert(cssContent.includes('--text-muted: #4A4A6A;'), 'Grade 3 text-muted must be #4A4A6A');
+  assert(cssContent.includes('--line: #E2CFAE;'), 'Grade 3 line must be #E2CFAE');
+  assert(cssContent.includes('--tile-1: #FF6B8A;'), 'Grade 3 Tile 1 must be #FF6B8A');
+  assert(cssContent.includes('--tile-2: #17B890;'), 'Grade 3 Tile 2 must be #17B890');
+  assert(cssContent.includes('--tile-3: #FF8A1F;'), 'Grade 3 Tile 3 must be #FF8A1F');
+  assert(cssContent.includes('--tile-4: #7B79FF;'), 'Grade 3 Tile 4 must be #7B79FF');
+  assert(cssContent.includes('--tile-5: #FF4D6A;'), 'Grade 3 Tile 5 must be #FF4D6A');
 });
 
 runTest('Grade 4 palette matches approved specifications', () => {

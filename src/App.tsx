@@ -33,12 +33,19 @@ const AdminDashboard = React.lazy(() =>
 const DuolingoLessonModal = React.lazy(() =>
   import('./components/session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
 );
+const CharacterGalleryModal = React.lazy(() =>
+  import('./components/dev/CharacterGalleryModal.js').then(m => ({ default: m.CharacterGalleryModal }))
+);
+
+import {
+  HomeSkeleton,
+  QuizSkeleton,
+  ParentDashboardSkeleton,
+  AdminDashboardSkeleton
+} from './components/common/Skeletons.js';
 
 const DashboardLoadingFallback: React.FC = () => (
-  <div className="w-full min-h-[300px] flex flex-col items-center justify-center p-8 space-y-3 text-emerald-400">
-    <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-    <span className="text-xs text-gray-400 font-medium">Loading...</span>
-  </div>
+  <HomeSkeleton />
 );
 import {
   isReturningUser,
@@ -232,6 +239,35 @@ export function App() {
       return false;
     }
   });
+
+  const [isCharacterGalleryOpen, setIsCharacterGalleryOpen] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const hash = (window.location.hash || '').toLowerCase();
+      return params.get('dev') === 'characters' || hash === '#dev=characters';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const handleDevCheck = () => {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const hash = (window.location.hash || '').toLowerCase();
+        if (params.get('dev') === 'characters' || hash === '#dev=characters') {
+          setIsCharacterGalleryOpen(true);
+        }
+      } catch {}
+    };
+    window.addEventListener('hashchange', handleDevCheck);
+    window.addEventListener('popstate', handleDevCheck);
+    return () => {
+      window.removeEventListener('hashchange', handleDevCheck);
+      window.removeEventListener('popstate', handleDevCheck);
+    };
+  }, []);
 
   const [currentView, setCurrentView] = useState<'DASHBOARD' | 'LOGIN' | 'ONBOARDING' | 'ADMIN_LOGIN'>(() => {
     try {
@@ -722,6 +758,7 @@ export function App() {
     } catch {}
     cbeApi.clearParentSession();
     clearPersistedUserProfile();
+    resetGradeTheme();
     setCurrentUser(null);
     setStudentProfile(null);
     setIsGuestMode(false);
@@ -741,6 +778,7 @@ export function App() {
     }
     cbeApi.clearParentSession();
     clearPersistedUserProfile();
+    resetGradeTheme();
     setCurrentUser(null);
     setAdminAccessDenied(false);
     if (typeof window !== 'undefined') {
@@ -1104,7 +1142,7 @@ export function App() {
         />
 
         {/* Duolingo Gamified CBE Lesson Modal */}
-        <React.Suspense fallback={<DashboardLoadingFallback />}>
+        <React.Suspense fallback={<QuizSkeleton />}>
           {activeMissionId && studentProfile && (
             <DuolingoLessonModal
               isOpen={Boolean(activeMissionId)}
@@ -1151,6 +1189,24 @@ export function App() {
           studentName={studentProfile?.fullName || 'Learner'}
           gradeName={currentGrade?.name}
         />
+
+        {/* Dev-Only Character Gallery Modal (?dev=characters) */}
+        {isCharacterGalleryOpen && (
+          <React.Suspense fallback={null}>
+            <CharacterGalleryModal
+              onClose={() => {
+                setIsCharacterGalleryOpen(false);
+                try {
+                  const params = new URLSearchParams(window.location.search);
+                  params.delete('dev');
+                  const q = params.toString();
+                  const cleanHash = window.location.hash.includes('dev=characters') ? '' : window.location.hash;
+                  window.history.replaceState({}, '', window.location.pathname + (q ? `?${q}` : '') + cleanHash);
+                } catch {}
+              }}
+            />
+          </React.Suspense>
+        )}
       </div>
     );
   }
@@ -1342,7 +1398,17 @@ export function App() {
 
       {/* Main View Router based on active adult role */}
       <main className="flex-1 px-4 md:px-8 py-6 max-w-7xl mx-auto w-full">
-        <React.Suspense fallback={<DashboardLoadingFallback />}>
+        <React.Suspense
+          fallback={
+            currentUser?.role === 'PARENT' ? (
+              <ParentDashboardSkeleton />
+            ) : currentUser?.role === 'ADMIN' ? (
+              <AdminDashboardSkeleton />
+            ) : (
+              <HomeSkeleton />
+            )
+          }
+        >
           {currentUser?.role === 'PARENT' ? (
             <ParentDashboard />
           ) : currentUser?.role === 'TEACHER' ? (
@@ -1385,7 +1451,7 @@ export function App() {
       </footer>
 
       {/* Duolingo Gamified CBE Lesson Modal */}
-      <React.Suspense fallback={<DashboardLoadingFallback />}>
+      <React.Suspense fallback={<QuizSkeleton />}>
         {activeMissionId && studentProfile && (
           <DuolingoLessonModal
             isOpen={Boolean(activeMissionId)}
@@ -1432,6 +1498,24 @@ export function App() {
         studentName={studentProfile?.fullName || 'Learner'}
         gradeName={currentGrade?.name}
       />
+
+      {/* Dev-Only Character Gallery Modal (?dev=characters) */}
+      {isCharacterGalleryOpen && (
+        <React.Suspense fallback={null}>
+          <CharacterGalleryModal
+            onClose={() => {
+              setIsCharacterGalleryOpen(false);
+              try {
+                const params = new URLSearchParams(window.location.search);
+                params.delete('dev');
+                const q = params.toString();
+                const cleanHash = window.location.hash.includes('dev=characters') ? '' : window.location.hash;
+                window.history.replaceState({}, '', window.location.pathname + (q ? `?${q}` : '') + cleanHash);
+              } catch {}
+            }}
+          />
+        </React.Suspense>
+      )}
     </div>
   );
 }

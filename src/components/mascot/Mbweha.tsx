@@ -23,6 +23,7 @@ export const Mbweha: React.FC<Props> = ({
   speechText
 }) => {
   const reducedMotion = useReducedMotionPreference();
+  const numSize = typeof size === 'number' ? size : parseInt(String(size), 10) || 110;
 
   const waveAnim = (mood === 'waving' && !reducedMotion) ? {
     rotate: [0, 14, -6, 12, 0],
@@ -35,7 +36,14 @@ export const Mbweha: React.FC<Props> = ({
   } : {};
 
   return (
-    <div className={`relative inline-flex flex-col items-center select-none ${className}`}>
+    <div
+      className={`relative inline-flex flex-col items-center select-none ${className}`}
+      style={{
+        minWidth: numSize,
+        minHeight: mood === 'peeking' ? Math.round(numSize * 0.75) : numSize,
+        overflow: 'visible'
+      }}
+    >
       {speechText && (
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 6 }}
@@ -49,8 +57,8 @@ export const Mbweha: React.FC<Props> = ({
       )}
 
       <svg
-        width={size}
-        height={mood === 'peeking' ? Number(size) * 0.75 : size}
+        width={numSize}
+        height={mood === 'peeking' ? Math.round(numSize * 0.75) : numSize}
         viewBox={mood === 'peeking' ? "0 25 150 115" : "0 0 150 150"}
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

@@ -317,7 +317,7 @@ export class ParentService {
       try {
         const { data, error } = await supabase
           .from('weekly_learner_summaries')
-          .select('*')
+          .select('id, learner_id, week_start_date, week_end_date, total_study_minutes, lessons_completed, average_accuracy_pct, streak_maintained, xp_earned, coins_earned, top_strengths, growth_areas, parent_action_tip, created_at')
           .eq('learner_id', learnerId)
           .order('week_start_date', { ascending: false });
 
@@ -378,7 +378,7 @@ export class ParentService {
       try {
         const { data, error } = await supabase
           .from('parent_controls')
-          .select('*')
+          .select('id, parent_id, learner_id, daily_limit_minutes, quiet_hours_enabled, quiet_hours_start, quiet_hours_end, hidden_subject_ids, updated_at')
           .eq('learner_id', learnerId)
           .maybeSingle();
 
@@ -473,14 +473,14 @@ export class ParentService {
       try {
         const { data, error } = await supabase
           .from('parent_rewards')
-          .select('*')
+          .select('id, parent_id, learner_id, title, trigger_type, trigger_value, status, achieved_at, claimed_at, created_at')
           .eq('learner_id', learnerId)
           .order('created_at', { ascending: false });
 
         if (error) {
           if (error.code === '42501') return { rewards: [], error: handleSupabaseError(error) };
         } else if (data) {
-          return { rewards: data };
+          return { rewards: data as ParentRewardRecord[] };
         }
       } catch (err: any) {
         if (err?.code === '42501') return { rewards: [], error: handleSupabaseError(err) };
