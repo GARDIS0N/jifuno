@@ -247,13 +247,13 @@ export const MeProfileView: React.FC<Props> = ({
               <h2 className={`text-xl md:text-2xl font-black ${isG6 ? 'text-[#161622] font-extrabold' : isG5 ? 'text-[#1A1A1A] uppercase tracking-wide' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>{student.fullName}</h2>
               <span className={`text-xs font-bold px-2.5 py-0.5 border ${
                 isG6
-                  ? 'bg-[#E8E8F0] text-[#161622] border-[#D6D6E2] rounded-full font-bold'
+                  ? 'bg-[#CFC7FF] text-[#161622] border-[#D6D6E2] rounded-full font-bold'
                   : isG5
-                  ? 'bg-[#F5C437] text-[#0D0D0D] border-2 border-[#0D0D0D] rounded-md shadow-[2px_2px_0_#0D0D0D] font-black uppercase'
+                  ? 'bg-[#FFD60A] text-[#0D0D0D] border-2 border-[#0D0D0D] rounded-md shadow-[2px_2px_0_#0D0D0D] font-black uppercase'
                   : isG3
-                  ? 'bg-[#FFE3BD] text-[#1A1A2E] border-[#E2CFAE] rounded-full'
+                  ? 'bg-[#FFC21A] text-[#1A1A2E] border-2 border-[#FF6A00] rounded-full'
                   : isG4
-                  ? 'bg-[#EBDCC6] text-[#1A1A2E] border-[#DCC9AC] rounded-[14px]'
+                  ? 'bg-[#4F3CD0] text-white border border-[#6A4DFF] rounded-[14px]'
                   : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 rounded-full'
               }`}>
                 Level {student.level}
@@ -424,8 +424,8 @@ export const MeProfileView: React.FC<Props> = ({
                   onClick={() => handleSelectAvatar(av.id)}
                   className={`p-2 rounded-[14px] border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
                     student.avatar === av.id
-                      ? 'border-[#4B3FC4] bg-[#4B3FC4]/10 ring-2 ring-[#4B3FC4]'
-                      : 'border-[#D6D6E2] bg-white hover:bg-[#F4F4F8]'
+                      ? 'border-[#4A34E0] bg-[#CFC7FF] ring-2 ring-[#4A34E0]'
+                      : 'border-[#D6D6E2] bg-white hover:bg-[#CFC7FF]/30'
                   }`}
                 >
                   <KenyanAvatar characterId={av.id} size={48} level={student.level} />
@@ -444,8 +444,8 @@ export const MeProfileView: React.FC<Props> = ({
                   onClick={() => handleSelectAvatar(av.id)}
                   className={`p-2 rounded-[14px] border-[3px] flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
                     student.avatar === av.id
-                      ? 'border-[#0D0D0D] bg-[#F5C437] shadow-[3px_3px_0_#0D0D0D]'
-                      : 'border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] shadow-[2px_2px_0_#0D0D0D]'
+                      ? 'border-[#0D0D0D] bg-[#FFD60A] shadow-[3px_3px_0_#0D0D0D]'
+                      : 'border-[#0D0D0D] bg-white hover:bg-[#FFD60A]/20 shadow-[2px_2px_0_#0D0D0D]'
                   }`}
                 >
                   <KenyanAvatar characterId={av.id} size={48} level={student.level} />
@@ -523,13 +523,13 @@ export const MeProfileView: React.FC<Props> = ({
                     ? 'rounded-[18px] border-[#4F35C2] bg-[#4F35C2]/15 text-[#4F35C2] ring-2 ring-[#4F35C2]'
                     : 'rounded-2xl border-primary bg-primary/20 text-primary ring-2 ring-primary'
                   : isG6
-                  ? 'rounded-[14px] border border-[#D6D6E2] bg-[#F4F4F8] text-[#4B4B63] hover:border-[#4B3FC4]/50'
+                  ? 'rounded-[14px] border border-[#D6D6E2] bg-white text-[#161622] hover:border-[#4A34E0]'
                   : isG5
-                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] text-[#444444] hover:bg-[#D9CBB5]'
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white text-[#0D0D0D] hover:bg-[#FFD60A]/20'
                   : isG3
-                  ? 'rounded-2xl border-[#E2CFAE] bg-[#FFF1DC] text-[#4A4A6A] hover:border-[#5B3FD9]/50'
+                  ? 'rounded-2xl border-2 border-[#E2CFAE] bg-white text-[#1A1A2E] hover:border-[#5B2EFF]'
                   : isG4
-                  ? 'rounded-[18px] border-[#DCC9AC] bg-[#F6EBDD] text-[#4A4A6A] hover:border-[#4F35C2]/50'
+                  ? 'rounded-[18px] border-2 border-[#DCC9AC] bg-white text-[#1A1A2E] hover:border-[#6A4DFF]'
                   : 'rounded-2xl border-border bg-surface text-muted-foreground hover:border-primary/50'
               }`}
             >
@@ -583,22 +583,22 @@ export const MeProfileView: React.FC<Props> = ({
                 className={`p-3 border-2 text-center transition-all cursor-pointer min-h-[56px] flex flex-col items-center justify-center ${
                   isSelected
                     ? isG6
-                      ? 'rounded-[14px] border border-[#17B890] bg-[#17B890]/15 text-[#161622] font-extrabold ring-1 ring-[#17B890]'
+                      ? 'rounded-[14px] border border-[#00B894] bg-[#00B894]/20 text-[#161622] font-extrabold ring-1 ring-[#00B894]'
                       : isG5
-                      ? 'rounded-[12px] border-[3px] border-[#0D0D0D] bg-[#17B890] text-[#0D0D0D] font-black shadow-[3px_3px_0_#0D0D0D]'
+                      ? 'rounded-[12px] border-[3px] border-[#0D0D0D] bg-[#00D1A0] text-[#0D0D0D] font-black shadow-[3px_3px_0_#0D0D0D]'
                       : isG3
-                      ? 'rounded-2xl border-[#17B890] bg-[#17B890]/20 text-[#1A1A2E] ring-2 ring-[#17B890]'
+                      ? 'rounded-2xl border-2 border-[#00C2A0] bg-[#00C2A0]/25 text-[#1A1A2E] ring-2 ring-[#00C2A0]'
                       : isG4
-                      ? 'rounded-[18px] border-[#14A98A] bg-[#14A98A]/20 text-[#1A1A2E] ring-2 ring-[#14A98A]'
+                      ? 'rounded-[18px] border-2 border-[#00B89C] bg-[#00B89C]/25 text-[#1A1A2E] ring-2 ring-[#00B89C]'
                       : 'rounded-2xl border-emerald-400 bg-emerald-950/60 text-emerald-300 ring-2 ring-emerald-400'
                     : isG6
-                    ? 'rounded-[14px] border border-[#D6D6E2] bg-[#F4F4F8] text-[#4B4B63] hover:border-[#17B890]/50'
+                    ? 'rounded-[14px] border border-[#D6D6E2] bg-white text-[#161622] hover:border-[#00B894]'
                     : isG5
-                    ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] text-[#444444] hover:bg-[#D9CBB5]'
+                    ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white text-[#0D0D0D] hover:bg-[#FFD60A]/20'
                     : isG3
-                    ? 'rounded-2xl border-[#E2CFAE] bg-[#FFF1DC] text-[#4A4A6A] hover:border-[#17B890]/50'
+                    ? 'rounded-2xl border-2 border-[#E2CFAE] bg-white text-[#1A1A2E] hover:border-[#00C2A0]'
                     : isG4
-                    ? 'rounded-[18px] border-[#DCC9AC] bg-[#F6EBDD] text-[#4A4A6A] hover:border-[#14A98A]/50'
+                    ? 'rounded-[18px] border-2 border-[#DCC9AC] bg-white text-[#1A1A2E] hover:border-[#00B89C]'
                     : 'rounded-2xl border-slate-800 bg-slate-900 text-gray-400 hover:border-emerald-700'
                 }`}
               >
@@ -649,13 +649,13 @@ export const MeProfileView: React.FC<Props> = ({
                     ? 'rounded-[18px] border-[#4F35C2] bg-[#4F35C2]/15 text-[#4F35C2] ring-2 ring-[#4F35C2]'
                     : 'rounded-2xl border-primary bg-primary/20 text-primary ring-1 ring-primary'
                   : isG6
-                  ? 'rounded-[14px] border border-[#D6D6E2] bg-[#F4F4F8] text-[#4B4B63] hover:border-[#4B3FC4]/50'
+                  ? 'rounded-[14px] border border-[#D6D6E2] bg-white text-[#161622] hover:border-[#4A34E0]'
                   : isG5
-                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] text-[#444444] hover:bg-[#D9CBB5]'
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white text-[#0D0D0D] hover:bg-[#FFD60A]/20'
                   : isG3
-                  ? 'rounded-2xl border-[#E2CFAE] bg-[#FFF1DC] text-[#4A4A6A] hover:border-[#5B3FD9]/50'
+                  ? 'rounded-2xl border-2 border-[#E2CFAE] bg-white text-[#1A1A2E] hover:border-[#5B2EFF]'
                   : isG4
-                  ? 'rounded-[18px] border-[#DCC9AC] bg-[#F6EBDD] text-[#4A4A6A] hover:border-[#4F35C2]/50'
+                  ? 'rounded-[18px] border-2 border-[#DCC9AC] bg-white text-[#1A1A2E] hover:border-[#6A4DFF]'
                   : 'rounded-2xl border-border bg-surface text-muted-foreground hover:border-primary/50'
               }`}
             >
@@ -702,9 +702,9 @@ export const MeProfileView: React.FC<Props> = ({
             }}
             className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer shadow-md group ${
               isG6
-                ? 'rounded-[14px] bg-[#F4F4F8] hover:bg-[#E8E8F0] border-[#D6D6E2]'
+                ? 'rounded-[14px] bg-white hover:bg-[#CFC7FF]/30 border border-[#D6D6E2]'
                 : isG3
-                ? 'bg-[#FFF1DC] hover:bg-[#FFE3BD] border-[#E2CFAE]'
+                ? 'bg-white hover:bg-[#FFC21A]/20 border-2 border-[#FFC21A]'
                 : 'bg-slate-900 hover:bg-slate-850 border border-emerald-600/60'
             }`}
           >
@@ -733,9 +733,9 @@ export const MeProfileView: React.FC<Props> = ({
               }}
               className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer shadow-md group ${
                 isG6
-                  ? 'rounded-[14px] bg-[#F4F4F8] hover:bg-[#E8E8F0] border-[#D6D6E2]'
+                  ? 'rounded-[14px] bg-white hover:bg-[#CFC7FF]/30 border border-[#D6D6E2]'
                   : isG3
-                  ? 'bg-[#FFF1DC] hover:bg-[#FFE3BD] border-[#E2CFAE]'
+                  ? 'bg-white hover:bg-[#FFC21A]/20 border-2 border-[#FFC21A]'
                   : 'bg-slate-900 hover:bg-slate-850 border border-amber-500/60'
               }`}
             >
@@ -743,11 +743,11 @@ export const MeProfileView: React.FC<Props> = ({
                 <span className="text-2xl">🦉</span>
                 <div>
                   <span className={`text-xs font-black block ${
-                    isG6 ? 'text-[#E07A3C] group-hover:text-[#4B3FC4]' : isG3 ? 'text-[#FF8A1F] group-hover:text-[#5B3FD9]' : 'text-amber-300 group-hover:text-amber-200'
+                    isG6 ? 'text-[#FF7A2F] group-hover:text-[#4A34E0]' : isG3 ? 'text-[#FF8A00] group-hover:text-[#5B2EFF]' : 'text-amber-300 group-hover:text-amber-200'
                   }`}>
                     Socratic AI Companion
                   </span>
-                  <span className={`text-[11px] ${isG6 ? 'text-[#4B4B63]' : isG3 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
+                  <span className={`text-[11px] ${isG6 ? 'text-[#3F3F5C]' : isG3 ? 'text-[#3D3D5C]' : 'text-gray-400'}`}>
                     Consult Rafiki for pedagogical coaching
                   </span>
                 </div>
@@ -764,9 +764,9 @@ export const MeProfileView: React.FC<Props> = ({
             }}
             className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer shadow-md group sm:col-span-2 ${
               isG6
-                ? 'rounded-[14px] bg-[#F4F4F8] hover:bg-[#E8E8F0] border-[#D6D6E2]'
+                ? 'rounded-[14px] bg-white hover:bg-[#CFC7FF]/30 border border-[#D6D6E2]'
                 : isG3
-                ? 'bg-[#FFF1DC] hover:bg-[#FFE3BD] border-[#E2CFAE]'
+                ? 'bg-white hover:bg-[#FFC21A]/20 border-2 border-[#FFC21A]'
                 : 'bg-slate-900 hover:bg-slate-850 border border-teal-500/60'
             }`}
           >
@@ -838,9 +838,9 @@ export const MeProfileView: React.FC<Props> = ({
                 placeholder="e.g. JIF482"
                 className={`w-36 text-center font-mono font-black text-sm tracking-widest rounded-xl px-3 py-2 uppercase focus:outline-none ${
                   isG6
-                    ? 'bg-white border border-[#D6D6E2] text-[#161622] focus:border-[#4B3FC4]'
+                    ? 'bg-white border border-[#D6D6E2] text-[#161622] focus:border-[#4A34E0]'
                     : isG3
-                    ? 'bg-[#FFF1DC] border-2 border-[#E2CFAE] text-[#1A1A2E] focus:border-[#5B3FD9]'
+                    ? 'bg-white border-2 border-[#FF6A00] text-[#1A1A2E] focus:border-[#5B2EFF]'
                     : 'bg-slate-900 border border-teal-500/60 text-white focus:border-teal-400'
                 }`}
               />
@@ -921,13 +921,13 @@ export const MeProfileView: React.FC<Props> = ({
               onClick={onToggleLanguage}
               className={`px-3.5 py-1.5 font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
                 isG6
-                  ? 'rounded-[14px] border border-[#D6D6E2] bg-[#F4F4F8] hover:bg-[#E8E8F0] text-[#161622] shadow-xs'
+                  ? 'rounded-[14px] border border-[#D6D6E2] bg-white hover:bg-[#CFC7FF]/30 text-[#161622] shadow-xs'
                   : isG5
-                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white hover:bg-[#FFD60A]/20 text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
                   : isG3
-                  ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
+                  ? 'rounded-full border-2 border-[#E2CFAE] bg-white hover:bg-[#FFC21A]/20 text-[#1A1A2E]'
                   : isG4
-                  ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
+                  ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-white hover:bg-[#4F3CD0]/10 text-[#1A1A2E]'
                   : 'rounded-xl bg-slate-900 border border-emerald-700/80 text-emerald-300 hover:border-emerald-400'
               }`}
             >
@@ -948,13 +948,13 @@ export const MeProfileView: React.FC<Props> = ({
               onClick={onToggleMute}
               className={`px-3.5 py-1.5 font-bold text-xs cursor-pointer transition-all flex items-center gap-1.5 min-h-[44px] ${
                 isG6
-                  ? 'rounded-[14px] border border-[#D6D6E2] bg-[#F4F4F8] hover:bg-[#E8E8F0] text-[#161622] shadow-xs'
+                  ? 'rounded-[14px] border border-[#D6D6E2] bg-white hover:bg-[#CFC7FF]/30 text-[#161622] shadow-xs'
                   : isG5
-                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white hover:bg-[#FFD60A]/20 text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
                   : isG3
-                  ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
+                  ? 'rounded-full border-2 border-[#E2CFAE] bg-white hover:bg-[#FFC21A]/20 text-[#1A1A2E]'
                   : isG4
-                  ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
+                  ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-white hover:bg-[#4F3CD0]/10 text-[#1A1A2E]'
                   : 'rounded-xl bg-slate-900 border border-emerald-700/80 text-gray-200 hover:border-emerald-400'
               }`}
             >
@@ -976,13 +976,13 @@ export const MeProfileView: React.FC<Props> = ({
               onClick={handleToggleMotion}
               className={`px-3.5 py-1.5 font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
                 isG6
-                  ? 'rounded-[14px] border border-[#D6D6E2] bg-[#F4F4F8] hover:bg-[#E8E8F0] text-[#161622] shadow-xs'
+                  ? 'rounded-[14px] border border-[#D6D6E2] bg-white hover:bg-[#CFC7FF]/30 text-[#161622] shadow-xs'
                   : isG5
-                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#EADFCF] hover:bg-[#D9CBB5] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
+                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white hover:bg-[#FFD60A]/20 text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
                   : isG3
-                  ? 'rounded-full border-2 border-[#E2CFAE] bg-[#FFF1DC] hover:bg-[#FFE3BD] text-[#1A1A2E]'
+                  ? 'rounded-full border-2 border-[#E2CFAE] bg-white hover:bg-[#FFC21A]/20 text-[#1A1A2E]'
                   : isG4
-                  ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-[#F6EBDD] hover:bg-[#EBDCC6] text-[#1A1A2E]'
+                  ? 'rounded-[16px] border-2 border-[#DCC9AC] bg-white hover:bg-[#4F3CD0]/10 text-[#1A1A2E]'
                   : 'rounded-xl bg-slate-900 border border-emerald-700/80 text-gray-200 hover:border-emerald-400'
               }`}
             >
@@ -1004,20 +1004,20 @@ export const MeProfileView: React.FC<Props> = ({
               className={`px-3.5 py-1.5 border font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
                 isG6
                   ? dataSaver
-                    ? 'rounded-[14px] bg-[#17B890]/20 border border-[#17B890] text-[#161622] font-bold shadow-xs'
-                    : 'rounded-[14px] bg-[#F4F4F8] border border-[#D6D6E2] text-[#161622] hover:bg-[#E8E8F0]'
+                    ? 'rounded-[14px] bg-[#00B894] border border-[#00B894] text-white font-bold shadow-xs'
+                    : 'rounded-[14px] bg-white border border-[#D6D6E2] text-[#161622] hover:bg-[#CFC7FF]/30'
                   : isG5
                   ? dataSaver
-                    ? 'rounded-[12px] bg-[#17B890] border-2 border-[#0D0D0D] text-[#0D0D0D] font-black shadow-[2px_2px_0_#0D0D0D]'
-                    : 'rounded-[12px] bg-[#EADFCF] border-2 border-[#0D0D0D] text-[#1A1A1A] hover:bg-[#D9CBB5] shadow-[2px_2px_0_#0D0D0D]'
+                    ? 'rounded-[12px] bg-[#00D1A0] border-2 border-[#0D0D0D] text-[#0D0D0D] font-black shadow-[2px_2px_0_#0D0D0D]'
+                    : 'rounded-[12px] bg-white border-2 border-[#0D0D0D] text-[#0D0D0D] hover:bg-[#FFD60A]/20 shadow-[2px_2px_0_#0D0D0D]'
                   : isG3
                   ? dataSaver
-                    ? 'rounded-full bg-[#17B890]/20 border-2 border-[#17B890] text-[#1A1A2E]'
-                    : 'rounded-full bg-[#FFF1DC] border-2 border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFE3BD]'
+                    ? 'rounded-full bg-[#00C2A0] border-2 border-[#00C2A0] text-[#1A1A2E] font-black'
+                    : 'rounded-full bg-white border-2 border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFC21A]/20'
                   : isG4
                   ? dataSaver
-                    ? 'rounded-[16px] bg-[#14A98A]/20 border-2 border-[#14A98A] text-[#1A1A2E]'
-                    : 'rounded-[16px] bg-[#F6EBDD] border-2 border-[#DCC9AC] text-[#1A1A2E] hover:bg-[#EBDCC6]'
+                    ? 'rounded-[16px] bg-[#00B89C] border-2 border-[#00B89C] text-white font-bold'
+                    : 'rounded-[16px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] hover:bg-[#4F3CD0]/10'
                   : dataSaver
                     ? 'rounded-xl bg-emerald-950 border-emerald-400 text-emerald-300'
                     : 'rounded-xl bg-slate-900 border-emerald-700/80 text-gray-200 hover:border-emerald-400'
@@ -1144,11 +1144,11 @@ export const MeProfileView: React.FC<Props> = ({
           onClick={onOpenAuthModal}
           className={`flex-1 py-3 border-2 font-bold text-xs transition-all cursor-pointer text-center min-h-[48px] ${
             isG6
-              ? 'rounded-[14px] bg-white border border-[#D6D6E2] text-[#161622] font-extrabold shadow-xs hover:bg-[#F4F4F8]'
+              ? 'rounded-[14px] bg-white border border-[#D6D6E2] text-[#161622] font-extrabold shadow-xs hover:bg-[#CFC7FF]/30'
               : isG5
-              ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] font-black shadow-[4px_4px_0_#0D0D0D] hover:bg-[#F5C437] active:translate-x-[1px] active:translate-y-[1px]'
+              ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] text-[#0D0D0D] font-black shadow-[4px_4px_0_#0D0D0D] hover:bg-[#FFD60A] active:translate-x-[1px] active:translate-y-[1px]'
               : isG3
-              ? 'rounded-full bg-white border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFF1DC]'
+              ? 'rounded-full bg-white border-2 border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFC21A]/20'
               : 'rounded-2xl bg-slate-900 hover:bg-slate-800 border border-emerald-800 text-gray-300'
           }`}
         >

@@ -32,10 +32,10 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
   const [bgStyle, setBgStyle] = useState<'sand' | 'parchment' | 'beige' | 'light6' | 'dark' | 'white'>('light6');
 
   const bgClasses = {
-    sand: 'bg-[#FFF1DC] text-[#1A1A2E]',
-    parchment: 'bg-[#F6EBDD] text-[#1A1A2E]',
-    beige: 'bg-[#EADFCF] text-[#1A1A1A]',
-    light6: 'bg-[#F4F4F8] text-[#161622]',
+    sand: 'bg-[#FFD84D] text-[#1A1A2E]',
+    parchment: 'bg-[#3A27B0] text-white',
+    beige: 'bg-[#14123A] text-white',
+    light6: 'bg-[#E3DEFF] text-[#161622]',
     dark: 'bg-[#0F172A] text-white',
     white: 'bg-white text-slate-900'
   };
@@ -64,37 +64,37 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 type="button"
                 onClick={() => setBgStyle('sand')}
                 className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
-                  bgStyle === 'sand' ? 'bg-[#FF8A1F] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                  bgStyle === 'sand' ? 'bg-[#5B2EFF] text-white font-black shadow-sm' : 'hover:bg-black/5'
                 }`}
               >
-                Warm Sand (#FFF1DC)
+                G3 Sunshine (#FFD84D)
               </button>
               <button
                 type="button"
                 onClick={() => setBgStyle('parchment')}
                 className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
-                  bgStyle === 'parchment' ? 'bg-[#4F35C2] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                  bgStyle === 'parchment' ? 'bg-[#6A4DFF] text-white font-black shadow-sm' : 'hover:bg-black/5'
                 }`}
               >
-                Parchment (#F6EBDD)
+                G4 Dusk (#3A27B0)
               </button>
               <button
                 type="button"
                 onClick={() => setBgStyle('beige')}
                 className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
-                  bgStyle === 'beige' ? 'bg-[#5A48D8] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                  bgStyle === 'beige' ? 'bg-[#FFD60A] text-[#0D0D0D] font-black shadow-sm' : 'hover:bg-black/5'
                 }`}
               >
-                Grade 5 Beige (#EADFCF)
+                G5 Arcade (#14123A)
               </button>
               <button
                 type="button"
                 onClick={() => setBgStyle('light6')}
                 className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
-                  bgStyle === 'light6' ? 'bg-[#4B3FC4] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                  bgStyle === 'light6' ? 'bg-[#4A34E0] text-white font-black shadow-sm' : 'hover:bg-black/5'
                 }`}
               >
-                Grade 6 Academy (#F4F4F8)
+                G6 Scholar (#E3DEFF)
               </button>
               <button
                 type="button"
@@ -246,11 +246,11 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 </div>
 
                 {/* 64px HUD Scale Comparison */}
-                <div className="flex items-center gap-2 mt-2 p-1.5 rounded-lg bg-[#EADFCF] border-2 border-[#0D0D0D]">
+                <div className="flex items-center gap-2 mt-2 p-1.5 rounded-lg bg-[#26225E] border-2 border-[#0D0D0D]">
                   <KenyanAvatar characterId={av.id} size={52} level={1} />
                   <div className="text-left">
-                    <div className="text-[10px] font-black uppercase text-[#0D0D0D]">HUD Scale (64px)</div>
-                    <div className="text-[9px] font-bold text-[#5A48D8]">LV 1 Active</div>
+                    <div className="text-[10px] font-black uppercase text-white">HUD Scale (64px)</div>
+                    <div className="text-[9px] font-bold text-[#FFD60A]">LV 1 Active</div>
                   </div>
                 </div>
 
@@ -278,7 +278,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 Mature Scholar personality: Student with Giant 2B Pencil (≥220px on onboarding & empty states) + 8 diverse circular teen avatars.
               </p>
             </div>
-            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#E8E8F0] text-[#161622] border border-[#D6D6E2]">
+            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#CFC7FF] text-[#161622] border border-[#D6D6E2]">
               GRADE 6 ACADEMY
             </span>
           </div>
@@ -292,10 +292,10 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
               <div className="mt-4 pt-3 border-t border-[#D6D6E2] w-full text-left">
                 <div className="flex items-center justify-between">
                   <span className="font-extrabold text-sm text-[#161622]">Student with Giant 2B Pencil</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#4B3FC4]/10 text-[#4B3FC4]">230px Onboarding Scale</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#4A34E0]/10 text-[#4A34E0]">230px Onboarding Scale</span>
                 </div>
-                <p className="text-xs text-[#4B4B63] mt-1">
-                  Original editorial vector SVG: deep indigo blazer (#3B2FA8), gold accents (#F2B705), apricot notepad (#D9823F), circular spectacles, and "GRADE 6 • CBC ACADEMY" banner.
+                <p className="text-xs text-[#3F3F5C] mt-1">
+                  Original editorial vector SVG: deep indigo blazer (#2F1FB0), gold accents (#FFB800), apricot notepad (#FF7A2F), circular spectacles, and "GRADE 6 • CBC ACADEMY" banner.
                 </p>
               </div>
             </div>
@@ -307,9 +307,9 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
               <div className="mt-4 pt-3 border-t border-[#D6D6E2] w-full text-left">
                 <div className="flex items-center justify-between">
                   <span className="font-extrabold text-sm text-[#161622]">Empty State / Revision Cleared</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#178F45]/10 text-[#178F45]">Empty State Scale</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#0E9F4F]/10 text-[#0E9F4F]">Empty State Scale</span>
                 </div>
-                <p className="text-xs text-[#4B4B63] mt-1">
+                <p className="text-xs text-[#3F3F5C] mt-1">
                   Editorial variant for zero reviews pending, completed assessment modules, and milestone checkpoints.
                 </p>
               </div>
@@ -320,7 +320,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
           <div className="mt-6">
             <h3 className="text-sm font-extrabold text-[#161622] mb-3 flex items-center gap-2">
               <span>8 Diverse Kenyan Teen Avatars (120px Profile & 48px Header Scales)</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-[#E8E8F0] text-[#4B4B63]">Circular Framing • Hairline #D6D6E2 Border</span>
+              <span className="text-[10px] px-2 py-0.5 rounded bg-[#CFC7FF] text-[#3F3F5C]">Circular Framing • Hairline #D6D6E2 Border</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -337,7 +337,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                   </div>
 
                   {/* 48px Header Scale Comparison */}
-                  <div className="flex items-center gap-2.5 mt-2 p-2 rounded-[14px] bg-[#F4F4F8] border border-[#D6D6E2] w-full">
+                  <div className="flex items-center gap-2.5 mt-2 p-2 rounded-[14px] bg-[#E3DEFF] border border-[#D6D6E2] w-full">
                     <div className="rounded-full border border-[#D6D6E2] bg-white p-0.5">
                       <KenyanAvatar characterId={av.id} size={44} level={6} />
                     </div>
