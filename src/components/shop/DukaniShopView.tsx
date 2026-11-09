@@ -127,11 +127,11 @@ export const DukaniShopView: React.FC<Props> = ({
           </p>
         </div>
 
-        <div className="px-4 py-3 rounded-2xl bg-slate-950 border border-yellow-500/60 text-center shrink-0 shadow-inner">
-          <span className="text-[10px] text-gray-400 uppercase font-bold block">Your Balance</span>
+        <div className="px-4 py-3 rounded-2xl bg-surface border border-yellow-500/60 text-center shrink-0 shadow-inner">
+          <span className="text-[10px] text-muted-foreground uppercase font-bold block">Your Balance</span>
           <div className="flex items-center gap-1.5 justify-center mt-0.5">
             <span className="text-xl">🪙</span>
-            <span className="text-xl font-black text-yellow-400">{student.coins}</span>
+            <span className="text-xl font-black text-amber-500">{student.coins}</span>
           </div>
         </div>
       </div>
@@ -157,17 +157,17 @@ export const DukaniShopView: React.FC<Props> = ({
           return (
             <div
               key={item.id}
-              className="p-5 rounded-3xl bg-slate-950 border border-emerald-900/70 hover:border-emerald-600 transition-all shadow-md flex flex-col justify-between gap-4"
+              className="p-5 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all shadow-md flex flex-col justify-between gap-4"
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-slate-900 border border-emerald-800/80 flex items-center justify-center text-3xl shrink-0 shadow-inner">
+                <div className="w-14 h-14 rounded-2xl bg-surface border border-border flex items-center justify-center text-3xl shrink-0 shadow-inner">
                   {item.icon}
                 </div>
                 <div>
-                  <h4 className="text-sm font-black text-white">
+                  <h4 className="text-sm font-black text-foreground">
                     {language === 'sw' ? item.titleSw : item.titleEn}
                   </h4>
-                  <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                     {language === 'sw' ? item.descriptionSw : item.descriptionEn}
                   </p>
                 </div>

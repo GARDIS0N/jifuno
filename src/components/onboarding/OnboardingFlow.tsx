@@ -29,6 +29,8 @@ import { Question, User, StudentProfile, LearningSessionResult } from '../../typ
 import { getRecommendedNextQuest } from '../../data/curriculum/index.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
+import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
+import { applyGradeTheme } from '../../utils/themeManager.js';
 
 const DuolingoLessonModal = React.lazy(() =>
   import('../session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
@@ -106,7 +108,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     return 'WELCOME';
   });
 
-  const [selectedGradeId, setSelectedGradeId] = useState<string>(persistedState.gradeId || 'grade-4');
+  const [selectedGradeId, setSelectedGradeId] = useState<string>(persistedState.gradeId || 'grade-3');
   const [selectedInterests, setSelectedInterestsState] = useState<string[]>(
     persistedState.selectedInterests?.length ? persistedState.selectedInterests : ['math', 'science']
   );
@@ -208,6 +210,7 @@ export const OnboardingFlow: React.FC<Props> = ({
   const handleSelectGrade = (gradeId: string) => {
     sound.playClick();
     setSelectedGradeId(gradeId);
+    applyGradeTheme(gradeId);
     setOnboardingGrade(gradeId);
     trackEvent('grade_selected', { gradeId });
     goToStep(getNextStepId('GRADE'));
@@ -346,7 +349,11 @@ export const OnboardingFlow: React.FC<Props> = ({
   const handleSkipSaveProgress = () => {
     sound.playClick();
     trackEvent('save_progress_skipped');
-    finishOnboardingAsGuest();
+    if (!DEMO_MODE_ENABLED) {
+      goToStep('PARENT_STEP');
+    } else {
+      finishOnboardingAsGuest();
+    }
   };
 
   // Step 8: Parent Guardian handoff, one question per screen.
@@ -514,6 +521,10 @@ export const OnboardingFlow: React.FC<Props> = ({
   };
 
   const finishOnboardingAsGuest = () => {
+    if (!DEMO_MODE_ENABLED) {
+      goToStep('PARENT_STEP');
+      return;
+    }
     completedRef.current = true;
     markOnboardingCompleted();
 
@@ -615,7 +626,7 @@ export const OnboardingFlow: React.FC<Props> = ({
   }
 
   return (
-    <div className="w-full min-h-screen bg-slate-950 text-gray-100 flex flex-col justify-between p-4 sm:p-6 max-w-md mx-auto select-none safe-area-pt safe-area-pb">
+    <div className="w-full min-h-screen bg-background text-foreground flex flex-col justify-between p-4 sm:p-6 max-w-md mx-auto select-none safe-area-pt safe-area-pb transition-colors">
       {/* 1. Header with Back Button and Progress Bar */}
       <header className="flex items-center justify-between gap-3 pt-2 pb-3">
         {stepConfig?.allowBack ? (
@@ -1109,13 +1120,15 @@ export const OnboardingFlow: React.FC<Props> = ({
                   <span>➔</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={handleSkipSaveProgress}
-                  className="w-full py-3 text-xs sm:text-sm font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
-                >
-                  {language === 'sw' ? 'Baadaye (Gundua kama Mgeni)' : 'Later (Explore as Guest)'}
-                </button>
+                {DEMO_MODE_ENABLED && (
+                  <button
+                    type="button"
+                    onClick={handleSkipSaveProgress}
+                    className="w-full py-3 text-xs sm:text-sm font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                  >
+                    {language === 'sw' ? 'Baadaye (Gundua kama Mgeni)' : 'Later (Explore as Guest)'}
+                  </button>
+                )}
               </div>
             </motion.div>
           )}
@@ -1224,13 +1237,15 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <span>➔</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={finishOnboardingAsGuest}
-                    className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
-                  >
-                    {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
-                  </button>
+                  {DEMO_MODE_ENABLED && (
+                    <button
+                      type="button"
+                      onClick={finishOnboardingAsGuest}
+                      className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                    >
+                      {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                    </button>
+                  )}
                 </form>
               )}
 
@@ -1302,13 +1317,15 @@ export const OnboardingFlow: React.FC<Props> = ({
                     </button>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={finishOnboardingAsGuest}
-                    className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
-                  >
-                    {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
-                  </button>
+                  {DEMO_MODE_ENABLED && (
+                    <button
+                      type="button"
+                      onClick={finishOnboardingAsGuest}
+                      className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                    >
+                      {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                    </button>
+                  )}
                 </div>
               )}
 
@@ -1355,13 +1372,15 @@ export const OnboardingFlow: React.FC<Props> = ({
                     )}
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={finishOnboardingAsGuest}
-                    className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
-                  >
-                    {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
-                  </button>
+                  {DEMO_MODE_ENABLED && (
+                    <button
+                      type="button"
+                      onClick={finishOnboardingAsGuest}
+                      className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                    >
+                      {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                    </button>
+                  )}
                 </div>
               )}
             </motion.div>

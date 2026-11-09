@@ -208,7 +208,7 @@ export const StudentDashboard: React.FC<Props> = ({
   }
 
   return (
-    <div className="w-full min-h-screen bg-slate-950 text-gray-100 flex flex-col md:flex-row relative">
+    <div className="w-full min-h-screen bg-background text-foreground flex flex-col md:flex-row relative">
       {/* 1. Navigation: Desktop Left Sidebar + Mobile Bottom Tab Bar */}
       <AppNavigation
         currentTab={currentTab}

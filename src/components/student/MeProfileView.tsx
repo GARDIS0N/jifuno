@@ -138,7 +138,7 @@ export const MeProfileView: React.FC<Props> = ({
   return (
     <div className="w-full max-w-3xl mx-auto space-y-6 text-left py-2 px-2 sm:px-0">
       {/* 1. Main Profile Card */}
-      <div className="p-6 rounded-3xl bg-slate-950 border-2 border-emerald-500/60 shadow-xl flex flex-col sm:flex-row items-center sm:items-start gap-5">
+      <div className="p-6 rounded-3xl bg-card border-2 border-primary/40 shadow-xl flex flex-col sm:flex-row items-center sm:items-start gap-5">
         <div className="relative group">
           <div
             className={`w-20 h-20 rounded-3xl bg-gradient-to-tr ${avatarInfo.bgGradient} flex items-center justify-center text-4xl shadow-xl ring-4 ring-emerald-500/30 shrink-0 cursor-pointer`}
@@ -279,12 +279,12 @@ export const MeProfileView: React.FC<Props> = ({
       )}
 
       {/* 3. Grade Selection */}
-      <div className="p-5 rounded-3xl bg-slate-950 border border-emerald-900/80 space-y-3">
-        <h3 className="text-sm font-black text-white flex items-center gap-2">
+      <div className="p-5 rounded-3xl bg-card border border-border space-y-3">
+        <h3 className="text-sm font-black text-foreground flex items-center gap-2">
           <span>📚</span>
           <span>{language === 'sw' ? 'Darasa la Mtaala wa CBC' : 'CBC Grade Level'}</span>
         </h3>
-        <p className="text-xs text-gray-300">
+        <p className="text-xs text-muted-foreground">
           {language === 'sw'
             ? 'Masomo, dhana na changamoto zimepangwa kulingana na muundo wa KICD.'
             : 'Curriculum strands, competencies, and quests are tailored for this grade level.'}
@@ -300,24 +300,24 @@ export const MeProfileView: React.FC<Props> = ({
               }}
               className={`p-3 rounded-2xl border-2 text-center transition-all cursor-pointer min-h-[56px] flex flex-col items-center justify-center ${
                 student.gradeId === g.id
-                  ? 'border-emerald-400 bg-emerald-950/60 text-emerald-300 ring-2 ring-emerald-400'
-                  : 'border-slate-800 bg-slate-900 text-gray-400 hover:border-emerald-700'
+                  ? 'border-primary bg-primary/20 text-primary ring-2 ring-primary'
+                  : 'border-border bg-surface text-muted-foreground hover:border-primary/50'
               }`}
             >
-              <span className="text-sm font-black text-white">{g.name}</span>
-              <span className="text-[10px] text-gray-400">{g.ageRange}</span>
+              <span className="text-sm font-black text-foreground">{g.name}</span>
+              <span className="text-[10px] text-muted-foreground">{g.ageRange}</span>
             </button>
           ))}
         </div>
       </div>
 
       {/* Religious Education Stream Selection (Family Choice) */}
-      <div className="p-5 rounded-3xl bg-slate-950 border border-emerald-900/80 space-y-3">
-        <h3 className="text-sm font-black text-white flex items-center gap-2">
+      <div className="p-5 rounded-3xl bg-card border border-border space-y-3">
+        <h3 className="text-sm font-black text-foreground flex items-center gap-2">
           <span>⛪</span>
           <span>{language === 'sw' ? 'Elimu ya Dini (Chaguo la Familia)' : 'Religious Education (Family Choice)'}</span>
         </h3>
-        <p className="text-xs text-gray-300">
+        <p className="text-xs text-muted-foreground">
           {language === 'sw'
             ? 'Chagua somo la dini la familia yako (Kikristo, Kiislamu au Kihindu) litakaloonekana kwenye masomo yako.'
             : 'Select your family\'s religious education track to display in your curriculum.'}
@@ -356,12 +356,12 @@ export const MeProfileView: React.FC<Props> = ({
       </div>
 
       {/* 4. Daily Learning Goal */}
-      <div className="p-5 rounded-3xl bg-slate-950 border border-emerald-900/80 space-y-3">
-        <h3 className="text-sm font-black text-white flex items-center gap-2">
+      <div className="p-5 rounded-3xl bg-card border border-border space-y-3">
+        <h3 className="text-sm font-black text-foreground flex items-center gap-2">
           <span>🎯</span>
           <span>{language === 'sw' ? 'Lengo la Kila Siku' : 'Daily Learning Goal'}</span>
         </h3>
-        <p className="text-xs text-gray-300">
+        <p className="text-xs text-muted-foreground">
           {language === 'sw'
             ? 'Je, unakusudia kufanya mazoezi kwa dakika ngapi kila siku?'
             : 'How many minutes of learning do you aim to complete each day?'}
@@ -374,12 +374,12 @@ export const MeProfileView: React.FC<Props> = ({
               onClick={() => handleGoalChange(min)}
               className={`p-3 rounded-2xl border-2 text-center transition-all cursor-pointer min-h-[52px] ${
                 dailyGoalMinutes === min
-                  ? 'border-emerald-400 bg-emerald-950/60 text-emerald-300 ring-1 ring-emerald-400'
-                  : 'border-slate-800 bg-slate-900 text-gray-400 hover:border-emerald-700'
+                  ? 'border-primary bg-primary/20 text-primary ring-1 ring-primary'
+                  : 'border-border bg-surface text-muted-foreground hover:border-primary/50'
               }`}
             >
-              <div className="text-base font-black text-white">{min} Min</div>
-              <div className="text-[10px] text-gray-400 mt-0.5">
+              <div className="text-base font-black text-foreground">{min} Min</div>
+              <div className="text-[10px] text-muted-foreground mt-0.5">
                 {min === 5 ? 'Easy' : min === 10 ? 'Regular' : 'Intense'}
               </div>
             </button>
@@ -388,15 +388,15 @@ export const MeProfileView: React.FC<Props> = ({
       </div>
 
       {/* 5. PARENT & TEACHER ZONE (Moved Rubric & Sparkle Button here) */}
-      <div className="p-5 rounded-3xl bg-slate-950 border-2 border-emerald-700/60 space-y-4">
+      <div className="p-5 rounded-3xl bg-card border-2 border-border space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">👨‍👩‍👧</span>
             <div>
-              <h3 className="text-sm font-black text-white">
+              <h3 className="text-sm font-black text-foreground">
                 {language === 'sw' ? 'Eneo la Wazazi na Walimu' : 'Parent & Teacher Area'}
               </h3>
-              <p className="text-xs text-emerald-400 font-medium">
+              <p className="text-xs text-primary font-medium">
                 KICD Rubrics, Competency Breakdown & Pedagogy
               </p>
             </div>
@@ -556,8 +556,8 @@ export const MeProfileView: React.FC<Props> = ({
       </div>
 
       {/* 6. Preferences: Language, Sound, Motion */}
-      <div className="p-5 rounded-3xl bg-slate-950 border border-emerald-900/80 space-y-4">
-        <h3 className="text-sm font-black text-white flex items-center gap-2">
+      <div className="p-5 rounded-3xl bg-card border border-border space-y-4">
+        <h3 className="text-sm font-black text-foreground flex items-center gap-2">
           <span>⚙️</span>
           <span>{language === 'sw' ? 'Mipangilio ya Programu' : 'App Preferences'}</span>
         </h3>

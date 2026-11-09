@@ -367,8 +367,8 @@ export const grade6Subjects: CurriculumSubject[] = [
       sw: 'Uakifishaji, ngeli za U-YA na I-ZI, mashairi ya kimapokeo (vina na mizani), na hotuba.'
     },
     icon: 'Feather',
-    color: '#f59e0b',
-    bannerGradient: 'from-amber-600 to-orange-800',
+    color: '#0D9488',
+    bannerGradient: 'from-teal-600 to-teal-800',
     order: 3,
     prerequisiteIds: ['la-kisw-g5'],
     sourceStatus: 'OFFICIAL_KICD',

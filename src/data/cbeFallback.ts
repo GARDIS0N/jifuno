@@ -183,7 +183,7 @@ export const fallbackLearningAreas: LearningArea[] = [
     name: 'Kiswahili',
     swahiliName: 'Kiswahili',
     icon: '🇰🇪',
-    color: '#f59e0b',
+    color: '#0D9488',
     description: 'Sarufi, ngeli za nomino, msamiati, na kusikiliza.',
     strandsCount: 2
   },

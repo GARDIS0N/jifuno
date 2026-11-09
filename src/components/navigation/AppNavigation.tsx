@@ -61,19 +61,19 @@ export const AppNavigation: React.FC<Props> = ({
       )}
 
       {/* Desktop Left Sidebar (Duolingo Style: >= 768px) */}
-      <aside className="hidden md:flex flex-col justify-between w-64 lg:w-72 bg-slate-950/95 border-r border-emerald-900/60 p-5 min-h-screen fixed left-0 top-0 z-40 select-none">
+      <aside className="hidden md:flex flex-col justify-between w-64 lg:w-72 bg-card/95 border-r border-border p-5 min-h-screen fixed left-0 top-0 z-40 select-none transition-colors">
         <div className="space-y-7">
           {/* Brand Logo Header */}
           <div className="flex items-center gap-3 px-3 py-2">
             <JifunoLogo size="md" />
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="text-xl font-black tracking-tight text-white">Jifuno</span>
-                <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                <span className="text-xl font-black tracking-tight text-foreground">Jifuno</span>
+                <span className="text-[10px] bg-primary/20 text-primary font-bold px-2 py-0.5 rounded-full border border-primary/30">
                   CBC
                 </span>
               </div>
-              <p className="text-[10px] text-emerald-400 font-medium">
+              <p className="text-[10px] text-primary font-medium">
                 {language === 'sw' ? 'Jifunze. Cheza. Shinda.' : 'Learn. Play. Level Up.'}
               </p>
             </div>
@@ -91,12 +91,12 @@ export const AppNavigation: React.FC<Props> = ({
                   key={t.id}
                   type="button"
                   onClick={() => handleTabClick(t.id)}
-                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl font-black text-sm transition-all cursor-pointer text-left border-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl font-black text-sm transition-all cursor-pointer text-left border-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     isActive
-                      ? 'bg-emerald-950/50 border-emerald-400 text-emerald-300 shadow-md shadow-emerald-950/50 scale-[1.02]'
+                      ? 'bg-surface border-primary text-primary shadow-sm scale-[1.02]'
                       : isUnlocked
-                      ? 'border-transparent text-gray-400 hover:text-white hover:bg-slate-900'
-                      : 'border-transparent text-gray-600 hover:text-gray-400 opacity-60'
+                      ? 'border-transparent text-muted-foreground hover:text-foreground hover:bg-surface-hover'
+                      : 'border-transparent text-muted-foreground/60 opacity-60'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
@@ -105,7 +105,7 @@ export const AppNavigation: React.FC<Props> = ({
                     <span className="tracking-wide">{label.toUpperCase()}</span>
                   </div>
                   {!isUnlocked && (
-                    <span className="text-xs bg-slate-800 text-amber-400 px-2 py-0.5 rounded-full border border-slate-700">
+                    <span className="text-xs bg-muted text-muted-foreground px-2 py-0.5 rounded-full border border-border">
                       🔒
                     </span>
                   )}
@@ -116,12 +116,12 @@ export const AppNavigation: React.FC<Props> = ({
         </div>
 
         {/* Sidebar Footer Controls */}
-        <div className="space-y-3 pt-4 border-t border-emerald-950">
+        <div className="space-y-3 pt-4 border-t border-border">
           {onToggleMute && (
             <button
               type="button"
               onClick={onToggleMute}
-              className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-700 text-xs font-bold text-gray-300 hover:text-white transition-all cursor-pointer"
+              className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface border border-border hover:border-primary/50 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer"
               title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
             >
               <span>{isMuted ? '🔇' : '🔊'}</span>
@@ -129,7 +129,7 @@ export const AppNavigation: React.FC<Props> = ({
             </button>
           )}
 
-          <div className="px-2 text-[10px] text-gray-500 leading-tight">
+          <div className="px-2 text-[10px] text-muted-foreground leading-tight">
             Kenya CBC Grades 3–6 • KICD Aligned
           </div>
         </div>
@@ -137,7 +137,7 @@ export const AppNavigation: React.FC<Props> = ({
 
       {/* Mobile Bottom Tab Bar (< 768px) */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-lg border-t border-emerald-900/60 px-2 py-1.5 flex items-center justify-around select-none safe-area-pb"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card/95 backdrop-blur-lg border-t border-border px-2 py-1.5 flex items-center justify-around select-none safe-area-pb transition-colors"
         aria-label="Mobile Navigation"
       >
         {TABS.map(t => {
@@ -150,12 +150,12 @@ export const AppNavigation: React.FC<Props> = ({
               key={t.id}
               type="button"
               onClick={() => handleTabClick(t.id)}
-              className={`flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 min-h-[52px] ${
+              className={`flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[52px] ${
                 isActive
-                  ? 'text-emerald-400 font-black'
+                  ? 'text-primary font-black'
                   : isUnlocked
-                  ? 'text-gray-400 hover:text-gray-200 font-medium'
-                  : 'text-gray-600 opacity-60'
+                  ? 'text-muted-foreground hover:text-foreground font-medium'
+                  : 'text-muted-foreground/60 opacity-60'
               }`}
               aria-label={label}
               aria-current={isActive ? 'page' : undefined}
@@ -163,13 +163,13 @@ export const AppNavigation: React.FC<Props> = ({
               <div
                 className={`w-9 h-8 rounded-xl flex items-center justify-center text-xl transition-all relative ${
                   isActive
-                    ? 'bg-emerald-950 border border-emerald-500/80 -translate-y-0.5 shadow-sm'
+                    ? 'bg-surface border border-primary/80 -translate-y-0.5 shadow-sm'
                     : ''
                 }`}
               >
                 {t.icon}
                 {!isUnlocked && (
-                  <span className="absolute -top-1 -right-1 text-[9px] bg-slate-900 rounded-full">
+                  <span className="absolute -top-1 -right-1 text-[9px] bg-muted rounded-full">
                     🔒
                   </span>
                 )}

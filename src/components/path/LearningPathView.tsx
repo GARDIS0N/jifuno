@@ -239,39 +239,39 @@ export const LearningPathView: React.FC<Props> = ({
           initial={reducedMotion ? {} : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={springTransition}
-          className="w-full p-5 sm:p-6 rounded-3xl bg-slate-900/95 border-2 border-emerald-500/50 shadow-2xl space-y-4"
+          className="w-full p-5 sm:p-6 rounded-3xl bg-card border-2 border-primary/40 shadow-xl space-y-4"
         >
           {/* Top Line: Subject Badge + Next Up Tag */}
           <div className="flex items-center justify-between gap-3">
             <span
               className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider text-slate-950 shadow-sm"
-              style={{ backgroundColor: activeSubject?.color || '#10b981' }}
+              style={{ backgroundColor: activeSubject?.color || 'var(--primary)' }}
             >
               <CurriculumIcon name={activeSubject?.icon || 'Calculator'} size={15} />
               <span>{getLocalized(activeSubject?.title, language)}</span>
             </span>
 
-            <span className="text-[11px] font-bold text-emerald-400 bg-emerald-950/80 px-2.5 py-1 rounded-lg border border-emerald-800">
+            <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-lg border border-primary/30">
               {language === 'sw' ? 'Somo Lifuatalo' : 'Next Up'}
             </span>
           </div>
 
           {/* Lesson Title & Unit Context */}
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-white leading-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-foreground leading-tight">
               {nextQuestTitle}
             </h2>
-            <p className="text-xs text-emerald-300 font-bold mt-1 line-clamp-1">
+            <p className="text-xs text-primary font-bold mt-1 line-clamp-1">
               {activeStrand ? getLocalized(activeStrand.title, language) : ''}
             </p>
           </div>
 
           {/* Merged Rafiki Avatar + Speech Bubble Inside Card */}
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-950 border border-amber-500/40 shadow-inner">
+          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-surface border border-border shadow-inner">
             <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400 flex items-center justify-center text-2xl shrink-0 shadow-md">
               🦉
             </div>
-            <p className="text-xs sm:text-sm text-amber-200 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-foreground font-medium leading-relaxed">
               "{language === 'sw' ? `Hebu tutatue "${nextQuestTitle}"!` : `Let's solve "${nextQuestTitle}"!`}"
             </p>
           </div>
@@ -386,7 +386,7 @@ export const LearningPathView: React.FC<Props> = ({
           <div
             className="p-4 sm:p-5 rounded-3xl border-2 shadow-xl flex items-center justify-between gap-4"
             style={{
-              backgroundColor: '#020617',
+              backgroundColor: 'var(--card)',
               borderColor: `${activeSubject.color}80`,
               backgroundImage: `radial-gradient(ellipse at top left, ${activeSubject.color}20, transparent 70%)`
             }}
@@ -399,10 +399,10 @@ export const LearningPathView: React.FC<Props> = ({
                 {language === 'sw' ? 'KITENGO' : 'UNIT'}{' '}
                 {activeSubject.strands.findIndex(s => s.id === activeStrand.id) + 1}
               </span>
-              <h3 className="text-base sm:text-lg font-black text-white mt-1">
+              <h3 className="text-base sm:text-lg font-black text-foreground mt-1">
                 {getLocalized(activeStrand.title, language)}
               </h3>
-              <p className="text-xs text-gray-300 mt-1 line-clamp-1">
+              <p className="text-xs text-muted-foreground mt-1 line-clamp-1">
                 {getLocalized(activeStrand.description, language)}
               </p>
             </div>
@@ -496,25 +496,25 @@ export const LearningPathView: React.FC<Props> = ({
           5. SAVANNA QUEST (Below the Lesson Path)
           Real-world Kenyan practice challenge.
           ========================================================================= */}
-      <div className="p-5 rounded-3xl bg-slate-950 border-2 border-amber-500/40 shadow-xl space-y-3">
+      <div className="p-5 rounded-3xl bg-card border-2 border-amber-500/40 shadow-xl space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🦁</span>
             <div>
-              <h4 className="text-sm font-black text-amber-300">
+              <h4 className="text-sm font-black text-amber-500">
                 {language === 'sw' ? 'Safari ya Savanna: Baraka Kongowea' : 'Savanna Quest: Baraka in Kongowea'}
               </h4>
-              <p className="text-xs text-gray-300">
+              <p className="text-xs text-muted-foreground">
                 {language === 'sw' ? 'Changamoto ya Bonasi ya Kenya' : 'Kenyan Real-World Practice Challenge'}
               </p>
             </div>
           </div>
-          <span className="text-[10px] font-black uppercase text-amber-400 bg-amber-950/70 px-2 py-0.5 rounded-lg border border-amber-600/50">
+          <span className="text-[10px] font-black uppercase text-amber-900 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">
             Bonus
           </span>
         </div>
 
-        <p className="text-xs text-gray-300 leading-relaxed">
+        <p className="text-xs text-foreground/90 leading-relaxed">
           {language === 'sw'
             ? 'Tumia ujuzi uliyojifunza kumsaidia Baraka kwenye soko la Kongowea kupima bidhaa na kupata sarafu za bonasi!'
             : 'Put your skills to work helping Baraka measure fresh produce at Kongowea Market and earn bonus Shilingi coins!'}
