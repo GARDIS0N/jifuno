@@ -307,6 +307,52 @@ runTest('themeManager exports preview and reset tools for developer testing', ()
   assert(themeMgrContent.includes('__jifunoPreviewActive'), 'Must isolate preview mode from learner profile mutations');
 });
 
+// --------------------------------------------------------------------------
+// SUITE 7: Onboarding Grade Personalities & Motion Transitions (Phase 3)
+// --------------------------------------------------------------------------
+console.log('\n--- 7. Onboarding Grade Personalities & Motion Transitions ---');
+
+runTest('CircularColorWipe provides 600ms ripple transition and respects reduced motion', () => {
+  const wipeContent = fs.readFileSync(path.resolve('src/components/onboarding/CircularColorWipe.tsx'), 'utf8');
+  assert(wipeContent.includes('useReducedMotionPreference'), 'CircularColorWipe must check reduced motion preference');
+  assert(wipeContent.includes('duration: 0.6'), 'CircularColorWipe animation must span 600ms');
+});
+
+runTest('GradeOnboardingHeader provides grade-specific progress indicators', () => {
+  const headerContent = fs.readFileSync(path.resolve('src/components/onboarding/GradeOnboardingHeader.tsx'), 'utf8');
+  assert(headerContent.includes('Grade 3 Star Progress'), 'Grade 3 must provide star progress');
+  assert(headerContent.includes('Grade 4 Chapter Progress'), 'Grade 4 must provide chapter progress');
+  assert(headerContent.includes('Grade 5 XP Progress'), 'Grade 5 must provide XP progress');
+  assert(headerContent.includes('Grade 6 Assessment Progress'), 'Grade 6 must provide clean geometric progress');
+});
+
+runTest('Grade 6 provides interactive weekly schedule preview chart', () => {
+  const chartContent = fs.readFileSync(path.resolve('src/components/onboarding/Grade6WeeklyChart.tsx'), 'utf8');
+  assert(chartContent.includes('type="range"'), 'Grade 6 must provide clean minutes slider');
+  assert(chartContent.includes('WEEK_DAYS'), 'Grade 6 must provide weekly CBC plan chart');
+});
+
+runTest('OnboardingFlow integrates Kasuku, Mbweha, and grade-tailored skins', () => {
+  const onboardingContent = fs.readFileSync(path.resolve('src/components/onboarding/OnboardingFlow.tsx'), 'utf8');
+  assert(onboardingContent.includes('Kasuku'), 'OnboardingFlow must integrate Kasuku mascot for Grade 3');
+  assert(onboardingContent.includes('Mbweha'), 'OnboardingFlow must integrate Mbweha mascot for Grade 4');
+  assert(onboardingContent.includes('CircularColorWipe'), 'OnboardingFlow must trigger CircularColorWipe on grade selection');
+  assert(onboardingContent.includes('GradeOnboardingHeader'), 'OnboardingFlow must render GradeOnboardingHeader');
+});
+
+runTest('Parent step is strictly calm, neutral and trustworthy in all grades', () => {
+  const onboardingContent = fs.readFileSync(path.resolve('src/components/onboarding/OnboardingFlow.tsx'), 'utf8');
+  assert(onboardingContent.includes('Parent / Guardian Zone'), 'Parent zone indicator must exist');
+  assert(onboardingContent.includes('M-Pesa ready'), 'M-Pesa security text must exist');
+  assert(onboardingContent.includes('PIN inalinda') || onboardingContent.includes('PIN protects'), 'PIN protection notice must exist');
+  assert(onboardingContent.includes('min-h-[56px]'), 'Touch targets must be >= 48px');
+});
+
+runTest('Strict zero confetti enforcement for Grade 6 celebrations', () => {
+  const motionContent = fs.readFileSync(path.resolve('src/motion/motionPresets.ts'), 'utf8');
+  assert(motionContent.includes("reducedMotion || grade === '6'"), 'Grade 6 must strictly bypass confetti');
+});
+
 console.log('\n===========================================================');
 console.log(`RESULTS: ${passedTests} PASSED, 0 FAILED (out of ${totalTests})`);
 console.log('🎉 ALL GRADE-BASED UI COLOUR SYSTEM TESTS PASSED SUCCESSFULLY!');

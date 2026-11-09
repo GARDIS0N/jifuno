@@ -30,7 +30,16 @@ import { getRecommendedNextQuest } from '../../data/curriculum/index.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
-import { applyGradeTheme } from '../../utils/themeManager.js';
+import { applyGradeTheme, GradeTheme } from '../../utils/themeManager.js';
+import { Kasuku } from '../mascot/Kasuku.js';
+import { Mbweha } from '../mascot/Mbweha.js';
+import { StorybookScene } from '../illustrations/StorybookScenes.js';
+import { KenyanAvatar } from '../illustrations/KenyanAvatars.js';
+import { SubjectIcon } from '../illustrations/SubjectIcons.js';
+import { CircularColorWipe } from './CircularColorWipe.js';
+import { GradeOnboardingHeader } from './GradeOnboardingHeader.js';
+import { Grade6WeeklyChart } from './Grade6WeeklyChart.js';
+import { triggerGradeCelebration, getTapAnimation } from '../../motion/motionPresets.js';
 
 const DuolingoLessonModal = React.lazy(() =>
   import('../session/DuolingoLessonModal.js').then(m => ({ default: m.DuolingoLessonModal }))
@@ -50,37 +59,49 @@ const PIN_LENGTH = 4;
 const GRADES = [
   {
     id: 'grade-3',
+    num: '3' as GradeTheme,
     name: 'Grade 3',
     ageRange: 'Age 8–9',
     levelGroup: 'Lower Primary',
     icon: '🌱',
+    themeColor: '#6C5CE7',
+    badge: 'Playground & Kasuku',
     descEn: 'Foundational Math, Literacy & Environment',
     descSw: 'Hesabu za Msingi, Kusoma na Mazingira'
   },
   {
     id: 'grade-4',
+    num: '4' as GradeTheme,
     name: 'Grade 4',
     ageRange: 'Age 9–10',
     levelGroup: 'Upper Primary',
     icon: '🐆',
+    themeColor: '#3D5A40',
+    badge: 'Story World & Mbweha',
     descEn: 'Multiplication arrays, Science & Agriculture',
     descSw: 'Kuzidisha, Sayansi na Kilimo'
   },
   {
     id: 'grade-5',
+    num: '5' as GradeTheme,
     name: 'Grade 5',
     ageRange: 'Age 10–11',
     levelGroup: 'Upper Primary',
     icon: '🌾',
+    themeColor: '#E9442F',
+    badge: 'Arcade XP Arena',
     descEn: 'Fractions, Decimals & Intermediate Tech',
     descSw: 'Sehemu, Desimali na Teknolojia'
   },
   {
     id: 'grade-6',
+    num: '6' as GradeTheme,
     name: 'Grade 6',
     ageRange: 'Age 11–12',
     levelGroup: 'Upper Primary',
     icon: '🏆',
+    themeColor: '#5B4FD1',
+    badge: 'CBC Focus & Analytics',
     descEn: 'Algebra, Geometry & CBC Assessment',
     descSw: 'Aljebra, Jiometria na Maandalizi ya CBC'
   }
@@ -109,11 +130,19 @@ export const OnboardingFlow: React.FC<Props> = ({
   });
 
   const [selectedGradeId, setSelectedGradeId] = useState<string>(persistedState.gradeId || 'grade-3');
+  const gradeNum: GradeTheme = (selectedGradeId.replace('grade-', '') as GradeTheme) || '3';
+
+  // Wipe transition state
+  const [wipeState, setWipeState] = useState<{
+    active: boolean;
+    x: number;
+    y: number;
+    color: string;
+  } | null>(null);
+
   const [selectedInterests, setSelectedInterestsState] = useState<string[]>(
     persistedState.selectedInterests?.length ? persistedState.selectedInterests : ['math', 'science']
   );
-  // The Religious Education track is no longer asked during onboarding. Parents can
-  // change it later in the profile screen; until then the default stream applies.
   const religiousStream: 'CRE' | 'IRE' | 'HRE' =
     persistedState.guestProgress?.religiousStream || persistedState.religiousStream || 'CRE';
   const [selectedGoal, setSelectedGoal] = useState<number>(persistedState.dailyGoalMinutes || 10);
@@ -206,14 +235,34 @@ export const OnboardingFlow: React.FC<Props> = ({
     goToStep(getNextStepId('WELCOME'));
   };
 
-  // Step 2: Choose Grade -> Interests
-  const handleSelectGrade = (gradeId: string) => {
+  // Step 2: Choose Grade -> Circular Ripple -> Name
+  const handleSelectGrade = (gradeId: string, event?: React.MouseEvent) => {
     sound.playClick();
     setSelectedGradeId(gradeId);
     applyGradeTheme(gradeId);
     setOnboardingGrade(gradeId);
     trackEvent('grade_selected', { gradeId });
-    goToStep(getNextStepId('GRADE'));
+
+    const wipeColors: Record<string, string> = {
+      'grade-3': '#6C5CE7',
+      'grade-4': '#3D5A40',
+      'grade-5': '#E9442F',
+      'grade-6': '#5B4FD1'
+    };
+
+    const x = event ? event.clientX : (typeof window !== 'undefined' ? window.innerWidth / 2 : 200);
+    const y = event ? event.clientY : (typeof window !== 'undefined' ? window.innerHeight / 2 : 300);
+
+    setWipeState({
+      active: true,
+      x,
+      y,
+      color: wipeColors[gradeId] || '#6C5CE7'
+    });
+
+    setTimeout(() => {
+      goToStep(getNextStepId('GRADE'));
+    }, 450);
   };
 
   // Step 3: Name (optional) -> Interests
@@ -231,8 +280,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     goToStep(getNextStepId('NAME'));
   };
 
-  // Step 4: Pick ONE starting subject -> Level Check. Only the first interest
-  // drives the level check and first quest, so we ask for just one.
+  // Step 4: Pick ONE starting subject -> Level Check
   const handleSelectInterest = (id: string) => {
     sound.playClick();
     setSelectedInterestsState([id]);
@@ -244,7 +292,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     goToStep(getNextStepId('INTERESTS'));
   };
 
-  // Step 4: Level Check Quiz
+  // Step 5: Level Check Quiz
   const handleSelectLevelOption = (optionId: string) => {
     if (isAnswerChecked) return;
     sound.playClick();
@@ -301,7 +349,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     finishLevelCheck(0, true);
   };
 
-  // Step 5: First Lesson Modal Handlers
+  // Step 6: First Lesson Modal Handlers
   const handleFirstLessonCompleted = (result: LearningSessionResult) => {
     const duration = Math.round((Date.now() - lessonStartTimeRef.current) / 1000);
     recordFirstLessonCompletion(firstQuest.id, result.xpEarned || 25, result.coinsEarned || 10);
@@ -314,11 +362,10 @@ export const OnboardingFlow: React.FC<Props> = ({
   };
 
   const handleFirstLessonClose = () => {
-    // Once child closes celebration modal, advance to next step in config
     goToStep(getNextStepId('FIRST_LESSON'));
   };
 
-  // Step 6: Daily Goal -> Save Progress Prompt
+  // Step 7: Daily Goal -> Save Progress Prompt
   const handleSelectGoal = (minutes: number) => {
     sound.playClick();
     setSelectedGoal(minutes);
@@ -335,7 +382,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     }
   };
 
-  // Step 7: Save Progress Prompt Choice
+  // Step 8: Save Progress Prompt Choice
   const handleAcceptSaveProgress = () => {
     sound.playClick();
     const nextStep = getNextStepId('SAVE_PROGRESS');
@@ -356,8 +403,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     }
   };
 
-  // Step 8: Parent Guardian handoff, one question per screen.
-  // 8a. Phone number (plus the child's name only if it was skipped earlier)
+  // Step 9: Parent Guardian handoff
   const handleParentPhoneContinue = (e?: React.FormEvent) => {
     e?.preventDefault();
     if (!learnerName.trim()) {
@@ -376,7 +422,6 @@ export const OnboardingFlow: React.FC<Props> = ({
     setParentSubStep('PIN');
   };
 
-  // 8b. PIN keypad: create, then confirm
   const isConfirmingPin = parentPin.length === PIN_LENGTH;
   const activePin = isConfirmingPin ? parentPinConfirm : parentPin;
 
@@ -416,7 +461,6 @@ export const OnboardingFlow: React.FC<Props> = ({
       if (parentPinConfirm.length > 0) {
         setParentPinConfirm(prev => prev.slice(0, -1));
       } else {
-        // Nothing typed yet on the confirm screen: step back into editing the PIN
         setParentPin(prev => prev.slice(0, -1));
       }
     } else {
@@ -424,7 +468,6 @@ export const OnboardingFlow: React.FC<Props> = ({
     }
   };
 
-  // Allow a physical keyboard on desktop while the keypad is showing
   useEffect(() => {
     if (currentStep !== 'PARENT_STEP' || parentSubStep !== 'PIN') return;
     const onKeyDown = (ev: KeyboardEvent) => {
@@ -435,7 +478,6 @@ export const OnboardingFlow: React.FC<Props> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   });
 
-  // 8c. Single, explicit parent/guardian agreement, then save
   const handleParentSave = async () => {
     const cleanPhone = parentPhone.replace(/\s+/g, '');
     if (!cleanPhone || cleanPhone.length < 9 || parentPin.length < PIN_LENGTH || !learnerName.trim()) {
@@ -450,7 +492,6 @@ export const OnboardingFlow: React.FC<Props> = ({
     try {
       setParentContactInfo(cleanPhone, parentPin, learnerName.trim());
 
-      // Attempt registration with local CBE API
       const fakeEmail = `${cleanPhone.replace(/[^0-9]/g, '')}@parent.jifuno.ke`;
       const regRes = await cbeApi.register({
         name: learnerName.trim(),
@@ -480,8 +521,6 @@ export const OnboardingFlow: React.FC<Props> = ({
         county: 'Nairobi',
         avatar: 'cheetah',
         level: 1,
-        // XP, coins and the completed quest come from guest progress via the merge below,
-        // and only if the child actually finished the first lesson.
         xp: 0,
         coins: 0,
         hearts: 5,
@@ -500,9 +539,11 @@ export const OnboardingFlow: React.FC<Props> = ({
         mergedProfile.badges = Array.from(new Set([...(mergedProfile.badges || []), 'badge-seedling-starter']));
       }
 
+      // Celebrate onboarding completion respecting grade personality
+      triggerGradeCelebration(gradeNum, reducedMotion);
+
       onCompleteOnboarding(regRes.user, mergedProfile);
     } catch (err: any) {
-      // Do not silently continue as a guest: the parent would believe progress was saved.
       console.warn('[ParentSave] Registration failed:', err);
       const msg = String(err?.message || '');
       const alreadyExists = msg.includes('already exists');
@@ -546,7 +587,6 @@ export const OnboardingFlow: React.FC<Props> = ({
       county: 'Kenya',
       avatar: 'cheetah',
       level: 1,
-      // XP, coins and the completed quest come from guest progress via the merge below
       xp: 0,
       coins: 0,
       hearts: 5,
@@ -565,14 +605,14 @@ export const OnboardingFlow: React.FC<Props> = ({
     if (merged.completedMissionIds.includes(firstQuest.id)) {
       merged.badges = Array.from(new Set([...(merged.badges || []), 'badge-seedling-starter']));
     }
+
+    triggerGradeCelebration(gradeNum, reducedMotion);
     onCompleteOnboarding(guestUser, merged);
   };
 
-  // Back button navigation (config-driven)
+  // Back button navigation
   const handleBack = () => {
     sound.playClick();
-
-    // Inside the parent step, back moves between its small screens first
     if (currentStep === 'PARENT_STEP' && parentSubStep !== 'PHONE') {
       setParentStepError(null);
       setParentPin('');
@@ -589,11 +629,8 @@ export const OnboardingFlow: React.FC<Props> = ({
 
   // Calculate step progress percentage based on enabled steps
   const progressIndex = enabledSteps.findIndex(s => s.id === currentStep);
-  const maxStepIndex = Math.max(1, enabledSteps.length - 2); // Exclude HOME and 0-index offset
+  const maxStepIndex = Math.max(1, enabledSteps.length - 2);
   const progressPercent = Math.min(100, Math.round((Math.max(0, progressIndex) / maxStepIndex) * 100));
-
-  // Current step config
-  const stepConfig = ONBOARDING_STEPS_CONFIG.find(s => s.id === currentStep);
 
   // If in FIRST_LESSON step, render DuolingoLessonModal full screen
   if (currentStep === 'FIRST_LESSON') {
@@ -626,61 +663,28 @@ export const OnboardingFlow: React.FC<Props> = ({
   }
 
   return (
-    <div className="w-full min-h-screen bg-background text-foreground flex flex-col justify-between p-4 sm:p-6 max-w-md mx-auto select-none safe-area-pt safe-area-pb transition-colors">
-      {/* 1. Header with Back Button and Progress Bar */}
-      <header className="flex items-center justify-between gap-3 pt-2 pb-3">
-        {stepConfig?.allowBack ? (
-          <button
-            type="button"
-            onClick={handleBack}
-            className="w-11 h-11 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-gray-300 hover:text-white flex items-center justify-center text-xl cursor-pointer transition-all active:scale-95 shadow-sm"
-            aria-label="Back"
-          >
-            ←
-          </button>
-        ) : (
-          <div className="w-11 h-11" />
-        )}
+    <div className="w-full min-h-screen bg-background text-foreground flex flex-col justify-between p-4 sm:p-6 max-w-md mx-auto select-none safe-area-pt safe-area-pb transition-colors duration-400">
+      {/* Immersive Circular Color Wipe Ripple on Grade Selection */}
+      <CircularColorWipe
+        active={Boolean(wipeState?.active)}
+        x={wipeState?.x ?? 0}
+        y={wipeState?.y ?? 0}
+        color={wipeState?.color ?? '#6C5CE7'}
+        onComplete={() => setWipeState(null)}
+      />
 
-        {/* Progress Bar */}
-        {stepConfig?.showProgressBar ? (
-          <div className="flex-1 max-w-[220px] mx-2">
-            <div
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={progressPercent}
-              aria-label={language === 'sw' ? 'Maendeleo ya kuanza' : 'Setup progress'}
-              className="w-full bg-slate-800/80 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700/60"
-            >
-              <motion.div
-                className="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full shadow-sm shadow-emerald-500/30"
-                initial={false}
-                animate={{ width: `${progressPercent}%` }}
-                transition={{ duration: 0.3 }}
-              />
-            </div>
-          </div>
-        ) : (
-          <div className="flex-1" />
-        )}
-
-        {/* Top Right Skip Button (for skippable steps) */}
-        {stepConfig?.skippable ? (
-          <button
-            type="button"
-            onClick={() => {
-              if (currentStep === 'LEVEL_CHECK') handleSkipLevelCheck();
-              else if (currentStep === 'SAVE_PROGRESS' || currentStep === 'PARENT_STEP') handleSkipSaveProgress();
-            }}
-            className="text-xs font-black tracking-wide text-amber-400 hover:text-amber-300 hover:underline cursor-pointer py-2 px-3 rounded-xl bg-amber-500/10 border border-amber-500/20 active:scale-95 transition-all"
-          >
-            {language === 'sw' ? 'Ruka' : 'Skip'}
-          </button>
-        ) : (
-          <div className="w-11 h-11" />
-        )}
-      </header>
+      {/* 1. Grade-Tailored Header with Back and Progress */}
+      <GradeOnboardingHeader
+        currentStep={currentStep}
+        grade={gradeNum}
+        progressPercent={progressPercent}
+        onBack={handleBack}
+        onSkip={() => {
+          if (currentStep === 'LEVEL_CHECK') handleSkipLevelCheck();
+          else if (currentStep === 'SAVE_PROGRESS' || currentStep === 'PARENT_STEP') handleSkipSaveProgress();
+        }}
+        language={language}
+      />
 
       {/* 2. Main Step Screen Container */}
       <main className="flex-1 flex flex-col justify-center py-2">
@@ -727,7 +731,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={onOpenLogin}
-                    className="text-xs sm:text-sm font-bold text-gray-400 hover:text-emerald-400 transition-colors py-2 px-4 rounded-xl cursor-pointer"
+                    className="text-xs sm:text-sm font-bold text-gray-400 hover:text-emerald-400 transition-colors py-2 px-4 rounded-xl cursor-pointer min-h-[44px]"
                   >
                     {language === 'sw'
                       ? 'Tayari una akaunti? Ingia hapa'
@@ -754,8 +758,8 @@ export const OnboardingFlow: React.FC<Props> = ({
                 </h2>
                 <p className="text-xs text-gray-400">
                   {language === 'sw'
-                    ? 'Chagua gredi yako kulingana na mtaala wa CBC'
-                    : 'Choose your grade to get CBC curriculum quests'}
+                    ? 'Chagua gredi yako kuanzisha mazingira maalum ya masomo'
+                    : 'Choose your grade to unlock a personalized game world'}
                 </p>
               </div>
 
@@ -766,10 +770,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <button
                       key={g.id}
                       type="button"
-                      onClick={() => handleSelectGrade(g.id)}
+                      onClick={(e) => handleSelectGrade(g.id, e)}
                       className={`w-full min-h-[64px] p-4 rounded-2xl border-2 text-left transition-all active:scale-98 cursor-pointer flex items-center justify-between ${
                         isSelected
-                          ? 'bg-emerald-950/60 border-emerald-400 shadow-md shadow-emerald-950/50'
+                          ? 'bg-slate-900 border-emerald-400 shadow-md shadow-emerald-950/50 ring-2 ring-emerald-400/30'
                           : 'bg-slate-900/90 border-slate-800 hover:border-slate-700 hover:bg-slate-800/80'
                       }`}
                     >
@@ -787,6 +791,15 @@ export const OnboardingFlow: React.FC<Props> = ({
                           <p className="text-xs text-gray-400 mt-0.5">
                             {language === 'sw' ? g.descSw : g.descEn}
                           </p>
+                          <span
+                            className="inline-block mt-1 text-[10px] font-bold px-2 py-0.2 rounded-md"
+                            style={{
+                              backgroundColor: `${g.themeColor}22`,
+                              color: g.themeColor
+                            }}
+                          >
+                            {g.badge}
+                          </span>
                         </div>
                       </div>
                       <span className="text-lg text-emerald-400 font-bold">➔</span>
@@ -797,7 +810,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 3: NAME (optional, child-facing) */}
+          {/* STEP 3: NAME (Grade-Tailored Visuals) */}
           {currentStep === 'NAME' && (
             <motion.div
               key="name-step"
@@ -805,21 +818,66 @@ export const OnboardingFlow: React.FC<Props> = ({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={springTransition}
-              className="space-y-5"
+              className="space-y-4"
             >
-              <div className="text-center space-y-3">
-                <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-amber-500/25 via-emerald-500/20 to-teal-500/25 border-2 border-emerald-400/50 flex items-center justify-center text-4xl">
-                  🦉
+              {/* Grade-specific Guide Mascot / Header */}
+              {gradeNum === '3' ? (
+                <div className="text-center space-y-2">
+                  <Kasuku
+                    mood="happy"
+                    size={110}
+                    speechText={language === 'sw' ? 'Jambo! Rafiki akuitaje nani?' : "Hi! What should Rafiki call you?"}
+                  />
+                  <h2 className="text-2xl font-black text-white font-display">
+                    {language === 'sw' ? 'Rafiki akuitaje nani?' : "What's your name, explorer?"}
+                  </h2>
+                  <p className="text-xs text-gray-400">
+                    {language === 'sw' ? 'Jina la kwanza linatosha kabisa!' : 'A first name or nickname is fine!'}
+                  </p>
                 </div>
-                <h2 className="text-2xl font-black text-white">
-                  {language === 'sw' ? 'Rafiki akuitaje nani?' : 'What should Rafiki call you?'}
-                </h2>
-                <p className="text-xs text-gray-400">
-                  {language === 'sw'
-                    ? 'Jina la kwanza au jina la utani linatosha.'
-                    : 'A first name or nickname is fine.'}
-                </p>
-              </div>
+              ) : gradeNum === '4' ? (
+                <div className="text-center space-y-2">
+                  <StorybookScene sceneId="savannah" height={130} className="rounded-2xl shadow-sm mb-2" />
+                  <Mbweha
+                    mood="waving"
+                    size={90}
+                    speechText={language === 'sw' ? 'Karibu msafiri! Tukuandike jina gani?' : 'Welcome! What is your explorer name?'}
+                  />
+                  <h2 className="text-2xl font-bold text-white font-display">
+                    {language === 'sw' ? 'Jina la Msafiri' : 'Explorer Identity'}
+                  </h2>
+                </div>
+              ) : gradeNum === '5' ? (
+                <div className="text-center space-y-2">
+                  <div className="p-3 bg-black/60 rounded-xl border-2 border-black inline-block shadow-[3px_3px_0px_#000]">
+                    <span className="text-xs font-mono font-black text-[#6CC1E8] tracking-widest uppercase">
+                      PLAYER 1: ENTER CALLSIGN
+                    </span>
+                  </div>
+                  <div className="flex justify-center gap-2 py-1">
+                    <KenyanAvatar avatarId="amina" size={54} />
+                    <KenyanAvatar avatarId="kip" size={54} />
+                    <KenyanAvatar avatarId="wanjiku" size={54} />
+                  </div>
+                  <h2 className="text-2xl font-black text-white uppercase tracking-wide font-display">
+                    {language === 'sw' ? 'Weka Jina la Shujaa' : 'Choose Your Callsign'}
+                  </h2>
+                </div>
+              ) : (
+                <div className="text-left space-y-1 pb-1">
+                  <span className="text-[11px] font-bold text-[#5B4FD1] uppercase tracking-wider">
+                    CBC Study Profile
+                  </span>
+                  <h2 className="text-2xl font-black text-white">
+                    {language === 'sw' ? 'Boresha wasifu wako wa masomo' : 'Personalise your study profile'}
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    {language === 'sw'
+                      ? 'Jina hili litatumika kwenye vyeti na ripoti za utendaji wa CBC'
+                      : 'Used for CBE learning progress reports and certificates'}
+                  </p>
+                </div>
+              )}
 
               <form onSubmit={handleConfirmName} className="space-y-3">
                 <label htmlFor="learner-name" className="sr-only">
@@ -833,13 +891,25 @@ export const OnboardingFlow: React.FC<Props> = ({
                   placeholder={language === 'sw' ? 'Mfano: Amina' : 'e.g. Amina'}
                   maxLength={30}
                   autoComplete="off"
-                  className="w-full min-h-[56px] px-4 rounded-2xl bg-slate-900 border-2 border-slate-800 text-white placeholder-gray-500 text-lg font-bold text-center focus:outline-none focus:border-emerald-400 transition-colors"
+                  className={`w-full min-h-[56px] px-4 rounded-2xl bg-slate-900 border-2 text-white placeholder-gray-500 text-lg font-bold text-center focus:outline-none transition-colors ${
+                    gradeNum === '5'
+                      ? 'border-black font-mono shadow-[4px_4px_0px_#000] focus:border-[#6CC1E8]'
+                      : gradeNum === '6'
+                      ? 'border-slate-800 focus:border-[#5B4FD1] rounded-xl'
+                      : 'border-slate-800 focus:border-emerald-400'
+                  }`}
                 />
 
                 <button
                   type="submit"
                   disabled={!learnerName.trim()}
-                  className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className={`w-full min-h-[56px] py-3.5 px-6 text-base uppercase tracking-wider font-black active:scale-98 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 ${
+                    gradeNum === '5'
+                      ? 'rounded-none bg-[#E9442F] text-white border-2 border-black shadow-[4px_4px_0px_#000] active:translate-y-1 active:shadow-none'
+                      : gradeNum === '6'
+                      ? 'rounded-xl bg-[#5B4FD1] hover:bg-[#4d40c6] text-white'
+                      : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 shadow-lg shadow-emerald-500/20'
+                  }`}
                 >
                   <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
                   <span>➔</span>
@@ -848,7 +918,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={handleSkipName}
-                  className="w-full py-2 text-xs sm:text-sm font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                  className="w-full py-2 min-h-[44px] text-xs sm:text-sm font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
                 >
                   {language === 'sw' ? 'Ruka kwa sasa' : 'Skip for now'}
                 </button>
@@ -856,7 +926,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 4: INTEREST PICKER (one choice, advances on tap) */}
+          {/* STEP 4: INTEREST PICKER (Grade-Tailored Visuals) */}
           {currentStep === 'INTERESTS' && (
             <motion.div
               key="interests-step"
@@ -864,35 +934,84 @@ export const OnboardingFlow: React.FC<Props> = ({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={springTransition}
-              className="space-y-4"
+              className="space-y-3.5"
             >
-              <div className="text-center space-y-1">
-                <h2 className="text-2xl font-black text-white">
-                  {language === 'sw' ? 'Ungependa kuanza na nini?' : 'What do you want to start with?'}
-                </h2>
-                <p className="text-xs text-gray-400">
-                  {language === 'sw'
-                    ? 'Chagua moja. Utajaribu zingine baadaye.'
-                    : 'Pick one. You can try the others later.'}
-                </p>
-              </div>
+              {gradeNum === '3' ? (
+                <div className="text-center space-y-1">
+                  <Kasuku
+                    mood="thinking"
+                    size={95}
+                    speechText={language === 'sw' ? 'Tuanze na somo gani la kusisimua?' : 'Which adventure shall we start with?'}
+                  />
+                  <h2 className="text-2xl font-black text-white font-display">
+                    {language === 'sw' ? 'Ungependa kuanza na nini?' : 'Pick Your First Adventure'}
+                  </h2>
+                </div>
+              ) : gradeNum === '4' ? (
+                <div className="space-y-2">
+                  <StorybookScene sceneId="mtkenya" height={120} className="rounded-2xl shadow-sm" />
+                  <div className="text-center">
+                    <h2 className="text-xl font-bold text-white font-display">
+                      {language === 'sw' ? 'Chagua Njia ya Safari' : 'Choose Your Trail'}
+                    </h2>
+                    <p className="text-xs text-slate-400">
+                      {language === 'sw' ? 'Sura ya 1: Njia ya kwanza ya ugunduzi' : 'Chapter 1: Pick your starting subject'}
+                    </p>
+                  </div>
+                </div>
+              ) : gradeNum === '5' ? (
+                <div className="text-center space-y-1">
+                  <div className="p-2.5 bg-black/70 rounded-xl border-2 border-black inline-block shadow-[3px_3px_0px_#000]">
+                    <span className="text-xs font-mono font-black text-[#F5C437] tracking-wider uppercase">
+                      ⚡ PICK YOUR POWER-UPS / STARTING SKILL
+                    </span>
+                  </div>
+                  <h2 className="text-xl font-black text-white uppercase tracking-wide font-display">
+                    {language === 'sw' ? 'Chagua Nguvu ya Kuanza' : 'Starting Skill Tree'}
+                  </h2>
+                </div>
+              ) : (
+                <div className="text-left space-y-1 pb-1">
+                  <span className="text-[11px] font-bold text-[#5B4FD1] uppercase tracking-wider">
+                    CBC Curriculum Strands
+                  </span>
+                  <h2 className="text-2xl font-black text-white">
+                    {language === 'sw' ? 'Chagua Somo la Awali' : 'Select your CBC focus area'}
+                  </h2>
+                  <p className="text-xs text-slate-400">
+                    {language === 'sw'
+                      ? 'Utathmini wa awali utapangwa kulingana na somo hili'
+                      : 'Your diagnostic calibration will start with this CBC strand'}
+                  </p>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 gap-2.5 pt-1">
                 {INTEREST_SUBJECTS.map(subj => {
                   const isSelected = selectedInterests[0] === subj.id;
                   return (
-                    <button
+                    <motion.button
                       key={subj.id}
                       type="button"
+                      whileHover={gradeNum === '3' ? { scale: 1.02, rotate: 0.5 } : { scale: 1.01 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => handleSelectInterest(subj.id)}
-                      className={`w-full min-h-[58px] p-3.5 rounded-2xl border-2 text-left transition-all active:scale-98 cursor-pointer flex items-center justify-between ${
-                        isSelected
-                          ? `${subj.bgClass} ${subj.borderClass} ring-1 ring-emerald-400/40`
-                          : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                      className={`w-full min-h-[58px] p-3.5 text-left transition-all cursor-pointer flex items-center justify-between ${
+                        gradeNum === '5'
+                          ? `rounded-none border-2 border-black shadow-[3px_3px_0px_#000] active:translate-y-1 ${
+                              isSelected ? 'bg-[#0D0D0D] border-[#6CC1E8]' : 'bg-slate-900 hover:bg-slate-800'
+                            }`
+                          : gradeNum === '6'
+                          ? `rounded-xl border ${
+                              isSelected ? 'bg-slate-900 border-[#5B4FD1] ring-1 ring-[#5B4FD1]' : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                            }`
+                          : `rounded-2xl border-2 ${
+                              isSelected ? `${subj.bgClass} ${subj.borderClass} ring-1 ring-emerald-400/40` : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                            }`
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <span className="text-2xl">{subj.icon}</span>
+                        <SubjectIcon subject={subj.id} grade={gradeNum} size={28} />
                         <div>
                           <div className="font-black text-sm text-white">
                             {language === 'sw' ? subj.nameSw : subj.nameEn}
@@ -902,15 +1021,32 @@ export const OnboardingFlow: React.FC<Props> = ({
                           </div>
                         </div>
                       </div>
-                      <span className="text-lg text-emerald-400 font-bold">➔</span>
-                    </button>
+
+                      {gradeNum === '5' ? (
+                        <span className="text-[10px] font-black font-mono text-[#F5C437] bg-black/60 px-2 py-1 border border-black">
+                          +50 XP
+                        </span>
+                      ) : (
+                        <span className="text-lg text-emerald-400 font-bold">➔</span>
+                      )}
+                    </motion.button>
                   );
                 })}
               </div>
+
+              {gradeNum === '4' && (
+                <div className="pt-1 flex justify-center">
+                  <Mbweha
+                    mood="peeking"
+                    size={75}
+                    speechText={language === 'sw' ? 'Kila somo ni ugunduzi mpya!' : 'Every subject is a new quest!'}
+                  />
+                </div>
+              )}
             </motion.div>
           )}
 
-          {/* STEP 5: QUICK LEVEL CHECK */}
+          {/* STEP 5: LEVEL CHECK (Diagnostic) */}
           {currentStep === 'LEVEL_CHECK' && (
             <motion.div
               key="level-check-step"
@@ -922,7 +1058,19 @@ export const OnboardingFlow: React.FC<Props> = ({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">🦉</span>
+                  {gradeNum === '3' ? (
+                    <span className="text-xl">🦜</span>
+                  ) : gradeNum === '4' ? (
+                    <span className="text-xl">🦊</span>
+                  ) : gradeNum === '5' ? (
+                    <span className="text-xs font-mono font-black text-[#E9442F] bg-black px-2 py-0.5 border border-black">
+                      TRIAL
+                    </span>
+                  ) : (
+                    <span className="text-xs font-mono font-bold text-[#5B4FD1]">
+                      CALIBRATION
+                    </span>
+                  )}
                   <span className="text-xs font-bold text-emerald-400">
                     {language === 'sw'
                       ? `Swali la ${currentQIndex + 1} kati ya ${placementQuestions.length}`
@@ -937,7 +1085,9 @@ export const OnboardingFlow: React.FC<Props> = ({
               {placementQuestions[currentQIndex] ? (
                 <div className="space-y-4">
                   {/* Question Box */}
-                  <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 text-left">
+                  <div className={`p-4 rounded-2xl bg-slate-900 border text-left ${
+                    gradeNum === '5' ? 'border-2 border-black shadow-[4px_4px_0px_#000]' : 'border-slate-800'
+                  }`}>
                     <p className="text-base sm:text-lg font-bold text-white leading-snug">
                       {language === 'sw' && placementQuestions[currentQIndex].swahiliPrompt
                         ? placementQuestions[currentQIndex].swahiliPrompt
@@ -967,7 +1117,9 @@ export const OnboardingFlow: React.FC<Props> = ({
                           key={opt.id}
                           type="button"
                           onClick={() => handleSelectLevelOption(opt.id)}
-                          className={`w-full min-h-[56px] p-3.5 rounded-2xl border-2 text-left text-sm sm:text-base font-semibold transition-all active:scale-98 cursor-pointer flex items-center justify-between ${btnStyle}`}
+                          className={`w-full min-h-[56px] p-3.5 rounded-2xl border-2 text-left text-sm sm:text-base font-semibold transition-all active:scale-98 cursor-pointer flex items-center justify-between ${
+                            gradeNum === '5' ? 'rounded-none border-2 border-black shadow-[2px_2px_0px_#000]' : ''
+                          } ${btnStyle}`}
                         >
                           <span>{opt.text}</span>
                           {isAnswerChecked && opt.id === placementQuestions[currentQIndex].correctOptionId && (
@@ -985,7 +1137,13 @@ export const OnboardingFlow: React.FC<Props> = ({
                         type="button"
                         onClick={handleCheckLevelAnswer}
                         disabled={!selectedOption}
-                        className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        className={`w-full min-h-[56px] py-3.5 px-6 font-black text-base uppercase tracking-wider active:scale-98 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                          gradeNum === '5'
+                            ? 'rounded-none bg-[#E9442F] text-white border-2 border-black shadow-[4px_4px_0px_#000]'
+                            : gradeNum === '6'
+                            ? 'rounded-xl bg-[#5B4FD1] text-white'
+                            : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 shadow-lg shadow-emerald-500/20'
+                        }`}
                       >
                         {language === 'sw' ? 'Kagua Jibu' : 'Check Answer'}
                       </button>
@@ -993,7 +1151,13 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={handleNextLevelQuestion}
-                        className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                        className={`w-full min-h-[56px] py-3.5 px-6 font-black text-base uppercase tracking-wider active:scale-98 cursor-pointer flex items-center justify-center gap-2 ${
+                          gradeNum === '5'
+                            ? 'rounded-none bg-[#E9442F] text-white border-2 border-black shadow-[4px_4px_0px_#000]'
+                            : gradeNum === '6'
+                            ? 'rounded-xl bg-[#5B4FD1] text-white'
+                            : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 shadow-lg shadow-emerald-500/20'
+                        }`}
                       >
                         <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
                         <span>➔</span>
@@ -1009,7 +1173,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 7: DAILY GOAL & STREAK START */}
+          {/* STEP 7: DAILY GOAL & STREAK START (Grade-Tailored Visuals) */}
           {currentStep === 'DAILY_GOAL' && (
             <motion.div
               key="daily-goal-step"
@@ -1019,7 +1183,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               transition={springTransition}
               className="space-y-4"
             >
-              {/* Celebration Banner from Lesson */}
+              {/* Streak Start Banner */}
               <div className="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-teal-500/20 border border-emerald-500/30 text-center space-y-1">
                 <div className="flex items-center justify-center gap-2">
                   <span className="text-2xl animate-bounce">🔥</span>
@@ -1034,51 +1198,77 @@ export const OnboardingFlow: React.FC<Props> = ({
                 </p>
               </div>
 
-              <div className="text-center space-y-1 pt-1">
-                <h2 className="text-xl sm:text-2xl font-black text-white">
-                  {language === 'sw' ? 'Chagua lengo lako la kila siku' : 'Pick your daily learning target'}
-                </h2>
-                <p className="text-xs text-gray-400">
-                  {language === 'sw'
-                    ? 'Unaweza kubadilisha lengo hili wakati wowote'
-                    : 'You can adjust this anytime in your profile'}
-                </p>
-              </div>
+              {/* Grade 6 uses interactive slider + live weekly schedule bar chart */}
+              {gradeNum === '6' ? (
+                <Grade6WeeklyChart
+                  selectedMinutes={selectedGoal}
+                  onSelectMinutes={mins => setSelectedGoal(mins)}
+                  language={language}
+                />
+              ) : (
+                <>
+                  <div className="text-center space-y-1 pt-1">
+                    <h2 className="text-xl sm:text-2xl font-black text-white font-display">
+                      {language === 'sw' ? 'Chagua lengo lako la kila siku' : 'Pick your daily learning target'}
+                    </h2>
+                    <p className="text-xs text-gray-400">
+                      {language === 'sw'
+                        ? 'Unaweza kubadilisha lengo hili wakati wowote'
+                        : 'You can adjust this anytime in your profile'}
+                    </p>
+                  </div>
 
-              <div className="grid grid-cols-1 gap-2.5 pt-1">
-                {DAILY_GOAL_OPTIONS.map(g => {
-                  const isSelected = selectedGoal === g.minutes;
-                  return (
-                    <button
-                      key={g.minutes}
-                      type="button"
-                      onClick={() => handleSelectGoal(g.minutes)}
-                      className={`w-full min-h-[60px] p-4 rounded-2xl border-2 text-left transition-all active:scale-98 cursor-pointer flex items-center justify-between ${
-                        isSelected
-                          ? 'bg-emerald-950/70 border-emerald-400 shadow-md shadow-emerald-950/40 ring-1 ring-emerald-400/40'
-                          : 'bg-slate-900/90 border-slate-800 hover:border-slate-700'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3.5">
-                        <span className="text-2xl">{g.icon}</span>
-                        <div>
-                          <div className="font-black text-sm sm:text-base text-white">
-                            {language === 'sw' ? g.labelSw : g.labelEn}
+                  <div className="grid grid-cols-1 gap-2.5 pt-1">
+                    {DAILY_GOAL_OPTIONS.map(g => {
+                      const isSelected = selectedGoal === g.minutes;
+                      return (
+                        <button
+                          key={g.minutes}
+                          type="button"
+                          onClick={() => handleSelectGoal(g.minutes)}
+                          className={`w-full min-h-[60px] p-4 rounded-2xl border-2 text-left transition-all active:scale-98 cursor-pointer flex items-center justify-between ${
+                            gradeNum === '5'
+                              ? `rounded-none border-2 border-black shadow-[3px_3px_0px_#000] ${
+                                  isSelected ? 'bg-black border-[#F5C437]' : 'bg-slate-900'
+                                }`
+                              : isSelected
+                              ? 'bg-emerald-950/70 border-emerald-400 shadow-md shadow-emerald-950/40 ring-1 ring-emerald-400/40'
+                              : 'bg-slate-900/90 border-slate-800 hover:border-slate-700'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3.5">
+                            <span className="text-2xl">{g.icon}</span>
+                            <div>
+                              <div className="font-black text-sm sm:text-base text-white">
+                                {language === 'sw' ? g.labelSw : g.labelEn}
+                              </div>
+                              <div className="text-xs text-emerald-400 font-semibold">
+                                {language === 'sw' ? g.tierSw : g.tierEn} • {g.xpExpected} XP / day
+                              </div>
+                            </div>
                           </div>
-                          <div className="text-xs text-emerald-400 font-semibold">
-                            {language === 'sw' ? g.tierSw : g.tierEn} • {g.xpExpected} XP / day
-                          </div>
-                        </div>
-                      </div>
-                      <span className="text-emerald-400 font-black text-base">➔</span>
-                    </button>
-                  );
-                })}
-              </div>
+                          <span className="text-emerald-400 font-black text-base">➔</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+
+              {gradeNum === '6' && (
+                <button
+                  type="button"
+                  onClick={() => handleSelectGoal(selectedGoal)}
+                  className="w-full min-h-[56px] py-3.5 px-6 rounded-xl bg-[#5B4FD1] hover:bg-[#4d40c6] text-white font-black text-base uppercase tracking-wider cursor-pointer active:scale-98 transition-all flex items-center justify-center gap-2"
+                >
+                  <span>{language === 'sw' ? 'Thibitisha Mpango' : 'Confirm Study Target'}</span>
+                  <span>➔</span>
+                </button>
+              )}
             </motion.div>
           )}
 
-          {/* STEP 8: SAVE PROGRESS PROMPT (DELAYED SIGN-UP) */}
+          {/* STEP 8: SAVE PROGRESS PROMPT */}
           {currentStep === 'SAVE_PROGRESS' && (
             <motion.div
               key="save-progress-step"
@@ -1086,14 +1276,33 @@ export const OnboardingFlow: React.FC<Props> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
               transition={springTransition}
-              className="text-center space-y-6 max-w-sm mx-auto"
+              className="text-center space-y-5 max-w-sm mx-auto"
             >
-              <div className="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-tr from-amber-500/20 via-emerald-500/20 to-teal-500/20 border-2 border-emerald-400/60 flex items-center justify-center text-5xl shadow-2xl shadow-emerald-500/10">
-                <span>🛡️</span>
-              </div>
+              {gradeNum === '3' ? (
+                <Kasuku
+                  mood="cheering"
+                  size={110}
+                  speechText={language === 'sw' ? 'Hifadhi nyota zako ili zisipotee!' : 'Save your stars so they are never lost!'}
+                />
+              ) : gradeNum === '4' ? (
+                <div className="space-y-2">
+                  <StorybookScene sceneId="market" height={120} className="rounded-2xl shadow-sm" />
+                  <Mbweha mood="waving" size={80} speechText="Weka sahihi ya mzazi kwenye daftari!" />
+                </div>
+              ) : gradeNum === '5' ? (
+                <div className="p-3 bg-black/80 rounded-xl border-2 border-black inline-block shadow-[4px_4px_0px_#000]">
+                  <span className="text-xs font-mono font-black text-[#F5C437] tracking-wider uppercase">
+                    💾 CHECKPOINT REACHED • SAVE TO CLOUD
+                  </span>
+                </div>
+              ) : (
+                <div className="w-20 h-20 mx-auto rounded-2xl bg-[#5B4FD1]/20 border border-[#5B4FD1]/40 flex items-center justify-center text-4xl">
+                  🛡️
+                </div>
+              )}
 
               <div className="space-y-2">
-                <h2 className="text-2xl sm:text-3xl font-black text-white">
+                <h2 className="text-2xl sm:text-3xl font-black text-white font-display">
                   {language === 'sw' ? 'Hifadhi Maendeleo Yako!' : 'Save Your Progress!'}
                 </h2>
                 <p className="text-xs sm:text-sm text-gray-300 font-medium leading-relaxed">
@@ -1104,7 +1313,9 @@ export const OnboardingFlow: React.FC<Props> = ({
               </div>
 
               {/* Progress Summary Pill */}
-              <div className="flex items-center justify-center gap-4 p-3 rounded-2xl bg-slate-900 border border-slate-800 text-xs font-bold">
+              <div className={`flex items-center justify-center gap-4 p-3 bg-slate-900 border text-xs font-bold ${
+                gradeNum === '5' ? 'rounded-none border-2 border-black shadow-[3px_3px_0px_#000]' : 'rounded-2xl border-slate-800'
+              }`}>
                 <span className="text-emerald-400">⚡ 25 XP</span>
                 <span className="text-amber-400">🪙 10 Shilingi</span>
                 <span className="text-rose-400">🔥 1-Day Streak</span>
@@ -1114,7 +1325,13 @@ export const OnboardingFlow: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={handleAcceptSaveProgress}
-                  className="w-full min-h-[58px] py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                  className={`w-full min-h-[58px] py-4 px-6 font-black text-base uppercase tracking-wider active:scale-98 cursor-pointer flex items-center justify-center gap-2 ${
+                    gradeNum === '5'
+                      ? 'rounded-none bg-[#E9442F] text-white border-2 border-black shadow-[4px_4px_0px_#000]'
+                      : gradeNum === '6'
+                      ? 'rounded-xl bg-[#5B4FD1] text-white'
+                      : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 shadow-lg shadow-emerald-500/20'
+                  }`}
                 >
                   <span>{language === 'sw' ? 'Hifadhi na Mzazi' : 'Save with Parent'}</span>
                   <span>➔</span>
@@ -1124,7 +1341,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                   <button
                     type="button"
                     onClick={handleSkipSaveProgress}
-                    className="w-full py-3 text-xs sm:text-sm font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                    className="w-full py-3 min-h-[44px] text-xs sm:text-sm font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
                   >
                     {language === 'sw' ? 'Baadaye (Gundua kama Mgeni)' : 'Later (Explore as Guest)'}
                   </button>
@@ -1133,7 +1350,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             </motion.div>
           )}
 
-          {/* STEP 9: PARENT / GUARDIAN HANDOFF (three small screens: phone, PIN, agreement) */}
+          {/* STEP 9: PARENT / GUARDIAN HANDOFF — STRICTLY CALM, TRUSTWORTHY & NEUTRAL IN EVERY GRADE */}
           {currentStep === 'PARENT_STEP' && (
             <motion.div
               key={`parent-step-${parentSubStep}`}
@@ -1143,246 +1360,263 @@ export const OnboardingFlow: React.FC<Props> = ({
               transition={springTransition}
               className="space-y-4"
             >
-              <div className="text-center space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                  <span>👨‍👩‍👧</span>
-                  <span>{language === 'sw' ? 'Sehemu ya Mzazi / Mlezi' : 'Parent / Guardian Zone'}</span>
-                </div>
-                <div
-                  className="flex items-center justify-center gap-1.5"
-                  aria-label={
-                    language === 'sw'
-                      ? `Hatua ${['PHONE', 'PIN', 'CONSENT'].indexOf(parentSubStep) + 1} kati ya 3`
-                      : `Step ${['PHONE', 'PIN', 'CONSENT'].indexOf(parentSubStep) + 1} of 3`
-                  }
-                >
-                  {(['PHONE', 'PIN', 'CONSENT'] as ParentSubStep[]).map(s => (
-                    <span
-                      key={s}
-                      className={`h-1.5 rounded-full transition-all ${
-                        s === parentSubStep ? 'w-6 bg-emerald-400' : 'w-1.5 bg-slate-700'
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              {parentStepError && (
-                <div
-                  role="alert"
-                  className="p-3 rounded-xl bg-rose-950/80 border border-rose-500/60 text-rose-300 text-xs font-bold flex items-center gap-2"
-                >
-                  <span>⚠️</span>
-                  <span>{parentStepError}</span>
-                </div>
-              )}
-
-              {/* 9a. Phone number */}
-              {parentSubStep === 'PHONE' && (
-                <form onSubmit={handleParentPhoneContinue} className="space-y-4">
-                  <div className="text-center space-y-1">
-                    <h2 className="text-xl sm:text-2xl font-black text-white">
-                      {language === 'sw' ? 'Nambari ya simu ya mzazi' : "What's the parent's phone number?"}
-                    </h2>
-                    <p className="text-xs text-gray-400">
-                      {language === 'sw'
-                        ? 'Tunaitumia kuhifadhi maendeleo ya mwanafunzi'
-                        : "We use it to save your child's progress"}
-                    </p>
+              {/* Neutral Calm Card Container for Guardian Hand-off */}
+              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl text-slate-900 dark:text-white space-y-4 font-sans">
+                <div className="text-center space-y-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                    <span>👨‍👩‍👧</span>
+                    <span>{language === 'sw' ? 'Sehemu ya Mzazi / Mlezi' : 'Parent / Guardian Zone'}</span>
                   </div>
-
-                  {/* Only shown if the child skipped the name earlier */}
-                  {!learnerName.trim() && (
-                    <div>
-                      <label htmlFor="parent-step-child-name" className="block text-xs font-bold text-gray-300 mb-1">
-                        {language === 'sw' ? 'Jina la Kwanza la Mwanafunzi' : "Child's First Name or Nickname"}
-                      </label>
-                      <input
-                        id="parent-step-child-name"
-                        type="text"
-                        value={learnerName}
-                        onChange={e => setLearnerName(e.target.value)}
-                        placeholder={language === 'sw' ? 'Mfano: Amina' : 'e.g. Amina'}
-                        className="w-full min-h-[50px] px-4 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition-colors"
-                        maxLength={30}
-                      />
-                    </div>
-                  )}
-
-                  <div className="relative">
-                    <label htmlFor="parent-phone" className="sr-only">
-                      {language === 'sw' ? 'Nambari ya Simu ya Mzazi (Kenya)' : 'Parent Phone Number (Kenya)'}
-                    </label>
-                    <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-gray-400">
-                      🇰🇪 +254
-                    </span>
-                    <input
-                      id="parent-phone"
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel-national"
-                      autoFocus
-                      value={parentPhone}
-                      onChange={e => setParentPhone(e.target.value)}
-                      placeholder="0712 345 678"
-                      className="w-full min-h-[56px] pl-20 pr-4 rounded-2xl bg-slate-900 border-2 border-slate-800 text-white placeholder-gray-500 text-lg font-bold focus:outline-none focus:border-emerald-400 transition-colors"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full min-h-[56px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer flex items-center justify-center gap-2"
-                  >
-                    <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
-                    <span>➔</span>
-                  </button>
-
-                  {DEMO_MODE_ENABLED && (
-                    <button
-                      type="button"
-                      onClick={finishOnboardingAsGuest}
-                      className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
-                    >
-                      {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
-                    </button>
-                  )}
-                </form>
-              )}
-
-              {/* 9b. Parent PIN keypad: create, then confirm */}
-              {parentSubStep === 'PIN' && (
-                <div className="space-y-4">
-                  <div className="text-center space-y-1">
-                    <h2 className="text-xl sm:text-2xl font-black text-white">
-                      {isConfirmingPin
-                        ? language === 'sw' ? 'Weka PIN tena' : 'Type the PIN again'
-                        : language === 'sw' ? 'Tengeneza PIN ya mzazi' : 'Make a 4-digit parent PIN'}
-                    </h2>
-                    <p className="text-xs text-gray-400">
-                      {language === 'sw'
-                        ? 'PIN hii itatumika kurejesha au kuingia kwenye simu nyingine'
-                        : 'Used to sign in or recover progress on other devices'}
-                    </p>
-                  </div>
-
-                  {/* PIN dots */}
                   <div
-                    className="flex items-center justify-center gap-4 py-2"
-                    role="img"
+                    className="flex items-center justify-center gap-1.5"
                     aria-label={
                       language === 'sw'
-                        ? `${activePin.length} kati ya ${PIN_LENGTH} tarakimu`
-                        : `${activePin.length} of ${PIN_LENGTH} digits entered`
+                        ? `Hatua ${['PHONE', 'PIN', 'CONSENT'].indexOf(parentSubStep) + 1} kati ya 3`
+                        : `Step ${['PHONE', 'PIN', 'CONSENT'].indexOf(parentSubStep) + 1} of 3`
                     }
                   >
-                    {Array.from({ length: PIN_LENGTH }).map((_, i) => (
+                    {(['PHONE', 'PIN', 'CONSENT'] as ParentSubStep[]).map(s => (
                       <span
-                        key={i}
-                        className={`w-5 h-5 rounded-full border-2 transition-all ${
-                          i < activePin.length
-                            ? 'bg-emerald-400 border-emerald-300 scale-110'
-                            : 'bg-slate-900 border-slate-600'
+                        key={s}
+                        className={`h-1.5 rounded-full transition-all ${
+                          s === parentSubStep ? 'w-6 bg-emerald-500' : 'w-1.5 bg-slate-300 dark:bg-slate-700'
                         }`}
                       />
                     ))}
                   </div>
-
-                  {/* Keypad */}
-                  <div className="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
-                    {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(d => (
-                      <button
-                        key={d}
-                        type="button"
-                        onClick={() => handlePinDigit(d)}
-                        className="min-h-[60px] rounded-2xl bg-slate-900 border-2 border-slate-800 hover:border-slate-600 text-white text-2xl font-black active:scale-95 transition-all cursor-pointer"
-                      >
-                        {d}
-                      </button>
-                    ))}
-                    <span aria-hidden="true" />
-                    <button
-                      type="button"
-                      onClick={() => handlePinDigit('0')}
-                      className="min-h-[60px] rounded-2xl bg-slate-900 border-2 border-slate-800 hover:border-slate-600 text-white text-2xl font-black active:scale-95 transition-all cursor-pointer"
-                    >
-                      0
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handlePinBackspace}
-                      aria-label={language === 'sw' ? 'Futa tarakimu' : 'Delete last digit'}
-                      className="min-h-[60px] rounded-2xl bg-slate-900 border-2 border-slate-800 hover:border-slate-600 text-gray-300 text-2xl font-black active:scale-95 transition-all cursor-pointer"
-                    >
-                      ⌫
-                    </button>
-                  </div>
-
-                  {DEMO_MODE_ENABLED && (
-                    <button
-                      type="button"
-                      onClick={finishOnboardingAsGuest}
-                      className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
-                    >
-                      {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
-                    </button>
-                  )}
                 </div>
-              )}
 
-              {/* 9c. One clear parent/guardian agreement, then save */}
-              {parentSubStep === 'CONSENT' && (
-                <div className="space-y-4">
-                  <div className="text-center space-y-1">
-                    <h2 className="text-xl sm:text-2xl font-black text-white">
-                      {language === 'sw' ? 'Hatua ya mwisho' : 'Last step'}
-                    </h2>
-                    <p className="text-xs text-gray-400">
-                      {language === 'sw'
-                        ? 'Mzazi au mlezi anahitaji kukubali'
-                        : 'A parent or guardian needs to agree'}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2 text-center">
-                    <p className="text-sm text-gray-200 leading-snug">
-                      {language === 'sw'
-                        ? 'Mimi ni mzazi/mlezi na ninakubali kuhifadhi matokeo ya mwanafunzi kulingana na sheria ya Kenya DPA (2019).'
-                        : 'I am a parent or guardian and give permission to save learning progress under the Kenya Data Protection Act.'}
-                    </p>
-                    <p className="text-[11px] text-emerald-400/80">
-                      🛡️ {language === 'sw' ? 'Hakuna matangazo au uuzaji wa data.' : 'Zero ads. Minimum data. Progress only.'}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleParentSave}
-                    disabled={isSubmitting}
-                    className="w-full min-h-[60px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 font-black text-base uppercase tracking-wider shadow-lg shadow-emerald-500/20 active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                {parentStepError && (
+                  <div
+                    role="alert"
+                    className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/80 border border-rose-400 dark:border-rose-500/60 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-2"
                   >
-                    {isSubmitting ? (
-                      <span>{language === 'sw' ? 'Inahifadhi...' : 'Saving...'}</span>
-                    ) : (
-                      <>
-                        <span>
-                          {language === 'sw' ? 'Mimi ni mzazi. Nakubali' : "I'm the parent. I agree"}
-                        </span>
-                        <span>➔</span>
-                      </>
-                    )}
-                  </button>
+                    <span>⚠️</span>
+                    <span>{parentStepError}</span>
+                  </div>
+                )}
 
-                  {DEMO_MODE_ENABLED && (
+                {/* 9a. Phone number */}
+                {parentSubStep === 'PHONE' && (
+                  <form onSubmit={handleParentPhoneContinue} className="space-y-4">
+                    <div className="text-center space-y-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                        {language === 'sw' ? 'Nambari ya simu ya mzazi' : "What's the parent's phone number?"}
+                      </h2>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {language === 'sw'
+                          ? 'Tunaitumia kuhifadhi maendeleo ya mwanafunzi'
+                          : "We use it to save your child's progress"}
+                      </p>
+                    </div>
+
+                    {!learnerName.trim() && (
+                      <div>
+                        <label htmlFor="parent-step-child-name" className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                          {language === 'sw' ? 'Jina la Kwanza la Mwanafunzi' : "Child's First Name or Nickname"}
+                        </label>
+                        <input
+                          id="parent-step-child-name"
+                          type="text"
+                          value={learnerName}
+                          onChange={e => setLearnerName(e.target.value)}
+                          placeholder={language === 'sw' ? 'Mfano: Amina' : 'e.g. Amina'}
+                          className="w-full min-h-[50px] px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-base focus:outline-none focus:border-emerald-500 transition-colors"
+                          maxLength={30}
+                        />
+                      </div>
+                    )}
+
+                    <div className="relative">
+                      <label htmlFor="parent-phone" className="sr-only">
+                        {language === 'sw' ? 'Nambari ya Simu ya Mzazi (Kenya)' : 'Parent Phone Number (Kenya)'}
+                      </label>
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                        🇰🇪 +254
+                      </span>
+                      <input
+                        id="parent-phone"
+                        type="tel"
+                        inputMode="tel"
+                        autoComplete="tel-national"
+                        autoFocus
+                        value={parentPhone}
+                        onChange={e => setParentPhone(e.target.value)}
+                        placeholder="0712 345 678"
+                        className="w-full min-h-[56px] pl-20 pr-4 rounded-xl bg-slate-50 dark:bg-slate-950 border-2 border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-base sm:text-lg font-bold focus:outline-none focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-[11px] text-slate-600 dark:text-slate-300">
+                      <span>🔒</span>
+                      <span>
+                        {language === 'sw'
+                          ? 'M-Pesa tayari. Tunalinda akaunti yako kwa siri.'
+                          : 'M-Pesa ready. Zero spam. Phone is used solely for secure account access.'}
+                      </span>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full min-h-[56px] py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                    >
+                      <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
+                      <span>➔</span>
+                    </button>
+
+                    {DEMO_MODE_ENABLED && (
+                      <button
+                        type="button"
+                        onClick={finishOnboardingAsGuest}
+                        className="w-full py-2 min-h-[44px] text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                      >
+                        {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                      </button>
+                    )}
+                  </form>
+                )}
+
+                {/* 9b. Parent PIN keypad: create, then confirm */}
+                {parentSubStep === 'PIN' && (
+                  <div className="space-y-4">
+                    <div className="text-center space-y-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                        {isConfirmingPin
+                          ? language === 'sw' ? 'Weka PIN tena' : 'Type the PIN again'
+                          : language === 'sw' ? 'Tengeneza PIN ya mzazi' : 'Make a 4-digit parent PIN'}
+                      </h2>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {language === 'sw'
+                          ? 'PIN hii itatumika kurejesha au kuingia kwenye simu nyingine'
+                          : 'Used to sign in or recover progress on other devices'}
+                      </p>
+                    </div>
+
+                    {/* PIN dots */}
+                    <div
+                      className="flex items-center justify-center gap-4 py-2"
+                      role="img"
+                      aria-label={
+                        language === 'sw'
+                          ? `${activePin.length} kati ya ${PIN_LENGTH} tarakimu`
+                          : `${activePin.length} of ${PIN_LENGTH} digits entered`
+                      }
+                    >
+                      {Array.from({ length: PIN_LENGTH }).map((_, i) => (
+                        <span
+                          key={i}
+                          className={`w-5 h-5 rounded-full border-2 transition-all ${
+                            i < activePin.length
+                              ? 'bg-emerald-500 border-emerald-400 scale-110'
+                              : 'bg-slate-100 dark:bg-slate-950 border-slate-300 dark:border-slate-700'
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Keypad */}
+                    <div className="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto">
+                      {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(d => (
+                        <button
+                          key={d}
+                          type="button"
+                          onClick={() => handlePinDigit(d)}
+                          className="min-h-[58px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-2xl font-black active:scale-95 transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
+                        >
+                          {d}
+                        </button>
+                      ))}
+                      <span aria-hidden="true" />
+                      <button
+                        type="button"
+                        onClick={() => handlePinDigit('0')}
+                        className="min-h-[58px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-2xl font-black active:scale-95 transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
+                      >
+                        0
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handlePinBackspace}
+                        aria-label={language === 'sw' ? 'Futa tarakimu' : 'Delete last digit'}
+                        className="min-h-[58px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-gray-300 text-2xl font-black active:scale-95 transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
+                      >
+                        ⌫
+                      </button>
+                    </div>
+
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center">
+                      🔒 {language === 'sw'
+                        ? 'PIN inalinda ripoti na malipo ya mwanafunzi.'
+                        : 'PIN protects learning reports and account settings.'}
+                    </p>
+
+                    {DEMO_MODE_ENABLED && (
+                      <button
+                        type="button"
+                        onClick={finishOnboardingAsGuest}
+                        className="w-full py-2 min-h-[44px] text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                      >
+                        {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {/* 9c. One clear parent/guardian agreement */}
+                {parentSubStep === 'CONSENT' && (
+                  <div className="space-y-4">
+                    <div className="text-center space-y-1">
+                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                        {language === 'sw' ? 'Hatua ya mwisho' : 'Last step'}
+                      </h2>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {language === 'sw'
+                          ? 'Mzazi au mlezi anahitaji kukubali'
+                          : 'A parent or guardian needs to agree'}
+                      </p>
+                    </div>
+
+                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2 text-center">
+                      <p className="text-sm text-slate-700 dark:text-gray-200 leading-snug">
+                        {language === 'sw'
+                          ? 'Mimi ni mzazi/mlezi na ninakubali kuhifadhi matokeo ya mwanafunzi kulingana na sheria ya Kenya DPA (2019).'
+                          : 'I am a parent or guardian and give permission to save learning progress under the Kenya Data Protection Act.'}
+                      </p>
+                      <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                        🛡️ {language === 'sw' ? 'Hakuna matangazo au uuzaji wa data.' : 'Zero ads. Minimum data. Progress only.'}
+                      </p>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={finishOnboardingAsGuest}
-                      className="w-full py-2 text-xs font-bold text-gray-400 hover:text-gray-200 transition-colors cursor-pointer"
+                      onClick={handleParentSave}
+                      disabled={isSubmitting}
+                      className="w-full min-h-[58px] py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
-                      {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                      {isSubmitting ? (
+                        <span>{language === 'sw' ? 'Inahifadhi...' : 'Saving...'}</span>
+                      ) : (
+                        <>
+                          <span>
+                            {language === 'sw' ? 'Mimi ni mzazi. Nakubali' : "I'm the parent. I agree"}
+                          </span>
+                          <span>➔</span>
+                        </>
+                      )}
                     </button>
-                  )}
-                </div>
-              )}
+
+                    {DEMO_MODE_ENABLED && (
+                      <button
+                        type="button"
+                        onClick={finishOnboardingAsGuest}
+                        className="w-full py-2 min-h-[44px] text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                      >
+                        {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
@@ -1398,7 +1632,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onNavigateLegal('privacy')}
-                className="hover:text-gray-300 underline cursor-pointer"
+                className="hover:text-gray-300 underline cursor-pointer min-h-[30px]"
               >
                 Privacy
               </button>
@@ -1406,7 +1640,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onNavigateLegal('terms')}
-                className="hover:text-gray-300 underline cursor-pointer"
+                className="hover:text-gray-300 underline cursor-pointer min-h-[30px]"
               >
                 Terms
               </button>
