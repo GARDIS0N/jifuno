@@ -4,7 +4,7 @@
  * Optimized for low-end Android phones with patchy connectivity.
  */
 
-const CACHE_NAME = 'jifuno-core-v2-saturation';
+const CACHE_NAME = 'jifuno-core-v3-tokens';
 
 const PRECACHE_ASSETS = [
   '/',
