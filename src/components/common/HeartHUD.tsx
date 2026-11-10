@@ -59,8 +59,8 @@ export const HeartHUD: React.FC<Props> = ({
         }}
         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-2xl border transition-all text-xs font-black cursor-pointer ${
           isLowOrEmpty
-            ? 'bg-rose-950/80 border-rose-500/80 text-rose-200 shadow-md shadow-rose-950/50 animate-pulse'
-            : 'bg-emerald-950/60 border-emerald-800/80 text-rose-300 hover:border-rose-400/50'
+            ? 'bg-error-soft border-error text-error-soft-text shadow-sm animate-pulse'
+            : 'bg-card border-line text-foreground hover:bg-surface'
         }`}
         aria-label={`${hearts} of ${maxHearts} hearts remaining`}
       >
@@ -97,22 +97,22 @@ export const HeartHUD: React.FC<Props> = ({
       </button>
 
       {/* Hover/Tap detail popover card */}
-      <div className="hidden group-hover:block sm:group-hover:block absolute top-full left-0 mt-2 z-40 w-60 p-3 bg-slate-900 border-2 border-emerald-800/80 rounded-2xl shadow-2xl text-xs space-y-2 pointer-events-auto animate-fade-in">
-        <div className="flex items-center justify-between border-b border-emerald-900/60 pb-1.5">
-          <span className="font-bold text-white flex items-center gap-1">
+      <div className="hidden group-hover:block sm:group-hover:block absolute top-full left-0 mt-2 z-40 w-60 p-3 bg-card border-2 border-line rounded-2xl shadow-2xl text-xs space-y-2 pointer-events-auto animate-fade-in text-foreground">
+        <div className="flex items-center justify-between border-b border-line pb-1.5">
+          <span className="font-bold text-foreground flex items-center gap-1">
             <span>❤️</span>
             <span>Jifuno Hearts</span>
           </span>
           {hearts < maxHearts ? (
-            <span className="text-[10px] text-amber-300 font-bold bg-amber-950/60 px-1.5 py-0.5 rounded">
+            <span className="text-[10px] text-reward-soft-text font-bold bg-reward-soft px-1.5 py-0.5 rounded border border-reward-soft-border">
               +1 in {formatTimer(secondsUntilNext)}
             </span>
           ) : (
-            <span className="text-[10px] text-emerald-400 font-bold">FULL</span>
+            <span className="text-[10px] text-success font-bold">FULL</span>
           )}
         </div>
 
-        <p className="text-[11px] text-gray-300 leading-snug">
+        <p className="text-[11px] text-muted leading-snug">
           Hearts allow you to explore lessons. They regenerate naturally over time, or you can practice a mistake to earn one back instantly!
         </p>
 
@@ -124,7 +124,7 @@ export const HeartHUD: React.FC<Props> = ({
               sound.playClick();
               onQuickPractice();
             }}
-            className="w-full py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-[11px] shadow-sm transition-all"
+            className="w-full py-2 rounded-xl bg-cta text-on-cta font-black text-[11px] shadow-sm transition-all cursor-pointer min-h-[38px]"
           >
             🌱 Practise for +1 Heart
           </button>

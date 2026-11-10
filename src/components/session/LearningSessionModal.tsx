@@ -162,9 +162,9 @@ export const LearningSessionModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="bg-slate-900 border-2 border-emerald-500/50 rounded-3xl w-full max-w-2xl min-h-[520px] max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative">
+      <div className="bg-card border-2 border-line rounded-3xl w-full max-w-2xl min-h-[520px] max-h-[92vh] flex flex-col shadow-2xl overflow-hidden relative text-foreground">
         {/* Top Navigation HUD */}
-        <div className="bg-slate-950/90 border-b border-emerald-900/60 p-3.5 px-5 flex items-center justify-between">
+        <div className="bg-surface border-b border-line p-3.5 px-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -172,26 +172,26 @@ export const LearningSessionModal: React.FC<Props> = ({
                 sound.playClick();
                 onClose();
               }}
-              className="text-gray-400 hover:text-white text-sm font-bold flex items-center gap-1"
+              className="text-muted hover:text-foreground text-sm font-bold flex items-center gap-1 cursor-pointer"
             >
               ✕ Exit
             </button>
-            <div className="h-4 w-[1px] bg-emerald-900/80" />
-            <span className="text-xs md:text-sm font-bold text-emerald-200 truncate max-w-[200px]">
+            <div className="h-4 w-[1px] bg-line" />
+            <span className="text-xs md:text-sm font-bold text-foreground truncate max-w-[200px]">
               {mission?.title || 'Learning Mission'}
             </span>
           </div>
 
           <div className="flex items-center gap-3">
             {stage === 'PLAYING' && (
-              <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-bold bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800">
+              <div className="flex items-center gap-1.5 text-xs text-foreground font-bold bg-card px-2.5 py-1 rounded-full border border-line">
                 <span>Q {currentIdx + 1} of {questions.length}</span>
               </div>
             )}
             <button
               type="button"
               onClick={() => setIsTutorOpen(true)}
-              className="flex items-center gap-1.5 text-xs bg-amber-500/20 border border-amber-500/60 hover:bg-amber-500/30 text-amber-300 font-bold px-3 py-1 rounded-full transition-all cursor-pointer"
+              className="flex items-center gap-1.5 text-xs bg-reward border border-line text-foreground font-black px-3 py-1 rounded-full transition-all cursor-pointer shadow-sm"
             >
               <span>🦉</span>
               <span className="hidden sm:inline">Ask Mwalimu</span>
@@ -209,30 +209,30 @@ export const LearningSessionModal: React.FC<Props> = ({
           ) : stage === 'INTRO' && mission ? (
             /* STAGE 1: INTRO & CONCEPT LEARN */
             <div className="space-y-5 animate-fade-in">
-              <div className="flex items-center gap-4 bg-emerald-950/40 border border-emerald-800/60 rounded-2xl p-4">
-                <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-md shrink-0">
+              <div className="flex items-center gap-4 bg-surface border border-line rounded-2xl p-4">
+                <div className="w-16 h-16 rounded-2xl bg-reward border-2 border-line flex items-center justify-center text-4xl shadow-md shrink-0">
                   {mission.characterAvatar === 'cheetah' ? '🐆' : mission.characterAvatar === 'lion' ? '🦁' : '🦉'}
                 </div>
                 <div>
-                  <div className="text-xs text-amber-400 font-bold uppercase tracking-wider">
+                  <div className="text-xs text-primary font-black uppercase tracking-wider">
                     Mission Briefing with {mission.characterName}
                   </div>
-                  <h2 className="text-xl font-black text-white">
+                  <h2 className="text-xl font-black text-foreground">
                     {mission.id?.includes('kisw') && mission.swahiliTitle ? mission.swahiliTitle : mission.title}
                   </h2>
                 </div>
               </div>
 
               {/* Story Context */}
-              <div className="bg-slate-950/80 border border-emerald-900/60 rounded-2xl p-4 space-y-3">
-                <h4 className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+              <div className="bg-card border-2 border-line rounded-2xl p-4 space-y-3">
+                <h4 className="text-xs font-bold text-cta uppercase tracking-wider">
                   🌱 Story Context
                 </h4>
-                <p className="text-sm text-emerald-100 leading-relaxed">
+                <p className="text-sm text-foreground leading-relaxed">
                   {mission.storyContext}
                 </p>
                 {lesson?.conceptIntro && (
-                  <p className="text-sm text-gray-300 leading-relaxed border-t border-emerald-900/40 pt-2">
+                  <p className="text-sm text-muted leading-relaxed border-t border-line pt-2">
                     {lesson.conceptIntro}
                   </p>
                 )}
@@ -240,7 +240,7 @@ export const LearningSessionModal: React.FC<Props> = ({
 
               {/* Kenyan Context & Vocabulary */}
               {lesson?.didYouKnowKenyanFact && (
-                <div className="bg-amber-950/30 border border-amber-500/30 rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-amber-200">
+                <div className="bg-reward-soft border border-reward-soft-border rounded-2xl p-3.5 flex items-start gap-2.5 text-xs text-reward-soft-text">
                   <span className="text-lg">🇰🇪</span>
                   <div>
                     <span className="font-bold">Kenyan CBE Insight: </span>
@@ -250,18 +250,18 @@ export const LearningSessionModal: React.FC<Props> = ({
               )}
 
               {/* Rewards Preview */}
-              <div className="flex items-center justify-between p-3.5 bg-emerald-950/60 border border-emerald-800 rounded-2xl text-xs font-bold">
-                <span className="text-gray-300">Mission Rewards:</span>
+              <div className="flex items-center justify-between p-3.5 bg-surface border border-line rounded-2xl text-xs font-bold">
+                <span className="text-muted">Mission Rewards:</span>
                 <div className="flex items-center gap-3">
-                  <span className="text-emerald-300">+{mission.xpReward} XP ⚡</span>
-                  <span className="text-amber-400">+{mission.coinReward} Coins 🪙</span>
+                  <span className="text-primary font-black">+{mission.xpReward} XP ⚡</span>
+                  <span className="text-reward-foreground font-black">+{mission.coinReward} Coins 🪙</span>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={handleStartQuestions}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-black text-lg tracking-wide shadow-xl shadow-emerald-950/80 transition-all transform active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl bg-cta text-on-cta font-black text-lg tracking-wide shadow-xl transition-all transform active:scale-98 cursor-pointer flex items-center justify-center gap-2 min-h-[56px]"
               >
                 <span>LET'S PLAY!</span>
                 <span>🚀</span>
@@ -271,9 +271,9 @@ export const LearningSessionModal: React.FC<Props> = ({
             /* STAGE 2: QUESTION CHALLENGE & FEEDBACK */
             <div className="space-y-6 animate-fade-in">
               {/* Progress bar */}
-              <div className="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-emerald-900/60">
+              <div className="w-full bg-surface rounded-full h-3 overflow-hidden border border-line">
                 <div
-                  className="bg-gradient-to-r from-emerald-500 to-teal-400 h-full transition-all duration-300"
+                  className="bg-cta h-full transition-all duration-300"
                   style={{ width: `${((currentIdx + 1) / questions.length) * 100}%` }}
                 />
               </div>
@@ -400,11 +400,11 @@ export const LearningSessionModal: React.FC<Props> = ({
 
         {/* Bottom Action Footer for Question Playing */}
         {(stage === 'PLAYING' || stage === 'FEEDBACK') && (
-          <div className="bg-slate-950 border-t border-emerald-900/60 p-4 px-6 flex items-center justify-between">
+          <div className="bg-surface border-t border-line p-4 px-6 flex items-center justify-between">
             <button
               type="button"
               onClick={() => setIsTutorOpen(true)}
-              className="text-xs text-amber-400 font-bold hover:underline flex items-center gap-1"
+              className="text-xs text-primary font-bold hover:underline flex items-center gap-1 cursor-pointer"
             >
               <span>💡 Need a hint? Ask Mwalimu</span>
             </button>
@@ -414,7 +414,7 @@ export const LearningSessionModal: React.FC<Props> = ({
                 type="button"
                 disabled={currentAnswer === null || currentAnswer === undefined || currentAnswer === ''}
                 onClick={handleCheckAnswer}
-                className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-md disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                className="px-6 py-3 rounded-xl bg-cta text-on-cta font-black text-sm shadow-md disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer min-h-[44px]"
               >
                 CHECK ANSWER
               </button>
@@ -422,7 +422,7 @@ export const LearningSessionModal: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={handleNextQuestion}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-slate-950 font-black text-sm shadow-md transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-6 py-3 rounded-xl bg-cta text-on-cta font-black text-sm shadow-md transition-all cursor-pointer flex items-center gap-1.5 min-h-[44px]"
               >
                 <span>{currentIdx + 1 < questions.length ? 'NEXT QUESTION' : 'SEE RESULTS'}</span>
                 <span>➔</span>

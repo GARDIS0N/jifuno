@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { StudentProfile } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
+import { useGradeUI } from '../../utils/themeManager.js';
 
 interface Props {
   student: StudentProfile;
@@ -27,6 +28,7 @@ export const DukaniShopView: React.FC<Props> = ({
   language = 'en'
 }) => {
   const [purchaseMsg, setPurchaseMsg] = useState<string | null>(null);
+  const gradeUI = useGradeUI();
 
   const ITEMS: ShopItem[] = [
     {
@@ -109,29 +111,39 @@ export const DukaniShopView: React.FC<Props> = ({
     setTimeout(() => setPurchaseMsg(null), 3500);
   };
 
+  const cardBorderClass = gradeUI.isGrade5
+    ? 'border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] rounded-[16px]'
+    : gradeUI.isGrade6
+    ? 'border border-[#D6D6E2] shadow-[0_4px_16px_rgba(22,22,34,0.08)] rounded-[18px]'
+    : gradeUI.isGrade4
+    ? 'border-2 border-line shadow-card rounded-card'
+    : 'border-2 border-line shadow-card rounded-card';
+
   return (
     <div className="w-full max-w-3xl mx-auto space-y-6 text-left py-4 px-2 sm:px-0">
       {/* Header Banner */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-yellow-950/60 via-slate-900 to-amber-950/60 border-2 border-yellow-500/50 shadow-xl flex items-center justify-between gap-4">
+      <div className={`p-6 bg-card border-2 flex items-center justify-between gap-4 ${cardBorderClass}`}>
         <div>
-          <span className="text-[10px] font-black uppercase tracking-wider text-yellow-400 bg-yellow-950 px-2 py-0.5 rounded-md border border-yellow-700/60">
+          <span className="text-[10px] font-black uppercase tracking-wider text-on-cta bg-cta px-2.5 py-0.5 rounded-md">
             Jifuno Dukani • Shop
           </span>
-          <h2 className="text-2xl font-black text-white mt-1">
+          <h2 className="text-2xl font-black text-foreground mt-1.5">
             {language === 'sw' ? 'Duka la Shilingi' : 'Shilingi Marketplace'}
           </h2>
-          <p className="text-xs text-yellow-200/80 mt-1">
+          <p className="text-xs text-muted mt-1 leading-relaxed">
             {language === 'sw'
               ? 'Tumia sarafu ulizoshinda kununua nishati, vidokezo na tuzo.'
               : 'Use your hard-earned coins to refill hearts, get hints, and unlock savanna items.'}
           </p>
         </div>
 
-        <div className="px-4 py-3 rounded-2xl bg-surface border border-yellow-500/60 text-center shrink-0 shadow-inner">
-          <span className="text-[10px] text-muted-foreground uppercase font-bold block">Your Balance</span>
+        <div className={`px-4 py-3 bg-reward border-2 border-line text-center shrink-0 ${
+          gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl shadow-sm'
+        }`}>
+          <span className="text-[10px] text-foreground font-black uppercase block">Your Balance</span>
           <div className="flex items-center gap-1.5 justify-center mt-0.5">
             <span className="text-xl">🪙</span>
-            <span className="text-xl font-black text-amber-500">{student.coins}</span>
+            <span className="text-xl font-black text-foreground">{student.coins}</span>
           </div>
         </div>
       </div>
@@ -141,7 +153,7 @@ export const DukaniShopView: React.FC<Props> = ({
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-3.5 rounded-2xl bg-amber-500 text-slate-950 font-black text-xs text-center shadow-lg"
+          className="p-3.5 rounded-2xl bg-reward border-2 border-line text-foreground font-black text-xs text-center shadow-lg"
         >
           {purchaseMsg}
         </motion.div>
@@ -157,24 +169,26 @@ export const DukaniShopView: React.FC<Props> = ({
           return (
             <div
               key={item.id}
-              className="p-5 rounded-3xl bg-card border border-border hover:border-primary/50 transition-all shadow-md flex flex-col justify-between gap-4"
+              className={`p-5 bg-card border-2 flex flex-col justify-between gap-4 ${cardBorderClass}`}
             >
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-surface border border-border flex items-center justify-center text-3xl shrink-0 shadow-inner">
+                <div className={`w-14 h-14 bg-surface border-2 border-line flex items-center justify-center text-3xl shrink-0 ${
+                  gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
+                }`}>
                   {item.icon}
                 </div>
                 <div>
                   <h4 className="text-sm font-black text-foreground">
                     {language === 'sw' ? item.titleSw : item.titleEn}
                   </h4>
-                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
+                  <p className="text-xs text-muted mt-1 leading-relaxed">
                     {language === 'sw' ? item.descriptionSw : item.descriptionEn}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-emerald-950">
-                <div className="flex items-center gap-1.5 text-xs font-black text-yellow-400">
+              <div className="flex items-center justify-between pt-2 border-t border-line">
+                <div className="flex items-center gap-1.5 text-xs font-black text-foreground">
                   <span>🪙</span>
                   <span>{item.cost} Coins</span>
                 </div>
@@ -183,14 +197,18 @@ export const DukaniShopView: React.FC<Props> = ({
                   type="button"
                   disabled={!canAfford || isFullHearts || isStreakActive}
                   onClick={() => handleBuy(item)}
-                  className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                    isFullHearts
-                      ? 'bg-slate-800 text-gray-500 cursor-not-allowed'
-                      : isStreakActive
-                      ? 'bg-slate-800 text-cyan-400 cursor-not-allowed'
+                  className={`px-4 py-2 font-black text-xs transition-all cursor-pointer min-h-[44px] ${
+                    gradeUI.isGrade5
+                      ? 'rounded-[10px] border-[2px] border-[#0D0D0D]'
+                      : gradeUI.isGrade6
+                      ? 'rounded-[12px]'
+                      : 'rounded-xl'
+                  } ${
+                    isFullHearts || isStreakActive
+                      ? 'bg-surface text-muted cursor-not-allowed'
                       : canAfford
-                      ? 'bg-yellow-400 hover:bg-yellow-300 text-slate-950 shadow-md active:scale-95'
-                      : 'bg-slate-800 text-gray-500 cursor-not-allowed'
+                      ? 'bg-reward hover:opacity-90 text-foreground shadow-sm active:scale-95'
+                      : 'bg-surface text-muted cursor-not-allowed'
                   }`}
                 >
                   {isFullHearts

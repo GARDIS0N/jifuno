@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { StudentProfile } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
+import { useGradeUI } from '../../utils/themeManager.js';
 
 interface Props {
   isOpen: boolean;
@@ -18,6 +19,7 @@ export const ShopModal: React.FC<Props> = ({
 }) => {
   const [loadingItem, setLoadingItem] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const gradeUI = useGradeUI();
 
   if (!isOpen) return null;
 
@@ -72,20 +74,26 @@ export const ShopModal: React.FC<Props> = ({
     }
   };
 
+  const cardBorderClass = gradeUI.isGrade5
+    ? 'border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] rounded-[16px]'
+    : gradeUI.isGrade6
+    ? 'border border-[#D6D6E2] shadow-[0_4px_16px_rgba(22,22,34,0.08)] rounded-[18px]'
+    : 'border-2 border-line shadow-card rounded-card';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="bg-slate-900 border-2 border-amber-500/50 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden space-y-4 p-5 md:p-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+      <div className={`bg-card border-2 w-full max-w-lg shadow-2xl overflow-hidden space-y-4 p-5 md:p-6 text-foreground ${cardBorderClass}`}>
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-amber-500/20 pb-3">
+        <div className="flex items-center justify-between border-b border-line pb-3">
           <div className="flex items-center gap-3">
             <span className="text-3xl">🏬</span>
             <div>
-              <h3 className="text-lg font-black text-white">Dukani Safari Shop</h3>
-              <p className="text-xs text-amber-300">Spend your hard-earned Kenyan coins on power-ups!</p>
+              <h3 className="text-lg font-black text-foreground">Dukani Safari Shop</h3>
+              <p className="text-xs text-muted">Spend your hard-earned Kenyan coins on power-ups!</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 bg-amber-950/80 border border-amber-500/60 px-3 py-1 rounded-full text-xs font-bold text-amber-300">
+            <div className="flex items-center gap-1 bg-reward border-2 border-line px-3 py-1 rounded-full text-xs font-black text-foreground">
               <span>{student.coins} 🪙</span>
             </div>
             <button
@@ -94,7 +102,7 @@ export const ShopModal: React.FC<Props> = ({
                 sound.playClick();
                 onClose();
               }}
-              className="text-gray-400 hover:text-white font-bold text-lg"
+              className="text-muted hover:text-foreground font-bold text-lg p-1 cursor-pointer"
             >
               ✕
             </button>
@@ -103,7 +111,7 @@ export const ShopModal: React.FC<Props> = ({
 
         {/* Toast */}
         {toastMessage && (
-          <div className="p-3 rounded-xl bg-amber-500/20 border border-amber-400 text-amber-200 text-xs font-bold text-center animate-fade-in">
+          <div className="p-3 rounded-xl bg-reward border-2 border-line text-foreground text-xs font-black text-center animate-fade-in shadow-sm">
             {toastMessage}
           </div>
         )}
@@ -116,18 +124,26 @@ export const ShopModal: React.FC<Props> = ({
             return (
               <div
                 key={item.id}
-                className="p-4 rounded-2xl border-2 border-emerald-950 bg-slate-950/70 hover:border-amber-500/50 transition-all flex items-center justify-between gap-4"
+                className={`p-4 border-2 transition-all flex items-center justify-between gap-4 ${
+                  gradeUI.isGrade5
+                    ? 'rounded-[12px] border-[2px] border-[#0D0D0D] bg-card hover:bg-surface'
+                    : gradeUI.isGrade6
+                    ? 'rounded-[14px] border border-line bg-card hover:bg-surface'
+                    : 'rounded-2xl border-line bg-surface hover:bg-surface-hover'
+                }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl shrink-0">
+                  <div className={`w-12 h-12 flex items-center justify-center text-2xl shrink-0 bg-card border-2 border-line ${
+                    gradeUI.isGrade5 ? 'rounded-[10px]' : 'rounded-2xl'
+                  }`}>
                     {item.icon}
                   </div>
-                  <div>
-                    <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                  <div className="text-left">
+                    <h4 className="text-sm font-black text-foreground flex items-center gap-2">
                       <span>{item.title}</span>
-                      <span className="text-[10px] text-amber-400 font-medium">({item.swahiliTitle})</span>
+                      <span className="text-[10px] text-muted font-medium">({item.swahiliTitle})</span>
                     </h4>
-                    <p className="text-xs text-gray-300 leading-snug mt-0.5">
+                    <p className="text-xs text-muted leading-snug mt-0.5">
                       {item.description}
                     </p>
                   </div>
@@ -137,10 +153,16 @@ export const ShopModal: React.FC<Props> = ({
                   type="button"
                   disabled={loadingItem === item.id || !canAfford}
                   onClick={() => handleBuy(item)}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-black shrink-0 transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 font-black text-xs shrink-0 transition-all cursor-pointer min-h-[44px] ${
+                    gradeUI.isGrade5
+                      ? 'rounded-[10px] border-[2px] border-[#0D0D0D]'
+                      : gradeUI.isGrade6
+                      ? 'rounded-[12px]'
+                      : 'rounded-xl'
+                  } ${
                     canAfford
-                      ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-md shadow-amber-950/60'
-                      : 'bg-slate-800 text-gray-500 cursor-not-allowed opacity-60'
+                      ? 'bg-reward hover:opacity-90 text-foreground shadow-sm active:scale-95'
+                      : 'bg-surface text-muted cursor-not-allowed opacity-60'
                   }`}
                 >
                   {loadingItem === item.id ? '...' : `${item.cost} 🪙`}
@@ -157,7 +179,7 @@ export const ShopModal: React.FC<Props> = ({
               sound.playClick();
               onClose();
             }}
-            className="text-xs text-gray-400 hover:text-white font-semibold"
+            className="text-xs text-muted hover:text-foreground font-bold cursor-pointer"
           >
             Back to Adventure
           </button>

@@ -131,20 +131,20 @@ export const MatchingQuestion: React.FC<Props> = ({
     <div className="w-full space-y-4">
       {/* Scenario / Story Context */}
       {question.storyScenario && (
-        <div className="bg-amber-950/40 border border-amber-500/30 rounded-2xl p-3.5 text-sm text-amber-200/90 flex items-start gap-2.5 shadow-inner">
+        <div className="bg-card border-2 border-line rounded-2xl p-3.5 text-sm text-foreground flex items-start gap-2.5 shadow-sm">
           <span className="text-lg">📖</span>
           <span className="leading-relaxed">{question.storyScenario}</span>
         </div>
       )}
 
       {/* Question Prompt */}
-      <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug font-display">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
       {/* Interactive Helper Banner */}
       <div className="flex items-center justify-between text-xs sm:text-sm font-bold px-1">
-        <p className="text-emerald-300 flex items-center gap-1.5">
+        <p className="text-primary font-bold flex items-center gap-1.5">
           <span>👉</span>
           <span>
             {allMatched
@@ -154,7 +154,7 @@ export const MatchingQuestion: React.FC<Props> = ({
                 : 'Tap a tile on the left, then tap its matching tile on the right!')}
           </span>
         </p>
-        <span className="text-gray-400 font-extrabold bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-xl">
+        <span className="text-foreground font-extrabold bg-surface border border-line px-2.5 py-1 rounded-xl">
           {matchedLeftIds.size}/{rawPairs.length}
         </span>
       </div>
@@ -163,7 +163,7 @@ export const MatchingQuestion: React.FC<Props> = ({
       <div className="grid grid-cols-2 gap-2 sm:gap-4 pt-1">
         {/* Left Column (Terms) */}
         <div className="space-y-2.5">
-          <div className="text-[11px] sm:text-xs uppercase font-black text-gray-300 tracking-wider px-1">
+          <div className="text-[11px] sm:text-xs uppercase font-black text-muted tracking-wider px-1">
             {isKiswahili ? 'Mada (Kushoto)' : 'Terms (Left)'}
           </div>
           <div className="space-y-2">
@@ -193,21 +193,21 @@ export const MatchingQuestion: React.FC<Props> = ({
                     onClick={() => handleLeftClick(pair.leftId)}
                     className={`w-full p-2.5 sm:p-4 rounded-2xl border-2 text-left font-bold transition-all flex items-center justify-between min-h-[56px] cursor-pointer shadow-md active:scale-98 select-none ${
                       isCorrect
-                        ? 'border-emerald-400 bg-emerald-950 text-white ring-4 ring-emerald-400/80 shadow-emerald-950/80'
+                        ? 'border-success bg-success text-white ring-4 ring-success/80 shadow-md'
                         : isShaking
-                        ? 'border-rose-500 bg-rose-950/80 text-rose-100 ring-2 ring-rose-500 shadow-rose-950/80'
+                        ? 'border-error bg-error text-white ring-2 ring-error shadow-md'
                         : isSelected
-                        ? 'border-amber-400 bg-amber-950/80 text-amber-100 ring-4 ring-amber-400/70 shadow-amber-950/80'
-                        : 'border-slate-700 bg-slate-900/95 text-white hover:border-emerald-400 hover:bg-slate-800'
+                        ? 'border-cta bg-surface text-foreground ring-4 ring-cta/60 shadow-md'
+                        : 'border-line bg-card text-foreground hover:border-cta hover:bg-surface shadow-sm'
                     }`}
                   >
                     <span className="text-xs sm:text-base font-black leading-snug">
                       <VocabularyExplainer text={pair.leftText} />
                     </span>
                     {isCorrect ? (
-                      <span className="text-emerald-400 text-base sm:text-lg font-black animate-bounce ml-1 shrink-0">✓</span>
+                      <span className="text-white text-base sm:text-lg font-black animate-bounce ml-1 shrink-0">✓</span>
                     ) : isSelected ? (
-                      <span className="text-amber-300 text-[10px] uppercase font-black bg-amber-900/80 px-1.5 py-0.5 rounded border border-amber-500/40 ml-1 shrink-0 hidden xs:inline">
+                      <span className="text-cta text-[10px] uppercase font-black bg-surface px-1.5 py-0.5 rounded border border-cta ml-1 shrink-0 hidden xs:inline">
                         ●
                       </span>
                     ) : null}
@@ -220,7 +220,7 @@ export const MatchingQuestion: React.FC<Props> = ({
 
         {/* Right Column (Descriptions) */}
         <div className="space-y-2.5">
-          <div className="text-[11px] sm:text-xs uppercase font-black text-gray-300 tracking-wider px-1">
+          <div className="text-[11px] sm:text-xs uppercase font-black text-muted tracking-wider px-1">
             {isKiswahili ? 'Maelezo (Kulia)' : 'Descriptions (Right)'}
           </div>
           <div className="space-y-2">
@@ -250,21 +250,21 @@ export const MatchingQuestion: React.FC<Props> = ({
                     onClick={() => handleRightClick(pair.rightId)}
                     className={`w-full p-2.5 sm:p-4 rounded-2xl border-2 text-left font-bold transition-all flex items-center justify-between min-h-[56px] cursor-pointer shadow-md active:scale-98 select-none ${
                       isCorrect
-                        ? 'border-emerald-400 bg-emerald-950 text-white ring-4 ring-emerald-400/80 shadow-emerald-950/80'
+                        ? 'border-success bg-success text-white ring-4 ring-success/80 shadow-md'
                         : isShaking
-                        ? 'border-rose-500 bg-rose-950/80 text-rose-100 ring-2 ring-rose-500 shadow-rose-950/80'
+                        ? 'border-error bg-error text-white ring-2 ring-error shadow-md'
                         : isSelected && !selectedLeft
-                        ? 'border-amber-500 bg-amber-950/40 text-amber-200'
+                        ? 'border-cta bg-surface text-foreground'
                         : selectedLeft
-                        ? 'border-dashed border-slate-600 hover:border-emerald-400 bg-slate-900/95 text-white hover:bg-slate-850'
-                        : 'border-slate-700 bg-slate-900/95 text-white hover:border-emerald-400 hover:bg-slate-800'
+                        ? 'border-dashed border-cta/80 hover:border-cta bg-card text-foreground hover:bg-surface'
+                        : 'border-line bg-card text-foreground hover:border-cta hover:bg-surface shadow-sm'
                     }`}
                   >
                     <span className="text-xs sm:text-base font-medium leading-snug">
                       <VocabularyExplainer text={pair.rightText} />
                     </span>
                     {isCorrect ? (
-                      <span className="text-emerald-400 text-base sm:text-lg font-black animate-bounce ml-1 shrink-0">✓</span>
+                      <span className="text-white text-base sm:text-lg font-black animate-bounce ml-1 shrink-0">✓</span>
                     ) : null}
                   </motion.button>
                 );
@@ -279,10 +279,10 @@ export const MatchingQuestion: React.FC<Props> = ({
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="p-4 rounded-2xl bg-emerald-950/80 border-2 border-emerald-400 text-center space-y-1 shadow-xl"
+          className="p-4 rounded-2xl bg-success-soft border-2 border-success-soft-border text-center space-y-1 shadow-lg"
         >
           <div className="text-2xl">🎉</div>
-          <p className="text-emerald-200 font-black text-base">
+          <p className="text-success-soft-text font-black text-base">
             {language === 'sw' ? 'Hongera! Umeoanisha vizuri!' : 'All pairs matched successfully!'}
           </p>
           <p className="text-emerald-300/80 text-xs font-bold">
