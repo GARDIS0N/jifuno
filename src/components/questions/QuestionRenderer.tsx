@@ -141,6 +141,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            attemptId={attemptId}
           />
         );
       case 'READING_COMPREHENSION':
@@ -150,6 +151,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            attemptId={attemptId}
           />
         );
       case 'WORD_BUILDER':

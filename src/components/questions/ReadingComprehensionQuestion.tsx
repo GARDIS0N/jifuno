@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
+import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
 
 interface Props {
@@ -8,14 +9,27 @@ interface Props {
   selectedAnswer: any; // optionId
   onSelectAnswer: (ans: any) => void;
   disabled?: boolean;
+  attemptId?: string;
 }
 
 export const ReadingComprehensionQuestion: React.FC<Props> = ({
   question,
   selectedAnswer,
   onSelectAnswer,
-  disabled = false
+  disabled = false,
+  attemptId
 }) => {
+  const [localAttemptId] = useState(() => `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`);
+  const effectiveAttemptId = attemptId || localAttemptId;
+
+  const displayOptions = useMemo(() => {
+    return getShuffledOptions(
+      question.options || [],
+      `${effectiveAttemptId}_${question.id}`,
+      question
+    );
+  }, [question.options, effectiveAttemptId, question.id, question.type]);
+
   const isKiswahili = Boolean(
     question.subStrandId?.includes('kisw') ||
     question.id?.includes('-kisw-')
@@ -38,14 +52,14 @@ export const ReadingComprehensionQuestion: React.FC<Props> = ({
 
       {/* Prompt */}
       <div className="space-y-1.5">
-        <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
+        <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
           <VocabularyExplainer text={question.prompt} />
         </h3>
       </div>
 
       {/* Options */}
       <div className="space-y-3">
-        {question.options?.map(opt => {
+        {displayOptions.map(opt => {
           const isSelected = selectedAnswer === opt.id;
 
           return (

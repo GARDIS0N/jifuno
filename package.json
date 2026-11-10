@@ -58,7 +58,8 @@
     "test:step6": "tsx test/step6-scheduled-jobs.test.ts",
     "test:step7": "tsx test/step7-reliability.test.ts",
     "test:questions": "tsx scripts/audit_and_validate_questions.ts",
-    "audit:questions": "tsx scripts/audit_and_validate_questions.ts"
+    "audit:questions": "tsx scripts/audit_and_validate_questions.ts",
+    "check:questions": "tsx scripts/check_questions.ts"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

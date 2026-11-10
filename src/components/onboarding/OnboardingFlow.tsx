@@ -23,6 +23,7 @@ import {
   OnboardingStepId
 } from '../../config/onboardingConfig.js';
 import { getPlacementQuestionsForGrade } from '../../services/placementQuestions.js';
+import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { trackEvent } from '../../services/analytics.js';
 import { evaluateAnswer } from '../../utils/answerValidation.js';
 import { Question, User, StudentProfile, LearningSessionResult } from '../../types/cbe.js';
@@ -1461,10 +1462,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                       ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D]'
                       : gradeNum === '6'
                       ? 'rounded-[18px] bg-white border border-[#D6D6E2] shadow-xs'
-                      : 'rounded-2xl bg-slate-900 border-slate-800'
+                      : 'rounded-2xl bg-white border border-line shadow-xs'
                   }`}>
                     <p className={`text-base sm:text-lg font-bold leading-snug ${
-                      gradeNum === '3' || gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-[#161622]' : 'text-white'
+                      gradeNum === '5' ? 'text-[#0D0D0D]' : 'text-[#1E1B4B]'
                     }`}>
                       {language === 'sw' && placementQuestions[currentQIndex].swahiliPrompt
                         ? placementQuestions[currentQIndex].swahiliPrompt
@@ -1474,7 +1475,10 @@ export const OnboardingFlow: React.FC<Props> = ({
 
                   {/* Options */}
                   <div className="space-y-2.5">
-                    {placementQuestions[currentQIndex].options?.map(opt => {
+                    {getShuffledOptions(
+                      placementQuestions[currentQIndex].options || [],
+                      `onboarding_diagnostic_${placementQuestions[currentQIndex].id}`
+                    ).map(opt => {
                       const isSelected = selectedOption === opt.id;
                       let btnStyle = gradeNum === '3'
                         ? 'bg-white border-[#FFC21A] text-[#1A1A2E] hover:border-[#5B2EFF] shadow-sm'

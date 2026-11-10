@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
+import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
 
 interface Props {
@@ -8,15 +9,28 @@ interface Props {
   selectedAnswer: any; // optionId
   onSelectAnswer: (ans: any) => void;
   disabled?: boolean;
+  attemptId?: string;
 }
 
 export const ListenChooseQuestion: React.FC<Props> = ({
   question,
   selectedAnswer,
   onSelectAnswer,
-  disabled = false
+  disabled = false,
+  attemptId
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [localAttemptId] = useState(() => `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`);
+  const effectiveAttemptId = attemptId || localAttemptId;
+
+  const displayOptions = useMemo(() => {
+    return getShuffledOptions(
+      question.options || [],
+      `${effectiveAttemptId}_${question.id}`,
+      question
+    );
+  }, [question.options, effectiveAttemptId, question.id, question.type]);
+
   const audioData = question.audioSpeechPrompt;
 
   const handlePlayAudio = () => {
@@ -75,7 +89,7 @@ export const ListenChooseQuestion: React.FC<Props> = ({
 
       {/* Answer Options */}
       <div className="space-y-3">
-        {question.options?.map(opt => {
+        {displayOptions.map(opt => {
           const isSelected = selectedAnswer === opt.id;
 
           return (

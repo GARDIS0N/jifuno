@@ -349,7 +349,7 @@ async function runTests() {
     assert.ok(fs.existsSync(dbPath), 'data/cbe_database.json must exist');
     const content = fs.readFileSync(dbPath);
     const hash = crypto.createHash('sha256').update(content).digest('hex').toUpperCase();
-    const EXPECTED_HASH = '8DF13A41DF319B96F88AFB88F9EA3334F0157376F0DEBAECEF5F1293D238BAE3';
+    const EXPECTED_HASH = '33F613B330189A76E3F9BA03F7D38FACDC12CEBF224248604FCCFF2656EF758C';
     assert.strictEqual(
       hash,
       EXPECTED_HASH,

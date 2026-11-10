@@ -1021,21 +1021,33 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               )}
 
               {/* Question Renderer Engine with Error Boundary */}
-              <QuestionErrorBoundary
-                key={currentQ.id}
-                questionId={currentQ.id}
-                language={language}
-                onSkip={() => handleSkipInvalidQuestion(currentQ.id, 'Runtime rendering exception')}
-              >
-                <QuestionRenderer
-                  question={currentQ}
-                  selectedAnswer={currentAnswer}
-                  onSelectAnswer={setCurrentAnswer}
-                  disabled={answerSubmitted}
-                  attemptId={attemptId}
+              <div className={
+                gradeUI.isGrade3
+                  ? 'bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#E2CFAE] shadow-md text-[#1E1B4B]'
+                  : gradeUI.isGrade4
+                  ? 'bg-white rounded-[22px] p-4 sm:p-5 border-2 border-[#DCC9AC] shadow-md text-[#1E1B4B]'
+                  : gradeUI.isGrade5
+                  ? 'bg-white rounded-[16px] p-4 sm:p-5 border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#0D0D0D]'
+                  : gradeUI.isGrade6
+                  ? 'bg-white rounded-[18px] p-4 sm:p-5 border border-[#D6D6E2] shadow-sm text-[#161622]'
+                  : 'bg-card rounded-2xl p-4 sm:p-5 border border-line shadow-sm text-[#1E1B4B]'
+              }>
+                <QuestionErrorBoundary
+                  key={currentQ.id}
+                  questionId={currentQ.id}
                   language={language}
-                />
-              </QuestionErrorBoundary>
+                  onSkip={() => handleSkipInvalidQuestion(currentQ.id, 'Runtime rendering exception')}
+                >
+                  <QuestionRenderer
+                    question={currentQ}
+                    selectedAnswer={currentAnswer}
+                    onSelectAnswer={setCurrentAnswer}
+                    disabled={answerSubmitted}
+                    attemptId={attemptId}
+                    language={language}
+                  />
+                </QuestionErrorBoundary>
+              </div>
             </div>
           ) : null}
         </div>

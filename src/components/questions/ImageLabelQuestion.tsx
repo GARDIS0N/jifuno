@@ -52,7 +52,7 @@ export const ImageLabelQuestion: React.FC<Props> = ({
       )}
 
       {/* Prompt */}
-      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
