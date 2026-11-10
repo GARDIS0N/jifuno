@@ -204,7 +204,7 @@ export const LearningSessionModal: React.FC<Props> = ({
           {loading ? (
             <div className="flex flex-col items-center justify-center py-16 space-y-4">
               <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-              <p className="text-sm font-medium text-emerald-300">Loading your adventure...</p>
+              <p className="text-sm font-bold text-[#0E7A3D]">Loading your adventure...</p>
             </div>
           ) : stage === 'INTRO' && mission ? (
             /* STAGE 1: INTRO & CONCEPT LEARN */
@@ -289,15 +289,15 @@ export const LearningSessionModal: React.FC<Props> = ({
 
               {/* Feedback Drawer */}
               {stage === 'FEEDBACK' && lastFeedback && (
-                <div className="bg-emerald-950/80 border-2 border-emerald-500/60 rounded-2xl p-4 space-y-2 animate-fade-in shadow-lg">
-                  <div className="flex items-center gap-2 text-emerald-300 font-bold text-sm">
+                <div className="bg-[#E8F8F0] border-2 border-emerald-500 rounded-2xl p-4 space-y-2 animate-fade-in shadow-md">
+                  <div className="flex items-center gap-2 text-[#0E7A3D] font-bold text-sm">
                     <span className="text-lg">💡</span>
                     <span>Explanation & CBE Learning Concept:</span>
                   </div>
-                  <p className="text-xs sm:text-sm font-bold text-emerald-200">
+                  <p className="text-xs sm:text-sm font-bold text-[#1E1B4B]">
                     Correct Answer: {resolveCorrectAnswerText(currentQ)}
                   </p>
-                  <p className="text-xs md:text-sm text-emerald-100 leading-relaxed">
+                  <p className="text-xs md:text-sm text-[#4A4A6A] leading-relaxed">
                     {lastFeedback.explanation}
                   </p>
                 </div>
@@ -306,15 +306,15 @@ export const LearningSessionModal: React.FC<Props> = ({
           ) : stage === 'SUMMARY' && sessionResult ? (
             /* STAGE 3: SUMMARY & REWARD SCREEN */
             <div className="space-y-6 text-center py-4 animate-fade-in">
-              <div className="w-20 h-20 mx-auto rounded-3xl bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-5xl shadow-xl shadow-amber-950/60">
+              <div className="w-20 h-20 mx-auto rounded-3xl bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-5xl shadow-xl shadow-amber-950/20">
                 {sessionResult.scorePercentage >= 80 ? '🏆' : '🌟'}
               </div>
 
               <div>
-                <h2 className="text-2xl md:text-3xl font-black text-white">
+                <h2 className="text-2xl md:text-3xl font-black text-[#1E1B4B]">
                   {sessionResult.scorePercentage >= 80 ? 'Hongera Sana! Great Job!' : 'Mission Completed!'}
                 </h2>
-                <p className="text-sm text-emerald-300 font-medium mt-1">
+                <p className="text-sm text-[#0E7A3D] font-bold mt-1">
                   You scored {sessionResult.scorePercentage}% ({sessionResult.correctAnswersCount}/{sessionResult.totalQuestions} correct)
                 </p>
               </div>
@@ -328,15 +328,15 @@ export const LearningSessionModal: React.FC<Props> = ({
 
               {/* Stats Rewards */}
               <div className="grid grid-cols-2 gap-4 max-w-sm mx-auto">
-                <div className="bg-emerald-950/60 border border-emerald-700/60 rounded-2xl p-4">
-                  <span className="text-xs text-gray-400 uppercase font-bold">XP Earned</span>
-                  <div className="text-2xl font-black text-emerald-400 mt-1">
+                <div className="bg-card border-2 border-line rounded-2xl p-4 shadow-sm">
+                  <span className="text-xs text-[#6B6488] uppercase font-bold">XP Earned</span>
+                  <div className="text-2xl font-black text-[#0E7A3D] mt-1">
                     +{sessionResult.xpEarned} ⚡
                   </div>
                 </div>
-                <div className="bg-emerald-950/60 border border-emerald-700/60 rounded-2xl p-4">
-                  <span className="text-xs text-gray-400 uppercase font-bold">Coins Earned</span>
-                  <div className="text-2xl font-black text-amber-400 mt-1">
+                <div className="bg-card border-2 border-line rounded-2xl p-4 shadow-sm">
+                  <span className="text-xs text-[#6B6488] uppercase font-bold">Coins Earned</span>
+                  <div className="text-2xl font-black text-[#B45309] mt-1">
                     +{sessionResult.coinsEarned} 🪙
                   </div>
                 </div>
@@ -344,16 +344,16 @@ export const LearningSessionModal: React.FC<Props> = ({
 
               {/* Newly Unlocked Achievements */}
               {sessionResult.unlockedAchievements.length > 0 && (
-                <div className="bg-slate-950/80 border border-amber-500/40 rounded-2xl p-4 text-left space-y-2">
-                  <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                <div className="bg-card border-2 border-[#F5B301] rounded-2xl p-4 text-left space-y-2 shadow-sm">
+                  <span className="text-xs font-bold text-[#B45309] uppercase tracking-wider">
                     🎖️ New Achievement Unlocked!
                   </span>
                   {sessionResult.unlockedAchievements.map(ach => (
                     <div key={ach.id} className="flex items-center gap-3">
                       <span className="text-2xl">🏅</span>
                       <div>
-                        <h4 className="text-sm font-bold text-white">{ach.title}</h4>
-                        <p className="text-xs text-gray-300">{ach.description}</p>
+                        <h4 className="text-sm font-bold text-[#1E1B4B]">{ach.title}</h4>
+                        <p className="text-xs text-[#6B6488]">{ach.description}</p>
                       </div>
                     </div>
                   ))}
@@ -361,8 +361,8 @@ export const LearningSessionModal: React.FC<Props> = ({
               )}
 
               {/* Questions Review Accordion */}
-              <div className="text-left bg-slate-950/60 border border-emerald-900/60 rounded-2xl p-4 space-y-3">
-                <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+              <div className="text-left bg-card border border-line rounded-2xl p-4 space-y-3 shadow-sm">
+                <h4 className="text-xs font-bold text-[#6B6488] uppercase tracking-wider">
                   Review & Competency Feedback ({questionReviews.length} questions)
                 </h4>
                 <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
@@ -371,14 +371,16 @@ export const LearningSessionModal: React.FC<Props> = ({
                       key={rev.questionId}
                       className={`p-2.5 rounded-xl border text-xs leading-relaxed ${
                         rev.isCorrect
-                          ? 'border-emerald-800/80 bg-emerald-950/40 text-emerald-200'
-                          : 'border-amber-800/80 bg-amber-950/40 text-amber-200'
+                          ? 'border-emerald-500/40 bg-[#E8F8F0] text-[#1E1B4B]'
+                          : 'border-amber-500/40 bg-[#FFF8EB] text-[#1E1B4B]'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 font-bold mb-1">
-                        <span>{rev.isCorrect ? '✅ Question ' + (idx + 1) + ' Correct' : '💡 Question ' + (idx + 1) + ' Review'}</span>
+                        <span className={rev.isCorrect ? 'text-[#0E7A3D]' : 'text-[#B45309]'}>
+                          {rev.isCorrect ? '✅ Question ' + (idx + 1) + ' Correct' : '💡 Question ' + (idx + 1) + ' Review'}
+                        </span>
                       </div>
-                      <p>{rev.explanation}</p>
+                      <p className="text-[#4A4A6A]">{rev.explanation}</p>
                     </div>
                   ))}
                 </div>

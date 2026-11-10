@@ -95,7 +95,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
             <p>{question.storyScenario}</p>
           </div>
         )}
-        <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
+        <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
           <VocabularyExplainer text={question.prompt} />
         </h3>
       </div>
@@ -103,7 +103,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
       {/* Target Amount vs Current Amount Display */}
       <div className="grid grid-cols-2 gap-3 p-4 rounded-3xl bg-card border-2 border-line shadow-inner">
         <div className="p-3 rounded-2xl bg-surface border border-line text-center">
-          <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground block">
+          <span className="text-[10px] font-black uppercase tracking-wider text-[#6B6488] block">
             Target Amount
           </span>
           <span className="text-2xl md:text-3xl font-black text-reward mt-1 block">
@@ -120,7 +120,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
               : 'bg-surface border-line'
           }`}
         >
-          <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground block">
+          <span className="text-[10px] font-black uppercase tracking-wider text-[#6B6488] block">
             Your Total
           </span>
           <span
@@ -196,7 +196,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
               <span className={`text-sm font-black ${denom.textColor}`}>
                 {denom.label}
               </span>
-              <span className="text-[9px] uppercase tracking-wider text-gray-300 font-medium">
+              <span className="text-[9px] uppercase tracking-wider text-[#6B6488] font-medium">
                 {denom.type === 'COIN' ? 'Coin' : 'Note'}
               </span>
             </button>

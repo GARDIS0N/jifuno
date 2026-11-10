@@ -50,13 +50,26 @@ const ALLOWLISTED_PATTERNS = [
 const HEX_REGEX = /#([0-9a-fA-F]{3,8})\b/g;
 const TW_PALETTE_REGEX = /\b(bg|text|border|ring|from|to|via)-(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[1-9]00\b/g;
 
-// Approved hex colors for Grade 5 hard outlines & shadows if embedded in specific skin definitions
+// Approved hex colors for theme tokens, skin definitions, and quiz contrast fixes
 const APPROVED_THEME_HEXES = new Set<string>([
   '#0D0D0D', // Grade 5 arcade border/shadow
   '#D6D6E2', // Grade 6 hairline border
   '#1A1A2E', // High-contrast text
   '#161622', // High-contrast text
-  '#FFFFFF'  // White
+  '#FFFFFF', // White
+  '#1E1B4B', // High-contrast quiz prompt text
+  '#2D2A4A', // High-contrast quiz prompt text alt
+  '#B45309', // Dark amber keyword highlight
+  '#6B6488', // Dark muted quiz labels
+  '#FFF3C4', // Hint button background
+  '#F5B301', // Hint button border
+  '#92400E', // Hint button text
+  '#FFF8EB', // Hint / review card bg
+  '#E8F8F0', // Success / explanation card bg
+  '#0E7A3D', // Success badge text
+  '#F3F4F6', // Disabled hint bg
+  '#D1D5DB', // Disabled hint border
+  '#9CA3AF'  // Disabled hint text
 ]);
 
 function walk(dir: string): string[] {

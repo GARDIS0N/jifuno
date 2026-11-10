@@ -21,13 +21,13 @@ export const FillBlankQuestion: React.FC<Props> = ({
   return (
     <div className="w-full space-y-4">
       {question.storyScenario && (
-        <div className="bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2">
+        <div className="bg-card border border-line rounded-xl p-3 text-sm text-[#1E1B4B] flex items-start gap-2 shadow-sm">
           <span className="text-base">📖</span>
           <span>{question.storyScenario}</span>
         </div>
       )}
 
-      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
@@ -47,7 +47,7 @@ export const FillBlankQuestion: React.FC<Props> = ({
           {parts[1] || ''}
         </div>
 
-        <p className="text-xs text-muted-foreground font-medium">
+        <p className="text-xs text-[#6B6488] font-medium">
           💡 Enter your answer in the box above.
         </p>
       </div>

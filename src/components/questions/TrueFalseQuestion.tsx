@@ -40,7 +40,7 @@ export const TrueFalseQuestion: React.FC<Props> = ({
         </div>
       )}
 
-      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug font-display">
+      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug font-display">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 

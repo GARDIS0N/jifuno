@@ -201,22 +201,24 @@ export const QuestionRenderer: React.FC<Props> = ({
       {/* Post-Answer Feedback & Explanation */}
       {showExplanation && (
         <div
-          className={`p-4 md:p-5 rounded-3xl border-2 space-y-2.5 animate-fadeIn ${
+          className={`p-4 md:p-5 rounded-3xl border-2 space-y-2.5 animate-fadeIn shadow-md ${
             isCorrect
-              ? 'border-emerald-500 bg-emerald-950/80 text-white'
-              : 'border-amber-500 bg-amber-950/80 text-white'
+              ? 'border-emerald-500 bg-[#E8F8F0] text-[#1E1B4B]'
+              : 'border-[#F5B301] bg-[#FFF8EB] text-[#1E1B4B]'
           }`}
         >
           <div className="flex items-center gap-2.5 text-sm font-black">
             <span className="text-xl">{isCorrect ? '🎉' : '💭'}</span>
-            <span>{isCorrect ? 'Hongera! Nicely done!' : 'Almost! Try again:'}</span>
+            <span className={isCorrect ? 'text-[#0E7A3D]' : 'text-[#B45309]'}>
+              {isCorrect ? 'Hongera! Nicely done!' : 'Almost! Try again:'}
+            </span>
           </div>
-          <p className="text-xs md:text-sm text-gray-200 leading-relaxed">
+          <p className="text-xs md:text-sm text-[#1E1B4B] font-medium leading-relaxed">
             {isKiswahili ? (question.swahiliExplanation || question.explanation) : question.explanation}
           </p>
 
           {question.kenyanCulturalContext && (
-            <div className="pt-2 text-[11px] text-gray-400 flex items-center gap-1.5">
+            <div className="pt-2 text-[11px] text-[#6B6488] font-medium flex items-center gap-1.5">
               <span>🇰🇪</span>
               <span><strong>Kenyan CBC Context:</strong> {question.kenyanCulturalContext}</span>
             </div>

@@ -46,7 +46,7 @@ export const ListenChooseQuestion: React.FC<Props> = ({
     <div className="space-y-6">
       {/* Prompt */}
       <div className="space-y-2">
-        <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+        <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
           <VocabularyExplainer text={question.prompt} />
         </h3>
       </div>
@@ -90,7 +90,7 @@ export const ListenChooseQuestion: React.FC<Props> = ({
               className={`w-full p-4 rounded-2xl border-2 text-left font-bold transition-all cursor-pointer flex items-center justify-between min-h-[56px] ${
                 isSelected
                   ? 'border-amber-400 bg-amber-950 text-white shadow-xl shadow-amber-950/80 ring-2 ring-amber-400'
-                  : 'border-slate-700 bg-slate-900/95 text-white hover:border-amber-400 hover:bg-slate-800'
+                  : 'border-slate-700 bg-slate-900/95 text-white hover:border-amber-400 hover:bg-slate-800 shadow-md'
               } disabled:opacity-50`}
             >
               <span className="text-lg font-bold text-white leading-snug">{opt.text}</span>

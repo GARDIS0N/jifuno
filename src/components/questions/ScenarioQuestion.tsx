@@ -43,12 +43,12 @@ export const ScenarioQuestion: React.FC<Props> = ({
             "{question.storyScenario}"
           </p>
         )}
-        <div className="border-t border-line pt-2 text-xs text-muted-foreground">
+        <div className="border-t border-line pt-2 text-xs text-[#6B6488] font-medium">
           📍 Context: {question.kenyanCulturalContext}
         </div>
       </div>
 
-      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 

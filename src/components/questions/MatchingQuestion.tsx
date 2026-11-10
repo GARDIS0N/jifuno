@@ -138,7 +138,7 @@ export const MatchingQuestion: React.FC<Props> = ({
       )}
 
       {/* Question Prompt */}
-      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug font-display">
+      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug font-display">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
@@ -163,7 +163,7 @@ export const MatchingQuestion: React.FC<Props> = ({
       <div className="grid grid-cols-2 gap-2 sm:gap-4 pt-1">
         {/* Left Column (Terms) */}
         <div className="space-y-2.5">
-          <div className="text-[11px] sm:text-xs uppercase font-black text-muted tracking-wider px-1">
+          <div className="text-[11px] sm:text-xs uppercase font-black text-[#6B6488] tracking-wider px-1">
             {isKiswahili ? 'Mada (Kushoto)' : 'Terms (Left)'}
           </div>
           <div className="space-y-2">
@@ -220,7 +220,7 @@ export const MatchingQuestion: React.FC<Props> = ({
 
         {/* Right Column (Descriptions) */}
         <div className="space-y-2.5">
-          <div className="text-[11px] sm:text-xs uppercase font-black text-muted tracking-wider px-1">
+          <div className="text-[11px] sm:text-xs uppercase font-black text-[#6B6488] tracking-wider px-1">
             {isKiswahili ? 'Maelezo (Kulia)' : 'Descriptions (Right)'}
           </div>
           <div className="space-y-2">

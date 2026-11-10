@@ -64,10 +64,10 @@ export const OrderingQuestion: React.FC<Props> = ({
         </div>
       )}
 
-      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
         <VocabularyExplainer text={question.prompt} />
       </h3>
-      <p className="text-xs text-primary font-bold">
+      <p className="text-xs text-[#6B6488] font-bold">
         {language === 'sw'
           ? '👆 Tumia mishale ya juu na chini kupanga hivi kwa mtiririko sahihi!'
           : '👆 Use the up and down arrows to arrange these in the correct sequence!'}

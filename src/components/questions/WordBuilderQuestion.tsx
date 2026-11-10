@@ -62,15 +62,15 @@ export const WordBuilderQuestion: React.FC<Props> = ({
     <div className="space-y-6">
       {/* Prompt */}
       <div className="space-y-1.5">
-        <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+        <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
           <VocabularyExplainer text={question.prompt} />
         </h3>
       </div>
 
       {/* Target Construction Line */}
-      <div className="p-4 md:p-5 rounded-3xl bg-slate-900 border-2 border-dashed border-emerald-500/50 min-h-[96px] flex flex-wrap items-center gap-2.5">
+      <div className="p-4 md:p-5 rounded-3xl bg-slate-900 border-2 border-dashed border-emerald-500/50 min-h-[96px] flex flex-wrap items-center gap-2.5 shadow-md">
         {selectedTokens.length === 0 ? (
-          <span className="text-sm text-gray-400 italic select-none">
+          <span className="text-sm text-slate-400 font-medium italic select-none">
             {language === 'sw' ? 'Bonyeza maneno hapa chini kuunda sentensi' : 'Tap words below to build your sentence'}
           </span>
         ) : (
@@ -95,7 +95,7 @@ export const WordBuilderQuestion: React.FC<Props> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="text-xs font-bold text-gray-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 cursor-pointer"
+            className="text-xs font-bold text-gray-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 cursor-pointer shadow-sm"
           >
             {language === 'sw' ? 'Anza Upya ↺' : 'Clear ↺'}
           </button>
@@ -104,7 +104,7 @@ export const WordBuilderQuestion: React.FC<Props> = ({
 
       {/* Available Scrambled Tiles */}
       <div className="space-y-2">
-        <span className="text-xs font-black text-gray-300 uppercase tracking-wider block">
+        <span className="text-xs font-black text-[#6B6488] uppercase tracking-wider block">
           {language === 'sw' ? 'Maneno Yanayopatikana:' : 'Available Words:'}
         </span>
         <div className="flex flex-wrap gap-3">
@@ -124,8 +124,8 @@ export const WordBuilderQuestion: React.FC<Props> = ({
                 onClick={() => handleAddToken(tok, idx)}
                 className={`px-5 py-3 rounded-2xl border-2 font-bold text-lg transition-all min-h-[56px] ${
                   isUsed
-                    ? 'border-slate-800 bg-slate-950/40 text-gray-600 opacity-30 cursor-not-allowed'
-                    : 'border-slate-700 bg-slate-900/95 hover:border-emerald-400 hover:bg-slate-800 text-white shadow-md cursor-pointer active:scale-95'
+                    ? 'border-slate-800 bg-slate-950/40 text-gray-600 opacity-30 cursor-not-allowed shadow-none'
+                    : 'border-slate-700 bg-slate-900/95 hover:border-emerald-400 hover:bg-slate-800 text-white shadow-md hover:shadow-lg cursor-pointer active:scale-95'
                 }`}
               >
                 {tok}

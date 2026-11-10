@@ -73,11 +73,9 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
 
       <h3
         className={
-          isG3 || isG4
-            ? 'text-xl md:text-2xl font-black text-[#1A1A2E] leading-snug font-display'
-            : isG5
-            ? 'text-xl md:text-2xl font-black text-[#1A1A1A] leading-snug uppercase font-display tracking-tight'
-            : 'text-xl md:text-2xl font-black text-[#161622] leading-snug font-display'
+          isG5
+            ? 'text-xl md:text-2xl font-black text-[#0D0D0D] leading-snug uppercase font-display tracking-tight'
+            : 'text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug font-display'
         }
       >
         <VocabularyExplainer text={question.prompt} />

@@ -62,12 +62,12 @@ export const NumberEntryQuestion: React.FC<Props> = ({
       {/* Question prompt & scenario */}
       <div className="space-y-2">
         {question.storyScenario && (
-          <div className="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-900/50 text-xs text-emerald-300 leading-relaxed flex items-start gap-2.5">
+          <div className="p-3.5 rounded-2xl bg-card border border-line text-xs text-[#1E1B4B] leading-relaxed flex items-start gap-2.5 shadow-sm">
             <span className="text-base shrink-0">📖</span>
             <p>{question.storyScenario}</p>
           </div>
         )}
-        <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+        <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
           <VocabularyExplainer text={question.prompt} />
         </h3>
       </div>

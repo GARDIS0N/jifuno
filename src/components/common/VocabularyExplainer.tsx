@@ -235,7 +235,7 @@ export const VocabularyExplainer: React.FC<Props> = ({ text, className = '' }) =
                 sound.playClick();
                 wordExplorerStore.open(term);
               }}
-              className="relative inline-block cursor-pointer border-b-2 border-dotted border-amber-400 text-amber-300 font-bold hover:bg-amber-400/20 px-1 py-0.5 rounded transition-colors group"
+              className="relative inline-block cursor-pointer border-b-2 border-dotted border-[#B45309] text-[#B45309] font-bold hover:bg-[#B45309]/10 px-1 py-0.5 rounded transition-colors group"
               title={`Tap to learn about "${term.word}"`}
               role="button"
               tabIndex={0}
@@ -249,7 +249,7 @@ export const VocabularyExplainer: React.FC<Props> = ({ text, className = '' }) =
               }}
             >
               {token}
-              <span className="hidden group-hover:inline-block ml-0.5 text-[10px] text-amber-400">
+              <span className="hidden group-hover:inline-block ml-0.5 text-[10px] text-[#B45309]">
                 💡
               </span>
             </span>

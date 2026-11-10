@@ -47,6 +47,14 @@ html[data-grade="3"] {
   --success: #00A84F;
   --error: #E0143C;
 
+  /* Quiz & High-Contrast Typography Tokens (WCAG 2.2 AA on light cream) */
+  --text-primary: #1E1B4B;
+  --text-on-dark: #FFFFFF;
+  --hint-bg: #FFF3C4;
+  --hint-border: #F5B301;
+  --hint-text: #92400E;
+  --highlight-keyword: #B45309;
+
   /* Learning Activity Tiles (Fully saturated) */
   --tile-1: #FF3D81; /* pink */
   --tile-2: #00C2A0; /* teal, Kiswahili always */
@@ -132,6 +140,14 @@ html[data-grade="4"] {
   --reward: #FFC400;
   --success: #00A84F;
   --error: #E0143C;
+
+  /* Quiz & High-Contrast Typography Tokens (WCAG 2.2 AA on light cream) */
+  --text-primary: #1E1B4B;
+  --text-on-dark: #FFFFFF;
+  --hint-bg: #FFF3C4;
+  --hint-border: #F5B301;
+  --hint-text: #92400E;
+  --highlight-keyword: #B45309;
   --background: #3A27B0; /* Deep indigo dusk */
   --surface: #4F3CD0;
   --card: #FFFFFF;
@@ -463,6 +479,12 @@ html[data-grade="6"] {
   --color-on-background: var(--on-background);
   --color-cta: var(--cta);
   --color-on-cta: var(--on-cta);
+  --color-text-primary: var(--text-primary);
+  --color-text-on-dark: var(--text-on-dark);
+  --color-hint-bg: var(--hint-bg);
+  --color-hint-border: var(--hint-border);
+  --color-hint-text: var(--hint-text);
+  --color-highlight-keyword: var(--highlight-keyword);
 
   --color-tile-1: var(--tile-1);
   --color-tile-2: var(--tile-2);
