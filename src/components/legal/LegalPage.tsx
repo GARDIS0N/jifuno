@@ -35,9 +35,9 @@ export const LegalPage: React.FC<LegalPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-gray-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-app-bg text-app-text flex flex-col justify-between selection:bg-app-primary selection:text-white">
       {/* Top Header */}
-      <header className="sticky top-0 z-40 border-b border-emerald-900/60 bg-slate-950/95 backdrop-blur-md px-4 sm:px-8 py-3.5 flex items-center justify-between">
+      <header className="sticky top-0 z-40 border-b border-app-line bg-app-card px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -45,19 +45,19 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               sound.playClick();
               onNavigate('app');
             }}
-            className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-xl shadow-lg shadow-emerald-950/60 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+            className="w-10 h-10 rounded-2xl bg-app-surface border border-app-line flex items-center justify-center text-xl shadow-sm hover:scale-105 active:scale-95 transition-all cursor-pointer"
             title="Return to Jifuno"
           >
             🇰🇪
           </button>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-lg font-black text-white tracking-tight">Jifuno</span>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+              <span className="text-lg font-black text-app-text tracking-tight">Jifuno</span>
+              <span className="text-[10px] bg-app-surface text-app-primary font-bold px-2 py-0.5 rounded-full border border-app-line">
                 CBC
               </span>
             </div>
-            <p className="text-[10px] text-emerald-400 font-medium">Child Safety & Compliance</p>
+            <p className="text-[10px] text-app-primary font-medium">Child Safety & Compliance</p>
           </div>
         </div>
 
@@ -70,7 +70,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               sound.playClick();
               setLang(l => (l === 'en' ? 'sw' : 'en'));
             }}
-            className="text-xs font-bold px-3 py-1.5 rounded-xl border border-amber-500/50 bg-amber-950/40 text-amber-300 hover:text-white transition-all cursor-pointer min-h-[38px]"
+            className="text-xs font-bold px-3 py-1.5 rounded-xl border border-app-line bg-app-surface text-app-text hover:bg-app-card transition-all cursor-pointer min-h-[38px]"
           >
             {lang === 'en' ? '🇰🇪 Kiswahili' : '🇬🇧 English'}
           </button>
@@ -81,7 +81,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
               sound.playClick();
               onNavigate('app');
             }}
-            className="text-xs font-bold px-3.5 py-1.5 rounded-xl border border-gray-700 hover:border-gray-500 text-gray-300 hover:text-white transition-all cursor-pointer min-h-[38px]"
+            className="text-xs font-bold px-3.5 py-1.5 rounded-xl border border-app-line bg-app-card hover:bg-app-surface text-app-text transition-all cursor-pointer min-h-[38px]"
           >
             ← Back to App
           </button>
@@ -89,7 +89,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({
       </header>
 
       {/* Nav Tabs */}
-      <div className="bg-slate-900/90 border-b border-emerald-950 px-4 sm:px-8 py-2.5 flex items-center justify-center gap-2 sm:gap-4 overflow-x-auto text-xs font-bold">
+      <div className="bg-app-surface border-b border-app-line px-4 sm:px-8 py-2.5 flex items-center justify-center gap-2 sm:gap-4 overflow-x-auto text-xs font-bold">
         <button
           type="button"
           onClick={() => {
@@ -98,8 +98,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           }}
           className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
             documentType === 'privacy'
-              ? 'bg-emerald-500 text-slate-950 shadow-md'
-              : 'text-gray-400 hover:text-white'
+              ? 'bg-app-primary text-white shadow-md'
+              : 'text-app-text-muted hover:text-app-text'
           }`}
         >
           🛡️ {lang === 'sw' ? 'Sera ya Faragha' : 'Privacy Policy'}
@@ -113,8 +113,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           }}
           className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
             documentType === 'terms'
-              ? 'bg-emerald-500 text-slate-950 shadow-md'
-              : 'text-gray-400 hover:text-white'
+              ? 'bg-app-primary text-white shadow-md'
+              : 'text-app-text-muted hover:text-app-text'
           }`}
         >
           📜 {lang === 'sw' ? 'Masharti ya Huduma' : 'Terms of Service'}
@@ -128,8 +128,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           }}
           className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
             documentType === 'delete-account'
-              ? 'bg-rose-500 text-white shadow-md'
-              : 'text-rose-400 hover:text-rose-300'
+              ? 'bg-error-soft border border-error-soft-border text-error-soft-text shadow-sm'
+              : 'text-error-soft-text hover:opacity-80'
           }`}
         >
           🗑️ {lang === 'sw' ? 'Futa Data ya Mtoto' : 'Delete Account / Data'}
@@ -143,17 +143,17 @@ export const LegalPage: React.FC<LegalPageProps> = ({
           /* DEDICATED DELETE ACCOUNT PUBLIC PAGE (GOOGLE PLAY & DPA)  */
           /* ========================================================= */
           <div className="space-y-6">
-            <div className="space-y-3 border-b border-rose-900/40 pb-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-950/80 border border-rose-500/40 text-rose-300 text-xs font-semibold">
+            <div className="space-y-3 border-b border-app-line pb-6">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-error-soft border border-error-soft-border text-error-soft-text text-xs font-semibold">
                 <span>🛡️</span>
                 <span>Kenya Data Protection Act 2019 (Section 40) & Google Play Compliance</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-app-text tracking-tight">
                 {lang === 'sw'
                   ? 'Kufuta Akaunti na Data ya Mwanafunzi'
                   : 'Account & Child Data Deletion Policy'}
               </h1>
-              <p className="text-sm sm:text-base text-gray-300 font-medium leading-relaxed">
+              <p className="text-sm sm:text-base text-app-text-muted font-medium leading-relaxed">
                 {lang === 'sw'
                   ? 'Wazazi na walezi wana haki kamili ya kufuta data yote ya mwanafunzi wakati wowote bila vizuizi.'
                   : 'Parents and guardians have the absolute right to delete all student records, quiz history, and contact details.'}
@@ -161,12 +161,12 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             </div>
 
             {/* In-App Deletion Instructions */}
-            <div className="p-6 rounded-3xl bg-slate-900 border-2 border-emerald-500/40 space-y-3 shadow-xl">
-              <h2 className="text-base font-black text-emerald-400 flex items-center gap-2">
+            <div className="p-6 rounded-3xl bg-app-card border border-app-line space-y-3 shadow-sm">
+              <h2 className="text-base font-black text-app-primary flex items-center gap-2">
                 <span>📱</span>
                 <span>{lang === 'sw' ? 'Njia ya 1: Kufuta Ndani ya Programu (Mara Moja)' : 'Method 1: Instant In-App Deletion'}</span>
               </h2>
-              <ol className="space-y-2 text-xs sm:text-sm text-gray-200 list-decimal list-inside leading-relaxed">
+              <ol className="space-y-2 text-xs sm:text-sm text-app-text list-decimal list-inside leading-relaxed">
                 <li>
                   {lang === 'sw'
                     ? 'Fungua Jifuno na ubofye tab ya "Mimi" (Me Profile) kwenye upau wa chini.'
@@ -196,24 +196,24 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             </div>
 
             {/* Email Request Option */}
-            <div className="p-6 rounded-3xl bg-slate-900 border-2 border-rose-500/40 space-y-3 shadow-xl">
-              <h2 className="text-base font-black text-rose-400 flex items-center gap-2">
+            <div className="p-6 rounded-3xl bg-app-card border border-app-line space-y-3 shadow-sm">
+              <h2 className="text-base font-black text-app-text flex items-center gap-2">
                 <span>✉️</span>
                 <span>{lang === 'sw' ? 'Njia ya 2: Ombi Kupitia Barua Pepe (Email Request)' : 'Method 2: Email Deletion Request'}</span>
               </h2>
-              <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+              <p className="text-xs sm:text-sm text-app-text-muted leading-relaxed">
                 {lang === 'sw'
                   ? 'Ikiwa huwezi kufungua programu au ungependa data ya familia ifutwe moja kwa moja na afisa wetu wa faragha:'
                   : 'If you have uninstalled the app or prefer assistance from our Data Protection Officer:'}
               </p>
-              <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-2 text-xs font-mono">
-                <p className="text-emerald-300">
+              <div className="p-4 rounded-2xl bg-app-surface border border-app-line space-y-2 text-xs font-mono">
+                <p className="text-app-primary">
                   To: <strong>{getLegalContactEmail()}</strong>
                 </p>
-                <p className="text-gray-300">
+                <p className="text-app-text">
                   Subject: <strong>Jifuno Data Deletion Request (Section 40 DPA)</strong>
                 </p>
-                <p className="text-gray-400 text-[11px]">
+                <p className="text-app-text-muted text-[11px]">
                   {lang === 'sw'
                     ? 'Taja nambari ya simu au barua pepe uliyotumia wakati wa usajili. Tutathibitisha na kufuta ndani ya saa 48.'
                     : 'Include the registered parent phone number or email address. We process requests within 48 hours.'}
@@ -222,11 +222,11 @@ export const LegalPage: React.FC<LegalPageProps> = ({
             </div>
 
             {/* Scope of Deleted Data */}
-            <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800 space-y-2 text-xs text-gray-400">
-              <span className="font-bold text-white block">
+            <div className="p-5 rounded-2xl bg-app-surface border border-app-line space-y-2 text-xs text-app-text-muted">
+              <span className="font-bold text-app-text block">
                 {lang === 'sw' ? 'Ni data gani itakayofutwa kabisa?' : 'What data is permanently deleted?'}
               </span>
-              <ul className="list-disc list-inside space-y-1 text-gray-300">
+              <ul className="list-disc list-inside space-y-1 text-app-text-muted">
                 <li>{lang === 'sw' ? 'Majina ya watoto, darasa, na picha za wanyama (avatars).' : 'Child learner nicknames, grade levels, and chosen avatars.'}</li>
                 <li>{lang === 'sw' ? 'Historia ya maswali yote, alama, XP, na sarafu.' : 'All quiz attempts, answers, XP, and coin balances.'}</li>
                 <li>{lang === 'sw' ? 'Nambari ya simu ya mzazi na barua pepe ya usajili.' : 'Parent contact phone numbers and registered email addresses.'}</li>

@@ -101,10 +101,19 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [typeFilter, setTypeFilter] = useState('ALL');
   const [searchQuestion, setSearchQuestion] = useState('');
+  const [debouncedSearchQuestion, setDebouncedSearchQuestion] = useState('');
   const [questionPage, setQuestionPage] = useState(1);
   const [selectedQuestions, setSelectedQuestions] = useState<string[]>([]);
   const [bulkStatus, setBulkStatus] = useState<ContentStatus>('PUBLISHED');
   const [loadingQuestions, setLoadingQuestions] = useState(false);
+
+  // Debounce search question input for smooth typing
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchQuestion(searchQuestion);
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchQuestion]);
 
   // Question Form Modal
   const [isQuestionModalOpen, setIsQuestionModalOpen] = useState(false);
@@ -677,7 +686,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     .filter(q => statusFilter === 'ALL' || q.contentStatus === statusFilter)
     .filter(q => typeFilter === 'ALL' || q.type === typeFilter)
     .filter(q => gradeFilter === 'ALL' || (q as any).gradeId === gradeFilter || q.id.toLowerCase().includes(gradeFilter.toLowerCase()) || q.subStrandId.toLowerCase().includes(gradeFilter.replace('grade-', 'g')))
-    .filter(q => !searchQuestion || q.prompt.toLowerCase().includes(searchQuestion.toLowerCase()) || q.id.toLowerCase().includes(searchQuestion.toLowerCase()));
+    .filter(q => !debouncedSearchQuestion || q.prompt.toLowerCase().includes(debouncedSearchQuestion.toLowerCase()) || q.id.toLowerCase().includes(debouncedSearchQuestion.toLowerCase()));
 
   const QUESTIONS_PER_PAGE = 30;
   const totalQuestionPages = Math.max(1, Math.ceil(filteredQuestions.length / QUESTIONS_PER_PAGE));
@@ -711,21 +720,21 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     });
 
   return (
-    <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+    <div className="w-full min-h-screen bg-app-bg text-app-text flex flex-col font-sans">
       {/* Top Dense Admin Header */}
-      <header className="sticky top-0 z-30 bg-slate-900 border-b border-slate-800 px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <header className="sticky top-0 z-30 bg-app-card border-b border-app-line px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-[#14532D] border border-emerald-500/40 flex items-center justify-center text-lg shadow">
+          <div className="w-8 h-8 rounded-lg bg-app-primary border border-app-line flex items-center justify-center text-lg shadow text-white">
             🦅
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-black text-white tracking-tight">Jifuno Admin Control</span>
-              <span className="text-[10px] bg-slate-800 text-[#FACC15] font-mono px-2 py-0.5 rounded border border-slate-700">
+              <span className="text-sm font-black text-app-text tracking-tight">Jifuno Admin Control</span>
+              <span className="text-[10px] bg-app-surface text-app-text font-mono px-2 py-0.5 rounded border border-app-line">
                 v1.2.0-cbe
               </span>
             </div>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-[11px] text-app-text-muted">
               Kenyan CBC Curriculum &amp; Operations Panel
             </span>
           </div>
@@ -733,16 +742,16 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
 
         {/* System Health Badge (get_system_health) */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1 rounded-xl text-xs">
+          <div className="flex items-center gap-2 bg-app-surface border border-app-line px-3 py-1 rounded-xl text-xs">
             <span className={`w-2.5 h-2.5 rounded-full ${
               systemHealth.status === 'HEALTHY' ? 'bg-emerald-400 animate-pulse' : systemHealth.status === 'DEGRADED' ? 'bg-amber-400' : 'bg-rose-500'
             }`} />
-            <span className="font-bold text-[11px] text-slate-300">
+            <span className="font-bold text-[11px] text-app-text">
               System: {systemHealth.status} ({systemHealth.latencyMs}ms)
             </span>
           </div>
 
-          <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-950/70 border border-purple-500/40 text-purple-300">
+          <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-app-primary/10 border border-app-line text-app-primary">
             {roleInfo?.role || 'Admin'}
           </span>
 
@@ -750,7 +759,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
             <button
               type="button"
               onClick={onSignOut}
-              className="text-xs font-bold px-3 py-1 rounded-lg bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-700/50 transition-all cursor-pointer flex items-center gap-1.5"
+              className="text-xs font-bold px-3 py-1 rounded-lg bg-app-surface hover:bg-error-soft text-app-text hover:text-error-soft-text border border-app-line hover:border-error-soft transition-all cursor-pointer flex items-center gap-1.5"
               title="Sign out of Admin Control"
             >
               <span>🚪</span>
@@ -762,32 +771,30 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
 
       {/* Action Toast Notification */}
       {actionToast && (
-        <div className="mx-4 md:mx-6 mt-3 p-3 rounded-xl text-xs font-bold bg-emerald-950/90 border border-emerald-500/60 text-emerald-200 flex items-center justify-between shadow-lg">
+        <div className="mx-4 md:mx-6 mt-3 p-3 rounded-xl text-xs font-bold bg-success-soft border border-app-line text-success-soft-text flex items-center justify-between shadow-lg">
           <div className="flex items-center gap-2">
             <span>✓</span>
             <span>{actionToast}</span>
           </div>
-          <button type="button" onClick={() => setActionToast(null)} className="text-emerald-300 hover:text-white cursor-pointer">✕</button>
+          <button type="button" onClick={() => setActionToast(null)} className="text-success-soft-text hover:opacity-80 cursor-pointer">✕</button>
         </div>
       )}
 
       {/* 42501 / Service Error Banner */}
       {errorNotice && (
-        <div className={`mx-4 md:mx-6 mt-3 p-3 rounded-xl text-xs font-semibold flex items-center justify-between ${
-          errorNotice.isAccessDenied ? 'bg-amber-950/80 border border-amber-600 text-amber-200' : 'bg-rose-950/80 border border-rose-600 text-rose-200'
-        }`}>
+        <div className={`mx-4 md:mx-6 mt-3 p-3 rounded-xl text-xs font-semibold flex items-center justify-between bg-error-soft border border-app-line text-error-soft-text`}>
           <div className="flex items-center gap-2">
             <span>🛡️</span>
             <span>{errorNotice.message}</span>
           </div>
-          <button type="button" onClick={() => setErrorNotice(null)} className="text-slate-400 hover:text-white cursor-pointer">✕</button>
+          <button type="button" onClick={() => setErrorNotice(null)} className="text-error-soft-text hover:opacity-80 cursor-pointer">✕</button>
         </div>
       )}
 
       {/* Main Admin Workspace (Sidebar + Dense Content) */}
       <div className="flex-1 flex flex-col md:flex-row">
         {/* Responsive Left / Top Nav */}
-        <nav className="w-full md:w-56 bg-slate-900/60 border-b md:border-b-0 md:border-r border-slate-800/80 p-2 flex md:flex-col gap-1 overflow-x-auto">
+        <nav className="w-full md:w-56 bg-app-surface/60 border-b md:border-b-0 md:border-r border-app-line p-2 flex md:flex-col gap-1 overflow-x-auto">
           {[
             { id: 'OVERVIEW' as const, label: 'Overview & DAU', icon: '📊' },
             { id: 'CONTENT' as const, label: 'Content Bank', icon: '📝' },
@@ -807,8 +814,8 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
               onClick={() => handleSelectSection(tab.id)}
               className={`shrink-0 md:w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all text-left cursor-pointer ${
                 activeSection === tab.id
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                  ? 'bg-app-primary text-white shadow-sm'
+                  : 'text-app-text-muted hover:bg-app-surface hover:text-app-text'
               }`}
             >
               <span>{tab.icon}</span>

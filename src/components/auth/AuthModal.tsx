@@ -183,14 +183,14 @@ export const AuthModal: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 animate-fade-in overflow-y-auto">
-      <div className="bg-slate-900 border-2 border-emerald-500/50 rounded-3xl p-6 w-full max-w-lg shadow-2xl space-y-5 my-6">
+      <div className="bg-app-card border border-app-line rounded-3xl p-6 w-full max-w-lg shadow-2xl space-y-5 my-6 text-app-text">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-emerald-900/60 pb-3">
+        <div className="flex items-center justify-between border-b border-app-line pb-3">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-6 h-6 text-emerald-400" aria-hidden="true" />
+            <BookOpen className="w-6 h-6 text-app-primary" aria-hidden="true" />
             <div>
-              <h3 className="text-lg font-black text-white">Welcome to Jifuno</h3>
-              <p className="text-xs text-emerald-400">Learn. Play. Level Up.</p>
+              <h3 className="text-lg font-black text-app-text">Welcome to Jifuno</h3>
+              <p className="text-xs text-app-primary font-bold">Learn. Play. Level Up.</p>
             </div>
           </div>
           <button
@@ -200,19 +200,19 @@ export const AuthModal: React.FC<Props> = ({
               onClose();
             }}
             aria-label="Close"
-            className="text-gray-400 hover:text-white font-bold"
+            className="text-app-text-muted hover:text-app-text font-bold"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Tab switch */}
-        <div className="flex items-center gap-2 p-1 bg-slate-950 rounded-2xl border border-emerald-950">
+        <div className="flex items-center gap-2 p-1 bg-app-surface rounded-2xl border border-app-line">
           <button
             type="button"
             onClick={() => setMode('LOGIN')}
             className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'LOGIN' ? 'bg-emerald-600 text-white' : 'text-gray-400 hover:text-white'
+              mode === 'LOGIN' ? 'bg-app-primary text-white shadow-sm' : 'text-app-text-muted hover:text-app-text'
             }`}
           >
             Log In
@@ -221,7 +221,7 @@ export const AuthModal: React.FC<Props> = ({
             type="button"
             onClick={() => setMode('REGISTER')}
             className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${
-              mode === 'REGISTER' ? 'bg-emerald-600 text-white' : 'text-gray-400 hover:text-white'
+              mode === 'REGISTER' ? 'bg-app-primary text-white shadow-sm' : 'text-app-text-muted hover:text-app-text'
             }`}
           >
             New Student Sign Up
@@ -231,7 +231,7 @@ export const AuthModal: React.FC<Props> = ({
               type="button"
               onClick={() => setMode('QUICK_SWITCH')}
               className={`flex-1 py-2 rounded-xl text-xs font-bold transition-all ${
-                mode === 'QUICK_SWITCH' ? 'bg-emerald-600 text-white' : 'text-gray-400 hover:text-white'
+                mode === 'QUICK_SWITCH' ? 'bg-app-primary text-white shadow-sm' : 'text-app-text-muted hover:text-app-text'
               }`}
             >
               Demo Accounts
@@ -240,7 +240,7 @@ export const AuthModal: React.FC<Props> = ({
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-rose-950/80 border border-rose-500 text-rose-200 text-xs text-center font-bold">
+          <div className="p-3 rounded-xl bg-error-soft border border-app-line text-error-soft-text text-xs text-center font-bold">
             {errorMsg}
           </div>
         )}
@@ -248,7 +248,7 @@ export const AuthModal: React.FC<Props> = ({
         {/* Mode 1: Quick Role Switcher for Test / Demo */}
         {DEMO_MODE_ENABLED && mode === 'QUICK_SWITCH' && (
           <div className="space-y-3">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-app-text-muted">
               Select any pre-configured Kenyan CBE demo persona to test that role's complete experience:
             </p>
 
@@ -259,15 +259,15 @@ export const AuthModal: React.FC<Props> = ({
                 onClick={() => handleQuickSwitch('STUDENT')}
                 className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-3 ${
                   currentUser?.role === 'STUDENT'
-                    ? 'border-emerald-400 bg-emerald-950/80 ring-2 ring-emerald-400/40'
-                    : 'border-slate-800 bg-slate-950/60 hover:border-emerald-700'
+                    ? 'border-app-primary bg-app-primary/10 ring-2 ring-app-primary/30'
+                    : 'border-app-line bg-app-surface/60 hover:border-app-primary'
                 }`}
               >
                 <span className="text-3xl">🐆</span>
                 <div>
-                  <h4 className="text-xs font-black text-white">Amina Kiprono</h4>
-                  <span className="text-[10px] text-emerald-400 font-bold block">STUDENT • Grade 4</span>
-                  <span className="text-[10px] text-gray-400">Simba Academy, Nakuru</span>
+                  <h4 className="text-xs font-black text-app-text">Amina Kiprono</h4>
+                  <span className="text-[10px] text-app-primary font-bold block">STUDENT • Grade 4</span>
+                  <span className="text-[10px] text-app-text-muted">Simba Academy, Nakuru</span>
                 </div>
               </button>
 
@@ -277,15 +277,15 @@ export const AuthModal: React.FC<Props> = ({
                 onClick={() => handleQuickSwitch('PARENT')}
                 className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-3 ${
                   currentUser?.role === 'PARENT'
-                    ? 'border-teal-400 bg-teal-950/80 ring-2 ring-teal-400/40'
-                    : 'border-slate-800 bg-slate-950/60 hover:border-teal-700'
+                    ? 'border-app-primary bg-app-primary/10 ring-2 ring-app-primary/30'
+                    : 'border-app-line bg-app-surface/60 hover:border-app-primary'
                 }`}
               >
                 <span className="text-3xl">🦉</span>
                 <div>
-                  <h4 className="text-xs font-black text-white">Mama Amina</h4>
-                  <span className="text-[10px] text-teal-400 font-bold block">PARENT PORTAL</span>
-                  <span className="text-[10px] text-gray-400">Home coaching & progress</span>
+                  <h4 className="text-xs font-black text-app-text">Mama Amina</h4>
+                  <span className="text-[10px] text-app-primary font-bold block">PARENT PORTAL</span>
+                  <span className="text-[10px] text-app-text-muted">Home coaching & progress</span>
                 </div>
               </button>
 
@@ -295,15 +295,15 @@ export const AuthModal: React.FC<Props> = ({
                 onClick={() => handleQuickSwitch('TEACHER')}
                 className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-3 ${
                   currentUser?.role === 'TEACHER'
-                    ? 'border-blue-400 bg-blue-950/80 ring-2 ring-blue-400/40'
-                    : 'border-slate-800 bg-slate-950/60 hover:border-blue-700'
+                    ? 'border-app-primary bg-app-primary/10 ring-2 ring-app-primary/30'
+                    : 'border-app-line bg-app-surface/60 hover:border-app-primary'
                 }`}
               >
                 <span className="text-3xl">🦁</span>
                 <div>
-                  <h4 className="text-xs font-black text-white">Mwalimu Ochieng</h4>
-                  <span className="text-[10px] text-blue-400 font-bold block">TEACHER PORTAL</span>
-                  <span className="text-[10px] text-gray-400">Grade 4 Simba Champions</span>
+                  <h4 className="text-xs font-black text-app-text">Mwalimu Ochieng</h4>
+                  <span className="text-[10px] text-app-primary font-bold block">TEACHER PORTAL</span>
+                  <span className="text-[10px] text-app-text-muted">Grade 4 Simba Champions</span>
                 </div>
               </button>
 
@@ -313,21 +313,21 @@ export const AuthModal: React.FC<Props> = ({
                 onClick={() => handleQuickSwitch('ADMIN')}
                 className={`p-4 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-3 ${
                   currentUser?.role === 'ADMIN'
-                    ? 'border-purple-400 bg-purple-950/80 ring-2 ring-purple-400/40'
-                    : 'border-slate-800 bg-slate-950/60 hover:border-purple-700'
+                    ? 'border-app-primary bg-app-primary/10 ring-2 ring-app-primary/30'
+                    : 'border-app-line bg-app-surface/60 hover:border-app-primary'
                 }`}
               >
                 <span className="text-3xl">🦅</span>
                 <div>
-                  <h4 className="text-xs font-black text-white">CBE Admin Wanjala</h4>
-                  <span className="text-[10px] text-purple-400 font-bold block">CONTENT ADMIN</span>
-                  <span className="text-[10px] text-gray-400">Curriculum approval pipeline</span>
+                  <h4 className="text-xs font-black text-app-text">CBE Admin Wanjala</h4>
+                  <span className="text-[10px] text-app-primary font-bold block">CONTENT ADMIN</span>
+                  <span className="text-[10px] text-app-text-muted">Curriculum approval pipeline</span>
                 </div>
               </button>
             </div>
 
             {currentUser && onLogout && (
-              <div className="pt-3 border-t border-slate-800">
+              <div className="pt-3 border-t border-app-line">
                 <button
                   type="button"
                   onClick={() => {
@@ -335,7 +335,7 @@ export const AuthModal: React.FC<Props> = ({
                     onLogout();
                     onClose();
                   }}
-                  className="w-full py-2.5 rounded-xl border border-rose-500/40 hover:bg-rose-950/40 text-rose-300 font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 rounded-xl border border-error-soft hover:bg-error-soft/30 text-error-soft-text font-bold text-xs transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <LogOut className="w-4 h-4" aria-hidden="true" />
                   <span>Log Out to Welcome Screen / Ondoka</span>
@@ -349,36 +349,36 @@ export const AuthModal: React.FC<Props> = ({
         {mode === 'REGISTER' && (
           <form onSubmit={handleRegister} className="space-y-3.5">
             <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Student Full Name</label>
+              <label className="text-xs text-app-text font-bold block mb-1">Student Full Name</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Juma Mwangi"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs focus:outline-none focus:border-emerald-400"
+                className="w-full bg-app-surface border border-app-line rounded-xl p-2.5 text-app-text text-xs focus:outline-none focus:border-app-primary"
               />
             </div>
 
             <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Email / Parent Contact</label>
+              <label className="text-xs text-app-text font-bold block mb-1">Email / Parent Contact</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. juma@jifuno.ke"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs focus:outline-none focus:border-emerald-400"
+                className="w-full bg-app-surface border border-app-line rounded-xl p-2.5 text-app-text text-xs focus:outline-none focus:border-app-primary"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs text-gray-300 font-bold">Password / PIN (min 6 characters)</label>
+                <label className="text-xs text-app-text font-bold">Password / PIN (min 6 characters)</label>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[10px] text-emerald-400 hover:underline cursor-pointer"
+                  className="text-[10px] text-app-primary hover:underline cursor-pointer"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
@@ -389,17 +389,17 @@ export const AuthModal: React.FC<Props> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Create a password or 6-digit PIN"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs focus:outline-none focus:border-emerald-400"
+                className="w-full bg-app-surface border border-app-line rounded-xl p-2.5 text-app-text text-xs focus:outline-none focus:border-app-primary"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs text-gray-300 font-bold block mb-1">Select Grade</label>
+                <label className="text-xs text-app-text font-bold block mb-1">Select Grade</label>
                 <select
                   value={gradeId}
                   onChange={(e) => setGradeId(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs"
+                  className="w-full bg-app-surface border border-app-line rounded-xl p-2.5 text-app-text text-xs"
                 >
                   {grades.map(g => (
                     <option key={g.id} value={g.id}>{g.name}</option>
@@ -408,11 +408,11 @@ export const AuthModal: React.FC<Props> = ({
               </div>
 
               <div>
-                <label className="text-xs text-gray-300 font-bold block mb-1">Kenyan County</label>
+                <label className="text-xs text-app-text font-bold block mb-1">Kenyan County</label>
                 <select
                   value={county}
                   onChange={(e) => setCounty(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs"
+                  className="w-full bg-app-surface border border-app-line rounded-xl p-2.5 text-app-text text-xs"
                 >
                   {KENYAN_COUNTIES.map(c => (
                     <option key={c} value={c}>{c}</option>
@@ -422,19 +422,19 @@ export const AuthModal: React.FC<Props> = ({
             </div>
 
             <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">School Name</label>
+              <label className="text-xs text-app-text font-bold block mb-1">School Name</label>
               <input
                 type="text"
                 value={schoolName}
                 onChange={(e) => setSchoolName(e.target.value)}
                 placeholder="e.g. Nairobi Primary School"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-white text-xs"
+                className="w-full bg-app-surface border border-app-line rounded-xl p-2.5 text-app-text text-xs"
               />
             </div>
 
             {/* Choose Avatar */}
             <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1.5">Choose Your Mascot Avatar</label>
+              <label className="text-xs text-app-text font-bold block mb-1.5">Choose Your Mascot Avatar</label>
               <div className="flex items-center gap-2 overflow-x-auto pb-1">
                 {Object.values(AVATARS).map(av => (
                   <button
@@ -443,8 +443,8 @@ export const AuthModal: React.FC<Props> = ({
                     onClick={() => setSelectedAvatar(av.id)}
                     className={`w-11 h-11 rounded-xl flex items-center justify-center text-xl shrink-0 transition-all ${
                       selectedAvatar === av.id
-                        ? 'border-2 border-amber-400 bg-amber-500/20 scale-110 shadow-md'
-                        : 'border border-slate-700 bg-slate-950 opacity-60 hover:opacity-100'
+                        ? 'border-2 border-app-primary bg-app-primary/20 scale-110 shadow-md'
+                        : 'border border-app-line bg-app-surface opacity-75 hover:opacity-100'
                     }`}
                   >
                     {av.emoji}
@@ -461,9 +461,9 @@ export const AuthModal: React.FC<Props> = ({
                   required
                   checked={agreedToTerms}
                   onChange={e => setAgreedToTerms(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded border-emerald-800 bg-slate-950 text-emerald-500 focus:ring-emerald-400 focus:ring-offset-slate-900 cursor-pointer accent-emerald-500 shrink-0"
+                  className="mt-0.5 w-4 h-4 rounded border-app-line bg-app-surface text-app-primary focus:ring-app-primary cursor-pointer accent-app-primary shrink-0"
                 />
-                <span className="text-[11px] leading-relaxed text-gray-300">
+                <span className="text-[11px] leading-relaxed text-app-text-muted">
                   I am a parent or guardian, or I have my parent or guardian&apos;s permission, and I agree to the{' '}
                   <button
                     type="button"
@@ -474,7 +474,7 @@ export const AuthModal: React.FC<Props> = ({
                       if (onNavigateLegal) onNavigateLegal('terms');
                       else window.location.href = '/terms';
                     }}
-                    className="text-emerald-400 hover:text-emerald-300 underline font-semibold cursor-pointer inline"
+                    className="text-app-primary hover:underline font-semibold cursor-pointer inline"
                   >
                     Terms of Service
                   </button>{' '}
@@ -488,7 +488,7 @@ export const AuthModal: React.FC<Props> = ({
                       if (onNavigateLegal) onNavigateLegal('privacy');
                       else window.location.href = '/privacy';
                     }}
-                    className="text-emerald-400 hover:text-emerald-300 underline font-semibold cursor-pointer inline"
+                    className="text-app-primary hover:underline font-semibold cursor-pointer inline"
                   >
                     Privacy Policy
                   </button>.
@@ -499,7 +499,7 @@ export const AuthModal: React.FC<Props> = ({
             <button
               type="submit"
               disabled={loading || !agreedToTerms}
-              className="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3.5 rounded-2xl bg-app-primary hover:opacity-90 text-white font-black text-sm shadow-xl transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Create my account
             </button>
@@ -523,24 +523,24 @@ export const AuthModal: React.FC<Props> = ({
         {mode === 'LOGIN' && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="text-xs text-gray-300 font-bold block mb-1">Account Email</label>
+              <label className="text-xs text-app-text font-bold block mb-1">Account Email</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. amina@jifuno.ke"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white text-xs focus:outline-none focus:border-emerald-400"
+                className="w-full bg-app-surface border border-app-line rounded-xl p-3 text-app-text text-xs focus:outline-none focus:border-app-primary"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs text-gray-300 font-bold">Password / PIN</label>
+                <label className="text-xs text-app-text font-bold">Password / PIN</label>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-[10px] text-emerald-400 hover:underline cursor-pointer"
+                  className="text-[10px] text-app-primary hover:underline cursor-pointer"
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
@@ -550,14 +550,14 @@ export const AuthModal: React.FC<Props> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password or PIN"
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white text-xs focus:outline-none focus:border-emerald-400"
+                className="w-full bg-app-surface border border-app-line rounded-xl p-3 text-app-text text-xs focus:outline-none focus:border-app-primary"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm shadow-xl transition-all cursor-pointer"
+              className="w-full py-3.5 rounded-2xl bg-app-primary hover:opacity-90 text-white font-black text-sm shadow-xl transition-all cursor-pointer"
             >
               Log in
             </button>
@@ -568,7 +568,7 @@ export const AuthModal: React.FC<Props> = ({
                 setErrorMsg(null);
                 setMode('RESET');
               }}
-              className="block mx-auto text-xs text-emerald-400 hover:underline cursor-pointer"
+              className="block mx-auto text-xs text-app-primary hover:underline cursor-pointer"
             >
               Forgot password?
             </button>
@@ -576,14 +576,14 @@ export const AuthModal: React.FC<Props> = ({
         )}
 
         {onOpenLoginPage && (
-          <div className="pt-2 border-t border-slate-800 text-center space-y-2">
+          <div className="pt-2 border-t border-app-line text-center space-y-2">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onOpenLoginPage();
               }}
-              className="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center justify-center gap-1.5 mx-auto cursor-pointer hover:underline"
+              className="text-xs font-bold text-app-primary hover:opacity-90 flex items-center justify-center gap-1.5 mx-auto cursor-pointer hover:underline"
             >
               <KeyRound className="w-4 h-4" aria-hidden="true" />
               <span>Open the full log in page</span>
@@ -593,7 +593,7 @@ export const AuthModal: React.FC<Props> = ({
         )}
 
         {/* Legal links footer */}
-        <div className="flex items-center justify-center gap-3 text-[11px] text-gray-400 pt-1 border-t border-slate-800/80">
+        <div className="flex items-center justify-center gap-3 text-[11px] text-app-text-muted pt-1 border-t border-app-line">
           <button
             type="button"
             onClick={() => {
@@ -602,7 +602,7 @@ export const AuthModal: React.FC<Props> = ({
               if (onNavigateLegal) onNavigateLegal('privacy');
               else window.location.href = '/privacy';
             }}
-            className="hover:text-emerald-400 underline cursor-pointer"
+            className="hover:text-app-primary underline cursor-pointer"
           >
             Privacy Policy
           </button>
@@ -615,7 +615,7 @@ export const AuthModal: React.FC<Props> = ({
               if (onNavigateLegal) onNavigateLegal('terms');
               else window.location.href = '/terms';
             }}
-            className="hover:text-emerald-400 underline cursor-pointer"
+            className="hover:text-app-primary underline cursor-pointer"
           >
             Terms of Service
           </button>

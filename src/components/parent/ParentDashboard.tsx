@@ -234,11 +234,11 @@ export const ParentDashboard: React.FC = () => {
   }
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-5 pb-16 font-sans text-slate-800">
+    <div className="w-full max-w-4xl mx-auto space-y-5 pb-16 font-sans text-app-text">
       {/* 42501 Access Denied Banner or Friendly Notice */}
       {errorNotice && (
         <div className={`p-4 rounded-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 ${
-          errorNotice.isAccessDenied ? 'bg-amber-100 text-amber-900 border-2 border-amber-300' : 'bg-rose-100 text-rose-900 border border-rose-300'
+          errorNotice.isAccessDenied ? 'bg-reward-soft text-reward-soft-text border border-reward-soft-border' : 'bg-error-soft text-error-soft-text border border-error-soft-border'
         }`}>
           <div className="flex items-center gap-2">
             <span>{errorNotice.isAccessDenied ? '🛡️' : '⚠️'}</span>
@@ -247,28 +247,28 @@ export const ParentDashboard: React.FC = () => {
           <button
             type="button"
             onClick={() => setErrorNotice(null)}
-            className="text-slate-500 hover:text-slate-800 text-lg leading-none cursor-pointer"
+            className="text-app-text-muted hover:text-app-text text-lg leading-none cursor-pointer"
           >
             ×
           </button>
         </div>
       )}
 
-      {/* Header & Child Switcher (Green & Gold Kenyan Brand) */}
-      <div className="bg-white border-2 border-emerald-500/20 rounded-3xl p-5 shadow-sm space-y-4">
+      {/* Header & Child Switcher */}
+      <div className="bg-app-card border border-app-line rounded-3xl p-5 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-amber-400 flex items-center justify-center text-2xl shadow-md">
+            <div className="w-12 h-12 rounded-2xl bg-app-surface border border-app-line flex items-center justify-center text-2xl shadow-sm">
               👨‍👩‍👧
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-black text-slate-900">Jifuno Parent Portal</h1>
-                <span className="text-[10px] bg-amber-100 text-amber-800 font-extrabold px-2 py-0.5 rounded-full border border-amber-300">
+                <h1 className="text-xl font-black text-app-text">Jifuno Parent Portal</h1>
+                <span className="text-[10px] bg-app-surface text-app-primary font-extrabold px-2 py-0.5 rounded-full border border-app-line">
                   CBC GRADES 3-6
                 </span>
               </div>
-              <p className="text-xs text-slate-500 font-medium">
+              <p className="text-xs text-app-text-muted font-medium">
                 Simple, transparent CBE insights for Kenyan parents
               </p>
             </div>
@@ -276,7 +276,7 @@ export const ParentDashboard: React.FC = () => {
 
           {/* Child Switcher Pills */}
           {children.length > 0 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto p-1 bg-slate-100 rounded-2xl">
+            <div className="flex items-center gap-1.5 overflow-x-auto p-1 bg-app-surface rounded-2xl border border-app-line">
               {children.map((c, idx) => (
                 <button
                   key={c.student.id}
@@ -287,8 +287,8 @@ export const ParentDashboard: React.FC = () => {
                   }}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     idx === selectedChildIdx
-                      ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-app-primary text-white shadow-sm'
+                      : 'text-app-text-muted hover:text-app-text'
                   }`}
                 >
                   <span>{getAvatar(c.student.avatar).emoji}</span>
@@ -300,7 +300,7 @@ export const ParentDashboard: React.FC = () => {
         </div>
 
         {/* Navigation Tabs (Mobile-first light pill bar) */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 border-t border-slate-100">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-1 border-t border-app-line">
           {[
             { id: 'HOME' as const, label: 'Home', icon: '🏠' },
             { id: 'SUBJECTS' as const, label: 'Subjects', icon: '📊' },
@@ -319,8 +319,8 @@ export const ParentDashboard: React.FC = () => {
               }}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-amber-400 text-slate-950 font-black shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  ? 'bg-app-primary text-white font-black shadow-sm'
+                  : 'text-app-text-muted hover:bg-app-surface hover:text-app-text'
               }`}
             >
               <span>{tab.icon}</span>
@@ -332,16 +332,16 @@ export const ParentDashboard: React.FC = () => {
 
       {/* Empty State when no child linked */}
       {children.length === 0 && activeTab !== 'LINK' && (
-        <div className="bg-white border-2 border-dashed border-amber-300 rounded-3xl p-10 text-center space-y-4">
+        <div className="bg-app-card border-2 border-dashed border-app-line rounded-3xl p-10 text-center space-y-4">
           <div className="text-5xl">🧒</div>
-          <h2 className="text-lg font-black text-slate-800">No Child Linked Yet</h2>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <h2 className="text-lg font-black text-app-text">No Child Linked Yet</h2>
+          <p className="text-xs text-app-text-muted max-w-sm mx-auto">
             Connect your child's Jifuno account to view their real CBC progress, set daily screen time limits, and create family rewards!
           </p>
           <button
             type="button"
             onClick={() => setActiveTab('LINK')}
-            className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer shadow-md"
+            className="px-5 py-2.5 rounded-2xl bg-app-primary hover:bg-app-primary-hover text-white font-bold text-xs cursor-pointer shadow-md"
           >
             Link a Child Now 🔗
           </button>
@@ -351,35 +351,35 @@ export const ParentDashboard: React.FC = () => {
       {/* 1. HOME TAB: Big Number Cards (Under 10 Seconds) */}
       {activeTab === 'HOME' && activeChild && (
         <div className="space-y-4">
-          <div className="bg-gradient-to-r from-emerald-500/10 via-amber-500/10 to-transparent p-4 rounded-2xl border border-emerald-500/20 flex items-center justify-between">
+          <div className="bg-app-surface p-4 rounded-2xl border border-app-line flex items-center justify-between">
             <div>
-              <span className="text-[10px] font-black uppercase text-emerald-800 tracking-wider">Learner Overview</span>
-              <h2 className="text-base font-black text-slate-900">{activeChild.student.fullName} ({activeChild.student.gradeId.replace('grade-', 'Grade ')})</h2>
+              <span className="text-[10px] font-black uppercase text-app-primary tracking-wider">Learner Overview</span>
+              <h2 className="text-base font-black text-app-text">{activeChild.student.fullName} ({activeChild.student.gradeId.replace('grade-', 'Grade ')})</h2>
             </div>
             <span className="text-2xl">{getAvatar(activeChild.student.avatar).emoji}</span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             {/* 1. Minutes */}
-            <div className="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm text-center">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">This Week</span>
-              <div className="text-3xl font-black text-emerald-600 my-1">{activeChild.totalStudyMinutes}m</div>
-              <span className="text-[11px] font-medium text-slate-600">Learning Time</span>
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-app-text-muted uppercase">This Week</span>
+              <div className="text-3xl font-black text-app-primary my-1">{activeChild.totalStudyMinutes}m</div>
+              <span className="text-[11px] font-medium text-app-text-muted">Learning Time</span>
             </div>
 
             {/* 2. Lessons */}
-            <div className="bg-white border border-amber-100 rounded-2xl p-4 shadow-sm text-center">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Quests</span>
-              <div className="text-3xl font-black text-amber-500 my-1">
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-app-text-muted uppercase">Quests</span>
+              <div className="text-3xl font-black text-app-primary my-1">
                 {activeChild.student.completedMissionIds?.length || activeChild.recentSessions?.length || (subjectProgress.length > 0 ? subjectProgress.length : 0)}
               </div>
-              <span className="text-[11px] font-medium text-slate-600">Lessons Done</span>
+              <span className="text-[11px] font-medium text-app-text-muted">Lessons Done</span>
             </div>
 
             {/* 3. Accuracy */}
-            <div className="bg-white border border-teal-100 rounded-2xl p-4 shadow-sm text-center">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Accuracy</span>
-              <div className="text-3xl font-black text-teal-600 my-1">
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-app-text-muted uppercase">Accuracy</span>
+              <div className="text-3xl font-black text-app-primary my-1">
                 {subjectProgress.length > 0
                   ? `${Math.round(subjectProgress.reduce((sum, s) => sum + s.progressPct, 0) / subjectProgress.length)}%`
                   : weeklySummary?.accuracy_percentage
@@ -388,30 +388,30 @@ export const ParentDashboard: React.FC = () => {
                       ? `${weeklySummary.average_accuracy_pct}%`
                       : '0%'}
               </div>
-              <span className="text-[11px] font-medium text-slate-600">Concept Mastery</span>
+              <span className="text-[11px] font-medium text-app-text-muted">Concept Mastery</span>
             </div>
 
             {/* 4. Streak */}
-            <div className="bg-white border border-orange-100 rounded-2xl p-4 shadow-sm text-center">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Streak</span>
-              <div className="text-3xl font-black text-orange-500 my-1">🔥 {activeChild.student.streakDays}</div>
-              <span className="text-[11px] font-medium text-slate-600">Days Active</span>
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm text-center">
+              <span className="text-[10px] font-bold text-app-text-muted uppercase">Streak</span>
+              <div className="text-3xl font-black text-app-primary my-1">🔥 {activeChild.student.streakDays}</div>
+              <span className="text-[11px] font-medium text-app-text-muted">Days Active</span>
             </div>
 
             {/* 5. XP */}
-            <div className="bg-white border border-yellow-100 rounded-2xl p-4 shadow-sm text-center col-span-2 sm:col-span-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase">Points</span>
-              <div className="text-3xl font-black text-amber-600 my-1">⭐ {activeChild.student.xp}</div>
-              <span className="text-[11px] font-medium text-slate-600">Total XP</span>
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm text-center col-span-2 sm:col-span-1">
+              <span className="text-[10px] font-bold text-app-text-muted uppercase">Points</span>
+              <div className="text-3xl font-black text-app-primary my-1">⭐ {activeChild.student.xp}</div>
+              <span className="text-[11px] font-medium text-app-text-muted">Total XP</span>
             </div>
           </div>
 
           {/* Plain Language Weekly Insight Card */}
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+          <div className="bg-app-surface border border-app-line rounded-2xl p-4 flex items-start gap-3">
             <span className="text-2xl mt-0.5">💡</span>
             <div className="space-y-1">
-              <h3 className="text-xs font-bold text-amber-900">Parenting CBC Tip for this Week</h3>
-              <p className="text-xs text-amber-800 leading-relaxed">
+              <h3 className="text-xs font-bold text-app-text">Parenting CBC Tip for this Week</h3>
+              <p className="text-xs text-app-text-muted leading-relaxed">
                 {subjectProgress.find(s => s.needsPractice && s.needsPracticeTip)?.needsPracticeTip ||
                   weeklySummaries[0]?.parent_action_tip ||
                   (weeklySummary?.growth_areas?.length
@@ -427,41 +427,41 @@ export const ParentDashboard: React.FC = () => {
       {activeTab === 'SUBJECTS' && activeChild && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-black text-slate-900">Subject Competency Progress</h2>
-            <span className="text-xs text-slate-500 font-semibold">CBC Curriculum Aligned</span>
+            <h2 className="text-base font-black text-app-text">Subject Competency Progress</h2>
+            <span className="text-xs text-app-text-muted font-semibold">CBC Curriculum Aligned</span>
           </div>
 
           {loadingSubjectProgress ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {[1, 2, 3, 4].map(i => (
-                <div key={i} className="h-28 bg-slate-100 rounded-2xl animate-pulse" />
+                <div key={i} className="h-28 bg-app-surface rounded-2xl animate-pulse" />
               ))}
             </div>
           ) : subjectProgress.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {subjectProgress.map((subj) => (
-                <div key={subj.subjectId} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+                <div key={subj.subjectId} className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <span className="text-xl">{subj.icon || '📚'}</span>
-                      <span className="text-xs font-bold text-slate-800">{subj.subjectName}</span>
+                      <span className="text-xs font-bold text-app-text">{subj.subjectName}</span>
                     </div>
-                    <span className={`text-xs font-black ${subj.needsPractice ? 'text-amber-600' : 'text-emerald-600'}`}>
+                    <span className={`text-xs font-black ${subj.needsPractice ? 'text-reward-soft-text' : 'text-success-soft-text'}`}>
                       {subj.progressPct}%
                     </span>
                   </div>
 
                   {/* Progress bar */}
-                  <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                  <div className="w-full bg-app-surface rounded-full h-2.5 overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${subj.needsPractice ? 'bg-gradient-to-r from-amber-400 to-amber-600' : 'bg-gradient-to-r from-emerald-400 to-emerald-600'}`}
+                      className={`h-full rounded-full ${subj.needsPractice ? 'bg-reward' : 'bg-success'}`}
                       style={{ width: `${Math.min(100, Math.max(0, subj.progressPct))}%` }}
                     />
                   </div>
 
                   {/* Needs Practice Tip */}
                   {subj.needsPractice && (
-                    <div className="bg-rose-50 border border-rose-200 rounded-xl p-2.5 flex items-start gap-2 text-rose-900">
+                    <div className="bg-reward-soft border border-reward-soft-border rounded-xl p-2.5 flex items-start gap-2 text-reward-soft-text">
                       <span className="text-sm">⚠️</span>
                       <div className="text-[11px] leading-tight">
                         <strong className="font-bold">Needs practice: </strong>
@@ -473,10 +473,10 @@ export const ParentDashboard: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2">
+            <div className="bg-app-card border border-app-line rounded-2xl p-8 text-center space-y-2">
               <span className="text-3xl">📚</span>
-              <p className="text-xs font-bold text-slate-700">No subject progress recorded yet.</p>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-xs font-bold text-app-text">No subject progress recorded yet.</p>
+              <p className="text-[11px] text-app-text-muted">
                 Once {activeChild.student.fullName} begins learning sessions, their CBC subject mastery will appear here.
               </p>
             </div>
@@ -488,25 +488,25 @@ export const ParentDashboard: React.FC = () => {
       {activeTab === 'REPORTS' && activeChild && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-black text-slate-900">Weekly Learning Summaries</h2>
-            <span className="text-xs text-slate-500 font-semibold">from weekly_learner_summaries</span>
+            <h2 className="text-base font-black text-app-text">Weekly Learning Summaries</h2>
+            <span className="text-xs text-app-text-muted font-semibold">from weekly_learner_summaries</span>
           </div>
 
           {/* Weekly Learning Summary UI card */}
           {weeklySummary && (
-            <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-4 shadow-sm space-y-3">
+            <div className="bg-app-surface border border-app-line rounded-2xl p-4 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-black text-emerald-950">Weekly Learning Summary</h3>
-                <span className="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
+                <h3 className="text-sm font-black text-app-text">Weekly Learning Summary</h3>
+                <span className="text-xs font-bold bg-app-primary text-white px-2.5 py-0.5 rounded-full">
                   🎯 {weeklySummary.accuracy_percentage || weeklySummary.average_accuracy_pct || 85}% accuracy
                 </span>
               </div>
-              <p className="text-xs text-emerald-800">
+              <p className="text-xs text-app-text-muted">
                 Study Time: {weeklySummary.study_minutes || weeklySummary.total_study_minutes || 60} mins • Lessons: {weeklySummary.lessons_completed || 4}
               </p>
-              <div className="pt-2 border-t border-emerald-200/60 text-xs">
-                <span className="font-bold text-emerald-900">Weekly Focus Topics: </span>
-                <span className="text-emerald-800">
+              <div className="pt-2 border-t border-app-line text-xs">
+                <span className="font-bold text-app-text">Weekly Focus Topics: </span>
+                <span className="text-app-text-muted">
                   {weeklySummary.weak_topics ? (Array.isArray(weeklySummary.weak_topics) ? weeklySummary.weak_topics.join(', ') : JSON.stringify(weeklySummary.weak_topics)) : (weeklySummary.growth_areas ? weeklySummary.growth_areas.join(', ') : 'Fractions, Decimals')}
                 </span>
               </div>
@@ -515,36 +515,36 @@ export const ParentDashboard: React.FC = () => {
 
           {loadingSummaries ? (
             <div className="space-y-3">
-              {[1, 2].map(i => <div key={i} className="h-24 bg-slate-100 rounded-2xl animate-pulse" />)}
+              {[1, 2].map(i => <div key={i} className="h-24 bg-app-surface rounded-2xl animate-pulse" />)}
             </div>
           ) : weeklySummaries.length === 0 ? (
-            <div className="bg-white border rounded-2xl p-8 text-center text-slate-500 text-xs">
+            <div className="bg-app-card border border-app-line rounded-2xl p-8 text-center text-app-text-muted text-xs">
               No past weekly summaries recorded yet. They generate every Sunday night!
             </div>
           ) : (
             <div className="space-y-3">
               {weeklySummaries.map(s => (
-                <div key={s.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-slate-100 pb-2">
-                    <span className="text-xs font-black text-emerald-800">
+                <div key={s.id} className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-app-line pb-2">
+                    <span className="text-xs font-black text-app-primary">
                       Week of {s.week_start_date} to {s.week_end_date}
                     </span>
-                    <div className="flex items-center gap-3 text-xs text-slate-600">
+                    <div className="flex items-center gap-3 text-xs text-app-text-muted">
                       <span>⏱️ {s.total_study_minutes} mins</span>
                       <span>📖 {s.lessons_completed} lessons</span>
-                      <span className="font-bold text-emerald-600">🎯 {s.average_accuracy_pct}% acc</span>
+                      <span className="font-bold text-app-primary">🎯 {s.average_accuracy_pct}% acc</span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {s.top_strengths && s.top_strengths.length > 0 && (
-                      <div className="bg-emerald-50 rounded-xl p-2.5 text-emerald-900">
+                      <div className="bg-success-soft rounded-xl p-2.5 text-success-soft-text">
                         <span className="font-bold">🌟 Strengths: </span>
                         <span>{s.top_strengths.join(', ')}</span>
                       </div>
                     )}
                     {s.growth_areas && s.growth_areas.length > 0 && (
-                      <div className="bg-amber-50 rounded-xl p-2.5 text-amber-900">
+                      <div className="bg-reward-soft rounded-xl p-2.5 text-reward-soft-text">
                         <span className="font-bold">🌱 Focus Areas: </span>
                         <span>{s.growth_areas.join(', ')}</span>
                       </div>
@@ -552,7 +552,7 @@ export const ParentDashboard: React.FC = () => {
                   </div>
 
                   {s.parent_action_tip && (
-                    <p className="text-[11px] text-slate-600 italic bg-slate-50 p-2 rounded-lg">
+                    <p className="text-[11px] text-app-text-muted italic bg-app-surface p-2 rounded-lg">
                       💡 {s.parent_action_tip}
                     </p>
                   )}
@@ -566,14 +566,14 @@ export const ParentDashboard: React.FC = () => {
       {/* 4. CONTROLS TAB: Daily limit, Quiet hours, Subject toggles */}
       {activeTab === 'CONTROLS' && activeChild && (
         <ParentGate>
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div className="bg-app-card border border-app-line rounded-3xl p-5 shadow-sm space-y-6">
+            <div className="flex items-center justify-between border-b border-app-line pb-3">
               <div>
-                <h2 className="text-base font-black text-slate-900">Screen Time & Learning Controls</h2>
-                <p className="text-xs text-slate-500">Saves directly to parent_controls</p>
+                <h2 className="text-base font-black text-app-text">Screen Time & Learning Controls</h2>
+                <p className="text-xs text-app-text-muted">Saves directly to parent_controls</p>
               </div>
               {controlsSaveMsg && (
-                <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                <span className="text-xs font-bold text-success-soft-text bg-success-soft px-3 py-1 rounded-full border border-success-soft-border">
                   ✓ {controlsSaveMsg}
                 </span>
               )}
@@ -583,9 +583,9 @@ export const ParentDashboard: React.FC = () => {
               <div className="space-y-6">
                 {/* 1. Daily Limit Slider */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-800">
+                  <div className="flex items-center justify-between text-xs font-bold text-app-text">
                     <span>Daily Learning Time Limit</span>
-                    <span className="text-emerald-600 font-black">
+                    <span className="text-app-primary font-black">
                       {controls.daily_limit_minutes ? `${controls.daily_limit_minutes} minutes` : 'Off (Unlimited)'}
                     </span>
                   </div>
@@ -599,9 +599,9 @@ export const ParentDashboard: React.FC = () => {
                       const val = parseInt(e.target.value, 10);
                       setControls({ ...controls, daily_limit_minutes: val === 0 ? null : val });
                     }}
-                    className="w-full accent-emerald-600 cursor-pointer"
+                    className="w-full accent-app-primary cursor-pointer"
                   />
-                  <div className="flex justify-between text-[10px] text-slate-400">
+                  <div className="flex justify-between text-[10px] text-app-text-muted">
                     <span>Off</span>
                     <span>30m</span>
                     <span>1h</span>
@@ -611,38 +611,38 @@ export const ParentDashboard: React.FC = () => {
                 </div>
 
                 {/* 2. Quiet Hours (Crosses midnight e.g. 21:00 to 06:00) */}
-                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+                <div className="p-4 bg-app-surface rounded-2xl border border-app-line space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-xs font-bold text-slate-800">Quiet Hours (Bedtime Lock)</h3>
-                      <p className="text-[11px] text-slate-500">Jifuno will gently lock during these hours</p>
+                      <h3 className="text-xs font-bold text-app-text">Quiet Hours (Bedtime Lock)</h3>
+                      <p className="text-[11px] text-app-text-muted">Jifuno will gently lock during these hours</p>
                     </div>
                     <input
                       type="checkbox"
                       checked={controls.quiet_hours_enabled}
                       onChange={e => setControls({ ...controls, quiet_hours_enabled: e.target.checked })}
-                      className="w-5 h-5 accent-emerald-600 rounded cursor-pointer"
+                      className="w-5 h-5 accent-app-primary rounded cursor-pointer"
                     />
                   </div>
 
                   {controls.quiet_hours_enabled && (
                     <div className="grid grid-cols-2 gap-3 pt-2">
                       <div>
-                        <label className="text-[11px] font-bold text-slate-600 block mb-1">Start Time</label>
+                        <label className="text-[11px] font-bold text-app-text-muted block mb-1">Start Time</label>
                         <input
                           type="time"
                           value={controls.quiet_hours_start || '21:00'}
                           onChange={e => setControls({ ...controls, quiet_hours_start: e.target.value })}
-                          className="w-full p-2 border border-slate-300 rounded-xl text-xs font-bold"
+                          className="w-full p-2 bg-app-card border border-app-line rounded-xl text-xs font-bold text-app-text"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] font-bold text-slate-600 block mb-1">End Time</label>
+                        <label className="text-[11px] font-bold text-app-text-muted block mb-1">End Time</label>
                         <input
                           type="time"
                           value={controls.quiet_hours_end || '06:00'}
                           onChange={e => setControls({ ...controls, quiet_hours_end: e.target.value })}
-                          className="w-full p-2 border border-slate-300 rounded-xl text-xs font-bold"
+                          className="w-full p-2 bg-app-card border border-app-line rounded-xl text-xs font-bold text-app-text"
                         />
                       </div>
                     </div>
@@ -651,16 +651,16 @@ export const ParentDashboard: React.FC = () => {
 
                 {/* 3. Subject Toggles */}
                 <div className="space-y-3">
-                  <h3 className="text-xs font-bold text-slate-800">Learning Areas Visible to Child</h3>
+                  <h3 className="text-xs font-bold text-app-text">Learning Areas Visible to Child</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {SUBJECT_CATALOG.map(subj => {
                       const isHidden = controls.hidden_subject_ids?.includes(subj.id);
                       return (
                         <label
                           key={subj.id}
-                          className="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer"
+                          className="flex items-center justify-between p-3 rounded-xl border border-app-line bg-app-card hover:bg-app-surface cursor-pointer"
                         >
-                          <span className="text-xs font-medium text-slate-700 flex items-center gap-2">
+                          <span className="text-xs font-medium text-app-text flex items-center gap-2">
                             <span>{subj.icon}</span>
                             <span>{subj.name}</span>
                           </span>
@@ -674,7 +674,7 @@ export const ParentDashboard: React.FC = () => {
                                 : [...hidden, subj.id];
                               setControls({ ...controls, hidden_subject_ids: nextHidden });
                             }}
-                            className="w-4 h-4 accent-emerald-600 rounded"
+                            className="w-4 h-4 accent-app-primary rounded"
                           />
                         </label>
                       );
@@ -686,7 +686,7 @@ export const ParentDashboard: React.FC = () => {
                   type="button"
                   disabled={savingControls}
                   onClick={() => controls && handleSaveControls(controls)}
-                  className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
+                  className="w-full py-3 bg-app-primary hover:bg-app-primary-hover disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all"
                 >
                   {savingControls ? 'Saving Controls...' : 'Save Parent Controls'}
                 </button>
@@ -701,8 +701,8 @@ export const ParentDashboard: React.FC = () => {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-black text-slate-900">Family Motivation Rewards</h2>
-              <p className="text-xs text-slate-500">Reward real-life treats when learning milestones are reached</p>
+              <h2 className="text-base font-black text-app-text">Family Motivation Rewards</h2>
+              <p className="text-xs text-app-text-muted">Reward real-life treats when learning milestones are reached</p>
             </div>
             <button
               type="button"
@@ -710,7 +710,7 @@ export const ParentDashboard: React.FC = () => {
                 sound.playClick();
                 setIsNewRewardOpen(!isNewRewardOpen);
               }}
-              className="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs cursor-pointer shadow-sm"
+              className="px-3.5 py-2 rounded-xl bg-app-primary hover:bg-app-primary-hover text-white font-black text-xs cursor-pointer shadow-sm"
             >
               + Create Reward
             </button>
@@ -718,26 +718,26 @@ export const ParentDashboard: React.FC = () => {
 
           {/* New Reward Form Modal/Drawer */}
           {isNewRewardOpen && (
-            <form onSubmit={handleCreateReward} className="bg-amber-50/70 border border-amber-300 rounded-2xl p-4 space-y-3">
-              <h3 className="text-xs font-bold text-amber-900">New Reward Milestone</h3>
+            <form onSubmit={handleCreateReward} className="bg-app-surface border border-app-line rounded-2xl p-4 space-y-3">
+              <h3 className="text-xs font-bold text-app-text">New Reward Milestone</h3>
               <div>
-                <label className="text-[11px] font-bold text-slate-700 block mb-1">Reward Title (What your child earns)</label>
+                <label className="text-[11px] font-bold text-app-text-muted block mb-1">Reward Title (What your child earns)</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. 1 Hour at Swimming Pool or Special Chapati Dinner"
                   value={newRewardTitle}
                   onChange={e => setNewRewardTitle(e.target.value)}
-                  className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs"
+                  className="w-full p-2.5 bg-app-card border border-app-line rounded-xl text-xs text-app-text"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 block mb-1">Trigger Condition</label>
+                  <label className="text-[11px] font-bold text-app-text-muted block mb-1">Trigger Condition</label>
                   <select
                     value={newRewardType}
                     onChange={e => setNewRewardType(e.target.value as any)}
-                    className="w-full p-2 bg-white border border-slate-300 rounded-xl text-xs font-semibold"
+                    className="w-full p-2 bg-app-card border border-app-line rounded-xl text-xs font-semibold text-app-text"
                   >
                     <option value="STREAK_DAYS">Streak Days</option>
                     <option value="XP_TARGET">XP Points Target</option>
@@ -745,14 +745,14 @@ export const ParentDashboard: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 block mb-1">Target Value</label>
+                  <label className="text-[11px] font-bold text-app-text-muted block mb-1">Target Value</label>
                   <input
                     type="number"
                     min="1"
                     required
                     value={newRewardValue}
                     onChange={e => setNewRewardValue(Number(e.target.value))}
-                    className="w-full p-2 bg-white border border-slate-300 rounded-xl text-xs font-bold"
+                    className="w-full p-2 bg-app-card border border-app-line rounded-xl text-xs font-bold text-app-text"
                   />
                 </div>
               </div>
@@ -760,13 +760,13 @@ export const ParentDashboard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsNewRewardOpen(false)}
-                  className="px-3 py-1.5 text-xs text-slate-600 font-bold"
+                  className="px-3 py-1.5 text-xs text-app-text-muted font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl shadow-sm"
+                  className="px-4 py-1.5 bg-app-primary hover:bg-app-primary-hover text-white font-bold text-xs rounded-xl shadow-sm"
                 >
                   Save Reward
                 </button>
@@ -776,27 +776,27 @@ export const ParentDashboard: React.FC = () => {
 
           {/* Rewards List */}
           {rewards.length === 0 ? (
-            <div className="bg-white border rounded-2xl p-8 text-center text-slate-500 text-xs">
+            <div className="bg-app-card border border-app-line rounded-2xl p-8 text-center text-app-text-muted text-xs">
               No rewards created yet. Add a fun treat to motivate your child!
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {rewards.map(r => (
-                <div key={r.id} className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2">
+                <div key={r.id} className="bg-app-card border border-app-line rounded-2xl p-4 shadow-sm space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black text-slate-900">{r.title}</span>
+                    <span className="text-xs font-black text-app-text">{r.title}</span>
                     <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                       r.status === 'CLAIMED'
-                        ? 'bg-slate-100 text-slate-500'
+                        ? 'bg-app-surface text-app-text-muted'
                         : r.status === 'ACHIEVED'
-                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                        : 'bg-amber-100 text-amber-800'
+                        ? 'bg-success-soft text-success-soft-text border border-success-soft-border'
+                        : 'bg-reward-soft text-reward-soft-text'
                     }`}>
                       {r.status === 'CLAIMED' ? '✓ Claimed' : r.status === 'ACHIEVED' ? '🎉 Achieved!' : 'In Progress'}
                     </span>
                   </div>
 
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-app-text-muted">
                     Trigger: Reach {r.trigger_value} {r.trigger_type.replace('_', ' ').toLowerCase()}
                   </p>
 
@@ -804,7 +804,7 @@ export const ParentDashboard: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleClaimReward(r.id)}
-                      className="w-full mt-2 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl cursor-pointer"
+                      className="w-full mt-2 py-1.5 bg-app-primary hover:bg-app-primary-hover text-white font-bold text-xs rounded-xl cursor-pointer"
                     >
                       Mark as Claimed & Enjoyed 🎁
                     </button>
@@ -819,7 +819,7 @@ export const ParentDashboard: React.FC = () => {
       {/* 6. SUBSCRIPTION TAB: Plan, Renewal, M-Pesa payments */}
       {activeTab === 'BILLING' && (
         <ParentGate>
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 shadow-sm space-y-4">
+          <div className="bg-app-card border border-app-line rounded-3xl p-5 shadow-sm space-y-4">
             <ParentBillingSection studentId={activeChild?.student?.id} onSubscriptionUpdated={loadChildren} />
           </div>
         </ParentGate>
@@ -829,25 +829,25 @@ export const ParentDashboard: React.FC = () => {
       {activeTab === 'LINK' && (
         <div className="space-y-6 max-w-lg mx-auto">
           {/* Card 1: Generate Parent Link Code (create_parent_link_code) */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="bg-app-card border border-app-line rounded-3xl p-6 shadow-sm space-y-4">
             <div className="text-center space-y-1">
               <span className="text-4xl">🔑</span>
-              <h2 className="text-lg font-black text-slate-900">Generate Child Link Code</h2>
-              <p className="text-xs text-slate-500">
+              <h2 className="text-lg font-black text-app-text">Generate Child Link Code</h2>
+              <p className="text-xs text-app-text-muted">
                 Create a 6-character code to share with your child. They can enter it on their profile screen to connect.
               </p>
             </div>
 
             {generatedLinkCode ? (
               <div className="space-y-3">
-                <div className="p-4 bg-emerald-50 border-2 border-dashed border-emerald-400 rounded-2xl text-center space-y-2">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-emerald-700 block">
+                <div className="p-4 bg-app-surface border-2 border-dashed border-app-line rounded-2xl text-center space-y-2">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-app-primary block">
                     Your 6-Character Link Code
                   </span>
-                  <div className="text-3xl sm:text-4xl font-mono font-black tracking-widest text-emerald-950">
+                  <div className="text-3xl sm:text-4xl font-mono font-black tracking-widest text-app-text">
                     {generatedLinkCode}
                   </div>
-                  <div className="text-[11px] font-semibold text-emerald-700 flex items-center justify-center gap-1.5 pt-1">
+                  <div className="text-[11px] font-semibold text-app-primary flex items-center justify-center gap-1.5 pt-1">
                     <span>⏱️</span>
                     <span>
                       {linkCodeExpiry
@@ -861,7 +861,7 @@ export const ParentDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="flex-1 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2"
+                    className="flex-1 py-2.5 bg-app-primary hover:bg-app-primary-hover text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2"
                   >
                     <span>{copiedCode ? '✓ Copied to Clipboard!' : '📋 Copy Link Code'}</span>
                   </button>
@@ -869,7 +869,7 @@ export const ParentDashboard: React.FC = () => {
                     type="button"
                     disabled={generatingCode}
                     onClick={handleGenerateLinkCode}
-                    className="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all cursor-pointer"
+                    className="py-2.5 px-4 bg-app-surface hover:bg-app-card text-app-text border border-app-line font-bold text-xs rounded-xl transition-all cursor-pointer"
                   >
                     Generate New
                   </button>
@@ -880,7 +880,7 @@ export const ParentDashboard: React.FC = () => {
                 type="button"
                 disabled={generatingCode}
                 onClick={handleGenerateLinkCode}
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all flex items-center justify-center gap-2"
+                className="w-full py-3 bg-app-primary hover:bg-app-primary-hover disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md cursor-pointer transition-all flex items-center justify-center gap-2"
               >
                 {generatingCode ? (
                   <>
@@ -895,18 +895,18 @@ export const ParentDashboard: React.FC = () => {
           </div>
 
           {/* Card 2: Redeem Code From Child (redeem_parent_link_code) */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm space-y-4">
+          <div className="bg-app-card border border-app-line rounded-3xl p-6 shadow-sm space-y-4">
             <div className="text-center space-y-1">
               <span className="text-3xl">🔗</span>
-              <h3 className="text-sm font-black text-slate-900">Have a code from your child?</h3>
-              <p className="text-xs text-slate-500">
+              <h3 className="text-sm font-black text-app-text">Have a code from your child?</h3>
+              <p className="text-xs text-app-text-muted">
                 If your child already generated a code on their device, enter it below to link their account instantly.
               </p>
             </div>
 
             {linkResult && (
               <div className={`p-3 rounded-xl text-xs font-bold text-center ${
-                linkResult.success ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                linkResult.success ? 'bg-success-soft text-success-soft-text border border-success-soft-border' : 'bg-error-soft text-error-soft-text border border-error-soft-border'
               }`}>
                 {linkResult.message}
               </div>
@@ -920,12 +920,12 @@ export const ParentDashboard: React.FC = () => {
                 placeholder="e.g. AMIN42"
                 value={linkCode}
                 onChange={e => setLinkCode(e.target.value.toUpperCase())}
-                className="w-full text-center tracking-widest text-xl font-mono font-black p-3 bg-slate-50 border-2 border-slate-300 rounded-2xl uppercase focus:border-emerald-500 outline-none"
+                className="w-full text-center tracking-widest text-xl font-mono font-black p-3 bg-app-surface border-2 border-app-line rounded-2xl uppercase focus:border-app-primary outline-none text-app-text"
               />
               <button
                 type="submit"
                 disabled={linking || linkCode.length < 6}
-                className="w-full py-2.5 bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow cursor-pointer transition-all"
+                className="w-full py-2.5 bg-app-primary hover:bg-app-primary-hover disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow cursor-pointer transition-all"
               >
                 {linking ? 'Linking Child...' : 'Redeem Child Code'}
               </button>

@@ -183,15 +183,15 @@ export const ParentBillingSection: React.FC<Props> = ({
 
   return (
     <ParentGate actionDescription="access subscription billing and M-Pesa payments">
-      <div className="bg-slate-900 border-2 border-emerald-500/40 rounded-3xl p-6 shadow-2xl space-y-6">
+      <div className="bg-app-card border border-app-line rounded-3xl p-6 shadow-2xl space-y-6 text-app-text">
       {/* 1. Header & Current Status */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-app-line pb-5">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xl">💳</span>
-            <h3 className="text-lg font-black text-white">Subscription & M-Pesa Billing</h3>
+            <h3 className="text-lg font-black text-app-text">Subscription & M-Pesa Billing</h3>
           </div>
-          <p className="text-xs text-gray-400 mt-0.5">
+          <p className="text-xs text-app-text-muted mt-0.5">
             Empower your child with unlimited CBC curriculum lessons, offline quests, and personalized Socratic tutoring.
           </p>
         </div>
@@ -199,16 +199,16 @@ export const ParentBillingSection: React.FC<Props> = ({
         {/* Status Pill */}
         <div className="flex items-center gap-2">
           {subscription?.status === 'ACTIVE' ? (
-            <div className="px-4 py-2 rounded-2xl bg-emerald-950/80 border border-emerald-500 text-emerald-300 flex items-center gap-2 text-xs font-black shadow-lg">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="px-4 py-2 rounded-2xl bg-success-soft border border-success-soft-border text-success-soft-text flex items-center gap-2 text-xs font-black shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-success animate-pulse" />
               <span>ACTIVE PREMIUM ({daysRemaining} days left)</span>
             </div>
           ) : subscription?.status === 'GRACE_PERIOD' ? (
-            <div className="px-4 py-2 rounded-2xl bg-amber-950/80 border border-amber-500 text-amber-300 flex items-center gap-2 text-xs font-black">
+            <div className="px-4 py-2 rounded-2xl bg-reward-soft border border-reward-soft-border text-reward-soft-text flex items-center gap-2 text-xs font-black">
               <span>⚠️ 48-Hour Grace Period</span>
             </div>
           ) : (
-            <div className="px-4 py-2 rounded-2xl bg-slate-800 border border-slate-700 text-gray-300 text-xs font-bold">
+            <div className="px-4 py-2 rounded-2xl bg-app-surface border border-app-line text-app-text-muted text-xs font-bold">
               <span>Free Tier (3 lessons/day)</span>
             </div>
           )}
@@ -217,17 +217,17 @@ export const ParentBillingSection: React.FC<Props> = ({
 
       {/* Free Trial Banner (start_trial RPC) for new or free tier parents */}
       {subscription?.status !== 'ACTIVE' && subscription?.status !== 'GRACE_PERIOD' && (
-        <div className="bg-gradient-to-r from-emerald-950/80 via-teal-950/70 to-slate-950 border-2 border-emerald-500/60 rounded-2xl p-5 space-y-3 shadow-lg">
+        <div className="bg-app-surface border border-app-line rounded-2xl p-5 space-y-3 shadow-sm">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="text-xl">✨</span>
-                <h4 className="text-sm font-black text-white">Start Your 7-Day Free Trial</h4>
-                <span className="bg-emerald-500/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40">
+                <h4 className="text-sm font-black text-app-text">Start Your 7-Day Free Trial</h4>
+                <span className="bg-app-card text-app-primary text-[10px] font-bold px-2 py-0.5 rounded-full border border-app-line">
                   Zero Cost
                 </span>
               </div>
-              <p className="text-xs text-gray-300">
+              <p className="text-xs text-app-text-muted">
                 Experience full CBC curriculum access, offline quests, and personalized progress reports with no commitment.
               </p>
             </div>
@@ -235,11 +235,11 @@ export const ParentBillingSection: React.FC<Props> = ({
               type="button"
               disabled={isStartingTrial}
               onClick={handleStartTrial}
-              className="shrink-0 py-2.5 px-5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 disabled:opacity-50 text-slate-950 font-black text-xs shadow-lg transition-all cursor-pointer flex items-center gap-2"
+              className="shrink-0 py-2.5 px-5 rounded-xl bg-app-primary hover:bg-app-primary-hover disabled:opacity-50 text-white font-black text-xs shadow-sm transition-all cursor-pointer flex items-center gap-2"
             >
               {isStartingTrial ? (
                 <>
-                  <span className="w-3.5 h-3.5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                  <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   <span>Activating Trial...</span>
                 </>
               ) : (
@@ -251,8 +251,8 @@ export const ParentBillingSection: React.FC<Props> = ({
           {trialFeedback && (
             <div className={`p-3 rounded-xl text-xs font-semibold flex items-center gap-2 animate-fade-in ${
               trialFeedback.success
-                ? 'bg-emerald-950/90 border border-emerald-500/70 text-emerald-200'
-                : 'bg-rose-950/90 border border-rose-500/70 text-rose-200'
+                ? 'bg-success-soft border border-success-soft-border text-success-soft-text'
+                : 'bg-error-soft border border-error-soft-border text-error-soft-text'
             }`}>
               <span>{trialFeedback.success ? '🎉' : '⚠️'}</span>
               <span>{trialFeedback.message}</span>
@@ -262,13 +262,13 @@ export const ParentBillingSection: React.FC<Props> = ({
       )}
 
       {isTwaEnvironment() ? (
-        <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-center space-y-3">
+        <div className="bg-app-surface p-6 rounded-2xl border border-app-line text-center space-y-3">
           <div className="text-3xl">📱</div>
-          <h4 className="text-sm font-bold text-white">Google Play Subscriptions</h4>
-          <p className="text-xs text-gray-400 max-w-md mx-auto leading-relaxed">
+          <h4 className="text-sm font-bold text-app-text">Google Play Subscriptions</h4>
+          <p className="text-xs text-app-text-muted max-w-md mx-auto leading-relaxed">
             In accordance with Google Play store policy, subscriptions inside the Android app will be managed directly via Google Play Billing. In-app digital goods setup will be activated once Google Play review is finalized.
           </p>
-          <div className="inline-block px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-mono text-emerald-400">
+          <div className="inline-block px-3 py-1.5 rounded-full bg-app-card border border-app-line text-[11px] font-mono text-app-primary">
             Play Billing: Digital Goods API Ready
           </div>
         </div>
@@ -276,7 +276,7 @@ export const ParentBillingSection: React.FC<Props> = ({
         <>
           {/* 2. Choose Subscription Plan */}
           <div className="space-y-3">
-            <label className="text-xs font-bold text-gray-300 block">
+            <label className="text-xs font-bold text-app-text block">
               Select Subscription Plan (Kenyan Shillings - KES):
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -292,25 +292,25 @@ export const ParentBillingSection: React.FC<Props> = ({
                     }}
                     className={`p-4 rounded-2xl border text-left transition-all cursor-pointer relative flex flex-col justify-between ${
                       isSelected
-                        ? 'bg-gradient-to-b from-purple-900/60 to-emerald-950/80 border-emerald-400 shadow-xl scale-[1.02]'
-                        : 'bg-slate-950/60 border-slate-800 hover:border-slate-700 text-gray-300'
+                        ? 'bg-app-surface border-2 border-app-primary shadow-sm scale-[1.02]'
+                        : 'bg-app-card border-app-line hover:border-app-primary text-app-text'
                     }`}
                   >
                     {p.isPopular && (
-                      <span className="absolute -top-2.5 right-3 bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow">
+                      <span className="absolute -top-2.5 right-3 bg-app-primary text-white text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow">
                         Most Popular
                       </span>
                     )}
                     <div>
-                      <span className="text-xs font-bold text-purple-300 block">{p.name.en}</span>
+                      <span className="text-xs font-bold text-app-primary block">{p.name.en}</span>
                       <div className="flex items-baseline gap-1 mt-1">
-                        <span className="text-2xl font-black text-white">KES {p.priceKes}</span>
-                        <span className="text-[10px] text-gray-400">/ {p.durationDays} days</span>
+                        <span className="text-2xl font-black text-app-text">KES {p.priceKes}</span>
+                        <span className="text-[10px] text-app-text-muted">/ {p.durationDays} days</span>
                       </div>
-                      <p className="text-[11px] text-gray-400 mt-2 leading-relaxed">{p.description.en}</p>
+                      <p className="text-[11px] text-app-text-muted mt-2 leading-relaxed">{p.description.en}</p>
                     </div>
 
-                    <div className="mt-3 pt-3 border-t border-slate-800/80 text-[10px] text-emerald-400 font-semibold space-y-1">
+                    <div className="mt-3 pt-3 border-t border-app-line text-[10px] text-app-primary font-semibold space-y-1">
                       {p.features.slice(0, 2).map((f: string, i: number) => (
                         <div key={i} className="flex items-center gap-1.5">
                           <span>✓</span>
@@ -325,25 +325,25 @@ export const ParentBillingSection: React.FC<Props> = ({
           </div>
 
           {/* 3. Safaricom M-Pesa STK Push Form */}
-          <form onSubmit={handleInitiateStkPush} className="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-4">
+          <form onSubmit={handleInitiateStkPush} className="bg-app-surface p-5 rounded-2xl border border-app-line space-y-4">
             <div className="flex items-center gap-2">
               <span className="text-lg">📲</span>
-              <h4 className="text-sm font-bold text-white">Lipa na M-Pesa (Online STK Push)</h4>
+              <h4 className="text-sm font-bold text-app-text">Lipa na M-Pesa (Online STK Push)</h4>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
               <div className="space-y-1 md:col-span-2">
-                <label className="text-xs text-gray-400 font-medium block">
+                <label className="text-xs text-app-text-muted font-medium block">
                   Safaricom Mobile Number (M-Pesa):
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-2.5 text-xs font-bold text-emerald-400">🇰🇪 +254</span>
+                  <span className="absolute left-3 top-2.5 text-xs font-bold text-app-primary">🇰🇪 +254</span>
                   <input
                     type="text"
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
                     placeholder="07XXXXXXXX or 01XXXXXXXX"
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl py-2 pl-18 pr-3 text-xs font-bold text-white focus:outline-none focus:border-emerald-400"
+                    className="w-full bg-app-card border border-app-line rounded-xl py-2 pl-18 pr-3 text-xs font-bold text-app-text focus:outline-none focus:border-app-primary"
                   />
                 </div>
               </div>
@@ -351,11 +351,11 @@ export const ParentBillingSection: React.FC<Props> = ({
               <button
                 type="submit"
                 disabled={isSubmittingStk}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs shadow-lg transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl bg-app-primary hover:bg-app-primary-hover text-white font-black text-xs shadow-sm transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 {isSubmittingStk ? (
                   <>
-                    <span className="w-3.5 h-3.5 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                    <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     <span>Prompting M-Pesa...</span>
                   </>
                 ) : (
@@ -366,14 +366,14 @@ export const ParentBillingSection: React.FC<Props> = ({
 
             {/* Live Status Message / Alert */}
             {stkStatusMessage && (
-              <div className="p-3 rounded-xl bg-emerald-950/70 border border-emerald-500/60 text-xs text-emerald-200 font-medium flex items-center gap-2 animate-fade-in">
+              <div className="p-3 rounded-xl bg-success-soft border border-success-soft-border text-xs text-success-soft-text font-medium flex items-center gap-2 animate-fade-in">
                 <span>📲</span>
                 <span>{stkStatusMessage}</span>
               </div>
             )}
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-rose-950/70 border border-rose-500/60 text-xs text-rose-200 font-medium flex items-center gap-2 animate-fade-in">
+              <div className="p-3 rounded-xl bg-error-soft border border-error-soft-border text-xs text-error-soft-text font-medium flex items-center gap-2 animate-fade-in">
                 <span>❌</span>
                 <span>{errorMsg}</span>
               </div>
@@ -383,22 +383,22 @@ export const ParentBillingSection: React.FC<Props> = ({
       )}
 
       {/* 4. Growth Loop: Refer a Parent (+7 Days Free) */}
-      <div className="bg-gradient-to-r from-purple-950/50 via-slate-950 to-indigo-950/50 border border-purple-500/40 rounded-2xl p-5 space-y-3">
+      <div className="bg-app-surface border border-app-line rounded-2xl p-5 space-y-3">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
-            <h4 className="text-sm font-black text-purple-300 flex items-center gap-2">
+            <h4 className="text-sm font-black text-app-text flex items-center gap-2">
               <span>🎁</span>
               <span>Refer a Parent, Both Get +7 Days Free!</span>
             </h4>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-app-text-muted mt-0.5">
               Share your family referral code with friends and school parents. When they join, both of you earn 7 extra premium days.
             </p>
           </div>
 
           {referral && (
-            <div className="bg-slate-900 border border-purple-500/60 px-4 py-2 rounded-xl text-center shrink-0 flex flex-col items-center gap-1">
-              <span className="text-[10px] text-gray-400 font-bold uppercase block">Your Code</span>
-              <span className="text-base font-black text-amber-300 font-mono tracking-wider">{referral.code}</span>
+            <div className="bg-app-card border border-app-line px-4 py-2 rounded-xl text-center shrink-0 flex flex-col items-center gap-1">
+              <span className="text-[10px] text-app-text-muted font-bold uppercase block">Your Code</span>
+              <span className="text-base font-black text-app-primary font-mono tracking-wider">{referral.code}</span>
               <button
                 type="button"
                 onClick={() => {
@@ -414,7 +414,7 @@ export const ParentBillingSection: React.FC<Props> = ({
                     setReferralFeedback('Referral link copied to clipboard!');
                   }
                 }}
-                className="mt-1 px-2.5 py-1 rounded-lg bg-purple-600/70 hover:bg-purple-500 text-[10px] text-white font-bold cursor-pointer"
+                className="mt-1 px-2.5 py-1 rounded-lg bg-app-primary hover:bg-app-primary-hover text-[10px] text-white font-bold cursor-pointer"
               >
                 Share Link 🔗
               </button>
@@ -428,28 +428,28 @@ export const ParentBillingSection: React.FC<Props> = ({
             value={referralInput}
             onChange={(e) => setReferralInput(e.target.value)}
             placeholder="Have a referral code? (e.g. AMINA254)"
-            className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white uppercase font-mono focus:outline-none focus:border-purple-400"
+            className="flex-1 bg-app-card border border-app-line rounded-xl px-3 py-1.5 text-xs text-app-text uppercase font-mono focus:outline-none focus:border-app-primary"
           />
           <button
             type="submit"
-            className="px-4 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs cursor-pointer whitespace-nowrap"
+            className="px-4 py-1.5 rounded-xl bg-app-primary hover:bg-app-primary-hover text-white font-bold text-xs cursor-pointer whitespace-nowrap"
           >
             Redeem
           </button>
         </form>
 
         {referralFeedback && (
-          <p className="text-xs font-bold text-purple-200 mt-1">{referralFeedback}</p>
+          <p className="text-xs font-bold text-app-primary mt-1">{referralFeedback}</p>
         )}
       </div>
 
       {/* 5. Payment Transaction History */}
       {transactions.length > 0 && (
         <div className="space-y-2 pt-2">
-          <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">M-Pesa Payment Receipts</h4>
+          <h4 className="text-xs font-bold text-app-text-muted uppercase tracking-wider">M-Pesa Payment Receipts</h4>
           <div className="overflow-x-auto">
-            <table className="w-full text-xs text-left text-gray-300">
-              <thead className="bg-slate-950 text-gray-400 border-b border-slate-800">
+            <table className="w-full text-xs text-left text-app-text">
+              <thead className="bg-app-surface text-app-text-muted border-b border-app-line">
                 <tr>
                   <th className="p-2.5">Date</th>
                   <th className="p-2.5">Receipt #</th>
@@ -458,24 +458,24 @@ export const ParentBillingSection: React.FC<Props> = ({
                   <th className="p-2.5">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-app-line">
                 {transactions.map((tx) => (
-                  <tr key={tx.id} className="hover:bg-slate-950/40">
-                    <td className="p-2.5 text-gray-400 font-mono">
+                  <tr key={tx.id} className="hover:bg-app-surface/50">
+                    <td className="p-2.5 text-app-text-muted font-mono">
                       {new Date(tx.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="p-2.5 font-mono font-bold text-purple-300">
+                    <td className="p-2.5 font-mono font-bold text-app-primary">
                       {tx.mpesaReceiptNumber || tx.checkoutRequestId.slice(0, 14)}
                     </td>
-                    <td className="p-2.5 font-bold text-white">{tx.planId}</td>
-                    <td className="p-2.5 font-black text-emerald-400">KES {tx.amountKes}</td>
+                    <td className="p-2.5 font-bold text-app-text">{tx.planId}</td>
+                    <td className="p-2.5 font-black text-app-text">KES {tx.amountKes}</td>
                     <td className="p-2.5">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         tx.status === 'SUCCESS'
-                          ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                          ? 'bg-success-soft text-success-soft-text border border-success-soft-border'
                           : tx.status === 'PENDING'
-                          ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                          : 'bg-rose-950 text-rose-300 border border-rose-800'
+                          ? 'bg-reward-soft text-reward-soft-text border border-reward-soft-border'
+                          : 'bg-error-soft text-error-soft-text border border-error-soft-border'
                       }`}>
                         {tx.status}
                       </span>

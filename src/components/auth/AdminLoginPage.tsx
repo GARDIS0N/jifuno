@@ -439,21 +439,21 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
   const passwordsMismatch = confirmNewPassword.length > 0 && newPassword !== confirmNewPassword;
 
   return (
-    <div className="min-h-screen bg-[#FFFDF2] text-slate-800 flex flex-col justify-between font-sans">
+    <div className="min-h-screen bg-app-bg text-app-text flex flex-col justify-between font-sans">
       {/* Top Header */}
-      <header className="w-full bg-[#14532D] text-white px-6 py-4 flex items-center justify-between border-b border-emerald-950/40 shadow-sm">
+      <header className="w-full bg-app-card text-app-text px-6 py-4 flex items-center justify-between border-b border-app-line shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FACC15] text-[#14532D] font-black flex items-center justify-center text-xl shadow-inner">
+          <div className="w-10 h-10 rounded-xl bg-app-primary text-white font-black flex items-center justify-center text-xl shadow-inner">
             <ShieldCheck className="w-6 h-6" aria-hidden="true" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-black text-lg tracking-tight">Jifuno</span>
-              <span className="text-[11px] bg-emerald-800/80 text-emerald-200 font-mono px-2 py-0.5 rounded border border-emerald-700/50">
+              <span className="font-black text-lg tracking-tight text-app-text">Jifuno</span>
+              <span className="text-[11px] bg-app-surface text-app-text font-mono px-2 py-0.5 rounded border border-app-line">
                 Admin Control
               </span>
             </div>
-            <span className="text-xs text-emerald-200/80 font-medium hidden sm:inline">
+            <span className="text-xs text-app-text-muted font-medium hidden sm:inline">
               Learn. Play. Grow. • Kenyan CBC Learning Platform
             </span>
           </div>
@@ -463,7 +463,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
           <button
             type="button"
             onClick={onNavigateHome}
-            className="text-xs text-emerald-200 hover:text-white font-semibold transition-colors flex items-center gap-1.5 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-emerald-800/50"
+            className="text-xs text-app-text-muted hover:text-app-text font-semibold transition-colors flex items-center gap-1.5 cursor-pointer px-3 py-1.5 rounded-lg hover:bg-app-surface"
           >
             ← Return to Jifuno
           </button>
@@ -474,63 +474,63 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8 md:py-12 flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
         {/* Left Side: Jifuno Brand & Governance Message (Desktop) */}
         <section className="hidden md:flex flex-col flex-1 space-y-6 max-w-lg">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-[#14532D] text-xs font-bold w-fit border border-emerald-200">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-app-surface text-app-primary text-xs font-bold w-fit border border-app-line">
             <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Restricted Governance Portal</span>
           </div>
 
-          <h2 className="text-3xl lg:text-4xl font-black text-[#14532D] leading-tight tracking-tight">
+          <h2 className="text-3xl lg:text-4xl font-black text-app-text leading-tight tracking-tight">
             Institutional Oversight & Learning Operations
           </h2>
 
-          <p className="text-sm lg:text-base text-slate-600 leading-relaxed">
+          <p className="text-sm lg:text-base text-app-text-muted leading-relaxed">
             Manage Kenyan CBC curriculum strands, review AI-assisted lesson generation, inspect student competency analytics, and enforce parental governance under Kenya DPA 2019 standards.
           </p>
 
           <div className="space-y-3 pt-2">
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-lg bg-emerald-100 text-[#14532D] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-lg bg-app-surface text-app-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 border border-app-line">
                 <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div>
-                <strong className="text-xs font-bold text-slate-800 block">Curriculum & Competency Management</strong>
-                <span className="text-xs text-slate-500">Grades 3–6 CBC alignment with multi-layered review workflows.</span>
+                <strong className="text-xs font-bold text-app-text block">Curriculum & Competency Management</strong>
+                <span className="text-xs text-app-text-muted">Grades 3–6 CBC alignment with multi-layered review workflows.</span>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-lg bg-emerald-100 text-[#14532D] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-lg bg-app-surface text-app-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 border border-app-line">
                 <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div>
-                <strong className="text-xs font-bold text-slate-800 block">Multi-Tier Role-Based Security</strong>
-                <span className="text-xs text-slate-500">Each staff member sees only what their role needs, across Super Admin, Content Editor, and Analyst access.</span>
+                <strong className="text-xs font-bold text-app-text block">Multi-Tier Role-Based Security</strong>
+                <span className="text-xs text-app-text-muted">Each staff member sees only what their role needs, across Super Admin, Content Editor, and Analyst access.</span>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-6 h-6 rounded-lg bg-emerald-100 text-[#14532D] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+              <div className="w-6 h-6 rounded-lg bg-app-surface text-app-primary flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 border border-app-line">
                 <Check className="w-3.5 h-3.5" aria-hidden="true" />
               </div>
               <div>
-                <strong className="text-xs font-bold text-slate-800 block">Child Data Protection (DPA 2019)</strong>
-                <span className="text-xs text-slate-500">Parental consent tracking, anonymized progress, and zero-compromise security.</span>
+                <strong className="text-xs font-bold text-app-text block">Child Data Protection (DPA 2019)</strong>
+                <span className="text-xs text-app-text-muted">Parental consent tracking, anonymized progress, and zero-compromise security.</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-emerald-900/10 text-xs text-slate-500 flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="pt-4 border-t border-app-line text-xs text-app-text-muted flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-app-primary animate-pulse" />
             <span>Encrypted Session • Rate-Limited Authentication • Zero Public Registration</span>
           </div>
         </section>
 
         {/* Right Side: Secure Administrator Card */}
         <section className="w-full max-w-md">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-900/10">
+          <div className="bg-app-card rounded-3xl p-6 sm:p-8 shadow-xl border border-app-line text-app-text">
             {/* Form Header */}
             <div className="text-center sm:text-left mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-[#14532D] flex items-center justify-center text-2xl mb-3 mx-auto sm:mx-0 shadow-sm">
+              <div className="w-12 h-12 rounded-2xl bg-app-surface border border-app-line text-app-primary flex items-center justify-center text-2xl mb-3 mx-auto sm:mx-0 shadow-sm">
                 {isRecoveryMode ? (
                   <KeyRound className="w-6 h-6" aria-hidden="true" />
                 ) : isForgotMode ? (
@@ -539,14 +539,14 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                   <Lock className="w-6 h-6" aria-hidden="true" />
                 )}
               </div>
-              <h1 className="text-xl sm:text-2xl font-black text-[#14532D] tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-black text-app-text tracking-tight">
                 {isRecoveryMode
                   ? 'Set a New Password'
                   : isForgotMode
                   ? 'Password Recovery'
                   : 'Welcome back, Administrator'}
               </h1>
-              <p className="text-xs sm:text-sm text-slate-500 mt-1">
+              <p className="text-xs sm:text-sm text-app-text-muted mt-1">
                 {isRecoveryMode
                   ? 'Choose a strong, unique password for your Jifuno administrator account.'
                   : isForgotMode
@@ -560,7 +560,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
               <div
                 role="alert"
                 data-testid="admin-auth-error"
-                className="mb-5 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2.5 animate-in fade-in duration-200"
+                className="mb-5 p-3.5 rounded-2xl bg-error-soft border border-app-line text-error-soft-text text-xs font-medium flex items-start gap-2.5 animate-in fade-in duration-200"
               >
                 <TriangleAlert className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-relaxed">{errorMsg}</span>
@@ -572,7 +572,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
               <div
                 role="status"
                 data-testid="admin-auth-success"
-                className="mb-5 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-start gap-2.5 animate-in fade-in duration-200"
+                className="mb-5 p-3.5 rounded-2xl bg-success-soft border border-app-line text-success-soft-text text-xs font-medium flex items-start gap-2.5 animate-in fade-in duration-200"
               >
                 <CircleCheck className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-relaxed">{successMsg}</span>
@@ -583,8 +583,8 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
             {isRecoveryMode ? (
               verifyingRecovery ? (
                 <div className="py-8 flex flex-col items-center justify-center space-y-3 text-center">
-                  <div className="w-8 h-8 border-3 border-[#14532D] border-t-transparent rounded-full animate-spin" />
-                  <p className="text-xs font-semibold text-slate-600">
+                  <div className="w-8 h-8 border-3 border-app-primary border-t-transparent rounded-full animate-spin" />
+                  <p className="text-xs font-semibold text-app-text-muted">
                     Verifying your administrator recovery session...
                   </p>
                 </div>
@@ -602,7 +602,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                           setErrorMsg(null);
                           setSuccessMsg(null);
                         }}
-                        className="w-full py-2.5 px-4 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold rounded-xl border border-amber-300 transition-all text-xs cursor-pointer"
+                        className="w-full py-2.5 px-4 bg-app-surface hover:border-app-primary text-app-text font-bold rounded-xl border border-app-line transition-all text-xs cursor-pointer"
                       >
                         Request New Reset Link
                       </button>
@@ -612,7 +612,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                   <div>
                     <label
                       htmlFor="admin-new-password"
-                      className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-bold text-app-text uppercase tracking-wider mb-1.5"
                     >
                       New Password
                     </label>
@@ -626,13 +626,13 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                         minLength={8}
                         autoComplete="new-password"
                         placeholder="Enter new password (min. 8 characters)"
-                        className="w-full px-4 py-3 pr-11 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-sm bg-slate-50/50"
+                        className="w-full px-4 py-3 pr-11 rounded-xl border border-app-line focus:outline-none focus:border-app-primary text-sm bg-app-surface text-app-text placeholder:text-app-text-muted"
                       />
                       <button
                         type="button"
                         onClick={() => setShowNewPassword(!showNewPassword)}
                         aria-label={showNewPassword ? 'Hide new password' : 'Show new password'}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1 cursor-pointer transition-colors"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-app-text-muted hover:text-app-text text-sm p-1 cursor-pointer transition-colors"
                       >
                         {showNewPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                       </button>
@@ -641,18 +641,18 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
 
                   {/* Password Strength Guidance */}
                   <div
-                    className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2"
+                    className="p-3 rounded-xl bg-app-surface border border-app-line space-y-2"
                     data-testid="password-strength-guidance"
                   >
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-slate-600">Password Strength</span>
+                      <span className="font-bold text-app-text">Password Strength</span>
                       <span
                         className={`font-bold ${
                           strength.score >= 3
-                            ? 'text-emerald-700'
+                            ? 'text-app-primary'
                             : strength.score === 2
-                            ? 'text-amber-600'
-                            : 'text-slate-500'
+                            ? 'text-reward-soft-text'
+                            : 'text-app-text-muted'
                         }`}
                       >
                         {strength.label}
@@ -666,31 +666,31 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                           className={`rounded-full transition-colors ${
                             strength.score >= level
                               ? strength.score >= 3
-                                ? 'bg-emerald-600'
+                                ? 'bg-app-primary'
                                 : strength.score === 2
-                                ? 'bg-amber-500'
-                                : 'bg-rose-500'
-                              : 'bg-slate-200'
+                                ? 'bg-reward'
+                                : 'bg-error'
+                              : 'bg-app-line'
                           }`}
                         />
                       ))}
                     </div>
 
-                    <ul className="space-y-1 text-[11px] text-slate-600 pt-1">
+                    <ul className="space-y-1 text-[11px] text-app-text-muted pt-1">
                       <li className="flex items-center gap-1.5">
-                        <span className={strength.hasMinLength ? 'text-emerald-600 font-bold' : 'text-slate-400'}>
+                        <span className={strength.hasMinLength ? 'text-app-primary font-bold' : 'text-app-text-muted'}>
                           {strength.hasMinLength ? '✓' : '○'}
                         </span>
                         <span>At least 8 characters long</span>
                       </li>
                       <li className="flex items-center gap-1.5">
-                        <span className={strength.hasMixedCase ? 'text-emerald-600 font-bold' : 'text-slate-400'}>
+                        <span className={strength.hasMixedCase ? 'text-app-primary font-bold' : 'text-app-text-muted'}>
                           {strength.hasMixedCase ? '✓' : '○'}
                         </span>
                         <span>Includes uppercase and lowercase letters</span>
                       </li>
                       <li className="flex items-center gap-1.5">
-                        <span className={strength.hasNumberOrSymbol ? 'text-emerald-600 font-bold' : 'text-slate-400'}>
+                        <span className={strength.hasNumberOrSymbol ? 'text-app-primary font-bold' : 'text-app-text-muted'}>
                           {strength.hasNumberOrSymbol ? '✓' : '○'}
                         </span>
                         <span>Includes at least one number or symbol</span>
@@ -702,7 +702,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                   <div>
                     <label
                       htmlFor="admin-confirm-password"
-                      className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
+                      className="block text-xs font-bold text-app-text uppercase tracking-wider mb-1.5"
                     >
                       Confirm New Password
                     </label>
@@ -716,19 +716,19 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                         minLength={8}
                         autoComplete="new-password"
                         placeholder="Re-enter new password"
-                        className={`w-full px-4 py-3 pr-11 rounded-xl border focus:outline-none focus:ring-2 text-sm bg-slate-50/50 ${
+                        className={`w-full px-4 py-3 pr-11 rounded-xl border focus:outline-none text-sm bg-app-surface text-app-text placeholder:text-app-text-muted ${
                           passwordsMismatch
-                            ? 'border-rose-400 focus:ring-rose-500'
+                            ? 'border-error'
                             : passwordsMatch
-                            ? 'border-emerald-500 focus:ring-emerald-600'
-                            : 'border-slate-300 focus:ring-emerald-600 focus:border-transparent'
+                            ? 'border-app-primary'
+                            : 'border-app-line focus:border-app-primary'
                         }`}
                       />
                       <button
                         type="button"
                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                         aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1 cursor-pointer transition-colors"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-app-text-muted hover:text-app-text text-sm p-1 cursor-pointer transition-colors"
                       >
                         {showConfirmPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                       </button>
@@ -739,7 +739,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                       <p
                         data-testid="password-match-feedback"
                         className={`text-[11px] font-semibold mt-1.5 ${
-                          passwordsMatch ? 'text-emerald-700' : 'text-rose-600'
+                          passwordsMatch ? 'text-app-primary' : 'text-error-soft-text'
                         }`}
                       >
                         {passwordsMatch ? '✓ Passwords match' : '✕ Passwords do not match'}
@@ -750,7 +750,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                   <button
                     type="submit"
                     disabled={loading || newPassword.length < 8 || newPassword !== confirmNewPassword}
-                    className="w-full py-3.5 px-4 bg-[#14532D] hover:bg-emerald-800 text-white font-bold rounded-2xl shadow-md hover:shadow-lg transition-all text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-3.5 px-4 bg-app-primary hover:opacity-90 text-white font-bold rounded-2xl shadow-md transition-all text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {loading ? (
                       <>
@@ -773,7 +773,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                         setErrorMsg(null);
                         setSuccessMsg(null);
                       }}
-                      className="text-xs text-slate-600 hover:text-[#14532D] font-bold underline cursor-pointer"
+                      className="text-xs text-app-text-muted hover:text-app-primary font-bold underline cursor-pointer"
                     >
                       ← Back to Administrator Sign In
                     </button>
@@ -803,7 +803,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                 <div>
                   <label
                     htmlFor="admin-login-email"
-                    className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5"
+                    className="block text-xs font-bold text-app-text uppercase tracking-wider mb-1.5"
                   >
                     Administrator Email
                   </label>
@@ -816,7 +816,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                     autoFocus
                     autoComplete="email"
                     placeholder="admin@jifuno.ke"
-                    className="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-sm bg-slate-50/50"
+                    className="w-full px-4 py-3 rounded-xl border border-app-line focus:outline-none focus:border-app-primary text-sm bg-app-surface text-app-text placeholder:text-app-text-muted"
                   />
                 </div>
 
@@ -824,7 +824,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                   <div className="flex items-center justify-between mb-1.5">
                     <label
                       htmlFor="admin-login-password"
-                      className="text-xs font-bold text-slate-700 uppercase tracking-wider"
+                      className="text-xs font-bold text-app-text uppercase tracking-wider"
                     >
                       Password
                     </label>
@@ -835,7 +835,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                         setErrorMsg(null);
                         setSuccessMsg(null);
                       }}
-                      className="text-xs text-emerald-800 hover:text-emerald-900 font-semibold cursor-pointer underline"
+                      className="text-xs text-app-primary hover:underline font-semibold cursor-pointer"
                     >
                       Forgot password?
                     </button>
@@ -850,13 +850,13 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                       required
                       autoComplete="current-password"
                       placeholder="••••••••"
-                      className="w-full px-4 py-3 pr-11 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-transparent text-sm bg-slate-50/50"
+                      className="w-full px-4 py-3 pr-11 rounded-xl border border-app-line focus:outline-none focus:border-app-primary text-sm bg-app-surface text-app-text placeholder:text-app-text-muted"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm p-1 cursor-pointer transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-app-text-muted hover:text-app-text text-sm p-1 cursor-pointer transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" aria-hidden="true" /> : <Eye className="w-4 h-4" aria-hidden="true" />}
                     </button>
@@ -864,12 +864,12 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                 </div>
 
                 <div className="flex items-center justify-between text-xs pt-1">
-                  <label className="flex items-center gap-2 text-slate-600 cursor-pointer select-none">
+                  <label className="flex items-center gap-2 text-app-text-muted cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 rounded text-emerald-700 focus:ring-emerald-600 border-slate-300"
+                      className="w-4 h-4 rounded text-app-primary border-app-line bg-app-surface"
                     />
                     <span>Remember this device</span>
                   </label>
@@ -878,7 +878,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 px-4 bg-[#14532D] hover:bg-emerald-800 text-white font-bold rounded-2xl shadow-md hover:shadow-lg transition-all text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
+                  className="w-full py-3.5 px-4 bg-app-primary hover:opacity-90 text-white font-bold rounded-2xl shadow-md transition-all text-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2"
                 >
                   {loading ? (
                     <>
@@ -893,8 +893,8 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
             )}
 
             {/* Public Registration Notice */}
-            <div className="mt-6 pt-4 border-t border-slate-100 text-center">
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+            <div className="mt-6 pt-4 border-t border-app-line text-center">
+              <p className="text-[11px] text-app-text-muted leading-relaxed">
                 Administrator access is restricted. To request access, contact the Jifuno Super Administrator.
               </p>
             </div>
@@ -903,7 +903,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
       </main>
 
       {/* Subtle Footer */}
-      <footer className="w-full py-4 px-6 text-center text-xs text-slate-400 border-t border-emerald-900/10">
+      <footer className="w-full py-4 px-6 text-center text-xs text-app-text-muted border-t border-app-line">
         <span>Jifuno Admin Control. Authorized personnel only.</span>
       </footer>
     </div>

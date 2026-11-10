@@ -51,14 +51,14 @@ export const ParentStreamModal: React.FC<Props> = ({ isOpen, onClose, onSave }) 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
-      <div className="bg-slate-900 border-2 border-emerald-500/60 rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl relative text-left">
+      <div className="bg-app-card border border-app-line rounded-3xl w-full max-w-lg p-6 space-y-6 shadow-2xl relative text-left text-app-text">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-emerald-900/60 pb-4">
+        <div className="flex items-center justify-between border-b border-app-line pb-4">
           <div className="flex items-center gap-3">
             <span className="text-3xl">👨‍👩‍👧</span>
             <div>
-              <h3 className="text-lg font-black text-white">Parent Curriculum Stream Settings</h3>
-              <p className="text-xs text-emerald-300">Mipangilio ya Mzazi: Chagua Maadili & Lugha ya Asili</p>
+              <h3 className="text-lg font-black text-app-text">Parent Curriculum Stream Settings</h3>
+              <p className="text-xs text-app-text-muted">Mipangilio ya Mzazi: Chagua Maadili & Lugha ya Asili</p>
             </div>
           </div>
           <button
@@ -67,7 +67,7 @@ export const ParentStreamModal: React.FC<Props> = ({ isOpen, onClose, onSave }) 
               sound.playClick();
               onClose();
             }}
-            className="w-8 h-8 rounded-full bg-slate-800 text-gray-400 hover:text-white flex items-center justify-center font-bold"
+            className="w-8 h-8 rounded-full bg-app-surface text-app-text-muted hover:text-app-text flex items-center justify-center font-bold"
             aria-label="Close"
           >
             ✕
@@ -76,10 +76,10 @@ export const ParentStreamModal: React.FC<Props> = ({ isOpen, onClose, onSave }) 
 
         {/* Section 1: Religious Education Choice */}
         <div className="space-y-3">
-          <label className="text-xs font-bold text-gray-300 uppercase tracking-wider block">
+          <label className="text-xs font-bold text-app-text uppercase tracking-wider block">
             1. Religious Education Stream / Elimu ya Dini
           </label>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-app-text-muted">
             Kenya's CBC allows parents to choose their child's specific faith curriculum strand.
           </p>
 
@@ -92,13 +92,13 @@ export const ParentStreamModal: React.FC<Props> = ({ isOpen, onClose, onSave }) 
               }}
               className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                 religiousStream === 'CRE'
-                  ? 'border-emerald-400 bg-emerald-950/80 text-white shadow-md'
-                  : 'border-slate-800 bg-slate-950/60 text-gray-400 hover:border-slate-700'
+                  ? 'border-app-primary bg-app-surface text-app-text shadow-sm'
+                  : 'border-app-line bg-app-card text-app-text-muted hover:bg-app-surface hover:text-app-text'
               }`}
             >
               <div className="text-2xl mb-1">✝️</div>
               <div className="text-xs font-black">CRE</div>
-              <div className="text-[10px] text-emerald-300">Christian</div>
+              <div className="text-[10px] text-app-primary font-bold">Christian</div>
             </button>
 
             <button
@@ -109,13 +109,13 @@ export const ParentStreamModal: React.FC<Props> = ({ isOpen, onClose, onSave }) 
               }}
               className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                 religiousStream === 'IRE'
-                  ? 'border-emerald-400 bg-emerald-950/80 text-white shadow-md'
-                  : 'border-slate-800 bg-slate-950/60 text-gray-400 hover:border-slate-700'
+                  ? 'border-app-primary bg-app-surface text-app-text shadow-sm'
+                  : 'border-app-line bg-app-card text-app-text-muted hover:bg-app-surface hover:text-app-text'
               }`}
             >
               <div className="text-2xl mb-1">☪️</div>
               <div className="text-xs font-black">IRE</div>
-              <div className="text-[10px] text-emerald-300">Islamic</div>
+              <div className="text-[10px] text-app-primary font-bold">Islamic</div>
             </button>
 
             <button
@@ -126,26 +126,26 @@ export const ParentStreamModal: React.FC<Props> = ({ isOpen, onClose, onSave }) 
               }}
               className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                 religiousStream === 'HRE'
-                  ? 'border-emerald-400 bg-emerald-950/80 text-white shadow-md'
-                  : 'border-slate-800 bg-slate-950/60 text-gray-400 hover:border-slate-700'
+                  ? 'border-app-primary bg-app-surface text-app-text shadow-sm'
+                  : 'border-app-line bg-app-card text-app-text-muted hover:bg-app-surface hover:text-app-text'
               }`}
             >
               <div className="text-2xl mb-1">🕉️</div>
               <div className="text-xs font-black">HRE</div>
-              <div className="text-[10px] text-emerald-300">Hindu</div>
+              <div className="text-[10px] text-app-primary font-bold">Hindu</div>
             </button>
           </div>
         </div>
 
         {/* Section 2: Optional Indigenous Language */}
         <div className="space-y-3">
-          <label className="text-xs font-bold text-gray-300 uppercase tracking-wider block">
+          <label className="text-xs font-bold text-app-text uppercase tracking-wider block">
             2. Optional Indigenous Language / Lugha ya Asili (KICD Elective)
           </label>
           <select
             value={indigenousLanguage}
             onChange={(e) => setIndigenousLanguage(e.target.value)}
-            className="w-full bg-slate-950 border border-emerald-900/80 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400 cursor-pointer"
+            className="w-full bg-app-surface border border-app-line rounded-2xl px-4 py-3 text-sm text-app-text focus:outline-none focus:border-app-primary cursor-pointer"
           >
             <option value="none">None / Hakuna (Standard CBC Track)</option>
             <option value="kikuyu">Gĩkũyũ (Central Kenya)</option>
@@ -156,27 +156,27 @@ export const ParentStreamModal: React.FC<Props> = ({ isOpen, onClose, onSave }) 
             <option value="maa">Kimaasai (Rift Valley / Southern)</option>
             <option value="mijikenda">Kimiijikenda (Coast Region)</option>
           </select>
-          <p className="text-[11px] text-gray-400">
+          <p className="text-[11px] text-app-text-muted">
             * Indigenous Language is an optional KICD strand. Learning modules will be populated as community designs are approved.
           </p>
         </div>
 
         {/* Bottom Actions */}
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-emerald-900/60">
+        <div className="flex items-center justify-end gap-3 pt-3 border-t border-app-line">
           <button
             type="button"
             onClick={() => {
               sound.playClick();
               onClose();
             }}
-            className="px-4 py-2.5 rounded-xl border border-slate-700 text-gray-300 hover:text-white text-xs font-bold cursor-pointer"
+            className="px-4 py-2.5 rounded-xl border border-app-line bg-app-card text-app-text hover:bg-app-surface text-xs font-bold cursor-pointer"
           >
             Cancel / Ghairi
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 cursor-pointer"
+            className="px-6 py-2.5 rounded-xl bg-app-primary hover:bg-app-primary-hover text-white font-black text-xs shadow-sm cursor-pointer"
           >
             Hifadhi Mipangilio (Save Settings)
           </button>

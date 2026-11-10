@@ -22,26 +22,26 @@ const RESEND_COOLDOWN_S = 60;
 
 const THEME = {
   dark: {
-    label: 'text-xs font-bold text-gray-300 block mb-1',
+    label: 'text-xs font-bold text-app-text block mb-1',
     input:
-      'w-full px-4 py-3 rounded-2xl bg-slate-950 border border-emerald-900/60 focus:border-emerald-500 text-white text-sm outline-none placeholder:text-gray-600',
+      'w-full px-4 py-3 rounded-2xl bg-app-bg border border-app-line focus:border-app-primary text-app-text text-sm outline-none placeholder:text-app-text-muted/60',
     button:
-      'w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm disabled:opacity-50 cursor-pointer',
-    muted: 'text-xs text-gray-400',
-    link: 'text-xs text-emerald-400 hover:underline cursor-pointer disabled:opacity-40 disabled:no-underline',
-    error: 'p-3 rounded-xl bg-rose-950/60 border border-rose-800 text-rose-200 text-xs',
-    ok: 'p-3 rounded-xl bg-emerald-950/60 border border-emerald-800 text-emerald-200 text-xs'
+      'w-full py-3.5 px-4 rounded-2xl bg-app-primary hover:bg-app-primary-hover text-white font-black text-sm disabled:opacity-50 cursor-pointer',
+    muted: 'text-xs text-app-text-muted',
+    link: 'text-xs text-app-primary hover:underline cursor-pointer disabled:opacity-40 disabled:no-underline font-semibold',
+    error: 'p-3 rounded-xl bg-error-soft border border-error-soft-border text-error-soft-text text-xs',
+    ok: 'p-3 rounded-xl bg-success-soft border border-success-soft-border text-success-soft-text text-xs'
   },
   light: {
-    label: 'block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5',
+    label: 'block text-xs font-bold text-app-text uppercase tracking-wider mb-1.5',
     input:
-      'w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm bg-slate-50/50',
+      'w-full px-4 py-3 rounded-xl border border-app-line focus:outline-none focus:border-app-primary text-sm bg-app-surface text-app-text placeholder:text-app-text-muted/60',
     button:
-      'w-full py-3.5 px-4 bg-[#14532D] hover:bg-emerald-800 text-white font-bold rounded-2xl text-sm disabled:opacity-50 cursor-pointer',
-    muted: 'text-xs text-slate-500',
-    link: 'text-xs text-slate-600 hover:text-[#14532D] font-bold underline cursor-pointer disabled:opacity-40',
-    error: 'p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs',
-    ok: 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs'
+      'w-full py-3.5 px-4 bg-app-primary hover:bg-app-primary-hover text-white font-bold rounded-2xl text-sm disabled:opacity-50 cursor-pointer',
+    muted: 'text-xs text-app-text-muted',
+    link: 'text-xs text-app-primary hover:underline font-bold cursor-pointer disabled:opacity-40',
+    error: 'p-3 rounded-xl bg-error-soft border border-error-soft-border text-error-soft-text text-xs',
+    ok: 'p-3 rounded-xl bg-success-soft border border-success-soft-border text-success-soft-text text-xs'
   }
 } as const;
 
