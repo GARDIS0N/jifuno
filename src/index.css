@@ -14,6 +14,17 @@
 html[data-grade="3"] {
   --grade-id: "3";
 
+  /* Neutral App Scale (for Admin, Parent, Login, Legal) */
+  --app-bg: #F8F9FC;
+  --app-surface: #F1F4F9;
+  --app-card: #FFFFFF;
+  --app-line: #E2E8F0;
+  --app-border: #E2E8F0;
+  --app-text: #0F172A;
+  --app-text-muted: #475569;
+  --app-primary: #5B2EFF;
+  --app-primary-hover: #451EC9;
+
   /* Core Palette (Vivid Sunshine Playground) */
   --primary: #5B2EFF;
   --primary-dark: #3A14C9;
@@ -458,6 +469,36 @@ html[data-grade="6"] {
   --color-tile-3: var(--tile-3);
   --color-tile-4: var(--tile-4);
   --color-tile-5: var(--tile-5);
+  --color-tile-1-text: var(--text);
+  --color-tile-2-text: var(--text);
+  --color-tile-3-text: var(--text);
+  --color-tile-4-text: var(--text);
+  --color-tile-5-text: var(--text);
+
+  /* Soft-state helpers (meeting WCAG AA 4.5:1 without opacity) */
+  --color-primary-soft: color-mix(in srgb, var(--primary) 14%, white);
+  --color-primary-soft-border: color-mix(in srgb, var(--primary) 35%, white);
+  --color-primary-soft-text: var(--primary-dark);
+  --color-success-soft: color-mix(in srgb, var(--success) 14%, white);
+  --color-success-soft-border: color-mix(in srgb, var(--success) 35%, white);
+  --color-success-soft-text: color-mix(in srgb, var(--success) 70%, black);
+  --color-error-soft: color-mix(in srgb, var(--error) 14%, white);
+  --color-error-soft-border: color-mix(in srgb, var(--error) 35%, white);
+  --color-error-soft-text: color-mix(in srgb, var(--error) 70%, black);
+  --color-reward-soft: color-mix(in srgb, var(--reward) 16%, white);
+  --color-reward-soft-border: color-mix(in srgb, var(--reward) 35%, white);
+  --color-reward-soft-text: color-mix(in srgb, var(--reward) 80%, black);
+
+  /* Neutral App Scale Tokens */
+  --color-app-bg: var(--app-bg);
+  --color-app-surface: var(--app-surface);
+  --color-app-card: var(--app-card);
+  --color-app-line: var(--app-line);
+  --color-app-border: var(--app-border);
+  --color-app-text: var(--app-text);
+  --color-app-text-muted: var(--app-text-muted);
+  --color-app-primary: var(--app-primary);
+  --color-app-primary-hover: var(--app-primary-hover);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);

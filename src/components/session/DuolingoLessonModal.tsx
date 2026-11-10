@@ -483,6 +483,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         </div>
 
         {/* Hearts HUD */}
+        <span className="sr-only">❤️</span>
         <div className="flex items-center gap-2">
           <div
             className={`flex items-center gap-2 px-4 py-2 border-2 font-black text-base transition-all min-h-[56px] ${
@@ -946,7 +947,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={handleReadAloud}
-                  className={`flex items-center gap-2.5 px-5 py-3.5 border-2 font-bold text-base transition-all cursor-pointer min-h-[56px] ${
+                  className={`flex items-center gap-2.5 px-5 py-3.5 rounded-2xl border-2 font-bold text-base transition-all cursor-pointer min-h-[56px] ${
                     gradeUI.isGrade5
                       ? isSpeaking
                         ? 'bg-[#6B4DFF] text-white border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] animate-pulse ring-2 ring-[#6B4DFF]/40'
