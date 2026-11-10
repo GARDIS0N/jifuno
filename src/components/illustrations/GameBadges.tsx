@@ -12,7 +12,7 @@ export interface BadgeInfo {
 
 export const JIFUNO_BADGES: BadgeInfo[] = [
   { id: 'math-wizard', nameEn: 'Math Wizard', nameSw: 'Bingwa wa Hisabati', descriptionEn: 'Completed 5 math quests', iconBg: '#FFA24D' },
-  { id: 'kiswahili-champ', nameEn: 'Kiswahili Champ', nameSw: 'Hodari wa Kiswahili', descriptionEn: 'Mastered 3 Kiswahili strands', iconBg: '#0D9488' },
+  { id: 'kiswahili-champ', nameEn: 'Kiswahili Champ', nameSw: 'Hodari wa Kiswahili', descriptionEn: 'Mastered 3 Kiswahili strands', iconBg: 'var(--subject-kiswahili, #00C2A0)' },
   { id: 'star-reader', nameEn: 'Star Reader', nameSw: 'Msomaji Mahiri', descriptionEn: 'Read 10 daily story lessons', iconBg: '#6C5CE7' },
   { id: 'nature-explorer', nameEn: 'Nature Explorer', nameSw: 'Mgunduzi wa Mazingira', descriptionEn: 'Ace Science and Agriculture tasks', iconBg: '#2DBE6C' },
   { id: 'streak-master', nameEn: 'Streak Master', nameSw: 'Bingwa wa Mwendelezo', descriptionEn: '7-day learning streak', iconBg: '#FF5A6E' },

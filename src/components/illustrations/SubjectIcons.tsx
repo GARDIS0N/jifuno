@@ -50,7 +50,7 @@ export const SubjectIcon: React.FC<Props> = ({
 }) => {
   const type = normalizeSubjectIconType(subject);
   const isGrade6 = grade === '6';
-  const effectiveColor = color || (type === 'kiswahili' ? '#0D9488' : 'currentColor');
+  const effectiveColor = color || (type === 'kiswahili' ? 'var(--subject-kiswahili, var(--tile-2))' : 'currentColor');
 
   return (
     <svg
@@ -79,7 +79,7 @@ export const SubjectIcon: React.FC<Props> = ({
           </g>
         ) : type === 'kiswahili' ? (
           /* Shield & Talking Drum */
-          <g stroke="#0D9488" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <g stroke="var(--subject-kiswahili, var(--tile-2))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3 C18 3 19 8 19 13 C19 18 14 21 12 21 C10 21 5 18 5 13 C5 8 6 3 12 3 Z" />
             <line x1="12" y1="3" x2="12" y2="21" />
             <circle cx="12" cy="12" r="3" />
@@ -139,7 +139,7 @@ export const SubjectIcon: React.FC<Props> = ({
         ) : type === 'kiswahili' ? (
           /* Maasai-Inspired Shield with Teal Identity */
           <>
-            <path d="M12 2 C19 2 20 8 20 14 C20 19 15 22 12 22 C9 22 4 19 4 14 C4 8 5 2 12 2 Z" fill="#0D9488" />
+            <path d="M12 2 C19 2 20 8 20 14 C20 19 15 22 12 22 C9 22 4 19 4 14 C4 8 5 2 12 2 Z" fill="var(--subject-kiswahili, var(--tile-2))" />
             <path d="M12 4 L14 10 L12 20 L10 10 Z" fill="#FFC93C" />
             <circle cx="12" cy="12" r="3" fill="#FFFFFF" />
           </>
@@ -154,7 +154,7 @@ export const SubjectIcon: React.FC<Props> = ({
           /* Flask with Bubbling Liquid */
           <>
             <path d="M9 3 H15 V7 L19 17 C20 19.5 18 21 16 21 H8 C6 21 4 19.5 5 17 L9 7 Z" fill="#3CCFA4" />
-            <path d="M6.5 16 L17.5 16 C17 18.5 16 20 14.5 20 H9.5 C8 20 7 18.5 6.5 16 Z" fill="#0D9488" />
+            <path d="M6.5 16 L17.5 16 C17 18.5 16 20 14.5 20 H9.5 C8 20 7 18.5 6.5 16 Z" fill="var(--subject-kiswahili, var(--tile-2))" />
             <circle cx="10" cy="18" r="1.5" fill="#FFFFFF" />
             <circle cx="13" cy="15" r="1.2" fill="#FFFFFF" />
           </>

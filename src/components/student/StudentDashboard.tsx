@@ -127,18 +127,18 @@ export const StudentDashboard: React.FC<Props> = ({
   // Friendly Blockers for Parent Controls
   if (isDailyLimitReached) {
     return (
-      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
-        <div className="w-20 h-20 rounded-3xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-5xl shadow-xl shadow-amber-950/50">
+      <div className="w-full min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
+        <div className="w-20 h-20 rounded-3xl bg-reward border-2 border-line flex items-center justify-center text-5xl shadow-xl">
           🌟
         </div>
         <div className="space-y-2 max-w-md">
-          <span className="text-xs font-black uppercase text-amber-400 tracking-wider">
+          <span className="text-xs font-black uppercase text-cta tracking-wider">
             Daily Goal Complete
           </span>
-          <h1 className="text-2xl font-black text-white">
+          <h1 className="text-2xl font-black text-foreground">
             Great job today, see you tomorrow!
           </h1>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed">
             You've completed your daily learning time ({parentControls?.daily_limit_minutes} minutes) set by your parent. Rest your eyes, play outside, and come back tomorrow to level up!
           </p>
         </div>
@@ -147,7 +147,7 @@ export const StudentDashboard: React.FC<Props> = ({
             <button
               type="button"
               onClick={onOpenAuthModal}
-              className="px-4 py-2 bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 rounded-xl"
+              className="px-4 py-2 bg-card border-2 border-line text-xs font-bold text-foreground rounded-xl min-h-[44px] cursor-pointer"
             >
               Parent Unlock
             </button>
@@ -156,7 +156,7 @@ export const StudentDashboard: React.FC<Props> = ({
             <button
               type="button"
               onClick={onLogout}
-              className="px-4 py-2 bg-emerald-600 text-xs font-bold text-white rounded-xl"
+              className="px-4 py-2 bg-cta text-xs font-bold text-on-cta rounded-xl min-h-[44px] cursor-pointer"
             >
               Log Out
             </button>
@@ -168,18 +168,18 @@ export const StudentDashboard: React.FC<Props> = ({
 
   if (isQuietHoursActive) {
     return (
-      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
-        <div className="w-20 h-20 rounded-3xl bg-indigo-500/20 border-2 border-indigo-400 flex items-center justify-center text-5xl shadow-xl shadow-indigo-950/50">
+      <div className="w-full min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
+        <div className="w-20 h-20 rounded-3xl bg-primary border-2 border-line flex items-center justify-center text-5xl shadow-xl text-white">
           🌙
         </div>
         <div className="space-y-2 max-w-md">
-          <span className="text-xs font-black uppercase text-indigo-400 tracking-wider">
+          <span className="text-xs font-black uppercase text-cta tracking-wider">
             Bedtime / Quiet Hours
           </span>
-          <h1 className="text-2xl font-black text-white">
+          <h1 className="text-2xl font-black text-foreground">
             It's quiet time! Jifuno is resting.
           </h1>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-muted leading-relaxed">
             Your parent has set quiet hours from {parentControls?.quiet_hours_start} to {parentControls?.quiet_hours_end}. Time for sweet dreams, sleep, or reading a story book offline!
           </p>
         </div>
@@ -188,7 +188,7 @@ export const StudentDashboard: React.FC<Props> = ({
             <button
               type="button"
               onClick={onOpenAuthModal}
-              className="px-4 py-2 bg-slate-900 border border-slate-700 text-xs font-bold text-slate-300 rounded-xl"
+              className="px-4 py-2 bg-card border-2 border-line text-xs font-bold text-foreground rounded-xl min-h-[44px] cursor-pointer"
             >
               Parent Unlock
             </button>
@@ -197,7 +197,7 @@ export const StudentDashboard: React.FC<Props> = ({
             <button
               type="button"
               onClick={onLogout}
-              className="px-4 py-2 bg-emerald-600 text-xs font-bold text-white rounded-xl"
+              className="px-4 py-2 bg-cta text-xs font-bold text-on-cta rounded-xl min-h-[44px] cursor-pointer"
             >
               Log Out
             </button>

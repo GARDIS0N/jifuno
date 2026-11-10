@@ -4,6 +4,7 @@ import { getAvatar, AVATARS } from '../../utils/avatars.js';
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference, setReducedMotionPreference } from '../../utils/motion.js';
 import { useDataSaver, setDataSaverEnabled } from '../../utils/dataSaver.js';
+import { ReduceMotionToggle } from '../common/ReduceMotionToggle.js';
 import { CurriculumStrandsTab } from '../subject/CurriculumStrandsTab.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { parentService } from '../../services/parentService.js';
@@ -1004,7 +1005,7 @@ export const MeProfileView: React.FC<Props> = ({
               className={`px-3.5 py-1.5 border font-bold text-xs cursor-pointer transition-all min-h-[44px] ${
                 isG6
                   ? dataSaver
-                    ? 'rounded-[14px] bg-[#00B894] border border-[#00B894] text-white font-bold shadow-xs'
+                    ? 'rounded-[14px] bg-[#00B894] border border-[#00B894] text-[#161622] font-bold shadow-xs'
                     : 'rounded-[14px] bg-white border border-[#D6D6E2] text-[#161622] hover:bg-[#CFC7FF]/30'
                   : isG5
                   ? dataSaver
@@ -1016,7 +1017,7 @@ export const MeProfileView: React.FC<Props> = ({
                     : 'rounded-full bg-white border-2 border-[#E2CFAE] text-[#1A1A2E] hover:bg-[#FFC21A]/20'
                   : isG4
                   ? dataSaver
-                    ? 'rounded-[16px] bg-[#00B89C] border-2 border-[#00B89C] text-white font-bold'
+                    ? 'rounded-[16px] bg-[#00B89C] border-2 border-[#00B89C] text-[#1A1A2E] font-bold'
                     : 'rounded-[16px] bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] hover:bg-[#4F3CD0]/10'
                   : dataSaver
                     ? 'rounded-xl bg-emerald-950 border-emerald-400 text-emerald-300'
@@ -1026,6 +1027,9 @@ export const MeProfileView: React.FC<Props> = ({
               {dataSaver ? 'Data Saver: On' : 'Data Saver: Off'}
             </button>
           </div>
+
+          {/* Reduced Motion Setting Toggle */}
+          <ReduceMotionToggle className="py-3 border-t border-line/30" />
         </div>
       </div>
 
