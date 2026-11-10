@@ -129,22 +129,22 @@ export const WordExplorerModal: React.FC = () => {
             onTouchEnd={(e) => {
               e.stopPropagation();
             }}
-            className="w-full max-w-sm sm:max-w-md bg-slate-900 border-2 border-amber-500/70 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col max-h-[70vh] text-left relative"
+            className="w-full max-w-sm sm:max-w-md bg-card border-2 border-line rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col max-h-[70vh] text-left relative text-foreground"
             style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom, 20px))' }}
           >
             {/* 1. Header: Icon, CBE Word Explorer Badge, Title, and Close Button */}
             <div className="flex items-start justify-between gap-3 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400 flex items-center justify-center text-2xl shadow-inner shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-surface border border-line flex items-center justify-center text-2xl shadow-inner shrink-0">
                   📖
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 bg-amber-950 px-2 py-0.5 rounded-md border border-amber-700/60 inline-block">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-foreground bg-reward px-2 py-0.5 rounded-md border border-line inline-block">
                     CBE Word Explorer
                   </span>
                   <h3
                     id="word-explorer-title"
-                    className="text-xl font-black text-white mt-0.5 truncate"
+                    className="text-xl font-black text-foreground mt-0.5 truncate"
                   >
                     {activeTerm.word}
                   </h3>
@@ -154,7 +154,7 @@ export const WordExplorerModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handleClose}
-                className="text-gray-400 hover:text-white text-xl font-black p-2 rounded-xl hover:bg-slate-800 transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
+                className="text-muted-foreground hover:text-foreground text-xl font-black p-2 rounded-xl hover:bg-surface transition-colors cursor-pointer min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
                 aria-label="Close word explorer"
               >
                 ✕
@@ -164,23 +164,23 @@ export const WordExplorerModal: React.FC = () => {
             {/* 2. Scrollable Body: "What Does It Mean?" & "Real-Life Example" */}
             <div className="flex-1 overflow-y-auto space-y-3 pr-1 my-3 -mr-1">
               {/* Definition Box */}
-              <div className="bg-slate-950/80 border border-amber-500/30 rounded-2xl p-4 space-y-2">
-                <h4 className="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="bg-surface border border-line rounded-2xl p-4 space-y-2">
+                <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
                   <span>💡</span>
                   <span>What Does It Mean?</span>
                 </h4>
-                <p className="text-sm text-gray-100 leading-relaxed font-medium">
+                <p className="text-sm text-foreground leading-relaxed font-medium">
                   {activeTerm.definition}
                 </p>
               </div>
 
               {/* Real-Life Example Box */}
               {activeTerm.example && (
-                <div className="bg-emerald-950/30 border border-emerald-500/30 rounded-2xl p-3.5 space-y-1">
-                  <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider block">
+                <div className="bg-surface border border-line rounded-2xl p-3.5 space-y-1">
+                  <span className="text-[11px] font-bold text-primary uppercase tracking-wider block">
                     🌱 Real-Life Example:
                   </span>
-                  <p className="text-xs text-emerald-200 leading-relaxed font-medium">
+                  <p className="text-xs text-foreground leading-relaxed font-medium">
                     {activeTerm.example}
                   </p>
                 </div>
@@ -191,7 +191,7 @@ export const WordExplorerModal: React.FC = () => {
             <button
               type="button"
               onClick={handleClose}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-base shadow-lg shadow-amber-500/20 active:scale-98 transition-all cursor-pointer min-h-[52px] flex items-center justify-center gap-2 shrink-0"
+              className="w-full py-3.5 rounded-2xl bg-cta hover:opacity-90 text-on-cta font-black text-base shadow-lg active:scale-98 transition-all cursor-pointer min-h-[52px] flex items-center justify-center gap-2 shrink-0"
             >
               <span>Got It!</span>
               <span>👍</span>

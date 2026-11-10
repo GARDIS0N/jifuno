@@ -69,7 +69,7 @@ export const AppNavigation: React.FC<Props> = ({
     <>
       {/* Locked Notification Toast */}
       {lockedNotice && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-amber-950 border border-amber-500/80 text-amber-200 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl shadow-black/80 flex items-center gap-2 animate-bounce">
+        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-card border-2 border-line text-foreground text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 animate-bounce">
           <span>🔒</span>
           <span>{lockedNotice}</span>
         </div>

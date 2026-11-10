@@ -27,12 +27,12 @@ export const FillBlankQuestion: React.FC<Props> = ({
         </div>
       )}
 
-      <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
-      <div className="bg-slate-900/95 border-2 border-slate-700 rounded-3xl p-6 text-center space-y-4 shadow-xl">
-        <div className="text-lg md:text-xl text-white leading-relaxed font-bold">
+      <div className="bg-card border-2 border-line rounded-3xl p-6 text-center space-y-4 shadow-xl">
+        <div className="text-lg md:text-xl text-foreground leading-relaxed font-bold">
           {parts[0]}
           <span className="inline-block mx-2">
             <input
@@ -41,13 +41,13 @@ export const FillBlankQuestion: React.FC<Props> = ({
               value={selectedAnswer || ''}
               onChange={(e) => onSelectAnswer(e.target.value)}
               placeholder="type here..."
-              className="bg-slate-950 border-2 border-emerald-400 focus:border-amber-400 focus:outline-none rounded-2xl px-4 py-3 text-center text-white font-black text-lg w-52 shadow-inner min-h-[56px]"
+              className="bg-surface border-2 border-primary focus:border-cta focus:outline-none rounded-2xl px-4 py-3 text-center text-foreground font-black text-lg w-52 shadow-inner min-h-[56px]"
             />
           </span>
           {parts[1] || ''}
         </div>
 
-        <p className="text-xs text-gray-300 font-medium">
+        <p className="text-xs text-muted-foreground font-medium">
           💡 Enter your answer in the box above.
         </p>
       </div>

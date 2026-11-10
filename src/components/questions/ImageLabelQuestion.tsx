@@ -45,20 +45,20 @@ export const ImageLabelQuestion: React.FC<Props> = ({
     <div className="w-full space-y-4">
       {/* Scenario Context */}
       {question.storyScenario && (
-        <div className="bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2">
+        <div className="bg-card border border-line rounded-xl p-3 text-sm text-foreground flex items-start gap-2">
           <span className="text-base">🔬</span>
           <span>{question.storyScenario}</span>
         </div>
       )}
 
       {/* Prompt */}
-      <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
       {/* Only show diagram if a real image asset exists */}
       {hasRealImage && data?.imageUrl && (
-        <div className="relative w-full max-h-64 rounded-2xl bg-slate-950 border border-emerald-900/60 overflow-hidden flex items-center justify-center p-2">
+        <div className="relative w-full max-h-64 rounded-2xl bg-surface border border-line overflow-hidden flex items-center justify-center p-2">
           <img
             src={data.imageUrl}
             alt={question.prompt}
@@ -84,21 +84,21 @@ export const ImageLabelQuestion: React.FC<Props> = ({
               }}
               className={`flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left font-medium transition-all transform active:scale-98 min-h-[56px] ${
                 isSelected
-                  ? 'border-emerald-400 bg-emerald-950 text-white shadow-xl shadow-emerald-950/80 ring-2 ring-emerald-400'
-                  : 'border-slate-700 bg-slate-900/95 text-white hover:border-emerald-400 hover:bg-slate-800'
+                  ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/40'
+                  : 'border-line bg-card text-foreground hover:border-primary hover:bg-surface'
               } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
             >
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shrink-0 transition-colors ${
                   isSelected
-                    ? 'bg-emerald-400 text-slate-950 font-black shadow-md'
-                    : 'bg-slate-800 border border-slate-600 text-emerald-300'
+                    ? 'bg-primary text-white font-black shadow-md'
+                    : 'bg-surface border border-line text-muted-foreground'
                 }`}
               >
                 {letter}
               </div>
               <div className="flex-1">
-                <span className="text-lg font-bold text-white leading-snug">{opt.text}</span>
+                <span className="text-lg font-bold text-foreground leading-snug">{opt.text}</span>
               </div>
             </button>
           );

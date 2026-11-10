@@ -143,7 +143,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
             {KASUKU_MOODS.map(({ mood, label, sampleText }) => (
               <div
                 key={mood}
-                className="p-5 rounded-3xl bg-white/40 dark:bg-black/30 border border-current/15 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow"
+                className="p-5 rounded-3xl bg-card border border-line flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow text-foreground"
               >
                 <div className="min-h-[220px] flex items-center justify-center">
                   <Kasuku
@@ -160,7 +160,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
             ))}
 
             {/* Peeking variant */}
-            <div className="p-5 rounded-3xl bg-white/40 dark:bg-black/30 border border-current/15 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+            <div className="p-5 rounded-3xl bg-card border border-line flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow text-foreground">
               <div className="min-h-[220px] flex items-end justify-center w-full">
                 <div className="w-full h-16 bg-[#5B3FD9] rounded-2xl relative flex items-center justify-center text-white font-bold text-xs">
                   <span className="relative z-10">Card Edge</span>
@@ -197,7 +197,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
             {MBWEHA_MOODS.map(({ mood, label, sampleText }) => (
               <div
                 key={mood}
-                className="p-5 rounded-3xl bg-white/40 dark:bg-black/30 border border-current/15 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow"
+                className="p-5 rounded-3xl bg-card border border-line flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow text-foreground"
               >
                 <div className="min-h-[180px] flex items-center justify-center">
                   <Mbweha
@@ -371,7 +371,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="p-5 rounded-3xl bg-white/40 dark:bg-black/30 border border-current/15 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+            <div className="p-5 rounded-3xl bg-card border border-line flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow text-foreground">
               <div className="min-h-[220px] flex items-center justify-center">
                 <Character
                   type="rafiki"

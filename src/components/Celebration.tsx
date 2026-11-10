@@ -25,10 +25,10 @@ export const Celebration: React.FC<CelebrationProps> = ({ trigger, onComplete, m
   return (
     <div className="fixed inset-0 pointer-events-none z-50 flex items-center justify-center overflow-hidden animate-fade-in">
       {/* Radiant aura */}
-      <div className="absolute inset-0 bg-primary/10 backdrop-blur-[1px] transition-opacity duration-1000 animate-pulse" />
+      <div className="absolute inset-0 bg-primary/10 transition-opacity duration-1000 animate-pulse" />
 
       {/* Floating congratulatory toast */}
-      <div className="relative px-6 py-3 rounded-2xl bg-card/95 border border-primary shadow-[0_0_30px_rgba(108,92,231,0.25)] flex items-center gap-3 animate-bounce">
+      <div className="relative px-6 py-3 rounded-2xl bg-card border-2 border-primary shadow-[0_0_30px_rgba(108,92,231,0.25)] flex items-center gap-3 animate-bounce">
         <div className="w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_var(--primary)]" />
         <span className="text-sm font-bold text-foreground tracking-wide">
           {message || 'Task Conquered! Momentum Maintained.'}

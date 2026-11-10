@@ -133,7 +133,7 @@ export const TopGameHUD: React.FC<Props> = ({
 
       {/* Guest Mode Banner below Top Bar */}
       {isGuestMode && onOpenLogin && (
-        <div className="bg-emerald-950/80 border-b border-emerald-500/30 px-3 py-1.5 flex items-center justify-between text-xs text-emerald-200">
+        <div className="bg-primary text-white border-b border-line px-3 py-1.5 flex items-center justify-between text-xs font-bold">
           <span>Save your progress to never lose stars</span>
           <button
             type="button"
@@ -141,7 +141,7 @@ export const TopGameHUD: React.FC<Props> = ({
               sound.playClick();
               onOpenLogin();
             }}
-            className="px-2.5 py-0.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer"
+            className="px-2.5 py-0.5 rounded-lg bg-reward hover:opacity-90 text-foreground font-black cursor-pointer shadow-sm"
           >
             Save Progress
           </button>

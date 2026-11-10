@@ -90,23 +90,23 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
       {/* Prompt */}
       <div className="space-y-2">
         {question.storyScenario && (
-          <div className="p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-900/50 text-xs text-emerald-300 leading-relaxed flex items-start gap-2.5">
+          <div className="p-3.5 rounded-2xl bg-card border border-line text-xs text-foreground leading-relaxed flex items-start gap-2.5">
             <span className="text-base shrink-0">🛒</span>
             <p>{question.storyScenario}</p>
           </div>
         )}
-        <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+        <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
           <VocabularyExplainer text={question.prompt} />
         </h3>
       </div>
 
       {/* Target Amount vs Current Amount Display */}
-      <div className="grid grid-cols-2 gap-3 p-4 rounded-3xl bg-slate-900 border-2 border-emerald-900/80 shadow-inner">
-        <div className="p-3 rounded-2xl bg-slate-950 border border-emerald-800/60 text-center">
-          <span className="text-[10px] font-black uppercase tracking-wider text-gray-300 block">
+      <div className="grid grid-cols-2 gap-3 p-4 rounded-3xl bg-card border-2 border-line shadow-inner">
+        <div className="p-3 rounded-2xl bg-surface border border-line text-center">
+          <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground block">
             Target Amount
           </span>
-          <span className="text-2xl md:text-3xl font-black text-amber-400 mt-1 block">
+          <span className="text-2xl md:text-3xl font-black text-reward mt-1 block">
             KES {targetAmount}
           </span>
         </div>
@@ -114,22 +114,22 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
         <div
           className={`p-3 rounded-2xl border text-center transition-all ${
             isExactMatch
-              ? 'bg-emerald-950 border-emerald-400 shadow-md ring-2 ring-emerald-400'
+              ? 'bg-success-soft border-success shadow-md ring-2 ring-success'
               : isOver
-              ? 'bg-rose-950 border-rose-500 ring-2 ring-rose-400'
-              : 'bg-slate-950 border-emerald-900/60'
+              ? 'bg-error-soft border-error ring-2 ring-error'
+              : 'bg-surface border-line'
           }`}
         >
-          <span className="text-[10px] font-black uppercase tracking-wider text-gray-300 block">
+          <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground block">
             Your Total
           </span>
           <span
             className={`text-2xl md:text-3xl font-black mt-1 block ${
               isExactMatch
-                ? 'text-emerald-400'
+                ? 'text-success-soft-text'
                 : isOver
-                ? 'text-rose-400'
-                : 'text-white'
+                ? 'text-error-soft-text'
+                : 'text-foreground'
             }`}
           >
             KES {currentTotal}
@@ -138,16 +138,16 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
       </div>
 
       {/* Tapped Items Receipt / Breakdown */}
-      <div className="p-4 rounded-2xl bg-slate-950 border border-emerald-900/60 space-y-2">
+      <div className="p-4 rounded-2xl bg-surface border border-line space-y-2">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-bold text-gray-300">
+          <span className="text-xs font-bold text-foreground">
             Money Added ({tappedItems.length} {tappedItems.length === 1 ? 'item' : 'items'}):
           </span>
           {tappedItems.length > 0 && !disabled && (
             <button
               type="button"
               onClick={handleClear}
-              className="text-[11px] text-rose-400 hover:text-rose-300 font-bold underline cursor-pointer"
+              className="text-[11px] text-error hover:underline font-bold cursor-pointer"
             >
               Clear All
             </button>
@@ -155,7 +155,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
         </div>
 
         {tappedItems.length === 0 ? (
-          <p className="text-xs text-gray-400 italic py-2">
+          <p className="text-xs text-muted-foreground italic py-2">
             Tap coins or notes below to add Kenyan Shillings to your payment.
           </p>
         ) : (
@@ -166,12 +166,12 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
                 type="button"
                 disabled={disabled}
                 onClick={() => handleRemoveItem(idx)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-700/80 text-xs font-bold text-white hover:border-rose-400 hover:bg-rose-950/40 transition-all cursor-pointer group"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-card border border-line text-xs font-bold text-foreground hover:border-error hover:bg-error-soft transition-all cursor-pointer group"
                 title="Tap to remove"
               >
                 <span>{val >= 50 ? '💵' : '🪙'}</span>
                 <span>KES {val}</span>
-                <span className="text-gray-400 group-hover:text-rose-400 text-[10px]">✕</span>
+                <span className="text-muted-foreground group-hover:text-error text-[10px]">✕</span>
               </button>
             ))}
           </div>
@@ -180,7 +180,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
 
       {/* Denominations Touch Grid */}
       <div className="space-y-2">
-        <span className="text-xs font-black text-gray-300 uppercase tracking-wider block">
+        <span className="text-xs font-black text-foreground uppercase tracking-wider block">
           Tap Money to Add:
         </span>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">

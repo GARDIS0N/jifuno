@@ -1848,9 +1848,9 @@ export const OnboardingFlow: React.FC<Props> = ({
               className="space-y-4"
             >
               {/* Neutral Calm Card Container for Guardian Hand-off */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl text-slate-900 dark:text-white space-y-4 font-sans">
+              <div className="bg-app-card border border-app-line rounded-2xl p-5 shadow-xl text-app-text space-y-4 font-sans">
                 <div className="text-center space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-app-surface border border-app-line text-app-primary text-xs font-bold">
                     <span>👨‍👩‍👧</span>
                     <span>{language === 'sw' ? 'Sehemu ya Mzazi / Mlezi' : 'Parent / Guardian Zone'}</span>
                   </div>
@@ -1866,7 +1866,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <span
                         key={s}
                         className={`h-1.5 rounded-full transition-all ${
-                          s === parentSubStep ? 'w-6 bg-emerald-500' : 'w-1.5 bg-slate-300 dark:bg-slate-700'
+                          s === parentSubStep ? 'w-6 bg-app-primary' : 'w-1.5 bg-app-line'
                         }`}
                       />
                     ))}
@@ -1876,7 +1876,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 {parentStepError && (
                   <div
                     role="alert"
-                    className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/80 border border-rose-400 dark:border-rose-500/60 text-rose-700 dark:text-rose-300 text-xs font-bold flex items-center gap-2"
+                    className="p-3 rounded-xl bg-error-soft border border-app-line text-error-soft-text text-xs font-bold flex items-center gap-2"
                   >
                     <span>⚠️</span>
                     <span>{parentStepError}</span>
@@ -1887,10 +1887,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                 {parentSubStep === 'PHONE' && (
                   <form onSubmit={handleParentPhoneContinue} className="space-y-4">
                     <div className="text-center space-y-1">
-                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                      <h2 className="text-xl sm:text-2xl font-black text-app-text">
                         {language === 'sw' ? 'Nambari ya simu ya mzazi' : "What's the parent's phone number?"}
                       </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-app-text-muted">
                         {language === 'sw'
                           ? 'Tunaitumia kuhifadhi maendeleo ya mwanafunzi'
                           : "We use it to save your child's progress"}
@@ -1899,7 +1899,7 @@ export const OnboardingFlow: React.FC<Props> = ({
 
                     {!learnerName.trim() && (
                       <div>
-                        <label htmlFor="parent-step-child-name" className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        <label htmlFor="parent-step-child-name" className="block text-xs font-bold text-app-text mb-1">
                           {language === 'sw' ? 'Jina la Kwanza la Mwanafunzi' : "Child's First Name or Nickname"}
                         </label>
                         <input
@@ -1908,7 +1908,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                           value={learnerName}
                           onChange={e => setLearnerName(e.target.value)}
                           placeholder={language === 'sw' ? 'Mfano: Amina' : 'e.g. Amina'}
-                          className="w-full min-h-[50px] px-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-base focus:outline-none focus:border-emerald-500 transition-colors"
+                          className="w-full min-h-[50px] px-4 rounded-xl bg-app-surface border border-app-line text-app-text placeholder:text-app-text-muted text-base focus:outline-none focus:border-app-primary transition-colors"
                           maxLength={30}
                         />
                       </div>
@@ -1918,7 +1918,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <label htmlFor="parent-phone" className="sr-only">
                         {language === 'sw' ? 'Nambari ya Simu ya Mzazi (Kenya)' : 'Parent Phone Number (Kenya)'}
                       </label>
-                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-app-text-muted">
                         🇰🇪 +254
                       </span>
                       <input
@@ -1930,11 +1930,11 @@ export const OnboardingFlow: React.FC<Props> = ({
                         value={parentPhone}
                         onChange={e => setParentPhone(e.target.value)}
                         placeholder="0712 345 678"
-                        className="w-full min-h-[56px] pl-20 pr-4 rounded-xl bg-slate-50 dark:bg-slate-950 border-2 border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-base sm:text-lg font-bold focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full min-h-[56px] pl-20 pr-4 rounded-xl bg-app-surface border-2 border-app-line text-app-text placeholder:text-app-text-muted text-base sm:text-lg font-bold focus:outline-none focus:border-app-primary transition-colors"
                       />
                     </div>
 
-                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60 text-[11px] text-slate-600 dark:text-slate-300">
+                    <div className="flex items-center gap-2 p-2.5 rounded-xl bg-app-surface text-[11px] text-app-text-muted border border-app-line">
                       <span>🔒</span>
                       <span>
                         {language === 'sw'
@@ -1945,7 +1945,7 @@ export const OnboardingFlow: React.FC<Props> = ({
 
                     <button
                       type="submit"
-                      className="w-full min-h-[56px] py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full min-h-[56px] py-3.5 px-6 rounded-xl bg-app-primary hover:opacity-90 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
                       <span>➔</span>
@@ -1955,7 +1955,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={finishOnboardingAsGuest}
-                        className="w-full py-2 min-h-[44px] text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                        className="w-full py-2 min-h-[44px] text-xs font-bold text-app-text-muted hover:text-app-text transition-colors cursor-pointer"
                       >
                         {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
                       </button>
@@ -1967,12 +1967,12 @@ export const OnboardingFlow: React.FC<Props> = ({
                 {parentSubStep === 'PIN' && (
                   <div className="space-y-4">
                     <div className="text-center space-y-1">
-                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                      <h2 className="text-xl sm:text-2xl font-black text-app-text">
                         {isConfirmingPin
                           ? language === 'sw' ? 'Weka PIN tena' : 'Type the PIN again'
                           : language === 'sw' ? 'Tengeneza PIN ya mzazi' : 'Make a 4-digit parent PIN'}
                       </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-app-text-muted">
                         {language === 'sw'
                           ? 'PIN hii itatumika kurejesha au kuingia kwenye simu nyingine'
                           : 'Used to sign in or recover progress on other devices'}
@@ -1994,8 +1994,8 @@ export const OnboardingFlow: React.FC<Props> = ({
                           key={i}
                           className={`w-5 h-5 rounded-full border-2 transition-all ${
                             i < activePin.length
-                              ? 'bg-emerald-500 border-emerald-400 scale-110'
-                              : 'bg-slate-100 dark:bg-slate-950 border-slate-300 dark:border-slate-700'
+                              ? 'bg-app-primary border-app-primary scale-110'
+                              : 'bg-app-surface border-app-line'
                           }`}
                         />
                       ))}
@@ -2008,7 +2008,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                           key={d}
                           type="button"
                           onClick={() => handlePinDigit(d)}
-                          className="min-h-[58px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-2xl font-black active:scale-95 transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
+                          className="min-h-[58px] rounded-xl bg-app-surface hover:bg-app-surface/80 text-app-text text-2xl font-black active:scale-95 transition-all cursor-pointer border border-app-line"
                         >
                           {d}
                         </button>
@@ -2017,7 +2017,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={() => handlePinDigit('0')}
-                        className="min-h-[58px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-2xl font-black active:scale-95 transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
+                        className="min-h-[58px] rounded-xl bg-app-surface hover:bg-app-surface/80 text-app-text text-2xl font-black active:scale-95 transition-all cursor-pointer border border-app-line"
                       >
                         0
                       </button>
@@ -2025,13 +2025,13 @@ export const OnboardingFlow: React.FC<Props> = ({
                         type="button"
                         onClick={handlePinBackspace}
                         aria-label={language === 'sw' ? 'Futa tarakimu' : 'Delete last digit'}
-                        className="min-h-[58px] rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-gray-300 text-2xl font-black active:scale-95 transition-all cursor-pointer border border-slate-200 dark:border-slate-700"
+                        className="min-h-[58px] rounded-xl bg-app-surface hover:bg-app-surface/80 text-app-text text-2xl font-black active:scale-95 transition-all cursor-pointer border border-app-line"
                       >
                         ⌫
                       </button>
                     </div>
 
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 text-center">
+                    <p className="text-[11px] text-app-text-muted text-center">
                       🔒 {language === 'sw'
                         ? 'PIN inalinda ripoti na malipo ya mwanafunzi.'
                         : 'PIN protects learning reports and account settings.'}
@@ -2041,7 +2041,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={finishOnboardingAsGuest}
-                        className="w-full py-2 min-h-[44px] text-xs font-bold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                        className="w-full py-2 min-h-[44px] text-xs font-bold text-app-text-muted hover:text-app-text transition-colors cursor-pointer"
                       >
                         {language === 'sw' ? 'Ruka kwa sasa (Endelea kama mgeni)' : 'Skip for now (Continue as guest)'}
                       </button>
@@ -2053,23 +2053,23 @@ export const OnboardingFlow: React.FC<Props> = ({
                 {parentSubStep === 'CONSENT' && (
                   <div className="space-y-4">
                     <div className="text-center space-y-1">
-                      <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                      <h2 className="text-xl sm:text-2xl font-black text-app-text">
                         {language === 'sw' ? 'Hatua ya mwisho' : 'Last step'}
                       </h2>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-app-text-muted">
                         {language === 'sw'
                           ? 'Mzazi au mlezi anahitaji kukubali'
                           : 'A parent or guardian needs to agree'}
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2 text-center">
-                      <p className="text-sm text-slate-700 dark:text-gray-200 leading-snug">
+                    <div className="p-4 rounded-xl bg-app-surface border border-app-line space-y-2 text-center">
+                      <p className="text-sm text-app-text leading-snug">
                         {language === 'sw'
                           ? 'Mimi ni mzazi/mlezi na ninakubali kuhifadhi matokeo ya mwanafunzi kulingana na sheria ya Kenya DPA (2019).'
                           : 'I am a parent or guardian and give permission to save learning progress under the Kenya Data Protection Act.'}
                       </p>
-                      <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                      <p className="text-[11px] text-app-primary font-semibold">
                         🛡️ {language === 'sw' ? 'Hakuna matangazo au uuzaji wa data.' : 'Zero ads. Minimum data. Progress only.'}
                       </p>
                     </div>
@@ -2078,7 +2078,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       type="button"
                       onClick={handleParentSave}
                       disabled={isSubmitting}
-                      className="w-full min-h-[58px] py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="w-full min-h-[58px] py-3.5 px-6 rounded-xl bg-app-primary hover:opacity-90 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {isSubmitting ? (
                         <span>{language === 'sw' ? 'Inahifadhi...' : 'Saving...'}</span>

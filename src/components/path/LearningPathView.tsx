@@ -409,7 +409,7 @@ export const LearningPathView: React.FC<Props> = ({
                 {/* Small Clean Label */}
                 <span
                   className={`text-[11px] font-bold text-center max-w-[76px] truncate leading-tight ${
-                    isSelected ? 'text-white' : 'text-gray-400 group-hover:text-gray-200'
+                    isSelected ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'
                   }`}
                 >
                   {getLocalized(subj.title, language)}
@@ -437,8 +437,8 @@ export const LearningPathView: React.FC<Props> = ({
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap border ${
                   isCur
-                    ? 'bg-emerald-950/80 border-emerald-400 text-emerald-300 shadow-sm'
-                    : 'bg-slate-900/60 border-slate-800 text-gray-400 hover:text-gray-200'
+                    ? 'bg-primary border-primary text-white shadow-sm'
+                    : 'bg-surface border-line text-muted-foreground hover:text-foreground'
                 }`}
               >
                 Unit {sIdx + 1}: {getLocalized(strand.title, language)}
@@ -536,15 +536,15 @@ export const LearningPathView: React.FC<Props> = ({
 
                     {/* Gold stars badge for completed nodes */}
                     {isCompleted && (
-                      <div className="absolute -bottom-2 flex items-center justify-center gap-0.5 bg-slate-900 border border-amber-400 rounded-full px-1.5 py-0.5 shadow-sm">
-                        <span className="text-[9px] text-amber-400">⭐⭐⭐</span>
+                      <div className="absolute -bottom-2 flex items-center justify-center gap-0.5 bg-card border border-reward rounded-full px-1.5 py-0.5 shadow-sm">
+                        <span className="text-[9px] text-reward">⭐⭐⭐</span>
                       </div>
                     )}
                   </button>
 
                   {/* Clean Node Label */}
                   <div className="text-center mt-2 max-w-[130px]">
-                    <span className="text-[11px] font-bold text-gray-200 line-clamp-1 block">
+                    <span className="text-[11px] font-bold text-foreground line-clamp-1 block">
                       {getLocalized(quest.title, activeSubject?.id?.includes('kisw') ? 'sw' : 'en')}
                     </span>
                   </div>
@@ -554,10 +554,10 @@ export const LearningPathView: React.FC<Props> = ({
 
             {/* Unit Milestone Trophy at End of Unit */}
             <div className="relative my-4 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-2xl bg-amber-500/20 border-2 border-amber-400/60 flex items-center justify-center text-3xl shadow-lg">
+              <div className="w-14 h-14 rounded-2xl bg-reward/20 border-2 border-reward flex items-center justify-center text-3xl shadow-lg">
                 🏆
               </div>
-              <span className="text-[10px] font-bold text-amber-300 mt-1 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-foreground mt-1 uppercase tracking-wider">
                 {language === 'sw' ? 'Taji la Kitengo' : 'Unit Milestone'}
               </span>
             </div>
@@ -569,12 +569,12 @@ export const LearningPathView: React.FC<Props> = ({
           5. SAVANNA QUEST (Below the Lesson Path)
           Real-world Kenyan practice challenge.
           ========================================================================= */}
-      <div className="p-5 rounded-3xl bg-card border-2 border-amber-500/40 shadow-xl space-y-3">
+      <div className="p-5 rounded-3xl bg-card border-2 border-line shadow-xl space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🦁</span>
             <div>
-              <h4 className="text-sm font-black text-amber-500">
+              <h4 className="text-sm font-black text-foreground">
                 {language === 'sw' ? 'Safari ya Savanna: Baraka Kongowea' : 'Savanna Quest: Baraka in Kongowea'}
               </h4>
               <p className="text-xs text-muted-foreground">
@@ -582,7 +582,7 @@ export const LearningPathView: React.FC<Props> = ({
               </p>
             </div>
           </div>
-          <span className="text-[10px] font-black uppercase text-amber-900 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300">
+          <span className="text-[10px] font-black uppercase text-foreground bg-reward px-2 py-0.5 rounded-lg border border-line">
             Bonus
           </span>
         </div>
@@ -596,7 +596,7 @@ export const LearningPathView: React.FC<Props> = ({
         <button
           type="button"
           onClick={handlePrimaryContinue}
-          className="w-full py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm transition-all cursor-pointer shadow-md min-h-[50px] flex items-center justify-center gap-2 active:scale-98"
+          className="w-full py-3.5 rounded-2xl bg-cta hover:opacity-90 text-on-cta font-black text-sm transition-all cursor-pointer shadow-md min-h-[50px] flex items-center justify-center gap-2 active:scale-98"
         >
           <span>{language === 'sw' ? 'ANZA SAFARI YA SAVANNA' : 'START SAVANNA QUEST'}</span>
           <span>➔</span>

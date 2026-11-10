@@ -119,14 +119,14 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full right-0 mt-2 z-50 w-72 p-4 bg-slate-900 border-2 border-amber-500/50 rounded-3xl shadow-2xl space-y-3"
+            className="absolute top-full right-0 mt-2 z-50 w-72 p-4 bg-card border-2 border-line rounded-3xl shadow-2xl space-y-3 text-foreground"
           >
-            <div className="flex items-center justify-between border-b border-amber-500/20 pb-2">
+            <div className="flex items-center justify-between border-b border-line pb-2">
               <div>
-                <span className="text-[10px] text-amber-400 font-bold uppercase tracking-wider block">
+                <span className="text-[10px] text-primary font-bold uppercase tracking-wider block">
                   {tier.swahiliTitle}
                 </span>
-                <h4 className="text-sm font-black text-white flex items-center gap-1">
+                <h4 className="text-sm font-black text-foreground flex items-center gap-1">
                   <span>{tier.flameIcon}</span>
                   <span>{streakDays} Days on Fire!</span>
                 </h4>
@@ -134,7 +134,7 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
               <button
                 type="button"
                 onClick={() => setShowCalendar(false)}
-                className="text-gray-400 hover:text-white font-bold text-sm"
+                className="text-muted-foreground hover:text-foreground font-bold text-sm"
               >
                 ✕
               </button>
@@ -144,12 +144,12 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
             <div className="grid grid-cols-7 gap-1.5 pt-1 text-center">
               {daysOfWeek.map((day, idx) => (
                 <div key={idx} className="flex flex-col items-center gap-1">
-                  <span className="text-[10px] font-bold text-gray-400">{day.label}</span>
+                  <span className="text-[10px] font-bold text-muted-foreground">{day.label}</span>
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-black border transition-all ${
                       day.completed
-                        ? 'bg-amber-400 border-amber-300 text-slate-950 shadow-md shadow-amber-950/60'
-                        : 'bg-slate-950 border-slate-800 text-gray-600'
+                        ? 'bg-reward border-line text-foreground shadow-md'
+                        : 'bg-surface border-line text-muted-foreground'
                     }`}
                   >
                     {day.completed ? '🔥' : '·'}
@@ -158,17 +158,17 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
               ))}
             </div>
 
-            <p className="text-[11px] text-gray-300 leading-snug">
+            <p className="text-[11px] text-muted-foreground leading-snug">
               Complete at least 1 CBC quest each day to keep your flame blazing and earn weekly bonus coins!
             </p>
 
             {streakFrozen ? (
-              <div className="p-2 rounded-xl bg-cyan-950/60 border border-cyan-400/50 text-[11px] text-cyan-200 font-bold flex items-center gap-2">
+              <div className="p-2 rounded-xl bg-surface border border-line text-[11px] text-primary font-bold flex items-center gap-2">
                 <span>🛡️</span>
                 <span>Streak Freeze equipped for tomorrow!</span>
               </div>
             ) : (
-              <div className="text-[10px] text-amber-400/80 font-medium text-center">
+              <div className="text-[10px] text-primary font-medium text-center">
                 Tip: Equip a Streak Freeze in Dukani to protect your streak!
               </div>
             )}

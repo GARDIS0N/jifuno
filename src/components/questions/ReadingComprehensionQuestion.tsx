@@ -25,12 +25,12 @@ export const ReadingComprehensionQuestion: React.FC<Props> = ({
     <div className="space-y-6">
       {/* Story Reading Passage */}
       {question.readingPassage && (
-        <div className="p-4 md:p-5 rounded-3xl bg-slate-900 border border-violet-900/60 space-y-2 shadow-inner">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-400">
+        <div className="p-4 md:p-5 rounded-3xl bg-card border border-line space-y-2 shadow-inner text-foreground">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
             <span>📖</span>
             <span>{isKiswahili ? 'Kifungu cha Kusoma' : 'Reading Passage'}</span>
           </div>
-          <p className="text-sm md:text-base text-gray-200 leading-relaxed font-serif italic">
+          <p className="text-sm md:text-base text-foreground leading-relaxed font-serif italic">
             "{question.readingPassage}"
           </p>
         </div>
@@ -38,7 +38,7 @@ export const ReadingComprehensionQuestion: React.FC<Props> = ({
 
       {/* Prompt */}
       <div className="space-y-1.5">
-        <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+        <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
           <VocabularyExplainer text={question.prompt} />
         </h3>
       </div>
@@ -59,16 +59,16 @@ export const ReadingComprehensionQuestion: React.FC<Props> = ({
               }}
               className={`w-full p-4 rounded-2xl border-2 text-left font-bold transition-all cursor-pointer flex items-center justify-between min-h-[56px] ${
                 isSelected
-                  ? 'border-violet-400 bg-violet-950 text-white shadow-xl shadow-violet-950/80 ring-2 ring-violet-400'
-                  : 'border-slate-700 bg-slate-900/95 text-white hover:border-violet-400 hover:bg-slate-800'
+                  ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/40'
+                  : 'border-line bg-card text-foreground hover:border-primary hover:bg-surface'
               } disabled:opacity-50`}
             >
-              <span className="text-lg font-bold text-white leading-snug">{opt.text}</span>
+              <span className="text-lg font-bold text-foreground leading-snug">{opt.text}</span>
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs border shrink-0 ${
                   isSelected
-                    ? 'border-violet-300 bg-violet-400 text-slate-950 font-black'
-                    : 'border-slate-600 bg-slate-800 text-slate-400'
+                    ? 'border-primary bg-primary text-white font-black'
+                    : 'border-line bg-surface text-muted-foreground'
                 }`}
               >
                 {isSelected ? '✓' : ''}

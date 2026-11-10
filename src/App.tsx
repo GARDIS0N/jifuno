@@ -1212,24 +1212,24 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-gray-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-black">
+    <div className="min-h-screen bg-app-bg text-app-text flex flex-col font-sans selection:bg-app-primary selection:text-white">
       {/* Top Main Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-emerald-900/60 px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-app-card border-b border-app-line px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-2xl shadow-lg shadow-emerald-950/60">
+          <div className="w-10 h-10 rounded-2xl bg-app-primary flex items-center justify-center text-2xl shadow-lg text-white">
             🇰🇪
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base md:text-lg font-black tracking-tight text-white">
+              <h1 className="text-base md:text-lg font-black tracking-tight text-app-text">
                 Jifuno
               </h1>
-              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+              <span className="text-[10px] bg-app-primary/10 text-app-primary font-bold px-2 py-0.5 rounded-full border border-app-line">
                 CBC
               </span>
             </div>
-            <p className="text-[10px] text-emerald-400 font-medium hidden sm:block">
+            <p className="text-[10px] text-app-primary font-medium hidden sm:block">
               Learn. Play. Level Up.
             </p>
           </div>
@@ -1237,7 +1237,7 @@ export function App() {
 
         {/* Center: Grade Selector (ONLY shown for adults managing multiple grades) */}
         {currentUser?.role !== 'STUDENT' && (
-          <div className="hidden md:flex items-center gap-1.5 bg-slate-900 border border-emerald-900/60 p-1 rounded-2xl">
+          <div className="hidden md:flex items-center gap-1.5 bg-app-surface border border-app-line p-1 rounded-2xl">
             {grades.map(g => (
               <button
                 key={g.id}
@@ -1245,8 +1245,8 @@ export function App() {
                 onClick={() => handleGradeChange(g.id)}
                 className={`px-3 py-1 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   g.id === selectedGradeId
-                    ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                    : 'text-gray-400 hover:text-white hover:bg-emerald-950/40'
+                    ? 'bg-app-primary text-white shadow-sm'
+                    : 'text-app-text-muted hover:text-app-text hover:bg-app-surface'
                 }`}
               >
                 {g.name}
@@ -1261,7 +1261,7 @@ export function App() {
           <button
             type="button"
             onClick={handleToggleMute}
-            className="w-9 h-9 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-700 text-gray-300 flex items-center justify-center text-sm cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text flex items-center justify-center text-sm cursor-pointer"
             title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
           >
             {isMuted ? '🔇' : '🔊'}
@@ -1274,7 +1274,7 @@ export function App() {
               sound.playClick();
               setIsGlobalTutorOpen(true);
             }}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/50 hover:bg-amber-500/30 text-amber-300 font-bold text-xs cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text font-bold text-xs cursor-pointer"
           >
             <span>🦉</span>
             <span>Rafiki AI</span>
@@ -1290,7 +1290,7 @@ export function App() {
                     sound.playClick();
                     setCurrentView('LOGIN');
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs cursor-pointer shadow-md shadow-emerald-500/20 transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-app-primary hover:opacity-90 text-white font-black text-xs cursor-pointer shadow-md transition-all"
                   title="Log In / Sign Up to save progress"
                 >
                   <span>🔑</span>
@@ -1300,7 +1300,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-rose-900/40 hover:border-rose-600 text-rose-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-error-soft text-error-soft-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                   title="Sign Out / Ondoka"
                 >
                   <span>🚪</span>
@@ -1315,7 +1315,7 @@ export function App() {
                     sound.playClick();
                     setCurrentUser(DEFAULT_PARENT_USER);
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-900/60 hover:border-emerald-600 text-emerald-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                   title="Open Parent Dashboard"
                 >
                   <span>👨‍👩‍👧</span>
@@ -1330,7 +1330,7 @@ export function App() {
                     sound.playClick();
                     setCurrentUser(DEFAULT_ADMIN_USER);
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-amber-900/60 hover:border-amber-600 text-amber-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                   title="Open Admin Dashboard"
                 >
                   <span>🦅</span>
@@ -1342,7 +1342,7 @@ export function App() {
             <div className="flex items-center gap-2">
               {/* Quick Persona Switcher in Header (Demo Only) */}
               {DEMO_MODE_ENABLED && (
-                <div className="flex items-center gap-1 bg-slate-900 border border-emerald-900/60 p-1 rounded-2xl text-xs">
+                <div className="flex items-center gap-1 bg-app-surface border border-app-line p-1 rounded-2xl text-xs">
                   <button
                     type="button"
                     onClick={() => {
@@ -1350,7 +1350,7 @@ export function App() {
                       setCurrentUser(DEFAULT_PARENT_USER);
                     }}
                     className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
-                      currentUser?.role === 'PARENT' ? 'bg-emerald-500 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                      currentUser?.role === 'PARENT' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
                     👨‍👩‍👧 Parent
@@ -1362,7 +1362,7 @@ export function App() {
                       setCurrentUser(DEFAULT_ADMIN_USER);
                     }}
                     className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
-                      currentUser?.role === 'ADMIN' ? 'bg-amber-400 text-slate-950 font-black' : 'text-slate-400 hover:text-white'
+                      currentUser?.role === 'ADMIN' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
                     🦅 Admin
@@ -1374,7 +1374,7 @@ export function App() {
                       setCurrentUser(DEFAULT_STUDENT_USER);
                       if (!studentProfile) setStudentProfile(DEFAULT_STUDENT_PROFILE);
                     }}
-                    className="px-2.5 py-1 rounded-xl font-bold text-slate-400 hover:text-white transition-all cursor-pointer"
+                    className="px-2.5 py-1 rounded-xl font-bold text-app-text-muted hover:text-app-text transition-all cursor-pointer"
                   >
                     🐆 Learner
                   </button>
@@ -1385,7 +1385,7 @@ export function App() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900 border border-rose-900/40 hover:border-rose-600 text-rose-300 hover:text-white font-bold text-xs cursor-pointer shadow-sm transition-all"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-error-soft text-error-soft-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                 title="Sign Out to Login Screen"
               >
                 <span>🚪</span>

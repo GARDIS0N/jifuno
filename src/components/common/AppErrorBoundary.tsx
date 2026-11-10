@@ -50,7 +50,7 @@ export class AppErrorBoundary extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <div className="min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 text-center select-none font-sans">
-          <div className="max-w-md w-full bg-card border border-border rounded-3xl p-8 shadow-2xl space-y-6 backdrop-blur">
+          <div className="max-w-md w-full bg-card border border-line rounded-3xl p-8 shadow-2xl space-y-6">
             <div className="w-20 h-20 mx-auto rounded-3xl bg-surface border-2 border-primary/50 flex items-center justify-center text-4xl shadow-inner">
               🦁
             </div>

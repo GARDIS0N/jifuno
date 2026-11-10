@@ -51,12 +51,12 @@ export const HeroQuestCard: React.FC<Props> = ({
               <span>Active CBC Quest</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold border border-white/30">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-dark/80 text-white text-xs font-bold border border-white/20">
               <span>⏱️</span>
               <span>About 5 min</span>
             </span>
 
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold border border-white/30">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-dark/80 text-white text-xs font-bold border border-white/20">
               <span>📍</span>
               <span>{mission.characterName}’s Mission</span>
             </span>

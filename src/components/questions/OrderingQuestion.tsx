@@ -58,16 +58,16 @@ export const OrderingQuestion: React.FC<Props> = ({
   return (
     <div className="w-full space-y-4">
       {question.storyScenario && (
-        <div className="bg-amber-950/40 border border-amber-500/30 rounded-xl p-3 text-sm text-amber-200/90 flex items-start gap-2">
+        <div className="bg-card border border-line rounded-xl p-3 text-sm text-foreground flex items-start gap-2">
           <span className="text-base">📖</span>
           <span>{question.storyScenario}</span>
         </div>
       )}
 
-      <h3 className="text-xl md:text-2xl font-black text-white leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug">
         <VocabularyExplainer text={question.prompt} />
       </h3>
-      <p className="text-xs text-emerald-300 font-bold">
+      <p className="text-xs text-primary font-bold">
         {language === 'sw'
           ? '👆 Tumia mishale ya juu na chini kupanga hivi kwa mtiririko sahihi!'
           : '👆 Use the up and down arrows to arrange these in the correct sequence!'}
@@ -77,13 +77,13 @@ export const OrderingQuestion: React.FC<Props> = ({
         {items.map((item, idx) => (
           <div
             key={item.id}
-            className="flex items-center justify-between p-4 rounded-2xl border-2 border-slate-700 bg-slate-900/95 transition-all text-white hover:border-emerald-400 min-h-[56px]"
+            className="flex items-center justify-between p-4 rounded-2xl border-2 border-line bg-card transition-all text-foreground hover:border-primary min-h-[56px]"
           >
             <div className="flex items-center gap-3.5">
-              <span className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-600 text-emerald-300 font-black text-sm flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-surface border border-line text-primary font-black text-sm flex items-center justify-center shrink-0">
                 {idx + 1}
               </span>
-              <span className="text-lg font-bold text-white leading-snug">
+              <span className="text-lg font-bold text-foreground leading-snug">
                 <VocabularyExplainer text={item.text} />
               </span>
             </div>
@@ -93,7 +93,7 @@ export const OrderingQuestion: React.FC<Props> = ({
                 type="button"
                 disabled={disabled || idx === 0}
                 onClick={() => moveItem(idx, 'UP')}
-                className="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-slate-600 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-surface hover:bg-primary hover:text-white text-primary border border-line disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
                 title="Move up"
                 aria-label="Move item up"
               >
@@ -103,7 +103,7 @@ export const OrderingQuestion: React.FC<Props> = ({
                 type="button"
                 disabled={disabled || idx === items.length - 1}
                 onClick={() => moveItem(idx, 'DOWN')}
-                className="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-slate-600 disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-surface hover:bg-primary hover:text-white text-primary border border-line disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
                 title="Move down"
                 aria-label="Move item down"
               >
