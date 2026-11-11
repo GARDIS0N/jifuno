@@ -48,26 +48,26 @@ console.log('--- 1. CSS Custom Properties & Approved Palettes ---');
 const cssContent = fs.readFileSync(path.resolve('src/index.css'), 'utf8');
 
 runTest('Grade 3 palette matches approved specifications', () => {
-  assert(cssContent.includes('--primary: #5B2EFF;'), 'Grade 3 primary must be #5B2EFF');
-  assert(cssContent.includes('--primary-dark: #3A14C9;'), 'Grade 3 primary-dark must be #3A14C9');
-  assert(cssContent.includes('--secondary: #FF6A00;'), 'Grade 3 secondary must be #FF6A00');
-  assert(cssContent.includes('--accent: #FF6A00;'), 'Grade 3 accent must be #FF6A00');
-  assert(cssContent.includes('--reward: #FFB800;'), 'Grade 3 reward must be #FFB800');
-  assert(cssContent.includes('--success: #00A84F;'), 'Grade 3 success must be #00A84F');
-  assert(cssContent.includes('--error: #E0143C;'), 'Grade 3 error must be #E0143C');
-  assert(cssContent.includes('--background: #FFD84D;'), 'Grade 3 background must be #FFD84D');
-  assert(cssContent.includes('--surface: #FFC21A;'), 'Grade 3 surface must be #FFC21A');
-  assert(cssContent.includes('--card: #FFFFFF;'), 'Grade 3 card must be #FFFFFF');
-  assert(cssContent.includes('--text: #1A1A2E;'), 'Grade 3 text must be #1A1A2E');
-  assert(cssContent.includes('--text-muted: #3D3D5C;'), 'Grade 3 text-muted must be #3D3D5C');
-  assert(cssContent.includes('--on-background: #1A1A2E;'), 'Grade 3 on-background must be #1A1A2E');
-  assert(cssContent.includes('--cta: #5B2EFF;'), 'Grade 3 cta must be #5B2EFF');
-  assert(cssContent.includes('--on-cta: #FFFFFF;'), 'Grade 3 on-cta must be #FFFFFF');
-  assert(cssContent.includes('--tile-1: #FF3D81;'), 'Grade 3 Tile 1 must be #FF3D81');
-  assert(cssContent.includes('--tile-2: #00C2A0;'), 'Grade 3 Tile 2 must be #00C2A0');
-  assert(cssContent.includes('--tile-3: #FF8A00;'), 'Grade 3 Tile 3 must be #FF8A00');
-  assert(cssContent.includes('--tile-4: #9B7BFF;'), 'Grade 3 Tile 4 must be #9B7BFF');
-  assert(cssContent.includes('--tile-5: #FF4B4B;'), 'Grade 3 Tile 5 must be #FF4B4B');
+  assert(cssContent.includes('--primary: #07835C;'), 'Grade 3 primary must be #07835C');
+  assert(cssContent.includes('--primary-dark: #056849;'), 'Grade 3 primary-dark must be #056849');
+  assert(cssContent.includes('--secondary: #D79618;'), 'Grade 3 secondary must be #D79618');
+  assert(cssContent.includes('--accent: #FFD34F;'), 'Grade 3 accent must be #FFD34F');
+  assert(cssContent.includes('--reward: #FFD34F;'), 'Grade 3 reward must be #FFD34F');
+  assert(cssContent.includes('--success: #167B4B;'), 'Grade 3 success must be #167B4B');
+  assert(cssContent.includes('--error: #B93B42;'), 'Grade 3 error must be #B93B42');
+  assert(cssContent.includes('--background: #062D27;'), 'Grade 3 background must be #062D27');
+  assert(cssContent.includes('--surface: #0B3D34;'), 'Grade 3 surface must be #0B3D34');
+  assert(cssContent.includes('--card: #10483C;'), 'Grade 3 card must be #10483C');
+  assert(cssContent.includes('--text: #F4F8E8;'), 'Grade 3 text must be #F4F8E8');
+  assert(cssContent.includes('--text-muted: #C5D9C9;'), 'Grade 3 text-muted must be #C5D9C9');
+  assert(cssContent.includes('--on-background: #F4F8E8;'), 'Grade 3 on-background must be #F4F8E8');
+  assert(cssContent.includes('--cta: #FFD34F;'), 'Grade 3 cta must be #FFD34F');
+  assert(cssContent.includes('--on-cta: #17352C;'), 'Grade 3 on-cta must be #17352C');
+  assert(cssContent.includes('--tile-1: #B84B61;'), 'Grade 3 Tile 1 must be #B84B61');
+  assert(cssContent.includes('--tile-2: #08785F;'), 'Grade 3 Tile 2 must be #08785F');
+  assert(cssContent.includes('--tile-3: #99500C;'), 'Grade 3 Tile 3 must be #99500C');
+  assert(cssContent.includes('--tile-4: #6258A5;'), 'Grade 3 Tile 4 must be #6258A5');
+  assert(cssContent.includes('--tile-5: #A6403D;'), 'Grade 3 Tile 5 must be #A6403D');
 });
 
 runTest('Grade 4 palette matches approved specifications', () => {
@@ -290,7 +290,7 @@ runTest('Dark text on Tile 2 Teal (#3CCFA4) exceeds WCAG AA (4.5:1)', () => {
 });
 
 runTest('Grade Text on Backgrounds exceeds WCAG AA (4.5:1) for all 4 grades', () => {
-  const g3Ratio = getContrastRatio('#1A1A2E', '#FFD84D');
+  const g3Ratio = getContrastRatio('#F4F8E8', '#062D27');
   const g4Ratio = getContrastRatio('#FFFFFF', '#3A27B0');
   const g5Ratio = getContrastRatio('#FFFFFF', '#14123A');
   const g6Ratio = getContrastRatio('#161622', '#E3DEFF');

@@ -1,8 +1,8 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 /* ==========================================================================
    JIFUNO GRADE-BASED UI COLOUR SYSTEM
-   Grades 3, 4, 5, 6 — Single Source of Truth
+   Grades 3, 4, 5, 6 â€” Single Source of Truth
    Target WCAG 2.2 AA Contrast Compliance
    ========================================================================== */
 
@@ -10,86 +10,85 @@
    GRADE 3: BRIGHT, JOYFUL, DEEP & PLAYFUL (Default fallback for root and data-grade="3")
    Personality: The most joyful, vivid, playful experience. DEEP, SATURATED colors. Nothing pale or washed out.
    -------------------------------------------------------------------------- */
-:root,
 html[data-grade="3"] {
   --grade-id: "3";
 
   /* Neutral App Scale (for Admin, Parent, Login, Legal) */
-  --app-bg: #F8F9FC;
-  --app-surface: #F1F4F9;
-  --app-card: #FFFFFF;
-  --app-line: #E2E8F0;
-  --app-border: #E2E8F0;
-  --app-text: #0F172A;
-  --app-text-muted: #475569;
-  --app-primary: #5B2EFF;
-  --app-primary-hover: #451EC9;
+  --app-bg: #062D27;
+  --app-surface: #0B3D34;
+  --app-card: #10483C;
+  --app-line: #286454;
+  --app-border: #397762;
+  --app-text: #F4F8E8;
+  --app-text-muted: #C5D9C9;
+  --app-primary: #07835C;
+  --app-primary-hover: #056849;
 
   /* Core Palette (Vivid Sunshine Playground) */
-  --primary: #5B2EFF;
-  --primary-dark: #3A14C9;
-  --secondary: #FF6A00;
-  --accent: #FF6A00;
-  --background: #FFD84D;
-  --surface: #FFC21A;
-  --card: #FFFFFF;
-  --text: #1A1A2E;
-  --foreground: #1A1A2E;
-  --text-muted: #3D3D5C;
-  --muted-foreground: #3D3D5C;
-  --on-background: #1A1A2E;
-  --cta: #5B2EFF;
-  --on-cta: #FFFFFF;
-  --line: #E2CFAE;
-  --border: #E2CFAE;
-  --border-line: transparent;
-  --reward: #FFB800;
-  --success: #00A84F;
-  --error: #E0143C;
+  --primary: #07835C;
+  --primary-dark: #056849;
+  --secondary: #D79618;
+  --accent: #FFD34F;
+  --background: #062D27;
+  --surface: #0B3D34;
+  --card: #10483C;
+  --text: #F4F8E8;
+  --foreground: #F4F8E8;
+  --text-muted: #C5D9C9;
+  --muted-foreground: #C5D9C9;
+  --on-background: #F4F8E8;
+  --cta: #FFD34F;
+  --on-cta: #17352C;
+  --line: #286454;
+  --border: #397762;
+  --border-line: #397762;
+  --reward: #FFD34F;
+  --success: #167B4B;
+  --error: #B93B42;
 
   /* Quiz & High-Contrast Typography Tokens (WCAG 2.2 AA on light cream) */
-  --text-primary: #1E1B4B;
+  --text-primary: #F4F8E8;
   --text-on-dark: #FFFFFF;
-  --hint-bg: #FFF3C4;
-  --hint-border: #F5B301;
-  --hint-text: #92400E;
-  --highlight-keyword: #B45309;
+  --hint-bg: #174A3A;
+  --hint-border: #D79618;
+  --hint-text: #FFF0BF;
+  --highlight-keyword: #FFD34F;
 
   /* Learning Activity Tiles (Fully saturated) */
-  --tile-1: #FF3D81; /* pink */
-  --tile-2: #00C2A0; /* teal, Kiswahili always */
-  --tile-3: #FF8A00; /* orange */
-  --tile-4: #9B7BFF; /* periwinkle */
-  --tile-5: #FF4B4B; /* coral */
+  --tile-1: #B84B61;
+  --tile-2: #08785F;
+  --tile-3: #99500C;
+  --tile-4: #6258A5;
+  --tile-5: #A6403D;
 
   /* Semantic UI Tokens */
-  --surface-hover: #F2B20F;
-  --muted: #FFC21A;
-  --input: #FFFFFF;
-  --ring: #5B2EFF;
+  --surface-hover: #175044;
+  --muted: #174A3A;
+  --input: #0B3D34;
+  --ring: #FFD34F;
   --success-foreground: #FFFFFF;
   --error-foreground: #FFFFFF;
-  --reward-foreground: #1A1A2E; /* Mandatory WCAG AA: Dark text on #FFB800 */
+  --reward-foreground: #17352C;
 
   /* Charts */
-  --chart-1: #FF6A00;
-  --chart-2: #5B2EFF;
-  --chart-3: #00C2A0;
+  --chart-1: #FFD34F;
+  --chart-2: #07835C;
+  --chart-3: #56B997;
 
   /* Subject Identity: Kiswahili MUST retain its teal identity across all grades */
-  --subject-kiswahili: #00C2A0;
-  --subject-kiswahili-light: #20D4A7;
-  --subject-kiswahili-dark: #008F76;
-  --subject-kiswahili-bg: rgba(0, 194, 160, 0.16);
-  --subject-kiswahili-border: rgba(0, 194, 160, 0.5);
+  --subject-kiswahili: #56B997;
+  --subject-kiswahili-light: #81D2B1;
+  --subject-kiswahili-dark: #08785F;
+  --subject-kiswahili-bg: rgba(86, 185, 151, 0.18);
+  --subject-kiswahili-border: rgba(129, 210, 177, 0.55);
 
   /* Typography, Shape, Border, Shadow & Motion Tokens (Phase 1) */
   --radius-card: 28px;
   --radius-tile: 32px;
   --radius-button: 9999px;
   --border-width: 0px;
-  --shadow-card: 0 6px 0 rgba(0, 0, 0, 0.15);
-  --shadow-tile: 0 6px 0 rgba(0, 0, 0, 0.15);
+  --shadow-card: 0 5px 0 rgba(0, 0, 0, 0.28);
+  --shadow-tile: 0 5px 0 rgba(0, 0, 0, 0.28);
   --font-display: 'Fredoka', 'Baloo 2', cursive, sans-serif;
   --font-body: 'Nunito', sans-serif;
   --motion-speed: 1.2;
@@ -103,11 +102,11 @@ html[data-grade="3"] {
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-bg: var(--background);
-  --color-header-bg: #5B3FD9;
+  --color-header-bg: var(--primary-dark);
   --color-card-bg: var(--card);
   --color-card-hover: var(--surface);
   --color-border: var(--line);
-  --color-border-subtle: rgba(91, 63, 217, 0.15);
+  --color-border-subtle: rgba(129, 210, 177, 0.2);
   --color-user-bubble: var(--primary);
   --color-user-text: #FFFFFF;
   --color-assistant-bubble: #FFFFFF;
@@ -120,9 +119,15 @@ html[data-grade="3"] {
   --color-input-border: var(--line);
   --color-input-text: var(--foreground);
   --color-input-placeholder: var(--text-muted);
-  --color-warning-bg: #FEF3C7;
-  --color-warning-border: #F59E0B;
-  --color-warning-text: #92400E;
+  --color-warning-bg: #4A3B1E;
+  --color-warning-border: #D79618;
+  --color-warning-text: #FFF0BF;
+}
+
+html[data-grade="3"] body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
 }
 
 /* --------------------------------------------------------------------------
@@ -658,3 +663,54 @@ button, input, textarea, select {
     transform: translateX(200%);
   }
 }
+
+/* Grade 3 playground components use only the grade theme tokens. */
+html[data-grade="3"] .grade3-home { color: var(--text); }
+html[data-grade="3"] .grade3-panel,
+html[data-grade="3"] .grade3-hero { background: linear-gradient(145deg, var(--surface), var(--card)); border-color: var(--border); box-shadow: var(--shadow-card); }
+html[data-grade="3"] .grade3-title { color: var(--text); }
+html[data-grade="3"] .grade3-accent { color: var(--accent); }
+html[data-grade="3"] .grade3-muted { color: var(--text-muted); }
+html[data-grade="3"] .grade3-avatar { color: var(--on-cta); background: var(--accent); border-color: var(--border); }
+html[data-grade="3"] .grade3-chip { color: var(--accent); background: var(--background); border-color: var(--border); }
+html[data-grade="3"] .grade3-cta { color: var(--on-cta); background: var(--cta); box-shadow: 0 4px 0 var(--secondary); transition: transform 140ms ease, opacity 140ms ease; }
+html[data-grade="3"] .grade3-subject { color: var(--text); background: var(--subject-tile); border-color: var(--border); box-shadow: var(--shadow-tile); transition: transform 140ms ease, opacity 140ms ease; }
+html[data-grade="3"] .grade3-subject.is-selected { outline: 3px solid var(--accent); outline-offset: 2px; }
+html[data-grade="3"] .grade3-subject-icon { color: var(--text); background: var(--card); }
+html[data-grade="3"] .grade3-subject-name { color: var(--text); }
+html[data-grade="3"] .grade3-mascot { filter: drop-shadow(0 2px 0 var(--background)); }
+html[data-grade="3"] .grade3-mascot svg { outline: 2px solid var(--accent); border-radius: 50%; background: var(--surface); }
+@media (prefers-reduced-motion: reduce) {
+  html[data-grade="3"] .grade3-cta,
+  html[data-grade="3"] .grade3-subject { transition: none; }
+}
+
+/* Translate legacy Grade 3 conditional utilities to the Grade 3 theme. These
+   aliases let shared views remain compatible while their inline utility classes
+   are migrated to tokens. The scope never applies to Grades 4–6. */
+html[data-grade="3"] .bg-white,
+html[data-grade="3"] [class*="bg-[#FFFFFF]"],
+html[data-grade="3"] [class*="bg-[#FFF3C4]"],
+html[data-grade="3"] [class*="bg-[#FFF8EB]"] { background-color: var(--card) !important; }
+html[data-grade="3"] [class*="bg-[#FFD84D]"],
+html[data-grade="3"] [class*="bg-[#FFC21A]"],
+html[data-grade="3"] [class*="bg-[#FFB800]"] { background-color: var(--surface-hover) !important; }
+html[data-grade="3"] [class*="bg-[#5B2EFF]"],
+html[data-grade="3"] [class*="bg-[#5B3FD9]"],
+html[data-grade="3"] [class*="bg-[#3A14C9]"] { background-color: var(--primary) !important; }
+html[data-grade="3"] [class*="bg-[#FF8A1F]"],
+html[data-grade="3"] [class*="bg-[#FF6A00]"] { background-color: var(--tile-3) !important; }
+html[data-grade="3"] [class*="text-[#1A1A2E]"],
+html[data-grade="3"] [class*="text-[#1E1B4B]"],
+html[data-grade="3"] [class*="text-[#3D3D5C]"],
+html[data-grade="3"] [class*="text-[#4A4A6A]"],
+html[data-grade="3"] [class*="text-[#6B6488]"] { color: var(--text) !important; }
+html[data-grade="3"] [class*="text-[#5B2EFF]"],
+html[data-grade="3"] [class*="text-[#5B3FD9]"],
+html[data-grade="3"] [class*="text-[#FF8A1F]"],
+html[data-grade="3"] [class*="text-[#FFB800]"] { color: var(--accent) !important; }
+html[data-grade="3"] [class*="border-[#E2CFAE]"],
+html[data-grade="3"] [class*="border-[#FFC21A]"],
+html[data-grade="3"] [class*="border-[#FF6A00]"],
+html[data-grade="3"] [class*="border-[#5B2EFF]"] { border-color: var(--border) !important; }
+html[data-grade="3"] [class*="shadow-[0_10px_24px_rgba(79,53,194"] { box-shadow: var(--shadow-card) !important; }

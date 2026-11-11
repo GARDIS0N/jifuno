@@ -68,7 +68,7 @@ export function getCurrentGradeTheme(): GradeTheme {
  * Primary theme meta-colors for mobile address bar (PWA / Chrome)
  */
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
-  '3': '#5B2EFF',
+  '3': '#07835C',
   '4': '#6A4DFF',
   '5': '#6B4DFF',
   '6': '#4A34E0',
@@ -275,13 +275,13 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         radiusButton: '9999px',
         borderWidth: '0px',
         borderLine: 'transparent',
-        shadowCard: '0 6px 0 rgba(0, 0, 0, 0.15)',
-        shadowTile: '0 6px 0 rgba(0, 0, 0, 0.15)',
+        shadowCard: '0 5px 0 rgba(0, 0, 0, 0.28)',
+        shadowTile: '0 5px 0 rgba(0, 0, 0, 0.28)',
         motionSpeed: 1.2,
         motionEase: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-        onBackground: '#1A1A2E',
-        cta: '#5B2EFF',
-        onCta: '#FFFFFF',
+        onBackground: '#F4F8E8',
+        cta: '#FFD34F',
+        onCta: '#17352C',
       };
   }
 }
