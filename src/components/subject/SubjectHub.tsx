@@ -158,7 +158,7 @@ export const SubjectHub: React.FC<Props> = ({
                 : isG5
                 ? 'bg-white border-[3px] border-[#0D0D0D] rounded-[14px] text-[#1A1A1A] placeholder-[#444444] focus:border-[#5A48D8] shadow-[3px_3px_0_#0D0D0D]'
                 : isG3
-                ? 'bg-white border-2 border-[#E2CFAE] rounded-full text-[#1A1A2E] placeholder-[#4A4A6A] focus:border-[#5B3FD9] focus:ring-2 focus:ring-[#5B3FD9]/20 shadow-sm'
+                ? 'bg-[var(--card)] border-2 border-[var(--border)] rounded-full text-[var(--text)] placeholder-[var(--text-muted)] focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/30 shadow-sm'
                 : isG4
                 ? 'bg-white border-2 border-[#DCC9AC] rounded-[18px] text-[#1A1A2E] placeholder-[#4A4A6A] focus:border-[#4F35C2] focus:ring-2 focus:ring-[#4F35C2]/20 shadow-sm'
                 : 'bg-slate-950/90 border border-emerald-900/80 rounded-2xl text-white placeholder-gray-500 focus:border-emerald-400'
@@ -183,7 +183,7 @@ export const SubjectHub: React.FC<Props> = ({
               : isG5
               ? 'bg-[#26225E] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
               : isG3
-              ? 'bg-[#FFC21A] border-[#FFC21A] rounded-full'
+              ? 'bg-[var(--surface)] border-[var(--border)] rounded-full'
               : isG4
               ? 'bg-[#4F3CD0] border-[#4F3CD0] rounded-[18px]'
               : 'bg-slate-950/90 border-emerald-900/80 rounded-2xl'
@@ -205,8 +205,8 @@ export const SubjectHub: React.FC<Props> = ({
                     : 'text-[#1A1A1A] font-bold hover:bg-black/5 rounded-[10px]'
                   : isG3
                   ? filter === 'ALL'
-                    ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
-                    : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
+                    ? 'bg-[var(--cta)] text-[var(--on-cta)] shadow-sm rounded-full'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text)] rounded-full'
                   : isG4
                   ? filter === 'ALL'
                     ? 'bg-[#4F35C2] text-white shadow-sm rounded-[14px]'
@@ -235,8 +235,8 @@ export const SubjectHub: React.FC<Props> = ({
                     : 'text-[#1A1A1A] font-bold hover:bg-black/5 rounded-[10px]'
                   : isG3
                   ? filter === 'RECOMMENDED'
-                    ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
-                    : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
+                    ? 'bg-[var(--cta)] text-[var(--on-cta)] shadow-sm rounded-full'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text)] rounded-full'
                   : isG4
                   ? filter === 'RECOMMENDED'
                     ? 'bg-[#4F35C2] text-white shadow-sm rounded-[14px]'
@@ -265,8 +265,8 @@ export const SubjectHub: React.FC<Props> = ({
                     : 'text-[#1A1A1A] font-bold hover:bg-black/5 rounded-[10px]'
                   : isG3
                   ? filter === 'PRACTICE'
-                    ? 'bg-[#5B3FD9] text-white shadow-sm rounded-full'
-                    : 'text-[#4A4A6A] hover:text-[#1A1A2E] rounded-full'
+                    ? 'bg-[var(--cta)] text-[var(--on-cta)] shadow-sm rounded-full'
+                    : 'text-[var(--text-muted)] hover:text-[var(--text)] rounded-full'
                   : isG4
                   ? filter === 'PRACTICE'
                     ? 'bg-[#4F35C2] text-white shadow-sm rounded-[14px]'
@@ -293,7 +293,7 @@ export const SubjectHub: React.FC<Props> = ({
                 : isG5
                 ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[3px_3px_0_#0D0D0D] hover:bg-[#F5C437]'
                 : isG3
-                ? 'rounded-full bg-white border-[#E2CFAE] text-[#1A1A2E] hover:border-[#5B3FD9]'
+                ? 'rounded-full bg-[var(--card)] border-[#var(--border)] text-[var(--text)] hover:border-[var(--accent)]'
                 : isG4
                 ? 'rounded-[18px] bg-white border-[#DCC9AC] text-[#1A1A2E] hover:border-[#4F35C2]'
                 : 'rounded-2xl bg-slate-950/90 border-emerald-900/80 hover:border-emerald-600 text-emerald-300'
@@ -313,13 +313,13 @@ export const SubjectHub: React.FC<Props> = ({
             : isG5
             ? 'bg-white border-[3px] border-[#0D0D0D] rounded-[16px] text-[#1A1A1A] shadow-[5px_5px_0_#0D0D0D]'
             : isG3
-            ? 'bg-white border-[#E2CFAE] rounded-3xl text-[#1A1A2E] shadow-sm'
+            ? 'bg-[var(--card)] border-[var(--border)] rounded-3xl text-[var(--text)] shadow-sm'
             : isG4
             ? 'bg-white border-[#DCC9AC] rounded-[22px] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.12)]'
             : 'bg-slate-950/90 border-emerald-900/80 rounded-3xl'
         }`}>
           <div className={`flex items-center justify-between text-xs font-bold border-b pb-2 ${
-            isG6 ? 'border-[#D6D6E2] text-[#4B3FC4] font-extrabold' : isG5 ? 'border-[#0D0D0D] text-[#5A48D8] font-black uppercase' : isG3 ? 'border-[#E2CFAE] text-[#5B3FD9]' : isG4 ? 'border-[#DCC9AC] text-[#4F35C2]' : 'border-emerald-900/60 text-emerald-300'
+            isG6 ? 'border-[#D6D6E2] text-[#4B3FC4] font-extrabold' : isG5 ? 'border-[#0D0D0D] text-[#5A48D8] font-black uppercase' : isG3 ? 'border-[var(--border)] text-[var(--accent)]' : isG4 ? 'border-[#DCC9AC] text-[#4F35C2]' : 'border-emerald-900/60 text-emerald-300'
           }`}>
             <span>Search Results for "{searchQuery}" ({searchResults.length} matches)</span>
             <span className={isG6 ? 'text-[#4B4B63]' : isG5 || isG3 || isG4 ? 'text-[#444444]' : 'text-gray-400'}>Curriculum Grade: {grade.name.en}</span>
@@ -340,20 +340,20 @@ export const SubjectHub: React.FC<Props> = ({
                       : isG5
                       ? 'bg-white border-2 border-[#0D0D0D] text-[#1A1A1A] rounded-[12px] shadow-[2px_2px_0_#0D0D0D]'
                       : isG3
-                      ? 'bg-white border-[#FFC21A] hover:border-[#5B2EFF] text-[#1A1A2E] rounded-2xl'
+                      ? 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] rounded-2xl'
                       : isG4
                       ? 'bg-white border-[#4F3CD0] hover:border-[#6A4DFF] text-[#1A1A2E] rounded-[18px]'
                       : 'bg-slate-900/90 border-emerald-900/60 hover:border-emerald-500/80 text-white rounded-2xl'
                   }`}
                 >
                   <div className="truncate">
-                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG6 ? 'text-[#4A34E0]' : isG5 ? 'text-[#6B4DFF]' : isG3 ? 'text-[#5B2EFF]' : isG4 ? 'text-[#6A4DFF]' : 'text-emerald-400'}`}>
+                    <div className={`flex items-center gap-1.5 text-[11px] font-bold ${isG6 ? 'text-[#4A34E0]' : isG5 ? 'text-[#6B4DFF]' : isG3 ? 'text-[var(--accent)]' : isG4 ? 'text-[#6A4DFF]' : 'text-emerald-400'}`}>
                       <CurriculumIcon name={result.subject.icon} size={15} />
                       <span>{result.subject.title.en}</span>
                       <span className="opacity-50">•</span>
                       <span className={`truncate ${isG6 ? 'text-[#3F3F5C]' : isG5 || isG3 || isG4 ? 'text-[#3D3D5C]' : 'text-gray-400'}`}>{result.subStrand.title.en}</span>
                     </div>
-                    <div className={`text-xs font-bold mt-0.5 truncate ${isG6 ? 'text-[#161622] font-extrabold' : isG5 ? 'text-[#1A1A1A] uppercase' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                    <div className={`text-xs font-bold mt-0.5 truncate ${isG6 ? 'text-[#161622] font-extrabold' : isG5 ? 'text-[#1A1A1A] uppercase' : isG3 ? 'text-[var(--text)]' : isG4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
                       {result.quest.title.en}
                     </div>
                   </div>
@@ -367,7 +367,7 @@ export const SubjectHub: React.FC<Props> = ({
                         : isG5
                         ? 'bg-[#FFD60A] hover:bg-[#E5C008] text-[#0D0D0D] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] rounded-[10px] active:translate-x-[1px] active:translate-y-[1px]'
                         : isG3
-                        ? 'bg-[#5B2EFF] hover:bg-[#3A14C9] text-white shadow-sm rounded-full'
+                        ? 'bg-[var(--cta)] hover:opacity-90 text-[var(--on-cta)] shadow-sm rounded-full'
                         : isG4
                         ? 'bg-[#FFC400] hover:bg-[#FFA500] text-[#1A1A2E] shadow-[0_5px_0_#C29300] rounded-[14px]'
                         : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-xl'
@@ -394,7 +394,7 @@ export const SubjectHub: React.FC<Props> = ({
               : isG5
               ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A] flex flex-col'
               : isG3
-              ? 'p-4 md:p-5 rounded-[28px] bg-[#FFC21A] border-[#FF6A00] text-[#1A1A2E] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
+              ? 'p-4 md:p-5 rounded-[28px] bg-[var(--surface)] border-[var(--border)] text-[var(--text)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
               : isG4
               ? 'rounded-[22px] bg-white border-[#4F3CD0] text-[#1A1A2E] shadow-[0_10px_24px_rgba(79,53,194,0.18)] flex flex-col'
               : 'p-4 md:p-5 rounded-3xl bg-gradient-to-r from-emerald-950/90 via-teal-950/80 to-slate-950 border-emerald-500/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4'
@@ -540,18 +540,18 @@ export const SubjectHub: React.FC<Props> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                      isG3 ? 'bg-[#FF8A1F] text-[#1A1A2E]' : 'bg-amber-400 text-slate-950 rounded-md'
+                      isG3 ? 'bg-[var(--secondary)] text-[var(--on-cta)]' : 'bg-amber-400 text-slate-950 rounded-md'
                     }`}>
                       {isG3 ? "Kasuku's Pick" : "Rafiki's Pick"}
                     </span>
-                    <span className={`text-xs font-bold ${isG3 ? 'text-[#5B3FD9]' : 'text-emerald-300'}`}>
+                    <span className={`text-xs font-bold ${isG3 ? 'text-[var(--accent)]' : 'text-emerald-300'}`}>
                       {recommendedQuest.subject.title.en} • {recommendedQuest.strand.title.en}
                     </span>
                   </div>
-                  <h4 className={`text-sm md:text-base font-black mt-0.5 ${isG3 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                  <h4 className={`text-sm md:text-base font-black mt-0.5 ${isG3 ? 'text-[var(--text)]' : 'text-white'}`}>
                     {recommendedQuest.quest.title.en} ({recommendedQuest.quest.title.sw})
                   </h4>
-                  <p className={`text-[11px] line-clamp-1 ${isG3 ? 'text-[#4A4A6A] font-medium' : 'text-gray-300'}`}>
+                  <p className={`text-[11px] line-clamp-1 ${isG3 ? 'text-[var(--text-muted)] font-medium' : 'text-gray-300'}`}>
                     {recommendedQuest.quest.storyContext.en}
                   </p>
                 </div>
@@ -562,7 +562,7 @@ export const SubjectHub: React.FC<Props> = ({
                 onClick={() => handleQuestStart(recommendedQuest.quest.id)}
                 className={`w-full sm:w-auto px-6 py-3 font-black text-xs tracking-wide shadow-md transition-all shrink-0 cursor-pointer flex items-center justify-center gap-1.5 ${
                   isG3
-                    ? 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/30 min-h-[48px]'
+                    ? 'rounded-full bg-[var(--cta)] hover:opacity-90 text-[var(--on-cta)] shadow-[var(--accent)]/30 min-h-[48px]'
                     : 'rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950'
                 }`}
               >
@@ -599,8 +599,8 @@ export const SubjectHub: React.FC<Props> = ({
                     : 'rounded-[16px] border-[3px] border-[#0D0D0D] bg-white text-[#1A1A1A] shadow-[5px_5px_0_#0D0D0D] hover:shadow-[7px_7px_0_#0D0D0D] hover:-translate-y-0.5'
                   : isG3
                   ? isPlaceholder
-                    ? 'rounded-[28px] border-2 border-dashed border-[#FFC21A] bg-white text-[#1A1A2E]'
-                    : 'rounded-[28px] border-2 border-[#FFC21A] hover:border-[#5B2EFF] bg-white text-[#1A1A2E] shadow-sm hover:shadow-md'
+                    ? 'rounded-[28px] border-2 border-dashed border-[var(--border)] bg-[var(--card)] text-[var(--text)]'
+                    : 'rounded-[28px] border-2 border-[var(--border)] hover:border-[var(--accent)] bg-[var(--card)] text-[var(--text)] shadow-sm hover:shadow-md'
                   : isG4
                   ? isPlaceholder
                     ? 'rounded-[22px] border-2 border-dashed border-[#4F3CD0] bg-white text-[#1A1A2E]'
@@ -620,13 +620,15 @@ export const SubjectHub: React.FC<Props> = ({
                           ? 'rounded-[14px] border border-[#D6D6E2] text-[#161622] shadow-xs'
                           : isG5
                           ? 'rounded-[14px] border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D]'
-                          : isG3 || isG4
+                          : isG3
+                          ? 'rounded-2xl border-2 border-[var(--border)] text-[var(--text)] shadow-sm'
+                          : isG4
                           ? 'rounded-2xl border-2 text-[#1A1A2E] shadow-sm'
                           : 'rounded-2xl border shadow-inner text-white'
                       }`}
                       style={{
                         backgroundColor: `${subject.color}18`,
-                        borderColor: isG6 ? '#D6D6E2' : isG5 ? '#0D0D0D' : subject.color
+                        borderColor: isG6 ? '#D6D6E2' : isG5 ? '#0D0D0D' : isG3 ? 'var(--border)' : subject.color
                       }}
                     >
                       <CurriculumIcon name={subject.icon} size={24} />
@@ -638,7 +640,7 @@ export const SubjectHub: React.FC<Props> = ({
                           : isG5
                           ? 'text-[#1A1A1A] uppercase tracking-wide group-hover:text-[#5A48D8]'
                           : isG3
-                          ? 'text-[#1A1A2E] group-hover:text-[#5B3FD9]'
+                          ? 'text-[var(--text)] group-hover:text-[var(--accent)]'
                           : isG4
                           ? 'text-[#1A1A2E] group-hover:text-[#4F35C2]'
                           : 'text-white group-hover:text-emerald-300'
@@ -646,7 +648,7 @@ export const SubjectHub: React.FC<Props> = ({
                         {subject.title.en}
                       </h4>
                       <p className={`text-xs font-semibold ${
-                        isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-emerald-400/80 font-medium'
+                        isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 ? 'text-[var(--text-muted)]' : isG4 ? 'text-[#4A4A6A]' : 'text-emerald-400/80 font-medium'
                       }`}>
                         {subject.title.sw}
                       </p>
@@ -657,7 +659,7 @@ export const SubjectHub: React.FC<Props> = ({
                   <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
                     <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                       <path
-                        className={isG6 ? 'text-[#CFC7FF]' : isG5 ? 'text-[#26225E]' : isG3 ? 'text-[#FFC21A]' : isG4 ? 'text-[#4F3CD0]' : 'text-slate-800'}
+                        className={isG6 ? 'text-[#CFC7FF]' : isG5 ? 'text-[#26225E]' : isG3 ? 'text-[var(--border)]' : isG4 ? 'text-[#4F3CD0]' : 'text-slate-800'}
                         strokeWidth={isG6 ? '3.5' : isG5 ? '4' : '3.5'}
                         stroke="currentColor"
                         fill="none"
@@ -673,7 +675,7 @@ export const SubjectHub: React.FC<Props> = ({
                         d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       />
                     </svg>
-                    <span className={`absolute text-[10px] font-black ${isG6 ? 'text-[#161622] font-extrabold tabular-nums' : isG5 || isG3 || isG4 ? 'text-[#1A1A1A]' : 'text-white'}`}>
+                    <span className={`absolute text-[10px] font-black ${isG6 ? 'text-[#161622] font-extrabold tabular-nums' : isG3 ? 'text-[var(--text)]' : isG5 || isG4 ? 'text-[#1A1A1A]' : 'text-white'}`}>
                       {progressPercent}%
                     </span>
                   </div>
@@ -681,16 +683,16 @@ export const SubjectHub: React.FC<Props> = ({
 
                 {/* Subtitle / Description */}
                 <p className={`text-xs mt-3 line-clamp-2 leading-relaxed ${
-                  isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
+                  isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 ? 'text-[var(--text-muted)]' : isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
                 }`}>
                   {subject.description.en}
                 </p>
               </div>
 
               {/* Status and Action Buttons */}
-              <div className={`space-y-3 pt-2 border-t ${isG6 ? 'border-[#D6D6E2]' : isG5 ? 'border-[#0D0D0D]' : isG3 ? 'border-[#E2CFAE]' : isG4 ? 'border-[#DCC9AC]' : 'border-emerald-950'}`}>
+              <div className={`space-y-3 pt-2 border-t ${isG6 ? 'border-[#D6D6E2]' : isG5 ? 'border-[#0D0D0D]' : isG3 ? 'border-[var(--border)]' : isG4 ? 'border-[#DCC9AC]' : 'border-emerald-950'}`}>
                 <div className={`flex items-center justify-between text-[11px] font-medium ${
-                  isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
+                  isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 ? 'text-[var(--text-muted)]' : isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'
                 }`}>
                   <span>
                     🐾 {subject.strands.length} {subject.strands.length === 1 ? 'Strand' : 'Strands'}
@@ -705,7 +707,7 @@ export const SubjectHub: React.FC<Props> = ({
                         : isG5
                         ? 'bg-[#FFD60A] text-[#0D0D0D] border border-[#0D0D0D] rounded'
                         : isG3
-                        ? 'bg-[#FFC21A] text-[#1A1A2E] rounded-full'
+                        ? 'bg-[var(--surface)] text-[var(--text)] rounded-full'
                         : isG4
                         ? 'bg-[#4F3CD0] text-white rounded-full'
                         : 'bg-slate-800 text-amber-300 rounded-md'
@@ -728,7 +730,7 @@ export const SubjectHub: React.FC<Props> = ({
                         : isG5
                         ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white hover:bg-[#26225E]/20 text-[#1A1A1A] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
                         : isG3
-                        ? 'rounded-full border-2 border-[#FFC21A] bg-white hover:bg-[#FFC21A]/20 text-[#1A1A2E]'
+                        ? 'rounded-full border-2 border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--card)] text-[var(--text)]'
                         : isG4
                         ? 'rounded-[16px] border-2 border-[#4F3CD0] bg-white hover:bg-[#4F3CD0]/20 text-[#1A1A2E]'
                         : 'rounded-xl border border-emerald-800/80 hover:bg-emerald-950/60 text-emerald-200'
@@ -753,7 +755,7 @@ export const SubjectHub: React.FC<Props> = ({
                         : isG5
                         ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-[#F5C437] hover:bg-[#e4b52c] text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] active:translate-x-[1px] active:translate-y-[1px]'
                         : isG3
-                        ? 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/20'
+                        ? 'rounded-full bg-[var(--cta)] hover:opacity-90 text-[var(--on-cta)] shadow-[var(--accent)]/20'
                         : isG4
                         ? 'rounded-[16px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
                         : 'rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950'

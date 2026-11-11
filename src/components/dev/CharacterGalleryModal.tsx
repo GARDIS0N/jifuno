@@ -32,7 +32,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
   const [bgStyle, setBgStyle] = useState<'sand' | 'parchment' | 'beige' | 'light6' | 'dark' | 'white'>('light6');
 
   const bgClasses = {
-    sand: 'bg-[#FFD84D] text-[#1A1A2E]',
+    sand: 'bg-[#062D27] text-[#F4F8E8]',
     parchment: 'bg-[#3A27B0] text-white',
     beige: 'bg-[#14123A] text-white',
     light6: 'bg-[#E3DEFF] text-[#161622]',
@@ -64,10 +64,10 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 type="button"
                 onClick={() => setBgStyle('sand')}
                 className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
-                  bgStyle === 'sand' ? 'bg-[#5B2EFF] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                  bgStyle === 'sand' ? 'bg-[#07835C] text-white font-black shadow-sm' : 'hover:bg-black/5'
                 }`}
               >
-                G3 Sunshine (#FFD84D)
+                G3 Forest (#062D27)
               </button>
               <button
                 type="button"
@@ -100,7 +100,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
                 type="button"
                 onClick={() => setBgStyle('dark')}
                 className={`px-3 py-1.5 rounded-xl cursor-pointer transition-all ${
-                  bgStyle === 'dark' ? 'bg-[#5B3FD9] text-white font-black shadow-sm' : 'hover:bg-black/5'
+                  bgStyle === 'dark' ? 'bg-[#07835C] text-white font-black shadow-sm' : 'hover:bg-black/5'
                 }`}
               >
                 Dark (#0F172A)
@@ -162,7 +162,7 @@ export const CharacterGalleryModal: React.FC<Props> = ({ onClose }) => {
             {/* Peeking variant */}
             <div className="p-5 rounded-3xl bg-card border border-line flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow text-foreground">
               <div className="min-h-[220px] flex items-end justify-center w-full">
-                <div className="w-full h-16 bg-[#5B3FD9] rounded-2xl relative flex items-center justify-center text-white font-bold text-xs">
+                <div className="w-full h-16 bg-[#07835C] rounded-2xl relative flex items-center justify-center text-white font-bold text-xs">
                   <span className="relative z-10">Card Edge</span>
                   <div className="absolute -top-16 left-1/2 -translate-x-1/2">
                     <Kasuku

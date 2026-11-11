@@ -21,7 +21,7 @@ function Splash({ failed }: { failed?: boolean }) {
         alignItems: 'center',
         justifyContent: 'center',
         gap: 16,
-        background: 'var(--background, #FFD84D)',
+        background: 'var(--background, #062D27)',
         color: 'var(--foreground, #1A1A2E)',
         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
       }}
@@ -31,12 +31,12 @@ function Splash({ failed }: { failed?: boolean }) {
           width: 56,
           height: 56,
           borderRadius: '50%',
-          border: '4px solid var(--primary, #5B2EFF)',
+          border: '4px solid var(--primary, #07835C)',
           borderTopColor: 'transparent',
           animation: failed ? 'none' : 'jifuno-splash-spin 0.9s linear infinite',
         }}
       />
-      <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 0.5, color: 'var(--primary, #5B2EFF)' }}>Jifuno</div>
+      <div style={{ fontSize: 22, fontWeight: 800, letterSpacing: 0.5, color: 'var(--primary, #07835C)' }}>Jifuno</div>
       {failed && (
         <>
           <div style={{ fontSize: 14, opacity: 0.8 }}>Could not load the app. Check your connection.</div>
