@@ -377,6 +377,66 @@ export const grade6Motion = {
 };
 
 /**
+ * Grade 3 Joyful Forest Playground Motion Presets
+ * Personality: Playful, springy, tactile, friendly (420 stiffness, 20 damping).
+ * Strictly collapses to opacity/static when reducedMotion is true.
+ */
+export const grade3Motion = {
+  screenTransition: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.15 } }
+      : {
+          initial: { opacity: 0, y: 24, scale: 0.94 },
+          animate: { opacity: 1, y: 0, scale: 1 },
+          exit: { opacity: 0, y: -16, scale: 0.96 },
+          transition: { type: 'spring' as const, stiffness: 420, damping: 20 }
+        },
+
+  buttonPress: (reducedMotion = false) =>
+    reducedMotion
+      ? { whileTap: { opacity: 0.85 }, transition: { duration: 0.08 } }
+      : {
+          whileTap: { scale: 0.92, rotate: [-1.5, 1.5, 0] },
+          whileHover: { scale: 1.03, transition: { duration: 0.15 } },
+          transition: { type: 'spring' as const, stiffness: 420, damping: 20 }
+        },
+
+  correctPop: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.18 } }
+      : {
+          initial: { scale: 0.8, opacity: 0 },
+          animate: { scale: [0.8, 1.25, 1], rotate: [-8, 8, 0], opacity: 1 },
+          transition: { duration: 0.35, ease: [0.34, 1.56, 0.64, 1] as const }
+        },
+
+  wrongShake: (reducedMotion = false) =>
+    reducedMotion
+      ? { animate: { opacity: [1, 0.6, 1] }, transition: { duration: 0.25 } }
+      : {
+          animate: { x: [0, -8, 8, -6, 6, -2, 2, 0] },
+          transition: { duration: 0.38, ease: 'easeInOut' as const }
+        },
+
+  rewardBounce: (reducedMotion = false) =>
+    reducedMotion
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.2 } }
+      : {
+          initial: { scale: 0.6, opacity: 0 },
+          animate: { scale: [0.6, 1.3, 1], rotate: [-6, 6, 0], opacity: 1 },
+          transition: { duration: 0.4, ease: [0.34, 1.56, 0.64, 1] as const }
+        },
+
+  kasukuBob: (reducedMotion = false) =>
+    reducedMotion
+      ? { animate: { opacity: 1 } }
+      : {
+          animate: { y: [0, -6, 0], rotate: [0, 2, -2, 0] },
+          transition: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' as const }
+        }
+};
+
+/**
  * Triggers particle celebration (confetti) respecting grade personality:
  * - Grades 3, 5: colorful burst in Kenyan & grade palette (capped <= 80)
  * - Grade 4: gentle storybook (no loud confetti)

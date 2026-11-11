@@ -7,6 +7,7 @@ import { SubjectIcon } from '../../illustrations/SubjectIcons.js';
 import { StreakFlame } from '../../common/StreakFlame.js';
 import { useReducedMotionPreference } from '../../../utils/motion.js';
 import { sound } from '../../../utils/soundEffects.js';
+import { grade3Motion } from '../../../motion/motionPresets.js';
 
 interface Props {
   student: StudentProfile;
@@ -27,7 +28,7 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
   const name = (student as any).name || student.fullName || 'Mwanafunzi';
 
   return (
-    <main className="grade3-home mx-auto w-full max-w-2xl space-y-4 px-3 py-2 text-left sm:px-0">
+    <motion.main {...grade3Motion.screenTransition(reducedMotion)} className="grade3-home mx-auto w-full max-w-2xl space-y-4 px-3 py-2 text-left sm:px-0">
       <header className="grade3-panel flex items-center justify-between gap-2 rounded-[28px] border p-4 sm:p-5">
         <div className="flex min-w-0 items-center gap-3">
           <div className="grade3-avatar flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 text-2xl" aria-hidden="true">🦜</div>
@@ -47,9 +48,9 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
       </header>
 
       <section className="grade3-hero relative overflow-hidden rounded-[28px] border p-5 pt-8" aria-label="Next lesson">
-        <div className="grade3-mascot absolute -top-1 right-2 z-20 sm:right-5">
+        <motion.div {...grade3Motion.kasukuBob(reducedMotion)} className="grade3-mascot absolute -top-1 right-2 z-20 sm:right-5">
           <Kasuku mood="happy" size={104} peeking />
-        </div>
+        </motion.div>
         <div className="relative z-10 max-w-[68%] space-y-3 sm:max-w-[72%]">
           <p className="grade3-accent text-base font-extrabold uppercase tracking-wide">{language === 'sw' ? 'Somo Linalofuata' : 'Ready for your next quest?'}</p>
           <h2 className="grade3-title text-xl font-extrabold leading-tight sm:text-2xl">
@@ -57,9 +58,9 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
           </h2>
           {nextQuest && <p className="grade3-muted text-base font-semibold">{language === 'sw' ? 'Tuzo: +20 XP' : 'Reward: +20 XP and stars'}</p>}
         </div>
-        {nextQuest && <button type="button" onClick={() => { sound.playClick(); onStartQuest(nextQuest.id); }} className="grade3-cta relative z-10 mt-4 min-h-14 w-full rounded-full px-5 text-lg font-extrabold active:scale-[0.98]">
+        {nextQuest && <motion.button type="button" whileTap={reducedMotion ? undefined : { scale: 0.92, rotate: [-1, 1, 0] }} whileHover={reducedMotion ? undefined : { scale: 1.02 }} onClick={() => { sound.playClick(); onStartQuest(nextQuest.id); }} className="grade3-cta relative z-10 mt-4 min-h-14 w-full rounded-full px-5 text-lg font-extrabold">
           {language === 'sw' ? 'CHEZA SASA' : 'PLAY NOW'} <span aria-hidden="true">→</span>
-        </button>}
+        </motion.button>}
       </section>
 
       <section aria-labelledby="grade3-subjects-title" className="space-y-3">
@@ -80,6 +81,6 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
           })}
         </div>
       </section>
-    </main>
+    </motion.main>
   );
 };
