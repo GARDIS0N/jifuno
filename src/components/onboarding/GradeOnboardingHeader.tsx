@@ -48,7 +48,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
           onClick={onBack}
           className={`w-11 h-11 flex items-center justify-center text-xl cursor-pointer transition-all active:scale-95 shadow-sm min-h-[44px] min-w-[44px] ${
             grade === '3'
-              ? 'rounded-full bg-white border-2 border-[#FFC21A] text-[#1A1A2E] hover:bg-[#FFC21A]'
+              ? 'rounded-full bg-[var(--card)] border-2 border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)]'
               : grade === '4'
               ? 'rounded-[18px] bg-white border-2 border-[#4F3CD0] text-[#1A1A2E] hover:bg-[#4F3CD0] hover:text-white'
               : grade === '5'
@@ -105,7 +105,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
                     }}
                     transition={{ duration: 0.35 }}
                     className={`text-lg transition-colors ${
-                      isLit ? 'text-[#FFB800]' : 'text-slate-700 opacity-40'
+                      isLit ? 'text-[var(--accent)]' : 'text-[var(--border)] opacity-40'
                     }`}
                   >
                     ★
@@ -201,7 +201,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
           onClick={onSkip}
           className={`text-xs font-black tracking-wide cursor-pointer py-2 px-3 transition-all min-h-[38px] active:scale-95 ${
             grade === '3'
-              ? 'text-[#5B2EFF] bg-white border border-[#FFC21A] rounded-full hover:bg-[#FFC21A]'
+              ? 'text-[var(--accent)] bg-[var(--card)] border border-[var(--border)] rounded-full hover:bg-[var(--surface)]'
               : grade === '4'
               ? 'text-white bg-[#4F3CD0] border border-[#6A4DFF] rounded-[14px] hover:bg-[#6A4DFF]'
               : grade === '5'
