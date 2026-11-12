@@ -320,6 +320,22 @@ async function runSaturationVerification() {
             completedMissionIds: []
           }
         }));
+        localStorage.setItem('jifuno_profile', JSON.stringify({
+          user: { id: 'u1', name: 'Amani', role: 'STUDENT', avatar: 'amani' },
+          profile: {
+            id: 's1',
+            fullName: 'Amani',
+            gradeId: 'grade-${grade}',
+            level: ${grade},
+            xp: 450,
+            coins: 30,
+            hearts: 5,
+            streakDays: 4,
+            badges: ['b1'],
+            completedMissionIds: ['m1']
+          }
+        }));
+        sessionStorage.setItem('jifuno_guest_mode', 'true');
       `);
       await send('Page.navigate', { url: `http://localhost:3000/?grade=${grade}` });
       for (let i = 0; i < 30; i++) {
@@ -336,7 +352,7 @@ async function runSaturationVerification() {
         const continueBtn = Array.from(document.querySelectorAll('button')).find(b =>
           b.innerText.includes('RESUME') || b.innerText.includes('ENDELEA') ||
           b.innerText.includes('START') || b.innerText.includes('ANZA') ||
-          b.innerText.includes('Continue')
+          b.innerText.includes('Continue') || b.innerText.includes('PLAY')
         );
         if (continueBtn) continueBtn.click();
       `);

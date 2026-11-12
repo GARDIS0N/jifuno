@@ -75,7 +75,7 @@ runTest('Grade 4 palette matches approved specifications', () => {
   assert(cssContent.includes('--primary: #3B9BFF;'), 'Grade 4 primary must be #3B9BFF');
   assert(cssContent.includes('--primary-dark: #1F6FD6;'), 'Grade 4 primary-dark must be #1F6FD6');
   assert(cssContent.includes('--secondary: #1A2B77;'), 'Grade 4 secondary must be #1A2B77');
-  assert(cssContent.includes('--background: #DCE9FB;'), 'Grade 4 background must be #DCE9FB');
+  assert(cssContent.includes('--background: #B8D5F8;'), 'Grade 4 background must be #B8D5F8');
   assert(cssContent.includes('--surface: #FFFFFF;'), 'Grade 4 surface must be #FFFFFF');
   assert(cssContent.includes('--on-background: #14215E;'), 'Grade 4 on-background must be #14215E');
   assert(cssContent.includes('--cta: #F6812D;'), 'Grade 4 cta must be #F6812D');
@@ -291,7 +291,7 @@ runTest('Dark text on Tile 2 Teal (#3CCFA4) exceeds WCAG AA (4.5:1)', () => {
 
 runTest('Grade Text on Backgrounds exceeds WCAG AA (4.5:1) for all 4 grades', () => {
   const g3Ratio = getContrastRatio('#F4F8E8', '#062D27');
-  const g4Ratio = getContrastRatio('#14215E', '#DCE9FB');
+  const g4Ratio = getContrastRatio('#14215E', '#B8D5F8');
   const g5Ratio = getContrastRatio('#FFFFFF', '#14123A');
   const g6Ratio = getContrastRatio('#161622', '#E3DEFF');
 

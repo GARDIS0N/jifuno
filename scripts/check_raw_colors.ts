@@ -39,7 +39,9 @@ const STRICT_COMPONENTS = [
   'src/components/student/StudentDashboard.tsx',
   'src/App.tsx',
   'src/components/path/skins/Grade3PlaygroundHome.tsx',
-  'src/components/path/skins/Grade4StoryWorldHome.tsx'
+  'src/components/path/skins/Grade4StoryWorldHome.tsx',
+  'src/components/path/skins/Grade5ArcadeHome.tsx',
+  'src/components/path/skins/Grade6DashboardHome.tsx'
 ];
 
 // Allowlisted files (illustrations, mascot SVG paths, theme declarations, tests)
@@ -170,8 +172,9 @@ for (const file of allSrcFiles) {
 }
 
 // Ceiling budget to prevent regressions
-const MAX_ALLOWED_HEX = 2800;
+const MAX_ALLOWED_HEX = 925;
 console.log(`Total non-allowlisted raw hex occurrences in src/: ${totalHexCount} (Budget ceiling: <= ${MAX_ALLOWED_HEX})`);
+console.log(`Total legacy Tailwind palette classes in src/: ${totalTwCount}`);
 
 if (totalHexCount > MAX_ALLOWED_HEX) {
   console.error(`❌ [FAIL] Raw hex count (${totalHexCount}) exceeds allowable ceiling (${MAX_ALLOWED_HEX})!`);

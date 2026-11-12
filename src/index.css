@@ -144,7 +144,10 @@ html[data-grade="4"] {
   --secondary: #1A2B77;
   --navy: #1A2B77;
   --navy-dark: #12206B;
+  --navy-mid: #1F6FD6;
+  --navy-border: #3A4A9A;
   --accent: #5B52E6;
+  --accent-indigo: #5B52E6;
   --reward: #FFB938;
   --success: #2E8B4E;
   --error: #E0143C;
@@ -156,7 +159,7 @@ html[data-grade="4"] {
   --hint-border: #F5B301;
   --hint-text: #92400E;
   --highlight-keyword: #B45309;
-  --background: #DCE9FB; /* Soft sky blue */
+  --background: #B8D5F8; /* Richer, clearly visible soft blue backdrop */
   --surface: #FFFFFF;
   --surface-soft: #F3F5FC;
   --card: #FFFFFF;
@@ -166,6 +169,8 @@ html[data-grade="4"] {
   --muted-foreground: #5E6788;
   --on-background: #14215E;
   --cta: #F6812D;
+  --cta-hover: #E06D1D;
+  --cta-shadow: #C56119;
   --on-cta: #14215E;
   --line: #D5DEF2;
   --border: #D5DEF2;
@@ -282,6 +287,8 @@ html[data-grade="5"] {
   --on-cta: #0D0D0D;
   --line: #0D0D0D;
   --reward: #FFD60A;
+  --arcade-gold: #F5C437;
+  --arcade-gold-dark: #E5B220;
   --success: #00B24C;
   --error: #FF3B1F;
 
@@ -392,6 +399,7 @@ html[data-grade="6"] {
   --chart-1: #FF7A2F;
   --chart-2: #8A5CFF;
   --chart-3: #A3A3B5;
+  --chart-1-dark: #D9823F;
 
   /* Learning Activity Tiles: Dark text (#161622) on all tiles */
   --tile-1: #A78BFF; /* Lavender */
@@ -471,7 +479,12 @@ html[data-grade="6"] {
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
   --color-secondary: var(--secondary);
+  --color-navy: var(--navy);
+  --color-navy-dark: var(--navy-dark);
+  --color-navy-mid: var(--navy-mid);
+  --color-navy-border: var(--navy-border);
   --color-accent: var(--accent);
+  --color-accent-indigo: var(--accent-indigo);
   --color-reward: var(--reward);
   --color-reward-foreground: var(--reward-foreground);
   --color-success: var(--success);
@@ -494,6 +507,14 @@ html[data-grade="6"] {
   --color-surface-hover: var(--surface-hover);
   --color-on-background: var(--on-background);
   --color-cta: var(--cta);
+  --color-arcade-gold: var(--arcade-gold);
+  --color-arcade-gold-dark: var(--arcade-gold-dark);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-1-dark: var(--chart-1-dark);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-shadow: var(--cta-shadow);
   --color-on-cta: var(--on-cta);
   --color-text-primary: var(--text-primary);
   --color-text-on-dark: var(--text-on-dark);

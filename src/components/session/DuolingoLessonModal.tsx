@@ -397,9 +397,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col select-none animate-fade-in overflow-hidden transition-colors bg-background text-foreground">
+    <div className={`fixed inset-0 z-50 flex flex-col select-none animate-fade-in overflow-hidden transition-colors ${gradeUI.isGrade4 ? "bg-navy-dark text-white" : "bg-background text-foreground"}`}>
       {/* 1. Full-Screen Focus Top Bar */}
-      <div className={`px-4 md:px-8 py-3.5 flex items-center justify-between gap-4 shrink-0 transition-colors bg-surface border-b border-line text-foreground ${
+      <div className={`px-4 md:px-8 py-3.5 flex items-center justify-between gap-4 shrink-0 transition-colors ${gradeUI.isGrade4 ? "bg-navy border-b border-navy-border text-white" : "bg-surface border-b border-line text-foreground"} ${
         gradeUI.isGrade5 ? 'border-b-[3px] border-[#0D0D0D] shadow-[0_4px_12px_rgba(0,0,0,0.3)]' : gradeUI.isGrade3 ? 'border-b-2' : ''
       }`}>
         {/* Close Button (56px touch target) */}
@@ -411,7 +411,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               onClose();
             }
           }}
-          className={`w-14 h-14 min-w-[56px] min-h-[56px] text-2xl font-black rounded-2xl transition-all cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 text-foreground hover:bg-surface-hover focus-visible:ring-ring ${
+          className={`w-14 h-14 min-w-[56px] min-h-[56px] text-2xl font-black rounded-2xl transition-all cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 ${gradeUI.isGrade4 ? "text-white hover:bg-white/10 focus-visible:ring-cta" : "text-foreground hover:bg-surface-hover focus-visible:ring-ring"} ${
             gradeUI.isGrade5 ? 'border-2 border-[#0D0D0D] rounded-[12px]' : ''
           }`}
           aria-label="Exit Lesson"
@@ -420,7 +420,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         </button>
 
         {/* Smooth Animated Progress Bar */}
-        <div className={`flex-1 max-w-xl mx-2 rounded-full h-4 overflow-hidden border border-line bg-card/60 shadow-inner ${
+        <div className={`flex-1 max-w-xl mx-2 rounded-full h-4 overflow-hidden shadow-inner ${gradeUI.isGrade4 ? "border border-navy-border bg-navy/80" : "border border-line bg-card/60"} ${
           gradeUI.isGrade5 ? 'border-2 border-[#0D0D0D] rounded-[8px]' : ''
         }`}>
           <motion.div
@@ -442,7 +442,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         <span className="sr-only">❤️</span>
         <div className="flex items-center gap-2">
           <div
-            className={`flex items-center gap-2 px-4 py-2 border-2 border-line bg-card text-foreground font-black text-base transition-all min-h-[56px] shadow-sm ${
+            className={`flex items-center gap-2 px-4 py-2 font-black text-base transition-all min-h-[56px] shadow-sm ${gradeUI.isGrade4 ? "border-2 border-navy-border bg-navy text-white" : "border-2 border-line bg-card text-foreground"} ${
               gradeUI.isGrade5 ? 'border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] rounded-[14px]' : 'rounded-full'
             }`}
             aria-label={`❤️ ${hearts} hearts`}
@@ -524,7 +524,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               )}
 
               <div>
-                <h2 className="text-3xl font-black font-display text-foreground">
+                <h2 className={`text-3xl font-black font-display ${gradeUI.isGrade4 ? "text-white" : "text-foreground"}`}>
+
                   {language === 'sw' ? 'Hongera Sana!' : 'Lesson Complete!'}
                 </h2>
                 <p className="text-sm font-bold mt-1 text-primary">
@@ -597,7 +598,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 className={`w-full py-4 font-black text-lg shadow-xl cursor-pointer active:scale-98 transition-all min-h-[56px] ${
                   gradeUI.isGrade5
                     ? 'rounded-[14px] bg-error hover:opacity-90 text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px]'
-                    : 'rounded-button bg-cta hover:opacity-95 text-on-cta shadow-md'
+                    : 'gradeUI.isGrade4 ? "rounded-[16px] bg-cta hover:bg-cta-hover text-on-cta shadow-[0_5px_0_var(--color-cta-shadow)]" : "rounded-button bg-cta hover:opacity-95 text-on-cta shadow-md"'
                 }`}
               >
                 {language === 'sw' ? 'ENDELEA' : 'CONTINUE'} ➔
@@ -931,7 +932,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               ? isCurrentCorrect
                 ? 'bg-success border-success text-white shadow-2xl'
                 : 'bg-error border-error text-white shadow-2xl'
-              : 'bg-surface border-line text-foreground'
+              : gradeUI.isGrade4 ? 'bg-navy border-navy-border text-white' : 'bg-surface border-line text-foreground'
           } ${gradeUI.isGrade5 ? 'border-t-[3px] border-[#0D0D0D]' : ''}`}
         >
           <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">

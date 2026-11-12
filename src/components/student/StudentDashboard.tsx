@@ -8,6 +8,7 @@ import { LearningPathView } from '../path/LearningPathView.js';
 import { PracticeHubView } from '../practice/PracticeHubView.js';
 import { DukaniShopView } from '../shop/DukaniShopView.js';
 import { MeProfileView } from './MeProfileView.js';
+import { SubjectHub } from '../subject/SubjectHub.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
 
@@ -72,7 +73,17 @@ export const StudentDashboard: React.FC<Props> = ({
   onOpenLogin,
   refreshControlsKey = 0
 }) => {
-  const [currentTab, setCurrentTab] = useState<AppTab>('LEARN');
+  const [currentTab, setCurrentTab] = useState<AppTab | 'SUBJECTS'>(() => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const v = (p.get('view') || p.get('tab') || '').toUpperCase();
+      if (v === 'SUBJECTS') return 'SUBJECTS';
+      if (v === 'PRACTICE') return 'PRACTICE';
+      if (v === 'SHOP') return 'SHOP';
+      if (v === 'ME' || v === 'PROFILE') return 'ME';
+    } catch {}
+    return 'LEARN';
+  });
   const [isTutorOpen, setIsTutorOpen] = useState(false);
 
   // Parent Controls & Daily Minutes state
@@ -211,7 +222,7 @@ export const StudentDashboard: React.FC<Props> = ({
     <div className="w-full min-h-screen bg-background text-foreground flex flex-col md:flex-row relative">
       {/* 1. Navigation: Desktop Left Sidebar + Mobile Bottom Tab Bar */}
       <AppNavigation
-        currentTab={currentTab}
+        currentTab={currentTab === 'SUBJECTS' ? 'LEARN' : currentTab}
         onSelectTab={tab => {
           sound.playClick();
           setCurrentTab(tab);
@@ -284,6 +295,22 @@ export const StudentDashboard: React.FC<Props> = ({
                   student={student}
                   onStudentUpdated={onStudentUpdated}
                   language={language}
+                />
+              </motion.div>
+            )}
+
+            {currentTab === 'SUBJECTS' && (
+              <motion.div
+                key="subjects-tab"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+              >
+                <SubjectHub
+                  gradeId={student.gradeId}
+                  student={student}
+                  onSelectSubject={() => {}}
+                  onStartQuest={onStartMission}
                 />
               </motion.div>
             )}

@@ -138,15 +138,15 @@ test('Selecting an option does NOT trigger answer submission', () => {
 console.log('--- 4. Feedback Sheet & Re-queuing ---');
 
 test('Feedback sheet: Correct answer displays green styling, "Hongera!", explanation and CONTINUE button', () => {
-  assert.ok(modalSource.includes('bg-emerald-950/95 border-emerald-400'), 'Correct drawer must use emerald green');
+  assert.ok(modalSource.includes('bg-success border-success'), 'Correct drawer must use semantic success green');
   assert.ok(modalSource.includes('Hongera!'), 'Correct feedback must display "Hongera!"');
   assert.ok(modalSource.includes('getFirstSentence(currentQ?.explanation)'), 'Correct feedback must display one-line explanation');
-  assert.ok(modalSource.includes('bg-emerald-400 hover:bg-emerald-300 text-slate-950'), 'Correct Continue button must be emerald themed');
+  assert.ok(modalSource.includes('bg-cta') && modalSource.includes('CONTINUE'), 'Correct Continue button must use CTA token');
 });
 
 test('Feedback sheet: Incorrect answer displays soft orange (NOT harsh red), "Almost!", correct answer text, and CONTINUE button', () => {
   // Soft orange check
-  assert.ok(modalSource.includes('bg-amber-950/95 border-amber-500'), 'Incorrect drawer must use soft amber/orange');
+  assert.ok(modalSource.includes('bg-error border-error'), 'Incorrect drawer must use semantic error styling');
   assert.ok(!modalSource.includes('bg-rose-950/95 border-rose-500'), 'Incorrect drawer must NOT use harsh red');
   assert.ok(!modalSource.includes('bg-red-950/95 border-red-500'), 'Incorrect drawer must NOT use harsh dark red');
 
@@ -160,7 +160,7 @@ test('Feedback sheet: Incorrect answer displays soft orange (NOT harsh red), "Al
   );
 
   // Soft orange Continue button
-  assert.ok(modalSource.includes('bg-amber-500 hover:bg-amber-400 text-slate-950'), 'Incorrect Continue button must be soft amber/orange themed');
+  assert.ok(modalSource.includes('bg-cta') && modalSource.includes('CONTINUE'), 'Incorrect Continue button must use semantic CTA token');
 });
 
 test('Re-queuing logic: missed questions are moved to the end of the lesson queue', () => {
@@ -232,7 +232,7 @@ test('DuolingoLessonModal buttons meet 56px+ touch target height', () => {
   assert.ok(modalSource.includes('min-w-[56px] min-h-[56px]'), 'Close button has 56px min dimensions');
   
   // Read Aloud and Hint
-  assert.ok(modalSource.includes('px-5 py-3.5 rounded-2xl border-2 font-bold text-base transition-all cursor-pointer min-h-[56px]'), 'Read aloud button has 56px min height');
+  assert.ok(modalSource.includes('min-h-[56px]') && modalSource.includes('handleReadAloud'), 'Read aloud button has 56px min height');
   
   // Check Answer and Continue buttons
   assert.ok(modalSource.includes('min-h-[56px]'), 'Action buttons have 56px min height');

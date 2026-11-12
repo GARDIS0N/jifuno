@@ -16,11 +16,11 @@ interface Props {
 const GRADE_3_CIRCLE_COLORS = ['bg-[var(--tile-1)] text-[var(--text)]', 'bg-[var(--tile-2)] text-[var(--text)]', 'bg-[var(--tile-3)] text-[var(--text)]', 'bg-[var(--tile-4)] text-[var(--text)]', 'bg-[var(--tile-5)] text-[var(--text)]'];
 
 const GRADE_4_CIRCLE_COLORS = [
-  'bg-[#FF5C7A] text-[#1A1A2E]', // A: Rose (tile-1)
-  'bg-[#00B89C] text-[#1A1A2E]', // B: Teal (tile-2, Kiswahili)
-  'bg-[#FF9A1F] text-[#1A1A2E]', // C: Amber (tile-3)
-  'bg-[#8F7BFF] text-[#1A1A2E]', // D: Periwinkle (tile-4)
-  'bg-[#F2455E] text-[#1A1A2E]'  // E+: Coral (tile-5)
+  'bg-[var(--tile-1)] text-on-cta',
+  'bg-[var(--tile-2)] text-on-cta',
+  'bg-[var(--tile-3)] text-on-cta',
+  'bg-[var(--tile-4)] text-on-cta',
+  'bg-[var(--tile-5)] text-on-cta'
 ];
 
 export const MultipleChoiceQuestion: React.FC<Props> = ({
@@ -54,7 +54,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
             isG3
               ? 'bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-3.5 text-base text-[var(--text)] font-medium flex items-start gap-2.5 shadow-sm'
               : isG4
-              ? 'bg-white border-2 border-[#6A4DFF] rounded-[18px] p-3.5 text-sm text-[#1A1A2E] font-medium flex items-start gap-2.5 shadow-sm'
+              ? 'bg-card border-2 border-primary rounded-[18px] p-3.5 text-sm text-foreground font-medium flex items-start gap-2.5 shadow-sm'
               : isG5
               ? 'bg-[#FFD60A] border-[3px] border-[#0D0D0D] rounded-[14px] p-3.5 text-sm text-[#0D0D0D] font-black flex items-start gap-2.5 shadow-[4px_4px_0_#0D0D0D]'
               : 'bg-white border border-[#4A34E0] rounded-[16px] p-3.5 text-sm text-[#161622] font-medium flex items-start gap-2.5 shadow-xs'
@@ -126,8 +126,8 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                 }}
                 className={`flex items-center gap-3.5 p-4 rounded-[20px] border-2 text-left font-bold transition-all duration-150 transform active:translate-y-0.5 active:scale-[0.99] min-h-[58px] ${
                   isSelected
-                    ? 'border-[#6A4DFF] bg-[#4F3CD0] text-white shadow-md ring-3 ring-[#FFC400]/40'
-                    : 'border-[#DCC9AC] bg-white text-[#1A1A2E] shadow-sm hover:border-[#6A4DFF] hover:bg-[#4F3CD0]/10'
+                    ? 'border-primary bg-primary text-white shadow-md ring-3 ring-cta/40'
+                    : 'border-line bg-card text-foreground shadow-sm hover:border-primary hover:bg-primary/5'
                 } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
               >
                 <div
@@ -136,7 +136,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                   {letter}
                 </div>
                 <div className="flex-1">
-                  <span className={`text-base sm:text-lg font-bold leading-snug ${isSelected ? 'text-white' : 'text-[#1A1A2E]'}`}>
+                  <span className={`text-base sm:text-lg font-bold leading-snug ${isSelected ? 'text-white' : 'text-foreground'}`}>
                     <VocabularyExplainer text={opt.text} />
                   </span>
                 </div>
