@@ -397,28 +397,10 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   );
 
   return (
-    <div className={`fixed inset-0 z-50 flex flex-col select-none animate-fade-in overflow-hidden transition-colors ${
-      gradeUI.isGrade3
-        ? 'bg-[var(--background)] text-[var(--text)]'
-        : gradeUI.isGrade4
-        ? 'bg-[#3A27B0] text-white'
-        : gradeUI.isGrade5
-        ? 'bg-[#14123A] text-white'
-        : gradeUI.isGrade6
-        ? 'bg-[#E3DEFF] text-[#161622]'
-        : 'bg-background text-foreground'
-    }`}>
+    <div className="fixed inset-0 z-50 flex flex-col select-none animate-fade-in overflow-hidden transition-colors bg-background text-foreground">
       {/* 1. Full-Screen Focus Top Bar */}
-      <div className={`px-4 md:px-8 py-3.5 flex items-center justify-between gap-4 shrink-0 transition-colors ${
-        gradeUI.isGrade3
-          ? 'bg-[var(--surface)] border-b-2 border-[var(--border)] text-[var(--text)]'
-          : gradeUI.isGrade4
-          ? 'bg-[#4F3CD0] border-b-2 border-[#6A4DFF] text-white'
-          : gradeUI.isGrade5
-          ? 'bg-[#0D0D0D] border-b-[3px] border-[#0D0D0D] text-white shadow-[0_4px_12px_rgba(0,0,0,0.3)]'
-          : gradeUI.isGrade6
-          ? 'bg-white border-b border-[#D6D6E2] text-[#161622] shadow-xs'
-          : 'border-b border-border bg-card/90 text-foreground'
+      <div className={`px-4 md:px-8 py-3.5 flex items-center justify-between gap-4 shrink-0 transition-colors bg-surface border-b border-line text-foreground ${
+        gradeUI.isGrade5 ? 'border-b-[3px] border-[#0D0D0D] shadow-[0_4px_12px_rgba(0,0,0,0.3)]' : gradeUI.isGrade3 ? 'border-b-2' : ''
       }`}>
         {/* Close Button (56px touch target) */}
         <button
@@ -429,16 +411,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               onClose();
             }
           }}
-          className={`w-14 h-14 min-w-[56px] min-h-[56px] text-2xl font-black rounded-2xl transition-all cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 ${
-            gradeUI.isGrade3
-              ? 'text-[var(--text)] hover:bg-[var(--surface-hover)] focus-visible:ring-[var(--ring)]'
-              : gradeUI.isGrade4
-              ? 'text-white hover:bg-[#6A4DFF] focus-visible:ring-[#FFC400]'
-              : gradeUI.isGrade5
-              ? 'text-white hover:bg-[#26225E] border-2 border-[#0D0D0D] rounded-[12px]'
-              : gradeUI.isGrade6
-              ? 'text-[#161622] hover:bg-[#CFC7FF] border border-[#D6D6E2] rounded-[14px]'
-              : 'text-muted-foreground hover:text-foreground hover:bg-surface-hover focus-visible:ring-primary'
+          className={`w-14 h-14 min-w-[56px] min-h-[56px] text-2xl font-black rounded-2xl transition-all cursor-pointer flex items-center justify-center focus:outline-none focus-visible:ring-2 text-foreground hover:bg-surface-hover focus-visible:ring-ring ${
+            gradeUI.isGrade5 ? 'border-2 border-[#0D0D0D] rounded-[12px]' : ''
           }`}
           aria-label="Exit Lesson"
         >
@@ -446,33 +420,15 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         </button>
 
         {/* Smooth Animated Progress Bar */}
-        <div className={`flex-1 max-w-xl mx-2 rounded-full h-4 overflow-hidden border shadow-inner ${
-          gradeUI.isGrade3
-            ? 'bg-[var(--surface)] border-[var(--border)]'
-            : gradeUI.isGrade4
-            ? 'bg-[#4F3CD0] border-[#6A4DFF]'
-            : gradeUI.isGrade5
-            ? 'bg-[#14123A] border-2 border-[#0D0D0D] rounded-[8px]'
-            : gradeUI.isGrade6
-            ? 'bg-[#CFC7FF] border border-[#D6D6E2]'
-            : 'bg-surface border-border'
+        <div className={`flex-1 max-w-xl mx-2 rounded-full h-4 overflow-hidden border border-line bg-card/60 shadow-inner ${
+          gradeUI.isGrade5 ? 'border-2 border-[#0D0D0D] rounded-[8px]' : ''
         }`}>
           <motion.div
-            className={`h-full ${
-              gradeUI.isGrade3
-                ? 'bg-[var(--primary)] rounded-full'
-                : gradeUI.isGrade4
-                ? 'bg-[#FFC400] rounded-full'
-                : gradeUI.isGrade5
-                ? 'bg-[#FFD60A] rounded-[6px]'
-                : gradeUI.isGrade6
-                ? 'bg-[#4A34E0] rounded-full'
-                : 'bg-emerald-500 rounded-full'
-            }`}
+            className={`h-full bg-cta ${gradeUI.isGrade5 ? 'rounded-[6px]' : 'rounded-full'}`}
             style={
               gradeUI.isGrade5
                 ? {
-                    backgroundImage: 'repeating-linear-gradient(45deg, #FFD60A, #FFD60A 8px, #E5B220 8px, #E5B220 16px)'
+                    backgroundImage: 'repeating-linear-gradient(45deg, var(--cta), var(--cta) 8px, var(--accent) 8px, var(--accent) 16px)'
                   }
                 : undefined
             }
@@ -486,18 +442,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         <span className="sr-only">❤️</span>
         <div className="flex items-center gap-2">
           <div
-            className={`flex items-center gap-2 px-4 py-2 border-2 font-black text-base transition-all min-h-[56px] ${
-              gradeUI.isGrade3
-                ? 'bg-[var(--card)] border-[var(--border)] text-[var(--text)] shadow-sm rounded-full'
-                : gradeUI.isGrade4
-                ? 'bg-white border-[#DCC9AC] text-[#1A1A2E] shadow-sm rounded-[18px]'
-                : gradeUI.isGrade5
-                ? 'bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[3px_3px_0_#0D0D0D] rounded-[14px]'
-                : gradeUI.isGrade6
-                ? 'bg-white border border-[#D6D6E2] text-[#161622] shadow-xs rounded-[14px]'
-                : hearts <= 1
-                ? 'rounded-2xl bg-rose-950/70 border-rose-500 text-rose-300 animate-pulse'
-                : 'rounded-2xl bg-rose-950/40 border-rose-700/60 text-rose-400'
+            className={`flex items-center gap-2 px-4 py-2 border-2 border-line bg-card text-foreground font-black text-base transition-all min-h-[56px] shadow-sm ${
+              gradeUI.isGrade5 ? 'border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] rounded-[14px]' : 'rounded-full'
             }`}
             aria-label={`❤️ ${hearts} hearts`}
           >
@@ -513,8 +459,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         <div className="w-full max-w-2xl mx-auto space-y-4">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20 space-y-4">
-              <div className="w-14 h-14 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-              <p className="text-sm font-bold text-emerald-300">
+              <div className="w-14 h-14 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+              <p className="text-sm font-bold text-primary">
                 {language === 'sw' ? 'Inapakia somo la CBC...' : 'Preparing CBC Quest...'}
               </p>
             </div>
@@ -530,9 +476,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   />
                 </div>
               ) : gradeUI.isGrade4 ? (
-                <div className="rounded-[22px] overflow-hidden border border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.18)] bg-white">
+                <div className="rounded-card overflow-hidden border border-line shadow-card bg-card">
                   <StorybookScene sceneId="mtkenya" height={130} parallax />
-                  <div className="p-4 -mt-3 relative z-10 flex flex-col items-center justify-center bg-white">
+                  <div className="p-4 -mt-3 relative z-10 flex flex-col items-center justify-center bg-card">
                     <Mbweha
                       mood="cheering"
                       size={120}
@@ -552,38 +498,36 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     <KenyanAvatar avatarId="amina" size={72} grade="5" level={2} />
                   </div>
                   <div
-                    className="text-2xl font-black text-[#FFD60A] font-display uppercase tracking-wider"
+                    className="text-2xl font-black text-reward font-display uppercase tracking-wider"
                     style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
                   >
                     ★ MISSION COMPLETE ★
                   </div>
-                  <div className="inline-block px-3 py-1 bg-[#FF3B1F] text-white font-black text-xs uppercase rounded-[6px] border border-white">
+                  <div className="inline-block px-3 py-1 bg-error text-white font-black text-xs uppercase rounded-[6px] border border-white">
                     LEVEL UP! RANK #2 NAIROBI
                   </div>
                 </motion.div>
               ) : gradeUI.isGrade6 ? (
                 /* Grade 6 Clean Assessment Completion Card */
-                <div className="rounded-[18px] bg-white border border-[#D6D6E2] shadow-xs p-5 space-y-3 text-center">
-                  <div className="w-16 h-16 mx-auto rounded-full bg-[#CFC7FF] border border-[#D6D6E2] flex items-center justify-center text-3xl shadow-xs">
+                <div className="rounded-card bg-card border border-line shadow-xs p-5 space-y-3 text-center">
+                  <div className="w-16 h-16 mx-auto rounded-full bg-surface border border-line flex items-center justify-center text-3xl shadow-xs">
                     🎓
                   </div>
-                  <span className="text-[11px] font-bold text-[#4A34E0] bg-[#CFC7FF] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                  <span className="text-[11px] font-bold text-primary bg-surface px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                     CBC Formative Assessment Cleared
                   </span>
                 </div>
               ) : (
-                <div className="w-24 h-24 mx-auto rounded-3xl bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-6xl shadow-2xl shadow-amber-500/20 animate-bounce">
+                <div className="w-24 h-24 mx-auto rounded-3xl bg-reward-soft border-2 border-reward-soft-border flex items-center justify-center text-6xl shadow-2xl shadow-reward/20 animate-bounce">
                   🏆
                 </div>
               )}
 
               <div>
-                <h2 className={`text-3xl font-black font-display ${gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'}`}>
+                <h2 className="text-3xl font-black font-display text-foreground">
                   {language === 'sw' ? 'Hongera Sana!' : 'Lesson Complete!'}
                 </h2>
-                <p className={`text-sm font-bold mt-1 ${
-                  gradeUI.isGrade3 ? 'text-[var(--accent)]' : gradeUI.isGrade4 ? 'text-[#FFC400]' : gradeUI.isGrade6 ? 'text-[#4A34E0]' : 'text-primary'
-                }`}>
+                <p className="text-sm font-bold mt-1 text-primary">
                   {questTitle}
                 </p>
               </div>
@@ -591,7 +535,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               {/* Star Rating */}
               <div className="flex items-center justify-center gap-2 text-3xl">
                 {[1, 2, 3].map(st => (
-                  <span key={st} className={st <= earnedStars ? (gradeUI.isGrade3 || gradeUI.isGrade4 || gradeUI.isGrade6 ? 'text-[#F2B705]' : 'text-amber-400') : 'text-gray-400 opacity-40'}>
+                  <span key={st} className={st <= earnedStars ? 'text-reward' : 'text-text-muted opacity-40'}>
                     ⭐
                   </span>
                 ))}
@@ -599,62 +543,34 @@ export const DuolingoLessonModal: React.FC<Props> = ({
 
               {/* Rewards Stats */}
               <div className="grid grid-cols-2 gap-3">
-                <div className={`p-4 rounded-2xl text-center border-2 ${
-                  gradeUI.isGrade3
-                    ? 'bg-[var(--card)] border-[var(--border)] shadow-sm'
-                    : gradeUI.isGrade4
-                    ? 'bg-white border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] rounded-[22px]'
-                    : gradeUI.isGrade5
-                    ? 'bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
-                    : gradeUI.isGrade6
-                    ? 'bg-white border border-[#D6D6E2] shadow-xs rounded-[16px]'
-                    : 'bg-white border-2 border-line shadow-sm'
+                <div className={`p-4 rounded-card text-center border-2 border-line bg-card shadow-card ${
+                  gradeUI.isGrade5 ? 'border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]' : ''
                 }`}>
-                  <span className="text-[10px] uppercase font-bold block text-[#6B6488]">
+                  <span className="text-[10px] uppercase font-bold block text-text-muted">
                     Total XP
                   </span>
-                  <span className={`text-2xl font-black mt-1 block ${
-                    gradeUI.isGrade3 ? 'text-[var(--accent)]' : gradeUI.isGrade4 ? 'text-[#4F35C2]' : gradeUI.isGrade5 ? 'text-[#5A48D8]' : gradeUI.isGrade6 ? 'text-[#4B3FC4]' : 'text-primary'
-                  }`}>
+                  <span className="text-2xl font-black mt-1 block text-primary">
                     +{xpReward} ⚡
                   </span>
                 </div>
-                <div className={`p-4 rounded-2xl text-center border-2 ${
-                  gradeUI.isGrade3
-                    ? 'bg-[var(--card)] border-[var(--border)] shadow-sm'
-                    : gradeUI.isGrade4
-                    ? 'bg-white border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] rounded-[22px]'
-                    : gradeUI.isGrade5
-                    ? 'bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
-                    : gradeUI.isGrade6
-                    ? 'bg-white border border-[#D6D6E2] shadow-xs rounded-[16px]'
-                    : 'bg-white border-2 border-line shadow-sm'
+                <div className={`p-4 rounded-card text-center border-2 border-line bg-card shadow-card ${
+                  gradeUI.isGrade5 ? 'border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]' : ''
                 }`}>
-                  <span className="text-[10px] uppercase font-bold block text-[#6B6488]">
+                  <span className="text-[10px] uppercase font-bold block text-text-muted">
                     Coins Earned
                   </span>
-                  <span className={`text-2xl font-black mt-1 block ${
-                    gradeUI.isGrade3 ? 'text-[var(--accent)]' : gradeUI.isGrade4 ? 'text-[#F28C28]' : gradeUI.isGrade5 ? 'text-[#F5C437]' : gradeUI.isGrade6 ? 'text-[#E07A3C]' : 'text-[#FF8A1F]'
-                  }`}>
+                  <span className="text-2xl font-black mt-1 block text-reward">
                     +{coinReward} 🪙
                   </span>
                 </div>
               </div>
 
               {/* Praise Dialogue */}
-              <div className={`p-4 rounded-2xl border flex items-center gap-3.5 text-left ${
-                gradeUI.isGrade3
-                  ? 'bg-[var(--card)] border-2 border-[var(--border)] text-[var(--text)] shadow-sm'
-                  : gradeUI.isGrade4
-                  ? 'bg-white border-2 border-[#DCC9AC] text-[#1A1A2E] shadow-sm rounded-[22px]'
-                  : gradeUI.isGrade5
-                  ? 'bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
-                  : gradeUI.isGrade6
-                  ? 'bg-white border border-[#D6D6E2] text-[#161622] shadow-xs rounded-[16px]'
-                  : 'bg-white border-2 border-[#DCC9AC] text-[#1E1B4B] shadow-sm'
+              <div className={`p-4 rounded-card border-2 border-line bg-card text-foreground shadow-card flex items-center gap-3.5 text-left ${
+                gradeUI.isGrade5 ? 'border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]' : ''
               }`}>
                 <span className="text-3xl shrink-0">{gradeUI.isGrade3 ? '🦜' : gradeUI.isGrade4 ? '🦊' : gradeUI.isGrade5 ? '⚡' : gradeUI.isGrade6 ? '🎓' : '🦉'}</span>
-                <p className="text-xs font-semibold leading-relaxed text-[#1E1B4B]">
+                <p className="text-xs font-semibold leading-relaxed text-foreground">
                   {gradeUI.isGrade3
                     ? (language === 'sw'
                         ? `"Safi sana, ${studentName}! Kila somo linakufanya kuwa mjanja zaidi!"`
@@ -679,15 +595,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 type="button"
                 onClick={onClose}
                 className={`w-full py-4 font-black text-lg shadow-xl cursor-pointer active:scale-98 transition-all min-h-[56px] ${
-                  gradeUI.isGrade3
-                    ? 'rounded-full bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white shadow-md'
-                    : gradeUI.isGrade4
-                    ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                    : gradeUI.isGrade5
-                    ? 'rounded-[14px] bg-[#E9442F] hover:bg-[#D43824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px]'
-                    : gradeUI.isGrade6
-                    ? 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
-                    : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
+                  gradeUI.isGrade5
+                    ? 'rounded-[14px] bg-error hover:opacity-90 text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px]'
+                    : 'rounded-button bg-cta hover:opacity-95 text-on-cta shadow-md'
                 }`}
               >
                 {language === 'sw' ? 'ENDELEA' : 'CONTINUE'} ➔
@@ -699,19 +609,15 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               <div className="flex items-center justify-between">
                 <span className={`text-xs font-mono font-bold px-3 py-1 rounded-xl border ${
                   gradeUI.isGrade5
-                    ? 'text-[#0D0D0D] bg-[#FFD60A] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] font-black uppercase'
-                    : gradeUI.isGrade4
-                    ? 'text-white bg-[#4F3CD0] border-[#6A4DFF]'
-                    : 'text-emerald-400 bg-emerald-950 border-emerald-800'
+                    ? 'text-[#0D0D0D] bg-reward border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] font-black uppercase'
+                    : 'text-primary-soft-text bg-primary-soft border-primary-soft-border'
                 }`}>
                   {gradeUI.isGrade5 ? 'MISSION BRIEFING' : (language === 'sw' ? 'Dokezo la Somo' : 'Lesson Concept')} • {currentTeachCardIdx + 1} / {teachCards.length}
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsTeaching(false)}
-                  className={`text-xs font-bold underline cursor-pointer ${
-                    gradeUI.isGrade5 ? 'text-[#0D0D0D] hover:text-[#6B4DFF]' : gradeUI.isGrade4 ? 'text-white/80 hover:text-white' : 'text-gray-400 hover:text-white'
-                  }`}
+                  className="text-xs font-bold underline cursor-pointer text-text-muted hover:text-foreground"
                 >
                   {language === 'sw' ? 'Ruka kwa maswali ➔' : 'Skip to questions ➔'}
                 </button>
@@ -720,20 +626,18 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               {/* Teach Card Content */}
               <div className={`overflow-hidden ${
                 gradeUI.isGrade5
-                  ? 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#1A1A1A]'
-                  : gradeUI.isGrade4
-                  ? 'rounded-[22px] border-2 shadow-[0_10px_24px_rgba(79,53,194,0.18)] bg-white border-[#6A4DFF] text-[#1A1A2E]'
-                  : 'rounded-[22px] border-2 shadow-[0_10px_24px_rgba(79,53,194,0.18)] bg-slate-900 border-emerald-500/40 p-6 space-y-5'
+                  ? 'rounded-[16px] bg-card border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-foreground'
+                  : 'rounded-card border-2 shadow-card bg-card border-line text-foreground'
               }`}>
                 {gradeUI.isGrade5 && (
                   <div className="bg-[#0D0D0D] text-white px-4 py-3 flex items-center justify-between border-b-[3px] border-[#0D0D0D]">
                     <div className="flex items-center gap-2">
                       <span className="text-xl">🕹️</span>
-                      <span className="font-black text-sm uppercase tracking-wider text-[#FFD60A]">
+                      <span className="font-black text-sm uppercase tracking-wider text-reward">
                         {language === 'sw' ? 'MAELEZO YA MISSION' : 'MISSION BRIEFING'}
                       </span>
                     </div>
-                    <span className="text-xs font-bold bg-[#FF3B1F] px-2 py-0.5 rounded text-white border border-white/20">
+                    <span className="text-xs font-bold bg-error px-2 py-0.5 rounded text-white border border-white/20">
                       STAGE {currentTeachCardIdx + 1}
                     </span>
                   </div>
@@ -742,25 +646,23 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   <StorybookScene sceneId="classroom" height={130} parallax />
                 )}
 
-                <div className={`space-y-5 ${gradeUI.isGrade5 ? 'p-6 bg-white' : gradeUI.isGrade4 ? 'p-6 -mt-2 relative z-10 bg-white' : ''}`}>
+                <div className="space-y-5 p-6 bg-card">
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 ${
                         gradeUI.isGrade5
-                          ? 'bg-[#FFD60A] text-[#0D0D0D] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
-                          : gradeUI.isGrade4
-                          ? 'bg-[#4F3CD0] text-white border border-[#6A4DFF]'
-                          : 'bg-emerald-950 border border-emerald-500/60'
+                          ? 'bg-reward text-[#0D0D0D] border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
+                          : 'bg-primary-soft text-primary-soft-text border border-primary-soft-border'
                       }`}>
                         💡
                       </div>
                       <div>
-                        <h3 className={`text-xl font-black ${gradeUI.isGrade5 ? 'text-[#0D0D0D] uppercase' : gradeUI.isGrade4 ? 'text-[#1A1A2E]' : 'text-white'}`}>
+                        <h3 className="text-xl font-black text-foreground">
                           {isKisw
                             ? (teachCards[currentTeachCardIdx]?.heading?.sw || teachCards[currentTeachCardIdx]?.heading?.en)
                             : (teachCards[currentTeachCardIdx]?.heading?.en || (teachCards[currentTeachCardIdx]?.heading as any))}
                         </h3>
-                        <p className={`text-xs font-bold ${gradeUI.isGrade5 ? 'text-[#6B4DFF] uppercase tracking-wider' : gradeUI.isGrade4 ? 'text-[#4F3CD0]' : 'text-emerald-400'}`}>
+                        <p className="text-xs font-bold text-primary">
                           {questTitle}
                         </p>
                       </div>
@@ -778,7 +680,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     )}
                   </div>
 
-                  <p className={`text-base leading-relaxed font-medium ${gradeUI.isGrade5 || gradeUI.isGrade4 ? 'text-[#1A1A2E]' : 'text-gray-200'}`}>
+                  <p className="text-base leading-relaxed font-medium text-foreground">
                     {isKisw
                       ? (teachCards[currentTeachCardIdx]?.body?.sw || teachCards[currentTeachCardIdx]?.body?.en)
                       : (teachCards[currentTeachCardIdx]?.body?.en || (teachCards[currentTeachCardIdx]?.body as any))}
@@ -788,20 +690,14 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   {teachCards[currentTeachCardIdx]?.workedExample && (
                     <div className={`rounded-2xl p-4 space-y-2 border ${
                       gradeUI.isGrade5
-                        ? 'bg-[#26225E] border-2 border-[#0D0D0D] text-white shadow-[2px_2px_0_#0D0D0D]'
-                        : gradeUI.isGrade4
-                        ? 'bg-white border-2 border-[#4F3CD0] text-[#1A1A2E]'
-                        : 'bg-slate-950 border-emerald-500/30'
+                        ? 'bg-surface border-2 border-[#0D0D0D] text-foreground shadow-[2px_2px_0_#0D0D0D]'
+                        : 'bg-primary-soft border border-primary-soft-border text-foreground'
                     }`}>
-                      <span className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 ${
-                        gradeUI.isGrade5 ? 'text-[#FFD60A] font-black' : gradeUI.isGrade4 ? 'text-[#4F3CD0]' : 'text-emerald-400'
-                      }`}>
+                      <span className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 text-primary">
                         <span>📝</span>
                         <span>{language === 'sw' ? 'Mfano Uliofanywa' : 'Worked Example'}</span>
                       </span>
-                      <p className={`text-sm font-mono leading-relaxed ${
-                        gradeUI.isGrade5 ? 'text-white' : gradeUI.isGrade4 ? 'text-[#1A1A2E]' : 'text-emerald-200'
-                      }`}>
+                      <p className="text-sm font-mono leading-relaxed text-foreground">
                         {isKisw
                           ? (teachCards[currentTeachCardIdx]?.workedExample?.sw || teachCards[currentTeachCardIdx]?.workedExample?.en)
                           : (teachCards[currentTeachCardIdx]?.workedExample?.en || (teachCards[currentTeachCardIdx]?.workedExample as any))}
@@ -813,10 +709,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   {teachCards[currentTeachCardIdx]?.imagePrompt && (
                     <div className={`rounded-2xl p-3 flex items-start gap-2.5 text-xs border ${
                       gradeUI.isGrade5
-                        ? 'bg-[#26225E] border-2 border-[#0D0D0D] text-white'
-                        : gradeUI.isGrade4
-                        ? 'bg-white border border-[#6A4DFF] text-[#1A1A2E]'
-                        : 'bg-amber-950/30 border-amber-600/30 text-amber-200'
+                        ? 'bg-surface border-2 border-[#0D0D0D] text-foreground'
+                        : 'bg-reward-soft border border-reward-soft-border text-reward-soft-text'
                     }`}>
                       <span className="text-base shrink-0">🎨</span>
                       <span>{teachCards[currentTeachCardIdx]?.imagePrompt}</span>
@@ -836,10 +730,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     }}
                     className={`w-full py-4 font-black text-base shadow-xl cursor-pointer active:scale-98 transition-all min-h-[56px] ${
                       gradeUI.isGrade5
-                        ? 'rounded-[14px] bg-[#F5C437] hover:bg-[#e4b52c] text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                        : gradeUI.isGrade4
-                        ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                        : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
+                        ? 'rounded-[14px] bg-reward hover:opacity-90 text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
+                        : 'rounded-button bg-cta hover:opacity-95 text-on-cta shadow-md'
                     }`}
                   >
                     {language === 'sw' ? 'DOKEZO LIFUATALO' : 'NEXT TIP'} ➔
@@ -853,10 +745,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     }}
                     className={`w-full py-4 font-black text-base shadow-xl cursor-pointer active:scale-98 transition-all min-h-[56px] ${
                       gradeUI.isGrade5
-                        ? 'rounded-[14px] bg-[#E9442F] hover:bg-[#d63824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                        : gradeUI.isGrade4
-                        ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                        : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
+                        ? 'rounded-[14px] bg-error hover:opacity-90 text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
+                        : 'rounded-button bg-cta hover:opacity-95 text-on-cta shadow-md'
                     }`}
                   >
                     {language === 'sw' ? 'ANZA MISSION' : 'START MISSION'} ➔
@@ -867,7 +757,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
           ) : currentQ ? (
             /* Active Question Challenge */
             <div className="space-y-4 animate-fade-in pb-24 w-full">
-              {/* Grade Mascot / Companion Reaction Banner (Phase 2) */}
+              {/* Grade Mascot / Companion Reaction Banner */}
               {gradeUI.isGrade3 && (
                 <div className="flex flex-col items-center justify-center -mb-1 gap-2">
                   {/* On fire chip after 3 correct */}
@@ -876,7 +766,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                       initial={{ scale: 0, y: -8 }}
                       animate={{ scale: 1, y: 0 }}
                       transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[var(--accent)] text-[var(--on-cta)] font-black text-base shadow-md border-2 border-[var(--border)]"
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-accent text-on-cta font-black text-base shadow-md border-2 border-border"
                     >
                       <motion.span
                         animate={{ scale: [1, 1.25, 1], rotate: [-6, 6, -6] }}
@@ -909,7 +799,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     <motion.div
                       initial={{ scale: 0, opacity: 0 }}
                       animate={{ scale: 1, opacity: 1 }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#1A1A2E] font-black text-xs border-2 border-[#6A4DFF] shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-card text-foreground font-black text-xs border-2 border-line shadow-sm"
                     >
                       <span>⭐</span>
                       <span>{language === 'sw' ? 'Mfululizo wa Masomo:' : 'Story Streak:'} {solvedCount}</span>
@@ -936,7 +826,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
 
               {gradeUI.isGrade5 && solvedCount >= 2 && (
                 <div className="flex items-center justify-center -mb-1">
-                  <span className="px-3 py-1 bg-[#F5C437] text-[#0D0D0D] font-black text-xs rounded border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] uppercase tracking-wider">
+                  <span className="px-3 py-1 bg-reward text-[#0D0D0D] font-black text-xs rounded border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] uppercase tracking-wider">
                     🔥 {solvedCount}X COMBO!
                   </span>
                 </div>
@@ -947,26 +837,14 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={handleReadAloud}
-                  className={`flex items-center gap-2.5 px-5 py-3.5 rounded-2xl border-2 font-bold text-base transition-all cursor-pointer min-h-[56px] ${
+                  className={`flex items-center gap-2.5 px-5 py-3.5 border-2 font-bold text-base transition-all cursor-pointer min-h-[56px] ${
                     gradeUI.isGrade5
                       ? isSpeaking
-                        ? 'bg-[#6B4DFF] text-white border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] animate-pulse ring-2 ring-[#6B4DFF]/40'
-                        : 'bg-white hover:bg-[#FFD60A] text-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                      : gradeUI.isGrade3
-                      ? isSpeaking
-                        ? 'bg-[var(--primary)] text-white border-[var(--primary-dark)] rounded-full animate-pulse ring-2 ring-[var(--ring)]/40'
-                        : 'bg-[var(--card)] hover:bg-[var(--surface-hover)] text-[var(--text)] border-2 border-[var(--border)] rounded-full shadow-sm'
-                      : gradeUI.isGrade4
-                      ? isSpeaking
-                        ? 'bg-[#6A4DFF] text-white border-[#4429C7] rounded-[18px] animate-pulse ring-2 ring-[#6A4DFF]/40'
-                        : 'bg-white hover:bg-[#4F3CD0] hover:text-white text-[#1A1A2E] border-2 border-[#6A4DFF] rounded-[18px] shadow-sm'
-                      : gradeUI.isGrade6
-                      ? isSpeaking
-                        ? 'bg-[#4A34E0] text-white border border-[#2F1FB0] rounded-[14px] animate-pulse ring-2 ring-[#4A34E0]/30'
-                        : 'bg-white hover:bg-[#CFC7FF] text-[#161622] border border-[#D6D6E2] rounded-[14px] shadow-xs'
+                        ? 'bg-primary text-white border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] animate-pulse ring-2 ring-primary/40'
+                        : 'bg-card hover:bg-reward text-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
                       : isSpeaking
-                      ? 'bg-emerald-500 text-slate-950 border-emerald-400 rounded-2xl animate-pulse ring-2 ring-emerald-400/50'
-                      : 'bg-slate-900 hover:bg-slate-800 text-white border-slate-700 hover:border-emerald-500 rounded-2xl'
+                      ? 'bg-primary text-white border-primary-dark rounded-full animate-pulse ring-2 ring-ring/40'
+                      : 'bg-card hover:bg-surface-hover text-foreground border-line rounded-full shadow-sm'
                   }`}
                   title={language === 'sw' ? 'Soma swali kwa sauti' : 'Read question aloud'}
                   aria-label="Read question aloud"
@@ -982,11 +860,11 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   className={`flex items-center gap-2 px-5 py-3.5 border-2 font-black text-base transition-all min-h-[56px] ${
                     gradeUI.isGrade5
                       ? answerSubmitted || Boolean(activeHint)
-                        ? 'bg-[#3A3A4D] border-[3px] border-[#0D0D0D] text-gray-400 cursor-not-allowed opacity-60 rounded-[14px]'
-                        : 'bg-[#FFD60A] hover:bg-[#FFC400] text-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] cursor-pointer'
+                        ? 'bg-surface border-[3px] border-[#0D0D0D] text-text-muted cursor-not-allowed opacity-60 rounded-[14px]'
+                        : 'bg-reward hover:opacity-90 text-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] cursor-pointer'
                       : answerSubmitted || Boolean(activeHint)
                       ? 'bg-[#F3F4F6] border-[#D1D5DB] text-[#9CA3AF] cursor-not-allowed opacity-60 rounded-2xl shadow-none'
-                      : 'bg-[#FFF3C4] hover:bg-[#FEEAA0] border-[#F5B301] text-[#92400E] rounded-2xl shadow-sm hover:shadow-md active:scale-95 cursor-pointer'
+                      : 'bg-[#FFF3C4] hover:opacity-90 border-[#F5B301] text-[#92400E] rounded-2xl shadow-sm hover:shadow-md active:scale-95 cursor-pointer'
                   }`}
                   title={answerSubmitted || Boolean(activeHint) ? 'Hint unavailable or already used' : 'Spend 1 Coin for a hint'}
                 >
@@ -999,12 +877,12 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               {activeHint && (
                 <div className={`p-4 rounded-2xl border-2 text-xs leading-relaxed flex items-start gap-3 animate-fade-in shadow-sm ${
                   gradeUI.isGrade5
-                    ? 'bg-[#26225E] border-[3px] border-[#0D0D0D] text-white shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
+                    ? 'bg-surface border-[3px] border-[#0D0D0D] text-foreground shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
                     : 'bg-[#FFF3C4] border-[#F5B301] text-[#1E1B4B]'
                 }`}>
                   <span className="text-xl shrink-0">{gradeUI.isGrade5 ? '🕹️' : '💡'}</span>
                   <div>
-                    <span className={`font-black block uppercase tracking-wide ${gradeUI.isGrade5 ? 'text-[#FFD60A]' : 'text-[#92400E]'}`}>{
+                    <span className={`font-black block uppercase tracking-wide ${gradeUI.isGrade5 ? 'text-reward' : 'text-[#92400E]'}`}>{
                       gradeUI.isGrade5 ? 'ARCADE HINT:' : gradeUI.isGrade3 ? "Kasuku's Hint:" : gradeUI.isGrade4 ? "Mbweha's Story Clue:" : gradeUI.isGrade6 ? 'CBC STUDY HINT:' : "Rafiki's Worked Hint:"
                     }</span>
                     <p className="mt-1 font-medium">{activeHint}</p>
@@ -1021,17 +899,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               )}
 
               {/* Question Renderer Engine with Error Boundary */}
-              <div className={
-                gradeUI.isGrade3
-                  ? 'bg-[var(--card)] rounded-3xl p-4 sm:p-5 border-2 border-[var(--border)] shadow-md text-[var(--text)]'
-                  : gradeUI.isGrade4
-                  ? 'bg-white rounded-[22px] p-4 sm:p-5 border-2 border-[#DCC9AC] shadow-md text-[#1E1B4B]'
-                  : gradeUI.isGrade5
-                  ? 'bg-white rounded-[16px] p-4 sm:p-5 border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#0D0D0D]'
-                  : gradeUI.isGrade6
-                  ? 'bg-white rounded-[18px] p-4 sm:p-5 border border-[#D6D6E2] shadow-sm text-[#161622]'
-                  : 'bg-card rounded-2xl p-4 sm:p-5 border border-line shadow-sm text-[#1E1B4B]'
-              }>
+              <div className={`p-4 sm:p-5 border-2 border-line bg-card text-foreground shadow-card rounded-card ${
+                gradeUI.isGrade5 ? 'border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] rounded-[16px]' : ''
+              }`}>
                 <QuestionErrorBoundary
                   key={currentQ.id}
                   questionId={currentQ.id}
@@ -1057,36 +927,12 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       {!isComplete && !loading && !isTeaching && (
         <div
           className={`shrink-0 border-t-4 px-4 sm:px-8 py-4 sm:py-5 transition-all ${
-            gradeUI.isGrade5
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-[#00B24C] border-t-[3px] border-[#0D0D0D] shadow-2xl text-white'
-                  : 'bg-[#FF3B1F] border-t-[3px] border-[#0D0D0D] shadow-2xl text-white'
-                : 'bg-[#FFD60A] border-t-[3px] border-[#0D0D0D] text-[#0D0D0D]'
-              : gradeUI.isGrade3
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-[#00A84F] border-[#00A84F] shadow-2xl text-white'
-                  : 'bg-[#E0143C] border-[#E0143C] shadow-2xl text-white'
-                : 'bg-[var(--card)] border-[var(--border)] text-[var(--text)]'
-              : gradeUI.isGrade4
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-[#00A84F] border-[#00A84F] shadow-2xl text-white'
-                  : 'bg-[#E0143C] border-[#E0143C] shadow-2xl text-white'
-                : 'bg-white border-[#6A4DFF] text-[#1A1A2E]'
-              : gradeUI.isGrade6
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-white border-t-4 border-[#0E9F4F] text-[#161622] shadow-md'
-                  : 'bg-white border-t-4 border-[#D61F3A] text-[#161622] shadow-md'
-                : 'bg-white border-t border-[#D6D6E2] text-[#161622]'
-              : answerSubmitted
+            answerSubmitted
               ? isCurrentCorrect
-                ? 'bg-emerald-950/95 border-emerald-400 shadow-2xl'
-                : 'bg-amber-950/95 border-amber-500 shadow-2xl'
-              : 'bg-slate-950 border-slate-900'
-          }`}
+                ? 'bg-success border-success text-white shadow-2xl'
+                : 'bg-error border-error text-white shadow-2xl'
+              : 'bg-surface border-line text-foreground'
+          } ${gradeUI.isGrade5 ? 'border-t-[3px] border-[#0D0D0D]' : ''}`}
         >
           <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Feedback Message */}
@@ -1105,17 +951,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     initial={{ scale: 0.5, rotate: -20 }}
                     animate={{ scale: [0.5, 1.25, 1], rotate: [-20, 15, 0] }}
                     transition={{ type: 'spring', damping: 12, stiffness: 200 }}
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg font-black relative overflow-hidden ${
-                      gradeUI.isGrade5
-                        ? 'bg-[#0D0D0D] text-[#F5C437] border-2 border-white rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
-                        : gradeUI.isGrade3
-                        ? 'bg-[#1FA85A] text-white'
-                        : gradeUI.isGrade4
-                        ? 'bg-[#1E9E52] text-white'
-                        : gradeUI.isGrade6
-                        ? 'bg-[#178F45] text-white rounded-[14px]'
-                        : 'bg-emerald-400 text-slate-950'
-                    }`}
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg font-black relative overflow-hidden bg-white/20 text-white border border-white/40"
                   >
                     <span>✓</span>
                   </motion.div>
@@ -1124,17 +960,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     initial={{ scale: 0.8 }}
                     animate={{ scale: [0.8, 1.08, 1] }}
                     transition={{ duration: 0.3 }}
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg font-black ${
-                      gradeUI.isGrade5
-                        ? 'bg-[#0D0D0D] text-white border-2 border-white rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
-                        : gradeUI.isGrade3
-                        ? 'bg-[#FF8A1F] text-[#1A1A2E]'
-                        : gradeUI.isGrade4
-                        ? 'bg-[#D92D45] text-white'
-                        : gradeUI.isGrade6
-                        ? 'bg-[#D63A40] text-white rounded-[14px]'
-                        : 'bg-amber-500 text-slate-950'
-                    }`}
+                    className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg font-black bg-white/20 text-white border border-white/40"
                   >
                     <span>💡</span>
                   </motion.div>
@@ -1144,39 +970,27 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   {isCurrentCorrect ? (
                     <>
                       <div className="flex items-center gap-2">
-                        <h4 className={`text-lg sm:text-xl font-black ${
-                          gradeUI.isGrade5 ? 'text-white uppercase' : gradeUI.isGrade3 ? 'text-[#1FA85A]' : gradeUI.isGrade4 ? 'text-[#1E9E52]' : gradeUI.isGrade6 ? 'text-[#178F45]' : 'text-[#00A84F]'
-                        }`}>
+                        <h4 className="text-lg sm:text-xl font-black text-white">
                           Hongera!
                         </h4>
                         <span className="text-base">🎉</span>
                       </div>
-                      <p className={`text-sm sm:text-base font-medium leading-snug ${
-                        gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'
-                      }`}>
+                      <p className="text-sm sm:text-base font-medium leading-snug text-white">
                         {getFirstSentence(currentQ?.explanation) || (language === 'sw' ? 'Umefanya vizuri sana! Endelea hivi!' : 'Great job! You found the right solution!')}
                       </p>
-                      <p className={`text-xs font-bold ${
-                        gradeUI.isGrade5 ? 'text-[#F5C437] font-black' : gradeUI.isGrade3 ? 'text-[var(--accent)]' : gradeUI.isGrade4 ? 'text-[#4F35C2]' : gradeUI.isGrade6 ? 'text-[#4B3FC4]' : 'text-primary'
-                      }`}>
+                      <p className="text-xs font-bold text-reward">
                         +10 XP ⚡
                       </p>
                     </>
                   ) : (
                     <>
-                      <h4 className={`text-lg sm:text-xl font-black ${
-                        gradeUI.isGrade5 ? 'text-white uppercase' : gradeUI.isGrade3 ? 'text-[var(--accent)]' : gradeUI.isGrade4 ? 'text-[#D92D45]' : gradeUI.isGrade6 ? 'text-[#D63A40]' : 'text-[#E0143C]'
-                      }`}>
+                      <h4 className="text-lg sm:text-xl font-black text-white">
                         {language === 'sw' ? 'Karibu upate!' : 'Almost!'}
                       </h4>
-                      <p className={`text-base sm:text-lg font-bold ${
-                        gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'
-                      }`}>
+                      <p className="text-base sm:text-lg font-bold text-white">
                         {language === 'sw' ? 'Jibu Sahihi' : 'Correct Answer'}: {getCorrectAnswerLabel(currentQ)}
                       </p>
-                      <p className={`text-xs sm:text-sm font-medium leading-relaxed max-w-md ${
-                        gradeUI.isGrade5 ? 'text-white/90' : 'text-[#6B6488]'
-                      }`}>
+                      <p className="text-xs sm:text-sm font-medium leading-relaxed max-w-md text-white/90">
                         {getFirstSentence(currentQ?.explanation) || (language === 'sw' ? 'Kumbuka dokezo na jaribu tena mwishoni mwa somo.' : 'Think about the clues and try again at the end of the lesson.')}
                       </p>
                     </>
@@ -1184,9 +998,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 </div>
               </motion.div>
             ) : (
-              <div className={`hidden sm:block text-xs sm:text-sm font-medium ${
-                gradeUI.isGrade5 ? 'text-[#1A1A1A] font-bold' : 'text-[#6B6488]'
-              }`}>
+              <div className="hidden sm:block text-xs sm:text-sm font-medium text-text-muted">
                 {language === 'sw' ? 'Chagua jibu kisha kagua' : 'Select an answer to continue'}
               </div>
             )}
@@ -1199,20 +1011,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   onClick={handleNextQuestion}
                   className={`w-full sm:w-56 py-4 px-6 font-black text-lg shadow-xl transition-all cursor-pointer active:scale-95 min-h-[56px] ${
                     gradeUI.isGrade5
-                      ? 'rounded-[14px] bg-[#F5C437] hover:bg-[#e4b52c] text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                      : gradeUI.isGrade3
-                      ? isCurrentCorrect
-                        ? 'rounded-full bg-[var(--success)] hover:bg-[var(--primary-dark)] text-white shadow-md'
-                        : 'rounded-full bg-[var(--cta)] hover:opacity-90 text-[var(--on-cta)] shadow-md'
-                      : gradeUI.isGrade4
-                      ? isCurrentCorrect
-                        ? 'rounded-[18px] bg-[#1E9E52] hover:bg-[#188c4b] text-white shadow-[0_10px_24px_rgba(30,158,82,0.22)]'
-                        : 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                      : gradeUI.isGrade6
-                      ? 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
-                      : isCurrentCorrect
-                      ? 'rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-500/30'
-                      : 'rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/30'
+                      ? 'rounded-[14px] bg-reward hover:opacity-90 text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D]'
+                      : 'rounded-button bg-cta text-on-cta shadow-md hover:opacity-95'
                   }`}
                 >
                   {language === 'sw' ? 'ENDELEA' : 'CONTINUE'} ➔
@@ -1223,25 +1023,13 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   disabled={currentAnswer === null || currentAnswer === undefined || currentAnswer === ''}
                   onClick={handleCheckAnswer}
                   className={`w-full sm:w-56 py-4 px-6 font-black text-lg transition-all min-h-[56px] ${
-                    gradeUI.isGrade5
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-[14px] bg-[#FFD60A] hover:bg-[#FFC400] text-[#0D0D0D] font-black border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                        : 'rounded-[14px] bg-[#26225E] text-white/50 border-[3px] border-[#0D0D0D] cursor-not-allowed'
-                      : gradeUI.isGrade3
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-full bg-[var(--cta)] hover:bg-[var(--accent)] text-[var(--on-cta)] shadow-md cursor-pointer active:scale-95'
-                        : 'rounded-full bg-[var(--surface-hover)] text-[var(--text-muted)] cursor-not-allowed'
-                      : gradeUI.isGrade4
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-[18px] bg-[#FFC400] hover:bg-[#E5B220] text-[#1A1A2E] shadow-[0_10px_24px_rgba(255,196,0,0.3)] cursor-pointer active:scale-95'
-                        : 'rounded-[18px] bg-[#4F3CD0] text-white/50 cursor-not-allowed'
-                      : gradeUI.isGrade6
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-[14px] bg-[#4A34E0] hover:bg-[#2F1FB0] text-white shadow-sm cursor-pointer font-bold active:scale-98'
-                        : 'rounded-[14px] bg-[#CFC7FF] text-[#3F3F5C] border border-[#D6D6E2] cursor-not-allowed'
-                      : currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                      ? 'rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 cursor-pointer active:scale-95'
-                      : 'rounded-2xl bg-slate-800 text-gray-500 cursor-not-allowed opacity-60'
+                    currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
+                      ? gradeUI.isGrade5
+                        ? 'rounded-[14px] bg-reward hover:opacity-95 text-[#0D0D0D] font-black border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
+                        : 'rounded-button bg-cta hover:opacity-90 text-on-cta shadow-md cursor-pointer active:scale-95'
+                      : gradeUI.isGrade5
+                      ? 'rounded-[14px] bg-surface text-text-muted border-[3px] border-[#0D0D0D] cursor-not-allowed'
+                      : 'rounded-button bg-surface border border-line text-text-muted cursor-not-allowed opacity-60'
                   }`}
                 >
                   {language === 'sw' ? 'KAGUA JIBU' : 'CHECK ANSWER'}
@@ -1260,27 +1048,27 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-slate-900 border-2 border-amber-500 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl"
+              className="bg-card border-2 border-line rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl text-foreground"
             >
-              <div className="w-18 h-18 mx-auto rounded-3xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-lg">
+              <div className="w-18 h-18 mx-auto rounded-3xl bg-reward-soft border-2 border-reward-soft-border flex items-center justify-center text-4xl shadow-lg">
                 💖
               </div>
               <div>
-                <h3 className="text-xl font-black text-white">
+                <h3 className="text-xl font-black text-foreground">
                   {language === 'sw' ? 'Mioyo Imeisha!' : 'Out of Hearts!'}
                 </h3>
-                <p className="text-xs text-amber-300 font-bold mt-1">
+                <p className="text-xs text-primary font-bold mt-1">
                   Don't worry, mistakes help our brains grow!
                 </p>
               </div>
-              <p className="text-xs text-slate-100 leading-relaxed">
+              <p className="text-xs text-text-muted leading-relaxed">
                 Refill your hearts instantly with a quick review, or continue in Practice Mode with infinite hearts.
               </p>
               <div className="space-y-2.5 pt-2">
                 <button
                   type="button"
                   onClick={handleQuickRefill}
-                  className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm cursor-pointer shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 min-h-[56px]"
+                  className="w-full py-3.5 rounded-button bg-cta hover:opacity-90 text-on-cta font-black text-sm cursor-pointer shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 min-h-[56px]"
                 >
                   <span>✨</span>
                   <span>QUICK REVIEW TO REFILL (+5 ❤️)</span>
@@ -1293,7 +1081,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     setIsPracticeMode(true);
                     setIsOutOfHearts(false);
                   }}
-                  className="w-full py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border-2 border-emerald-500/60 text-emerald-300 font-black text-xs cursor-pointer shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 min-h-[56px]"
+                  className="w-full py-3.5 rounded-button bg-surface hover:bg-surface-hover border-2 border-line text-foreground font-black text-xs cursor-pointer shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 min-h-[56px]"
                 >
                   <span>♾️</span>
                   <span>{language === 'sw' ? 'ENDELEA KWENYE HALI YA MAZOEZI (∞ Uhai)' : 'CONTINUE IN PRACTICE MODE (∞ Hearts)'}</span>
@@ -1302,7 +1090,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full py-3 rounded-2xl bg-transparent hover:bg-slate-800 text-gray-400 hover:text-white font-bold text-xs cursor-pointer transition-all min-h-[56px] flex items-center justify-center"
+                  className="w-full py-3 rounded-button bg-transparent hover:bg-surface-hover text-text-muted hover:text-foreground font-bold text-xs cursor-pointer transition-all min-h-[56px] flex items-center justify-center"
                 >
                   {language === 'sw' ? 'RUDI NYUMBANI 🏠' : 'RETURN TO HOME 🏠'}
                 </button>
