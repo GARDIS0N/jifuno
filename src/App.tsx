@@ -890,11 +890,11 @@ export function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center space-y-4 text-emerald-400">
-        <div className="w-16 h-16 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4 text-primary">
+        <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin" />
         <div className="text-center">
-          <h1 className="text-xl font-black text-white">Jifuno</h1>
-          <p className="text-xs text-emerald-300">Learn. Play. Level Up.</p>
+          <h1 className="text-xl font-black text-foreground">Jifuno</h1>
+          <p className="text-xs text-text-muted">Learn. Play. Level Up.</p>
         </div>
       </div>
     );
@@ -903,13 +903,13 @@ export function App() {
   // Admin access denied screen for unauthorized visitors trying to access /admin
   if (adminAccessDenied) {
     return (
-      <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-slate-900 border border-rose-800/40 rounded-2xl p-6 text-center shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center mx-auto mb-4 text-3xl">
+      <div className="w-full min-h-screen bg-background text-foreground flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-card border border-error/40 rounded-2xl p-6 text-center shadow-card">
+          <div className="w-16 h-16 rounded-full bg-error-soft border border-error text-error flex items-center justify-center mx-auto mb-4 text-3xl">
             🔒
           </div>
-          <h2 className="text-xl font-bold text-white mb-2">You don't have access</h2>
-          <p className="text-sm text-slate-400 mb-6">
+          <h2 className="text-xl font-bold text-foreground mb-2">You don't have access</h2>
+          <p className="text-sm text-text-muted mb-6">
             You do not have permissions to access the Jifuno Admin Control Panel. Only accounts with verified administrative privileges can view this area.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -922,7 +922,7 @@ export function App() {
                 }
                 setCurrentView('ADMIN_LOGIN');
               }}
-              className="w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold rounded-xl text-sm transition-all cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2 bg-cta hover:opacity-90 text-on-cta font-bold rounded-xl text-sm transition-all cursor-pointer"
             >
               Admin Sign In
             </button>
@@ -935,7 +935,7 @@ export function App() {
                   window.history.pushState({}, '', '/');
                 } catch {}
               }}
-              className="w-full sm:w-auto px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-sm transition-all cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2 bg-surface hover:bg-surface-hover text-foreground font-bold rounded-xl text-sm transition-all cursor-pointer border border-line"
             >
               Return Home
             </button>
@@ -948,12 +948,12 @@ export function App() {
   // 1. Full-screen Duolingo onboarding flow for new visitors or midway resumers
   if (currentView === 'ONBOARDING') {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col">
+      <div className="min-h-screen bg-background flex flex-col">
         {/* Top Fast Portal Access Bar */}
-        <div className="bg-slate-900 border-b border-emerald-950 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
+        <div className="bg-surface border-b border-line px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
           <div className="flex items-center gap-2">
-            <span className="font-black text-white tracking-tight">🇰🇪 Jifuno</span>
-            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
+            <span className="font-black text-foreground tracking-tight">🇰🇪 Jifuno</span>
+            <span className="text-[10px] bg-primary-soft text-primary font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
           {DEMO_MODE_ENABLED && (
             <div className="flex items-center gap-2">
@@ -964,7 +964,7 @@ export function App() {
                   setCurrentUser(DEFAULT_PARENT_USER);
                   setCurrentView('DASHBOARD');
                 }}
-                className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-surface-hover border border-line rounded-xl text-foreground font-bold hover:bg-card cursor-pointer transition-all"
               >
                 👨‍👩‍👧 Parent Dashboard
               </button>
@@ -975,7 +975,7 @@ export function App() {
                   setCurrentUser(DEFAULT_ADMIN_USER);
                   setCurrentView('DASHBOARD');
                 }}
-                className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-surface-hover border border-line rounded-xl text-foreground font-bold hover:bg-card cursor-pointer transition-all"
               >
                 🦅 Admin Dashboard
               </button>
@@ -987,7 +987,7 @@ export function App() {
                   setStudentProfile(DEFAULT_STUDENT_PROFILE);
                   setCurrentView('DASHBOARD');
                 }}
-                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-surface-hover border border-line rounded-xl text-foreground font-bold hover:bg-card cursor-pointer transition-all"
               >
                 🐆 Learner Demo
               </button>
@@ -1010,12 +1010,12 @@ export function App() {
   // 2. Full-screen login page
   if (currentView === 'LOGIN') {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col">
+      <div className="min-h-screen bg-background flex flex-col">
         {/* Top Fast Portal Access Bar */}
-        <div className="bg-slate-900 border-b border-emerald-950 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
+        <div className="bg-surface border-b border-line px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
           <div className="flex items-center gap-2">
-            <span className="font-black text-white tracking-tight">🇰🇪 Jifuno</span>
-            <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
+            <span className="font-black text-foreground tracking-tight">🇰🇪 Jifuno</span>
+            <span className="text-[10px] bg-primary-soft text-primary font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
           {DEMO_MODE_ENABLED && (
             <div className="flex items-center gap-2">
@@ -1026,7 +1026,7 @@ export function App() {
                   setCurrentUser(DEFAULT_PARENT_USER);
                   setCurrentView('DASHBOARD');
                 }}
-                className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-surface-hover border border-line rounded-xl text-foreground font-bold hover:bg-card cursor-pointer transition-all"
               >
                 👨‍👩‍👧 Parent Dashboard
               </button>
@@ -1037,7 +1037,7 @@ export function App() {
                   setCurrentUser(DEFAULT_ADMIN_USER);
                   setCurrentView('DASHBOARD');
                 }}
-                className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-surface-hover border border-line rounded-xl text-foreground font-bold hover:bg-card cursor-pointer transition-all"
               >
                 🦅 Admin Dashboard
               </button>
@@ -1049,7 +1049,7 @@ export function App() {
                   setStudentProfile(DEFAULT_STUDENT_PROFILE);
                   setCurrentView('DASHBOARD');
                 }}
-                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+                className="px-2.5 py-1 bg-surface-hover border border-line rounded-xl text-foreground font-bold hover:bg-card cursor-pointer transition-all"
               >
                 🐆 Learner Demo
               </button>
@@ -1417,33 +1417,33 @@ export function App() {
             <AdminDashboard currentUser={currentUser} onSignOut={handleAdminLogout} />
           ) : (
             <div className="text-center py-20">
-              <p className="text-gray-400 text-sm">Please log in or select a demo account.</p>
+              <p className="text-text-muted text-sm">Please log in or select a demo account.</p>
             </div>
           )}
         </React.Suspense>
       </main>
 
       {/* Bottom Footer */}
-      <footer className="border-t border-emerald-950 bg-slate-950/80 px-4 py-4 text-center text-xs text-gray-500 space-y-2">
+      <footer className="border-t border-line bg-card px-4 py-4 text-center text-xs text-text-muted space-y-2">
         <p>
-          🇰🇪 <strong className="text-gray-400">Jifuno</strong> • Learn. Play. Level Up. • Designed for Kenyan Competency-Based Education (CBE / CBC).
+          🇰🇪 <strong className="text-foreground">Jifuno</strong> • Learn. Play. Level Up. • Designed for Kenyan Competency-Based Education (CBE / CBC).
         </p>
-        <p className="text-[11px] text-gray-600">
+        <p className="text-[11px] text-text-muted">
           Curriculum-aligned practice for Mathematics, Science & Tech, Kiswahili, and English. Content is strictly designed for educational practice and child safety.
         </p>
         <div className="flex items-center justify-center gap-4 text-[11px] pt-1">
           <button
             type="button"
             onClick={() => navigateToLegal('privacy')}
-            className="text-gray-400 hover:text-emerald-400 transition-colors underline cursor-pointer"
+            className="text-text-muted hover:text-primary transition-colors underline cursor-pointer"
           >
             Privacy Policy
           </button>
-          <span className="text-gray-700">•</span>
+          <span className="text-line">•</span>
           <button
             type="button"
             onClick={() => navigateToLegal('terms')}
-            className="text-gray-400 hover:text-emerald-400 transition-colors underline cursor-pointer"
+            className="text-text-muted hover:text-primary transition-colors underline cursor-pointer"
           >
             Terms of Service
           </button>
