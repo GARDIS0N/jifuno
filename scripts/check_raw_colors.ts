@@ -34,7 +34,9 @@ const STRICT_COMPONENTS = [
   'src/components/legal/LegalPage.tsx',
   'src/components/session/DuolingoLessonModal.tsx',
   'src/components/subject/SubjectHub.tsx',
-  'src/components/subject/SubjectDetailView.tsx'
+  'src/components/subject/SubjectDetailView.tsx',
+  'src/components/student/MeProfileView.tsx',
+  'src/components/student/StudentDashboard.tsx'
 ];
 
 // Allowlisted files (illustrations, mascot SVG paths, theme declarations, tests)
