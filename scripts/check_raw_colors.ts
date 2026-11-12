@@ -37,7 +37,8 @@ const STRICT_COMPONENTS = [
   'src/components/subject/SubjectDetailView.tsx',
   'src/components/student/MeProfileView.tsx',
   'src/components/student/StudentDashboard.tsx',
-  'src/App.tsx'
+  'src/App.tsx',
+  'src/components/path/skins/Grade3PlaygroundHome.tsx'
 ];
 
 // Allowlisted files (illustrations, mascot SVG paths, theme declarations, tests)
