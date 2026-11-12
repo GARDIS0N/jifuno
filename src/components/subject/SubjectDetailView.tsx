@@ -97,7 +97,7 @@ export const SubjectDetailView: React.FC<Props> = ({
 
         <span className={`text-xs font-bold px-3 py-1 border ${
           gradeUI.isGrade5
-            ? 'rounded-[10px] bg-[#FFD60A] text-[#0D0D0D] border-[2px] border-[#0D0D0D] font-black'
+            ? 'rounded-[10px] bg-reward text-[#0D0D0D] border-[2px] border-[#0D0D0D] font-black'
             : gradeUI.isGrade6
             ? 'rounded-[12px] bg-surface text-foreground border border-line'
             : 'rounded-full bg-surface text-foreground border-line'

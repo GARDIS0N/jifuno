@@ -32,7 +32,9 @@ const STRICT_COMPONENTS = [
   'src/components/auth/AuthModal.tsx',
   'src/components/auth/PasswordResetFlow.tsx',
   'src/components/legal/LegalPage.tsx',
-  'src/components/session/DuolingoLessonModal.tsx'
+  'src/components/session/DuolingoLessonModal.tsx',
+  'src/components/subject/SubjectHub.tsx',
+  'src/components/subject/SubjectDetailView.tsx'
 ];
 
 // Allowlisted files (illustrations, mascot SVG paths, theme declarations, tests)
