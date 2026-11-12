@@ -50,10 +50,10 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
             grade === '3'
               ? 'rounded-full bg-[var(--card)] border-2 border-[var(--border)] text-[var(--text)] hover:bg-[var(--surface)]'
               : grade === '4'
-              ? 'rounded-[18px] bg-white border-2 border-[#4F3CD0] text-[#1A1A2E] hover:bg-[#4F3CD0] hover:text-white'
+              ? 'rounded-[18px] bg-card border-2 border-line text-foreground hover:bg-surface'
               : grade === '5'
               ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] text-[#1A1A1A] font-black hover:bg-[#FFD60A] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none'
-              : 'rounded-[14px] bg-white border border-[#D6D6E2] hover:border-[#4A34E0] text-[#161622] hover:bg-[#CFC7FF] shadow-xs'
+              : 'rounded-[14px] bg-card border border-line hover:border-primary text-foreground hover:bg-surface shadow-xs'
           }`}
           aria-label={language === 'sw' ? 'Rudi' : 'Back'}
         >
@@ -123,13 +123,13 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               aria-label="Grade 4 Chapter Progress"
               className="space-y-1"
             >
-              <div className="flex items-center justify-between text-[11px] font-bold text-white px-1">
+              <div className="flex items-center justify-between text-[11px] font-bold text-foreground px-1">
                 <span>🐾 {language === 'sw' ? `Sura ${activeIndex || 1} ya 5` : `Chapter ${activeIndex || 1} of 5`}</span>
-                <span className="text-white/90 font-medium">{progressPercent}%</span>
+                <span className="text-text-muted font-medium">{progressPercent}%</span>
               </div>
-              <div className="relative w-full bg-[#4F3CD0] h-2.5 rounded-full overflow-hidden border border-[#6A4DFF]">
+              <div className="relative w-full bg-surface h-2.5 rounded-full overflow-hidden border border-line">
                 <motion.div
-                  className="bg-[#FFC400] h-full rounded-full"
+                  className="bg-cta h-full rounded-full"
                   initial={false}
                   animate={{ width: `${progressPercent}%` }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
@@ -175,13 +175,13 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               aria-label="Grade 6 Assessment Progress"
               className="space-y-1"
             >
-              <div className="flex items-center justify-between text-[11px] font-semibold text-[#3F3F5C]">
-                <span className="text-[10px] uppercase tracking-wider font-bold text-[#4A34E0]">CBC Prep</span>
+              <div className="flex items-center justify-between text-[11px] font-semibold text-text-muted">
+                <span className="text-[10px] uppercase tracking-wider font-bold text-primary">CBC Prep</span>
                 <span style={{ fontVariantNumeric: 'tabular-nums' }}>{progressPercent}%</span>
               </div>
-              <div className="w-full bg-[#CFC7FF] h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-surface h-1.5 rounded-full overflow-hidden">
                 <motion.div
-                  className="bg-[#4A34E0] h-full rounded-full"
+                  className="bg-primary h-full rounded-full"
                   initial={false}
                   animate={{ width: `${progressPercent}%` }}
                   transition={{ duration: 0.25, ease: 'easeOut' }}
@@ -203,10 +203,10 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
             grade === '3'
               ? 'text-[var(--accent)] bg-[var(--card)] border border-[var(--border)] rounded-full hover:bg-[var(--surface)]'
               : grade === '4'
-              ? 'text-white bg-[#4F3CD0] border border-[#6A4DFF] rounded-[14px] hover:bg-[#6A4DFF]'
+              ? 'text-foreground bg-card border border-line rounded-[14px] hover:bg-surface font-bold'
               : grade === '5'
               ? 'text-[#0D0D0D] bg-[#FFD60A] border-2 border-[#0D0D0D] rounded-[12px] shadow-[2px_2px_0_#0D0D0D] hover:bg-[#FFC400]'
-              : 'text-[#4A34E0] bg-[#CFC7FF] border border-[#D6D6E2] rounded-[12px] hover:bg-[#A78BFF] font-bold'
+              : 'text-primary bg-surface border border-line rounded-[12px] hover:opacity-90 font-bold'
           }`}
         >
           {language === 'sw' ? 'Ruka' : 'Skip'}

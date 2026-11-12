@@ -640,11 +640,11 @@ export const OnboardingFlow: React.FC<Props> = ({
       <div className="fixed inset-0 z-50 bg-slate-950 flex flex-col justify-between">
         <React.Suspense
           fallback={
-            <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center space-y-4 text-emerald-400">
-              <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+            <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4 text-primary">
+              <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin" />
               <div className="text-center">
                 <h2 className="text-lg font-bold text-white">Loading your first quest...</h2>
-                <p className="text-xs text-emerald-300">Rafiki is preparing your questions</p>
+                <p className="text-xs text-text-muted">Rafiki is preparing your questions</p>
               </div>
             </div>
           }
@@ -715,19 +715,19 @@ export const OnboardingFlow: React.FC<Props> = ({
                   />
                 </motion.div>
               ) : gradeNum === '4' ? (
-                <div className="rounded-[22px] overflow-hidden border border-[#DCC9AC] bg-white shadow-[0_10px_24px_rgba(79,53,194,0.18)] text-left">
+                <div className="rounded-[22px] overflow-hidden border border-line bg-card shadow-lg text-left">
                   <div className="relative">
                     <StorybookScene sceneId="savannah" height={150} parallax waveColor="#FFFFFF" />
                     <div className="absolute -bottom-2 right-2 z-10 pointer-events-none">
                       <Mbweha mood="peeking" size={140} />
                     </div>
                   </div>
-                  <div className="p-5 pt-2 space-y-4 text-center bg-white">
+                  <div className="p-5 pt-2 space-y-4 text-center bg-card">
                     <div className="space-y-1.5">
-                      <h1 className="text-2xl sm:text-3xl font-black text-[#1A1A2E] font-display">
+                      <h1 className="text-2xl sm:text-3xl font-black text-foreground font-display">
                         {language === 'sw' ? 'Jambo! Mimi ni Mbweha.' : "Jambo! I'm Mbweha."}
                       </h1>
-                      <p className="text-xs sm:text-sm font-semibold text-[#4A4A6A] leading-relaxed">
+                      <p className="text-xs sm:text-sm font-semibold text-text-muted leading-relaxed">
                         {language === 'sw'
                           ? 'Ingia katika ulimwengu wa hadithi na masomo ya CBC ya Gredi ya 4!'
                           : "Step into an illustrated Kenyan storybook to explore Grade 4 CBC quests!"}
@@ -738,7 +738,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={handleStart}
-                        className="w-full min-h-[58px] py-4 px-6 font-black text-lg tracking-wide uppercase shadow-[0_10px_24px_rgba(79,53,194,0.22)] rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white active:scale-98 cursor-pointer flex items-center justify-center gap-2 transition-all"
+                        className="w-full min-h-[58px] py-4 px-6 font-black text-lg tracking-wide uppercase shadow-[0_10px_24px_rgba(79,53,194,0.22)] rounded-[18px] bg-primary hover:opacity-90 text-white active:scale-98 cursor-pointer flex items-center justify-center gap-2 transition-all shadow-md"
                       >
                         <span>{language === 'sw' ? 'Anza Safari' : 'Start Journey'}</span>
                         <span className="text-xl">➔</span>
@@ -747,7 +747,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={onOpenLogin}
-                        className="text-xs sm:text-sm font-bold text-[#4A4A6A] hover:text-[#4F35C2] py-2 px-4 rounded-[14px] cursor-pointer min-h-[44px] transition-colors"
+                        className="text-xs sm:text-sm font-bold text-text-muted hover:text-primary py-2 px-4 rounded-[14px] cursor-pointer min-h-[44px] transition-colors"
                       >
                         {language === 'sw' ? 'Tayari una akaunti? Ingia hapa' : 'Already have an account? Log in'}
                       </button>
@@ -812,22 +812,22 @@ export const OnboardingFlow: React.FC<Props> = ({
                 </div>
               ) : gradeNum === '6' ? (
                 /* Grade 6 Clean and Focused Modern Screen */
-                <div className="p-6 rounded-[18px] bg-white border border-[#D6D6E2] shadow-[0_4px_16px_rgba(22,22,34,0.08)] space-y-5 text-center">
+                <div className="p-6 rounded-[18px] bg-card border border-line shadow-sm space-y-5 text-center">
                   <div className="flex justify-center items-center py-1">
                     <StudentPencilIllustration size={230} minHeight={220} variant="welcome" />
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-[11px] font-bold tracking-wider uppercase text-[#4B3FC4] bg-[#4B3FC4]/10 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold tracking-wider uppercase text-primary bg-primary/10 px-2.5 py-0.5 rounded-full">
                       CBC Senior Primary • Grade 6
                     </span>
                     <h1
-                      className="text-2xl sm:text-3xl font-extrabold text-[#161622] tracking-tight font-display"
+                      className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight font-display"
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       {language === 'sw' ? 'Karibu Chuo cha Gredi ya 6' : 'CBC Grade 6 Academy'}
                     </h1>
-                    <p className="text-xs sm:text-sm text-[#4B4B63] font-medium leading-relaxed max-w-xs mx-auto">
+                    <p className="text-xs sm:text-sm text-text-muted font-medium leading-relaxed max-w-xs mx-auto">
                       {language === 'sw'
                         ? 'Masomo ya kiwango cha juu, uchanganuzi wa wakati halisi, na maandalizi ya tathmini ya CBC.'
                         : 'Advanced curriculum practice, real-time study analytics, and formative CBC assessments.'}
@@ -838,7 +838,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <button
                       type="button"
                       onClick={handleStart}
-                      className="w-full min-h-[52px] py-3.5 px-6 rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] active:bg-[#2E2388] text-white font-bold text-base shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full min-h-[52px] py-3.5 px-6 rounded-[14px] bg-primary hover:opacity-90 active:opacity-100 text-white font-bold text-base shadow-sm transition-all cursor-pointer flex items-center justify-center gap-2"
                     >
                       <span>{language === 'sw' ? 'Anza Usanidi' : 'Begin Setup'}</span>
                       <span className="text-lg">➔</span>
@@ -847,7 +847,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <button
                       type="button"
                       onClick={onOpenLogin}
-                      className="text-xs sm:text-sm font-semibold text-[#4B4B63] hover:text-[#4B3FC4] py-2 px-4 rounded-[12px] cursor-pointer min-h-[44px] transition-colors"
+                      className="text-xs sm:text-sm font-semibold text-text-muted hover:text-primary py-2 px-4 rounded-[12px] cursor-pointer min-h-[44px] transition-colors"
                     >
                       {language === 'sw' ? 'Tayari una akaunti? Ingia hapa' : 'Already have an account? Log in'}
                     </button>
@@ -856,7 +856,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               ) : (
                 <div className="relative w-36 h-36 mx-auto rounded-3xl bg-gradient-to-tr from-amber-500/25 via-emerald-500/20 to-teal-500/25 border-2 border-emerald-400/50 flex items-center justify-center text-7xl shadow-2xl shadow-emerald-500/10">
                   <span className="animate-bounce">🦉</span>
-                  <span className="absolute -bottom-2.5 bg-slate-900 border-2 border-emerald-400 text-emerald-300 text-xs font-black px-3 py-0.5 rounded-full shadow-md">
+                  <span className="absolute -bottom-2.5 bg-slate-900 border-2 border-emerald-400 text-primary text-xs font-black px-3 py-0.5 rounded-full shadow-md">
                     Rafiki
                   </span>
                 </div>
@@ -870,7 +870,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                         ? (language === 'sw' ? 'Jambo! Mimi ni Kasuku.' : "Hi! I'm Kasuku.")
                         : (language === 'sw' ? 'Jambo! Mimi ni Rafiki.' : "Hi! I'm Rafiki.")}
                     </h1>
-                    <p className={`text-sm sm:text-base font-medium leading-relaxed ${gradeNum === '3' ? 'text-[var(--text-muted)]' : 'text-gray-300'}`}>
+                    <p className={`text-sm sm:text-base font-medium leading-relaxed ${gradeNum === '3' ? 'text-[var(--text-muted)]' : 'text-text-muted'}`}>
                       {language === 'sw'
                         ? 'Jifunze masomo ya CBC ya Kenya kwa michezo na changamoto za kila siku!'
                         : "Learn Kenya's CBC curriculum through fun games and daily quests!"}
@@ -898,7 +898,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                         className={`text-xs sm:text-sm font-bold transition-colors py-2 px-4 rounded-xl cursor-pointer min-h-[44px] ${
                           gradeNum === '3'
                             ? 'text-[var(--text-muted)] hover:text-[var(--accent)]'
-                            : 'text-gray-400 hover:text-emerald-400'
+                            : 'text-text-muted hover:text-primary'
                         }`}
                       >
                         {language === 'sw'
@@ -932,7 +932,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <h2 className="text-xl sm:text-2xl font-black text-[#1A1A2E] font-display">
                       {language === 'sw' ? 'Uko gredi gani?' : 'Which grade are you in?'}
                     </h2>
-                    <p className="text-xs text-[#4A4A6A] font-semibold">
+                    <p className="text-xs text-text-muted font-semibold">
                       {language === 'sw'
                         ? 'Chagua gredi yako kuanzisha mazingira maalum ya hadithi'
                         : 'Choose your grade to explore a personalized story world'}
@@ -941,10 +941,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                 </div>
               ) : (
                 <div className="text-center space-y-1">
-                  <h2 className={`text-2xl font-black ${gradeNum === '3' ? 'text-[var(--text)] font-display' : gradeNum === '5' || gradeNum === '6' ? 'text-[#161622] font-display' : 'text-white'}`}>
+                  <h2 className={`text-2xl font-black ${gradeNum === '3' ? 'text-[var(--text)] font-display' : gradeNum === '5' || gradeNum === '6' ? 'text-foreground font-display' : 'text-white'}`}>
                     {language === 'sw' ? 'Uko gredi gani?' : 'Which grade are you in?'}
                   </h2>
-                  <p className={`text-xs ${gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '5' || gradeNum === '6' ? 'text-[#4B4B63] font-semibold' : 'text-gray-400'}`}>
+                  <p className={`text-xs ${gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '5' || gradeNum === '6' ? 'text-text-muted font-semibold' : 'text-text-muted'}`}>
                     {language === 'sw'
                       ? 'Chagua gredi yako kuanzisha mazingira maalum ya masomo'
                       : 'Choose your grade to unlock a personalized learning environment'}
@@ -975,11 +975,11 @@ export const OnboardingFlow: React.FC<Props> = ({
                             : 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[3px_3px_0_#0D0D0D] hover:bg-[#26225E]/20'
                           : gradeNum === '6'
                           ? isSelected
-                            ? 'rounded-[16px] bg-[#CFC7FF] border-2 border-[#4A34E0] text-[#161622] shadow-xs'
-                            : 'rounded-[16px] bg-white border border-[#D6D6E2] text-[#161622] shadow-xs hover:border-[#4A34E0]'
+                            ? 'rounded-[16px] bg-[#CFC7FF] border-2 border-[#4A34E0] text-foreground shadow-xs'
+                            : 'rounded-[16px] bg-white border border-[#D6D6E2] text-foreground shadow-xs hover:border-[#4A34E0]'
                           : isSelected
                           ? 'bg-slate-900 border-emerald-400 shadow-md shadow-emerald-950/50 ring-2 ring-emerald-400/30'
-                          : 'bg-slate-900/90 border-slate-800 hover:border-slate-700 hover:bg-slate-800/80'
+                          : 'bg-slate-900/90 border-line hover:border-line hover:bg-slate-800/80'
                       }`}
                     >
                       <div className="flex items-center gap-3.5">
@@ -992,13 +992,13 @@ export const OnboardingFlow: React.FC<Props> = ({
                             ? 'bg-white border-2 border-[#0D0D0D]'
                             : gradeNum === '6'
                             ? 'bg-[#E3DEFF] border-[#D6D6E2]'
-                            : 'bg-slate-950/60 border-slate-800'
+                            : 'bg-slate-950/60 border-line'
                         }`}>
                           {g.icon}
                         </span>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className={`font-black text-base ${gradeNum === '4' && isSelected ? 'text-white' : gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-[#161622]' : 'text-white'}`}>{g.name}</span>
+                            <span className={`font-black text-base ${gradeNum === '4' && isSelected ? 'text-white' : gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-foreground' : 'text-white'}`}>{g.name}</span>
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                               gradeNum === '3'
                                 ? 'bg-[var(--accent)] text-[var(--on-cta)]'
@@ -1007,13 +1007,13 @@ export const OnboardingFlow: React.FC<Props> = ({
                                 : gradeNum === '5'
                                 ? 'bg-[#0D0D0D] text-[#FFD60A] font-black'
                                 : gradeNum === '6'
-                                ? 'bg-[#CFC7FF] text-[#161622] font-bold'
-                                : 'bg-slate-800 text-gray-300'
+                                ? 'bg-[#CFC7FF] text-foreground font-bold'
+                                : 'bg-slate-800 text-text-muted'
                             }`}>
                               {g.ageRange}
                             </span>
                           </div>
-                          <p className={`text-xs mt-0.5 ${gradeNum === '4' && isSelected ? 'text-white/90 font-medium' : gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-[#3D3D5C] font-semibold' : 'text-gray-400'}`}>
+                          <p className={`text-xs mt-0.5 ${gradeNum === '4' && isSelected ? 'text-white/90 font-medium' : gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-text-muted font-semibold' : 'text-text-muted'}`}>
                             {language === 'sw' ? g.descSw : g.descEn}
                           </p>
                           <span
@@ -1027,7 +1027,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                           </span>
                         </div>
                       </div>
-                      <span className={`text-lg font-bold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-[#4F35C2]' : 'text-emerald-400'}`}>➔</span>
+                      <span className={`text-lg font-bold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-primary' : 'text-primary'}`}>➔</span>
                     </button>
                   );
                 })}
@@ -1070,7 +1070,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <h2 className="text-xl sm:text-2xl font-black text-[#1A1A2E] font-display">
                       {language === 'sw' ? 'Jina la Msafiri' : 'Explorer Identity'}
                     </h2>
-                    <p className="text-xs text-[#4A4A6A] font-semibold">
+                    <p className="text-xs text-text-muted font-semibold">
                       {language === 'sw' ? 'Tukuandike jina gani kwenye daftari ya hadithi?' : 'What shall we call you in our storybook?'}
                     </p>
                   </div>
@@ -1100,16 +1100,16 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <StudentPencilIllustration size={220} minHeight={200} variant="welcome" />
                   </div>
                   <div className="space-y-1">
-                    <span className="text-[11px] font-bold text-[#4B3FC4] uppercase tracking-wider bg-[#4B3FC4]/10 px-2.5 py-0.5 rounded-full">
+                    <span className="text-[11px] font-bold text-primary uppercase tracking-wider bg-[#4B3FC4]/10 px-2.5 py-0.5 rounded-full">
                       Scholar Registration
                     </span>
                     <h2
-                      className="text-2xl font-extrabold text-[#161622] font-display"
+                      className="text-2xl font-extrabold text-foreground font-display"
                       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                     >
                       {language === 'sw' ? 'Weka Jina Lako la Msomi' : 'Enter Your Scholar Name'}
                     </h2>
-                    <p className="text-xs text-[#4B4B63] font-medium">
+                    <p className="text-xs text-text-muted font-medium">
                       {language === 'sw'
                         ? 'Jina hili litatumika kwenye dashibodi na ripoti zako za tathmini ya CBC'
                         : 'Used for your diagnostic profile, weekly analytics, and CBC progress tracking'}
@@ -1153,14 +1153,14 @@ export const OnboardingFlow: React.FC<Props> = ({
                         : gradeNum === '5'
                         ? 'bg-white border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] text-[#1A1A1A] font-black uppercase text-xl placeholder-[#444444]/60 focus:border-[#5A48D8]'
                         : gradeNum === '6'
-                        ? 'bg-white border border-[#D6D6E2] text-[#161622] focus:border-[#4B3FC4] focus:ring-2 focus:ring-[#4B3FC4]/20 rounded-[14px] shadow-xs pt-4 pb-1'
-                        : 'bg-slate-900 border-slate-800 focus:border-emerald-400 text-white'
+                        ? 'bg-white border border-[#D6D6E2] text-foreground focus:border-[#4B3FC4] focus:ring-2 focus:ring-[#4B3FC4]/20 rounded-[14px] shadow-xs pt-4 pb-1'
+                        : 'bg-slate-900 border-line focus:border-emerald-400 text-white'
                     }`}
                   />
                   {gradeNum === '6' && (
                     <label
                       htmlFor="learner-name"
-                      className="absolute left-4 top-2 text-[10px] uppercase tracking-wider font-bold text-[#4B4B63] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-[#4B4B63]/60 peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-[#4B3FC4] pointer-events-none"
+                      className="absolute left-4 top-2 text-[10px] uppercase tracking-wider font-bold text-text-muted transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-sm peer-placeholder-shown:text-text-muted/60 peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-primary pointer-events-none"
                     >
                       {language === 'sw' ? 'Jina la msomi (Mfano: Amina)' : 'Scholar Name (e.g. Amina)'}
                     </label>
@@ -1174,11 +1174,11 @@ export const OnboardingFlow: React.FC<Props> = ({
                     gradeNum === '3'
                       ? 'rounded-full bg-[var(--cta)] hover:opacity-90 text-[var(--on-cta)] shadow-lg shadow-[var(--accent)]/20'
                       : gradeNum === '4'
-                      ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
+                      ? 'rounded-[18px] bg-cta text-on-cta hover:opacity-90 shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
                       : gradeNum === '5'
                       ? 'rounded-[14px] bg-[#E9442F] hover:bg-[#D43824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none'
                       : gradeNum === '6'
-                      ? 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
+                      ? 'rounded-[14px] bg-cta text-on-cta hover:opacity-90 shadow-sm font-bold'
                       : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 shadow-lg shadow-emerald-500/20'
                   }`}
                 >
@@ -1193,10 +1193,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                     gradeNum === '3'
                       ? 'text-[var(--text-muted)] hover:text-[var(--accent)]'
                       : gradeNum === '4'
-                      ? 'text-[#4A4A6A] hover:text-[#4F35C2]'
+                      ? 'text-text-muted hover:text-primary'
                       : gradeNum === '6'
-                      ? 'text-[#4B4B63] hover:text-[#161622]'
-                      : 'text-gray-400 hover:text-gray-200'
+                      ? 'text-text-muted hover:text-foreground'
+                      : 'text-text-muted hover:text-gray-200'
                   }`}
                 >
                   {language === 'sw' ? 'Ruka kwa sasa' : 'Skip for now'}
@@ -1239,7 +1239,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <h2 className="text-xl sm:text-2xl font-bold text-[#1A1A2E] font-display">
                       {language === 'sw' ? 'Chagua Njia ya Safari' : 'Choose Your Trail'}
                     </h2>
-                    <p className="text-xs text-[#4A4A6A] font-semibold">
+                    <p className="text-xs text-text-muted font-semibold">
                       {language === 'sw' ? 'Sura ya 2: Chagua somo lako la kuanzia' : 'Chapter 2: Pick your starting quest trail'}
                     </p>
                   </div>
@@ -1291,16 +1291,16 @@ export const OnboardingFlow: React.FC<Props> = ({
                 </div>
               ) : gradeNum === '6' ? (
                 <div className="text-center space-y-1 pb-1">
-                  <span className="text-[11px] font-bold text-[#4B3FC4] uppercase tracking-wider bg-[#4B3FC4]/10 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-primary uppercase tracking-wider bg-[#4B3FC4]/10 px-2.5 py-0.5 rounded-full">
                     CBC Subject Focus
                   </span>
                   <h2
-                    className="text-2xl font-extrabold text-[#161622] font-display"
+                    className="text-2xl font-extrabold text-foreground font-display"
                     style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
                   >
                     {language === 'sw' ? 'Chagua Somo la Kuanzia' : 'Select Starting Subject'}
                   </h2>
-                  <p className="text-xs text-[#4B4B63] font-medium">
+                  <p className="text-xs text-text-muted font-medium">
                     {language === 'sw'
                       ? 'Utathmini wako wa awali wa CBC utalenga somo hili kwanza'
                       : 'Choose your primary learning focus for diagnostic calibration'}
@@ -1352,21 +1352,21 @@ export const OnboardingFlow: React.FC<Props> = ({
                           : gradeNum === '6'
                           ? `rounded-[16px] border transition-all ${
                               isSelected
-                                ? 'bg-[#CFC7FF] border-2 border-[#4A34E0] text-[#161622] shadow-sm -translate-y-0.5'
-                                : 'bg-white border-[#D6D6E2] text-[#161622] hover:border-[#4A34E0] hover:-translate-y-0.5 shadow-xs'
+                                ? 'bg-[#CFC7FF] border-2 border-[#4A34E0] text-foreground shadow-sm -translate-y-0.5'
+                                : 'bg-white border-[#D6D6E2] text-foreground hover:border-[#4A34E0] hover:-translate-y-0.5 shadow-xs'
                             }`
                           : `rounded-2xl border-2 ${
-                              isSelected ? `${subj.bgClass} ${subj.borderClass} ring-1 ring-emerald-400/40` : 'bg-slate-900/80 border-slate-800 hover:border-slate-700'
+                              isSelected ? `${subj.bgClass} ${subj.borderClass} ring-1 ring-emerald-400/40` : 'bg-slate-900/80 border-line hover:border-line'
                             }`
                       }`}
                     >
                       <div className="flex items-center gap-3">
                         <SubjectIcon subject={subj.id} grade={gradeNum} size={28} />
                         <div>
-                          <div className={`font-black text-sm uppercase ${gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-[#161622]' : 'text-white'}`}>
+                          <div className={`font-black text-sm uppercase ${gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-foreground' : 'text-white'}`}>
                             {language === 'sw' ? subj.nameSw : subj.nameEn}
                           </div>
-                          <div className={`text-[11px] font-semibold ${gradeNum === '3' ? 'text-[var(--text-muted)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-[#4B4B63]' : 'text-gray-400'}`}>
+                          <div className={`text-[11px] font-semibold ${gradeNum === '3' ? 'text-[var(--text-muted)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-text-muted' : 'text-text-muted'}`}>
                             {language === 'sw' ? subj.taglineSw : subj.taglineEn}
                           </div>
                         </div>
@@ -1378,14 +1378,14 @@ export const OnboardingFlow: React.FC<Props> = ({
                             ✓
                           </span>
                         ) : (
-                          <span className="text-[#4B4B63] text-sm font-bold">➔</span>
+                          <span className="text-text-muted text-sm font-bold">➔</span>
                         )
                       ) : gradeNum === '5' ? (
                         <span className="text-[10px] font-black font-mono text-[#1A1A1A] bg-white px-2 py-1 border-2 border-[#0D0D0D] rounded-[6px] shadow-[1px_1px_0_#0D0D0D]">
                           +50 XP
                         </span>
                       ) : (
-                        <span className={`text-lg font-bold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-[#4F35C2]' : 'text-emerald-400'}`}>➔</span>
+                        <span className={`text-lg font-bold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-primary' : 'text-primary'}`}>➔</span>
                       )}
                     </motion.button>
                   );
@@ -1419,7 +1419,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       CALIBRATION
                     </span>
                   )}
-                  <span className={`text-xs font-bold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-[#4F35C2]' : 'text-emerald-400'}`}>
+                  <span className={`text-xs font-bold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-primary' : 'text-primary'}`}>
                     {language === 'sw'
                       ? `Swali la ${currentQIndex + 1} kati ya ${placementQuestions.length}`
                       : `Question ${currentQIndex + 1} of ${placementQuestions.length}`}
@@ -1443,7 +1443,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <Mbweha mood="peeking" size={140} />
                   </div>
                   <div className="p-2.5 text-center bg-white">
-                    <span className="text-[11px] font-bold text-[#6A4DFF] uppercase tracking-wider">
+                    <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
                       {language === 'sw' ? 'Sura ya 3: Uhakiki wa Maarifa' : 'Chapter 3: Quick Skill Check'}
                     </span>
                   </div>
@@ -1487,8 +1487,8 @@ export const OnboardingFlow: React.FC<Props> = ({
                         : gradeNum === '5'
                         ? 'bg-white border-[#0D0D0D] text-[#1A1A1A] hover:bg-[#26225E]/20 shadow-[3px_3px_0_#0D0D0D]'
                         : gradeNum === '6'
-                        ? 'bg-white border border-[#D6D6E2] text-[#161622] hover:border-[#4A34E0] shadow-xs'
-                        : 'bg-slate-900/90 border-slate-800 text-gray-200 hover:border-slate-700';
+                        ? 'bg-white border border-[#D6D6E2] text-foreground hover:border-[#4A34E0] shadow-xs'
+                        : 'bg-slate-900/90 border-line text-gray-200 hover:border-line';
 
                       if (isAnswerChecked) {
                         const isThisCorrect = opt.id === placementQuestions[currentQIndex].correctOptionId;
@@ -1500,8 +1500,8 @@ export const OnboardingFlow: React.FC<Props> = ({
                             : gradeNum === '5'
                             ? 'bg-[#00B24C] border-[#0D0D0D] text-white font-black shadow-[3px_3px_0_#0D0D0D]'
                             : gradeNum === '6'
-                            ? 'bg-[#0E9F4F]/10 border-2 border-[#0E9F4F] text-[#161622] font-bold shadow-xs'
-                            : 'bg-emerald-950/80 border-emerald-400 text-emerald-300 font-black';
+                            ? 'bg-[#0E9F4F]/10 border-2 border-[#0E9F4F] text-foreground font-bold shadow-xs'
+                            : 'bg-emerald-950/80 border-emerald-400 text-primary font-black';
                         } else if (isSelected && !isThisCorrect) {
                           btnStyle = gradeNum === '3'
                             ? 'bg-[var(--error)]/20 border-[var(--error)] text-[var(--text)]'
@@ -1510,7 +1510,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                             : gradeNum === '5'
                             ? 'bg-[#FF3B1F] border-[#0D0D0D] text-white font-black shadow-[3px_3px_0_#0D0D0D]'
                             : gradeNum === '6'
-                            ? 'bg-[#D61F3A]/10 border-2 border-[#D61F3A] text-[#161622] font-medium shadow-xs'
+                            ? 'bg-[#D61F3A]/10 border-2 border-[#D61F3A] text-foreground font-medium shadow-xs'
                             : 'bg-rose-950/80 border-rose-500 text-rose-300';
                         }
                       } else if (isSelected) {
@@ -1521,8 +1521,8 @@ export const OnboardingFlow: React.FC<Props> = ({
                           : gradeNum === '5'
                           ? 'bg-[#FFD60A] border-[#0D0D0D] text-[#0D0D0D] ring-4 ring-[#0D0D0D]/20 font-black shadow-[3px_3px_0_#0D0D0D]'
                           : gradeNum === '6'
-                          ? 'bg-[#E3DEFF] border-2 border-[#4A34E0] text-[#161622] font-bold shadow-xs'
-                          : 'bg-emerald-950/60 border-emerald-400 text-emerald-300 font-bold';
+                          ? 'bg-[#E3DEFF] border-2 border-[#4A34E0] text-foreground font-bold shadow-xs'
+                          : 'bg-emerald-950/60 border-emerald-400 text-primary font-bold';
                       }
 
                       return (
@@ -1544,7 +1544,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                         >
                           <span>{opt.text}</span>
                           {isAnswerChecked && opt.id === placementQuestions[currentQIndex].correctOptionId && (
-                            <span className={gradeNum === '3' ? 'text-[var(--accent)] font-black' : gradeNum === '4' ? 'text-[#1E9E52] font-black' : gradeNum === '5' ? 'text-white font-black text-lg' : gradeNum === '6' ? 'text-[#178F45] font-black' : 'text-emerald-400 font-black'}>✓</span>
+                            <span className={gradeNum === '3' ? 'text-[var(--accent)] font-black' : gradeNum === '4' ? 'text-[#1E9E52] font-black' : gradeNum === '5' ? 'text-white font-black text-lg' : gradeNum === '6' ? 'text-[#178F45] font-black' : 'text-primary font-black'}>✓</span>
                           )}
                         </button>
                       );
@@ -1562,11 +1562,11 @@ export const OnboardingFlow: React.FC<Props> = ({
                           gradeNum === '3'
                             ? 'rounded-full bg-[var(--cta)] hover:opacity-90 text-[var(--on-cta)] shadow-lg shadow-[var(--accent)]/20'
                             : gradeNum === '4'
-                            ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
+                            ? 'rounded-[18px] bg-cta text-on-cta hover:opacity-90 shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
                             : gradeNum === '5'
                             ? 'rounded-[14px] bg-[#E9442F] hover:bg-[#D43824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px]'
                             : gradeNum === '6'
-                            ? 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
+                            ? 'rounded-[14px] bg-cta text-on-cta hover:opacity-90 shadow-sm font-bold'
                             : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 text-slate-950 shadow-lg shadow-emerald-500/20'
                         }`}
                       >
@@ -1580,7 +1580,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                           gradeNum === '3'
                             ? 'rounded-full bg-[var(--cta)] hover:opacity-90 text-[var(--on-cta)] shadow-lg shadow-[var(--accent)]/20'
                             : gradeNum === '4'
-                            ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
+                            ? 'rounded-[18px] bg-cta text-on-cta hover:opacity-90 shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
                             : gradeNum === '5'
                             ? 'rounded-[14px] bg-[#E9442F] hover:bg-[#D43824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px]'
                             : gradeNum === '6'
@@ -1596,7 +1596,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 </div>
               ) : (
                 <div className="text-center py-8">
-                  <p className="text-gray-400 text-sm">Loading diagnostic questions...</p>
+                  <p className="text-text-muted text-sm">Loading diagnostic questions...</p>
                 </div>
               )}
             </motion.div>
@@ -1628,7 +1628,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     {language === 'sw' ? 'Mfululizo wa Siku 1 Umeanza!' : '1-Day Streak Started!'}
                   </span>
                 </div>
-                <p className={`text-xs ${gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '4' ? 'text-white/90 font-medium' : gradeNum === '5' ? 'text-white/90 font-bold' : 'text-gray-300'}`}>
+                <p className={`text-xs ${gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '4' ? 'text-white/90 font-medium' : gradeNum === '5' ? 'text-white/90 font-bold' : 'text-text-muted'}`}>
                   {language === 'sw'
                     ? 'Umepata +25 XP! Chagua lengo la kila siku ili kuendeleza ushindi.'
                     : 'You earned +25 XP! Pick your daily goal to keep the flame alive.'}
@@ -1662,7 +1662,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     <h2 className={`text-xl sm:text-2xl font-black font-display ${gradeNum === '4' ? 'text-white' : gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '5' ? 'text-[#1A1A1A]' : 'text-white'}`}>
                       {language === 'sw' ? 'Chagua lengo lako la kila siku' : 'Pick your daily learning target'}
                     </h2>
-                    <p className={`text-xs ${gradeNum === '4' ? 'text-white/80 font-medium' : gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '5' ? 'text-[#3D3D5C] font-semibold' : 'text-gray-400'}`}>
+                    <p className={`text-xs ${gradeNum === '4' ? 'text-white/80 font-medium' : gradeNum === '3' ? 'text-[var(--text-muted)] font-semibold' : gradeNum === '5' ? 'text-text-muted font-semibold' : 'text-text-muted'}`}>
                       {language === 'sw'
                         ? 'Unaweza kubadilisha lengo hili wakati wowote'
                         : 'You can adjust this anytime in your profile'}
@@ -1692,7 +1692,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                                 : 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[3px_3px_0_#0D0D0D] hover:bg-[#26225E]/20'
                               : isSelected
                               ? 'bg-emerald-950/70 border-emerald-400 shadow-md shadow-emerald-950/40 ring-1 ring-emerald-400/40'
-                              : 'bg-slate-900/90 border-slate-800 hover:border-slate-700'
+                              : 'bg-slate-900/90 border-line hover:border-line'
                           }`}
                         >
                           <div className="flex items-center gap-3.5">
@@ -1701,12 +1701,12 @@ export const OnboardingFlow: React.FC<Props> = ({
                               <div className={`font-black text-sm sm:text-base ${gradeNum === '4' && isSelected ? 'text-white' : gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '4' ? 'text-[#1A1A2E]' : 'text-white'}`}>
                                 {language === 'sw' ? g.labelSw : g.labelEn}
                               </div>
-                              <div className={`text-xs font-semibold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' && isSelected ? 'text-[#FFC400]' : gradeNum === '4' ? 'text-[#6A4DFF]' : 'text-emerald-400'}`}>
+                              <div className={`text-xs font-semibold ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' && isSelected ? 'text-[#FFC400]' : gradeNum === '4' ? 'text-primary' : 'text-primary'}`}>
                                 {language === 'sw' ? g.tierSw : g.tierEn} • {g.xpExpected} XP / day
                               </div>
                             </div>
                           </div>
-                          <span className={`text-base font-black ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' && isSelected ? 'text-[#FFC400]' : gradeNum === '4' ? 'text-[#6A4DFF]' : 'text-emerald-400'}`}>➔</span>
+                          <span className={`text-base font-black ${gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' && isSelected ? 'text-[#FFC400]' : gradeNum === '4' ? 'text-primary' : 'text-primary'}`}>➔</span>
                         </button>
                       );
                     })}
@@ -1752,7 +1752,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     </div>
                   </div>
                   <div className="p-3 bg-white text-center">
-                    <p className="text-xs font-bold text-[#4F35C2]">
+                    <p className="text-xs font-bold text-primary">
                       {language === 'sw' ? 'Sura ya 5: Weka Sahihi ya Mzazi' : 'Chapter 5: Parent Sign-off'}
                     </p>
                   </div>
@@ -1779,10 +1779,10 @@ export const OnboardingFlow: React.FC<Props> = ({
               )}
 
               <div className="space-y-2">
-                <h2 className={`text-2xl sm:text-3xl font-black font-display ${gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-[#161622]' : 'text-white'}`}>
+                <h2 className={`text-2xl sm:text-3xl font-black font-display ${gradeNum === '3' ? 'text-[var(--text)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-foreground' : 'text-white'}`}>
                   {language === 'sw' ? 'Hifadhi Maendeleo Yako!' : 'Save Your Progress!'}
                 </h2>
-                <p className={`text-xs sm:text-sm font-medium leading-relaxed ${gradeNum === '3' ? 'text-[var(--text-muted)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-[#4B4B63]' : 'text-gray-300'}`}>
+                <p className={`text-xs sm:text-sm font-medium leading-relaxed ${gradeNum === '3' ? 'text-[var(--text-muted)]' : gradeNum === '4' || gradeNum === '5' || gradeNum === '6' ? 'text-text-muted' : 'text-text-muted'}`}>
                   {language === 'sw'
                     ? 'Umepata XP na kuanza mfululizo. Mwombe mzazi au mlezi akusaidie kuhifadhi ushindi wako ili usipotee.'
                     : "You've earned XP and started your streak! Ask a parent or guardian to help save your progress so it's never lost."}
@@ -1798,10 +1798,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                   : gradeNum === '5'
                   ? 'rounded-[14px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[3px_3px_0_#0D0D0D]'
                   : gradeNum === '6'
-                  ? 'rounded-[14px] bg-white border border-[#D6D6E2] text-[#161622] shadow-xs'
-                  : 'rounded-2xl border-slate-800 bg-slate-900'
+                  ? 'rounded-[14px] bg-white border border-[#D6D6E2] text-foreground shadow-xs'
+                  : 'rounded-2xl border-line bg-slate-900'
               }`}>
-                <span className={gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-[#6A4DFF]' : gradeNum === '5' ? 'text-[#6B4DFF]' : gradeNum === '6' ? 'text-[#4A34E0]' : 'text-emerald-400'}>⚡ 25 XP</span>
+                <span className={gradeNum === '3' ? 'text-[var(--accent)]' : gradeNum === '4' ? 'text-primary' : gradeNum === '5' ? 'text-[#6B4DFF]' : gradeNum === '6' ? 'text-[#4A34E0]' : 'text-primary'}>⚡ 25 XP</span>
                 <span className={gradeNum === '3' ? 'text-[var(--secondary)]' : gradeNum === '4' ? 'text-[#FF9A1F]' : gradeNum === '5' ? 'text-[#FFD60A]' : gradeNum === '6' ? 'text-[#FF7A2F]' : 'text-amber-400'}>🪙 10 Shilingi</span>
                 <span className={gradeNum === '3' ? 'text-[var(--tile-1)]' : gradeNum === '4' ? 'text-[#FF5C7A]' : gradeNum === '5' ? 'text-[#FF3B1F]' : gradeNum === '6' ? 'text-[#0E9F4F]' : 'text-rose-400'}>🔥 1-Day Streak</span>
               </div>
@@ -1831,7 +1831,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                     type="button"
                     onClick={handleSkipSaveProgress}
                     className={`w-full py-3 min-h-[44px] text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
-                      gradeNum === '3' ? 'text-[var(--text-muted)] hover:text-[var(--accent)]' : gradeNum === '4' ? 'text-[#4A4A6A] hover:text-[#4F35C2]' : gradeNum === '6' ? 'text-[#4B4B63] hover:text-[#161622]' : 'text-gray-400 hover:text-gray-200'
+                      gradeNum === '3' ? 'text-[var(--text-muted)] hover:text-[var(--accent)]' : gradeNum === '4' ? 'text-text-muted hover:text-primary' : gradeNum === '6' ? 'text-text-muted hover:text-foreground' : 'text-text-muted hover:text-gray-200'
                     }`}
                   >
                     {language === 'sw' ? 'Baadaye (Gundua kama Mgeni)' : 'Later (Explore as Guest)'}
@@ -2123,7 +2123,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onNavigateLegal('privacy')}
-                className="hover:text-gray-300 underline cursor-pointer min-h-[30px]"
+                className="hover:text-text-muted underline cursor-pointer min-h-[30px]"
               >
                 Privacy
               </button>
@@ -2131,7 +2131,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               <button
                 type="button"
                 onClick={() => onNavigateLegal('terms')}
-                className="hover:text-gray-300 underline cursor-pointer min-h-[30px]"
+                className="hover:text-text-muted underline cursor-pointer min-h-[30px]"
               >
                 Terms
               </button>
