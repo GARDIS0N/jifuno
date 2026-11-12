@@ -69,7 +69,7 @@ export function getCurrentGradeTheme(): GradeTheme {
  */
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
   '3': '#07835C',
-  '4': '#6A4DFF',
+  '4': '#1A2B77',
   '5': '#6B4DFF',
   '6': '#4A34E0',
 };
@@ -194,18 +194,18 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
         hasMascot: true,
         fontDisplay: "'Nunito', 'Quicksand', sans-serif",
         fontBody: "'Nunito', sans-serif",
-        radiusCard: '22px',
-        radiusTile: '24px',
-        radiusButton: '18px',
-        borderWidth: '0px',
-        borderLine: 'transparent',
-        shadowCard: '0 10px 24px rgba(79, 53, 194, 0.18)',
-        shadowTile: '0 10px 24px rgba(79, 53, 194, 0.18)',
+        radiusCard: '20px',
+        radiusTile: '22px',
+        radiusButton: '16px',
+        borderWidth: '1px',
+        borderLine: '#D5DEF2',
+        shadowCard: '0 4px 16px rgba(20, 33, 94, 0.08)',
+        shadowTile: '0 4px 16px rgba(20, 33, 94, 0.08)',
         motionSpeed: 1.0,
         motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        onBackground: '#FFFFFF',
-        cta: '#FFC400',
-        onCta: '#1A1A2E',
+        onBackground: '#14215E',
+        cta: '#F6812D',
+        onCta: '#14215E',
       };
     case '5':
       return {

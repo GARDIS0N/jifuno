@@ -72,19 +72,19 @@ runTest('Grade 3 palette matches approved specifications', () => {
 
 runTest('Grade 4 palette matches approved specifications', () => {
   assert(cssContent.includes('html[data-grade="4"]'), 'Grade 4 selector must exist');
-  assert(cssContent.includes('--primary: #6A4DFF;'), 'Grade 4 primary must be #6A4DFF');
-  assert(cssContent.includes('--primary-dark: #4429C7;'), 'Grade 4 primary-dark must be #4429C7');
-  assert(cssContent.includes('--secondary: #00B89C;'), 'Grade 4 secondary must be #00B89C');
-  assert(cssContent.includes('--background: #3A27B0;'), 'Grade 4 background must be #3A27B0');
-  assert(cssContent.includes('--surface: #4F3CD0;'), 'Grade 4 surface must be #4F3CD0');
-  assert(cssContent.includes('--on-background: #FFFFFF;'), 'Grade 4 on-background must be #FFFFFF');
-  assert(cssContent.includes('--cta: #FFC400;'), 'Grade 4 cta must be #FFC400');
-  assert(cssContent.includes('--on-cta: #1A1A2E;'), 'Grade 4 on-cta must be #1A1A2E');
-  assert(cssContent.includes('--tile-1: #FF5C7A;'), 'Grade 4 Tile 1 must be #FF5C7A');
+  assert(cssContent.includes('--primary: #3B9BFF;'), 'Grade 4 primary must be #3B9BFF');
+  assert(cssContent.includes('--primary-dark: #1F6FD6;'), 'Grade 4 primary-dark must be #1F6FD6');
+  assert(cssContent.includes('--secondary: #1A2B77;'), 'Grade 4 secondary must be #1A2B77');
+  assert(cssContent.includes('--background: #DCE9FB;'), 'Grade 4 background must be #DCE9FB');
+  assert(cssContent.includes('--surface: #FFFFFF;'), 'Grade 4 surface must be #FFFFFF');
+  assert(cssContent.includes('--on-background: #14215E;'), 'Grade 4 on-background must be #14215E');
+  assert(cssContent.includes('--cta: #F6812D;'), 'Grade 4 cta must be #F6812D');
+  assert(cssContent.includes('--on-cta: #14215E;'), 'Grade 4 on-cta must be #14215E');
+  assert(cssContent.includes('--tile-1: #3B9BFF;'), 'Grade 4 Tile 1 must be #3B9BFF');
   assert(cssContent.includes('--tile-2: #00B89C;'), 'Grade 4 Tile 2 must be #00B89C');
-  assert(cssContent.includes('--tile-3: #FF9A1F;'), 'Grade 4 Tile 3 must be #FF9A1F');
-  assert(cssContent.includes('--tile-4: #8F7BFF;'), 'Grade 4 Tile 4 must be #8F7BFF');
-  assert(cssContent.includes('--tile-5: #F2455E;'), 'Grade 4 Tile 5 must be #F2455E');
+  assert(cssContent.includes('--tile-3: #F6812D;'), 'Grade 4 Tile 3 must be #F6812D');
+  assert(cssContent.includes('--tile-4: #5B52E6;'), 'Grade 4 Tile 4 must be #5B52E6');
+  assert(cssContent.includes('--tile-5: #FFB938;'), 'Grade 4 Tile 5 must be #FFB938');
 });
 
 runTest('Grade 5 palette matches approved specifications', () => {
@@ -291,7 +291,7 @@ runTest('Dark text on Tile 2 Teal (#3CCFA4) exceeds WCAG AA (4.5:1)', () => {
 
 runTest('Grade Text on Backgrounds exceeds WCAG AA (4.5:1) for all 4 grades', () => {
   const g3Ratio = getContrastRatio('#F4F8E8', '#062D27');
-  const g4Ratio = getContrastRatio('#FFFFFF', '#3A27B0');
+  const g4Ratio = getContrastRatio('#14215E', '#DCE9FB');
   const g5Ratio = getContrastRatio('#FFFFFF', '#14123A');
   const g6Ratio = getContrastRatio('#161622', '#E3DEFF');
 

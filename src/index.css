@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 /* ==========================================================================
    JIFUNO GRADE-BASED UI COLOUR SYSTEM
@@ -131,68 +131,73 @@ html[data-grade="3"] body {
 }
 
 /* --------------------------------------------------------------------------
-   GRADE 4: STORYBOOK DUSK (RICH, CALM, IMMERSIVE)
-   Personality: Rich, deep color through dusk-sky scene panels and saturated tiles.
+   GRADE 4: SKY & NAVY STORY WORLD (CALM, IMMERSIVE, CONFIDENT)
+   Personality: Soft sky blue backdrop, crisp white cards, deep navy top bar,
+   vibrant orange CTA, and rich saturated subject tiles.
    -------------------------------------------------------------------------- */
 html[data-grade="4"] {
   --grade-id: "4";
 
   /* Core Palette */
-  --primary: #6A4DFF;
-  --primary-dark: #4429C7;
-  --secondary: #00B89C;
-  --accent: #FF9A1F;
-  --reward: #FFC400;
-  --success: #00A84F;
+  --primary: #3B9BFF;
+  --primary-dark: #1F6FD6;
+  --secondary: #1A2B77;
+  --navy: #1A2B77;
+  --navy-dark: #12206B;
+  --accent: #5B52E6;
+  --reward: #FFB938;
+  --success: #2E8B4E;
   --error: #E0143C;
 
-  /* Quiz & High-Contrast Typography Tokens (WCAG 2.2 AA on light cream) */
-  --text-primary: #1E1B4B;
+  /* Quiz & High-Contrast Typography Tokens (WCAG 2.2 AA compliant) */
+  --text-primary: #14215E;
   --text-on-dark: #FFFFFF;
   --hint-bg: #FFF3C4;
   --hint-border: #F5B301;
   --hint-text: #92400E;
   --highlight-keyword: #B45309;
-  --background: #3A27B0; /* Deep indigo dusk */
-  --surface: #4F3CD0;
+  --background: #DCE9FB; /* Soft sky blue */
+  --surface: #FFFFFF;
+  --surface-soft: #F3F5FC;
   --card: #FFFFFF;
-  --text: #1A1A2E;
-  --foreground: #1A1A2E;
-  --text-muted: #3D3D5C;
-  --muted-foreground: #3D3D5C;
-  --on-background: #FFFFFF;
-  --cta: #FFC400;
-  --on-cta: #1A1A2E;
-  --line: #4F3CD0;
+  --text: #14215E;
+  --foreground: #14215E;
+  --text-muted: #5E6788;
+  --muted-foreground: #5E6788;
+  --on-background: #14215E;
+  --cta: #F6812D;
+  --on-cta: #14215E;
+  --line: #D5DEF2;
+  --border: #D5DEF2;
 
   /* Learning Activity Tiles */
-  --tile-1: #FF5C7A; /* rose */
-  --tile-2: #00B89C; /* teal, Kiswahili always */
-  --tile-3: #FF9A1F; /* amber */
-  --tile-4: #8F7BFF; /* periwinkle */
-  --tile-5: #F2455E; /* coral */
+  --tile-1: #3B9BFF; /* Sky blue */
+  --tile-2: #00B89C; /* Teal - Kiswahili always */
+  --tile-3: #F6812D; /* Orange */
+  --tile-4: #5B52E6; /* Indigo */
+  --tile-5: #FFB938; /* Amber */
 
   /* Deep Scene Gradients (for storybook hero panels) */
-  --scene-dusk-from: #1E1480;
-  --scene-dusk-to: #5B3FE0;
+  --scene-dusk-from: #12206B;
+  --scene-dusk-to: #1A2B77;
   --scene-savannah-from: #E8501A;
   --scene-savannah-to: #FFB300;
   --scene-lake-from: #006E78;
   --scene-lake-to: #00C2A0;
 
   /* Semantic UI Tokens */
-  --surface-hover: #5A47DC;
-  --muted: #4F3CD0;
-  --border: #4F3CD0;
+  --surface-hover: #F3F5FC;
+  --muted: #D5DEF2;
   --input: #FFFFFF;
-  --ring: #6A4DFF;
+  --ring: #3B9BFF;
+  --header-bg: #1A2B77;
   --success-foreground: #FFFFFF;
   --error-foreground: #FFFFFF;
-  --reward-foreground: #1A1A2E; /* Mandatory WCAG AA: Dark text on #FFC400 */
+  --reward-foreground: #14215E; /* Mandatory WCAG AA: Dark text on #FFB938 */
 
   /* Charts */
-  --chart-1: #FF9A1F;
-  --chart-2: #6A4DFF;
+  --chart-1: #3B9BFF;
+  --chart-2: #5B52E6;
   --chart-3: #00B89C;
 
   /* Subject Identity: Kiswahili MUST retain its teal identity across all grades */
@@ -203,13 +208,13 @@ html[data-grade="4"] {
   --subject-kiswahili-border: rgba(0, 184, 156, 0.5);
 
   /* Typography, Shape, Border, Shadow & Motion Tokens */
-  --radius-card: 22px;
-  --radius-tile: 24px;
-  --radius-button: 18px;
-  --border-width: 0px;
-  --border-line: transparent;
-  --shadow-card: 0 10px 24px rgba(79, 53, 194, 0.18);
-  --shadow-tile: 0 10px 24px rgba(79, 53, 194, 0.18);
+  --radius-card: 20px;
+  --radius-tile: 22px;
+  --radius-button: 16px;
+  --border-width: 1px;
+  --border-line: #D5DEF2;
+  --shadow-card: 0 4px 16px rgba(20, 33, 94, 0.08);
+  --shadow-tile: 0 4px 16px rgba(20, 33, 94, 0.08);
   --font-display: 'Nunito', 'Quicksand', sans-serif;
   --font-body: 'Nunito', sans-serif;
   --motion-speed: 1.0;
@@ -223,11 +228,11 @@ html[data-grade="4"] {
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-bg: var(--background);
-  --color-header-bg: #2A1B6E;
+  --color-header-bg: #1A2B77;
   --color-card-bg: var(--card);
-  --color-card-hover: var(--surface);
+  --color-card-hover: var(--surface-soft);
   --color-border: var(--line);
-  --color-border-subtle: rgba(79, 53, 194, 0.15);
+  --color-border-subtle: rgba(213, 222, 242, 0.5);
   --color-user-bubble: var(--primary);
   --color-user-text: #FFFFFF;
   --color-assistant-bubble: #FFFFFF;
@@ -243,6 +248,12 @@ html[data-grade="4"] {
   --color-warning-bg: #FEF3C7;
   --color-warning-border: #F59E0B;
   --color-warning-text: #92400E;
+}
+
+html[data-grade="4"] body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
 }
 
 /* --------------------------------------------------------------------------

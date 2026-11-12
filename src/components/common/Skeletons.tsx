@@ -35,6 +35,57 @@ export const Shimmer: React.FC<ShimmerProps> = ({ className = '', children }) =>
  */
 export const HomeSkeleton: React.FC<{ grade?: string }> = ({ grade = '3' }) => {
   const isG3 = grade === '3';
+  const isG4 = grade === '4';
+
+  if (isG4) {
+    return (
+      <div className="w-full max-w-2xl mx-auto p-4 space-y-4 select-none" role="status" aria-label="Loading Grade 4 story world...">
+        {/* Grade 4 Top Navy HUD Banner */}
+        <div className="flex items-center justify-between p-5 rounded-[20px] bg-gradient-to-br from-[#12206B] via-[#1A2B77] to-[#1F6FD6] border border-[#3A4A9A] shadow-card">
+          <div className="flex items-center gap-3">
+            <Shimmer className="w-12 h-12 rounded-full" />
+            <div className="space-y-2">
+              <Shimmer className="w-24 h-4 rounded-full" />
+              <Shimmer className="w-36 h-6 rounded-full" />
+            </div>
+          </div>
+          <div className="flex flex-col items-end gap-2">
+            <Shimmer className="w-20 h-9 rounded-full" />
+            <Shimmer className="w-24 h-7 rounded-full" />
+          </div>
+        </div>
+
+        {/* Grade 4 Hero Quest Card Skeleton */}
+        <div className="p-5 pt-8 rounded-[20px] bg-card border border-line space-y-4 relative overflow-hidden shadow-card">
+          <div className="space-y-2 max-w-[70%]">
+            <Shimmer className="w-28 h-4 rounded-full" />
+            <Shimmer className="w-48 h-7 rounded-full" />
+            <Shimmer className="w-32 h-4 rounded-full" />
+          </div>
+          <Shimmer className="w-full h-14 rounded-[16px] mt-4" />
+        </div>
+
+        {/* Grade 4 Subjects 2-column Grid Skeleton */}
+        <div className="space-y-3 pt-1">
+          <div className="flex items-center justify-between px-1">
+            <Shimmer className="w-28 h-5 rounded-full" />
+            <Shimmer className="w-20 h-4 rounded-full" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[1, 2, 3, 4].map(i => (
+              <div
+                key={i}
+                className="flex flex-col justify-between p-4 rounded-[20px] bg-card border border-line min-h-[144px] shadow-card"
+              >
+                <Shimmer className="w-full h-24 rounded-[16px]" />
+                <Shimmer className="w-24 h-5 rounded-full mt-4" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (isG3) {
     return (
@@ -147,6 +198,47 @@ export const HomeSkeleton: React.FC<{ grade?: string }> = ({ grade = '3' }) => {
  */
 export const QuizSkeleton: React.FC<{ grade?: string }> = ({ grade = '3' }) => {
   const isG3 = grade === '3';
+  const isG4 = grade === '4';
+
+  if (isG4) {
+    return (
+      <div className="w-full max-w-lg mx-auto min-h-screen flex flex-col justify-between p-4 select-none" role="status" aria-label="Loading Grade 4 question...">
+        {/* Grade 4 Header with progress and hearts */}
+        <div className="flex items-center justify-between gap-3 pt-2 pb-4">
+          <Shimmer className="w-10 h-10 rounded-full" />
+          <Shimmer className="flex-1 h-3 rounded-full" />
+          <Shimmer className="w-16 h-10 rounded-[14px]" />
+        </div>
+
+        {/* Grade 4 Question Card Skeleton */}
+        <div className="flex-1 flex flex-col justify-center space-y-5 my-4">
+          <div className="p-6 rounded-[20px] bg-card border border-line space-y-3 shadow-card">
+            <Shimmer className="w-24 h-4 rounded-full" />
+            <Shimmer className="w-full h-7 rounded-full" />
+            <Shimmer className="w-4/5 h-7 rounded-full" />
+          </div>
+
+          {/* 4 Option Buttons */}
+          <div className="space-y-3">
+            {[1, 2, 3, 4].map(opt => (
+              <div
+                key={opt}
+                className="w-full min-h-[58px] p-4 rounded-[16px] bg-card border border-line flex items-center justify-between shadow-xs"
+              >
+                <Shimmer className="w-48 h-5 rounded-full" />
+                <Shimmer className="w-6 h-6 rounded-full" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Grade 4 Bottom Action Bar */}
+        <div className="pt-3 pb-4 border-t border-line">
+          <Shimmer className="w-full min-h-[56px] rounded-[16px]" />
+        </div>
+      </div>
+    );
+  }
 
   if (isG3) {
     return (

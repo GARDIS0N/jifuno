@@ -38,7 +38,8 @@ const STRICT_COMPONENTS = [
   'src/components/student/MeProfileView.tsx',
   'src/components/student/StudentDashboard.tsx',
   'src/App.tsx',
-  'src/components/path/skins/Grade3PlaygroundHome.tsx'
+  'src/components/path/skins/Grade3PlaygroundHome.tsx',
+  'src/components/path/skins/Grade4StoryWorldHome.tsx'
 ];
 
 // Allowlisted files (illustrations, mascot SVG paths, theme declarations, tests)
@@ -76,7 +77,25 @@ const APPROVED_THEME_HEXES = new Set<string>([
   '#0E7A3D', // Success badge text
   '#F3F4F6', // Disabled hint bg
   '#D1D5DB', // Disabled hint border
-  '#9CA3AF'  // Disabled hint text
+  '#9CA3AF', // Disabled hint text
+  '#14215E', // Grade 4 high-contrast navy text
+  '#1A2B77', // Grade 4 deep navy banner/header
+  '#12206B', // Grade 4 navy dark gradient stop
+  '#DCE9FB', // Grade 4 sky blue background
+  '#F3F5FC', // Grade 4 soft surface
+  '#D5DEF2', // Grade 4 line/border
+  '#3A4A9A', // Grade 4 navy border
+  '#F6812D', // Grade 4 vibrant orange CTA
+  '#E06D1D', // Grade 4 CTA hover
+  '#C56119', // Grade 4 CTA 3D shadow
+  '#5E6788', // Grade 4 muted text
+  '#3B9BFF', // Grade 4 primary / Tile 1
+  '#1F6FD6', // Grade 4 primary dark
+  '#5B52E6', // Grade 4 indigo accent / Tile 4
+  '#FFB938', // Grade 4 reward / Tile 5
+  '#2E8B4E', // Grade 4 success green
+  '#E0143C', // Error red
+  '#00B89C'  // Kiswahili teal / Tile 2
 ]);
 
 function walk(dir: string): string[] {
