@@ -9,6 +9,7 @@ import { PracticeHubView } from '../practice/PracticeHubView.js';
 import { DukaniShopView } from '../shop/DukaniShopView.js';
 import { MeProfileView } from './MeProfileView.js';
 import { SubjectHub } from '../subject/SubjectHub.js';
+import { ForYouDiscoveryView } from './ForYouDiscoveryView.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
 
@@ -73,10 +74,11 @@ export const StudentDashboard: React.FC<Props> = ({
   onOpenLogin,
   refreshControlsKey = 0
 }) => {
-  const [currentTab, setCurrentTab] = useState<AppTab | 'SUBJECTS'>(() => {
+  const [currentTab, setCurrentTab] = useState<AppTab | 'SUBJECTS' | 'FOR_YOU'>(() => {
     try {
       const p = new URLSearchParams(window.location.search);
       const v = (p.get('view') || p.get('tab') || '').toUpperCase();
+      if (v === 'FOR_YOU' || v === 'FORYOU') return 'FOR_YOU';
       if (v === 'SUBJECTS') return 'SUBJECTS';
       if (v === 'PRACTICE') return 'PRACTICE';
       if (v === 'SHOP') return 'SHOP';
@@ -222,7 +224,7 @@ export const StudentDashboard: React.FC<Props> = ({
     <div className="w-full min-h-screen bg-background text-foreground flex flex-col md:flex-row relative">
       {/* 1. Navigation: Desktop Left Sidebar + Mobile Bottom Tab Bar */}
       <AppNavigation
-        currentTab={currentTab === 'SUBJECTS' ? 'LEARN' : currentTab}
+        currentTab={currentTab === 'SUBJECTS' || currentTab === 'FOR_YOU' ? 'LEARN' : currentTab}
         onSelectTab={tab => {
           sound.playClick();
           setCurrentTab(tab);
@@ -251,7 +253,53 @@ export const StudentDashboard: React.FC<Props> = ({
 
         {/* Tab View Container */}
         <main className="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 pt-3">
+          {(currentTab === 'LEARN' || currentTab === 'FOR_YOU') && (
+            <div className="max-w-4xl mx-auto w-full px-3 sm:px-4 pt-3 flex items-center justify-between gap-3">
+              <div className="inline-flex p-1 bg-surface border border-line rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentTab('LEARN');
+                  }}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                    currentTab === 'LEARN' ? 'bg-primary text-white shadow-sm' : 'text-muted hover:text-foreground'
+                  }`}
+                >
+                  🗺️ {language === 'sw' ? 'Njia ya Masomo' : 'Learning Path'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    setCurrentTab('FOR_YOU');
+                  }}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                    currentTab === 'FOR_YOU' ? 'bg-cta text-on-cta shadow-sm' : 'text-muted hover:text-foreground'
+                  }`}
+                >
+                  🌟 {language === 'sw' ? 'Kwako Wewe' : 'For You'}
+                </button>
+              </div>
+            </div>
+          )}
+
           <AnimatePresence mode="wait">
+            {currentTab === 'FOR_YOU' && (
+              <motion.div
+                key="foryou-tab"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+              >
+                <ForYouDiscoveryView
+                  student={student}
+                  onStartQuest={onStartMission}
+                  language={language}
+                />
+              </motion.div>
+            )}
+
             {currentTab === 'LEARN' && (
               <motion.div
                 key="learn-tab"

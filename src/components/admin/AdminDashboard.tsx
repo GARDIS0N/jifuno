@@ -23,6 +23,7 @@ import { Question, ContentStatus, QuestionType, DifficultyLevel, User } from '..
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
+import { LearningIntelligenceDashboard } from './LearningIntelligenceDashboard.js';
 
 interface Props {
   currentUser?: User | null;
@@ -44,7 +45,8 @@ export type AdminSection =
   | 'PAYMENTS'
   | 'GAME_SETTINGS'
   | 'NOTIFICATIONS'
-  | 'ROLES_AUDIT';
+  | 'ROLES_AUDIT'
+  | 'INTELLIGENCE';
 
 function downloadCsvFile(filename: string, headers: string[], rows: (string | number | undefined | null)[][]) {
   const escapeCsv = (val: string | number | undefined | null) => {
@@ -648,7 +650,8 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     if (roleInfo.role === 'content_editor') return ['OVERVIEW', 'CONTENT', 'AI_GENERATION', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
     if (roleInfo.role === 'finance') return ['OVERVIEW', 'PAYMENTS'].includes(sec);
     if (roleInfo.role === 'support') return ['OVERVIEW', 'USERS', 'REPORTS'].includes(sec);
-    if (roleInfo.role === 'analyst') return ['OVERVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
+    if (roleInfo.role === 'analyst') return ['OVERVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'INTELLIGENCE', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
+    if (sec === 'INTELLIGENCE') return ['super_admin', 'content_editor', 'analyst'].includes(roleInfo.role);
     return true;
   };
 
@@ -1897,6 +1900,13 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                   ))}
                 </div>
               )}
+            </div>
+          )}
+
+          {/* LEARNING INTELLIGENCE SECTION */}
+          {activeSection === 'INTELLIGENCE' && (
+            <div className="space-y-4">
+              <LearningIntelligenceDashboard />
             </div>
           )}
 

@@ -17,6 +17,8 @@ import { StorybookScene } from '../illustrations/StorybookScenes.js';
 import { KenyanAvatar } from '../illustrations/KenyanAvatars.js';
 import { HUDHeart } from '../illustrations/GameBadges.js';
 import { prefetchNextQuest } from '../../utils/perfCache.js';
+import { learningEventsService } from '../../services/learningEventsService.js';
+import { adaptiveDifficultyService, AdaptiveSessionState } from '../../services/adaptiveDifficultyService.js';
 
 interface Props {
   isOpen: boolean;
@@ -83,6 +85,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
 
   // Teach cards phase (for lessons with direct concept instructions)
   const [teachCards, setTeachCards] = useState<any[]>([]);
+  const [adaptiveState, setAdaptiveState] = useState<AdaptiveSessionState>(() => adaptiveDifficultyService.initializeSession());
   const [currentTeachCardIdx, setCurrentTeachCardIdx] = useState(0);
   const [isTeaching, setIsTeaching] = useState(false);
 
@@ -192,6 +195,36 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     const correct = evaluateAnswer(currentQ, currentAnswer);
     setIsCurrentCorrect(correct);
     setAnswerSubmitted(true);
+
+    // Adaptive Difficulty & Scaffolding Evaluation
+    learningEventsService.trackLearningEvent({
+      learnerId: studentId,
+      eventType: 'QUESTION_ANSWERED',
+      gradeId: gradeUI.grade,
+      questId: missionId || undefined,
+      questionId: currentQ.id,
+      payload: {
+        isCorrect: correct,
+        timeMs,
+        difficulty: (currentQ as any).difficulty || 1
+      }
+    }).catch(() => {});
+
+    const adaptResult = adaptiveDifficultyService.evaluateAnswer({
+      learnerId: studentId,
+      gradeId: gradeUI.grade,
+      questId: missionId || undefined,
+      question: currentQ as any,
+      isCorrect: correct,
+      currentState: adaptiveState,
+      availableTeachCards: teachCards
+    });
+    setAdaptiveState(adaptResult.updatedState);
+    if (adaptResult.scaffoldingCard && !correct) {
+      setTeachCards([adaptResult.scaffoldingCard]);
+      setCurrentTeachCardIdx(0);
+      setIsTeaching(true);
+    }
 
     // Step 2: Invoke authoritative check-answer (Supabase Edge Function) & log attempt
     cbeApi.checkAnswer({
@@ -327,6 +360,16 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       ? currentQ.swahiliSocraticHint
       : (currentQ.socraticHint || 'Think carefully about the clues in the problem.');
     setActiveHint(hintText);
+    learningEventsService.trackLearningEvent({
+      learnerId: studentId,
+      eventType: 'HINT_REQUESTED',
+      gradeId: gradeUI.grade,
+      questId: missionId || undefined,
+      questionId: currentQ.id,
+      payload: {
+        hintLevel: 1
+      }
+    }).catch(() => {});
   };
 
   const finishSession = () => {
@@ -351,6 +394,17 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       completedAt: new Date().toISOString()
     };
 
+    learningEventsService.trackLearningEvent({
+      learnerId: studentId,
+      eventType: 'LESSON_COMPLETED',
+      gradeId: gradeUI.grade,
+      questId: missionId || undefined,
+      payload: {
+        scorePercentage: result.scorePercentage,
+        starsEarned: stars,
+        mistakesCount
+      }
+    }).catch(() => {});
     onMissionCompleted(result);
   };
 
