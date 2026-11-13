@@ -47,6 +47,10 @@ import { supabase, isSupabaseConfigured, getSession } from './supabaseClient.js'
 import { offlineSyncService } from './offlineSync.js';
 import { evaluateAnswer } from '../utils/answerValidation.js';
 import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
+import type { MasteryProximity } from '../utils/adaptiveDifficulty.js';
+
+/** How close a learner is to mastering one skill, with a parent-friendly name. */
+export type ChildSkillProximity = MasteryProximity & { skillName: string };
 
 export interface AuthMeResponse {
   user: User;
@@ -590,6 +594,10 @@ class CbeApiService {
     }[];
   }> {
     return this.request('/api/parent/children');
+  }
+
+  public async getChildSkillProximity(studentId: string): Promise<{ proximity: ChildSkillProximity[] }> {
+    return this.request(`/api/parent/child/${encodeURIComponent(studentId)}/skill-proximity`);
   }
 
   public async updateChildGrade(

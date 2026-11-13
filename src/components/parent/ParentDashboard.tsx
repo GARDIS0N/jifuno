@@ -8,7 +8,8 @@ import {
   ParentServiceError,
   ChildSubjectProgress
 } from '../../services/parentService.js';
-import { cbeApi } from '../../services/cbeApi.js';
+import { cbeApi, type ChildSkillProximity } from '../../services/cbeApi.js';
+import type { ProximityLabel } from '../../utils/adaptiveDifficulty.js';
 import { sound } from '../../utils/soundEffects.js';
 import { getAvatar } from '../../utils/avatars.js';
 import { ParentBillingSection } from './ParentBillingSection.js';
@@ -25,6 +26,13 @@ const SUBJECT_CATALOG = [
   { id: 'creative-arts-g4', name: 'Creative Arts & Sports', icon: '🎨', color: 'from-orange-400 to-orange-600' }
 ];
 
+const PROXIMITY_LABELS: Record<ProximityLabel, string> = {
+  SECURE: 'Secure',
+  CLOSE: 'Close to mastering',
+  BUILDING: 'Building confidence',
+  JUST_STARTING: 'Just getting started'
+};
+
 export const ParentDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<ParentNavTab>('HOME');
   const [children, setChildren] = useState<ParentChildData[]>([]);
@@ -35,6 +43,9 @@ export const ParentDashboard: React.FC = () => {
   // Subject Progress (from parent_get_child_subject_progress RPC)
   const [subjectProgress, setSubjectProgress] = useState<ChildSubjectProgress[]>([]);
   const [loadingSubjectProgress, setLoadingSubjectProgress] = useState(false);
+
+  // How close the learner is to mastering each practised skill
+  const [skillProximity, setSkillProximity] = useState<ChildSkillProximity[]>([]);
 
   // Summaries
   const [weeklySummaries, setWeeklySummaries] = useState<WeeklySummaryRecord[]>([]);
@@ -98,6 +109,14 @@ export const ParentDashboard: React.FC = () => {
     if (progRes.error) setErrorNotice(progRes.error);
     setSubjectProgress(progRes.progress || []);
     setLoadingSubjectProgress(false);
+
+    // 1b. Mastery proximity per skill (optional: the dashboard works without it)
+    try {
+      const proxRes = await cbeApi.getChildSkillProximity(childId);
+      setSkillProximity(proxRes?.proximity || []);
+    } catch {
+      setSkillProximity([]);
+    }
 
     // 2. Summaries
     setLoadingSummaries(true);
@@ -405,6 +424,43 @@ export const ParentDashboard: React.FC = () => {
               <span className="text-[11px] font-medium text-app-text-muted">Total XP</span>
             </div>
           </div>
+
+          {/* Mastery proximity: skills the learner is closest to mastering */}
+          {skillProximity.some(s => s.enoughData) && (
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3">
+              <div>
+                <h3 className="text-xs font-bold text-app-text">Skills in progress</h3>
+                <p className="text-[11px] text-app-text-muted">
+                  How close {activeChild.student.fullName} is to mastering each skill practised so far.
+                </p>
+              </div>
+              <ul className="space-y-3">
+                {skillProximity
+                  .filter(s => s.enoughData)
+                  .slice(0, 4)
+                  .map(skill => (
+                    <li key={skill.skillId} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-bold text-app-text">{skill.skillName}</span>
+                        <span className="font-semibold text-app-text-muted whitespace-nowrap">
+                          {PROXIMITY_LABELS[skill.label]} · {skill.percent}%
+                        </span>
+                      </div>
+                      <div
+                        className="h-2 w-full rounded-full bg-app-surface overflow-hidden"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-valuenow={skill.percent}
+                        aria-label={`${skill.skillName}: ${PROXIMITY_LABELS[skill.label]}`}
+                      >
+                        <div className="h-full rounded-full bg-app-primary" style={{ width: `${skill.percent}%` }} />
+                      </div>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          )}
 
           {/* Plain Language Weekly Insight Card */}
           <div className="bg-app-surface border border-app-line rounded-2xl p-4 flex items-start gap-3">

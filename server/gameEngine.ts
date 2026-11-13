@@ -7,6 +7,7 @@ import {
   StudentProfile
 } from '../src/types/cbe.js';
 import { evaluateAnswer } from '../src/utils/answerValidation.js';
+import { detectLearnerState, calculateComebackBonus } from '../src/utils/adaptiveDifficulty.js';
 
 export interface SubmittedAnswer {
   questionId: string;
@@ -81,6 +82,8 @@ export class GameEngine {
     const questionMap = new Map<string, Question>(missionQuestions.map(q => [q.id, q]));
 
     let correctCount = 0;
+    // True if any skill in this session was in a struggling state before the learner answered it.
+    let hadStrugglingSkill = false;
     const questionReviews: {
       questionId: string;
       isCorrect: boolean;
@@ -120,6 +123,18 @@ export class GameEngine {
         learningArea?.name || 'General',
         { questionId: q.id, usedHint: Boolean(subAnswer.usedHint) }
       );
+
+      // Update the learner's adaptive difficulty rating for this skill (sub-strand)
+      const { before } = cbeDb.recordSkillAttempt(
+        student.id,
+        q.subStrandId,
+        q.difficulty,
+        isCorrect,
+        Boolean(subAnswer.usedHint)
+      );
+      if (detectLearnerState(before.recentOutcomes) === 'STRUGGLING') {
+        hadStrugglingSkill = true;
+      }
     }
 
     const totalQuestions = missionQuestions.length || answers.length || 1;
@@ -148,6 +163,12 @@ export class GameEngine {
       calculatedXp = Math.max(10, Math.round(mission.xpReward * 0.3));
       calculatedCoins = 5;
     }
+
+    // Comeback bonus: recognises effort when a learner who was struggling passes.
+    // Rewards improvement only; never tied to how close a learner is to quitting.
+    const comeback = calculateComebackBonus({ hadStrugglingSkill, isPassing });
+    calculatedXp += comeback.xp;
+    calculatedCoins += comeback.coins;
 
     // Stars rating
     let stars = 0;
