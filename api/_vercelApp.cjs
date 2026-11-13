@@ -5453,8 +5453,8 @@ var grade3Curriculum = {
 				sw: "Kusikiliza, kutamka sauti za herufi, kusoma maneno, na salamu za heshima."
 			},
 			icon: "Feather",
-			color: "#f59e0b",
-			bannerGradient: "from-amber-600 to-orange-800",
+			color: "#0D9488",
+			bannerGradient: "from-teal-600 to-teal-800",
 			order: 3,
 			prerequisiteIds: [],
 			sourceStatus: "OFFICIAL_KICD",
@@ -7188,8 +7188,8 @@ var grade4Curriculum = {
 				sw: "Kusikiliza na kuzungumza, kusoma, sarufi ya ngeli, na kuandika insha."
 			},
 			icon: "Feather",
-			color: "#f59e0b",
-			bannerGradient: "from-amber-600 to-orange-800",
+			color: "#0D9488",
+			bannerGradient: "from-teal-600 to-teal-800",
 			order: 3,
 			prerequisiteIds: [],
 			sourceStatus: "OFFICIAL_KICD",
@@ -9111,8 +9111,8 @@ var grade5Curriculum = {
 				sw: "Ngeli za LI-YA na YA-YA, vitenzi, vinyume, na uandishi wa insha za maelezo."
 			},
 			icon: "Feather",
-			color: "#f59e0b",
-			bannerGradient: "from-amber-600 to-orange-800",
+			color: "#0D9488",
+			bannerGradient: "from-teal-600 to-teal-800",
 			order: 3,
 			prerequisiteIds: ["la-kisw-g4"],
 			sourceStatus: "OFFICIAL_KICD",
@@ -10987,8 +10987,8 @@ var grade6Curriculum = {
 				sw: "Uakifishaji, ngeli za U-YA na I-ZI, mashairi ya kimapokeo (vina na mizani), na hotuba."
 			},
 			icon: "Feather",
-			color: "#f59e0b",
-			bannerGradient: "from-amber-600 to-orange-800",
+			color: "#0D9488",
+			bannerGradient: "from-teal-600 to-teal-800",
 			order: 3,
 			prerequisiteIds: ["la-kisw-g5"],
 			sourceStatus: "OFFICIAL_KICD",
@@ -14134,7 +14134,7 @@ var comprehensiveGrades = [
 					"sw": "Mtaala wa Shughuli za Lugha ya Kiswahili kwa Grade 3"
 				},
 				"icon": "Languages",
-				"color": "#f59e0b",
+				"color": "#0D9488",
 				"bannerGradient": "from-emerald-600 to-teal-800",
 				"order": 3,
 				"prerequisiteIds": [],
@@ -20058,7 +20058,7 @@ var comprehensiveGrades = [
 					"sw": "Mtaala wa Kiswahili Sanifu kwa Grade 4"
 				},
 				"icon": "Languages",
-				"color": "#f59e0b",
+				"color": "#0D9488",
 				"bannerGradient": "from-emerald-600 to-teal-800",
 				"order": 3,
 				"prerequisiteIds": [],
@@ -32824,7 +32824,7 @@ var comprehensiveGrades = [
 					"sw": "Mtaala wa Kiswahili Sanifu kwa Grade 5"
 				},
 				"icon": "Languages",
-				"color": "#f59e0b",
+				"color": "#0D9488",
 				"bannerGradient": "from-emerald-600 to-teal-800",
 				"order": 10,
 				"prerequisiteIds": [],
@@ -35478,7 +35478,7 @@ var comprehensiveGrades = [
 					"sw": "Mtaala wa Kiswahili Sanifu kwa Grade 6"
 				},
 				"icon": "Languages",
-				"color": "#f59e0b",
+				"color": "#0D9488",
 				"bannerGradient": "from-emerald-600 to-teal-800",
 				"order": 3,
 				"prerequisiteIds": [],
@@ -42342,6 +42342,163 @@ function getQuest(questId) {
 function getQuestion(questionId) {
 	return questionsMap.get(questionId);
 }
+// src/utils/adaptiveDifficulty.ts
+var RATING = {
+	DEFAULT: 1e3,
+	MIN: 400,
+	MAX: 1600,
+	/** Elo scale: a 400 point gap means roughly a 10:1 chance of success. */
+	SCALE: 400
+};
+/** Success rate we aim for: hard enough to learn from, easy enough to enjoy. */
+var TARGET_ZONE = {
+	min: .7,
+	max: .85
+};
+/** Rating a learner must comfortably beat to count as secure in a skill. */
+var MASTERY_BAR_RATING = 1075;
+var K_NEW_LEARNER = 40;
+var K_ESTABLISHED = 24;
+var NEW_LEARNER_ATTEMPTS = 10;
+/** A correct answer that needed a hint still counts, just a little less. */
+var HINTED_CORRECT_SCORE = .6;
+function clamp(value, min, max) {
+	return Math.max(min, Math.min(max, value));
+}
+/** Maps either the numeric (1-3) or named difficulty to a question rating. */
+function difficultyToRating(difficulty) {
+	switch (difficulty) {
+		case 1: return 850;
+		case 2: return 1e3;
+		case 3: return 1150;
+		case "BEGINNER": return 800;
+		case "EASY": return 900;
+		case "MEDIUM": return 1e3;
+		case "ADVANCED": return 1150;
+		case "MASTERY": return 1300;
+		default: return RATING.DEFAULT;
+	}
+}
+/** Probability (0-1) that a learner at `learnerRating` answers a question at `questionRating`. */
+function predictSuccess(learnerRating, questionRating) {
+	return 1 / (1 + Math.pow(10, (questionRating - learnerRating) / RATING.SCALE));
+}
+function createSkillRating(skillId, now = /* @__PURE__ */ new Date()) {
+	return {
+		skillId,
+		rating: RATING.DEFAULT,
+		attempts: 0,
+		recentOutcomes: [],
+		updatedAt: now.toISOString()
+	};
+}
+/**
+* Returns a new state after one answer. Learners move quickly while we are
+* still learning about them, then more slowly once the rating has settled.
+*/
+function updateSkillRating(state, attempt) {
+	const expected = predictSuccess(state.rating, attempt.questionRating);
+	const actual = attempt.isCorrect ? attempt.usedHint ? HINTED_CORRECT_SCORE : 1 : 0;
+	const k = state.attempts < NEW_LEARNER_ATTEMPTS ? K_NEW_LEARNER : K_ESTABLISHED;
+	const nextRating = clamp(Math.round(state.rating + k * (actual - expected)), RATING.MIN, RATING.MAX);
+	return {
+		skillId: state.skillId,
+		rating: nextRating,
+		attempts: state.attempts + 1,
+		recentOutcomes: [...state.recentOutcomes, attempt.isCorrect].slice(-5),
+		updatedAt: (attempt.now ?? /* @__PURE__ */ new Date()).toISOString()
+	};
+}
+/**
+* Struggling: two or more misses in the last three answers.
+* Cruising: the last four answers all correct.
+*/
+function detectLearnerState(recentOutcomes) {
+	const lastThree = recentOutcomes.slice(-3);
+	if (lastThree.length === 3 && lastThree.filter((ok) => !ok).length >= 2) return "STRUGGLING";
+	const lastFour = recentOutcomes.slice(-4);
+	if (lastFour.length === 4 && lastFour.every(Boolean)) return "CRUISING";
+	return "STEADY";
+}
+/**
+* The success rate to aim the next question at. Struggling learners get
+* easier questions, cruising learners get harder ones. The rules of the game
+* never change; only the question does.
+*/
+function targetSuccessFor(state) {
+	switch (state) {
+		case "STRUGGLING": return TARGET_ZONE.max;
+		case "CRUISING": return TARGET_ZONE.min;
+		default: return (TARGET_ZONE.min + TARGET_ZONE.max) / 2;
+	}
+}
+function buildSupportPlan(state) {
+	switch (state) {
+		case "STRUGGLING": return {
+			state,
+			difficultyBias: "EASIER",
+			offerHint: true,
+			showWorkedExample: true,
+			reduceAnswerOptions: true,
+			offerChallengeRound: false
+		};
+		case "CRUISING": return {
+			state,
+			difficultyBias: "HARDER",
+			offerHint: false,
+			showWorkedExample: false,
+			reduceAnswerOptions: false,
+			offerChallengeRound: true
+		};
+		default: return {
+			state,
+			difficultyBias: "SAME",
+			offerHint: false,
+			showWorkedExample: false,
+			reduceAnswerOptions: false,
+			offerChallengeRound: false
+		};
+	}
+}
+/** How far a question's predicted success is from where we want this learner. */
+function zoneDistance(learner, difficulty) {
+	const rating = learner?.rating ?? RATING.DEFAULT;
+	const state = detectLearnerState(learner?.recentOutcomes ?? []);
+	const predicted = predictSuccess(rating, difficultyToRating(difficulty));
+	return Math.abs(predicted - targetSuccessFor(state));
+}
+function labelForPercent(percent) {
+	if (percent >= 80) return "SECURE";
+	if (percent >= 60) return "CLOSE";
+	if (percent >= 40) return "BUILDING";
+	return "JUST_STARTING";
+}
+/** Parent-facing: how close a learner is to mastering a skill. */
+function masteryProximity(state) {
+	const percent = Math.round(predictSuccess(state.rating, MASTERY_BAR_RATING) * 100);
+	const enoughData = state.attempts >= 5;
+	return {
+		skillId: state.skillId,
+		percent,
+		label: enoughData ? labelForPercent(percent) : "JUST_STARTING",
+		attempts: state.attempts,
+		enoughData
+	};
+}
+/**
+* Recognises a learner who was struggling and came back with a passing
+* session. Pays for effort and improvement only.
+*/
+function calculateComebackBonus(params) {
+	if (params.hadStrugglingSkill && params.isPassing) return {
+		xp: 5,
+		coins: 2
+	};
+	return {
+		xp: 0,
+		coins: 0
+	};
+}
 // src/utils/learningEngine.ts
 /**
 * Jifuno Learning Engine: Mastery, Spaced Repetition & Recommendation
@@ -42570,7 +42727,12 @@ function selectAdaptiveQuestions(params) {
 		tryAdd(q, "PREVIOUSLY_MISSED", true);
 		if (selected.filter((s) => s.selectionReason === "PREVIOUSLY_MISSED").length >= 2) break;
 	}
-	if (recentAccuracy < 50) {
+	const skillRatings = params.skillRatings;
+	const ratingFor = (q) => skillRatings?.[q.subStrandId];
+	if (skillRatings ? primaryPool.some((q) => {
+		const r = ratingFor(q);
+		return r ? detectLearnerState(r.recentOutcomes) === "STRUGGLING" : false;
+	}) : recentAccuracy < 50) {
 		const scaffoldPool = [
 			...primaryPool.filter((q) => q.difficulty === 1),
 			...prerequisiteQuestions.filter((q) => q.difficulty === 1),
@@ -42582,10 +42744,18 @@ function selectAdaptiveQuestions(params) {
 	}
 	const targetDifficulty = recentAccuracy >= 80 ? 3 : recentAccuracy >= 55 ? 2 : 1;
 	const sortedPrimary = [...primaryPool].sort((a, b) => {
+		if (skillRatings) {
+			const diff = zoneDistance(ratingFor(a), a.difficulty) - zoneDistance(ratingFor(b), b.difficulty);
+			return diff !== 0 ? diff : a.id.localeCompare(b.id);
+		}
 		return Math.abs((a.difficulty || 1) - targetDifficulty) - Math.abs((b.difficulty || 1) - targetDifficulty);
 	});
-	for (const q of sortedPrimary) if (!usedTypes.has(q.type)) tryAdd(q, targetDifficulty === 3 && q.difficulty >= 2 ? "CHALLENGE_PROGRESSION" : "OBJECTIVE_PRACTICE", false);
-	for (const q of sortedPrimary) tryAdd(q, targetDifficulty === 3 && q.difficulty >= 2 ? "CHALLENGE_PROGRESSION" : "OBJECTIVE_PRACTICE", false);
+	const reasonFor = (q) => {
+		if (skillRatings) return predictSuccess(ratingFor(q)?.rating ?? RATING.DEFAULT, difficultyToRating(q.difficulty)) < TARGET_ZONE.min && q.difficulty >= 2 ? "CHALLENGE_PROGRESSION" : "OBJECTIVE_PRACTICE";
+		return targetDifficulty === 3 && q.difficulty >= 2 ? "CHALLENGE_PROGRESSION" : "OBJECTIVE_PRACTICE";
+	};
+	for (const q of sortedPrimary) if (!usedTypes.has(q.type)) tryAdd(q, reasonFor(q), false);
+	for (const q of sortedPrimary) tryAdd(q, reasonFor(q), false);
 	for (const q of [...sortedPrimary, ...allGradeQuestions]) {
 		tryAdd(q, "OBJECTIVE_PRACTICE", true);
 		if (selected.length >= count) break;
@@ -45338,6 +45508,33 @@ var CbeDatabase = class {
 		}
 		this.save();
 	}
+	getSkillRatings(studentId) {
+		return this.data.skillRatings?.[studentId] ?? [];
+	}
+	/**
+	* Records one answered question against the learner's rating for a skill
+	* (a sub-strand). Returns the updated rating and the state before this
+	* answer, so callers can tell whether the learner was struggling.
+	*/
+	recordSkillAttempt(studentId, skillId, difficulty, isCorrect, usedHint = false) {
+		if (!this.data.skillRatings) this.data.skillRatings = {};
+		if (!this.data.skillRatings[studentId]) this.data.skillRatings[studentId] = [];
+		const list = this.data.skillRatings[studentId];
+		const index = list.findIndex((r) => r.skillId === skillId);
+		const before = index >= 0 ? list[index] : createSkillRating(skillId);
+		const after = updateSkillRating(before, {
+			questionRating: difficultyToRating(difficulty),
+			isCorrect,
+			usedHint
+		});
+		if (index >= 0) list[index] = after;
+		else list.push(after);
+		this.save();
+		return {
+			before,
+			after
+		};
+	}
 	updateStudentGrade(studentId, gradeId) {
 		const allowedGrades = [
 			"grade-3",
@@ -45950,6 +46147,7 @@ var GameEngine = class {
 		const missionQuestions = cbeDb.getQuestionsForMission(missionId);
 		const questionMap = new Map(missionQuestions.map((q) => [q.id, q]));
 		let correctCount = 0;
+		let hadStrugglingSkill = false;
 		const questionReviews = [];
 		for (const subAnswer of answers) {
 			const q = questionMap.get(subAnswer.questionId);
@@ -45970,6 +46168,8 @@ var GameEngine = class {
 				questionId: q.id,
 				usedHint: Boolean(subAnswer.usedHint)
 			});
+			const { before } = cbeDb.recordSkillAttempt(student.id, q.subStrandId, q.difficulty, isCorrect, Boolean(subAnswer.usedHint));
+			if (detectLearnerState(before.recentOutcomes) === "STRUGGLING") hadStrugglingSkill = true;
 		}
 		const totalQuestions = missionQuestions.length || answers.length || 1;
 		const scorePercentage = Math.round(correctCount / totalQuestions * 100);
@@ -45990,6 +46190,12 @@ var GameEngine = class {
 			calculatedXp = Math.max(10, Math.round(mission.xpReward * .3));
 			calculatedCoins = 5;
 		}
+		const comeback = calculateComebackBonus({
+			hadStrugglingSkill,
+			isPassing
+		});
+		calculatedXp += comeback.xp;
+		calculatedCoins += comeback.coins;
 		let stars = 0;
 		if (scorePercentage >= 90) stars = 3;
 		else if (scorePercentage >= 75) stars = 2;
@@ -49517,6 +49723,15 @@ function requireStudentAccess(req, res, studentId) {
 	}
 	return true;
 }
+function canViewLearnerProgress(caller, student) {
+	if (isDemoAuthEnabled()) return true;
+	if (!caller) return false;
+	if (caller.role === "ADMIN") return true;
+	const parentProfile = cbeDb.getParentProfile(caller.id);
+	const isLinkedParent = caller.role === "PARENT" && (student.parentUserId === caller.id || Boolean(parentProfile?.childrenStudentIds.includes(student.id)));
+	const isSelf = caller.id === student.userId || caller.studentProfileId === student.id;
+	return isLinkedParent || isSelf;
+}
 function withoutSecrets(u) {
 	const { parentPinHash: _hash, pinFailedAttempts: _fails, pinLockedUntil: _lock, ...safe } = u;
 	return safe;
@@ -49918,16 +50133,25 @@ apiRouter.get("/learning/adaptive-questions", (req, res) => {
 		const recentAccuracy = req.query.recentAccuracy !== void 0 ? Number(req.query.recentAccuracy) : void 0;
 		const reviewQueue = cbeDb.getReviewQueue(learnerId);
 		const dueReviewQuestionIds = getDueReviewItems(reviewQueue).map((i) => i.question_id);
-		const safeQuestions = selectAdaptiveQuestions({
+		const missedQuestionIds = reviewQueue.filter((i) => i.consecutive_correct === 0).map((i) => i.question_id);
+		const skillRatings = Boolean(student) && canViewLearnerProgress(resolveRequestUser(req), student) ? Object.fromEntries(cbeDb.getSkillRatings(student.id).map((r) => [r.skillId, r])) : void 0;
+		const selected = selectAdaptiveQuestions({
 			gradeId,
 			subjectId,
 			strandId,
 			subStrandId,
 			count,
 			recentAccuracy,
-			missedQuestionIds: reviewQueue.filter((i) => i.consecutive_correct === 0).map((i) => i.question_id),
-			dueReviewQuestionIds
-		}).map((item) => {
+			missedQuestionIds,
+			dueReviewQuestionIds,
+			skillRatings
+		});
+		const supportBySkill = {};
+		if (skillRatings) for (const item of selected) {
+			const skillId = item.question.subStrandId;
+			if (!supportBySkill[skillId]) supportBySkill[skillId] = buildSupportPlan(detectLearnerState(skillRatings[skillId]?.recentOutcomes ?? []));
+		}
+		const safeQuestions = selected.map((item) => {
 			const { correctOptionId: _co, correctBoolean: _cb, correctOrderIds: _cor, fillBlankAnswers: _fb, numericAnswer: _na, ...safeQuestion } = item.question;
 			return {
 				question: safeQuestion,
@@ -49938,7 +50162,8 @@ apiRouter.get("/learning/adaptive-questions", (req, res) => {
 			success: true,
 			gradeId,
 			count: safeQuestions.length,
-			items: safeQuestions
+			items: safeQuestions,
+			supportBySkill
 		});
 	} catch (err) {
 		return sendServerError(res, err);
@@ -50197,6 +50422,25 @@ apiRouter.get("/parent/children", (req, res) => {
 	res.json({
 		parent,
 		children
+	});
+});
+apiRouter.get("/parent/child/:studentId/skill-proximity", (req, res) => {
+	const studentId = paramStr(req.params.studentId);
+	const caller = resolveRequestUser(req);
+	if (!caller && !isDemoAuthEnabled()) return res.status(401).json({ error: "Authentication required" });
+	const student = cbeDb.getStudentProfile(studentId);
+	if (!student) return res.status(404).json({ error: "Student profile not found" });
+	if (!canViewLearnerProgress(caller, student)) return res.status(403).json({ error: "Forbidden: Only a linked parent or guardian can view this learner progress." });
+	const subStrandTitles = new Map(cbeDb.getSubStrands().map((s) => [s.id, s.title]));
+	const prettify = (id) => id.replace(/^substrand-/, "").replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+	const proximity = cbeDb.getSkillRatings(student.id).map((rating) => ({
+		...masteryProximity(rating),
+		skillName: subStrandTitles.get(rating.skillId) ?? prettify(rating.skillId)
+	})).sort((a, b) => b.percent - a.percent);
+	return res.json({
+		success: true,
+		studentId: student.id,
+		proximity
 	});
 });
 apiRouter.put("/parent/child/:studentId/grade", async (req, res) => {

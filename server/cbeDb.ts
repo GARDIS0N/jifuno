@@ -26,6 +26,13 @@ import {
   calculateExplainableMastery
 } from '../src/utils/learningEngine.js';
 import {
+  SkillRatingState,
+  createSkillRating,
+  updateSkillRating,
+  difficultyToRating,
+  type DifficultyInput
+} from '../src/utils/adaptiveDifficulty.js';
+import {
   resolveEffectiveSubscriptionStatus,
   enforcePlanLearnerLimit,
   evaluateLearnerEntitlement
@@ -81,6 +88,8 @@ export interface CbeDatabaseSchema {
   xpTransactions: { id: string; studentId: string; amount: number; reason: string; timestamp: string }[];
   coinTransactions: { id: string; studentId: string; amount: number; reason: string; timestamp: string }[];
   reviewQueue?: ReviewQueueItem[];
+  /** Per-learner adaptive difficulty ratings: studentId -> one rating per skill (sub-strand). */
+  skillRatings?: Record<string, SkillRatingState[]>;
   subscriptions?: SubscriptionRecord[];
   paymentTransactions?: PaymentTransaction[];
   referralRecords?: ReferralRecord[];
@@ -1819,6 +1828,44 @@ export class CbeDatabase {
       entry.lastPracticedDate = today;
     }
     this.save();
+  }
+
+  // --- Adaptive Difficulty: per-skill ratings ---
+  public getSkillRatings(studentId: string): SkillRatingState[] {
+    return this.data.skillRatings?.[studentId] ?? [];
+  }
+
+  /**
+   * Records one answered question against the learner's rating for a skill
+   * (a sub-strand). Returns the updated rating and the state before this
+   * answer, so callers can tell whether the learner was struggling.
+   */
+  public recordSkillAttempt(
+    studentId: string,
+    skillId: string,
+    difficulty: DifficultyInput,
+    isCorrect: boolean,
+    usedHint = false
+  ): { before: SkillRatingState; after: SkillRatingState } {
+    if (!this.data.skillRatings) this.data.skillRatings = {};
+    if (!this.data.skillRatings[studentId]) this.data.skillRatings[studentId] = [];
+    const list = this.data.skillRatings[studentId];
+
+    const index = list.findIndex(r => r.skillId === skillId);
+    const before = index >= 0 ? list[index] : createSkillRating(skillId);
+    const after = updateSkillRating(before, {
+      questionRating: difficultyToRating(difficulty),
+      isCorrect,
+      usedHint
+    });
+
+    if (index >= 0) {
+      list[index] = after;
+    } else {
+      list.push(after);
+    }
+    this.save();
+    return { before, after };
   }
 
   public updateStudentGrade(studentId: string, gradeId: string): StudentProfile | undefined {

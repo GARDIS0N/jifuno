@@ -21,6 +21,15 @@ import {
   CurriculumQuestion
 } from '../data/curriculum/index.js';
 import type { MasteryStage, StrandMastery } from '../types/cbe.js';
+import {
+  detectLearnerState,
+  predictSuccess,
+  difficultyToRating,
+  zoneDistance,
+  RATING,
+  TARGET_ZONE,
+  type SkillRatingState
+} from './adaptiveDifficulty.js';
 
 export interface RecommendedLessonResult {
   questId: string;
@@ -332,6 +341,12 @@ export interface AdaptiveQuestionSelectionParams {
   missedQuestionIds?: string[];
   dueReviewQuestionIds?: string[];
   recentlySeenQuestionIds?: string[];
+  /**
+   * Per-skill ratings keyed by sub-strand id. When provided, questions are
+   * chosen to land in the learner's target success zone (see
+   * adaptiveDifficulty.ts) instead of using the coarse accuracy bands.
+   */
+  skillRatings?: Record<string, SkillRatingState>;
 }
 
 export interface AdaptiveSelectedQuestion {
@@ -430,8 +445,19 @@ export function selectAdaptiveQuestions(
     }
   }
 
-  // 3. If learner is struggling (<50% accuracy), inject foundational/prerequisite difficulty-1 items
-  if (recentAccuracy < 50) {
+  const skillRatings = params.skillRatings;
+  const ratingFor = (q: CurriculumQuestion) => skillRatings?.[q.subStrandId];
+
+  // 3. If learner is struggling, inject foundational/prerequisite difficulty-1 items.
+  // With skill ratings, "struggling" means 2+ misses in the last 3 answers on a
+  // skill in scope; otherwise we fall back to the older accuracy band (<50%).
+  const isStruggling = skillRatings
+    ? primaryPool.some(q => {
+        const r = ratingFor(q);
+        return r ? detectLearnerState(r.recentOutcomes) === 'STRUGGLING' : false;
+      })
+    : recentAccuracy < 50;
+  if (isStruggling) {
     const scaffoldPool = [
       ...primaryPool.filter(q => q.difficulty === 1),
       ...prerequisiteQuestions.filter(q => q.difficulty === 1),
@@ -450,31 +476,43 @@ export function selectAdaptiveQuestions(
   const targetDifficulty: 1 | 2 | 3 =
     recentAccuracy >= 80 ? 3 : recentAccuracy >= 55 ? 2 : 1;
 
-  // Prefer unseen question types first for variety
+  // Order the pool. With skill ratings we aim each question at the learner's
+  // target success zone; otherwise we use the older accuracy-band distance.
   const sortedPrimary = [...primaryPool].sort((a, b) => {
+    if (skillRatings) {
+      const diff = zoneDistance(ratingFor(a), a.difficulty) - zoneDistance(ratingFor(b), b.difficulty);
+      return diff !== 0 ? diff : a.id.localeCompare(b.id);
+    }
     const aDiffDist = Math.abs((a.difficulty || 1) - targetDifficulty);
     const bDiffDist = Math.abs((b.difficulty || 1) - targetDifficulty);
     return aDiffDist - bDiffDist;
   });
 
+  // A question counts as a challenge when the learner is expected to find it
+  // harder than the bottom of the target zone.
+  const reasonFor = (q: CurriculumQuestion): AdaptiveSelectedQuestion['selectionReason'] => {
+    if (skillRatings) {
+      const learnerRating = ratingFor(q)?.rating ?? RATING.DEFAULT;
+      const predicted = predictSuccess(learnerRating, difficultyToRating(q.difficulty));
+      return predicted < TARGET_ZONE.min && q.difficulty >= 2
+        ? 'CHALLENGE_PROGRESSION'
+        : 'OBJECTIVE_PRACTICE';
+    }
+    return targetDifficulty === 3 && q.difficulty >= 2
+      ? 'CHALLENGE_PROGRESSION'
+      : 'OBJECTIVE_PRACTICE';
+  };
+
   // Pass 1: unseen question types + not recently seen
   for (const q of sortedPrimary) {
     if (!usedTypes.has(q.type)) {
-      const reason =
-        targetDifficulty === 3 && q.difficulty >= 2
-          ? 'CHALLENGE_PROGRESSION'
-          : 'OBJECTIVE_PRACTICE';
-      tryAdd(q, reason, false);
+      tryAdd(q, reasonFor(q), false);
     }
   }
 
   // Pass 2: any type, not recently seen
   for (const q of sortedPrimary) {
-    const reason =
-      targetDifficulty === 3 && q.difficulty >= 2
-        ? 'CHALLENGE_PROGRESSION'
-        : 'OBJECTIVE_PRACTICE';
-    tryAdd(q, reason, false);
+    tryAdd(q, reasonFor(q), false);
   }
 
   // Pass 3: allow recently seen if pool is small so count is always satisfied

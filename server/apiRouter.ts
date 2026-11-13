@@ -15,6 +15,11 @@ import {
   evaluateDiagnosticBaseline,
   generateCurriculumCoverageReport
 } from '../src/utils/learningEngine.js';
+import {
+  buildSupportPlan,
+  detectLearnerState,
+  masteryProximity
+} from '../src/utils/adaptiveDifficulty.js';
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
 import { authMiddleware } from './authMiddleware.js';
@@ -128,6 +133,20 @@ function requireStudentAccess(req: Request, res: Response, studentId: string): b
     return false;
   }
   return true;
+}
+
+// True when the caller may read this learner's progress: the learner themselves,
+// a linked parent, or an admin. (Demo mode keeps its existing open behaviour.)
+function canViewLearnerProgress(caller: User | null | undefined, student: StudentProfile): boolean {
+  if (isDemoAuthEnabled()) return true;
+  if (!caller) return false;
+  if (caller.role === 'ADMIN') return true;
+  const parentProfile = cbeDb.getParentProfile(caller.id);
+  const isLinkedParent =
+    caller.role === 'PARENT' &&
+    (student.parentUserId === caller.id || Boolean(parentProfile?.childrenStudentIds.includes(student.id)));
+  const isSelf = caller.id === student.userId || caller.studentProfileId === student.id;
+  return isLinkedParent || isSelf;
 }
 
 // Never expose the stored parent PIN hash to clients
@@ -702,6 +721,13 @@ apiRouter.get('/learning/adaptive-questions', (req: Request, res: Response) => {
       .filter(i => i.consecutive_correct === 0)
       .map(i => i.question_id);
 
+    // Personalise only for the learner, a linked parent or an admin. Anyone else
+    // gets the generic selection, so a child's learning state is never exposed.
+    const personalise = Boolean(student) && canViewLearnerProgress(resolveRequestUser(req), student!);
+    const skillRatings = personalise
+      ? Object.fromEntries(cbeDb.getSkillRatings(student!.id).map(r => [r.skillId, r]))
+      : undefined;
+
     const selected = selectAdaptiveQuestions({
       gradeId,
       subjectId,
@@ -710,8 +736,23 @@ apiRouter.get('/learning/adaptive-questions', (req: Request, res: Response) => {
       count,
       recentAccuracy,
       missedQuestionIds,
-      dueReviewQuestionIds
+      dueReviewQuestionIds,
+      skillRatings
     });
+
+    // Support plan per skill in this set: hints and worked examples when a
+    // learner is struggling, a challenge round when they are cruising.
+    const supportBySkill: Record<string, ReturnType<typeof buildSupportPlan>> = {};
+    if (skillRatings) {
+      for (const item of selected) {
+        const skillId = item.question.subStrandId;
+        if (!supportBySkill[skillId]) {
+          supportBySkill[skillId] = buildSupportPlan(
+            detectLearnerState(skillRatings[skillId]?.recentOutcomes ?? [])
+          );
+        }
+      }
+    }
 
     const safeQuestions = selected.map(item => {
       const {
@@ -732,7 +773,8 @@ apiRouter.get('/learning/adaptive-questions', (req: Request, res: Response) => {
       success: true,
       gradeId,
       count: safeQuestions.length,
-      items: safeQuestions
+      items: safeQuestions,
+      supportBySkill
     });
   } catch (err: any) {
     return sendServerError(res, err);
@@ -1064,6 +1106,41 @@ apiRouter.get('/parent/children', (req: Request, res: Response) => {
     parent,
     children
   });
+});
+
+// Parent view: how close a learner is to mastering each skill they have practised.
+// Only a linked parent, the learner themselves or an admin may read it.
+apiRouter.get('/parent/child/:studentId/skill-proximity', (req: Request, res: Response) => {
+  const studentId = paramStr(req.params.studentId);
+  const caller = resolveRequestUser(req);
+  if (!caller && !isDemoAuthEnabled()) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+
+  const student = cbeDb.getStudentProfile(studentId);
+  if (!student) {
+    return res.status(404).json({ error: 'Student profile not found' });
+  }
+
+  if (!canViewLearnerProgress(caller, student)) {
+    return res.status(403).json({
+      error: 'Forbidden: Only a linked parent or guardian can view this learner progress.'
+    });
+  }
+
+  const subStrandTitles = new Map(cbeDb.getSubStrands().map(s => [s.id, s.title]));
+  const prettify = (id: string) =>
+    id.replace(/^substrand-/, '').replace(/[-_]+/g, ' ').replace(/^\w/, c => c.toUpperCase());
+
+  const proximity = cbeDb
+    .getSkillRatings(student.id)
+    .map(rating => ({
+      ...masteryProximity(rating),
+      skillName: subStrandTitles.get(rating.skillId) ?? prettify(rating.skillId)
+    }))
+    .sort((a, b) => b.percent - a.percent);
+
+  return res.json({ success: true, studentId: student.id, proximity });
 });
 
 // Parent Grade Selection & Correction (Grades 3, 4, 5, 6)
