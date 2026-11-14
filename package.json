@@ -63,7 +63,7 @@
     "check:questions": "tsx scripts/check_questions.ts"
   },
   "dependencies": {
-    "@google/genai": "^2.32.0",
+    "@google/genai": "^3.1.0",
     "@supabase/supabase-js": "^2.119.0",
     "@tailwindcss/vite": "^4.3.4",
     "@types/ws": "^8.18.2",
