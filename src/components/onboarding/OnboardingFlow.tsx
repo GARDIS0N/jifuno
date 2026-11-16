@@ -26,6 +26,7 @@ import { getPlacementQuestionsForGrade } from '../../services/placementQuestions
 import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { trackEvent } from '../../services/analytics.js';
 import { evaluateAnswer } from '../../utils/answerValidation.js';
+import { QuizSkeleton } from '../common/Skeletons.js';
 import { onboardingSlideVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
 import { SparklesIcon, CheckIcon, StarIcon, ArrowRightIcon } from '../common/JifunoIcons.js';
 import { Question, User, StudentProfile, LearningSessionResult } from '../../types/cbe.js';
@@ -642,15 +643,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     return (
       <div className="fixed inset-0 z-50 bg-slate-950 flex flex-col justify-between">
         <React.Suspense
-          fallback={
-            <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center space-y-4 text-emerald-400">
-              <div className="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-              <div className="text-center">
-                <h2 className="text-lg font-bold text-white">Loading your first quest...</h2>
-                <p className="text-xs text-emerald-300">Rafiki is preparing your questions</p>
-              </div>
-            </div>
-          }
+          fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center"><QuizSkeleton /></div>}
         >
           <DuolingoLessonModal
             isOpen={true}

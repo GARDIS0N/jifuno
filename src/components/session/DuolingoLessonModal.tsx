@@ -16,6 +16,7 @@ import { Mbweha } from '../mascot/Mbweha.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
 import { KenyanAvatar } from '../illustrations/KenyanAvatars.js';
 import { HUDHeart } from '../illustrations/GameBadges.js';
+import { QuizSkeleton } from '../common/Skeletons.js';
 import { CheckIcon, CloseIcon, StarIcon, TrophyIcon, FlameIcon, BoltIcon, CoinIcon, SparklesIcon, LightbulbIcon, ArrowRightIcon, SpeakerIcon, SpeakerMuteIcon, CelebrationBurst, HeartIcon } from '../common/JifunoIcons.js';
 import { prefetchNextQuest } from '../../utils/perfCache.js';
 
@@ -519,12 +520,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       <div className="flex-1 overflow-y-auto px-4 md:px-6 pt-3 pb-8 flex flex-col items-center justify-start">
         <div className="w-full max-w-2xl mx-auto space-y-4">
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-20 space-y-4">
-              <div className="w-14 h-14 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-              <p className="text-sm font-bold text-emerald-300">
-                {language === 'sw' ? 'Inapakia somo la CBC...' : 'Preparing CBC Quest...'}
-              </p>
-            </div>
+            <div className="w-full py-4"><QuizSkeleton /></div>
           ) : isComplete ? (
             /* 3. End of Lesson Celebration Screen */
             <div className="text-center space-y-6 py-6 animate-fade-in max-w-md mx-auto">
@@ -660,7 +656,19 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   ? 'bg-white border border-[#D6D6E2] text-[#161622] shadow-xs rounded-[16px]'
                   : 'bg-white border-2 border-[#DCC9AC] text-[#1E1B4B] shadow-sm'
               }`}>
-                <span className="text-3xl shrink-0">{gradeUI.isGrade3 ? '🦜' : gradeUI.isGrade4 ? '🦊' : gradeUI.isGrade5 ? '⚡' : gradeUI.isGrade6 ? '🎓' : '🦉'}</span>
+                <span className="shrink-0 flex items-center justify-center">
+    {gradeUI.isGrade3 ? (
+      <Kasuku mood="celebrating" size={64} />
+    ) : gradeUI.isGrade4 ? (
+      <Mbweha mood="cheering" size={64} />
+    ) : gradeUI.isGrade5 ? (
+      <BoltIcon size={44} color="#FFD60A" />
+    ) : gradeUI.isGrade6 ? (
+      <TrophyIcon size={44} color="#FFB800" />
+    ) : (
+      <SparklesIcon size={44} color="#10B981" />
+    )}
+  </span>
                 <p className="text-xs font-semibold leading-relaxed text-[#1E1B4B]">
                   {gradeUI.isGrade3
                     ? (language === 'sw'

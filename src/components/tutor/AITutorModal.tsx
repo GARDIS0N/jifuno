@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Question } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
+import { SparklesIcon } from '../common/JifunoIcons.js';
 
 interface Message {
   id: string;
@@ -190,7 +191,7 @@ export const AITutorModal: React.FC<Props> = ({
 
           {isLoading && (
             <div className="flex items-center gap-2 p-3 bg-emerald-950/60 border border-emerald-800 rounded-2xl w-fit text-xs text-emerald-300">
-              <span className="animate-spin text-base">⏳</span>
+              <SparklesIcon size={16} className="inline animate-pulse text-emerald-400" />
               <span>Mwalimu is thinking of a friendly Kenyan example...</span>
             </div>
           )}

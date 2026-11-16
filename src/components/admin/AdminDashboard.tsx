@@ -22,6 +22,7 @@ import {
 import { Question, ContentStatus, QuestionType, DifficultyLevel, User } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
+import { AdminDashboardSkeleton } from '../common/Skeletons.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
 
 interface Props {
@@ -655,8 +656,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
   if (initializingRole) {
     return (
       <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-6 space-y-3" data-testid="admin-dashboard-loading">
-        <div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        <p className="text-xs font-semibold text-slate-400">Verifying administrator privileges...</p>
+        <AdminDashboardSkeleton />
       </div>
     );
   }
