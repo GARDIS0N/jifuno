@@ -1,3 +1,7 @@
+import { motion } from 'motion/react';
+import { staggerContainerVariants, staggerItemVariants } from '../../motion/motionPresets.js';
+import { useReducedMotionPreference } from '../../utils/motion.js';
+import { CheckIcon, CloseIcon } from '../common/JifunoIcons.js';
 import React from 'react';
 import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
@@ -17,6 +21,7 @@ export const TrueFalseQuestion: React.FC<Props> = ({
   onSelectAnswer,
   disabled
 }) => {
+  const reducedMotion = useReducedMotionPreference();
   const gradeUI = useGradeUI();
   const isKiswahili = Boolean(
     question.subStrandId?.includes('kisw') ||
@@ -44,10 +49,13 @@ export const TrueFalseQuestion: React.FC<Props> = ({
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
-      <div className="grid grid-cols-2 gap-4 pt-4">
+      <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="grid grid-cols-2 gap-4 pt-4">
         {/* TRUE / KWELI Button */}
-        <button
+        <motion.button
           type="button"
+          variants={staggerItemVariants}
+          custom={reducedMotion}
+          whileTap={reducedMotion ? {} : { scale: 0.96 }}
           disabled={disabled}
           onClick={() => {
             sound.playClick();
@@ -63,15 +71,18 @@ export const TrueFalseQuestion: React.FC<Props> = ({
               : 'border-line bg-card text-foreground hover:border-success hover:bg-surface shadow-sm'
           } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
         >
-          <span className="text-3xl mb-1.5">✅</span>
+          <CheckIcon size={32} color="#10B981" className="mb-1.5" />
           <span className="text-xl font-black tracking-wide">
             {isKiswahili ? 'KWELI' : 'TRUE'}
           </span>
-        </button>
+        </motion.button>
 
         {/* FALSE / SI KWELI Button */}
-        <button
+        <motion.button
           type="button"
+          variants={staggerItemVariants}
+          custom={reducedMotion}
+          whileTap={reducedMotion ? {} : { scale: 0.96 }}
           disabled={disabled}
           onClick={() => {
             sound.playClick();
@@ -87,12 +98,12 @@ export const TrueFalseQuestion: React.FC<Props> = ({
               : 'border-line bg-card text-foreground hover:border-error hover:bg-surface shadow-sm'
           } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
         >
-          <span className="text-3xl mb-1.5">❌</span>
+          <CloseIcon size={32} color="#EF4444" strokeWidth={3} className="mb-1.5" />
           <span className="text-xl font-black tracking-wide">
             {isKiswahili ? 'SI KWELI' : 'FALSE'}
           </span>
-        </button>
-      </div>
+        </motion.button>
+      </motion.div>
     </div>
   );
 };

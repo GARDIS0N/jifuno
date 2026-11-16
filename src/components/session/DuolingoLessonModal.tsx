@@ -16,7 +16,14 @@ import { Mbweha } from '../mascot/Mbweha.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
 import { KenyanAvatar } from '../illustrations/KenyanAvatars.js';
 import { HUDHeart } from '../illustrations/GameBadges.js';
+import { CheckIcon, CloseIcon, StarIcon, TrophyIcon, FlameIcon, BoltIcon, CoinIcon, SparklesIcon, LightbulbIcon, ArrowRightIcon, SpeakerIcon, SpeakerMuteIcon, CelebrationBurst, HeartIcon } from '../common/JifunoIcons.js';
 import { prefetchNextQuest } from '../../utils/perfCache.js';
+
+
+const ENCOURAGING_CORRECT_EN = ['Correct!', 'Great work!', 'You nailed it!', 'Brilliant thinking!'];
+const ENCOURAGING_CORRECT_SW = ['Hongera!', 'Kazi nzuri!', 'Umeipata!', 'Fikra nzuri sana!'];
+const ENCOURAGING_WRONG_EN = "Almost! Let's learn this one.";
+const ENCOURAGING_WRONG_SW = 'Karibu upate! Tujifunze hili.';
 
 interface Props {
   isOpen: boolean;
@@ -555,7 +562,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     className="text-2xl font-black text-[#FFD60A] font-display uppercase tracking-wider"
                     style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
                   >
-                    ★ MISSION COMPLETE ★
+                    MISSION COMPLETE
                   </div>
                   <div className="inline-block px-3 py-1 bg-[#FF3B1F] text-white font-black text-xs uppercase rounded-[6px] border border-white">
                     LEVEL UP! RANK #2 NAIROBI
@@ -616,7 +623,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   <span className={`text-2xl font-black mt-1 block ${
                     gradeUI.isGrade3 ? 'text-[#5B3FD9]' : gradeUI.isGrade4 ? 'text-[#4F35C2]' : gradeUI.isGrade5 ? 'text-[#5A48D8]' : gradeUI.isGrade6 ? 'text-[#4B3FC4]' : 'text-[#5B3FD9]'
                   }`}>
-                    +{xpReward} ⚡
+                    +{xpReward} XP
                   </span>
                 </div>
                 <div className={`p-4 rounded-2xl text-center border-2 ${
@@ -690,7 +697,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
                 }`}
               >
-                {language === 'sw' ? 'ENDELEA' : 'CONTINUE'} ➔
+                {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
               </button>
             </div>
           ) : isTeaching && teachCards.length > 0 ? (
@@ -713,7 +720,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     gradeUI.isGrade5 ? 'text-[#0D0D0D] hover:text-[#6B4DFF]' : gradeUI.isGrade4 ? 'text-white/80 hover:text-white' : 'text-gray-400 hover:text-white'
                   }`}
                 >
-                  {language === 'sw' ? 'Ruka kwa maswali ➔' : 'Skip to questions ➔'}
+                  {language === 'sw' ? 'Ruka kwa maswali' : 'Skip to questions'}
                 </button>
               </div>
 
@@ -842,7 +849,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                         : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
                     }`}
                   >
-                    {language === 'sw' ? 'DOKEZO LIFUATALO' : 'NEXT TIP'} ➔
+                    {language === 'sw' ? 'DOKEZO LIFUATALO' : 'NEXT TIP'}
                   </button>
                 ) : (
                   <button
@@ -859,7 +866,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                         : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
                     }`}
                   >
-                    {language === 'sw' ? 'ANZA MISSION' : 'START MISSION'} ➔
+                    {language === 'sw' ? 'ANZA MISSION' : 'START MISSION'}
                   </button>
                 )}
               </div>
@@ -937,7 +944,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               {gradeUI.isGrade5 && solvedCount >= 2 && (
                 <div className="flex items-center justify-center -mb-1">
                   <span className="px-3 py-1 bg-[#F5C437] text-[#0D0D0D] font-black text-xs rounded border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] uppercase tracking-wider">
-                    🔥 {solvedCount}X COMBO!
+                    <span className="flex items-center gap-1.5"><FlameIcon size={14} color="#FF5A1F" /> {solvedCount}X COMBO!</span>
                   </span>
                 </div>
               )}
@@ -971,7 +978,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   title={language === 'sw' ? 'Soma swali kwa sauti' : 'Read question aloud'}
                   aria-label="Read question aloud"
                 >
-                  <span className="text-xl">{isSpeaking ? '🔊' : '🔉'}</span>
+                  <span className="text-xl">{isSpeaking ? <SpeakerIcon size={18} className="inline" /> : <SpeakerIcon size={18} className="inline opacity-70" />}</span>
                   <span>{isSpeaking ? (language === 'sw' ? 'Inasoma...' : 'Reading...') : (language === 'sw' ? 'Soma kwa Sauti' : 'Read Aloud')}</span>
                 </button>
 
@@ -990,8 +997,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   }`}
                   title={answerSubmitted || Boolean(activeHint) ? 'Hint unavailable or already used' : 'Spend 1 Coin for a hint'}
                 >
-                  <span className="text-xl">💡</span>
-                  <span>{language === 'sw' ? 'Dokezo (1 🪙)' : 'Hint (1 🪙)'}</span>
+                  <LightbulbIcon size={20} className="inline text-reward" />
+                  <span>{language === 'sw' ? 'Dokezo (1 Sarafu)' : 'Hint (1 Coin)'}</span>
                 </button>
               </div>
 
@@ -1002,7 +1009,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     ? 'bg-[#26225E] border-[3px] border-[#0D0D0D] text-white shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
                     : 'bg-[#FFF3C4] border-[#F5B301] text-[#1E1B4B]'
                 }`}>
-                  <span className="text-xl shrink-0">{gradeUI.isGrade5 ? '🕹️' : '💡'}</span>
+                  <LightbulbIcon size={20} className="inline shrink-0 text-reward" />
                   <div>
                     <span className={`font-black block uppercase tracking-wide ${gradeUI.isGrade5 ? 'text-[#FFD60A]' : 'text-[#92400E]'}`}>{
                       gradeUI.isGrade5 ? 'ARCADE HINT:' : gradeUI.isGrade3 ? "Kasuku's Hint:" : gradeUI.isGrade4 ? "Mbweha's Story Clue:" : gradeUI.isGrade6 ? 'CBC STUDY HINT:' : "Rafiki's Worked Hint:"
@@ -1015,7 +1022,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               {/* Content Integrity: Notice if previous question was invalid and skipped */}
               {skippedNotice && (
                 <div className="p-3.5 bg-[#FFF8EB] border-2 border-[#F5B301] rounded-2xl flex items-center gap-3 text-[#1E1B4B] text-xs sm:text-sm font-bold animate-fade-in shadow-sm">
-                  <span className="text-xl shrink-0">🦉</span>
+                  <SparklesIcon size={20} className="inline shrink-0 text-reward" />
                   <span>{skippedNotice}</span>
                 </div>
               )}
@@ -1117,7 +1124,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                         : 'bg-emerald-400 text-slate-950'
                     }`}
                   >
-                    <span>✓</span>
+                    <CheckIcon size={24} color="#FFFFFF" animated />
                   </motion.div>
                 ) : (
                   <motion.div
@@ -1136,7 +1143,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                         : 'bg-amber-500 text-slate-950'
                     }`}
                   >
-                    <span>💡</span>
+                    <LightbulbIcon size={24} color="#FFFFFF" />
                   </motion.div>
                 )}
 
@@ -1159,7 +1166,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                       <p className={`text-xs font-bold ${
                         gradeUI.isGrade5 ? 'text-[#F5C437] font-black' : gradeUI.isGrade3 ? 'text-[#5B3FD9]' : gradeUI.isGrade4 ? 'text-[#4F35C2]' : gradeUI.isGrade6 ? 'text-[#4B3FC4]' : 'text-[#5B2EFF]'
                       }`}>
-                        +10 XP ⚡
+                        +10 XP
                       </p>
                     </>
                   ) : (
@@ -1167,7 +1174,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                       <h4 className={`text-lg sm:text-xl font-black ${
                         gradeUI.isGrade5 ? 'text-white uppercase' : gradeUI.isGrade3 ? 'text-[#FF8A1F]' : gradeUI.isGrade4 ? 'text-[#D92D45]' : gradeUI.isGrade6 ? 'text-[#D63A40]' : 'text-[#E0143C]'
                       }`}>
-                        {language === 'sw' ? 'Karibu upate!' : 'Almost!'}
+                        {language === 'sw' ? ENCOURAGING_WRONG_SW : ENCOURAGING_WRONG_EN}
                       </h4>
                       <p className={`text-base sm:text-lg font-bold ${
                         gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'
@@ -1215,7 +1222,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                       : 'rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/30'
                   }`}
                 >
-                  {language === 'sw' ? 'ENDELEA' : 'CONTINUE'} ➔
+                  {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
                 </button>
               ) : (
                 <button
@@ -1263,7 +1270,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               className="bg-slate-900 border-2 border-amber-500 rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl"
             >
               <div className="w-18 h-18 mx-auto rounded-3xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-lg">
-                💖
+                <HeartIcon state="full" size={48} />
               </div>
               <div>
                 <h3 className="text-xl font-black text-white">
@@ -1283,7 +1290,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm cursor-pointer shadow-lg active:scale-98 transition-all flex items-center justify-center gap-2 min-h-[56px]"
                 >
                   <span>✨</span>
-                  <span>QUICK REVIEW TO REFILL (+5 ❤️)</span>
+                  <span>QUICK REVIEW TO REFILL (+5 Hearts)</span>
                 </button>
 
                 <button
@@ -1304,7 +1311,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   onClick={onClose}
                   className="w-full py-3 rounded-2xl bg-transparent hover:bg-slate-800 text-gray-400 hover:text-white font-bold text-xs cursor-pointer transition-all min-h-[56px] flex items-center justify-center"
                 >
-                  {language === 'sw' ? 'RUDI NYUMBANI 🏠' : 'RETURN TO HOME 🏠'}
+                  {language === 'sw' ? 'RUDI NYUMBANI' : 'RETURN TO HOME'}
                 </button>
               </div>
             </motion.div>

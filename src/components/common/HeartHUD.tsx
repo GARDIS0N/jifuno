@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
+import { HeartIcon } from './JifunoIcons.js';
+import { heartShakeVariants } from '../../motion/motionPresets.js';
 
 interface Props {
   hearts: number;
@@ -49,8 +51,10 @@ export const HeartHUD: React.FC<Props> = ({
 
   return (
     <div className="relative group">
-      <button
+      <motion.button
         type="button"
+        animate={justLostIndex !== null && !reducedMotion ? { x: [0, -6, 6, -4, 4, -2, 2, 0] } : { x: 0 }}
+        transition={{ duration: 0.35 }}
         onClick={() => {
           sound.playClick();
           if (hearts <= 0 && onOpenOutOfHearts) {
@@ -85,7 +89,7 @@ export const HeartHUD: React.FC<Props> = ({
                 transition={{ duration: 0.8 }}
                 className="inline-block text-sm"
               >
-                {hasHeart ? '❤️' : isCracked ? '💔' : '🖤'}
+                <HeartIcon state={hasHeart ? 'full' : isCracked ? 'cracked' : 'empty'} size={18} />
               </motion.span>
             );
           })}
@@ -94,7 +98,7 @@ export const HeartHUD: React.FC<Props> = ({
         <span className="ml-1">
           {hearts}/{maxHearts}
         </span>
-      </button>
+      </motion.button>
 
       {/* Hover/Tap detail popover card */}
       <div className="hidden group-hover:block sm:group-hover:block absolute top-full left-0 mt-2 z-40 w-60 p-3 bg-card border-2 border-line rounded-2xl shadow-2xl text-xs space-y-2 pointer-events-auto animate-fade-in text-foreground">

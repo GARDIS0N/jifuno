@@ -1,3 +1,6 @@
+import { motion } from 'motion/react';
+import { staggerContainerVariants, staggerItemVariants } from '../../motion/motionPresets.js';
+import { useReducedMotionPreference } from '../../utils/motion.js';
 import React, { useMemo, useState } from 'react';
 import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
@@ -36,6 +39,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
   disabled,
   attemptId
 }) => {
+  const reducedMotion = useReducedMotionPreference();
   const gradeUI = useGradeUI();
   const [localAttemptId] = useState(() => `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`);
   const effectiveAttemptId = attemptId || localAttemptId;
@@ -81,7 +85,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
+      <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2">
         {displayOptions.map((opt, idx) => {
           const isSelected = selectedAnswer === opt.id;
           const letter = String.fromCharCode(65 + idx); // A, B, C, D
@@ -90,9 +94,14 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
             // Grade 3: Huge pill (min 64px), rounded 28px, squish animation, colored A/B/C/D circle with dark text
             const circleColor = GRADE_3_CIRCLE_COLORS[idx % GRADE_3_CIRCLE_COLORS.length];
             return (
-              <button
+              <motion.button
                 key={opt.id}
                 type="button"
+                variants={staggerItemVariants}
+                custom={reducedMotion}
+                whileTap={reducedMotion ? {} : { scale: 0.96 }}
+                animate={isSelected && !reducedMotion ? { y: -2, scale: 1.01 } : { y: 0, scale: 1 }}
+                transition={{ duration: 0.15 }}
                 disabled={disabled}
                 onClick={() => {
                   sound.playClick();
@@ -114,7 +123,7 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                     <VocabularyExplainer text={opt.text} />
                   </span>
                 </div>
-              </button>
+              </motion.button>
             );
           }
 
@@ -122,9 +131,14 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
             // Grade 4: Large rounded rows (rounded-[20px], min 58px) with colored letter chips, gentle depress feel
             const circleColor = GRADE_4_CIRCLE_COLORS[idx % GRADE_4_CIRCLE_COLORS.length];
             return (
-              <button
+              <motion.button
                 key={opt.id}
                 type="button"
+                variants={staggerItemVariants}
+                custom={reducedMotion}
+                whileTap={reducedMotion ? {} : { scale: 0.96 }}
+                animate={isSelected && !reducedMotion ? { y: -2, scale: 1.01 } : { y: 0, scale: 1 }}
+                transition={{ duration: 0.15 }}
                 disabled={disabled}
                 onClick={() => {
                   sound.playClick();
@@ -146,16 +160,21 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                     <VocabularyExplainer text={opt.text} />
                   </span>
                 </div>
-              </button>
+              </motion.button>
             );
           }
 
           if (isG5) {
             // Grade 5: Chunky Arcade buttons with square letter blocks, translate-down on press, hard offset shadows
             return (
-              <button
+              <motion.button
                 key={opt.id}
                 type="button"
+                variants={staggerItemVariants}
+                custom={reducedMotion}
+                whileTap={reducedMotion ? {} : { scale: 0.96 }}
+                animate={isSelected && !reducedMotion ? { y: -2, scale: 1.01 } : { y: 0, scale: 1 }}
+                transition={{ duration: 0.15 }}
                 disabled={disabled}
                 onClick={() => {
                   sound.playClick();
@@ -180,15 +199,20 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                     <VocabularyExplainer text={opt.text} />
                   </span>
                 </div>
-              </button>
+              </motion.button>
             );
           }
 
           // Grade 6: Clean modern mature style (White cards, 1px border #D6D6E2, radio-like letter chip, dark #161622 text)
           return (
-            <button
+            <motion.button
               key={opt.id}
               type="button"
+              variants={staggerItemVariants}
+              custom={reducedMotion}
+              whileTap={reducedMotion ? {} : { scale: 0.96 }}
+              animate={isSelected && !reducedMotion ? { y: -2, scale: 1.01 } : { y: 0, scale: 1 }}
+              transition={{ duration: 0.15 }}
               disabled={disabled}
               onClick={() => {
                 sound.playClick();
@@ -214,10 +238,10 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
                   <VocabularyExplainer text={opt.text} />
                 </span>
               </div>
-            </button>
+            </motion.button>
           );
         })}
-      </div>
+      </motion.div>
     </div>
   );
 };
