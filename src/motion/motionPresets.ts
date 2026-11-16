@@ -406,3 +406,128 @@ export function triggerGradeCelebration(grade: GradeTheme = '3', reducedMotion =
     // Safe fallback if canvas not available
   }
 }
+
+
+/**
+ * Standard Page Transition Variants: Soft fade + slight slide-up (200-300ms)
+ * Respects prefers-reduced-motion by collapsing to a simple fade.
+ */
+export const pageTransitionVariants = {
+  initial: (reducedMotion = false) => ({
+    opacity: 0,
+    y: reducedMotion ? 0 : 12,
+  }),
+  animate: (reducedMotion = false) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: reducedMotion ? 0.15 : 0.25,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  }),
+  exit: (reducedMotion = false) => ({
+    opacity: 0,
+    y: reducedMotion ? 0 : -8,
+    transition: {
+      duration: reducedMotion ? 0.12 : 0.18,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  }),
+};
+
+/**
+ * Onboarding Slide Left / Right Variants (200-300ms)
+ * Direction: +1 for next (enters from right, exits to left)
+ *            -1 for back (enters from left, exits to right)
+ */
+export const onboardingSlideVariants = {
+  enter: ({ direction = 1, reducedMotion = false }: { direction?: number; reducedMotion?: boolean } = {}) => ({
+    x: reducedMotion ? 0 : direction > 0 ? 36 : -36,
+    opacity: 0,
+  }),
+  center: (reducedMotion = false) => ({
+    x: 0,
+    opacity: 1,
+    transition: {
+      duration: reducedMotion ? 0.15 : 0.26,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  }),
+  exit: ({ direction = 1, reducedMotion = false }: { direction?: number; reducedMotion?: boolean } = {}) => ({
+    x: reducedMotion ? 0 : direction < 0 ? 36 : -36,
+    opacity: 0,
+    transition: {
+      duration: reducedMotion ? 0.12 : 0.18,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  }),
+};
+
+/**
+ * Staggered Entrance Presets for Cards, Subject Tiles, Lesson Lists & Leaderboard Rows (40-60ms stagger)
+ */
+export const staggerContainerVariants = {
+  hidden: { opacity: 0 },
+  show: (reducedMotion = false) => ({
+    opacity: 1,
+    transition: {
+      staggerChildren: reducedMotion ? 0 : 0.05,
+      delayChildren: reducedMotion ? 0 : 0.03,
+    },
+  }),
+};
+
+export const staggerItemVariants = {
+  hidden: (reducedMotion = false) => ({
+    opacity: 0,
+    y: reducedMotion ? 0 : 12,
+    scale: reducedMotion ? 1 : 0.98,
+  }),
+  show: (reducedMotion = false) => ({
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: reducedMotion ? 0.15 : 0.24,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  }),
+};
+
+/**
+ * Press Feedback: Every button and card scales down to ~0.96 on press and springs back
+ */
+export const tapSpringFeedback = (reducedMotion = false) => ({
+  whileTap: reducedMotion ? { opacity: 0.85 } : { scale: 0.96 },
+  transition: { type: 'spring' as const, stiffness: 450, damping: 25 },
+});
+
+/**
+ * Kind heart shake animation when a heart is lost
+ */
+export const heartShakeVariants = (reducedMotion = false) =>
+  reducedMotion
+    ? {
+        animate: { opacity: [1, 0.5, 1] },
+        transition: { duration: 0.2 },
+      }
+    : {
+        animate: { x: [0, -6, 6, -4, 4, -2, 2, 0] },
+        transition: { duration: 0.35, ease: 'easeInOut' as const },
+      };
+
+/**
+ * Pop animation with spring for streak, level-up and reward moments
+ */
+export const rewardPopVariants = (reducedMotion = false) =>
+  reducedMotion
+    ? {
+        initial: { opacity: 0 },
+        animate: { opacity: 1 },
+        transition: { duration: 0.2 },
+      }
+    : {
+        initial: { scale: 0.75, opacity: 0, y: 14 },
+        animate: { scale: [0.75, 1.08, 1], opacity: 1, y: 0 },
+        transition: { duration: 0.42, ease: [0.34, 1.56, 0.64, 1] as const },
+      };

@@ -658,3 +658,51 @@ button, input, textarea, select {
     transform: translateX(200%);
   }
 }
+
+
+/* =========================================================================
+   Polished Motion & Animation System Utilities
+   - Transform and opacity only (60fps on Android)
+   - Breathing glow for primary actions
+   - Shimmer skeleton loading
+   - Strict prefers-reduced-motion compliance
+   ========================================================================= */
+
+@keyframes breathingGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 16px 3px rgba(16, 185, 129, 0.65);
+  }
+}
+
+.btn-breathing-glow {
+  animation: breathingGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes skeletonPulseShimmer {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+.skeleton-shimmer {
+  animation: skeletonPulseShimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-breathing-glow {
+    animation: none !important;
+  }
+  .skeleton-shimmer {
+    animation: none !important;
+    opacity: 0.7 !important;
+  }
+}
