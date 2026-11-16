@@ -1,3 +1,5 @@
+import { staggerContainerVariants, staggerItemVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
+import { SparklesIcon, ParentFamilyIcon, LightbulbIcon, ArrowRightIcon } from '../common/JifunoIcons.js';
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { StudentProfile } from '../../types/cbe.js';
@@ -246,7 +248,7 @@ export const SubjectHub: React.FC<Props> = ({
                   : 'text-gray-400 hover:text-white rounded-xl'
               }`}
             >
-              🎯 Recommended
+              <SparklesIcon size={14} className="mr-1.5 inline text-primary" /> Recommended
             </button>
             <button
               type="button"
@@ -276,7 +278,7 @@ export const SubjectHub: React.FC<Props> = ({
                   : 'text-gray-400 hover:text-white rounded-xl'
               }`}
             >
-              🌱 Needs Practice
+              <LightbulbIcon size={14} className="mr-1.5 inline text-reward" /> Needs Practice
             </button>
           </div>
 
@@ -299,7 +301,7 @@ export const SubjectHub: React.FC<Props> = ({
                 : 'rounded-2xl bg-slate-950/90 border-emerald-900/80 hover:border-emerald-600 text-emerald-300'
             }`}
           >
-            <span>👨‍👩‍👧</span>
+            <ParentFamilyIcon size={16} className="inline" />
             <span className="hidden sm:inline">Streams</span>
           </button>
         </div>
@@ -404,7 +406,7 @@ export const SubjectHub: React.FC<Props> = ({
             <div className="w-full flex flex-col">
               <div className="bg-[#161622] text-white px-5 py-2.5 flex items-center justify-between border-b border-[#2D2D3D]">
                 <div className="flex items-center gap-2">
-                  <span className="text-base">🎓</span>
+                  <SparklesIcon size={16} className="inline text-white" />
                   <span className="font-extrabold text-xs uppercase tracking-wider text-[#D6D6E2]">
                     CBC ACADEMY • ACTIVE MODULE
                   </span>
@@ -567,7 +569,7 @@ export const SubjectHub: React.FC<Props> = ({
                 }`}
               >
                 <span>{isG3 ? 'ANZA SASA' : 'CONTINUE QUEST'}</span>
-                <span>🚀</span>
+                <ArrowRightIcon size={16} className="inline" />
               </button>
             </>
           )}
@@ -575,7 +577,7 @@ export const SubjectHub: React.FC<Props> = ({
       )}
 
       {/* Grid of Subject Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {filteredSubjects.map((subject: CurriculumSubject) => {
           const stats = subjectStats.get(subject.id) || { totalQuests: 1, completedCount: 0, nextQuest: null };
           const progressPercent = Math.min(100, Math.round((stats.completedCount / Math.max(1, stats.totalQuests)) * 100));
@@ -766,7 +768,7 @@ export const SubjectHub: React.FC<Props> = ({
             </motion.div>
           );
         })}
-      </div>
+      </motion.div>
 
       {/* Parent Stream Modal */}
       <ParentStreamModal

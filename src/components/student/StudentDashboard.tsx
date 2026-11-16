@@ -1,3 +1,6 @@
+import { pageTransitionVariants } from '../../motion/motionPresets.js';
+import { useReducedMotionPreference } from '../../utils/motion.js';
+import { StarIcon, SparklesIcon } from '../common/JifunoIcons.js';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { StudentProfile, Grade, User } from '../../types/cbe.js';
@@ -72,6 +75,7 @@ export const StudentDashboard: React.FC<Props> = ({
   onOpenLogin,
   refreshControlsKey = 0
 }) => {
+  const reducedMotion = useReducedMotionPreference();
   const [currentTab, setCurrentTab] = useState<AppTab>('LEARN');
   const [isTutorOpen, setIsTutorOpen] = useState(false);
 
@@ -128,8 +132,8 @@ export const StudentDashboard: React.FC<Props> = ({
   if (isDailyLimitReached) {
     return (
       <div className="w-full min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
-        <div className="w-20 h-20 rounded-3xl bg-reward border-2 border-line flex items-center justify-center text-5xl shadow-xl">
-          🌟
+        <div className="w-20 h-20 rounded-3xl bg-reward border-2 border-line flex items-center justify-center shadow-xl">
+          <StarIcon size={44} />
         </div>
         <div className="space-y-2 max-w-md">
           <span className="text-xs font-black uppercase text-cta tracking-wider">
@@ -169,8 +173,8 @@ export const StudentDashboard: React.FC<Props> = ({
   if (isQuietHoursActive) {
     return (
       <div className="w-full min-h-screen bg-background text-foreground flex flex-col items-center justify-center p-6 text-center space-y-5 animate-fade-in">
-        <div className="w-20 h-20 rounded-3xl bg-primary border-2 border-line flex items-center justify-center text-5xl shadow-xl text-white">
-          🌙
+        <div className="w-20 h-20 rounded-3xl bg-primary border-2 border-line flex items-center justify-center shadow-xl text-white">
+          <SparklesIcon size={44} color="#FFFFFF" />
         </div>
         <div className="space-y-2 max-w-md">
           <span className="text-xs font-black uppercase text-cta tracking-wider">
@@ -244,9 +248,9 @@ export const StudentDashboard: React.FC<Props> = ({
             {currentTab === 'LEARN' && (
               <motion.div
                 key="learn-tab"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                initial={pageTransitionVariants.initial(reducedMotion)}
+                animate={pageTransitionVariants.animate(reducedMotion)}
+                exit={pageTransitionVariants.exit(reducedMotion)}
               >
                 <LearningPathView
                   student={student}
@@ -261,9 +265,9 @@ export const StudentDashboard: React.FC<Props> = ({
             {currentTab === 'PRACTICE' && (
               <motion.div
                 key="practice-tab"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                initial={pageTransitionVariants.initial(reducedMotion)}
+                animate={pageTransitionVariants.animate(reducedMotion)}
+                exit={pageTransitionVariants.exit(reducedMotion)}
               >
                 <PracticeHubView
                   student={student}
@@ -276,9 +280,9 @@ export const StudentDashboard: React.FC<Props> = ({
             {currentTab === 'SHOP' && (
               <motion.div
                 key="shop-tab"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                initial={pageTransitionVariants.initial(reducedMotion)}
+                animate={pageTransitionVariants.animate(reducedMotion)}
+                exit={pageTransitionVariants.exit(reducedMotion)}
               >
                 <DukaniShopView
                   student={student}
@@ -291,9 +295,9 @@ export const StudentDashboard: React.FC<Props> = ({
             {currentTab === 'ME' && (
               <motion.div
                 key="me-tab"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                initial={pageTransitionVariants.initial(reducedMotion)}
+                animate={pageTransitionVariants.animate(reducedMotion)}
+                exit={pageTransitionVariants.exit(reducedMotion)}
               >
                 <MeProfileView
                   student={student}

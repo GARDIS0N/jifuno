@@ -26,6 +26,8 @@ import { getPlacementQuestionsForGrade } from '../../services/placementQuestions
 import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { trackEvent } from '../../services/analytics.js';
 import { evaluateAnswer } from '../../utils/answerValidation.js';
+import { onboardingSlideVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
+import { SparklesIcon, CheckIcon, StarIcon, ArrowRightIcon } from '../common/JifunoIcons.js';
 import { Question, User, StudentProfile, LearningSessionResult } from '../../types/cbe.js';
 import { getRecommendedNextQuest } from '../../data/curriculum/index.js';
 import { cbeApi } from '../../services/cbeApi.js';
@@ -163,6 +165,7 @@ export const OnboardingFlow: React.FC<Props> = ({
   // Parent guardian handoff state. The parent step is split into three
   // one-question screens: PHONE -> PIN (create, then confirm) -> CONSENT.
   const [parentSubStep, setParentSubStep] = useState<ParentSubStep>('PHONE');
+  const [stepDirection, setStepDirection] = useState<number>(1);
   const [parentPhone, setParentPhone] = useState(persistedState.guestProgress?.parentPhone || '');
   const [parentPin, setParentPin] = useState('');
   const [parentPinConfirm, setParentPinConfirm] = useState('');
@@ -690,7 +693,7 @@ export const OnboardingFlow: React.FC<Props> = ({
 
       {/* 2. Main Step Screen Container */}
       <main className="flex-1 flex flex-col justify-center py-2">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" custom={stepDirection}>
           {/* STEP 1: WELCOME */}
           {currentStep === 'WELCOME' && (
             <motion.div
@@ -738,7 +741,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={handleStart}
-                        className="w-full min-h-[58px] py-4 px-6 font-black text-lg tracking-wide uppercase shadow-[0_10px_24px_rgba(79,53,194,0.22)] rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white active:scale-98 cursor-pointer flex items-center justify-center gap-2 transition-all"
+                        className="btn-breathing-glow w-full min-h-[58px] py-4 px-6 font-black text-lg tracking-wide uppercase shadow-[0_10px_24px_rgba(79,53,194,0.22)] rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white active:scale-98 cursor-pointer flex items-center justify-center gap-2 transition-all"
                       >
                         <span>{language === 'sw' ? 'Anza Safari' : 'Start Journey'}</span>
                         <span className="text-xl">➔</span>

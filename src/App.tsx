@@ -1,3 +1,4 @@
+import { motion, AnimatePresence } from 'motion/react';
 import React, { useState, useEffect } from 'react';
 import { User, StudentProfile, Grade, UserRole } from './types/cbe.js';
 import { cbeApi } from './services/cbeApi.js';
@@ -20,6 +21,9 @@ import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
 import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
+import { pageTransitionVariants } from './motion/motionPresets.js';
+import { useReducedMotionPreference } from './utils/motion.js';
+import { ParentFamilyIcon, LockIcon, SparklesIcon, SpeakerIcon, SpeakerMuteIcon, CloseIcon } from './components/common/JifunoIcons.js';
 
 const ParentDashboard = React.lazy(() =>
   import('./components/parent/ParentDashboard.js').then(m => ({ default: m.ParentDashboard }))
@@ -230,6 +234,7 @@ const DEFAULT_GRADES: Grade[] = [
 ];
 
 export function App() {
+  const reducedMotion = useReducedMotionPreference();
   const [adminAccessDenied, setAdminAccessDenied] = useState<boolean>(false);
 
   const [isGuestMode, setIsGuestMode] = useState<boolean>(() => {
@@ -864,6 +869,7 @@ export function App() {
   // Dedicated Administrator Login Page (/admin/login and /admin/login?mode=reset-password)
   if (currentView === 'ADMIN_LOGIN') {
     return (
+      <motion.div initial={pageTransitionVariants.initial(reducedMotion)} animate={pageTransitionVariants.animate(reducedMotion)} exit={pageTransitionVariants.exit(reducedMotion)} className="w-full flex-1 flex flex-col">
       <AdminLoginPage
         onLoginSuccess={(adminUser) => {
           setIsGuestMode(false);
@@ -885,17 +891,14 @@ export function App() {
           setCurrentView('LOGIN');
         }}
       />
+      </motion.div>
     );
   }
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center space-y-4 text-emerald-400">
-        <div className="w-16 h-16 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-        <div className="text-center">
-          <h1 className="text-xl font-black text-white">Jifuno</h1>
-          <p className="text-xs text-emerald-300">Learn. Play. Level Up.</p>
-        </div>
+      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 text-slate-100" aria-busy="true" aria-label="Loading Jifuno">
+        <HomeSkeleton />
       </div>
     );
   }
@@ -905,8 +908,8 @@ export function App() {
     return (
       <div className="w-full min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
         <div className="max-w-md w-full bg-slate-900 border border-rose-800/40 rounded-2xl p-6 text-center shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center mx-auto mb-4 text-3xl">
-            🔒
+          <div className="w-16 h-16 rounded-full bg-rose-950/60 border border-rose-800/60 text-rose-400 flex items-center justify-center mx-auto mb-4">
+            <LockIcon size={32} color="#FB7185" />
           </div>
           <h2 className="text-xl font-bold text-white mb-2">You don't have access</h2>
           <p className="text-sm text-slate-400 mb-6">
@@ -948,7 +951,7 @@ export function App() {
   // 1. Full-screen Duolingo onboarding flow for new visitors or midway resumers
   if (currentView === 'ONBOARDING') {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col">
+      <motion.div initial={pageTransitionVariants.initial(reducedMotion)} animate={pageTransitionVariants.animate(reducedMotion)} exit={pageTransitionVariants.exit(reducedMotion)} className="min-h-screen bg-slate-950 flex flex-col">
         {/* Top Fast Portal Access Bar */}
         <div className="bg-slate-900 border-b border-emerald-950 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
           <div className="flex items-center gap-2">
@@ -966,7 +969,7 @@ export function App() {
                 }}
                 className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
               >
-                👨‍👩‍👧 Parent Dashboard
+                <ParentFamilyIcon size={14} className="mr-1.5 inline text-emerald-300" /> Parent Dashboard
               </button>
               <button
                 type="button"
@@ -977,7 +980,7 @@ export function App() {
                 }}
                 className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
               >
-                🦅 Admin Dashboard
+                <LockIcon size={14} className="mr-1.5 inline text-amber-300" /> Admin Dashboard
               </button>
               <button
                 type="button"
@@ -989,7 +992,7 @@ export function App() {
                 }}
                 className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
               >
-                🐆 Learner Demo
+                <SparklesIcon size={14} className="mr-1.5 inline text-slate-300" /> Learner Demo
               </button>
             </div>
           )}
@@ -1003,14 +1006,14 @@ export function App() {
             onNavigateLegal={(doc) => navigateToLegal(doc)}
           />
         </div>
-      </div>
+      </motion.div>
     );
   }
 
   // 2. Full-screen login page
   if (currentView === 'LOGIN') {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col">
+      <motion.div initial={pageTransitionVariants.initial(reducedMotion)} animate={pageTransitionVariants.animate(reducedMotion)} exit={pageTransitionVariants.exit(reducedMotion)} className="min-h-screen bg-slate-950 flex flex-col">
         {/* Top Fast Portal Access Bar */}
         <div className="bg-slate-900 border-b border-emerald-950 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs z-20">
           <div className="flex items-center gap-2">
@@ -1028,7 +1031,7 @@ export function App() {
                 }}
                 className="px-2.5 py-1 bg-emerald-950 border border-emerald-600 rounded-xl text-emerald-200 font-bold hover:bg-emerald-900 cursor-pointer transition-all"
               >
-                👨‍👩‍👧 Parent Dashboard
+                <ParentFamilyIcon size={14} className="mr-1.5 inline text-emerald-300" /> Parent Dashboard
               </button>
               <button
                 type="button"
@@ -1039,7 +1042,7 @@ export function App() {
                 }}
                 className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
               >
-                🦅 Admin Dashboard
+                <LockIcon size={14} className="mr-1.5 inline text-amber-300" /> Admin Dashboard
               </button>
               <button
                 type="button"
@@ -1051,7 +1054,7 @@ export function App() {
                 }}
                 className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
               >
-                🐆 Learner Demo
+                <SparklesIcon size={14} className="mr-1.5 inline text-slate-300" /> Learner Demo
               </button>
             </div>
           )}
@@ -1104,7 +1107,7 @@ export function App() {
             onNavigateLegal={(doc) => navigateToLegal(doc)}
           />
         </div>
-      </div>
+      </motion.div>
     );
   }
 
@@ -1264,7 +1267,7 @@ export function App() {
             className="w-9 h-9 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text flex items-center justify-center text-sm cursor-pointer"
             title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
           >
-            {isMuted ? '🔇' : '🔊'}
+            {isMuted ? <SpeakerMuteIcon size={16} className="inline" /> : <SpeakerIcon size={16} className="inline" />}
           </button>
 
           {/* Socratic Tutor Floating Companion Trigger */}
@@ -1293,7 +1296,7 @@ export function App() {
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-app-primary hover:opacity-90 text-white font-black text-xs cursor-pointer shadow-md transition-all"
                   title="Log In / Sign Up to save progress"
                 >
-                  <span>🔑</span>
+                  <LockIcon size={16} className="inline" />
                   <span>Log In</span>
                 </button>
               ) : (
@@ -1303,7 +1306,7 @@ export function App() {
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-error-soft text-error-soft-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                   title="Sign Out / Ondoka"
                 >
-                  <span>🚪</span>
+                  <CloseIcon size={16} className="inline" />
                   <span className="hidden sm:inline">Exit</span>
                 </button>
               )}
@@ -1318,7 +1321,7 @@ export function App() {
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                   title="Open Parent Dashboard"
                 >
-                  <span>👨‍👩‍👧</span>
+                  <ParentFamilyIcon size={16} className="inline" />
                   <span className="hidden sm:inline">Parent Dashboard</span>
                 </button>
               )}
@@ -1333,7 +1336,7 @@ export function App() {
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-app-primary text-app-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                   title="Open Admin Dashboard"
                 >
-                  <span>🦅</span>
+                  <LockIcon size={16} className="inline" />
                   <span className="hidden sm:inline">Admin Dashboard</span>
                 </button>
               )}
@@ -1353,7 +1356,7 @@ export function App() {
                       currentUser?.role === 'PARENT' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
-                    👨‍👩‍👧 Parent
+                    <ParentFamilyIcon size={14} className="mr-1 inline text-emerald-400" /> Parent
                   </button>
                   <button
                     type="button"
@@ -1365,7 +1368,7 @@ export function App() {
                       currentUser?.role === 'ADMIN' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
-                    🦅 Admin
+                    <LockIcon size={14} className="mr-1 inline text-amber-400" /> Admin
                   </button>
                   <button
                     type="button"
@@ -1376,7 +1379,7 @@ export function App() {
                     }}
                     className="px-2.5 py-1 rounded-xl font-bold text-app-text-muted hover:text-app-text transition-all cursor-pointer"
                   >
-                    🐆 Learner
+                    <SparklesIcon size={14} className="mr-1 inline text-slate-300" /> Learner
                   </button>
                 </div>
               )}
@@ -1388,7 +1391,7 @@ export function App() {
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-app-surface border border-app-line hover:border-error-soft text-error-soft-text font-bold text-xs cursor-pointer shadow-sm transition-all"
                 title="Sign Out to Login Screen"
               >
-                <span>🚪</span>
+                <CloseIcon size={16} className="inline" />
                 <span className="hidden sm:inline">Exit</span>
               </button>
             </div>

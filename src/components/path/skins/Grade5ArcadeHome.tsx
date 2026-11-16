@@ -1,3 +1,5 @@
+import { staggerContainerVariants, staggerItemVariants, tapSpringFeedback } from '../../../motion/motionPresets.js';
+import { MedalIcon, TrophyIcon, BoltIcon, ArrowRightIcon } from '../../common/JifunoIcons.js';
 import React from 'react';
 import { motion } from 'motion/react';
 import { StudentProfile } from '../../../types/cbe.js';
@@ -140,7 +142,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
             </span>
 
             <span className="px-2.5 py-1 bg-[#FF3B1F] text-white text-[11px] font-black uppercase tracking-wider rounded-[6px] border-2 border-[#0D0D0D] shadow-[1px_1px_0_#0D0D0D]">
-              ⚡ TODAY'S MISSION
+              <BoltIcon size={14} className="inline mr-1" /> TODAY'S MISSION
             </span>
           </div>
 
@@ -167,7 +169,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
           >
             <span className="text-2xl">▶</span>
             <span>{language === 'sw' ? 'CHEZA SASA' : 'PLAY'}</span>
-            <span className="text-xl">➔</span>
+            <ArrowRightIcon size={20} className="inline" />
           </button>
         </div>
       )}
@@ -175,7 +177,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
       {/* 3. DAILY CHALLENGE BANNER */}
       <div className="p-4 rounded-[14px] bg-[#1FB6FF] border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] flex items-center justify-between text-[#1A1A1A]">
         <div className="flex items-center gap-3">
-          <span className="text-2xl">⚡</span>
+          <BoltIcon size={24} className="inline" />
           <div>
             <span
               className="text-sm font-black uppercase tracking-wider block"
@@ -303,7 +305,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
       <div className="p-4 sm:p-5 rounded-[16px] bg-[#FFFFFF] border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] space-y-3">
         <div className="flex items-center justify-between border-b-2 border-[#0D0D0D] pb-2">
           <div className="flex items-center gap-2">
-            <span className="text-xl">🏆</span>
+            <TrophyIcon size={22} className="inline" />
             <h4
               className="text-sm font-black text-[#1A1A1A] uppercase tracking-wider"
               style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
@@ -316,19 +318,22 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
           </span>
         </div>
 
-        <div className="space-y-2">
+        <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="space-y-2">
           {SAMPLE_LEADERBOARD.map(entry => {
             const isUser = entry.name === 'You';
             return (
-              <div
+              <motion.div
                 key={entry.rank}
+                variants={staggerItemVariants}
+                custom={reducedMotion}
+                whileTap={tapSpringFeedback(reducedMotion).whileTap}
                 className={`flex items-center justify-between p-2.5 rounded-[12px] border-2 border-[#0D0D0D] transition-colors ${
                   isUser ? 'bg-[#FFD60A] shadow-[2px_2px_0_#0D0D0D]' : 'bg-white'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="text-base font-black w-6 text-center text-[#1A1A1A]">
-                    {entry.badge}
+                  <span className="text-base font-black w-6 text-center text-[#1A1A1A] flex items-center justify-center">
+                    <MedalIcon rank={entry.rank as 1 | 2 | 3} size={22} />
                   </span>
                   <KenyanAvatar avatarId={entry.avatarId} size={36} grade="5" />
                   <span className="text-xs sm:text-sm font-black uppercase text-[#1A1A1A]" style={{ fontFamily: "'Lilita One', 'Rubik', sans-serif" }}>
@@ -338,10 +343,10 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs font-black text-[#1A1A1A]">{entry.xp} XP</span>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+        </motion.div>
       </div>
     </div>
   );

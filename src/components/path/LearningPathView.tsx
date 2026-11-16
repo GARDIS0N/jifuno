@@ -1,3 +1,5 @@
+import { staggerContainerVariants, staggerItemVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
+import { StarIcon, TrophyIcon, LockIcon, ArrowRightIcon, SparklesIcon } from '../common/JifunoIcons.js';
 import React, { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { StudentProfile } from '../../types/cbe.js';
@@ -272,9 +274,9 @@ export const LearningPathView: React.FC<Props> = ({
               }}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-card border border-border hover:border-primary/50 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer shadow-xs"
             >
-              <span>🗺️</span>
+              <SparklesIcon size={16} className="inline mr-1" />
               <span>{language === 'sw' ? 'Tazama Njia Kamili ya Maswali (Mtaala)' : 'Explore Complete Curriculum Quest Map'}</span>
-              <span>➔</span>
+              <ArrowRightIcon size={16} className="inline" />
             </button>
           </div>
         </div>
@@ -341,8 +343,8 @@ export const LearningPathView: React.FC<Props> = ({
 
           {/* Merged Rafiki Avatar + Speech Bubble Inside Card */}
           <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-surface border border-border shadow-inner">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400 flex items-center justify-center text-2xl shrink-0 shadow-md">
-              🦉
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400 flex items-center justify-center shrink-0 shadow-md">
+              <SparklesIcon size={24} color="#F59E0B" />
             </div>
             <p className="text-xs sm:text-sm text-foreground font-medium leading-relaxed">
               "{language === 'sw' ? `Hebu tutatue "${nextQuestTitle}"!` : `Let's solve "${nextQuestTitle}"!`}"
@@ -353,11 +355,11 @@ export const LearningPathView: React.FC<Props> = ({
           <button
             type="button"
             onClick={handlePrimaryContinue}
-            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-lg shadow-xl shadow-emerald-500/30 transition-all cursor-pointer flex items-center justify-center gap-3 min-h-[56px] active:scale-98"
+            className="btn-breathing-glow w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-lg shadow-xl shadow-emerald-500/30 transition-all cursor-pointer flex items-center justify-center gap-3 min-h-[56px] active:scale-98"
           >
-            <span className="text-xl">▶</span>
+            <ArrowRightIcon size={18} className="inline mr-1" />
             <span>{language === 'sw' ? 'ANZA SOMO' : 'START LESSON'}</span>
-            <span className="text-xl">➔</span>
+            <ArrowRightIcon size={18} className="inline" />
           </button>
         </motion.div>
       )}
@@ -492,15 +494,18 @@ export const LearningPathView: React.FC<Props> = ({
           </div>
 
           {/* Zig-Zag Lesson Nodes Column */}
-          <div className="relative py-4 flex flex-col items-center">
+          <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="relative py-4 flex flex-col items-center">
             {strandQuests.map((item, idx) => {
               const { quest, isCompleted, isNext } = item;
               const isAvailable = isCompleted || isNext;
               const offsetPx = OFFSETS[idx % OFFSETS.length];
 
               return (
-                <div
+                <motion.div
                   key={quest.id}
+                  variants={staggerItemVariants}
+                  custom={reducedMotion}
+                  whileTap={tapSpringFeedback(reducedMotion).whileTap}
                   className="relative my-3 flex flex-col items-center"
                   style={{ transform: `translateX(${offsetPx}px)` }}
                 >
@@ -522,7 +527,7 @@ export const LearningPathView: React.FC<Props> = ({
                     aria-label={`${getLocalized(quest.title, 'en')} - ${isCompleted ? 'Completed' : isNext ? 'Current' : 'Locked'}`}
                   >
                     {isCompleted ? (
-                      <span className="text-xl">⭐</span>
+                      <StarIcon size={20} color="#FFB800" />
                     ) : isNext ? (
                       <div className="flex flex-col items-center">
                         <span className="text-xl">▶</span>
@@ -531,13 +536,13 @@ export const LearningPathView: React.FC<Props> = ({
                         </span>
                       </div>
                     ) : (
-                      <span className="text-base">🔒</span>
+                      <LockIcon size={16} />
                     )}
 
                     {/* Gold stars badge for completed nodes */}
                     {isCompleted && (
                       <div className="absolute -bottom-2 flex items-center justify-center gap-0.5 bg-card border border-reward rounded-full px-1.5 py-0.5 shadow-sm">
-                        <span className="text-[9px] text-reward">⭐⭐⭐</span>
+                        <span className="flex items-center gap-0.5"><StarIcon size={9} /><StarIcon size={9} /><StarIcon size={9} /></span>
                       </div>
                     )}
                   </button>
@@ -548,20 +553,20 @@ export const LearningPathView: React.FC<Props> = ({
                       {getLocalized(quest.title, activeSubject?.id?.includes('kisw') ? 'sw' : 'en')}
                     </span>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
 
             {/* Unit Milestone Trophy at End of Unit */}
-            <div className="relative my-4 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-2xl bg-reward/20 border-2 border-reward flex items-center justify-center text-3xl shadow-lg">
-                🏆
+            <motion.div variants={staggerItemVariants} custom={reducedMotion} className="relative my-4 flex flex-col items-center">
+              <div className="w-14 h-14 rounded-2xl bg-reward/20 border-2 border-reward flex items-center justify-center shadow-lg">
+                <TrophyIcon size={28} />
               </div>
               <span className="text-[10px] font-bold text-foreground mt-1 uppercase tracking-wider">
                 {language === 'sw' ? 'Taji la Kitengo' : 'Unit Milestone'}
               </span>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </div>
       )}
 
@@ -572,7 +577,7 @@ export const LearningPathView: React.FC<Props> = ({
       <div className="p-5 rounded-3xl bg-card border-2 border-line shadow-xl space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">🦁</span>
+            <SparklesIcon size={22} className="inline text-reward" />
             <div>
               <h4 className="text-sm font-black text-foreground">
                 {language === 'sw' ? 'Safari ya Savanna: Baraka Kongowea' : 'Savanna Quest: Baraka in Kongowea'}
@@ -599,7 +604,7 @@ export const LearningPathView: React.FC<Props> = ({
           className="w-full py-3.5 rounded-2xl bg-cta hover:opacity-90 text-on-cta font-black text-sm transition-all cursor-pointer shadow-md min-h-[50px] flex items-center justify-center gap-2 active:scale-98"
         >
           <span>{language === 'sw' ? 'ANZA SAFARI YA SAVANNA' : 'START SAVANNA QUEST'}</span>
-          <span>➔</span>
+          <ArrowRightIcon size={16} className="inline" />
         </button>
       </div>
     </div>
