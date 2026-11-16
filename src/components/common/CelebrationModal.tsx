@@ -1,3 +1,5 @@
+import { CrownIcon, TrophyIcon, SparklesIcon, BoltIcon, CoinIcon, ArrowRightIcon } from './JifunoIcons.js';
+import { rewardPopVariants } from '../../motion/motionPresets.js';
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { motion } from 'motion/react';
@@ -83,7 +85,7 @@ export const CelebrationModal: React.FC<Props> = ({
         className={`bg-card w-full max-w-md p-6 text-center space-y-5 ${cardBorderClass}`}
       >
         {/* Mascot / Trophy Icon */}
-        <div className="relative inline-block">
+        <div className="relative inline-block"><div className="absolute inset-0 rounded-full bg-reward/25 blur-xl animate-pulse pointer-events-none" />
           {gradeUI.isGrade3 ? (
             <div className="w-20 h-20 mx-auto flex items-center justify-center">
               <Kasuku mood="celebrating" size={72} />
@@ -98,7 +100,7 @@ export const CelebrationModal: React.FC<Props> = ({
                 ? 'rounded-[14px] bg-reward text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]'
                 : 'rounded-2xl bg-surface border-line'
             }`}>
-              {leveledUp ? '👑' : '🏆'}
+              {leveledUp ? <CrownIcon size={44} color="#FFB800" /> : <TrophyIcon size={44} color="#FFB800" />}
             </div>
           )}
           {leveledUp && (
@@ -124,7 +126,7 @@ export const CelebrationModal: React.FC<Props> = ({
               ? 'bg-reward border-[2px] border-[#0D0D0D] text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
               : 'bg-primary-soft border-primary-soft-border text-primary-soft-text'
           }`}>
-            🎉 You advanced to <strong className="font-black">Level {currentLevel}</strong>! Keep up the brilliant momentum.
+            <span className="flex items-center justify-center gap-1.5"><SparklesIcon size={16} color="#FFB800" /> <span>You advanced to <strong className="font-black">Level {currentLevel}</strong>! Keep up the brilliant momentum.</span></span>
           </div>
         )}
 
@@ -134,13 +136,13 @@ export const CelebrationModal: React.FC<Props> = ({
             gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
           }`}>
             <span className="text-[10px] text-muted font-bold uppercase block">XP Earned</span>
-            <span className="text-xl font-black text-primary mt-0.5 block">+{xpEarned} ⚡</span>
+            <span className="text-xl font-black text-primary mt-0.5 block">+{xpEarned} XP</span>
           </div>
           <div className={`p-3 bg-reward border-2 border-line ${
             gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
           }`}>
             <span className="text-[10px] text-foreground font-black uppercase block">Coins Earned</span>
-            <span className="text-xl font-black text-foreground mt-0.5 block">+{coinsEarned} 🪙</span>
+            <span className="text-xl font-black text-foreground mt-0.5 block">+{coinsEarned} Coins</span>
           </div>
         </div>
 
@@ -175,7 +177,7 @@ export const CelebrationModal: React.FC<Props> = ({
               : 'rounded-2xl'
           }`}
         >
-          {language === 'sw' ? 'ENDELEA' : 'CONTINUE'} ➔
+          {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
         </button>
       </motion.div>
     </div>

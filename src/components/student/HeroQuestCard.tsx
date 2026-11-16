@@ -5,6 +5,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
 import { Language, getSavedLanguage } from '../../utils/i18n.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { StarIcon, BoltIcon, ArrowRightIcon, SparklesIcon } from '../common/JifunoIcons.js';
 
 interface Props {
   mission: Mission;
@@ -47,17 +48,17 @@ export const HeroQuestCard: React.FC<Props> = ({
           {/* Metadata badges */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-reward text-foreground text-xs font-black shadow-sm">
-              <span>🌟</span>
+              <StarIcon size={14} className="inline mr-1" />
               <span>Active CBC Quest</span>
             </span>
 
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-dark/80 text-white text-xs font-bold border border-white/20">
-              <span>⏱️</span>
+              <SparklesIcon size={14} className="inline mr-1" />
               <span>About 5 min</span>
             </span>
 
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-dark/80 text-white text-xs font-bold border border-white/20">
-              <span>📍</span>
+              <SparklesIcon size={14} className="inline mr-1" />
               <span>{mission.characterName}’s Mission</span>
             </span>
           </div>
@@ -92,7 +93,7 @@ export const HeroQuestCard: React.FC<Props> = ({
           {/* Reward Preview */}
           <div className="flex items-center gap-3 text-xs font-bold pt-1">
             <span className="text-white/80">Quest Reward:</span>
-            <span className="text-white font-black">+{mission.xpReward} XP ⚡</span>
+            <span className="text-white font-black">+{mission.xpReward} XP</span>
             <span className="text-reward font-black">+{mission.coinReward} Coins 🪙</span>
           </div>
         </div>
@@ -107,7 +108,7 @@ export const HeroQuestCard: React.FC<Props> = ({
             }}
             whileHover={reducedMotion ? {} : { scale: 1.04 }}
             whileTap={reducedMotion ? {} : { scale: 0.95 }}
-            className={`group relative overflow-hidden px-8 py-4 bg-cta hover:opacity-95 text-on-cta font-black text-base md:text-lg tracking-wide shadow-xl cursor-pointer flex items-center gap-2.5 transition-all min-h-[56px] ${
+            className={`btn-breathing-glow group relative overflow-hidden px-8 py-4 bg-cta hover:opacity-95 text-on-cta font-black text-base md:text-lg tracking-wide shadow-xl cursor-pointer flex items-center gap-2.5 transition-all min-h-[56px] ${
               gradeUI.isGrade5
                 ? 'rounded-[12px] border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]'
                 : gradeUI.isGrade6
@@ -116,7 +117,7 @@ export const HeroQuestCard: React.FC<Props> = ({
             }`}
           >
             <span>{language === 'sw' ? 'ENDELEA NA SAFARI' : 'CONTINUE MISSION'}</span>
-            <span className="group-hover:translate-x-1 transition-transform">🚀</span>
+            <ArrowRightIcon size={18} className="group-hover:translate-x-1 transition-transform inline" />
           </motion.button>
           <span className="text-[11px] text-white/80 font-bold mt-2">
             Pick up right where you left off!

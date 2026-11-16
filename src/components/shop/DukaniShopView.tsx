@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { StudentProfile } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
+import { CoinIcon, HeartIcon, ShieldIcon, LightbulbIcon, TrophyIcon } from '../common/JifunoIcons.js';
+import { staggerContainerVariants, staggerItemVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
+import { useReducedMotionPreference } from '../../utils/motion.js';
 import { useGradeUI } from '../../utils/themeManager.js';
 
 interface Props {
@@ -27,6 +30,7 @@ export const DukaniShopView: React.FC<Props> = ({
   onStudentUpdated,
   language = 'en'
 }) => {
+  const reducedMotion = useReducedMotionPreference();
   const [purchaseMsg, setPurchaseMsg] = useState<string | null>(null);
   const gradeUI = useGradeUI();
 
@@ -37,7 +41,7 @@ export const DukaniShopView: React.FC<Props> = ({
       titleSw: 'Jaza Nishati (Mioyo 5)',
       descriptionEn: 'Refill all 5 learning hearts instantly so you can keep practicing without waiting.',
       descriptionSw: 'Pata mioyo yote 5 mara moja uendelee na masomo bila kukwama.',
-      icon: '❤️',
+      icon: 'HEART',
       cost: 20,
       category: 'HEARTS',
       action: () => ({ hearts: 5 })
@@ -48,7 +52,7 @@ export const DukaniShopView: React.FC<Props> = ({
       titleSw: 'Kizuia Mfululizo',
       descriptionEn: 'Protects your streak flame if you miss practice for one day.',
       descriptionSw: 'Inalinda moto wako wa mfululizo usizime ukikosa kusoma kwa siku moja.',
-      icon: '❄️',
+      icon: 'SHIELD',
       cost: 50,
       category: 'STREAK',
       action: () => ({ streakFrozen: true })
@@ -59,7 +63,7 @@ export const DukaniShopView: React.FC<Props> = ({
       titleSw: 'Vidokezo 5 vya Rafiki',
       descriptionEn: 'Ask Rafiki for worked steps whenever a question gets tricky.',
       descriptionSw: 'Pata vidokezo vya hatua za kufanya swali likiwa gumu.',
-      icon: '💡',
+      icon: 'HINT',
       cost: 15,
       category: 'POWER',
       action: () => ({})
@@ -70,7 +74,7 @@ export const DukaniShopView: React.FC<Props> = ({
       titleSw: 'Cheo cha Bingwa wa Savanna',
       descriptionEn: 'Display the legendary Savanna Champion badge on your profile.',
       descriptionSw: 'Onyesha beji ya hadhi ya Bingwa wa Savanna kwenye wasifu wako.',
-      icon: '🦁',
+      icon: 'TITLE',
       cost: 80,
       category: 'TITLE',
       action: () => ({ equippedTitle: 'Savanna Champion' })
@@ -160,22 +164,25 @@ export const DukaniShopView: React.FC<Props> = ({
       )}
 
       {/* Shop Items Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {ITEMS.map(item => {
           const canAfford = student.coins >= item.cost;
           const isFullHearts = item.category === 'HEARTS' && student.hearts >= student.maxHearts;
           const isStreakActive = item.category === 'STREAK' && student.streakFrozen;
 
           return (
-            <div
+            <motion.div
               key={item.id}
+              variants={staggerItemVariants}
+              custom={reducedMotion}
+              whileTap={tapSpringFeedback(reducedMotion).whileTap}
               className={`p-5 bg-card border-2 flex flex-col justify-between gap-4 ${cardBorderClass}`}
             >
               <div className="flex items-start gap-4">
                 <div className={`w-14 h-14 bg-surface border-2 border-line flex items-center justify-center text-3xl shrink-0 ${
                   gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
                 }`}>
-                  {item.icon}
+                  {item.icon === "HEART" ? <HeartIcon state="full" size={32} /> : item.icon === "SHIELD" ? <ShieldIcon size={32} /> : item.icon === "HINT" ? <LightbulbIcon size={32} /> : <TrophyIcon size={32} />}
                 </div>
                 <div>
                   <h4 className="text-sm font-black text-foreground">
@@ -189,7 +196,7 @@ export const DukaniShopView: React.FC<Props> = ({
 
               <div className="flex items-center justify-between pt-2 border-t border-line">
                 <div className="flex items-center gap-1.5 text-xs font-black text-foreground">
-                  <span>🪙</span>
+                  <CoinIcon size={16} />
                   <span>{item.cost} Coins</span>
                 </div>
 
@@ -212,18 +219,18 @@ export const DukaniShopView: React.FC<Props> = ({
                   }`}
                 >
                   {isFullHearts
-                    ? 'Full Hearts ❤️'
+                    ? 'Full Hearts'
                     : isStreakActive
-                    ? 'Protected ❄️'
+                    ? 'Protected'
                     : canAfford
                     ? (language === 'sw' ? 'Nunua' : 'Buy Now')
                     : 'Need Coins'}
                 </button>
               </div>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </div>
   );
 };

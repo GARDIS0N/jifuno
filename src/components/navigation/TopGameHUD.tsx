@@ -5,6 +5,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { StreakFlame } from '../common/StreakFlame.js';
 
 import { JifunoLogo } from '../common/JifunoLogo.js';
+import { HeartIcon, FlameIcon, ParentFamilyIcon, ArrowRightIcon, SparklesIcon } from '../common/JifunoIcons.js';
 
 interface Props {
   student: StudentProfile;
@@ -106,7 +107,7 @@ export const TopGameHUD: React.FC<Props> = ({
               }`}
               aria-label={`Hearts: ${student.hearts} of ${student.maxHearts}. Tap for info.`}
             >
-              <span className="text-sm sm:text-base select-none">❤️</span>
+              <HeartIcon state={student.hearts > 0 ? "full" : "empty"} size={18} />
               <span className="text-xs sm:text-sm font-black text-error-soft-text">
                 {student.hearts}/{student.maxHearts}
               </span>
@@ -123,7 +124,7 @@ export const TopGameHUD: React.FC<Props> = ({
                 className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-surface border border-border hover:border-primary/50 text-muted-foreground hover:text-foreground font-bold text-xs cursor-pointer shadow-sm transition-all active:scale-95"
                 title="Parent & Teacher Area"
               >
-                <span>👨‍👩‍👧</span>
+                <ParentFamilyIcon size={16} className="inline" />
                 <span className="hidden sm:inline">Parent</span>
               </button>
             )}
@@ -165,8 +166,8 @@ export const TopGameHUD: React.FC<Props> = ({
             >
               {activeExplainer === 'STREAK' && (
                 <>
-                  <div className="w-16 h-16 mx-auto rounded-3xl bg-reward border-2 border-line flex items-center justify-center text-4xl shadow-lg">
-                    🔥
+                  <div className="w-16 h-16 mx-auto rounded-3xl bg-reward border-2 border-line flex items-center justify-center shadow-lg">
+                    <FlameIcon size={36} color="#FF5A1F" />
                   </div>
                   <div>
                     <h3 className="text-lg font-black text-foreground">
@@ -207,15 +208,15 @@ export const TopGameHUD: React.FC<Props> = ({
                     onClick={() => setActiveExplainer(null)}
                     className="w-full py-3.5 rounded-2xl bg-cta text-on-cta font-black text-sm transition-all cursor-pointer shadow-md min-h-[48px]"
                   >
-                    {language === 'sw' ? 'ENDELEA NA MAZOEZI' : 'KEEP IT GOING ➔'}
+                    {language === 'sw' ? 'ENDELEA NA MAZOEZI' : 'KEEP IT GOING'}
                   </button>
                 </>
               )}
 
               {activeExplainer === 'HEARTS' && (
                 <>
-                  <div className="w-16 h-16 mx-auto rounded-3xl bg-error border-2 border-line flex items-center justify-center text-4xl shadow-lg text-white">
-                    ❤️
+                  <div className="w-16 h-16 mx-auto rounded-3xl bg-error border-2 border-line flex items-center justify-center shadow-lg text-white">
+                    <HeartIcon state="full" size={36} color="#FFFFFF" />
                   </div>
                   <div>
                     <h3 className="text-lg font-black text-foreground">
@@ -241,7 +242,7 @@ export const TopGameHUD: React.FC<Props> = ({
                         className="w-full py-3.5 rounded-2xl bg-error hover:opacity-90 text-white font-black text-sm transition-all cursor-pointer shadow-md flex items-center justify-center gap-1.5 min-h-[48px]"
                       >
                         <span>{language === 'sw' ? 'FANYA MAZOEZI KUJAZA MIOYO' : 'PRACTICE TO REFILL HEARTS'}</span>
-                        <span>🎯</span>
+                        <SparklesIcon size={16} className="inline text-white" />
                       </button>
                     )}
                     {onOpenShop && (
@@ -254,7 +255,7 @@ export const TopGameHUD: React.FC<Props> = ({
                         className="w-full py-3 rounded-2xl bg-card border-2 border-line text-foreground font-black text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
                       >
                         <span>{language === 'sw' ? 'TEMBELEA DUKANI' : 'VISIT DUKANI'}</span>
-                        <span>🏬</span>
+                        <SparklesIcon size={16} className="inline text-reward" />
                       </button>
                     )}
                     <button

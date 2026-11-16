@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
+import { FlameIcon, GemIcon, BoltIcon, ShieldIcon, CloseIcon } from './JifunoIcons.js';
 
 interface Props {
   streakDays: number;
@@ -19,7 +20,7 @@ export function getStreakTier(days: number): {
     return {
       tierName: 'CBE Legend',
       swahiliTitle: 'Gwiji la Elimu',
-      flameIcon: '💎',
+      flameIcon: 'GEM',
       badgeClass: 'bg-cyan-950 border-cyan-400 text-cyan-200',
       glowColor: 'rgba(6, 182, 212, 0.4)'
     };
@@ -28,7 +29,7 @@ export function getStreakTier(days: number): {
     return {
       tierName: 'Mara Pathfinder',
       swahiliTitle: 'Shujaa wa Mfululizo',
-      flameIcon: '⚡',
+      flameIcon: 'BOLT',
       badgeClass: 'bg-purple-950 border-purple-400 text-purple-200',
       glowColor: 'rgba(168, 85, 247, 0.4)'
     };
@@ -37,7 +38,7 @@ export function getStreakTier(days: number): {
     return {
       tierName: 'Simba Flame',
       swahiliTitle: 'Moto wa Simba',
-      flameIcon: '🔥',
+      flameIcon: 'FLAME',
       badgeClass: 'bg-amber-950 border-amber-400 text-amber-200',
       glowColor: 'rgba(251, 191, 36, 0.4)'
     };
@@ -46,7 +47,7 @@ export function getStreakTier(days: number): {
     return {
       tierName: 'Rising Spark',
       swahiliTitle: 'Cheche Inayowaka',
-      flameIcon: '🔥',
+      flameIcon: 'FLAME',
       badgeClass: 'bg-orange-950 border-orange-400 text-orange-200',
       glowColor: 'rgba(249, 115, 22, 0.3)'
     };
@@ -54,7 +55,7 @@ export function getStreakTier(days: number): {
   return {
     tierName: 'Safari Starter',
     swahiliTitle: 'Mwanzo wa Safari',
-    flameIcon: '🔥',
+    flameIcon: 'FLAME',
     badgeClass: 'bg-amber-950/60 border-amber-600/50 text-amber-300',
     glowColor: 'rgba(245, 158, 11, 0.2)'
   };
@@ -103,12 +104,12 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
           }}
           className="inline-block text-sm"
         >
-          {tier.flameIcon}
+          {tier.flameIcon === "GEM" ? <GemIcon size={18} /> : tier.flameIcon === "BOLT" ? <BoltIcon size={18} /> : <FlameIcon size={18} />}
         </motion.span>
 
         <span>{streakDays} Day Streak</span>
 
-        {streakFrozen && <span title="Streak Freeze Active">🛡️</span>}
+        {streakFrozen && <span title="Streak Freeze Active"><ShieldIcon size={16} className="inline ml-1" /></span>}
       </button>
 
       {/* Week Calendar Popover */}
@@ -127,7 +128,7 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
                   {tier.swahiliTitle}
                 </span>
                 <h4 className="text-sm font-black text-foreground flex items-center gap-1">
-                  <span>{tier.flameIcon}</span>
+                  <span>{tier.flameIcon === "GEM" ? <GemIcon size={18} /> : tier.flameIcon === "BOLT" ? <BoltIcon size={18} /> : <FlameIcon size={18} />}</span>
                   <span>{streakDays} Days on Fire!</span>
                 </h4>
               </div>
@@ -136,7 +137,7 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
                 onClick={() => setShowCalendar(false)}
                 className="text-muted-foreground hover:text-foreground font-bold text-sm"
               >
-                ✕
+                <CloseIcon size={16} />
               </button>
             </div>
 
@@ -152,7 +153,7 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
                         : 'bg-surface border-line text-muted-foreground'
                     }`}
                   >
-                    {day.completed ? '🔥' : '·'}
+                    {day.completed ? <FlameIcon size={16} /> : "·"}
                   </div>
                 </div>
               ))}
@@ -164,7 +165,7 @@ export const StreakFlame: React.FC<Props> = ({ streakDays, streakFrozen = false 
 
             {streakFrozen ? (
               <div className="p-2 rounded-xl bg-surface border border-line text-[11px] text-primary font-bold flex items-center gap-2">
-                <span>🛡️</span>
+                <ShieldIcon size={16} className="inline" />
                 <span>Streak Freeze equipped for tomorrow!</span>
               </div>
             ) : (

@@ -1,3 +1,4 @@
+import { BoltIcon, FlameIcon, HeartIcon, CheckIcon, CloseIcon, ParentFamilyIcon, ShieldIcon, SparklesIcon, MedalIcon, SpeakerIcon, SpeakerMuteIcon } from '../common/JifunoIcons.js';
 import React, { useState } from 'react';
 import { StudentProfile, Grade, User } from '../../types/cbe.js';
 import { getAvatar, AVATARS } from '../../utils/avatars.js';
@@ -262,7 +263,7 @@ export const MeProfileView: React.FC<Props> = ({
             </div>
 
             <p className={`text-xs font-bold ${isG6 ? 'text-[#4B3FC4] font-extrabold' : isG5 ? 'text-[#5A48D8] font-black uppercase' : isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#4F35C2]' : 'text-amber-400'}`}>
-              🏅 {student.equippedTitle || (isG6 ? 'CBC ACADEMY SCHOLAR' : isG5 ? 'ARCADE MASTER' : 'Savanna Explorer')}
+              {student.equippedTitle || (isG6 ? 'CBC ACADEMY SCHOLAR' : isG5 ? 'ARCADE MASTER' : 'Savanna Explorer')}
             </p>
 
             <p className={`text-xs ${isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-gray-400'}`}>
@@ -286,7 +287,7 @@ export const MeProfileView: React.FC<Props> = ({
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
             : 'rounded-3xl border-2 bg-emerald-950/40 border-emerald-600/50'
         }`}>
-          <span className="text-2xl block">⚡</span>
+          <BoltIcon size={24} className="inline text-reward" />
           <span className={`text-xl sm:text-2xl font-black block tabular-nums ${
             isG6 ? 'text-[#4B3FC4] font-extrabold' : isG5 ? 'text-[#5A48D8]' : isG3 ? 'text-[#17B890]' : isG4 ? 'text-[#4F35C2]' : 'text-emerald-400'
           }`}>
@@ -346,7 +347,7 @@ export const MeProfileView: React.FC<Props> = ({
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
             : 'rounded-3xl border-2 bg-amber-950/40 border-amber-600/50'
         }`}>
-          <span className="text-2xl block">🔥</span>
+          <FlameIcon size={24} className="inline text-[#FF5A1F]" />
           <span className={`text-xl sm:text-2xl font-black block tabular-nums ${
             isG6 ? 'text-[#F2B705] font-extrabold' : isG5 ? 'text-[#E9442F]' : isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-amber-400'
           }`}>
@@ -372,7 +373,7 @@ export const MeProfileView: React.FC<Props> = ({
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
             : 'rounded-3xl border-2 bg-rose-950/40 border-rose-600/50'
         }`}>
-          <span className="text-2xl block">❤️</span>
+          <HeartIcon state="full" size={24} />
           <span className={`text-xl sm:text-2xl font-black block tabular-nums ${
             isG6 ? 'text-[#D63A40] font-extrabold' : isG5 ? 'text-[#E9442F]' : isG3 ? 'text-[#FF4D6A]' : isG4 ? 'text-[#E8707A]' : 'text-rose-400'
           }`}>
@@ -681,7 +682,7 @@ export const MeProfileView: React.FC<Props> = ({
       }`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="text-2xl">👨‍👩‍👧</span>
+            <ParentFamilyIcon size={24} className="inline" />
             <div>
               <h3 className={`text-sm font-black ${isG6 ? 'text-[#161622] font-extrabold' : isG3 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>
                 {language === 'sw' ? 'Eneo la Wazazi na Walimu' : 'Parent & Teacher Area'}
@@ -741,7 +742,7 @@ export const MeProfileView: React.FC<Props> = ({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className="text-2xl">🦉</span>
+                <SparklesIcon size={24} className="inline text-reward" />
                 <div>
                   <span className={`text-xs font-black block ${
                     isG6 ? 'text-[#FF7A2F] group-hover:text-[#4A34E0]' : isG3 ? 'text-[#FF8A00] group-hover:text-[#5B2EFF]' : 'text-amber-300 group-hover:text-amber-200'
@@ -959,7 +960,7 @@ export const MeProfileView: React.FC<Props> = ({
                   : 'rounded-xl bg-slate-900 border border-emerald-700/80 text-gray-200 hover:border-emerald-400'
               }`}
             >
-              <span>{isMuted ? '🔇' : '🔊'}</span>
+              <span>{isMuted ? <SpeakerMuteIcon size={16} className="inline" /> : <SpeakerIcon size={16} className="inline" />}</span>
               <span>{isMuted ? 'Unmute' : 'Mute'}</span>
             </button>
           </div>
@@ -1047,7 +1048,7 @@ export const MeProfileView: React.FC<Props> = ({
       }`}>
         <div>
           <span className={`font-bold flex items-center gap-1.5 ${isG6 ? 'text-[#178F45] font-extrabold' : isG5 ? 'text-[#17B890] font-black' : isG3 ? 'text-[#17B890]' : 'text-emerald-400'}`}>
-            <span>🛡️</span>
+            <ShieldIcon size={16} className="inline" />
             <span>Child Privacy & Kenya Data Protection Act</span>
           </span>
           <p className="mt-1">
@@ -1106,12 +1107,12 @@ export const MeProfileView: React.FC<Props> = ({
               <div className="p-3 rounded-xl bg-rose-950/60 border border-rose-500/60 space-y-2.5 animate-fade-in">
                 {deleteSuccess ? (
                   <p className="text-emerald-300 font-bold text-xs text-center">
-                    ✅ {language === 'sw' ? 'Data yako imefutwa kabisa.' : 'Your learning data has been permanently deleted.'}
+                    {language === 'sw' ? 'Data yako imefutwa kabisa.' : 'Your learning data has been permanently deleted.'}
                   </p>
                 ) : (
                   <>
                     <p className="text-rose-200 font-bold text-[11px]">
-                      ⚠️ {language === 'sw'
+                      {language === 'sw'
                         ? 'Una uhakika unataka kufuta kabisa masomo yote, alama, na historia yako? Hatua hii haiwezi kutenguliwa.'
                         : 'Are you sure you want to permanently delete all your quiz attempts, review schedule, and learning progress? This action cannot be undone.'}
                     </p>
@@ -1156,7 +1157,7 @@ export const MeProfileView: React.FC<Props> = ({
               : 'rounded-2xl bg-slate-900 hover:bg-slate-800 border border-emerald-800 text-gray-300'
           }`}
         >
-          👨‍👩‍👧 Switch Role / Parent Zone
+          Switch Role / Parent Zone
         </button>
 
         <button
@@ -1172,7 +1173,7 @@ export const MeProfileView: React.FC<Props> = ({
               : 'rounded-2xl bg-rose-950/40 hover:bg-rose-950/80 border border-rose-800/80 text-rose-300'
           }`}
         >
-          🚪 Sign Out
+          Sign Out
         </button>
       </div>
     </div>
