@@ -25,7 +25,8 @@ import {
 import { getPlacementQuestionsForGrade } from '../../services/placementQuestions.js';
 import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { trackEvent } from '../../services/analytics.js';
-import { evaluateAnswer, getCorrectOptionId } from '../../utils/answerValidation.js';
+import { evaluateAnswer, getCorrectOptionId, resolveCorrectAnswerText } from '../../utils/answerValidation.js';
+import { AnswerFeedback } from '../common/AnswerFeedback.js';
 import { QuizSkeleton } from '../common/Skeletons.js';
 import { onboardingSlideVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
 import { SparklesIcon, CheckIcon, StarIcon, ArrowRightIcon, CoinIcon } from '../common/JifunoIcons.js';
@@ -1479,6 +1480,24 @@ export const OnboardingFlow: React.FC<Props> = ({
                       );
                     })}
                   </div>
+
+                  {/* Post-Answer Feedback Card with Mascot Reaction */}
+                  {isAnswerChecked && (
+                    <AnswerFeedback
+                      isCorrect={Boolean(isOptionCorrect)}
+                      correctAnswerText={resolveCorrectAnswerText(placementQuestions[currentQIndex])}
+                      explanation={
+                        language === 'sw' && placementQuestions[currentQIndex].swahiliExplanation
+                          ? placementQuestions[currentQIndex].swahiliExplanation
+                          : placementQuestions[currentQIndex].explanation
+                      }
+                      language={language}
+                      gradeNum={gradeNum}
+                      xpAmount={null}
+                      showMascot={true}
+                      variant="card"
+                    />
+                  )}
 
                   {/* Action Bar */}
                   <div className="pt-2">

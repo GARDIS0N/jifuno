@@ -18,6 +18,7 @@ import { KenyanAvatar } from '../illustrations/KenyanAvatars.js';
 import { HUDHeart } from '../illustrations/GameBadges.js';
 import { QuizSkeleton } from '../common/Skeletons.js';
 import { CheckIcon, CloseIcon, StarIcon, TrophyIcon, FlameIcon, BoltIcon, CoinIcon, SparklesIcon, LightbulbIcon, ArrowRightIcon, SpeakerIcon, SpeakerMuteIcon, CelebrationBurst, HeartIcon } from '../common/JifunoIcons.js';
+import { AnswerFeedback } from '../common/AnswerFeedback.js';
 import { prefetchNextQuest } from '../../utils/perfCache.js';
 
 
@@ -1119,98 +1120,19 @@ export const DuolingoLessonModal: React.FC<Props> = ({
           <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Feedback Message */}
             {answerSubmitted ? (
-              <motion.div
-                animate={
-                  gradeUI.isGrade3 && !isCurrentCorrect
-                    ? { x: [-6, 6, -4, 4, -2, 2, 0] }
-                    : undefined
+              <AnswerFeedback
+                isCorrect={Boolean(isCurrentCorrect)}
+                correctAnswerText={getCorrectAnswerLabel(currentQ)}
+                explanation={
+                  language === 'sw' && currentQ?.swahiliExplanation
+                    ? currentQ.swahiliExplanation
+                    : currentQ?.explanation
                 }
-                transition={{ duration: 0.4 }}
-                className="flex items-start gap-3.5 w-full sm:w-auto"
-              >
-                {isCurrentCorrect ? (
-                  <motion.div
-                    initial={{ scale: 0.5, rotate: -20 }}
-                    animate={{ scale: [0.5, 1.25, 1], rotate: [-20, 15, 0] }}
-                    transition={{ type: 'spring', damping: 12, stiffness: 200 }}
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg font-black relative overflow-hidden ${
-                      gradeUI.isGrade5
-                        ? 'bg-[#0D0D0D] text-[#F5C437] border-2 border-white rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
-                        : gradeUI.isGrade3
-                        ? 'bg-[#1FA85A] text-white'
-                        : gradeUI.isGrade4
-                        ? 'bg-[#1E9E52] text-white'
-                        : gradeUI.isGrade6
-                        ? 'bg-[#178F45] text-white rounded-[14px]'
-                        : 'bg-emerald-400 text-slate-950'
-                    }`}
-                  >
-                    <CheckIcon size={24} color="#FFFFFF" animated />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    initial={{ scale: 0.8 }}
-                    animate={{ scale: [0.8, 1.08, 1] }}
-                    transition={{ duration: 0.3 }}
-                    className={`w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 shadow-lg font-black ${
-                      gradeUI.isGrade5
-                        ? 'bg-[#0D0D0D] text-white border-2 border-white rounded-[14px] shadow-[3px_3px_0_#0D0D0D]'
-                        : gradeUI.isGrade3
-                        ? 'bg-[#FF8A1F] text-[#1A1A2E]'
-                        : gradeUI.isGrade4
-                        ? 'bg-[#D92D45] text-white'
-                        : gradeUI.isGrade6
-                        ? 'bg-[#D63A40] text-white rounded-[14px]'
-                        : 'bg-amber-500 text-slate-950'
-                    }`}
-                  >
-                    <LightbulbIcon size={24} color="#FFFFFF" />
-                  </motion.div>
-                )}
-
-                <div className="text-left space-y-1.5">
-                  {isCurrentCorrect ? (
-                    <>
-                      <div className="flex items-center gap-2">
-                        <h4 className={`text-lg sm:text-xl font-black ${
-                          gradeUI.isGrade5 ? 'text-white uppercase' : gradeUI.isGrade3 ? 'text-[#1FA85A]' : gradeUI.isGrade4 ? 'text-[#1E9E52]' : gradeUI.isGrade6 ? 'text-[#178F45]' : 'text-[#00A84F]'
-                        }`}>
-                          Hongera!
-                        </h4>
-                        <span className="text-base">🎉</span>
-                      </div>
-                      <p className={`text-sm sm:text-base font-medium leading-snug ${
-                        gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'
-                      }`}>
-                        {getFirstSentence(currentQ?.explanation) || (language === 'sw' ? 'Umefanya vizuri sana! Endelea hivi!' : 'Great job! You found the right solution!')}
-                      </p>
-                      <p className={`text-xs font-bold ${
-                        gradeUI.isGrade5 ? 'text-[#F5C437] font-black' : gradeUI.isGrade3 ? 'text-[#5B3FD9]' : gradeUI.isGrade4 ? 'text-[#4F35C2]' : gradeUI.isGrade6 ? 'text-[#4B3FC4]' : 'text-[#5B2EFF]'
-                      }`}>
-                        +10 XP
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <h4 className={`text-lg sm:text-xl font-black ${
-                        gradeUI.isGrade5 ? 'text-white uppercase' : gradeUI.isGrade3 ? 'text-[#FF8A1F]' : gradeUI.isGrade4 ? 'text-[#D92D45]' : gradeUI.isGrade6 ? 'text-[#D63A40]' : 'text-[#E0143C]'
-                      }`}>
-                        {language === 'sw' ? ENCOURAGING_WRONG_SW : ENCOURAGING_WRONG_EN}
-                      </h4>
-                      <p className={`text-base sm:text-lg font-bold ${
-                        gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'
-                      }`}>
-                        {language === 'sw' ? 'Jibu Sahihi' : 'Correct Answer'}: {getCorrectAnswerLabel(currentQ)}
-                      </p>
-                      <p className={`text-xs sm:text-sm font-medium leading-relaxed max-w-md ${
-                        gradeUI.isGrade5 ? 'text-white/90' : 'text-[#6B6488]'
-                      }`}>
-                        {getFirstSentence(currentQ?.explanation) || (language === 'sw' ? 'Kumbuka dokezo na jaribu tena mwishoni mwa somo.' : 'Think about the clues and try again at the end of the lesson.')}
-                      </p>
-                    </>
-                  )}
-                </div>
-              </motion.div>
+                language={language}
+                gradeNum={gradeUI.grade}
+                xpAmount={Math.max(5, Math.round(xpReward / Math.max(1, totalInitialCount)))}
+                variant="drawer"
+              />
             ) : (
               <div className={`hidden sm:block text-xs sm:text-sm font-bold ${
                 gradeUI.isGrade5 ? 'text-[#1A1A1A]' : 'text-[#3D3D5C]'
