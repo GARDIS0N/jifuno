@@ -517,9 +517,12 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         </div>
       </div>
 
-      {/* 2. Main Question Body (One question per screen, big tap targets) */}
-      <div className="flex-1 overflow-y-auto px-4 md:px-6 pt-3 pb-8 flex flex-col items-center justify-start">
-        <div className="w-full max-w-2xl mx-auto space-y-4">
+      {/* 2. Main Question Body (One question per screen, big tap targets, centered max-w-[720px] column) */}
+      <div
+        className="flex-1 overflow-y-auto px-4 md:px-6 pt-3 pb-8 flex flex-col items-center justify-start"
+        style={{ scrollbarGutter: 'stable' }}
+      >
+        <div className="w-full max-w-[720px] mx-auto space-y-4">
           {loading ? (
             <div className="w-full py-4"><QuizSkeleton /></div>
           ) : isComplete ? (
@@ -972,7 +975,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 <button
                   type="button"
                   onClick={handleReadAloud}
-                  className={`flex items-center gap-2.5 px-5 py-3.5 rounded-2xl border-2 font-bold text-base transition-all cursor-pointer min-h-[56px] ${
+                  className={`flex items-center gap-2 px-3.5 sm:px-5 py-3.5 rounded-2xl border-2 font-bold text-sm sm:text-base transition-all cursor-pointer min-h-[56px] whitespace-nowrap ${
                     gradeUI.isGrade5
                       ? isSpeaking
                         ? 'bg-[#6B4DFF] text-white border-[3px] border-[#0D0D0D] rounded-[14px] shadow-[4px_4px_0_#0D0D0D] animate-pulse ring-2 ring-[#6B4DFF]/40'
@@ -1004,7 +1007,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   type="button"
                   onClick={handleUseHint}
                   disabled={answerSubmitted || Boolean(activeHint)}
-                  className={`flex items-center gap-2 px-5 py-3.5 border-2 font-black text-base transition-all min-h-[56px] ${
+                  className={`flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-3.5 border-2 font-black text-sm sm:text-base transition-all min-h-[56px] whitespace-nowrap ${
                     gradeUI.isGrade5
                       ? answerSubmitted || Boolean(activeHint)
                         ? 'bg-[#3A3A4D] border-[3px] border-[#0D0D0D] text-gray-400 cursor-not-allowed opacity-60 rounded-[14px]'
@@ -1015,8 +1018,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   }`}
                   title={answerSubmitted || Boolean(activeHint) ? 'Hint unavailable or already used' : 'Spend 1 Coin for a hint'}
                 >
-                  <LightbulbIcon size={20} className="inline text-reward" />
-                  <span className="inline-flex items-center gap-1">
+                  <LightbulbIcon size={20} className="inline shrink-0 text-reward" />
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
                     <span>{language === 'sw' ? 'Dokezo (1' : 'Hint (1'}</span>
                     <CoinIcon size={16} />
                     <span>{language === 'sw' ? 'Sarafu)' : 'Coin)'}</span>
@@ -1117,7 +1120,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               : 'bg-slate-950 border-slate-900'
           }`}
         >
-          <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="max-w-[720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             {/* Feedback Message */}
             {answerSubmitted ? (
               <AnswerFeedback

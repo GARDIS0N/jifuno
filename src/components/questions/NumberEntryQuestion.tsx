@@ -72,9 +72,9 @@ export const NumberEntryQuestion: React.FC<Props> = ({
         </h3>
       </div>
 
-      {/* Number Display Input */}
-      <div className="flex flex-col items-center justify-center gap-3">
-        <div className="relative w-full max-w-sm">
+      {/* Number Display Input & Centered Keypad */}
+      <div className="w-full flex flex-col items-center justify-center gap-3">
+        <div className="relative w-full max-w-sm mx-auto">
           <input
             type="number"
             inputMode="numeric"
@@ -83,7 +83,7 @@ export const NumberEntryQuestion: React.FC<Props> = ({
             onChange={handleChange}
             disabled={disabled}
             placeholder="0"
-            className="w-full text-center text-3xl font-black py-4 px-6 rounded-3xl bg-card border-2 border-primary focus:border-cta focus:ring-4 focus:ring-primary/20 text-foreground outline-none tracking-wider placeholder:text-muted-foreground transition-all shadow-sm"
+            className="w-full text-center text-3xl font-black py-4 px-6 rounded-3xl bg-card border-2 border-primary focus:border-cta focus:ring-4 focus:ring-primary/20 text-foreground outline-none tracking-wider placeholder:text-muted-foreground transition-all shadow-sm min-h-[64px]"
           />
           {unit && (
             <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black uppercase tracking-wider text-foreground bg-surface px-2.5 py-1 rounded-xl border border-line">
@@ -92,8 +92,8 @@ export const NumberEntryQuestion: React.FC<Props> = ({
           )}
         </div>
 
-        {/* Friendly Kid On-Screen Numeric Keypad for low-end mobile touch */}
-        <div className="grid grid-cols-3 gap-2.5 w-full max-w-sm pt-2">
+        {/* Friendly Kid On-Screen Numeric Keypad for low-end mobile touch (Centered under display, 56px min tap targets) */}
+        <div className="grid grid-cols-3 gap-2.5 w-full max-w-sm mx-auto pt-2">
           {['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'].map(k => {
             const isAction = k === 'C' || k === '⌫';
             return (

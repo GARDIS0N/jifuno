@@ -664,15 +664,26 @@ export const OnboardingFlow: React.FC<Props> = ({
   }
 
   return (
-    <div className="w-full min-h-screen bg-background text-foreground flex flex-col justify-between p-4 sm:p-6 max-w-md mx-auto select-none safe-area-pt safe-area-pb transition-colors duration-400">
-      {/* Immersive Circular Color Wipe Ripple on Grade Selection */}
-      <CircularColorWipe
-        active={Boolean(wipeState?.active)}
-        x={wipeState?.x ?? 0}
-        y={wipeState?.y ?? 0}
-        color={wipeState?.color ?? '#5B3FD9'}
-        onComplete={() => setWipeState(null)}
-      />
+    <div className="w-full min-h-screen bg-background text-foreground flex flex-col items-center justify-center md:py-8 md:px-6 select-none safe-area-pt safe-area-pb transition-colors duration-400">
+      <div
+        className={`w-full max-w-md mx-auto min-h-screen md:min-h-[680px] flex flex-col justify-between p-4 sm:p-6 transition-all ${
+          gradeNum === '3'
+            ? 'md:rounded-[32px] md:bg-[#FFD84D] md:border-4 md:border-[#FFC21A] md:shadow-2xl'
+            : gradeNum === '4'
+            ? 'md:rounded-[28px] md:bg-[#3A27B0] md:border-2 md:border-[#6A4DFF] md:shadow-2xl'
+            : gradeNum === '5'
+            ? 'md:rounded-[20px] md:bg-[#14123A] md:border-[3px] md:border-[#0D0D0D] md:shadow-[8px_8px_0_#0D0D0D]'
+            : 'md:rounded-[24px] md:bg-[#E3DEFF] md:border md:border-[#D6D6E2] md:shadow-xl'
+        }`}
+      >
+        {/* Immersive Circular Color Wipe Ripple on Grade Selection */}
+        <CircularColorWipe
+          active={Boolean(wipeState?.active)}
+          x={wipeState?.x ?? 0}
+          y={wipeState?.y ?? 0}
+          color={wipeState?.color ?? '#5B3FD9'}
+          onComplete={() => setWipeState(null)}
+        />
 
       {/* 1. Grade-Tailored Header with Back and Progress */}
       <GradeOnboardingHeader
@@ -2076,6 +2087,7 @@ export const OnboardingFlow: React.FC<Props> = ({
           )}
         </div>
       </footer>
+      </div>
     </div>
   );
 };

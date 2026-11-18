@@ -986,6 +986,25 @@ export function App() {
                 type="button"
                 onClick={() => {
                   sound.playClick();
+                  resetOnboarding();
+                  clearPersistedUserProfile();
+                  try {
+                    sessionStorage.removeItem('jifuno_guest_mode');
+                  } catch {}
+                  setCurrentUser(null);
+                  setStudentProfile(null);
+                  setSelectedGradeId('grade-3');
+                  applyGradeTheme('grade-3');
+                  setCurrentView('ONBOARDING');
+                }}
+                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+              >
+                New Learner Onboarding
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
                   setCurrentUser(DEFAULT_STUDENT_USER);
                   setStudentProfile(DEFAULT_STUDENT_PROFILE);
                   setCurrentView('DASHBOARD');
@@ -1043,6 +1062,25 @@ export function App() {
                 className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
               >
                 <LockIcon size={14} className="mr-1.5 inline text-amber-300" /> Admin Dashboard
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  resetOnboarding();
+                  clearPersistedUserProfile();
+                  try {
+                    sessionStorage.removeItem('jifuno_guest_mode');
+                  } catch {}
+                  setCurrentUser(null);
+                  setStudentProfile(null);
+                  setSelectedGradeId('grade-3');
+                  applyGradeTheme('grade-3');
+                  setCurrentView('ONBOARDING');
+                }}
+                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+              >
+                New Learner Onboarding
               </button>
               <button
                 type="button"
