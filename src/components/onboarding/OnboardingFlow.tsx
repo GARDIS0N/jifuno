@@ -25,7 +25,7 @@ import {
 import { getPlacementQuestionsForGrade } from '../../services/placementQuestions.js';
 import { getShuffledOptions } from '../../utils/optionShuffler.js';
 import { trackEvent } from '../../services/analytics.js';
-import { evaluateAnswer } from '../../utils/answerValidation.js';
+import { evaluateAnswer, getCorrectOptionId } from '../../utils/answerValidation.js';
 import { QuizSkeleton } from '../common/Skeletons.js';
 import { onboardingSlideVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
 import { SparklesIcon, CheckIcon, StarIcon, ArrowRightIcon } from '../common/JifunoIcons.js';
@@ -112,16 +112,7 @@ const GRADES = [
   }
 ];
 
-/**
- * Resolves the option ID that represents the correct answer for Quick Level Check feedback.
- */
-export function getCorrectOptionId(question?: Question | null): string | undefined {
-  if (!question) return undefined;
-  if (question.type === 'TRUE_FALSE') {
-    return question.correctBoolean ? 'opt-true' : 'opt-false';
-  }
-  return question.correctOptionId;
-}
+export { getCorrectOptionId };
 
 export const OnboardingFlow: React.FC<Props> = ({
   onCompleteOnboarding,
