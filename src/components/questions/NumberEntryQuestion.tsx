@@ -83,10 +83,10 @@ export const NumberEntryQuestion: React.FC<Props> = ({
             onChange={handleChange}
             disabled={disabled}
             placeholder="0"
-            className="w-full text-center text-3xl font-black py-4 px-6 rounded-3xl bg-slate-900 border-2 border-emerald-400 focus:border-emerald-300 focus:ring-4 focus:ring-emerald-500/20 text-white outline-none tracking-wider placeholder:text-gray-600 transition-all shadow-inner"
+            className="w-full text-center text-3xl font-black py-4 px-6 rounded-3xl bg-card border-2 border-primary focus:border-cta focus:ring-4 focus:ring-primary/20 text-foreground outline-none tracking-wider placeholder:text-muted-foreground transition-all shadow-sm"
           />
           {unit && (
-            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black uppercase tracking-wider text-emerald-300 bg-slate-800 px-2.5 py-1 rounded-xl border border-emerald-700">
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black uppercase tracking-wider text-foreground bg-surface px-2.5 py-1 rounded-xl border border-line">
               {unit}
             </span>
           )}
@@ -108,9 +108,9 @@ export const NumberEntryQuestion: React.FC<Props> = ({
                 }}
                 className={`py-4 rounded-2xl font-black text-xl transition-all select-none cursor-pointer active:scale-95 min-h-[56px] ${
                   isAction
-                    ? 'bg-slate-800 hover:bg-slate-700 text-amber-300 border-2 border-slate-600 shadow-md'
-                    : 'bg-slate-900/95 hover:bg-slate-800 text-white border-2 border-slate-700 shadow-md hover:border-emerald-400'
-                } disabled:opacity-50`}
+                    ? 'bg-surface hover:brightness-95 text-foreground border-2 border-line shadow-sm'
+                    : 'bg-card hover:bg-surface text-foreground border-2 border-line shadow-sm hover:border-primary'
+                } disabled:opacity-60`}
                 aria-label={k === 'C' ? 'Clear' : k === '⌫' ? 'Backspace' : `Number ${k}`}
               >
                 {k}

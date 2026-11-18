@@ -66,23 +66,23 @@ export const ListenChooseQuestion: React.FC<Props> = ({
       </div>
 
       {/* Audio Play Button Hero */}
-      <div className="flex flex-col items-center justify-center p-6 rounded-3xl bg-slate-900 border border-amber-900/50 space-y-3 text-center">
+      <div className="flex flex-col items-center justify-center p-6 rounded-3xl bg-card border-2 border-line space-y-3 text-center shadow-sm">
         <button
           type="button"
           onClick={handlePlayAudio}
-          className={`w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-xl transition-all cursor-pointer active:scale-95 ${
+          className={`w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-lg transition-all cursor-pointer active:scale-95 ${
             isPlaying
-              ? 'bg-amber-400 text-slate-950 ring-8 ring-amber-400/30 animate-pulse'
-              : 'bg-gradient-to-tr from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 shadow-amber-500/20'
+              ? 'bg-reward text-reward-foreground ring-8 ring-reward/30 animate-pulse'
+              : 'bg-reward hover:brightness-105 text-reward-foreground'
           }`}
           aria-label="Play spoken sentence"
         >
           {isPlaying ? '🔊' : '▶️'}
         </button>
-        <span className="text-xs font-bold text-amber-300">
+        <span className="text-xs font-black text-foreground">
           {isPlaying ? 'Listening carefully...' : 'Tap to Listen'}
         </span>
-        <span className="text-[10px] text-gray-400">
+        <span className="text-[11px] font-semibold text-muted-foreground">
           Pronunciation speed tuned for CBC learners
         </span>
       </div>
@@ -103,16 +103,16 @@ export const ListenChooseQuestion: React.FC<Props> = ({
               }}
               className={`w-full p-4 rounded-2xl border-2 text-left font-bold transition-all cursor-pointer flex items-center justify-between min-h-[56px] ${
                 isSelected
-                  ? 'border-amber-400 bg-amber-950 text-white shadow-xl shadow-amber-950/80 ring-2 ring-amber-400'
-                  : 'border-slate-700 bg-slate-900/95 text-white hover:border-amber-400 hover:bg-slate-800 shadow-md'
-              } disabled:opacity-50`}
+                  ? 'border-primary bg-primary-soft text-foreground shadow-md ring-2 ring-primary/40'
+                  : 'border-line bg-card text-foreground hover:border-primary hover:bg-surface shadow-sm'
+              } disabled:opacity-70`}
             >
-              <span className="text-lg font-bold text-white leading-snug">{opt.text}</span>
+              <span className="text-lg font-bold text-foreground leading-snug">{opt.text}</span>
               <div
                 className={`w-7 h-7 rounded-full flex items-center justify-center text-xs border shrink-0 ${
                   isSelected
-                    ? 'border-amber-300 bg-amber-400 text-slate-950 font-black'
-                    : 'border-slate-600 bg-slate-800 text-slate-400'
+                    ? 'border-primary bg-primary text-white font-black'
+                    : 'border-line bg-surface text-muted-foreground'
                 }`}
               >
                 {isSelected ? '✓' : ''}

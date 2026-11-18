@@ -93,7 +93,7 @@ export const OrderingQuestion: React.FC<Props> = ({
                 type="button"
                 disabled={disabled || idx === 0}
                 onClick={() => moveItem(idx, 'UP')}
-                className="w-10 h-10 rounded-xl bg-surface hover:bg-primary hover:text-white text-primary border border-line disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-surface hover:bg-primary hover:text-white text-primary border border-line disabled:bg-card disabled:text-muted-foreground disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
                 title="Move up"
                 aria-label="Move item up"
               >
@@ -103,7 +103,7 @@ export const OrderingQuestion: React.FC<Props> = ({
                 type="button"
                 disabled={disabled || idx === items.length - 1}
                 onClick={() => moveItem(idx, 'DOWN')}
-                className="w-10 h-10 rounded-xl bg-surface hover:bg-primary hover:text-white text-primary border border-line disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
+                className="w-10 h-10 rounded-xl bg-surface hover:bg-primary hover:text-white text-primary border border-line disabled:bg-card disabled:text-muted-foreground disabled:cursor-not-allowed flex items-center justify-center font-black text-base cursor-pointer"
                 title="Move down"
                 aria-label="Move item down"
               >

@@ -238,7 +238,7 @@ export const QuestionRenderer: React.FC<Props> = ({
               sound.playClick();
               onSubmitAnswer();
             }}
-            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/25 active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-[56px]"
+            className="w-full py-4 px-6 rounded-2xl bg-cta hover:opacity-95 text-on-cta font-black text-sm tracking-wide transition-all shadow-lg active:scale-[0.98] cursor-pointer disabled:bg-surface disabled:text-muted-foreground disabled:shadow-none disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-[56px]"
           >
             <span>{language === 'sw' ? 'WASILISHA JIBU' : 'CHECK ANSWER'}</span>
             <span>➔</span>

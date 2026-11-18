@@ -581,21 +581,29 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               )}
 
               <div>
-                <h2 className={`text-3xl font-black font-display ${gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'}`}>
+                <h2 className={`text-3xl font-black font-display ${gradeUI.isGrade4 || gradeUI.isGrade5 ? 'text-white' : 'text-[#1E1B4B]'}`}>
                   {language === 'sw' ? 'Hongera Sana!' : 'Lesson Complete!'}
                 </h2>
                 <p className={`text-sm font-bold mt-1 ${
-                  gradeUI.isGrade3 ? 'text-[#5B2EFF]' : gradeUI.isGrade4 ? 'text-[#FFC400]' : gradeUI.isGrade6 ? 'text-[#4A34E0]' : 'text-[#5B3FD9]'
+                  gradeUI.isGrade3 ? 'text-[#5B2EFF]' : gradeUI.isGrade4 ? 'text-[#FFC400]' : gradeUI.isGrade5 ? 'text-[#FFD60A]' : gradeUI.isGrade6 ? 'text-[#4A34E0]' : 'text-[#5B3FD9]'
                 }`}>
                   {questTitle}
                 </p>
               </div>
 
               {/* Star Rating */}
-              <div className="flex items-center justify-center gap-2 text-3xl">
+              <div className="flex items-center justify-center gap-3 text-3xl py-1 px-4 rounded-full bg-white/95 border border-line inline-flex mx-auto shadow-xs">
                 {[1, 2, 3].map(st => (
-                  <span key={st} className={st <= earnedStars ? (gradeUI.isGrade3 || gradeUI.isGrade4 || gradeUI.isGrade6 ? 'text-[#F2B705]' : 'text-amber-400') : 'text-gray-400 opacity-40'}>
-                    ⭐
+                  <span
+                    key={st}
+                    aria-label={st <= earnedStars ? `Star ${st} earned` : `Star ${st} not earned`}
+                    className={
+                      st <= earnedStars
+                        ? 'text-[#FF8A00]'
+                        : 'text-[#64748B]'
+                    }
+                  >
+                    ★
                   </span>
                 ))}
               </div>
@@ -1199,8 +1207,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 </div>
               </motion.div>
             ) : (
-              <div className={`hidden sm:block text-xs sm:text-sm font-medium ${
-                gradeUI.isGrade5 ? 'text-[#1A1A1A] font-bold' : 'text-[#6B6488]'
+              <div className={`hidden sm:block text-xs sm:text-sm font-bold ${
+                gradeUI.isGrade5 ? 'text-[#1A1A1A]' : 'text-[#3D3D5C]'
               }`}>
                 {language === 'sw' ? 'Chagua jibu kisha kagua' : 'Select an answer to continue'}
               </div>
@@ -1223,11 +1231,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                       ? isCurrentCorrect
                         ? 'rounded-[18px] bg-[#1E9E52] hover:bg-[#188c4b] text-white shadow-[0_10px_24px_rgba(30,158,82,0.22)]'
                         : 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                      : gradeUI.isGrade6
-                      ? 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
-                      : isCurrentCorrect
-                      ? 'rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-500/30'
-                      : 'rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-amber-500/30'
+                      : 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
                   }`}
                 >
                   {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
@@ -1241,22 +1245,18 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     gradeUI.isGrade5
                       ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
                         ? 'rounded-[14px] bg-[#FFD60A] hover:bg-[#FFC400] text-[#0D0D0D] font-black border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                        : 'rounded-[14px] bg-[#26225E] text-white/50 border-[3px] border-[#0D0D0D] cursor-not-allowed'
+                        : 'rounded-[14px] bg-[#E2E8F0] text-[#3A3A3A] border-[3px] border-[#0D0D0D] cursor-not-allowed'
                       : gradeUI.isGrade3
                       ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
                         ? 'rounded-full bg-[#5B2EFF] hover:bg-[#3A14C9] text-white shadow-lg shadow-[#5B2EFF]/30 cursor-pointer active:scale-95'
-                        : 'rounded-full bg-[#FFC21A] text-[#1A1A2E]/50 cursor-not-allowed'
+                        : 'rounded-full bg-[#E2CFAE] text-[#1A1A2E] cursor-not-allowed'
                       : gradeUI.isGrade4
                       ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
                         ? 'rounded-[18px] bg-[#FFC400] hover:bg-[#E5B220] text-[#1A1A2E] shadow-[0_10px_24px_rgba(255,196,0,0.3)] cursor-pointer active:scale-95'
-                        : 'rounded-[18px] bg-[#4F3CD0] text-white/50 cursor-not-allowed'
-                      : gradeUI.isGrade6
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-[14px] bg-[#4A34E0] hover:bg-[#2F1FB0] text-white shadow-sm cursor-pointer font-bold active:scale-98'
-                        : 'rounded-[14px] bg-[#CFC7FF] text-[#3F3F5C] border border-[#D6D6E2] cursor-not-allowed'
+                        : 'rounded-[18px] bg-[#4F3CD0] text-white/90 cursor-not-allowed'
                       : currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                      ? 'rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 cursor-pointer active:scale-95'
-                      : 'rounded-2xl bg-slate-800 text-gray-500 cursor-not-allowed opacity-60'
+                      ? 'rounded-[14px] bg-[#4A34E0] hover:bg-[#2F1FB0] text-white shadow-sm cursor-pointer font-bold active:scale-98'
+                      : 'rounded-[14px] bg-[#CFC7FF] text-[#3F3F5C] border border-[#D6D6E2] cursor-not-allowed'
                   }`}
                 >
                   {language === 'sw' ? 'KAGUA JIBU' : 'CHECK ANSWER'}

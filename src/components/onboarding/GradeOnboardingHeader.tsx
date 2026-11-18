@@ -74,10 +74,10 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               aria-valuemax={100}
               aria-valuenow={progressPercent}
               aria-label={language === 'sw' ? 'Maendeleo ya kuanza' : 'Setup progress'}
-              className="w-full bg-slate-800/80 h-3 rounded-full overflow-hidden p-0.5 border border-slate-700/60"
+              className="w-full bg-white/80 h-3 rounded-full overflow-hidden p-0.5 border-2 border-[#1A1A2E]/30 shadow-xs"
             >
               <motion.div
-                className="bg-gradient-to-r from-emerald-500 to-green-400 h-full rounded-full shadow-sm shadow-emerald-500/30"
+                className="bg-[#5B2EFF] h-full rounded-full"
                 initial={false}
                 animate={{ width: `${progressPercent}%` }}
                 transition={{ duration: 0.3 }}
@@ -91,7 +91,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
               aria-valuemax={100}
               aria-valuenow={progressPercent}
               aria-label="Grade 3 Star Progress"
-              className="flex items-center justify-center gap-1.5 py-1"
+              className="flex items-center justify-center gap-1.5 py-1 px-3 rounded-full bg-white border-2 border-[#FFC21A] shadow-xs"
             >
               {[1, 2, 3, 4, 5].map(starNum => {
                 const isLit = activeIndex >= starNum;
@@ -105,7 +105,7 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
                     }}
                     transition={{ duration: 0.35 }}
                     className={`text-lg transition-colors ${
-                      isLit ? 'text-[#FFB800]' : 'text-slate-700 opacity-40'
+                      isLit ? 'text-[#FF8A00]' : 'text-[#64748B]'
                     }`}
                   >
                     ★

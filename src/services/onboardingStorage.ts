@@ -59,12 +59,12 @@ const COMPLETED_FLAG_KEY = 'jifuno_onboarding_completed';
 
 export const DEFAULT_ONBOARDING_STATE: OnboardingState = {
   step: 'WELCOME',
-  gradeId: 'grade-4',
+  gradeId: 'grade-3',
   selectedInterests: ['math', 'science'],
   dailyGoalMinutes: 10,
   religiousStream: 'CRE',
   guestProgress: {
-    gradeId: 'grade-4',
+    gradeId: 'grade-3',
     selectedInterests: ['math', 'science'],
     dailyGoalMinutes: 10,
     xp: 0,

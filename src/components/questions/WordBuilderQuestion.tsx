@@ -68,9 +68,9 @@ export const WordBuilderQuestion: React.FC<Props> = ({
       </div>
 
       {/* Target Construction Line */}
-      <div className="p-4 md:p-5 rounded-3xl bg-slate-900 border-2 border-dashed border-emerald-500/50 min-h-[96px] flex flex-wrap items-center gap-2.5 shadow-md">
+      <div className="p-4 md:p-5 rounded-3xl bg-card border-2 border-dashed border-primary min-h-[96px] flex flex-wrap items-center gap-2.5 shadow-sm">
         {selectedTokens.length === 0 ? (
-          <span className="text-sm text-slate-400 font-medium italic select-none">
+          <span className="text-sm text-muted-foreground font-semibold italic select-none">
             {language === 'sw' ? 'Bonyeza maneno hapa chini kuunda sentensi' : 'Tap words below to build your sentence'}
           </span>
         ) : (
@@ -80,11 +80,11 @@ export const WordBuilderQuestion: React.FC<Props> = ({
               type="button"
               disabled={disabled}
               onClick={() => handleRemoveToken(idx)}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-base shadow-md flex items-center gap-2 cursor-pointer active:scale-95"
+              className="px-4 py-2.5 rounded-xl bg-primary text-white font-black text-base shadow-sm flex items-center gap-2 cursor-pointer active:scale-95"
               title="Tap to remove"
             >
               <span>{tok}</span>
-              <span className="text-xs opacity-70">✕</span>
+              <span className="text-xs opacity-90">✕</span>
             </button>
           ))
         )}
@@ -95,7 +95,7 @@ export const WordBuilderQuestion: React.FC<Props> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="text-xs font-bold text-gray-300 hover:text-white px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 cursor-pointer shadow-sm"
+            className="text-xs font-bold text-foreground hover:bg-surface px-3 py-1.5 rounded-lg bg-card border border-line cursor-pointer shadow-xs"
           >
             {language === 'sw' ? 'Anza Upya ↺' : 'Clear ↺'}
           </button>
@@ -104,7 +104,7 @@ export const WordBuilderQuestion: React.FC<Props> = ({
 
       {/* Available Scrambled Tiles */}
       <div className="space-y-2">
-        <span className="text-xs font-black text-[#6B6488] uppercase tracking-wider block">
+        <span className="text-xs font-black text-[#3D3D5C] uppercase tracking-wider block">
           {language === 'sw' ? 'Maneno Yanayopatikana:' : 'Available Words:'}
         </span>
         <div className="flex flex-wrap gap-3">
@@ -124,8 +124,8 @@ export const WordBuilderQuestion: React.FC<Props> = ({
                 onClick={() => handleAddToken(tok, idx)}
                 className={`px-5 py-3 rounded-2xl border-2 font-bold text-lg transition-all min-h-[56px] ${
                   isUsed
-                    ? 'border-slate-800 bg-slate-950/40 text-gray-600 opacity-30 cursor-not-allowed shadow-none'
-                    : 'border-slate-700 bg-slate-900/95 hover:border-emerald-400 hover:bg-slate-800 text-white shadow-md hover:shadow-lg cursor-pointer active:scale-95'
+                    ? 'border-line bg-surface text-muted-foreground cursor-not-allowed shadow-none'
+                    : 'border-line bg-card hover:border-primary hover:bg-surface text-foreground shadow-sm hover:shadow-md cursor-pointer active:scale-95'
                 }`}
               >
                 {tok}
