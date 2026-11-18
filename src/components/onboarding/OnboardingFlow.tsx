@@ -112,6 +112,17 @@ const GRADES = [
   }
 ];
 
+/**
+ * Resolves the option ID that represents the correct answer for Quick Level Check feedback.
+ */
+export function getCorrectOptionId(question?: Question | null): string | undefined {
+  if (!question) return undefined;
+  if (question.type === 'TRUE_FALSE') {
+    return question.correctBoolean ? 'opt-true' : 'opt-false';
+  }
+  return question.correctOptionId;
+}
+
 export const OnboardingFlow: React.FC<Props> = ({
   onCompleteOnboarding,
   onOpenLogin,
@@ -1487,7 +1498,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                         : 'bg-slate-900/90 border-slate-800 text-gray-200 hover:border-slate-700';
 
                       if (isAnswerChecked) {
-                        const isThisCorrect = opt.id === placementQuestions[currentQIndex].correctOptionId;
+                        const isThisCorrect = opt.id === getCorrectOptionId(placementQuestions[currentQIndex]);
                         if (isThisCorrect) {
                           btnStyle = gradeNum === '3'
                             ? 'bg-[#00A84F]/15 border-[#00A84F] text-[#1A1A2E] font-black'
@@ -1539,7 +1550,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                           } ${btnStyle}`}
                         >
                           <span>{opt.text}</span>
-                          {isAnswerChecked && opt.id === placementQuestions[currentQIndex].correctOptionId && (
+                          {isAnswerChecked && opt.id === getCorrectOptionId(placementQuestions[currentQIndex]) && (
                             <span className={gradeNum === '3' ? 'text-[#1FA85A] font-black' : gradeNum === '4' ? 'text-[#1E9E52] font-black' : gradeNum === '5' ? 'text-white font-black text-lg' : gradeNum === '6' ? 'text-[#178F45] font-black' : 'text-emerald-400 font-black'}>✓</span>
                           )}
                         </button>
