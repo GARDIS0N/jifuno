@@ -13,39 +13,73 @@ import {
   StrandMastery
 } from '../types/cbe.js';
 
-export const fallbackUser: User = {
-  id: 'user-student-amina',
-  name: 'Amina Kiprono',
-  email: 'amina@jifuno.ke',
-  role: 'STUDENT',
-  avatar: 'cheetah',
-  createdAt: '2026-09-01T08:00:00Z',
-  studentProfileId: 'student-amina-01'
-};
+import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
 
-export const fallbackStudent: StudentProfile = {
-  id: 'student-amina-01',
-  userId: 'user-student-amina',
-  fullName: 'Amina Kiprono',
-  gradeId: 'grade-4',
-  schoolName: 'Simba Primary Academy',
-  county: 'Nakuru',
-  avatar: 'cheetah',
-  level: 3,
-  xp: 420,
-  coins: 185,
-  hearts: 5,
-  maxHearts: 5,
-  streakDays: 5,
-  lastActiveDate: new Date().toISOString().split('T')[0],
-  streakFrozen: false,
-  unlockedWorldIds: ['world-math-kingdom', 'world-science-lab', 'world-word-quest'],
-  completedMissionIds: ['mission-01-seedlings'],
-  badges: ['badge-seedling-starter'],
-  equippedTitle: 'Savanna Explorer',
-  parentUserId: 'user-parent-mama',
-  classId: 'class-g4-simba'
-};
+export const fallbackUser: User = DEMO_MODE_ENABLED
+  ? {
+      id: 'user-student-amina',
+      name: 'Amina Kiprono',
+      email: 'amina@jifuno.ke',
+      role: 'STUDENT',
+      avatar: 'cheetah',
+      createdAt: '2026-09-01T08:00:00Z',
+      studentProfileId: 'student-amina-01'
+    }
+  : {
+      id: 'user-guest-local',
+      name: 'Learner',
+      email: '',
+      role: 'STUDENT',
+      avatar: 'cheetah',
+      createdAt: '2026-09-01T08:00:00Z',
+      studentProfileId: 'student-guest-local'
+    };
+
+export const fallbackStudent: StudentProfile = DEMO_MODE_ENABLED
+  ? {
+      id: 'student-amina-01',
+      userId: 'user-student-amina',
+      fullName: 'Amina Kiprono',
+      gradeId: 'grade-4',
+      schoolName: 'Simba Primary Academy',
+      county: 'Nakuru',
+      avatar: 'cheetah',
+      level: 3,
+      xp: 420,
+      coins: 185,
+      hearts: 5,
+      maxHearts: 5,
+      streakDays: 5,
+      lastActiveDate: new Date().toISOString().split('T')[0],
+      streakFrozen: false,
+      unlockedWorldIds: ['world-math-kingdom', 'world-science-lab', 'world-word-quest'],
+      completedMissionIds: ['mission-01-seedlings'],
+      badges: ['badge-seedling-starter'],
+      equippedTitle: 'Savanna Explorer',
+      parentUserId: 'user-parent-mama',
+      classId: 'class-g4-simba'
+    }
+  : {
+      id: 'student-guest-local',
+      userId: 'user-guest-local',
+      fullName: 'Learner',
+      gradeId: 'grade-3',
+      schoolName: '',
+      county: 'Kenya',
+      avatar: 'cheetah',
+      level: 1,
+      xp: 0,
+      coins: 0,
+      hearts: 5,
+      maxHearts: 5,
+      streakDays: 1,
+      lastActiveDate: new Date().toISOString().split('T')[0],
+      streakFrozen: false,
+      unlockedWorldIds: ['world-math-kingdom'],
+      completedMissionIds: [],
+      badges: [],
+      equippedTitle: 'CBC Explorer'
+    };
 
 export const fallbackGrades: Grade[] = [
   { id: 'grade-3', code: 'G3', name: 'Grade 3', levelGroup: 'LOWER_PRIMARY', description: 'Foundational literacy, numeracy and environmental awareness.' },

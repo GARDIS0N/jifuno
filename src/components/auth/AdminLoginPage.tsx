@@ -815,7 +815,7 @@ export const AdminLoginPage: React.FC<Props> = ({ onLoginSuccess, onNavigateHome
                     required
                     autoFocus
                     autoComplete="email"
-                    placeholder="admin@jifuno.ke"
+                    placeholder="name@organization.org"
                     className="w-full px-4 py-3 rounded-xl border border-app-line focus:outline-none focus:border-app-primary text-sm bg-app-surface text-app-text placeholder:text-app-text-muted"
                   />
                 </div>

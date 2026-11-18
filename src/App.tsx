@@ -105,57 +105,65 @@ const getPersistedHearts = (fallback = 5): number => {
   return fallback;
 };
 
-const DEFAULT_STUDENT_USER: User = {
-  id: 'user-student-amina',
-  name: 'Amina Kiprono',
-  email: 'amina@jifuno.ke',
-  role: 'STUDENT',
-  avatar: 'cheetah',
-  createdAt: '2026-09-01T08:00:00Z',
-  studentProfileId: 'student-amina-01'
-};
+const DEFAULT_STUDENT_USER: User = DEMO_MODE_ENABLED
+  ? {
+      id: 'user-student-amina',
+      name: 'Amina Kiprono',
+      email: 'amina@jifuno.ke',
+      role: 'STUDENT',
+      avatar: 'cheetah',
+      createdAt: '2026-09-01T08:00:00Z',
+      studentProfileId: 'student-amina-01'
+    }
+  : ({} as User);
 
-const DEFAULT_STUDENT_PROFILE: StudentProfile = {
-  id: 'student-amina-01',
-  userId: 'user-student-amina',
-  fullName: 'Amina Kiprono',
-  gradeId: 'grade-4',
-  schoolName: 'Simba Primary Academy',
-  county: 'Nakuru',
-  avatar: 'cheetah',
-  level: 3,
-  xp: 420,
-  coins: 185,
-  hearts: getPersistedHearts(5),
-  maxHearts: 5,
-  streakDays: 5,
-  lastActiveDate: new Date().toISOString().split('T')[0],
-  streakFrozen: false,
-  unlockedWorldIds: ['world-math-kingdom', 'world-science-lab', 'world-word-quest'],
-  completedMissionIds: ['mission-01-seedlings'],
-  badges: ['badge-seedling-starter'],
-  equippedTitle: 'Savanna Explorer',
-  parentUserId: 'user-parent-mama',
-  classId: 'class-g4-simba'
-};
+const DEFAULT_STUDENT_PROFILE: StudentProfile = DEMO_MODE_ENABLED
+  ? {
+      id: 'student-amina-01',
+      userId: 'user-student-amina',
+      fullName: 'Amina Kiprono',
+      gradeId: 'grade-4',
+      schoolName: 'Simba Primary Academy',
+      county: 'Nakuru',
+      avatar: 'cheetah',
+      level: 3,
+      xp: 420,
+      coins: 185,
+      hearts: getPersistedHearts(5),
+      maxHearts: 5,
+      streakDays: 5,
+      lastActiveDate: new Date().toISOString().split('T')[0],
+      streakFrozen: false,
+      unlockedWorldIds: ['world-math-kingdom', 'world-science-lab', 'world-word-quest'],
+      completedMissionIds: ['mission-01-seedlings'],
+      badges: ['badge-seedling-starter'],
+      equippedTitle: 'Savanna Explorer',
+      parentUserId: 'user-parent-mama',
+      classId: 'class-g4-simba'
+    }
+  : ({} as StudentProfile);
 
-const DEFAULT_PARENT_USER: User = {
-  id: 'user-parent-mama',
-  name: 'Mama Zawadi (Parent)',
-  email: 'parent@jifuno.ke',
-  role: 'PARENT',
-  avatar: 'elephant',
-  createdAt: '2026-09-01T08:00:00Z'
-};
+const DEFAULT_PARENT_USER: User = DEMO_MODE_ENABLED
+  ? {
+      id: 'user-parent-mama',
+      name: 'Mama Zawadi (Parent)',
+      email: 'parent@jifuno.ke',
+      role: 'PARENT',
+      avatar: 'elephant',
+      createdAt: '2026-09-01T08:00:00Z'
+    }
+  : ({} as User);
 
-const DEFAULT_ADMIN_USER: User = {
-  id: 'user-admin-demo',
-  name: 'Kibet Kemboi (Admin)',
-  email: 'admin@jifuno.ke',
-  role: 'ADMIN',
-  avatar: 'eagle',
-  createdAt: '2026-09-01T08:00:00Z'
-};
+const DEFAULT_ADMIN_USER: User = DEMO_MODE_ENABLED
+  ? {
+      id: 'user-admin-demo',
+      name: 'Kibet Kemboi (Admin)',
+      email: 'admin@jifuno.ke',
+      role: 'ADMIN',
+      avatar: 'eagle',
+      createdAt: '2026-09-01T08:00:00Z'
+    }
+  : ({} as User);
 
 export function isVisitingAdminLoginRoute(): boolean {
   if (typeof window === 'undefined') return false;
@@ -303,7 +311,7 @@ export function App() {
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override === 'PARENT') return DEFAULT_PARENT_USER;
       if (override === 'ADMIN') return DEFAULT_ADMIN_USER;
-      if (override === 'TEACHER') return {
+      if (DEMO_MODE_ENABLED && override === 'TEACHER') return {
         id: 'user-teacher-demo',
         name: 'Mwalimu Otieno',
         email: 'teacher@jifuno.ke',
@@ -496,7 +504,7 @@ export function App() {
               if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
                 const adminUser: User = {
                   id: session.user.id,
-                  email: session.user.email || 'admin@jifuno.ke',
+                  email: session.user.email || '',
                   name: session.user.user_metadata?.name || 'Administrator',
                   role: 'ADMIN',
                   avatar: 'eagle',
@@ -585,7 +593,7 @@ export function App() {
           if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
             const adminUser: User = {
               id: session.user.id,
-              email: session.user.email || 'admin@jifuno.ke',
+              email: session.user.email || '',
               name: session.user.user_metadata?.name || 'Administrator',
               role: 'ADMIN',
               avatar: 'eagle',
@@ -608,7 +616,7 @@ export function App() {
 
       // Check role override (e.g. ?role=parent, ?role=admin, #parent, #admin, /parent, /admin)
       const roleOverride = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
-      if (roleOverride) {
+      if (DEMO_MODE_ENABLED && roleOverride) {
         if (roleOverride === 'PARENT') {
           setCurrentUser(DEFAULT_PARENT_USER);
         } else if (roleOverride === 'ADMIN') {
@@ -645,7 +653,7 @@ export function App() {
         if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
           const adminUser: User = {
             id: session.user.id,
-            email: session.user.email || 'admin@jifuno.ke',
+            email: session.user.email || '',
             name: session.user.user_metadata?.name || 'Administrator',
             role: 'ADMIN',
             avatar: 'eagle',

@@ -3,8 +3,18 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(({ isSsrBuild }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
+  const isDemoEnabled =
+    mode !== 'production' ||
+    process.env.VITE_ENABLE_DEMO === 'true' ||
+    process.env.VITE_DEMO_MODE === 'true' ||
+    process.env.ALLOW_DEMO_ACCOUNTS === 'true';
+
   return {
+    define: {
+      __JIFUNO_DEMO_MODE__: JSON.stringify(isDemoEnabled),
+      'import.meta.env.VITE_DEMO_MODE': JSON.stringify(isDemoEnabled ? 'true' : 'false'),
+    },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

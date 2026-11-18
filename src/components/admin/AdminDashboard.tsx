@@ -2051,7 +2051,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 </div>
               ) : (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
-                  No users found matching your current search/filter criteria.
+                  {userQuery.trim().length > 0 || userRoleFilter !== 'ALL' || userGradeFilter !== 'ALL'
+                    ? 'No users found matching your current search/filter criteria.'
+                    : 'No users yet'}
                 </div>
               )}
 

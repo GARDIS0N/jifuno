@@ -475,6 +475,10 @@ export class AdminService {
       }
     }
 
+    if (!DEMO_MODE_ENABLED) {
+      return { dau: [] };
+    }
+
     const dates = ['10-18', '10-19', '10-20', '10-21', '10-22', '10-23', '10-24'];
     return {
       dau: dates.map((d, i) => ({
@@ -657,6 +661,10 @@ export class AdminService {
       }
     } catch (_) {}
 
+    if (!DEMO_MODE_ENABLED) {
+      return { failures: [] };
+    }
+
     return {
       failures: [
         {
@@ -712,6 +720,10 @@ export class AdminService {
         }
       }
     } catch (_) {}
+
+    if (!DEMO_MODE_ENABLED) {
+      return { completions: [] };
+    }
 
     return {
       completions: [
@@ -791,6 +803,10 @@ export class AdminService {
       } catch (err: any) {
         if (err?.code === '42501') return { reports: [], error: handleSupabaseError(err) };
       }
+    }
+
+    if (!DEMO_MODE_ENABLED) {
+      return { reports: [] };
     }
 
     return {
@@ -898,6 +914,10 @@ export class AdminService {
       }
     }
 
+    if (!DEMO_MODE_ENABLED) {
+      return { users: [] };
+    }
+
     const sampleUsers: AdminUserItem[] = [
       { id: 'usr-01', email: 'parent.grace@gmail.com', name: 'Grace Waweru (Mama Amina)', role: 'parent', created_at: '2026-09-01T08:00:00Z' },
       { id: 'usr-02', email: 'amina@jifuno.ke', name: 'Amina Kiprono', role: 'learner', grade_id: 'grade-4', xp: 420, coins: 185, streak_days: 5, hearts: 5, created_at: '2026-09-02T10:00:00Z' },
@@ -941,6 +961,10 @@ export class AdminService {
       } catch (err: any) {
         if (err?.code === '42501') return { users: [], error: handleSupabaseError(err) };
       }
+    }
+
+    if (!DEMO_MODE_ENABLED) {
+      return { users: [] };
     }
 
     const sampleUsers: AdminUserItem[] = [
@@ -991,6 +1015,10 @@ export class AdminService {
       } catch (err: any) {
         if (err?.code === '42501') return { payments: [], error: handleSupabaseError(err) };
       }
+    }
+
+    if (!DEMO_MODE_ENABLED) {
+      return { payments: [] };
     }
 
     return {
@@ -1175,6 +1203,10 @@ export class AdminService {
       if (raw) return { campaigns: JSON.parse(raw) };
     } catch {}
 
+    if (!DEMO_MODE_ENABLED) {
+      return { campaigns: [] };
+    }
+
     return {
       campaigns: [
         {
@@ -1334,6 +1366,10 @@ export class AdminService {
       } catch (err: any) {
         if (err?.code === '42501') return { logs: [], error: handleSupabaseError(err) };
       }
+    }
+
+    if (!DEMO_MODE_ENABLED) {
+      return { logs: [] };
     }
 
     return {
