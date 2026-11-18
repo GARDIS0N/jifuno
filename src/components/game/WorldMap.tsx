@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GameWorld, Mission, StudentProfile } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
   worlds: GameWorld[];
@@ -178,8 +179,9 @@ export const WorldMap: React.FC<Props> = ({
                     <span className="text-xs font-bold text-foreground block truncate">
                       {mission.title}
                     </span>
-                    <span className="text-[10px] text-primary font-black">
-                      +{mission.xpReward} XP • +{mission.coinReward} 🪙
+                    <span className="text-[10px] text-primary font-black inline-flex items-center gap-1">
+                      <span>+{mission.xpReward} XP • +{mission.coinReward}</span>
+                      <CoinIcon size={12} />
                     </span>
                   </div>
                 </div>
@@ -230,7 +232,10 @@ export const WorldMap: React.FC<Props> = ({
             <span>Rewards on Completion:</span>
             <div className="flex items-center gap-3">
               <span className="text-primary font-black">+{selectedMissionPreview.xpReward} XP ⚡</span>
-              <span className="text-reward-foreground font-black">+{selectedMissionPreview.coinReward} Coins 🪙</span>
+              <span className="text-reward-foreground font-black inline-flex items-center gap-1">
+                <span>+{selectedMissionPreview.coinReward} Coins</span>
+                <CoinIcon size={15} />
+              </span>
             </div>
           </div>
 

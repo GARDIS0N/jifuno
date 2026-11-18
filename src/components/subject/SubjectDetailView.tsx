@@ -11,6 +11,7 @@ import {
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference, springTransition } from '../../utils/motion.js';
 import { CurriculumIcon } from '../common/CurriculumIcon';
+import { CoinIcon } from '../common/CoinIcon.js';
 import { useGradeUI } from '../../utils/themeManager.js';
 
 interface Props {
@@ -316,7 +317,10 @@ export const SubjectDetailView: React.FC<Props> = ({
 
                                 <div className="flex items-center gap-1.5 text-[10px] font-bold shrink-0">
                                   <span className="text-primary font-black">⚡ +{quest.xpReward}</span>
-                                  <span className="text-reward-foreground bg-reward px-1.5 py-0.5 rounded font-black">🪙 +{quest.coinReward}</span>
+                                  <span className="text-reward-foreground bg-reward px-1.5 py-0.5 rounded font-black inline-flex items-center gap-1">
+                                    <CoinIcon size={12} />
+                                    <span>+{quest.coinReward}</span>
+                                  </span>
                                 </div>
                               </div>
 

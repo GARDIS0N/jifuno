@@ -24,6 +24,7 @@ import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AdminDashboardSkeleton } from '../common/Skeletons.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
+import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
   currentUser?: User | null;
@@ -2022,8 +2023,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                           </td>
                           <td className="p-3 text-slate-300">
                             {u.grade_id ? (
-                              <span className="font-mono text-[11px]">
-                                {u.grade_id} • {u.xp ?? 0} XP • {u.coins ?? 0} 🪙
+                              <span className="font-mono text-[11px] inline-flex items-center gap-1">
+                                <span>{u.grade_id} • {u.xp ?? 0} XP • {u.coins ?? 0}</span>
+                                <CoinIcon size={13} />
                               </span>
                             ) : (
                               <span className="text-slate-500 text-[11px]">—</span>

@@ -28,7 +28,7 @@ import { trackEvent } from '../../services/analytics.js';
 import { evaluateAnswer, getCorrectOptionId } from '../../utils/answerValidation.js';
 import { QuizSkeleton } from '../common/Skeletons.js';
 import { onboardingSlideVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
-import { SparklesIcon, CheckIcon, StarIcon, ArrowRightIcon } from '../common/JifunoIcons.js';
+import { SparklesIcon, CheckIcon, StarIcon, ArrowRightIcon, CoinIcon } from '../common/JifunoIcons.js';
 import { Question, User, StudentProfile, LearningSessionResult } from '../../types/cbe.js';
 import { getRecommendedNextQuest } from '../../data/curriculum/index.js';
 import { cbeApi } from '../../services/cbeApi.js';
@@ -1717,7 +1717,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                   : 'rounded-[14px] bg-white border border-[#D6D6E2] text-[#161622] shadow-xs'
               }`}>
                 <span className={gradeNum === '3' ? 'text-[#5B2EFF]' : gradeNum === '4' ? 'text-[#4429C7]' : gradeNum === '5' ? 'text-[#4634BE]' : 'text-[#4A34E0]'}>⚡ 25 XP</span>
-                <span className="text-[#92400E]">🪙 10 Shilingi</span>
+                <span className="text-[#92400E] inline-flex items-center gap-1">
+                  <CoinIcon size={14} />
+                  <span>10 Shilingi</span>
+                </span>
                 <span className={gradeNum === '3' ? 'text-[#B91C1C]' : gradeNum === '4' ? 'text-[#B91C1C]' : gradeNum === '5' ? 'text-[#B91C1C]' : 'text-[#0E7A3D]'}>🔥 1-Day Streak</span>
               </div>
 

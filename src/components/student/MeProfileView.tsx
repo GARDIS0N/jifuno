@@ -1,4 +1,4 @@
-import { BoltIcon, FlameIcon, HeartIcon, CheckIcon, CloseIcon, ParentFamilyIcon, ShieldIcon, SparklesIcon, MedalIcon, SpeakerIcon, SpeakerMuteIcon } from '../common/JifunoIcons.js';
+import { BoltIcon, FlameIcon, HeartIcon, CheckIcon, CloseIcon, ParentFamilyIcon, ShieldIcon, SparklesIcon, MedalIcon, SpeakerIcon, SpeakerMuteIcon, CoinIcon } from '../common/JifunoIcons.js';
 import React, { useState } from 'react';
 import { StudentProfile, Grade, User } from '../../types/cbe.js';
 import { getAvatar, AVATARS } from '../../utils/avatars.js';
@@ -313,7 +313,7 @@ export const MeProfileView: React.FC<Props> = ({
             ? 'rounded-[22px] bg-white border-2 border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] text-[#1A1A2E]'
             : 'rounded-3xl border-2 bg-yellow-950/40 border-yellow-600/50'
         }`}>
-          <span className="text-2xl block">🪙</span>
+          <span className="text-2xl block"><CoinIcon size={24} /></span>
           <span className={`text-xl sm:text-2xl font-black block tabular-nums ${
             isG6 ? 'text-[#E07A3C] font-extrabold' : isG5 ? 'text-[#0D0D0D]' : isG3 ? 'text-[#FF8A1F]' : isG4 ? 'text-[#F28C28]' : 'text-yellow-400'
           }`}>

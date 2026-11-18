@@ -3,6 +3,7 @@ import { StudentProfile } from '../../types/cbe.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
   isOpen: boolean;
@@ -94,7 +95,8 @@ export const ShopModal: React.FC<Props> = ({
           </div>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-1 bg-reward border-2 border-line px-3 py-1 rounded-full text-xs font-black text-foreground">
-              <span>{student.coins} 🪙</span>
+              <span>{student.coins}</span>
+              <CoinIcon size={15} />
             </div>
             <button
               type="button"
@@ -165,7 +167,14 @@ export const ShopModal: React.FC<Props> = ({
                       : 'bg-surface text-muted cursor-not-allowed opacity-60'
                   }`}
                 >
-                  {loadingItem === item.id ? '...' : `${item.cost} 🪙`}
+                  {loadingItem === item.id ? (
+                    '...'
+                  ) : (
+                    <span className="inline-flex items-center gap-1">
+                      <span>{item.cost}</span>
+                      <CoinIcon size={14} />
+                    </span>
+                  )}
                 </button>
               </div>
             );

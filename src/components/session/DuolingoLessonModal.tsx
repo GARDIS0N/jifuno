@@ -644,10 +644,11 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   <span className="text-[10px] uppercase font-bold block text-[#6B6488]">
                     Coins Earned
                   </span>
-                  <span className={`text-2xl font-black mt-1 block ${
+                  <span className={`text-2xl font-black mt-1 inline-flex items-center justify-center gap-1.5 ${
                     gradeUI.isGrade3 ? 'text-[#FF8A1F]' : gradeUI.isGrade4 ? 'text-[#F28C28]' : gradeUI.isGrade5 ? 'text-[#F5C437]' : gradeUI.isGrade6 ? 'text-[#E07A3C]' : 'text-[#FF8A1F]'
                   }`}>
-                    +{coinReward} 🪙
+                    <span>+{coinReward}</span>
+                    <CoinIcon size={22} />
                   </span>
                 </div>
               </div>
@@ -1014,7 +1015,11 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   title={answerSubmitted || Boolean(activeHint) ? 'Hint unavailable or already used' : 'Spend 1 Coin for a hint'}
                 >
                   <LightbulbIcon size={20} className="inline text-reward" />
-                  <span>{language === 'sw' ? 'Dokezo (1 Sarafu)' : 'Hint (1 Coin)'}</span>
+                  <span className="inline-flex items-center gap-1">
+                    <span>{language === 'sw' ? 'Dokezo (1' : 'Hint (1'}</span>
+                    <CoinIcon size={16} />
+                    <span>{language === 'sw' ? 'Sarafu)' : 'Coin)'}</span>
+                  </span>
                 </button>
               </div>
 

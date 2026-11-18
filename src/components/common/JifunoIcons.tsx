@@ -1,4 +1,7 @@
 import React from 'react';
+import { CoinIcon as SharedCoinIcon } from './CoinIcon.js';
+
+export { SharedCoinIcon as CoinIcon };
 
 export interface IconProps {
   size?: number | string;
@@ -242,37 +245,8 @@ export const GemIcon: React.FC<IconProps> = ({
 );
 
 /**
- * Jifuno Gold Coin with 'J' symbol
+ * CoinIcon is exported from ./CoinIcon.js above.
  */
-export const CoinIcon: React.FC<IconProps> = ({
-  size = 22,
-  className = '',
-  color = '#FFB800'
-}) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={`inline-block ${className}`}
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="10" fill={color} stroke="#D97706" strokeWidth="2" />
-    <circle cx="12" cy="12" r="7.5" stroke="#D97706" strokeWidth="1" strokeDasharray="2.5 1.5" />
-    <text
-      x="12"
-      y="16"
-      textAnchor="middle"
-      fontSize="11"
-      fontWeight="900"
-      fill="#78350F"
-      fontFamily="'Lilita One', 'Fredoka', 'Rubik', sans-serif"
-    >
-      J
-    </text>
-  </svg>
-);
 
 /**
  * Vector Heart (Full, Empty, or Cracked)

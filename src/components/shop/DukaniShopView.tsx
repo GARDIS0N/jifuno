@@ -146,7 +146,7 @@ export const DukaniShopView: React.FC<Props> = ({
         }`}>
           <span className="text-[10px] text-foreground font-black uppercase block">Your Balance</span>
           <div className="flex items-center gap-1.5 justify-center mt-0.5">
-            <span className="text-xl">🪙</span>
+            <CoinIcon size={20} />
             <span className="text-xl font-black text-foreground">{student.coins}</span>
           </div>
         </div>

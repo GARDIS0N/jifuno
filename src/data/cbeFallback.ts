@@ -225,7 +225,7 @@ export const fallbackStrands: Strand[] = [
     title: 'Measurement and Kenyan Currency',
     swahiliTitle: 'Vipimo na Fedha za Kenya',
     description: 'Kenyan shillings, budgeting, giving change, and open market trade.',
-    icon: '🪙'
+    icon: '💰'
   }
 ];
 
