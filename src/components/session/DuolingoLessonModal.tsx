@@ -82,6 +82,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [attemptId, setAttemptId] = useState<string>(() => `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
   const questionStartTime = React.useRef<number>(Date.now());
+  const lessonStartTime = React.useRef<number>(Date.now());
 
   // Hearts tracking (persisted and strictly consistent)
   const [hearts, setHearts] = useState<number>(getInitialHearts);
@@ -567,50 +568,64 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 ))}
               </div>
 
-              {/* Rewards Stats */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className={`p-4 rounded-2xl text-center border-2 ${
-                  gradeUI.isGrade3
-                    ? 'bg-white border-[#E2CFAE] shadow-sm'
-                    : gradeUI.isGrade4
-                    ? 'bg-white border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] rounded-[22px]'
-                    : gradeUI.isGrade5
-                    ? 'bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
-                    : gradeUI.isGrade6
-                    ? 'bg-white border border-[#D6D6E2] shadow-xs rounded-[16px]'
-                    : 'bg-white border-2 border-[#E2CFAE] shadow-sm'
-                }`}>
-                  <span className="text-[10px] uppercase font-bold block text-[#6B6488]">
-                    Total XP
-                  </span>
-                  <span className={`text-2xl font-black mt-1 block ${
-                    gradeUI.isGrade3 ? 'text-[#5B3FD9]' : gradeUI.isGrade4 ? 'text-[#4F35C2]' : gradeUI.isGrade5 ? 'text-[#5A48D8]' : gradeUI.isGrade6 ? 'text-[#4B3FC4]' : 'text-[#5B3FD9]'
-                  }`}>
-                    +{xpReward} XP
-                  </span>
-                </div>
-                <div className={`p-4 rounded-2xl text-center border-2 ${
-                  gradeUI.isGrade3
-                    ? 'bg-white border-[#E2CFAE] shadow-sm'
-                    : gradeUI.isGrade4
-                    ? 'bg-white border-[#DCC9AC] shadow-[0_10px_24px_rgba(79,53,194,0.10)] rounded-[22px]'
-                    : gradeUI.isGrade5
-                    ? 'bg-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] rounded-[14px]'
-                    : gradeUI.isGrade6
-                    ? 'bg-white border border-[#D6D6E2] shadow-xs rounded-[16px]'
-                    : 'bg-white border-2 border-[#E2CFAE] shadow-sm'
-                }`}>
-                  <span className="text-[10px] uppercase font-bold block text-[#6B6488]">
-                    Coins Earned
-                  </span>
-                  <span className={`text-2xl font-black mt-1 inline-flex items-center justify-center gap-1.5 ${
-                    gradeUI.isGrade3 ? 'text-[#FF8A1F]' : gradeUI.isGrade4 ? 'text-[#F28C28]' : gradeUI.isGrade5 ? 'text-[#F5C437]' : gradeUI.isGrade6 ? 'text-[#E07A3C]' : 'text-[#FF8A1F]'
-                  }`}>
-                    <span>+{coinReward}</span>
-                    <CoinIcon size={22} />
-                  </span>
-                </div>
-              </div>
+              {/* Three Stat Tiles: XP Earned, Accuracy, Time */}
+              {(() => {
+                const uiTokens = getGradeUiTokens(gradeUI.grade);
+                const accuracyPct = Math.max(
+                  0,
+                  Math.min(100, Math.round((totalInitialCount / Math.max(1, totalInitialCount + mistakesCount)) * 100))
+                );
+                const elapsedSec = Math.max(1, Math.round((Date.now() - lessonStartTime.current) / 1000));
+                const mins = Math.floor(elapsedSec / 60);
+                const secs = elapsedSec % 60;
+                const timeLabel = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+
+                return (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-3 gap-2.5">
+                      <div
+                        style={{ backgroundColor: uiTokens.neutralBg, borderColor: uiTokens.neutralBorder, color: uiTokens.neutralText }}
+                        className="p-3.5 rounded-2xl border-2 border-b-4 text-center"
+                      >
+                        <span className="text-[10px] uppercase font-extrabold block" style={{ color: uiTokens.cardMutedText }}>
+                          {language === 'sw' ? 'XP' : 'XP Earned'}
+                        </span>
+                        <span className="text-xl font-black tabular-nums mt-1 block">+{xpReward}</span>
+                      </div>
+
+                      <div
+                        style={{ backgroundColor: uiTokens.neutralBg, borderColor: uiTokens.neutralBorder, color: uiTokens.neutralText }}
+                        className="p-3.5 rounded-2xl border-2 border-b-4 text-center"
+                      >
+                        <span className="text-[10px] uppercase font-extrabold block" style={{ color: uiTokens.cardMutedText }}>
+                          {language === 'sw' ? 'Usahihi' : 'Accuracy'}
+                        </span>
+                        <span className="text-xl font-black tabular-nums mt-1 block">{accuracyPct}%</span>
+                      </div>
+
+                      <div
+                        style={{ backgroundColor: uiTokens.neutralBg, borderColor: uiTokens.neutralBorder, color: uiTokens.neutralText }}
+                        className="p-3.5 rounded-2xl border-2 border-b-4 text-center"
+                      >
+                        <span className="text-[10px] uppercase font-extrabold block" style={{ color: uiTokens.cardMutedText }}>
+                          {language === 'sw' ? 'Muda' : 'Time'}
+                        </span>
+                        <span className="text-xl font-black tabular-nums mt-1 block">{timeLabel}</span>
+                      </div>
+                    </div>
+
+                    {/* Bonus Coins & Streak Update Pill */}
+                    <div className="flex items-center justify-center gap-2 flex-wrap">
+                      <StatChip type="coins" value={`+${coinReward}`} grade={gradeUI.grade} />
+                      <StatChip
+                        type="streak"
+                        value={language === 'sw' ? 'Mfululizo +1' : 'Streak +1'}
+                        grade={gradeUI.grade}
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Praise Dialogue */}
               <div className={`p-4 rounded-2xl border flex items-center gap-3.5 text-left ${
@@ -658,23 +673,9 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                className={`w-full py-4 font-black text-lg shadow-xl cursor-pointer active:scale-98 transition-all min-h-[56px] ${
-                  gradeUI.isGrade3
-                    ? 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/30'
-                    : gradeUI.isGrade4
-                    ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                    : gradeUI.isGrade5
-                    ? 'rounded-[14px] bg-[#E9442F] hover:bg-[#D43824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px]'
-                    : gradeUI.isGrade6
-                    ? 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
-                    : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
-                }`}
-              >
+              <ChunkyButton grade={gradeUI.grade} variant="primary" onClick={onClose}>
                 {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
-              </button>
+              </ChunkyButton>
             </div>
           ) : isTeaching && teachCards.length > 0 ? (
             /* Teach Card Intro Phase */

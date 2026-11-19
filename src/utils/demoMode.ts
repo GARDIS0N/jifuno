@@ -23,4 +23,7 @@ export const isDemoMode = (): boolean =>
               process.env?.ALLOW_DEMO_ACCOUNTS === 'true'))
       );
 
-export const DEMO_MODE_ENABLED: boolean = isDemoMode();
+export const DEMO_MODE_ENABLED: boolean =
+  typeof __JIFUNO_DEMO_MODE__ === 'boolean'
+    ? __JIFUNO_DEMO_MODE__
+    : isDemoMode();

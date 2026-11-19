@@ -16,6 +16,9 @@ import { useReducedMotionPreference, springTransition } from '../../utils/motion
 import { recommendNextLesson } from '../../utils/learningEngine.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { getGradeUiTokens } from '../../utils/gradeStyles.js';
+import { PathNode } from './PathNode.js';
+import { ChunkyButton } from '../ui/ChunkyButton.js';
 import { Grade3PlaygroundHome } from './skins/Grade3PlaygroundHome.js';
 import { Grade4StoryWorldHome } from './skins/Grade4StoryWorldHome.js';
 import { Grade5ArcadeHome } from './skins/Grade5ArcadeHome.js';
@@ -457,112 +460,87 @@ export const LearningPathView: React.FC<Props> = ({
           ========================================================================= */}
       {activeStrand && (
         <div className="space-y-4 pt-2">
-          {/* Unit Banner Header Card */}
-          <div
-            className="p-4 sm:p-5 rounded-3xl border-2 shadow-xl flex items-center justify-between gap-4"
-            style={{
-              backgroundColor: 'var(--card)',
-              borderColor: `${activeSubject.color}80`,
-              backgroundImage: `radial-gradient(ellipse at top left, ${activeSubject.color}20, transparent 70%)`
-            }}
-          >
-            <div>
-              <span
-                className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md text-slate-950 inline-block"
-                style={{ backgroundColor: activeSubject.color }}
+          {/* Unit Banner Header Card (solid grade colour, no gradients) */}
+          {(() => {
+            const uiTokens = getGradeUiTokens(gradeUI.grade);
+            return (
+              <div
+                className="p-4 sm:p-5 rounded-[20px] border-2 border-b-[5px] flex items-center justify-between gap-4"
+                style={{
+                  backgroundColor: uiTokens.primary,
+                  borderColor: uiTokens.primaryEdge,
+                  color: uiTokens.primaryText
+                }}
               >
-                {language === 'sw' ? 'KITENGO' : 'UNIT'}{' '}
-                {activeSubject.strands.findIndex(s => s.id === activeStrand.id) + 1}
-              </span>
-              <h3 className="text-base sm:text-lg font-black text-foreground mt-1">
-                {getLocalized(activeStrand.title, language)}
-              </h3>
-              <p className="text-xs text-muted-foreground mt-1 line-clamp-1">
-                {getLocalized(activeStrand.description, language)}
-              </p>
-            </div>
+                <div>
+                  <span
+                    className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md inline-block"
+                    style={{
+                      backgroundColor: uiTokens.neutralBg,
+                      color: uiTokens.neutralText
+                    }}
+                  >
+                    {language === 'sw' ? 'KITENGO' : 'UNIT'}{' '}
+                    {activeSubject.strands.findIndex(s => s.id === activeStrand.id) + 1}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-black mt-1">
+                    {getLocalized(activeStrand.title, language)}
+                  </h3>
+                  <p className="text-xs font-semibold mt-0.5 opacity-90 line-clamp-1">
+                    {getLocalized(activeStrand.description, language)}
+                  </p>
+                </div>
 
-            <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-lg border"
-              style={{
-                backgroundColor: `${activeSubject.color}25`,
-                borderColor: activeSubject.color
-              }}
-            >
-              <CurriculumIcon name={activeStrand.icon} size={24} />
-            </div>
-          </div>
+                <div
+                  className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border-2"
+                  style={{
+                    backgroundColor: uiTokens.neutralBg,
+                    borderColor: uiTokens.primaryEdge,
+                    color: uiTokens.neutralText
+                  }}
+                >
+                  <CurriculumIcon name={activeStrand.icon} size={24} />
+                </div>
+              </div>
+            );
+          })()}
 
-          {/* Zig-Zag Lesson Nodes Column */}
+          {/* Zig-Zag Lesson Nodes Column using shared PathNode */}
           <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="relative py-4 flex flex-col items-center">
             {strandQuests.map((item, idx) => {
               const { quest, isCompleted, isNext } = item;
-              const isAvailable = isCompleted || isNext;
               const offsetPx = OFFSETS[idx % OFFSETS.length];
+              const nodeState = isCompleted ? 'completed' : isNext ? 'current' : 'locked';
 
               return (
                 <motion.div
                   key={quest.id}
                   variants={staggerItemVariants}
                   custom={reducedMotion}
-                  whileTap={tapSpringFeedback(reducedMotion).whileTap}
                   className="relative my-3 flex flex-col items-center"
                   style={{ transform: `translateX(${offsetPx}px)` }}
                 >
-                  {/* Interactive Node Button with Distinct Visual States */}
-                  <button
-                    type="button"
-                    disabled={!isAvailable}
+                  <PathNode
+                    title={getLocalized(quest.title, activeSubject?.id?.includes('kisw') ? 'sw' : 'en')}
+                    state={nodeState}
+                    grade={gradeUI.grade}
+                    stars={3}
+                    language={language}
                     onClick={() => {
                       sound.playClick();
                       onStartQuest(quest.id);
                     }}
-                    className={`relative rounded-full flex flex-col items-center justify-center font-black transition-all cursor-pointer shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-400 active:scale-95 ${
-                      isCompleted
-                        ? 'w-16 h-16 sm:w-18 sm:h-18 bg-amber-400 text-slate-950 border-4 border-amber-300 shadow-amber-500/25 hover:scale-105'
-                        : isNext
-                        ? 'w-18 h-18 sm:w-20 sm:h-20 bg-emerald-500 text-slate-950 border-4 border-emerald-300 shadow-emerald-500/50 animate-pulse hover:scale-105 ring-4 ring-emerald-400/30'
-                        : 'w-16 h-16 sm:w-18 sm:h-18 bg-slate-800 text-gray-500 border-4 border-slate-700 cursor-not-allowed opacity-60'
-                    }`}
-                    aria-label={`${getLocalized(quest.title, 'en')} - ${isCompleted ? 'Completed' : isNext ? 'Current' : 'Locked'}`}
-                  >
-                    {isCompleted ? (
-                      <StarIcon size={20} color="#FFB800" />
-                    ) : isNext ? (
-                      <div className="flex flex-col items-center">
-                        <span className="text-xl">▶</span>
-                        <span className="text-[9px] font-black tracking-wider uppercase bg-slate-950 text-emerald-300 px-1.5 py-0.5 rounded-full mt-0.5 border border-emerald-400/60 shadow">
-                          {language === 'sw' ? 'ANZA' : 'START'}
-                        </span>
-                      </div>
-                    ) : (
-                      <LockIcon size={16} />
-                    )}
-
-                    {/* Gold stars badge for completed nodes */}
-                    {isCompleted && (
-                      <div className="absolute -bottom-2 flex items-center justify-center gap-0.5 bg-card border border-reward rounded-full px-1.5 py-0.5 shadow-sm">
-                        <span className="flex items-center gap-0.5"><StarIcon size={9} /><StarIcon size={9} /><StarIcon size={9} /></span>
-                      </div>
-                    )}
-                  </button>
-
-                  {/* Clean Node Label */}
-                  <div className="text-center mt-2 max-w-[130px]">
-                    <span className="text-[11px] font-bold text-foreground line-clamp-1 block">
-                      {getLocalized(quest.title, activeSubject?.id?.includes('kisw') ? 'sw' : 'en')}
-                    </span>
-                  </div>
+                  />
                 </motion.div>
               );
             })}
 
             {/* Unit Milestone Trophy at End of Unit */}
             <motion.div variants={staggerItemVariants} custom={reducedMotion} className="relative my-4 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-2xl bg-reward/20 border-2 border-reward flex items-center justify-center shadow-lg">
+              <div className="w-14 h-14 rounded-2xl bg-card border-2 border-line flex items-center justify-center">
                 <TrophyIcon size={28} />
               </div>
-              <span className="text-[10px] font-bold text-foreground mt-1 uppercase tracking-wider">
+              <span className="text-[10px] font-extrabold text-foreground mt-1 uppercase tracking-wider">
                 {language === 'sw' ? 'Taji la Kitengo' : 'Unit Milestone'}
               </span>
             </motion.div>
@@ -574,7 +552,7 @@ export const LearningPathView: React.FC<Props> = ({
           5. SAVANNA QUEST (Below the Lesson Path)
           Real-world Kenyan practice challenge.
           ========================================================================= */}
-      <div className="p-5 rounded-3xl bg-card border-2 border-line shadow-xl space-y-3">
+      <div className="p-5 rounded-[20px] bg-card border-2 border-line space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <SparklesIcon size={22} className="inline text-reward" />
@@ -582,7 +560,7 @@ export const LearningPathView: React.FC<Props> = ({
               <h4 className="text-sm font-black text-foreground">
                 {language === 'sw' ? 'Safari ya Savanna: Baraka Kongowea' : 'Savanna Quest: Baraka in Kongowea'}
               </h4>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground font-semibold">
                 {language === 'sw' ? 'Changamoto ya Bonasi ya Kenya' : 'Kenyan Real-World Practice Challenge'}
               </p>
             </div>
@@ -592,20 +570,20 @@ export const LearningPathView: React.FC<Props> = ({
           </span>
         </div>
 
-        <p className="text-xs text-foreground/90 leading-relaxed">
+        <p className="text-xs text-foreground font-medium leading-relaxed">
           {language === 'sw'
             ? 'Tumia ujuzi uliyojifunza kumsaidia Baraka kwenye soko la Kongowea kupima bidhaa na kupata sarafu za bonasi!'
             : 'Put your skills to work helping Baraka measure fresh produce at Kongowea Market and earn bonus Shilingi coins!'}
         </p>
 
-        <button
-          type="button"
+        <ChunkyButton
+          grade={gradeUI.grade}
+          variant="primary"
           onClick={handlePrimaryContinue}
-          className="w-full py-3.5 rounded-2xl bg-cta hover:opacity-90 text-on-cta font-black text-sm transition-all cursor-pointer shadow-md min-h-[50px] flex items-center justify-center gap-2 active:scale-98"
+          rightIcon={<ArrowRightIcon size={16} className="inline" />}
         >
-          <span>{language === 'sw' ? 'ANZA SAFARI YA SAVANNA' : 'START SAVANNA QUEST'}</span>
-          <ArrowRightIcon size={16} className="inline" />
-        </button>
+          {language === 'sw' ? 'ANZA SAFARI YA SAVANNA' : 'START SAVANNA QUEST'}
+        </ChunkyButton>
       </div>
     </div>
   );
