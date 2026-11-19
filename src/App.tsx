@@ -46,6 +46,9 @@ const UiComponentShowcase = React.lazy(() =>
 const DevThemesScreen = React.lazy(() =>
   import('./components/dev/DevThemesScreen.js').then(m => ({ default: m.DevThemesScreen }))
 );
+const DevBuddiesScreen = React.lazy(() =>
+  import('./components/dev/DevBuddiesScreen.js').then(m => ({ default: m.DevBuddiesScreen }))
+);
 
 import {
   HomeSkeleton,
@@ -102,6 +105,13 @@ function isDevThemesRoute(): boolean {
   const path = window.location.pathname.toLowerCase();
   const params = new URLSearchParams(window.location.search);
   return path === '/dev/themes' || path.startsWith('/dev/themes/') || params.get('dev-themes') === '1';
+}
+
+function isDevBuddiesRoute(): boolean {
+  if (typeof window === 'undefined' || !DEMO_MODE_ENABLED) return false;
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return path === '/dev/buddies' || path.startsWith('/dev/buddies/') || params.get('dev-buddies') === '1';
 }
 
 function getInitialLegalDoc(): 'privacy' | 'terms' | 'delete-account' | null {
@@ -885,6 +895,14 @@ export function App() {
   };
 
   // 0. Public Legal Pages (/privacy, /terms) - readable without logging in
+  if (isDevBuddiesRoute()) {
+    return (
+      <React.Suspense fallback={<HomeSkeleton />}>
+        <DevBuddiesScreen />
+      </React.Suspense>
+    );
+  }
+
   if (isDevThemesRoute()) {
     return (
       <React.Suspense fallback={<HomeSkeleton />}>
