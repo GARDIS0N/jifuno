@@ -93,7 +93,7 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
       : 'p-4 rounded-[16px] bg-white border-2 border-[#D61F3A] text-[#161622] shadow-xs'
     : 'w-full sm:w-auto';
 
-  const onDarkSurface = isG5 || (isG4 && isCard) || (!isCard && (isG3 || isG4 || isG5));
+  const onDarkSurface = isCard && (isG5 || isG4);
 
   return (
     <motion.div

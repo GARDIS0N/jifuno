@@ -3,6 +3,8 @@ import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
 import { Language, getSavedLanguage } from '../../utils/i18n.js';
+import { useGradeUI } from '../../utils/themeManager.js';
+import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 
 interface Props {
   question: Question;
@@ -19,12 +21,14 @@ export const WordBuilderQuestion: React.FC<Props> = ({
   disabled = false,
   language = getSavedLanguage()
 }) => {
+  const gradeUI = useGradeUI();
+  const uiTokens = getGradeUiTokens(gradeUI.grade);
   const tokens = question.wordBuilderTokens?.scrambledTokens || [];
   const [selectedTokens, setSelectedTokens] = useState<string[]>(
     selectedAnswer ? String(selectedAnswer).split(' ').filter(Boolean) : []
   );
 
-  const handleAddToken = (token: string, idx: number) => {
+  const handleAddToken = (token: string) => {
     if (disabled) return;
     sound.playClick();
     const next = [...selectedTokens, token];
@@ -47,30 +51,27 @@ export const WordBuilderQuestion: React.FC<Props> = ({
     onSelectAnswer(null);
   };
 
-  // Count occurrences to disable already placed tokens
   const placedCountMap = selectedTokens.reduce((acc, t) => {
     acc[t] = (acc[t] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
 
-  const isKiswahili = Boolean(
-    question.subStrandId?.includes('kisw') ||
-    question.id?.includes('-kisw-')
-  );
-
   return (
-    <div className="space-y-6">
-      {/* Prompt */}
-      <div className="space-y-1.5">
-        <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
-          <VocabularyExplainer text={question.prompt} />
-        </h3>
-      </div>
+    <div className="space-y-5">
+      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug font-display">
+        <VocabularyExplainer text={question.prompt} />
+      </h3>
 
       {/* Target Construction Line */}
-      <div className="p-4 md:p-5 rounded-3xl bg-card border-2 border-dashed border-primary min-h-[96px] flex flex-wrap items-center gap-2.5 shadow-sm">
+      <div
+        style={{
+          backgroundColor: uiTokens.neutralBg,
+          borderColor: uiTokens.selectedBorder
+        }}
+        className="p-4 rounded-[18px] border-2 border-dashed min-h-[88px] flex flex-wrap items-center gap-2.5"
+      >
         {selectedTokens.length === 0 ? (
-          <span className="text-sm text-muted-foreground font-semibold italic select-none">
+          <span className="text-sm font-bold select-none" style={{ color: uiTokens.cardMutedText }}>
             {language === 'sw' ? 'Bonyeza maneno hapa chini kuunda sentensi' : 'Tap words below to build your sentence'}
           </span>
         ) : (
@@ -80,11 +81,18 @@ export const WordBuilderQuestion: React.FC<Props> = ({
               type="button"
               disabled={disabled}
               onClick={() => handleRemoveToken(idx)}
-              className="px-4 py-2.5 rounded-xl bg-primary text-white font-black text-base shadow-sm flex items-center gap-2 cursor-pointer active:scale-95"
+              style={{
+                backgroundColor: uiTokens.selectedBg,
+                color: uiTokens.selectedText,
+                borderColor: uiTokens.selectedBorder,
+                borderBottomColor: uiTokens.selectedEdge,
+                fontFamily: "'Nunito', sans-serif"
+              }}
+              className="px-4 py-2.5 rounded-[14px] border-2 border-b-[4px] font-extrabold text-base flex items-center gap-2 cursor-pointer active:translate-y-[2px] active:border-b-[2px] motion-reduce:transition-none"
               title="Tap to remove"
             >
               <span>{tok}</span>
-              <span className="text-xs opacity-90">✕</span>
+              <span className="text-xs font-black" aria-hidden="true">✕</span>
             </button>
           ))
         )}
@@ -95,21 +103,25 @@ export const WordBuilderQuestion: React.FC<Props> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="text-xs font-bold text-foreground hover:bg-surface px-3 py-1.5 rounded-lg bg-card border border-line cursor-pointer shadow-xs"
+            style={{
+              backgroundColor: uiTokens.neutralBg,
+              color: uiTokens.neutralText,
+              borderColor: uiTokens.neutralBorder
+            }}
+            className="text-xs font-extrabold px-3 py-1.5 rounded-xl border-2 cursor-pointer"
           >
             {language === 'sw' ? 'Anza Upya ↺' : 'Clear ↺'}
           </button>
         </div>
       )}
 
-      {/* Available Scrambled Tiles */}
+      {/* Available Scrambled Chunky Word Tiles */}
       <div className="space-y-2">
-        <span className="text-xs font-black text-[#3D3D5C] uppercase tracking-wider block">
+        <span className="text-xs font-extrabold uppercase tracking-wider block" style={{ color: uiTokens.cardMutedText }}>
           {language === 'sw' ? 'Maneno Yanayopatikana:' : 'Available Words:'}
         </span>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5">
           {tokens.map((tok, idx) => {
-            // Count how many times this token has been placed so far
             let countInTokens = 0;
             for (let i = 0; i <= idx; i++) {
               if (tokens[i] === tok) countInTokens++;
@@ -121,11 +133,18 @@ export const WordBuilderQuestion: React.FC<Props> = ({
                 key={`tok-${idx}`}
                 type="button"
                 disabled={disabled || isUsed}
-                onClick={() => handleAddToken(tok, idx)}
-                className={`px-5 py-3 rounded-2xl border-2 font-bold text-lg transition-all min-h-[56px] ${
+                onClick={() => handleAddToken(tok)}
+                style={{
+                  backgroundColor: isUsed ? uiTokens.disabledBg : uiTokens.neutralBg,
+                  color: isUsed ? uiTokens.disabledText : uiTokens.neutralText,
+                  borderColor: isUsed ? uiTokens.disabledBorder : uiTokens.neutralBorder,
+                  borderBottomColor: isUsed ? uiTokens.disabledBorder : uiTokens.neutralEdge,
+                  fontFamily: "'Nunito', sans-serif"
+                }}
+                className={`px-5 py-3 rounded-[14px] border-2 font-extrabold text-base transition-transform duration-100 min-h-[56px] ${
                   isUsed
-                    ? 'border-line bg-surface text-muted-foreground cursor-not-allowed shadow-none'
-                    : 'border-line bg-card hover:border-primary hover:bg-surface text-foreground shadow-sm hover:shadow-md cursor-pointer active:scale-95'
+                    ? 'border-b-2 cursor-not-allowed'
+                    : 'border-b-[5px] cursor-pointer active:translate-y-[3px] active:border-b-[2px] motion-reduce:transition-none motion-reduce:active:translate-y-0'
                 }`}
               >
                 {tok}

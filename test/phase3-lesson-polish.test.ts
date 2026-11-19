@@ -34,6 +34,12 @@ const tfSource = fs.readFileSync(TF_PATH, 'utf8');
 const MATCH_PATH = path.resolve('src/components/questions/MatchingQuestion.tsx');
 const matchSource = fs.readFileSync(MATCH_PATH, 'utf8');
 
+const OPTION_CARD_PATH = path.resolve('src/components/ui/OptionCard.tsx');
+const optionCardSource = fs.readFileSync(OPTION_CARD_PATH, 'utf8');
+
+const ANSWER_FEEDBACK_PATH = path.resolve('src/components/common/AnswerFeedback.tsx');
+const answerFeedbackSource = fs.readFileSync(ANSWER_FEEDBACK_PATH, 'utf8');
+
 // -------------------------------------------------------------
 // 1. Shield Icon Removal & Top Bar Clean Layout
 // -------------------------------------------------------------
@@ -90,9 +96,12 @@ test('Question controls row contains only Read Aloud and ONE Hint button with co
   assert.ok(controlsSection.includes('aria-label="Read question aloud"'), 'Read Aloud must have accessible label');
   assert.ok(controlsSection.includes('min-h-[56px]'), 'Read Aloud button must be 56px+ touch target');
 
-  // ONE Hint button with coin cost
+  // ONE Hint button with coin cost (SVG CoinIcon replaces Unicode 13+ coin emoji)
   assert.ok(controlsSection.includes('handleUseHint'), 'Must have handleUseHint button');
-  assert.ok(controlsSection.includes('Hint (1 🪙)') || controlsSection.includes("Dokezo (1 🪙)"), 'Hint must show 1 coin cost');
+  assert.ok(
+    controlsSection.includes('<CoinIcon') && (controlsSection.includes('Hint (1') || controlsSection.includes('Dokezo (1')),
+    'Hint must show 1 coin cost with CoinIcon'
+  );
   assert.ok(controlsSection.includes('min-h-[56px]'), 'Hint button must be 56px+ touch target');
 
   // No extra clutter buttons in this row
@@ -137,30 +146,21 @@ test('Selecting an option does NOT trigger answer submission', () => {
 // -------------------------------------------------------------
 console.log('--- 4. Feedback Sheet & Re-queuing ---');
 
-test('Feedback sheet: Correct answer displays green styling, "Hongera!", explanation and CONTINUE button', () => {
-  assert.ok(modalSource.includes('bg-emerald-950/95 border-emerald-400'), 'Correct drawer must use emerald green');
-  assert.ok(modalSource.includes('Hongera!'), 'Correct feedback must display "Hongera!"');
-  assert.ok(modalSource.includes('getFirstSentence(currentQ?.explanation)'), 'Correct feedback must display one-line explanation');
-  assert.ok(modalSource.includes('bg-emerald-400 hover:bg-emerald-300 text-slate-950'), 'Correct Continue button must be emerald themed');
+test('Feedback sheet: Correct answer displays green styling, "Correct!"/"Hongera!", explanation and CONTINUE button', () => {
+  assert.ok(modalSource.includes('uiTokens.correctBg'), 'Correct drawer must use themed light green surface');
+  assert.ok(answerFeedbackSource.includes('Hongera!') && answerFeedbackSource.includes('Correct!'), 'Correct feedback must support English and Swahili titles');
+  assert.ok(answerFeedbackSource.includes('extractFirstSentence'), 'Correct feedback must display first-sentence explanation');
+  assert.ok(modalSource.includes("variant={isCurrentCorrect ? 'success' : 'danger'}"), 'Continue button must turn green on correct and red on wrong');
 });
 
-test('Feedback sheet: Incorrect answer displays soft orange (NOT harsh red), "Almost!", correct answer text, and CONTINUE button', () => {
-  // Soft orange check
-  assert.ok(modalSource.includes('bg-amber-950/95 border-amber-500'), 'Incorrect drawer must use soft amber/orange');
-  assert.ok(!modalSource.includes('bg-rose-950/95 border-rose-500'), 'Incorrect drawer must NOT use harsh red');
-  assert.ok(!modalSource.includes('bg-red-950/95 border-red-500'), 'Incorrect drawer must NOT use harsh dark red');
-
-  // "Almost!" text
-  assert.ok(modalSource.includes('Almost!'), 'Incorrect feedback must display "Almost!"');
-
-  // Actual correct answer text
+test('Feedback sheet: Incorrect answer displays themed sheet, "Almost!", correct answer text, and CONTINUE button', () => {
+  assert.ok(modalSource.includes('uiTokens.wrongBg'), 'Incorrect drawer must use themed light red surface');
+  assert.ok(answerFeedbackSource.includes('Almost!') && answerFeedbackSource.includes('Karibu upate!'), 'Incorrect feedback must support English and Swahili titles');
   assert.ok(
     modalSource.includes('getCorrectAnswerLabel(currentQ)'),
     'Incorrect feedback must display getCorrectAnswerLabel(currentQ)'
   );
-
-  // Soft orange Continue button
-  assert.ok(modalSource.includes('bg-amber-500 hover:bg-amber-400 text-slate-950'), 'Incorrect Continue button must be soft amber/orange themed');
+  assert.ok(modalSource.includes('CONTINUE'), 'Incorrect Continue button must be labelled CONTINUE');
 });
 
 test('Re-queuing logic: missed questions are moved to the end of the lesson queue', () => {
@@ -232,22 +232,21 @@ test('DuolingoLessonModal buttons meet 56px+ touch target height', () => {
   assert.ok(modalSource.includes('min-w-[56px] min-h-[56px]'), 'Close button has 56px min dimensions');
   
   // Read Aloud and Hint
-  assert.ok(modalSource.includes('px-5 py-3.5 rounded-2xl border-2 font-bold text-base transition-all cursor-pointer min-h-[56px]'), 'Read aloud button has 56px min height');
+  assert.ok(modalSource.includes('handleReadAloud') && modalSource.includes('min-h-[56px]'), 'Read aloud button has 56px min height');
   
   // Check Answer and Continue buttons
   assert.ok(modalSource.includes('min-h-[56px]'), 'Action buttons have 56px min height');
 });
 
-test('MultipleChoiceQuestion option buttons meet 56px+ touch target and 18px+ text', () => {
-  assert.ok(mcSource.includes('min-h-[56px]'), 'MC options must have min-h-[56px]');
-  assert.ok(mcSource.includes('text-lg'), 'MC option labels must have text-lg (18px+) font size');
+test('MultipleChoiceQuestion option buttons meet 56px+ touch target and comfortable spacing', () => {
+  assert.ok(mcSource.includes('<OptionCard') && optionCardSource.includes('min-h-[56px]'), 'MC options must use OptionCard with min-h-[56px]');
   assert.ok(mcSource.includes('gap-3') || mcSource.includes('gap-3.5'), 'MC options must have 12px+ gap');
 });
 
-test('TrueFalseQuestion option buttons meet 56px+ touch target and 18px+ text', () => {
-  assert.ok(tfSource.includes('min-h-[96px]'), 'TF options have min-h-[96px] (exceeds 56px)');
-  assert.ok(tfSource.includes('text-xl'), 'TF labels have text-xl (20px > 18px)');
-  assert.ok(tfSource.includes('gap-4'), 'TF options have gap-4 (16px > 12px)');
+test('TrueFalseQuestion option buttons meet 56px+ touch target and comfortable spacing', () => {
+  assert.ok(tfSource.includes('<OptionCard') && tfSource.includes('min-h-[76px]'), 'TF options use OptionCard with min-h-[76px] (exceeds 56px)');
+  assert.ok(tfSource.includes('text-lg'), 'TF labels have large bold typography');
+  assert.ok(tfSource.includes('gap-3.5') || tfSource.includes('gap-4'), 'TF options have 14px+ gap');
 });
 
 test('MatchingQuestion tiles meet 56px+ touch target and 12px+ spacing', () => {

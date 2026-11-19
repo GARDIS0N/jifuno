@@ -19,6 +19,8 @@ import { HUDHeart } from '../illustrations/GameBadges.js';
 import { QuizSkeleton } from '../common/Skeletons.js';
 import { CheckIcon, CloseIcon, StarIcon, TrophyIcon, FlameIcon, BoltIcon, CoinIcon, SparklesIcon, LightbulbIcon, ArrowRightIcon, SpeakerIcon, SpeakerMuteIcon, CelebrationBurst, HeartIcon } from '../common/JifunoIcons.js';
 import { AnswerFeedback } from '../common/AnswerFeedback.js';
+import { ChunkyButton, LessonProgressBar, StatChip } from '../ui/index.js';
+import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { prefetchNextQuest } from '../../utils/perfCache.js';
 
 
@@ -455,65 +457,18 @@ export const DuolingoLessonModal: React.FC<Props> = ({
         </button>
 
         {/* Smooth Animated Progress Bar */}
-        <div className={`flex-1 max-w-xl mx-2 rounded-full h-4 overflow-hidden border shadow-inner ${
-          gradeUI.isGrade3
-            ? 'bg-[#FFC21A] border-[#FF6A00]'
-            : gradeUI.isGrade4
-            ? 'bg-[#4F3CD0] border-[#6A4DFF]'
-            : gradeUI.isGrade5
-            ? 'bg-[#14123A] border-2 border-[#0D0D0D] rounded-[8px]'
-            : gradeUI.isGrade6
-            ? 'bg-[#CFC7FF] border border-[#D6D6E2]'
-            : 'bg-surface border-border'
-        }`}>
-          <motion.div
-            className={`h-full ${
-              gradeUI.isGrade3
-                ? 'bg-[#5B2EFF] rounded-full'
-                : gradeUI.isGrade4
-                ? 'bg-[#FFC400] rounded-full'
-                : gradeUI.isGrade5
-                ? 'bg-[#FFD60A] rounded-[6px]'
-                : gradeUI.isGrade6
-                ? 'bg-[#4A34E0] rounded-full'
-                : 'bg-emerald-500 rounded-full'
-            }`}
-            style={
-              gradeUI.isGrade5
-                ? {
-                    backgroundImage: 'repeating-linear-gradient(45deg, #FFD60A, #FFD60A 8px, #E5B220 8px, #E5B220 16px)'
-                  }
-                : undefined
-            }
-            initial={{ width: 0 }}
-            animate={{ width: `${progressPercent}%` }}
-            transition={{ type: 'spring', damping: 20, stiffness: 200 }}
+        <div className="flex-1 max-w-xl mx-2">
+          <LessonProgressBar
+            progress={progressPercent}
+            grade={gradeUI.grade}
+            label={language === 'sw' ? 'Maendeleo ya somo' : 'Lesson progress'}
           />
         </div>
 
         {/* Hearts HUD */}
         <span className="sr-only">❤️</span>
-        <div className="flex items-center gap-2">
-          <div
-            className={`flex items-center gap-2 px-4 py-2 border-2 font-black text-base transition-all min-h-[56px] ${
-              gradeUI.isGrade3
-                ? 'bg-white border-[#E2CFAE] text-[#1A1A2E] shadow-sm rounded-full'
-                : gradeUI.isGrade4
-                ? 'bg-white border-[#DCC9AC] text-[#1A1A2E] shadow-sm rounded-[18px]'
-                : gradeUI.isGrade5
-                ? 'bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] shadow-[3px_3px_0_#0D0D0D] rounded-[14px]'
-                : gradeUI.isGrade6
-                ? 'bg-white border border-[#D6D6E2] text-[#161622] shadow-xs rounded-[14px]'
-                : hearts <= 1
-                ? 'rounded-2xl bg-rose-950/70 border-rose-500 text-rose-300 animate-pulse'
-                : 'rounded-2xl bg-rose-950/40 border-rose-700/60 text-rose-400'
-            }`}
-            aria-label={`❤️ ${hearts} hearts`}
-          >
-            <HUDHeart grade={gradeUI.grade} size={20} filled={true} />
-            <span className="sr-only">❤️</span>
-            <span className="text-base font-black">{hearts}</span>
-          </div>
+        <div className="flex items-center gap-2" aria-label={`❤️ ${hearts} hearts`}>
+          <StatChip type="hearts" value={hearts} grade={gradeUI.grade} label={`${hearts} hearts`} />
         </div>
       </div>
 
@@ -856,119 +811,100 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               {/* Progress & Next/Start Button */}
               <div className="flex items-center gap-3 pt-2">
                 {currentTeachCardIdx < teachCards.length - 1 ? (
-                  <button
-                    type="button"
+                  <ChunkyButton
+                    grade={gradeUI.grade}
+                    variant="primary"
                     onClick={() => {
                       sound.playClick();
                       setCurrentTeachCardIdx(prev => prev + 1);
                     }}
-                    className={`w-full py-4 font-black text-base shadow-xl cursor-pointer active:scale-98 transition-all min-h-[56px] ${
-                      gradeUI.isGrade5
-                        ? 'rounded-[14px] bg-[#F5C437] hover:bg-[#e4b52c] text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                        : gradeUI.isGrade4
-                        ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                        : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
-                    }`}
                   >
                     {language === 'sw' ? 'DOKEZO LIFUATALO' : 'NEXT TIP'}
-                  </button>
+                  </ChunkyButton>
                 ) : (
-                  <button
-                    type="button"
+                  <ChunkyButton
+                    grade={gradeUI.grade}
+                    variant="primary"
                     onClick={() => {
                       sound.playClick();
                       setIsTeaching(false);
                     }}
-                    className={`w-full py-4 font-black text-base shadow-xl cursor-pointer active:scale-98 transition-all min-h-[56px] ${
-                      gradeUI.isGrade5
-                        ? 'rounded-[14px] bg-[#E9442F] hover:bg-[#d63824] text-white border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                        : gradeUI.isGrade4
-                        ? 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                        : 'rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950'
-                    }`}
                   >
                     {language === 'sw' ? 'ANZA MISSION' : 'START MISSION'}
-                  </button>
+                  </ChunkyButton>
                 )}
               </div>
             </div>
           ) : currentQ ? (
             /* Active Question Challenge */
-            <div className="space-y-4 animate-fade-in pb-24 w-full">
-              {/* Grade Mascot / Companion Reaction Banner (Phase 2) */}
-              {gradeUI.isGrade3 && (
-                <div className="flex flex-col items-center justify-center -mb-1 gap-2">
-                  {/* On fire chip after 3 correct */}
-                  {solvedCount >= 3 && (
-                    <motion.div
-                      initial={{ scale: 0, y: -8 }}
-                      animate={{ scale: 1, y: 0 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 15 }}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF8A1F] text-[#1A1A2E] font-black text-xs shadow-md border-2 border-[#1A1A2E]/10"
-                    >
-                      <motion.span
-                        animate={{ scale: [1, 1.25, 1], rotate: [-6, 6, -6] }}
-                        transition={{ repeat: Infinity, duration: 0.8 }}
-                      >
-                        🔥
-                      </motion.span>
-                      <span>{language === 'sw' ? 'Uko moto!' : 'On fire!'} ({solvedCount} {language === 'sw' ? 'mfululizo' : 'in a row'})</span>
-                    </motion.div>
-                  )}
-
-                  <Kasuku
-                    mood={answerSubmitted ? (isCurrentCorrect ? 'cheering' : 'oops') : 'happy'}
-                    size={72}
-                    speechText={
-                      answerSubmitted
-                        ? isCurrentCorrect
-                          ? (language === 'sw' ? 'Safi sana! Umepatia!' : 'Awesome job!')
-                          : (language === 'sw' ? 'Jaribu tena! Unaweza!' : "Keep trying! You've got this!")
-                        : undefined
-                    }
-                  />
+            <motion.div
+              key={`${currentQ.id}-${answerSubmitted ? (isCurrentCorrect ? 'ok' : 'err') : 'idle'}`}
+              animate={
+                reducedMotion || !answerSubmitted
+                  ? { x: 0, y: 0 }
+                  : isCurrentCorrect
+                  ? { y: [0, -6, 0] }
+                  : { x: [0, -8, 8, -5, 5, 0] }
+              }
+              transition={{ duration: 0.32 }}
+              className="space-y-4 pb-24 w-full"
+            >
+              {/* Streak banner after 3 correct answers in a row */}
+              {solvedCount >= 3 && (
+                <div className="flex justify-center">
+                  <motion.div
+                    initial={reducedMotion ? undefined : { scale: 0.85, y: -6 }}
+                    animate={{ scale: 1, y: 0 }}
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FF8A1F] text-[#1A1A2E] font-black text-xs border-2 border-[#1A1A2E]/15"
+                  >
+                    <FlameIcon size={14} color="#1A1A2E" />
+                    <span>
+                      {language === 'sw' ? 'Uko moto!' : 'On fire!'} ({solvedCount} {language === 'sw' ? 'mfululizo' : 'in a row'})
+                    </span>
+                  </motion.div>
                 </div>
               )}
 
-              {gradeUI.isGrade4 && (
-                <div className="flex items-center justify-between -mb-1 px-1">
-                  {/* Streak milestone chip */}
-                  {solvedCount >= 3 ? (
-                    <motion.div
-                      initial={{ scale: 0, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white text-[#1A1A2E] font-black text-xs border-2 border-[#6A4DFF] shadow-sm"
-                    >
-                      <span>⭐</span>
-                      <span>{language === 'sw' ? 'Mfululizo wa Masomo:' : 'Story Streak:'} {solvedCount}</span>
-                    </motion.div>
-                  ) : <div />}
-
-                  {/* Corner Fox (56px) - Cheers only on streak milestones */}
-                  <div className="shrink-0">
+              {/* Friendly Grade Mascot + Speech Bubble Guide above the question */}
+              <div className="flex items-center gap-3 px-1">
+                <div className="shrink-0">
+                  {gradeUI.isGrade3 ? (
+                    <Kasuku
+                      mood={answerSubmitted ? (isCurrentCorrect ? 'cheering' : 'oops') : 'happy'}
+                      size={64}
+                    />
+                  ) : gradeUI.isGrade4 ? (
                     <Mbweha
                       mood={
                         answerSubmitted
-                          ? isCurrentCorrect && solvedCount >= 3
+                          ? isCurrentCorrect
                             ? 'cheering'
-                            : isCurrentCorrect
-                            ? 'waving'
                             : 'curious'
                           : 'calm'
                       }
-                      size={56}
+                      size={58}
                     />
-                  </div>
+                  ) : gradeUI.isGrade5 ? (
+                    <KenyanAvatar avatarId="amina" size={54} grade="5" level={2} />
+                  ) : (
+                    <KenyanAvatar avatarId="juma" size={52} grade="6" level={3} />
+                  )}
                 </div>
-              )}
-
-              {gradeUI.isGrade5 && solvedCount >= 2 && (
-                <div className="flex items-center justify-center -mb-1">
-                  <span className="px-3 py-1 bg-[#F5C437] text-[#0D0D0D] font-black text-xs rounded border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] uppercase tracking-wider">
-                    <span className="flex items-center gap-1.5"><FlameIcon size={14} color="#FF5A1F" /> {solvedCount}X COMBO!</span>
-                  </span>
+                <div
+                  className="relative flex-1 rounded-2xl border-2 px-4 py-2.5 text-sm font-bold leading-snug"
+                  style={{
+                    backgroundColor: getGradeUiTokens(gradeUI.grade).neutralBg,
+                    borderColor: getGradeUiTokens(gradeUI.grade).neutralBorder,
+                    color: getGradeUiTokens(gradeUI.grade).neutralText
+                  }}
+                >
+                  {answerSubmitted
+                    ? isCurrentCorrect
+                      ? (language === 'sw' ? 'Safi sana! Umepatia!' : 'Awesome job! Keep going!')
+                      : (language === 'sw' ? 'Karibu upate! Soma dokezo hapa chini.' : 'Almost! Check the tip below.')
+                    : (language === 'sw' ? 'Soma swali kwa makini kisha chagua jibu.' : 'Read carefully and pick the best answer!')}
                 </div>
-              )}
+              </div>
 
               {/* Question Header: Read Aloud + Single Hint Button with Coin Cost */}
               <div className="flex items-center justify-between gap-3 pt-1">
@@ -1053,17 +989,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               )}
 
               {/* Question Renderer Engine with Error Boundary */}
-              <div className={
-                gradeUI.isGrade3
-                  ? 'bg-white rounded-3xl p-4 sm:p-5 border-2 border-[#E2CFAE] shadow-md text-[#1E1B4B]'
-                  : gradeUI.isGrade4
-                  ? 'bg-white rounded-[22px] p-4 sm:p-5 border-2 border-[#DCC9AC] shadow-md text-[#1E1B4B]'
-                  : gradeUI.isGrade5
-                  ? 'bg-white rounded-[16px] p-4 sm:p-5 border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] text-[#0D0D0D]'
-                  : gradeUI.isGrade6
-                  ? 'bg-white rounded-[18px] p-4 sm:p-5 border border-[#D6D6E2] shadow-sm text-[#161622]'
-                  : 'bg-card rounded-2xl p-4 sm:p-5 border border-line shadow-sm text-[#1E1B4B]'
-              }>
+              <div className="bg-white rounded-[20px] p-4 sm:p-5 border-2 border-line text-[#1E1B4B]">
                 <QuestionErrorBoundary
                   key={currentQ.id}
                   questionId={currentQ.id}
@@ -1075,127 +1001,90 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                     selectedAnswer={currentAnswer}
                     onSelectAnswer={setCurrentAnswer}
                     disabled={answerSubmitted}
+                    showResult={answerSubmitted}
                     attemptId={attemptId}
                     language={language}
                   />
                 </QuestionErrorBoundary>
               </div>
-            </div>
+            </motion.div>
           ) : null}
         </div>
       </div>
 
       {/* 4. Bottom Action & Feedback Drawer (Duolingo Style: Green for Correct, Red for Wrong) */}
-      {!isComplete && !loading && !isTeaching && (
-        <div
-          className={`shrink-0 border-t-4 px-4 sm:px-8 py-4 sm:py-5 transition-all ${
-            gradeUI.isGrade5
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-[#00B24C] border-t-[3px] border-[#0D0D0D] shadow-2xl text-white'
-                  : 'bg-[#FF3B1F] border-t-[3px] border-[#0D0D0D] shadow-2xl text-white'
-                : 'bg-[#FFD60A] border-t-[3px] border-[#0D0D0D] text-[#0D0D0D]'
-              : gradeUI.isGrade3
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-[#00A84F] border-[#00A84F] shadow-2xl text-white'
-                  : 'bg-[#E0143C] border-[#E0143C] shadow-2xl text-white'
-                : 'bg-white border-[#FFC21A] text-[#1A1A2E]'
-              : gradeUI.isGrade4
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-[#00A84F] border-[#00A84F] shadow-2xl text-white'
-                  : 'bg-[#E0143C] border-[#E0143C] shadow-2xl text-white'
-                : 'bg-white border-[#6A4DFF] text-[#1A1A2E]'
-              : gradeUI.isGrade6
-              ? answerSubmitted
-                ? isCurrentCorrect
-                  ? 'bg-white border-t-4 border-[#0E9F4F] text-[#161622] shadow-md'
-                  : 'bg-white border-t-4 border-[#D61F3A] text-[#161622] shadow-md'
-                : 'bg-white border-t border-[#D6D6E2] text-[#161622]'
-              : answerSubmitted
-              ? isCurrentCorrect
-                ? 'bg-emerald-950/95 border-emerald-400 shadow-2xl'
-                : 'bg-amber-950/95 border-amber-500 shadow-2xl'
-              : 'bg-slate-950 border-slate-900'
-          }`}
-        >
-          <div className="max-w-[720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            {/* Feedback Message */}
-            {answerSubmitted ? (
-              <AnswerFeedback
-                isCorrect={Boolean(isCurrentCorrect)}
-                correctAnswerText={getCorrectAnswerLabel(currentQ)}
-                explanation={
-                  language === 'sw' && currentQ?.swahiliExplanation
-                    ? currentQ.swahiliExplanation
-                    : currentQ?.explanation
-                }
-                language={language}
-                gradeNum={gradeUI.grade}
-                xpAmount={Math.max(5, Math.round(xpReward / Math.max(1, totalInitialCount)))}
-                variant="drawer"
-              />
-            ) : (
-              <div className={`hidden sm:block text-xs sm:text-sm font-bold ${
-                gradeUI.isGrade5 ? 'text-[#1A1A1A]' : 'text-[#3D3D5C]'
-              }`}>
-                {language === 'sw' ? 'Chagua jibu kisha kagua' : 'Select an answer to continue'}
-              </div>
-            )}
+      {!isComplete && !loading && !isTeaching && (() => {
+        const uiTokens = getGradeUiTokens(gradeUI.grade);
+        const sheetStyle: React.CSSProperties = answerSubmitted
+          ? {
+              backgroundColor: isCurrentCorrect ? uiTokens.correctBg : uiTokens.wrongBg,
+              borderTopColor: isCurrentCorrect ? uiTokens.correctBorder : uiTokens.wrongBorder,
+              color: isCurrentCorrect ? uiTokens.correctText : uiTokens.wrongText
+            }
+          : {
+              backgroundColor: uiTokens.neutralBg,
+              borderTopColor: uiTokens.neutralBorder,
+              color: uiTokens.neutralText
+            };
 
-            {/* Main Action Button (Min 56px height, 18px+ text) */}
-            <div className="w-full sm:w-auto shrink-0">
+        return (
+          <motion.div
+            key={answerSubmitted ? (isCurrentCorrect ? 'sheet-correct' : 'sheet-wrong') : 'sheet-idle'}
+            initial={reducedMotion || !answerSubmitted ? false : { y: 28, opacity: 0.8 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.22 }}
+            style={sheetStyle}
+            className="shrink-0 border-t-4 px-4 sm:px-8 py-4 sm:py-5"
+          >
+            <div className="max-w-[720px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+              {/* Feedback Message */}
               {answerSubmitted ? (
-                <button
-                  type="button"
-                  onClick={handleNextQuestion}
-                  className={`w-full sm:w-56 py-4 px-6 font-black text-lg shadow-xl transition-all cursor-pointer active:scale-95 min-h-[56px] ${
-                    gradeUI.isGrade5
-                      ? 'rounded-[14px] bg-[#F5C437] hover:bg-[#e4b52c] text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                      : gradeUI.isGrade3
-                      ? isCurrentCorrect
-                        ? 'rounded-full bg-[#1FA85A] hover:bg-[#188c4b] text-white shadow-[#1FA85A]/30'
-                        : 'rounded-full bg-[#5B3FD9] hover:bg-[#3F28A8] text-white shadow-[#5B3FD9]/30'
-                      : gradeUI.isGrade4
-                      ? isCurrentCorrect
-                        ? 'rounded-[18px] bg-[#1E9E52] hover:bg-[#188c4b] text-white shadow-[0_10px_24px_rgba(30,158,82,0.22)]'
-                        : 'rounded-[18px] bg-[#4F35C2] hover:bg-[#35238F] text-white shadow-[0_10px_24px_rgba(79,53,194,0.22)]'
-                      : 'rounded-[14px] bg-[#4B3FC4] hover:bg-[#3B2FA8] text-white shadow-sm font-bold'
-                  }`}
-                >
-                  {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
-                </button>
+                <AnswerFeedback
+                  isCorrect={Boolean(isCurrentCorrect)}
+                  correctAnswerText={getCorrectAnswerLabel(currentQ)}
+                  explanation={
+                    language === 'sw' && currentQ?.swahiliExplanation
+                      ? currentQ.swahiliExplanation
+                      : currentQ?.explanation
+                  }
+                  language={language}
+                  gradeNum={gradeUI.grade}
+                  xpAmount={Math.max(5, Math.round(xpReward / Math.max(1, totalInitialCount)))}
+                  variant="drawer"
+                />
               ) : (
-                <button
-                  type="button"
-                  disabled={currentAnswer === null || currentAnswer === undefined || currentAnswer === ''}
-                  onClick={handleCheckAnswer}
-                  className={`w-full sm:w-56 py-4 px-6 font-black text-lg transition-all min-h-[56px] ${
-                    gradeUI.isGrade5
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-[14px] bg-[#FFD60A] hover:bg-[#FFC400] text-[#0D0D0D] font-black border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] cursor-pointer active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0_#0D0D0D]'
-                        : 'rounded-[14px] bg-[#E2E8F0] text-[#3A3A3A] border-[3px] border-[#0D0D0D] cursor-not-allowed'
-                      : gradeUI.isGrade3
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-full bg-[#5B2EFF] hover:bg-[#3A14C9] text-white shadow-lg shadow-[#5B2EFF]/30 cursor-pointer active:scale-95'
-                        : 'rounded-full bg-[#E2CFAE] text-[#1A1A2E] cursor-not-allowed'
-                      : gradeUI.isGrade4
-                      ? currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                        ? 'rounded-[18px] bg-[#FFC400] hover:bg-[#E5B220] text-[#1A1A2E] shadow-[0_10px_24px_rgba(255,196,0,0.3)] cursor-pointer active:scale-95'
-                        : 'rounded-[18px] bg-[#4F3CD0] text-white/90 cursor-not-allowed'
-                      : currentAnswer !== null && currentAnswer !== undefined && currentAnswer !== ''
-                      ? 'rounded-[14px] bg-[#4A34E0] hover:bg-[#2F1FB0] text-white shadow-sm cursor-pointer font-bold active:scale-98'
-                      : 'rounded-[14px] bg-[#CFC7FF] text-[#3F3F5C] border border-[#D6D6E2] cursor-not-allowed'
-                  }`}
-                >
-                  {language === 'sw' ? 'KAGUA JIBU' : 'CHECK ANSWER'}
-                </button>
+                <div className="hidden sm:block text-sm font-bold" style={{ color: uiTokens.cardMutedText }}>
+                  {language === 'sw' ? 'Chagua jibu kisha kagua' : 'Select an answer to continue'}
+                </div>
               )}
+
+              {/* Main Action Button (Min 56px height, 18px+ text) */}
+              <div className="w-full sm:w-56 shrink-0">
+                {answerSubmitted ? (
+                  <ChunkyButton
+                    grade={gradeUI.grade}
+                    variant={isCurrentCorrect ? 'success' : 'danger'}
+                    onClick={handleNextQuestion}
+                    className="font-black text-lg min-h-[56px]"
+                  >
+                    {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
+                  </ChunkyButton>
+                ) : (
+                  <ChunkyButton
+                    grade={gradeUI.grade}
+                    variant={currentAnswer === null || currentAnswer === undefined || currentAnswer === '' ? 'disabled' : 'primary'}
+                    disabled={currentAnswer === null || currentAnswer === undefined || currentAnswer === ''}
+                    onClick={handleCheckAnswer}
+                    className="font-black text-lg min-h-[56px]"
+                  >
+                    {language === 'sw' ? 'KAGUA JIBU' : 'CHECK ANSWER'}
+                  </ChunkyButton>
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        );
+      })()}
 
       {/* 5. Out of Hearts Emergency Sheet (With Refill & Practice Mode Options) */}
       <AnimatePresence>
