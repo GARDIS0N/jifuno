@@ -233,6 +233,7 @@ export const StudentDashboard: React.FC<Props> = ({
           student={student}
           onOpenShop={() => setCurrentTab('SHOP')}
           onOpenPractice={() => setCurrentTab('PRACTICE')}
+          onOpenProfile={() => setCurrentTab('ME')}
           language={language}
           isMuted={isMuted}
           onToggleMute={onToggleMute}

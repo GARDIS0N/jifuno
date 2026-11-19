@@ -6,11 +6,14 @@ import { useGradeUI } from '../../utils/themeManager.js';
 import { JifunoLogo } from '../common/JifunoLogo.js';
 import { HeartIcon, FlameIcon, ParentFamilyIcon } from '../common/JifunoIcons.js';
 import { StatChip, ChunkyButton } from '../ui/index.js';
+import { Buddy, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
+import { getOnboardingState } from '../../services/onboardingStorage.js';
 
 interface Props {
   student: StudentProfile;
   onOpenShop?: () => void;
   onOpenPractice?: () => void;
+  onOpenProfile?: () => void;
   language?: 'en' | 'sw';
   isMuted?: boolean;
   onToggleMute?: () => void;
@@ -26,6 +29,7 @@ export const TopGameHUD: React.FC<Props> = ({
   student,
   onOpenShop,
   onOpenPractice,
+  onOpenProfile,
   language = 'en',
   onOpenParentArea,
   onOpenLogin,
@@ -33,6 +37,14 @@ export const TopGameHUD: React.FC<Props> = ({
 }) => {
   const gradeUI = useGradeUI();
   const [activeExplainer, setActiveExplainer] = useState<ExplainerMetric>(null);
+  const buddyId = getBuddyForGrade(gradeUI.grade);
+  const buddyMeta = BUDDY_META[buddyId];
+  let buddyAccessory: 'none' | 'scarf' | 'cap' | 'sunglasses' = 'none';
+  try {
+    buddyAccessory = getOnboardingState().guestProgress?.buddyAccessory || 'none';
+  } catch {
+    buddyAccessory = 'none';
+  }
 
   const handleMetricClick = (metric: ExplainerMetric) => {
     sound.playClick();
@@ -82,6 +94,28 @@ export const TopGameHUD: React.FC<Props> = ({
             >
               <StatChip type="hearts" value={`${student.hearts}/${student.maxHearts}`} grade={gradeUI.grade} />
             </button>
+
+            {/* Child's Buddy Profile Button */}
+            {onOpenProfile && (
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  onOpenProfile();
+                }}
+                className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-surface border-2 border-border hover:border-primary flex items-center justify-center overflow-hidden cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                aria-label={`${buddyMeta.name} profile`}
+                title={student.fullName}
+              >
+                <Buddy
+                  character={buddyId}
+                  emotion="happy"
+                  size="sm"
+                  accessory={buddyAccessory}
+                  ariaLabel={`${buddyMeta.name} avatar`}
+                />
+              </button>
+            )}
 
             {/* Parent Area Button */}
             {onOpenParentArea && (

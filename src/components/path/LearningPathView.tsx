@@ -1,7 +1,8 @@
 import { staggerContainerVariants, staggerItemVariants, tapSpringFeedback } from '../../motion/motionPresets.js';
 import { StarIcon, TrophyIcon, LockIcon, ArrowRightIcon, SparklesIcon } from '../common/JifunoIcons.js';
 import React, { useState, useMemo } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Clock, X } from 'lucide-react';
 import { StudentProfile } from '../../types/cbe.js';
 import {
   getCurriculumGrade,
@@ -18,6 +19,9 @@ import { getOnboardingState } from '../../services/onboardingStorage.js';
 import { useGradeUI } from '../../utils/themeManager.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { PathNode } from './PathNode.js';
+import { GradeScenery } from './GradeScenery.js';
+import { PathMapSkeleton } from './PathMapSkeleton.js';
+import { BuddyAccessory } from '../mascot/Buddy.js';
 import { ChunkyButton } from '../ui/ChunkyButton.js';
 import { Grade3PlaygroundHome } from './skins/Grade3PlaygroundHome.js';
 import { Grade4StoryWorldHome } from './skins/Grade4StoryWorldHome.js';
@@ -30,6 +34,7 @@ interface Props {
   onStartQuest: (questId: string) => void;
   language?: 'en' | 'sw';
   hiddenSubjectIds?: string[];
+  isLoading?: boolean;
 }
 
 function getLocalized(val: any, lang: 'en' | 'sw' = 'en'): string {
@@ -47,7 +52,8 @@ export const LearningPathView: React.FC<Props> = ({
   gradeId,
   onStartQuest,
   language = 'en',
-  hiddenSubjectIds = []
+  hiddenSubjectIds = [],
+  isLoading = false
 }) => {
   const reducedMotion = useReducedMotionPreference();
   const grade = useMemo(() => {
@@ -239,7 +245,24 @@ export const LearningPathView: React.FC<Props> = ({
     : getLocalized(nextLessonItem?.quest.title, 'en') || 'Learning';
 
   const gradeUI = useGradeUI();
-  const [showFullQuestMap, setShowFullQuestMap] = useState(false);
+  const pathTokens = getGradeUiTokens(gradeUI.grade);
+  const [showFullQuestMap, setShowFullQuestMap] = useState(true);
+  const [selectedLessonSheet, setSelectedLessonSheet] = useState<{
+    quest: CurriculumQuest;
+    subStrand: CurriculumSubStrand;
+    isBonusChest?: boolean;
+  } | null>(null);
+
+  let buddyAccessory: BuddyAccessory = 'none';
+  try {
+    buddyAccessory = getOnboardingState().guestProgress?.buddyAccessory || 'none';
+  } catch {
+    buddyAccessory = 'none';
+  }
+
+  if (isLoading || !grade || filteredSubjects.length === 0) {
+    return <PathMapSkeleton grade={gradeUI.grade} />;
+  }
 
   // Per-Grade UI Skins (Phase 2)
   if (!showFullQuestMap) {
@@ -460,9 +483,12 @@ export const LearningPathView: React.FC<Props> = ({
           ========================================================================= */}
       {activeStrand && (
         <div className="space-y-4 pt-2">
-          {/* Unit Banner Header Card (solid grade colour, no gradients) */}
+          {/* Unit Banner Header Card (solid grade colour, This week at school CBC strand/sub-strand) */}
           {(() => {
             const uiTokens = getGradeUiTokens(gradeUI.grade);
+            const activeSubStrandTitle = activeStrand.subStrands[0]?.title
+              ? getLocalized(activeStrand.subStrands[0].title, language)
+              : '';
             return (
               <div
                 className="p-4 sm:p-5 rounded-[20px] border-2 border-b-[5px] flex items-center justify-between gap-4"
@@ -472,22 +498,29 @@ export const LearningPathView: React.FC<Props> = ({
                   color: uiTokens.primaryText
                 }}
               >
-                <div>
-                  <span
-                    className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md inline-block"
-                    style={{
-                      backgroundColor: uiTokens.neutralBg,
-                      color: uiTokens.neutralText
-                    }}
-                  >
-                    {language === 'sw' ? 'KITENGO' : 'UNIT'}{' '}
-                    {activeSubject.strands.findIndex(s => s.id === activeStrand.id) + 1}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-black mt-1">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md inline-block"
+                      style={{
+                        backgroundColor: uiTokens.neutralBg,
+                        color: uiTokens.neutralText
+                      }}
+                    >
+                      {language === 'sw' ? 'KITENGO' : 'UNIT'}{' '}
+                      {activeSubject.strands.findIndex(s => s.id === activeStrand.id) + 1}
+                    </span>
+                    <span className="text-[11px] font-extrabold uppercase tracking-wide opacity-90">
+                      {language === 'sw' ? 'Wiki hii shuleni' : 'This week at school'}
+                    </span>
+                  </div>
+                  <h3 className="text-base sm:text-lg font-black">
                     {getLocalized(activeStrand.title, language)}
                   </h3>
-                  <p className="text-xs font-semibold mt-0.5 opacity-90 line-clamp-1">
-                    {getLocalized(activeStrand.description, language)}
+                  <p className="text-xs font-bold opacity-95">
+                    {activeSubStrandTitle
+                      ? `${getLocalized(activeStrand.title, language)} · ${activeSubStrandTitle}`
+                      : getLocalized(activeStrand.description, language)}
                   </p>
                 </div>
 
@@ -505,48 +538,175 @@ export const LearningPathView: React.FC<Props> = ({
             );
           })()}
 
-          {/* Zig-Zag Lesson Nodes Column using shared PathNode */}
-          <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="relative py-4 flex flex-col items-center">
-            {strandQuests.map((item, idx) => {
-              const { quest, isCompleted, isNext } = item;
-              const offsetPx = OFFSETS[idx % OFFSETS.length];
-              const nodeState = isCompleted ? 'completed' : isNext ? 'current' : 'locked';
+          {/* Zig-Zag Lesson Nodes Column over lightweight Grade Scenery SVG */}
+          <div
+            className="relative rounded-[24px] border-2 px-3 py-6 overflow-hidden"
+            style={{
+              backgroundColor: pathTokens.surfaceBg,
+              borderColor: pathTokens.neutralBorder
+            }}
+          >
+            <GradeScenery grade={gradeUI.grade} />
 
-              return (
+            <motion.div
+              variants={staggerContainerVariants}
+              initial="hidden"
+              animate="show"
+              custom={reducedMotion}
+              className="relative z-10 py-2 flex flex-col items-center"
+            >
+              {strandQuests.map((item, idx) => {
+                const { quest, isCompleted, isNext } = item;
+                const offsetPx = OFFSETS[idx % OFFSETS.length];
+                const nodeState = isCompleted ? 'completed' : isNext ? 'current' : 'locked';
+
+                return (
+                  <motion.div
+                    key={quest.id}
+                    variants={staggerItemVariants}
+                    custom={reducedMotion}
+                    className="relative my-3 flex flex-col items-center"
+                    style={{ transform: `translateX(${offsetPx}px)` }}
+                  >
+                    <PathNode
+                      title={getLocalized(quest.title, activeSubject?.id?.includes('kisw') ? 'sw' : 'en')}
+                      state={nodeState}
+                      grade={gradeUI.grade}
+                      stars={3}
+                      language={language}
+                      showBuddy={isNext}
+                      buddyAccessory={buddyAccessory}
+                      onClick={() => {
+                        sound.playClick();
+                        setSelectedLessonSheet({ quest, subStrand: item.subStrand });
+                      }}
+                    />
+                  </motion.div>
+                );
+              })}
+
+              {/* Bonus Chest Node at end of unit */}
+              {strandQuests.length > 0 && (
                 <motion.div
-                  key={quest.id}
                   variants={staggerItemVariants}
                   custom={reducedMotion}
                   className="relative my-3 flex flex-col items-center"
-                  style={{ transform: `translateX(${offsetPx}px)` }}
+                  style={{ transform: `translateX(${OFFSETS[strandQuests.length % OFFSETS.length]}px)` }}
                 >
                   <PathNode
-                    title={getLocalized(quest.title, activeSubject?.id?.includes('kisw') ? 'sw' : 'en')}
-                    state={nodeState}
+                    title={language === 'sw' ? 'Kasha la Zawadi' : 'Unit Bonus Chest'}
+                    state="bonus_chest"
                     grade={gradeUI.grade}
-                    stars={3}
                     language={language}
                     onClick={() => {
                       sound.playClick();
-                      onStartQuest(quest.id);
+                      const bonusItem = nextLessonItem || strandQuests[0];
+                      if (bonusItem) {
+                        setSelectedLessonSheet({
+                          quest: bonusItem.quest,
+                          subStrand: bonusItem.subStrand,
+                          isBonusChest: true
+                        });
+                      }
                     }}
                   />
                 </motion.div>
-              );
-            })}
+              )}
 
-            {/* Unit Milestone Trophy at End of Unit */}
-            <motion.div variants={staggerItemVariants} custom={reducedMotion} className="relative my-4 flex flex-col items-center">
-              <div className="w-14 h-14 rounded-2xl bg-card border-2 border-line flex items-center justify-center">
-                <TrophyIcon size={28} />
-              </div>
-              <span className="text-[10px] font-extrabold text-foreground mt-1 uppercase tracking-wider">
-                {language === 'sw' ? 'Taji la Kitengo' : 'Unit Milestone'}
-              </span>
+              {/* Unit Milestone Trophy at End of Unit */}
+              <motion.div variants={staggerItemVariants} custom={reducedMotion} className="relative my-4 flex flex-col items-center">
+                <div className="w-14 h-14 rounded-2xl bg-card border-2 border-line flex items-center justify-center">
+                  <TrophyIcon size={28} />
+                </div>
+                <span className="text-[10px] font-extrabold text-foreground mt-1 uppercase tracking-wider">
+                  {language === 'sw' ? 'Taji la Kitengo' : 'Unit Milestone'}
+                </span>
+              </motion.div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       )}
+
+      {/* Lesson Preview Bottom Sheet (tapping a current/completed/bonus node) */}
+      <AnimatePresence>
+        {selectedLessonSheet && (
+          <div
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4"
+            onClick={() => setSelectedLessonSheet(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={getLocalized(selectedLessonSheet.quest.title, language)}
+          >
+            <motion.div
+              initial={reducedMotion ? undefined : { y: 40, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={reducedMotion ? undefined : { y: 40, opacity: 0 }}
+              transition={springTransition}
+              onClick={e => e.stopPropagation()}
+              style={{
+                backgroundColor: pathTokens.neutralBg,
+                borderColor: pathTokens.neutralBorder,
+                color: pathTokens.neutralText
+              }}
+              className="w-full sm:max-w-md rounded-t-[24px] sm:rounded-[24px] border-2 p-6 space-y-4 text-left shadow-2xl"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1">
+                  <span
+                    className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
+                    style={{
+                      backgroundColor: pathTokens.chipBg,
+                      borderColor: pathTokens.chipBorder,
+                      color: pathTokens.chipText
+                    }}
+                  >
+                    {selectedLessonSheet.isBonusChest
+                      ? language === 'sw'
+                        ? 'Kasha la Zawadi'
+                        : 'Bonus Chest Challenge'
+                      : getLocalized(selectedLessonSheet.subStrand.title, language)}
+                  </span>
+                  <h3 className="text-xl font-black font-display leading-snug">
+                    {getLocalized(
+                      selectedLessonSheet.quest.title,
+                      activeSubject?.id?.includes('kisw') ? 'sw' : language
+                    )}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedLessonSheet(null)}
+                  className="w-11 h-11 rounded-full flex items-center justify-center border border-line cursor-pointer shrink-0"
+                  aria-label={language === 'sw' ? 'Funga' : 'Close'}
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2 text-sm font-bold" style={{ color: pathTokens.cardMutedText }}>
+                <Clock className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>
+                  {language === 'sw'
+                    ? `Takriban dakika ${selectedLessonSheet.quest.estimatedMinutes || 5}`
+                    : `Estimated time: ${selectedLessonSheet.quest.estimatedMinutes || 5} min`}
+                </span>
+              </div>
+
+              <ChunkyButton
+                grade={gradeUI.grade}
+                variant="primary"
+                onClick={() => {
+                  const qId = selectedLessonSheet.quest.id;
+                  setSelectedLessonSheet(null);
+                  onStartQuest(qId);
+                }}
+              >
+                {language === 'sw' ? 'ANZA SOMO' : 'START LESSON'}
+              </ChunkyButton>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* =========================================================================
           5. SAVANNA QUEST (Below the Lesson Path)

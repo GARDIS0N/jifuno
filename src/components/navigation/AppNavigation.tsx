@@ -27,8 +27,8 @@ interface TabItem {
 
 const TABS: TabItem[] = [
   { id: 'LEARN', labelEn: 'Learn', labelSw: 'Jifunze', Icon: Map },
-  { id: 'PRACTICE', labelEn: 'Practice', labelSw: 'Mazoezi', Icon: Target },
-  { id: 'SHOP', labelEn: 'Dukani', labelSw: 'Dukani', Icon: Store },
+  { id: 'PRACTICE', labelEn: 'Quests', labelSw: 'Kazi', Icon: Target },
+  { id: 'SHOP', labelEn: 'Shop', labelSw: 'Duka', Icon: Store },
   { id: 'ME', labelEn: 'Me', labelSw: 'Mimi', Icon: User }
 ];
 

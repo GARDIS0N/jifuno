@@ -242,10 +242,10 @@ test('Savanna Quest remains positioned below the lesson path', () => {
 // -------------------------------------------------------------
 console.log('--- 7. Universal Bottom Nav Labels ---');
 
-test('Bottom nav tabs strictly use Learn, Practice, Dukani, Me across the app', () => {
+test('Bottom nav tabs strictly use Learn, Quests, Shop, Me across the app', () => {
   assert.ok(navSource.includes("labelEn: 'Learn'"), 'Tab 1 must be Learn');
-  assert.ok(navSource.includes("labelEn: 'Practice'"), 'Tab 2 must be Practice');
-  assert.ok(navSource.includes("labelEn: 'Dukani'"), 'Tab 3 must be Dukani');
+  assert.ok(navSource.includes("labelEn: 'Quests'"), 'Tab 2 must be Quests');
+  assert.ok(navSource.includes("labelEn: 'Shop'"), 'Tab 3 must be Shop');
   assert.ok(navSource.includes("labelEn: 'Me'"), 'Tab 4 must be Me');
 });
 
