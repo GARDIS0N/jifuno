@@ -174,20 +174,24 @@ test('Lesson drawer variant displays real xpAmount when xpAmount > 0', () => {
   assert(html.includes('+15 XP'), 'Lesson drawer must display real XP amount (+15 XP)');
 });
 
-test('OnboardingFlow.tsx and DuolingoLessonModal.tsx both integrate AnswerFeedback', () => {
+test('OnboardingFlow / LevelCheckStep and DuolingoLessonModal both integrate AnswerFeedback', () => {
   const onboardingSrc = fs.readFileSync(
     path.resolve('src/components/onboarding/OnboardingFlow.tsx'),
     'utf8'
   );
+  const levelCheckPath = path.resolve('src/components/onboarding/steps/LevelCheckStep.tsx');
+  const levelCheckSrc = fs.existsSync(levelCheckPath)
+    ? fs.readFileSync(levelCheckPath, 'utf8')
+    : onboardingSrc;
   const modalSrc = fs.readFileSync(
     path.resolve('src/components/session/DuolingoLessonModal.tsx'),
     'utf8'
   );
 
   assert(
-    onboardingSrc.includes('<AnswerFeedback') &&
-      onboardingSrc.includes('resolveCorrectAnswerText(placementQuestions[currentQIndex])'),
-    'OnboardingFlow.tsx Quick Level Check must render <AnswerFeedback /> with resolveCorrectAnswerText()'
+    levelCheckSrc.includes('<AnswerFeedback') &&
+      levelCheckSrc.includes('resolveCorrectAnswerText('),
+    'Quick Level Check must render <AnswerFeedback /> with resolveCorrectAnswerText()'
   );
   assert(
     modalSrc.includes('<AnswerFeedback'),

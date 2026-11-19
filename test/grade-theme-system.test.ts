@@ -375,10 +375,14 @@ runTest('OnboardingFlow integrates Kasuku, Mbweha, and grade-tailored skins', ()
 
 runTest('Parent step is strictly calm, neutral and trustworthy in all grades', () => {
   const onboardingContent = fs.readFileSync(path.resolve('src/components/onboarding/OnboardingFlow.tsx'), 'utf8');
-  assert(onboardingContent.includes('Parent / Guardian Zone'), 'Parent zone indicator must exist');
-  assert(onboardingContent.includes('M-Pesa ready'), 'M-Pesa security text must exist');
-  assert(onboardingContent.includes('PIN inalinda') || onboardingContent.includes('PIN protects'), 'PIN protection notice must exist');
-  assert(onboardingContent.includes('min-h-[56px]'), 'Touch targets must be >= 48px');
+  const parentStepPath = path.resolve('src/components/onboarding/steps/ParentStep.tsx');
+  const combined = fs.existsSync(parentStepPath)
+    ? onboardingContent + '\n' + fs.readFileSync(parentStepPath, 'utf8')
+    : onboardingContent;
+  assert(combined.includes('Parent / Guardian Zone'), 'Parent zone indicator must exist');
+  assert(combined.includes('M-Pesa ready'), 'M-Pesa security text must exist');
+  assert(combined.includes('PIN inalinda') || combined.includes('PIN protects'), 'PIN protection notice must exist');
+  assert(combined.includes('min-h-[56px]'), 'Touch targets must be >= 48px');
 });
 
 runTest('Strict zero confetti enforcement for Grade 6 celebrations', () => {
