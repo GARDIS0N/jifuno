@@ -503,3 +503,41 @@ class OfflineSyncService {
 }
 
 export const offlineSyncService = new OfflineSyncService();
+
+/**
+ * Precaches current unit lessons + optional offline audio files cleanly (Prompt 23).
+ */
+export async function precacheUnitLessonsAndAudio(
+  unitLessons: Array<{ lesson: Lesson; questions: Question[]; audioUrls?: string[] }>
+): Promise<{ cachedLessons: number; cachedAudio: number }> {
+  let cachedLessons = 0;
+  let cachedAudio = 0;
+  const audioSet = new Set<string>();
+
+  for (const item of unitLessons) {
+    offlineSyncService.cacheLesson(item.lesson.id, {
+      lesson: item.lesson,
+      questions: item.questions
+    });
+    cachedLessons += 1;
+    (item.audioUrls || []).forEach(u => audioSet.add(u));
+  }
+
+  if (typeof caches !== 'undefined' && audioSet.size > 0) {
+    try {
+      const cache = await caches.open('jifuno-unit-audio-v1');
+      for (const url of audioSet) {
+        try {
+          await cache.add(url);
+          cachedAudio += 1;
+        } catch {
+          // ignore offline/unavailable asset
+        }
+      }
+    } catch {
+      // Cache API unavailable in Node/restricted browsers
+    }
+  }
+
+  return { cachedLessons, cachedAudio };
+}

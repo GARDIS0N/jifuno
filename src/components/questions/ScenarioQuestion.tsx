@@ -6,6 +6,7 @@ import { getCorrectOptionId } from '../../utils/answerValidation.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
 import { useGradeUI } from '../../utils/themeManager.js';
 import { OptionCard, OptionCardState } from '../ui/OptionCard.js';
+import { Buddy, getBuddyForGrade } from '../mascot/Buddy.js';
 
 interface Props {
   question: Question;
@@ -40,14 +41,17 @@ export const ScenarioQuestion: React.FC<Props> = ({
 
   return (
     <div className="w-full space-y-4">
-      {/* Kenyan Scenario Card */}
+      {/* Kenyan Scenario Card (16px+ body with Buddy avatar) */}
       <div className="bg-card border-2 border-line rounded-2xl p-4 space-y-2 text-foreground">
-        <div className="flex items-center gap-2 text-foreground text-xs font-black uppercase tracking-wider">
-          <span className="text-base" aria-hidden="true">🇰🇪</span>
-          <span>Kenyan Real-Life Scenario</span>
+        <div className="flex items-center justify-between gap-2 text-foreground text-xs font-black uppercase tracking-wider">
+          <div className="flex items-center gap-2">
+            <span className="text-base" aria-hidden="true">🇰🇪</span>
+            <span>Kenyan Real-Life Scenario</span>
+          </div>
+          <Buddy character={getBuddyForGrade(gradeUI.grade)} emotion="happy" size="sm" ariaLabel="Study buddy" />
         </div>
         {question.storyScenario && (
-          <p className="text-sm md:text-base text-foreground font-semibold leading-relaxed">
+          <p className="text-base text-foreground font-semibold leading-relaxed">
             "{question.storyScenario}"
           </p>
         )}

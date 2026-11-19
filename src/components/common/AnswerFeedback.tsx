@@ -137,6 +137,13 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
           )}
 
           <div className="text-left space-y-1 flex-1">
+            <span className="sr-only">
+              {isCorrect
+                ? typeof xpAmount === 'number' && xpAmount > 0
+                  ? `Correct. Plus ${xpAmount} XP.`
+                  : 'Correct.'
+                : 'Almost. Check the tip.'}
+            </span>
             <div className="flex items-center gap-2 flex-wrap">
               <span
                 className="inline-flex items-center gap-1.5 text-lg sm:text-xl font-black"

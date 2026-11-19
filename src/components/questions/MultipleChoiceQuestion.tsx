@@ -9,6 +9,7 @@ import { getCorrectOptionId } from '../../utils/answerValidation.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
 import { useGradeUI } from '../../utils/themeManager.js';
 import { OptionCard, OptionCardState } from '../ui/OptionCard.js';
+import { Buddy, getBuddyForGrade } from '../mascot/Buddy.js';
 
 interface Props {
   question: Question;
@@ -45,8 +46,10 @@ export const MultipleChoiceQuestion: React.FC<Props> = ({
   return (
     <div className="w-full space-y-4">
       {question.storyScenario && (
-        <div className="bg-card border-2 border-line rounded-2xl p-3.5 text-sm text-foreground font-semibold flex items-start gap-2.5">
-          <span className="text-base shrink-0" aria-hidden="true">📖</span>
+        <div className="bg-card border-2 border-line rounded-2xl p-4 text-base text-foreground font-semibold flex items-center gap-3">
+          <div className="shrink-0">
+            <Buddy character={getBuddyForGrade(gradeUI.grade)} emotion="happy" size="sm" ariaLabel="Study buddy" />
+          </div>
           <span>{question.storyScenario}</span>
         </div>
       )}

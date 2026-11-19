@@ -9,6 +9,13 @@ import { ReduceMotionToggle } from '../common/ReduceMotionToggle.js';
 import { CurriculumStrandsTab } from '../subject/CurriculumStrandsTab.js';
 import { cbeApi } from '../../services/cbeApi.js';
 import { parentService } from '../../services/parentService.js';
+import {
+  getAccessibilityPreferences,
+  saveAccessibilityPreferences,
+  AccessibilityPreferences,
+  ReadingFontChoice,
+  TextScaleOption
+} from '../../utils/accessibilitySettings.js';
 import { ParentGate } from '../common/ParentGate.js';
 import { Mbweha } from '../mascot/Mbweha.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
@@ -56,6 +63,9 @@ export const MeProfileView: React.FC<Props> = ({
   const isG5 = student.gradeId === 'grade-5' || student.gradeId === '5' || currentGrade?.id === 'grade-5' || currentGrade?.id === '5';
   const isG6 = student.gradeId === 'grade-6' || student.gradeId === '6' || currentGrade?.id === 'grade-6' || currentGrade?.id === '6';
   const reducedMotion = useReducedMotionPreference();
+  const [a11yPrefs, setA11yPrefs] = useState<AccessibilityPreferences>(() =>
+    getAccessibilityPreferences()
+  );
   const [dailyGoalMinutes, setDailyGoalMinutes] = useState<number>(10);
   const [isChangingAvatar, setIsChangingAvatar] = useState(false);
   const [showFullRubric, setShowFullRubric] = useState(false);
@@ -667,6 +677,119 @@ export const MeProfileView: React.FC<Props> = ({
               </div>
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* 4b. Accessibility & Reading Support Settings (Prompt 22) */}
+      <div className="p-5 rounded-[24px] bg-card border-2 border-border space-y-4 text-foreground">
+        <div>
+          <h3 className="text-base font-black">
+            {language === 'sw' ? 'Mipangilio ya Ufikiaji na Usomaji' : 'Accessibility & Reading Support'}
+          </h3>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            {language === 'sw'
+              ? 'Rekebisha mwendo, sauti, herufi rafiki za kusoma, na ukubwa wa maandishi.'
+              : 'Customise motion, sound, haptics, reading font, and larger text (up to 130%).'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              const next = saveAccessibilityPreferences(
+                { reduceMotion: !a11yPrefs.reduceMotion },
+                student.gradeId
+              );
+              setA11yPrefs(next);
+            }}
+            className="min-h-[48px] px-3 py-2 rounded-xl border-2 border-border bg-surface text-xs font-extrabold cursor-pointer flex items-center justify-between"
+          >
+            <span>{language === 'sw' ? 'Punguza Mwendo' : 'Reduce Motion'}</span>
+            <span>{a11yPrefs.reduceMotion ? 'ON' : 'OFF'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const next = saveAccessibilityPreferences(
+                { hapticsEnabled: !a11yPrefs.hapticsEnabled },
+                student.gradeId
+              );
+              setA11yPrefs(next);
+            }}
+            className="min-h-[48px] px-3 py-2 rounded-xl border-2 border-border bg-surface text-xs font-extrabold cursor-pointer flex items-center justify-between"
+          >
+            <span>{language === 'sw' ? 'Mtetemo (Haptics)' : 'Haptics'}</span>
+            <span>{a11yPrefs.hapticsEnabled ? 'ON' : 'OFF'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const next = saveAccessibilityPreferences(
+                { grade6ReadAloudEnabled: !a11yPrefs.grade6ReadAloudEnabled },
+                student.gradeId
+              );
+              setA11yPrefs(next);
+            }}
+            className="min-h-[48px] px-3 py-2 rounded-xl border-2 border-border bg-surface text-xs font-extrabold cursor-pointer flex items-center justify-between"
+          >
+            <span>{language === 'sw' ? 'Soma kwa Sauti' : 'Question Read Aloud'}</span>
+            <span>{a11yPrefs.grade6ReadAloudEnabled ? 'ON' : 'AUTO'}</span>
+          </button>
+        </div>
+
+        <div className="space-y-2">
+          <span className="text-xs font-extrabold block">
+            {language === 'sw' ? 'Aina ya Herufi ya Kusoma' : 'Dyslexia-Friendly Reading Font'}
+          </span>
+          <div className="grid grid-cols-3 gap-2">
+            {([
+              { id: 'default', label: 'Grade Default' },
+              { id: 'lexend', label: 'Lexend' },
+              { id: 'atkinson', label: 'Atkinson Hyperlegible' }
+            ] as Array<{ id: ReadingFontChoice; label: string }>).map(opt => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() =>
+                  setA11yPrefs(saveAccessibilityPreferences({ readingFont: opt.id }, student.gradeId))
+                }
+                className={`min-h-[48px] px-2.5 py-2 rounded-xl border-2 text-xs font-extrabold cursor-pointer ${
+                  a11yPrefs.readingFont === opt.id
+                    ? 'bg-primary text-on-cta border-primary'
+                    : 'bg-surface border-border text-foreground'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <span className="text-xs font-extrabold block">
+            {language === 'sw' ? 'Ukubwa wa Maandishi' : 'Larger Text Scale'}
+          </span>
+          <div className="grid grid-cols-3 gap-2">
+            {([100, 115, 130] as TextScaleOption[]).map(scale => (
+              <button
+                key={scale}
+                type="button"
+                onClick={() =>
+                  setA11yPrefs(saveAccessibilityPreferences({ textScale: scale }, student.gradeId))
+                }
+                className={`min-h-[48px] px-3 py-2 rounded-xl border-2 text-xs font-extrabold cursor-pointer ${
+                  a11yPrefs.textScale === scale
+                    ? 'bg-primary text-on-cta border-primary'
+                    : 'bg-surface border-border text-foreground'
+                }`}
+              >
+                {scale}%
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

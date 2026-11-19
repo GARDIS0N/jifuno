@@ -21,6 +21,7 @@ import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
 import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
+import { OfflineBanner } from './components/common/OfflineBanner.js';
 import { pageTransitionVariants } from './motion/motionPresets.js';
 import { useReducedMotionPreference } from './utils/motion.js';
 import { ParentFamilyIcon, LockIcon, SparklesIcon, SpeakerIcon, SpeakerMuteIcon, CloseIcon } from './components/common/JifunoIcons.js';
@@ -1619,6 +1620,8 @@ export function App() {
           />
         </React.Suspense>
       )}
+      {/* Friendly Offline Status Banner (Prompt 23) */}
+      <OfflineBanner language={uiLanguage} />
     </div>
   );
 }

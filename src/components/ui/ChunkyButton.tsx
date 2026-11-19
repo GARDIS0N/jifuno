@@ -67,7 +67,9 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
   const buttonStyle: React.CSSProperties = {
     backgroundColor: bg,
     color: text,
-    borderColor: border,
+    borderTopColor: border,
+    borderLeftColor: border,
+    borderRightColor: border,
     borderBottomColor: isDisabled ? border : edge,
     minHeight: Math.max(56, tokens.minTouchTarget),
     fontFamily: 'var(--font-body)',

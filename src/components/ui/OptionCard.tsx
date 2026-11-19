@@ -73,7 +73,9 @@ export const OptionCard: React.FC<OptionCardProps> = ({
   const cardStyle: React.CSSProperties = {
     backgroundColor: bg,
     color: text,
-    borderColor: border,
+    borderTopColor: border,
+    borderLeftColor: border,
+    borderRightColor: border,
     borderBottomColor: edge,
     minHeight: tokens.minTouchTarget,
     fontFamily: 'var(--font-body)',
@@ -106,7 +108,10 @@ export const OptionCard: React.FC<OptionCardProps> = ({
           <span
             className="inline-flex items-center justify-center shrink-0 min-w-[32px] min-h-[32px] rounded-[10px] border-2 font-extrabold text-sm"
             style={{
-              borderColor: border,
+              borderTopColor: border,
+              borderLeftColor: border,
+              borderRightColor: border,
+              borderBottomColor: border,
               color: text,
               backgroundColor: state === 'default' || state === 'hover' ? tokens.neutralBg : bg
             }}

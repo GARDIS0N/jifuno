@@ -68,7 +68,9 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
           onClick={onBack}
           style={{
             backgroundColor: tokens.neutralBg,
-            borderColor: tokens.neutralBorder,
+            borderTopColor: tokens.neutralBorder,
+            borderLeftColor: tokens.neutralBorder,
+            borderRightColor: tokens.neutralBorder,
             borderBottomColor: tokens.neutralEdge,
             color: tokens.neutralText
           }}

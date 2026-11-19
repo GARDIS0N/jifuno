@@ -44,7 +44,7 @@ export const TrueFalseQuestion: React.FC<Props> = ({
   return (
     <div className="w-full space-y-4">
       {question.storyScenario && (
-        <div className="bg-card border-2 border-line rounded-2xl p-3.5 text-sm text-foreground font-semibold flex items-start gap-2.5">
+        <div className="bg-card border-2 border-line rounded-2xl p-4 text-base text-foreground font-semibold flex items-start gap-2.5">
           <span className="text-base shrink-0" aria-hidden="true">📖</span>
           <span>{question.storyScenario}</span>
         </div>
