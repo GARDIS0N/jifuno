@@ -3,8 +3,7 @@ import { motion } from 'motion/react';
 import { GradeTheme } from '../../utils/themeManager.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { CheckIcon, CloseIcon } from './JifunoIcons.js';
-import { Kasuku } from '../mascot/Kasuku.js';
-import { Mbweha } from '../mascot/Mbweha.js';
+import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
 
 export interface AnswerFeedbackProps {
   isCorrect: boolean;
@@ -14,8 +13,23 @@ export interface AnswerFeedbackProps {
   gradeNum?: GradeTheme;
   xpAmount?: number | null;
   showMascot?: boolean;
+  buddyAccessory?: BuddyAccessory;
   variant?: 'drawer' | 'card';
 }
+
+const PRAISE_LINES_EN = [
+  'Great job! You found the right solution!',
+  'Awesome! Your brain is growing stronger!',
+  'Spot on! Keep up the super focus!',
+  'Brilliant work! Ready for the next challenge!'
+];
+
+const PRAISE_LINES_SW = [
+  'Umefanya vizuri sana! Endelea hivi!',
+  'Safi kabisa! Akili yako inazidi kung’aa!',
+  'Hongera! Umepata jibu sahihi!',
+  'Kazi nzuri! Songa mbele kwa ujasiri!'
+];
 
 export function extractFirstSentence(text?: string | null): string {
   if (!text) return '';
@@ -39,10 +53,13 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
   gradeNum = '3',
   xpAmount = null,
   showMascot = false,
+  buddyAccessory = 'none',
   variant = 'card'
 }) => {
   const isSw = language === 'sw';
   const tokens = getGradeUiTokens(gradeNum);
+  const buddyId = getBuddyForGrade(gradeNum);
+  const buddyMeta = BUDDY_META[buddyId];
 
   const titleText = isCorrect
     ? isSw
@@ -52,16 +69,17 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
     ? 'Karibu upate!'
     : 'Almost!';
 
+  const praiseIndex = ((explanation?.length || 0) + (xpAmount || 0)) % PRAISE_LINES_EN.length;
+  const rotatingPraise = isSw ? PRAISE_LINES_SW[praiseIndex] : PRAISE_LINES_EN[praiseIndex];
+
   const firstSentence = extractFirstSentence(explanation);
   const explanationText =
     firstSentence ||
     (isCorrect
-      ? isSw
-        ? 'Umefanya vizuri sana! Endelea hivi!'
-        : 'Great job! You found the right solution!'
+      ? rotatingPraise
       : isSw
-      ? 'Kumbuka dokezo na jaribu tena.'
-      : 'Think about the clues and try again.');
+      ? `${buddyMeta.name} anasema: Kumbuka dokezo na jaribu tena.`
+      : `${buddyMeta.name} says: Think about the clue and try again!`);
 
   const isCard = variant === 'card';
   const containerBg = isCard ? (isCorrect ? tokens.correctBg : tokens.wrongBg) : 'transparent';
@@ -148,36 +166,16 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
           </div>
         </div>
 
-        {/* Grade Mascot Reaction */}
+        {/* Grade Buddy Reaction (Celebrating on correct, Oops on wrong) */}
         {showMascot && (
           <div className="shrink-0 flex items-center justify-center" data-testid="answer-feedback-mascot">
-            {gradeNum === '3' ? (
-              <Kasuku mood={isCorrect ? 'cheering' : 'oops'} size={56} />
-            ) : gradeNum === '4' ? (
-              <Mbweha mood={isCorrect ? 'cheering' : 'curious'} size={56} />
-            ) : gradeNum === '5' ? (
-              <div
-                style={{
-                  backgroundColor: isCorrect ? tokens.correctBg : tokens.wrongBg,
-                  borderColor: isCorrect ? tokens.correctBorder : tokens.wrongBorder,
-                  color: textColor
-                }}
-                className="px-2.5 py-1 rounded-[10px] border-2 text-[10px] font-black uppercase tracking-wider"
-              >
-                {isCorrect ? '⚡ COMBO UP!' : 'TRY AGAIN'}
-              </div>
-            ) : (
-              <div
-                style={{
-                  backgroundColor: tokens.selectedBg,
-                  borderColor: tokens.selectedBorder,
-                  color: tokens.selectedText
-                }}
-                className="w-10 h-10 rounded-full border-2 flex items-center justify-center text-lg"
-              >
-                {isCorrect ? '🎯' : '💡'}
-              </div>
-            )}
+            <Buddy
+              character={buddyId}
+              emotion={isCorrect ? 'celebrating' : 'oops'}
+              size="sm"
+              accessory={buddyAccessory}
+              ariaLabel={`${buddyMeta.name} ${isCorrect ? 'celebrating' : 'encouraging you'}`}
+            />
           </div>
         )}
       </div>

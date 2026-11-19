@@ -81,7 +81,7 @@ test('src/components/common/CoinIcon.tsx exists, takes a size prop, and defines 
   assert(src.includes("'coin'") || src.includes('"coin"'), 'CoinIcon must default aria-label to "coin"');
 });
 
-test('DuolingoLessonModal Hint button renders CoinIcon inside Hint (1 Coin)', () => {
+test('DuolingoLessonModal Hint button renders CoinIcon inside Hint (1 Shilingi)', () => {
   const modalSrc = fs.readFileSync(
     path.resolve('src/components/session/DuolingoLessonModal.tsx'),
     'utf8'
@@ -91,8 +91,8 @@ test('DuolingoLessonModal Hint button renders CoinIcon inside Hint (1 Coin)', ()
     'DuolingoLessonModal.tsx must render <CoinIcon />'
   );
   assert(
-    modalSrc.includes("Hint (1") && modalSrc.includes("Coin)"),
-    'DuolingoLessonModal.tsx Hint button must display CoinIcon inline inside "Hint (1 Coin)"'
+    modalSrc.includes('Hint (1') && modalSrc.includes('Shilingi)'),
+    'DuolingoLessonModal.tsx Hint button must display CoinIcon inline inside "Hint (1 Shilingi)"'
   );
 });
 

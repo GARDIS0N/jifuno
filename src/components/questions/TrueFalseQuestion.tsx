@@ -74,7 +74,7 @@ export const TrueFalseQuestion: React.FC<Props> = ({
             }}
             className="min-h-[76px]"
           >
-            <span className="text-lg font-black tracking-wide">
+            <span className="text-lg font-black tracking-wide whitespace-nowrap">
               {isKiswahili ? 'KWELI' : 'TRUE'}
             </span>
           </OptionCard>
@@ -86,14 +86,14 @@ export const TrueFalseQuestion: React.FC<Props> = ({
             grade={gradeUI.grade}
             state={getCardState(false)}
             disabled={disabled}
-            leading={<CloseIcon size={20} color="#D61F3A" strokeWidth={3} />}
+            leading={<CloseIcon size={20} color="#B45309" strokeWidth={3} />}
             onClick={() => {
               sound.playClick();
               onSelectAnswer(false);
             }}
             className="min-h-[76px]"
           >
-            <span className="text-lg font-black tracking-wide">
+            <span className="text-lg font-black tracking-wide whitespace-nowrap">
               {isKiswahili ? 'SI KWELI' : 'FALSE'}
             </span>
           </OptionCard>
