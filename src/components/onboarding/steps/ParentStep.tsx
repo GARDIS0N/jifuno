@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { DEMO_MODE_ENABLED } from '../../../utils/demoMode.js';
 import { springTransition } from '../../../utils/motion.js';
+import { ChunkyButton } from '../../ui/ChunkyButton.js';
 
 export type ParentSubStep = 'PHONE' | 'PIN' | 'CONSENT';
 
@@ -144,13 +145,9 @@ export const ParentStep: React.FC<ParentStepProps> = ({
             </span>
           </div>
 
-          <button
-            type="submit"
-            className="w-full min-h-[56px] py-3.5 px-6 rounded-xl bg-app-primary hover:opacity-90 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer flex items-center justify-center gap-2"
-          >
-            <span>{language === 'sw' ? 'Endelea' : 'Continue'}</span>
-            <span>➔</span>
-          </button>
+          <ChunkyButton type="submit" grade="6" variant="primary">
+            {language === 'sw' ? 'Endelea' : 'Continue'}
+          </ChunkyButton>
 
           {DEMO_MODE_ENABLED && (
             <button
@@ -271,23 +268,21 @@ export const ParentStep: React.FC<ParentStepProps> = ({
             </p>
           </div>
 
-          <button
+          <ChunkyButton
             type="button"
-            onClick={onParentSave}
+            grade="6"
+            variant={isSubmitting ? 'disabled' : 'primary'}
             disabled={isSubmitting}
-            className="w-full min-h-[58px] py-3.5 px-6 rounded-xl bg-app-primary hover:opacity-90 text-white font-black text-base uppercase tracking-wider shadow-md active:scale-98 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            onClick={onParentSave}
           >
-            {isSubmitting ? (
-              <span>{language === 'sw' ? 'Inahifadhi...' : 'Saving...'}</span>
-            ) : (
-              <>
-                <span>
-                  {language === 'sw' ? 'Mimi ni mzazi. Nakubali' : "I'm the parent. I agree"}
-                </span>
-                <span>➔</span>
-              </>
-            )}
-          </button>
+            {isSubmitting
+              ? language === 'sw'
+                ? 'Inahifadhi...'
+                : 'Saving...'
+              : language === 'sw'
+              ? 'Mimi ni mzazi. Nakubali'
+              : "I'm the parent. I agree"}
+          </ChunkyButton>
 
           {DEMO_MODE_ENABLED && (
             <button
