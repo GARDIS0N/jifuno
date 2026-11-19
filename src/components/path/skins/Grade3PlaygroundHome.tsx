@@ -82,20 +82,20 @@ export const Grade3PlaygroundHome: React.FC<Props> = ({
         </div>
       )}
 
-      {/* 1. Deep Purple Header Band (#5B2EFF to #3A14C9) */}
-      <div className="relative z-10 p-5 rounded-[28px] bg-gradient-to-r from-[#5B2EFF] via-[#4A1FE0] to-[#3A14C9] text-white shadow-[0_6px_0_rgba(0,0,0,0.18)] space-y-3">
-        <div className="flex items-center justify-between gap-3">
+      {/* 1. Deep Purple Header Band (solid #5B2EFF, no gradient) */}
+      <div className="relative z-10 p-4 sm:p-5 rounded-[28px] bg-[#5B2EFF] border-2 border-b-[5px] border-[#3A14C9] text-white space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Greeting & Avatar */}
-          <div className="flex items-center gap-3">
-            <div className="w-13 h-13 rounded-full bg-[#FFB800] p-1 shadow-md shrink-0 flex items-center justify-center text-2xl border-2 border-white">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="w-12 h-12 rounded-full bg-[#FFB800] p-1 shrink-0 flex items-center justify-center text-2xl border-2 border-white">
               🦜
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="text-[11px] font-black uppercase tracking-wider text-[#FFB800]">
                 Grade 3 Champion
               </div>
               <h1
-                className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-none"
+                className="text-xl sm:text-3xl font-black text-white tracking-tight leading-tight break-words"
                 style={{ fontFamily: "'Fredoka', 'Baloo 2', cursive, sans-serif" }}
               >
                 Habari, {name}!
