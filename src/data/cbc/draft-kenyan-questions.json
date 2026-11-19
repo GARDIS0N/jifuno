@@ -1,0 +1,207 @@
+[
+  {
+    "id": "draft-g4-math-01",
+    "type": "multiple_choice",
+    "scenario": {
+      "en": "Amina helps stack plates of warm ugali at the school dining hall.",
+      "sw": "Amina anasaidia kupanga sahani za ugali katika chumba cha chakula shuleni."
+    },
+    "prompt": {
+      "en": "There are 6 tables and each table needs 8 plates. How many plates are needed?",
+      "sw": "Kuna meza 6 na kila meza inahitaji sahani 8. Zinahitajika sahani ngapi?"
+    },
+    "options": [
+      { "id": "a", "text": { "en": "14 plates", "sw": "Sahani 14" } },
+      { "id": "b", "text": { "en": "42 plates", "sw": "Sahani 42" } },
+      { "id": "c", "text": { "en": "48 plates", "sw": "Sahani 48" } },
+      { "id": "d", "text": { "en": "56 plates", "sw": "Sahani 56" } }
+    ],
+    "correctAnswer": "c",
+    "explanation": {
+      "en": "6 tables times 8 plates gives 48 plates.",
+      "sw": "Meza 6 mara sahani 8 ni sahani 48."
+    },
+    "hint": {
+      "en": "Multiply 6 × 8 instead of adding 6 + 8.",
+      "sw": "Zidisha 6 × 8 badala ya kujumlisha 6 + 8."
+    },
+    "difficulty": 2,
+    "grade": 4,
+    "subject": "Mathematics",
+    "subStrandId": "sub-g4-2a",
+    "competencyTags": ["critical_thinking_and_problem_solving"],
+    "language": "bilingual",
+    "status": "draft, needs teacher review"
+  },
+  {
+    "id": "draft-g4-math-02",
+    "type": "multiple_choice",
+    "scenario": {
+      "en": "Kamau buys githeri and chapati near Nairobi West.",
+      "sw": "Kamau ananunua githeri na chapati karibu na Nairobi West."
+    },
+    "prompt": {
+      "en": "One bowl of githeri costs KSh 60 and two chapatis cost KSh 40 total. What is the full bill?",
+      "sw": "Bakuli moja la githeri ni KSh 60 na chapati mbili ni KSh 40. Jumla ni kiasi gani?"
+    },
+    "options": [
+      { "id": "a", "text": { "en": "KSh 20", "sw": "KSh 20" } },
+      { "id": "b", "text": { "en": "KSh 90", "sw": "KSh 90" } },
+      { "id": "c", "text": { "en": "KSh 100", "sw": "KSh 100" } },
+      { "id": "d", "text": { "en": "KSh 120", "sw": "KSh 120" } }
+    ],
+    "correctAnswer": "c",
+    "explanation": {
+      "en": "KSh 60 + KSh 40 equals KSh 100.",
+      "sw": "KSh 60 + KSh 40 ni KSh 100."
+    },
+    "hint": {
+      "en": "Add 6 tens + 4 tens to get 10 tens.",
+      "sw": "Jumlisha makumi 6 + makumi 4 kupata makumi 10."
+    },
+    "difficulty": 1,
+    "grade": 4,
+    "subject": "Mathematics",
+    "subStrandId": "sub-g4-3a",
+    "competencyTags": ["self_efficacy"],
+    "language": "bilingual",
+    "status": "draft, needs teacher review"
+  },
+  {
+    "id": "draft-g4-math-03",
+    "type": "ordering",
+    "scenario": {
+      "en": "Wanjiru compares four town bus distances from Mt Kenya town.",
+      "sw": "Wanjiru analinganisha umbali wa miji minne kutoka Mlima Kenya."
+    },
+    "prompt": {
+      "en": "Arrange these distances from shortest to longest:",
+      "sw": "Panga umbali huu kuanzia mfupi hadi mrefu:"
+    },
+    "options": [
+      { "id": "km-180", "text": { "en": "180 km", "sw": "Km 180" } },
+      { "id": "km-45", "text": { "en": "45 km", "sw": "Km 45" } },
+      { "id": "km-325", "text": { "en": "325 km", "sw": "Km 325" } },
+      { "id": "km-90", "text": { "en": "90 km", "sw": "Km 90" } }
+    ],
+    "correctAnswer": ["km-45", "km-90", "km-180", "km-325"],
+    "explanation": {
+      "en": "Smallest to largest is 45, 90, 180, then 325 km.",
+      "sw": "Kuanzia ndogo hadi kubwa ni 45, 90, 180, kisha km 325."
+    },
+    "hint": {
+      "en": "Compare 2-digit numbers before 3-digit numbers.",
+      "sw": "Linganisha namba zenye tarakimu 2 kabla ya tarakimu 3."
+    },
+    "difficulty": 2,
+    "grade": 4,
+    "subject": "Mathematics",
+    "subStrandId": "sub-g4-1a",
+    "competencyTags": ["critical_thinking_and_problem_solving"],
+    "language": "bilingual",
+    "status": "draft, needs teacher review"
+  },
+  {
+    "id": "draft-g4-math-04",
+    "type": "match_pairs",
+    "scenario": {
+      "en": "Otieno matches Kenyan foods and lakes to their regions.",
+      "sw": "Otieno anaoanisha vyakula na maziwa ya Kenya na maeneo yake."
+    },
+    "prompt": {
+      "en": "Match each Kenyan landmark or food on the left to its clue on the right:",
+      "sw": "Oanisha kila sehemu au chakula cha Kenya na maelezo yake:"
+    },
+    "options": [
+      { "id": "l1", "text": { "en": "Lake Victoria", "sw": "Ziwa Victoria" } },
+      { "id": "r1", "text": { "en": "Kisumu harbour & tilapia", "sw": "Bandari ya Kisumu na sato" } },
+      { "id": "l2", "text": { "en": "Mombasa", "sw": "Mombasa" } },
+      { "id": "r2", "text": { "en": "Indian Ocean port city", "sw": "Mji wa bandari ya Bahari Hindi" } }
+    ],
+    "correctAnswer": { "l1": "r1", "l2": "r2" },
+    "explanation": {
+      "en": "Kisumu borders Lake Victoria while Mombasa sits on the Indian Ocean.",
+      "sw": "Kisumu iko kando ya Ziwa Victoria nayo Mombasa iko Pwani ya Bahari Hindi."
+    },
+    "hint": {
+      "en": "Match lake city Kisumu and coastal port Mombasa.",
+      "sw": "Oanisha mji wa ziwa Kisumu na bandari ya pwani Mombasa."
+    },
+    "difficulty": 1,
+    "grade": 4,
+    "subject": "Mathematics",
+    "subStrandId": "sub-g4-1a",
+    "competencyTags": ["citizenship", "communication_and_collaboration"],
+    "language": "bilingual",
+    "status": "draft, needs teacher review"
+  },
+  {
+    "id": "draft-g4-math-05",
+    "type": "listen_and_answer",
+    "scenario": {
+      "en": "Listen to Sungura count coins saved from selling sukuma wiki.",
+      "sw": "Msikilize Sungura akihesabu Shilingi kutoka mauzo ya sukuma wiki."
+    },
+    "prompt": {
+      "en": "Sungura saves KSh 20 every school day for 4 days. How much did she save?",
+      "sw": "Sungura anaweka akiba ya KSh 20 kila siku kwa siku 4. Ameweka kiasi gani?"
+    },
+    "options": [
+      { "id": "a", "text": { "en": "KSh 24", "sw": "KSh 24" } },
+      { "id": "b", "text": { "en": "KSh 60", "sw": "KSh 60" } },
+      { "id": "c", "text": { "en": "KSh 80", "sw": "KSh 80" } },
+      { "id": "d", "text": { "en": "KSh 100", "sw": "KSh 100" } }
+    ],
+    "correctAnswer": "c",
+    "explanation": {
+      "en": "4 days times KSh 20 equals KSh 80.",
+      "sw": "Siku 4 mara KSh 20 ni KSh 80."
+    },
+    "hint": {
+      "en": "Skip count by 20 four times: 20, 40, 60, 80.",
+      "sw": "Hesabu kwa 20 mara nne: 20, 40, 60, 80."
+    },
+    "audioRef": "/audio/cbc/g4/sungura-save-20.mp3",
+    "difficulty": 1,
+    "grade": 4,
+    "subject": "Mathematics",
+    "subStrandId": "sub-g4-3a",
+    "competencyTags": ["self_efficacy", "digital_literacy"],
+    "language": "bilingual",
+    "status": "draft, needs teacher review"
+  },
+  {
+    "id": "draft-g4-math-06",
+    "type": "multiple_choice",
+    "scenario": {
+      "en": "Otieno measures water buckets for the school farm.",
+      "sw": "Otieno anapima ndoo za maji kwa ajili ya shamba la shule."
+    },
+    "prompt": {
+      "en": "One bucket holds 10 litres. How many litres do 9 buckets hold?",
+      "sw": "Ndoo moja inajaa lita 10. Ndoo 9 zinajaa lita ngapi?"
+    },
+    "options": [
+      { "id": "a", "text": { "en": "19 litres", "sw": "Lita 19" } },
+      { "id": "b", "text": { "en": "80 litres", "sw": "Lita 80" } },
+      { "id": "c", "text": { "en": "90 litres", "sw": "Lita 90" } },
+      { "id": "d", "text": { "en": "99 litres", "sw": "Lita 99" } }
+    ],
+    "correctAnswer": "c",
+    "explanation": {
+      "en": "9 buckets of 10 litres make 90 litres.",
+      "sw": "Ndoo 9 za lita 10 ni lita 90."
+    },
+    "hint": {
+      "en": "Multiply 9 × 10 by placing a 0 after 9.",
+      "sw": "Zidisha 9 × 10 kwa kuweka 0 baada ya 9."
+    },
+    "difficulty": 1,
+    "grade": 4,
+    "subject": "Mathematics",
+    "subStrandId": "sub-g4-2a",
+    "competencyTags": ["critical_thinking_and_problem_solving"],
+    "language": "bilingual",
+    "status": "draft, needs teacher review"
+  }
+]
