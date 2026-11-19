@@ -78,7 +78,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
               <div className="flex items-center gap-2">
                 <span
                   className="text-lg sm:text-xl font-black tracking-wider text-white uppercase"
-                  style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+                  style={{ fontFamily: 'var(--font-display)' }}
                 >
                   {name}
                 </span>
@@ -149,7 +149,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
           <div>
             <h2
               className="text-2xl sm:text-3xl font-black text-[#1A1A1A] uppercase tracking-wide leading-tight"
-              style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+              style={{ fontFamily: 'var(--font-display)' }}
             >
               {language === 'sw' ? (nextQuest.title as any)?.sw || nextQuest.title : (nextQuest.title as any)?.en || nextQuest.title}
             </h2>
@@ -165,7 +165,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
               onStartQuest(nextQuest.id);
             }}
             className="w-full py-4 px-6 rounded-[14px] bg-[#0D0D0D] hover:bg-[#26225E] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#0D0D0D] text-[#FFD60A] font-black text-xl border-[3px] border-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D] transition-all cursor-pointer flex items-center justify-center gap-3 min-h-[58px]"
-            style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+            style={{ fontFamily: 'var(--font-display)' }}
           >
             <span className="text-2xl">▶</span>
             <span>{language === 'sw' ? 'CHEZA SASA' : 'PLAY'}</span>
@@ -181,7 +181,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
           <div>
             <span
               className="text-sm font-black uppercase tracking-wider block"
-              style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+              style={{ fontFamily: 'var(--font-display)' }}
             >
               SPEEDRUN CHALLENGE: 3 STREAK
             </span>
@@ -200,7 +200,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
         <div className="flex items-center justify-between px-1">
           <h3
             className="text-base sm:text-lg font-black text-white uppercase tracking-wider"
-            style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+            style={{ fontFamily: 'var(--font-display)' }}
           >
             SELECT BATTLE ARENA
           </h3>
@@ -267,7 +267,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
                     <div className="inline-block px-2.5 py-1 rounded-[8px] bg-white border-[3px] border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] max-w-full">
                       <span
                         className="text-xs sm:text-sm font-black uppercase tracking-tight block truncate text-[#1A1A1A]"
-                        style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+                        style={{ fontFamily: 'var(--font-display)' }}
                       >
                         {title}
                       </span>
@@ -277,7 +277,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
                     <div>
                       <span
                         className="text-sm font-black uppercase tracking-tight block truncate text-[#1A1A1A]"
-                        style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+                        style={{ fontFamily: 'var(--font-display)' }}
                       >
                         {title}
                       </span>
@@ -308,7 +308,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
             <TrophyIcon size={22} className="inline" />
             <h4
               className="text-sm font-black text-[#1A1A1A] uppercase tracking-wider"
-              style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+              style={{ fontFamily: 'var(--font-display)' }}
             >
               NAIROBI DIVISION LEADERBOARD
             </h4>
@@ -336,7 +336,7 @@ export const Grade5ArcadeHome: React.FC<Props> = ({
                     <MedalIcon rank={entry.rank as 1 | 2 | 3} size={22} />
                   </span>
                   <KenyanAvatar avatarId={entry.avatarId} size={36} grade="5" />
-                  <span className="text-xs sm:text-sm font-black uppercase text-[#1A1A1A]" style={{ fontFamily: "'Lilita One', 'Rubik', sans-serif" }}>
+                  <span className="text-xs sm:text-sm font-black uppercase text-[#1A1A1A]" style={{ fontFamily: 'var(--font-display)' }}>
                     {entry.name}
                   </span>
                 </div>

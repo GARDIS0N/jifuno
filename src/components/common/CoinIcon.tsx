@@ -64,7 +64,7 @@ export const CoinIcon: React.FC<CoinIconProps> = ({
         fontSize="11"
         fontWeight="900"
         fill="#78350F"
-        fontFamily="'Lilita One', 'Fredoka', 'Rubik', sans-serif"
+        fontFamily="'Fredoka', 'Baloo 2', 'Nunito', sans-serif"
       >
         J
       </text>

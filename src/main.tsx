@@ -3,6 +3,7 @@ import { AppErrorBoundary } from './components/common/AppErrorBoundary.js';
 import { registerServiceWorker } from './serviceWorkerRegistration.js';
 import { initGradeTheme } from './utils/themeManager.js';
 import { ThemeProvider } from './context/ThemeProvider.js';
+import './styles/fonts.css';
 import './index.css';
 
 registerServiceWorker();

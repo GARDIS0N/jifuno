@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { GRADE_UI_TOKENS, getGradeUiTokens } from '../src/utils/gradeStyles.js';
@@ -133,6 +135,37 @@ check('Prompt 3 touch targets & soft-orange try-again tokens match spec', () => 
     const t = getGradeUiTokens(g);
     assert.equal(t.wrongBorder, '#FF9F43');
     assert.equal(t.correctBorder, '#2FBF71');
+  }
+});
+
+check('Prompt 4 bundled WOFF2 fonts exist with valid wOF2 headers and zero CDN links in index.html', () => {
+  const html = fs.readFileSync(path.resolve('index.html'), 'utf8');
+  assert.ok(!html.includes('fonts.googleapis.com'), 'index.html must not load fonts from CDN');
+  assert.ok(!html.includes('fonts.gstatic.com'), 'index.html must not preconnect to Google Fonts CDN');
+
+  const expectedWoff2 = [
+    'fredoka-700.woff2',
+    'andika-400.woff2',
+    'baloo2-700.woff2',
+    'baloo2-800.woff2',
+    'nunito-400.woff2',
+    'nunito-600.woff2',
+    'nunito-700.woff2',
+    'poppins-600.woff2',
+    'nunito-sans-400.woff2',
+    'lexend-400.woff2',
+    'lexend-600.woff2',
+    'atkinson-hyperlegible-400.woff2',
+    'atkinson-hyperlegible-700.woff2'
+  ];
+
+  const fontsCss = fs.readFileSync(path.resolve('src/styles/fonts.css'), 'utf8');
+  for (const file of expectedWoff2) {
+    const full = path.resolve('public/fonts', file);
+    assert.ok(fs.existsSync(full), `Missing bundled font file: ${file}`);
+    const header = fs.readFileSync(full).subarray(0, 4).toString('ascii');
+    assert.equal(header, 'wOF2', `${file} must be a valid WOFF2 binary`);
+    assert.ok(fontsCss.includes(`/fonts/${file}`), `src/styles/fonts.css must reference /fonts/${file}`);
   }
 });
 

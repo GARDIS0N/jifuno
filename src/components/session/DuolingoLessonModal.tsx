@@ -516,7 +516,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   </div>
                   <div
                     className="text-2xl font-black text-[#FFD60A] font-display uppercase tracking-wider"
-                    style={{ fontFamily: "'Lilita One', 'Rubik', cursive, sans-serif" }}
+                    style={{ fontFamily: 'var(--font-display)' }}
                   >
                     MISSION COMPLETE
                   </div>
