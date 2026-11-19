@@ -113,9 +113,6 @@ html[data-grade="3"] {
   --color-assistant-bubble: #FFFFFF;
   --color-assistant-bubble-border: var(--line);
   --color-assistant-text: var(--foreground);
-  --color-jarvis-bubble: var(--color-assistant-bubble);
-  --color-jarvis-bubble-border: var(--color-assistant-bubble-border);
-  --color-jarvis-text: var(--color-assistant-text);
   --color-input-bg: var(--input);
   --color-input-border: var(--line);
   --color-input-text: var(--foreground);
@@ -228,9 +225,6 @@ html[data-grade="4"] {
   --color-assistant-bubble: #FFFFFF;
   --color-assistant-bubble-border: var(--border);
   --color-assistant-text: var(--foreground);
-  --color-jarvis-bubble: var(--color-assistant-bubble);
-  --color-jarvis-bubble-border: var(--color-assistant-bubble-border);
-  --color-jarvis-text: var(--color-assistant-text);
   --color-input-bg: var(--input);
   --color-input-border: var(--border);
   --color-input-text: var(--foreground);
@@ -333,9 +327,6 @@ html[data-grade="5"] {
   --color-assistant-bubble: #FFFFFF;
   --color-assistant-bubble-border: var(--border);
   --color-assistant-text: var(--foreground);
-  --color-jarvis-bubble: var(--color-assistant-bubble);
-  --color-jarvis-bubble-border: var(--color-assistant-bubble-border);
-  --color-jarvis-text: var(--color-assistant-text);
   --color-input-bg: var(--input);
   --color-input-border: var(--border);
   --color-input-text: var(--foreground);
@@ -433,9 +424,6 @@ html[data-grade="6"] {
   --color-assistant-bubble: #FFFFFF;
   --color-assistant-bubble-border: var(--border);
   --color-assistant-text: var(--foreground);
-  --color-jarvis-bubble: var(--color-assistant-bubble);
-  --color-jarvis-bubble-border: var(--color-assistant-bubble-border);
-  --color-jarvis-text: var(--color-assistant-text);
   --color-input-bg: var(--input);
   --color-input-border: var(--border);
   --color-input-text: var(--foreground);
