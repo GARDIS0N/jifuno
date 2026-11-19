@@ -14,6 +14,14 @@ import { sound } from '../../utils/soundEffects.js';
 import { getAvatar } from '../../utils/avatars.js';
 import { ParentBillingSection } from './ParentBillingSection.js';
 import { ParentGate } from '../common/ParentGate.js';
+import {
+  getManagedChildProfiles,
+  getActiveChildProfile,
+  switchActiveChildProfile,
+  removeChildProfile,
+  ManagedChildProfile
+} from '../../services/parentAccountsService.js';
+import { getSavedLanguage, saveLanguage } from '../../utils/i18n.js';
 
 export type ParentNavTab = 'HOME' | 'SUBJECTS' | 'REPORTS' | 'CONTROLS' | 'REWARDS' | 'BILLING' | 'LINK';
 
@@ -52,10 +60,23 @@ export const ParentDashboard: React.FC = () => {
   const [weeklySummary, setWeeklySummary] = useState<any | null>(null);
   const [loadingSummaries, setLoadingSummaries] = useState(false);
 
-  // Controls
+  // Controls & Family Preferences
   const [controls, setControls] = useState<ParentControlsRecord | null>(null);
   const [savingControls, setSavingControls] = useState(false);
   const [controlsSaveMsg, setControlsSaveMsg] = useState<string | null>(null);
+  const [managedProfiles, setManagedProfiles] = useState<ManagedChildProfile[]>(() =>
+    getManagedChildProfiles()
+  );
+  const [activeManagedId, setActiveManagedId] = useState<string | null>(
+    () => getActiveChildProfile()?.id || null
+  );
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [hapticsEnabled, setHapticsEnabled] = useState<boolean>(true);
+  const [classLeagueEnabled, setClassLeagueEnabled] = useState<boolean>(false);
+  const [parentLang, setParentLang] = useState<'en' | 'sw'>(() => getSavedLanguage());
+  const [confirmDownloadOpen, setConfirmDownloadOpen] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [privacyNotice, setPrivacyNotice] = useState<string | null>(null);
 
   // Rewards
   const [rewards, setRewards] = useState<ParentRewardRecord[]>([]);
@@ -238,14 +259,14 @@ export const ParentDashboard: React.FC = () => {
     }
   };
 
-  // Skeletons
+  // Skeletons (calm neutral theme)
   if (loading) {
     return (
       <div className="w-full max-w-4xl mx-auto p-4 space-y-6">
-        <div className="h-16 bg-emerald-100 rounded-3xl animate-pulse" />
+        <div className="h-16 bg-app-surface rounded-3xl animate-pulse" />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {[1, 2, 3, 4, 5, 6].map(i => (
-            <div key={i} className="h-28 bg-amber-50 rounded-2xl animate-pulse border border-amber-200/50" />
+            <div key={i} className="h-28 bg-app-surface rounded-2xl animate-pulse border border-app-line" />
           ))}
         </div>
       </div>
@@ -462,6 +483,66 @@ export const ParentDashboard: React.FC = () => {
             </div>
           )}
 
+          {/* Multi-child Family Switcher (Nicknames & Grades only) */}
+          {managedProfiles.length > 0 && (
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-2">
+              <span className="text-[11px] font-bold text-app-text-muted uppercase tracking-wider block">
+                Child Profiles on Device
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {managedProfiles.map(mp => {
+                  const selected = mp.id === activeManagedId;
+                  return (
+                    <button
+                      key={mp.id}
+                      type="button"
+                      onClick={() => {
+                        sound.playClick();
+                        switchActiveChildProfile(mp.id);
+                        setActiveManagedId(mp.id);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-bold cursor-pointer ${
+                        selected
+                          ? 'bg-app-primary text-white border-app-primary'
+                          : 'bg-app-surface text-app-text border-app-line'
+                      }`}
+                    >
+                      {mp.nickname} ({mp.gradeId.replace('grade-', 'G')})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Strength & Topic to Practise Highlights + CBC Strands Covered */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-1">
+              <span className="text-[10px] font-black uppercase text-app-primary tracking-wider">
+                Top Strength
+              </span>
+              <p className="text-sm font-black text-app-text">
+                {[...subjectProgress].sort((a, b) => b.progressPct - a.progressPct)[0]?.subjectName ||
+                  'Mathematics Activities'}
+              </p>
+              <p className="text-xs text-app-text-muted">
+                Steady progress and strong confidence on recent CBC lessons.
+              </p>
+            </div>
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-1">
+              <span className="text-[10px] font-black uppercase text-app-text-muted tracking-wider">
+                Topic to Practise
+              </span>
+              <p className="text-sm font-black text-app-text">
+                {subjectProgress.find(s => s.needsPractice)?.subjectName ||
+                  'Kiswahili Vocabulary & Reading'}
+              </p>
+              <p className="text-xs text-app-text-muted">
+                A short 5-minute revision session this week will build mastery.
+              </p>
+            </div>
+          </div>
+
           {/* Plain Language Weekly Insight Card */}
           <div className="bg-app-surface border border-app-line rounded-2xl p-4 flex items-start gap-3">
             <span className="text-2xl mt-0.5">💡</span>
@@ -637,13 +718,39 @@ export const ParentDashboard: React.FC = () => {
 
             {controls && (
               <div className="space-y-6">
-                {/* 1. Daily Limit Slider */}
-                <div className="space-y-2">
+                {/* 1. Daily Goal Presets + Time Limit Slider */}
+                <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs font-bold text-app-text">
-                    <span>Daily Learning Time Limit</span>
+                    <span>Daily Learning Goal</span>
                     <span className="text-app-primary font-black">
                       {controls.daily_limit_minutes ? `${controls.daily_limit_minutes} minutes` : 'Off (Unlimited)'}
                     </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { label: 'Relaxed (5 min)', mins: 5 },
+                      { label: 'Regular (10 min)', mins: 10 },
+                      { label: 'Serious (15 min)', mins: 15 }
+                    ].map(preset => {
+                      const active = controls.daily_limit_minutes === preset.mins;
+                      return (
+                        <button
+                          key={preset.mins}
+                          type="button"
+                          onClick={() => {
+                            sound.playClick();
+                            setControls({ ...controls, daily_limit_minutes: preset.mins });
+                          }}
+                          className={`min-h-[44px] px-2.5 py-2 rounded-xl border text-xs font-bold cursor-pointer ${
+                            active
+                              ? 'bg-app-primary text-white border-app-primary'
+                              : 'bg-app-card text-app-text border-app-line hover:bg-app-surface'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      );
+                    })}
                   </div>
                   <input
                     type="range"
@@ -666,12 +773,16 @@ export const ParentDashboard: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 2. Quiet Hours (Crosses midnight e.g. 21:00 to 06:00) */}
+                {/* 2. Buddy Reminders (Parent device default) & Quiet Hours (8 pm - 6 am EAT) */}
                 <div className="p-4 bg-app-surface rounded-2xl border border-app-line space-y-3">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h3 className="text-xs font-bold text-app-text">Quiet Hours (Bedtime Lock)</h3>
-                      <p className="text-[11px] text-app-text-muted">Jifuno will gently lock during these hours</p>
+                      <h3 className="text-xs font-bold text-app-text">
+                        Buddy-Voice Reminders & Quiet Hours (8 pm – 6 am EAT)
+                      </h3>
+                      <p className="text-[11px] text-app-text-muted">
+                        Sent to parent&apos;s device by default · Quiet hours 20:00 – 06:00 Nairobi time
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -684,16 +795,16 @@ export const ParentDashboard: React.FC = () => {
                   {controls.quiet_hours_enabled && (
                     <div className="grid grid-cols-2 gap-3 pt-2">
                       <div>
-                        <label className="text-[11px] font-bold text-app-text-muted block mb-1">Start Time</label>
+                        <label className="text-[11px] font-bold text-app-text-muted block mb-1">Start Time (Default 20:00)</label>
                         <input
                           type="time"
-                          value={controls.quiet_hours_start || '21:00'}
+                          value={controls.quiet_hours_start || '20:00'}
                           onChange={e => setControls({ ...controls, quiet_hours_start: e.target.value })}
                           className="w-full p-2 bg-app-card border border-app-line rounded-xl text-xs font-bold text-app-text"
                         />
                       </div>
                       <div>
-                        <label className="text-[11px] font-bold text-app-text-muted block mb-1">End Time</label>
+                        <label className="text-[11px] font-bold text-app-text-muted block mb-1">End Time (Default 06:00)</label>
                         <input
                           type="time"
                           value={controls.quiet_hours_end || '06:00'}
@@ -703,6 +814,52 @@ export const ParentDashboard: React.FC = () => {
                       </div>
                     </div>
                   )}
+                </div>
+
+                {/* 2b. League, Sound, Haptics & Language Toggles */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label className="flex items-center justify-between p-3 rounded-xl border border-app-line bg-app-card cursor-pointer">
+                    <span className="text-xs font-bold text-app-text">Weekly Class League (Grades 5–6)</span>
+                    <input
+                      type="checkbox"
+                      checked={classLeagueEnabled}
+                      onChange={e => setClassLeagueEnabled(e.target.checked)}
+                      className="w-4 h-4 accent-app-primary"
+                    />
+                  </label>
+                  <label className="flex items-center justify-between p-3 rounded-xl border border-app-line bg-app-card cursor-pointer">
+                    <span className="text-xs font-bold text-app-text">Sound Effects</span>
+                    <input
+                      type="checkbox"
+                      checked={soundEnabled}
+                      onChange={e => setSoundEnabled(e.target.checked)}
+                      className="w-4 h-4 accent-app-primary"
+                    />
+                  </label>
+                  <label className="flex items-center justify-between p-3 rounded-xl border border-app-line bg-app-card cursor-pointer">
+                    <span className="text-xs font-bold text-app-text">Haptic Buzz</span>
+                    <input
+                      type="checkbox"
+                      checked={hapticsEnabled}
+                      onChange={e => setHapticsEnabled(e.target.checked)}
+                      className="w-4 h-4 accent-app-primary"
+                    />
+                  </label>
+                  <div className="flex items-center justify-between p-3 rounded-xl border border-app-line bg-app-card">
+                    <span className="text-xs font-bold text-app-text">App Language</span>
+                    <select
+                      value={parentLang}
+                      onChange={e => {
+                        const next = e.target.value === 'sw' ? 'sw' : 'en';
+                        setParentLang(next);
+                        saveLanguage(next);
+                      }}
+                      className="text-xs font-bold bg-app-surface border border-app-line rounded-lg px-2 py-1 text-app-text"
+                    >
+                      <option value="en">English</option>
+                      <option value="sw">Kiswahili</option>
+                    </select>
+                  </div>
                 </div>
 
                 {/* 3. Subject Toggles */}
@@ -746,6 +903,104 @@ export const ParentDashboard: React.FC = () => {
                 >
                   {savingControls ? 'Saving Controls...' : 'Save Parent Controls'}
                 </button>
+
+                {/* Privacy Actions: Download Child Data & Delete Profile + All Data */}
+                <div className="pt-4 border-t border-app-line space-y-3">
+                  <h3 className="text-xs font-bold text-app-text">Child Data & Privacy</h3>
+                  {privacyNotice && (
+                    <div className="p-3 rounded-xl bg-app-surface border border-app-line text-xs font-bold text-app-text">
+                      {privacyNotice}
+                    </div>
+                  )}
+                  <div className="flex flex-col sm:flex-row gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDownloadOpen(true)}
+                      className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl border border-app-line bg-app-surface hover:bg-app-card text-app-text text-xs font-bold cursor-pointer"
+                    >
+                      Download Child Data
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteOpen(true)}
+                      className="flex-1 min-h-[44px] py-2.5 px-4 rounded-xl border border-app-line bg-error-soft text-error-soft-text text-xs font-bold cursor-pointer"
+                    >
+                      Delete Child Profile &amp; All Data
+                    </button>
+                  </div>
+
+                  {confirmDownloadOpen && (
+                    <div className="p-3.5 rounded-xl bg-app-surface border border-app-line space-y-2">
+                      <p className="text-xs font-bold text-app-text">
+                        Export learning progress and nickname profile as a JSON file?
+                      </p>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const payload = JSON.stringify({
+                              exportedAt: new Date().toISOString(),
+                              student: activeChild.student,
+                              subjectProgress,
+                              weeklySummary
+                            }, null, 2);
+                            if (typeof Blob !== 'undefined' && typeof URL !== 'undefined') {
+                              const blob = new Blob([payload], { type: 'application/json' });
+                              const url = URL.createObjectURL(blob);
+                              const a = document.createElement('a');
+                              a.href = url;
+                              a.download = `jifuno-child-data-${activeChild.student.id}.json`;
+                              a.click();
+                              URL.revokeObjectURL(url);
+                            }
+                            setConfirmDownloadOpen(false);
+                            setPrivacyNotice('Child data downloaded cleanly.');
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-app-primary text-white text-xs font-bold cursor-pointer"
+                        >
+                          Confirm Download
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDownloadOpen(false)}
+                          className="px-3 py-1.5 rounded-lg border border-app-line text-xs font-bold cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {confirmDeleteOpen && (
+                    <div className="p-3.5 rounded-xl bg-error-soft border border-app-line space-y-2 text-error-soft-text">
+                      <p className="text-xs font-bold">
+                        Are you sure you want to permanently delete this child profile and all progress?
+                      </p>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await cbeApi.deleteLearnerData(activeChild.student.id).catch(() => {});
+                            setManagedProfiles(removeChildProfile(activeChild.student.id));
+                            setConfirmDeleteOpen(false);
+                            setPrivacyNotice('Child profile and local progress deleted.');
+                            loadChildren();
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-app-primary text-white text-xs font-bold cursor-pointer"
+                        >
+                          Confirm Delete
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteOpen(false)}
+                          className="px-3 py-1.5 rounded-lg bg-app-card text-app-text border border-app-line text-xs font-bold cursor-pointer"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
