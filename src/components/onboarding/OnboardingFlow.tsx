@@ -41,6 +41,9 @@ import { FirstLessonStep } from './steps/FirstLessonStep.js';
 import { DailyGoalStep } from './steps/DailyGoalStep.js';
 import { SaveProgressStep } from './steps/SaveProgressStep.js';
 import { ParentStep, ParentSubStep } from './steps/ParentStep.js';
+import { BuddyAccessory } from '../mascot/Buddy.js';
+import { setOnboardingBuddyAccessory } from '../../services/onboardingStorage.js';
+import { validateChildNickname } from '../../utils/nicknameFilter.js';
 
 interface Props {
   onCompleteOnboarding: (user: User, studentProfile: StudentProfile) => void;
@@ -59,8 +62,8 @@ const GRADES = [
     ageRange: 'Age 8–9',
     levelGroup: 'Lower Primary',
     icon: '🌱',
-    themeColor: '#5B3FD9',
-    badge: 'Playground & Kasuku',
+    themeColor: '#FF7A1A',
+    badge: 'Savannah Sunrise · Duma',
     descEn: 'Foundational Math, Literacy & Environment',
     descSw: 'Hesabu za Msingi, Kusoma na Mazingira'
   },
@@ -71,8 +74,8 @@ const GRADES = [
     ageRange: 'Age 9–10',
     levelGroup: 'Upper Primary',
     icon: '🐆',
-    themeColor: '#4F35C2',
-    badge: 'Story World & Mbweha',
+    themeColor: '#3A28AE',
+    badge: 'Twilight Market · Sungura',
     descEn: 'Multiplication arrays, Science & Agriculture',
     descSw: 'Kuzidisha, Sayansi na Kilimo'
   },
@@ -83,8 +86,8 @@ const GRADES = [
     ageRange: 'Age 10–11',
     levelGroup: 'Upper Primary',
     icon: '🌾',
-    themeColor: '#5A48D8',
-    badge: 'Arcade XP Arena',
+    themeColor: '#0F5C4D',
+    badge: 'Rift Valley Explorers · Twiga',
     descEn: 'Fractions, Decimals & Intermediate Tech',
     descSw: 'Sehemu, Desimali na Teknolojia'
   },
@@ -95,8 +98,8 @@ const GRADES = [
     ageRange: 'Age 11–12',
     levelGroup: 'Upper Primary',
     icon: '🏆',
-    themeColor: '#4B3FC4',
-    badge: 'CBC Focus & Analytics',
+    themeColor: '#0B1F4B',
+    badge: 'Coast to Sky · Tai',
     descEn: 'Algebra, Geometry & CBC Assessment',
     descSw: 'Aljebra, Jiometria na Maandalizi ya CBC'
   }
@@ -155,6 +158,14 @@ export const OnboardingFlow: React.FC<Props> = ({
 
   // Learner name (collected early, child-facing)
   const [learnerName, setLearnerName] = useState(persistedState.guestProgress?.learnerName || '');
+  const [buddyAccessory, setBuddyAccessoryState] = useState<BuddyAccessory>(
+    persistedState.guestProgress?.buddyAccessory || 'none'
+  );
+
+  const handleChangeAccessory = (accessory: BuddyAccessory) => {
+    setBuddyAccessoryState(accessory);
+    setOnboardingBuddyAccessory(accessory);
+  };
 
   // Parent guardian handoff state. The parent step is split into three
   // one-question screens: PHONE -> PIN (create, then confirm) -> CONSENT.
@@ -243,10 +254,10 @@ export const OnboardingFlow: React.FC<Props> = ({
     trackEvent('grade_selected', { gradeId });
 
     const wipeColors: Record<string, string> = {
-      'grade-3': '#5B3FD9',
-      'grade-4': '#3D5A40',
-      'grade-5': '#E9442F',
-      'grade-6': '#5B4FD1'
+      'grade-3': '#FF7A1A',
+      'grade-4': '#3A28AE',
+      'grade-5': '#0F5C4D',
+      'grade-6': '#0B1F4B'
     };
 
     const x = event ? event.clientX : (typeof window !== 'undefined' ? window.innerWidth / 2 : 200);
@@ -267,7 +278,11 @@ export const OnboardingFlow: React.FC<Props> = ({
   // Step 3: Name (optional) -> Interests
   const handleConfirmName = (e?: React.FormEvent) => {
     e?.preventDefault();
-    const cleanName = learnerName.trim();
+    const result = validateChildNickname(learnerName);
+    if (!result.valid) {
+      return;
+    }
+    const cleanName = result.cleaned;
     setLearnerName(cleanName);
     setOnboardingLearnerName(cleanName);
     goToStep(getNextStepId('NAME'));
@@ -647,7 +662,7 @@ export const OnboardingFlow: React.FC<Props> = ({
   return (
     <div className="w-full min-h-screen bg-background text-foreground flex flex-col items-center justify-center md:py-8 md:px-6 select-none safe-area-pt safe-area-pb transition-colors duration-400">
       <div
-        className={`w-full max-w-md mx-auto min-h-screen md:min-h-[680px] flex flex-col justify-between p-4 sm:p-6 transition-all ${styles.shellCard}`}
+        className={`w-full max-w-[720px] mx-auto min-h-screen md:min-h-[680px] flex flex-col justify-between p-4 sm:p-6 transition-all ${styles.shellCard}`}
       >
         {/* Immersive Circular Color Wipe Ripple on Grade Selection */}
         <CircularColorWipe
@@ -677,6 +692,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             {currentStep === 'WELCOME' && (
               <WelcomeStep
                 gradeNum={gradeNum}
+                buddyAccessory={buddyAccessory}
                 language={language}
                 reducedMotion={reducedMotion}
                 onStart={handleStart}
@@ -700,8 +716,10 @@ export const OnboardingFlow: React.FC<Props> = ({
                 gradeNum={gradeNum}
                 styles={styles}
                 learnerName={learnerName}
+                buddyAccessory={buddyAccessory}
                 language={language}
                 onChangeName={setLearnerName}
+                onChangeAccessory={handleChangeAccessory}
                 onConfirmName={handleConfirmName}
                 onSkipName={handleSkipName}
               />

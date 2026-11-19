@@ -333,10 +333,13 @@ runTest('Grade 6 provides interactive weekly schedule preview chart', () => {
   assert(chartContent.includes('WEEK_DAYS'), 'Grade 6 must provide weekly CBC plan chart');
 });
 
-runTest('OnboardingFlow integrates Kasuku, Mbweha, and grade-tailored skins', () => {
+runTest('OnboardingFlow integrates grade Buddies and grade-tailored skins', () => {
   const onboardingContent = fs.readFileSync(path.resolve('src/components/onboarding/OnboardingFlow.tsx'), 'utf8');
-  assert(onboardingContent.includes('Kasuku'), 'OnboardingFlow must integrate Kasuku mascot for Grade 3');
-  assert(onboardingContent.includes('Mbweha'), 'OnboardingFlow must integrate Mbweha mascot for Grade 4');
+  const welcomeContent = fs.readFileSync(path.resolve('src/components/onboarding/steps/WelcomeStep.tsx'), 'utf8');
+  const nameContent = fs.readFileSync(path.resolve('src/components/onboarding/steps/NameStep.tsx'), 'utf8');
+  assert(onboardingContent.includes('Savannah Sunrise · Duma'), 'OnboardingFlow must include Grade 3 Duma theme');
+  assert(onboardingContent.includes('Twilight Market · Sungura'), 'OnboardingFlow must include Grade 4 Sungura theme');
+  assert(welcomeContent.includes('<Buddy') && nameContent.includes('<Buddy'), 'Onboarding steps must render Buddy characters');
   assert(onboardingContent.includes('CircularColorWipe'), 'OnboardingFlow must trigger CircularColorWipe on grade selection');
   assert(onboardingContent.includes('GradeOnboardingHeader'), 'OnboardingFlow must render GradeOnboardingHeader');
 });

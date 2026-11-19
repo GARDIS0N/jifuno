@@ -8,16 +8,36 @@ import { LessonProgressBar } from '../ui/LessonProgressBar.js';
 interface HeaderProps {
   currentStep: OnboardingStepId;
   grade: GradeTheme;
-  progressPercent: number;
+  progressPercent?: number;
   onBack: () => void;
   onSkip: () => void;
   language?: 'en' | 'sw';
 }
 
+export function getOnboardingChapterNumber(step: OnboardingStepId): number {
+  switch (step) {
+    case 'WELCOME':
+    case 'GRADE':
+      return 1;
+    case 'NAME':
+    case 'INTERESTS':
+      return 2;
+    case 'LEVEL_CHECK':
+      return 3;
+    case 'FIRST_LESSON':
+    case 'DAILY_GOAL':
+      return 4;
+    case 'SAVE_PROGRESS':
+    case 'PARENT_STEP':
+    case 'HOME':
+    default:
+      return 5;
+  }
+}
+
 export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
   currentStep,
   grade,
-  progressPercent,
   onBack,
   onSkip,
   language = 'en'
@@ -25,33 +45,19 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
   const stepConfig = ONBOARDING_STEPS_CONFIG.find(s => s.id === currentStep);
   const tokens = getGradeUiTokens(grade);
 
-  const stepScale: Record<OnboardingStepId, number> = {
-    WELCOME: 0,
-    GRADE: 0,
-    NAME: 1,
-    INTERESTS: 2,
-    LEVEL_CHECK: 3,
-    FIRST_LESSON: 4,
-    DAILY_GOAL: 4,
-    SAVE_PROGRESS: 5,
-    PARENT_STEP: 5,
-    HOME: 5
-  };
+  const chapterNum = getOnboardingChapterNumber(currentStep);
+  const chapterProgress = Math.min(100, chapterNum * 20);
+  const isFinalChapter = chapterNum === 5;
+  const showBar = currentStep !== 'WELCOME' && (stepConfig?.showProgressBar ?? true);
 
-  const activeIndex = stepScale[currentStep] ?? 0;
-  const isPostGrade = currentStep !== 'WELCOME' && currentStep !== 'GRADE';
-
-  const progressLabel = !isPostGrade
-    ? language === 'sw'
-      ? 'Maendeleo ya kuanza'
-      : 'Setup progress'
-    : grade === '3'
-    ? 'Grade 3 Star Progress'
-    : grade === '4'
-    ? 'Grade 4 Chapter Progress'
-    : grade === '5'
-    ? 'Grade 5 XP Progress'
-    : 'Grade 6 Assessment Progress';
+  const progressLabel =
+    grade === '3'
+      ? 'Grade 3 Star Progress'
+      : grade === '4'
+      ? 'Grade 4 Chapter Progress'
+      : grade === '5'
+      ? 'Grade 5 XP Progress'
+      : 'Grade 6 Assessment Progress';
 
   return (
     <header className="flex items-center justify-between gap-3 pt-2 pb-3 w-full">
@@ -66,41 +72,29 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
             borderBottomColor: tokens.neutralEdge,
             color: tokens.neutralText
           }}
-          className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-[12px] border-2 border-b-[4px] flex items-center justify-center cursor-pointer transition-transform active:translate-y-[2px] active:border-b-[2px] motion-reduce:transition-none"
+          className="w-12 h-12 min-h-[48px] min-w-[48px] rounded-[12px] border-2 border-b-[4px] flex items-center justify-center cursor-pointer transition-transform active:translate-y-[2px] active:border-b-[2px] motion-reduce:transition-none"
           aria-label={language === 'sw' ? 'Rudi' : 'Back'}
         >
           <ArrowLeft className="w-5 h-5 stroke-[2.5]" aria-hidden="true" />
         </button>
       ) : (
-        <div className="w-11 h-11" />
+        <div className="w-12 h-12" />
       )}
 
-      {/* Shared Duolingo-style LessonProgressBar */}
-      {stepConfig?.showProgressBar ? (
-        <div className="flex-1 max-w-[260px] mx-1 space-y-1">
-          {isPostGrade && (
-            <div
-              className="flex items-center justify-between text-[11px] font-extrabold px-0.5"
-              style={{ color: tokens.mutedText }}
-            >
-              <span>
-                {grade === '4'
-                  ? language === 'sw'
-                    ? `Sura ${activeIndex || 1} ya 5`
-                    : `Chapter ${activeIndex || 1} of 5`
-                  : grade === '5'
-                  ? `LVL 1 · ${activeIndex * 20} XP`
-                  : grade === '6'
-                  ? 'CBC Prep'
-                  : language === 'sw'
-                  ? `Hatua ${activeIndex || 1} / 5`
-                  : `Step ${activeIndex || 1} of 5`}
-              </span>
-              <span className="tabular-nums">{progressPercent}%</span>
-            </div>
-          )}
+      {/* 5-Chapter Progress Bar */}
+      {showBar ? (
+        <div className="flex-1 max-w-[360px] mx-1 space-y-1">
+          <div
+            className="flex items-center justify-between text-xs font-extrabold px-0.5"
+            style={{ color: tokens.headingText }}
+          >
+            <span>
+              {language === 'sw' ? `Sura ${chapterNum} ya 5` : `Chapter ${chapterNum} of 5`}
+            </span>
+            <span className="num-lining font-black">{chapterProgress}%</span>
+          </div>
           <LessonProgressBar
-            progress={progressPercent}
+            progress={chapterProgress}
             grade={grade}
             label={progressLabel}
           />
@@ -109,8 +103,8 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
         <div className="flex-1" />
       )}
 
-      {/* Skip button for skippable steps */}
-      {stepConfig?.skippable ? (
+      {/* Skip button ONLY on the final chapter (Prompt 6) */}
+      {isFinalChapter ? (
         <button
           type="button"
           onClick={onSkip}
@@ -119,12 +113,12 @@ export const GradeOnboardingHeader: React.FC<HeaderProps> = ({
             borderColor: tokens.neutralBorder,
             color: tokens.neutralText
           }}
-          className="text-xs font-extrabold tracking-wide cursor-pointer py-2 px-3 rounded-[12px] border-2 min-h-[40px] transition-transform active:translate-y-[1px]"
+          className="text-xs font-extrabold tracking-wide cursor-pointer py-2 px-3.5 rounded-[12px] border-2 min-h-[48px] transition-transform active:translate-y-[1px]"
         >
           {language === 'sw' ? 'Ruka' : 'Skip'}
         </button>
       ) : (
-        <div className="w-11 h-11" />
+        <div className="w-12 h-12" />
       )}
     </header>
   );
