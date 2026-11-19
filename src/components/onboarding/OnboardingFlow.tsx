@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
+import { getSavedLanguage, saveLanguage, Language } from '../../utils/i18n.js';
 import {
   getOnboardingState,
   setOnboardingStep,
@@ -115,6 +116,18 @@ export const OnboardingFlow: React.FC<Props> = ({
   onNavigateLegal
 }) => {
   const reducedMotion = useReducedMotionPreference();
+  const [activeLang, setActiveLang] = useState<Language>(() => language || getSavedLanguage());
+
+  useEffect(() => {
+    setActiveLang(language);
+  }, [language]);
+
+  const handleToggleChapter1Lang = () => {
+    sound.playClick();
+    const next: Language = activeLang === 'sw' ? 'en' : 'sw';
+    setActiveLang(next);
+    saveLanguage(next);
+  };
 
   // Load existing or resumed state
   const persistedState = useMemo(() => getOnboardingState(), []);
@@ -653,7 +666,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       <FirstLessonStep
         missionId={firstQuest.id}
         learnerName={learnerName}
-        language={language}
+        language={activeLang}
         onClose={handleFirstLessonClose}
         onCompleted={handleFirstLessonCompleted}
       />
@@ -674,6 +687,20 @@ export const OnboardingFlow: React.FC<Props> = ({
           onComplete={() => setWipeState(null)}
         />
 
+        {/* Chapter 1 Corner Language Switch (EN / SW) */}
+        {(currentStep === 'WELCOME' || currentStep === 'GRADE') && (
+          <div className="flex justify-end pb-1">
+            <button
+              type="button"
+              onClick={handleToggleChapter1Lang}
+              aria-label={activeLang === 'sw' ? 'Switch to English' : 'Badili kwenda Kiswahili'}
+              className="min-h-[44px] px-3 py-1.5 rounded-full bg-surface border-2 border-line text-xs font-extrabold text-foreground cursor-pointer"
+            >
+              {activeLang === 'sw' ? 'Kiswahili · Switch to EN' : 'English · Badili SW'}
+            </button>
+          </div>
+        )}
+
         {/* 1. Grade-Tailored Header with Back and Progress */}
         <GradeOnboardingHeader
           currentStep={currentStep}
@@ -684,7 +711,7 @@ export const OnboardingFlow: React.FC<Props> = ({
             if (currentStep === 'LEVEL_CHECK') handleSkipLevelCheck();
             else if (currentStep === 'SAVE_PROGRESS' || currentStep === 'PARENT_STEP') handleSkipSaveProgress();
           }}
-          language={language}
+          language={activeLang}
         />
 
         {/* 2. Main Step Screen Container */}
@@ -694,7 +721,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               <WelcomeStep
                 gradeNum={gradeNum}
                 buddyAccessory={buddyAccessory}
-                language={language}
+                language={activeLang}
                 reducedMotion={reducedMotion}
                 onStart={handleStart}
                 onOpenLogin={onOpenLogin}
@@ -707,7 +734,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 styles={styles}
                 grades={GRADES}
                 selectedGradeId={selectedGradeId}
-                language={language}
+                language={activeLang}
                 onSelectGrade={handleSelectGrade}
               />
             )}
@@ -718,7 +745,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 styles={styles}
                 learnerName={learnerName}
                 buddyAccessory={buddyAccessory}
-                language={language}
+                language={activeLang}
                 onChangeName={setLearnerName}
                 onChangeAccessory={handleChangeAccessory}
                 onConfirmName={handleConfirmName}
@@ -731,7 +758,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 gradeNum={gradeNum}
                 styles={styles}
                 selectedInterests={selectedInterests}
-                language={language}
+                language={activeLang}
                 onSelectInterest={handleSelectInterest}
               />
             )}
@@ -741,7 +768,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 gradeNum={gradeNum}
                 styles={styles}
                 buddyAccessory={buddyAccessory}
-                language={language}
+                language={activeLang}
                 placementQuestions={placementQuestions}
                 currentQIndex={currentQIndex}
                 selectedOption={selectedOption}
@@ -758,7 +785,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 gradeNum={gradeNum}
                 styles={styles}
                 selectedGoal={selectedGoal}
-                language={language}
+                language={activeLang}
                 onChangeGoal={setSelectedGoal}
                 onSelectGoal={handleSelectGoal}
               />
@@ -769,7 +796,7 @@ export const OnboardingFlow: React.FC<Props> = ({
                 gradeNum={gradeNum}
                 styles={styles}
                 buddyAccessory={buddyAccessory}
-                language={language}
+                language={activeLang}
                 onAcceptSave={handleAcceptSaveProgress}
                 onSkipSave={handleSkipSaveProgress}
                 onNavigateLegal={onNavigateLegal}
@@ -778,14 +805,14 @@ export const OnboardingFlow: React.FC<Props> = ({
 
             {currentStep === 'PARENT_STEP' && (
               <ParentGate
-                language={language}
+                language={activeLang}
                 onCancel={() => goToStep('SAVE_PROGRESS')}
                 actionDescription={
-                  language === 'sw' ? 'kuhifadhi maendeleo ya mwanao' : "save your child's progress"
+                  activeLang === 'sw' ? 'kuhifadhi maendeleo ya mwanao' : "save your child's progress"
                 }
               >
                 <ParentStep
-                  language={language}
+                  language={activeLang}
                   parentSubStep={parentSubStep}
                   parentStepError={parentStepError}
                   learnerName={learnerName}

@@ -25,6 +25,13 @@ import { AnswerFeedback } from '../common/AnswerFeedback.js';
 import { ChunkyButton, LessonProgressBar, StatChip } from '../ui/index.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { prefetchNextQuest } from '../../utils/perfCache.js';
+import {
+  readAloudController,
+  getReadAloudPolicy,
+  ReadAloudPart,
+  ReadAloudSpeed,
+  ReadAloudStatus
+} from '../../utils/readAloud.js';
 
 
 const ENCOURAGING_CORRECT_EN = ['Correct!', 'Great work!', 'You nailed it!', 'Brilliant thinking!'];
@@ -96,6 +103,12 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   const [isCurrentCorrect, setIsCurrentCorrect] = useState<boolean | null>(null);
   const [activeHint, setActiveHint] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [readStatus, setReadStatus] = useState<ReadAloudStatus>('idle');
+  const [activeReadPart, setActiveReadPart] = useState<ReadAloudPart>(null);
+  const [readSpeed, setReadSpeed] = useState<ReadAloudSpeed>(() =>
+    getReadAloudPolicy(gradeUI.grade).defaultSpeed
+  );
+  const [audioFallbackNotice, setAudioFallbackNotice] = useState<string | null>(null);
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
   const [attemptId, setAttemptId] = useState<string>(() => `att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
   const questionStartTime = React.useRef<number>(Date.now());
@@ -306,58 +319,67 @@ export const DuolingoLessonModal: React.FC<Props> = ({
     setIsCurrentCorrect(null);
   };
 
-  // Stop speech and reset question timer when question changes or modal unmounts
+  // Stop speech cleanly on question change/unmount; Grade 3 auto-reads new question
   useEffect(() => {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    readAloudController.stop();
     setIsSpeaking(false);
+    setReadStatus('idle');
+    setActiveReadPart(null);
+    setAudioFallbackNotice(null);
     questionStartTime.current = Date.now();
     setAttemptId(`att_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`);
-  }, [currentQ?.id, isOpen]);
 
-  const handleReadAloud = () => {
-    if (!currentQ || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-
-    sound.playClick();
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-
-    window.speechSynthesis.cancel();
-
-    // Prepare text to read aloud: scenario, prompt, and options
-    const parts: string[] = [];
-    if (currentQ.storyScenario) {
-      parts.push(currentQ.storyScenario);
-    }
-    parts.push(currentQ.prompt);
-
-    if (currentQ.options && currentQ.options.length > 0) {
-      currentQ.options.forEach((opt, idx) => {
-        const letter = String.fromCharCode(65 + idx);
-        parts.push(`Option ${letter}: ${opt.text}`);
+    const policy = getReadAloudPolicy(gradeUI.grade);
+    if (isOpen && currentQ && !isComplete && !loading && !isTeaching && policy.autoPlay) {
+      readAloudController.speakQuestionParts({
+        lessonId: missionId || undefined,
+        scenario: currentQ.storyScenario,
+        question: currentQ.prompt,
+        options: (currentQ.options || []).map(o => o.text),
+        lang: currentQ.subStrandId?.includes('kisw') || currentQ.id?.includes('-kisw-') ? 'sw' : language,
+        speed: readSpeed,
+        onPartChange: setActiveReadPart,
+        onStateChange: st => {
+          setReadStatus(st);
+          setIsSpeaking(st === 'speaking');
+        },
+        onFallbackNotice: setAudioFallbackNotice
       });
     }
 
-    const fullText = parts.join('. ');
-    const utterance = new SpeechSynthesisUtterance(fullText);
-    utterance.rate = 0.9;
-    utterance.pitch = 1.0;
+    return () => {
+      readAloudController.stop();
+    };
+  }, [currentQ?.id, isOpen, isComplete, loading, isTeaching]);
 
-    const isKisw = Boolean(
-      currentQ.subStrandId?.includes('kisw') ||
-      currentQ.id?.includes('-kisw-')
-    );
-    utterance.lang = isKisw ? 'sw' : 'en-US';
+  const handleReadAloud = () => {
+    if (!currentQ) return;
+    sound.playClick();
+    if (readStatus === 'speaking') {
+      readAloudController.stop();
+      setIsSpeaking(false);
+      setReadStatus('idle');
+      return;
+    }
 
-    utterance.onstart = () => setIsSpeaking(true);
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
+    const useSw =
+      language === 'sw' ||
+      Boolean(currentQ.subStrandId?.includes('kisw') || currentQ.id?.includes('-kisw-'));
 
-    window.speechSynthesis.speak(utterance);
+    readAloudController.speakQuestionParts({
+      lessonId: missionId || undefined,
+      scenario: currentQ.storyScenario,
+      question: currentQ.prompt,
+      options: (currentQ.options || []).map(o => o.text),
+      lang: useSw ? 'sw' : 'en',
+      speed: readSpeed,
+      onPartChange: setActiveReadPart,
+      onStateChange: st => {
+        setReadStatus(st);
+        setIsSpeaking(st === 'speaking');
+      },
+      onFallbackNotice: setAudioFallbackNotice
+    });
   };
 
   const handleUseHint = () => {
@@ -900,8 +922,55 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   aria-label="Read question aloud"
                 >
                   <span className="text-xl">{isSpeaking ? <SpeakerIcon size={18} className="inline" /> : <SpeakerIcon size={18} className="inline opacity-70" />}</span>
-                  <span>{isSpeaking ? (language === 'sw' ? 'Inasoma...' : 'Reading...') : (language === 'sw' ? 'Soma kwa Sauti' : 'Read Aloud')}</span>
+                  <span>{isSpeaking ? (language === 'sw' ? 'Zima Sauti' : 'Stop Reading') : (language === 'sw' ? 'Soma kwa Sauti' : 'Read Aloud')}</span>
                 </button>
+
+                {/* Read Aloud Speed & Pause Controls */}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  {(['slow', 'normal', 'fast'] as ReadAloudSpeed[]).map(spd => (
+                    <button
+                      key={spd}
+                      type="button"
+                      onClick={() => setReadSpeed(spd)}
+                      className={`min-h-[36px] px-2.5 py-1 rounded-xl border text-xs font-extrabold cursor-pointer ${
+                        readSpeed === spd
+                          ? 'bg-primary text-on-cta border-line'
+                          : 'bg-card text-foreground border-line opacity-80'
+                      }`}
+                    >
+                      {spd === 'slow'
+                        ? language === 'sw'
+                          ? 'Polepole'
+                          : 'Slow'
+                        : spd === 'normal'
+                        ? language === 'sw'
+                          ? 'Kawaida'
+                          : 'Normal'
+                        : language === 'sw'
+                        ? 'Haraka'
+                        : 'Fast'}
+                    </button>
+                  ))}
+                  {readStatus !== 'idle' && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        readStatus === 'speaking'
+                          ? readAloudController.pause()
+                          : readAloudController.resume()
+                      }
+                      className="min-h-[36px] px-2.5 py-1 rounded-xl border bg-card text-foreground border-line text-xs font-extrabold cursor-pointer"
+                    >
+                      {readStatus === 'speaking'
+                        ? language === 'sw'
+                          ? 'Sitisha'
+                          : 'Pause'
+                        : language === 'sw'
+                        ? 'Endelea'
+                        : 'Resume'}
+                    </button>
+                  )}
+                </div>
 
                 <button
                   type="button"
@@ -949,6 +1018,51 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                 <div className="p-3.5 bg-[#FFF8EB] border-2 border-[#F5B301] rounded-2xl flex items-center gap-3 text-[#1E1B4B] text-xs sm:text-sm font-bold animate-fade-in shadow-sm">
                   <SparklesIcon size={20} className="inline shrink-0 text-reward" />
                   <span>{skippedNotice}</span>
+                </div>
+              )}
+
+              {/* Active Read Aloud Highlight + Kiswahili Voice Fallback Banner */}
+              {(activeReadPart || audioFallbackNotice) && (
+                <div
+                  role="status"
+                  className="p-3 rounded-2xl border-2 text-xs font-bold flex flex-wrap items-center justify-between gap-2"
+                  style={{
+                    backgroundColor: modalTokens.selectedBg,
+                    borderColor: modalTokens.selectedBorder,
+                    color: modalTokens.selectedText
+                  }}
+                >
+                  <span>
+                    {activeReadPart === 'scenario'
+                      ? language === 'sw'
+                        ? 'Inasoma hadithi...'
+                        : 'Reading story scenario...'
+                      : activeReadPart === 'question'
+                      ? language === 'sw'
+                        ? 'Inasoma swali...'
+                        : 'Reading question...'
+                      : activeReadPart?.startsWith('option-')
+                      ? `${language === 'sw' ? 'Inasoma chaguo' : 'Reading option'} ${String.fromCharCode(
+                          65 + parseInt(activeReadPart.split('-')[1] || '0', 10)
+                        )}...`
+                      : audioFallbackNotice}
+                  </span>
+                  {audioFallbackNotice && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        readAloudController.cacheLessonAudio([`/audio/cbc/${missionId || 'lesson'}.mp3`]);
+                        setAudioFallbackNotice(
+                          language === 'sw'
+                            ? 'Sauti za somo zimehifadhiwa kwa matumizi ya nje ya mtandao.'
+                            : 'Offline lesson audio saved to device cache.'
+                        );
+                      }}
+                      className="underline font-black cursor-pointer"
+                    >
+                      {language === 'sw' ? 'Pakua Sauti' : 'Download Offline Audio'}
+                    </button>
+                  )}
                 </div>
               )}
 

@@ -1,0 +1,84 @@
+{
+  "common": {
+    "appName": "Jifuno CBC",
+    "start": "Start",
+    "continue": "Continue",
+    "gotIt": "Got it",
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "skip": "Skip",
+    "currencyKsh": "KSh",
+    "shilingiSingular": "Shilingi",
+    "shilingiPlural": "Shilingi",
+    "minuteSingular": "min",
+    "minutePlural": "mins"
+  },
+  "onboarding": {
+    "chapterLabel": "Chapter {x} of 5",
+    "pickGradeTitle": "Pick your grade",
+    "meetBuddyTitle": "Meet your buddy",
+    "quickCheckTitle": "Quick Level Check",
+    "firstLessonTitle": "Your First Lesson",
+    "saveProgressTitle": "Save Your Progress!",
+    "grownUpHint": "A grown-up types a quick answer",
+    "saveWithParent": "Save with Parent"
+  },
+  "buddy": {
+    "hello": "Jambo! I am {name}, your study buddy.",
+    "ready": "Ready?",
+    "almost": "Almost! Let us check together."
+  },
+  "lesson": {
+    "readAloud": "Read Aloud",
+    "pauseReading": "Pause",
+    "resumeReading": "Resume",
+    "stopReading": "Stop",
+    "speedSlow": "Slow",
+    "speedNormal": "Normal",
+    "speedFast": "Fast",
+    "hintCost": "Hint (1 Shilingi)",
+    "checkAnswer": "CHECK ANSWER",
+    "selectToContinue": "Select an answer to continue",
+    "readingPartScenario": "Reading story scenario",
+    "readingPartQuestion": "Reading question",
+    "readingPartOption": "Reading option {letter}",
+    "offlineSwAudioOffer": "Kiswahili device voice missing. Using lesson audio; tap to download offline."
+  },
+  "feedback": {
+    "correctTitle": "Correct!",
+    "wrongTitle": "Almost!",
+    "plusXp": "+{xp} XP",
+    "praiseOne": "Great job! You found the right solution!",
+    "praiseTwo": "Awesome! Your brain is growing stronger!"
+  },
+  "quests": {
+    "tabTitle": "Quests",
+    "dailyChest": "Daily Reward Chest",
+    "openChest": "Open Chest",
+    "weeklyChallenge": "Weekly Challenges",
+    "classLeague": "Weekly Class League"
+  },
+  "shop": {
+    "tabTitle": "Shop",
+    "stickerBook": "Sticker Book",
+    "crew": "Crew",
+    "needMore": "Need {amount} more Shilingi",
+    "confirmBuy": "Confirm with Shilingi",
+    "equip": "Equip",
+    "equipped": "Equipped"
+  },
+  "notifications": {
+    "streakAtRisk": "{name} says: Complete 1 quick lesson tonight to keep your streak warm!",
+    "offlineFriendly": "Playing offline cleanly — progress will sync when back online."
+  },
+  "parent": {
+    "gateTitle": "Grown-Ups Only",
+    "dailyGoal": "Daily Learning Goal",
+    "goalRelaxed": "Relaxed (5 min)",
+    "goalRegular": "Regular (10 min)",
+    "goalSerious": "Serious (15 min)",
+    "downloadData": "Download Child Data",
+    "deleteData": "Delete Child Profile & All Data"
+  }
+}

@@ -1,9 +1,13 @@
 // Jifuno Bilingual Localization Engine (English & Kiswahili)
-// Persisted in localStorage and reactive to language toggles
+// Persisted in localStorage (and per-child) with complete key lookup helpers
+
+import enMessages from '../i18n/en.json' with { type: 'json' };
+import swMessages from '../i18n/sw.json' with { type: 'json' };
 
 export type Language = 'en' | 'sw';
 
 const STORAGE_KEY = 'jifuno_preferred_lang';
+const CHILD_LANG_PREFIX = 'jifuno_child_lang_';
 
 export const translations = {
   en: {
@@ -68,8 +72,10 @@ export type TranslationKey = keyof typeof translations.en;
 
 export function getSavedLanguage(): Language {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'sw' || saved === 'en') return saved;
+    if (typeof localStorage !== 'undefined') {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'sw' || saved === 'en') return saved;
+    }
   } catch {
     // fallback
   }
@@ -78,13 +84,94 @@ export function getSavedLanguage(): Language {
 
 export function saveLanguage(lang: Language): void {
   try {
-    localStorage.setItem(STORAGE_KEY, lang);
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(STORAGE_KEY, lang);
+    }
   } catch {
     // fallback
+  }
+}
+
+export function getChildLanguage(studentId: string): Language {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const saved = localStorage.getItem(`${CHILD_LANG_PREFIX}${studentId}`);
+      if (saved === 'sw' || saved === 'en') return saved;
+    }
+  } catch {
+    // fallback
+  }
+  return getSavedLanguage();
+}
+
+export function saveChildLanguage(studentId: string, lang: Language): void {
+  saveLanguage(lang);
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(`${CHILD_LANG_PREFIX}${studentId}`, lang);
+    }
+  } catch {
+    // ignore
   }
 }
 
 export function t(key: TranslationKey, lang?: Language): string {
   const activeLang = lang || getSavedLanguage();
   return translations[activeLang][key] || translations.en[key] || key;
+}
+
+function lookupNested(obj: Record<string, unknown>, dottedKey: string): string | null {
+  const parts = dottedKey.split('.');
+  let cur: unknown = obj;
+  for (const part of parts) {
+    if (cur && typeof cur === 'object' && part in (cur as Record<string, unknown>)) {
+      cur = (cur as Record<string, unknown>)[part];
+    } else {
+      return null;
+    }
+  }
+  return typeof cur === 'string' ? cur : null;
+}
+
+/**
+ * Resolves a dotted translation key (e.g. 'lesson.readAloud') in EN or SW with placeholder interpolation.
+ */
+export function tKey(
+  dottedKey: string,
+  lang?: Language,
+  vars?: Record<string, string | number>
+): string {
+  const activeLang = lang || getSavedLanguage();
+  const raw =
+    lookupNested(
+      (activeLang === 'sw' ? swMessages : enMessages) as unknown as Record<string, unknown>,
+      dottedKey
+    ) ||
+    lookupNested(enMessages as unknown as Record<string, unknown>, dottedKey) ||
+    dottedKey;
+
+  if (!vars) return raw;
+  return Object.entries(vars).reduce(
+    (acc, [k, v]) => acc.replaceAll(`{${k}}`, String(v)),
+    raw
+  );
+}
+
+export function formatNumber(n: number, lang: Language = getSavedLanguage()): string {
+  return new Intl.NumberFormat(lang === 'sw' ? 'sw-KE' : 'en-KE').format(n);
+}
+
+export function formatKsh(amount: number, lang: Language = getSavedLanguage()): string {
+  const prefix = tKey('common.currencyKsh', lang);
+  return `${prefix} ${formatNumber(amount, lang)}`;
+}
+
+export function formatPlural(
+  count: number,
+  singularKey: string,
+  pluralKey: string,
+  lang: Language = getSavedLanguage()
+): string {
+  const label = count === 1 ? tKey(singularKey, lang) : tKey(pluralKey, lang);
+  return `${formatNumber(count, lang)} ${label}`;
 }
