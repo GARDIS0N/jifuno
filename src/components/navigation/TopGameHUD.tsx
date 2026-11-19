@@ -8,6 +8,7 @@ import { HeartIcon, FlameIcon, ParentFamilyIcon } from '../common/JifunoIcons.js
 import { StatChip, ChunkyButton } from '../ui/index.js';
 import { Buddy, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
+import { isStreakAtRiskNairobi } from '../../services/rewardsEngine.js';
 
 interface Props {
   student: StudentProfile;
@@ -83,14 +84,14 @@ export const TopGameHUD: React.FC<Props> = ({
             </div>
 
             <div className="shrink-0">
-              <StatChip type="coins" value={student.coins} grade={gradeUI.grade} />
+              <StatChip type="coins" value={student.coins} grade={gradeUI.grade} label={`${student.coins} Shilingi`} />
             </div>
 
             <button
               type="button"
               onClick={() => handleMetricClick('HEARTS')}
               className="cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring rounded-full"
-              aria-label={`Hearts: ${student.hearts} of ${student.maxHearts}. Tap for info.`}
+              aria-label={`Buddy Energy: ${student.hearts} of ${student.maxHearts} sparks. Tap for info.`}
             >
               <StatChip type="hearts" value={`${student.hearts}/${student.maxHearts}`} grade={gradeUI.grade} />
             </button>
@@ -135,6 +136,24 @@ export const TopGameHUD: React.FC<Props> = ({
           </div>
         </div>
       </header>
+
+      {/* Sleepy Buddy evening gentle prompt when daily Nairobi streak is at risk */}
+      {isStreakAtRiskNairobi(student.lastActiveDate) && (
+        <div className="bg-surface border-b border-border px-3 py-2 flex items-center justify-center gap-2.5 text-xs font-bold text-foreground">
+          <Buddy
+            character={buddyId}
+            emotion="sleepy"
+            size="sm"
+            accessory={buddyAccessory}
+            ariaLabel={`${buddyMeta.name} reminding about daily streak`}
+          />
+          <span>
+            {language === 'sw'
+              ? `${buddyMeta.name} anasema: Soma somo 1 fupi leo kulinda mfululizo wako!`
+              : `${buddyMeta.name} says: Complete 1 quick lesson tonight to keep your streak warm!`}
+          </span>
+        </div>
+      )}
 
       {/* Guest Mode Banner below Top Bar */}
       {isGuestMode && onOpenLogin && (
@@ -203,28 +222,31 @@ export const TopGameHUD: React.FC<Props> = ({
                   </div>
                   <div>
                     <h3 className="text-lg font-black text-foreground">
-                      {student.hearts} / {student.maxHearts} {language === 'sw' ? 'Mioyo Imesalia' : 'Hearts Remaining'}
+                      {student.hearts} / {student.maxHearts}{' '}
+                      {language === 'sw' ? 'Nishati Zimesalia' : 'Buddy Sparks Left'}
                     </h3>
-                    <p className="text-xs text-error font-extrabold uppercase tracking-wider mt-0.5">
-                      {language === 'sw' ? 'Nishati ya Kujifunza' : 'Learning Energy'}
+                    <p className="text-xs text-primary font-extrabold uppercase tracking-wider mt-0.5">
+                      {language === 'sw' ? 'Nishati ya Rafiki' : 'Buddy Energy'}
                     </p>
                   </div>
                   <p className="text-xs sm:text-sm text-muted-foreground font-semibold leading-relaxed">
                     {language === 'sw'
-                      ? 'Mioyo inakupa nguvu ya kufanya masomo. Ukipoteza moyo, fanya zoezi la haraka au tembelea Dukani kujaza tena!'
-                      : 'Hearts give you energy to play lessons. If you run low, do a quick review practice round to refill or visit Dukani!'}
+                      ? 'Nishati inakupa nguvu ya kusoma. Ikiisha, jibu maswali 3 rahisi ya mazoezi kujaza nishati zote 5!'
+                      : 'Sparks give your Buddy energy during lessons. At zero, play a quick 3-question revision mini-lesson to refill all 5 sparks!'}
                   </p>
                   <div className="flex flex-col gap-2.5 pt-1">
                     {onOpenPractice && (
                       <ChunkyButton
                         grade={gradeUI.grade}
-                        variant="danger"
+                        variant="primary"
                         onClick={() => {
                           setActiveExplainer(null);
                           onOpenPractice();
                         }}
                       >
-                        {language === 'sw' ? 'FANYA MAZOEZI KUJAZA MIOYO' : 'PRACTICE TO REFILL HEARTS'}
+                        {language === 'sw'
+                          ? 'MASWALI 3 KUJAZA NISHATI'
+                          : '3-QUESTION REFILL MINI-LESSON'}
                       </ChunkyButton>
                     )}
                     {onOpenShop && (
@@ -236,7 +258,7 @@ export const TopGameHUD: React.FC<Props> = ({
                           onOpenShop();
                         }}
                       >
-                        {language === 'sw' ? 'TEMBELEA DUKANI' : 'VISIT DUKANI'}
+                        {language === 'sw' ? 'TEMBELEA DUKA LA SHILINGI' : 'VISIT SHILINGI SHOP'}
                       </ChunkyButton>
                     )}
                     <button

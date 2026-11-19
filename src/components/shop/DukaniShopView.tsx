@@ -86,8 +86,8 @@ export const DukaniShopView: React.FC<Props> = ({
       sound.playIncorrect();
       setPurchaseMsg(
         language === 'sw'
-          ? `Huna sarafu za kutosha! Unahitaji KES ${item.cost}.`
-          : `Not enough coins! You need ${item.cost} Shilingi coins.`
+          ? `Huna Shilingi za kutosha! Unahitaji Shilingi ${item.cost}.`
+          : `Not enough Shilingi! You need ${item.cost} Shilingi.`
       );
       setTimeout(() => setPurchaseMsg(null), 3500);
       return;
@@ -136,8 +136,8 @@ export const DukaniShopView: React.FC<Props> = ({
           </h2>
           <p className="text-xs text-muted mt-1 leading-relaxed">
             {language === 'sw'
-              ? 'Tumia sarafu ulizoshinda kununua nishati, vidokezo na tuzo.'
-              : 'Use your hard-earned coins to refill hearts, get hints, and unlock savanna items.'}
+              ? 'Tumia Shilingi ulizoshinda kupata vifaa vya rafiki, vidokezo na tuzo.'
+              : 'Use your earned Shilingi to unlock buddy items, hints, and streak protection.'}
           </p>
         </div>
 
@@ -197,7 +197,7 @@ export const DukaniShopView: React.FC<Props> = ({
               <div className="flex items-center justify-between pt-2 border-t border-line">
                 <div className="flex items-center gap-1.5 text-xs font-black text-foreground">
                   <CoinIcon size={16} />
-                  <span>{item.cost} Coins</span>
+                  <span>{item.cost} Shilingi</span>
                 </div>
 
                 <button
@@ -219,12 +219,12 @@ export const DukaniShopView: React.FC<Props> = ({
                   }`}
                 >
                   {isFullHearts
-                    ? 'Full Hearts'
+                    ? 'Full Sparks'
                     : isStreakActive
                     ? 'Protected'
                     : canAfford
-                    ? (language === 'sw' ? 'Nunua' : 'Buy Now')
-                    : 'Need Coins'}
+                    ? (language === 'sw' ? 'Chukua' : 'Get Item')
+                    : 'Need Shilingi'}
                 </button>
               </div>
             </motion.div>

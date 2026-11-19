@@ -17,8 +17,8 @@ export interface StatChipProps {
 const STAT_META: Record<StatChipType, { defaultLabel: string; iconColor: string; fillIcon: boolean }> = {
   streak: { defaultLabel: 'Day streak', iconColor: '#FF6A00', fillIcon: true },
   xp: { defaultLabel: 'XP', iconColor: '#2563EB', fillIcon: true },
-  coins: { defaultLabel: 'Coins', iconColor: '#FFB800', fillIcon: false },
-  hearts: { defaultLabel: 'Hearts', iconColor: '#D61F3A', fillIcon: true }
+  coins: { defaultLabel: 'Shilingi', iconColor: '#FFB800', fillIcon: false },
+  hearts: { defaultLabel: 'Sparks', iconColor: '#D61F3A', fillIcon: true }
 };
 
 /**
