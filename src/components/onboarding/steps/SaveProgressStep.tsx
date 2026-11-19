@@ -4,27 +4,31 @@ import { GradeTheme } from '../../../utils/themeManager.js';
 import { GradeStyleSet, getGradeUiTokens } from '../../../utils/gradeStyles.js';
 import { DEMO_MODE_ENABLED } from '../../../utils/demoMode.js';
 import { springTransition } from '../../../utils/motion.js';
-import { Kasuku } from '../../mascot/Kasuku.js';
-import { Mbweha } from '../../mascot/Mbweha.js';
-import { KenyanAvatar } from '../../illustrations/KenyanAvatars.js';
+import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../../mascot/Buddy.js';
 import { ChunkyButton } from '../../ui/ChunkyButton.js';
 import { StatChip } from '../../ui/StatChip.js';
 
 export interface SaveProgressStepProps {
   gradeNum: GradeTheme;
   styles: GradeStyleSet;
+  buddyAccessory?: BuddyAccessory;
   language: 'en' | 'sw';
   onAcceptSave: () => void;
   onSkipSave: () => void;
+  onNavigateLegal?: (page: 'privacy' | 'terms') => void;
 }
 
 export const SaveProgressStep: React.FC<SaveProgressStepProps> = ({
   gradeNum,
+  buddyAccessory = 'none',
   language,
   onAcceptSave,
-  onSkipSave
+  onSkipSave,
+  onNavigateLegal
 }) => {
   const tokens = getGradeUiTokens(gradeNum);
+  const buddyId = getBuddyForGrade(gradeNum);
+  const buddyMeta = BUDDY_META[buddyId];
 
   return (
     <motion.div
@@ -33,26 +37,28 @@ export const SaveProgressStep: React.FC<SaveProgressStepProps> = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={springTransition}
-      className="text-center space-y-5 max-w-sm mx-auto"
+      className="text-center space-y-5 max-w-md mx-auto"
     >
-      <div className="flex flex-col items-center justify-center">
-        {gradeNum === '3' ? (
-          <Kasuku
-            mood="cheering"
-            size={130}
-            speechText={language === 'sw' ? 'Hifadhi nyota zako zote!' : 'Save your stars so they stay safe!'}
-          />
-        ) : gradeNum === '4' ? (
-          <Mbweha
-            mood="cheering"
-            size={130}
-            speechText={language === 'sw' ? 'Hifadhi ushindi wako!' : 'Save your story progress!'}
-          />
-        ) : gradeNum === '5' ? (
-          <KenyanAvatar avatarId="amina" size={96} grade="5" level={2} />
-        ) : (
-          <KenyanAvatar avatarId="juma" size={92} grade="6" level={3} />
-        )}
+      <div className="flex flex-col items-center justify-center gap-2">
+        <Buddy
+          character={buddyId}
+          emotion="celebrating"
+          size="lg"
+          accessory={buddyAccessory}
+          ariaLabel={`${buddyMeta.name} celebrating`}
+        />
+        <span
+          className="px-3.5 py-1.5 rounded-full text-xs font-extrabold border-2"
+          style={{
+            backgroundColor: tokens.chipBg,
+            borderColor: tokens.chipBorder,
+            color: tokens.chipText
+          }}
+        >
+          {language === 'sw'
+            ? `${buddyMeta.name}: Hifadhi nyota na Shilingi zako!`
+            : `${buddyMeta.name}: Keep your stars and Shilingi safe!`}
+        </span>
       </div>
 
       <div className="space-y-2">
@@ -62,21 +68,32 @@ export const SaveProgressStep: React.FC<SaveProgressStepProps> = ({
         <p className="text-sm font-bold leading-relaxed" style={{ color: tokens.mutedText }}>
           {language === 'sw'
             ? 'Mwombe mzazi au mlezi akusaidie kuhifadhi ushindi wako ili usipotee.'
-            : "Ask a parent or guardian to help save your progress so it's never lost."}
+            : 'Ask a parent or guardian to save your rewards before finishing.'}
         </p>
       </div>
 
-      {/* Earned Rewards via StatChip */}
+      {/* Chapter 5 Earned Rewards: 25 XP, 10 Shilingi, 1-Day Streak */}
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <StatChip type="xp" value="25 XP" grade={gradeNum} />
-        <StatChip type="coins" value="10" grade={gradeNum} />
-        <StatChip type="streak" value="1" grade={gradeNum} />
+        <StatChip type="xp" value="25 XP" grade={gradeNum} label="25 XP" />
+        <StatChip type="coins" value="10 Shilingi" grade={gradeNum} label="10 Shilingi" />
+        <StatChip
+          type="streak"
+          value={language === 'sw' ? 'Siku 1' : '1-Day Streak'}
+          grade={gradeNum}
+          label="1-Day Streak"
+        />
       </div>
 
-      <div className="pt-2 space-y-3">
+      <div className="pt-2 space-y-2.5">
         <ChunkyButton grade={gradeNum} variant="primary" onClick={onAcceptSave}>
           {language === 'sw' ? 'Hifadhi na Mzazi' : 'Save with Parent'}
         </ChunkyButton>
+
+        <p className="text-xs font-bold" style={{ color: tokens.mutedText }}>
+          {language === 'sw'
+            ? 'Mtu mzima atajibu swali fupi la hesabu'
+            : 'A grown-up types a quick answer'}
+        </p>
 
         {DEMO_MODE_ENABLED && (
           <button
@@ -87,6 +104,27 @@ export const SaveProgressStep: React.FC<SaveProgressStepProps> = ({
           >
             {language === 'sw' ? 'Baadaye (Gundua kama Mgeni)' : 'Later (Explore as Guest)'}
           </button>
+        )}
+
+        {onNavigateLegal && (
+          <div className="flex items-center justify-center gap-4 pt-1">
+            <button
+              type="button"
+              onClick={() => onNavigateLegal('privacy')}
+              style={{ color: tokens.headingText }}
+              className="text-xs font-extrabold underline min-h-[36px] px-2 cursor-pointer"
+            >
+              {language === 'sw' ? 'Faragha (Privacy)' : 'Privacy Policy'}
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigateLegal('terms')}
+              style={{ color: tokens.headingText }}
+              className="text-xs font-extrabold underline min-h-[36px] px-2 cursor-pointer"
+            >
+              {language === 'sw' ? 'Masharti (Terms)' : 'Terms of Use'}
+            </button>
+          </div>
         )}
       </div>
     </motion.div>

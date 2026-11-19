@@ -35,6 +35,8 @@ interface Props {
   studentId: string;
   studentName?: string;
   initialHearts?: number;
+  maxQuestions?: number;
+  fixedRewards?: { xp: number; coins: number };
   onHeartsChange?: (hearts: number) => void;
   onClose: () => void;
   onMissionCompleted: (result: LearningSessionResult) => void;
@@ -48,6 +50,8 @@ export const DuolingoLessonModal: React.FC<Props> = ({
   studentId,
   studentName = 'Amina',
   initialHearts = 5,
+  maxQuestions,
+  fixedRewards,
   onHeartsChange,
   onClose,
   onMissionCompleted,
@@ -136,9 +140,11 @@ export const DuolingoLessonModal: React.FC<Props> = ({
       const isKisw = Boolean(mId.includes('kisw') || data.mission.subStrandId?.includes('kisw'));
       setQuestTitle(isKisw && data.mission.swahiliTitle ? data.mission.swahiliTitle : data.mission.title);
       setQuestSwahiliTitle('');
-      setXpReward(data.mission.xpReward || 25);
-      setCoinReward(data.mission.coinReward || 10);
-      const normalizedQuestions = (data.questions || []).map(q => normalizeQuestion(q));
+      setXpReward(fixedRewards?.xp ?? (data.mission.xpReward || 25));
+      setCoinReward(fixedRewards?.coins ?? (data.mission.coinReward || 10));
+      const allNormalized = (data.questions || []).map(q => normalizeQuestion(q));
+      const normalizedQuestions =
+        maxQuestions && maxQuestions > 0 ? allNormalized.slice(0, maxQuestions) : allNormalized;
       setQueue(normalizedQuestions);
       setTotalInitialCount(normalizedQuestions.length);
 

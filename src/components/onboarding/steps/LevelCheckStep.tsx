@@ -10,10 +10,12 @@ import { AnswerFeedback } from '../../common/AnswerFeedback.js';
 import { OptionCard, OptionCardState } from '../../ui/OptionCard.js';
 import { ChunkyButton } from '../../ui/ChunkyButton.js';
 import { LessonProgressBar } from '../../ui/LessonProgressBar.js';
+import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../../mascot/Buddy.js';
 
 export interface LevelCheckStepProps {
   gradeNum: GradeTheme;
   styles: GradeStyleSet;
+  buddyAccessory?: BuddyAccessory;
   language: 'en' | 'sw';
   placementQuestions: Question[];
   currentQIndex: number;
@@ -27,6 +29,7 @@ export interface LevelCheckStepProps {
 
 export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
   gradeNum,
+  buddyAccessory = 'none',
   language,
   placementQuestions,
   currentQIndex,
@@ -41,6 +44,9 @@ export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
   const currentQ = placementQuestions[currentQIndex];
   const totalQ = Math.max(1, placementQuestions.length);
   const questionProgress = Math.round(((currentQIndex + (isAnswerChecked ? 1 : 0)) / totalQ) * 100);
+  const buddyId = getBuddyForGrade(gradeNum);
+  const buddyMeta = BUDDY_META[buddyId];
+  const buddyEmotion = !isAnswerChecked ? 'thinking' : isOptionCorrect ? 'cheering' : 'oops';
 
   return (
     <motion.div
@@ -80,13 +86,22 @@ export const LevelCheckStep: React.FC<LevelCheckStepProps> = ({
       {currentQ ? (
         <div className="space-y-4">
           <div
-            className="p-4 text-left rounded-[18px] border-2"
+            className="p-4 text-left rounded-[18px] border-2 flex items-center gap-3"
             style={{
               backgroundColor: tokens.neutralBg,
               borderColor: tokens.neutralBorder,
               color: tokens.neutralText
             }}
           >
+            <div className="shrink-0">
+              <Buddy
+                character={buddyId}
+                emotion={buddyEmotion}
+                size="sm"
+                accessory={buddyAccessory}
+                ariaLabel={buddyMeta.name}
+              />
+            </div>
             <p className="text-base sm:text-lg font-extrabold leading-snug">
               {language === 'sw' && currentQ.swahiliPrompt ? currentQ.swahiliPrompt : currentQ.prompt}
             </p>

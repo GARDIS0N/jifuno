@@ -7,6 +7,7 @@ import {
   setOnboardingStep,
   setOnboardingGrade,
   setOnboardingLearnerName,
+  setOnboardingBuddyAccessory,
   setOnboardingInterests,
   setOnboardingGoal,
   recordPlacementResult,
@@ -19,7 +20,7 @@ import {
   ONBOARDING_STEPS_CONFIG,
   OnboardingStepId
 } from '../../config/onboardingConfig.js';
-import { getPlacementQuestionsForGrade } from '../../services/placementQuestions.js';
+import { getQuickCheckQuestionsForGrade } from '../../services/placementQuestions.js';
 import { trackEvent } from '../../services/analytics.js';
 import { evaluateAnswer, getCorrectOptionId } from '../../utils/answerValidation.js';
 import { Question, User, StudentProfile, LearningSessionResult } from '../../types/cbe.js';
@@ -42,8 +43,8 @@ import { DailyGoalStep } from './steps/DailyGoalStep.js';
 import { SaveProgressStep } from './steps/SaveProgressStep.js';
 import { ParentStep, ParentSubStep } from './steps/ParentStep.js';
 import { BuddyAccessory } from '../mascot/Buddy.js';
-import { setOnboardingBuddyAccessory } from '../../services/onboardingStorage.js';
 import { validateChildNickname } from '../../utils/nicknameFilter.js';
+import { ParentGate } from '../common/ParentGate.js';
 
 interface Props {
   onCompleteOnboarding: (user: User, studentProfile: StudentProfile) => void;
@@ -189,15 +190,15 @@ export const OnboardingFlow: React.FC<Props> = ({
     return getRecommendedNextQuest(selectedGradeId, [], [], topInterest);
   }, [selectedGradeId, topInterest]);
 
-  // Load level check questions when grade or interest changes
+  // Load Chapter 3 Quick Check (3 easy Math/English/Kiswahili questions) on grade change
   useEffect(() => {
-    const questions = getPlacementQuestionsForGrade(selectedGradeId, topInterest);
+    const questions = getQuickCheckQuestionsForGrade(selectedGradeId);
     setPlacementQuestions(questions);
     setCurrentQIndex(0);
     setSelectedOption(null);
     setIsAnswerChecked(false);
     setIsOptionCorrect(null);
-  }, [selectedGradeId, topInterest]);
+  }, [selectedGradeId]);
 
   // Track abandonment on unload if onboarding not completed
   useEffect(() => {
@@ -739,6 +740,7 @@ export const OnboardingFlow: React.FC<Props> = ({
               <LevelCheckStep
                 gradeNum={gradeNum}
                 styles={styles}
+                buddyAccessory={buddyAccessory}
                 language={language}
                 placementQuestions={placementQuestions}
                 currentQIndex={currentQIndex}
@@ -766,31 +768,41 @@ export const OnboardingFlow: React.FC<Props> = ({
               <SaveProgressStep
                 gradeNum={gradeNum}
                 styles={styles}
+                buddyAccessory={buddyAccessory}
                 language={language}
                 onAcceptSave={handleAcceptSaveProgress}
                 onSkipSave={handleSkipSaveProgress}
+                onNavigateLegal={onNavigateLegal}
               />
             )}
 
             {currentStep === 'PARENT_STEP' && (
-              <ParentStep
+              <ParentGate
                 language={language}
-                parentSubStep={parentSubStep}
-                parentStepError={parentStepError}
-                learnerName={learnerName}
-                parentPhone={parentPhone}
-                isConfirmingPin={isConfirmingPin}
-                activePin={activePin}
-                pinLength={PIN_LENGTH}
-                isSubmitting={isSubmitting}
-                onChangeLearnerName={setLearnerName}
-                onChangeParentPhone={setParentPhone}
-                onPhoneContinue={handleParentPhoneContinue}
-                onPinDigit={handlePinDigit}
-                onPinBackspace={handlePinBackspace}
-                onParentSave={handleParentSave}
-                onFinishAsGuest={finishOnboardingAsGuest}
-              />
+                onCancel={() => goToStep('SAVE_PROGRESS')}
+                actionDescription={
+                  language === 'sw' ? 'kuhifadhi maendeleo ya mwanao' : "save your child's progress"
+                }
+              >
+                <ParentStep
+                  language={language}
+                  parentSubStep={parentSubStep}
+                  parentStepError={parentStepError}
+                  learnerName={learnerName}
+                  parentPhone={parentPhone}
+                  isConfirmingPin={isConfirmingPin}
+                  activePin={activePin}
+                  pinLength={PIN_LENGTH}
+                  isSubmitting={isSubmitting}
+                  onChangeLearnerName={setLearnerName}
+                  onChangeParentPhone={setParentPhone}
+                  onPhoneContinue={handleParentPhoneContinue}
+                  onPinDigit={handlePinDigit}
+                  onPinBackspace={handlePinBackspace}
+                  onParentSave={handleParentSave}
+                  onFinishAsGuest={finishOnboardingAsGuest}
+                />
+              </ParentGate>
             )}
           </AnimatePresence>
         </main>
