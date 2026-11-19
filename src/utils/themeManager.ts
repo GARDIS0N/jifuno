@@ -68,10 +68,10 @@ export function getCurrentGradeTheme(): GradeTheme {
  * Primary theme meta-colors for mobile address bar (PWA / Chrome)
  */
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
-  '3': '#5B2EFF',
-  '4': '#6A4DFF',
-  '5': '#6B4DFF',
-  '6': '#4A34E0',
+  '3': '#FF7A1A',
+  '4': '#FFC400',
+  '5': '#FF6B5A',
+  '6': '#B8F23A',
 };
 
 /**
@@ -157,12 +157,14 @@ export type GradeSkin = 'mascot-playground' | 'illustrated-story' | 'arcade-game
 
 export interface GradeUITokens {
   grade: GradeTheme;
+  themeName: string;
   skin: GradeSkin;
   isGrade3: boolean;
   isGrade4: boolean;
   isGrade5: boolean;
   isGrade6: boolean;
-  mascotName?: string;
+  mascotName: string;
+  buddyId: 'duma' | 'sungura' | 'twiga' | 'tai';
   hasMascot: boolean;
   fontDisplay: string;
   fontBody: string;
@@ -173,6 +175,7 @@ export interface GradeUITokens {
   borderLine: string;
   shadowCard: string;
   shadowTile: string;
+  minTouchTarget: number;
   motionSpeed: number;
   motionEase: string;
   onBackground: string;
@@ -185,103 +188,115 @@ export function getGradeUITokens(grade: GradeTheme): GradeUITokens {
     case '4':
       return {
         grade: '4',
+        themeName: 'Twilight Market',
         skin: 'illustrated-story',
         isGrade3: false,
         isGrade4: true,
         isGrade5: false,
         isGrade6: false,
-        mascotName: 'Mbweha the Fox',
+        mascotName: 'Sungura the Hare',
+        buddyId: 'sungura',
         hasMascot: true,
-        fontDisplay: "'Nunito', 'Quicksand', sans-serif",
+        fontDisplay: "'Baloo 2', 'Nunito', sans-serif",
         fontBody: "'Nunito', sans-serif",
         radiusCard: '22px',
-        radiusTile: '24px',
-        radiusButton: '18px',
-        borderWidth: '0px',
-        borderLine: 'transparent',
-        shadowCard: '0 10px 24px rgba(79, 53, 194, 0.18)',
-        shadowTile: '0 10px 24px rgba(79, 53, 194, 0.18)',
+        radiusTile: '22px',
+        radiusButton: '16px',
+        borderWidth: '2px',
+        borderLine: '#6A58E0',
+        shadowCard: '0 6px 0 #261980',
+        shadowTile: '0 6px 0 #261980',
+        minTouchTarget: 56,
         motionSpeed: 1.0,
         motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
         onBackground: '#FFFFFF',
         cta: '#FFC400',
-        onCta: '#1A1A2E',
+        onCta: '#1B1245',
       };
     case '5':
       return {
         grade: '5',
+        themeName: 'Rift Valley Explorers',
         skin: 'arcade-game',
         isGrade3: false,
         isGrade4: false,
         isGrade5: true,
         isGrade6: false,
-        mascotName: undefined,
-        hasMascot: false,
-        fontDisplay: "'Lilita One', 'Rubik', cursive, sans-serif",
-        fontBody: "'Rubik', sans-serif",
-        radiusCard: '16px',
-        radiusTile: '14px',
-        radiusButton: '14px',
-        borderWidth: '3px',
-        borderLine: '#0D0D0D',
-        shadowCard: '5px 5px 0 #0D0D0D',
-        shadowTile: '5px 5px 0 #0D0D0D',
-        motionSpeed: 0.85,
+        mascotName: 'Twiga the Giraffe',
+        buddyId: 'twiga',
+        hasMascot: true,
+        fontDisplay: "'Baloo 2', 'Nunito', sans-serif",
+        fontBody: "'Nunito', sans-serif",
+        radiusCard: '20px',
+        radiusTile: '20px',
+        radiusButton: '16px',
+        borderWidth: '2px',
+        borderLine: '#1E917A',
+        shadowCard: '0 4px 0 #093D33',
+        shadowTile: '0 4px 0 #093D33',
+        minTouchTarget: 48,
+        motionSpeed: 0.9,
         motionEase: 'cubic-bezier(0.2, 0, 0, 1)',
         onBackground: '#FFFFFF',
-        cta: '#FFD60A',
-        onCta: '#0D0D0D',
+        cta: '#FF6B5A',
+        onCta: '#2B0A06',
       };
     case '6':
       return {
         grade: '6',
+        themeName: 'Coast to Sky',
         skin: 'clean-dashboard',
         isGrade3: false,
         isGrade4: false,
         isGrade5: false,
         isGrade6: true,
-        mascotName: undefined,
-        hasMascot: false,
-        fontDisplay: "'Plus Jakarta Sans', sans-serif",
-        fontBody: "'Inter', 'Plus Jakarta Sans', sans-serif",
-        radiusCard: '18px',
-        radiusTile: '16px',
-        radiusButton: '14px',
+        mascotName: 'Tai the Eagle',
+        buddyId: 'tai',
+        hasMascot: true,
+        fontDisplay: "'Poppins', 'Nunito Sans', sans-serif",
+        fontBody: "'Nunito Sans', sans-serif",
+        radiusCard: '20px',
+        radiusTile: '20px',
+        radiusButton: '16px',
         borderWidth: '1px',
-        borderLine: '#D6D6E2',
-        shadowCard: '0 4px 16px rgba(22, 22, 34, 0.10)',
-        shadowTile: '0 4px 16px rgba(22, 22, 34, 0.10)',
-        motionSpeed: 0.8,
+        borderLine: '#284A96',
+        shadowCard: '0 4px 12px rgba(5, 16, 40, 0.25)',
+        shadowTile: '0 4px 12px rgba(5, 16, 40, 0.25)',
+        minTouchTarget: 48,
+        motionSpeed: 0.85,
         motionEase: 'cubic-bezier(0.16, 1, 0.3, 1)',
-        onBackground: '#161622',
-        cta: '#4A34E0',
-        onCta: '#FFFFFF',
+        onBackground: '#FFFFFF',
+        cta: '#B8F23A',
+        onCta: '#0B1F4B',
       };
     case '3':
     default:
       return {
         grade: '3',
+        themeName: 'Savannah Sunrise',
         skin: 'mascot-playground',
         isGrade3: true,
         isGrade4: false,
         isGrade5: false,
         isGrade6: false,
-        mascotName: 'Kasuku the Parrot',
+        mascotName: 'Duma the Cheetah Cub',
+        buddyId: 'duma',
         hasMascot: true,
-        fontDisplay: "'Fredoka', cursive, sans-serif",
-        fontBody: "'Nunito', sans-serif",
-        radiusCard: '28px',
-        radiusTile: '32px',
-        radiusButton: '9999px',
-        borderWidth: '0px',
-        borderLine: 'transparent',
-        shadowCard: '0 6px 0 rgba(0, 0, 0, 0.15)',
-        shadowTile: '0 6px 0 rgba(0, 0, 0, 0.15)',
-        motionSpeed: 1.2,
+        fontDisplay: "'Fredoka', 'Baloo 2', cursive, sans-serif",
+        fontBody: "'Andika', 'Nunito', sans-serif",
+        radiusCard: '24px',
+        radiusTile: '24px',
+        radiusButton: '16px',
+        borderWidth: '2px',
+        borderLine: '#E6CFA0',
+        shadowCard: '0 4px 0 #E6CFA0',
+        shadowTile: '0 4px 0 #E6CFA0',
+        minTouchTarget: 64,
+        motionSpeed: 1.1,
         motionEase: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
-        onBackground: '#1A1A2E',
-        cta: '#5B2EFF',
-        onCta: '#FFFFFF',
+        onBackground: '#2B1A00',
+        cta: '#FF7A1A',
+        onCta: '#2B1A00',
       };
   }
 }

@@ -2,7 +2,7 @@ import React from 'react';
 import { GradeTheme } from '../../utils/themeManager.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 
-export type ChunkyButtonVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'disabled';
+export type ChunkyButtonVariant = 'primary' | 'secondary' | 'danger' | 'tryAgain' | 'success' | 'disabled';
 
 export interface ChunkyButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
   children: React.ReactNode;
@@ -47,7 +47,7 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
     edge = tokens.neutralEdge;
     border = tokens.neutralBorder;
     text = tokens.neutralText;
-  } else if (effectiveVariant === 'danger') {
+  } else if (effectiveVariant === 'danger' || effectiveVariant === 'tryAgain') {
     bg = tokens.dangerBg;
     edge = tokens.dangerEdge;
     border = tokens.dangerEdge;
@@ -69,7 +69,8 @@ export const ChunkyButton: React.FC<ChunkyButtonProps> = ({
     color: text,
     borderColor: border,
     borderBottomColor: isDisabled ? border : edge,
-    fontFamily: "'Nunito', sans-serif",
+    minHeight: Math.max(56, tokens.minTouchTarget),
+    fontFamily: 'var(--font-body)',
     ...style
   };
 

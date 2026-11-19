@@ -119,4 +119,21 @@ check('StatChip renders SVG icons for streak, xp, coins, hearts with zero Unicod
 });
 
 assert.equal(Object.keys(GRADE_UI_TOKENS).length, 4);
+
+check('Prompt 3 touch targets & soft-orange try-again tokens match spec', () => {
+  assert.equal(getGradeUiTokens('3').minTouchTarget, 64);
+  assert.equal(getGradeUiTokens('4').minTouchTarget, 56);
+  assert.equal(getGradeUiTokens('5').minTouchTarget, 48);
+  assert.equal(getGradeUiTokens('6').minTouchTarget, 48);
+  assert.equal(getGradeUiTokens('3').themeName, 'Savannah Sunrise');
+  assert.equal(getGradeUiTokens('4').themeName, 'Twilight Market');
+  assert.equal(getGradeUiTokens('5').themeName, 'Rift Valley Explorers');
+  assert.equal(getGradeUiTokens('6').themeName, 'Coast to Sky');
+  for (const g of GRADES) {
+    const t = getGradeUiTokens(g);
+    assert.equal(t.wrongBorder, '#FF9F43');
+    assert.equal(t.correctBorder, '#2FBF71');
+  }
+});
+
 console.log(`\n✅ All ${passed} Stage 7A checks passed!`);

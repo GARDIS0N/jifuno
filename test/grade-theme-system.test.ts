@@ -47,94 +47,62 @@ console.log('--- 1. CSS Custom Properties & Approved Palettes ---');
 
 const cssContent = fs.readFileSync(path.resolve('src/index.css'), 'utf8');
 
-runTest('Grade 3 palette matches approved specifications', () => {
-  assert(cssContent.includes('--primary: #5B2EFF;'), 'Grade 3 primary must be #5B2EFF');
-  assert(cssContent.includes('--primary-dark: #3A14C9;'), 'Grade 3 primary-dark must be #3A14C9');
-  assert(cssContent.includes('--secondary: #FF6A00;'), 'Grade 3 secondary must be #FF6A00');
-  assert(cssContent.includes('--accent: #FF6A00;'), 'Grade 3 accent must be #FF6A00');
-  assert(cssContent.includes('--reward: #FFB800;'), 'Grade 3 reward must be #FFB800');
-  assert(cssContent.includes('--success: #00A84F;'), 'Grade 3 success must be #00A84F');
-  assert(cssContent.includes('--error: #E0143C;'), 'Grade 3 error must be #E0143C');
-  assert(cssContent.includes('--background: #FFD84D;'), 'Grade 3 background must be #FFD84D');
-  assert(cssContent.includes('--surface: #FFC21A;'), 'Grade 3 surface must be #FFC21A');
+runTest('Grade 3 (Savannah Sunrise) palette matches approved specifications', () => {
+  assert(cssContent.includes('--primary: #FF7A1A;'), 'Grade 3 primary must be #FF7A1A');
+  assert(cssContent.includes('--primary-dark: #CC5500;'), 'Grade 3 primary-dark must be #CC5500');
+  assert(cssContent.includes('--secondary: #12B5A5;'), 'Grade 3 secondary must be #12B5A5');
+  assert(cssContent.includes('--accent: #7A5CFF;'), 'Grade 3 accent must be #7A5CFF');
+  assert(cssContent.includes('--reward: #FFD23F;'), 'Grade 3 reward must be #FFD23F');
+  assert(cssContent.includes('--success: #2FBF71;'), 'Grade 3 success must be #2FBF71');
+  assert(cssContent.includes('--try-again: #FF9F43;'), 'Grade 3 try-again must be #FF9F43');
+  assert(cssContent.includes('--background: #FFF4D6;'), 'Grade 3 background must be #FFF4D6');
+  assert(cssContent.includes('--surface: #FFD23F;'), 'Grade 3 surface must be #FFD23F');
   assert(cssContent.includes('--card: #FFFFFF;'), 'Grade 3 card must be #FFFFFF');
-  assert(cssContent.includes('--text: #1A1A2E;'), 'Grade 3 text must be #1A1A2E');
-  assert(cssContent.includes('--text-muted: #3D3D5C;'), 'Grade 3 text-muted must be #3D3D5C');
-  assert(cssContent.includes('--on-background: #1A1A2E;'), 'Grade 3 on-background must be #1A1A2E');
-  assert(cssContent.includes('--cta: #5B2EFF;'), 'Grade 3 cta must be #5B2EFF');
-  assert(cssContent.includes('--on-cta: #FFFFFF;'), 'Grade 3 on-cta must be #FFFFFF');
-  assert(cssContent.includes('--tile-1: #FF3D81;'), 'Grade 3 Tile 1 must be #FF3D81');
-  assert(cssContent.includes('--tile-2: #00C2A0;'), 'Grade 3 Tile 2 must be #00C2A0');
-  assert(cssContent.includes('--tile-3: #FF8A00;'), 'Grade 3 Tile 3 must be #FF8A00');
-  assert(cssContent.includes('--tile-4: #9B7BFF;'), 'Grade 3 Tile 4 must be #9B7BFF');
-  assert(cssContent.includes('--tile-5: #FF4B4B;'), 'Grade 3 Tile 5 must be #FF4B4B');
+  assert(cssContent.includes('--text: #2B1A00;'), 'Grade 3 text must be #2B1A00');
+  assert(cssContent.includes('--text-muted: #5C3D14;'), 'Grade 3 text-muted must be #5C3D14');
+  assert(cssContent.includes('--on-background: #2B1A00;'), 'Grade 3 on-background must be #2B1A00');
+  assert(cssContent.includes('--cta: #FF7A1A;'), 'Grade 3 cta must be #FF7A1A');
+  assert(cssContent.includes('--on-cta: #2B1A00;'), 'Grade 3 on-cta must be #2B1A00');
 });
 
-runTest('Grade 4 palette matches approved specifications', () => {
+runTest('Grade 4 (Twilight Market) palette matches approved specifications', () => {
   assert(cssContent.includes('html[data-grade="4"]'), 'Grade 4 selector must exist');
-  assert(cssContent.includes('--primary: #6A4DFF;'), 'Grade 4 primary must be #6A4DFF');
-  assert(cssContent.includes('--primary-dark: #4429C7;'), 'Grade 4 primary-dark must be #4429C7');
-  assert(cssContent.includes('--secondary: #00B89C;'), 'Grade 4 secondary must be #00B89C');
-  assert(cssContent.includes('--background: #3A27B0;'), 'Grade 4 background must be #3A27B0');
+  assert(cssContent.includes('--primary: #FFC400;'), 'Grade 4 primary must be #FFC400');
+  assert(cssContent.includes('--primary-dark: #C29300;'), 'Grade 4 primary-dark must be #C29300');
+  assert(cssContent.includes('--secondary: #14B8A6;'), 'Grade 4 secondary must be #14B8A6');
+  assert(cssContent.includes('--accent-1: #FF5A7A;'), 'Grade 4 accent1 must be #FF5A7A');
+  assert(cssContent.includes('--background: #3A28AE;'), 'Grade 4 background must be #3A28AE');
   assert(cssContent.includes('--surface: #4F3CD0;'), 'Grade 4 surface must be #4F3CD0');
   assert(cssContent.includes('--on-background: #FFFFFF;'), 'Grade 4 on-background must be #FFFFFF');
   assert(cssContent.includes('--cta: #FFC400;'), 'Grade 4 cta must be #FFC400');
-  assert(cssContent.includes('--on-cta: #1A1A2E;'), 'Grade 4 on-cta must be #1A1A2E');
-  assert(cssContent.includes('--tile-1: #FF5C7A;'), 'Grade 4 Tile 1 must be #FF5C7A');
-  assert(cssContent.includes('--tile-2: #00B89C;'), 'Grade 4 Tile 2 must be #00B89C');
-  assert(cssContent.includes('--tile-3: #FF9A1F;'), 'Grade 4 Tile 3 must be #FF9A1F');
-  assert(cssContent.includes('--tile-4: #8F7BFF;'), 'Grade 4 Tile 4 must be #8F7BFF');
-  assert(cssContent.includes('--tile-5: #F2455E;'), 'Grade 4 Tile 5 must be #F2455E');
+  assert(cssContent.includes('--on-cta: #1B1245;'), 'Grade 4 on-cta must be #1B1245');
 });
 
-runTest('Grade 5 palette matches approved specifications', () => {
+runTest('Grade 5 (Rift Valley Explorers) palette matches approved specifications', () => {
   assert(cssContent.includes('html[data-grade="5"]'), 'Grade 5 selector must exist');
-  assert(cssContent.includes('--primary: #6B4DFF;'), 'Grade 5 primary must be #6B4DFF');
-  assert(cssContent.includes('--secondary: #0D0D0D;'), 'Grade 5 secondary must be #0D0D0D');
-  assert(cssContent.includes('--accent: #FF3B1F;'), 'Grade 5 accent must be #FF3B1F');
-  assert(cssContent.includes('--reward: #FFD60A;'), 'Grade 5 reward must be #FFD60A');
-  assert(cssContent.includes('--success: #00B24C;'), 'Grade 5 success must be #00B24C');
-  assert(cssContent.includes('--error: #FF3B1F;'), 'Grade 5 error must be #FF3B1F');
-  assert(cssContent.includes('--background: #14123A;'), 'Grade 5 background must be #14123A');
-  assert(cssContent.includes('--surface: #26225E;'), 'Grade 5 surface must be #26225E');
-  assert(cssContent.includes('--text: #1A1A1A;'), 'Grade 5 text must be #1A1A1A');
-  assert(cssContent.includes('--text-muted: #3A3A3A;'), 'Grade 5 text-muted must be #3A3A3A');
+  assert(cssContent.includes('--primary: #FF6B5A;'), 'Grade 5 primary must be #FF6B5A');
+  assert(cssContent.includes('--secondary: #7ED6C4;'), 'Grade 5 secondary must be #7ED6C4');
+  assert(cssContent.includes('--accent: #FFC84A;'), 'Grade 5 accent must be #FFC84A');
+  assert(cssContent.includes('--reward: #FFC84A;'), 'Grade 5 reward must be #FFC84A');
+  assert(cssContent.includes('--success: #2FBF71;'), 'Grade 5 success must be #2FBF71');
+  assert(cssContent.includes('--background: #0F5C4D;'), 'Grade 5 background must be #0F5C4D');
+  assert(cssContent.includes('--surface: #17806B;'), 'Grade 5 surface must be #17806B');
   assert(cssContent.includes('--on-background: #FFFFFF;'), 'Grade 5 on-background must be #FFFFFF');
-  assert(cssContent.includes('--cta: #FFD60A;'), 'Grade 5 cta must be #FFD60A');
-  assert(cssContent.includes('--on-cta: #0D0D0D;'), 'Grade 5 on-cta must be #0D0D0D');
-  assert(cssContent.includes('--line: #0D0D0D;'), 'Grade 5 line must be #0D0D0D');
-  assert(cssContent.includes('--tile-1: #FF3B1F;'), 'Grade 5 Tile 1 must be #FF3B1F');
-  assert(cssContent.includes('--tile-2: #FFD60A;'), 'Grade 5 Tile 2 must be #FFD60A');
-  assert(cssContent.includes('--tile-3: #1FB6FF;'), 'Grade 5 Tile 3 must be #1FB6FF');
-  assert(cssContent.includes('--tile-4: #8A5CFF;'), 'Grade 5 Tile 4 must be #8A5CFF');
-  assert(cssContent.includes('--tile-5: #00D1A0;'), 'Grade 5 Tile 5 must be #00D1A0');
+  assert(cssContent.includes('--cta: #FF6B5A;'), 'Grade 5 cta must be #FF6B5A');
+  assert(cssContent.includes('--on-cta: #2B0A06;'), 'Grade 5 on-cta must be #2B0A06');
 });
 
-runTest('Grade 6 palette matches approved specifications', () => {
+runTest('Grade 6 (Coast to Sky) palette matches approved specifications', () => {
   assert(cssContent.includes('html[data-grade="6"]'), 'Grade 6 selector must exist');
-  assert(cssContent.includes('--primary: #4A34E0;'), 'Grade 6 primary must be #4A34E0');
-  assert(cssContent.includes('--primary-dark: #2F1FB0;'), 'Grade 6 primary-dark must be #2F1FB0');
-  assert(cssContent.includes('--secondary: #FF7A2F;'), 'Grade 6 secondary must be #FF7A2F');
-  assert(cssContent.includes('--accent: #23A9F2;'), 'Grade 6 accent must be #23A9F2');
-  assert(cssContent.includes('--reward: #FFB800;'), 'Grade 6 reward must be #FFB800');
-  assert(cssContent.includes('--success: #0E9F4F;'), 'Grade 6 success must be #0E9F4F');
-  assert(cssContent.includes('--error: #D61F3A;'), 'Grade 6 error must be #D61F3A');
-  assert(cssContent.includes('--background: #E3DEFF;'), 'Grade 6 background must be #E3DEFF');
-  assert(cssContent.includes('--surface: #CFC7FF;'), 'Grade 6 surface must be #CFC7FF');
-  assert(cssContent.includes('--text: #161622;'), 'Grade 6 text must be #161622');
-  assert(cssContent.includes('--text-muted: #3F3F5C;'), 'Grade 6 text-muted must be #3F3F5C');
-  assert(cssContent.includes('--on-background: #161622;'), 'Grade 6 on-background must be #161622');
-  assert(cssContent.includes('--cta: #4A34E0;'), 'Grade 6 cta must be #4A34E0');
-  assert(cssContent.includes('--on-cta: #FFFFFF;'), 'Grade 6 on-cta must be #FFFFFF');
-  assert(cssContent.includes('--line: #D6D6E2;'), 'Grade 6 line must be #D6D6E2');
-  assert(cssContent.includes('--chart-1: #FF7A2F;'), 'Grade 6 Chart 1 must be #FF7A2F');
-  assert(cssContent.includes('--chart-2: #8A5CFF;'), 'Grade 6 Chart 2 must be #8A5CFF');
-  assert(cssContent.includes('--chart-3: #A3A3B5;'), 'Grade 6 Chart 3 must be #A3A3B5');
-  assert(cssContent.includes('--tile-1: #A78BFF;'), 'Grade 6 Tile 1 must be #A78BFF');
-  assert(cssContent.includes('--tile-2: #FF7A2F;'), 'Grade 6 Tile 2 must be #FF7A2F');
-  assert(cssContent.includes('--tile-3: #23A9F2;'), 'Grade 6 Tile 3 must be #23A9F2');
-  assert(cssContent.includes('--tile-4: #00B894;'), 'Grade 6 Tile 4 must be #00B894');
-  assert(cssContent.includes('--tile-5: #B9B9C8;'), 'Grade 6 Tile 5 must be #B9B9C8');
+  assert(cssContent.includes('--primary: #B8F23A;'), 'Grade 6 primary must be #B8F23A');
+  assert(cssContent.includes('--primary-dark: #85B81A;'), 'Grade 6 primary-dark must be #85B81A');
+  assert(cssContent.includes('--secondary: #2EC4F1;'), 'Grade 6 secondary must be #2EC4F1');
+  assert(cssContent.includes('--accent: #FF8A3D;'), 'Grade 6 accent must be #FF8A3D');
+  assert(cssContent.includes('--background: #0B1F4B;'), 'Grade 6 background must be #0B1F4B');
+  assert(cssContent.includes('--surface: #153172;'), 'Grade 6 surface must be #153172');
+  assert(cssContent.includes('--on-background: #FFFFFF;'), 'Grade 6 on-background must be #FFFFFF');
+  assert(cssContent.includes('--cta: #B8F23A;'), 'Grade 6 cta must be #B8F23A');
+  assert(cssContent.includes('--on-cta: #0B1F4B;'), 'Grade 6 on-cta must be #0B1F4B');
 });
 
 runTest('Required semantic CSS variables are defined', () => {
@@ -290,10 +258,10 @@ runTest('Dark text on Tile 2 Teal (#3CCFA4) exceeds WCAG AA (4.5:1)', () => {
 });
 
 runTest('Grade Text on Backgrounds exceeds WCAG AA (4.5:1) for all 4 grades', () => {
-  const g3Ratio = getContrastRatio('#1A1A2E', '#FFD84D');
-  const g4Ratio = getContrastRatio('#FFFFFF', '#3A27B0');
-  const g5Ratio = getContrastRatio('#FFFFFF', '#14123A');
-  const g6Ratio = getContrastRatio('#161622', '#E3DEFF');
+  const g3Ratio = getContrastRatio('#2B1A00', '#FFF4D6');
+  const g4Ratio = getContrastRatio('#FFFFFF', '#3A28AE');
+  const g5Ratio = getContrastRatio('#FFFFFF', '#0F5C4D');
+  const g6Ratio = getContrastRatio('#FFFFFF', '#0B1F4B');
 
   assert(g3Ratio >= 4.5, `Grade 3 contrast ${g3Ratio.toFixed(2)} must be >= 4.5:1`);
   assert(g4Ratio >= 4.5, `Grade 4 contrast ${g4Ratio.toFixed(2)} must be >= 4.5:1`);

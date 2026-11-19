@@ -75,7 +75,8 @@ export const OptionCard: React.FC<OptionCardProps> = ({
     color: text,
     borderColor: border,
     borderBottomColor: edge,
-    fontFamily: "'Nunito', sans-serif",
+    minHeight: tokens.minTouchTarget,
+    fontFamily: 'var(--font-body)',
     ...style
   };
 
@@ -128,7 +129,7 @@ export const OptionCard: React.FC<OptionCardProps> = ({
         {state === 'correct' && (
           <span
             className="inline-flex items-center justify-center w-7 h-7 rounded-full"
-            style={{ backgroundColor: tokens.correctBorder, color: tokens.successText }}
+            style={{ backgroundColor: tokens.correctBorder, color: '#0A2E1A' }}
             aria-label="Correct answer"
           >
             <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />
@@ -137,7 +138,7 @@ export const OptionCard: React.FC<OptionCardProps> = ({
         {state === 'wrong' && (
           <span
             className="inline-flex items-center justify-center w-7 h-7 rounded-full"
-            style={{ backgroundColor: tokens.wrongBorder, color: tokens.dangerText }}
+            style={{ backgroundColor: tokens.wrongBorder, color: '#4A2200' }}
             aria-label="Incorrect answer"
           >
             <X className="w-4 h-4 stroke-[3]" aria-hidden="true" />

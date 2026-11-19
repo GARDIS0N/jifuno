@@ -37,107 +37,107 @@ export interface GradeStyleSet {
 export const GRADE_STYLES: Record<GradeTheme, GradeStyleSet> = {
   '3': {
     shellCard:
-      'md:rounded-[32px] md:bg-[#FFD84D] md:border-4 md:border-[#FFC21A] md:shadow-2xl',
-    heading: 'text-[#1A1A2E]',
-    pageText: 'text-[#1A1A2E]',
-    mutedText: 'text-[#3D3D5C]',
-    card: 'rounded-[28px] bg-white border-2 border-[#FFC21A] text-[#1A1A2E] hover:border-[#5B2EFF] shadow-sm',
+      'md:rounded-[24px] md:bg-[#FFF4D6] md:border-4 md:border-[#FFD23F] md:shadow-2xl',
+    heading: 'text-[#2B1A00]',
+    pageText: 'text-[#2B1A00]',
+    mutedText: 'text-[#5C3D14]',
+    card: 'rounded-[24px] bg-white border-2 border-[#E6CFA0] text-[#2B1A00] hover:border-[#FF7A1A] shadow-sm',
     selectedCard:
-      'rounded-[28px] bg-[#FFC21A] border-2 border-[#5B2EFF] text-[#1A1A2E] ring-4 ring-[#5B2EFF]/25 shadow-md',
+      'rounded-[24px] bg-[#FFD23F] border-2 border-[#FF7A1A] text-[#2B1A00] ring-4 ring-[#FF7A1A]/25 shadow-md',
     primaryButton:
-      'rounded-full bg-[#5B2EFF] hover:bg-[#3A14C9] text-white shadow-lg shadow-[#5B2EFF]/30',
+      'rounded-[16px] bg-[#FF7A1A] hover:bg-[#FF8C2E] text-[#2B1A00] border-2 border-b-[6px] border-[#CC5500]',
     disabledButton:
-      'disabled:bg-[#E2CFAE] disabled:text-[#3D3D5C] disabled:shadow-none',
+      'disabled:bg-[#E5E7EB] disabled:text-[#475569] disabled:border-[#CBD5E1] disabled:shadow-none',
     optionButton: {
-      base: 'rounded-full',
-      default: 'bg-white border-[#FFC21A] text-[#1A1A2E] hover:border-[#5B2EFF] shadow-sm',
-      selected: 'bg-[#FFC21A] border-[#5B2EFF] text-[#1A1A2E] ring-4 ring-[#5B2EFF]/20 font-bold shadow-md',
-      correct: 'bg-[#00A84F]/15 border-[#00A84F] text-[#1A1A2E] font-black',
-      wrong: 'bg-[#FFC21A] border-[#FF6A00] text-[#1A1A2E]',
-      tick: 'text-[#1FA85A] font-black'
+      base: 'rounded-[16px]',
+      default: 'bg-white border-[#E6CFA0] text-[#2B1A00] hover:border-[#FF7A1A] shadow-sm',
+      selected: 'bg-[#E6FAF8] border-[#12B5A5] text-[#084A44] ring-4 ring-[#12B5A5]/20 font-bold shadow-md',
+      correct: 'bg-[#E6FAEE] border-[#2FBF71] text-[#094D28] font-black',
+      wrong: 'bg-[#FFF3E0] border-[#FF9F43] text-[#6B3200] font-bold',
+      tick: 'text-[#094D28] font-black'
     },
-    secondaryTextButton: 'text-[#3F3F5C] hover:text-[#161622]',
-    footerBorder: 'border-[#1A1A2E]/20',
-    footerText: 'text-[#1A1A2E]',
-    footerLinkHover: 'hover:text-[#5B2EFF]'
+    secondaryTextButton: 'text-[#5C3D14] hover:text-[#2B1A00]',
+    footerBorder: 'border-[#2B1A00]/20',
+    footerText: 'text-[#2B1A00]',
+    footerLinkHover: 'hover:text-[#CC5500]'
   },
   '4': {
     shellCard:
-      'md:rounded-[28px] md:bg-[#3A27B0] md:border-2 md:border-[#6A4DFF] md:shadow-2xl',
+      'md:rounded-[22px] md:bg-[#3A28AE] md:border-2 md:border-[#4F3CD0] md:shadow-2xl',
     heading: 'text-white',
     pageText: 'text-white',
-    mutedText: 'text-white/90',
-    card: 'rounded-[22px] bg-white border-2 border-[#4F3CD0] text-[#1A1A2E] hover:border-[#6A4DFF] shadow-sm',
+    mutedText: 'text-[#E9E5FF]',
+    card: 'rounded-[22px] bg-white border-2 border-[#4F3CD0] text-[#1B1245] hover:border-[#FFC400] shadow-sm',
     selectedCard:
       'rounded-[22px] bg-[#4F3CD0] border-2 border-[#FFC400] text-white ring-4 ring-[#FFC400]/25 shadow-md',
     primaryButton:
-      'rounded-[18px] bg-[#FFC400] hover:bg-[#FFA500] text-[#1A1A2E] shadow-[0_5px_0_#C29300]',
+      'rounded-[16px] bg-[#FFC400] hover:bg-[#FFD033] text-[#1B1245] border-2 border-b-[6px] border-[#C29300]',
     disabledButton:
-      'disabled:bg-[#4F3CD0] disabled:text-white/85 disabled:shadow-none',
+      'disabled:bg-[#E5E7EB] disabled:text-[#475569] disabled:border-[#CBD5E1] disabled:shadow-none',
     optionButton: {
-      base: 'rounded-[18px]',
-      default: 'bg-white border-[#4F3CD0] text-[#1A1A2E] hover:border-[#6A4DFF] shadow-sm',
-      selected: 'bg-[#4F3CD0] border-[#FFC400] text-white ring-4 ring-[#FFC400]/20 font-bold shadow-md',
-      correct: 'bg-[#00A84F] border-[#00A84F] text-white font-black',
-      wrong: 'bg-[#E0143C] border-[#E0143C] text-white',
-      tick: 'text-white font-black text-lg'
+      base: 'rounded-[16px]',
+      default: 'bg-white border-[#4F3CD0] text-[#1B1245] hover:border-[#FFC400] shadow-sm',
+      selected: 'bg-[#E6FAF8] border-[#14B8A6] text-[#084A44] ring-4 ring-[#14B8A6]/20 font-bold shadow-md',
+      correct: 'bg-[#E6FAEE] border-[#2FBF71] text-[#094D28] font-black',
+      wrong: 'bg-[#FFF3E0] border-[#FF9F43] text-[#6B3200] font-bold',
+      tick: 'text-[#094D28] font-black text-lg'
     },
-    secondaryTextButton: 'text-white/90 hover:text-white',
+    secondaryTextButton: 'text-[#E9E5FF] hover:text-white',
     footerBorder: 'border-white/20',
-    footerText: 'text-white/90',
-    footerLinkHover: 'hover:text-white'
+    footerText: 'text-[#E9E5FF]',
+    footerLinkHover: 'hover:text-[#FFC400]'
   },
   '5': {
     shellCard:
-      'md:rounded-[20px] md:bg-[#14123A] md:border-[3px] md:border-[#0D0D0D] md:shadow-[8px_8px_0_#0D0D0D]',
+      'md:rounded-[20px] md:bg-[#0F5C4D] md:border-2 md:border-[#17806B] md:shadow-2xl',
     heading: 'text-white',
     pageText: 'text-white',
-    mutedText: 'text-white/90',
-    card: 'rounded-[16px] bg-white border-[3px] border-[#0D0D0D] text-[#1A1A1A] hover:bg-[#26225E]/20 shadow-[4px_4px_0_#0D0D0D]',
+    mutedText: 'text-[#D5F5EC]',
+    card: 'rounded-[20px] bg-white border-2 border-[#17806B] text-[#102A24] hover:border-[#FFC84A]',
     selectedCard:
-      'rounded-[16px] bg-[#FFD60A] border-[3px] border-[#0D0D0D] text-[#0D0D0D] shadow-[5px_5px_0_#0D0D0D]',
+      'rounded-[20px] bg-[#17806B] border-2 border-[#FFC84A] text-white ring-4 ring-[#FFC84A]/25',
     primaryButton:
-      'rounded-[14px] bg-[#FFD60A] hover:bg-[#E5C008] text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] active:translate-x-[2px] active:translate-y-[2px]',
+      'rounded-[16px] bg-[#FF6B5A] hover:bg-[#FF8070] text-[#2B0A06] border-2 border-b-[6px] border-[#D14334]',
     disabledButton:
-      'disabled:bg-[#26225E] disabled:text-white/85',
+      'disabled:bg-[#E5E7EB] disabled:text-[#475569] disabled:border-[#CBD5E1]',
     optionButton: {
-      base: 'rounded-[14px] border-[3px] border-[#0D0D0D]',
-      default: 'bg-white border-[#0D0D0D] text-[#1A1A1A] hover:bg-[#26225E]/20 shadow-[3px_3px_0_#0D0D0D]',
-      selected: 'bg-[#FFD60A] border-[#0D0D0D] text-[#0D0D0D] ring-4 ring-[#0D0D0D]/20 font-black shadow-[3px_3px_0_#0D0D0D]',
-      correct: 'bg-[#00B24C] border-[#0D0D0D] text-white font-black shadow-[3px_3px_0_#0D0D0D]',
-      wrong: 'bg-[#FF3B1F] border-[#0D0D0D] text-white font-black shadow-[3px_3px_0_#0D0D0D]',
-      tick: 'text-white font-black text-lg'
+      base: 'rounded-[16px] border-2',
+      default: 'bg-white border-[#17806B] text-[#102A24] hover:border-[#FFC84A]',
+      selected: 'bg-[#E6FAF8] border-[#17806B] text-[#084A44] ring-4 ring-[#7ED6C4]/30 font-black',
+      correct: 'bg-[#E6FAEE] border-[#2FBF71] text-[#094D28] font-black',
+      wrong: 'bg-[#FFF3E0] border-[#FF9F43] text-[#6B3200] font-black',
+      tick: 'text-[#094D28] font-black text-lg'
     },
-    secondaryTextButton: 'text-white/90 hover:text-white',
+    secondaryTextButton: 'text-[#D5F5EC] hover:text-white',
     footerBorder: 'border-white/20',
-    footerText: 'text-white/90',
-    footerLinkHover: 'hover:text-white'
+    footerText: 'text-[#D5F5EC]',
+    footerLinkHover: 'hover:text-[#FFC84A]'
   },
   '6': {
     shellCard:
-      'md:rounded-[24px] md:bg-[#E3DEFF] md:border md:border-[#D6D6E2] md:shadow-xl',
-    heading: 'text-[#161622]',
-    pageText: 'text-[#161622]',
-    mutedText: 'text-[#3F3F5C]',
-    card: 'rounded-[18px] bg-white border border-[#D6D6E2] text-[#161622] hover:border-[#4A34E0] shadow-xs',
+      'md:rounded-[20px] md:bg-[#0B1F4B] md:border-2 md:border-[#153172] md:shadow-2xl',
+    heading: 'text-white',
+    pageText: 'text-white',
+    mutedText: 'text-[#DCE8FF]',
+    card: 'rounded-[20px] bg-white border-2 border-[#284A96] text-[#0B1F4B] hover:border-[#2EC4F1]',
     selectedCard:
-      'rounded-[18px] bg-[#CFC7FF] border-2 border-[#4A34E0] text-[#161622] shadow-xs',
+      'rounded-[20px] bg-[#153172] border-2 border-[#B8F23A] text-white',
     primaryButton:
-      'rounded-[14px] bg-[#4A34E0] hover:bg-[#2F1FB0] text-white shadow-sm font-bold',
+      'rounded-[16px] bg-[#B8F23A] hover:bg-[#C6F65E] text-[#0B1F4B] border-2 border-b-[6px] border-[#85B81A] font-bold',
     disabledButton:
-      'disabled:bg-[#CFC7FF] disabled:text-[#3F3F5C]',
+      'disabled:bg-[#E5E7EB] disabled:text-[#475569] disabled:border-[#CBD5E1]',
     optionButton: {
-      base: 'rounded-[14px]',
-      default: 'bg-white border border-[#D6D6E2] text-[#161622] hover:border-[#4A34E0] shadow-xs',
-      selected: 'bg-[#CFC7FF] border-2 border-[#4A34E0] text-[#161622] font-bold shadow-xs',
-      correct: 'bg-[#0E9F4F]/15 border-2 border-[#0E9F4F] text-[#161622] font-bold shadow-xs',
-      wrong: 'bg-[#D61F3A]/15 border-2 border-[#D61F3A] text-[#161622] font-medium shadow-xs',
-      tick: 'text-[#178F45] font-black'
+      base: 'rounded-[16px]',
+      default: 'bg-white border-2 border-[#284A96] text-[#0B1F4B] hover:border-[#2EC4F1]',
+      selected: 'bg-[#E4F7FE] border-2 border-[#2EC4F1] text-[#0B1F4B] font-bold',
+      correct: 'bg-[#E6FAEE] border-2 border-[#2FBF71] text-[#094D28] font-bold',
+      wrong: 'bg-[#FFF3E0] border-2 border-[#FF9F43] text-[#6B3200] font-bold',
+      tick: 'text-[#094D28] font-black'
     },
-    secondaryTextButton: 'text-[#3F3F5C] hover:text-[#161622]',
-    footerBorder: 'border-[#1A1A2E]/20',
-    footerText: 'text-[#1A1A2E]',
-    footerLinkHover: 'hover:text-[#5B2EFF]'
+    secondaryTextButton: 'text-[#DCE8FF] hover:text-white',
+    footerBorder: 'border-white/20',
+    footerText: 'text-[#DCE8FF]',
+    footerLinkHover: 'hover:text-[#B8F23A]'
   }
 };
 
@@ -147,18 +147,36 @@ export function getGradeStyles(grade: GradeTheme | string | null | undefined): G
 }
 
 /**
- * Duolingo-style tactile UI colour tokens per grade (Stage 7A).
- * All colour values are derived from the grade themes in src/index.css and
- * verified to meet WCAG AA (>= 4.5:1) for every text/background pair.
+ * Jifuno CBC Tactile UI Colour, Spacing & Touch Tokens (Prompts 3 & 4).
+ *
+ * Themes:
+ * - Grade 3: Savannah Sunrise (#FFF4D6 / #FFD23F / #FF7A1A, Duma)
+ * - Grade 4: Twilight Market (#3A28AE / #4F3CD0 / #FFC400, Sungura)
+ * - Grade 5: Rift Valley Explorers (#0F5C4D / #17806B / #FF6B5A, Twiga)
+ * - Grade 6: Coast to Sky (#0B1F4B / #153172 / #B8F23A, Tai)
+ *
+ * Wrong answers ALWAYS use soft warm orange (#FF9F43) — never harsh red.
+ * All text/background pairs verified >= 4.5:1 WCAG AA contrast.
  */
 export interface GradeUiTokens {
   grade: GradeTheme;
   name: string;
+  themeName: string;
+  buddyId: 'duma' | 'sungura' | 'twiga' | 'tai';
+  buddyName: string;
   pageBg: string;
   surfaceBg: string;
   primary: string;
   primaryEdge: string;
   primaryText: string;
+  accent1: string;
+  accent2: string;
+  cardRadius: number;
+  buttonRadius: number;
+  pressEdgePx: number;
+  minTouchTarget: number;
+  fontDisplay: string;
+  fontBody: string;
   selectedBg: string;
   selectedBorder: string;
   selectedEdge: string;
@@ -197,71 +215,93 @@ export interface GradeUiTokens {
 }
 
 const SHARED_SEMANTIC_UI_TOKENS = {
-  selectedBg: '#DDF4FF',
-  selectedBorder: '#1CB0F6',
-  selectedEdge: '#1488C4',
-  selectedText: '#0B4A6F',
-  correctBg: '#E8F8F0',
-  correctBorder: '#00A84F',
-  correctEdge: '#007A39',
-  correctText: '#0B5E2E',
-  wrongBg: '#FFECEF',
-  wrongBorder: '#D61F3A',
-  wrongEdge: '#9E1429',
-  wrongText: '#9B112B',
-  dangerBg: '#D61F3A',
-  dangerEdge: '#9E1429',
-  dangerText: '#FFFFFF',
-  successBg: '#0C7F3E',
-  successEdge: '#085A2C',
-  successText: '#FFFFFF',
+  selectedBg: '#E4F7FE',
+  selectedBorder: '#12B5A5',
+  selectedEdge: '#0D8A7E',
+  selectedText: '#0B1F4B',
+  correctBg: '#E6FAEE',
+  correctBorder: '#2FBF71',
+  correctEdge: '#1E9454',
+  correctText: '#094D28',
+  wrongBg: '#FFF3E0',
+  wrongBorder: '#FF9F43',
+  wrongEdge: '#CC7420',
+  wrongText: '#6B3200',
+  dangerBg: '#FF9F43',
+  dangerEdge: '#CC7420',
+  dangerText: '#4A2200',
+  successBg: '#2FBF71',
+  successEdge: '#1E9454',
+  successText: '#0A2E1A',
   disabledBg: '#E5E7EB',
-  disabledBorder: '#D1D5DB',
-  disabledText: '#4B5563',
-  progressFill: '#22A854',
-  progressHighlight: '#6EE79A'
+  disabledBorder: '#CBD5E1',
+  disabledText: '#475569',
+  progressFill: '#2FBF71',
+  progressHighlight: '#8CE8B2'
 } as const;
 
 export const GRADE_UI_TOKENS: Record<GradeTheme, GradeUiTokens> = {
   '3': {
     grade: '3',
-    name: 'Grade 3 · Sunshine Playground',
-    pageBg: '#FFD84D',
-    surfaceBg: '#FFC21A',
-    primary: '#5B2EFF',
-    primaryEdge: '#3A14C9',
-    primaryText: '#FFFFFF',
+    name: 'Grade 3 · Savannah Sunrise',
+    themeName: 'Savannah Sunrise',
+    buddyId: 'duma',
+    buddyName: 'Duma',
+    pageBg: '#FFF4D6',
+    surfaceBg: '#FFD23F',
+    primary: '#FF7A1A',
+    primaryEdge: '#CC5500',
+    primaryText: '#2B1A00',
+    accent1: '#12B5A5',
+    accent2: '#7A5CFF',
+    cardRadius: 24,
+    buttonRadius: 16,
+    pressEdgePx: 4,
+    minTouchTarget: 64,
+    fontDisplay: "'Fredoka', sans-serif",
+    fontBody: "'Andika', sans-serif",
     ...SHARED_SEMANTIC_UI_TOKENS,
     neutralBg: '#FFFFFF',
-    neutralBorder: '#E2CFAE',
-    neutralEdge: '#D1B88C',
-    neutralText: '#1A1A2E',
-    mutedText: '#3D3D5C',
-    cardMutedText: '#3D3D5C',
-    headingText: '#1A1A2E',
-    cardHeadingText: '#1A1A2E',
-    progressTrack: '#E6BD33',
+    neutralBorder: '#E6CFA0',
+    neutralEdge: '#CBB07A',
+    neutralText: '#2B1A00',
+    mutedText: '#5C3D14',
+    cardMutedText: '#5C3D14',
+    headingText: '#2B1A00',
+    cardHeadingText: '#2B1A00',
+    progressTrack: '#E6CFA0',
     chipBg: '#FFFFFF',
-    chipBorder: '#E2CFAE',
-    chipText: '#1A1A2E'
+    chipBorder: '#E6CFA0',
+    chipText: '#2B1A00'
   },
   '4': {
     grade: '4',
-    name: 'Grade 4 · Storybook Dusk',
-    pageBg: '#3A27B0',
+    name: 'Grade 4 · Twilight Market',
+    themeName: 'Twilight Market',
+    buddyId: 'sungura',
+    buddyName: 'Sungura',
+    pageBg: '#3A28AE',
     surfaceBg: '#4F3CD0',
     primary: '#FFC400',
     primaryEdge: '#C29300',
-    primaryText: '#1A1A2E',
+    primaryText: '#1B1245',
+    accent1: '#FF5A7A',
+    accent2: '#14B8A6',
+    cardRadius: 22,
+    buttonRadius: 16,
+    pressEdgePx: 4,
+    minTouchTarget: 56,
+    fontDisplay: "'Baloo 2', sans-serif",
+    fontBody: "'Nunito', sans-serif",
     ...SHARED_SEMANTIC_UI_TOKENS,
     neutralBg: '#FFFFFF',
     neutralBorder: '#C7C2EC',
-    neutralEdge: '#A69EDB',
-    neutralText: '#1A1A2E',
-    mutedText: '#E8E4FF',
-    cardMutedText: '#3D3D5C',
+    neutralEdge: '#9E96D8',
+    neutralText: '#1B1245',
+    mutedText: '#E9E5FF',
+    cardMutedText: '#463A7A',
     headingText: '#FFFFFF',
-    cardHeadingText: '#1A1A2E',
+    cardHeadingText: '#1B1245',
     progressTrack: '#2A1B82',
     chipBg: '#4F3CD0',
     chipBorder: '#7B69F0',
@@ -269,47 +309,69 @@ export const GRADE_UI_TOKENS: Record<GradeTheme, GradeUiTokens> = {
   },
   '5': {
     grade: '5',
-    name: 'Grade 5 · Arcade Night',
-    pageBg: '#14123A',
-    surfaceBg: '#26225E',
-    primary: '#FFD60A',
-    primaryEdge: '#B89800',
-    primaryText: '#0D0D0D',
+    name: 'Grade 5 · Rift Valley Explorers',
+    themeName: 'Rift Valley Explorers',
+    buddyId: 'twiga',
+    buddyName: 'Twiga',
+    pageBg: '#0F5C4D',
+    surfaceBg: '#17806B',
+    primary: '#FF6B5A',
+    primaryEdge: '#D14334',
+    primaryText: '#2B0A06',
+    accent1: '#FFC84A',
+    accent2: '#7ED6C4',
+    cardRadius: 20,
+    buttonRadius: 16,
+    pressEdgePx: 4,
+    minTouchTarget: 48,
+    fontDisplay: "'Baloo 2', sans-serif",
+    fontBody: "'Nunito', sans-serif",
     ...SHARED_SEMANTIC_UI_TOKENS,
     neutralBg: '#FFFFFF',
-    neutralBorder: '#0D0D0D',
-    neutralEdge: '#0D0D0D',
-    neutralText: '#1A1A1A',
-    mutedText: '#E2E0FF',
-    cardMutedText: '#3A3A3A',
+    neutralBorder: '#1E917A',
+    neutralEdge: '#0D5E4E',
+    neutralText: '#102A24',
+    mutedText: '#D5F5EC',
+    cardMutedText: '#355950',
     headingText: '#FFFFFF',
-    cardHeadingText: '#1A1A1A',
-    progressTrack: '#26225E',
-    chipBg: '#26225E',
-    chipBorder: '#4B4596',
+    cardHeadingText: '#102A24',
+    progressTrack: '#093D33',
+    chipBg: '#17806B',
+    chipBorder: '#7ED6C4',
     chipText: '#FFFFFF'
   },
   '6': {
     grade: '6',
-    name: 'Grade 6 · Clean & Modern',
-    pageBg: '#E3DEFF',
-    surfaceBg: '#CFC7FF',
-    primary: '#4A34E0',
-    primaryEdge: '#2F1FB0',
-    primaryText: '#FFFFFF',
+    name: 'Grade 6 · Coast to Sky',
+    themeName: 'Coast to Sky',
+    buddyId: 'tai',
+    buddyName: 'Tai',
+    pageBg: '#0B1F4B',
+    surfaceBg: '#153172',
+    primary: '#B8F23A',
+    primaryEdge: '#85B81A',
+    primaryText: '#0B1F4B',
+    accent1: '#2EC4F1',
+    accent2: '#FF8A3D',
+    cardRadius: 20,
+    buttonRadius: 16,
+    pressEdgePx: 4,
+    minTouchTarget: 48,
+    fontDisplay: "'Poppins', sans-serif",
+    fontBody: "'Nunito Sans', sans-serif",
     ...SHARED_SEMANTIC_UI_TOKENS,
     neutralBg: '#FFFFFF',
-    neutralBorder: '#D6D6E2',
-    neutralEdge: '#BEBECD',
-    neutralText: '#161622',
-    mutedText: '#3F3F5C',
-    cardMutedText: '#3F3F5C',
-    headingText: '#161622',
-    cardHeadingText: '#161622',
-    progressTrack: '#CFC7FF',
-    chipBg: '#FFFFFF',
-    chipBorder: '#D6D6E2',
-    chipText: '#161622'
+    neutralBorder: '#284A96',
+    neutralEdge: '#153172',
+    neutralText: '#0B1F4B',
+    mutedText: '#DCE8FF',
+    cardMutedText: '#3A4D7A',
+    headingText: '#FFFFFF',
+    cardHeadingText: '#0B1F4B',
+    progressTrack: '#153172',
+    chipBg: '#153172',
+    chipBorder: '#2EC4F1',
+    chipText: '#FFFFFF'
   }
 };
 
