@@ -40,6 +40,9 @@ const DuolingoLessonModal = React.lazy(() =>
 const CharacterGalleryModal = React.lazy(() =>
   import('./components/dev/CharacterGalleryModal.js').then(m => ({ default: m.CharacterGalleryModal }))
 );
+const UiComponentShowcase = React.lazy(() =>
+  import('./components/dev/UiComponentShowcase.js').then(m => ({ default: m.UiComponentShowcase }))
+);
 
 import {
   HomeSkeleton,
@@ -83,6 +86,13 @@ function applyOnboardingReplayParam(): void {
   }
 }
 applyOnboardingReplayParam();
+
+function isDevUiShowcaseRoute(): boolean {
+  if (typeof window === 'undefined' || !DEMO_MODE_ENABLED) return false;
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return path === '/dev/ui' || path.startsWith('/dev/ui/') || params.get('dev-ui') === '1';
+}
 
 function getInitialLegalDoc(): 'privacy' | 'terms' | 'delete-account' | null {
   if (typeof window === 'undefined') return null;
@@ -865,6 +875,14 @@ export function App() {
   };
 
   // 0. Public Legal Pages (/privacy, /terms) - readable without logging in
+  if (isDevUiShowcaseRoute()) {
+    return (
+      <React.Suspense fallback={<HomeSkeleton />}>
+        <UiComponentShowcase />
+      </React.Suspense>
+    );
+  }
+
   if (legalDoc) {
     return (
       <LegalPage

@@ -145,3 +145,175 @@ export function getGradeStyles(grade: GradeTheme | string | null | undefined): G
   const normalized = normalizeGrade(grade);
   return GRADE_STYLES[normalized];
 }
+
+/**
+ * Duolingo-style tactile UI colour tokens per grade (Stage 7A).
+ * All colour values are derived from the grade themes in src/index.css and
+ * verified to meet WCAG AA (>= 4.5:1) for every text/background pair.
+ */
+export interface GradeUiTokens {
+  grade: GradeTheme;
+  name: string;
+  pageBg: string;
+  surfaceBg: string;
+  primary: string;
+  primaryEdge: string;
+  primaryText: string;
+  selectedBg: string;
+  selectedBorder: string;
+  selectedEdge: string;
+  selectedText: string;
+  correctBg: string;
+  correctBorder: string;
+  correctEdge: string;
+  correctText: string;
+  wrongBg: string;
+  wrongBorder: string;
+  wrongEdge: string;
+  wrongText: string;
+  dangerBg: string;
+  dangerEdge: string;
+  dangerText: string;
+  successBg: string;
+  successEdge: string;
+  successText: string;
+  neutralBg: string;
+  neutralBorder: string;
+  neutralEdge: string;
+  neutralText: string;
+  mutedText: string;
+  cardMutedText: string;
+  headingText: string;
+  cardHeadingText: string;
+  disabledBg: string;
+  disabledBorder: string;
+  disabledText: string;
+  progressTrack: string;
+  progressFill: string;
+  progressHighlight: string;
+  chipBg: string;
+  chipBorder: string;
+  chipText: string;
+}
+
+const SHARED_SEMANTIC_UI_TOKENS = {
+  selectedBg: '#DDF4FF',
+  selectedBorder: '#1CB0F6',
+  selectedEdge: '#1488C4',
+  selectedText: '#0B4A6F',
+  correctBg: '#E8F8F0',
+  correctBorder: '#00A84F',
+  correctEdge: '#007A39',
+  correctText: '#0B5E2E',
+  wrongBg: '#FFECEF',
+  wrongBorder: '#D61F3A',
+  wrongEdge: '#9E1429',
+  wrongText: '#9B112B',
+  dangerBg: '#D61F3A',
+  dangerEdge: '#9E1429',
+  dangerText: '#FFFFFF',
+  successBg: '#0C7F3E',
+  successEdge: '#085A2C',
+  successText: '#FFFFFF',
+  disabledBg: '#E5E7EB',
+  disabledBorder: '#D1D5DB',
+  disabledText: '#4B5563',
+  progressFill: '#22A854',
+  progressHighlight: '#6EE79A'
+} as const;
+
+export const GRADE_UI_TOKENS: Record<GradeTheme, GradeUiTokens> = {
+  '3': {
+    grade: '3',
+    name: 'Grade 3 · Sunshine Playground',
+    pageBg: '#FFD84D',
+    surfaceBg: '#FFC21A',
+    primary: '#5B2EFF',
+    primaryEdge: '#3A14C9',
+    primaryText: '#FFFFFF',
+    ...SHARED_SEMANTIC_UI_TOKENS,
+    neutralBg: '#FFFFFF',
+    neutralBorder: '#E2CFAE',
+    neutralEdge: '#D1B88C',
+    neutralText: '#1A1A2E',
+    mutedText: '#3D3D5C',
+    cardMutedText: '#3D3D5C',
+    headingText: '#1A1A2E',
+    cardHeadingText: '#1A1A2E',
+    progressTrack: '#E6BD33',
+    chipBg: '#FFFFFF',
+    chipBorder: '#E2CFAE',
+    chipText: '#1A1A2E'
+  },
+  '4': {
+    grade: '4',
+    name: 'Grade 4 · Storybook Dusk',
+    pageBg: '#3A27B0',
+    surfaceBg: '#4F3CD0',
+    primary: '#FFC400',
+    primaryEdge: '#C29300',
+    primaryText: '#1A1A2E',
+    ...SHARED_SEMANTIC_UI_TOKENS,
+    neutralBg: '#FFFFFF',
+    neutralBorder: '#C7C2EC',
+    neutralEdge: '#A69EDB',
+    neutralText: '#1A1A2E',
+    mutedText: '#E8E4FF',
+    cardMutedText: '#3D3D5C',
+    headingText: '#FFFFFF',
+    cardHeadingText: '#1A1A2E',
+    progressTrack: '#2A1B82',
+    chipBg: '#4F3CD0',
+    chipBorder: '#7B69F0',
+    chipText: '#FFFFFF'
+  },
+  '5': {
+    grade: '5',
+    name: 'Grade 5 · Arcade Night',
+    pageBg: '#14123A',
+    surfaceBg: '#26225E',
+    primary: '#FFD60A',
+    primaryEdge: '#B89800',
+    primaryText: '#0D0D0D',
+    ...SHARED_SEMANTIC_UI_TOKENS,
+    neutralBg: '#FFFFFF',
+    neutralBorder: '#0D0D0D',
+    neutralEdge: '#0D0D0D',
+    neutralText: '#1A1A1A',
+    mutedText: '#E2E0FF',
+    cardMutedText: '#3A3A3A',
+    headingText: '#FFFFFF',
+    cardHeadingText: '#1A1A1A',
+    progressTrack: '#26225E',
+    chipBg: '#26225E',
+    chipBorder: '#4B4596',
+    chipText: '#FFFFFF'
+  },
+  '6': {
+    grade: '6',
+    name: 'Grade 6 · Clean & Modern',
+    pageBg: '#E3DEFF',
+    surfaceBg: '#CFC7FF',
+    primary: '#4A34E0',
+    primaryEdge: '#2F1FB0',
+    primaryText: '#FFFFFF',
+    ...SHARED_SEMANTIC_UI_TOKENS,
+    neutralBg: '#FFFFFF',
+    neutralBorder: '#D6D6E2',
+    neutralEdge: '#BEBECD',
+    neutralText: '#161622',
+    mutedText: '#3F3F5C',
+    cardMutedText: '#3F3F5C',
+    headingText: '#161622',
+    cardHeadingText: '#161622',
+    progressTrack: '#CFC7FF',
+    chipBg: '#FFFFFF',
+    chipBorder: '#D6D6E2',
+    chipText: '#161622'
+  }
+};
+
+export function getGradeUiTokens(grade: GradeTheme | string | null | undefined): GradeUiTokens {
+  const normalized = normalizeGrade(grade);
+  return GRADE_UI_TOKENS[normalized];
+}
