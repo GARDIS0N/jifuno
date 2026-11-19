@@ -139,7 +139,12 @@ export const AppNavigation: React.FC<Props> = ({
             <button
               type="button"
               onClick={onToggleMute}
-              className="w-full min-h-[44px] flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface border border-border hover:border-primary text-xs font-extrabold text-foreground cursor-pointer"
+              style={{
+                backgroundColor: tokens.neutralBg,
+                borderColor: tokens.neutralBorder,
+                color: tokens.neutralText
+              }}
+              className="w-full min-h-[44px] flex items-center gap-3 px-4 py-2.5 rounded-xl border-2 hover:brightness-95 text-xs font-extrabold cursor-pointer transition-all"
               title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
             >
               {isMuted ? (

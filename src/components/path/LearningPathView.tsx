@@ -326,7 +326,7 @@ export const LearningPathView: React.FC<Props> = ({
             <span>←</span>
             <span>{language === 'sw' ? 'Rudi Kwenye Dashibodi' : 'Back to Dashboard'}</span>
           </button>
-          <span className="text-xs font-bold text-muted-foreground">
+          <span className="text-xs font-extrabold" style={{ color: pathTokens.headingText }}>
             {getLocalized(grade.name, language)}
           </span>
         </div>
@@ -368,11 +368,20 @@ export const LearningPathView: React.FC<Props> = ({
           </div>
 
           {/* Merged Rafiki Avatar + Speech Bubble Inside Card */}
-          <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-surface border border-border shadow-inner">
+          <div
+            className="flex items-center gap-3 p-3.5 rounded-2xl border-2 shadow-inner"
+            style={{
+              backgroundColor: pathTokens.selectedBg,
+              borderColor: pathTokens.selectedBorder
+            }}
+          >
             <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400 flex items-center justify-center shrink-0 shadow-md">
               <SparklesIcon size={24} color="#F59E0B" />
             </div>
-            <p className="text-xs sm:text-sm text-foreground font-medium leading-relaxed">
+            <p
+              className="text-xs sm:text-sm font-bold leading-relaxed"
+              style={{ color: pathTokens.selectedText }}
+            >
               "{language === 'sw' ? `Hebu tutatue "${nextQuestTitle}"!` : `Let's solve "${nextQuestTitle}"!`}"
             </p>
           </div>
@@ -396,7 +405,7 @@ export const LearningPathView: React.FC<Props> = ({
           ========================================================================= */}
       <div className="space-y-1.5 pt-1">
         <div className="flex items-center justify-between px-1">
-          <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+          <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: pathTokens.mutedText }}>
             {language === 'sw' ? 'Masomo ya Darasa' : 'Subjects'}
           </span>
           <span className="text-[11px] text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/60">
@@ -436,9 +445,8 @@ export const LearningPathView: React.FC<Props> = ({
 
                 {/* Small Clean Label */}
                 <span
-                  className={`text-[11px] font-bold text-center max-w-[76px] truncate leading-tight ${
-                    isSelected ? 'text-foreground' : 'text-muted-foreground group-hover:text-foreground'
-                  }`}
+                  className="text-[11px] font-extrabold text-center max-w-[76px] truncate leading-tight"
+                  style={{ color: isSelected ? pathTokens.headingText : pathTokens.mutedText }}
                 >
                   {getLocalized(subj.title, language)}
                 </span>
@@ -463,11 +471,20 @@ export const LearningPathView: React.FC<Props> = ({
                   sound.playClick();
                   setSelectedStrandId(strand.id);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap border ${
+                style={
                   isCur
-                    ? 'bg-primary border-primary text-white shadow-sm'
-                    : 'bg-surface border-line text-muted-foreground hover:text-foreground'
-                }`}
+                    ? {
+                        backgroundColor: pathTokens.primary,
+                        borderColor: pathTokens.primaryEdge,
+                        color: pathTokens.primaryText
+                      }
+                    : {
+                        backgroundColor: pathTokens.chipBg,
+                        borderColor: pathTokens.chipBorder,
+                        color: pathTokens.chipText
+                      }
+                }
+                className="px-3 py-1.5 rounded-xl text-xs font-extrabold transition-all cursor-pointer whitespace-nowrap border-2 shadow-xs"
               >
                 Unit {sIdx + 1}: {getLocalized(strand.title, language)}
               </button>

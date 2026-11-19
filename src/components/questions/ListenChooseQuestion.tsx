@@ -79,7 +79,9 @@ export const ListenChooseQuestion: React.FC<Props> = ({
           style={{
             backgroundColor: tokens.primary,
             color: tokens.primaryText,
-            borderColor: tokens.primaryEdge,
+            borderTopColor: tokens.primaryEdge,
+            borderLeftColor: tokens.primaryEdge,
+            borderRightColor: tokens.primaryEdge,
             borderBottomColor: tokens.primaryEdge
           }}
           className="w-20 h-20 rounded-2xl border-2 border-b-[5px] flex items-center justify-center transition-transform active:translate-y-[3px] active:border-b-[2px] cursor-pointer"

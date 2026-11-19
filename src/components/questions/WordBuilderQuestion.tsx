@@ -84,7 +84,9 @@ export const WordBuilderQuestion: React.FC<Props> = ({
               style={{
                 backgroundColor: uiTokens.selectedBg,
                 color: uiTokens.selectedText,
-                borderColor: uiTokens.selectedBorder,
+                borderTopColor: uiTokens.selectedBorder,
+                borderLeftColor: uiTokens.selectedBorder,
+                borderRightColor: uiTokens.selectedBorder,
                 borderBottomColor: uiTokens.selectedEdge,
                 fontFamily: "'Nunito', sans-serif"
               }}
@@ -137,7 +139,9 @@ export const WordBuilderQuestion: React.FC<Props> = ({
                 style={{
                   backgroundColor: isUsed ? uiTokens.disabledBg : uiTokens.neutralBg,
                   color: isUsed ? uiTokens.disabledText : uiTokens.neutralText,
-                  borderColor: isUsed ? uiTokens.disabledBorder : uiTokens.neutralBorder,
+                  borderTopColor: isUsed ? uiTokens.disabledBorder : uiTokens.neutralBorder,
+                  borderLeftColor: isUsed ? uiTokens.disabledBorder : uiTokens.neutralBorder,
+                  borderRightColor: isUsed ? uiTokens.disabledBorder : uiTokens.neutralBorder,
                   borderBottomColor: isUsed ? uiTokens.disabledBorder : uiTokens.neutralEdge,
                   fontFamily: "'Nunito', sans-serif"
                 }}

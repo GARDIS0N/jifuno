@@ -1022,7 +1022,7 @@ export function App() {
             <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
           {DEMO_MODE_ENABLED && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -1103,7 +1103,7 @@ export function App() {
             <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
           {DEMO_MODE_ENABLED && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => {

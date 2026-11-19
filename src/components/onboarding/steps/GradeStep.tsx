@@ -74,6 +74,7 @@ export const GradeStep: React.FC<GradeStepProps> = ({
           const buddyId = getBuddyForGrade(g.num || g.id);
           const buddyMeta = BUDDY_META[buddyId];
           const isSelected = selectedGradeId === g.id;
+          const cardBorder = isSelected ? cardTokens.primary : cardTokens.surfaceBg;
 
           return (
             <button
@@ -84,7 +85,9 @@ export const GradeStep: React.FC<GradeStepProps> = ({
               style={{
                 backgroundColor: cardTokens.pageBg,
                 color: cardTokens.headingText,
-                borderColor: isSelected ? cardTokens.primary : cardTokens.surfaceBg,
+                borderTopColor: cardBorder,
+                borderLeftColor: cardBorder,
+                borderRightColor: cardBorder,
                 borderBottomColor: cardTokens.primaryEdge,
                 borderRadius: cardTokens.cardRadius,
                 minHeight: '92px'

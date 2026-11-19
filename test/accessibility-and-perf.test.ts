@@ -66,11 +66,22 @@ check('Scenario lines meet >= 16px (text-base) and chunky UI controls avoid bord
     'GradeOnboardingHeader back button must use explicit side border colors with borderBottomColor'
   );
 
-  for (const relPath of ['src/components/ui/ChunkyButton.tsx', 'src/components/ui/OptionCard.tsx']) {
-    const src = fs.readFileSync(path.resolve(relPath), 'utf8');
+  function collectTsxFiles(dir: string): string[] {
+    const out: string[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...collectTsxFiles(full));
+      else if (entry.name.endsWith('.tsx')) out.push(full);
+    }
+    return out;
+  }
+
+  for (const filePath of collectTsxFiles(path.resolve('src/components'))) {
+    const src = fs.readFileSync(filePath, 'utf8');
+    const styleBlockMix = /\{[^{}]*(borderColor\s*:[^}]*borderBottomColor\s*:|borderBottomColor\s*:[^}]*borderColor\s*:)/s;
     assert.ok(
-      !(src.includes('borderColor:') && src.includes('borderBottomColor:')),
-      `${relPath} must avoid mixing shorthand borderColor with borderBottomColor`
+      !styleBlockMix.test(src),
+      `${path.relative(process.cwd(), filePath)} must avoid mixing shorthand borderColor with borderBottomColor in the same style object`
     );
   }
 

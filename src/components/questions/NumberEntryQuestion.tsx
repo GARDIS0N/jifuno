@@ -127,7 +127,9 @@ export const NumberEntryQuestion: React.FC<Props> = ({
                 style={{
                   backgroundColor: isAction ? tokens.selectedBg : tokens.neutralBg,
                   color: isAction ? tokens.selectedText : tokens.neutralText,
-                  borderColor: isAction ? tokens.selectedBorder : tokens.neutralBorder,
+                  borderTopColor: isAction ? tokens.selectedBorder : tokens.neutralBorder,
+                  borderLeftColor: isAction ? tokens.selectedBorder : tokens.neutralBorder,
+                  borderRightColor: isAction ? tokens.selectedBorder : tokens.neutralBorder,
                   borderBottomColor: isAction ? tokens.selectedEdge : tokens.neutralEdge,
                   fontFamily: "'Nunito', sans-serif"
                 }}

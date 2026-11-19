@@ -847,7 +847,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   : { x: [0, -8, 8, -5, 5, 0] }
               }
               transition={{ duration: 0.32 }}
-              className="space-y-4 pb-24 w-full"
+              className="space-y-4 pb-36 w-full"
             >
               {/* Streak banner after 3 correct answers in a row */}
               {solvedCount >= 3 && (
@@ -893,7 +893,7 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               </div>
 
               {/* Question Header: Read Aloud + Single Hint Button with Coin Cost */}
-              <div className="flex items-center justify-between gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={handleReadAloud}
