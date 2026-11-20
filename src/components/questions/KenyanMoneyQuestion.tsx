@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
+import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
   question: Question;
@@ -21,14 +22,14 @@ interface Denomination {
 }
 
 const DENOMINATIONS: Denomination[] = [
-  { value: 1, label: 'KES 1', type: 'COIN', color: 'bg-amber-900/60', textColor: 'text-amber-200', borderColor: 'border-amber-700', icon: '🪙' },
-  { value: 5, label: 'KES 5', type: 'COIN', color: 'bg-yellow-900/60', textColor: 'text-yellow-200', borderColor: 'border-yellow-600', icon: '🪙' },
-  { value: 10, label: 'KES 10', type: 'COIN', color: 'bg-emerald-950', textColor: 'text-emerald-300', borderColor: 'border-emerald-600', icon: '🪙' },
-  { value: 20, label: 'KES 20', type: 'COIN', color: 'bg-teal-950', textColor: 'text-teal-200', borderColor: 'border-teal-500', icon: '🪙' },
-  { value: 50, label: 'KES 50', type: 'NOTE', color: 'bg-emerald-900/80', textColor: 'text-emerald-200', borderColor: 'border-emerald-400', icon: '💵' },
-  { value: 100, label: 'KES 100', type: 'NOTE', color: 'bg-purple-900/80', textColor: 'text-purple-200', borderColor: 'border-purple-400', icon: '💵' },
-  { value: 200, label: 'KES 200', type: 'NOTE', color: 'bg-sky-900/80', textColor: 'text-sky-200', borderColor: 'border-sky-400', icon: '💵' },
-  { value: 500, label: 'KES 500', type: 'NOTE', color: 'bg-green-950', textColor: 'text-green-200', borderColor: 'border-green-400', icon: '💵' }
+  { value: 1, label: 'KES 1', type: 'COIN', color: 'bg-reward-soft', textColor: 'text-reward-soft-text', borderColor: 'border-reward-soft-border', icon: 'COIN' },
+  { value: 5, label: 'KES 5', type: 'COIN', color: 'bg-reward-soft', textColor: 'text-reward-soft-text', borderColor: 'border-reward-soft-border', icon: 'COIN' },
+  { value: 10, label: 'KES 10', type: 'COIN', color: 'bg-success-soft', textColor: 'text-success-soft-text', borderColor: 'border-success-soft-border', icon: 'COIN' },
+  { value: 20, label: 'KES 20', type: 'COIN', color: 'bg-success-soft', textColor: 'text-success-soft-text', borderColor: 'border-success-soft-border', icon: 'COIN' },
+  { value: 50, label: 'KES 50', type: 'NOTE', color: 'bg-primary-soft', textColor: 'text-primary-soft-text', borderColor: 'border-primary-soft-border', icon: '💵' },
+  { value: 100, label: 'KES 100', type: 'NOTE', color: 'bg-primary-soft', textColor: 'text-primary-soft-text', borderColor: 'border-primary-soft-border', icon: '💵' },
+  { value: 200, label: 'KES 200', type: 'NOTE', color: 'bg-primary-soft', textColor: 'text-primary-soft-text', borderColor: 'border-primary-soft-border', icon: '💵' },
+  { value: 500, label: 'KES 500', type: 'NOTE', color: 'bg-success-soft', textColor: 'text-success-soft-text', borderColor: 'border-success-soft-border', icon: '💵' }
 ];
 
 export const KenyanMoneyQuestion: React.FC<Props> = ({
@@ -106,7 +107,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
           <span className="text-[10px] font-black uppercase tracking-wider text-[#6B6488] block">
             Target Amount
           </span>
-          <span className="text-2xl md:text-3xl font-black text-reward mt-1 block">
+          <span className="text-2xl md:text-3xl font-black text-reward-accessible mt-1 block">
             KES {targetAmount}
           </span>
         </div>
@@ -169,7 +170,7 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-card border border-line text-xs font-bold text-foreground hover:border-error hover:bg-error-soft transition-all cursor-pointer group"
                 title="Tap to remove"
               >
-                <span>{val >= 50 ? '💵' : '🪙'}</span>
+                <span>{val >= 50 ? '💵' : <CoinIcon size={14} />}</span>
                 <span>KES {val}</span>
                 <span className="text-muted-foreground group-hover:text-error text-[10px]">✕</span>
               </button>
@@ -192,11 +193,11 @@ export const KenyanMoneyQuestion: React.FC<Props> = ({
               onClick={() => handleAddMoney(denom.value)}
               className={`p-3.5 rounded-2xl border-2 ${denom.borderColor} ${denom.color} flex flex-col items-center justify-center gap-1 transition-all cursor-pointer active:scale-95 hover:brightness-110 min-h-[64px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400`}
             >
-              <span className="text-2xl">{denom.icon}</span>
+              <span className="text-2xl">{denom.type === 'COIN' ? <CoinIcon size={24} /> : denom.icon}</span>
               <span className={`text-sm font-black ${denom.textColor}`}>
                 {denom.label}
               </span>
-              <span className="text-[9px] uppercase tracking-wider text-[#6B6488] font-medium">
+              <span className={`text-[9px] uppercase tracking-wider font-bold ${denom.textColor}`}>
                 {denom.type === 'COIN' ? 'Coin' : 'Note'}
               </span>
             </button>

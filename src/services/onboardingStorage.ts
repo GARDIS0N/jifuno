@@ -38,6 +38,7 @@ export interface AnonymousStudentProgress {
   parentPhone?: string;
   parentPin?: string;
   learnerName?: string;
+  buddyAccessory?: 'none' | 'scarf' | 'cap' | 'sunglasses';
   religiousStream?: 'CRE' | 'IRE' | 'HRE';
 }
 
@@ -59,12 +60,12 @@ const COMPLETED_FLAG_KEY = 'jifuno_onboarding_completed';
 
 export const DEFAULT_ONBOARDING_STATE: OnboardingState = {
   step: 'WELCOME',
-  gradeId: 'grade-4',
+  gradeId: 'grade-3',
   selectedInterests: ['math', 'science'],
   dailyGoalMinutes: 10,
   religiousStream: 'CRE',
   guestProgress: {
-    gradeId: 'grade-4',
+    gradeId: 'grade-3',
     selectedInterests: ['math', 'science'],
     dailyGoalMinutes: 10,
     xp: 0,
@@ -75,6 +76,7 @@ export const DEFAULT_ONBOARDING_STATE: OnboardingState = {
     placementScore: 0,
     placementCompleted: false,
     firstLessonCompleted: false,
+    buddyAccessory: 'none',
     religiousStream: 'CRE'
   },
   hasCompletedOnboarding: false,
@@ -230,6 +232,21 @@ export function setOnboardingLearnerName(learnerName: string): OnboardingState {
     guestProgress: {
       ...current.guestProgress,
       learnerName: learnerName.trim()
+    }
+  });
+}
+
+/**
+ * Stores the chosen buddy accessory during Chapter 2 onboarding.
+ */
+export function setOnboardingBuddyAccessory(
+  accessory: 'none' | 'scarf' | 'cap' | 'sunglasses'
+): OnboardingState {
+  const current = getOnboardingState();
+  return saveOnboardingState({
+    guestProgress: {
+      ...current.guestProgress,
+      buddyAccessory: accessory
     }
   });
 }

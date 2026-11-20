@@ -2,6 +2,8 @@ import {createRoot} from 'react-dom/client';
 import { AppErrorBoundary } from './components/common/AppErrorBoundary.js';
 import { registerServiceWorker } from './serviceWorkerRegistration.js';
 import { initGradeTheme } from './utils/themeManager.js';
+import { ThemeProvider } from './context/ThemeProvider.js';
+import './styles/fonts.css';
 import './index.css';
 
 registerServiceWorker();
@@ -68,7 +70,9 @@ import('./App.js')
   .then(({ default: App }) => {
     root.render(
       <AppErrorBoundary>
-        <App />
+        <ThemeProvider>
+          <App />
+        </ThemeProvider>
       </AppErrorBoundary>
     );
   })

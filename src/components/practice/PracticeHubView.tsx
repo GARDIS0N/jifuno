@@ -77,16 +77,16 @@ export const PracticeHubView: React.FC<Props> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h4 className="text-sm font-black text-foreground">
-                  {language === 'sw' ? 'Mazoezi ya Kupata Mioyo' : 'Heart Refill Practice'}
+                  {language === 'sw' ? 'Mazoezi ya Kujaza Nishati' : 'Buddy Energy Refill'}
                 </h4>
-                <span className="text-[10px] bg-error-soft text-error-soft-text font-bold px-2 py-0.5 rounded-full border border-error-soft-border">
-                  +1 Heart ❤️
+                <span className="text-[10px] bg-reward-soft text-reward-soft-text font-bold px-2 py-0.5 rounded-full border border-reward-soft-border">
+                  +5 Sparks
                 </span>
               </div>
               <p className="text-xs text-muted mt-1 leading-relaxed">
                 {language === 'sw'
-                  ? 'Kamilisha maswali 3 rahisi ya msingi kurejesha moyo 1 na kuendelea na masomo.'
-                  : 'Answer 3 foundational questions correctly to restore 1 learning heart.'}
+                  ? 'Kamilisha maswali 3 rahisi ya marudio kujaza nishati zote 5 za rafiki yako.'
+                  : 'Complete a short 3-question revision mini-lesson to refill all 5 Buddy Energy sparks.'}
               </p>
             </div>
           </div>
@@ -174,7 +174,7 @@ export const PracticeHubView: React.FC<Props> = ({
                   {language === 'sw' ? 'Changamoto ya Siku' : 'Daily Savanna Challenge'}
                 </h4>
                 <span className="text-[10px] bg-primary-soft text-primary-soft-text font-bold px-2 py-0.5 rounded-full border border-primary-soft-border">
-                  +25 XP • +10 Coins
+                  +25 XP • +10 Shilingi
                 </span>
               </div>
               <p className="text-xs text-muted mt-1 leading-relaxed">

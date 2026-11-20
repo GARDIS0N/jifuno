@@ -529,7 +529,7 @@ export const AuthModal: React.FC<Props> = ({
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g. amina@jifuno.ke"
+                placeholder="e.g. parent@example.com"
                 className="w-full bg-app-surface border border-app-line rounded-xl p-3 text-app-text text-xs focus:outline-none focus:border-app-primary"
               />
             </div>

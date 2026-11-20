@@ -5,7 +5,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
 import { Language, getSavedLanguage } from '../../utils/i18n.js';
 import { useGradeUI } from '../../utils/themeManager.js';
-import { StarIcon, BoltIcon, ArrowRightIcon, SparklesIcon } from '../common/JifunoIcons.js';
+import { StarIcon, BoltIcon, ArrowRightIcon, SparklesIcon, CoinIcon } from '../common/JifunoIcons.js';
 
 interface Props {
   mission: Mission;
@@ -94,7 +94,10 @@ export const HeroQuestCard: React.FC<Props> = ({
           <div className="flex items-center gap-3 text-xs font-bold pt-1">
             <span className="text-white/80">Quest Reward:</span>
             <span className="text-white font-black">+{mission.xpReward} XP</span>
-            <span className="text-reward font-black">+{mission.coinReward} Coins 🪙</span>
+            <span className="text-reward font-black inline-flex items-center gap-1">
+              <span>+{mission.coinReward} Coins</span>
+              <CoinIcon size={15} />
+            </span>
           </div>
         </div>
 

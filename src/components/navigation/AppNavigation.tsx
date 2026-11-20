@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { Map, Target, Store, User, Lock, Volume2, VolumeX } from 'lucide-react';
 import { sound } from '../../utils/soundEffects.js';
 import { JifunoLogo } from '../common/JifunoLogo.js';
 import { StudentProfile } from '../../types/cbe.js';
 import { isFeatureUnlocked, getFeatureLockReason } from '../../config/progressiveUnlock.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 
 export type AppTab = 'LEARN' | 'PRACTICE' | 'SHOP' | 'ME';
 
@@ -20,14 +22,14 @@ interface TabItem {
   id: AppTab;
   labelEn: string;
   labelSw: string;
-  icon: string;
+  Icon: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
 }
 
 const TABS: TabItem[] = [
-  { id: 'LEARN', labelEn: 'Learn', labelSw: 'Jifunze', icon: '🗺️' },
-  { id: 'PRACTICE', labelEn: 'Practice', labelSw: 'Mazoezi', icon: '🎯' },
-  { id: 'SHOP', labelEn: 'Dukani', labelSw: 'Dukani', icon: '🏬' },
-  { id: 'ME', labelEn: 'Me', labelSw: 'Mimi', icon: '👤' }
+  { id: 'LEARN', labelEn: 'Learn', labelSw: 'Jifunze', Icon: Map },
+  { id: 'PRACTICE', labelEn: 'Quests', labelSw: 'Kazi', Icon: Target },
+  { id: 'SHOP', labelEn: 'Shop', labelSw: 'Duka', Icon: Store },
+  { id: 'ME', labelEn: 'Me', labelSw: 'Mimi', Icon: User }
 ];
 
 export const AppNavigation: React.FC<Props> = ({
@@ -39,6 +41,8 @@ export const AppNavigation: React.FC<Props> = ({
   onToggleMute
 }) => {
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
+  const gradeUI = useGradeUI();
+  const tokens = getGradeUiTokens(gradeUI.grade);
 
   const handleTabClick = (tab: AppTab) => {
     sound.playClick();
@@ -51,78 +55,78 @@ export const AppNavigation: React.FC<Props> = ({
     onSelectTab(tab);
   };
 
-  const gradeUI = useGradeUI();
-
-  // Grade-Specific Mobile Nav Bar Container Classes
-  const mobileNavContainerClass =
-    gradeUI.isGrade3
-      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-card border-2 border-primary rounded-full px-3 py-1.5 shadow-2xl flex items-center justify-around select-none safe-area-pb'
-      : gradeUI.isGrade4
-      ? 'md:hidden fixed bottom-0 left-0 right-0 z-40 bg-card border-t-2 border-[#00B89C] rounded-t-3xl px-2 py-1.5 shadow-lg flex items-center justify-around select-none safe-area-pb'
-      : gradeUI.isGrade5
-      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#0D0D0D] border-[3px] border-[#0D0D0D] rounded-full px-3 py-1.5 shadow-[5px_5px_0_#0D0D0D] flex items-center justify-around select-none safe-area-pb text-white'
-      : gradeUI.isGrade6
-      ? 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622] border border-[#2D2D3D] rounded-full px-2.5 py-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.35)] flex items-center justify-around select-none safe-area-pb text-white'
-      : 'md:hidden fixed bottom-3 left-4 right-4 z-40 bg-[#161622] border border-[#2D2D3D] rounded-2xl px-3 py-1.5 shadow-xl flex items-center justify-around select-none safe-area-pb text-white';
-
   return (
     <>
       {/* Locked Notification Toast */}
       {lockedNotice && (
-        <div className="fixed top-14 left-1/2 -translate-x-1/2 z-50 bg-card border-2 border-line text-foreground text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 animate-bounce">
-          <span>🔒</span>
+        <div
+          role="status"
+          style={{
+            backgroundColor: tokens.neutralBg,
+            borderColor: tokens.neutralBorder,
+            color: tokens.neutralText
+          }}
+          className="fixed top-14 left-1/2 -translate-x-1/2 z-50 border-2 text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-2xl flex items-center gap-2"
+        >
+          <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{lockedNotice}</span>
         </div>
       )}
 
-      {/* Desktop Left Sidebar (Duolingo Style: >= 768px) */}
-      <aside className="hidden md:flex flex-col justify-between w-64 lg:w-72 bg-card border-r border-border p-5 min-h-screen fixed left-0 top-0 z-40 select-none transition-colors">
+      {/* Desktop Left Sidebar (>= 768px) */}
+      <aside className="hidden md:flex flex-col justify-between w-64 lg:w-72 bg-card border-r-2 border-border p-5 min-h-screen fixed left-0 top-0 z-40 select-none">
         <div className="space-y-7">
-          {/* Brand Logo Header */}
           <div className="flex items-center gap-3 px-3 py-2">
             <JifunoLogo size="md" />
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="text-xl font-black tracking-tight text-foreground">Jifuno</span>
-                <span className="text-[10px] bg-primary/20 text-primary font-bold px-2 py-0.5 rounded-full border border-primary/30">
+                <span className="text-[10px] bg-surface text-primary font-extrabold px-2 py-0.5 rounded-full border border-line">
                   CBC
                 </span>
               </div>
-              <p className="text-[10px] text-primary font-medium">
+              <p className="text-[10px] text-primary font-bold">
                 {language === 'sw' ? 'Jifunze. Cheza. Shinda.' : 'Learn. Play. Level Up.'}
               </p>
             </div>
           </div>
 
-          {/* Nav Items List */}
-          <nav className="space-y-2">
+          <nav className="space-y-2" aria-label="Main Navigation">
             {TABS.map(t => {
               const isActive = currentTab === t.id;
               const isUnlocked = !student || isFeatureUnlocked(t.id, student);
               const label = language === 'sw' ? t.labelSw : t.labelEn;
+              const Icon = t.Icon;
 
               return (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => handleTabClick(t.id)}
-                  className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl font-black text-sm transition-all cursor-pointer text-left border-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  style={
                     isActive
-                      ? 'bg-surface border-primary text-primary shadow-sm scale-[1.02]'
+                      ? {
+                          backgroundColor: tokens.selectedBg,
+                          borderColor: tokens.selectedBorder,
+                          color: tokens.selectedText
+                        }
+                      : undefined
+                  }
+                  className={`w-full min-h-[56px] flex items-center justify-between px-4 py-3 rounded-[16px] font-extrabold text-sm cursor-pointer text-left border-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+                    isActive
+                      ? ''
                       : isUnlocked
-                      ? 'border-transparent text-muted-foreground hover:text-foreground hover:bg-surface-hover'
-                      : 'border-transparent text-muted-foreground/60 opacity-60'
+                      ? 'border-transparent text-muted-foreground hover:text-foreground hover:bg-surface'
+                      : 'border-transparent text-muted-foreground opacity-60'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="text-2xl shrink-0">{t.icon}</span>
-                    <span className="tracking-wide">{label.toUpperCase()}</span>
+                  <div className="flex items-center gap-3.5">
+                    <Icon className="w-5 h-5 shrink-0 stroke-[2.25]" aria-hidden={true} />
+                    <span className="tracking-wide uppercase">{label}</span>
                   </div>
                   {!isUnlocked && (
-                    <span className="text-xs bg-muted text-muted-foreground px-2 py-0.5 rounded-full border border-border">
-                      🔒
-                    </span>
+                    <Lock className="w-4 h-4 shrink-0" aria-hidden="true" />
                   )}
                 </button>
               );
@@ -130,128 +134,70 @@ export const AppNavigation: React.FC<Props> = ({
           </nav>
         </div>
 
-        {/* Sidebar Footer Controls */}
         <div className="space-y-3 pt-4 border-t border-border">
           {onToggleMute && (
             <button
               type="button"
               onClick={onToggleMute}
-              className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl bg-surface border border-border hover:border-primary/50 text-xs font-bold text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+              style={{
+                backgroundColor: tokens.neutralBg,
+                borderColor: tokens.neutralBorder,
+                color: tokens.neutralText
+              }}
+              className="w-full min-h-[44px] flex items-center gap-3 px-4 py-2.5 rounded-xl border-2 hover:brightness-95 text-xs font-extrabold cursor-pointer transition-all"
               title={isMuted ? 'Unmute Sound' : 'Mute Sound'}
             >
-              <span>{isMuted ? '🔇' : '🔊'}</span>
+              {isMuted ? (
+                <VolumeX className="w-4 h-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Volume2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              )}
               <span>{isMuted ? 'Sound Off (Zima)' : 'Sound On (Sauti)'}</span>
             </button>
           )}
 
-          <div className="px-2 text-[10px] text-muted-foreground leading-tight">
+          <div className="px-2 text-[10px] text-muted-foreground font-semibold leading-tight">
             Kenya CBC Grades 3–6 • KICD Aligned
           </div>
         </div>
       </aside>
 
-      {/* Mobile Bottom Tab Bar (< 768px) with Grade Layout Variants */}
+      {/* Mobile Bottom Tab Bar (< 768px): Clean flat bar, SVG icons, grade highlight, 56px min tap targets */}
       <nav
-        className={`${mobileNavContainerClass} transition-colors`}
+        style={{
+          backgroundColor: tokens.neutralBg,
+          borderTopColor: tokens.neutralBorder,
+          fontFamily: "'Nunito', sans-serif"
+        }}
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t-2 px-2 py-1.5 flex items-center justify-around select-none safe-area-pb"
         aria-label="Mobile Navigation"
       >
         {TABS.map(t => {
           const isActive = currentTab === t.id;
           const isUnlocked = !student || isFeatureUnlocked(t.id, student);
           const label = language === 'sw' ? t.labelSw : t.labelEn;
-
-          if (gradeUI.isGrade5) {
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => handleTabClick(t.id)}
-                className={`flex-1 flex flex-col items-center justify-center py-1 px-1.5 rounded-xl transition-all cursor-pointer min-h-[50px] ${
-                  isActive
-                    ? 'bg-[#F5C437] text-[#1A1A1A] font-black border-2 border-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D] translate-y-[-1px]'
-                    : isUnlocked
-                    ? 'text-white/80 hover:text-white font-bold'
-                    : 'text-white/40 opacity-50'
-                }`}
-                aria-label={label}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <div className="w-7 h-6 flex items-center justify-center text-lg relative">
-                  {t.icon}
-                  {!isUnlocked && (
-                    <span className="absolute -top-1 -right-1 text-[9px] bg-red-600 rounded-full">
-                      🔒
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] uppercase font-black tracking-tight truncate max-w-[64px]" style={{ fontFamily: "'Lilita One', 'Rubik', sans-serif" }}>
-                  {label}
-                </span>
-              </button>
-            );
-          }
-
-          if (gradeUI.isGrade6) {
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => handleTabClick(t.id)}
-                className={`flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-full transition-all cursor-pointer min-h-[48px] ${
-                  isActive
-                    ? 'bg-white text-[#161622] font-extrabold shadow-sm'
-                    : isUnlocked
-                    ? 'text-[#B8B8C4] hover:text-white font-medium'
-                    : 'text-[#B8B8C4]/40 opacity-40'
-                }`}
-                aria-label={label}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <div className="w-6 h-5 flex items-center justify-center text-base relative">
-                  {t.icon}
-                  {!isUnlocked && (
-                    <span className="absolute -top-1 -right-1 text-[8px] bg-red-600 rounded-full px-0.5">
-                      🔒
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px] tracking-tight truncate max-w-[64px] font-semibold" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                  {label}
-                </span>
-              </button>
-            );
-          }
+          const Icon = t.Icon;
 
           return (
             <button
               key={t.id}
               type="button"
               onClick={() => handleTabClick(t.id)}
-              className={`flex-1 flex flex-col items-center justify-center py-1.5 px-2 rounded-2xl transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary min-h-[52px] ${
-                isActive
-                  ? 'text-primary font-black'
-                  : isUnlocked
-                  ? 'text-muted-foreground hover:text-foreground font-medium'
-                  : 'text-muted-foreground/60 opacity-60'
-              }`}
+              style={{
+                backgroundColor: isActive ? tokens.primary : 'transparent',
+                color: isActive ? tokens.primaryText : isUnlocked ? tokens.cardMutedText : tokens.disabledText
+              }}
+              className="flex-1 min-h-[56px] flex flex-col items-center justify-center gap-1 py-1.5 px-2 rounded-[14px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring transition-colors"
               aria-label={label}
               aria-current={isActive ? 'page' : undefined}
             >
-              <div
-                className={`w-9 h-8 rounded-xl flex items-center justify-center text-xl transition-all relative ${
-                  isActive
-                    ? 'bg-surface border border-primary/80 -translate-y-0.5 shadow-sm'
-                    : ''
-                }`}
-              >
-                {t.icon}
+              <div className="relative flex items-center justify-center">
+                <Icon className="w-5 h-5 stroke-[2.5]" aria-hidden={true} />
                 {!isUnlocked && (
-                  <span className="absolute -top-1 -right-1 text-[9px] bg-muted rounded-full">
-                    🔒
-                  </span>
+                  <Lock className="w-3 h-3 absolute -top-1 -right-2.5" aria-hidden="true" />
                 )}
               </div>
-              <span className="text-[10px] mt-0.5 tracking-tight truncate max-w-[64px]">
+              <span className="text-[11px] font-extrabold tracking-tight leading-none truncate max-w-[72px]">
                 {label}
               </span>
             </button>

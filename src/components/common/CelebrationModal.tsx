@@ -1,14 +1,15 @@
-import { CrownIcon, TrophyIcon, SparklesIcon, BoltIcon, CoinIcon, ArrowRightIcon } from './JifunoIcons.js';
-import { rewardPopVariants } from '../../motion/motionPresets.js';
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { motion } from 'motion/react';
+import { CrownIcon, TrophyIcon, SparklesIcon, CoinIcon } from './JifunoIcons.js';
 import { sound } from '../../utils/soundEffects.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
 import { Language, getSavedLanguage } from '../../utils/i18n.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { Kasuku } from '../mascot/Kasuku.js';
 import { Mbweha } from '../mascot/Mbweha.js';
+import { ChunkyButton, LessonProgressBar } from '../ui/index.js';
 
 interface Props {
   isOpen: boolean;
@@ -21,6 +22,9 @@ interface Props {
   nextLevelXp?: number;
   currentLevel: number;
   leveledUp?: boolean;
+  accuracyPercent?: number;
+  durationLabel?: string;
+  streakDays?: number;
   language?: Language;
 }
 
@@ -35,10 +39,14 @@ export const CelebrationModal: React.FC<Props> = ({
   nextLevelXp = 650,
   currentLevel,
   leveledUp = false,
+  accuracyPercent,
+  durationLabel,
+  streakDays,
   language = getSavedLanguage()
 }) => {
   const reducedMotion = useReducedMotionPreference();
   const gradeUI = useGradeUI();
+  const tokens = getGradeUiTokens(gradeUI.grade);
 
   useEffect(() => {
     if (isOpen) {
@@ -67,118 +75,164 @@ export const CelebrationModal: React.FC<Props> = ({
   const xpProgress = Math.min(100, Math.round((currentXp / nextLevelXp) * 100));
   const xpNeeded = Math.max(0, nextLevelXp - currentXp);
 
-  const cardBorderClass = gradeUI.isGrade5
-    ? 'border-[3px] border-[#0D0D0D] shadow-[6px_6px_0_#0D0D0D] rounded-[16px]'
-    : gradeUI.isGrade6
-    ? 'border border-[#D6D6E2] shadow-[0_8px_30px_rgba(22,22,34,0.12)] rounded-[18px]'
-    : gradeUI.isGrade4
-    ? 'border-2 border-line shadow-card rounded-card'
-    : 'border-2 border-line shadow-card rounded-card';
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70">
       <motion.div
-        initial={reducedMotion ? {} : { scale: 0.85, opacity: 0 }}
+        initial={reducedMotion ? false : { scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
+        exit={reducedMotion ? undefined : { scale: 0.95, opacity: 0 }}
         transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-        className={`bg-card w-full max-w-md p-6 text-center space-y-5 ${cardBorderClass}`}
+        style={{
+          backgroundColor: tokens.neutralBg,
+          borderColor: tokens.neutralBorder,
+          color: tokens.neutralText
+        }}
+        className="w-full max-w-md p-6 text-center space-y-5 rounded-[24px] border-2 border-b-[6px]"
       >
-        {/* Mascot / Trophy Icon */}
-        <div className="relative inline-block"><div className="absolute inset-0 rounded-full bg-reward/25 blur-xl animate-pulse pointer-events-none" />
+        {/* Big Cheering Mascot / Trophy (no blur or glow) */}
+        <div className="relative inline-flex items-center justify-center">
           {gradeUI.isGrade3 ? (
-            <div className="w-20 h-20 mx-auto flex items-center justify-center">
-              <Kasuku mood="celebrating" size={72} />
-            </div>
+            <Kasuku mood="celebrating" size={88} />
           ) : gradeUI.isGrade4 ? (
-            <div className="w-20 h-20 mx-auto flex items-center justify-center">
-              <Mbweha mood="cheering" size={72} />
-            </div>
+            <Mbweha mood="cheering" size={88} />
           ) : (
-            <div className={`w-20 h-20 mx-auto flex items-center justify-center text-5xl border-2 ${
-              gradeUI.isGrade5
-                ? 'rounded-[14px] bg-reward text-[#0D0D0D] border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]'
-                : 'rounded-2xl bg-surface border-line'
-            }`}>
+            <div
+              style={{
+                backgroundColor: tokens.selectedBg,
+                borderColor: tokens.selectedBorder
+              }}
+              className="w-20 h-20 mx-auto flex items-center justify-center rounded-2xl border-2"
+            >
               {leveledUp ? <CrownIcon size={44} color="#FFB800" /> : <TrophyIcon size={44} color="#FFB800" />}
             </div>
           )}
           {leveledUp && (
-            <span className={`absolute -top-2 -right-2 font-black text-[10px] px-2 py-0.5 rounded-full shadow-lg ${
-              gradeUI.isGrade5
-                ? 'bg-cta text-on-cta border-2 border-[#0D0D0D]'
-                : 'bg-reward text-foreground'
-            }`}>
+            <span
+              style={{
+                backgroundColor: tokens.primary,
+                color: tokens.primaryText
+              }}
+              className="absolute -top-2 -right-3 font-black text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider"
+            >
               LEVEL UP!
             </span>
           )}
         </div>
 
         <div className="space-y-1">
-          <h3 className="text-2xl font-black text-foreground">{title}</h3>
-          <p className="text-xs text-primary font-bold">{subtitle}</p>
+          <h3 className="text-2xl font-black font-display">{title}</h3>
+          <p className="text-xs font-bold" style={{ color: tokens.cardMutedText }}>
+            {subtitle}
+          </p>
         </div>
 
-        {/* Level Up Banner */}
         {leveledUp && (
-          <div className={`p-3 border rounded-2xl text-xs font-bold ${
-            gradeUI.isGrade5
-              ? 'bg-reward border-[2px] border-[#0D0D0D] text-[#0D0D0D] shadow-[2px_2px_0_#0D0D0D]'
-              : 'bg-primary-soft border-primary-soft-border text-primary-soft-text'
-          }`}>
-            <span className="flex items-center justify-center gap-1.5"><SparklesIcon size={16} color="#FFB800" /> <span>You advanced to <strong className="font-black">Level {currentLevel}</strong>! Keep up the brilliant momentum.</span></span>
+          <div
+            style={{
+              backgroundColor: tokens.selectedBg,
+              borderColor: tokens.selectedBorder,
+              color: tokens.selectedText
+            }}
+            className="p-3 border-2 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5"
+          >
+            <SparklesIcon size={16} color="#FFB800" />
+            <span>
+              You advanced to <strong>Level {currentLevel}</strong>!
+            </span>
           </div>
         )}
 
-        {/* Reward Pills */}
-        <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto">
-          <div className={`p-3 bg-surface border-2 border-line ${
-            gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
-          }`}>
-            <span className="text-[10px] text-muted font-bold uppercase block">XP Earned</span>
-            <span className="text-xl font-black text-primary mt-0.5 block">+{xpEarned} XP</span>
+        {typeof streakDays === 'number' && streakDays > 0 && (
+          <div
+            style={{
+              backgroundColor: tokens.correctBg,
+              borderColor: tokens.correctBorder,
+              color: tokens.correctText
+            }}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border-2 text-xs font-black"
+          >
+            <span>🔥</span>
+            <span>
+              {language === 'sw' ? `Mfululizo: Siku ${streakDays}` : `${streakDays}-Day Streak Updated!`}
+            </span>
           </div>
-          <div className={`p-3 bg-reward border-2 border-line ${
-            gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
-          }`}>
-            <span className="text-[10px] text-foreground font-black uppercase block">Coins Earned</span>
-            <span className="text-xl font-black text-foreground mt-0.5 block">+{coinsEarned} Coins</span>
+        )}
+
+        {/* Three Stat Tiles: XP Earned, Accuracy/Coins, Time/Level */}
+        <div className="grid grid-cols-3 gap-2.5">
+          <div
+            style={{ borderColor: tokens.neutralBorder, backgroundColor: tokens.neutralBg }}
+            className="p-3 rounded-2xl border-2 border-b-4 text-center"
+          >
+            <span className="text-[10px] font-extrabold uppercase block" style={{ color: tokens.cardMutedText }}>
+              {language === 'sw' ? 'XP' : 'XP Earned'}
+            </span>
+            <span className="text-lg font-black tabular-nums mt-0.5 block">+{xpEarned}</span>
+          </div>
+
+          <div
+            style={{ borderColor: tokens.neutralBorder, backgroundColor: tokens.neutralBg }}
+            className="p-3 rounded-2xl border-2 border-b-4 text-center"
+          >
+            <span className="text-[10px] font-extrabold uppercase block" style={{ color: tokens.cardMutedText }}>
+              {typeof accuracyPercent === 'number'
+                ? language === 'sw'
+                  ? 'Usahihi'
+                  : 'Accuracy'
+                : language === 'sw'
+                ? 'Sarafu'
+                : 'Coins'}
+            </span>
+            <span className="text-lg font-black tabular-nums mt-0.5 inline-flex items-center justify-center gap-1">
+              {typeof accuracyPercent === 'number' ? (
+                `${accuracyPercent}%`
+              ) : (
+                <>
+                  <span>+{coinsEarned}</span>
+                  <CoinIcon size={16} />
+                </>
+              )}
+            </span>
+          </div>
+
+          <div
+            style={{ borderColor: tokens.neutralBorder, backgroundColor: tokens.neutralBg }}
+            className="p-3 rounded-2xl border-2 border-b-4 text-center"
+          >
+            <span className="text-[10px] font-extrabold uppercase block" style={{ color: tokens.cardMutedText }}>
+              {durationLabel ? (language === 'sw' ? 'Muda' : 'Time') : language === 'sw' ? 'Ngazi' : 'Level'}
+            </span>
+            <span className="text-lg font-black tabular-nums mt-0.5 block">
+              {durationLabel || `L${currentLevel}`}
+            </span>
           </div>
         </div>
 
         {/* Next Goal Progress */}
-        <div className={`bg-surface border border-line p-4 text-left space-y-2 ${
-          gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
-        }`}>
-          <div className="flex items-center justify-between text-xs font-bold text-foreground">
+        <div
+          style={{ borderColor: tokens.neutralBorder }}
+          className="border-2 rounded-2xl p-3.5 text-left space-y-2"
+        >
+          <div className="flex items-center justify-between text-xs font-extrabold">
             <span>Next Goal: Level {currentLevel + 1}</span>
-            <span className="text-primary font-black">{xpNeeded} XP to go</span>
+            <span className="tabular-nums" style={{ color: tokens.cardMutedText }}>
+              {xpNeeded} XP to go
+            </span>
           </div>
-          <div className="w-full bg-card rounded-full h-3 overflow-hidden border border-line">
-            <div
-              className="bg-cta h-full rounded-full transition-all duration-700"
-              style={{ width: `${xpProgress}%` }}
-            />
-          </div>
+          <LessonProgressBar progress={xpProgress} grade={gradeUI.grade} label="Level progress" />
         </div>
 
-        {/* Continue Button */}
-        <button
-          type="button"
+        {/* Full-width ChunkyButton Continue */}
+        <ChunkyButton
+          grade={gradeUI.grade}
+          variant="primary"
           onClick={() => {
             sound.playClick();
             onClose();
           }}
-          className={`w-full py-4 bg-cta hover:opacity-90 text-on-cta font-black text-base transition-all cursor-pointer min-h-[56px] shadow-lg ${
-            gradeUI.isGrade5
-              ? 'rounded-[12px] border-[3px] border-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D]'
-              : gradeUI.isGrade6
-              ? 'rounded-[14px]'
-              : 'rounded-2xl'
-          }`}
         >
           {language === 'sw' ? 'ENDELEA' : 'CONTINUE'}
-        </button>
+        </ChunkyButton>
       </motion.div>
     </div>
   );

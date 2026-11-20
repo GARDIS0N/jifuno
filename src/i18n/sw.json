@@ -1,0 +1,88 @@
+{
+  "_todoReviewKeys": [
+    "lesson.offlineSwAudioOffer",
+    "parent.goalSerious"
+  ],
+  "common": {
+    "appName": "Jifuno CBC",
+    "start": "Anza",
+    "continue": "Endelea",
+    "gotIt": "Nimeelewa",
+    "cancel": "Ghairi",
+    "close": "Funga",
+    "back": "Rudi",
+    "skip": "Ruka",
+    "currencyKsh": "KSh",
+    "shilingiSingular": "Shilingi",
+    "shilingiPlural": "Shilingi",
+    "minuteSingular": "dakika",
+    "minutePlural": "dakika"
+  },
+  "onboarding": {
+    "chapterLabel": "Sura {x} ya 5",
+    "pickGradeTitle": "Chagua darasa lako",
+    "meetBuddyTitle": "Kutana na rafiki yako",
+    "quickCheckTitle": "Uhakiki wa Haraka",
+    "firstLessonTitle": "Somo Lako la Kwanza",
+    "saveProgressTitle": "Hifadhi Maendeleo Yako!",
+    "grownUpHint": "Mtu mzima atajibu swali fupi la hesabu",
+    "saveWithParent": "Hifadhi na Mzazi"
+  },
+  "buddy": {
+    "hello": "Jambo! Mimi ni {name}, rafiki yako wa masomo.",
+    "ready": "Tayari?",
+    "almost": "Karibu upate! Tujifunze pamoja."
+  },
+  "lesson": {
+    "readAloud": "Soma kwa Sauti",
+    "pauseReading": "Simamisha Muda",
+    "resumeReading": "Endelea Kusoma",
+    "stopReading": "Zima Sauti",
+    "speedSlow": "Polepole",
+    "speedNormal": "Kawaida",
+    "speedFast": "Haraka",
+    "hintCost": "Dokezo (1 Shilingi)",
+    "checkAnswer": "KAGUA JIBU",
+    "selectToContinue": "Chagua jibu kisha kagua",
+    "readingPartScenario": "Inasoma muktadha wa hadithi",
+    "readingPartQuestion": "Inasoma swali",
+    "readingPartOption": "Inasoma chaguo {letter}",
+    "offlineSwAudioOffer": "Sauti ya Kiswahili haipo kwenye kifaa; pakua sauti za somo kwa matumizi ya nje ya mtandao."
+  },
+  "feedback": {
+    "correctTitle": "Hongera!",
+    "wrongTitle": "Karibu upate!",
+    "plusXp": "+{xp} XP",
+    "praiseOne": "Umefanya vizuri sana! Endelea hivi!",
+    "praiseTwo": "Safi kabisa! Akili yako inazidi kung'aa!"
+  },
+  "quests": {
+    "tabTitle": "Kazi",
+    "dailyChest": "Kasha la Zawadi la Kila Siku",
+    "openChest": "Fungua Kasha",
+    "weeklyChallenge": "Changamoto za Wiki",
+    "classLeague": "Ligi ya Darasa"
+  },
+  "shop": {
+    "tabTitle": "Duka",
+    "stickerBook": "Kitabu cha Stika",
+    "crew": "Marafiki",
+    "needMore": "Bado Shilingi {amount}",
+    "confirmBuy": "Thibitisha na Shilingi",
+    "equip": "Vaa",
+    "equipped": "Imevaliwa"
+  },
+  "notifications": {
+    "streakAtRisk": "{name} anasema: Soma somo 1 fupi leo usiku kulinda mfululizo wako!",
+    "offlineFriendly": "Unasoma nje ya mtandao — maendeleo yatahifadhiwa mtandao ukirudi."
+  },
+  "parent": {
+    "gateTitle": "Sehemu ya Mzazi / Mlezi Pekee",
+    "dailyGoal": "Lengo la Kila Siku",
+    "goalRelaxed": "Tulivu (Dakika 5)",
+    "goalRegular": "Kawaida (Dakika 10)",
+    "goalSerious": "Bidii Kubwa (Dakika 15)",
+    "downloadData": "Pakua Data ya Mwanafunzi",
+    "deleteData": "Futa Wasifu na Data Zote"
+  }
+}

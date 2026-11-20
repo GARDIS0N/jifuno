@@ -28,18 +28,18 @@ export const OutOfHeartsModal: React.FC<Props> = ({
 
         <div className="space-y-1.5">
           <span className="text-[11px] font-black uppercase tracking-wider text-amber-400">
-            Take a Breather
+            Buddy Needs a Quick Stretch
           </span>
           <h3 className="text-xl font-black text-white">
-            You're Out of Hearts for Now
+            Out of Buddy Energy Sparks
           </h3>
           <p className="text-xs text-gray-300 leading-relaxed max-w-xs mx-auto">
-            Mistakes are proof that you are learning and stretching your brain! Let's get you back into the game:
+            You are never locked out! Play a quick 3-question revision mini-lesson to recharge all 5 sparks:
           </p>
         </div>
 
         <div className="space-y-2.5">
-          {/* Option 1: Quick Review Refill */}
+          {/* Option 1: 3-Question Refill Mini-Lesson */}
           <button
             type="button"
             onClick={() => {
@@ -53,10 +53,10 @@ export const OutOfHeartsModal: React.FC<Props> = ({
             className="btn-breathing-glow w-full p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer"
           >
             <SparklesIcon size={16} color="#0D0D0D" />
-            <span>Quick Review to Refill (+5 Hearts)</span>
+            <span>3-Question Revision Refill (+5 Sparks)</span>
           </button>
 
-          {/* Option 2: Buy hearts in shop */}
+          {/* Option 2: Shop with Shilingi */}
           <button
             type="button"
             onClick={() => {
@@ -67,7 +67,7 @@ export const OutOfHeartsModal: React.FC<Props> = ({
             className="w-full p-3 rounded-2xl bg-slate-950/80 border border-amber-500/40 hover:border-amber-400 text-amber-300 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
           >
             <CoinIcon size={16} />
-            <span>Refill All Hearts in Dukani (40 Coins)</span>
+            <span>Visit Shilingi Shop ({coins} Shilingi)</span>
           </button>
 
           {/* Option 3: Wait / Close */}

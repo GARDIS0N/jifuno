@@ -24,6 +24,7 @@ import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AdminDashboardSkeleton } from '../common/Skeletons.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
+import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
   currentUser?: User | null;
@@ -2022,8 +2023,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                           </td>
                           <td className="p-3 text-slate-300">
                             {u.grade_id ? (
-                              <span className="font-mono text-[11px]">
-                                {u.grade_id} • {u.xp ?? 0} XP • {u.coins ?? 0} 🪙
+                              <span className="font-mono text-[11px] inline-flex items-center gap-1">
+                                <span>{u.grade_id} • {u.xp ?? 0} XP • {u.coins ?? 0}</span>
+                                <CoinIcon size={13} />
                               </span>
                             ) : (
                               <span className="text-slate-500 text-[11px]">—</span>
@@ -2049,7 +2051,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 </div>
               ) : (
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-500 text-xs">
-                  No users found matching your current search/filter criteria.
+                  {userQuery.trim().length > 0 || userRoleFilter !== 'ALL' || userGradeFilter !== 'ALL'
+                    ? 'No users found matching your current search/filter criteria.'
+                    : 'No users yet'}
                 </div>
               )}
 

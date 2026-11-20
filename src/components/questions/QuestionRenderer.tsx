@@ -14,6 +14,8 @@ import { WordBuilderQuestion } from './WordBuilderQuestion.js';
 import { KenyanMoneyQuestion } from './KenyanMoneyQuestion.js';
 import { sound } from '../../utils/soundEffects.js';
 import { Language, getSavedLanguage } from '../../utils/i18n.js';
+import { useGradeUI } from '../../utils/themeManager.js';
+import { ChunkyButton } from '../ui/ChunkyButton.js';
 
 interface Props {
   question: Question;
@@ -21,6 +23,7 @@ interface Props {
   onSelectAnswer: (ans: any) => void;
   onSubmitAnswer?: () => void;
   disabled?: boolean;
+  showResult?: boolean;
   showExplanation?: boolean;
   isCorrect?: boolean;
   attemptId?: string;
@@ -33,11 +36,13 @@ export const QuestionRenderer: React.FC<Props> = ({
   onSelectAnswer,
   onSubmitAnswer,
   disabled = false,
+  showResult = false,
   showExplanation = false,
   isCorrect,
   attemptId,
   language = getSavedLanguage()
 }) => {
+  const gradeUI = useGradeUI();
   const renderQuestionType = () => {
     switch (question.type) {
       case 'MULTIPLE_CHOICE':
@@ -47,6 +52,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            showResult={showResult}
             attemptId={attemptId}
           />
         );
@@ -57,6 +63,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            showResult={showResult}
           />
         );
       case 'MATCHING':
@@ -96,6 +103,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            showResult={showResult}
             attemptId={attemptId}
           />
         );
@@ -121,6 +129,7 @@ export const QuestionRenderer: React.FC<Props> = ({
               selectedAnswer={selectedAnswer}
               onSelectAnswer={onSelectAnswer}
               disabled={disabled}
+              showResult={showResult}
               attemptId={attemptId}
             />
           );
@@ -131,6 +140,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            showResult={showResult}
           />
         );
       }
@@ -141,6 +151,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            showResult={showResult}
             attemptId={attemptId}
           />
         );
@@ -151,6 +162,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            showResult={showResult}
             attemptId={attemptId}
           />
         );
@@ -180,6 +192,7 @@ export const QuestionRenderer: React.FC<Props> = ({
             selectedAnswer={selectedAnswer}
             onSelectAnswer={onSelectAnswer}
             disabled={disabled}
+            showResult={showResult}
             attemptId={attemptId}
           />
         );
@@ -231,18 +244,17 @@ export const QuestionRenderer: React.FC<Props> = ({
       {/* Submit Action */}
       {!showExplanation && onSubmitAnswer && (
         <div className="pt-2">
-          <button
-            type="button"
+          <ChunkyButton
+            grade={gradeUI.grade}
+            variant={disabled || !hasAnswer ? 'disabled' : 'primary'}
             disabled={disabled || !hasAnswer}
             onClick={() => {
               sound.playClick();
               onSubmitAnswer();
             }}
-            className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm tracking-wide transition-all shadow-lg shadow-emerald-500/25 active:scale-[0.98] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-[56px]"
           >
-            <span>{language === 'sw' ? 'WASILISHA JIBU' : 'CHECK ANSWER'}</span>
-            <span>➔</span>
-          </button>
+            {language === 'sw' ? 'WASILISHA JIBU' : 'CHECK ANSWER'}
+          </ChunkyButton>
         </div>
       )}
     </div>

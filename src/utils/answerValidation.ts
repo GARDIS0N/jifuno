@@ -343,6 +343,18 @@ export function evaluateAnswer(rawQ: Question, selectedAnswer: any): boolean {
 }
 
 /**
+ * Resolves the option ID that represents the correct answer for option-based questions,
+ * including TRUE_FALSE questions where options use 'opt-true' and 'opt-false'.
+ */
+export function getCorrectOptionId(question?: Question | null): string | undefined {
+  if (!question) return undefined;
+  if (question.type === 'TRUE_FALSE') {
+    return question.correctBoolean ? 'opt-true' : 'opt-false';
+  }
+  return question.correctOptionId;
+}
+
+/**
  * Resolves the real, human-readable correct answer text for feedback display.
  * Never returns generic placeholders like "Correct option".
  */

@@ -7,19 +7,22 @@ import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
 import { useGradeUI } from '../../utils/themeManager.js';
+import { OptionCard, OptionCardState } from '../ui/OptionCard.js';
 
 interface Props {
   question: Question;
   selectedAnswer: boolean | null;
   onSelectAnswer: (answer: boolean) => void;
   disabled?: boolean;
+  showResult?: boolean;
 }
 
 export const TrueFalseQuestion: React.FC<Props> = ({
   question,
   selectedAnswer,
   onSelectAnswer,
-  disabled
+  disabled,
+  showResult = false
 }) => {
   const reducedMotion = useReducedMotionPreference();
   const gradeUI = useGradeUI();
@@ -28,19 +31,21 @@ export const TrueFalseQuestion: React.FC<Props> = ({
     question.id?.includes('-kisw-')
   );
 
-  const cardBorderClass = gradeUI.isGrade5
-    ? 'rounded-[14px] border-[3px] border-[#0D0D0D]'
-    : gradeUI.isGrade6
-    ? 'rounded-[16px] border border-line'
-    : 'rounded-2xl border-2 border-line';
+  const getCardState = (value: boolean): OptionCardState => {
+    const isSelected = selectedAnswer === value;
+    if (showResult) {
+      if (question.correctBoolean === value) return 'correct';
+      if (isSelected) return 'wrong';
+      return 'default';
+    }
+    return isSelected ? 'selected' : 'default';
+  };
 
   return (
     <div className="w-full space-y-4">
       {question.storyScenario && (
-        <div className={`bg-card border-2 border-line p-3.5 text-sm text-foreground flex items-start gap-2.5 shadow-sm ${
-          gradeUI.isGrade5 ? 'rounded-[12px] border-[2px] border-[#0D0D0D]' : 'rounded-2xl'
-        }`}>
-          <span className="text-base shrink-0">📖</span>
+        <div className="bg-card border-2 border-line rounded-2xl p-4 text-base text-foreground font-semibold flex items-start gap-2.5">
+          <span className="text-base shrink-0" aria-hidden="true">📖</span>
           <span>{question.storyScenario}</span>
         </div>
       )}
@@ -49,60 +54,50 @@ export const TrueFalseQuestion: React.FC<Props> = ({
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
-      <motion.div variants={staggerContainerVariants} initial="hidden" animate="show" custom={reducedMotion} className="grid grid-cols-2 gap-4 pt-4">
-        {/* TRUE / KWELI Button */}
-        <motion.button
-          type="button"
-          variants={staggerItemVariants}
-          custom={reducedMotion}
-          whileTap={reducedMotion ? {} : { scale: 0.96 }}
-          disabled={disabled}
-          onClick={() => {
-            sound.playClick();
-            onSelectAnswer(true);
-          }}
-          className={`flex flex-col items-center justify-center p-6 transition-all transform active:scale-98 min-h-[96px] ${cardBorderClass} ${
-            gradeUI.isGrade5
-              ? selectedAnswer === true
-                ? 'bg-[#00B24C] text-white shadow-[3px_3px_0_#0D0D0D] ring-2 ring-[#0D0D0D]'
-                : 'bg-white text-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] hover:bg-surface'
-              : selectedAnswer === true
-              ? 'border-success bg-success text-white shadow-xl ring-2 ring-success'
-              : 'border-line bg-card text-foreground hover:border-success hover:bg-surface shadow-sm'
-          } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
-        >
-          <CheckIcon size={32} color="#10B981" className="mb-1.5" />
-          <span className="text-xl font-black tracking-wide">
-            {isKiswahili ? 'KWELI' : 'TRUE'}
-          </span>
-        </motion.button>
+      <motion.div
+        variants={staggerContainerVariants}
+        initial="hidden"
+        animate="show"
+        custom={reducedMotion}
+        className="grid grid-cols-2 gap-3.5 pt-2"
+      >
+        {/* TRUE / KWELI OptionCard */}
+        <motion.div variants={staggerItemVariants} custom={reducedMotion}>
+          <OptionCard
+            grade={gradeUI.grade}
+            state={getCardState(true)}
+            disabled={disabled}
+            leading={<CheckIcon size={20} color="#00A84F" />}
+            onClick={() => {
+              sound.playClick();
+              onSelectAnswer(true);
+            }}
+            className="min-h-[76px]"
+          >
+            <span className="text-lg font-black tracking-wide whitespace-nowrap">
+              {isKiswahili ? 'KWELI' : 'TRUE'}
+            </span>
+          </OptionCard>
+        </motion.div>
 
-        {/* FALSE / SI KWELI Button */}
-        <motion.button
-          type="button"
-          variants={staggerItemVariants}
-          custom={reducedMotion}
-          whileTap={reducedMotion ? {} : { scale: 0.96 }}
-          disabled={disabled}
-          onClick={() => {
-            sound.playClick();
-            onSelectAnswer(false);
-          }}
-          className={`flex flex-col items-center justify-center p-6 transition-all transform active:scale-98 min-h-[96px] ${cardBorderClass} ${
-            gradeUI.isGrade5
-              ? selectedAnswer === false
-                ? 'bg-[#FF3B1F] text-white shadow-[3px_3px_0_#0D0D0D] ring-2 ring-[#0D0D0D]'
-                : 'bg-white text-[#0D0D0D] shadow-[4px_4px_0_#0D0D0D] hover:bg-surface'
-              : selectedAnswer === false
-              ? 'border-error bg-error text-white shadow-xl ring-2 ring-error'
-              : 'border-line bg-card text-foreground hover:border-error hover:bg-surface shadow-sm'
-          } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
-        >
-          <CloseIcon size={32} color="#EF4444" strokeWidth={3} className="mb-1.5" />
-          <span className="text-xl font-black tracking-wide">
-            {isKiswahili ? 'SI KWELI' : 'FALSE'}
-          </span>
-        </motion.button>
+        {/* FALSE / SI KWELI OptionCard */}
+        <motion.div variants={staggerItemVariants} custom={reducedMotion}>
+          <OptionCard
+            grade={gradeUI.grade}
+            state={getCardState(false)}
+            disabled={disabled}
+            leading={<CloseIcon size={20} color="#B45309" strokeWidth={3} />}
+            onClick={() => {
+              sound.playClick();
+              onSelectAnswer(false);
+            }}
+            className="min-h-[76px]"
+          >
+            <span className="text-lg font-black tracking-wide whitespace-nowrap">
+              {isKiswahili ? 'SI KWELI' : 'FALSE'}
+            </span>
+          </OptionCard>
+        </motion.div>
       </motion.div>
     </div>
   );

@@ -66,48 +66,50 @@ export const LoginPage: React.FC<Props> = ({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  const demoAccounts = [
-    {
-      role: 'STUDENT' as UserRole,
-      title: 'Student / Learner',
-      name: 'Amina Kiprono',
-      email: 'amina@jifuno.ke',
-      tag: 'Grade 4 • Nakuru',
-      icon: '🐆',
-      stats: '420 XP • Level 3 • 5 Hearts',
-      badgeColor: 'border-app-line bg-app-surface text-app-text'
-    },
-    {
-      role: 'PARENT' as UserRole,
-      title: 'Parent Portal',
-      name: 'Mama Amina (Grace)',
-      email: 'parent@jifuno.ke',
-      tag: 'Parent of Amina',
-      icon: '🦉',
-      stats: 'Competencies & Screen Time',
-      badgeColor: 'border-app-line bg-app-surface text-app-text'
-    },
-    {
-      role: 'TEACHER' as UserRole,
-      title: 'Teacher Portal',
-      name: 'Mwalimu Ochieng',
-      email: 'teacher@jifuno.ke',
-      tag: 'Simba Primary • Grade 4',
-      icon: '🦁',
-      stats: 'Assign Missions & Class Mastery',
-      badgeColor: 'border-app-line bg-app-surface text-app-text'
-    },
-    {
-      role: 'ADMIN' as UserRole,
-      title: 'Curriculum Admin',
-      name: 'Wanjala Wafula',
-      email: 'admin@jifuno.ke',
-      tag: 'KICD / CBE Standards',
-      icon: '🦅',
-      stats: 'Question Bank & Moderation',
-      badgeColor: 'border-app-line bg-app-surface text-app-text'
-    }
-  ];
+  const demoAccounts = DEMO_MODE_ENABLED
+    ? [
+        {
+          role: 'STUDENT' as UserRole,
+          title: 'Student / Learner',
+          name: 'Amina Kiprono',
+          email: 'amina@jifuno.ke',
+          tag: 'Grade 4 • Nakuru',
+          icon: '🐆',
+          stats: '420 XP • Level 3 • 5 Hearts',
+          badgeColor: 'border-app-line bg-app-surface text-app-text'
+        },
+        {
+          role: 'PARENT' as UserRole,
+          title: 'Parent Portal',
+          name: 'Mama Amina (Grace)',
+          email: 'parent@jifuno.ke',
+          tag: 'Parent of Amina',
+          icon: '🦉',
+          stats: 'Competencies & Screen Time',
+          badgeColor: 'border-app-line bg-app-surface text-app-text'
+        },
+        {
+          role: 'TEACHER' as UserRole,
+          title: 'Teacher Portal',
+          name: 'Mwalimu Ochieng',
+          email: 'teacher@jifuno.ke',
+          tag: 'Simba Primary • Grade 4',
+          icon: '🦁',
+          stats: 'Assign Missions & Class Mastery',
+          badgeColor: 'border-app-line bg-app-surface text-app-text'
+        },
+        {
+          role: 'ADMIN' as UserRole,
+          title: 'Curriculum Admin',
+          name: 'Wanjala Wafula',
+          email: 'admin@jifuno.ke',
+          tag: 'KICD / CBE Standards',
+          icon: '🦅',
+          stats: 'Question Bank & Moderation',
+          badgeColor: 'border-app-line bg-app-surface text-app-text'
+        }
+      ]
+    : [];
 
   const handleDemoLogin = async (targetRole: UserRole) => {
     try {

@@ -21,6 +21,7 @@ import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
 import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
+import { OfflineBanner } from './components/common/OfflineBanner.js';
 import { pageTransitionVariants } from './motion/motionPresets.js';
 import { useReducedMotionPreference } from './utils/motion.js';
 import { ParentFamilyIcon, LockIcon, SparklesIcon, SpeakerIcon, SpeakerMuteIcon, CloseIcon } from './components/common/JifunoIcons.js';
@@ -39,6 +40,15 @@ const DuolingoLessonModal = React.lazy(() =>
 );
 const CharacterGalleryModal = React.lazy(() =>
   import('./components/dev/CharacterGalleryModal.js').then(m => ({ default: m.CharacterGalleryModal }))
+);
+const UiComponentShowcase = React.lazy(() =>
+  import('./components/dev/UiComponentShowcase.js').then(m => ({ default: m.UiComponentShowcase }))
+);
+const DevThemesScreen = React.lazy(() =>
+  import('./components/dev/DevThemesScreen.js').then(m => ({ default: m.DevThemesScreen }))
+);
+const DevBuddiesScreen = React.lazy(() =>
+  import('./components/dev/DevBuddiesScreen.js').then(m => ({ default: m.DevBuddiesScreen }))
 );
 
 import {
@@ -84,6 +94,27 @@ function applyOnboardingReplayParam(): void {
 }
 applyOnboardingReplayParam();
 
+function isDevUiShowcaseRoute(): boolean {
+  if (typeof window === 'undefined' || !DEMO_MODE_ENABLED) return false;
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return path === '/dev/ui' || path.startsWith('/dev/ui/') || params.get('dev-ui') === '1';
+}
+
+function isDevThemesRoute(): boolean {
+  if (typeof window === 'undefined' || !DEMO_MODE_ENABLED) return false;
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return path === '/dev/themes' || path.startsWith('/dev/themes/') || params.get('dev-themes') === '1';
+}
+
+function isDevBuddiesRoute(): boolean {
+  if (typeof window === 'undefined' || !DEMO_MODE_ENABLED) return false;
+  const path = window.location.pathname.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return path === '/dev/buddies' || path.startsWith('/dev/buddies/') || params.get('dev-buddies') === '1';
+}
+
 function getInitialLegalDoc(): 'privacy' | 'terms' | 'delete-account' | null {
   if (typeof window === 'undefined') return null;
   const path = window.location.pathname.toLowerCase();
@@ -105,57 +136,65 @@ const getPersistedHearts = (fallback = 5): number => {
   return fallback;
 };
 
-const DEFAULT_STUDENT_USER: User = {
-  id: 'user-student-amina',
-  name: 'Amina Kiprono',
-  email: 'amina@jifuno.ke',
-  role: 'STUDENT',
-  avatar: 'cheetah',
-  createdAt: '2026-09-01T08:00:00Z',
-  studentProfileId: 'student-amina-01'
-};
+const DEFAULT_STUDENT_USER: User = DEMO_MODE_ENABLED
+  ? {
+      id: 'user-student-amina',
+      name: 'Amina Kiprono',
+      email: 'amina@jifuno.ke',
+      role: 'STUDENT',
+      avatar: 'cheetah',
+      createdAt: '2026-09-01T08:00:00Z',
+      studentProfileId: 'student-amina-01'
+    }
+  : ({} as User);
 
-const DEFAULT_STUDENT_PROFILE: StudentProfile = {
-  id: 'student-amina-01',
-  userId: 'user-student-amina',
-  fullName: 'Amina Kiprono',
-  gradeId: 'grade-4',
-  schoolName: 'Simba Primary Academy',
-  county: 'Nakuru',
-  avatar: 'cheetah',
-  level: 3,
-  xp: 420,
-  coins: 185,
-  hearts: getPersistedHearts(5),
-  maxHearts: 5,
-  streakDays: 5,
-  lastActiveDate: new Date().toISOString().split('T')[0],
-  streakFrozen: false,
-  unlockedWorldIds: ['world-math-kingdom', 'world-science-lab', 'world-word-quest'],
-  completedMissionIds: ['mission-01-seedlings'],
-  badges: ['badge-seedling-starter'],
-  equippedTitle: 'Savanna Explorer',
-  parentUserId: 'user-parent-mama',
-  classId: 'class-g4-simba'
-};
+const DEFAULT_STUDENT_PROFILE: StudentProfile = DEMO_MODE_ENABLED
+  ? {
+      id: 'student-amina-01',
+      userId: 'user-student-amina',
+      fullName: 'Amina Kiprono',
+      gradeId: 'grade-4',
+      schoolName: 'Simba Primary Academy',
+      county: 'Nakuru',
+      avatar: 'cheetah',
+      level: 3,
+      xp: 420,
+      coins: 185,
+      hearts: getPersistedHearts(5),
+      maxHearts: 5,
+      streakDays: 5,
+      lastActiveDate: new Date().toISOString().split('T')[0],
+      streakFrozen: false,
+      unlockedWorldIds: ['world-math-kingdom', 'world-science-lab', 'world-word-quest'],
+      completedMissionIds: ['mission-01-seedlings'],
+      badges: ['badge-seedling-starter'],
+      equippedTitle: 'Savanna Explorer',
+      parentUserId: 'user-parent-mama',
+      classId: 'class-g4-simba'
+    }
+  : ({} as StudentProfile);
 
-const DEFAULT_PARENT_USER: User = {
-  id: 'user-parent-mama',
-  name: 'Mama Zawadi (Parent)',
-  email: 'parent@jifuno.ke',
-  role: 'PARENT',
-  avatar: 'elephant',
-  createdAt: '2026-09-01T08:00:00Z'
-};
+const DEFAULT_PARENT_USER: User = DEMO_MODE_ENABLED
+  ? {
+      id: 'user-parent-mama',
+      name: 'Mama Zawadi (Parent)',
+      email: 'parent@jifuno.ke',
+      role: 'PARENT',
+      avatar: 'elephant',
+      createdAt: '2026-09-01T08:00:00Z'
+    }
+  : ({} as User);
 
-const DEFAULT_ADMIN_USER: User = {
-  id: 'user-admin-demo',
-  name: 'Kibet Kemboi (Admin)',
-  email: 'admin@jifuno.ke',
-  role: 'ADMIN',
-  avatar: 'eagle',
-  createdAt: '2026-09-01T08:00:00Z'
-};
+const DEFAULT_ADMIN_USER: User = DEMO_MODE_ENABLED
+  ? {
+      id: 'user-admin-demo',
+      name: 'Kibet Kemboi (Admin)',
+      email: 'admin@jifuno.ke',
+      role: 'ADMIN',
+      avatar: 'eagle',
+      createdAt: '2026-09-01T08:00:00Z'
+    }
+  : ({} as User);
 
 export function isVisitingAdminLoginRoute(): boolean {
   if (typeof window === 'undefined') return false;
@@ -303,7 +342,7 @@ export function App() {
       const override = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
       if (override === 'PARENT') return DEFAULT_PARENT_USER;
       if (override === 'ADMIN') return DEFAULT_ADMIN_USER;
-      if (override === 'TEACHER') return {
+      if (DEMO_MODE_ENABLED && override === 'TEACHER') return {
         id: 'user-teacher-demo',
         name: 'Mwalimu Otieno',
         email: 'teacher@jifuno.ke',
@@ -496,7 +535,7 @@ export function App() {
               if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
                 const adminUser: User = {
                   id: session.user.id,
-                  email: session.user.email || 'admin@jifuno.ke',
+                  email: session.user.email || '',
                   name: session.user.user_metadata?.name || 'Administrator',
                   role: 'ADMIN',
                   avatar: 'eagle',
@@ -585,7 +624,7 @@ export function App() {
           if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
             const adminUser: User = {
               id: session.user.id,
-              email: session.user.email || 'admin@jifuno.ke',
+              email: session.user.email || '',
               name: session.user.user_metadata?.name || 'Administrator',
               role: 'ADMIN',
               avatar: 'eagle',
@@ -608,7 +647,7 @@ export function App() {
 
       // Check role override (e.g. ?role=parent, ?role=admin, #parent, #admin, /parent, /admin)
       const roleOverride = DEMO_MODE_ENABLED ? getInitialRoleOverride() : null;
-      if (roleOverride) {
+      if (DEMO_MODE_ENABLED && roleOverride) {
         if (roleOverride === 'PARENT') {
           setCurrentUser(DEFAULT_PARENT_USER);
         } else if (roleOverride === 'ADMIN') {
@@ -645,7 +684,7 @@ export function App() {
         if (roleInfo && roleInfo.role !== null && roleInfo.userId === session.user.id) {
           const adminUser: User = {
             id: session.user.id,
-            email: session.user.email || 'admin@jifuno.ke',
+            email: session.user.email || '',
             name: session.user.user_metadata?.name || 'Administrator',
             role: 'ADMIN',
             avatar: 'eagle',
@@ -857,6 +896,30 @@ export function App() {
   };
 
   // 0. Public Legal Pages (/privacy, /terms) - readable without logging in
+  if (isDevBuddiesRoute()) {
+    return (
+      <React.Suspense fallback={<HomeSkeleton />}>
+        <DevBuddiesScreen />
+      </React.Suspense>
+    );
+  }
+
+  if (isDevThemesRoute()) {
+    return (
+      <React.Suspense fallback={<HomeSkeleton />}>
+        <DevThemesScreen />
+      </React.Suspense>
+    );
+  }
+
+  if (isDevUiShowcaseRoute()) {
+    return (
+      <React.Suspense fallback={<HomeSkeleton />}>
+        <UiComponentShowcase />
+      </React.Suspense>
+    );
+  }
+
   if (legalDoc) {
     return (
       <LegalPage
@@ -959,7 +1022,7 @@ export function App() {
             <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
           {DEMO_MODE_ENABLED && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -981,6 +1044,25 @@ export function App() {
                 className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
               >
                 <LockIcon size={14} className="mr-1.5 inline text-amber-300" /> Admin Dashboard
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  resetOnboarding();
+                  clearPersistedUserProfile();
+                  try {
+                    sessionStorage.removeItem('jifuno_guest_mode');
+                  } catch {}
+                  setCurrentUser(null);
+                  setStudentProfile(null);
+                  setSelectedGradeId('grade-3');
+                  applyGradeTheme('grade-3');
+                  setCurrentView('ONBOARDING');
+                }}
+                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+              >
+                New Learner Onboarding
               </button>
               <button
                 type="button"
@@ -1021,7 +1103,7 @@ export function App() {
             <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded">CBC</span>
           </div>
           {DEMO_MODE_ENABLED && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
@@ -1043,6 +1125,25 @@ export function App() {
                 className="px-2.5 py-1 bg-amber-950 border border-amber-600 rounded-xl text-amber-200 font-bold hover:bg-amber-900 cursor-pointer transition-all"
               >
                 <LockIcon size={14} className="mr-1.5 inline text-amber-300" /> Admin Dashboard
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  resetOnboarding();
+                  clearPersistedUserProfile();
+                  try {
+                    sessionStorage.removeItem('jifuno_guest_mode');
+                  } catch {}
+                  setCurrentUser(null);
+                  setStudentProfile(null);
+                  setSelectedGradeId('grade-3');
+                  applyGradeTheme('grade-3');
+                  setCurrentView('ONBOARDING');
+                }}
+                className="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 font-bold hover:bg-slate-700 cursor-pointer transition-all"
+              >
+                New Learner Onboarding
               </button>
               <button
                 type="button"
@@ -1519,6 +1620,8 @@ export function App() {
           />
         </React.Suspense>
       )}
+      {/* Friendly Offline Status Banner (Prompt 23) */}
+      <OfflineBanner language={uiLanguage} />
     </div>
   );
 }

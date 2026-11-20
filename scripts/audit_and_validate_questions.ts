@@ -17,6 +17,10 @@ import path from 'path';
 const DB_PATH = path.join(process.cwd(), 'data', 'cbe_database.json');
 
 import { validateQuestion, repairMatchingQuestion } from '../src/utils/questionValidator.js';
+import { grade3Curriculum } from '../src/data/curriculum/grades/grade3.js';
+import { grade4Curriculum } from '../src/data/curriculum/grades/grade4.js';
+import { grade5Curriculum } from '../src/data/curriculum/grades/grade5.js';
+import { grade6Curriculum } from '../src/data/curriculum/grades/grade6.js';
 
 export interface AuditIssue {
   id: string;
@@ -25,7 +29,263 @@ export interface AuditIssue {
   error: string;
 }
 
+export interface ArithmeticKeyIssue {
+  source: string;
+  id: string;
+  prompt: string;
+  storedAnswer: string;
+  realAnswer: string;
+  reason: string;
+}
+
 export { validateQuestion, repairMatchingQuestion };
+
+function unwrapLocalizedText(val: any): string {
+  if (typeof val === 'string') return val;
+  if (val && typeof val === 'object') {
+    return String(val.en || val.sw || '');
+  }
+  return '';
+}
+
+function parseNumericToken(raw: string): number {
+  return Number(raw.replace(/,/g, '').trim());
+}
+
+function computeSimpleOp(a: number, op: string, b: number): number | null {
+  switch (op) {
+    case '+':
+      return a + b;
+    case '-':
+    case '−':
+      return a - b;
+    case '*':
+    case 'x':
+    case 'X':
+    case '×':
+      return a * b;
+    case '/':
+    case '÷':
+      return b === 0 ? null : a / b;
+    default:
+      return null;
+  }
+}
+
+function numbersClose(a: number, b: number): boolean {
+  return Math.abs(a - b) < 1e-6;
+}
+
+/**
+ * Inspects a question for:
+ * 1. Simple arithmetic statement/question answer-key mismatches (+ - x /):
+ *    - True/False: e.g. "True or False: 156 + 127 = 283"
+ *    - Multiple Choice / Number Entry: e.g. "What is 320 + 140?", "Calculate: 8 × 10 = ?", "Work out: 114 + 52"
+ * 2. Multiple choice duplicate option texts.
+ * 3. Multiple choice missing/dangling correctOptionId.
+ */
+export function auditArithmeticAndOptionsForQuestion(q: any, source: string): ArithmeticKeyIssue[] {
+  const issues: ArithmeticKeyIssue[] = [];
+  const prompt = unwrapLocalizedText(q.prompt).trim();
+  const qType = String(q.type || '').toUpperCase();
+  const isChoice =
+    qType === 'MULTIPLE_CHOICE' ||
+    qType === 'SCENARIO' ||
+    qType === 'READING_COMPREHENSION' ||
+    qType === 'LISTEN_CHOOSE';
+
+  // Check duplicate options & valid correctOptionId for choice questions
+  // Note: Compare exact trimmed option text (case-sensitive) so intentional
+  // capitalization questions ("Kenya" vs "kenya" vs "KENYA") are not falsely flagged.
+  if (isChoice && Array.isArray(q.options) && q.options.length > 0) {
+    const seenTexts = new Map<string, string>();
+    for (const opt of q.options) {
+      const exactText = unwrapLocalizedText(opt?.text).trim();
+      if (!exactText) continue;
+      if (seenTexts.has(exactText)) {
+        issues.push({
+          source,
+          id: q.id,
+          prompt,
+          storedAnswer: exactText,
+          realAnswer: 'unique option texts',
+          reason: `Duplicate option text "${exactText}" in options ${seenTexts.get(exactText)} and ${opt.id}`
+        });
+      } else {
+        seenTexts.set(exactText, String(opt.id));
+      }
+    }
+
+    const correctId = q.correctOptionId ?? q.answer;
+    if (!correctId || !q.options.some((o: any) => o.id === correctId)) {
+      issues.push({
+        source,
+        id: q.id,
+        prompt,
+        storedAnswer: String(correctId ?? '<missing>'),
+        realAnswer: `one of [${q.options.map((o: any) => o.id).join(', ')}]`,
+        reason: 'correctOptionId does not exist in options'
+      });
+    }
+  }
+
+  // Skip prompts with fractions like 3/4 + 1/4 or decimals/words that aren't simple binary arithmetic
+  if (!prompt) return issues;
+
+  // Case A: True/False arithmetic equation: "True or False: 156 + 127 = 283."
+  if (qType === 'TRUE_FALSE') {
+    const eqMatch = prompt.match(
+      /^(?:True\s+or\s+False\s*:\s*|Kweli\s+au\s+Si\s+Kweli\s*:\s*)?(\d[\d,]*(?:\.\d+)?)\s*([+\-−×xX*÷/])\s*(\d[\d,]*(?:\.\d+)?)\s*=\s*(\d[\d,]*(?:\.\d+)?)\s*\.?$/i
+    );
+    if (eqMatch) {
+      const a = parseNumericToken(eqMatch[1]);
+      const op = eqMatch[2];
+      const b = parseNumericToken(eqMatch[3]);
+      const claimed = parseNumericToken(eqMatch[4]);
+      const computed = computeSimpleOp(a, op, b);
+      if (computed !== null) {
+        const expectedBool = numbersClose(computed, claimed);
+        const storedBool =
+          typeof q.correctBoolean === 'boolean'
+            ? q.correctBoolean
+            : typeof q.answer === 'boolean'
+            ? q.answer
+            : null;
+        if (storedBool !== null && storedBool !== expectedBool) {
+          issues.push({
+            source,
+            id: q.id,
+            prompt,
+            storedAnswer: String(storedBool),
+            realAnswer: `${expectedBool} (${a} ${op} ${b} = ${computed})`,
+            reason: 'True/False arithmetic answer key mismatch'
+          });
+        }
+      }
+    }
+    return issues;
+  }
+
+  // Case B: Simple arithmetic question for MULTIPLE_CHOICE or NUMBER_ENTRY / NUMBER_INPUT
+  const isNumericType = qType === 'NUMBER_ENTRY' || qType === 'NUMBER_INPUT';
+  if (qType === 'MULTIPLE_CHOICE' || isNumericType) {
+    // Only match pure simple arithmetic prompts like:
+    // "What is 320 + 140?", "Work out: 114 + 52", "Calculate: 8 × 10 = ?", "Solve: 814 - 459 = ?", "Find: 24 ÷ 6"
+    const exprMatch = prompt.match(
+      /^(?:What\s+is|Work\s+out:?|Calculate:?|Solve:?|Compute:?|Find(?:\s+the\s+(?:sum|difference|product|quotient)\s+of)?:?|Subtract(?:\s+across\s+zeros)?:?|Add:?|Multiply:?|Divide:?|Tafuta\s+jumla\s+ya:?)\s*(\d[\d,]*(?:\.\d+)?)\s*([+\-−×xX*÷/])\s*(\d[\d,]*(?:\.\d+)?)\s*(?:=\s*\?)?[?.!]?$/i
+    );
+    if (exprMatch) {
+      const a = parseNumericToken(exprMatch[1]);
+      const op = exprMatch[2];
+      const b = parseNumericToken(exprMatch[3]);
+      const computed = computeSimpleOp(a, op, b);
+      if (computed !== null) {
+        if (qType === 'MULTIPLE_CHOICE' && Array.isArray(q.options)) {
+          const correctId = q.correctOptionId ?? q.answer;
+          const correctOpt = q.options.find((o: any) => o.id === correctId);
+          if (correctOpt) {
+            const optText = unwrapLocalizedText(correctOpt.text).trim();
+            // Only compare when the option text is purely a number (with optional commas)
+            if (/^-?\d[\d,]*(?:\.\d+)?$/.test(optText)) {
+              const storedNum = parseNumericToken(optText);
+              if (!numbersClose(storedNum, computed)) {
+                issues.push({
+                  source,
+                  id: q.id,
+                  prompt,
+                  storedAnswer: optText,
+                  realAnswer: String(computed),
+                  reason: 'Multiple-choice arithmetic answer key mismatch'
+                });
+              }
+            }
+          }
+        } else if (isNumericType) {
+          const storedVal =
+            typeof q.numericAnswer?.value === 'number'
+              ? q.numericAnswer.value
+              : typeof q.answer === 'number'
+              ? q.answer
+              : typeof q.answer === 'string' && /^-?\d[\d,]*(?:\.\d+)?$/.test(q.answer.trim())
+              ? parseNumericToken(q.answer)
+              : null;
+          if (storedVal !== null && !numbersClose(storedVal, computed)) {
+            issues.push({
+              source,
+              id: q.id,
+              prompt,
+              storedAnswer: String(storedVal),
+              realAnswer: String(computed),
+              reason: 'Number-entry arithmetic answer key mismatch'
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return issues;
+}
+
+/**
+ * Audits all curriculum content JSON files (src/data/curriculum/content/*.json),
+ * all TypeScript grade files (src/data/curriculum/grades/*.ts), and data/cbe_database.json
+ * for arithmetic answer-key mismatches, duplicate options, and invalid correctOptionId.
+ */
+export function runAllGradesArithmeticAudit(dbQuestions: any[] = []): {
+  checkedCount: number;
+  issues: ArithmeticKeyIssue[];
+} {
+  const issues: ArithmeticKeyIssue[] = [];
+  let checkedCount = 0;
+
+  // 1. Audit src/data/curriculum/content/*.json
+  const contentDir = path.join(process.cwd(), 'src', 'data', 'curriculum', 'content');
+  if (fs.existsSync(contentDir)) {
+    for (const file of fs.readdirSync(contentDir).sort()) {
+      if (!file.endsWith('.json')) continue;
+      const fullPath = path.join(contentDir, file);
+      const data = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+      const lessons: any[] = data.lessons || [];
+      for (const lesson of lessons) {
+        for (const q of lesson.questions || []) {
+          checkedCount++;
+          issues.push(...auditArithmeticAndOptionsForQuestion(q, `content/${file}`));
+        }
+      }
+    }
+  }
+
+  // 2. Audit src/data/curriculum/grades/*.ts (via imported grade curriculums)
+  const gradeCurriculums = [
+    { name: 'grades/grade3.ts', data: grade3Curriculum },
+    { name: 'grades/grade4.ts', data: grade4Curriculum },
+    { name: 'grades/grade5.ts', data: grade5Curriculum },
+    { name: 'grades/grade6.ts', data: grade6Curriculum }
+  ];
+  for (const gc of gradeCurriculums) {
+    for (const subject of gc.data.subjects || []) {
+      for (const strand of subject.strands || []) {
+        for (const subStrand of strand.subStrands || []) {
+          for (const quest of subStrand.quests || []) {
+            for (const q of quest.questions || []) {
+              checkedCount++;
+              issues.push(...auditArithmeticAndOptionsForQuestion(q, gc.name));
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 3. Audit data/cbe_database.json questions
+  for (const q of dbQuestions) {
+    checkedCount++;
+    issues.push(...auditArithmeticAndOptionsForQuestion(q, 'data/cbe_database.json'));
+  }
+
+  return { checkedCount, issues };
+}
 
 export function runQuestionAudit(autoFix = true): {
   total: number;
@@ -33,6 +293,7 @@ export function runQuestionAudit(autoFix = true): {
   failed: AuditIssue[];
   mismatches: { id: string; scenario: string; prompt: string; note: string }[];
   highPosALessons: { lessonId: string; totalChoice: number; posACount: number; percentage: string }[];
+  arithmeticAudit: { checkedCount: number; issues: ArithmeticKeyIssue[] };
   distribution: {
     totalChoice: number;
     posCounts: Record<number, number>;
@@ -198,12 +459,15 @@ export function runQuestionAudit(autoFix = true): {
     }
   }
 
+  const arithmeticAudit = runAllGradesArithmeticAudit(questions);
+
   return {
     total: questions.length,
     fixed: fixedCount,
     failed: failures,
     mismatches,
     highPosALessons,
+    arithmeticAudit,
     distribution: {
       totalChoice: choiceQuestions.length,
       posCounts,
@@ -255,6 +519,21 @@ if (import.meta.url.endsWith(process.argv[1]) || process.argv[1]?.includes('audi
         console.error(`  - Lesson "${l.lessonId}": ${l.posACount}/${l.totalChoice} in Position A (${l.percentage})`);
       });
       process.exit(1);
+    }
+
+    // Report Arithmetic & Duplicate-Option / Key Integrity across all grades (JSON + TS + DB)
+    const arith = result.arithmeticAudit;
+    console.log(`\n--- 🧮 All-Grades Arithmetic & Option Key Audit (checked ${arith.checkedCount} question entries) ---`);
+    if (arith.issues.length > 0) {
+      console.error(`\n❌ [FAIL] Found ${arith.issues.length} arithmetic answer-key / option issues:`);
+      arith.issues.forEach(issue => {
+        console.error(
+          `  - [${issue.id}] (${issue.source}) ${issue.reason} | Prompt: "${issue.prompt}" | Stored: ${issue.storedAnswer} | Real: ${issue.realAnswer}`
+        );
+      });
+      process.exit(1);
+    } else {
+      console.log('  ✅ 0 arithmetic answer-key mismatches, 0 duplicate option texts, 0 missing correctOptionIds.');
     }
 
     if (result.failed.length > 0) {

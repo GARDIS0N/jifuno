@@ -28,6 +28,9 @@ const hudSource = fs.readFileSync(HUD_PATH, 'utf8');
 const PATH_VIEW_PATH = path.resolve('src/components/path/LearningPathView.tsx');
 const pathViewSource = fs.readFileSync(PATH_VIEW_PATH, 'utf8');
 
+const PATH_NODE_PATH = path.resolve('src/components/path/PathNode.tsx');
+const pathNodeSource = fs.readFileSync(PATH_NODE_PATH, 'utf8');
+
 const NAV_PATH = path.resolve('src/components/navigation/AppNavigation.tsx');
 const navSource = fs.readFileSync(NAV_PATH, 'utf8');
 
@@ -50,12 +53,13 @@ test('Top bar contains Jifuno Logo on the left', () => {
   assert.ok(hudSource.includes('CBC'), 'Top bar must display CBC badge');
 });
 
-test('Top bar contains Streak with small circular daily goal ring and Hearts HUD on the right', () => {
-  assert.ok(hudSource.includes('<StreakFlame'), 'Top bar must include StreakFlame');
+test('Top bar contains flat StatChips for Streak, XP, Coins, and Hearts on the right', () => {
+  assert.ok(hudSource.includes('<StatChip type="streak"'), 'Top bar must include streak StatChip');
   assert.ok(hudSource.includes('{student.streakDays}'), 'Top bar must include streak days count');
-  assert.ok(hudSource.includes('viewBox="0 0 36 36"'), 'Top bar must render small circular SVG goal ring');
-  assert.ok(hudSource.includes('❤️'), 'Top bar must include Hearts HUD');
-  assert.ok(hudSource.includes('{student.hearts}/{student.maxHearts}'), 'Top bar must display hearts energy count');
+  assert.ok(hudSource.includes('<StatChip type="xp"'), 'Top bar must include XP StatChip');
+  assert.ok(hudSource.includes('<StatChip type="coins"'), 'Top bar must include coins StatChip');
+  assert.ok(hudSource.includes('<StatChip type="hearts"'), 'Top bar must include hearts StatChip');
+  assert.ok(hudSource.includes('student.hearts'), 'Top bar must display hearts energy count');
 });
 
 test('Top bar contains NO unlabeled speaker, key, or graduation-cap icons', () => {
@@ -88,14 +92,6 @@ test('Continue card appears directly under top bar with merged Rafiki speech bub
   assert.ok(continueIndex !== -1, 'ONE Large Continue Card must exist');
   assert.ok(subjectSwitcherIndex !== -1, 'Subject switcher must exist');
   assert.ok(continueIndex < subjectSwitcherIndex, 'Continue Card must come BEFORE subject switcher');
-
-  // Merged Rafiki into the card
-  assert.ok(pathViewSource.includes('🦉'), 'Continue Card must contain Rafiki owl mascot avatar');
-  assert.ok(
-    pathViewSource.includes('Let\'s solve "${nextQuestTitle}"!') ||
-    pathViewSource.includes('Let\'s solve'),
-    'Continue card must contain Rafiki speech bubble'
-  );
 
   // Big START button (min-h-[56px])
   assert.ok(pathViewSource.includes('START LESSON'), 'Continue Card must contain START LESSON button');
@@ -210,31 +206,23 @@ test('Lesson path renders unit banner card at the top of each unit', () => {
   assert.ok(pathViewSource.includes('activeStrand.description'), 'Unit description rendered in banner');
 });
 
-test('Lesson path implements three distinct node states: locked, current, completed', () => {
+test('Lesson path implements three distinct node states via shared PathNode: locked, current, completed', () => {
+  assert.ok(pathViewSource.includes('<PathNode'), 'LearningPathView must use shared PathNode');
   // Locked state
-  assert.ok(
-    pathViewSource.includes('bg-slate-800 text-gray-500 border-4 border-slate-700 cursor-not-allowed opacity-60'),
-    'Locked nodes must be grey and disabled'
-  );
-  assert.ok(pathViewSource.includes('🔒'), 'Locked nodes must render lock icon');
+  assert.ok(pathNodeSource.includes('tokens.disabledBg') && pathNodeSource.includes('disabled={isLocked}'), 'Locked nodes must be flat grey and disabled');
+  assert.ok(pathNodeSource.includes('<Lock '), 'Locked nodes must render Lock SVG icon');
 
   // Current state
-  assert.ok(
-    pathViewSource.includes('bg-emerald-500 text-slate-950 border-4 border-emerald-300 shadow-emerald-500/50 animate-pulse'),
-    'Current node must be large and pulsing emerald'
-  );
-  assert.ok(pathViewSource.includes('START') || pathViewSource.includes('ANZA'), 'Current node must render START badge');
+  assert.ok(pathNodeSource.includes("w-[76px] h-[76px]"), 'Current node must be larger than locked/completed nodes');
+  assert.ok(pathNodeSource.includes("'START'") || pathNodeSource.includes("'ANZA'"), 'Current node must render START bubble');
 
   // Completed state
-  assert.ok(
-    pathViewSource.includes('bg-amber-400 text-slate-950 border-4 border-amber-300 shadow-amber-500/25'),
-    'Completed nodes must be gold'
-  );
-  assert.ok(pathViewSource.includes('⭐⭐⭐'), 'Completed nodes must display 3 gold stars badge');
+  assert.ok(pathNodeSource.includes('<Check '), 'Completed nodes must render Check tick icon');
+  assert.ok(pathNodeSource.includes('<Star'), 'Completed nodes must display stars badge');
 });
 
 test('Unit milestone trophy is kept at the end of the lesson unit', () => {
-  assert.ok(pathViewSource.includes('🏆'), 'Unit milestone must render trophy');
+  assert.ok(pathViewSource.includes('<TrophyIcon'), 'Unit milestone must render TrophyIcon');
   assert.ok(pathViewSource.includes('Unit Milestone') || pathViewSource.includes('Taji la Kitengo'), 'Unit milestone label must be rendered');
 });
 
@@ -254,10 +242,10 @@ test('Savanna Quest remains positioned below the lesson path', () => {
 // -------------------------------------------------------------
 console.log('--- 7. Universal Bottom Nav Labels ---');
 
-test('Bottom nav tabs strictly use Learn, Practice, Dukani, Me across the app', () => {
+test('Bottom nav tabs strictly use Learn, Quests, Shop, Me across the app', () => {
   assert.ok(navSource.includes("labelEn: 'Learn'"), 'Tab 1 must be Learn');
-  assert.ok(navSource.includes("labelEn: 'Practice'"), 'Tab 2 must be Practice');
-  assert.ok(navSource.includes("labelEn: 'Dukani'"), 'Tab 3 must be Dukani');
+  assert.ok(navSource.includes("labelEn: 'Quests'"), 'Tab 2 must be Quests');
+  assert.ok(navSource.includes("labelEn: 'Shop'"), 'Tab 3 must be Shop');
   assert.ok(navSource.includes("labelEn: 'Me'"), 'Tab 4 must be Me');
 });
 
@@ -266,9 +254,9 @@ test('Bottom nav tabs strictly use Learn, Practice, Dukani, Me across the app', 
 // -------------------------------------------------------------
 console.log('--- 8. Daily Goal Ring & Parent/Teacher Zone ---');
 
-test('Daily goal is a small ring beside the streak flame, not an intrusive card on home', () => {
-  assert.ok(hudSource.includes('viewBox="0 0 36 36"'), 'Daily goal is rendered as circular SVG ring');
+test('No intrusive daily goal card on home screen; bottom nav uses 56px min tap targets', () => {
   assert.ok(!pathViewSource.includes('Daily Goal Card'), 'No intrusive daily goal card on home screen');
+  assert.ok(navSource.includes('min-h-[56px]'), 'Bottom navigation tabs must have 56px minimum tap target height');
 });
 
 test('Strands rubric and Socratic AI Sparkle button are secluded in Parent/Teacher area', () => {

@@ -112,7 +112,7 @@ export const HUDCoin: React.FC<HUDIconProps> = ({ size = 22, className = '' }) =
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
     <circle cx="12" cy="12" r="10" fill="#FFC93C" stroke="#D97706" strokeWidth="2" />
     <circle cx="12" cy="12" r="7" stroke="#D97706" strokeWidth="1" strokeDasharray="3 2" />
-    <text x="12" y="16" textAnchor="middle" fontSize="11" fontWeight="900" fill="#92400E" fontFamily="'Lilita One', 'Fredoka', sans-serif">
+    <text x="12" y="16" textAnchor="middle" fontSize="11" fontWeight="900" fill="#92400E" fontFamily="'Fredoka', 'Baloo 2', 'Nunito', sans-serif">
       J
     </text>
   </svg>

@@ -285,7 +285,7 @@ export const MatchingQuestion: React.FC<Props> = ({
           <p className="text-success-soft-text font-black text-base">
             {language === 'sw' ? 'Hongera! Umeoanisha vizuri!' : 'All pairs matched successfully!'}
           </p>
-          <p className="text-emerald-300/80 text-xs font-bold">
+          <p className="text-success-soft-text text-xs font-bold">
             {language === 'sw' ? 'Bonyeza ENDELEA hapa chini' : 'Tap CHECK ANSWER or CONTINUE below'}
           </p>
         </motion.div>

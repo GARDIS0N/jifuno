@@ -8,11 +8,16 @@ import { sound } from '../../utils/soundEffects.js';
 import { TopGameHUD } from '../navigation/TopGameHUD.js';
 import { AppNavigation, AppTab } from '../navigation/AppNavigation.js';
 import { LearningPathView } from '../path/LearningPathView.js';
-import { PracticeHubView } from '../practice/PracticeHubView.js';
-import { DukaniShopView } from '../shop/DukaniShopView.js';
 import { MeProfileView } from './MeProfileView.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
+
+const QuestsHubView = React.lazy(() =>
+  import('../quests/QuestsHubView.js').then(m => ({ default: m.QuestsHubView }))
+);
+const DukaniShopView = React.lazy(() =>
+  import('../shop/DukaniShopView.js').then(m => ({ default: m.DukaniShopView }))
+);
 
 interface Props {
   student: StudentProfile;
@@ -233,6 +238,7 @@ export const StudentDashboard: React.FC<Props> = ({
           student={student}
           onOpenShop={() => setCurrentTab('SHOP')}
           onOpenPractice={() => setCurrentTab('PRACTICE')}
+          onOpenProfile={() => setCurrentTab('ME')}
           language={language}
           isMuted={isMuted}
           onToggleMute={onToggleMute}
@@ -269,11 +275,17 @@ export const StudentDashboard: React.FC<Props> = ({
                 animate={pageTransitionVariants.animate(reducedMotion)}
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
-                <PracticeHubView
-                  student={student}
-                  onStartPractice={questId => onStartMission(questId || 'quest-g4-math-place-value')}
-                  language={language}
-                />
+                <React.Suspense
+                  fallback={<div className="p-6 text-center text-sm font-bold text-muted-foreground">Loading Quests...</div>}
+                >
+                  <QuestsHubView
+                    student={student}
+                    onStartPractice={questId => onStartMission(questId || 'quest-g4-math-place-value')}
+                    onStudentUpdated={onStudentUpdated}
+                    parentLeagueOptIn={Boolean((parentControls as any)?.class_league_enabled)}
+                    language={language}
+                  />
+                </React.Suspense>
               </motion.div>
             )}
 
@@ -284,11 +296,15 @@ export const StudentDashboard: React.FC<Props> = ({
                 animate={pageTransitionVariants.animate(reducedMotion)}
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
-                <DukaniShopView
-                  student={student}
-                  onStudentUpdated={onStudentUpdated}
-                  language={language}
-                />
+                <React.Suspense
+                  fallback={<div className="p-6 text-center text-sm font-bold text-muted-foreground">Loading Shop...</div>}
+                >
+                  <DukaniShopView
+                    student={student}
+                    onStudentUpdated={onStudentUpdated}
+                    language={language}
+                  />
+                </React.Suspense>
               </motion.div>
             )}
 

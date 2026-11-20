@@ -2,13 +2,17 @@ import React, { useMemo, useState } from 'react';
 import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
 import { getShuffledOptions } from '../../utils/optionShuffler.js';
+import { getCorrectOptionId } from '../../utils/answerValidation.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
+import { useGradeUI } from '../../utils/themeManager.js';
+import { OptionCard, OptionCardState } from '../ui/OptionCard.js';
 
 interface Props {
   question: Question;
   selectedAnswer: any; // optionId
   onSelectAnswer: (ans: any) => void;
   disabled?: boolean;
+  showResult?: boolean;
   attemptId?: string;
 }
 
@@ -17,8 +21,10 @@ export const ReadingComprehensionQuestion: React.FC<Props> = ({
   selectedAnswer,
   onSelectAnswer,
   disabled = false,
+  showResult = false,
   attemptId
 }) => {
+  const gradeUI = useGradeUI();
   const [localAttemptId] = useState(() => `att_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`);
   const effectiveAttemptId = attemptId || localAttemptId;
 
@@ -30,64 +36,57 @@ export const ReadingComprehensionQuestion: React.FC<Props> = ({
     );
   }, [question.options, effectiveAttemptId, question.id, question.type]);
 
+  const correctOptionId = getCorrectOptionId(question);
+
   const isKiswahili = Boolean(
     question.subStrandId?.includes('kisw') ||
     question.id?.includes('-kisw-')
   );
 
   return (
-    <div className="space-y-6">
-      {/* Story Reading Passage */}
+    <div className="space-y-5">
       {question.readingPassage && (
-        <div className="p-4 md:p-5 rounded-3xl bg-card border border-line space-y-2 shadow-inner text-foreground">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary">
-            <span>📖</span>
+        <div className="p-4 md:p-5 rounded-2xl bg-card border-2 border-line space-y-2 text-foreground">
+          <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-primary">
+            <span aria-hidden="true">📖</span>
             <span>{isKiswahili ? 'Kifungu cha Kusoma' : 'Reading Passage'}</span>
           </div>
-          <p className="text-sm md:text-base text-foreground leading-relaxed font-serif italic">
+          <p className="text-sm md:text-base text-foreground leading-relaxed font-medium">
             "{question.readingPassage}"
           </p>
         </div>
       )}
 
-      {/* Prompt */}
-      <div className="space-y-1.5">
-        <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
-          <VocabularyExplainer text={question.prompt} />
-        </h3>
-      </div>
+      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug font-display">
+        <VocabularyExplainer text={question.prompt} />
+      </h3>
 
-      {/* Options */}
       <div className="space-y-3">
-        {displayOptions.map(opt => {
+        {displayOptions.map((opt, idx) => {
           const isSelected = selectedAnswer === opt.id;
+          const letter = String.fromCharCode(65 + idx);
+          let cardState: OptionCardState = 'default';
+          if (showResult) {
+            if (opt.id === correctOptionId) cardState = 'correct';
+            else if (isSelected) cardState = 'wrong';
+          } else if (isSelected) {
+            cardState = 'selected';
+          }
 
           return (
-            <button
+            <OptionCard
               key={opt.id}
-              type="button"
+              grade={gradeUI.grade}
+              state={cardState}
+              leading={letter}
               disabled={disabled}
               onClick={() => {
                 sound.playClick();
                 onSelectAnswer(opt.id);
               }}
-              className={`w-full p-4 rounded-2xl border-2 text-left font-bold transition-all cursor-pointer flex items-center justify-between min-h-[56px] ${
-                isSelected
-                  ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/40'
-                  : 'border-line bg-card text-foreground hover:border-primary hover:bg-surface'
-              } disabled:opacity-50`}
             >
-              <span className="text-lg font-bold text-foreground leading-snug">{opt.text}</span>
-              <div
-                className={`w-7 h-7 rounded-full flex items-center justify-center text-xs border shrink-0 ${
-                  isSelected
-                    ? 'border-primary bg-primary text-white font-black'
-                    : 'border-line bg-surface text-muted-foreground'
-                }`}
-              >
-                {isSelected ? '✓' : ''}
-              </div>
-            </button>
+              {opt.text}
+            </OptionCard>
           );
         })}
       </div>

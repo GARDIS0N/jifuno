@@ -113,8 +113,8 @@ export const AITutorModal: React.FC<Props> = ({
   };
 
   const quickPrompts = [
-    'Explain with chapatis 🫓',
-    'Help me calculate change with shillings 🪙',
+    'Explain with chapatis 🍞',
+    'Help me calculate change with shillings 💵',
     'How do seed seedlings sprout? 🌱',
     'Tell me a cool Kenyan fun fact! 🇰🇪'
   ];

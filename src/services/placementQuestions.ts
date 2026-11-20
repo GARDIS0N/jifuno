@@ -107,3 +107,106 @@ export function getPlacementQuestionsForGrade(gradeId: string, primaryInterestId
 
   return selected.slice(0, 4);
 }
+
+/**
+ * Chapter 3 (Prompt 7): Quick Check picks 3 easy cross-subject questions
+ * (1 Mathematics, 1 English, 1 Kiswahili) for calm placement confidence.
+ */
+export function getQuickCheckQuestionsForGrade(gradeId: string): Question[] {
+  const grade = ALL_CURRICULUM_GRADES.find(g => g.id === gradeId) || ALL_CURRICULUM_GRADES[0];
+  const fallback: Record<'math' | 'english' | 'kiswahili', Question> = {
+    math: {
+      id: `quick-check-${gradeId}-math`,
+      subStrandId: 'quick-math',
+      type: 'MULTIPLE_CHOICE',
+      prompt: 'Count the mangoes in Amina’s kikapu: 4 mangoes + 3 mangoes =',
+      swahiliPrompt: 'Hesabu maembe katika kikapu cha Amina: maembe 4 + maembe 3 =',
+      difficulty: 'BEGINNER',
+      options: [
+        { id: 'opt-7', text: '7 mangoes' },
+        { id: 'opt-6', text: '6 mangoes' },
+        { id: 'opt-8', text: '8 mangoes' }
+      ],
+      correctOptionId: 'opt-7',
+      explanation: '4 + 3 makes 7 mangoes!',
+      swahiliExplanation: '4 + 3 ni maembe 7!',
+      socraticHint: 'Count forward 3 steps from 4.',
+      kenyanCulturalContext: 'Mangoes are packed into a woven kikapu in local markets.',
+      sourceType: 'CURRICULUM_ALIGNED'
+    },
+    english: {
+      id: `quick-check-${gradeId}-eng`,
+      subStrandId: 'quick-english',
+      type: 'MULTIPLE_CHOICE',
+      prompt: 'Choose the polite greeting for morning in class:',
+      swahiliPrompt: 'Chagua salamu bora ya asubuhi darasani:',
+      difficulty: 'BEGINNER',
+      options: [
+        { id: 'opt-gm', text: 'Good morning, teacher!' },
+        { id: 'opt-gn', text: 'Good night, desk!' },
+        { id: 'opt-bye', text: 'Run away now!' }
+      ],
+      correctOptionId: 'opt-gm',
+      explanation: 'We say "Good morning" to greet kindly in the morning.',
+      swahiliExplanation: 'Tunasema "Good morning" kusalimia asubuhi.',
+      socraticHint: 'Think about the greeting we use when the sun rises.',
+      kenyanCulturalContext: 'Respectful morning greetings start the school day in Kenya.',
+      sourceType: 'CURRICULUM_ALIGNED'
+    },
+    kiswahili: {
+      id: `quick-check-${gradeId}-kisw`,
+      subStrandId: 'quick-kiswahili',
+      type: 'MULTIPLE_CHOICE',
+      prompt: 'Kamilisha salamu hii: "Hujambo!" — Jibu lake ni:',
+      swahiliPrompt: 'Kamilisha salamu hii: "Hujambo!" — Jibu lake ni:',
+      difficulty: 'BEGINNER',
+      options: [
+        { id: 'opt-sijambo', text: 'Sijambo!' },
+        { id: 'opt-kwaheri', text: 'Kwaheri!' },
+        { id: 'opt-tafadhali', text: 'Tafadhali!' }
+      ],
+      correctOptionId: 'opt-sijambo',
+      explanation: 'Ukisalimiwa "Hujambo!", unajibu "Sijambo!".',
+      swahiliExplanation: 'Ukisalimiwa "Hujambo!", unajibu "Sijambo!".',
+      socraticHint: 'Ni jibu la heshima linalomaanisha uko salama.',
+      kenyanCulturalContext: 'Salamu ya Hujambo na Sijambo hutumika kote nchini Kenya.',
+      sourceType: 'CURRICULUM_ALIGNED'
+    }
+  };
+
+  if (!grade) {
+    return [fallback.math, fallback.english, fallback.kiswahili];
+  }
+
+  const pickByMatcher = (key: 'math' | 'english' | 'kiswahili'): Question => {
+    const candidates: Question[] = [];
+    grade.subjects.forEach(subject => {
+      if (!matchesInterest(subject.id, subject.title?.en || '', key)) return;
+      subject.strands.forEach(strand => {
+        strand.subStrands.forEach(subStrand => {
+          subStrand.quests.forEach(quest => {
+            quest.questions.forEach(rawQ => {
+              const q = normalizeContentQuestion(rawQ, subStrand.id);
+              if ((q.type === 'MULTIPLE_CHOICE' || q.type === 'TRUE_FALSE') && hasUsableAnswerKey(q)) {
+                candidates.push(q);
+              }
+            });
+          });
+        });
+      });
+    });
+
+    candidates.sort((a, b) => {
+      const rank = { BEGINNER: 0, EASY: 1, MEDIUM: 2, ADVANCED: 3, MASTERY: 4 };
+      return (rank[a.difficulty] ?? 2) - (rank[b.difficulty] ?? 2);
+    });
+
+    return candidates[0] || fallback[key];
+  };
+
+  return [
+    pickByMatcher('math'),
+    pickByMatcher('english'),
+    pickByMatcher('kiswahili')
+  ];
+}

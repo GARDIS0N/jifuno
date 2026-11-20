@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { sound } from '../../utils/soundEffects.js';
 import { Language } from '../../utils/i18n.js';
+import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
   language: Language;
@@ -73,8 +74,9 @@ export const PreviewStrip: React.FC<Props> = ({ language, onTryGuestQuest }) => 
             <span className="text-emerald-300 bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-800">
               ⚡ +50 XP
             </span>
-            <span className="text-amber-400 bg-amber-950/80 px-2.5 py-1 rounded-full border border-amber-800">
-              🪙 +20 Coins
+            <span className="text-amber-400 bg-amber-950/80 px-2.5 py-1 rounded-full border border-amber-800 inline-flex items-center gap-1">
+              <CoinIcon size={13} />
+              <span>+20 Coins</span>
             </span>
           </div>
         </div>

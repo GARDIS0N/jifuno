@@ -1,8 +1,11 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
+import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { isDemoAuthEnabled } from '../server/demoMode.js';
 import { cbeDb } from '../server/cbeDb.js';
 import { LEGAL_VERSION } from '../src/content/legal/constants.js';
+import { adminService } from '../src/services/adminService.js';
 
 console.log('🧪 Starting Task 2: Demo & Test Auth Lockdown Test Suite...\n');
 
@@ -91,7 +94,62 @@ console.log('Test 5: Client DEMO_MODE_ENABLED Utility File Integrity');
 {
   const demoModeUtil = fs.readFileSync('src/utils/demoMode.ts', 'utf8');
   assert.ok(demoModeUtil.includes('DEMO_MODE_ENABLED'), 'src/utils/demoMode.ts must export DEMO_MODE_ENABLED');
-  console.log('  ✓ src/utils/demoMode.ts correctly defined and exported');
+  assert.ok(demoModeUtil.includes('__JIFUNO_DEMO_MODE__'), 'src/utils/demoMode.ts must use build-time constant __JIFUNO_DEMO_MODE__');
+  console.log('  ✓ src/utils/demoMode.ts correctly defined and exported with build-time constant');
 }
+
+// 6. AdminService Production Empty State & Zero Demo Leak in Production Bundle (dist/)
+console.log('Test 6: Production Build Zero Demo Identity Leak & Honest Empty State');
+await (async () => {
+  const usersRes = await adminService.listUsers();
+  assert.deepStrictEqual(usersRes.users, [], 'adminService.listUsers() must return empty array when DEMO_MODE_ENABLED is false');
+
+  const adminDashSrc = fs.readFileSync('src/components/admin/AdminDashboard.tsx', 'utf8');
+  assert.ok(adminDashSrc.includes('No users yet'), "AdminDashboard.tsx must show 'No users yet' when user list is empty");
+
+  const distDir = path.resolve('dist');
+  if (!fs.existsSync(distDir) || !fs.existsSync(path.join(distDir, 'index.html'))) {
+    execSync('npx vite build', { stdio: 'inherit' });
+  }
+
+  const forbiddenStrings = [
+    'Kibet Kemboi',
+    'CBE Admin Wanjala',
+    'Wanjala Wafula',
+    'parent@jifuno.ke',
+    'admin@jifuno.ke',
+    'amina@jifuno.ke',
+    'teacher@jifuno.ke',
+    'wanjala@jifuno.ke',
+    'parent.grace@gmail.com',
+    'mwalimu.ochieng@gmail.com'
+  ];
+
+  function scanDir(dir: string): string[] {
+    const found: string[] = [];
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        found.push(...scanDir(full));
+      } else if (/\.(js|html|css|json)$/.test(entry.name)) {
+        const content = fs.readFileSync(full, 'utf8');
+        for (const str of forbiddenStrings) {
+          if (content.includes(str)) {
+            found.push(`${path.relative(distDir, full)} contains "${str}"`);
+          }
+        }
+      }
+    }
+    return found;
+  }
+
+  const leaks = scanDir(distDir);
+  assert.strictEqual(
+    leaks.length,
+    0,
+    `Production bundle in dist/ must contain zero demo identities or emails. Found:\n  - ${leaks.join('\n  - ')}`
+  );
+  console.log('  ✓ Production dist/ bundle contains zero matches for Kibet Kemboi, CBE Admin Wanjala, and demo emails');
+})();
 
 console.log('\n🎉 ALL TASK 2 DEMO AUTH LOCKDOWN TESTS PASSED SUCCESSFULLY!\n');

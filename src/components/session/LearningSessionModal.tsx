@@ -6,6 +6,7 @@ import { QuestionRenderer } from '../questions/QuestionRenderer.js';
 import { resolveCorrectAnswerText } from '../../utils/answerValidation.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { CelebrationModal } from '../common/CelebrationModal.js';
+import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
   isOpen: boolean;
@@ -254,7 +255,10 @@ export const LearningSessionModal: React.FC<Props> = ({
                 <span className="text-muted">Mission Rewards:</span>
                 <div className="flex items-center gap-3">
                   <span className="text-primary font-black">+{mission.xpReward} XP ⚡</span>
-                  <span className="text-reward-foreground font-black">+{mission.coinReward} Coins 🪙</span>
+                  <span className="text-reward-foreground font-black inline-flex items-center gap-1">
+                    <span>+{mission.coinReward} Coins</span>
+                    <CoinIcon size={15} />
+                  </span>
                 </div>
               </div>
 
@@ -336,8 +340,9 @@ export const LearningSessionModal: React.FC<Props> = ({
                 </div>
                 <div className="bg-card border-2 border-line rounded-2xl p-4 shadow-sm">
                   <span className="text-xs text-[#6B6488] uppercase font-bold">Coins Earned</span>
-                  <div className="text-2xl font-black text-[#B45309] mt-1">
-                    +{sessionResult.coinsEarned} 🪙
+                  <div className="text-2xl font-black text-[#B45309] mt-1 inline-flex items-center justify-center gap-1.5">
+                    <span>+{sessionResult.coinsEarned}</span>
+                    <CoinIcon size={22} />
                   </div>
                 </div>
               </div>

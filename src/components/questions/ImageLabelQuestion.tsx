@@ -1,26 +1,31 @@
 import React from 'react';
 import { Question } from '../../types/cbe.js';
 import { sound } from '../../utils/soundEffects.js';
+import { getCorrectOptionId } from '../../utils/answerValidation.js';
 import { VocabularyExplainer } from '../common/VocabularyExplainer.js';
+import { useGradeUI } from '../../utils/themeManager.js';
+import { OptionCard, OptionCardState } from '../ui/OptionCard.js';
 
 interface Props {
   question: Question;
   selectedAnswer: any; // hotspotId or optionId
   onSelectAnswer: (ans: any) => void;
   disabled?: boolean;
+  showResult?: boolean;
 }
 
 export const ImageLabelQuestion: React.FC<Props> = ({
   question,
   selectedAnswer,
   onSelectAnswer,
-  disabled = false
+  disabled = false,
+  showResult = false
 }) => {
+  const gradeUI = useGradeUI();
   const data = question.imageLabelData;
   const hotspots = data?.hotspots || [];
   const hasRealImage = Boolean(data?.imageUrl && !data.imageUrl.includes('placeholder'));
 
-  // If no diagram asset exists, fall back to a clean text-based multiple-choice list
   const optionsToRender = hotspots.length > 0
     ? hotspots.map((spot: any, idx) => {
         let labelText = '';
@@ -29,7 +34,6 @@ export const ImageLabelQuestion: React.FC<Props> = ({
         } else {
           labelText = String(spot.label || `Option ${String.fromCharCode(65 + idx)}`);
         }
-        // Strip raw IDs like [spot-leaf]
         labelText = labelText.replace(/\[spot-[^\]]+\]/g, '').trim();
         return {
           id: spot.id || `opt-${idx + 1}`,
@@ -41,24 +45,23 @@ export const ImageLabelQuestion: React.FC<Props> = ({
         text: String(opt.text || opt).replace(/\[spot-[^\]]+\]/g, '').trim()
       }));
 
+  const correctOptionId = getCorrectOptionId(question);
+
   return (
     <div className="w-full space-y-4">
-      {/* Scenario Context */}
       {question.storyScenario && (
-        <div className="bg-card border border-line rounded-xl p-3 text-sm text-foreground flex items-start gap-2">
-          <span className="text-base">🔬</span>
+        <div className="bg-card border-2 border-line rounded-2xl p-3.5 text-sm text-foreground font-semibold flex items-start gap-2">
+          <span className="text-base shrink-0" aria-hidden="true">🔬</span>
           <span>{question.storyScenario}</span>
         </div>
       )}
 
-      {/* Prompt */}
-      <h3 className="text-xl md:text-2xl font-black text-[#1E1B4B] leading-snug">
+      <h3 className="text-xl md:text-2xl font-black text-foreground leading-snug font-display">
         <VocabularyExplainer text={question.prompt} />
       </h3>
 
-      {/* Only show diagram if a real image asset exists */}
       {hasRealImage && data?.imageUrl && (
-        <div className="relative w-full max-h-64 rounded-2xl bg-surface border border-line overflow-hidden flex items-center justify-center p-2">
+        <div className="relative w-full max-h-64 rounded-2xl bg-surface border-2 border-line overflow-hidden flex items-center justify-center p-2">
           <img
             src={data.imageUrl}
             alt={question.prompt}
@@ -67,40 +70,32 @@ export const ImageLabelQuestion: React.FC<Props> = ({
         </div>
       )}
 
-      {/* Clean Option Buttons (No raw IDs like [spot-leaf], min-height 56px, clear tap targets) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
         {optionsToRender.map((opt, idx) => {
           const isSelected = selectedAnswer === opt.id || selectedAnswer === opt.text;
-          const letter = String.fromCharCode(65 + idx); // A, B, C, D
+          const letter = String.fromCharCode(65 + idx);
+          let cardState: OptionCardState = 'default';
+          if (showResult) {
+            if (opt.id === correctOptionId) cardState = 'correct';
+            else if (isSelected) cardState = 'wrong';
+          } else if (isSelected) {
+            cardState = 'selected';
+          }
 
           return (
-            <button
+            <OptionCard
               key={opt.id}
-              type="button"
+              grade={gradeUI.grade}
+              state={cardState}
+              leading={letter}
               disabled={disabled}
               onClick={() => {
                 sound.playClick();
                 onSelectAnswer(opt.id);
               }}
-              className={`flex items-center gap-3.5 p-4 rounded-2xl border-2 text-left font-medium transition-all transform active:scale-98 min-h-[56px] ${
-                isSelected
-                  ? 'border-primary bg-primary/10 text-foreground ring-2 ring-primary/40'
-                  : 'border-line bg-card text-foreground hover:border-primary hover:bg-surface'
-              } ${disabled ? 'opacity-70 cursor-not-allowed' : 'cursor-pointer'}`}
             >
-              <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-base shrink-0 transition-colors ${
-                  isSelected
-                    ? 'bg-primary text-white font-black shadow-md'
-                    : 'bg-surface border border-line text-muted-foreground'
-                }`}
-              >
-                {letter}
-              </div>
-              <div className="flex-1">
-                <span className="text-lg font-bold text-foreground leading-snug">{opt.text}</span>
-              </div>
-            </button>
+              {opt.text}
+            </OptionCard>
           );
         })}
       </div>

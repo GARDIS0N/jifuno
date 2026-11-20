@@ -1,0 +1,306 @@
+{
+  "grade": 4,
+  "learningArea": {
+    "id": "cbc-g4-math",
+    "grade": 4,
+    "name": {
+      "en": "Mathematics",
+      "sw": "Hisabati"
+    }
+  },
+  "strands": [
+    {
+      "id": "strand-g4-1",
+      "learningAreaId": "cbc-g4-math",
+      "title": {
+        "en": "TODO_KICD: Official Grade 4 Strand 1",
+        "sw": "TODO_KICD: Mada Kuu ya 1 (Darasa la 4)"
+      }
+    },
+    {
+      "id": "strand-g4-2",
+      "learningAreaId": "cbc-g4-math",
+      "title": {
+        "en": "TODO_KICD: Official Grade 4 Strand 2",
+        "sw": "TODO_KICD: Mada Kuu ya 2 (Darasa la 4)"
+      }
+    },
+    {
+      "id": "strand-g4-3",
+      "learningAreaId": "cbc-g4-math",
+      "title": {
+        "en": "TODO_KICD: Official Grade 4 Strand 3",
+        "sw": "TODO_KICD: Mada Kuu ya 3 (Darasa la 4)"
+      }
+    }
+  ],
+  "subStrands": [
+    {
+      "id": "sub-g4-1a",
+      "strandId": "strand-g4-1",
+      "title": {
+        "en": "TODO_KICD: Placeholder Sub-Strand 1A",
+        "sw": "TODO_KICD: Mada Ndogo 1A"
+      }
+    },
+    {
+      "id": "sub-g4-2a",
+      "strandId": "strand-g4-2",
+      "title": {
+        "en": "TODO_KICD: Placeholder Sub-Strand 2A",
+        "sw": "TODO_KICD: Mada Ndogo 2A"
+      }
+    },
+    {
+      "id": "sub-g4-3a",
+      "strandId": "strand-g4-3",
+      "title": {
+        "en": "TODO_KICD: Placeholder Sub-Strand 3A",
+        "sw": "TODO_KICD: Mada Ndogo 3A"
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-g4-1",
+      "subStrandId": "sub-g4-1a",
+      "title": {
+        "en": "TODO_KICD: Unit 1 Market Numbers",
+        "sw": "TODO_KICD: Kitengo cha 1 Namba Sokoni"
+      },
+      "order": 1
+    },
+    {
+      "id": "unit-g4-2",
+      "subStrandId": "sub-g4-2a",
+      "title": {
+        "en": "TODO_KICD: Unit 2 School Farm Groups",
+        "sw": "TODO_KICD: Kitengo cha 2 Makundi Shambani"
+      },
+      "order": 2
+    },
+    {
+      "id": "unit-g4-3",
+      "subStrandId": "sub-g4-3a",
+      "title": {
+        "en": "TODO_KICD: Unit 3 Shilingi & Travel",
+        "sw": "TODO_KICD: Kitengo cha 3 Shilingi na Safari"
+      },
+      "order": 3
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-g4-1",
+      "unitId": "unit-g4-1",
+      "title": { "en": "Harvest Basket Sums", "sw": "Jumla ya Kikapu cha Mavuno" },
+      "questionIds": ["q-seed-g4-1"],
+      "estimatedMinutes": 5,
+      "starThresholds": [60, 80, 95]
+    },
+    {
+      "id": "lesson-g4-2",
+      "unitId": "unit-g4-1",
+      "title": { "en": "Counting Sukuma Rows", "sw": "Kuhesabu Mistari ya Sukuma Wiki" },
+      "questionIds": ["q-seed-g4-2"],
+      "estimatedMinutes": 5,
+      "starThresholds": [60, 80, 95]
+    },
+    {
+      "id": "lesson-g4-3",
+      "unitId": "unit-g4-2",
+      "title": { "en": "Packing Seedlings in Groups", "sw": "Kupanga Miche kwa Makundi" },
+      "questionIds": ["q-seed-g4-3"],
+      "estimatedMinutes": 6,
+      "starThresholds": [60, 80, 95]
+    },
+    {
+      "id": "lesson-g4-4",
+      "unitId": "unit-g4-2",
+      "title": { "en": "Sharing Mandazi at Break", "sw": "Kugawa Mandazi Wakati wa Mapumziko" },
+      "questionIds": ["q-seed-g4-4"],
+      "estimatedMinutes": 6,
+      "starThresholds": [60, 80, 95]
+    },
+    {
+      "id": "lesson-g4-5",
+      "unitId": "unit-g4-3",
+      "title": { "en": "Matatu Change in Shilingi", "sw": "Chenji ya Matatu kwa Shilingi" },
+      "questionIds": ["q-seed-g4-5"],
+      "estimatedMinutes": 6,
+      "starThresholds": [60, 80, 95]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-seed-g4-1",
+      "type": "multiple_choice",
+      "scenario": {
+        "en": "Wanjiru sells mangoes at Kongowea Market in Mombasa.",
+        "sw": "Wanjiru anauza maembe katika Soko la Kongowea Mombasa."
+      },
+      "prompt": {
+        "en": "She packs 340 mangoes on Saturday and 215 mangoes on Sunday. How many mangoes in total?",
+        "sw": "Alipakia maembe 340 Jumamosi na 215 Jumapili. Jumla ni maembe mangapi?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "555", "sw": "555" } },
+        { "id": "b", "text": { "en": "125", "sw": "125" } },
+        { "id": "c", "text": { "en": "545", "sw": "545" } },
+        { "id": "d", "text": { "en": "655", "sw": "655" } }
+      ],
+      "correctAnswer": "a",
+      "explanation": {
+        "en": "340 + 215 equals 555 mangoes altogether.",
+        "sw": "340 + 215 ni maembe 555 kwa pamoja."
+      },
+      "hint": {
+        "en": "Add hundreds (300 + 200) and tens/ones (40 + 15).",
+        "sw": "Jumlisha mamia (300 + 200) kisha makumi na mamoja (40 + 15)."
+      },
+      "difficulty": 1,
+      "grade": 4,
+      "subject": "Mathematics",
+      "subStrandId": "sub-g4-1a",
+      "competencyTags": ["critical_thinking_and_problem_solving", "self_efficacy"],
+      "language": "bilingual",
+      "status": "seed"
+    },
+    {
+      "id": "q-seed-g4-2",
+      "type": "multiple_choice",
+      "scenario": {
+        "en": "Amina tends the school garden in Kiambu.",
+        "sw": "Amina anatunza shamba la shule huko Kiambu."
+      },
+      "prompt": {
+        "en": "Amina plants 5 rows of sukuma wiki seedlings with 4 seedlings in each row. How many seedlings in total?",
+        "sw": "Amina amepanda mistari 5 ya sukuma wiki na kila mstari una miche 4. Jumla kuna miche mingapi?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "9", "sw": "9" } },
+        { "id": "b", "text": { "en": "16", "sw": "16" } },
+        { "id": "c", "text": { "en": "20", "sw": "20" } },
+        { "id": "d", "text": { "en": "24", "sw": "24" } }
+      ],
+      "correctAnswer": "c",
+      "explanation": {
+        "en": "5 rows of 4 seedlings makes 5 × 4 = 20 seedlings.",
+        "sw": "Mistari 5 yenye miche 4 ni 5 × 4 = miche 20."
+      },
+      "hint": {
+        "en": "Multiply 5 × 4 instead of adding 5 + 4.",
+        "sw": "Zidisha 5 × 4 badala ya kujumlisha 5 + 4."
+      },
+      "difficulty": 1,
+      "grade": 4,
+      "subject": "Mathematics",
+      "subStrandId": "sub-g4-1a",
+      "competencyTags": ["critical_thinking_and_problem_solving"],
+      "language": "bilingual",
+      "status": "seed"
+    },
+    {
+      "id": "q-seed-g4-3",
+      "type": "multiple_choice",
+      "scenario": {
+        "en": "Kamau prepares seedling trays at a school farm near Mt Kenya.",
+        "sw": "Kamau anaandaa trei za miche katika shamba la shule karibu na Mlima Kenya."
+      },
+      "prompt": {
+        "en": "Each tray holds 6 seedlings. How many seedlings fill 7 trays?",
+        "sw": "Kila trei ina miche 6. Trei 7 zitachukua miche mingapi?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "13", "sw": "13" } },
+        { "id": "b", "text": { "en": "36", "sw": "36" } },
+        { "id": "c", "text": { "en": "42", "sw": "42" } },
+        { "id": "d", "text": { "en": "48", "sw": "48" } }
+      ],
+      "correctAnswer": "c",
+      "explanation": {
+        "en": "7 × 6 equals 42 seedlings.",
+        "sw": "7 × 6 ni miche 42."
+      },
+      "hint": {
+        "en": "Think of 6 groups of 7: 7 × 6.",
+        "sw": "Fikiria makundi 7 ya miche 6: 7 × 6."
+      },
+      "difficulty": 2,
+      "grade": 4,
+      "subject": "Mathematics",
+      "subStrandId": "sub-g4-2a",
+      "competencyTags": ["critical_thinking_and_problem_solving", "learning_to_learn"],
+      "language": "bilingual",
+      "status": "seed"
+    },
+    {
+      "id": "q-seed-g4-4",
+      "type": "multiple_choice",
+      "scenario": {
+        "en": "Otieno brings 24 warm mandazi for 4 classmates in Kisumu.",
+        "sw": "Otieno analeta mandazi 24 kwa wanafunzi 4 huko Kisumu."
+      },
+      "prompt": {
+        "en": "If the 4 friends share the 24 mandazi equally, how many does each child receive?",
+        "sw": "Marafiki 4 wakigawana mandazi 24 sawa, kila mtoto atapata mangapi?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "20", "sw": "20" } },
+        { "id": "b", "text": { "en": "8", "sw": "8" } },
+        { "id": "c", "text": { "en": "6", "sw": "6" } },
+        { "id": "d", "text": { "en": "28", "sw": "28" } }
+      ],
+      "correctAnswer": "c",
+      "explanation": {
+        "en": "24 shared equally among 4 friends is 24 ÷ 4 = 6 mandazi each.",
+        "sw": "24 yakigawanywa sawa kwa 4 ni 24 ÷ 4 = mandazi 6 kila mmoja."
+      },
+      "hint": {
+        "en": "What number multiplied by 4 gives 24?",
+        "sw": "Ni namba gani ikizidishwa na 4 inatoa 24?"
+      },
+      "difficulty": 2,
+      "grade": 4,
+      "subject": "Mathematics",
+      "subStrandId": "sub-g4-2a",
+      "competencyTags": ["communication_and_collaboration", "critical_thinking_and_problem_solving"],
+      "language": "bilingual",
+      "status": "seed"
+    },
+    {
+      "id": "q-seed-g4-5",
+      "type": "multiple_choice",
+      "scenario": {
+        "en": "Amina rides a matatu to school in Nairobi.",
+        "sw": "Amina anapanda matatu kwenda shuleni Nairobi."
+      },
+      "prompt": {
+        "en": "She pays KSh 100 for a KSh 35 fare. How much change should she get back?",
+        "sw": "Analipa KSh 100 kwa nauli ya KSh 35. Atapata chenji ya Shilingi ngapi?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "KSh 135", "sw": "KSh 135" } },
+        { "id": "b", "text": { "en": "KSh 75", "sw": "KSh 75" } },
+        { "id": "c", "text": { "en": "KSh 65", "sw": "KSh 65" } },
+        { "id": "d", "text": { "en": "KSh 55", "sw": "KSh 55" } }
+      ],
+      "correctAnswer": "c",
+      "explanation": {
+        "en": "KSh 100 minus KSh 35 equals KSh 65 change.",
+        "sw": "KSh 100 ukitoa KSh 35 inabaki chenji ya KSh 65."
+      },
+      "hint": {
+        "en": "Count up from 35 to 100: 35 + 5 = 40, then + 60 = 100.",
+        "sw": "Hesabu juu kutoka 35 hadi 100: 35 + 5 = 40, kisha + 60 = 100."
+      },
+      "difficulty": 2,
+      "grade": 4,
+      "subject": "Mathematics",
+      "subStrandId": "sub-g4-3a",
+      "competencyTags": ["citizenship", "critical_thinking_and_problem_solving"],
+      "language": "bilingual",
+      "status": "seed"
+    }
+  ]
+}

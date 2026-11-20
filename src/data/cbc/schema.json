@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Jifuno CBC Curriculum Dataset Schema",
+  "type": "object",
+  "required": ["grade", "learningArea", "strands", "subStrands", "units", "lessons", "questions"],
+  "properties": {
+    "grade": { "type": "integer", "enum": [3, 4, 5, 6] },
+    "learningArea": {
+      "type": "object",
+      "required": ["id", "grade", "name"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "grade": { "type": "integer", "enum": [3, 4, 5, 6] },
+        "name": { "$ref": "#/definitions/BilingualText" }
+      }
+    },
+    "strands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "learningAreaId", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "learningAreaId": { "type": "string" },
+          "title": { "$ref": "#/definitions/BilingualText" }
+        }
+      }
+    },
+    "subStrands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "strandId", "title"],
+        "properties": {
+          "id": { "type": "string" },
+          "strandId": { "type": "string" },
+          "title": { "$ref": "#/definitions/BilingualText" }
+        }
+      }
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "subStrandId", "title", "order"],
+        "properties": {
+          "id": { "type": "string" },
+          "subStrandId": { "type": "string" },
+          "title": { "$ref": "#/definitions/BilingualText" },
+          "order": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "lessons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "unitId", "title", "questionIds", "estimatedMinutes", "starThresholds"],
+        "properties": {
+          "id": { "type": "string" },
+          "unitId": { "type": "string" },
+          "title": { "$ref": "#/definitions/BilingualText" },
+          "questionIds": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "estimatedMinutes": { "type": "integer", "minimum": 1, "maximum": 30 },
+          "starThresholds": { "type": "array", "items": { "type": "integer" }, "minItems": 3, "maxItems": 3 }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/CbcQuestion" }
+    }
+  },
+  "definitions": {
+    "BilingualText": {
+      "type": "object",
+      "required": ["en", "sw"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "sw": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CompetencyTag": {
+      "type": "string",
+      "enum": [
+        "communication_and_collaboration",
+        "critical_thinking_and_problem_solving",
+        "creativity_and_imagination",
+        "citizenship",
+        "digital_literacy",
+        "learning_to_learn",
+        "self_efficacy"
+      ]
+    },
+    "CbcQuestion": {
+      "type": "object",
+      "required": [
+        "id", "type", "scenario", "prompt", "options", "correctAnswer",
+        "explanation", "hint", "difficulty", "grade", "subject",
+        "subStrandId", "competencyTags", "language", "status"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["multiple_choice", "match_pairs", "ordering", "listen_and_answer"] },
+        "scenario": { "$ref": "#/definitions/BilingualText" },
+        "prompt": { "$ref": "#/definitions/BilingualText" },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "text"],
+            "properties": {
+              "id": { "type": "string" },
+              "text": { "$ref": "#/definitions/BilingualText" }
+            }
+          }
+        },
+        "explanation": { "$ref": "#/definitions/BilingualText" },
+        "hint": { "$ref": "#/definitions/BilingualText" },
+        "audioRef": { "type": "string" },
+        "difficulty": { "type": "integer", "enum": [1, 2, 3] },
+        "grade": { "type": "integer", "enum": [3, 4, 5, 6] },
+        "subject": { "type": "string" },
+        "subStrandId": { "type": "string" },
+        "competencyTags": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/CompetencyTag" } },
+        "language": { "type": "string", "enum": ["en", "sw", "bilingual"] },
+        "status": { "type": "string", "enum": ["draft, needs teacher review", "approved", "seed"] }
+      }
+    }
+  }
+}
