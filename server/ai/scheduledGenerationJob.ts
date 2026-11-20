@@ -8,7 +8,9 @@
 import fs from 'fs';
 import path from 'path';
 import { randomUUID } from 'crypto';
-import { supabase, isSupabaseConfigured } from '../../src/services/supabaseClient.js';
+// Server-side persistence must use the service-role client: the anon client carries no user session, so the
+// admin-only row-level-security policies on ai_generation_runs / ai_question_candidates would reject every write.
+import { supabaseServer as supabase, isPostgresPersistenceActive as isSupabaseConfigured } from '../postgresStore.js';
 import { cbeDb } from '../cbeDb.js';
 import { runQuestionGenerationBatch, AICandidateRecord, QuestionGenerationRunResult } from './questionGenerator.js';
 import { sendSystemAlert } from '../alertWebhook.js';
@@ -236,7 +238,7 @@ export async function executeScheduledQuestionGeneration(options: {
           .eq('id', runId);
 
         if (allCandidates.length > 0) {
-          await supabase.from('ai_question_candidates').insert(
+          const { error: insertError } = await supabase.from('ai_question_candidates').insert(
             allCandidates.map(c => ({
               id: c.id,
               run_id: c.run_id,
@@ -262,6 +264,10 @@ export async function executeScheduledQuestionGeneration(options: {
               generation_cost_usd: 0
             }))
           );
+          if (insertError) {
+            // Supabase returns errors instead of throwing; without this a missing table or blocked write is invisible.
+            console.error('[AI Question Engine] Could not save candidates to Supabase:', insertError.message);
+          }
         }
       } catch (err: any) {
         console.warn('[AI Question Engine] Supabase candidates sync error:', err.message);
