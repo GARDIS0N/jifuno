@@ -37,7 +37,7 @@ Navigate to **Project Settings > Environment Variables** and configure:
 | `MPESA_PASSKEY` | Production | Lipa Na M-Pesa Online Passkey | `bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919` |
 | `MPESA_SHORTCODE` | Production | Business Paybill or Till Number | `174379` (sandbox) or live Till/Paybill |
 | `MPESA_CALLBACK_URL` | Production | Public webhook for Daraja callbacks | `https://jifuno.vercel.app/api/payments/mpesa/callback` |
-| `SENTRY_DSN` | Production | Error monitoring telemetry | `https://key@sentry.io/123456` |
+| `VITE_SENTRY_DSN` | Production & Preview | Error monitoring telemetry | `https://key@sentry.io/123456` |
 | `UPTIME_WEBHOOK_URL` | Production | Incident webhook (Discord / Slack / WhatsApp) | `https://discord.com/api/webhooks/...` |
 
 ---
