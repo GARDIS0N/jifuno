@@ -60,7 +60,7 @@ const sql = migrationFiles.map(read).join('\n');
 const definedRelations = new Set(
   [
     ...matchAll(sql, /create\s+table\s+(?:if\s+not\s+exists\s+)?(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi),
-    ...matchAll(sql, /create\s+(?:or\s+replace\s+)?(?:materialized\s+)?view\s+(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi)
+    ...matchAll(sql, /create\s+(?:or\s+replace\s+)?(?:materialized\s+)?view\s+(?:if\s+not\s+exists\s+)?(?:public\.)?"?([a-z_][a-z0-9_]*)"?/gi)
   ].map(s => s.toLowerCase())
 );
 const definedFunctions = new Set(
@@ -168,7 +168,7 @@ async function liveChecks() {
       } else {
         const spec = await res.json();
         const paths = Object.keys(spec.paths || {});
-        const liveRelations = new Set(paths.filter(p => !p.startsWith('/rpc/')).map(p => p.slice(1).toLowerCase()));
+        const liveRelations = new Set(paths.filter(p => p !== '/' && !p.startsWith('/rpc/')).map(p => p.slice(1).toLowerCase()));
         const liveFunctions = new Set(paths.filter(p => p.startsWith('/rpc/')).map(p => p.slice(5).toLowerCase()));
 
         const needRel = uniq([...definedRelations, ...usedRelations]);
