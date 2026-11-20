@@ -4,6 +4,8 @@
  * Works seamlessly in production with Sentry, and falls back to structured console logs in development.
  */
 
+import * as Sentry from '@sentry/react';
+
 export interface ErrorContext {
   learnerId?: string;
   questionId?: string;
@@ -21,6 +23,7 @@ export interface Breadcrumb {
 
 class ErrorTrackingService {
   private isInitialized = false;
+  private sentryReady = false;
   private dsn: string | null = null;
   private breadcrumbs: Breadcrumb[] = [];
   private readonly MAX_BREADCRUMBS = 20;
@@ -32,8 +35,24 @@ class ErrorTrackingService {
       this.dsn = (typeof import.meta !== 'undefined' && import.meta.env?.VITE_SENTRY_DSN) || null;
 
       if (this.dsn) {
-        // Sentry DSN provided
-        console.log('[ErrorTracking] Sentry initialized with DSN:', this.dsn.replace(/:[^:]*@/, ':***@'));
+        // Privacy: Jifuno users are children. No PII, no session replay, no IP capture.
+        Sentry.init({
+          dsn: this.dsn,
+          environment: (import.meta.env?.VITE_APP_ENV as string) || (import.meta.env?.MODE as string) || 'production',
+          tracesSampleRate: 0,
+          beforeSend(event) {
+            if (event.user) {
+              event.user = event.user.id ? { id: event.user.id } : undefined;
+            }
+            if (event.request) {
+              delete event.request.cookies;
+              delete event.request.headers;
+            }
+            return event;
+          }
+        });
+        this.sentryReady = true;
+        console.log('[ErrorTracking] Sentry initialized.');
       } else {
         console.log('[ErrorTracking] Sentry DSN not configured; running in local observability mode.');
       }
@@ -84,11 +103,9 @@ class ErrorTrackingService {
     };
 
     // Forward to Sentry if active
-    if (this.dsn && typeof window !== 'undefined' && (window as any).Sentry) {
+    if (this.sentryReady) {
       try {
-        (window as any).Sentry.captureException(errObj, {
-          extra: payload
-        });
+        Sentry.captureException(errObj, { extra: payload });
       } catch (_) {}
     }
 
@@ -106,9 +123,9 @@ class ErrorTrackingService {
       timestamp: new Date().toISOString()
     };
 
-    if (this.dsn && typeof window !== 'undefined' && (window as any).Sentry) {
+    if (this.sentryReady) {
       try {
-        (window as any).Sentry.captureMessage(message, level);
+        Sentry.captureMessage(message, level);
       } catch (_) {}
     }
 
@@ -122,9 +139,9 @@ class ErrorTrackingService {
   }
 
   public setUser(user: { id?: string; email?: string; role?: string } | null) {
-    if (this.dsn && typeof window !== 'undefined' && (window as any).Sentry) {
+    if (this.sentryReady) {
       try {
-        (window as any).Sentry.setUser(user);
+        Sentry.setUser(user && user.id ? { id: user.id } : null);
       } catch (_) {}
     }
   }
