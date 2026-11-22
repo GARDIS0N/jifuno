@@ -66,6 +66,16 @@ const DATA_DIR = process.env.JIFUNO_DATA_DIR
   : path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'cbe_database.json');
 
+/** Onboarding funnel event as sent by src/services/analytics.ts trackEvent(). */
+export interface OnboardingTelemetryEvent {
+  event: string;
+  timestamp: string;
+  epochMs: number;
+  anonymousUserId: string;
+  properties: Record<string, unknown>;
+  receivedAt: string;
+}
+
 export interface CbeDatabaseSchema {
   users: User[];
   students: StudentProfile[];
@@ -88,6 +98,8 @@ export interface CbeDatabaseSchema {
   xpTransactions: { id: string; studentId: string; amount: number; reason: string; timestamp: string }[];
   coinTransactions: { id: string; studentId: string; amount: number; reason: string; timestamp: string }[];
   reviewQueue?: ReviewQueueItem[];
+  /** Onboarding funnel telemetry posted by the front end (POST /api/analytics). Optional so older stores still load. */
+  onboardingEvents?: OnboardingTelemetryEvent[];
   /** Per-learner adaptive difficulty ratings: studentId -> one rating per skill (sub-strand). */
   skillRatings?: Record<string, SkillRatingState[]>;
   subscriptions?: SubscriptionRecord[];
@@ -1924,6 +1936,20 @@ export class CbeDatabase {
 
   public getAnalyticsEvents(limit = 100): LearningAnalyticsEvent[] {
     return this.data.analyticsEvents.slice(-limit);
+  }
+
+  // --- Onboarding funnel telemetry (front-end trackEvent -> POST /api/analytics) ---
+  public logOnboardingEvent(event: OnboardingTelemetryEvent) {
+    if (!this.data.onboardingEvents) this.data.onboardingEvents = [];
+    this.data.onboardingEvents.push(event);
+    if (this.data.onboardingEvents.length > 5000) {
+      this.data.onboardingEvents.splice(0, 1000); // Ring buffer protection
+    }
+    this.save();
+  }
+
+  public getOnboardingEvents(limit = 100): OnboardingTelemetryEvent[] {
+    return (this.data.onboardingEvents || []).slice(-limit);
   }
 
   // --- Spaced Repetition Review Queue ---

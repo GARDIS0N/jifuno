@@ -133,10 +133,37 @@ async function runTests() {
     assert.strictEqual(res.error?.message, "You don't have access to this family record.");
   });
 
+  await test('getChildSubjectProgress maps the live RPC columns (learning_area_id, avg_mastery)', async () => {
+    (supabase as any).rpc = async (fn: string, params: any) => {
+      assert.strictEqual(fn, 'parent_get_child_subject_progress');
+      assert.strictEqual(params.p_child, 'child-uuid-1');
+      return {
+        data: [{ learning_area_id: 'la-math', avg_mastery: 72.5, skills_total: 6, skills_needing_practice: 1, weakest_skills: [] }],
+        error: null
+      };
+    };
+    const res = await parentService.getChildSubjectProgress('child-uuid-1');
+    assert.strictEqual(res.progress.length, 1);
+    assert.strictEqual(res.progress[0].subjectId, 'la-math');
+    assert.strictEqual(res.progress[0].progressPct, 73);
+  });
+
+  await test('getMyTodayMinutes calls get_my_today_minutes with no arguments', async () => {
+    let seenParams: any = 'unset';
+    (supabase as any).rpc = async (fn: string, params?: any) => {
+      assert.strictEqual(fn, 'get_my_today_minutes');
+      seenParams = params;
+      return { data: 21, error: null };
+    };
+    assert.strictEqual(await parentService.getMyTodayMinutes('student-amina-01'), 21);
+    assert.strictEqual(seenParams, undefined, 'live function accepts no arguments');
+  });
+
   await test('getChildSubjectProgress maps parent_get_child_subject_progress rows with needsPractice tips', async () => {
     (supabase as any).rpc = async (fn: string, params: any) => {
       if (fn === 'parent_get_child_subject_progress') {
-        assert.ok(params.p_child_id === 'child-uuid-1' || params.p_learner_id === 'child-uuid-1' || params.child_id === 'child-uuid-1');
+        // Live signature: parent_get_child_subject_progress(p_child uuid)
+        assert.ok(params.p_child === 'child-uuid-1', 'RPC must be called with the live argument name p_child');
         return {
           data: [
             {

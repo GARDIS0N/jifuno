@@ -657,12 +657,13 @@ apiRouter.post('/reports', async (req: Request, res: Response) => {
       if (error) {
         console.warn('[Supabase Report Insert Warning]:', error.message);
       } else if (data?.id) {
-        return res.json({ success: true, report: data });
+        return res.json({ success: true, id: data.id, report: data });
       }
     }
 
     return res.json({
       success: true,
+      id: reportId,
       report: {
         id: reportId,
         question_id: questionId,
@@ -696,7 +697,14 @@ apiRouter.get('/learning/recommended-lesson', async (req: Request, res: Response
       strandMasteries
     });
 
-    return res.json({ success: true, recommendation });
+    // `recommendation` is the full object; the flat fields keep the same shape the client's
+    // Supabase RPC path and offline fallback return ({ recommended_lesson_id, grade_id }).
+    return res.json({
+      success: true,
+      recommendation,
+      recommended_lesson_id: recommendation?.questId ?? null,
+      grade_id: gradeId
+    });
   } catch (err: any) {
     return sendServerError(res, err);
   }
@@ -892,7 +900,7 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
           p_learner_id: targetId
         });
         if (!error && data) {
-          return res.json({ success: true, result: data });
+          return res.json({ success: true, message: 'Learner data permanently deleted.', result: data });
         }
       } catch (rpcErr) {
         console.warn('[Supabase Delete Learner Data RPC Warning]:', rpcErr);
@@ -2148,6 +2156,65 @@ apiRouter.get('/analytics/events', (req: Request, res: Response) => {
     return res.status(403).json({ error: 'Access denied: Admin role required.' });
   }
   res.json({ events: cbeDb.getAnalyticsEvents(50) });
+});
+
+// Onboarding funnel telemetry. src/services/analytics.ts trackEvent() posts here, fire-and-forget,
+// before the learner has any account, so this route is intentionally open (still covered by the
+// general API rate limiter). Everything is validated and bounded because the caller is anonymous.
+// Keep this list in sync with OnboardingAnalyticsEventName in src/services/analytics.ts
+// (test/analytics-endpoint.test.ts fails if they drift).
+export const ONBOARDING_EVENT_NAMES = [
+  'onboarding_started',
+  'grade_selected',
+  'interests_selected',
+  'level_check_completed',
+  'first_lesson_started',
+  'first_lesson_completed',
+  'daily_goal_set',
+  'save_progress_shown',
+  'save_progress_completed',
+  'save_progress_skipped',
+  'onboarding_abandoned'
+] as const;
+const MAX_TELEMETRY_PROPERTIES_BYTES = 2048;
+
+apiRouter.post('/analytics', (req: Request, res: Response) => {
+  try {
+    const body = req.body;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return res.status(400).json({ error: 'Invalid analytics payload' });
+    }
+    const { event, timestamp, epochMs, anonymousUserId, properties } = body as Record<string, unknown>;
+    if (typeof event !== 'string' || !(ONBOARDING_EVENT_NAMES as readonly string[]).includes(event)) {
+      return res.status(400).json({ error: 'Unknown analytics event' });
+    }
+
+    let safeProperties: Record<string, unknown> = {};
+    if (properties && typeof properties === 'object' && !Array.isArray(properties)) {
+      try {
+        const serialized = JSON.stringify(properties);
+        if (serialized.length <= MAX_TELEMETRY_PROPERTIES_BYTES) {
+          safeProperties = JSON.parse(serialized);
+        }
+      } catch {
+        // Unserialisable properties are dropped; the event itself is still recorded.
+      }
+    }
+
+    const receivedAt = new Date().toISOString();
+    const parsedTimestamp = typeof timestamp === 'string' ? Date.parse(timestamp) : NaN;
+    cbeDb.logOnboardingEvent({
+      event,
+      timestamp: Number.isNaN(parsedTimestamp) ? receivedAt : new Date(parsedTimestamp).toISOString(),
+      epochMs: typeof epochMs === 'number' && Number.isFinite(epochMs) ? epochMs : Date.now(),
+      anonymousUserId: typeof anonymousUserId === 'string' ? anonymousUserId.slice(0, 100) : 'anon-learner',
+      properties: safeProperties,
+      receivedAt
+    });
+    return res.status(202).json({ success: true });
+  } catch (err: any) {
+    return sendServerError(res, err);
+  }
 });
 
 // -------------------------------------------------------------

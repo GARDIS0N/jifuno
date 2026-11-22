@@ -671,7 +671,12 @@ export class ParentService {
   }> {
     if (isSupabaseConfigured() && supabase) {
       try {
-        let rpcRes = await supabase.rpc('parent_get_child_subject_progress', { p_child_id: childId });
+        // The live function is parent_get_child_subject_progress(p_child uuid); the other argument
+        // names are kept only as fallbacks for older or differently named deployments.
+        let rpcRes = await supabase.rpc('parent_get_child_subject_progress', { p_child: childId });
+        if (rpcRes.error && (rpcRes.error.message?.includes('parameter') || rpcRes.error.message?.includes('function'))) {
+          rpcRes = await supabase.rpc('parent_get_child_subject_progress', { p_child_id: childId });
+        }
         if (rpcRes.error && (rpcRes.error.message?.includes('parameter') || rpcRes.error.message?.includes('function'))) {
           rpcRes = await supabase.rpc('parent_get_child_subject_progress', { p_learner_id: childId });
         }
@@ -685,12 +690,13 @@ export class ParentService {
 
         if (Array.isArray(rpcRes.data)) {
           const mapped: ChildSubjectProgress[] = rpcRes.data.map((row: any) => {
-            const score = Number(row.progress_pct ?? row.mastery_percentage ?? row.score ?? row.accuracy_pct ?? 0);
+            // avg_mastery / learning_area_id are what the live RPC actually returns.
+            const score = Number(row.progress_pct ?? row.mastery_percentage ?? row.avg_mastery ?? row.score ?? row.accuracy_pct ?? 0);
             const needsPractice = Boolean(row.needs_practice ?? (score < 65));
             const tip = row.needs_practice_tip || row.plain_language_tip || row.parent_action_tip || row.tip || undefined;
 
             return {
-              subjectId: row.subject_id || row.strand_id || row.id || 'subject-unknown',
+              subjectId: row.subject_id || row.learning_area_id || row.strand_id || row.id || 'subject-unknown',
               subjectName: row.subject_name || row.learning_area_name || row.strand_title || row.name || 'Subject',
               icon: row.icon || undefined,
               progressPct: Math.round(score),
@@ -800,9 +806,9 @@ export class ParentService {
   public async getMyTodayMinutes(learnerId?: string): Promise<number> {
     if (isSupabaseConfigured() && supabase) {
       try {
-        const { data, error } = await supabase.rpc('get_my_today_minutes', {
-          p_learner_id: learnerId || null
-        });
+        // get_my_today_minutes() takes no arguments: it reads the signed-in learner from auth.uid().
+        // Passing p_learner_id makes PostgREST reject the call, so the real minutes were never used.
+        const { data, error } = await supabase.rpc('get_my_today_minutes');
         if (!error && typeof data === 'number') return data;
       } catch {}
     }
