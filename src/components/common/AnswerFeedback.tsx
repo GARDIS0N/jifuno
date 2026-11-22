@@ -3,7 +3,8 @@ import { motion } from 'motion/react';
 import { GradeTheme } from '../../utils/themeManager.js';
 import { getGradeUiTokens } from '../../utils/gradeStyles.js';
 import { CheckIcon, CloseIcon } from './JifunoIcons.js';
-import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
+import { BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
+import { JifunoMascot } from '../mascot/JifunoMascot.js';
 
 export interface AnswerFeedbackProps {
   isCorrect: boolean;
@@ -173,13 +174,14 @@ export const AnswerFeedback: React.FC<AnswerFeedbackProps> = ({
           </div>
         </div>
 
-        {/* Grade Buddy Reaction (Celebrating on correct, Oops on wrong) */}
+        {/* Grade Buddy Reaction (Celebrating on correct, Encouraging on wrong) */}
         {showMascot && (
           <div className="shrink-0 flex items-center justify-center" data-testid="answer-feedback-mascot">
-            <Buddy
-              character={buddyId}
-              emotion={isCorrect ? 'celebrating' : 'oops'}
-              size="sm"
+            <JifunoMascot
+              mascot={buddyId}
+              grade={gradeNum}
+              state={isCorrect ? 'celebrating' : 'encouraging'}
+              size={58}
               accessory={buddyAccessory}
               ariaLabel={`${buddyMeta.name} ${isCorrect ? 'celebrating' : 'encouraging you'}`}
             />
