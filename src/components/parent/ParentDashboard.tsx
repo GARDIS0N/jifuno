@@ -22,6 +22,7 @@ import {
   ManagedChildProfile
 } from '../../services/parentAccountsService.js';
 import { getSavedLanguage, saveLanguage } from '../../utils/i18n.js';
+import { computeLearnerAchievements } from '../../utils/learningWorlds.js';
 
 export type ParentNavTab = 'HOME' | 'SUBJECTS' | 'REPORTS' | 'CONTROLS' | 'REWARDS' | 'BILLING' | 'LINK';
 
@@ -540,6 +541,112 @@ export const ParentDashboard: React.FC = () => {
               <p className="text-xs text-app-text-muted">
                 A short 5-minute revision session this week will build mastery.
               </p>
+            </div>
+          </div>
+
+          {/* Calm Parent Summary: Learning Consistency, Subjects Studied & Achievements */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {/* 7-Day Learning Consistency & Time */}
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-black uppercase tracking-wider text-app-text">
+                  Learning Consistency & Time
+                </h3>
+                <span className="text-[11px] font-bold text-app-primary tabular-nums">
+                  {activeChild.student.streakDays || 0}-day streak
+                </span>
+              </div>
+
+              <div className="grid grid-cols-7 gap-1.5" aria-label="7-day learning consistency">
+                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => {
+                  const activeDays = Math.min(7, activeChild.student.streakDays || 0);
+                  const isActiveDay = idx < activeDays;
+                  return (
+                    <div
+                      key={day}
+                      className={`rounded-xl py-2 px-1 text-center border text-[10px] font-bold ${
+                        isActiveDay
+                          ? 'bg-app-primary text-white border-app-primary'
+                          : 'bg-app-surface text-app-text-muted border-app-line'
+                      }`}
+                    >
+                      <div>{day}</div>
+                      <div className="mt-0.5 text-[11px]">{isActiveDay ? '✓' : '·'}</div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between text-xs text-app-text-muted pt-1 border-t border-app-line">
+                <span>
+                  Completed lessons:{' '}
+                  <strong className="text-app-text tabular-nums">
+                    {(activeChild.student.completedMissionIds || []).length}
+                  </strong>
+                </span>
+                <span>
+                  Est. learning time:{' '}
+                  <strong className="text-app-text tabular-nums">
+                    {weeklySummary?.minutes_spent ??
+                      Math.max(5, (activeChild.student.completedMissionIds || []).length * 6)}{' '}
+                    min
+                  </strong>
+                </span>
+              </div>
+            </div>
+
+            {/* Subjects Studied & Recent Achievements */}
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-black uppercase tracking-wider text-app-text">
+                  Subjects Studied & Achievements
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('SUBJECTS')}
+                  className="text-[11px] font-bold text-app-primary hover:underline cursor-pointer"
+                >
+                  All subjects →
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                {(subjectProgress.length > 0 ? subjectProgress.slice(0, 3) : SUBJECT_CATALOG.slice(0, 3).map(s => ({
+                  subjectId: s.id,
+                  subjectName: s.name,
+                  progressPct: 0,
+                  needsPractice: false
+                }))).map(subj => (
+                  <div key={subj.subjectId} className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-bold">
+                      <span className="text-app-text truncate">{subj.subjectName}</span>
+                      <span className="text-app-text-muted tabular-nums">{subj.progressPct}%</span>
+                    </div>
+                    <div className="w-full bg-app-surface rounded-full h-1.5 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-app-primary"
+                        style={{ width: `${Math.min(100, Math.max(4, subj.progressPct))}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 pt-1 border-t border-app-line">
+                {computeLearnerAchievements(activeChild.student, 'en').slice(0, 4).map(ach => (
+                  <span
+                    key={ach.id}
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border ${
+                      ach.unlocked
+                        ? 'bg-app-surface text-app-text border-app-primary'
+                        : 'bg-app-surface text-app-text-muted border-app-line opacity-70'
+                    }`}
+                  >
+                    <span>{ach.unlocked ? '★' : '○'}</span>
+                    <span>{ach.title}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 

@@ -108,4 +108,16 @@ check('computeLearnerLevel and computeLearnerAchievements derive honest stats fr
   assert.equal(achs.find(a => a.id === 'world-explorer')?.unlocked, false);
 });
 
+check('Exercise renderers use grade tokens and ParentDashboard shows calm consistency & subjects summary', () => {
+  const fillSrc = fs.readFileSync(path.resolve('src/components/questions/FillBlankQuestion.tsx'), 'utf8');
+  const orderSrc = fs.readFileSync(path.resolve('src/components/questions/OrderingQuestion.tsx'), 'utf8');
+  const parentSrc = fs.readFileSync(path.resolve('src/components/parent/ParentDashboard.tsx'), 'utf8');
+
+  assert.ok(fillSrc.includes('getGradeUiTokens') && !fillSrc.includes('#1E1B4B'));
+  assert.ok(orderSrc.includes('getGradeUiTokens') && !orderSrc.includes('#1E1B4B'));
+  assert.ok(parentSrc.includes('Learning Consistency & Time'));
+  assert.ok(parentSrc.includes('Subjects Studied & Achievements'));
+  assert.ok(parentSrc.includes('Completed lessons:'));
+});
+
 console.log(`ALL ${passed} WORLD-CLASS REDESIGN CHECKS PASSED.`);
