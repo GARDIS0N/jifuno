@@ -79,7 +79,7 @@ export const JifunoLogo: React.FC<Props> = ({
             </span>
           </div>
           <span className="text-[10px] text-emerald-400/90 font-medium block">
-            Learn. Play. Level Up.
+            Learn. Play. Grow.
           </span>
         </div>
       )}
