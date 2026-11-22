@@ -81,6 +81,19 @@ export const LearningPathView: React.FC<Props> = ({
           return subj.religiousEducationStream === religiousStream;
         }
 
+        // Also filter by legacy RE subject IDs/titles when religiousEducationStream is omitted
+        const idLow = (subj.id || '').toLowerCase();
+        const titleLow = (subj.title?.en || '').toLowerCase();
+        if (idLow.includes('ire') || titleLow.includes('islamic')) {
+          return religiousStream === 'IRE';
+        }
+        if (idLow.includes('hre') || titleLow.includes('hindu')) {
+          return religiousStream === 'HRE';
+        }
+        if (idLow.includes('cre') || titleLow.includes('christian')) {
+          return religiousStream === 'CRE';
+        }
+
         return true;
       })
       .map(subj => {

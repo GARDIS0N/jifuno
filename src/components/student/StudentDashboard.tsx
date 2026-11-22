@@ -232,7 +232,7 @@ export const StudentDashboard: React.FC<Props> = ({
       />
 
       {/* 2. Main Content Canvas */}
-      <div className="flex-1 md:ml-64 lg:ml-72 flex flex-col min-h-screen pb-20 md:pb-8">
+      <div className="flex-1 min-w-0 md:ml-64 lg:ml-72 flex flex-col min-h-screen pb-20 md:pb-8 overflow-x-hidden">
         {/* Top Strip HUD (Streak with Daily Goal Ring, Hearts, Utilities) */}
         <TopGameHUD
           student={student}
