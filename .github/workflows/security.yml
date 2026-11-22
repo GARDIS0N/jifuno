@@ -1,0 +1,51 @@
+name: Security Scans
+
+# Free scanners that work on private repositories on the free GitHub plan.
+# - secrets:  gitleaks scans the full git history for committed keys/tokens
+# - deps:     npm audit fails the build on high/critical vulnerabilities in production deps
+# - semgrep:  static analysis for common web vulnerabilities (reports only; never blocks a merge)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 3 * * 1' # weekly, Monday 03:00 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan git history for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deps:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high --package-lock-only
+
+  semgrep:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Semgrep (reports only)
+        run: |
+          python3 -m pip install --quiet semgrep
+          semgrep scan --config p/typescript --config p/nodejs --config p/secrets \
+            --severity ERROR --metrics=off --exclude node_modules --exclude dist \
+            --exclude 'test' --exclude scratch --exclude 'src/data' --exclude 'data'
