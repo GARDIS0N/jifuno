@@ -30,7 +30,8 @@ import { cbeApi } from '../../services/cbeApi.js';
 import { LEGAL_VERSION } from '../../content/legal/constants.js';
 import { DEMO_MODE_ENABLED } from '../../utils/demoMode.js';
 import { applyGradeTheme, normalizeGrade, GradeTheme } from '../../utils/themeManager.js';
-import { getGradeStyles } from '../../utils/gradeStyles.js';
+import { getGradeStyles, getGradeUiTokens } from '../../utils/gradeStyles.js';
+import { getActiveGrades } from '../../config/gradesConfig.js';
 import { CircularColorWipe } from './CircularColorWipe.js';
 import { GradeOnboardingHeader } from './GradeOnboardingHeader.js';
 import { triggerGradeCelebration } from '../../motion/motionPresets.js';
@@ -56,56 +57,16 @@ interface Props {
 
 const PIN_LENGTH = 4;
 
-const GRADES = [
-  {
-    id: 'grade-3',
-    num: '3' as GradeTheme,
-    name: 'Grade 3',
-    ageRange: 'Age 8–9',
-    levelGroup: 'Lower Primary',
-    icon: '🌱',
-    themeColor: '#FF7A1A',
-    badge: 'Savannah Sunrise · Duma',
-    descEn: 'Foundational Math, Literacy & Environment',
-    descSw: 'Hesabu za Msingi, Kusoma na Mazingira'
-  },
-  {
-    id: 'grade-4',
-    num: '4' as GradeTheme,
-    name: 'Grade 4',
-    ageRange: 'Age 9–10',
-    levelGroup: 'Upper Primary',
-    icon: '🐆',
-    themeColor: '#3A28AE',
-    badge: 'Twilight Market · Sungura',
-    descEn: 'Multiplication arrays, Science & Agriculture',
-    descSw: 'Kuzidisha, Sayansi na Kilimo'
-  },
-  {
-    id: 'grade-5',
-    num: '5' as GradeTheme,
-    name: 'Grade 5',
-    ageRange: 'Age 10–11',
-    levelGroup: 'Upper Primary',
-    icon: '🌾',
-    themeColor: '#0F5C4D',
-    badge: 'Rift Valley Explorers · Twiga',
-    descEn: 'Fractions, Decimals & Intermediate Tech',
-    descSw: 'Sehemu, Desimali na Teknolojia'
-  },
-  {
-    id: 'grade-6',
-    num: '6' as GradeTheme,
-    name: 'Grade 6',
-    ageRange: 'Age 11–12',
-    levelGroup: 'Upper Primary',
-    icon: '🏆',
-    themeColor: '#0B1F4B',
-    badge: 'Coast to Sky · Tai',
-    descEn: 'Algebra, Geometry & CBC Assessment',
-    descSw: 'Aljebra, Jiometria na Maandalizi ya CBC'
-  }
-];
+const GRADES = getActiveGrades().map(g => ({
+  id: g.id,
+  num: normalizeGrade(g.id),
+  name: g.label,
+  ageRange: g.minAgeHint && g.maxAgeHint ? `Age ${g.minAgeHint}–${g.maxAgeHint}` : undefined,
+  icon: '📚',
+  badge: getGradeUiTokens(g.themeKey).themeName,
+  descEn: `${g.label} Kenyan CBC learning journey`,
+  descSw: `Safari ya kujifunza ya CBC kwa ${g.labelSw}`
+}));
 
 export { getCorrectOptionId };
 
@@ -267,12 +228,7 @@ export const OnboardingFlow: React.FC<Props> = ({
     setOnboardingGrade(gradeId);
     trackEvent('grade_selected', { gradeId });
 
-    const wipeColors: Record<string, string> = {
-      'grade-3': '#FF7A1A',
-      'grade-4': '#3A28AE',
-      'grade-5': '#0F5C4D',
-      'grade-6': '#0B1F4B'
-    };
+    const wipeColor = getGradeUiTokens(gradeId).primary;
 
     const x = event ? event.clientX : (typeof window !== 'undefined' ? window.innerWidth / 2 : 200);
     const y = event ? event.clientY : (typeof window !== 'undefined' ? window.innerHeight / 2 : 300);
@@ -281,7 +237,7 @@ export const OnboardingFlow: React.FC<Props> = ({
       active: true,
       x,
       y,
-      color: wipeColors[gradeId] || '#6C5CE7'
+      color: wipeColor
     });
 
     setTimeout(() => {

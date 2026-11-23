@@ -281,6 +281,22 @@ check('Milestone M5: StageGradePicker renders all 3 education stages and Junior 
   assert.ok(html.includes('Savannah Horizon'));
 });
 
+check('Milestone M5: GradeStep, OnboardingFlow, MeProfileView & ParentDashboard wire StageGradePicker & progressionService', () => {
+  const gradeStepSrc = fs.readFileSync(path.resolve('src/components/onboarding/steps/GradeStep.tsx'), 'utf8');
+  const onboardingSrc = fs.readFileSync(path.resolve('src/components/onboarding/OnboardingFlow.tsx'), 'utf8');
+  const meProfileSrc = fs.readFileSync(path.resolve('src/components/student/MeProfileView.tsx'), 'utf8');
+  const parentDashSrc = fs.readFileSync(path.resolve('src/components/parent/ParentDashboard.tsx'), 'utf8');
+
+  assert.ok(gradeStepSrc.includes('<StageGradePicker'), 'GradeStep must render StageGradePicker');
+  assert.ok(onboardingSrc.includes('getActiveGrades()'), 'OnboardingFlow must derive grades from gradesConfig');
+  assert.ok(meProfileSrc.includes('<StageGradePicker'), 'MeProfileView must render StageGradePicker');
+  assert.ok(
+    parentDashSrc.includes('generateJuniorSchoolCompletionReport') &&
+      parentDashSrc.includes('exportCompletionReportAsMarkdown'),
+    'ParentDashboard must wire Junior School completion summary export'
+  );
+});
+
 await (async () => {
   clearGradePackCache();
   const g9Draft = await loadGradeContentPack('grade-9', async () => ({

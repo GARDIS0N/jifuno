@@ -17,6 +17,7 @@ import {
   TextScaleOption
 } from '../../utils/accessibilitySettings.js';
 import { ParentGate } from '../common/ParentGate.js';
+import { StageGradePicker } from '../common/StageGradePicker.js';
 import { Mbweha } from '../mascot/Mbweha.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
 import { KenyanAvatar, KENYAN_AVATAR_LIST } from '../illustrations/KenyanAvatars.js';
@@ -514,42 +515,15 @@ export const MeProfileView: React.FC<Props> = ({
             ? 'Masomo, dhana na changamoto zimepangwa kulingana na muundo wa KICD.'
             : 'Curriculum strands, competencies, and quests are tailored for this grade level.'}
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          {grades.map(g => (
-            <button
-              key={g.id}
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                onGradeChange(g.id);
-              }}
-              className={`p-3 border-2 text-center transition-all cursor-pointer min-h-[56px] flex flex-col items-center justify-center ${
-                student.gradeId === g.id
-                  ? isG6
-                    ? 'rounded-[14px] border border-[#4B3FC4] bg-[#4B3FC4]/10 text-[#4B3FC4] ring-1 ring-[#4B3FC4] font-extrabold shadow-xs'
-                    : isG5
-                    ? 'rounded-[12px] border-[3px] border-[#0D0D0D] bg-[#F5C437] text-[#0D0D0D] shadow-[3px_3px_0_#0D0D0D] font-black'
-                    : isG3
-                    ? 'rounded-2xl border-[#5B3FD9] bg-[#5B3FD9]/15 text-[#5B3FD9] ring-2 ring-[#5B3FD9]'
-                    : isG4
-                    ? 'rounded-[18px] border-[#4F35C2] bg-[#4F35C2]/15 text-[#4F35C2] ring-2 ring-[#4F35C2]'
-                    : 'rounded-2xl border-primary bg-primary/20 text-primary ring-2 ring-primary'
-                  : isG6
-                  ? 'rounded-[14px] border border-[#D6D6E2] bg-white text-[#161622] hover:border-[#4A34E0]'
-                  : isG5
-                  ? 'rounded-[12px] border-2 border-[#0D0D0D] bg-white text-[#0D0D0D] hover:bg-[#FFD60A]/20'
-                  : isG3
-                  ? 'rounded-2xl border-2 border-[#E2CFAE] bg-white text-[#1A1A2E] hover:border-[#5B2EFF]'
-                  : isG4
-                  ? 'rounded-[18px] border-2 border-[#DCC9AC] bg-white text-[#1A1A2E] hover:border-[#6A4DFF]'
-                  : 'rounded-2xl border-border bg-surface text-muted-foreground hover:border-primary/50'
-              }`}
-            >
-              <span className={`text-sm font-black ${isG6 ? 'text-[#161622] font-extrabold' : isG5 ? 'text-[#1A1A1A]' : isG3 || isG4 ? 'text-[#1A1A2E]' : 'text-foreground'}`}>{g.name}</span>
-              <span className={`text-[10px] ${isG6 ? 'text-[#4B4B63]' : isG5 ? 'text-[#444444]' : isG3 || isG4 ? 'text-[#4A4A6A]' : 'text-muted-foreground'}`}>{g.ageRange}</span>
-            </button>
-          ))}
-        </div>
+        <StageGradePicker
+          selectedGradeId={student.gradeId || 'grade-3'}
+          onSelectGrade={(gradeId) => {
+            sound.playClick();
+            onGradeChange(gradeId);
+          }}
+          language={language}
+          activeThemeGrade={student.gradeId || 'grade-3'}
+        />
       </div>
 
       {/* Religious Education Stream Selection (Family Choice) */}

@@ -23,6 +23,12 @@ import {
 } from '../../services/parentAccountsService.js';
 import { getSavedLanguage, saveLanguage } from '../../utils/i18n.js';
 import { computeLearnerAchievements } from '../../utils/learningWorlds.js';
+import { getActiveStages, getGradeById } from '../../config/gradesConfig.js';
+import {
+  getNextConfiguredGradeId,
+  generateJuniorSchoolCompletionReport,
+  exportCompletionReportAsMarkdown
+} from '../../services/progressionService.js';
 
 export type ParentNavTab = 'HOME' | 'SUBJECTS' | 'REPORTS' | 'CONTROLS' | 'REWARDS' | 'BILLING' | 'LINK';
 
@@ -58,6 +64,8 @@ export const ParentDashboard: React.FC = () => {
 
   // Summaries
   const [weeklySummaries, setWeeklySummaries] = useState<WeeklySummaryRecord[]>([]);
+  const [showCompletionReport, setShowCompletionReport] = useState(false);
+  const [copiedReportNotice, setCopiedReportNotice] = useState(false);
   const [weeklySummary, setWeeklySummary] = useState<any | null>(null);
   const [loadingSummaries, setLoadingSummaries] = useState(false);
 
@@ -649,6 +657,90 @@ export const ParentDashboard: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* CBC Stage & Grade Progression + Junior School Completion Summary */}
+          {(() => {
+            const childGradeId = activeChild.student.gradeId || 'grade-4';
+            const gradeCfg = getGradeById(childGradeId);
+            const stageCfg = getActiveStages().find(s => s.key === gradeCfg?.stageKey);
+            const nextGradeId = getNextConfiguredGradeId(childGradeId);
+            const nextGradeCfg = nextGradeId ? getGradeById(nextGradeId) : undefined;
+            const completionReport = showCompletionReport
+              ? generateJuniorSchoolCompletionReport({
+                  student: activeChild.student,
+                  learningAreas: subjectProgress.map(s => ({
+                    learningAreaName: s.subjectName,
+                    masteryPercent: s.progressPct,
+                    completedLessons: Math.max(0, Math.round(s.progressPct / 10))
+                  })),
+                  projects: []
+                })
+              : null;
+
+            return (
+              <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-xs font-black uppercase tracking-wider text-app-text">
+                      CBC Stage &amp; Grade Progression (Grades 1–9)
+                    </h3>
+                    <p className="text-xs text-app-text-muted mt-0.5">
+                      Current stage:{' '}
+                      <strong className="text-app-text">
+                        {stageCfg?.name || 'Upper Primary'} · {gradeCfg?.label || childGradeId}
+                      </strong>
+                      {nextGradeCfg
+                        ? ` → Next: ${nextGradeCfg.label}`
+                        : ' · Terminal Junior School grade'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playClick();
+                      setShowCompletionReport(prev => !prev);
+                      setCopiedReportNotice(false);
+                    }}
+                    className="px-3 py-1.5 rounded-xl border border-app-primary text-xs font-bold text-app-primary bg-app-surface cursor-pointer"
+                  >
+                    {showCompletionReport
+                      ? 'Hide Completion Summary'
+                      : 'Junior School Summary'}
+                  </button>
+                </div>
+
+                {completionReport && (
+                  <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-black text-app-text">
+                        Junior School Completion Summary · {completionReport.learnerName}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const md = exportCompletionReportAsMarkdown(completionReport);
+                          if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+                            navigator.clipboard.writeText(md).catch(() => {});
+                          }
+                          setCopiedReportNotice(true);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-app-primary text-white font-bold text-[11px] cursor-pointer"
+                      >
+                        {copiedReportNotice ? 'Copied Markdown ✓' : 'Copy Markdown Report'}
+                      </button>
+                    </div>
+                    <p className="text-[11px] text-app-text-muted leading-relaxed">
+                      <strong>Disclaimer:</strong> {completionReport.disclaimer}
+                    </p>
+                    <p className="text-[11px] text-app-text-muted leading-relaxed">
+                      <strong>Senior School Pathway Guidance:</strong>{' '}
+                      {completionReport.pathwayGuidanceNote}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Plain Language Weekly Insight Card */}
           <div className="bg-app-surface border border-app-line rounded-2xl p-4 flex items-start gap-3">
