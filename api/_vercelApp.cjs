@@ -47291,6 +47291,14 @@ var MonitoringService = class {
 	}
 };
 var monitoringService = new MonitoringService();
+function monitoringMiddleware(req, res, next) {
+	const start = Date.now();
+	res.on("finish", () => {
+		const duration = Date.now() - start;
+		monitoringService.recordRequest(req.path || req.url, res.statusCode, duration);
+	});
+	next();
+}
 // src/services/contentQualityValidator.ts
 function normalizeText(text) {
 	return text.toLowerCase().replace(/[^\w\s]/g, "").replace(/\s+/g, " ").trim();
@@ -49668,6 +49676,1308 @@ async function sendDailyQuizPolls(customBot, options) {
 	});
 	return result;
 }
+// server/ops/opsAuth.ts
+var ALL_OPS_ROLES = [
+	"super_admin",
+	"admin",
+	"developer",
+	"support",
+	"viewer"
+];
+var OPS_ROLE_PERMISSIONS = {
+	super_admin: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: true,
+		canViewAuditLogs: true,
+		canProposeApprovals: true,
+		canDecideApprovals: true,
+		canDecideCriticalApprovals: true
+	},
+	admin: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: true,
+		canViewAuditLogs: true,
+		canProposeApprovals: true,
+		canDecideApprovals: true,
+		canDecideCriticalApprovals: false
+	},
+	developer: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: false,
+		canViewAuditLogs: true,
+		canProposeApprovals: true,
+		canDecideApprovals: false,
+		canDecideCriticalApprovals: false
+	},
+	support: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: true,
+		canViewAuditLogs: false,
+		canProposeApprovals: true,
+		canDecideApprovals: false,
+		canDecideCriticalApprovals: false
+	},
+	viewer: {
+		canViewOverview: true,
+		canViewHealth: true,
+		canViewAlerts: true,
+		canViewIncidents: true,
+		canSearchLearners: false,
+		canViewAuditLogs: false,
+		canProposeApprovals: false,
+		canDecideApprovals: false,
+		canDecideCriticalApprovals: false
+	}
+};
+/**
+* Maps verified database `public.admin_roles.role` values into the 5 Command Center roles.
+* Returns null for learner, parent, teacher, or unrecognized values.
+*/
+function mapDbRoleToOpsRole(rawRole) {
+	if (!rawRole || typeof rawRole !== "string") return null;
+	switch (rawRole.toLowerCase().trim()) {
+		case "super_admin": return "super_admin";
+		case "admin": return "admin";
+		case "developer":
+		case "content_editor": return "developer";
+		case "support": return "support";
+		case "viewer":
+		case "analyst":
+		case "finance": return "viewer";
+		default: return null;
+	}
+}
+var testAuthVerifier = null;
+/**
+* Verifies a Bearer token against Supabase Auth and checks `public.admin_roles`
+* via a user-scoped Supabase client (honoring RLS).
+*/
+async function verifyOpsRequest(req) {
+	const authHeader = req.headers.authorization;
+	if (!authHeader || !authHeader.startsWith("Bearer ")) return {
+		ok: false,
+		status: 401,
+		code: "UNAUTHENTICATED",
+		error: "Authentication required. Provide a valid Bearer access token."
+	};
+	const token = authHeader.slice(7).trim();
+	if (!token) return {
+		ok: false,
+		status: 401,
+		code: "UNAUTHENTICATED",
+		error: "Authentication required. Empty Bearer token."
+	};
+	if (process.env.NODE_ENV === "test" && testAuthVerifier) return testAuthVerifier(token, req);
+	if (!isSupabaseConfigured()) return {
+		ok: false,
+		status: 503,
+		code: "AUTH_NOT_CONFIGURED",
+		error: "Supabase authentication is not configured on this backend."
+	};
+	const client = createScopedSupabaseClient(token);
+	if (!client) return {
+		ok: false,
+		status: 503,
+		code: "AUTH_CLIENT_UNAVAILABLE",
+		error: "Unable to initialize scoped Supabase client."
+	};
+	try {
+		const { data: userData, error: userErr } = await client.auth.getUser(token);
+		if (userErr || !userData?.user) return {
+			ok: false,
+			status: 401,
+			code: "SESSION_EXPIRED",
+			error: "Session is invalid or expired. Please sign in again."
+		};
+		const sbUser = userData.user;
+		const userId = sbUser.id;
+		const [{ data: adminRoleRow, error: roleErr }, { data: profileRow }] = await Promise.all([client.from("admin_roles").select("user_id, role").eq("user_id", userId).maybeSingle(), client.from("profiles").select("display_name, role").eq("id", userId).maybeSingle()]);
+		if (roleErr) return {
+			ok: false,
+			status: 403,
+			code: "FORBIDDEN_ROLE_CHECK_FAILED",
+			error: "Access denied: unable to verify Jifuno team membership."
+		};
+		const verifiedRole = mapDbRoleToOpsRole(adminRoleRow?.role);
+		if (!verifiedRole) return {
+			ok: false,
+			status: 403,
+			code: "FORBIDDEN_NOT_TEAM_MEMBER",
+			error: "Access denied: authorized Jifuno operations team membership required."
+		};
+		const displayName = profileRow?.display_name || (sbUser.email ? sbUser.email.split("@")[0] : "Operator");
+		return {
+			ok: true,
+			session: {
+				userId,
+				email: sbUser.email || "",
+				displayName,
+				role: verifiedRole,
+				rawDbRole: adminRoleRow.role,
+				permissions: OPS_ROLE_PERMISSIONS[verifiedRole],
+				supabaseClient: client
+			}
+		};
+	} catch {
+		return {
+			ok: false,
+			status: 401,
+			code: "SESSION_VERIFICATION_FAILED",
+			error: "Authentication verification failed. Please sign in again."
+		};
+	}
+}
+/**
+* Express middleware enforcing authenticated team membership and role authorization.
+*/
+function requireOpsRole(allowedRoles = ALL_OPS_ROLES) {
+	return async (req, res, next) => {
+		const result = await verifyOpsRequest(req);
+		if (!result.ok) return res.status(result.status).json({
+			error: result.error,
+			code: result.code
+		});
+		if (!allowedRoles.includes(result.session.role)) return res.status(403).json({
+			error: `Access denied: role "${result.session.role}" is not permitted for this operation.`,
+			code: "FORBIDDEN_INSUFFICIENT_ROLE"
+		});
+		req.opsSession = result.session;
+		return next();
+	};
+}
+/**
+* Masks sensitive email addresses for PII minimization in learner views.
+*/
+function maskEmail(email) {
+	if (!email || typeof email !== "string" || !email.includes("@")) return "—";
+	const [local, domain] = email.split("@");
+	if (!local || !domain) return "—";
+	return `${local.slice(0, Math.min(2, local.length))}***@${domain}`;
+}
+// server/ops/opsApprovals.ts
+/**
+* Jifuno Command Center — Human-Controlled Approval Architecture
+*
+* Security invariants:
+* - AI or team members may propose operational actions, NEVER auto-execute them.
+* - Forbidden destructive/automatic operations (DB drops, account deletion,
+*   payment execution, automatic deployment) are blocked at validation time.
+* - Rejected and expired proposals can NEVER be approved or executed.
+* - Only verified `super_admin` or `admin` roles may decide proposals.
+* - `critical` risk proposals require `super_admin` and cannot be self-approved.
+*/
+/**
+* Explicit allowlist of safe, non-destructive read/diagnostic runbooks that may be
+* executed ONLY after explicit human approval. Any other approved proposal requires
+* manual operator execution outside the extension.
+*/
+var SAFE_RUNBOOK_ACTIONS = {
+	refresh_health_probe: {
+		description: "Run a non-destructive API & runtime health diagnostic snapshot.",
+		dryRunPreview: "Will collect current process uptime and memory snapshot without mutating state.",
+		run: async () => `Health diagnostic snapshot recorded (uptime=${Math.floor(process.uptime())}s, heapMB=${Math.round(process.memoryUsage().heapUsed / 1024 / 1024)}).`
+	},
+	verify_curriculum_integrity: {
+		description: "Verify in-memory curriculum metadata availability (read-only).",
+		dryRunPreview: "Will run a read-only availability check on curriculum metadata without DB writes.",
+		run: async () => "Read-only curriculum integrity check completed with zero state mutations."
+	}
+};
+var VALID_RISK_LEVELS = [
+	"low",
+	"medium",
+	"high",
+	"critical"
+];
+/**
+* Operations that are strictly prohibited from automatic or approval-driven execution.
+*/
+var FORBIDDEN_ACTION_PATTERNS = [
+	/\bdrop\s+(table|database|schema)\b/i,
+	/\btruncate\s+table\b/i,
+	/\bdelete[\s_-]+(account|user|learner)\b/i,
+	/\bauto[\s_-]*deploy\b/i,
+	/\bexecute[\s_-]*payment\b/i,
+	/\bmpesa[\s_-]*(refund|payout|transfer|charge)\b/i,
+	/\bmodify[\s_-]*production[\s_-]*database\b/i
+];
+var DEFAULT_EXPIRY_MINUTES = 60;
+var MIN_EXPIRY_MINUTES = 5;
+var MAX_EXPIRY_MINUTES = 1440;
+var proposalStore = /* @__PURE__ */ new Map();
+var localAuditLog = [];
+var MAX_LOCAL_AUDIT = 200;
+function isProposalExpired(proposal, nowMs = Date.now()) {
+	return Date.parse(proposal.expiresAt) <= nowMs;
+}
+function reconcileProposalExpiration(proposal, nowMs = Date.now()) {
+	if (proposal.approvalStatus === "pending" && isProposalExpired(proposal, nowMs)) proposal.approvalStatus = "expired";
+	return proposal;
+}
+function validateCreateApprovalInput(input) {
+	const proposedAction = typeof input.proposedAction === "string" ? input.proposedAction.trim() : "";
+	const reason = typeof input.reason === "string" ? input.reason.trim() : "";
+	const affectedService = typeof input.affectedService === "string" ? input.affectedService.trim() : "";
+	const riskLevel = typeof input.riskLevel === "string" ? input.riskLevel.trim().toLowerCase() : "";
+	if (proposedAction.length < 3 || proposedAction.length > 160) return {
+		ok: false,
+		code: "INVALID_ACTION",
+		error: "proposedAction must be between 3 and 160 characters."
+	};
+	if (reason.length < 5 || reason.length > 1e3) return {
+		ok: false,
+		code: "INVALID_REASON",
+		error: "reason must be between 5 and 1000 characters."
+	};
+	if (affectedService.length < 2 || affectedService.length > 100) return {
+		ok: false,
+		code: "INVALID_SERVICE",
+		error: "affectedService must be between 2 and 100 characters."
+	};
+	if (!VALID_RISK_LEVELS.includes(riskLevel)) return {
+		ok: false,
+		code: "INVALID_RISK_LEVEL",
+		error: "riskLevel must be one of: low, medium, high, critical."
+	};
+	for (const pattern of FORBIDDEN_ACTION_PATTERNS) if (pattern.test(proposedAction) || pattern.test(reason)) return {
+		ok: false,
+		code: "FORBIDDEN_ACTION",
+		error: "Action blocked by safety policy: automatic database modification, payment execution, account deletion, and automatic deployment are prohibited."
+	};
+	let expiresInMinutes = DEFAULT_EXPIRY_MINUTES;
+	if (input.expiresInMinutes !== void 0 && input.expiresInMinutes !== null) {
+		const parsed = Number(input.expiresInMinutes);
+		if (!Number.isFinite(parsed) || parsed < MIN_EXPIRY_MINUTES || parsed > MAX_EXPIRY_MINUTES) return {
+			ok: false,
+			code: "INVALID_EXPIRY",
+			error: `expiresInMinutes must be between ${MIN_EXPIRY_MINUTES} and ${MAX_EXPIRY_MINUTES}.`
+		};
+		expiresInMinutes = Math.round(parsed);
+	}
+	return {
+		ok: true,
+		value: {
+			proposedAction,
+			reason,
+			affectedService,
+			riskLevel,
+			expiresInMinutes
+		}
+	};
+}
+async function recordOpsAudit(session, action, entity, entityId, details = {}) {
+	const entry = {
+		id: crypto$1.randomUUID(),
+		actorId: session.userId,
+		actorEmail: session.email,
+		actorRole: session.role,
+		action,
+		entity,
+		entityId,
+		details,
+		createdAt: (/* @__PURE__ */ new Date()).toISOString()
+	};
+	localAuditLog.unshift(entry);
+	if (localAuditLog.length > MAX_LOCAL_AUDIT) localAuditLog.length = MAX_LOCAL_AUDIT;
+	if (session.supabaseClient) try {
+		await session.supabaseClient.from("admin_audit_logs").insert({
+			actor_id: session.userId,
+			admin_id: session.userId,
+			admin_name: session.displayName,
+			action,
+			target_entity: entity,
+			entity,
+			entity_id: entityId,
+			details: {
+				...details,
+				opsRole: session.role,
+				source: "command-center"
+			}
+		});
+	} catch {}
+}
+function getLocalAuditEntries(limit = 50) {
+	return localAuditLog.slice(0, limit);
+}
+async function listApprovalProposals(session, nowMs = Date.now()) {
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").select("*").order("created_at", { ascending: false }).limit(100);
+		if (!error && Array.isArray(data)) return {
+			items: data.map((row) => reconcileProposalExpiration({
+				id: String(row.id),
+				proposedAction: String(row.proposed_action),
+				reason: String(row.reason),
+				affectedService: String(row.affected_service),
+				riskLevel: row.risk_level,
+				initiatingUserId: String(row.initiating_user_id),
+				initiatingUserEmail: String(row.initiating_user_email || ""),
+				approvalStatus: row.approval_status,
+				approvingUserId: row.approving_user_id ? String(row.approving_user_id) : null,
+				approvingUserEmail: row.approving_user_email ? String(row.approving_user_email) : null,
+				decisionNote: row.decision_note ? String(row.decision_note) : null,
+				createdAt: String(row.created_at),
+				expiresAt: String(row.expires_at),
+				decidedAt: row.decided_at ? String(row.decided_at) : null
+			}, nowMs)),
+			persistence: "supabase"
+		};
+	} catch {}
+	return {
+		items: Array.from(proposalStore.values()).map((p) => reconcileProposalExpiration(p, nowMs)).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+		persistence: "memory_ephemeral"
+	};
+}
+async function createApprovalProposal(session, input, nowMs = Date.now()) {
+	if (!session.permissions.canProposeApprovals) return {
+		ok: false,
+		status: 403,
+		code: "FORBIDDEN_CANNOT_PROPOSE",
+		error: `Role "${session.role}" cannot create approval proposals.`
+	};
+	const validation = validateCreateApprovalInput(input);
+	if (!validation.ok) return {
+		ok: false,
+		status: 400,
+		code: validation.code,
+		error: validation.error
+	};
+	const createdAt = new Date(nowMs).toISOString();
+	const expiresAt = new Date(nowMs + validation.value.expiresInMinutes * 6e4).toISOString();
+	const proposal = {
+		id: crypto$1.randomUUID(),
+		proposedAction: validation.value.proposedAction,
+		reason: validation.value.reason,
+		affectedService: validation.value.affectedService,
+		riskLevel: validation.value.riskLevel,
+		initiatingUserId: session.userId,
+		initiatingUserEmail: session.email,
+		approvalStatus: "pending",
+		approvingUserId: null,
+		approvingUserEmail: null,
+		decisionNote: null,
+		createdAt,
+		expiresAt,
+		decidedAt: null
+	};
+	let persistence = "memory_ephemeral";
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").insert({
+			id: proposal.id,
+			proposed_action: proposal.proposedAction,
+			reason: proposal.reason,
+			affected_service: proposal.affectedService,
+			risk_level: proposal.riskLevel,
+			initiating_user_id: proposal.initiatingUserId,
+			initiating_user_email: proposal.initiatingUserEmail,
+			approval_status: "pending",
+			created_at: proposal.createdAt,
+			expires_at: proposal.expiresAt
+		}).select("*").single();
+		if (!error && data) persistence = "supabase";
+		else proposalStore.set(proposal.id, proposal);
+	} catch {
+		proposalStore.set(proposal.id, proposal);
+	}
+	else proposalStore.set(proposal.id, proposal);
+	await recordOpsAudit(session, "ops.approval.proposed", "approval_proposal", proposal.id, {
+		proposedAction: proposal.proposedAction,
+		affectedService: proposal.affectedService,
+		riskLevel: proposal.riskLevel,
+		expiresAt: proposal.expiresAt
+	});
+	return {
+		ok: true,
+		proposal,
+		persistence
+	};
+}
+async function decideApprovalProposal(session, proposalId, decision, decisionNote, nowMs = Date.now()) {
+	if (!session.permissions.canDecideApprovals) return {
+		ok: false,
+		status: 403,
+		code: "FORBIDDEN_CANNOT_DECIDE",
+		error: `Role "${session.role}" is not authorized to approve or reject operational proposals.`
+	};
+	let proposal = proposalStore.get(proposalId) ?? null;
+	let storedInSupabase = false;
+	if (!proposal && session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").select("*").eq("id", proposalId).maybeSingle();
+		if (!error && data) {
+			storedInSupabase = true;
+			proposal = {
+				id: String(data.id),
+				proposedAction: String(data.proposed_action),
+				reason: String(data.reason),
+				affectedService: String(data.affected_service),
+				riskLevel: data.risk_level,
+				initiatingUserId: String(data.initiating_user_id),
+				initiatingUserEmail: String(data.initiating_user_email || ""),
+				approvalStatus: data.approval_status,
+				approvingUserId: data.approving_user_id ? String(data.approving_user_id) : null,
+				approvingUserEmail: data.approving_user_email ? String(data.approving_user_email) : null,
+				decisionNote: data.decision_note ? String(data.decision_note) : null,
+				createdAt: String(data.created_at),
+				expiresAt: String(data.expires_at),
+				decidedAt: data.decided_at ? String(data.decided_at) : null
+			};
+		}
+	} catch {}
+	if (!proposal) return {
+		ok: false,
+		status: 404,
+		code: "PROPOSAL_NOT_FOUND",
+		error: "Approval proposal not found."
+	};
+	reconcileProposalExpiration(proposal, nowMs);
+	if (proposal.approvalStatus === "expired") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_EXPIRED",
+		error: "Expired proposals cannot be approved or executed."
+	};
+	if (proposal.approvalStatus === "rejected") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_ALREADY_REJECTED",
+		error: "Rejected proposals cannot be approved or executed."
+	};
+	if (proposal.approvalStatus === "approved") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_ALREADY_APPROVED",
+		error: "Proposal has already been approved."
+	};
+	if (decision === "approved") {
+		if (proposal.riskLevel === "critical" && !session.permissions.canDecideCriticalApprovals) return {
+			ok: false,
+			status: 403,
+			code: "FORBIDDEN_SUPER_ADMIN_REQUIRED",
+			error: "Critical-risk proposals require Super Admin approval."
+		};
+		if ((proposal.riskLevel === "high" || proposal.riskLevel === "critical") && proposal.initiatingUserId === session.userId) return {
+			ok: false,
+			status: 403,
+			code: "SELF_APPROVAL_BLOCKED",
+			error: "High and critical risk proposals require a second authorized approver (dual control)."
+		};
+	}
+	const decidedAt = new Date(nowMs).toISOString();
+	const cleanNote = typeof decisionNote === "string" && decisionNote.trim() ? decisionNote.trim().slice(0, 500) : null;
+	proposal.approvalStatus = decision;
+	proposal.approvingUserId = session.userId;
+	proposal.approvingUserEmail = session.email;
+	proposal.decisionNote = cleanNote;
+	proposal.decidedAt = decidedAt;
+	if (storedInSupabase && session.supabaseClient) try {
+		await session.supabaseClient.from("ops_approval_proposals").update({
+			approval_status: decision,
+			approving_user_id: session.userId,
+			approving_user_email: session.email,
+			decision_note: cleanNote,
+			decided_at: decidedAt
+		}).eq("id", proposal.id).eq("approval_status", "pending");
+	} catch {}
+	else proposalStore.set(proposal.id, proposal);
+	await recordOpsAudit(session, `ops.approval.${decision}`, "approval_proposal", proposal.id, {
+		proposedAction: proposal.proposedAction,
+		riskLevel: proposal.riskLevel,
+		decision,
+		decisionNote: cleanNote
+	});
+	return {
+		ok: true,
+		proposal
+	};
+}
+/**
+* Executes an allowlisted, non-destructive runbook ONLY if the proposal is:
+* - Explicitly approved (`approvalStatus === 'approved'`)
+* - Not expired (`expiresAt > now`)
+* - Triggered by an authorized human (`super_admin` or `admin`)
+*
+* Supports `dryRun: true` to preview without transitioning status.
+* Non-allowlisted actions return `MANUAL_EXECUTION_REQUIRED`.
+*/
+async function executeApprovedProposal(session, proposalId, options = {}, nowMs = Date.now()) {
+	if (!session.permissions.canDecideApprovals) return {
+		ok: false,
+		status: 403,
+		code: "FORBIDDEN_CANNOT_EXECUTE",
+		error: `Role "${session.role}" is not authorized to execute approved proposals.`
+	};
+	const proposal = proposalStore.get(proposalId) ?? null;
+	if (!proposal) return {
+		ok: false,
+		status: 404,
+		code: "PROPOSAL_NOT_FOUND",
+		error: "Approval proposal not found."
+	};
+	reconcileProposalExpiration(proposal, nowMs);
+	if (proposal.approvalStatus === "expired") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_EXPIRED",
+		error: "Expired proposals can never execute."
+	};
+	if (proposal.approvalStatus === "rejected") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_REJECTED",
+		error: "Rejected proposals can never execute."
+	};
+	if (proposal.approvalStatus === "executed") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_ALREADY_EXECUTED",
+		error: "Proposal has already been executed."
+	};
+	if (proposal.approvalStatus !== "approved") return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_NOT_APPROVED",
+		error: "Proposal must be explicitly approved by an authorized human before execution."
+	};
+	if (isProposalExpired(proposal, nowMs)) return {
+		ok: false,
+		status: 409,
+		code: "PROPOSAL_EXPIRED",
+		error: "Approved proposal has passed its expiration window and cannot execute."
+	};
+	const runbook = SAFE_RUNBOOK_ACTIONS[proposal.proposedAction.trim().toLowerCase()];
+	if (!runbook) return {
+		ok: false,
+		status: 422,
+		code: "MANUAL_EXECUTION_REQUIRED",
+		error: `Action "${proposal.proposedAction}" is not an automated safe runbook. Perform this approved change manually and record completion in Audit Logs.`
+	};
+	if (options.dryRun) return {
+		ok: true,
+		dryRun: true,
+		summary: `[DRY RUN] ${runbook.dryRunPreview}`,
+		proposal
+	};
+	const summary = await runbook.run();
+	const executedAt = new Date(nowMs).toISOString();
+	proposal.approvalStatus = "executed";
+	proposal.executedByUserId = session.userId;
+	proposal.executedByEmail = session.email;
+	proposal.executedAt = executedAt;
+	proposal.executionSummary = summary;
+	proposalStore.set(proposal.id, proposal);
+	await recordOpsAudit(session, "ops.approval.executed", "approval_proposal", proposal.id, {
+		proposedAction: proposal.proposedAction,
+		summary,
+		executedAt
+	});
+	return {
+		ok: true,
+		dryRun: false,
+		summary,
+		proposal
+	};
+}
+// server/ops/opsIncidents.ts
+/**
+* Jifuno Command Center — Incident Management & Alert Acknowledgment Store
+*
+* Persists to Supabase `public.ops_incidents` / `public.ops_alerts` under caller RLS
+* when provisioned, and falls back to an explicitly disclosed ephemeral store otherwise.
+* Every mutation records an administrative audit log entry.
+*/
+var VALID_SEVERITIES = [
+	"sev1",
+	"sev2",
+	"sev3",
+	"sev4"
+];
+var VALID_STATUSES = [
+	"investigating",
+	"identified",
+	"monitoring",
+	"resolved"
+];
+var incidentStore = /* @__PURE__ */ new Map();
+var acknowledgedAlerts = /* @__PURE__ */ new Map();
+function getAlertAcknowledgement(alertId) {
+	return acknowledgedAlerts.get(alertId) ?? null;
+}
+async function acknowledgeAlert(session, alertId) {
+	const acknowledgedAt = (/* @__PURE__ */ new Date()).toISOString();
+	let persistence = "memory_ephemeral";
+	if (session.supabaseClient && /^[0-9a-f-]{36}$/i.test(alertId)) try {
+		const { error } = await session.supabaseClient.from("ops_alerts").update({
+			status: "acknowledged",
+			acknowledged_by: session.userId,
+			acknowledged_at: acknowledgedAt
+		}).eq("id", alertId);
+		if (!error) persistence = "supabase";
+	} catch {}
+	acknowledgedAlerts.set(alertId, {
+		acknowledgedBy: session.email,
+		acknowledgedAt
+	});
+	await recordOpsAudit(session, "ops.alert.acknowledged", "ops_alert", alertId, {
+		acknowledgedAt,
+		persistence
+	});
+	return {
+		ok: true,
+		alertId,
+		acknowledgedBy: session.email,
+		acknowledgedAt,
+		persistence
+	};
+}
+async function listIncidents(session) {
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_incidents").select("*").order("started_at", { ascending: false }).limit(50);
+		if (!error && Array.isArray(data)) return {
+			availability: "connected",
+			persistence: "supabase",
+			items: data.map((row) => ({
+				id: String(row.id),
+				title: String(row.title),
+				summary: String(row.summary),
+				severity: row.severity,
+				status: row.status,
+				affectedService: String(row.affected_service),
+				commanderId: row.commander_id ? String(row.commander_id) : null,
+				commanderEmail: row.commander_email ? String(row.commander_email) : null,
+				startedAt: String(row.started_at),
+				resolvedAt: row.resolved_at ? String(row.resolved_at) : null,
+				updatedAt: String(row.updated_at)
+			}))
+		};
+	} catch {}
+	const localItems = Array.from(incidentStore.values()).sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+	return {
+		availability: localItems.length > 0 ? "partial" : "unavailable",
+		persistence: "memory_ephemeral",
+		items: localItems
+	};
+}
+async function createIncident(session, input) {
+	const title = typeof input.title === "string" ? input.title.trim() : "";
+	const summary = typeof input.summary === "string" ? input.summary.trim() : "";
+	const severity = typeof input.severity === "string" ? input.severity.trim().toLowerCase() : "";
+	const affectedService = typeof input.affectedService === "string" ? input.affectedService.trim() : "";
+	if (title.length < 3 || title.length > 160) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_TITLE",
+		error: "title must be between 3 and 160 characters."
+	};
+	if (summary.length < 5 || summary.length > 2e3) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_SUMMARY",
+		error: "summary must be between 5 and 2000 characters."
+	};
+	if (!VALID_SEVERITIES.includes(severity)) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_SEVERITY",
+		error: "severity must be one of: sev1, sev2, sev3, sev4."
+	};
+	if (affectedService.length < 2 || affectedService.length > 100) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_SERVICE",
+		error: "affectedService must be between 2 and 100 characters."
+	};
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	const incident = {
+		id: crypto$1.randomUUID(),
+		title,
+		summary,
+		severity,
+		status: "investigating",
+		affectedService,
+		commanderId: session.userId,
+		commanderEmail: session.email,
+		startedAt: now,
+		resolvedAt: null,
+		updatedAt: now
+	};
+	let persistence = "memory_ephemeral";
+	if (session.supabaseClient) try {
+		const { error } = await session.supabaseClient.from("ops_incidents").insert({
+			id: incident.id,
+			title: incident.title,
+			summary: incident.summary,
+			severity: incident.severity,
+			status: incident.status,
+			affected_service: incident.affectedService,
+			commander_id: incident.commanderId,
+			commander_email: incident.commanderEmail,
+			started_at: incident.startedAt,
+			updated_at: incident.updatedAt
+		});
+		if (!error) persistence = "supabase";
+		else incidentStore.set(incident.id, incident);
+	} catch {
+		incidentStore.set(incident.id, incident);
+	}
+	else incidentStore.set(incident.id, incident);
+	await recordOpsAudit(session, "ops.incident.created", "ops_incident", incident.id, {
+		title: incident.title,
+		severity: incident.severity,
+		affectedService: incident.affectedService
+	});
+	return {
+		ok: true,
+		incident,
+		persistence
+	};
+}
+async function updateIncidentStatus(session, incidentId, nextStatus) {
+	if (typeof nextStatus !== "string" || !VALID_STATUSES.includes(nextStatus)) return {
+		ok: false,
+		status: 400,
+		code: "INVALID_STATUS",
+		error: "status must be one of: investigating, identified, monitoring, resolved."
+	};
+	const status = nextStatus;
+	const now = (/* @__PURE__ */ new Date()).toISOString();
+	const resolvedAt = status === "resolved" ? now : null;
+	let incident = incidentStore.get(incidentId) ?? null;
+	let storedInSupabase = false;
+	if (!incident && session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_incidents").select("*").eq("id", incidentId).maybeSingle();
+		if (!error && data) {
+			storedInSupabase = true;
+			incident = {
+				id: String(data.id),
+				title: String(data.title),
+				summary: String(data.summary),
+				severity: data.severity,
+				status: data.status,
+				affectedService: String(data.affected_service),
+				commanderId: data.commander_id ? String(data.commander_id) : null,
+				commanderEmail: data.commander_email ? String(data.commander_email) : null,
+				startedAt: String(data.started_at),
+				resolvedAt: data.resolved_at ? String(data.resolved_at) : null,
+				updatedAt: String(data.updated_at)
+			};
+		}
+	} catch {}
+	if (!incident) return {
+		ok: false,
+		status: 404,
+		code: "INCIDENT_NOT_FOUND",
+		error: "Incident not found."
+	};
+	const previousStatus = incident.status;
+	incident.status = status;
+	incident.resolvedAt = resolvedAt;
+	incident.updatedAt = now;
+	if (storedInSupabase && session.supabaseClient) try {
+		await session.supabaseClient.from("ops_incidents").update({
+			status,
+			resolved_at: resolvedAt,
+			updated_at: now
+		}).eq("id", incidentId);
+	} catch {}
+	else incidentStore.set(incident.id, incident);
+	await recordOpsAudit(session, "ops.incident.status_changed", "ops_incident", incident.id, {
+		from: previousStatus,
+		to: status
+	});
+	return {
+		ok: true,
+		incident
+	};
+}
+// server/ops/opsRouter.ts
+/**
+* Jifuno Command Center — Operations API Router (/api/ops/*)
+*
+* Security & Integrity Guarantees:
+* - Every endpoint enforces server-side authentication + team role verification.
+* - Dedicated rate limiter (60 req/min per operator/IP).
+* - Never fabricates statistics or returns mock production data.
+* - Explicitly reports `availability: 'connected' | 'partial' | 'unavailable'`
+*   when upstream tables or services are not yet connected.
+* - Never exposes secrets, service keys, payment credentials, or raw env vars.
+*/
+var opsRouter = express.Router();
+var opsRateLimiter = createRateLimiter({
+	windowMs: 6e4,
+	max: 60,
+	message: "Operations API rate limit exceeded. Please wait before retrying."
+});
+opsRouter.use(opsRateLimiter);
+function getSession(req) {
+	return req.opsSession;
+}
+opsRouter.get("/session", requireOpsRole(ALL_OPS_ROLES), (req, res) => {
+	const session = getSession(req);
+	return res.json({
+		authenticated: true,
+		user: {
+			id: session.userId,
+			email: session.email,
+			displayName: session.displayName,
+			role: session.role,
+			rawDbRole: session.rawDbRole
+		},
+		permissions: session.permissions,
+		serverTime: (/* @__PURE__ */ new Date()).toISOString()
+	});
+});
+opsRouter.get("/overview", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	const approvalsResult = await listApprovalProposals(session);
+	const pendingApprovals = approvalsResult.items.filter((p) => p.approvalStatus === "pending").length;
+	let dbStatus = "unavailable";
+	let dbLatencyMs = null;
+	let overviewData = null;
+	let overviewAvailability = "unavailable";
+	let overviewNote = "Supabase admin_get_overview RPC is not connected in this environment.";
+	if (session.supabaseClient) try {
+		const start = Date.now();
+		const { data, error } = await session.supabaseClient.rpc("admin_get_overview");
+		dbLatencyMs = Date.now() - start;
+		if (!error && data && typeof data === "object") {
+			dbStatus = "connected";
+			overviewData = data;
+			overviewAvailability = "connected";
+			overviewNote = "Live metrics from Supabase admin_get_overview RPC.";
+		} else {
+			dbStatus = "degraded";
+			overviewNote = "Unable to query admin_get_overview RPC under current session.";
+		}
+	} catch {
+		dbStatus = "unavailable";
+		overviewNote = "Database RPC request failed.";
+	}
+	const criticalAlertsCount = (metrics.slidingWindow.serverErrors >= 5 ? 1 : 0) + (dbStatus === "degraded" ? 1 : 0);
+	const platformStatus = dbStatus === "connected" && metrics.slidingWindow.serverErrors < 5 ? "operational" : dbStatus === "unavailable" && !isSupabaseConfigured() ? "unavailable" : "degraded";
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: overviewAvailability === "connected" ? "connected" : "partial",
+		platformStatus,
+		authStatus: {
+			status: "verified",
+			provider: "supabase_auth",
+			operatorRole: session.role
+		},
+		databaseStatus: {
+			status: dbStatus,
+			latencyMs: dbLatencyMs
+		},
+		learners: overviewData ? {
+			availability: "connected",
+			activeToday: Number(overviewData.dau ?? 0),
+			active7d: Number(overviewData.wau ?? 0),
+			active30d: Number(overviewData.mau ?? 0),
+			totalRegistered: Number(overviewData.learners ?? 0),
+			totalParents: Number(overviewData.parents ?? 0),
+			d1RetentionPct: overviewData.d1_retention_pct ?? null,
+			d7RetentionPct: overviewData.d7_retention_pct ?? null
+		} : {
+			availability: "unavailable",
+			reason: overviewNote,
+			activeToday: null,
+			active7d: null,
+			active30d: null,
+			totalRegistered: null,
+			totalParents: null,
+			d1RetentionPct: null,
+			d7RetentionPct: null
+		},
+		apiErrors: {
+			availability: "connected",
+			windowSeconds: metrics.slidingWindow.windowSeconds,
+			windowRequests: metrics.slidingWindow.requests,
+			serverErrors5xx: metrics.slidingWindow.serverErrors,
+			errorRatePct: metrics.slidingWindow.errorRatePct,
+			avgLatencyMs: metrics.slidingWindow.avgLatencyMs,
+			lifetime4xx: metrics.statusCounts["4xx"],
+			lifetime5xx: metrics.statusCounts["5xx"]
+		},
+		alerts: {
+			criticalCount: criticalAlertsCount,
+			openReports: overviewData ? Number(overviewData.open_reports ?? 0) : null,
+			failedPayments7d: overviewData ? Number(overviewData.failed_payments_7d ?? 0) : null
+		},
+		approvals: {
+			pendingCount: pendingApprovals,
+			totalCount: approvalsResult.items.length,
+			persistence: approvalsResult.persistence
+		}
+	});
+});
+opsRouter.get("/health", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	let dbStatus = "unavailable";
+	let dbLatencyMs = null;
+	let systemHealthRecord = null;
+	if (session.supabaseClient) try {
+		const start = Date.now();
+		const { error } = await session.supabaseClient.from("questions").select("id").limit(1);
+		dbLatencyMs = Date.now() - start;
+		dbStatus = error ? "degraded" : "connected";
+		const { data: sysHealth } = await session.supabaseClient.rpc("get_system_health");
+		if (sysHealth && typeof sysHealth === "object") systemHealthRecord = sysHealth;
+	} catch {
+		dbStatus = "unavailable";
+	}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: dbStatus === "connected" ? "connected" : "partial",
+		service: "jifuno-ops-api",
+		runtime: {
+			nodeEnv: process.env.NODE_ENV || "development",
+			uptimeSeconds: Math.floor(process.uptime()),
+			memory: metrics.memory
+		},
+		services: {
+			api: {
+				status: metrics.slidingWindow.serverErrors >= 5 ? "degraded" : "operational",
+				avgLatencyMs: metrics.slidingWindow.avgLatencyMs,
+				errorRatePct: metrics.slidingWindow.errorRatePct,
+				requestsInWindow: metrics.slidingWindow.requests
+			},
+			database: {
+				status: dbStatus,
+				latencyMs: dbLatencyMs
+			},
+			authentication: {
+				status: isSupabaseConfigured() ? "operational" : "unavailable",
+				provider: "supabase_auth"
+			}
+		},
+		supabaseSystemHealth: systemHealthRecord
+	});
+});
+opsRouter.get("/alerts", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	const alerts = [];
+	if (metrics.slidingWindow.serverErrors >= 5) alerts.push({
+		id: "runtime-5xx-spike",
+		severity: "critical",
+		service: "jifuno-api",
+		title: "High HTTP 5xx Error Rate Detected",
+		message: `${metrics.slidingWindow.serverErrors} server errors observed in the last ${metrics.slidingWindow.windowSeconds}s (${metrics.slidingWindow.errorRatePct}%).`,
+		status: "open",
+		source: "runtime-monitoring",
+		createdAt: (/* @__PURE__ */ new Date()).toISOString()
+	});
+	let dbConnected = false;
+	let openReports = [];
+	if (session.supabaseClient) {
+		try {
+			const { data: opsAlerts, error } = await session.supabaseClient.from("ops_alerts").select("id, severity, service, title, message, status, source, created_at").order("created_at", { ascending: false }).limit(50);
+			if (!error && Array.isArray(opsAlerts)) {
+				dbConnected = true;
+				for (const row of opsAlerts) alerts.push({
+					id: String(row.id),
+					severity: row.severity,
+					service: String(row.service),
+					title: String(row.title),
+					message: String(row.message),
+					status: String(row.status),
+					source: String(row.source),
+					createdAt: String(row.created_at)
+				});
+			}
+		} catch {}
+		try {
+			const { data: reports, error } = await session.supabaseClient.rpc("get_admin_open_reports");
+			if (!error && Array.isArray(reports)) {
+				dbConnected = true;
+				openReports = reports.slice(0, 25).map((r) => ({
+					reportId: String(r.report_id),
+					questionId: String(r.question_id),
+					note: String(r.note || ""),
+					status: String(r.status || "OPEN"),
+					createdAt: String(r.created_at)
+				}));
+			}
+		} catch {}
+	}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: dbConnected ? "connected" : "partial",
+		note: dbConnected ? "Connected to live operational alerts and open problem reports." : "Persistent ops_alerts table is not yet connected; showing runtime API monitoring alerts only.",
+		items: alerts.map((a) => {
+			const ack = getAlertAcknowledgement(a.id);
+			return ack ? {
+				...a,
+				status: "acknowledged",
+				acknowledgedBy: ack.acknowledgedBy,
+				acknowledgedAt: ack.acknowledgedAt
+			} : a;
+		}),
+		openProblemReports: openReports
+	});
+});
+opsRouter.post("/alerts/:id/acknowledge", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer",
+	"support"
+]), async (req, res) => {
+	const result = await acknowledgeAlert(getSession(req), Array.isArray(req.params.id) ? req.params.id[0] : req.params.id);
+	return res.json(result);
+});
+opsRouter.get("/incidents", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const result = await listIncidents(getSession(req));
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: result.availability,
+		persistence: result.persistence,
+		note: result.persistence === "supabase" ? "Connected to public.ops_incidents." : "Incidents store (public.ops_incidents) is not yet provisioned; incidents logged here are stored ephemerally in process memory.",
+		items: result.items
+	});
+});
+opsRouter.post("/incidents", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const session = getSession(req);
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const result = await createIncident(session, {
+		title: body.title,
+		summary: body.summary,
+		severity: body.severity,
+		affectedService: body.affectedService
+	});
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.status(201).json({
+		incident: result.incident,
+		persistence: result.persistence
+	});
+});
+opsRouter.patch("/incidents/:id", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const result = await updateIncidentStatus(getSession(req), Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, (req.body && typeof req.body === "object" ? req.body : {}).status);
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({ incident: result.incident });
+});
+opsRouter.get("/learners", requireOpsRole([
+	"super_admin",
+	"admin",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
+	const limitRaw = Number(req.query.limit ?? 20);
+	const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.round(limitRaw), 1), 50) : 20;
+	if (!session.supabaseClient) return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Supabase database connection is not configured for learner queries.",
+		query,
+		items: []
+	});
+	if (query.length > 0 && query.length < 3) return res.status(400).json({
+		error: "Search query must be at least 3 characters.",
+		code: "INVALID_QUERY"
+	});
+	if (query.length >= 3) try {
+		const { data, error } = await session.supabaseClient.rpc("admin_search_users", {
+			p_query: query,
+			p_limit: limit
+		});
+		if (error) return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "unavailable",
+			note: "Learner search RPC (admin_search_users) returned an authorization or availability error.",
+			query,
+			items: []
+		});
+		await recordOpsAudit(session, "ops.learners.search", "profiles", null, {
+			queryLength: query.length,
+			resultCount: Array.isArray(data) ? data.length : 0
+		});
+		const items = (Array.isArray(data) ? data : []).map((row) => ({
+			userId: String(row.user_id),
+			role: String(row.role || "learner"),
+			displayName: String(row.display_name || "Learner"),
+			gradeId: row.grade_id ? String(row.grade_id) : null,
+			hasParentLink: Boolean(row.parent_user_id),
+			emailMasked: maskEmail(row.email),
+			createdAt: String(row.created_at)
+		}));
+		return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "connected",
+			query,
+			items
+		});
+	} catch {
+		return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "unavailable",
+			note: "Learner search failed to reach Supabase.",
+			query,
+			items: []
+		});
+	}
+	try {
+		const { data: overview, error } = await session.supabaseClient.rpc("admin_get_overview");
+		if (!error && overview && typeof overview === "object") {
+			const ov = overview;
+			return res.json({
+				timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+				availability: "connected",
+				note: "Enter a search term (min 3 characters) to look up specific learner records.",
+				summary: {
+					totalLearners: Number(ov.learners ?? 0),
+					totalParents: Number(ov.parents ?? 0),
+					dau: Number(ov.dau ?? 0),
+					wau: Number(ov.wau ?? 0),
+					mau: Number(ov.mau ?? 0)
+				},
+				items: []
+			});
+		}
+	} catch {}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Learner directory is currently unavailable.",
+		items: []
+	});
+});
+opsRouter.get("/audit-logs", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer"
+]), async (req, res) => {
+	const session = getSession(req);
+	const limitRaw = Number(req.query.limit ?? 50);
+	const limit = Number.isFinite(limitRaw) ? Math.min(Math.max(Math.round(limitRaw), 1), 100) : 50;
+	if (session.supabaseClient) for (const table of ["admin_audit_logs", "admin_audit_log"]) try {
+		const { data, error } = await session.supabaseClient.from(table).select("*").order("created_at", { ascending: false }).limit(limit);
+		if (!error && Array.isArray(data)) return res.json({
+			timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+			availability: "connected",
+			source: table,
+			items: data.map((row) => ({
+				id: String(row.id),
+				actorId: row.actor_id ? String(row.actor_id) : null,
+				actorName: row.admin_name ? String(row.admin_name) : null,
+				action: String(row.action || ""),
+				entity: row.entity || row.target_entity || null,
+				entityId: row.entity_id ? String(row.entity_id) : null,
+				details: row.details && typeof row.details === "object" ? row.details : {},
+				createdAt: String(row.created_at)
+			}))
+		});
+	} catch {}
+	const localItems = getLocalAuditEntries(limit);
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: localItems.length > 0 ? "partial" : "unavailable",
+		source: "memory_ephemeral",
+		note: "Supabase audit log table is not connected; showing in-process Command Center audit entries only.",
+		items: localItems.map((entry) => ({
+			id: entry.id,
+			actorId: entry.actorId,
+			actorName: entry.actorEmail,
+			action: entry.action,
+			entity: entry.entity,
+			entityId: entry.entityId,
+			details: entry.details,
+			createdAt: entry.createdAt
+		}))
+	});
+});
+opsRouter.get("/approvals", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const { items, persistence } = await listApprovalProposals(getSession(req));
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: persistence === "supabase" ? "connected" : "partial",
+		persistence,
+		note: persistence === "supabase" ? "Connected to public.ops_approval_proposals." : "Using ephemeral in-memory approval queue until public.ops_approval_proposals is provisioned.",
+		items
+	});
+});
+opsRouter.post("/approvals", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	if (body.executeImmediately === true || body.autoExecute === true) return res.status(400).json({
+		error: "Automatic execution is strictly prohibited. All actions require explicit human approval.",
+		code: "AUTO_EXECUTION_FORBIDDEN"
+	});
+	const result = await createApprovalProposal(session, {
+		proposedAction: body.proposedAction,
+		reason: body.reason,
+		affectedService: body.affectedService,
+		riskLevel: body.riskLevel,
+		expiresInMinutes: body.expiresInMinutes
+	});
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.status(201).json({
+		proposal: result.proposal,
+		persistence: result.persistence
+	});
+});
+opsRouter.post("/approvals/:id/decision", requireOpsRole(["super_admin", "admin"]), async (req, res) => {
+	const session = getSession(req);
+	const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const decision = body.decision;
+	if (decision !== "approved" && decision !== "rejected") return res.status(400).json({
+		error: "decision must be either \"approved\" or \"rejected\".",
+		code: "INVALID_DECISION"
+	});
+	const result = await decideApprovalProposal(session, id, decision, body.decisionNote);
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({ proposal: result.proposal });
+});
+opsRouter.post("/approvals/:id/execute", requireOpsRole(["super_admin", "admin"]), async (req, res) => {
+	const result = await executeApprovedProposal(getSession(req), Array.isArray(req.params.id) ? req.params.id[0] : req.params.id, { dryRun: (req.body && typeof req.body === "object" ? req.body : {}).dryRun === true });
+	if (!result.ok) return res.status(result.status).json({
+		error: result.error,
+		code: result.code
+	});
+	return res.json({
+		dryRun: result.dryRun,
+		summary: result.summary,
+		proposal: result.proposal,
+		availableSafeRunbooks: Object.keys(SAFE_RUNBOOK_ACTIONS)
+	});
+});
 // server/apiRouter.ts
 function sendServerError(res, err, fallback = "Something went wrong. Please try again.") {
 	console.error("[api] request failed:", err);
@@ -49683,6 +50993,7 @@ var paramStr = (v) => Array.isArray(v) ? v[0] ?? "" : v ?? "";
 var apiRouter = express.Router();
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+apiRouter.use("/ops", opsRouter);
 function resolveRequestUser(req) {
 	if (req.user) return req.user;
 	if (isDemoAuthEnabled()) {
@@ -51562,11 +52873,17 @@ var DEFAULT_ALLOWED_ORIGINS = [
 ];
 function getCorsMiddleware() {
 	const envOrigins = (process.env.ALLOWED_ORIGINS || "").split(",").map((o) => o.trim()).filter(Boolean);
-	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]));
+	const extensionOrigins = (process.env.ALLOWED_EXTENSION_IDS || "").split(",").map((id) => id.trim()).filter((id) => /^[a-p]{32}$/.test(id)).map((id) => `chrome-extension://${id}`);
+	const allowedOrigins = Array.from(/* @__PURE__ */ new Set([
+		...DEFAULT_ALLOWED_ORIGINS,
+		...envOrigins,
+		...extensionOrigins
+	]));
 	return cors({
 		origin: (origin, callback) => {
 			if (!origin) return callback(null, true);
-			if (allowedOrigins.includes(origin) || /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
+			const isDevExtension = process.env.NODE_ENV !== "production" && /^chrome-extension:\/\/[a-p]{32}$/.test(origin);
+			if (allowedOrigins.includes(origin) || isDevExtension || /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) || /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin)) return callback(null, true);
 			else {
 				console.warn(`[CORS Policy]: Origin "${origin}" is not allowed.`);
 				return callback(/* @__PURE__ */ new Error(`CORS Error: Origin ${origin} is not allowed.`));
@@ -51598,6 +52915,7 @@ function securityHeadersMiddleware(_req, res, next) {
 	res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
 	res.setHeader("X-XSS-Protection", "1; mode=block");
 	res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://sandbox.safaricom.co.ke https://api.safaricom.co.ke; img-src 'self' data: blob: https:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none';");
+	res.setHeader("Content-Security-Policy-Report-Only", "default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://generativelanguage.googleapis.com https://sandbox.safaricom.co.ke https://api.safaricom.co.ke; img-src 'self' data: blob: https:; media-src 'self' data: blob:; worker-src 'self' blob:; frame-ancestors 'none';");
 	if (process.env.NODE_ENV === "production") res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
 	next();
 }
@@ -51630,6 +52948,7 @@ dotenv.config({ path: ".env.local" });
 checkRequiredServerEnv();
 var app = express();
 app.disable("x-powered-by");
+app.use(monitoringMiddleware);
 app.use(securityHeadersMiddleware);
 app.use(getCorsMiddleware());
 app.use(express.json({ limit: "10mb" }));

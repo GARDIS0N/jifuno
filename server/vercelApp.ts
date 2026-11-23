@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import { apiRouter } from './apiRouter.js';
 import { getCorsMiddleware } from './corsMiddleware.js';
 import { securityHeadersMiddleware } from './securityHeaders.js';
+import { monitoringMiddleware } from './monitoring.js';
 import { checkRequiredServerEnv } from './envCheck.js';
 
 dotenv.config();
@@ -15,6 +16,7 @@ const app = express();
 app.disable('x-powered-by');
 
 // Global middleware
+app.use(monitoringMiddleware);
 app.use(securityHeadersMiddleware);
 app.use(getCorsMiddleware());
 app.use(express.json({ limit: '10mb' }));

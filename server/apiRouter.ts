@@ -57,6 +57,7 @@ import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
+import { opsRouter } from './ops/opsRouter.js';
 
 // Internal errors are logged for operators and never echoed to callers. A raw message can carry
 // database, provider or file-system details that ordinary users should not see.
@@ -81,6 +82,9 @@ export const apiRouter = express.Router();
 // General API rate limiting & authentication
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+
+// Jifuno Command Center Operations API (dedicated server-side team RBAC)
+apiRouter.use('/ops', opsRouter);
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {

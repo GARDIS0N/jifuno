@@ -14,16 +14,28 @@ export function getCorsMiddleware() {
     .map(o => o.trim())
     .filter(Boolean);
 
-  const allowedOrigins = Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]));
+  // Explicit Chrome Extension IDs allowed to call the Operations API
+  // e.g. ALLOWED_EXTENSION_IDS=abcdefghijklmnopabcdefghijklmnop
+  const extensionOrigins = (process.env.ALLOWED_EXTENSION_IDS || '')
+    .split(',')
+    .map(id => id.trim())
+    .filter(id => /^[a-p]{32}$/.test(id))
+    .map(id => `chrome-extension://${id}`);
+
+  const allowedOrigins = Array.from(new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins, ...extensionOrigins]));
 
   const corsOptions: CorsOptions = {
     origin: (origin, callback) => {
       // Allow requests with no origin (e.g., server-to-server, curl, same-origin)
       if (!origin) return callback(null, true);
 
-      // Allow exact match, localhost ports, or Vercel preview URLs
+      // Allow exact match, localhost ports, Vercel preview URLs, or local dev unpacked extensions
+      const isDevExtension =
+        process.env.NODE_ENV !== 'production' && /^chrome-extension:\/\/[a-p]{32}$/.test(origin);
+
       const isAllowed =
         allowedOrigins.includes(origin) ||
+        isDevExtension ||
         /^https:\/\/jifuno.*\.vercel\.app$/.test(origin) ||
         /^http:\/\/(?:localhost|127\.0\.0\.1):\d+$/.test(origin);
 

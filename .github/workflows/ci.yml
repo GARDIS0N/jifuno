@@ -34,3 +34,32 @@ jobs:
 
       - name: Production Build
         run: npm run build
+
+  command-center-extension:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extensions/command-center
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: 'npm'
+          cache-dependency-path: extensions/command-center/package-lock.json
+
+      - name: Install extension dependencies
+        run: npm ci
+
+      - name: TypeScript Type Check
+        run: npm run typecheck
+
+      - name: Run Extension Test Suite
+        run: npm test
+
+      - name: Build Manifest V3 Bundle
+        run: npm run build
