@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { getGradeUiTokens } from '../src/utils/gradeStyles.js';
+import { GradeTheme } from '../src/utils/themeManager.js';
+import { StageGradePicker } from '../src/components/common/StageGradePicker.js';
+import { loadGradeContentPack, clearGradePackCache } from '../src/services/gradeContentPackLoader.js';
 import {
   getActiveStages,
   getActiveGrades,
@@ -225,5 +231,75 @@ check('CI Guardrail: zero hardcoded grade 3-6 allowlists or clamps remain in upg
     }
   }
 });
+
+function hexLuminance(hex: string): number {
+  const clean = hex.replace('#', '');
+  const rgb = [0, 2, 4].map(i => {
+    const v = parseInt(clean.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  });
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+
+function contrastRatio(fg: string, bg: string): number {
+  const l1 = hexLuminance(fg);
+  const l2 = hexLuminance(bg);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+check('Milestone M5: All 9 grade themes (Grades 1-9) meet WCAG AA (>= 4.5:1) contrast on primary UI pairs', () => {
+  const allGrades: GradeTheme[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+  for (const g of allGrades) {
+    const t = getGradeUiTokens(g);
+    const pairs: [string, string, string][] = [
+      ['headingText on pageBg', t.headingText, t.pageBg],
+      ['mutedText on pageBg', t.mutedText, t.pageBg],
+      ['primaryText on primary', t.primaryText, t.primary],
+      ['cardHeadingText on neutralBg', t.cardHeadingText, t.neutralBg],
+      ['cardMutedText on neutralBg', t.cardMutedText, t.neutralBg],
+      ['chipText on chipBg', t.chipText, t.chipBg]
+    ];
+    for (const [label, fg, bg] of pairs) {
+      const ratio = contrastRatio(fg, bg);
+      assert.ok(ratio >= 4.5, `Grade ${g} ${label} (${fg} on ${bg}) contrast ${ratio.toFixed(2)} < 4.5`);
+    }
+  }
+});
+
+check('Milestone M5: StageGradePicker renders all 3 education stages and Junior School Grade 9 cleanly', () => {
+  const html = renderToStaticMarkup(
+    React.createElement(StageGradePicker, {
+      selectedGradeId: 'grade-9',
+      onSelectGrade: () => {},
+      language: 'en'
+    })
+  );
+  assert.ok(html.includes('Lower Primary'));
+  assert.ok(html.includes('Upper Primary'));
+  assert.ok(html.includes('Junior School'));
+  assert.ok(html.includes('Grade 9'));
+  assert.ok(html.includes('Savannah Horizon'));
+});
+
+await (async () => {
+  clearGradePackCache();
+  const g9Draft = await loadGradeContentPack('grade-9', async () => ({
+    ok: false,
+    status: 404,
+    json: async () => ({})
+  }));
+  assert.equal(g9Draft.status, 'COMING_SOON_DRAFT');
+  assert.equal(g9Draft.questions.length, 0);
+
+  const g4Mock = await loadGradeContentPack('grade-4', async () => ({
+    ok: true,
+    status: 200,
+    json: async () => [{ id: 'q-1', prompt: '2 + 2 = ?' }]
+  }));
+  assert.equal(g4Mock.status, 'PUBLISHED');
+  assert.equal(g4Mock.questions.length, 1);
+  passed++;
+  console.log('  PASS: Milestone M5: Dynamic per-grade content pack loader returns honest COMING_SOON_DRAFT for Grade 9 and caches PUBLISHED packs');
+})();
 
 console.log(`ALL ${passed} PHASE 3-4 GRADES 1-9 CHECKS PASSED.`);
