@@ -2,6 +2,7 @@ import { Bot, Context } from 'grammy';
 import { telegramDb } from './telegramDb.js';
 import { getPublishedQuestionForGrade } from './questionSelector.js';
 import { gradeIdToGradeNumber, gradeNumberToGradeId } from './types.js';
+import { getActiveGrades, getGradesGroupedByStage } from '../src/config/gradesConfig.js';
 
 /**
  * Jifuno Telegram Bot (CBC Daily Quizzes)
@@ -88,7 +89,7 @@ export function createBot(customToken?: string, options?: { mockApi?: boolean; b
       `You are now subscribed to receive daily CBC quiz questions for *Grade ${gradeNumber}*.`,
       '',
       '📚 *Available Commands:*',
-      '• `/grade 3`, `/grade 4`, `/grade 5`, `/grade 6` — change your grade',
+      '• `/grade 1` .. `/grade 9` — change your CBC grade',
       '• `/quiz` — take a quiz question right now',
       '• `/stop` — unsubscribe from daily quizzes',
       '• `/help` — view instructions and commands',
@@ -120,21 +121,23 @@ export function createBot(customToken?: string, options?: { mockApi?: boolean; b
     const rawInput = typeof match === 'string' ? match.trim() : '';
     const gradeNumber = parseInt(rawInput, 10);
 
-    if (isNaN(gradeNumber) || gradeNumber < 3 || gradeNumber > 6) {
+    const activeGradeNumbers = getActiveGrades().map(g => g.gradeNumber);
+
+    if (isNaN(gradeNumber) || !activeGradeNumbers.includes(gradeNumber)) {
       const subscriber = await telegramDb.getSubscriber(chatId);
       const currentGradeNum = gradeIdToGradeNumber(subscriber?.grade_id || 'grade-4');
+      const groupedLines = getGradesGroupedByStage().map(({ stage, grades }) => {
+        const nums = grades.map(g => `\`/grade ${g.gradeNumber}\``).join(', ');
+        return `• *${stage.name}*: ${nums}`;
+      });
 
       await ctx.reply(
         [
           `ℹ️ *Grade Selection*`,
           `Your current grade is: *Grade ${currentGradeNum}*`,
           '',
-          'Please specify a valid CBC grade between 3 and 6.',
-          'Examples:',
-          '• `/grade 3` — Grade 3 (Foundational)',
-          '• `/grade 4` — Grade 4 (Upper Primary)',
-          '• `/grade 5` — Grade 5 (Upper Primary)',
-          '• `/grade 6` — Grade 6 (KPSEA Prep)'
+          'Choose any active CBC grade:',
+          ...groupedLines
         ].join('\n'),
         { parse_mode: 'Markdown' }
       );

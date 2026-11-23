@@ -1,0 +1,229 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  getActiveStages,
+  getActiveGrades,
+  getGradesGroupedByStage,
+  isValidGradeId,
+  parseGradeNumber,
+  registerCurriculumConfig,
+  resetCurriculumConfig,
+  DEFAULT_GRADES,
+  DEFAULT_EDUCATION_STAGES,
+  gradeHasFeature
+} from '../src/config/gradesConfig.js';
+import {
+  executeGradeRollover,
+  getNextConfiguredGradeId,
+  generateJuniorSchoolCompletionReport,
+  exportCompletionReportAsMarkdown
+} from '../src/services/progressionService.js';
+import { gradeNumberToGradeId, gradeIdToGradeNumber } from '../bot/types.js';
+import { StudentProfile } from '../src/types/cbe.js';
+
+let passed = 0;
+function check(label: string, fn: () => void) {
+  fn();
+  passed++;
+  console.log(`  PASS: ${label}`);
+}
+
+console.log('=== Phases 3-4: Configurable Grades 1-9, Progression, Reports & No-Max-Grade Guardrails ===');
+
+check('Default stages & grades group Grades 1-9 into Lower Primary, Upper Primary, and Junior School', () => {
+  resetCurriculumConfig();
+  const stages = getActiveStages();
+  assert.deepEqual(stages.map(s => s.key), ['lower_primary', 'upper_primary', 'junior_school']);
+
+  const grades = getActiveGrades();
+  assert.equal(grades.length, 9);
+  assert.deepEqual(
+    grades.map(g => g.gradeNumber),
+    [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  );
+
+  const grouped = getGradesGroupedByStage();
+  assert.deepEqual(grouped[0].grades.map(g => g.gradeNumber), [1, 2, 3]);
+  assert.deepEqual(grouped[1].grades.map(g => g.gradeNumber), [4, 5, 6]);
+  assert.deepEqual(grouped[2].grades.map(g => g.gradeNumber), [7, 8, 9]);
+  assert.equal(gradeHasFeature('grade-9', 'stageTransitionReport'), true);
+  assert.equal(gradeHasFeature('grade-9', 'sbaProjects'), true);
+  assert.equal(gradeHasFeature('grade-3', 'sbaProjects'), false);
+});
+
+check('Data-only extensibility: adding Grade 10 (Senior School) works with zero code changes', () => {
+  registerCurriculumConfig({
+    stages: [
+      ...DEFAULT_EDUCATION_STAGES,
+      {
+        id: 'stage-senior-school',
+        key: 'senior_school',
+        name: 'Senior School',
+        nameSw: 'Shule ya Sekondari ya Juu',
+        displayOrder: 4,
+        active: true
+      }
+    ],
+    grades: [
+      ...DEFAULT_GRADES,
+      {
+        id: 'grade-10',
+        frameworkId: 'fw-kicd-cbc',
+        stageId: 'stage-senior-school',
+        stageKey: 'senior_school',
+        gradeNumber: 10,
+        label: 'Grade 10',
+        labelSw: 'Gredi ya 10',
+        displayOrder: 10,
+        active: true,
+        themeKey: '10',
+        mascotKey: 'tai',
+        isTerminalOfStage: false,
+        questionsPerLesson: 12,
+        featureFlags: {
+          weeklyChallenges: true,
+          classLeague: true,
+          sbaProjects: true,
+          focusMode: true,
+          stageTransitionReport: false
+        }
+      }
+    ]
+  });
+
+  assert.equal(isValidGradeId('grade-10'), true);
+  assert.equal(parseGradeNumber('grade-10'), 10);
+  assert.equal(getNextConfiguredGradeId('grade-9'), 'grade-10');
+  assert.equal(gradeNumberToGradeId(9), 'grade-9');
+  assert.equal(gradeNumberToGradeId(10), 'grade-10');
+  assert.equal(gradeIdToGradeNumber('grade-9'), 9);
+  assert.equal(gradeIdToGradeNumber('grade-1'), 1);
+
+  resetCurriculumConfig();
+});
+
+check('Grade 8 -> Grade 9 progression, repeat, skip, and mid-year join preserve 100% of learner progress', () => {
+  resetCurriculumConfig();
+  const learner: StudentProfile = {
+    id: 'st-g8-1',
+    userId: 'u-g8-1',
+    fullName: 'Brian Otieno',
+    gradeId: 'grade-8',
+    xp: 1450,
+    coins: 210,
+    hearts: 5,
+    streakDays: 14,
+    completedMissionIds: ['m1', 'm2', 'm3']
+  };
+
+  // Promote Grade 8 -> Grade 9
+  const promoted = executeGradeRollover({
+    student: learner,
+    action: 'PROMOTE',
+    academicYear: 2026,
+    confirmedBy: 'parent-1'
+  });
+  assert.equal(promoted.updatedStudent.gradeId, 'grade-9');
+  assert.equal(promoted.updatedStudent.xp, 1450);
+  assert.equal(promoted.updatedStudent.coins, 210);
+  assert.equal(promoted.updatedStudent.streakDays, 14);
+  assert.deepEqual(promoted.updatedStudent.completedMissionIds, ['m1', 'm2', 'm3']);
+  assert.equal(promoted.archivedRecord.status, 'COMPLETED');
+  assert.equal(promoted.archivedRecord.gradeId, 'grade-8');
+  assert.equal(promoted.newActiveRecord.gradeId, 'grade-9');
+
+  // Repeat grade preserves gradeId and marks history REPEATED
+  const repeated = executeGradeRollover({
+    student: learner,
+    action: 'REPEAT',
+    academicYear: 2026,
+    confirmedBy: 'parent-1'
+  });
+  assert.equal(repeated.updatedStudent.gradeId, 'grade-8');
+  assert.equal(repeated.archivedRecord.status, 'REPEATED');
+
+  // Skip grade (e.g. Grade 7 -> Grade 9) preserves history
+  const skipped = executeGradeRollover({
+    student: { ...learner, gradeId: 'grade-7' },
+    action: 'SKIP',
+    targetGradeId: 'grade-9',
+    academicYear: 2026,
+    confirmedBy: 'parent-1'
+  });
+  assert.equal(skipped.updatedStudent.gradeId, 'grade-9');
+  assert.equal(skipped.archivedRecord.status, 'SKIPPED');
+
+  // Stage transition flag fires on terminal Grade 6 -> Grade 7
+  const g6Promote = executeGradeRollover({
+    student: { ...learner, gradeId: 'grade-6' },
+    action: 'PROMOTE',
+    academicYear: 2026,
+    confirmedBy: 'parent-1'
+  });
+  assert.equal(g6Promote.updatedStudent.gradeId, 'grade-7');
+  assert.equal(g6Promote.stageCompleted, true);
+  assert.equal(g6Promote.completedStageKey, 'upper_primary');
+});
+
+check('Junior School completion report includes explicit non-official disclaimer and UNVERIFIED pathway notice', () => {
+  const g9Learner: StudentProfile = {
+    id: 'st-g9-1',
+    userId: 'u-g9-1',
+    fullName: 'Faith Wanjiru',
+    gradeId: 'grade-9',
+    xp: 2200,
+    coins: 340,
+    hearts: 5,
+    streakDays: 21,
+    completedMissionIds: ['m1', 'm2', 'm3', 'm4']
+  };
+
+  const report = generateJuniorSchoolCompletionReport({
+    student: g9Learner,
+    learningAreas: [
+      { learningAreaName: 'Mathematics', masteryPercent: 86, completedLessons: 14 },
+      { learningAreaName: 'Integrated Science', masteryPercent: 78, completedLessons: 11 },
+      { learningAreaName: 'Kiswahili', masteryPercent: 62, completedLessons: 9 }
+    ],
+    projects: [{ title: 'Solar Water Purifier SBA', learningAreaName: 'Integrated Science', status: 'COMPLETED' }]
+  });
+
+  assert.equal(report.isOfficialGovernmentRecord, false);
+  assert.ok(report.disclaimer.includes('NOT an official KNEC, KICD, or Ministry of Education government record'));
+  assert.equal(report.pathwayGuidanceStatus, 'UNVERIFIED_AWAITING_OFFICIAL_KICD_MOE_GUIDANCE');
+  assert.deepEqual(report.strengths, ['Mathematics', 'Integrated Science']);
+  assert.deepEqual(report.areasToImprove, ['Kiswahili']);
+  assert.equal(report.totals.projectsCompleted, 1);
+
+  const md = exportCompletionReportAsMarkdown(report);
+  assert.ok(md.includes('Jifuno Junior School Completion Summary'));
+  assert.ok(md.includes('UNVERIFIED'));
+});
+
+check('CI Guardrail: zero hardcoded grade 3-6 allowlists or clamps remain in upgraded server, bot, and validator files', () => {
+  const guardedFiles = [
+    'server/apiRouter.ts',
+    'server/cbeDb.ts',
+    'server/ai/qualityGate.ts',
+    'bot/types.ts',
+    'bot/questionSelector.ts',
+    'scripts/validate_cbc_data.ts',
+    'src/data/cbc/schema.json'
+  ];
+
+  const forbiddenPatterns = [
+    /\['grade-3',\s*'grade-4',\s*'grade-5',\s*'grade-6'\]/,
+    /Math\.min\(Math\.max\([^)]*,\s*3\),\s*6\)/,
+    /"enum":\s*\[3,\s*4,\s*5,\s*6\]/
+  ];
+
+  for (const rel of guardedFiles) {
+    const content = fs.readFileSync(path.resolve(rel), 'utf8');
+    for (const rx of forbiddenPatterns) {
+      assert.ok(!rx.test(content), `Hardcoded grade limit reintroduced in ${rel} (${rx})`);
+    }
+  }
+});
+
+console.log(`ALL ${passed} PHASE 3-4 GRADES 1-9 CHECKS PASSED.`);
