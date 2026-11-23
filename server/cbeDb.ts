@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { getActiveGrades } from '../src/config/gradesConfig.js';
 import {
   User,
   StudentProfile,
@@ -1870,7 +1871,7 @@ export class CbeDatabase {
 
   public updateStudentGrade(studentId: string, gradeId: string): StudentProfile | undefined {
     const normalized = gradeId.toLowerCase().trim();
-    if (!/^grade-[1-9]\d*$/.test(normalized)) {
+    if (!getActiveGrades().some(g => g.id === normalized)) {
       return undefined;
     }
     return this.updateStudent(studentId, { gradeId: normalized });
