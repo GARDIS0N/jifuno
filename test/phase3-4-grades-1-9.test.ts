@@ -7,6 +7,7 @@ import { getGradeUiTokens } from '../src/utils/gradeStyles.js';
 import { GradeTheme } from '../src/utils/themeManager.js';
 import { StageGradePicker } from '../src/components/common/StageGradePicker.js';
 import { CurriculumGovernancePanel } from '../src/components/admin/CurriculumGovernancePanel.js';
+import { DraftGradeBanner } from '../src/components/student/DraftGradeBanner.js';
 import { trackEvent, deriveStageAndGradeMetrics, clearAnalyticsEvents } from '../src/services/analytics.js';
 import { loadGradeContentPack, clearGradePackCache } from '../src/services/gradeContentPackLoader.js';
 import {
@@ -335,6 +336,25 @@ check('Phase 3 Admin & Analytics: CurriculumGovernancePanel renders Grades 1-9 a
   assert.equal(seg.byStage['lower_primary'].gradeSelections, 1);
   assert.equal(seg.byGrade['grade-9'].gradeSelections, 1);
   assert.equal(seg.byGrade['grade-1'].gradeSelections, 1);
+});
+
+check('Phase 3 Learner Home: DraftGradeBanner shows honest KICD DRAFT status for Grade 9 and hides for published Grade 4', () => {
+  const g9Html = renderToStaticMarkup(
+    React.createElement(DraftGradeBanner, { gradeId: 'grade-9', language: 'en' })
+  );
+  assert.ok(g9Html.includes('Junior School'));
+  assert.ok(g9Html.includes('Grade 9'));
+  assert.ok(g9Html.includes('Savannah Horizon'));
+  assert.ok(g9Html.includes('Junior School SBA'));
+  assert.ok(g9Html.includes('DRAFT'));
+
+  const g4Html = renderToStaticMarkup(
+    React.createElement(DraftGradeBanner, { gradeId: 'grade-4', language: 'en' })
+  );
+  assert.equal(g4Html, '');
+
+  const appSrc = fs.readFileSync(path.resolve('src/App.tsx'), 'utf8');
+  assert.ok(appSrc.includes('getActiveGrades()'), 'App.tsx DEFAULT_GRADES must be derived from getActiveGrades()');
 });
 
 await (async () => {

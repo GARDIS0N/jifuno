@@ -21,6 +21,7 @@ import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
 import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
+import { getActiveGrades } from './config/gradesConfig.js';
 import { OfflineBanner } from './components/common/OfflineBanner.js';
 import { pageTransitionVariants } from './motion/motionPresets.js';
 import { useReducedMotionPreference } from './utils/motion.js';
@@ -265,12 +266,17 @@ export function getInitialRoleOverride(demoEnabled: boolean = DEMO_MODE_ENABLED)
   return null;
 }
 
-const DEFAULT_GRADES: Grade[] = [
-  { id: 'grade-3', code: 'G3', name: 'Grade 3', levelGroup: 'LOWER_PRIMARY', description: 'Foundational literacy, numeracy and environmental awareness.' },
-  { id: 'grade-4', code: 'G4', name: 'Grade 4', levelGroup: 'UPPER_PRIMARY', description: 'Upper primary transition focusing on core CBE competencies and practical inquiry.' },
-  { id: 'grade-5', code: 'G5', name: 'Grade 5', levelGroup: 'UPPER_PRIMARY', description: 'Intermediate problem-solving, science, technology, agriculture, and languages.' },
-  { id: 'grade-6', code: 'G6', name: 'Grade 6', levelGroup: 'UPPER_PRIMARY', description: 'Preparation for Junior School assessment with advanced competency mastery.' }
-];
+const DEFAULT_GRADES: Grade[] = getActiveGrades().map(g => ({
+  id: g.id,
+  code: `G${g.gradeNumber}`,
+  name: g.label,
+  levelGroup: g.stageKey === 'lower_primary'
+    ? 'LOWER_PRIMARY'
+    : g.stageKey === 'upper_primary'
+    ? 'UPPER_PRIMARY'
+    : 'JUNIOR_SCHOOL',
+  description: `${g.label} Kenyan CBC/CBE learning journey.`
+}));
 
 export function App() {
   const reducedMotion = useReducedMotionPreference();

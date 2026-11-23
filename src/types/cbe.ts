@@ -102,9 +102,9 @@ export interface SchoolClass {
 
 export interface Grade {
   id: string;
-  code: string; // 'G1', 'G2', 'G3', 'G4', 'G5', 'G6', 'JSS1'
-  name: string; // 'Grade 1', 'Grade 4', etc.
-  levelGroup: 'LOWER_PRIMARY' | 'UPPER_PRIMARY' | 'JUNIOR_SECONDARY';
+  code: string; // 'G1'..'G9', etc.
+  name: string; // 'Grade 1', 'Grade 9', etc.
+  levelGroup: 'LOWER_PRIMARY' | 'UPPER_PRIMARY' | 'JUNIOR_SCHOOL' | 'JUNIOR_SECONDARY' | (string & {});
   description: string;
   ageRange?: string;
 }

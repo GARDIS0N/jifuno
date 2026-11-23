@@ -8,6 +8,7 @@ import { sound } from '../../utils/soundEffects.js';
 import { TopGameHUD } from '../navigation/TopGameHUD.js';
 import { AppNavigation, AppTab } from '../navigation/AppNavigation.js';
 import { LearningPathView } from '../path/LearningPathView.js';
+import { DraftGradeBanner } from './DraftGradeBanner.js';
 import { MeProfileView } from './MeProfileView.js';
 import { AITutorModal } from '../tutor/AITutorModal.js';
 import { parentService, ParentControlsRecord } from '../../services/parentService.js';
@@ -258,6 +259,7 @@ export const StudentDashboard: React.FC<Props> = ({
                 animate={pageTransitionVariants.animate(reducedMotion)}
                 exit={pageTransitionVariants.exit(reducedMotion)}
               >
+                <DraftGradeBanner gradeId={student.gradeId} language={language} />
                 <LearningPathView
                   student={student}
                   gradeId={student.gradeId}
