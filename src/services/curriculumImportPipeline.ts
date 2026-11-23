@@ -9,7 +9,22 @@
  * - Never publishes content: all staged items land strictly as DRAFT.
  */
 
-import crypto from 'node:crypto';
+/**
+ * Pure-TS deterministic 64-char hex checksum (isomorphic: works in Node, Edge, and Vite browser builds).
+ */
+function computeDeterministicChecksum(input: string): string {
+  const seeds = [0x811c9dc5, 0x01000193, 0x9e3779b9, 0x85ebca6b, 0xc2b2ae35, 0x27d4eb2f, 0x165667b1, 0xd3a2646c];
+  const out: string[] = [];
+  for (let s = 0; s < seeds.length; s++) {
+    let h = seeds[s] >>> 0;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i) + ((i + s) & 0xff);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    out.push(h.toString(16).padStart(8, '0'));
+  }
+  return out.join('');
+}
 
 export type VerificationStatus = 'UNVERIFIED' | 'VERIFIED' | 'NEEDS_REVIEW';
 export type ContentWorkflowStatus = 'DRAFT' | 'REVIEW' | 'PUBLISHED' | 'ARCHIVED';
@@ -183,7 +198,7 @@ export function runCurriculumImportPipeline(params: {
   dryRun?: boolean;
 }): CurriculumImportResult {
   const dryRun = params.dryRun ?? true;
-  const sourceChecksum = crypto.createHash('sha256').update(params.rawContent, 'utf8').digest('hex');
+  const sourceChecksum = computeDeterministicChecksum(params.rawContent);
 
   let parsedRows: CurriculumImportRow[] = [];
   if (params.format === 'csv') {

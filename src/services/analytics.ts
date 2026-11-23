@@ -9,6 +9,8 @@
  * - Day-1 return
  */
 
+import { getActiveGrades, getActiveStages, getGradeById } from '../config/gradesConfig.js';
+
 export type OnboardingAnalyticsEventName =
   | 'onboarding_started'
   | 'grade_selected'
@@ -61,12 +63,20 @@ export function trackEvent(
   event: OnboardingAnalyticsEventName,
   properties: Record<string, any> = {}
 ): AnalyticsEvent {
+  const enrichedProperties = { ...properties };
+  if (typeof enrichedProperties.gradeId === 'string' && !enrichedProperties.stageKey) {
+    const gradeCfg = getGradeById(enrichedProperties.gradeId);
+    if (gradeCfg) {
+      enrichedProperties.stageKey = gradeCfg.stageKey;
+    }
+  }
+
   const payload: AnalyticsEvent = {
     event,
     timestamp: new Date().toISOString(),
     epochMs: Date.now(),
     anonymousUserId: getAnonymousUserId(),
-    properties
+    properties: enrichedProperties
   };
 
   try {
@@ -169,4 +179,49 @@ export function deriveOnboardingMetrics(): FunnelMetrics {
     timeToFirstLessonSeconds,
     dropOffCounts
   };
+}
+
+export interface StageGradeSegmentSummary {
+  byStage: Record<string, { stageName: string; eventCount: number; gradeSelections: number }>;
+  byGrade: Record<string, { label: string; stageKey: string; eventCount: number; gradeSelections: number }>;
+}
+
+/**
+ * Segments stored analytics events by configurable CBC stage and grade
+ * (driven dynamically from gradesConfig with zero hardcoded grade lists).
+ */
+export function deriveStageAndGradeMetrics(): StageGradeSegmentSummary {
+  const events = getStoredEvents();
+  const byStage: StageGradeSegmentSummary['byStage'] = {};
+  const byGrade: StageGradeSegmentSummary['byGrade'] = {};
+
+  for (const stage of getActiveStages()) {
+    byStage[stage.key] = { stageName: stage.name, eventCount: 0, gradeSelections: 0 };
+  }
+  for (const grade of getActiveGrades()) {
+    byGrade[grade.id] = {
+      label: grade.label,
+      stageKey: grade.stageKey,
+      eventCount: 0,
+      gradeSelections: 0
+    };
+  }
+
+  for (const ev of events) {
+    const gradeId = ev.properties?.gradeId;
+    if (typeof gradeId !== 'string') continue;
+    const gradeCfg = getGradeById(gradeId);
+    const stageKey = ev.properties?.stageKey || gradeCfg?.stageKey;
+
+    if (byGrade[gradeId]) {
+      byGrade[gradeId].eventCount++;
+      if (ev.event === 'grade_selected') byGrade[gradeId].gradeSelections++;
+    }
+    if (stageKey && byStage[stageKey]) {
+      byStage[stageKey].eventCount++;
+      if (ev.event === 'grade_selected') byStage[stageKey].gradeSelections++;
+    }
+  }
+
+  return { byStage, byGrade };
 }

@@ -13,7 +13,7 @@ This operational checklist outlines the requirements for launching **Jifuno** (`
 | **Full Description** | 4,000 chars | *See full description template below* |
 
 ### Full Description Template (Sample)
-> Jifuno is an authentic, gamified learning adventure built specifically for Kenyan primary learners in Grades 3, 4, 5, and 6 following the Competency-Based Curriculum (CBC).
+> Jifuno is an authentic, gamified learning adventure built specifically for Kenyan CBC/CBE learners from Grade 1 to Grade 9 (Lower Primary, Upper Primary, and Junior School).
 >
 > 🌟 WHY CHILDREN LOVE JIFUNO:
 > • Epic CBC Quests: Explore Math Kingdom, Science Safari, and Kiswahili Mazungumzo.
@@ -36,8 +36,9 @@ This operational checklist outlines the requirements for launching **Jifuno** (`
 ## 2. Target Audience & Content Rating
 
 - **Target Age Groups**:
-  - `Ages 6–8` (Grade 3 foundational numeracy & literacy)
-  - `Ages 9–12` (Grades 4–6 upper primary CBC competencies)
+  - `Ages 6–8` (Lower Primary: Grades 1–3 foundational numeracy & literacy)
+  - `Ages 9–12` (Upper Primary: Grades 4–6 CBC competencies)
+  - `Ages 12–15` (Junior School: Grades 7–9 CBC/CBE learning areas & projects)
 - **Primary Category**: Education / Educational Games
 - **IARC Content Rating**: Everyone / PEGI 3 (No violence, no profanity, no crude humor, no user-to-user chat).
 - **Interactive Elements**: Digital purchases (managed via Google Play Billing).
@@ -63,7 +64,7 @@ Google Play reviewers require credentials to review gated features without payme
   - **Email**: `reviewer.demo@jifuno.ke`
   - **PIN**: `1234`
   - **Notes for Reviewer**:
-    > "Jifuno includes an adult parent gate (requiring arithmetic challenge or PIN 1234) before accessing adult-only settings. To test student quests, choose any Grade (3–6) from the home screen. Offline sync operates automatically via service worker and IndexedDB."
+    > "Jifuno includes an adult parent gate (requiring arithmetic challenge or PIN 1234) before accessing adult-only settings. To test student quests, choose any Grade (1–9, grouped by Lower Primary, Upper Primary, and Junior School) from the home screen or onboarding. Offline sync operates automatically via service worker and IndexedDB."
 
 ---
 

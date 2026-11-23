@@ -24,6 +24,8 @@ import { cbeApi } from '../../services/cbeApi.js';
 import { sound } from '../../utils/soundEffects.js';
 import { AdminDashboardSkeleton } from '../common/Skeletons.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
+import { CurriculumGovernancePanel } from './CurriculumGovernancePanel.js';
+import { getActiveGrades } from '../../config/gradesConfig.js';
 import { CoinIcon } from '../common/CoinIcon.js';
 
 interface Props {
@@ -34,6 +36,7 @@ interface Props {
 export type AdminSection =
   | 'OVERVIEW'
   | 'CONTENT'
+  | 'CURRICULUM_GOVERNANCE'
   | 'AI_GENERATION'
   | 'QUESTIONS'
   | 'QUESTION_ANALYTICS'
@@ -647,7 +650,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     if (!roleInfo || roleInfo.role === null) return false;
     if (isSuperAdmin) return true;
     if (sec === 'ROLES_AUDIT') return false; // super_admin only
-    if (roleInfo.role === 'content_editor') return ['OVERVIEW', 'CONTENT', 'AI_GENERATION', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
+    if (roleInfo.role === 'content_editor') return ['OVERVIEW', 'CONTENT', 'CURRICULUM_GOVERNANCE', 'AI_GENERATION', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
     if (roleInfo.role === 'finance') return ['OVERVIEW', 'PAYMENTS'].includes(sec);
     if (roleInfo.role === 'support') return ['OVERVIEW', 'USERS', 'REPORTS'].includes(sec);
     if (roleInfo.role === 'analyst') return ['OVERVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
@@ -799,6 +802,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
           {[
             { id: 'OVERVIEW' as const, label: 'Overview & DAU', icon: '📊' },
             { id: 'CONTENT' as const, label: 'Content Bank', icon: '📝' },
+            { id: 'CURRICULUM_GOVERNANCE' as const, label: 'Curriculum 1–9', icon: '📚' },
             { id: 'AI_GENERATION' as const, label: 'AI Review Queue', icon: '🤖' },
             { id: 'QUESTION_ANALYTICS' as const, label: 'Question Analytics', icon: '📈' },
             { id: 'ANALYTICS' as const, label: 'Executive Analytics', icon: '🎯' },
@@ -1002,10 +1006,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     aria-label="Filter questions by grade"
                   >
                     <option value="ALL">All Grades</option>
-                    <option value="grade-3">Grade 3</option>
-                    <option value="grade-4">Grade 4</option>
-                    <option value="grade-5">Grade 5</option>
-                    <option value="grade-6">Grade 6</option>
+                    {getActiveGrades().map(g => (
+                      <option key={g.id} value={g.id}>{g.label}</option>
+                    ))}
                   </select>
 
                   <select
@@ -1362,6 +1365,14 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
             </div>
           )}
 
+          {/* CURRICULUM 1-9 GOVERNANCE & KICD REVIEW QUEUE */}
+          {activeSection === 'CURRICULUM_GOVERNANCE' && (
+            <CurriculumGovernancePanel
+              reviewerId={currentUser?.id || 'admin-user'}
+              reviewerRole={roleInfo?.role || 'content_editor'}
+            />
+          )}
+
           {/* AI QUESTION LAB & REVIEW QUEUE SECTION */}
           {activeSection === 'AI_GENERATION' && (
             <div className="space-y-6">
@@ -1491,10 +1502,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                       className="p-1.5 bg-slate-950 border border-slate-700 rounded-xl text-xs text-white"
                     >
                       <option value="ALL">All Grades</option>
-                      <option value="3">Grade 3</option>
-                      <option value="4">Grade 4</option>
-                      <option value="5">Grade 5</option>
-                      <option value="6">Grade 6</option>
+                      {getActiveGrades().map(g => (
+                        <option key={g.id} value={String(g.gradeNumber)}>{g.label}</option>
+                      ))}
                     </select>
 
                     <button
@@ -1982,10 +1992,9 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                     aria-label="Filter users by grade"
                   >
                     <option value="ALL">All Grades</option>
-                    <option value="grade-3">Grade 3</option>
-                    <option value="grade-4">Grade 4</option>
-                    <option value="grade-5">Grade 5</option>
-                    <option value="grade-6">Grade 6</option>
+                    {getActiveGrades().map(g => (
+                      <option key={g.id} value={g.id}>{g.label}</option>
+                    ))}
                   </select>
                 </div>
               </div>

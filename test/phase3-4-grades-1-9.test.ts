@@ -6,6 +6,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { getGradeUiTokens } from '../src/utils/gradeStyles.js';
 import { GradeTheme } from '../src/utils/themeManager.js';
 import { StageGradePicker } from '../src/components/common/StageGradePicker.js';
+import { CurriculumGovernancePanel } from '../src/components/admin/CurriculumGovernancePanel.js';
+import { trackEvent, deriveStageAndGradeMetrics, clearAnalyticsEvents } from '../src/services/analytics.js';
 import { loadGradeContentPack, clearGradePackCache } from '../src/services/gradeContentPackLoader.js';
 import {
   getActiveStages,
@@ -295,6 +297,44 @@ check('Milestone M5: GradeStep, OnboardingFlow, MeProfileView & ParentDashboard 
       parentDashSrc.includes('exportCompletionReportAsMarkdown'),
     'ParentDashboard must wire Junior School completion summary export'
   );
+});
+
+check('Phase 3 Admin & Analytics: CurriculumGovernancePanel renders Grades 1-9 and analytics segments by stage/grade', () => {
+  const panelHtml = renderToStaticMarkup(
+    React.createElement(CurriculumGovernancePanel, {
+      reviewerId: 'admin-1',
+      reviewerRole: 'super_admin'
+    })
+  );
+  assert.ok(panelHtml.includes('Lower Primary'));
+  assert.ok(panelHtml.includes('Upper Primary'));
+  assert.ok(panelHtml.includes('Junior School'));
+  assert.ok(panelHtml.includes('Grade 9'));
+  assert.ok(panelHtml.includes('DRAFT / KICD PENDING'));
+  assert.ok(panelHtml.includes('Run Dry-Run Validation'));
+
+  const adminSrc = fs.readFileSync(path.resolve('src/components/admin/AdminDashboard.tsx'), 'utf8');
+  assert.ok(adminSrc.includes('<CurriculumGovernancePanel'), 'AdminDashboard must render CurriculumGovernancePanel');
+  assert.ok(adminSrc.includes('getActiveGrades()'), 'AdminDashboard grade filters must be driven by getActiveGrades()');
+
+  const store: Record<string, string> = {};
+  (globalThis as any).localStorage = {
+    getItem: (k: string) => (k in store ? store[k] : null),
+    setItem: (k: string, v: string) => { store[k] = String(v); },
+    removeItem: (k: string) => { delete store[k]; },
+    clear: () => { for (const k of Object.keys(store)) delete store[k]; }
+  };
+  clearAnalyticsEvents();
+  const ev9 = trackEvent('grade_selected', { gradeId: 'grade-9' });
+  const ev1 = trackEvent('grade_selected', { gradeId: 'grade-1' });
+  assert.equal(ev9.properties?.stageKey, 'junior_school');
+  assert.equal(ev1.properties?.stageKey, 'lower_primary');
+
+  const seg = deriveStageAndGradeMetrics();
+  assert.equal(seg.byStage['junior_school'].gradeSelections, 1);
+  assert.equal(seg.byStage['lower_primary'].gradeSelections, 1);
+  assert.equal(seg.byGrade['grade-9'].gradeSelections, 1);
+  assert.equal(seg.byGrade['grade-1'].gradeSelections, 1);
 });
 
 await (async () => {
