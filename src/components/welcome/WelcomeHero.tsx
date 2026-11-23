@@ -38,7 +38,7 @@ export const WelcomeHero: React.FC<Props> = ({
           transition={reducedMotion ? { duration: 0 } : { ...springTransition, delay: 0.1 }}
           className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-tight"
         >
-          {language === 'sw' ? 'Jifunze. Cheza. Shinda.' : 'Learn. Play. Level Up.'}
+          {language === 'sw' ? 'Jifunze. Cheza. Kua.' : 'Learn. Play. Grow.'}
         </motion.h1>
 
         <motion.p

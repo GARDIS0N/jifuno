@@ -12,8 +12,8 @@ const CHILD_LANG_PREFIX = 'jifuno_child_lang_';
 export const translations = {
   en: {
     appName: 'Jifuno',
-    tagline: 'Learn. Play. Level Up.',
-    heroTitle: 'Learn. Play. Level Up.',
+    tagline: 'Learn. Play. Grow.',
+    heroTitle: 'Learn. Play. Grow.',
     heroSubtitle: 'Kenya’s Gamified CBC Learning Adventure for Grades 3–6',
     heroDesc: 'Master Mathematics, Science & Tech, Kiswahili, and English through thrilling quests, friendly animal companions, and instant feedback.',
     startPlaying: 'Start Playing Free',
@@ -36,7 +36,7 @@ export const translations = {
     guestQuestPrompt: 'Guest Mode • Try Quest 1: Help Amina Plant Seedlings',
     switchLang: 'Kiswahili',
     footerCurriculum: 'Curriculum-aligned practice for Mathematics, Science & Tech, Kiswahili, English, Agriculture, and Creative Arts. Strictly engineered for child safety under Kenya Data Protection Act.',
-    footerCopyright: 'Jifuno • Learn. Play. Level Up. • Nairobi, Kenya'
+    footerCopyright: 'Jifuno • Learn. Play. Grow. • Nairobi, Kenya'
   },
   sw: {
     appName: 'Jifuno',

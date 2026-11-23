@@ -86,7 +86,7 @@ export const AppNavigation: React.FC<Props> = ({
                 </span>
               </div>
               <p className="text-[10px] text-primary font-bold">
-                {language === 'sw' ? 'Jifunze. Cheza. Shinda.' : 'Learn. Play. Level Up.'}
+                {language === 'sw' ? 'Jifunze. Cheza. Kua.' : 'Learn. Play. Grow.'}
               </p>
             </div>
           </div>

@@ -12,6 +12,7 @@ import { useGradeUI } from '../../utils/themeManager.js';
 import { triggerGradeCelebration } from '../../motion/motionPresets.js';
 import { useReducedMotionPreference } from '../../utils/motion.js';
 import { Buddy, BuddyAccessory, BUDDY_META, getBuddyForGrade } from '../mascot/Buddy.js';
+import { JifunoMascot } from '../mascot/JifunoMascot.js';
 import { StorybookScene } from '../illustrations/StorybookScenes.js';
 import { getOnboardingState } from '../../services/onboardingStorage.js';
 import {
@@ -868,10 +869,19 @@ export const DuolingoLessonModal: React.FC<Props> = ({
               {/* Friendly Grade Buddy + Speech Bubble Guide above the question */}
               <div className="flex items-center gap-3 px-1">
                 <div className="shrink-0">
-                  <Buddy
-                    character={buddyId}
-                    emotion={answerSubmitted ? (isCurrentCorrect ? 'cheering' : 'oops') : 'thinking'}
-                    size="sm"
+                  <JifunoMascot
+                    mascot={buddyId}
+                    grade={gradeUI.grade}
+                    state={
+                      answerSubmitted
+                        ? isCurrentCorrect
+                          ? 'celebrating'
+                          : 'encouraging'
+                        : solvedCount >= 3
+                        ? 'surprised'
+                        : 'thinking'
+                    }
+                    size={56}
                     accessory={buddyAccessory}
                     ariaLabel={buddyMeta.name}
                   />

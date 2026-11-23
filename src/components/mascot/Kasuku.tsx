@@ -2,7 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { useReducedMotionPreference } from '../../utils/motion.js';
 
-export type KasukuMood = 'happy' | 'waving' | 'cheering' | 'thinking' | 'oops' | 'sleepy' | 'celebrating';
+export type KasukuMood =
+  | 'idle'
+  | 'happy'
+  | 'waving'
+  | 'cheering'
+  | 'thinking'
+  | 'encouraging'
+  | 'surprised'
+  | 'teaching'
+  | 'oops'
+  | 'sleepy'
+  | 'celebrating';
 
 interface Props {
   mood?: KasukuMood;

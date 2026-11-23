@@ -1334,7 +1334,7 @@ export function App() {
               </span>
             </div>
             <p className="text-[10px] text-app-primary font-medium hidden sm:block">
-              Learn. Play. Level Up.
+              Learn. Play. Grow.
             </p>
           </div>
         </div>
@@ -1530,7 +1530,7 @@ export function App() {
       {/* Bottom Footer */}
       <footer className="border-t border-emerald-950 bg-slate-950/80 px-4 py-4 text-center text-xs text-gray-500 space-y-2">
         <p>
-          🇰🇪 <strong className="text-gray-400">Jifuno</strong> • Learn. Play. Level Up. • Designed for Kenyan Competency-Based Education (CBE / CBC).
+          🇰🇪 <strong className="text-gray-400">Jifuno</strong> • Learn. Play. Grow. • Designed for Kenyan Competency-Based Education (CBE / CBC).
         </p>
         <p className="text-[11px] text-gray-600">
           Curriculum-aligned practice for Mathematics, Science & Tech, Kiswahili, and English. Content is strictly designed for educational practice and child safety.
