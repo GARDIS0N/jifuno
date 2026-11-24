@@ -51,3 +51,6 @@ test/tts-engine.test.ts
 
 
 
+
+__pycache__/
+*.pyc

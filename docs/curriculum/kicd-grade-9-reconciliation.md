@@ -4,49 +4,45 @@
 
 ---
 
-## 1. Official Source Access Status
+## 1. Official Source Access Status (Live Discovery — 2026-11-24)
 
-- **Online KICD Portal Access**: **Unavailable** in this workspace environment (external DNS/network to KICD is not accessible here).
-- **Reconciliation Against Existing Repo Data**:
+- **Authoritative KICD Portal**: **`https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/#kjs-grade9`** (WordPress Page ID `7835`, last modified `2026-11-19T15:59:19`).
+  - Legacy URL `https://kicd.ac.ke/cbc-materials/curriculum-designs/grade-nine-designs/` returns **HTTP 404 Not Found**.
+- **Grade 9 Discovery Result**: **15 official Regular Grade 9 Curriculum Designs** catalogued in `docs/curriculum/kicd/grade-9/document-registry.json` (plus 27 SNE Grade 9 links; `Christian Religious Education` is present in Grades 7 & 8 but absent from KICD's `#kjs-grade9` index).
+- **Download Blocker**: KICD hosts all 15 Regular Grade 9 PDFs as view-only Google Drive `/preview` iframes with **owner-enforced download disabled** (14 return *"Sorry, the owner hasn't given you permission to download this file"*; Arabic returns `HTTP 404 Not Found`). Per access-control and source-integrity rules, downloads were **not** bypassed and third-party sites were **not** substituted.
+- **Reconciliation Against Existing Repo & Live Supabase Data**:
 
-| Grade Range | Existing Repo Rows (`data/cbe_database.json`) | Official KICD Citations Attached | Reconciliation Status |
+| Grade Range | Live Supabase Relational Rows | Official KICD Citations Attached | Reconciliation Status |
 |---|---:|---:|---|
 | **Grade 1** | 0 learning areas, 0 outcomes | 0 | **Awaiting official KICD upload** (`UNVERIFIED`) |
 | **Grade 2** | 0 learning areas, 0 outcomes | 0 | **Awaiting official KICD upload** (`UNVERIFIED`) |
-| **Grade 3** | 8 learning areas, 124 lessons | 0 (`REVIEW` only) | **Existing unverified — needs KICD reconciliation** |
-| **Grade 4** | 10 learning areas, 184 lessons | 5 `TODO_KICD` seed items | **Existing unverified — needs KICD reconciliation** |
-| **Grade 5** | 10 learning areas, 204 lessons | 0 (`REVIEW` only) | **Existing unverified — needs KICD reconciliation** |
-| **Grade 6** | 10 learning areas, 204 lessons | 0 (`REVIEW` only) | **Existing unverified — needs KICD reconciliation** |
-| **Grade 7** | 0 learning areas, 0 outcomes | 0 | **Awaiting official KICD upload** (`UNVERIFIED`) |
-| **Grade 8** | 0 learning areas, 0 outcomes | 0 | **Awaiting official KICD upload** (`UNVERIFIED`) |
-| **Grade 9** | 0 learning areas, 0 outcomes | 0 | **Awaiting official KICD upload** (`UNVERIFIED`) |
+| **Grade 3** | 8 learning areas, 27 strands, 62 sub-strands, 124 outcomes | 0 (`DRAFT` / `NEEDS_REVIEW`) | **Backfilled to Supabase — needs KICD reconciliation** |
+| **Grade 4** | 10 learning areas, 37 strands, 94 sub-strands, 268 outcomes | 5 `TODO_KICD` seed items | **Backfilled to Supabase — needs KICD reconciliation** |
+| **Grade 5** | 10 learning areas, 39 strands, 102 sub-strands, 186 outcomes | 0 (`DRAFT` / `NEEDS_REVIEW`) | **Backfilled to Supabase — needs KICD reconciliation** |
+| **Grade 6** | 10 learning areas, 39 strands, 102 sub-strands, 0 outcomes | 0 (`DRAFT` / `NEEDS_REVIEW`) | **Backfilled to Supabase — needs KICD reconciliation** |
+| **Grade 7** | 0 learning areas, 0 outcomes | 0 | **Awaiting authorized KICD PDFs** (`UNVERIFIED`) |
+| **Grade 8** | 0 learning areas, 0 outcomes | 0 | **Awaiting authorized KICD PDFs** (`UNVERIFIED`) |
+| **Grade 9** | 0 learning areas, 0 outcomes | 0 (15 discovered, 0 downloadable) | **Catalogued in registry; blocked by KICD Google Drive permissions** |
 
 ---
 
-## 2. Official KICD Documents Needed From You to Populate Grade 9 (and Grades 1–2, 7–8)
+## 2. Automated KICD Pipeline Commands (Ready Once Authorized PDFs Are Placed)
 
-Please upload the latest **rationalised KICD Curriculum Design PDFs** (or CSV/JSON extracts exported from them) for:
+1. Place authorized KICD Grade 9 PDFs into `docs/curriculum/kicd/grade-9/source-pdfs/<learning-area-slug>/kicd-grade-9-<slug>.pdf`.
+2. Refresh registry & SHA-256 checksums:
+   ```powershell
+   python scripts/kicd/download_grade9_kicd.py
+   ```
+3. Extract full curriculum hierarchy with exact PDF page citations, JSON, CSV, and per-learning-area reconciliation reports:
+   ```powershell
+   python scripts/kicd/extract_grade9_kicd.py
+   ```
+4. Run dry-run schema validation & reconciliation diff (strictly `--dry-run`, lands as `DRAFT`, never auto-published):
+   ```powershell
+   npx tsx scripts/import_kicd_curriculum.ts --file docs/curriculum/kicd/grade-9/extracted-csv/grade-9-all.csv --dry-run
+   ```
 
-1. **Grade 9 (Priority — Junior School terminal year)**:
-   - Official KICD Rationalised Grade 9 Curriculum Designs for each compulsory and optional Junior School learning area (e.g., Mathematics, English, Kiswahili, Integrated Science, Pre-Technical Studies, Agriculture and Nutrition, Social Studies, Creative Arts and Sports, Religious Education — exact official titles to be verified directly from the uploaded PDFs).
-   - Official KICD / KNEC **Junior School School-Based Assessment (SBA) & Project Guidelines** (exact rubric performance level names and descriptors).
-   - Official KICD / Ministry of Education **Junior School to Senior School Pathway Transition Guidelines** (needed for Phase 3 Item 6 transition report; we will not state pathway rules from memory).
-2. **Grades 7 & 8 (Junior School)**:
-   - Official KICD Rationalised Grade 7 and Grade 8 Curriculum Designs per learning area.
-3. **Grades 1 & 2 (Lower Primary)**:
-   - Official KICD Rationalised Grade 1 and Grade 2 Curriculum Designs per learning area.
-
----
-
-## 3. Ready-to-Use Import Format (CSV or JSON)
-
-Once you upload any KICD document or CSV/JSON extract, run the dry-run pipeline:
-
-```powershell
-tsx scripts/import_kicd_curriculum.ts --file <your-kicd-file.csv> --dry-run
-```
-
-Required columns (CSV header or JSON `rows[]` fields):
+Required CSV columns:
 
 ```csv
 frameworkCode,gradeNumber,learningAreaCode,learningAreaName,strandCode,strandTitle,subStrandCode,subStrandTitle,outcomeCode,outcomeDescription,kicdCode,sourceReference,verificationStatus
@@ -54,4 +50,4 @@ frameworkCode,gradeNumber,learningAreaCode,learningAreaName,strandCode,strandTit
 
 - Every imported record lands strictly as **`DRAFT`**.
 - Any row missing `sourceReference` is automatically forced to **`UNVERIFIED`** with a warning.
-- Publishing requires explicit per-learning-area human approval (`APPROVED: publish <gradeId> <learningAreaCode>`) through `CurriculumReviewQueue` (`src/services/curriculumReviewQueue.ts`), and is hard-blocked if any item in that learning area is `UNVERIFIED` or lacks a citation.
+- Publishing requires explicit per-learning-area human approval (`APPROVED: publish <gradeId> <learningAreaCode>`) through `CurriculumReviewQueue` (`src/services/curriculumReviewQueue.ts`).
