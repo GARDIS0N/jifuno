@@ -1,0 +1,44 @@
+name: Curriculum Pipeline & TypeScript PR Checks
+
+on:
+  pull_request:
+    branches: [ main, master ]
+  push:
+    branches: [ main, master ]
+
+jobs:
+  curriculum-and-compile-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Python syntax compile-check
+        run: python -m py_compile scripts/curriculum/__init__.py scripts/curriculum/validate_grades_3_6.py scripts/curriculum/ingest_kicd_pdfs.py tests/curriculum/__init__.py tests/curriculum/test_validate_grades_3_6.py tests/curriculum/test_ingest_kicd_pdfs.py
+
+      - name: Run Curriculum Validation & Intake Unit Tests
+        run: python -m unittest discover -s tests/curriculum -t . -p "test_*.py" -v
+
+      - name: Verify Grades 3-6 Validator CLI
+        run: python scripts/curriculum/validate_grades_3_6.py --json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Node dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: TypeScript Compile Check
+        run: npm run lint
+
+      - name: Validate CBC JSON Seed Schema
+        run: npm run validate:cbc
