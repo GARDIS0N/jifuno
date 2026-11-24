@@ -6,18 +6,12 @@ Reads verified local KICD Grade 9 PDFs from:
   docs/curriculum/kicd/grade-9/source-pdfs/<slug>/kicd-grade-9-<slug>.pdf
 (as catalogued in docs/curriculum/kicd/grade-9/document-registry.json).
 
-Extracts with exact 1-based PDF page citations:
-  - Learning area, Strand, Sub-strand, Specific Learning Outcomes (verbatim)
-  - Suggested Learning Experiences, Key Inquiry Questions
-  - Core Competencies, Values, Pertinent & Contemporary Issues (PCIs)
-  - Assessment Guidance, Suggested Learning Resources, Time Allocation
-
-Outputs:
-  - docs/curriculum/kicd/grade-9/extracted-json/<slug>.json
-  - docs/curriculum/kicd/grade-9/extracted-csv/<slug>.csv
-  - docs/curriculum/kicd/grade-9/extracted-csv/grade-9-all.csv
-  - docs/curriculum/kicd/grade-9/page-references/<slug>-pages.json
-  - docs/curriculum/kicd/grade-9/reconciliation-reports/<slug>-reconciliation.md
+Supports real KICD Curriculum Design PDF layouts:
+  - Standard KICD 5-column table text flow (Strand / Sub-strand / Specific learning outcomes /
+    Suggested learning experiences / Key inquiry question(s))
+  - Both numeric headers (`1.0 NUMBERS`, `1.1 Integers`) and explicit (`STRAND 1.0`, `SUB-STRAND 1.1`)
+  - Multi-line outcome wrapping under `By the end of the sub-strand, the learner should be able to:`
+  - Exact 1-based PDF page reference preservation on every extracted record
 
 Zero invented curriculum: skips any learning area whose PDF is not locally present
 and verified with a %PDF- header + SHA-256 checksum. Never publishes to production.
@@ -60,10 +54,22 @@ CSV_HEADERS = [
     "verificationStatus",
 ]
 
-STRAND_RE = re.compile(r"^\s*STRAND\s+(\d+(?:\.\d+)?)\s*[:.\-]?\s*(.+)$", re.I)
-SUB_STRAND_RE = re.compile(r"^\s*SUB[\s\-]*STRAND\s+(\d+\.\d+(?:\.\d+)?)\s*[:.\-]?\s*(.+)$", re.I)
-OUTCOME_BULLET_RE = re.compile(r"^\s*(?:([a-z])\)|([ivx]+)\)|(\d+\.\d+\.\d+(?:\.[a-z])?)|[•\-–])\s+(.+)$", re.I)
-LESSONS_RE = re.compile(r"\((\d+\s+lessons?)\)", re.I)
+EXPLICIT_STRAND_RE = re.compile(r"^\s*STRAND\s+(\d+(?:\.\d+)?)\s*[:.\-]?\s*(.+)$", re.I)
+TABLE_STRAND_RE = re.compile(r"^\s*(\d+\.0)\s+([A-Z][A-Za-z0-9\s,&/\-()']{2,90})$")
+EXPLICIT_SUB_RE = re.compile(r"^\s*SUB[\s\-]*STRAND\s+(\d+\.\d+(?:\.\d+)?)\s*[:.\-]?\s*(.+)$", re.I)
+TABLE_SUB_RE = re.compile(r"^\s*(\d+\.[1-9]\d*(?:\.\d+)?)\s+([A-Za-z][^\n]{2,120})$")
+OUTCOME_LEAD_RE = re.compile(r"by\s+the\s+end\s+of\s+the\s+sub[\s\-]*strand", re.I)
+OUTCOME_BULLET_RE = re.compile(r"^\s*(?:([a-z])\)|([ivx]+)\)|(\d+\.\d+\.\d+(?:\.[a-z])?))\s+(.+)$", re.I)
+EXP_BULLET_RE = re.compile(r"^\s*[•●▪\-–]\s*(.*)$")
+TIME_ALLOC_RE = re.compile(r"\((\d+\s*(?:lessons?|hrs?|hours?))\)", re.I)
+
+INLINE_PREFIXES = [
+    ("competencies", re.compile(r"^(?:core[\s\-]*competenc(?:y|ies|e)\s*(?:to\s+be\s+)?developed|core\s+competencies)\s*[:\-]?\s*(.*)$", re.I)),
+    ("values", re.compile(r"^(?:link\s+to\s+values|values)\s*[:\-]\s*(.*)$", re.I)),
+    ("pcis", re.compile(r"^(?:link\s+to\s+pci(?:s)?|pertinent\s+and\s+contemporary\s+issues(?:\s*\(pcis?\))?)\s*[:\-]?\s*(.*)$", re.I)),
+    ("assessment", re.compile(r"^(?:suggested\s+assessment(?:\s+methods|\s+rubrics?)?)\s*[:\-]?\s*(.*)$", re.I)),
+    ("resources", re.compile(r"^(?:teaching/learning\s+resources|suggested\s+learning\s+resources)\s*[:\-]?\s*(.*)$", re.I)),
+]
 
 
 def slugify(name: str) -> str:
@@ -83,7 +89,7 @@ def extract_pdf_pages(pdf_path: Path):
 
 
 def parse_kicd_structure(doc_meta: dict, pages: list[dict]):
-    """Parse KICD Grade 9 strands, sub-strands, outcomes, and metadata preserving exact page numbers."""
+    """Parse KICD strands, sub-strands, outcomes, and metadata preserving exact 1-based page numbers."""
     la_code = doc_meta["learningAreaCode"]
     la_name = doc_meta["learningAreaName"]
     doc_title = doc_meta.get("officialDocumentTitle") or f"KICD Grade 9 {la_name}"
@@ -93,21 +99,9 @@ def parse_kicd_structure(doc_meta: dict, pages: list[dict]):
     current_strand = None
     current_sub = None
     active_section = None
+    active_outcome = None
     warnings = []
     page_refs = []
-
-    section_headers = {
-        "specific learning outcomes": "outcomes",
-        "suggested learning experiences": "experiences",
-        "suggested key inquiry question": "kiq",
-        "key inquiry question": "kiq",
-        "core competencies": "competencies",
-        "values": "values",
-        "pertinent and contemporary issues": "pcis",
-        "assessment rubric": "assessment",
-        "suggested assessment": "assessment",
-        "suggested learning resources": "resources",
-    }
 
     for p in pages:
         page_num = p["page"]
@@ -115,88 +109,148 @@ def parse_kicd_structure(doc_meta: dict, pages: list[dict]):
         for ln in lines:
             low = ln.lower()
 
-            m_strand = STRAND_RE.match(ln)
-            if m_strand:
-                current_strand = {
-                    "strandCode": m_strand.group(1).strip(),
-                    "strandTitle": m_strand.group(2).strip(),
-                    "page": page_num,
-                    "subStrands": [],
-                }
-                strands.append(current_strand)
-                current_sub = None
-                active_section = None
+            # Skip standalone page numbers & repeating table headers
+            if re.fullmatch(r"\d{1,4}", ln):
+                continue
+            if low in {"strand", "sub-strand", "sub strand", "specific learning outcomes", "suggested learning experiences", "key inquiry question", "key inquiry question(s)", "key inquiry", "question", "question(s)"}:
+                if "key inquiry" in low:
+                    active_section = "kiq"
+                    active_outcome = None
                 continue
 
-            m_sub = SUB_STRAND_RE.match(ln)
-            if m_sub:
-                if current_strand is None:
-                    warnings.append(f"Page {page_num}: Sub-strand '{ln}' encountered before any Strand header.")
+            # 1. Detect Strand
+            m_st = EXPLICIT_STRAND_RE.match(ln) or TABLE_STRAND_RE.match(ln)
+            if m_st and not ln.endswith("?"):
+                code = m_st.group(1).strip()
+                title = m_st.group(2).strip()
+                # Avoid matching table-of-contents lines ending with page numbers like "1.0 LISTENING .... 12"
+                if not re.search(r"\.{3,}\s*\d+$", title):
+                    current_strand = {
+                        "strandCode": code,
+                        "strandTitle": title,
+                        "page": page_num,
+                        "subStrands": [],
+                    }
+                    strands.append(current_strand)
+                    current_sub = None
+                    active_section = None
+                    active_outcome = None
                     continue
-                lessons_match = LESSONS_RE.search(ln)
-                current_sub = {
-                    "subStrandCode": m_sub.group(1).strip(),
-                    "subStrandTitle": m_sub.group(2).strip(),
-                    "timeAllocation": lessons_match.group(1) if lessons_match else None,
-                    "page": page_num,
-                    "specificLearningOutcomes": [],
-                    "suggestedLearningExperiences": [],
-                    "keyInquiryQuestions": [],
-                    "coreCompetencies": [],
-                    "values": [],
-                    "pcis": [],
-                    "assessmentGuidance": [],
-                    "suggestedLearningResources": [],
-                }
-                current_strand["subStrands"].append(current_sub)
-                active_section = None
+
+            # 2. Detect Sub-strand
+            m_sub = EXPLICIT_SUB_RE.match(ln) or TABLE_SUB_RE.match(ln)
+            if m_sub and current_strand is not None and not ln.endswith("?"):
+                sub_code = m_sub.group(1).strip()
+                sub_title = m_sub.group(2).strip()
+                if not re.search(r"\.{3,}\s*\d+$", sub_title) and sub_code.split(".")[0] == current_strand["strandCode"].split(".")[0]:
+                    t_match = TIME_ALLOC_RE.search(sub_title)
+                    current_sub = {
+                        "subStrandCode": sub_code,
+                        "subStrandTitle": sub_title,
+                        "timeAllocation": t_match.group(1) if t_match else None,
+                        "page": page_num,
+                        "specificLearningOutcomes": [],
+                        "suggestedLearningExperiences": [],
+                        "keyInquiryQuestions": [],
+                        "coreCompetencies": [],
+                        "values": [],
+                        "pcis": [],
+                        "assessmentGuidance": [],
+                        "suggestedLearningResources": [],
+                    }
+                    current_strand["subStrands"].append(current_sub)
+                    active_section = "sub_header"
+                    active_outcome = None
+                    continue
+
+            if current_sub is None:
                 continue
 
-            matched_sec = None
-            for key, sec_name in section_headers.items():
-                if key in low and len(ln) < 120:
-                    matched_sec = sec_name
+            # 3. Check inline metadata headers
+            matched_inline = False
+            for sec_key, rx in INLINE_PREFIXES:
+                m_in = rx.match(ln)
+                if m_in:
+                    active_section = sec_key
+                    active_outcome = None
+                    val = m_in.group(1).strip()
+                    if val:
+                        target_map = {
+                            "competencies": "coreCompetencies",
+                            "values": "values",
+                            "pcis": "pcis",
+                            "assessment": "assessmentGuidance",
+                            "resources": "suggestedLearningResources",
+                        }
+                        current_sub[target_map[sec_key]].append({"text": val, "page": page_num})
+                    matched_inline = True
                     break
-            if matched_sec:
-                active_section = matched_sec
+            if matched_inline:
                 continue
 
-            if current_sub is None or active_section is None:
+            # 4. Detect Specific Learning Outcomes lead-in
+            if OUTCOME_LEAD_RE.search(ln):
+                active_section = "outcomes"
+                active_outcome = None
                 continue
 
-            m_bullet = OUTCOME_BULLET_RE.match(ln)
-            if active_section == "outcomes" and m_bullet:
-                letter = m_bullet.group(1) or m_bullet.group(2)
-                kicd_code = m_bullet.group(3)
-                desc = m_bullet.group(4).strip()
-                idx_num = len(current_sub["specificLearningOutcomes"]) + 1
-                out_code = f"{current_sub['subStrandCode']}.{letter or idx_num}"
-                src_ref = f"{doc_title} (Official KICD PDF, p. {page_num})"
-                rec = {
-                    "outcomeCode": out_code,
-                    "kicdCode": kicd_code or "",
-                    "outcomeDescription": desc,
-                    "page": page_num,
-                    "sourceReference": src_ref,
-                    "sourceUrl": source_url,
-                    "verificationStatus": "DRAFT",
-                }
-                current_sub["specificLearningOutcomes"].append(rec)
-                page_refs.append({"outcomeCode": out_code, "page": page_num, "sourceReference": src_ref})
-            elif active_section == "experiences" and len(ln) > 12:
-                current_sub["suggestedLearningExperiences"].append({"text": ln, "page": page_num})
-            elif active_section == "kiq" and len(ln) > 8:
+            # 5. Detect bulleted Suggested Learning Experiences
+            m_exp = EXP_BULLET_RE.match(ln)
+            if m_exp:
+                active_section = "experiences"
+                active_outcome = None
+                txt = m_exp.group(1).strip()
+                if txt:
+                    current_sub["suggestedLearningExperiences"].append({"text": txt, "page": page_num})
+                continue
+
+            # 6. Detect Key Inquiry Question lines (question mark)
+            if ln.endswith("?") and len(ln) > 12 and active_section != "outcomes":
                 current_sub["keyInquiryQuestions"].append({"text": ln, "page": page_num})
-            elif active_section == "competencies" and len(ln) > 4:
-                current_sub["coreCompetencies"].append({"text": ln, "page": page_num})
-            elif active_section == "values" and len(ln) > 4:
-                current_sub["values"].append({"text": ln, "page": page_num})
-            elif active_section == "pcis" and len(ln) > 4:
-                current_sub["pcis"].append({"text": ln, "page": page_num})
-            elif active_section == "assessment" and len(ln) > 8:
-                current_sub["assessmentGuidance"].append({"text": ln, "page": page_num})
-            elif active_section == "resources" and len(ln) > 4:
-                current_sub["suggestedLearningResources"].append({"text": ln, "page": page_num})
+                active_outcome = None
+                continue
+
+            # 7. Outcomes bullets & multi-line continuation
+            if active_section == "outcomes":
+                m_out = OUTCOME_BULLET_RE.match(ln)
+                if m_out:
+                    letter = m_out.group(1) or m_out.group(2)
+                    kicd_code = m_out.group(3)
+                    desc = m_out.group(4).strip()
+                    idx_num = len(current_sub["specificLearningOutcomes"]) + 1
+                    out_code = f"{current_sub['subStrandCode']}.{letter or idx_num}"
+                    src_ref = f"{doc_title} (Official KICD PDF, p. {page_num})"
+                    rec = {
+                        "outcomeCode": out_code,
+                        "kicdCode": kicd_code or "",
+                        "outcomeDescription": desc,
+                        "page": page_num,
+                        "sourceReference": src_ref,
+                        "sourceUrl": source_url,
+                        "verificationStatus": "DRAFT",
+                    }
+                    current_sub["specificLearningOutcomes"].append(rec)
+                    page_refs.append({"outcomeCode": out_code, "page": page_num, "sourceReference": src_ref})
+                    active_outcome = rec
+                elif active_outcome is not None and not ln.startswith(("Exceeds", "Meets", "Approaching", "Below", "Link to", "Non-")):
+                    active_outcome["outcomeDescription"] = (active_outcome["outcomeDescription"] + " " + ln).strip()
+                continue
+
+            # 8. Multi-line continuation of sub-strand title or time allocation
+            if active_section == "sub_header":
+                t_match = TIME_ALLOC_RE.search(ln)
+                if t_match and not current_sub["timeAllocation"]:
+                    current_sub["timeAllocation"] = t_match.group(1)
+                elif len(current_sub["subStrandTitle"]) < 90 and len(ln) < 60:
+                    current_sub["subStrandTitle"] = (current_sub["subStrandTitle"] + " " + ln).strip()
+                continue
+
+            # 9. Continuation of experiences
+            if active_section == "experiences" and len(ln) > 6 and not ln.startswith(("Link to", "Suggested", "Non-", "Exceeds")):
+                if current_sub["suggestedLearningExperiences"]:
+                    current_sub["suggestedLearningExperiences"][-1]["text"] += " " + ln
+                else:
+                    current_sub["suggestedLearningExperiences"].append({"text": ln, "page": page_num})
 
     # Flatten CSV rows & detect duplicates
     csv_rows = []
@@ -264,12 +318,14 @@ def main():
 
         strands, csv_rows, page_refs, warnings, dup_count = parse_kicd_structure(doc, pages)
         processed += 1
+        doc["extracted"] = True
+        doc["extractionStatus"] = "EXTRACTED_DRAFT"
 
-        # Write JSON
         out_json = {
             "extractedAt": datetime.now(timezone.utc).isoformat(),
             "frameworkCode": "KICD_CBC_CBE",
             "gradeNumber": 9,
+            "track": doc.get("track", "REGULAR"),
             "learningAreaCode": doc["learningAreaCode"],
             "learningAreaName": doc["learningAreaName"],
             "sourceDocument": doc.get("officialDocumentTitle"),
@@ -282,7 +338,6 @@ def main():
         (EXTRACTED_JSON_DIR / f"{slug}.json").write_text(json.dumps(out_json, indent=2), encoding="utf-8")
         (PAGE_REFS_DIR / f"{slug}-pages.json").write_text(json.dumps(page_refs, indent=2), encoding="utf-8")
 
-        # Write per-learning-area CSV
         csv_path = EXTRACTED_CSV_DIR / f"{slug}.csv"
         with csv_path.open("w", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=CSV_HEADERS)
@@ -290,7 +345,6 @@ def main():
             writer.writerows(csv_rows)
         all_csv_rows.extend(csv_rows)
 
-        # Write reconciliation report
         sub_count = sum(len(s["subStrands"]) for s in strands)
         exp_count = sum(len(ss["suggestedLearningExperiences"]) for s in strands for ss in s["subStrands"])
         kiq_count = sum(len(ss["keyInquiryQuestions"]) for s in strands for ss in s["subStrands"])
