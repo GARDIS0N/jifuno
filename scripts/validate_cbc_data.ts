@@ -31,7 +31,7 @@ if (!schema.$schema || !schema.definitions?.CbcQuestion) {
 const seed = JSON.parse(fs.readFileSync(seedPath, 'utf8')) as CbcGradeDataset;
 const draftQuestions = JSON.parse(fs.readFileSync(draftPath, 'utf8')) as CbcQuestion[];
 
-if (![3, 4, 5, 6].includes(seed.grade)) fail('Seed grade must be 3..6');
+if (!Number.isInteger(seed.grade) || seed.grade < 1) fail('Seed grade must be an integer >= 1');
 assertBilingual('learningArea.name', seed.learningArea?.name);
 if (seed.units.length !== 3) fail(`Seed must have 3 units, found ${seed.units.length}`);
 if (seed.lessons.length !== 5) fail(`Seed must have 5 lessons, found ${seed.lessons.length}`);
@@ -72,7 +72,7 @@ const validateQuestion = (q: CbcQuestion, labelPrefix: string, expectDraftStatus
   assertBilingual(`${prefix}.explanation`, q.explanation);
   assertBilingual(`${prefix}.hint`, q.hint);
   if (![1, 2, 3].includes(q.difficulty)) fail(`${prefix}: invalid difficulty ${q.difficulty}`);
-  if (![3, 4, 5, 6].includes(q.grade)) fail(`${prefix}: invalid grade ${q.grade}`);
+  if (!Number.isInteger(q.grade) || q.grade < 1) fail(`${prefix}: invalid grade ${q.grade}`);
   if (!subStrandIds.has(q.subStrandId)) fail(`${prefix}: broken subStrandId ${q.subStrandId}`);
   if (!q.competencyTags?.length) fail(`${prefix}: missing competencyTags`);
   for (const tag of q.competencyTags || []) {

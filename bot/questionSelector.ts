@@ -97,12 +97,12 @@ export async function getPublishedQuestionForGrade(
   let gradeId: string;
 
   if (typeof grade === 'number') {
-    normalizedGrade = Math.min(Math.max(grade, 3), 6);
+    normalizedGrade = Number.isInteger(grade) && grade >= 1 ? grade : 4;
     gradeId = `grade-${normalizedGrade}`;
   } else {
     const match = String(grade || '').match(/\d+/);
-    normalizedGrade = match ? parseInt(match[0], 10) : 4;
-    normalizedGrade = Math.min(Math.max(normalizedGrade, 3), 6);
+    const parsed = match ? parseInt(match[0], 10) : 4;
+    normalizedGrade = parsed >= 1 ? parsed : 4;
     gradeId = `grade-${normalizedGrade}`;
   }
 

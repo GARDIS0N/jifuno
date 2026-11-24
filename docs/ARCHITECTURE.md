@@ -1,7 +1,7 @@
 # Jifuno Architecture Overview
 
 ## 1. System Philosophy & Target Audience
-Jifuno is a gamified learning platform aligned with Kenya's Competency-Based Curriculum (CBC) for Grades 3–6 (ages 8–12).
+Jifuno is a gamified learning platform aligned with Kenya's Competency-Based Curriculum (CBC/CBE) for **Grades 1–9** (Lower Primary Grades 1–3, Upper Primary Grades 4–6, and Junior School Grades 7–9; ages 6–15), driven by configurable curriculum records with no hardcoded maximum grade.
 Key design constraints:
 - **Low-End Android Devices**: Phones with 1GB–2GB RAM, Android 8.0+, small screen resolutions, and slow CPU execution.
 - **Intermittent & Patchy Data**: Unstable 3G/EDGE connectivity across Kenyan urban and rural areas.
@@ -61,12 +61,14 @@ Key design constraints:
 ### A. Curriculum & Content Hierarchy
 Organized strictly according to KICD (Kenya Institute of Curriculum Development) CBC standards:
 ```
-Grade (G3-G6)
-  └── Learning Area (e.g. Mathematics, Science & Tech, Kiswahili, Agriculture)
-        └── Strand (e.g. Numbers & Operations)
-              └── Sub-Strand (e.g. Multiplication & Division)
-                    └── Learning Outcomes & Missions
-                          └── Questions (MCQ, True/False, Matching, Fill-in)
+Curriculum Framework (KICD CBC/CBE)
+  └── Education Stage (Lower Primary 1–3, Upper Primary 4–6, Junior School 7–9)
+        └── Grade (Configurable Grades 1–9+; no hardcoded max grade)
+              └── Learning Area (e.g. Mathematics, Integrated Science, Kiswahili, Agriculture)
+                    └── Strand (e.g. Numbers & Operations)
+                          └── Sub-Strand (e.g. Multiplication & Division)
+                                └── Learning Outcomes (with KICD citation & verification_status) & Missions
+                                      └── Questions (12 interactive types) & SBA Projects
 ```
 
 ### B. Monetization & Freemium Access

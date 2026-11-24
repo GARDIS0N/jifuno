@@ -170,9 +170,8 @@ export class QualityGate {
     });
     if (!check1Pass) criticalFailures.push('Missing prompt or question type');
 
-    // --- CHECK 2: Curriculum Identifier Verification ---
-    const validGrades = ['grade-3', 'grade-4', 'grade-5', 'grade-6'];
-    const gradeValid = validGrades.includes(target.gradeId);
+    // --- CHECK 2: Curriculum Identifier Verification (Configurable Grades 1+) ---
+    const gradeValid = /^grade-[1-9]\d*$/.test(String(target.gradeId || '').trim().toLowerCase());
     const subStrandValid = this.validSubStrandIds.has(target.subStrandId) || target.subStrandId.includes('grade');
     const check2Pass = gradeValid && subStrandValid;
     issues.push({

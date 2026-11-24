@@ -505,6 +505,132 @@ html[data-grade="6"] {
   --color-warning-text: #6B3200;
 }
 
+/* Milestone M5: Lower Primary (Grades 1-2) & Junior School (Grades 7-9) Palettes */
+html[data-grade="1"] {
+  --grade-id: "1";
+  --theme-name: "Sunbeam Meadow";
+  --primary: #C94816;
+  --primary-dark: #8F310E;
+  --press-edge: #8F310E;
+  --secondary: #12B5A5;
+  --accent: #7A5CFF;
+  --background: #FFF8E7;
+  --surface: #FFE08A;
+  --card: #FFFFFF;
+  --text: #2A1600;
+  --foreground: #2A1600;
+  --text-muted: #5C3812;
+  --muted-foreground: #5C3812;
+  --on-background: #2A1600;
+  --cta: #C94816;
+  --on-cta: #FFFFFF;
+  --line: #E6CFA0;
+  --border: #E6CFA0;
+  --touch-target-min: 64px;
+  --font-display: 'Fredoka', 'Andika', sans-serif;
+  --font-body: 'Andika', sans-serif;
+}
+
+html[data-grade="2"] {
+  --grade-id: "2";
+  --theme-name: "Acacia Breeze";
+  --primary: #0F766E;
+  --primary-dark: #0A4E49;
+  --press-edge: #0A4E49;
+  --secondary: #FF7A1A;
+  --accent: #7A5CFF;
+  --background: #F4FBF9;
+  --surface: #CBEFE6;
+  --card: #FFFFFF;
+  --text: #0B2B28;
+  --foreground: #0B2B28;
+  --text-muted: #26534E;
+  --muted-foreground: #26534E;
+  --on-background: #0B2B28;
+  --cta: #0F766E;
+  --on-cta: #FFFFFF;
+  --line: #A7DDD2;
+  --border: #A7DDD2;
+  --touch-target-min: 64px;
+  --font-display: 'Fredoka', 'Andika', sans-serif;
+  --font-body: 'Andika', sans-serif;
+}
+
+html[data-grade="7"] {
+  --grade-id: "7";
+  --theme-name: "Highland Slate";
+  --primary: #38BDF8;
+  --primary-dark: #0284C7;
+  --press-edge: #0284C7;
+  --secondary: #F5B700;
+  --accent: #2DD4BF;
+  --background: #172554;
+  --surface: #1E3A8A;
+  --card: #FFFFFF;
+  --text: #0F172A;
+  --foreground: #0F172A;
+  --text-muted: #334155;
+  --muted-foreground: #334155;
+  --on-background: #FFFFFF;
+  --cta: #38BDF8;
+  --on-cta: #0B1633;
+  --line: #3B82F6;
+  --border: #3B82F6;
+  --touch-target-min: 48px;
+  --font-display: 'Poppins', 'Nunito Sans', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+}
+
+html[data-grade="8"] {
+  --grade-id: "8";
+  --theme-name: "Kilimanjaro Dusk";
+  --primary: #F5B700;
+  --primary-dark: #B88700;
+  --press-edge: #B88700;
+  --secondary: #2DD4BF;
+  --accent: #FF8A3D;
+  --background: #0D3B3E;
+  --surface: #155459;
+  --card: #FFFFFF;
+  --text: #0B2628;
+  --foreground: #0B2628;
+  --text-muted: #2A4E52;
+  --muted-foreground: #2A4E52;
+  --on-background: #FFFFFF;
+  --cta: #F5B700;
+  --on-cta: #0B2628;
+  --line: #2A7C82;
+  --border: #2A7C82;
+  --touch-target-min: 48px;
+  --font-display: 'Poppins', 'Nunito Sans', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+}
+
+html[data-grade="9"] {
+  --grade-id: "9";
+  --theme-name: "Savannah Horizon";
+  --primary: #2DD4BF;
+  --primary-dark: #0D9488;
+  --press-edge: #0D9488;
+  --secondary: #F5B700;
+  --accent: #818CF8;
+  --background: #141B41;
+  --surface: #232E66;
+  --card: #FFFFFF;
+  --text: #111827;
+  --foreground: #111827;
+  --text-muted: #374151;
+  --muted-foreground: #374151;
+  --on-background: #FFFFFF;
+  --cta: #2DD4BF;
+  --on-cta: #071B26;
+  --line: #4F5D99;
+  --border: #4F5D99;
+  --touch-target-min: 48px;
+  --font-display: 'Poppins', 'Nunito Sans', sans-serif;
+  --font-body: 'Nunito Sans', sans-serif;
+}
+
 /* Optional Reading-Support Font Overrides (Prompt 4) */
 html[data-reading-font="lexend"] {
   --font-body: 'Lexend', sans-serif !important;

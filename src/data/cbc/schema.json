@@ -4,13 +4,13 @@
   "type": "object",
   "required": ["grade", "learningArea", "strands", "subStrands", "units", "lessons", "questions"],
   "properties": {
-    "grade": { "type": "integer", "enum": [3, 4, 5, 6] },
+    "grade": { "type": "integer", "minimum": 1 },
     "learningArea": {
       "type": "object",
       "required": ["id", "grade", "name"],
       "properties": {
         "id": { "type": "string", "minLength": 1 },
-        "grade": { "type": "integer", "enum": [3, 4, 5, 6] },
+        "grade": { "type": "integer", "minimum": 1 },
         "name": { "$ref": "#/definitions/BilingualText" }
       }
     },
@@ -125,7 +125,7 @@
         "hint": { "$ref": "#/definitions/BilingualText" },
         "audioRef": { "type": "string" },
         "difficulty": { "type": "integer", "enum": [1, 2, 3] },
-        "grade": { "type": "integer", "enum": [3, 4, 5, 6] },
+        "grade": { "type": "integer", "minimum": 1 },
         "subject": { "type": "string" },
         "subStrandId": { "type": "string" },
         "competencyTags": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/CompetencyTag" } },

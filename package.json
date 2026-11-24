@@ -35,6 +35,7 @@
     "test:a11y-perf": "tsx test/accessibility-and-perf.test.ts",
     "test:e2e-journeys": "tsx test/e2e-journeys.test.ts",
     "test:world-class": "tsx test/world-class-redesign.test.ts",
+    "test:grades-1-9": "tsx test/phase1-curriculum-migrations.test.ts && tsx test/phase2-curriculum-import.test.ts && tsx test/phase3-4-grades-1-9.test.ts",
     "test:grade-theme": "tsx test/grade-theme-system.test.ts",
     "test:launch-p0": "tsx test/launch-p0-auth-curriculum-isolation.test.ts",
     "test:audit": "tsx test/audit-hardening.test.ts",

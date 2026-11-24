@@ -120,7 +120,7 @@ check('StatChip renders SVG icons for streak, xp, coins, hearts with zero Unicod
   }
 });
 
-assert.equal(Object.keys(GRADE_UI_TOKENS).length, 4);
+assert.ok(Object.keys(GRADE_UI_TOKENS).length >= 9);
 
 check('Prompt 3 touch targets & soft-orange try-again tokens match spec', () => {
   assert.equal(getGradeUiTokens('3').minTouchTarget, 64);

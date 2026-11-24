@@ -22,6 +22,7 @@ import {
 } from '../src/utils/adaptiveDifficulty.js';
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
+import { getActiveGrades } from '../src/config/gradesConfig.js';
 import { authMiddleware } from './authMiddleware.js';
 import { issueParentSessionToken, roleCanUseParentSession } from './parentSession.js';
 import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
@@ -1143,15 +1144,15 @@ apiRouter.get('/parent/child/:studentId/skill-proximity', (req: Request, res: Re
   return res.json({ success: true, studentId: student.id, proximity });
 });
 
-// Parent Grade Selection & Correction (Grades 3, 4, 5, 6)
+// Parent Grade Selection & Correction (Configurable Grades 1-9+)
 apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Response) => {
   try {
     const studentId = paramStr(req.params.studentId);
     const { gradeId } = req.body as { gradeId?: string };
 
-    if (!gradeId || !['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
+    if (!gradeId || !/^grade-[1-9]\d*$/.test(gradeId.trim().toLowerCase())) {
       return res.status(400).json({
-        error: 'Valid gradeId is required (grade-3, grade-4, grade-5, or grade-6)'
+        error: 'Valid gradeId is required (e.g. grade-1 through grade-9)'
       });
     }
 
@@ -1222,8 +1223,8 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
     if (!fullName || typeof fullName !== 'string' || !fullName.trim()) {
       return res.status(400).json({ error: 'Child fullName is required' });
     }
-    if (!['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
-      return res.status(400).json({ error: 'Invalid gradeId (must be grade-3 to grade-6)' });
+    if (!gradeId || !/^grade-[1-9]\d*$/.test(String(gradeId).trim().toLowerCase())) {
+      return res.status(400).json({ error: 'Invalid gradeId (expected grade-1, grade-2, ..., grade-9+)' });
     }
 
     const existingIds = parent?.childrenStudentIds || [];
@@ -1405,7 +1406,7 @@ apiRouter.get('/admin/content/schema', (req: Request, res: Response) => {
   res.json({
     schemaVersion: '1.2.0',
     curriculumVersion: 'CBC-KICD-2024',
-    supportedGrades: ['grade-3', 'grade-4', 'grade-5', 'grade-6'],
+    supportedGrades: getActiveGrades().map(g => g.id),
     supportedDifficulties: ['EASY', 'MEDIUM', 'HARD'],
     supportedQuestionTypes: ['MULTIPLE_CHOICE', 'TRUE_FALSE', 'FILL_IN_BLANK', 'NUMERIC'],
     csvTemplate: 'id,grade,strand,sub_strand,learning_outcome,difficulty,question_type,prompt,prompt_sw,option_1,option_2,option_3,option_4,correct_option,explanation,explanation_sw,socratic_hint\n',
