@@ -16,7 +16,9 @@
     "accessiblePublicDownload": 0,
     "downloaded": 0,
     "extracted": 0,
-    "verified": 0
+    "verified": 0,
+    "localFilesProvided": 0,
+    "blockedByOwner": 23
   },
   "documents": [
     {
