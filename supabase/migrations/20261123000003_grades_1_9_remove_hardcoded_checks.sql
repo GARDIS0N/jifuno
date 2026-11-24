@@ -104,10 +104,10 @@ CREATE OR REPLACE FUNCTION public.recommend_next_lesson(
   p_learner_id TEXT,
   p_grade_id TEXT DEFAULT 'grade-4'
 )
-RETURNS TABLE(lesson_id TEXT, reason TEXT, priority INTEGER)
+RETURNS TABLE(recommended_lesson_id TEXT, grade_id TEXT, reason TEXT)
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, pg_temp
 AS $$
 DECLARE
   v_due_question TEXT;
@@ -119,12 +119,12 @@ BEGIN
   FROM public.review_queue rq
   WHERE rq.learner_id = p_learner_id
     AND rq.status = 'PENDING'
-    AND rq.due_at <= NOW()
-  ORDER BY rq.due_at ASC
+    AND rq.next_review_at <= NOW()
+  ORDER BY rq.next_review_at ASC
   LIMIT 1;
 
   IF v_due_question IS NOT NULL THEN
-    RETURN QUERY SELECT v_due_question, 'SPACED_REVIEW_DUE'::TEXT, 1;
+    RETURN QUERY SELECT v_due_question, p_grade_id, 'SPACED_REVIEW_DUE'::TEXT;
     RETURN;
   END IF;
 
@@ -133,11 +133,11 @@ BEGIN
   FROM public.skill_mastery sm
   WHERE sm.learner_id = p_learner_id
     AND sm.status IN ('NEEDS_PRACTICE', 'DEVELOPING')
-  ORDER BY sm.mastery_percentage ASC, sm.updated_at ASC
+  ORDER BY sm.mastery_percentage ASC, sm.last_practiced_at ASC
   LIMIT 1;
 
   IF v_weak_lesson IS NOT NULL THEN
-    RETURN QUERY SELECT v_weak_lesson, 'REINFORCE_WEAK_SKILL'::TEXT, 2;
+    RETURN QUERY SELECT v_weak_lesson, p_grade_id, 'REINFORCE_WEAK_SKILL'::TEXT;
     RETURN;
   END IF;
 
@@ -152,12 +152,12 @@ BEGIN
   LIMIT 1;
 
   IF v_first_published_sub_strand IS NOT NULL THEN
-    RETURN QUERY SELECT v_first_published_sub_strand, 'NEXT_CURRICULUM_SUB_STRAND'::TEXT, 3;
+    RETURN QUERY SELECT v_first_published_sub_strand, p_grade_id, 'NEXT_CURRICULUM_SUB_STRAND'::TEXT;
     RETURN;
   END IF;
 
   -- Safe non-hardcoded fallback when grade has no published relational rows yet
-  RETURN QUERY SELECT CONCAT('starter-', p_grade_id)::TEXT, 'GRADE_STARTER_FALLBACK'::TEXT, 4;
+  RETURN QUERY SELECT CONCAT('starter-', p_grade_id)::TEXT, p_grade_id, 'GRADE_STARTER_FALLBACK'::TEXT;
 END;
 $$;
 
