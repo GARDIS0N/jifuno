@@ -335,10 +335,17 @@ runTest('Grade 6 provides interactive weekly schedule preview chart', () => {
 
 runTest('OnboardingFlow integrates grade Buddies and grade-tailored skins', () => {
   const onboardingContent = fs.readFileSync(path.resolve('src/components/onboarding/OnboardingFlow.tsx'), 'utf8');
+  const gradeStepContent = fs.readFileSync(path.resolve('src/components/onboarding/steps/GradeStep.tsx'), 'utf8');
   const welcomeContent = fs.readFileSync(path.resolve('src/components/onboarding/steps/WelcomeStep.tsx'), 'utf8');
   const nameContent = fs.readFileSync(path.resolve('src/components/onboarding/steps/NameStep.tsx'), 'utf8');
-  assert(onboardingContent.includes('Savannah Sunrise · Duma'), 'OnboardingFlow must include Grade 3 Duma theme');
-  assert(onboardingContent.includes('Twilight Market · Sungura'), 'OnboardingFlow must include Grade 4 Sungura theme');
+  assert(
+    onboardingContent.includes('getActiveGrades()') && onboardingContent.includes('getGradeUiTokens'),
+    'OnboardingFlow must derive grade themes dynamically from gradesConfig and gradeStyles'
+  );
+  assert(
+    gradeStepContent.includes('<StageGradePicker') && gradeStepContent.includes('<Buddy'),
+    'GradeStep must render StageGradePicker and Buddy preview'
+  );
   assert(welcomeContent.includes('<Buddy') && nameContent.includes('<Buddy'), 'Onboarding steps must render Buddy characters');
   assert(onboardingContent.includes('CircularColorWipe'), 'OnboardingFlow must trigger CircularColorWipe on grade selection');
   assert(onboardingContent.includes('GradeOnboardingHeader'), 'OnboardingFlow must render GradeOnboardingHeader');
