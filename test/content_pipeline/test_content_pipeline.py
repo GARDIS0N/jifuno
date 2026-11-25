@@ -7,6 +7,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts" / "content_pipeline"))
 
 import checker  # noqa: E402
 import generator  # noqa: E402
+import revise_item  # noqa: E402
 
 
 class TestContentPipelineChecks(unittest.TestCase):
@@ -128,6 +129,31 @@ class TestContentPipelineChecks(unittest.TestCase):
         self.assertEqual(prov["author_type"], "ai_generated")
         self.assertIsNone(prov["reviewer"])
         self.assertEqual(prov["licence"], "JIFUNO-ORIGINAL")
+
+
+    def test_revise_item_reruns_checks_and_preserves_structure(self):
+        sample = {
+            "itemType": "QUESTION",
+            "scopeStatus": "CROSS_REFERENCED_SCOPE",
+            "content": {
+                "prompt": "A Nairobi trader sold 12 bags of maize at KES 3,000 each. Find the total sales.",
+                "options": {"A": "KES 32,000", "B": "KES 36,000", "C": "KES 38,000", "D": "KES 40,000"},
+                "correct_option": "B",
+                "expected_answer": "36000",
+                "answer_explanation": "Multiply 12 by 3,000 to get KES 36,000.",
+                "math_spec": {"op": "expr", "expr": "12 * 3000"},
+            },
+        }
+        res = revise_item.revise_content_item({
+            "item": sample,
+            "feedback": "Remind learners to include KES units",
+            "compared_source_ids": ["SRC-WIKIBOOKS-MATH-G7"],
+            "target_grade": 7,
+        })
+        self.assertTrue(res["quality_checks"]["checks_passed"])
+        self.assertTrue(res["quality_checks"]["math_verified"])
+        self.assertTrue(res["quality_checks"]["distractor_ok"])
+        self.assertIn("KES units", res["revised_content"]["answer_explanation"])
 
 
 if __name__ == "__main__":
