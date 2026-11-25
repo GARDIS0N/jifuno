@@ -1,0 +1,133 @@
+{
+  "extracted_at": "2026-11-25T16:56:49.635024+00:00",
+  "grade_id": "grade-7",
+  "learning_area_code": "MATH",
+  "strand_filter": "Numbers",
+  "sources_checked": [
+    {
+      "source_id": "SRC-SIYAVULA-MATH-G7",
+      "name": "Siyavula Open Textbooks (Grade 7 Mathematics, Web HTML)",
+      "url": "https://www.siyavula.com/read/za/mathematics/grade-7",
+      "licence": "CC-BY-3.0",
+      "fetch_ok": false,
+      "fetch_status": "FETCH_ERROR: The read operation timed out",
+      "matched_topics": []
+    },
+    {
+      "source_id": "SRC-IM-68-MATH",
+      "name": "Illustrative Mathematics Grade 7 (Open Up Resources CC BY 4.0)",
+      "url": "https://access.openupresources.org/curricula/our6-8math/en/grade-7/index.html",
+      "licence": "CC-BY-4.0",
+      "fetch_ok": false,
+      "fetch_status": "ROBOTS_UNREACHABLE: <urlopen error [Errno 11001] getaddrinfo failed>",
+      "matched_topics": []
+    },
+    {
+      "source_id": "SRC-WIKIBOOKS-MATH-G7",
+      "name": "Wikibooks Junior High / Grade 7 Mathematics",
+      "url": "https://en.wikibooks.org/wiki/Pre-Algebra",
+      "licence": "CC-BY-SA-4.0",
+      "fetch_ok": true,
+      "fetch_status": "HTTP_200_ALLOWED_BY_ROBOTS",
+      "matched_topics": [
+        "whole-numbers-place-value",
+        "factors-multiples-primes",
+        "fractions-decimals",
+        "integers-number-line"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "topic_id": "g7-math-numbers-01",
+      "slug": "whole-numbers-place-value",
+      "strand": "Numbers",
+      "title": "Whole Numbers, Place Value and Rounding",
+      "sub_skills": [
+        "Place value up to hundreds of millions",
+        "Total value of digits",
+        "Rounding to nearest 1000 and 10000",
+        "Order of operations (BODMAS)"
+      ],
+      "source_count": 1,
+      "source_ids": [
+        "SRC-WIKIBOOKS-MATH-G7"
+      ],
+      "source_urls": [
+        "https://en.wikibooks.org/wiki/Pre-Algebra"
+      ],
+      "scope_status": "UNVERIFIED",
+      "kicd_alignment_status": "PENDING_OFFICIAL_KICD_PDF"
+    },
+    {
+      "topic_id": "g7-math-numbers-02",
+      "slug": "factors-multiples-primes",
+      "strand": "Numbers",
+      "title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "sub_skills": [
+        "Divisibility tests",
+        "Prime factorisation",
+        "Greatest Common Divisor (GCD)",
+        "Least Common Multiple (LCM)"
+      ],
+      "source_count": 1,
+      "source_ids": [
+        "SRC-WIKIBOOKS-MATH-G7"
+      ],
+      "source_urls": [
+        "https://en.wikibooks.org/wiki/Pre-Algebra"
+      ],
+      "scope_status": "UNVERIFIED",
+      "kicd_alignment_status": "PENDING_OFFICIAL_KICD_PDF"
+    },
+    {
+      "topic_id": "g7-math-numbers-03",
+      "slug": "fractions-decimals",
+      "strand": "Numbers",
+      "title": "Operations on Fractions, Decimals and Percentages",
+      "sub_skills": [
+        "Adding and subtracting mixed fractions",
+        "Multiplying and dividing fractions",
+        "Decimal operations",
+        "Percentage increase and discount"
+      ],
+      "source_count": 1,
+      "source_ids": [
+        "SRC-WIKIBOOKS-MATH-G7"
+      ],
+      "source_urls": [
+        "https://en.wikibooks.org/wiki/Pre-Algebra"
+      ],
+      "scope_status": "UNVERIFIED",
+      "kicd_alignment_status": "PENDING_OFFICIAL_KICD_PDF"
+    },
+    {
+      "topic_id": "g7-math-numbers-04",
+      "slug": "integers-number-line",
+      "strand": "Numbers",
+      "title": "Integers and Operations on the Number Line",
+      "sub_skills": [
+        "Ordering positive and negative integers",
+        "Adding and subtracting integers",
+        "Temperature and elevation differences",
+        "Multiplying and dividing integers"
+      ],
+      "source_count": 1,
+      "source_ids": [
+        "SRC-WIKIBOOKS-MATH-G7"
+      ],
+      "source_urls": [
+        "https://en.wikibooks.org/wiki/Pre-Algebra"
+      ],
+      "scope_status": "UNVERIFIED",
+      "kicd_alignment_status": "PENDING_OFFICIAL_KICD_PDF"
+    }
+  ],
+  "unverified_topics": [
+    "g7-math-numbers-01",
+    "g7-math-numbers-02",
+    "g7-math-numbers-03",
+    "g7-math-numbers-04"
+  ],
+  "reference_corpus_char_count": 10658
+}
