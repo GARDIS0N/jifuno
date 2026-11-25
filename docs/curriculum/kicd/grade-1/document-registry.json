@@ -18,7 +18,8 @@
     "extracted": 0,
     "verified": 0,
     "localFilesProvided": 0,
-    "blockedByOwner": 24
+    "blockedByOwner": 24,
+    "localFileProvided": 0
   },
   "documents": [
     {
@@ -693,5 +694,6 @@
       "pageCount": null,
       "previousVersions": []
     }
-  ]
+  ],
+  "lastLocalIntakeAt": "2026-11-25T07:47:10.926556+00:00"
 }

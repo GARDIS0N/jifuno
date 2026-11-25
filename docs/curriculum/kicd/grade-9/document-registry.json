@@ -25,7 +25,8 @@
       "Christian Religious Education"
     ],
     "localFilesProvided": 0,
-    "blockedByOwner": 41
+    "blockedByOwner": 41,
+    "localFileProvided": 0
   },
   "documents": [
     {
@@ -1233,5 +1234,6 @@
       "previousVersions": []
     }
   ],
-  "lastLocalScanAt": "2026-11-24T06:37:59.252669+00:00"
+  "lastLocalScanAt": "2026-11-24T06:37:59.252669+00:00",
+  "lastLocalIntakeAt": "2026-11-25T07:47:11.025240+00:00"
 }
