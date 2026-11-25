@@ -72,6 +72,13 @@ import {
 } from './services/onboardingStorage.js';
 import { DEMO_MODE_ENABLED } from './utils/demoMode.js';
 import { adminService } from './services/adminService.js';
+import {
+  captureCurrentDeepLink,
+  consumePendingReturnTo,
+  parseDeepLinkTarget,
+  peekPendingReturnTo,
+  sanitizeReturnTo
+} from './utils/appUrl.js';
 
 /**
  * Dev/demo-only: visiting `/?onboarding=1` clears local onboarding flags, guest mode
@@ -333,9 +340,14 @@ export function App() {
       if (DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         return 'DASHBOARD';
       }
+      // Capture any incoming email/deep-link destination before switching to LOGIN / ONBOARDING
+      const incomingDeepLink = captureCurrentDeepLink();
       if (isReturningUser()) {
         const persisted = getPersistedUserProfile();
         if (persisted.user) return 'DASHBOARD';
+        return 'LOGIN';
+      }
+      if (incomingDeepLink && !incomingDeepLink.includes('ref=')) {
         return 'LOGIN';
       }
     } catch {}
@@ -423,6 +435,50 @@ export function App() {
 
   // Legal Document Route (/privacy, /terms, /delete-account)
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | 'delete-account' | null>(() => getInitialLegalDoc());
+
+  /**
+   * Restores a validated `returnTo` URL (or in-place deep link) after authentication
+   * and opens the specific lesson/report/billing view instead of dropping on generic home.
+   */
+  const applyPostAuthDestination = (authenticatedUser: User) => {
+    if (typeof window === 'undefined') return;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    const target = consumePendingReturnTo() || sanitizeReturnTo(currentUrl);
+    if (!target) return;
+
+    const parsed = parseDeepLinkTarget(target);
+    try {
+      if (currentUrl !== target) {
+        window.history.replaceState({}, '', target);
+      }
+    } catch {
+      // ignore history errors
+    }
+
+    if (parsed?.kind === 'LESSON' && parsed.missionId) {
+      setActiveMissionId(parsed.missionId);
+    } else if (
+      (parsed?.kind === 'PARENT_REPORTS' || parsed?.kind === 'BILLING') &&
+      authenticatedUser.role !== 'PARENT' &&
+      DEMO_MODE_ENABLED
+    ) {
+      setCurrentUser(DEFAULT_PARENT_USER);
+    }
+  };
+
+  const redirectToLoginPreservingReturnTo = (adminRoute = false) => {
+    const saved = captureCurrentDeepLink();
+    if (typeof window !== 'undefined') {
+      try {
+        const loginBase = adminRoute ? '/admin/login' : '/login';
+        const nextUrl = saved ? `${loginBase}?returnTo=${encodeURIComponent(saved)}` : loginBase;
+        window.history.replaceState({}, '', nextUrl);
+      } catch {
+        // ignore history errors
+      }
+    }
+    setCurrentView(adminRoute ? 'ADMIN_LOGIN' : 'LOGIN');
+  };
 
   useEffect(() => {
     const handlePopState = () => {
@@ -551,7 +607,12 @@ export function App() {
                 setAdminAccessDenied(false);
                 savePersistedUserProfile(adminUser);
                 if (isVisitingAdminLoginRoute() && typeof window !== 'undefined') {
-                  window.history.replaceState({}, '', '/admin');
+                  const adminTarget = consumePendingReturnTo();
+                  window.history.replaceState(
+                    {},
+                    '',
+                    adminTarget && adminTarget.toLowerCase().startsWith('/admin') ? adminTarget : '/admin'
+                  );
                 }
                 setCurrentView('DASHBOARD');
                 return;
@@ -576,6 +637,7 @@ export function App() {
                 savePersistedUserProfile(authRes.user);
               }
               markOnboardingCompleted();
+              applyPostAuthDestination(authRes.user);
             }
           } catch (err) {
             console.warn('[Supabase Auth onAuthStateChange Error]:', err);
@@ -678,11 +740,8 @@ export function App() {
       // In production builds, verify admin access if visitor opened /admin or #admin
       if (isVisitingAdminDashboardRoute() && !DEMO_MODE_ENABLED) {
         if (!session?.user) {
-          if (typeof window !== 'undefined') {
-            window.history.replaceState({}, '', '/admin/login');
-          }
           setAdminAccessDenied(false);
-          setCurrentView('ADMIN_LOGIN');
+          redirectToLoginPreservingReturnTo(true);
           return;
         }
 
@@ -727,6 +786,7 @@ export function App() {
               savePersistedUserProfile(authRes.user);
             }
             markOnboardingCompleted();
+            applyPostAuthDestination(authRes.user);
             setCurrentView('DASHBOARD');
             return;
           }
@@ -758,6 +818,7 @@ export function App() {
       }
 
       // Check if user is returning who previously completed onboarding or has stored profile
+      const pendingDeepLink = captureCurrentDeepLink() || peekPendingReturnTo();
       if (isReturningUser()) {
         const persisted = getPersistedUserProfile();
         if (persisted.user) {
@@ -768,15 +829,25 @@ export function App() {
             setStudentProfile(fullStudent);
             setSelectedGradeId(fullStudent.gradeId);
           }
+          applyPostAuthDestination(persisted.user);
           setCurrentView('DASHBOARD');
           return;
         }
 
-        // Returning user without active local profile -> show LOGIN
+        // Returning user without active local profile -> show LOGIN preserving returnTo
         setCurrentUser(null);
         setStudentProfile(null);
         setIsGuestMode(false);
-        setCurrentView('LOGIN');
+        redirectToLoginPreservingReturnTo(false);
+        return;
+      }
+
+      // Logged-out visitor opening a specific deep link (e.g. from email) -> send to LOGIN with returnTo
+      if (pendingDeepLink && !pendingDeepLink.includes('ref=')) {
+        setCurrentUser(null);
+        setStudentProfile(null);
+        setIsGuestMode(false);
+        redirectToLoginPreservingReturnTo(false);
         return;
       }
 
@@ -862,6 +933,7 @@ export function App() {
     setSelectedGradeId(profile.gradeId);
     savePersistedUserProfile(user, profile);
     markOnboardingCompleted();
+    applyPostAuthDestination(user);
     setCurrentView('DASHBOARD');
   };
 
@@ -949,7 +1021,12 @@ export function App() {
           setAdminAccessDenied(false);
           savePersistedUserProfile(adminUser);
           if (typeof window !== 'undefined') {
-            window.history.pushState({}, '', '/admin');
+            const adminTarget = consumePendingReturnTo();
+            window.history.pushState(
+              {},
+              '',
+              adminTarget && adminTarget.toLowerCase().startsWith('/admin') ? adminTarget : '/admin'
+            );
           }
           setCurrentView('DASHBOARD');
         }}
@@ -1192,6 +1269,7 @@ export function App() {
                   }
                 }).catch(() => {});
               }
+              applyPostAuthDestination(user);
               setCurrentView('DASHBOARD');
             }}
             onCancel={() => {

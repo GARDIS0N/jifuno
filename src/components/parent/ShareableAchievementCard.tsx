@@ -1,5 +1,6 @@
 import React from 'react';
 import { sound } from '../../utils/soundEffects.js';
+import { buildAppUrl } from '../../utils/appUrl.js';
 
 interface ShareableAchievementCardProps {
   studentName: string;
@@ -18,8 +19,15 @@ export const ShareableAchievementCard: React.FC<ShareableAchievementCardProps> =
   starsCount,
   learningArea
 }) => {
+  const shareLink = (() => {
+    try {
+      return buildAppUrl('/learn', { source: 'achievement_card' });
+    } catch {
+      return 'https://jifuno.ke/learn';
+    }
+  })();
   const shareText = encodeURIComponent(
-    `🌟 Hongera sana! My child ${studentName} just completed ${strandTitle} (${learningArea}, ${gradeName}) on Jifuno with ${accuracyPct}% accuracy! 🇰🇪📚 Try Jifuno: https://jifuno.ke`
+    `🌟 Hongera sana! My child ${studentName} just completed ${strandTitle} (${learningArea}, ${gradeName}) on Jifuno with ${accuracyPct}% accuracy! 🇰🇪📚 Try Jifuno: ${shareLink}`
   );
 
   const handleShareWhatsApp = () => {
