@@ -33,6 +33,7 @@ import { parseJsonContent, parseCsvContent, importContentBatch } from '../src/se
 import { validateBulkContent } from '../src/services/contentQualityValidator.js';
 import { darajaService } from './darajaService.js';
 import { isDemoAuthEnabled } from './demoMode.js';
+import { buildAppUrl } from '../src/utils/appUrl.js';
 import { LEGAL_VERSION } from '../src/content/legal/constants.js';
 import {
   normalizeParentPhone,
@@ -2502,7 +2503,7 @@ apiRouter.get('/referrals/my-code', (req: Request, res: Response) => {
     code: referral.code,
     totalReferrals: referral.totalReferrals,
     bonusDaysEarned: referral.bonusDaysEarned,
-    shareUrl: `https://jifuno.ke/?ref=${referral.code}`
+    shareUrl: buildAppUrl('/learn', { ref: referral.code })
   });
 });
 

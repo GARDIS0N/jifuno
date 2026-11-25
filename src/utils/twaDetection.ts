@@ -10,6 +10,8 @@
  *   Keep standard M-Pesa Daraja payment options active.
  */
 
+import { buildAppUrl } from './appUrl.js';
+
 const TWA_STORAGE_KEY = 'jifuno_is_twa_session';
 
 export function isTwaEnvironment(): boolean {
@@ -44,10 +46,7 @@ export function isTwaEnvironment(): boolean {
  * Generates the canonical referral sharing URL using the custom domain.
  */
 export function getReferralShareUrl(referralCode: string): string {
-  const base =
-    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_APP_URL) ||
-    'https://jifuno.ke';
-  return `${base}/?ref=${encodeURIComponent(referralCode.trim())}`;
+  return buildAppUrl('/learn', { ref: referralCode.trim() });
 }
 
 /**
