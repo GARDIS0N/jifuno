@@ -1,0 +1,1607 @@
+{
+  "generated_at": "2026-11-25T16:56:56.491774+00:00",
+  "grade_id": "grade-7",
+  "learning_area_code": "MATH",
+  "strand": "Numbers",
+  "status": "DRAFT",
+  "counts": {
+    "lessons_accepted": 1,
+    "questions_accepted": 31,
+    "rejected": 8
+  },
+  "lessons": [
+    {
+      "item_id": "les-g7-math-numbers-03",
+      "item_type": "LESSON",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "title": "Fractions, Decimals and Percentages in Kenyan Markets",
+      "explanation": "Fractions, decimals, and percentages are three ways to describe parts of a whole. To add or subtract fractions, rewrite them with a common denominator first. When dividing by a fraction, multiply by its reciprocal. In Kenyan shops, discounts and VAT are expressed as percentages out of 100.",
+      "worked_example": {
+        "problem": "A school uniform in Eldoret costs KES 2,000. During back-to-school week, the shop gives a 15% discount. What is the sale price?",
+        "steps": [
+          "Step 1: Find 15% of KES 2,000: (15 / 100) \u00d7 2,000 = KES 300.",
+          "Step 2: Subtract the discount: 2,000 \u2212 300 = KES 1,700.",
+          "Step 3: The sale price is KES 1,700."
+        ],
+        "answer": "KES 1,700"
+      },
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "N/A",
+        "similarity_score": 0.0,
+        "fk_grade_level": 8.39,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    }
+  ],
+  "questions": [
+    {
+      "item_id": "q-g7-math-numbers-01-01",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "EASY",
+      "prompt": "A maize cooperative in Trans Nzoia harvested 4,738,520 kg of maize. What is the total value of the digit 7 in this number?",
+      "options": {
+        "A": "70,000",
+        "B": "700,000",
+        "C": "7,000,000",
+        "D": "7,000"
+      },
+      "correct_option": "B",
+      "expected_answer": "700000",
+      "math_spec": {
+        "op": "expr",
+        "expr": "7 * 100000"
+      },
+      "explanation": "The digit 7 is in the hundred thousands place, so its total value is 7 \u00d7 100,000 = 700,000.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (700000)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 5.49,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-02",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "EASY",
+      "prompt": "A school in Kiambu raised KES 384,650 for a science lab. Round this amount to the nearest thousand shillings.",
+      "options": {
+        "A": "KES 384,000",
+        "B": "KES 385,000",
+        "C": "KES 380,000",
+        "D": "KES 390,000"
+      },
+      "correct_option": "B",
+      "expected_answer": "385000",
+      "math_spec": {
+        "op": "round_nearest",
+        "value": 384650,
+        "unit": 1000
+      },
+      "explanation": "The hundreds digit is 6, which is 5 or more, so 384,650 rounds up to KES 385,000.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (385000)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.29,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-03",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "EASY",
+      "prompt": "A matatu Sacco in Nairobi collected KES 18,450 in the morning and KES 23,800 in the afternoon. How much did it collect altogether?",
+      "options": {
+        "A": "KES 41,250",
+        "B": "KES 42,250",
+        "C": "KES 42,150",
+        "D": "KES 43,250"
+      },
+      "correct_option": "B",
+      "expected_answer": "42250",
+      "math_spec": {
+        "op": "expr",
+        "expr": "18450 + 23800"
+      },
+      "explanation": "Adding 18,450 + 23,800 gives KES 42,250.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (42250)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 7.2,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-04",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "MEDIUM",
+      "prompt": "Wanjiku had KES 75,000 in her M-Pesa business till. She paid a supplier KES 28,650. How much money remained?",
+      "options": {
+        "A": "KES 46,350",
+        "B": "KES 46,450",
+        "C": "KES 47,350",
+        "D": "KES 45,350"
+      },
+      "correct_option": "A",
+      "expected_answer": "46350",
+      "math_spec": {
+        "op": "expr",
+        "expr": "75000 - 28650"
+      },
+      "explanation": "Subtracting 28,650 from 75,000 leaves KES 46,350.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (46350)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 4.79,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-05",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "MEDIUM",
+      "prompt": "A tea factory in Kericho packs 240 packets in each carton. How many packets are in 35 cartons?",
+      "options": {
+        "A": "7,400",
+        "B": "8,200",
+        "C": "8,400",
+        "D": "8,600"
+      },
+      "correct_option": "C",
+      "expected_answer": "8400",
+      "math_spec": {
+        "op": "expr",
+        "expr": "240 * 35"
+      },
+      "explanation": "240 \u00d7 35 = 240 \u00d7 30 + 240 \u00d7 5 = 7,200 + 1,200 = 8,400 packets.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (8400)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 5.36,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-06",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "MEDIUM",
+      "prompt": "A county library in Kisumu received 4,608 exercise books to share equally among 24 schools. How many books did each school receive?",
+      "options": {
+        "A": "182",
+        "B": "192",
+        "C": "196",
+        "D": "204"
+      },
+      "correct_option": "B",
+      "expected_answer": "192",
+      "math_spec": {
+        "op": "expr",
+        "expr": "4608 // 24"
+      },
+      "explanation": "Dividing 4,608 by 24 gives 192 exercise books per school.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (192)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 8.02,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-08",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "HARD",
+      "prompt": "A farmer in Meru sold 18 bags of potatoes at KES 2,400 per bag and spent KES 6,500 on transport. How much net income did the farmer keep?",
+      "options": {
+        "A": "KES 36,700",
+        "B": "KES 37,700",
+        "C": "KES 35,700",
+        "D": "KES 43,200"
+      },
+      "correct_option": "A",
+      "expected_answer": "36700",
+      "math_spec": {
+        "op": "expr",
+        "expr": "18 * 2400 - 6500"
+      },
+      "explanation": "Total sales = 18 \u00d7 2,400 = KES 43,200. Subtracting KES 6,500 transport leaves KES 36,700.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (36700)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 4.08,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-09",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-01",
+      "topic_title": "Whole Numbers, Place Value and Rounding",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-01",
+      "difficulty": "HARD",
+      "prompt": "Round 2,947,810 to the nearest ten thousand.",
+      "options": {
+        "A": "2,940,000",
+        "B": "2,950,000",
+        "C": "2,900,000",
+        "D": "3,000,000"
+      },
+      "correct_option": "B",
+      "expected_answer": "2950000",
+      "math_spec": {
+        "op": "round_nearest",
+        "value": 2947810,
+        "unit": 10000
+      },
+      "explanation": "The thousands digit is 7 (which is 5 or more), so 2,947,810 rounds up to 2,950,000.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (2950000)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 2.34,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-01",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "EASY",
+      "prompt": "Which of the following numbers is a prime number?",
+      "options": {
+        "A": "21",
+        "B": "27",
+        "C": "29",
+        "D": "33"
+      },
+      "correct_option": "C",
+      "expected_answer": "29",
+      "math_spec": {
+        "op": "is_prime",
+        "value": 29
+      },
+      "explanation": "29 has only two factors, 1 and 29. 21 (3\u00d77), 27 (3\u00d79), and 33 (3\u00d711) are composite.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (29)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.97,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-02",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "EASY",
+      "prompt": "Find the Greatest Common Divisor (GCD) of 36 and 48.",
+      "options": {
+        "A": "6",
+        "B": "12",
+        "C": "18",
+        "D": "24"
+      },
+      "correct_option": "B",
+      "expected_answer": "12",
+      "math_spec": {
+        "op": "gcd",
+        "args": [
+          36,
+          48
+        ]
+      },
+      "explanation": "Common factors of 36 and 48 are 1, 2, 3, 4, 6, and 12. The greatest is 12.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (12)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.28,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-03",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "EASY",
+      "prompt": "Find the Least Common Multiple (LCM) of 8 and 12.",
+      "options": {
+        "A": "16",
+        "B": "24",
+        "C": "36",
+        "D": "48"
+      },
+      "correct_option": "B",
+      "expected_answer": "24",
+      "math_spec": {
+        "op": "lcm",
+        "args": [
+          8,
+          12
+        ]
+      },
+      "explanation": "Multiples of 8 are 8, 16, 24... and multiples of 12 are 12, 24... The smallest common multiple is 24.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (24)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.47,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-04",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "MEDIUM",
+      "prompt": "A trader in Mombasa has 42 mangoes and 56 oranges. She packs them into identical gift baskets with no fruit left over. What is the largest number of baskets she can make?",
+      "options": {
+        "A": "7",
+        "B": "14",
+        "C": "21",
+        "D": "28"
+      },
+      "correct_option": "B",
+      "expected_answer": "14",
+      "math_spec": {
+        "op": "gcd",
+        "args": [
+          42,
+          56
+        ]
+      },
+      "explanation": "The largest number of identical baskets is GCD(42, 56) = 14.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (14)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 6.44,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-05",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "MEDIUM",
+      "prompt": "Two school bells in Nyeri ring every 15 minutes and every 20 minutes. If they ring together at 8:00 a.m., after how many minutes will they next ring together?",
+      "options": {
+        "A": "30",
+        "B": "45",
+        "C": "60",
+        "D": "75"
+      },
+      "correct_option": "C",
+      "expected_answer": "60",
+      "math_spec": {
+        "op": "lcm",
+        "args": [
+          15,
+          20
+        ]
+      },
+      "explanation": "LCM(15, 20) = 60 minutes, so they ring together again at 9:00 a.m.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (60)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 5.63,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-06",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "MEDIUM",
+      "prompt": "What is the product of all prime factors of 60 (expressed as an integer check: 2 \u00d7 2 \u00d7 3 \u00d7 5)?",
+      "options": {
+        "A": "30",
+        "B": "45",
+        "C": "60",
+        "D": "120"
+      },
+      "correct_option": "C",
+      "expected_answer": "60",
+      "math_spec": {
+        "op": "expr",
+        "expr": "2 * 2 * 3 * 5"
+      },
+      "explanation": "Prime factorising 60 gives 2\u00b2 \u00d7 3 \u00d7 5 = 4 \u00d7 15 = 60.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (60)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 6.47,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-07",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "MEDIUM",
+      "prompt": "Find the GCD of 24, 36 and 60.",
+      "options": {
+        "A": "6",
+        "B": "12",
+        "C": "18",
+        "D": "24"
+      },
+      "correct_option": "B",
+      "expected_answer": "12",
+      "math_spec": {
+        "op": "gcd",
+        "args": [
+          24,
+          36,
+          60
+        ]
+      },
+      "explanation": "24 = 2\u00b3\u00d73, 36 = 2\u00b2\u00d73\u00b2, 60 = 2\u00b2\u00d73\u00d75. Common prime factors are 2\u00b2 \u00d7 3 = 12.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (12)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 0.0,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-08",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "HARD",
+      "prompt": "Three water pumps at an irrigation scheme in Mwea cycle every 6, 9 and 12 minutes. After how many minutes do all three start together again?",
+      "options": {
+        "A": "18",
+        "B": "24",
+        "C": "36",
+        "D": "72"
+      },
+      "correct_option": "C",
+      "expected_answer": "36",
+      "math_spec": {
+        "op": "lcm",
+        "args": [
+          6,
+          9,
+          12
+        ]
+      },
+      "explanation": "LCM(6, 9, 12) = 2\u00b2 \u00d7 3\u00b2 = 36 minutes.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (36)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 7.48,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-02-09",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-02",
+      "topic_title": "Factors, Multiples, Prime Factorisation, GCD and LCM",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-02",
+      "difficulty": "HARD",
+      "prompt": "Which smallest number must be added to 142 so that the result is divisible by 9?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "5",
+        "D": "7"
+      },
+      "correct_option": "A",
+      "expected_answer": "2",
+      "math_spec": {
+        "op": "expr",
+        "expr": "(9 - (142 % 9)) % 9"
+      },
+      "explanation": "Sum of digits of 142 is 1 + 4 + 2 = 7. Adding 2 gives 144 (digit sum 9), which is divisible by 9.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (2)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 4.96,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-01",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "EASY",
+      "prompt": "Amina walked 3/4 km to school and then 1/2 km to the library in Machakos. What total distance did she walk?",
+      "options": {
+        "A": "4/6 km",
+        "B": "5/4 km",
+        "C": "3/8 km",
+        "D": "1 km"
+      },
+      "correct_option": "B",
+      "expected_answer": "5/4",
+      "math_spec": {
+        "op": "fraction_add",
+        "args": [
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "explanation": "3/4 + 2/4 = 5/4 km (or 1 1/4 km).",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (5/4)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.9,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-02",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "EASY",
+      "prompt": "A farmer in Nyandarua harvested 5/6 of a tonne of cabbages and sold 1/3 of a tonne at the market. What fraction of a tonne remained?",
+      "options": {
+        "A": "1/2",
+        "B": "2/3",
+        "C": "4/3",
+        "D": "1/6"
+      },
+      "correct_option": "A",
+      "expected_answer": "1/2",
+      "math_spec": {
+        "op": "fraction_sub",
+        "args": [
+          [
+            5,
+            6
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "explanation": "5/6 \u2212 2/6 = 3/6 = 1/2 of a tonne.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (1/2)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 4.53,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-03",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "EASY",
+      "prompt": "Ochieng bought 2.4 kg of tomatoes and 1.85 kg of onions in Kisumu. What was the total mass of the vegetables?",
+      "options": {
+        "A": "3.25 kg",
+        "B": "4.15 kg",
+        "C": "4.25 kg",
+        "D": "4.35 kg"
+      },
+      "correct_option": "C",
+      "expected_answer": "4.25",
+      "math_spec": {
+        "op": "decimal_expr",
+        "expr": "2.4 + 1.85"
+      },
+      "explanation": "Aligning decimal points: 2.40 + 1.85 = 4.25 kg.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (4.25)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 4.51,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-04",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "MEDIUM",
+      "prompt": "Compute 2/3 \u00d7 9/10 in simplest form.",
+      "options": {
+        "A": "3/5",
+        "B": "11/13",
+        "C": "6/15",
+        "D": "9/15"
+      },
+      "correct_option": "A",
+      "expected_answer": "3/5",
+      "math_spec": {
+        "op": "fraction_mul",
+        "args": [
+          [
+            2,
+            3
+          ],
+          [
+            9,
+            10
+          ]
+        ]
+      },
+      "explanation": "(2 \u00d7 9) / (3 \u00d7 10) = 18/30 = 3/5.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (3/5)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 2.89,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-05",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "MEDIUM",
+      "prompt": "A jerrycan holds 6 litres of milk. How many 3/4-litre bottles can be filled from it?",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "9",
+        "D": "12"
+      },
+      "correct_option": "B",
+      "expected_answer": "8",
+      "math_spec": {
+        "op": "fraction_div",
+        "args": [
+          [
+            6,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "explanation": "6 \u00f7 (3/4) = 6 \u00d7 (4/3) = 24/3 = 8 bottles.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (8)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.45,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-06",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "MEDIUM",
+      "prompt": "A bookshop in Nairobi gives a 20% discount on a textbook marked KES 850. What is the discounted price?",
+      "options": {
+        "A": "KES 650",
+        "B": "KES 680",
+        "C": "KES 700",
+        "D": "KES 720"
+      },
+      "correct_option": "B",
+      "expected_answer": "680",
+      "math_spec": {
+        "op": "expr",
+        "expr": "850 - (850 * 20) // 100"
+      },
+      "explanation": "20% of 850 is KES 170. Subtracting 170 from 850 gives KES 680.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (680)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 4.45,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-08",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "HARD",
+      "prompt": "In a Grade 7 class of 40 learners in Kakamega, 34 learners passed a science practical. What percentage passed?",
+      "options": {
+        "A": "75%",
+        "B": "80%",
+        "C": "85%",
+        "D": "90%"
+      },
+      "correct_option": "C",
+      "expected_answer": "85",
+      "math_spec": {
+        "op": "expr",
+        "expr": "(34 * 100) // 40"
+      },
+      "explanation": "(34 / 40) \u00d7 100 = 85%.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (85)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 6.4,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-09",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-03",
+      "topic_title": "Operations on Fractions, Decimals and Percentages",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-03",
+      "difficulty": "HARD",
+      "prompt": "Fuel costs KES 180.50 per litre in Mombasa. How much does 4 litres of fuel cost?",
+      "options": {
+        "A": "KES 720.00",
+        "B": "KES 722.00",
+        "C": "KES 724.50",
+        "D": "KES 726.00"
+      },
+      "correct_option": "B",
+      "expected_answer": "722.00",
+      "math_spec": {
+        "op": "decimal_expr",
+        "expr": "180.50 * 4"
+      },
+      "explanation": "180.50 \u00d7 4 = 722.00 KES.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (722)",
+        "similarity_score": 0.0,
+        "fk_grade_level": -0.46,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-01",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-04",
+      "topic_title": "Integers and Operations on the Number Line",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-04",
+      "difficulty": "EASY",
+      "prompt": "On a cold morning near Mount Kenya, the temperature was \u22123 \u00b0C. By noon it rose by 9 \u00b0C. What was the noon temperature?",
+      "options": {
+        "A": "\u221212 \u00b0C",
+        "B": "6 \u00b0C",
+        "C": "12 \u00b0C",
+        "D": "\u22126 \u00b0C"
+      },
+      "correct_option": "B",
+      "expected_answer": "6",
+      "math_spec": {
+        "op": "expr",
+        "expr": "-3 + 9"
+      },
+      "explanation": "Moving 9 units right from \u22123 reaches +6 \u00b0C.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (6)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.58,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-02",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-04",
+      "topic_title": "Integers and Operations on the Number Line",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-04",
+      "difficulty": "EASY",
+      "prompt": "Evaluate: \u22128 + (\u22125).",
+      "options": {
+        "A": "\u221213",
+        "B": "\u22123",
+        "C": "3",
+        "D": "13"
+      },
+      "correct_option": "A",
+      "expected_answer": "-13",
+      "math_spec": {
+        "op": "expr",
+        "expr": "-8 + (-5)"
+      },
+      "explanation": "Adding two negative integers moves further left on the number line: \u22128 + (\u22125) = \u221213.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (-13)",
+        "similarity_score": 0.0714,
+        "fk_grade_level": 8.38,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-03",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-04",
+      "topic_title": "Integers and Operations on the Number Line",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-04",
+      "difficulty": "EASY",
+      "prompt": "Evaluate: 7 \u2212 15.",
+      "options": {
+        "A": "8",
+        "B": "\u22128",
+        "C": "\u221222",
+        "D": "22"
+      },
+      "correct_option": "B",
+      "expected_answer": "-8",
+      "math_spec": {
+        "op": "expr",
+        "expr": "7 - 15"
+      },
+      "explanation": "Starting at 7 and moving 15 units left reaches \u22128.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (-8)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 6.62,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-05",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-04",
+      "topic_title": "Integers and Operations on the Number Line",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-04",
+      "difficulty": "MEDIUM",
+      "prompt": "A cold-storage room in Nairobi is kept at \u22126 \u00b0C. Its temperature drops by a further 7 \u00b0C. What is the new temperature?",
+      "options": {
+        "A": "1 \u00b0C",
+        "B": "\u22121 \u00b0C",
+        "C": "\u221213 \u00b0C",
+        "D": "13 \u00b0C"
+      },
+      "correct_option": "C",
+      "expected_answer": "-13",
+      "math_spec": {
+        "op": "expr",
+        "expr": "-6 - 7"
+      },
+      "explanation": "Dropping 7 \u00b0C from \u22126 \u00b0C gives \u22126 \u2212 7 = \u221213 \u00b0C.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (-13)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 4.0,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-07",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-04",
+      "topic_title": "Integers and Operations on the Number Line",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-04",
+      "difficulty": "MEDIUM",
+      "prompt": "Evaluate: (\u22127) \u00d7 (\u22128).",
+      "options": {
+        "A": "\u221256",
+        "B": "56",
+        "C": "\u221215",
+        "D": "15"
+      },
+      "correct_option": "B",
+      "expected_answer": "56",
+      "math_spec": {
+        "op": "expr",
+        "expr": "(-7) * (-8)"
+      },
+      "explanation": "The product of two negative integers is positive: (\u22127) \u00d7 (\u22128) = 56.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (56)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 9.77,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-09",
+      "item_type": "QUESTION",
+      "grade_id": "grade-7",
+      "learning_area_code": "MATH",
+      "strand": "Numbers",
+      "topic_id": "g7-math-numbers-04",
+      "topic_title": "Integers and Operations on the Number Line",
+      "scope_status": "UNVERIFIED",
+      "lesson_id": "les-g7-math-numbers-04",
+      "difficulty": "HARD",
+      "prompt": "A kiosk owner in Nakuru had an overdraft of KES \u22121,200. She deposited KES 3,500 and then withdrew KES 900. What is her new balance?",
+      "options": {
+        "A": "KES 1,400",
+        "B": "KES 2,300",
+        "C": "KES 1,200",
+        "D": "KES \u22121,400"
+      },
+      "correct_option": "A",
+      "expected_answer": "1400",
+      "math_spec": {
+        "op": "expr",
+        "expr": "-1200 + 3500 - 900"
+      },
+      "explanation": "\u22121,200 + 3,500 = 2,300; then 2,300 \u2212 900 = KES 1,400.",
+      "provenance": {
+        "source_ids": [
+          "SRC-WIKIBOOKS-MATH-G7"
+        ],
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T16:56:49.636417+00:00",
+        "model": "jifuno-original-generator-v1",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "checks": {
+        "math_recomputed": "VERIFIED (1400)",
+        "similarity_score": 0.0,
+        "fk_grade_level": 3.47,
+        "kenyan_context_ok": true,
+        "duplicate_ok": true,
+        "passed": true,
+        "rejection_reasons": []
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "item_id": "les-g7-math-numbers-01",
+      "item_type": "LESSON",
+      "topic_id": "g7-math-numbers-01",
+      "reasons": [
+        "READING_LEVEL_TOO_HIGH (FKGL 11.83 > 10.0 for Grade 7)"
+      ]
+    },
+    {
+      "item_id": "les-g7-math-numbers-02",
+      "item_type": "LESSON",
+      "topic_id": "g7-math-numbers-02",
+      "reasons": [
+        "READING_LEVEL_TOO_HIGH (FKGL 10.79 > 10.0 for Grade 7)"
+      ]
+    },
+    {
+      "item_id": "les-g7-math-numbers-04",
+      "item_type": "LESSON",
+      "topic_id": "g7-math-numbers-04",
+      "reasons": [
+        "READING_LEVEL_TOO_HIGH (FKGL 10.76 > 10.0 for Grade 7)"
+      ]
+    },
+    {
+      "item_id": "q-g7-math-numbers-01-07",
+      "item_type": "QUESTION",
+      "topic_id": "g7-math-numbers-01",
+      "reasons": [
+        "READING_LEVEL_TOO_HIGH (FKGL 12.3 > 10.0 for Grade 7)"
+      ]
+    },
+    {
+      "item_id": "q-g7-math-numbers-03-07",
+      "item_type": "QUESTION",
+      "topic_id": "g7-math-numbers-03",
+      "reasons": [
+        "READING_LEVEL_TOO_LOW (FKGL 2.69 < 3.0 for Grade 7)"
+      ]
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-04",
+      "item_type": "QUESTION",
+      "topic_id": "g7-math-numbers-04",
+      "reasons": [
+        "READING_LEVEL_TOO_HIGH (FKGL 13.11 > 10.0 for Grade 7)"
+      ]
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-06",
+      "item_type": "QUESTION",
+      "topic_id": "g7-math-numbers-04",
+      "reasons": [
+        "READING_LEVEL_TOO_HIGH (FKGL 13.27 > 10.0 for Grade 7)"
+      ]
+    },
+    {
+      "item_id": "q-g7-math-numbers-04-08",
+      "item_type": "QUESTION",
+      "topic_id": "g7-math-numbers-04",
+      "reasons": [
+        "READING_LEVEL_TOO_HIGH (FKGL 13.27 > 10.0 for Grade 7)"
+      ]
+    }
+  ]
+}
