@@ -1,0 +1,40 @@
+name: Curriculum Pipeline CI
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/curriculum/**'
+      - 'scripts/kicd/**'
+      - 'test/curriculum/**'
+      - 'docs/curriculum/**'
+      - '.github/workflows/curriculum-pipeline-ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/curriculum/**'
+      - 'scripts/kicd/**'
+      - 'test/curriculum/**'
+      - '.github/workflows/curriculum-pipeline-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-curriculum-scripts:
+    name: Python Compile-Check & Curriculum Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile-check all curriculum & KICD Python scripts
+        run: |
+          python -m py_compile scripts/curriculum/*.py scripts/kicd/*.py
+
+      - name: Run curriculum validator & local PDF intake unit tests
+        run: |
+          python -m unittest discover -s test/curriculum -p "test_*.py" -v
