@@ -48,8 +48,29 @@ const PROXIMITY_LABELS: Record<ProximityLabel, string> = {
   JUST_STARTING: 'Just getting started'
 };
 
+function resolveInitialParentTab(): ParentNavTab {
+  if (typeof window === 'undefined') return 'HOME';
+  try {
+    const path = window.location.pathname.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = (params.get('tab') || '').toUpperCase();
+    if (path.startsWith('/billing') || path.startsWith('/payments') || tabParam === 'BILLING' || params.has('receipt')) {
+      return 'BILLING';
+    }
+    if (path.startsWith('/parent/reports') || tabParam === 'REPORTS' || params.has('week') || params.has('learner')) {
+      return 'REPORTS';
+    }
+    if (tabParam === 'SUBJECTS' || tabParam === 'CONTROLS' || tabParam === 'REWARDS' || tabParam === 'LINK') {
+      return tabParam as ParentNavTab;
+    }
+  } catch {
+    // ignore
+  }
+  return 'HOME';
+}
+
 export const ParentDashboard: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ParentNavTab>('HOME');
+  const [activeTab, setActiveTab] = useState<ParentNavTab>(() => resolveInitialParentTab());
   const [children, setChildren] = useState<ParentChildData[]>([]);
   const [selectedChildIdx, setSelectedChildIdx] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -124,7 +145,17 @@ export const ParentDashboard: React.FC = () => {
       if (res.error) {
         setErrorNotice(res.error);
       }
-      setChildren(res.children || []);
+      const loadedChildren = res.children || [];
+      setChildren(loadedChildren);
+      if (typeof window !== 'undefined' && loadedChildren.length > 0) {
+        const targetLearner = new URLSearchParams(window.location.search).get('learner');
+        if (targetLearner) {
+          const matchIdx = loadedChildren.findIndex(
+            c => c.student?.id === targetLearner || (c.student as any)?.userId === targetLearner
+          );
+          if (matchIdx >= 0) setSelectedChildIdx(matchIdx);
+        }
+      }
     } catch (err: any) {
       setErrorNotice({ isAccessDenied: false, message: err?.message || 'Failed to load children.' });
     } finally {
