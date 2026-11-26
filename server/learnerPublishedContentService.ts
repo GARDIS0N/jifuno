@@ -20,8 +20,14 @@ export interface LearnerPublishedLesson {
   publishedVersion: number;
   publishedAt: string;
   isSupplementary: boolean;
+  governanceOrigin: 'ADMIN_PUBLISHED_GOVERNED';
 }
 
+/**
+ * Learner-facing published question DTO.
+ * Answer keys (`correctOptionId`, `explanation`) are intentionally stripped
+ * to prevent client-side answer inspection (matching /learning/adaptive-questions).
+ */
 export interface LearnerPublishedQuestion {
   id: string;
   gradeId: string;
@@ -34,11 +40,10 @@ export interface LearnerPublishedQuestion {
   type: 'MULTIPLE_CHOICE';
   prompt: string;
   options: Array<{ id: string; text: string }>;
-  correctOptionId: string;
-  explanation: string;
   publishedVersionId: string;
   publishedVersion: number;
   publishedAt: string;
+  governanceOrigin: 'ADMIN_PUBLISHED_GOVERNED';
 }
 
 /**
@@ -73,7 +78,8 @@ function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson {
     publishedVersionId: item.publishedVersionId!,
     publishedVersion: item.publishedVersion!,
     publishedAt: item.publishedAt || item.updatedAt,
-    isSupplementary: item.scopeStatus === 'UNVERIFIED'
+    isSupplementary: item.scopeStatus === 'UNVERIFIED',
+    governanceOrigin: 'ADMIN_PUBLISHED_GOVERNED'
   };
 }
 
@@ -83,7 +89,6 @@ function toLearnerQuestion(item: ContentReviewItem): LearnerPublishedQuestion {
     id: `opt-${key.toLowerCase()}`,
     text
   }));
-  const correctKey = (item.content.correct_option || 'A').toLowerCase();
 
   return {
     id: item.id,
@@ -97,16 +102,23 @@ function toLearnerQuestion(item: ContentReviewItem): LearnerPublishedQuestion {
     type: 'MULTIPLE_CHOICE',
     prompt: item.content.prompt || '',
     options: mappedOptions,
-    correctOptionId: `opt-${correctKey}`,
-    explanation: item.content.answer_explanation || '',
     publishedVersionId: item.publishedVersionId!,
     publishedVersion: item.publishedVersion!,
-    publishedAt: item.publishedAt || item.updatedAt
+    publishedAt: item.publishedAt || item.updatedAt,
+    governanceOrigin: 'ADMIN_PUBLISHED_GOVERNED'
   };
 }
 
 export class LearnerPublishedContentService {
   constructor(private readonly reviewService: ContentReviewService = contentReviewService) {}
+
+  public getPublicationEpoch(): number {
+    return this.reviewService.getPublicationEpoch();
+  }
+
+  public isGovernanceManagedId(id: string): boolean {
+    return this.reviewService.getItemDetail(id) !== null;
+  }
 
   public listPublishedLessons(filters?: {
     gradeId?: string;

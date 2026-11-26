@@ -426,10 +426,22 @@ apiRouter.get('/curriculum/sub-strands', (req: Request, res: Response) => {
   res.json({ subStrands: cbeDb.getSubStrands(strandId) });
 });
 
+function setNoStoreGovernanceHeaders(res: Response): void {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('X-Jifuno-Content-Epoch', String(learnerPublishedContentService.getPublicationEpoch()));
+}
+
 apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
   const subStrandId = req.query.subStrandId as string | undefined;
   const gradeId = req.query.gradeId as string | undefined;
-  const legacyLessons = cbeDb.getLessons(subStrandId);
+  // Legacy Grades 3-6 lessons are explicitly tagged as grandfathered; any ID managed by governance
+  // must pass the strict PUBLISHED gate (prevents spoofing a legacy ID to bypass unpublish).
+  const legacyLessons = cbeDb
+    .getLessons(subStrandId)
+    .filter(l => !learnerPublishedContentService.isGovernanceManagedId(l.id))
+    .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
   const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
     gradeId,
     subStrandId
@@ -438,18 +450,26 @@ apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
 });
 
 apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
   const id = paramStr(req.params.id);
-  const legacyLesson = cbeDb.getLessonById(id);
-  if (legacyLesson) return res.json({ lesson: legacyLesson });
+  // If an ID is managed by the governance system, enforce PUBLISHED-only strictly (never fall back to legacy).
+  if (learnerPublishedContentService.isGovernanceManagedId(id)) {
+    const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
+    if (publishedLesson) return res.json({ lesson: publishedLesson });
+    return res.status(404).json({ error: 'Lesson not found' });
+  }
 
-  const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
-  if (publishedLesson) return res.json({ lesson: publishedLesson });
+  const legacyLesson = cbeDb.getLessonById(id);
+  if (legacyLesson) {
+    return res.json({ lesson: { ...legacyLesson, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const } });
+  }
 
   return res.status(404).json({ error: 'Lesson not found' });
 });
 
-// Strictly PUBLISHED-only learner practice questions (never exposes DRAFT/PENDING/REJECTED/APPROVED)
+// Strictly PUBLISHED-only learner practice questions (answer keys stripped; ignores client status/preview params)
 apiRouter.get('/curriculum/published-questions', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
   const gradeId = req.query.gradeId as string | undefined;
   const learningArea = req.query.learningArea as string | undefined;
   const subStrandId = req.query.subStrandId as string | undefined;
@@ -462,6 +482,7 @@ apiRouter.get('/curriculum/published-questions', (req: Request, res: Response) =
 });
 
 apiRouter.get('/curriculum/published-question/:id', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
   const q = learnerPublishedContentService.getPublishedQuestionById(paramStr(req.params.id));
   if (!q) return res.status(404).json({ error: 'Published question not found' });
   return res.json({ question: q });

@@ -227,6 +227,11 @@ export class ContentReviewService {
   private auditLogs: Readonly<ContentReviewAuditEntry>[] = [];
   private revisionGenerator: RevisionGeneratorFn;
   private seededFromDisk = false;
+  private publicationEpoch = 1;
+
+  public getPublicationEpoch(): number {
+    return this.publicationEpoch;
+  }
 
   constructor(options?: {
     autoSeedFromDisk?: boolean;
@@ -731,8 +736,12 @@ export class ContentReviewService {
     const perm = canPerformContentReviewAction(actor, 'REVIEW');
     if (!perm.allowed) return { ok: false, statusCode: perm.statusCode, error: perm.reason };
 
-    if (!actor.adminId || actor.adminId.startsWith('ai-') || actor.adminId === 'system') {
-      return { ok: false, statusCode: 403, error: 'AI-generated content cannot approve itself.' };
+    const cleanAdminId = (actor.adminId || '').trim().toLowerCase();
+    if (
+      !cleanAdminId ||
+      /^(ai-|bot-|system|auto-|pipeline|cron|generator)/.test(cleanAdminId)
+    ) {
+      return { ok: false, statusCode: 403, error: 'AI-generated or automated system identities cannot approve content.' };
     }
 
     const item = this.items.get(id);
@@ -1015,6 +1024,24 @@ export class ContentReviewService {
       };
     }
 
+    // Verify an immutable APPROVE audit entry exists for this exact item, version, and reviewer
+    // so a forged non-empty reviewer string alone can NEVER establish approval.
+    const hasVerifiedApprovalAudit = this.auditLogs.some(
+      log =>
+        log.contentItemId === item.id &&
+        log.versionNumber === item.currentVersion &&
+        log.action === 'APPROVE' &&
+        log.newStatus === 'APPROVED' &&
+        log.adminId === item.provenance.reviewer
+    );
+    if (!hasVerifiedApprovalAudit) {
+      return {
+        ok: false,
+        statusCode: 403,
+        error: 'Publishing blocked: reviewer field is not backed by an immutable APPROVE audit record.'
+      };
+    }
+
     if (!item.qualityChecks.checks_passed) {
       return {
         ok: false,
@@ -1060,6 +1087,7 @@ export class ContentReviewService {
     item.unpublishedAt = null;
     item.provenance.status = 'PUBLISHED';
     item.updatedAt = now;
+    this.publicationEpoch++;
 
     this.recordAudit({
       contentItemId: item.id,
@@ -1102,6 +1130,7 @@ export class ContentReviewService {
     item.publishedContentHash = null;
     item.provenance.status = 'APPROVED';
     item.updatedAt = now;
+    this.publicationEpoch++;
 
     this.recordAudit({
       contentItemId: item.id,
@@ -1174,6 +1203,7 @@ export class ContentReviewService {
       status: 'PUBLISHED'
     };
     item.updatedAt = now;
+    this.publicationEpoch++;
 
     this.recordAudit({
       contentItemId: item.id,

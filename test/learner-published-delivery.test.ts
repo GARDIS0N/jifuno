@@ -184,7 +184,8 @@ runTest('2. Explicitly APPROVED and PUBLISHED lessons & questions are served cle
   const questions = delivery.listPublishedQuestions({ gradeId: 'grade-7' });
   assert.equal(questions.length, 1);
   assert.equal(questions[0].id, 'q-pub-1');
-  assert.equal(questions[0].correctOptionId, 'opt-b');
+  assert.equal('correctOptionId' in (questions[0] as any), false);
+  assert.equal('explanation' in (questions[0] as any), false);
   assert.equal(questions[0].options.length, 4);
 });
 
