@@ -2,6 +2,7 @@ import express, { Request, Response, Router } from 'express';
 import { requireContentReviewCapability } from './contentReviewAuth.js';
 import { ContentReviewService, contentReviewService } from './contentReviewService.js';
 import { curriculumInventoryService } from './curriculumInventoryService.js';
+import { curriculumFactoryDashboardService } from './curriculumFactoryDashboardService.js';
 import { ContentItemType, ContentReviewStatus } from '../src/types/contentReview.js';
 
 function strParam(v: unknown): string {
@@ -82,6 +83,18 @@ export function createContentReviewRouter(service: ContentReviewService = conten
         gradeId: strParam(req.query.gradeId) || undefined,
         priority: strParam(req.query.priority) || undefined,
         blockerStatus: strParam(req.query.blockerStatus) || undefined
+      })
+    );
+  });
+
+  // GET /api/admin/content-review/factory-dashboard (Phase D Overview, Explorer & Completeness)
+  router.get('/factory-dashboard', (req: Request, res: Response) => {
+    const actor = requireContentReviewCapability(req, res, 'VIEW');
+    if (!actor) return;
+    return res.json(
+      curriculumFactoryDashboardService.getDashboard({
+        gradeId: strParam(req.query.gradeId) || undefined,
+        learningAreaCode: strParam(req.query.learningAreaCode) || undefined
       })
     );
   });
