@@ -26,6 +26,7 @@ import { AdminDashboardSkeleton } from '../common/Skeletons.js';
 import { AnalyticsDashboard } from './AnalyticsDashboard.js';
 import { CurriculumGovernancePanel } from './CurriculumGovernancePanel.js';
 import { ContentReviewPanel } from './ContentReviewPanel.js';
+import { CurriculumFactoryDashboard } from './CurriculumFactoryDashboard.js';
 import { getActiveGrades } from '../../config/gradesConfig.js';
 import { CoinIcon } from '../common/CoinIcon.js';
 
@@ -36,6 +37,7 @@ interface Props {
 
 export type AdminSection =
   | 'OVERVIEW'
+  | 'CURRICULUM_FACTORY'
   | 'CONTENT_REVIEW'
   | 'CONTENT'
   | 'CURRICULUM_GOVERNANCE'
@@ -652,8 +654,8 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
     if (!roleInfo || roleInfo.role === null) return false;
     if (isSuperAdmin) return true;
     if (sec === 'ROLES_AUDIT') return false; // super_admin only
-    if (roleInfo.role === 'content_admin' || roleInfo.role === 'content_editor') return ['OVERVIEW', 'CONTENT_REVIEW', 'CONTENT', 'CURRICULUM_GOVERNANCE', 'AI_GENERATION', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
-    if (roleInfo.role === 'read_only_admin') return ['OVERVIEW', 'CONTENT_REVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
+    if (roleInfo.role === 'content_admin' || roleInfo.role === 'content_editor') return ['OVERVIEW', 'CURRICULUM_FACTORY', 'CONTENT_REVIEW', 'CONTENT', 'CURRICULUM_GOVERNANCE', 'AI_GENERATION', 'QUESTIONS', 'QUESTION_ANALYTICS', 'REPORTS'].includes(sec);
+    if (roleInfo.role === 'read_only_admin') return ['OVERVIEW', 'CURRICULUM_FACTORY', 'CONTENT_REVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
     if (roleInfo.role === 'finance') return ['OVERVIEW', 'PAYMENTS'].includes(sec);
     if (roleInfo.role === 'support') return ['OVERVIEW', 'USERS', 'REPORTS'].includes(sec);
     if (roleInfo.role === 'analyst') return ['OVERVIEW', 'QUESTION_ANALYTICS', 'ANALYTICS', 'FAILURES', 'COMPLETIONS', 'DAILY_ACTIVE'].includes(sec);
@@ -804,6 +806,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
         <nav className="w-full md:w-56 bg-app-surface/60 border-b md:border-b-0 md:border-r border-app-line p-2 flex md:flex-col gap-1 overflow-x-auto">
           {[
             { id: 'OVERVIEW' as const, label: 'Overview & DAU', icon: '📊' },
+            { id: 'CURRICULUM_FACTORY' as const, label: 'Curriculum Factory 1–9', icon: '🏭' },
             { id: 'CONTENT_REVIEW' as const, label: 'Content Review & Approval', icon: '✅' },
             { id: 'CONTENT' as const, label: 'Content Bank', icon: '📝' },
             { id: 'CURRICULUM_GOVERNANCE' as const, label: 'Curriculum 1–9', icon: '📚' },
@@ -1367,6 +1370,15 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                 </div>
               )}
             </div>
+          )}
+
+          {/* GRADES 1-9 CURRICULUM FACTORY DASHBOARD */}
+          {activeSection === 'CURRICULUM_FACTORY' && (
+            <CurriculumFactoryDashboard
+              adminRole={roleInfo?.role}
+              onToast={showToast}
+              onOpenContentReview={() => handleSelectSection('CONTENT_REVIEW')}
+            />
           )}
 
           {/* ADMIN-LED CONTENT REVIEW & APPROVAL MODULE */}

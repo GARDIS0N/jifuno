@@ -1701,6 +1701,129 @@ export class AdminService {
   public archiveContentReviewItem(id: string, reason?: string) {
     return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/archive`, { reason });
   }
+
+  // =========================================================================
+  // Phase D: Curriculum Factory Dashboard & Generation Orchestrator API
+  // =========================================================================
+
+  public async getCurriculumFactoryDashboard(params: { gradeId?: string; learningAreaCode?: string } = {}): Promise<{
+    data: any | null;
+    error?: AdminServiceError;
+  }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const qs = new URLSearchParams();
+      if (params.gradeId && params.gradeId !== 'ALL') qs.set('gradeId', params.gradeId);
+      if (params.learningAreaCode && params.learningAreaCode !== 'ALL') qs.set('learningAreaCode', params.learningAreaCode);
+      const res = await fetch(`/api/admin/content-review/factory-dashboard${qs.toString() ? `?${qs}` : ''}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { data: null, error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) return { data: null, error: { isAccessDenied: false, message: json.error || 'Failed to load factory dashboard.' } };
+      return { data: json };
+    } catch (err: any) {
+      return { data: null, error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getCurriculumAcquisitionQueue(gradeId?: string): Promise<{ data: any | null; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const qs = gradeId && gradeId !== 'ALL' ? `?gradeId=${encodeURIComponent(gradeId)}` : '';
+      const res = await fetch(`/api/admin/content-review/acquisition-queue${qs}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { data: null, error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load queue.' } };
+      return { data: json };
+    } catch (err: any) {
+      return { data: null, error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async listGenerationJobs(): Promise<{ jobs: any[]; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/generation-jobs', { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { jobs: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load jobs.' } };
+      return { jobs: json.jobs || [] };
+    } catch (err: any) {
+      return { jobs: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async createGenerationJob(payload: Record<string, unknown>): Promise<{ job?: any; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/generation-jobs', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to create job.' } };
+      return { job: json.job };
+    } catch (err: any) {
+      return { error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async runGenerationJobAction(
+    jobId: string,
+    action: 'run-batch' | 'pause' | 'resume' | 'retry-failed' | 'cancel',
+    body?: Record<string, unknown>
+  ): Promise<{ job?: any; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/generation-jobs/${encodeURIComponent(jobId)}/${action}`, {
+        method: 'POST',
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { error: { isAccessDenied: res.status === 403, message: json.error || `Failed to ${action}.` } };
+      return { job: json.job };
+    } catch (err: any) {
+      return { error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getGenerationJobLogs(jobId: string): Promise<{ logs: any[]; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/generation-jobs/${encodeURIComponent(jobId)}/logs`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { logs: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load logs.' } };
+      return { logs: json.logs || [] };
+    } catch (err: any) {
+      return { logs: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getGenerationJobCheckpoints(jobId: string): Promise<{ checkpoints: any[]; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/generation-jobs/${encodeURIComponent(jobId)}/checkpoints`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { checkpoints: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load checkpoints.' } };
+      return { checkpoints: json.checkpoints || [] };
+    } catch (err: any) {
+      return { checkpoints: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getGenerationCostLedger(jobId?: string): Promise<{ entries: any[]; summary?: any; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const qs = jobId ? `?jobId=${encodeURIComponent(jobId)}` : '';
+      const res = await fetch(`/api/admin/generation-jobs/cost-ledger${qs}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { entries: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load cost ledger.' } };
+      return { entries: json.entries || [], summary: json.summary };
+    } catch (err: any) {
+      return { entries: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
 }
 
 export const adminService = new AdminService();
