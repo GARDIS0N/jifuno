@@ -28,6 +28,7 @@
     "test:learner-delivery": "tsx test/learner-published-delivery.test.ts",
     "test:phase-f-audit": "tsx test/phase-f-security-audit.test.ts",
     "test:phase-g-staging": "tsx test/phase-g-staging-workflow.test.ts",
+    "test:staging-roundtrip": "tsx test/staging-postgres-roundtrip.test.ts",
     "test:contrast": "tsx test/contrast-tokens.test.ts",
     "test:no-new-emoji": "tsx test/no-new-emoji.test.ts",
     "test:level-check-feedback": "tsx test/level-check-feedback.test.ts",
