@@ -1,6 +1,7 @@
 import express, { Request, Response, Router } from 'express';
 import { requireContentReviewCapability } from './contentReviewAuth.js';
 import { ContentReviewService, contentReviewService } from './contentReviewService.js';
+import { curriculumInventoryService } from './curriculumInventoryService.js';
 import { ContentItemType, ContentReviewStatus } from '../src/types/contentReview.js';
 
 function strParam(v: unknown): string {
@@ -58,6 +59,33 @@ export function createContentReviewRouter(service: ContentReviewService = conten
     return res.json({ logs: service.getAllAuditLogs(limit) });
   });
 
+  // GET /api/admin/content-review/inventory (Phase 1 Grades 1-9 Curriculum Inventory)
+  router.get('/inventory', (req: Request, res: Response) => {
+    const actor = requireContentReviewCapability(req, res, 'VIEW');
+    if (!actor) return;
+    return res.json(
+      curriculumInventoryService.getInventory({
+        gradeId: strParam(req.query.gradeId) || undefined,
+        learningAreaCode: strParam(req.query.learningAreaCode) || undefined,
+        verificationStatus: strParam(req.query.verificationStatus) || undefined,
+        track: strParam(req.query.track) || undefined
+      })
+    );
+  });
+
+  // GET /api/admin/content-review/acquisition-queue (Missing/Blocked KICD Documents)
+  router.get('/acquisition-queue', (req: Request, res: Response) => {
+    const actor = requireContentReviewCapability(req, res, 'VIEW');
+    if (!actor) return;
+    return res.json(
+      curriculumInventoryService.getAcquisitionQueue({
+        gradeId: strParam(req.query.gradeId) || undefined,
+        priority: strParam(req.query.priority) || undefined,
+        blockerStatus: strParam(req.query.blockerStatus) || undefined
+      })
+    );
+  });
+
   // POST /api/admin/content-review/ingest (super_admin only)
   router.post('/ingest', (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'INGEST');
@@ -93,6 +121,18 @@ export function createContentReviewRouter(service: ContentReviewService = conten
       return res.status(result.statusCode).json({ error: result.error });
     }
     return res.json({ success: true, item: result.data });
+  });
+
+  // POST /api/admin/content-review/bulk-approve (requires explicit admin confirmation)
+  router.post('/bulk-approve', (req: Request, res: Response) => {
+    const actor = requireContentReviewCapability(req, res, 'REVIEW');
+    if (!actor) return;
+    const { itemIds, confirmBulkApproval, note } = req.body || {};
+    const result = service.bulkApproveItems(itemIds, actor, confirmBulkApproval === true, note);
+    if (!result.ok) {
+      return res.status(result.statusCode).json({ error: result.error });
+    }
+    return res.json({ success: true, ...result.data });
   });
 
   // POST /api/admin/content-review/items/:id/reject

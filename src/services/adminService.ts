@@ -1653,6 +1653,31 @@ export class AdminService {
     return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/approve`, { note });
   }
 
+  public async bulkApproveContentReviewItems(
+    itemIds: string[],
+    confirmBulkApproval: boolean,
+    note?: string
+  ): Promise<{ approvedIds: string[]; blocked: Array<{ id: string; reason: string }>; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/content-review/bulk-approve', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ itemIds, confirmBulkApproval, note })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { approvedIds: [], blocked: [], error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { approvedIds: [], blocked: [], error: { isAccessDenied: false, message: json.error || 'Bulk approval failed.' } };
+      }
+      return { approvedIds: json.approvedIds || [], blocked: json.blocked || [] };
+    } catch (err: any) {
+      return { approvedIds: [], blocked: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
   public rejectContentReviewItem(id: string, reason: string) {
     return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/reject`, { reason });
   }
