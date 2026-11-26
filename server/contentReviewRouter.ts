@@ -4,6 +4,7 @@ import { ContentReviewService, contentReviewService } from './contentReviewServi
 import { curriculumInventoryService } from './curriculumInventoryService.js';
 import { curriculumFactoryDashboardService } from './curriculumFactoryDashboardService.js';
 import { ContentItemType, ContentReviewStatus } from '../src/types/contentReview.js';
+import { enforceGovernancePersistenceMode } from './governancePersistenceBridge.js';
 
 function strParam(v: unknown): string {
   if (Array.isArray(v)) return String(v[0] ?? '');
@@ -12,6 +13,7 @@ function strParam(v: unknown): string {
 
 export function createContentReviewRouter(service: ContentReviewService = contentReviewService): Router {
   const router = express.Router();
+  router.use(enforceGovernancePersistenceMode);
 
   // GET /api/admin/content-review/overview
   router.get('/overview', (req: Request, res: Response) => {

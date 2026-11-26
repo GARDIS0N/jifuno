@@ -37,4 +37,5 @@ jobs:
 
       - name: Run curriculum validator & local PDF intake unit tests
         run: |
+          python -m unittest discover -s tests/curriculum -p "test_*.py" -v
           python -m unittest discover -s test/curriculum -p "test_*.py" -v

@@ -33,11 +33,15 @@ except ImportError:
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_KICD_DIR = REPO_ROOT / "docs" / "curriculum" / "kicd"
-DEFAULT_GRADES = [1, 2, 7, 8, 9]
+DEFAULT_GRADES = [1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 STAGE_BY_GRADE = {
     1: "Lower Primary",
     2: "Lower Primary",
+    3: "Lower Primary",
+    4: "Upper Primary",
+    5: "Upper Primary",
+    6: "Upper Primary",
     7: "Junior School",
     8: "Junior School",
     9: "Junior School",

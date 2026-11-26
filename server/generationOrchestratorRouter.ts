@@ -4,6 +4,7 @@ import {
   GenerationOrchestratorService,
   generationOrchestratorService
 } from './generationOrchestratorService.js';
+import { enforceGovernancePersistenceMode } from './governancePersistenceBridge.js';
 
 function strParam(v: unknown): string {
   if (Array.isArray(v)) return String(v[0] ?? '');
@@ -14,6 +15,7 @@ export function createGenerationOrchestratorRouter(
   service: GenerationOrchestratorService = generationOrchestratorService
 ): Router {
   const router = express.Router();
+  router.use(enforceGovernancePersistenceMode);
 
   // POST /api/admin/generation-jobs — Create a controlled generation job
   router.post('/', (req: Request, res: Response) => {
