@@ -61,6 +61,7 @@ import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isP
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 import { createContentReviewRouter } from './contentReviewRouter.js';
 import { createGenerationOrchestratorRouter } from './generationOrchestratorRouter.js';
+import { learnerPublishedContentService } from './learnerPublishedContentService.js';
 
 // Internal errors are logged for operators and never echoed to callers. A raw message can carry
 // database, provider or file-system details that ordinary users should not see.
@@ -427,13 +428,43 @@ apiRouter.get('/curriculum/sub-strands', (req: Request, res: Response) => {
 
 apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
   const subStrandId = req.query.subStrandId as string | undefined;
-  res.json({ lessons: cbeDb.getLessons(subStrandId) });
+  const gradeId = req.query.gradeId as string | undefined;
+  const legacyLessons = cbeDb.getLessons(subStrandId);
+  const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
+    gradeId,
+    subStrandId
+  });
+  res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
 });
 
 apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
-  const lesson = cbeDb.getLessonById(paramStr(req.params.id));
-  if (!lesson) return res.status(404).json({ error: 'Lesson not found' });
-  res.json({ lesson });
+  const id = paramStr(req.params.id);
+  const legacyLesson = cbeDb.getLessonById(id);
+  if (legacyLesson) return res.json({ lesson: legacyLesson });
+
+  const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
+  if (publishedLesson) return res.json({ lesson: publishedLesson });
+
+  return res.status(404).json({ error: 'Lesson not found' });
+});
+
+// Strictly PUBLISHED-only learner practice questions (never exposes DRAFT/PENDING/REJECTED/APPROVED)
+apiRouter.get('/curriculum/published-questions', (req: Request, res: Response) => {
+  const gradeId = req.query.gradeId as string | undefined;
+  const learningArea = req.query.learningArea as string | undefined;
+  const subStrandId = req.query.subStrandId as string | undefined;
+  const questions = learnerPublishedContentService.listPublishedQuestions({
+    gradeId,
+    learningArea,
+    subStrandId
+  });
+  res.json({ questions });
+});
+
+apiRouter.get('/curriculum/published-question/:id', (req: Request, res: Response) => {
+  const q = learnerPublishedContentService.getPublishedQuestionById(paramStr(req.params.id));
+  if (!q) return res.status(404).json({ error: 'Published question not found' });
+  return res.json({ question: q });
 });
 
 // -------------------------------------------------------------

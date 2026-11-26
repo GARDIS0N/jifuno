@@ -25,6 +25,7 @@
     "test:curriculum-inventory": "tsx test/curriculum-inventory.test.ts",
     "test:orchestrator": "tsx test/generation-orchestrator.test.ts",
     "test:factory-dashboard": "tsx test/admin-factory-dashboard.test.ts",
+    "test:learner-delivery": "tsx test/learner-published-delivery.test.ts",
     "test:contrast": "tsx test/contrast-tokens.test.ts",
     "test:no-new-emoji": "tsx test/no-new-emoji.test.ts",
     "test:level-check-feedback": "tsx test/level-check-feedback.test.ts",
