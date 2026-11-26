@@ -59,6 +59,9 @@ import { detectContentGaps } from './ai/contentGapDetector.js';
 import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
+import { createContentReviewRouter } from './contentReviewRouter.js';
+import { createGenerationOrchestratorRouter } from './generationOrchestratorRouter.js';
+import { learnerPublishedContentService } from './learnerPublishedContentService.js';
 
 // Internal errors are logged for operators and never echoed to callers. A raw message can carry
 // database, provider or file-system details that ordinary users should not see.
@@ -83,6 +86,11 @@ export const apiRouter = express.Router();
 // General API rate limiting & authentication
 apiRouter.use(generalApiLimiter);
 apiRouter.use(authMiddleware);
+
+// Admin-Led Content Review & Approval governance routes (strict server-side RBAC)
+apiRouter.use('/admin/content-review', createContentReviewRouter());
+// Phase C: Production-Grade Curriculum Generation Orchestrator routes (admin-only)
+apiRouter.use('/admin/generation-jobs', createGenerationOrchestratorRouter());
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
@@ -418,15 +426,66 @@ apiRouter.get('/curriculum/sub-strands', (req: Request, res: Response) => {
   res.json({ subStrands: cbeDb.getSubStrands(strandId) });
 });
 
+function setNoStoreGovernanceHeaders(res: Response): void {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('X-Jifuno-Content-Epoch', String(learnerPublishedContentService.getPublicationEpoch()));
+}
+
 apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
   const subStrandId = req.query.subStrandId as string | undefined;
-  res.json({ lessons: cbeDb.getLessons(subStrandId) });
+  const gradeId = req.query.gradeId as string | undefined;
+  // Legacy Grades 3-6 lessons are explicitly tagged as grandfathered; any ID managed by governance
+  // must pass the strict PUBLISHED gate (prevents spoofing a legacy ID to bypass unpublish).
+  const legacyLessons = cbeDb
+    .getLessons(subStrandId)
+    .filter(l => !learnerPublishedContentService.isGovernanceManagedId(l.id))
+    .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
+  const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
+    gradeId,
+    subStrandId
+  });
+  res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
 });
 
 apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
-  const lesson = cbeDb.getLessonById(paramStr(req.params.id));
-  if (!lesson) return res.status(404).json({ error: 'Lesson not found' });
-  res.json({ lesson });
+  setNoStoreGovernanceHeaders(res);
+  const id = paramStr(req.params.id);
+  // If an ID is managed by the governance system, enforce PUBLISHED-only strictly (never fall back to legacy).
+  if (learnerPublishedContentService.isGovernanceManagedId(id)) {
+    const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
+    if (publishedLesson) return res.json({ lesson: publishedLesson });
+    return res.status(404).json({ error: 'Lesson not found' });
+  }
+
+  const legacyLesson = cbeDb.getLessonById(id);
+  if (legacyLesson) {
+    return res.json({ lesson: { ...legacyLesson, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const } });
+  }
+
+  return res.status(404).json({ error: 'Lesson not found' });
+});
+
+// Strictly PUBLISHED-only learner practice questions (answer keys stripped; ignores client status/preview params)
+apiRouter.get('/curriculum/published-questions', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const gradeId = req.query.gradeId as string | undefined;
+  const learningArea = req.query.learningArea as string | undefined;
+  const subStrandId = req.query.subStrandId as string | undefined;
+  const questions = learnerPublishedContentService.listPublishedQuestions({
+    gradeId,
+    learningArea,
+    subStrandId
+  });
+  res.json({ questions });
+});
+
+apiRouter.get('/curriculum/published-question/:id', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const q = learnerPublishedContentService.getPublishedQuestionById(paramStr(req.params.id));
+  if (!q) return res.status(404).json({ error: 'Published question not found' });
+  return res.json({ question: q });
 });
 
 // -------------------------------------------------------------

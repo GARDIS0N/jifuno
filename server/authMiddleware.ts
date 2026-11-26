@@ -16,11 +16,24 @@ declare global {
       teacherProfile?: TeacherProfile;
       supabaseUser?: any;
       resolvedRole?: string;
+      adminRoleInfo?: {
+        role: string;
+        canPublishContent: boolean;
+      };
     }
   }
 }
 
-export const ACCEPTED_ADMIN_ROLES = ['admin', 'super_admin', 'content_editor', 'support', 'finance', 'analyst'] as const;
+export const ACCEPTED_ADMIN_ROLES = [
+  'admin',
+  'super_admin',
+  'content_admin',
+  'read_only_admin',
+  'content_editor',
+  'support',
+  'finance',
+  'analyst'
+] as const;
 
 export function isAdminRole(role?: string | null): boolean {
   if (!role || typeof role !== 'string') return false;
@@ -184,9 +197,20 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
         .maybeSingle(),
       client
         .from('admin_roles')
-        .select('user_id, role')
+        .select('user_id, role, can_publish_content')
         .eq('user_id', userId)
         .maybeSingle()
+        .then(async (res) => {
+          // Graceful fallback if can_publish_content migration is not yet applied
+          if (res.error && res.error.message?.includes('can_publish_content')) {
+            return client
+              .from('admin_roles')
+              .select('user_id, role')
+              .eq('user_id', userId)
+              .maybeSingle();
+          }
+          return res;
+        })
     ]);
 
     // Map profile/metadata into App types via resolveTrustedRole + verified admin_roles check
@@ -262,6 +286,16 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
 
     req.user = user;
     req.resolvedRole = adminRoleRow?.role || dbProfile?.role || toDbRole(appRole);
+    if (appRole === 'ADMIN') {
+      const effectiveRole = (adminRoleRow?.role || req.resolvedRole || 'super_admin').toLowerCase().trim();
+      req.adminRoleInfo = {
+        role: effectiveRole,
+        canPublishContent:
+          effectiveRole === 'super_admin' || effectiveRole === 'admin'
+            ? true
+            : Boolean((adminRoleRow as any)?.can_publish_content)
+      };
+    }
     req.studentProfile = studentProfile;
     req.supabaseUser = sbUser;
 

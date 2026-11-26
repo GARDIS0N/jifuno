@@ -1,5 +1,5 @@
 {
-  "extracted_at": "2026-11-25T16:56:49.635024+00:00",
+  "extracted_at": "2026-11-25T17:29:59.526458+00:00",
   "grade_id": "grade-7",
   "learning_area_code": "MATH",
   "strand_filter": "Numbers",
@@ -9,9 +9,13 @@
       "name": "Siyavula Open Textbooks (Grade 7 Mathematics, Web HTML)",
       "url": "https://www.siyavula.com/read/za/mathematics/grade-7",
       "licence": "CC-BY-3.0",
-      "fetch_ok": false,
-      "fetch_status": "FETCH_ERROR: The read operation timed out",
-      "matched_topics": []
+      "fetch_ok": true,
+      "fetch_status": "HTTP_200_ALLOWED_BY_ROBOTS",
+      "matched_topics": [
+        "whole-numbers-place-value",
+        "factors-multiples-primes",
+        "fractions-decimals"
+      ]
     },
     {
       "source_id": "SRC-IM-68-MATH",
@@ -19,7 +23,7 @@
       "url": "https://access.openupresources.org/curricula/our6-8math/en/grade-7/index.html",
       "licence": "CC-BY-4.0",
       "fetch_ok": false,
-      "fetch_status": "ROBOTS_UNREACHABLE: <urlopen error [Errno 11001] getaddrinfo failed>",
+      "fetch_status": "ROBOTS_UNREACHABLE: HTTP Error 403: Forbidden",
       "matched_topics": []
     },
     {
@@ -49,14 +53,16 @@
         "Rounding to nearest 1000 and 10000",
         "Order of operations (BODMAS)"
       ],
-      "source_count": 1,
+      "source_count": 2,
       "source_ids": [
+        "SRC-SIYAVULA-MATH-G7",
         "SRC-WIKIBOOKS-MATH-G7"
       ],
       "source_urls": [
+        "https://www.siyavula.com/read/za/mathematics/grade-7",
         "https://en.wikibooks.org/wiki/Pre-Algebra"
       ],
-      "scope_status": "UNVERIFIED",
+      "scope_status": "CROSS_REFERENCED_SCOPE",
       "kicd_alignment_status": "PENDING_OFFICIAL_KICD_PDF"
     },
     {
@@ -70,14 +76,16 @@
         "Greatest Common Divisor (GCD)",
         "Least Common Multiple (LCM)"
       ],
-      "source_count": 1,
+      "source_count": 2,
       "source_ids": [
+        "SRC-SIYAVULA-MATH-G7",
         "SRC-WIKIBOOKS-MATH-G7"
       ],
       "source_urls": [
+        "https://www.siyavula.com/read/za/mathematics/grade-7",
         "https://en.wikibooks.org/wiki/Pre-Algebra"
       ],
-      "scope_status": "UNVERIFIED",
+      "scope_status": "CROSS_REFERENCED_SCOPE",
       "kicd_alignment_status": "PENDING_OFFICIAL_KICD_PDF"
     },
     {
@@ -91,14 +99,16 @@
         "Decimal operations",
         "Percentage increase and discount"
       ],
-      "source_count": 1,
+      "source_count": 2,
       "source_ids": [
+        "SRC-SIYAVULA-MATH-G7",
         "SRC-WIKIBOOKS-MATH-G7"
       ],
       "source_urls": [
+        "https://www.siyavula.com/read/za/mathematics/grade-7",
         "https://en.wikibooks.org/wiki/Pre-Algebra"
       ],
-      "scope_status": "UNVERIFIED",
+      "scope_status": "CROSS_REFERENCED_SCOPE",
       "kicd_alignment_status": "PENDING_OFFICIAL_KICD_PDF"
     },
     {
@@ -124,10 +134,7 @@
     }
   ],
   "unverified_topics": [
-    "g7-math-numbers-01",
-    "g7-math-numbers-02",
-    "g7-math-numbers-03",
     "g7-math-numbers-04"
   ],
-  "reference_corpus_char_count": 10658
+  "reference_corpus_char_count": 14980
 }
