@@ -1,4 +1,4 @@
-# Jifuno Phase G / G2 — Live Staging Security Remediation & Validation Report
+# Jifuno Phase G / G2 / G2.1 — Live Staging Security Remediation & Validation Report
 
 > **Final Verdict**: **`STAGING VALIDATED WITH BLOCKERS`**  
 > **Staging Project Identity (Safe Reference Only)**: `jifuno-staging` (`hmbpethyexejjvvizqpo`, `eu-west-1`, PostgreSQL `17.11.0.018`, `ACTIVE_HEALTHY`).  
@@ -29,120 +29,89 @@ Verified via `supabase.list_migrations`:
 | 2 | `20261126161626_curriculum_inventory_and_acquisition_queue_00002` | `20261126000002` | **APPLIED** |
 | 3 | `20261126161654_generation_orchestrator_00003` | `20261126000003` | **APPLIED** |
 | 4 | `20261126163313_payment_transactions_rls_00005a` + `20261126163332_admin_roles_role_check_00005b` | `20261126000005_payment_transactions_rls_and_admin_roles.sql` | **APPLIED** |
+| 5 | `governance_function_hardening_00006` | `20261126000006_governance_function_hardening.sql` | **APPLIED** |
 
 ---
 
-## 3. Payment Security Audit & Live RLS Evidence (`public.payment_transactions`)
+## 3. Payment Security Hardening & Live RLS Evidence (Phase G2 + G2.1)
 
-### Database Controls Applied (`20261126000005`)
+### A. Database Controls (`public.payment_transactions`, `20261126000005`)
 - **Grants**: `REVOKE ALL` from `anon` (`0` grants); `REVOKE INSERT, UPDATE, DELETE, TRUNCATE` from `authenticated`; `GRANT SELECT` to `authenticated`.
 - **RLS Enabled**: `relrowsecurity = true` (Supabase Security Advisor `rls_disabled_in_public` count = **0**).
-- **Policies**:
-  - `payment_transactions_select_own` (`SELECT TO authenticated`): `user_id IS NOT NULL AND user_id = (SELECT auth.uid())`
-  - `payment_transactions_select_admin` (`SELECT TO authenticated`): `public.has_admin_role(ARRAY['super_admin', 'finance', 'support'])`
-  - Zero `INSERT`/`UPDATE`/`DELETE` policies for `anon` or `authenticated`. Server-side M-Pesa callbacks write exclusively via `service_role`.
+- **Policies**: `payment_transactions_select_own` (`user_id = auth.uid()`) & `payment_transactions_select_admin` (`has_admin_role(ARRAY['super_admin', 'finance', 'support'])`). Zero mutation policies for `anon` or `authenticated`.
 
-### Application Callback Audit (`server/apiRouter.ts:2388-2542`)
-- **Verified Strong Controls**:
-  - Production fails closed (`403`) if `MPESA_CALLBACK_SECRET` is unset (`line 2397`).
-  - Constant-time token verification using `crypto.timingSafeEqual` (`line 2406`).
-  - Unmatched callbacks are rejected without crediting and raise an `ERROR` system alert (`line 2418`).
-  - Durable idempotency ignores duplicate callbacks for already-settled (`SUCCESS` / `FAILED`) transactions (`line 2431`).
-  - Amount verification rejects discrepancies, marks `FAILED`, and blocks subscription activation (`line 2437`).
-  - Durable subscription activation runs before settling payment `SUCCESS`, with no demo-learner fallback (`lines 2458-2480`).
-- **Outstanding Payment Security Concerns (Defense-in-Depth)**:
-  1. `GET /api/payments/status/:checkoutRequestId` (`server/apiRouter.ts:2520`) lacks caller authentication/ownership verification; anyone holding a `checkoutRequestId` can poll status, receipt number, and subscription state.
-  2. Non-production environments skip callback token verification if `MPESA_CALLBACK_SECRET` is unset (`line 2403`); ensure `MPESA_CALLBACK_SECRET` is explicitly set in staging.
-  3. No Safaricom source-IP allowlist (relies on `?token=` secret over HTTPS; ensure proxy/CDN logs strip query tokens).
-  4. Callback does not cross-check `parsed.phoneNumber` against `tx.phoneNumber` (acceptable for third-party payers, documented for awareness).
+### B. `GET /api/payments/status/:checkoutRequestId` Hardening (Phase G2.1, `server/apiRouter.ts`)
+- **Mandatory Server-Verified Authentication**: Requires `req.user` (`401` if unauthenticated); ignores client-supplied `x-user-id` and `?userId=` query parameters.
+- **Strict Ownership & Anti-Enumeration**: Allows only `tx.userId === user.id` or `user.role === 'ADMIN'`; returns identical `404 { error: 'Transaction not found' }` for both nonexistent IDs and cross-user attempts.
+- **Minimum Data Exposure**: Returns only `status`, `checkoutRequestId`, `amountKes`, `mpesaReceiptNumber`, `failureReason`, and minimal `subscription` (`id`, `planId`, `status`, `expiryDate`, `studentIds`); never exposes `phoneNumber`, `rawCallback`, `userId`, or `merchantRequestId`. Sets `Cache-Control: no-store`.
+- **Rate Limiting**: Protected by `paymentStatusRateLimiter` (`30 req/min` per user/IP in `server/rateLimiter.ts`, returning `429` + `Retry-After` on enumeration bursts while preserving legitimate 2–3s STK Push polling).
+
+### C. M-Pesa Callback Hardening (Phase G2.1, `server/apiRouter.ts` & `server/darajaService.ts`)
+- **Staging & Production Fail-Closed**: Missing `MPESA_CALLBACK_SECRET` fails closed (`403`) in production, staging (`NODE_ENV=staging` / `MPESA_ENV=staging` / `VERCEL_ENV=preview`), and when `REQUIRE_MPESA_CALLBACK_SECRET=true`.
+- **Token Verification & Secret Redaction**: Supports `x-mpesa-callback-token` header or `?token=` query param using `crypto.timingSafeEqual`; scrubs `?token=...` from error logs.
+- **MerchantRequestID & Strict Amount Verification**: `DarajaService.parseCallback()` now extracts `merchantRequestId`; callback rejects mismatched `MerchantRequestID` (`403`) and rejects `ResultCode=0` callbacks with missing or mismatched `Amount` (marks `FAILED` without activating subscription).
+- **Concurrent & Durable Idempotency**: In-flight `checkoutRequestId` lock (`inFlightMpesaCallbacks`) prevents simultaneous millisecond-race double credits, combined with durable `SUCCESS`/`FAILED` settlement checks.
+- **Phone Number Consistency**: Compares normalized numeric callback phone against `tx.phoneNumber` and emits a masked-last-4 `WARN` alert on mismatch without logging raw PII.
+- **Note on IP Allowlisting**: No Safaricom source-IP allowlist is implemented; authenticity relies on HTTPS + constant-time callback secret token.
 
 ---
 
-## 4. Admin Authorization & Live PostgreSQL 17.11 Security Proofs
+## 4. Postgres Function Security Hardening (`20261126000006`)
 
-All live transactional proofs executed on `jifuno-staging` (`hmbpethyexejjvvizqpo`) inside `BEGIN ... ROLLBACK` (0 persistent rows created):
-
-| # | Live PostgreSQL 17.11 Test | Observed Result | Verdict |
-|---:|---|---|---|
-| 1 | `admin_roles` accepts `content_admin` & `read_only_admin` | Inserted cleanly | **PASS** |
-| 2 | `admin_roles` rejects invalid role `'hacker_admin'` | `SQLSTATE 23514` | **PASS** |
-| 3 | `anon` `SELECT` on `payment_transactions` | `SQLSTATE 42501` | **PASS** |
-| 4 | `authenticated` (`user_a`) `SELECT` on `payment_transactions` | `1/2` rows (own row only) | **PASS** |
-| 5 | `authenticated` `INSERT` / `UPDATE` / `DELETE` on `payment_transactions` | `SQLSTATE 42501` (all 3) | **PASS** |
-| 6 | `finance`, `support`, `super_admin` `SELECT` on `payment_transactions` | `1/1` row each | **PASS** |
-| 7 | `content_admin` & `read_only_admin` `SELECT` on `payment_transactions` | `0` rows each | **PASS** |
-| 8 | `finance` `UPDATE` on `payment_transactions` (status tamper) | `SQLSTATE 42501` | **PASS** |
-| 9 | `read_only_admin` `INSERT` into `content_review_items` | `SQLSTATE 42501` | **PASS** |
-| 10 | `content_admin` direct `INSERT` into `content_review_items` | `SQLSTATE 42501` (intentional: `INSERT` restricted to `super_admin`/`service_role`; `content_admin` updates via `is_content_reviewer_admin()`) | **PASS** |
-| 11 | `content_admin` role escalation (`INSERT` / `UPDATE` `admin_roles` → `super_admin`) | `42501` / `UPDATED_0` (only `super_admin` can mutate `admin_roles`) | **PASS** |
-| 12 | Immutability triggers on `content_review_audit_logs` & `content_generation_cost_ledger` | `SQLSTATE 42501` on `DELETE` | **PASS** |
-| 13 | Duplicate active generation job on same `scope_dedup_key` | `SQLSTATE 23505` (`uq_active_generation_job_scope`) | **PASS** |
+Applied live to `jifuno-staging` (`hmbpethyexejjvvizqpo`) and verified via `pg_proc` + `supabase.get_advisors(security)`:
+- **Phase G Trigger Functions**: Pinned `SET search_path = public, pg_temp` and revoked direct `PUBLIC`/`anon`/`authenticated` `EXECUTE` on `public.enforce_content_review_governance()` and `public.block_immutable_governance_mutation()`.
+- **Phase G `SECURITY DEFINER` Admin Helpers**: Tightened `SET search_path = public, pg_temp` on `has_admin_role(text[])`, `is_any_governance_admin()`, `is_content_reviewer_admin()`, and `can_publish_admin_content()` (preserving `EXECUTE` required for RLS evaluation).
+- **Advisor Delta**: `function_search_path_mutable` warnings dropped from **`20` → `18`** (both Phase G governance trigger functions cleared; the remaining 18 are pre-existing `2026-11-05` legacy baseline functions intentionally left untouched pending dependency review).
 
 ---
 
-## 5. Node REST Round-Trip Results (`https://hmbpethyexejjvvizqpo.supabase.co`)
+## 5. Admin Authorization & Live PostgreSQL 17.11 Security Proofs
 
-### A. Live Node HTTPS REST Anon Connectivity & RLS Denial (**5/5 PASS**)
-Executed from Node against `https://hmbpethyexejjvvizqpo.supabase.co` using the staging publishable anon key (no secret logged):
-1. `PASS 1`: Anon HTTPS REST `SELECT` on `payment_transactions` denied (`code=42501`).
-2. `PASS 2`: Anon HTTPS REST `SELECT` on `content_review_items` returned `0` rows under RLS.
-3. `PASS 3`: Anon HTTPS REST `SELECT` on `content_generation_jobs` returned `0` rows under RLS.
-4. `PASS 4`: Anon HTTPS REST `INSERT` on `payment_transactions` denied (`code=42501`).
-5. `PASS 5`: Anon HTTPS REST `INSERT` on `content_review_items` denied (`code=42501`).
-
-### B. Full Service-Role REST Round-Trip (`npm run test:staging-roundtrip`) — **BLOCKED**
-- **File**: `test/staging-postgres-roundtrip.test.ts` (exercises `PostgresContentReviewRepository` & `PostgresGenerationOrchestratorRepository` reads, writes, duplicate `409`, atomic worker lock, idempotent checkpoint, and synthetic cleanup).
-- **Status**: **BLOCKED (Exit Code 2)** — `STAGING_SUPABASE_SERVICE_ROLE_KEY` is not present locally or exposed via MCP. Never marked passed without execution evidence.
+All 13 live transactional proofs executed on `jifuno-staging` (`hmbpethyexejjvvizqpo`) inside `BEGIN ... ROLLBACK` (0 persistent rows):
+- `payment_transactions`: `anon` blocked (`42501`), `authenticated` own-row only (`1/2`) and mutations blocked (`42501`), `finance`/`support`/`super_admin` `SELECT` allowed (`1/1`), `finance` `UPDATE` blocked (`42501`), `content_admin` & `read_only_admin` `SELECT` denied (`0` rows).
+- `admin_roles`: `content_admin` & `read_only_admin` accepted, `'hacker_admin'` rejected (`23514`), `content_admin` role escalation (`INSERT`/`UPDATE`) blocked (`42501` / `UPDATED_0`).
+- `content_review_items`, `content_review_audit_logs`, `content_generation_cost_ledger`, `content_generation_jobs`: `read_only_admin` write blocked (`42501`), `content_admin` direct `INSERT` blocked (`42501` — restricted to `super_admin`/`service_role`), audit & cost ledger `DELETE` blocked (`42501`), duplicate active job blocked (`23505`).
 
 ---
 
-## 6. Complete Regression, TypeScript & Build Results
+## 6. Node REST Round-Trip Results (`https://hmbpethyexejjvvizqpo.supabase.co`)
 
-| Command | Exit Code | Result |
-|---|---:|---|
-| `npm run test:task1` | `0` | **7/7 PASS** |
-| `npm run test:mpesa-durable` | `0` | **4/4 PASS** |
-| `npm run test:phase-g-staging` | `0` | **5/5 PASS** |
-| `npm run test:phase-f-audit` | `0` | **5/5 PASS** |
-| `npm run test:learner-delivery` | `0` | **5/5 PASS** |
-| `npm run test:orchestrator` | `0` | **13/13 PASS** |
-| `npm run test:content-review` | `0` | **11/11 PASS** |
-| `npm run test:curriculum-inventory` | `0` | **5/5 PASS** |
-| `npm run lint` (`tsc --noEmit`) | `0` | **0 errors** |
-| `npm run build` (Legal audit + 8,746 question audit + Vite production build) | `0` | **PASS (`dist/` built in 1m 47s)** |
+- **Live Node HTTPS REST Anon Connectivity & RLS Denial**: **5/5 PASS** (anon reads/writes on `payment_transactions` & `content_review_items` denied `42501` / `0` rows; `content_generation_jobs` `0` rows).
+- **Full Service-Role REST Round-Trip (`npm run test:staging-roundtrip`)**: **BLOCKED (Exit Code 2)** — `STAGING_SUPABASE_SERVICE_ROLE_KEY` is not present locally or exposed via MCP.
 
 ---
 
-## 7. Database Security Advisors (`supabase.get_advisors(security)`)
+## 7. Complete Regression, Security, TypeScript, Build & Curriculum CI Results
 
-- **`rls_disabled_in_public`**: **0** (resolved by `20261126000005`).
-- **Pre-existing Baseline Notices (from `2026-11-05` staging baseline, not introduced in Phase G2)**:
-  - `4` `security_definer_view` (`view_daily_active_learners`, `view_open_problem_reports`, `view_question_failure_rates`, `view_lesson_completion_rates`).
-  - `20` `function_search_path_mutable` (including `enforce_content_review_governance` and `block_immutable_governance_mutation` — recommend pinning `SET search_path = public, pg_temp` in a follow-up hardening migration).
-  - `1` `materialized_view_in_api` (`mv_question_failure_rates`).
-  - `16` `SECURITY DEFINER` RPC functions executable by `anon`/`authenticated` (review and revoke `EXECUTE` from `anon` where not required).
-
----
-
-## 8. GitHub PR #95 CI Status
-
-- **Passing**: `secrets` (Gitleaks), `deps`, `semgrep`, `Python Compile-Check & Curriculum Unit Tests`, `Vercel – jifuno`, `Vercel – jarvis-ai-assistant`.
-- **Pre-existing / External Failures (not introduced by Phase G2)**:
-  - `audit-and-test`: Failed on pre-existing `tests/curriculum/test_validate_grades_3_6.py` importing `DEFAULT_SNAPSHOT` instead of `DEFAULT_INPUT` from `scripts/curriculum/validate_grades_3_6.py`.
-  - `Workers Builds: jifuno`: External Cloudflare Workers build failure.
-
----
-
-## 9. Rollback Procedures
-
-- All Phase G / G2 migrations have paired rollback scripts in `supabase/migrations/rollbacks/` (`20261126000001` through `20261126000005`).
-- `supabase/migrations/rollbacks/20261126000005_payment_transactions_rls_and_admin_roles_rollback.sql` is for **disposable staging snapshots only** — never disable RLS on `payment_transactions` in production.
+| Command | Status | Evidence |
+|---|---|---|
+| `npm run test:payment-security` | **PASS** | **11/11 PASS** (unauth 401, cross-user & invalid ID identical 404, owner minimal fields 200, admin 200, 429 rate limit, staging fail-closed 403, invalid token 403, MerchantRequestID mismatch 403, missing amount FAILED, valid settle + idempotent replay) |
+| `npm run test:task1` | **PASS** | **7/7 PASS** |
+| `npm run test:mpesa-durable` | **PASS** | **4/4 PASS** |
+| `npm run test:phase-g-staging` | **PASS** | **5/5 PASS** |
+| `npm run test:phase-f-audit` | **PASS** | **5/5 PASS** |
+| `npm run test:learner-delivery` | **PASS** | **5/5 PASS** |
+| `npm run test:orchestrator` | **PASS** | **13/13 PASS** |
+| `npm run test:content-review` | **PASS** | **11/11 PASS** |
+| `npm run test:curriculum-inventory` | **PASS** | **5/5 PASS** |
+| `npx tsx test/curriculum-python-runner.test.ts` | **PASS** | **7/7 Python unittest OK** (fixed `DEFAULT_SNAPSHOT` API mismatch in `scripts/curriculum/validate_grades_3_6.py`) |
+| `npm run lint` (`tsc --noEmit`) | **PASS** | **0 errors** |
+| `npm run build` | **PASS** | Legal audit + 8,746-question integrity audit + Vite production build (`dist/`) |
+| `npm run test:staging-roundtrip` | **BLOCKED** | Exit Code 2 — missing local `STAGING_SUPABASE_SERVICE_ROLE_KEY` |
 
 ---
 
-## 10. Remaining Risks & Production Deployment Recommendation
+## 8. CI Remediation & External CI Assessment (PR #95)
 
-- **Recommendation**: **HOLD PRODUCTION DEPLOYMENT** until the single remaining staging blocker is cleared:
+- **`audit-and-test` (FIXED)**: Restored `scripts/curriculum/validate_grades_3_6.py` to its intended tested API (`DEFAULT_SNAPSHOT`, `validate_snapshot`, `--snapshot`, `--report`) matching `docs/curriculum/snapshots/grades-3-6-live-snapshot.json` and `tests/curriculum/test_validate_grades_3_6.py`. Verified locally: **7/7 Python curriculum tests PASS**.
+- **`Workers Builds: jifuno` (EXTERNAL INFRASTRUCTURE)**: Repository has **no** `wrangler.toml` or `wrangler.jsonc`; Jifuno is a Node/Express + Vite app deployed on Vercel (`Vercel – jifuno` = **SUCCESS**). `Workers Builds: jifuno` is an external Cloudflare Workers dashboard integration linked to the GitHub repo and is not caused by Phase G2 code.
+
+---
+
+## 9. Rollback Procedures & Production Deployment Recommendation
+
+- **Rollbacks**: Paired rollback scripts exist for every migration `20261126000001` through `20261126000006` under `supabase/migrations/rollbacks/` (for disposable staging snapshots only).
+- **Production Readiness**: **HOLD PRODUCTION DEPLOYMENT** until the sole remaining blocker is cleared:
   1. Populate gitignored `.env.staging.local` with `STAGING_SUPABASE_URL`, `STAGING_SUPABASE_ANON_KEY`, and `STAGING_SUPABASE_SERVICE_ROLE_KEY` for `hmbpethyexejjvvizqpo`, and run `npm run test:staging-roundtrip`.
-  2. Before production launch, also address the defense-in-depth findings: add caller ownership auth to `GET /api/payments/status/:checkoutRequestId`, pin `search_path` on `enforce_content_review_governance` / `block_immutable_governance_mutation`, and fix the pre-existing `DEFAULT_SNAPSHOT` import in `tests/curriculum/test_validate_grades_3_6.py` so `audit-and-test` turns green on `main`.
-  3. After staging validation is complete, explicitly authorize whether to pause `jifuno-staging` and reactivate `daypilot` (`vqpdyrihgnfkfgpotaes`).
+  2. Verify PR #95 `audit-and-test` CI turns green after this push, then approve merge of PR #95.
+  3. Confirm whether to pause `jifuno-staging` and reactivate `daypilot` (`vqpdyrihgnfkfgpotaes`) after staging validation completes.

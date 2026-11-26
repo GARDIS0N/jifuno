@@ -141,3 +141,13 @@ export const tutorChatLimiter = createRateLimiter({
   max: 20,
   message: 'Pole! You are sending messages too quickly. Please take a moment to read Mwalimu Rafiki\'s guidance.'
 });
+
+/**
+ * Payment status polling limiter: 30 requests per minute per authenticated user / IP
+ * Preserves legitimate STK Push status polling (every 2-3s) while throttling checkout ID enumeration.
+ */
+export const paymentStatusRateLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 30,
+  message: 'Too many payment status checks. Please wait a moment before polling again.'
+});
