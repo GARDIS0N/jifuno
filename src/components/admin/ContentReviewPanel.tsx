@@ -36,14 +36,22 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
   } | null>(null);
   const [detailTab, setDetailTab] = useState<'PREVIEW' | 'QUALITY' | 'VERSIONS' | 'AUDIT'>('PREVIEW');
 
-  // Filters
+  // 10 Filters
   const [gradeFilter, setGradeFilter] = useState('ALL');
   const [areaFilter, setAreaFilter] = useState('ALL');
   const [strandFilter, setStrandFilter] = useState('ALL');
   const [subStrandFilter, setSubStrandFilter] = useState('ALL');
+  const [topicFilter, setTopicFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [typeFilter, setTypeFilter] = useState<string>('ALL');
+  const [difficultyFilter, setDifficultyFilter] = useState<string>('ALL');
+  const [scopeFilter, setScopeFilter] = useState<string>('ALL');
+  const [qaFilter, setQaFilter] = useState<string>('ALL');
   const [search, setSearch] = useState('');
+
+  // Bulk selection + explicit confirmation modal
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [showBulkConfirm, setShowBulkConfirm] = useState(false);
 
   // Action modals / forms
   const [loading, setLoading] = useState(true);
@@ -116,6 +124,40 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
   const canReview = actor?.role === 'super_admin' || actor?.role === 'content_admin';
   const canPublish = actor?.role === 'super_admin' || (actor?.role === 'content_admin' && actor?.canPublishContent);
   const isSuperAdmin = actor?.role === 'super_admin';
+
+  // Apply client-side facets for Topic/Lesson, Difficulty, Curriculum Verification, and QA Check Status
+  const topicOptions = Array.from(new Set(items.map(i => i.topicId))).sort();
+  const filteredItems = items.filter(item => {
+    if (topicFilter !== 'ALL' && item.topicId !== topicFilter) return false;
+    if (difficultyFilter !== 'ALL' && item.difficulty !== difficultyFilter) return false;
+    if (scopeFilter !== 'ALL' && item.scopeStatus !== scopeFilter) return false;
+    if (qaFilter === 'PASS' && !item.qualityChecks.checks_passed) return false;
+    if (qaFilter === 'FAIL' && item.qualityChecks.checks_passed) return false;
+    return true;
+  });
+
+  const toggleSelectItem = (id: string) => {
+    setSelectedIds(prev => (prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]));
+  };
+
+  const handleBulkApproveConfirm = async () => {
+    if (selectedIds.length === 0) return;
+    setBusy(true);
+    setErrorMsg(null);
+    const res = await adminService.bulkApproveContentReviewItems(selectedIds, true);
+    setBusy(false);
+    setShowBulkConfirm(false);
+    if (res.error) {
+      setErrorMsg(res.error.message);
+    } else {
+      setSelectedIds([]);
+      onToast?.(
+        `Bulk approved ${res.approvedIds.length} item(s).${res.blocked.length > 0 ? ` ${res.blocked.length} blocked by QA/status.` : ''}`
+      );
+      await loadAll();
+      if (selectedId) await loadDetail(selectedId);
+    }
+  };
 
   const refreshAfterMutation = async (itemId: string, toastMsg: string) => {
     onToast?.(toastMsg);
@@ -267,90 +309,96 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
         </div>
       )}
 
-      {/* B. Filter Bar */}
-      <div className="bg-app-card border border-app-line rounded-2xl p-3 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
-        <select
-          aria-label="Filter by grade"
-          value={gradeFilter}
-          onChange={e => setGradeFilter(e.target.value)}
-          className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text"
-        >
-          <option value="ALL">All Grades</option>
-          {(overview?.facets.grades || []).map(g => (
-            <option key={g} value={g}>{g}</option>
-          ))}
-        </select>
-
-        <select
-          aria-label="Filter by learning area"
-          value={areaFilter}
-          onChange={e => setAreaFilter(e.target.value)}
-          className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text"
-        >
-          <option value="ALL">All Learning Areas</option>
-          {(overview?.facets.learningAreas || []).map(a => (
-            <option key={a} value={a}>{a}</option>
-          ))}
-        </select>
-
-        <select
-          aria-label="Filter by strand"
-          value={strandFilter}
-          onChange={e => setStrandFilter(e.target.value)}
-          className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text"
-        >
-          <option value="ALL">All Strands</option>
-          {(overview?.facets.strands || []).map(s => (
-            <option key={s} value={s}>{s}</option>
-          ))}
-        </select>
-
-        <select
-          aria-label="Filter by sub-strand"
-          value={subStrandFilter}
-          onChange={e => setSubStrandFilter(e.target.value)}
-          className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text"
-        >
-          <option value="ALL">All Sub-Strands</option>
-          {(overview?.facets.subStrands || []).map(ss => (
-            <option key={ss} value={ss}>{ss}</option>
-          ))}
-        </select>
-
-        <select
-          aria-label="Filter by status"
-          value={statusFilter}
-          onChange={e => setStatusFilter(e.target.value)}
-          className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text"
-        >
-          <option value="ALL">All Statuses</option>
-          <option value="DRAFT">DRAFT</option>
-          <option value="PENDING_ADMIN_REVIEW">PENDING_ADMIN_REVIEW</option>
-          <option value="REVISION_REQUIRED">REVISION_REQUIRED</option>
-          <option value="REJECTED">REJECTED</option>
-          <option value="APPROVED">APPROVED</option>
-          <option value="PUBLISHED">PUBLISHED</option>
-          <option value="ARCHIVED">ARCHIVED</option>
-        </select>
-
-        <select
-          aria-label="Filter by item type"
-          value={typeFilter}
-          onChange={e => setTypeFilter(e.target.value)}
-          className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text"
-        >
-          <option value="ALL">Lessons &amp; Questions</option>
-          <option value="LESSON">Lessons Only</option>
-          <option value="QUESTION">Questions Only</option>
-        </select>
-
-        <input
-          type="text"
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-          placeholder="Search id, topic, text..."
-          className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs text-app-text"
-        />
+      {/* B. 10-Facet Filter Bar + Bulk Approval Bar */}
+      <div className="bg-app-card border border-app-line rounded-2xl p-3 space-y-2.5">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
+          <select aria-label="Filter by grade" value={gradeFilter} onChange={e => setGradeFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">1. All Grades</option>
+            {(overview?.facets.grades || []).map(g => <option key={g} value={g}>{g}</option>)}
+          </select>
+          <select aria-label="Filter by learning area" value={areaFilter} onChange={e => setAreaFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">2. All Learning Areas</option>
+            {(overview?.facets.learningAreas || []).map(a => <option key={a} value={a}>{a}</option>)}
+          </select>
+          <select aria-label="Filter by strand" value={strandFilter} onChange={e => setStrandFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">3. All Strands</option>
+            {(overview?.facets.strands || []).map(s => <option key={s} value={s}>{s}</option>)}
+          </select>
+          <select aria-label="Filter by sub-strand" value={subStrandFilter} onChange={e => setSubStrandFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">4. All Sub-Strands</option>
+            {(overview?.facets.subStrands || []).map(ss => <option key={ss} value={ss}>{ss}</option>)}
+          </select>
+          <select aria-label="Filter by lesson or topic" value={topicFilter} onChange={e => setTopicFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">5. All Topics / Lessons</option>
+            {topicOptions.map(t => <option key={t} value={t}>{t}</option>)}
+          </select>
+          <select aria-label="Filter by item type" value={typeFilter} onChange={e => setTypeFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">6. Lessons &amp; Questions</option>
+            <option value="LESSON">Lessons Only</option>
+            <option value="QUESTION">Questions Only</option>
+          </select>
+          <select aria-label="Filter by difficulty" value={difficultyFilter} onChange={e => setDifficultyFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">7. All Difficulties</option>
+            <option value="CORE">CORE (Lessons)</option>
+            <option value="EASY">EASY</option>
+            <option value="MEDIUM">MEDIUM</option>
+            <option value="HARD">HARD</option>
+            <option value="CHALLENGING">CHALLENGING</option>
+          </select>
+          <select aria-label="Filter by curriculum verification" value={scopeFilter} onChange={e => setScopeFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">8. All Verification Statuses</option>
+            <option value="CROSS_REFERENCED_SCOPE">Cross-Referenced Scope</option>
+            <option value="UNVERIFIED">UNVERIFIED</option>
+          </select>
+          <select aria-label="Filter by QA check status" value={qaFilter} onChange={e => setQaFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">9. All QA Check Statuses</option>
+            <option value="PASS">QA Passed</option>
+            <option value="FAIL">QA Failed</option>
+          </select>
+          <select aria-label="Filter by approval status" value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs font-semibold text-app-text">
+            <option value="ALL">10. All Approval Statuses</option>
+            <option value="DRAFT">DRAFT</option>
+            <option value="PENDING_ADMIN_REVIEW">PENDING_ADMIN_REVIEW</option>
+            <option value="REVISION_REQUIRED">REVISION_REQUIRED</option>
+            <option value="REJECTED">REJECTED</option>
+            <option value="APPROVED">APPROVED</option>
+            <option value="PUBLISHED">PUBLISHED</option>
+            <option value="ARCHIVED">ARCHIVED</option>
+          </select>
+          <input
+            type="text"
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            placeholder="Search id, topic, text..."
+            className="col-span-2 bg-app-surface border border-app-line rounded-lg px-2.5 py-1.5 text-xs text-app-text"
+          />
+        </div>
+        {canReview && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-app-line text-xs">
+            <span className="text-app-text-muted">
+              Selected for bulk review: <strong className="text-app-text">{selectedIds.length}</strong> item(s)
+            </span>
+            <div className="flex gap-2">
+              {selectedIds.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedIds([])}
+                  className="px-2.5 py-1 rounded-lg bg-app-surface border border-app-line text-app-text font-semibold cursor-pointer"
+                >
+                  Clear Selection
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={busy || selectedIds.length === 0}
+                onClick={() => setShowBulkConfirm(true)}
+                className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 cursor-pointer disabled:opacity-40"
+              >
+                Bulk Approve Selected ({selectedIds.length})
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Main Split View: Queue List + Inspector */}
@@ -358,43 +406,57 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
         {/* Left Queue */}
         <div className="lg:col-span-4 bg-app-card border border-app-line rounded-2xl p-3 space-y-2 max-h-[680px] overflow-y-auto">
           <div className="flex items-center justify-between text-xs font-bold text-app-text-muted px-1">
-            <span>Queue ({items.length})</span>
+            <span>Queue ({filteredItems.length})</span>
             {loading && <span>Loading...</span>}
           </div>
-          {items.length === 0 && !loading && (
+          {filteredItems.length === 0 && !loading && (
             <div className="text-xs text-app-text-muted p-4 text-center">No content items match your filters.</div>
           )}
-          {items.map(item => {
+          {filteredItems.map(item => {
             const active = item.id === selectedId;
+            const checked = selectedIds.includes(item.id);
             return (
-              <button
+              <div
                 key={item.id}
-                type="button"
-                onClick={() => setSelectedId(item.id)}
-                className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                className={`w-full text-left p-3 rounded-xl border transition-all flex items-start gap-2 ${
                   active
                     ? 'border-app-primary bg-app-primary/10'
                     : 'border-app-line bg-app-surface hover:border-app-primary/50'
                 }`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-black uppercase text-app-text-muted">
-                    {item.itemType} · v{item.currentVersion} · {item.difficulty}
-                  </span>
-                  <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${STATUS_BADGE[item.status]}`}>
-                    {item.status}
-                  </span>
-                </div>
-                <div className="text-xs font-bold text-app-text mt-1 line-clamp-2">
-                  {item.itemType === 'LESSON' ? item.content.title : item.content.prompt}
-                </div>
-                <div className="flex items-center justify-between text-[10px] text-app-text-muted mt-1.5">
-                  <span>{item.gradeId} · {item.strand}</span>
-                  <span className={item.scopeStatus === 'UNVERIFIED' ? 'text-purple-600 font-bold' : ''}>
-                    {item.scopeStatus}
-                  </span>
-                </div>
-              </button>
+                {canReview && (
+                  <input
+                    type="checkbox"
+                    aria-label={`Select ${item.id}`}
+                    checked={checked}
+                    onChange={() => toggleSelectItem(item.id)}
+                    className="mt-1 cursor-pointer"
+                  />
+                )}
+                <button
+                  type="button"
+                  onClick={() => setSelectedId(item.id)}
+                  className="flex-1 text-left cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-black uppercase text-app-text-muted">
+                      {item.itemType} · v{item.currentVersion} · {item.difficulty}
+                    </span>
+                    <span className={`text-[10px] font-black px-2 py-0.5 rounded-full ${STATUS_BADGE[item.status]}`}>
+                      {item.status}
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-app-text mt-1 line-clamp-2">
+                    {item.itemType === 'LESSON' ? item.content.title : item.content.prompt}
+                  </div>
+                  <div className="flex items-center justify-between text-[10px] text-app-text-muted mt-1.5">
+                    <span>{item.gradeId} · {item.strand}</span>
+                    <span className={item.scopeStatus === 'UNVERIFIED' ? 'text-purple-600 font-bold' : ''}>
+                      {item.scopeStatus}
+                    </span>
+                  </div>
+                </button>
+              </div>
             );
           })}
         </div>
@@ -879,6 +941,36 @@ export const ContentReviewPanel: React.FC<ContentReviewPanelProps> = ({ onToast 
               </button>
             </div>
           </form>
+        </div>
+      )}
+      {/* Explicit Bulk Approval Confirmation Modal */}
+      {showBulkConfirm && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="bg-app-card border border-app-line rounded-2xl p-5 w-full max-w-md space-y-3 shadow-xl">
+            <h3 className="text-sm font-black text-app-text">Confirm Bulk Approval</h3>
+            <p className="text-xs text-app-text-muted">
+              You are about to approve <strong className="text-app-text">{selectedIds.length}</strong> selected item(s).
+              Items that failed automated QA or are not in <code>PENDING_ADMIN_REVIEW</code> will be skipped automatically.
+              Nothing will be published — publication remains a separate admin action.
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setShowBulkConfirm(false)}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-app-surface border border-app-line text-app-text cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handleBulkApproveConfirm}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer disabled:opacity-50"
+              >
+                {busy ? 'Approving...' : 'Confirm Bulk Approve'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>
