@@ -23,6 +23,7 @@
     "test:email-links": "tsx test/email-links-and-return-to.test.ts",
     "test:content-review": "tsx test/admin-content-review.test.ts",
     "test:curriculum-inventory": "tsx test/curriculum-inventory.test.ts",
+    "test:orchestrator": "tsx test/generation-orchestrator.test.ts",
     "test:contrast": "tsx test/contrast-tokens.test.ts",
     "test:no-new-emoji": "tsx test/no-new-emoji.test.ts",
     "test:level-check-feedback": "tsx test/level-check-feedback.test.ts",

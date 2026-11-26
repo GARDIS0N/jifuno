@@ -60,6 +60,7 @@ import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 import { createContentReviewRouter } from './contentReviewRouter.js';
+import { createGenerationOrchestratorRouter } from './generationOrchestratorRouter.js';
 
 // Internal errors are logged for operators and never echoed to callers. A raw message can carry
 // database, provider or file-system details that ordinary users should not see.
@@ -87,6 +88,8 @@ apiRouter.use(authMiddleware);
 
 // Admin-Led Content Review & Approval governance routes (strict server-side RBAC)
 apiRouter.use('/admin/content-review', createContentReviewRouter());
+// Phase C: Production-Grade Curriculum Generation Orchestrator routes (admin-only)
+apiRouter.use('/admin/generation-jobs', createGenerationOrchestratorRouter());
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
