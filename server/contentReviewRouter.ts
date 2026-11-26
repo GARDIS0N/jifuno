@@ -123,6 +123,18 @@ export function createContentReviewRouter(service: ContentReviewService = conten
     return res.json({ success: true, item: result.data });
   });
 
+  // POST /api/admin/content-review/bulk-approve (requires explicit admin confirmation)
+  router.post('/bulk-approve', (req: Request, res: Response) => {
+    const actor = requireContentReviewCapability(req, res, 'REVIEW');
+    if (!actor) return;
+    const { itemIds, confirmBulkApproval, note } = req.body || {};
+    const result = service.bulkApproveItems(itemIds, actor, confirmBulkApproval === true, note);
+    if (!result.ok) {
+      return res.status(result.statusCode).json({ error: result.error });
+    }
+    return res.json({ success: true, ...result.data });
+  });
+
   // POST /api/admin/content-review/items/:id/reject
   router.post('/items/:id/reject', (req: Request, res: Response) => {
     const actor = requireContentReviewCapability(req, res, 'REVIEW');

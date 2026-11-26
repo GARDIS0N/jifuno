@@ -423,6 +423,36 @@ async function main() {
     assert.ok(!/CREATE POLICY .* ON public\.content_review_audit_logs\s+FOR (UPDATE|DELETE)/i.test(sql));
   });
 
+  await runTest('11. Bulk approval requires explicit admin confirmation, blocks failed items, and never auto-publishes', async () => {
+    const service = makeFreshService();
+    service.registerIngestedItem(makeSampleQuestion({ id: 'q-bulk-1' }), SUPER_ADMIN, true);
+    service.registerIngestedItem(
+      makeSampleQuestion({
+        id: 'q-bulk-failed',
+        qualityChecks: { ...makeSampleQuestion().qualityChecks, checks_passed: false, failure_reasons: ['MATH_FAIL'] }
+      }),
+      SUPER_ADMIN,
+      true
+    );
+
+    const appSuper = buildTestApp(service, { userRole: 'ADMIN', adminRole: 'super_admin', canPublishContent: true });
+    const unconfirmed = await requestRouter(appSuper, 'POST', '/api/admin/content-review/bulk-approve', {
+      itemIds: ['q-bulk-1'],
+      confirmBulkApproval: false
+    });
+    assert.equal(unconfirmed.status, 400);
+
+    const confirmed = await requestRouter(appSuper, 'POST', '/api/admin/content-review/bulk-approve', {
+      itemIds: ['q-bulk-1', 'q-bulk-failed'],
+      confirmBulkApproval: true
+    });
+    assert.equal(confirmed.status, 200);
+    assert.deepEqual(confirmed.json.approvedIds, ['q-bulk-1']);
+    assert.equal(confirmed.json.blocked.length, 1);
+    assert.equal(confirmed.json.blocked[0].id, 'q-bulk-failed');
+    assert.equal(service.getItemDetail('q-bulk-1')!.item.status, 'APPROVED');
+  });
+
   console.log(`\nResult: ${passed} passed, ${failed} failed`);
   if (failed > 0) process.exit(1);
 }
