@@ -795,6 +795,47 @@ export class ContentReviewService {
     return { ok: true, statusCode: 200, data: deepClone(item) };
   }
 
+  /**
+   * Bulk approval with mandatory explicit administrator confirmation.
+   * Every item is still validated individually (checks_passed, PENDING_ADMIN_REVIEW)
+   * and audited individually. Never auto-publishes.
+   */
+  public bulkApproveItems(
+    itemIds: string[],
+    actor: ContentReviewActor,
+    confirmedExplicitly: boolean,
+    note?: string
+  ): ServiceResult<{ approvedIds: string[]; blocked: Array<{ id: string; reason: string }> }> {
+    const perm = canPerformContentReviewAction(actor, 'REVIEW');
+    if (!perm.allowed) return { ok: false, statusCode: perm.statusCode, error: perm.reason };
+
+    if (confirmedExplicitly !== true) {
+      return {
+        ok: false,
+        statusCode: 400,
+        error: 'Explicit administrator confirmation (confirmBulkApproval: true) is required for bulk approval.'
+      };
+    }
+
+    if (!Array.isArray(itemIds) || itemIds.length === 0) {
+      return { ok: false, statusCode: 400, error: 'At least one itemId is required for bulk approval.' };
+    }
+
+    const approvedIds: string[] = [];
+    const blocked: Array<{ id: string; reason: string }> = [];
+
+    for (const id of itemIds) {
+      const res = this.approveItem(id, actor, note || 'Bulk approved with explicit admin confirmation');
+      if (res.ok) {
+        approvedIds.push(id);
+      } else {
+        blocked.push({ id, reason: res.error || 'Blocked' });
+      }
+    }
+
+    return { ok: true, statusCode: 200, data: { approvedIds, blocked } };
+  }
+
   public rejectItem(
     id: string,
     actor: ContentReviewActor,
