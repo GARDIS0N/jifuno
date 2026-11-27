@@ -811,7 +811,7 @@ const LESSON_SPECS = {
   '3.6': {
     title: 'Measuring Temperature in Degrees Celsius and Kelvin',
     kenyanContext: 'Comparing Mombasa coastal warmth (~30 °C) with Limuru morning chill (~12 °C) and science lab Kelvin scales.',
-    explanation: 'Temperature measures how hot or cold something is. The Kelvin (K) scale starts at absolute zero: K = °C + 273, and °C = K - 273.',
+    explanation: 'Temperature measures how hot or cold something is. In Grade 7 CBC, we convert between degrees Celsius (°C) and Kelvin (K) using the standard formula K = °C + 273 and °C = K − 273.',
     workedExample: { problem: 'Nairobi afternoon temperature is 25 °C. Convert this to Kelvin.', steps: ['Use K = °C + 273.', 'K = 25 + 273 = 298 K.'], answer: '298 K' },
     activity: 'Record morning and afternoon school temperatures for 5 days in both °C and K.',
     questions: [
@@ -870,6 +870,14 @@ const LESSON_SPECS = {
   }
 };
 
+function formatGrade7MathNotation(text) {
+  return String(text)
+    .replace(/\^2/g, '²')
+    .replace(/\^3/g, '³')
+    .replace(/<=/g, '≤')
+    .replace(/>=/g, '≥');
+}
+
 const allDrafts = [];
 for (const strand of STRANDS) {
   for (const ss of strand.subStrands) {
@@ -910,23 +918,39 @@ for (const strand of STRANDS) {
       },
       lesson: {
         title: spec.title,
-        learningObjective: `Master ${ss.subStrandTitle} (${ss.specificLearningOutcomes[0]})`,
-        kenyanContext: spec.kenyanContext,
-        explanation: spec.explanation,
-        workedExamples: [spec.workedExample],
-        interactiveActivities: [{ type: 'GUIDED_EXPLORATION', instructions: spec.activity }],
+        learningObjective: `By the end of this lesson on ${ss.subStrandTitle}, you will be able to apply ${spec.title.toLowerCase()} to solve real-life Kenyan problems.`,
+        prerequisites: [
+          `Foundational Grade 6 ${strand.strandTitle} skills`,
+          'Basic arithmetic operations with whole numbers'
+        ],
+        kenyanContext: formatGrade7MathNotation(spec.kenyanContext),
+        explanation: formatGrade7MathNotation(spec.explanation),
+        workedExamples: [
+          {
+            problem: formatGrade7MathNotation(spec.workedExample.problem),
+            steps: spec.workedExample.steps.map(formatGrade7MathNotation),
+            answer: formatGrade7MathNotation(spec.workedExample.answer)
+          }
+        ],
+        interactiveActivities: [
+          {
+            type: 'GUIDED_EXPLORATION',
+            instructions: formatGrade7MathNotation(spec.activity),
+            mobileFriendlyTip: 'No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work.'
+          }
+        ],
         practiceQuestions: spec.questions.map((q, idx) => ({
           id: `pilot-g7-math-${slug}-q${idx + 1}`,
           difficulty: q.difficulty,
           type: 'MULTIPLE_CHOICE',
-          prompt: q.prompt,
-          options: q.options,
-          correctAnswer: q.correctAnswer,
-          explanation: q.explanation
+          prompt: formatGrade7MathNotation(q.prompt),
+          options: q.options.map(formatGrade7MathNotation),
+          correctAnswer: formatGrade7MathNotation(q.correctAnswer),
+          explanation: formatGrade7MathNotation(q.explanation)
         })),
         outcomeMappings: ss.specificLearningOutcomes.map((o, i) => ({
           outcomeCode: `${ss.subStrandNumber}.${String.fromCharCode(97 + i)}`,
-          summary: o,
+          summary: formatGrade7MathNotation(o),
           printedPages,
           viewerPages
         }))

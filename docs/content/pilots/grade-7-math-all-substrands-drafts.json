@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-27T10:52:06.663Z",
+  "generatedAt": "2026-11-27T11:48:35.299Z",
   "gradeId": "grade-7",
   "learningArea": "Mathematics",
   "totalLessons": 18,
@@ -45,7 +45,11 @@
       },
       "lesson": {
         "title": "Big Numbers in Action: Place Value, Total Value & Rounding up to Hundreds of Millions",
-        "learningObjective": "Master Whole Numbers (Use place value and total value of digits up to hundreds of millions in real-life contexts.)",
+        "learningObjective": "By the end of this lesson on Whole Numbers, you will be able to apply big numbers in action: place value, total value & rounding up to hundreds of millions to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Numbers skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Kenya National Bureau of Statistics population (~52,000,000) and county clean-water budgets in KES.",
         "explanation": "Large Kenyan figures sit in nine place-value columns from Ones up to Hundred Millions. Place value names the column, while total value equals the digit multiplied by its column value.",
         "workedExamples": [
@@ -62,7 +66,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Build a 9-column Kenyan census place-value chart and write a practice dummy cheque in words for KES 2,450,750."
+            "instructions": "Build a 9-column Kenyan census place-value chart and write a practice dummy cheque in words for KES 2,450,750.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -236,16 +241,20 @@
       },
       "lesson": {
         "title": "Factor Trees, Divisibility Rules, GCD & LCM in Everyday Planning",
-        "learningObjective": "Master Factors (Test divisibility of numbers by 2, 3, 4, 5, 6, 8, 9, 10, and 11 across contexts.)",
+        "learningObjective": "By the end of this lesson on Factors, you will be able to apply factor trees, divisibility rules, gcd & lcm in everyday planning to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Numbers skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Packing Nakuru farm produce into equal crates (GCD) and coordinating matatu departure schedules (LCM).",
         "explanation": "Divisibility tests quickly tell whether a number divides evenly without long division. Prime factorisation breaks composite numbers into prime building blocks used to compute GCD and LCM.",
         "workedExamples": [
           {
             "problem": "Find the GCD and LCM of 24 and 36 using prime factors.",
             "steps": [
-              "24 = 2^3 × 3 and 36 = 2^2 × 3^2.",
-              "GCD takes lowest common powers: 2^2 × 3 = 12.",
-              "LCM takes highest powers: 2^3 × 3^2 = 72."
+              "24 = 2³ × 3 and 36 = 2² × 3².",
+              "GCD takes lowest common powers: 2² × 3 = 12.",
+              "LCM takes highest powers: 2³ × 3² = 72."
             ],
             "answer": "GCD = 12, LCM = 72"
           }
@@ -253,7 +262,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Draw factor trees for 48 and 60 to find the largest equal crate size for packing avocados."
+            "instructions": "Draw factor trees for 48 and 60 to find the largest equal crate size for packing avocados.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -278,12 +288,12 @@
             "prompt": "Express 60 as a product of its prime factors.",
             "options": [
               "2 × 3 × 10",
-              "2^2 × 3 × 5",
+              "2² × 3 × 5",
               "4 × 15",
-              "2 × 3^2 × 5"
+              "2 × 3² × 5"
             ],
-            "correctAnswer": "2^2 × 3 × 5",
-            "explanation": "60 = 4 × 15 = 2 × 2 × 3 × 5 = 2^2 × 3 × 5."
+            "correctAnswer": "2² × 3 × 5",
+            "explanation": "60 = 4 × 15 = 2 × 2 × 3 × 5 = 2² × 3 × 5."
           },
           {
             "id": "pilot-g7-math-1-2-q3",
@@ -403,7 +413,11 @@
       },
       "lesson": {
         "title": "Mastering Fraction Operations, Reciprocals & Fraction Sequences",
-        "learningObjective": "Master Fractions (Compare fractions in varied contexts.)",
+        "learningObjective": "By the end of this lesson on Fractions, you will be able to apply mastering fraction operations, reciprocals & fraction sequences to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Numbers skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Measuring dairy feed rations and subdividing family shamba plots in Rift Valley.",
         "explanation": "Fractions represent equal parts of a whole. To divide by a fraction, multiply by its reciprocal (flipping numerator and denominator).",
         "workedExamples": [
@@ -420,7 +434,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Use paper fraction strips to compare 2/3, 3/4, and 5/6, then design a 4-term fraction sequence puzzle."
+            "instructions": "Use paper fraction strips to compare 2/3, 3/4, and 5/6, then design a 4-term fraction sequence puzzle.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -630,7 +645,11 @@
       },
       "lesson": {
         "title": "Decimal Place Value, Multiplication & Division in Science and Shopping",
-        "learningObjective": "Master Decimals (Identify place value and total value of digits in decimals in real-life contexts.)",
+        "learningObjective": "By the end of this lesson on Decimals, you will be able to apply decimal place value, multiplication & division in science and shopping to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Numbers skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Weighing tea leaves in Kericho and calculating petrol costs per litre in KES.",
         "explanation": "Digits after the decimal point represent tenths, hundredths, and thousandths. When multiplying decimals, count total decimal places; when dividing by a decimal, shift both decimal points equally.",
         "workedExamples": [
@@ -647,7 +666,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Build a decimal place-value slider card and compute unit prices from supermarket receipts."
+            "instructions": "Build a decimal place-value slider card and compute unit prices from supermarket receipts.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -785,7 +805,11 @@
       },
       "lesson": {
         "title": "Squares and Square Roots of Whole Numbers, Fractions & Decimals",
-        "learningObjective": "Master Squares and Square Roots (Determine squares of whole numbers, fractions, and decimals by multiplication.)",
+        "learningObjective": "By the end of this lesson on Squares and Square Roots, you will be able to apply squares and square roots of whole numbers, fractions & decimals to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Numbers skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Tiling square classroom floors and laying out square kitchen gardens.",
         "explanation": "Squaring a number multiplies it by itself (n × n). Finding a square root reverses squaring to find the side length of a square with a given area.",
         "workedExamples": [
@@ -802,7 +826,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Draw 4×4 and 6×6 grids on squared paper and use prime factorisation to find the square root of 144."
+            "instructions": "Draw 4×4 and 6×6 grids on squared paper and use prime factorisation to find the square root of 144.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -838,7 +863,7 @@
             "id": "pilot-g7-math-1-5-q3",
             "difficulty": "CHALLENGE",
             "type": "MULTIPLE_CHOICE",
-            "prompt": "A square garden has an area of 6.25 m^2. What is the length of one side?",
+            "prompt": "A square garden has an area of 6.25 m². What is the length of one side?",
             "options": [
               "2.25 m",
               "2.5 m",
@@ -928,7 +953,11 @@
       },
       "lesson": {
         "title": "Forming and Simplifying Algebraic Expressions from Real Life",
-        "learningObjective": "Master Algebraic Expressions (Form algebraic expressions from real-life situations.)",
+        "learningObjective": "By the end of this lesson on Algebraic Expressions, you will be able to apply forming and simplifying algebraic expressions from real life to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Algebra skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Grouping mangoes, oranges, and avocados sold at Wakulima Market using letter symbols.",
         "explanation": "Algebra uses letters (variables) to represent unknown quantities. Like terms have the exact same variable and can be combined by adding or subtracting their coefficients.",
         "workedExamples": [
@@ -944,7 +973,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Sort classroom supplies into groups, assign each type a letter, and write a simplified total expression."
+            "instructions": "Sort classroom supplies into groups, assign each type a letter, and write a simplified total expression.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -1082,7 +1112,11 @@
       },
       "lesson": {
         "title": "Forming and Solving Linear Equations in One Unknown",
-        "learningObjective": "Master Linear Equations (Form linear equations in one unknown.)",
+        "learningObjective": "By the end of this lesson on Linear Equations, you will be able to apply forming and solving linear equations in one unknown to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Algebra skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Balancing maize-flour weights on a market beam scale and splitting bus fares fairly.",
         "explanation": "A linear equation is like a balanced scale: whatever operation you apply to one side (adding, subtracting, multiplying, or dividing), you must apply to the other side to isolate the unknown.",
         "workedExamples": [
@@ -1098,7 +1132,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Role-play a market balance scale with a mystery packet weight and solve the equation together."
+            "instructions": "Role-play a market balance scale with a mystery packet weight and solve the equation together.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -1236,24 +1271,29 @@
       },
       "lesson": {
         "title": "Simple & Compound Linear Inequalities on a Number Line",
-        "learningObjective": "Master Linear Inequalities (Apply inequality symbols to inequality statements.)",
+        "learningObjective": "By the end of this lesson on Linear Inequalities, you will be able to apply simple & compound linear inequalities on a number line to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Algebra skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Checking class capacity limits and highway speed ranges in Kenya.",
-        "explanation": "Inequalities compare values using <, >, <=, and >=. On a number line, an open circle shows a strict inequality (< or >) while a shaded circle includes the boundary (<= or >=).",
+        "explanation": "Inequalities compare values using <, >, ≤, and ≥. On a number line, an open circle shows a strict inequality (< or >) while a shaded circle includes the boundary (≤ or ≥).",
         "workedExamples": [
           {
             "problem": "Write and describe the compound inequality for a speed s that is at least 30 km/h and less than 50 km/h.",
             "steps": [
-              "\"At least 30\" means s >= 30 (shaded circle at 30).",
+              "\"At least 30\" means s ≥ 30 (shaded circle at 30).",
               "\"Less than 50\" means s < 50 (open circle at 50).",
-              "Combine: 30 <= s < 50."
+              "Combine: 30 ≤ s < 50."
             ],
-            "answer": "30 <= s < 50"
+            "answer": "30 ≤ s < 50"
           }
         ],
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Draw number lines for classroom rules (e.g., 15 < learners <= 45) using open and shaded circles."
+            "instructions": "Draw number lines for classroom rules (e.g., 15 < learners ≤ 45) using open and shaded circles.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -1265,11 +1305,11 @@
             "options": [
               "<",
               ">",
-              "<=",
-              ">="
+              "≤",
+              "≥"
             ],
-            "correctAnswer": ">=",
-            "explanation": ">= means greater than or equal to."
+            "correctAnswer": "≥",
+            "explanation": "≥ means greater than or equal to."
           },
           {
             "id": "pilot-g7-math-2-3-q2",
@@ -1277,9 +1317,9 @@
             "type": "MULTIPLE_CHOICE",
             "prompt": "Which inequality represents \"a number x is strictly between 4 and 10\"?",
             "options": [
-              "4 <= x <= 10",
+              "4 ≤ x ≤ 10",
               "4 < x < 10",
-              "4 < x <= 10",
+              "4 < x ≤ 10",
               "x > 10"
             ],
             "correctAnswer": "4 < x < 10",
@@ -1289,7 +1329,7 @@
             "id": "pilot-g7-math-2-3-q3",
             "difficulty": "CHALLENGE",
             "type": "MULTIPLE_CHOICE",
-            "prompt": "On a number line for -2 <= x < 5, which circle types are used at -2 and 5?",
+            "prompt": "On a number line for -2 ≤ x < 5, which circle types are used at -2 and 5?",
             "options": [
               "Open at -2, open at 5",
               "Shaded at -2, open at 5",
@@ -1415,14 +1455,18 @@
       },
       "lesson": {
         "title": "Discovering and Applying the Pythagorean Relationship",
-        "learningObjective": "Master Pythagorean Relationship (Recognise sides of a right-angled triangle.)",
+        "learningObjective": "By the end of this lesson on Pythagorean Relationship, you will be able to apply discovering and applying the pythagorean relationship to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Measurements skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Safely leaning a ladder against a classroom wall and finding diagonal shortcuts across a football pitch.",
-        "explanation": "In any right-angled triangle, the longest side opposite the right angle is the hypotenuse (c). The Pythagorean relationship states that a^2 + b^2 = c^2.",
+        "explanation": "In any right-angled triangle, the longest side opposite the right angle is the hypotenuse (c). The Pythagorean relationship states that a² + b² = c².",
         "workedExamples": [
           {
             "problem": "A ladder rests 6 m from a wall and reaches 8 m high. Find the ladder length.",
             "steps": [
-              "Use a^2 + b^2 = c^2: 6^2 + 8^2 = c^2.",
+              "Use a² + b² = c²: 6² + 8² = c².",
               "36 + 64 = 100.",
               "c = √100 = 10 m."
             ],
@@ -1432,7 +1476,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Cut unit squares along the 3 cm, 4 cm, and 5 cm sides of a right triangle to verify 9 + 16 = 25."
+            "instructions": "Cut unit squares along the 3 cm, 4 cm, and 5 cm sides of a right triangle to verify 9 + 16 = 25.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -1462,7 +1507,7 @@
               "60 cm"
             ],
             "correctAnswer": "13 cm",
-            "explanation": "5^2 + 12^2 = 25 + 144 = 169; √169 = 13 cm."
+            "explanation": "5² + 12² = 25 + 144 = 169; √169 = 13 cm."
           },
           {
             "id": "pilot-g7-math-3-1-q3",
@@ -1476,7 +1521,7 @@
               "14 m"
             ],
             "correctAnswer": "12 m",
-            "explanation": "Length = √(15^2 - 9^2) = √(225 - 81) = √144 = 12 m."
+            "explanation": "Length = √(15² - 9²) = √(225 - 81) = √144 = 12 m."
           }
         ],
         "outcomeMappings": [
@@ -1570,7 +1615,11 @@
       },
       "lesson": {
         "title": "Units of Length, Perimeter of Combined Shapes & Circle Circumference",
-        "learningObjective": "Master Length (Convert units of length (cm, dm, m, Dm, Hm).)",
+        "learningObjective": "By the end of this lesson on Length, you will be able to apply units of length, perimeter of combined shapes & circle circumference to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Measurements skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Fencing a school compound in metres and measuring bicycle wheel circumference.",
         "explanation": "Metric length units scale by powers of 10 (cm, dm, m, Dm, Hm). Perimeter is the total distance around a shape; for a circle, circumference C = πd = 2πr.",
         "workedExamples": [
@@ -1586,7 +1635,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Measure the diameter and circumference of circular tins with string to verify the ratio C/d ≈ 3.14."
+            "instructions": "Measure the diameter and circumference of circular tins with string to verify the ratio C/d ≈ 3.14.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -1736,23 +1786,28 @@
       },
       "lesson": {
         "title": "Area of Plane Figures, Circles, Borders & Hectares",
-        "learningObjective": "Master Area (Identify the relationship between square metres and hectares.)",
+        "learningObjective": "By the end of this lesson on Area, you will be able to apply area of plane figures, circles, borders & hectares to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Measurements skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Calculating farm sizes in hectares in Uasin Gishu and paving borders around a courtyard.",
-        "explanation": "1 hectare = 10,000 m^2. Key formulas: Parallelogram = b×h, Trapezium = 1/2(a+b)h, Rhombus = 1/2×d1×d2, Circle = πr^2. Combined shapes are solved by splitting or subtracting areas.",
+        "explanation": "1 hectare = 10,000 m². Key formulas: Parallelogram = b×h, Trapezium = 1/2(a+b)h, Rhombus = 1/2×d1×d2, Circle = πr². Combined shapes are solved by splitting or subtracting areas.",
         "workedExamples": [
           {
             "problem": "Find the area of a circle of radius 7 cm (use π = 22/7).",
             "steps": [
-              "Use A = πr^2.",
-              "A = (22/7) × 7 × 7 = 154 cm^2."
+              "Use A = πr².",
+              "A = (22/7) × 7 × 7 = 154 cm²."
             ],
-            "answer": "154 cm^2"
+            "answer": "154 cm²"
           }
         ],
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Cut a paper circle into 8 sectors and rearrange them into an approximate rectangle of length πr and height r."
+            "instructions": "Cut a paper circle into 8 sectors and rearrange them into an approximate rectangle of length πr and height r.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -1762,13 +1817,13 @@
             "type": "MULTIPLE_CHOICE",
             "prompt": "How many square metres are in 2.5 hectares?",
             "options": [
-              "250 m^2",
-              "2,500 m^2",
-              "25,000 m^2",
-              "250,000 m^2"
+              "250 m²",
+              "2,500 m²",
+              "25,000 m²",
+              "250,000 m²"
             ],
-            "correctAnswer": "25,000 m^2",
-            "explanation": "1 ha = 10,000 m^2, so 2.5 ha = 25,000 m^2."
+            "correctAnswer": "25,000 m²",
+            "explanation": "1 ha = 10,000 m², so 2.5 ha = 25,000 m²."
           },
           {
             "id": "pilot-g7-math-3-3-q2",
@@ -1776,13 +1831,13 @@
             "type": "MULTIPLE_CHOICE",
             "prompt": "Find the area of a trapezium with parallel sides 8 cm and 12 cm and height 5 cm.",
             "options": [
-              "40 cm^2",
-              "50 cm^2",
-              "60 cm^2",
-              "100 cm^2"
+              "40 cm²",
+              "50 cm²",
+              "60 cm²",
+              "100 cm²"
             ],
-            "correctAnswer": "50 cm^2",
-            "explanation": "A = 1/2 × (8 + 12) × 5 = 50 cm^2."
+            "correctAnswer": "50 cm²",
+            "explanation": "A = 1/2 × (8 + 12) × 5 = 50 cm²."
           },
           {
             "id": "pilot-g7-math-3-3-q3",
@@ -1790,13 +1845,13 @@
             "type": "MULTIPLE_CHOICE",
             "prompt": "A 10 m by 8 m garden has a 1 m path inside all around it. Find the area of the inner lawn.",
             "options": [
-              "48 m^2",
-              "63 m^2",
-              "80 m^2",
-              "32 m^2"
+              "48 m²",
+              "63 m²",
+              "80 m²",
+              "32 m²"
             ],
-            "correctAnswer": "48 m^2",
-            "explanation": "Inner dimensions are (10-2)=8 m by (8-2)=6 m; 8 × 6 = 48 m^2."
+            "correctAnswer": "48 m²",
+            "explanation": "Inner dimensions are (10-2)=8 m by (8-2)=6 m; 8 × 6 = 48 m²."
           }
         ],
         "outcomeMappings": [
@@ -1902,15 +1957,19 @@
       },
       "lesson": {
         "title": "Volume of Cubes, Cuboids & Cylinders and Container Capacity",
-        "learningObjective": "Master Volume and Capacity (Identify the metre cube (m^3) as a unit of volume.)",
+        "learningObjective": "By the end of this lesson on Volume and Capacity, you will be able to apply volume of cubes, cuboids & cylinders and container capacity to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Measurements skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Calculating rainwater harvesting tank capacity in litres for Kenyan schools.",
-        "explanation": "Volume measures 3D space (1 m^3 = 1,000,000 cm^3). Capacity measures how much liquid a container holds: 1,000 cm^3 = 1 litre and 1 m^3 = 1,000 litres.",
+        "explanation": "Volume measures 3D space (1 m³ = 1,000,000 cm³). Capacity measures how much liquid a container holds: 1,000 cm³ = 1 litre and 1 m³ = 1,000 litres.",
         "workedExamples": [
           {
             "problem": "A rectangular water tank measures 2 m by 1.5 m by 1 m. Find its capacity in litres.",
             "steps": [
-              "Volume = 2 × 1.5 × 1 = 3 m^3.",
-              "Since 1 m^3 = 1,000 litres, capacity = 3 × 1,000 = 3,000 litres."
+              "Volume = 2 × 1.5 × 1 = 3 m³.",
+              "Since 1 m³ = 1,000 litres, capacity = 3 × 1,000 = 3,000 litres."
             ],
             "answer": "3,000 litres"
           }
@@ -1918,7 +1977,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Measure a 500 ml milk packet or water bottle dimensions to verify cm^3 to ml/litre capacity."
+            "instructions": "Measure a 500 ml milk packet or water bottle dimensions to verify cm³ to ml/litre capacity.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -1926,7 +1986,7 @@
             "id": "pilot-g7-math-3-4-q1",
             "difficulty": "FOUNDATION",
             "type": "MULTIPLE_CHOICE",
-            "prompt": "How many litres are equal to 1 m^3?",
+            "prompt": "How many litres are equal to 1 m³?",
             "options": [
               "10 litres",
               "100 litres",
@@ -1934,7 +1994,7 @@
               "10,000 litres"
             ],
             "correctAnswer": "1,000 litres",
-            "explanation": "1 m^3 = 1,000 litres."
+            "explanation": "1 m³ = 1,000 litres."
           },
           {
             "id": "pilot-g7-math-3-4-q2",
@@ -1942,13 +2002,13 @@
             "type": "MULTIPLE_CHOICE",
             "prompt": "Find the volume of a cuboid measuring 5 cm by 4 cm by 3 cm.",
             "options": [
-              "12 cm^3",
-              "24 cm^3",
-              "60 cm^3",
-              "94 cm^3"
+              "12 cm³",
+              "24 cm³",
+              "60 cm³",
+              "94 cm³"
             ],
-            "correctAnswer": "60 cm^3",
-            "explanation": "V = 5 × 4 × 3 = 60 cm^3."
+            "correctAnswer": "60 cm³",
+            "explanation": "V = 5 × 4 × 3 = 60 cm³."
           },
           {
             "id": "pilot-g7-math-3-4-q3",
@@ -1956,19 +2016,19 @@
             "type": "MULTIPLE_CHOICE",
             "prompt": "A cylindrical drum has radius 7 cm and height 10 cm (π = 22/7). Find its volume.",
             "options": [
-              "440 cm^3",
-              "770 cm^3",
-              "1,540 cm^3",
-              "2,200 cm^3"
+              "440 cm³",
+              "770 cm³",
+              "1,540 cm³",
+              "2,200 cm³"
             ],
-            "correctAnswer": "1,540 cm^3",
-            "explanation": "V = πr^2h = (22/7) × 7 × 7 × 10 = 1,540 cm^3."
+            "correctAnswer": "1,540 cm³",
+            "explanation": "V = πr²h = (22/7) × 7 × 7 × 10 = 1,540 cm³."
           }
         ],
         "outcomeMappings": [
           {
             "outcomeCode": "3.4.a",
-            "summary": "Identify the metre cube (m^3) as a unit of volume.",
+            "summary": "Identify the metre cube (m³) as a unit of volume.",
             "printedPages": [
               27,
               28
@@ -1980,7 +2040,7 @@
           },
           {
             "outcomeCode": "3.4.b",
-            "summary": "Convert between m^3 and cm^3.",
+            "summary": "Convert between m³ and cm³.",
             "printedPages": [
               27,
               28
@@ -2004,7 +2064,7 @@
           },
           {
             "outcomeCode": "3.4.d",
-            "summary": "Identify the relationship among cm^3, m^3, and litres.",
+            "summary": "Identify the relationship among cm³, m³, and litres.",
             "printedPages": [
               27,
               28
@@ -2092,7 +2152,11 @@
       },
       "lesson": {
         "title": "Time, Distance & Speed Conversions (km/h and m/s)",
-        "learningObjective": "Master Time, Distance, and Speed (Identify units of time.)",
+        "learningObjective": "By the end of this lesson on Time, Distance, and Speed, you will be able to apply time, distance & speed conversions (km/h and m/s) to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Measurements skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Comparing SGR train speed between Nairobi and Mombasa and obeying 50 km/h urban speed limits.",
         "explanation": "Speed = Distance ÷ Time. To convert km/h to m/s, multiply by 5/18; to convert m/s to km/h, multiply by 18/5.",
         "workedExamples": [
@@ -2108,7 +2172,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Time a 100 m school track sprint and convert the runner’s speed from m/s to km/h."
+            "instructions": "Time a 100 m school track sprint and convert the runner’s speed from m/s to km/h.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -2282,9 +2347,13 @@
       },
       "lesson": {
         "title": "Measuring Temperature in Degrees Celsius and Kelvin",
-        "learningObjective": "Master Temperature (Describe immediate environmental temperature as warm, hot, or cold.)",
+        "learningObjective": "By the end of this lesson on Temperature, you will be able to apply measuring temperature in degrees celsius and kelvin to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Measurements skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Comparing Mombasa coastal warmth (~30 °C) with Limuru morning chill (~12 °C) and science lab Kelvin scales.",
-        "explanation": "Temperature measures how hot or cold something is. The Kelvin (K) scale starts at absolute zero: K = °C + 273, and °C = K - 273.",
+        "explanation": "Temperature measures how hot or cold something is. In Grade 7 CBC, we convert between degrees Celsius (°C) and Kelvin (K) using the standard formula K = °C + 273 and °C = K − 273.",
         "workedExamples": [
           {
             "problem": "Nairobi afternoon temperature is 25 °C. Convert this to Kelvin.",
@@ -2298,7 +2367,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Record morning and afternoon school temperatures for 5 days in both °C and K."
+            "instructions": "Record morning and afternoon school temperatures for 5 days in both °C and K.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -2474,7 +2544,11 @@
       },
       "lesson": {
         "title": "Profit, Loss, Discount, Commission, Bills & Mobile Money Transactions",
-        "learningObjective": "Master Money (Work out profit and loss.)",
+        "learningObjective": "By the end of this lesson on Money, you will be able to apply profit, loss, discount, commission, bills & mobile money transactions to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Measurements skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Running a school kiosk, checking household electricity/water bills, and reading Kenyan mobile money tariff charts.",
         "explanation": "Profit = Selling Price - Buying Price; Percentage Profit = (Profit / Buying Price) × 100%. Discounts reduce marked prices, commissions reward sales agents, and mobile money tariffs charge tiered fees.",
         "workedExamples": [
@@ -2490,7 +2564,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Prepare a 4-item family shopping bill and compute the total cost plus a 10% discount."
+            "instructions": "Prepare a 4-item family shopping bill and compute the total cost plus a 10% discount.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -2734,7 +2809,11 @@
       },
       "lesson": {
         "title": "Angles on Lines, Transversals, Parallelograms & Polygons up to Hexagons",
-        "learningObjective": "Master Angles (Relate angles on a straight line.)",
+        "learningObjective": "By the end of this lesson on Angles, you will be able to apply angles on lines, transversals, parallelograms & polygons up to hexagons to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Geometry skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Inspecting roof trusses, road intersections, and honeycomb hexagons.",
         "explanation": "Angles on a straight line sum to 180°, angles at a point sum to 360°, and the interior angle sum of an n-sided polygon is (n - 2) × 180°.",
         "workedExamples": [
@@ -2750,7 +2829,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Cut out a pentagon and hexagon, measure interior and exterior angles at one vertex, and verify they sum to 180°."
+            "instructions": "Cut out a pentagon and hexagon, measure interior and exterior angles at one vertex, and verify they sum to 180°.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -2936,7 +3016,11 @@
       },
       "lesson": {
         "title": "Geometrical Constructions with Ruler and Compasses Only",
-        "learningObjective": "Master Geometrical Constructions (Measure different angles.)",
+        "learningObjective": "By the end of this lesson on Geometrical Constructions, you will be able to apply geometrical constructions with ruler and compasses only to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Geometry skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Drafting accurate architectural floor plans and circular sports markings.",
         "explanation": "Using only a straight ruler and a pair of compasses, we can bisect angles and construct exact 60°, 90°, 45°, 30°, and multiples of 7.5°, as well as triangles and circles.",
         "workedExamples": [
@@ -2953,7 +3037,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Use a ruler and pair of compasses safely to construct a 60° angle, bisect it to 30°, and construct an equilateral triangle of side 6 cm."
+            "instructions": "Use a ruler and pair of compasses safely to construct a 60° angle, bisect it to 30°, and construct an equilateral triangle of side 6 cm.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
@@ -3115,7 +3200,11 @@
       },
       "lesson": {
         "title": "Collecting, Representing & Interpreting Data (Tables, Charts & Travel Graphs)",
-        "learningObjective": "Master Data Handling (State the meaning of data.)",
+        "learningObjective": "By the end of this lesson on Data Handling, you will be able to apply collecting, representing & interpreting data (tables, charts & travel graphs) to solve real-life Kenyan problems.",
+        "prerequisites": [
+          "Foundational Grade 6 Data Handling and Probability skills",
+          "Basic arithmetic operations with whole numbers"
+        ],
         "kenyanContext": "Tracking monthly rainfall in Kisumu and reading a Nairobi–Naivasha matatu travel graph.",
         "explanation": "Data is organized using tally/frequency tables and visualized with pictographs, bar graphs, pie charts (total 360°), line graphs, and distance-time travel graphs.",
         "workedExamples": [
@@ -3131,7 +3220,8 @@
         "interactiveActivities": [
           {
             "type": "GUIDED_EXPLORATION",
-            "instructions": "Survey classmates’ favourite Kenyan fruits, build a frequency table, and draw a bar graph and pie chart."
+            "instructions": "Survey classmates’ favourite Kenyan fruits, build a frequency table, and draw a bar graph and pie chart.",
+            "mobileFriendlyTip": "No printer or extra tools needed — you can sketch steps in an exercise book or use your phone calculator/notes app to check your work."
           }
         ],
         "practiceQuestions": [
