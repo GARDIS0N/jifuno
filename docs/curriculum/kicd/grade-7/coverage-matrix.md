@@ -19,7 +19,7 @@
 |---:|---|---|---|---|---|---|---|
 | 1 | `ENG` | English | YES | NO | NO | NO | `BLOCKED_BY_OWNER` |
 | 2 | `KIS` | Kiswahili | YES | NO | NO | NO | `BLOCKED_BY_OWNER` |
-| 3 | `MATH` | Mathematics | YES | NO | NO | NO | `BLOCKED_BY_OWNER` |
+| 3 | `MATH` | Mathematics | YES | NO | YES (`BROWSER_READER`, Strand 1.1) | YES (`BROWSER_READER_VERIFIED`, ISBN `978-9914-43-932-8`) | `BROWSER_READER_EXTRACTED` · Commercial Reuse: `UNCONFIRMED` (`BLOCKED_BY_OWNER` PDF) |
 | 4 | `INT_SCI` | Integrated Science | YES | NO | NO | NO | `BLOCKED_BY_OWNER` |
 | 5 | `SOC` | Social Studies | YES | NO | NO | NO | `BLOCKED_BY_OWNER` |
 | 6 | `AGRI` | Agriculture | YES | NO | NO | NO | `BLOCKED_BY_OWNER` |

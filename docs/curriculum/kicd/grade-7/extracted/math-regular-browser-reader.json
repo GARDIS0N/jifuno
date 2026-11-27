@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0.0",
+  "gradeId": "grade-7",
+  "gradeNumber": 7,
+  "stage": "Junior School",
+  "learningAreaCode": "MATH",
+  "learningAreaName": "Mathematics",
+  "track": "REGULAR",
+  "provenance": {
+    "officialPublisher": "Kenya Institute of Curriculum Development",
+    "originalSourceUrl": "https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/",
+    "readerUrl": "https://drive.google.com/file/d/12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK/preview",
+    "googleDriveFileId": "12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+    "documentTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+    "isbn": "978-9914-43-932-8",
+    "firstPublished": "2022",
+    "revision": "2024 (July 2024)",
+    "publicationDate": "2024-07",
+    "totalPageCount": 66,
+    "accessMethod": "BROWSER_READER",
+    "extractionDate": "2026-11-27T08:13:32Z",
+    "pagesInspected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 23, 24, 25, 32, 62],
+    "printedPagesInspected": ["cover", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "1", "2", "3", "11", "12", "13", "20", "50"],
+    "inaccessiblePages": [],
+    "uninspectedPagesNote": "Viewer pages 16-22, 26-31, 33-61, and 63-66 were outside the Strand 1.1 pilot scope and not individually opened.",
+    "extractionCompleteness": "PARTIAL_PILOT_SCOPE",
+    "sourceVerificationStatus": "BROWSER_READER_VERIFIED",
+    "copyrightNotice": "All rights reserved by Kenya Institute of Curriculum Development (printed p. ii / viewer p. 2). No part may be reproduced without prior written permission. Extracted metadata is used strictly for curriculum scope alignment; Jifuno generates 100% original instructional content.",
+    "commercialReuseStatus": "UNCONFIRMED",
+    "sha256": null
+  },
+  "tableOfContents": {
+    "sourcePrintedPage": "vi",
+    "sourceViewerPage": 6,
+    "totalSuggestedLessons": 150,
+    "majorStrands": [
+      { "strandNumber": "1.0", "strandTitle": "Numbers", "printedStartPage": 1 },
+      { "strandNumber": "2.0", "strandTitle": "Algebra", "printedStartPage": 14 },
+      { "strandNumber": "3.0", "strandTitle": "Measurements", "printedStartPage": 21 },
+      { "strandNumber": "4.0", "strandTitle": "Geometry", "printedStartPage": 39 },
+      { "strandNumber": "5.0", "strandTitle": "Data Handling and Probability", "printedStartPage": 45 }
+    ]
+  },
+  "strands": [
+    {
+      "strandNumber": "1.0",
+      "strandTitle": "Numbers",
+      "subStrands": [
+        {
+          "subStrandNumber": "1.1",
+          "subStrandTitle": "Whole Numbers",
+          "suggestedLessons": 20,
+          "pageReferences": [
+            { "section": "Sub-Strand 1.1 Outcomes & Competencies", "printedPages": [1, 2], "viewerPages": [13, 14] },
+            { "section": "Strand 1.0 Suggested Assessment Rubric", "printedPages": [11, 12], "viewerPages": [23, 24] },
+            { "section": "Appendix 2 Assessment Methods & Resources", "printedPages": [50], "viewerPages": [62] }
+          ],
+          "specificLearningOutcomes": [
+            "Use place value and total value of digits up to hundreds of millions in real-life contexts.",
+            "Read and write numbers in symbols up to hundreds of millions and in words up to millions.",
+            "Round off numbers to the nearest hundreds of millions in real-life situations.",
+            "Classify natural numbers as even, odd, and prime.",
+            "Apply whole-number operations in real-life contexts.",
+            "Identify number sequences and create number sequences for number games.",
+            "Appreciate the use of whole numbers in everyday life."
+          ],
+          "suggestedLearningExperiences": [
+            "Hands-on place-value exploration with place-value apparatus and collaborative place-value charts, including rounding off.",
+            "Reading and writing numbers in symbols and words using cards/charts and practical financial writing (dummy cheques).",
+            "Sorting and classification number games using cards for even, odd, and prime numbers.",
+            "Using digital/IT tools to evaluate combined operations (2, 3, or more operations) in correct order.",
+            "Identifying patterns and designing number-sequence puzzles and games using IT devices or physical materials."
+          ],
+          "keyInquiryQuestions": [
+            "Why are numbers written in words and/or symbols?",
+            "In which real-life situations are numbers written in words or symbols?"
+          ],
+          "coreCompetencies": [
+            "Communication and Collaboration",
+            "Critical Thinking and Problem-solving",
+            "Creativity and Imagination"
+          ],
+          "values": [
+            "Respect",
+            "Unity",
+            "Peace"
+          ],
+          "pcis": [
+            "Financial Literacy",
+            "Self-esteem"
+          ],
+          "suggestedAssessments": [
+            "Class activities and collaborative place-value chart tasks",
+            "Class written tests and structured exercises",
+            "Out-of-school/home assignments and number-puzzle projects",
+            "4-tier competency rubric (Exceeds, Meets, Approaches, Below Expectations)"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "pilot-g7-math-1-1-whole-numbers-01",
+  "itemType": "LESSON",
+  "gradeId": "grade-7",
+  "learningArea": "Mathematics",
+  "strand": "1.0 Numbers",
+  "subStrand": "1.1 Whole Numbers",
+  "topicId": "g7-math-1-1-place-value-total-value",
+  "topicTitle": "Place Value, Total Value & Rounding up to Hundreds of Millions",
+  "scopeStatus": "CROSS_REFERENCED_SCOPE",
+  "scopeSourceUrls": [
+    "https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/",
+    "https://drive.google.com/file/d/12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK/preview"
+  ],
+  "difficulty": "CORE",
+  "status": "PENDING_ADMIN_REVIEW",
+  "provenance": {
+    "source_ids": [
+      "KICD-G7-MATH-2024-REV-ISBN-978-9914-43-932-8-P1-P2",
+      "KICD-G7-MATH-2024-REV-RUBRIC-P11-P12",
+      "KICD-G7-MATH-2024-REV-APP2-P50"
+    ],
+    "access_method": "BROWSER_READER",
+    "commercial_reuse_status": "UNCONFIRMED",
+    "scope_use_only": true,
+    "licence": "JIFUNO-ORIGINAL",
+    "author_type": "ai_generated",
+    "model": "jifuno-pilot-original-v1",
+    "reviewer": null,
+    "status": "PENDING_ADMIN_REVIEW"
+  },
+  "lesson": {
+    "title": "Big Numbers in Action: Place Value, Total Value & Rounding up to Hundreds of Millions",
+    "learningObjective": "By the end of this lesson, you will be able to find the place value and total value of any digit up to hundreds of millions, write large Kenyan figures in both symbols and words, and round large numbers accurately in real-life situations.",
+    "prerequisites": [
+      "Place value of digits up to millions (Grade 6 Whole Numbers)",
+      "Comparing and ordering whole numbers",
+      "Rounding numbers to the nearest thousand and ten thousand"
+    ],
+    "explanation": "In Kenya, large numbers appear everywhere — from the national population (over 52,000,000 people) to county infrastructure budgets and cargo tonnage carried on the Nairobi–Mombasa SGR. Every digit in a 9-digit number sits in a specific place-value column: Ones, Tens, Hundreds, Thousands, Ten Thousands, Hundred Thousands, Millions, Ten Millions, and Hundred Millions. A digit's PLACE VALUE tells you its column (for example, Ten Millions), while its TOTAL VALUE tells you how much it is worth (digit × place value).",
+    "workedExamples": [
+      {
+        "title": "Example 1: County Water Project Budget (Place Value vs Total Value)",
+        "problem": "A county allocates KES 348,625,900 for clean water pipelines. Find the place value and total value of the digit 4.",
+        "steps": [
+          "Group the digits in threes from the right: 348 | 625 | 900.",
+          "Count columns from the right: 0 (Ones), 0 (Tens), 9 (Hundreds), 5 (Thousands), 2 (Ten Thousands), 6 (Hundred Thousands), 8 (Millions), 4 (Ten Millions), 3 (Hundred Millions).",
+          "Place value of 4 = Ten Millions.",
+          "Total value of 4 = 4 × 10,000,000 = 40,000,000."
+        ],
+        "answer": "Place value: Ten Millions; Total value: 40,000,000"
+      },
+      {
+        "title": "Example 2: Rounding to the Nearest Hundred Million",
+        "problem": "East African regional port freight reached 274,850,000 kilograms in a quarter. Round this figure to the nearest hundred million.",
+        "steps": [
+          "Identify the Hundred Millions digit: 2 (representing 200,000,000).",
+          "Inspect the digit immediately to its right (Ten Millions): 7.",
+          "Since 7 is 5 or greater, round the Hundred Millions digit up by 1 (2 → 3) and replace all digits to the right with zeros."
+        ],
+        "answer": "300,000,000 kilograms"
+      }
+    ],
+    "interactiveActivities": [
+      {
+        "type": "PLACE_VALUE_BUILDER",
+        "title": "Build a 9-Digit Kenya Census Number",
+        "instructions": "Place digit cards into the 9-column chart (Hundred Millions down to Ones) to construct 415,082,390 and explain why the zero in the Hundred Thousands column is essential."
+      },
+      {
+        "type": "FINANCIAL_LITERACY_CHEQUE",
+        "title": "Write a Practice Dummy Cheque",
+        "instructions": "A school cooperative receives a grant of KES 2,450,750 for solar classrooms. Write the amount accurately in words to prevent alteration on a dummy cheque."
+      }
+    ],
+    "practiceQuestions": [
+      {
+        "id": "pilot-g7-math-q1",
+        "difficulty": "FOUNDATION",
+        "type": "MULTIPLE_CHOICE",
+        "prompt": "In the number 619,402,850, what is the place value of the digit 6?",
+        "options": ["Millions", "Ten Millions", "Hundred Millions", "Hundred Thousands"],
+        "correctAnswer": "Hundred Millions",
+        "explanation": "6 is the 9th digit from the right, which is the Hundred Millions column."
+      },
+      {
+        "id": "pilot-g7-math-q2",
+        "difficulty": "CORE",
+        "type": "MULTIPLE_CHOICE",
+        "prompt": "A national reforestation drive planted 183,540,200 tree seedlings. What is the total value of the digit 8?",
+        "options": ["800,000", "8,000,000", "80,000,000", "800,000,000"],
+        "correctAnswer": "80,000,000",
+        "explanation": "The digit 8 is in the Ten Millions column, so its total value is 8 × 10,000,000 = 80,000,000."
+      },
+      {
+        "id": "pilot-g7-math-q3",
+        "difficulty": "CORE",
+        "type": "MULTIPLE_CHOICE",
+        "prompt": "How is 4,075,310 written in words on a cheque?",
+        "options": [
+          "Four million, seven hundred and fifty thousand, three hundred and ten",
+          "Four million, seventy-five thousand, three hundred and ten",
+          "Forty million, seventy-five thousand, three hundred and ten",
+          "Four million, seventy-five hundred, three hundred and ten"
+        ],
+        "correctAnswer": "Four million, seventy-five thousand, three hundred and ten",
+        "explanation": "Group 4 | 075 | 310 gives four million, seventy-five thousand, three hundred and ten."
+      },
+      {
+        "id": "pilot-g7-math-q4",
+        "difficulty": "CHALLENGE",
+        "type": "MULTIPLE_CHOICE",
+        "prompt": "Round 549,999,999 to the nearest hundred million.",
+        "options": ["500,000,000", "550,000,000", "600,000,000", "540,000,000"],
+        "correctAnswer": "500,000,000",
+        "explanation": "The Hundred Millions digit is 5 and the Ten Millions digit to its right is 4 (less than 5), so we round down to 500,000,000."
+      }
+    ],
+    "assessmentCriteria": {
+      "exceedsExpectations": "Accurately determines place value, total value, symbol/word conversions, and rounding up to hundreds of millions across multi-step Kenyan real-life problems.",
+      "meetsExpectations": "Correctly identifies place value, total value, writes numbers in words/symbols, and rounds numbers up to hundreds of millions.",
+      "approachesExpectations": "Identifies place value up to millions but occasionally confuses place value with total value or zero placeholders.",
+      "belowExpectations": "Requires guided place-value chart support to read and partition 7- to 9-digit numbers."
+    }
+  }
+}

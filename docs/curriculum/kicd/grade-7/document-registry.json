@@ -15,11 +15,12 @@
     "sneHiDiscovered": 8,
     "accessiblePublicDownload": 0,
     "downloaded": 0,
-    "extracted": 0,
+    "extracted": 1,
     "verified": 0,
     "localFilesProvided": 0,
     "blockedByOwner": 41,
-    "localFileProvided": 0
+    "localFileProvided": 0,
+    "browserReaderExtracted": 1
   },
   "documents": [
     {
@@ -88,7 +89,7 @@
       "downloadUrl": "https://drive.usercontent.google.com/download?id=12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK&export=download&confirm=t",
       "googleDriveFileId": "12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
       "kicdPageModified": "2026-11-19T15:59:19",
-      "publicationDate": null,
+      "publicationDate": "2024-07",
       "version": "OFFICIAL_KICD_PORTAL_VIEW_ONLY",
       "fileFormat": "PDF",
       "localPath": null,
@@ -97,14 +98,47 @@
       "discovered": true,
       "accessible": false,
       "downloaded": false,
-      "extracted": false,
+      "extracted": true,
       "verified": false,
       "downloadStatus": "BLOCKED_BY_OWNER",
       "downloadError": "KICD Google Drive embeds are view-only (copyRequiresWriterPermission).",
-      "extractionStatus": "PENDING_ACQUISITION",
-      "verificationStatus": "UNVERIFIED",
+      "extractionStatus": "BROWSER_READER_EXTRACTED",
+      "verificationStatus": "BROWSER_READER_VERIFIED",
       "pageCount": null,
-      "previousVersions": []
+      "previousVersions": [],
+      "accessMethod": "BROWSER_READER",
+      "readerUrl": "https://drive.google.com/file/d/12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK/preview",
+      "officialPublisher": "Kenya Institute of Curriculum Development",
+      "isbn": "978-9914-43-932-8",
+      "revision": "2024 (July 2024)",
+      "extractionDate": "2026-11-27T08:13:32Z",
+      "extractionPath": "docs\\curriculum\\kicd\\grade-7\\extracted\\math-regular-browser-reader.json",
+      "pagesInspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        23,
+        24,
+        25,
+        32,
+        62
+      ],
+      "inaccessiblePages": [],
+      "extractionCompleteness": "PARTIAL_PILOT_SCOPE",
+      "commercialReuseStatus": "UNCONFIRMED",
+      "copyrightNotice": "All rights reserved by Kenya Institute of Curriculum Development (printed p. ii / viewer p. 2). No part may be reproduced without prior written permission. Extracted metadata is used strictly for curriculum scope alignment; Jifuno generates 100% original instructional content."
     },
     {
       "track": "REGULAR",
@@ -1171,5 +1205,6 @@
       "previousVersions": []
     }
   ],
-  "lastLocalIntakeAt": "2026-11-25T07:47:10.971628+00:00"
+  "lastLocalIntakeAt": "2026-11-25T07:47:10.971628+00:00",
+  "lastBrowserReaderUpdate": "2026-11-27T08:16:18.037718+00:00"
 }
