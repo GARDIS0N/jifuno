@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "gradeId": "grade-7",
   "gradeNumber": 7,
   "stage": "Junior School",
@@ -18,43 +18,186 @@
     "publicationDate": "2024-07",
     "totalPageCount": 66,
     "accessMethod": "BROWSER_READER",
-    "extractionDate": "2026-11-27T08:13:32Z",
-    "pagesInspected": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 23, 24, 25, 32, 62],
-    "printedPagesInspected": ["cover", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "1", "2", "3", "11", "12", "13", "20", "50"],
+    "extractionDate": "2026-11-27T10:45:42Z",
+    "pagesInspected": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      62,
+      63,
+      64,
+      65
+    ],
     "inaccessiblePages": [],
-    "uninspectedPagesNote": "Viewer pages 16-22, 26-31, 33-61, and 63-66 were outside the Strand 1.1 pilot scope and not individually opened.",
-    "extractionCompleteness": "PARTIAL_PILOT_SCOPE",
+    "uninspectedAppendixPagesNote": "Viewer pages 60-61 (Appendix 1 CSL) and 66 (end of Appendix 3 ICT) are non-syllabus appendices outside curriculum strands.",
+    "extractionCompleteness": "COMPLETE_ALL_STRANDS",
     "sourceVerificationStatus": "BROWSER_READER_VERIFIED",
-    "copyrightNotice": "All rights reserved by Kenya Institute of Curriculum Development (printed p. ii / viewer p. 2). No part may be reproduced without prior written permission. Extracted metadata is used strictly for curriculum scope alignment; Jifuno generates 100% original instructional content.",
+    "copyrightNotice": "All rights reserved by Kenya Institute of Curriculum Development (printed p. ii / viewer p. 2). Extracted scope metadata only; Jifuno generates 100% original instructional content.",
     "commercialReuseStatus": "UNCONFIRMED",
-    "sha256": null
+    "sha256": null,
+    "sourceDocumentNotes": [
+      "Summary table (p. xii) lists 14 lessons for 3.7 Money (grand total 150); Sub-strand 3.7 header (p. 33) prints 12 lessons.",
+      "Appendix 2 (p. 52) prints an extra Mass row even though Mass is not a Grade 7 Strand 3.0 sub-strand."
+    ]
   },
   "tableOfContents": {
-    "sourcePrintedPage": "vi",
-    "sourceViewerPage": 6,
+    "sourcePrintedPage": "vi & xii",
+    "sourceViewerPages": [
+      6,
+      12
+    ],
     "totalSuggestedLessons": 150,
+    "totalStrands": 5,
+    "totalSubStrands": 18,
     "majorStrands": [
-      { "strandNumber": "1.0", "strandTitle": "Numbers", "printedStartPage": 1 },
-      { "strandNumber": "2.0", "strandTitle": "Algebra", "printedStartPage": 14 },
-      { "strandNumber": "3.0", "strandTitle": "Measurements", "printedStartPage": 21 },
-      { "strandNumber": "4.0", "strandTitle": "Geometry", "printedStartPage": 39 },
-      { "strandNumber": "5.0", "strandTitle": "Data Handling and Probability", "printedStartPage": 45 }
+      {
+        "strandNumber": "1.0",
+        "strandTitle": "Numbers",
+        "printedStartPage": 1,
+        "suggestedLessons": 47,
+        "subStrandCount": 5
+      },
+      {
+        "strandNumber": "2.0",
+        "strandTitle": "Algebra",
+        "printedStartPage": 14,
+        "suggestedLessons": 19,
+        "subStrandCount": 3
+      },
+      {
+        "strandNumber": "3.0",
+        "strandTitle": "Measurements",
+        "printedStartPage": 21,
+        "suggestedLessons": 54,
+        "subStrandCount": 7
+      },
+      {
+        "strandNumber": "4.0",
+        "strandTitle": "Geometry",
+        "printedStartPage": 39,
+        "suggestedLessons": 20,
+        "subStrandCount": 2
+      },
+      {
+        "strandNumber": "5.0",
+        "strandTitle": "Data Handling and Probability",
+        "printedStartPage": 45,
+        "suggestedLessons": 10,
+        "subStrandCount": 1
+      }
     ]
   },
   "strands": [
     {
       "strandNumber": "1.0",
       "strandTitle": "Numbers",
+      "printedStartPage": 1,
+      "rubricPrintedPages": [
+        11,
+        12,
+        13
+      ],
+      "rubricViewerPages": [
+        23,
+        24,
+        25
+      ],
+      "suggestedLessonsTotal": 47,
       "subStrands": [
         {
           "subStrandNumber": "1.1",
           "subStrandTitle": "Whole Numbers",
           "suggestedLessons": 20,
           "pageReferences": [
-            { "section": "Sub-Strand 1.1 Outcomes & Competencies", "printedPages": [1, 2], "viewerPages": [13, 14] },
-            { "section": "Strand 1.0 Suggested Assessment Rubric", "printedPages": [11, 12], "viewerPages": [23, 24] },
-            { "section": "Appendix 2 Assessment Methods & Resources", "printedPages": [50], "viewerPages": [62] }
+            {
+              "section": "Sub-Strand 1.1",
+              "printedPages": [
+                1,
+                2
+              ],
+              "viewerPages": [
+                13,
+                14
+              ]
+            },
+            {
+              "section": "Strand 1.0 Rubric",
+              "printedPages": [
+                11,
+                12
+              ],
+              "viewerPages": [
+                23,
+                24
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                50
+              ],
+              "viewerPages": [
+                62
+              ]
+            }
           ],
+          "expectedOutcomeCount": 7,
           "specificLearningOutcomes": [
             "Use place value and total value of digits up to hundreds of millions in real-life contexts.",
             "Read and write numbers in symbols up to hundreds of millions and in words up to millions.",
@@ -65,15 +208,15 @@
             "Appreciate the use of whole numbers in everyday life."
           ],
           "suggestedLearningExperiences": [
-            "Hands-on place-value exploration with place-value apparatus and collaborative place-value charts, including rounding off.",
-            "Reading and writing numbers in symbols and words using cards/charts and practical financial writing (dummy cheques).",
-            "Sorting and classification number games using cards for even, odd, and prime numbers.",
-            "Using digital/IT tools to evaluate combined operations (2, 3, or more operations) in correct order.",
-            "Identifying patterns and designing number-sequence puzzles and games using IT devices or physical materials."
+            "Place-value apparatus & collaborative charts",
+            "Writing dummy cheques for financial sums",
+            "Even/odd/prime sorting games",
+            "Combined operations using IT tools",
+            "Creating number-sequence puzzles"
           ],
           "keyInquiryQuestions": [
             "Why are numbers written in words and/or symbols?",
-            "In which real-life situations are numbers written in words or symbols?"
+            "Where are numbers written in words or symbols in daily life?"
           ],
           "coreCompetencies": [
             "Communication and Collaboration",
@@ -90,10 +233,1313 @@
             "Self-esteem"
           ],
           "suggestedAssessments": [
-            "Class activities and collaborative place-value chart tasks",
-            "Class written tests and structured exercises",
-            "Out-of-school/home assignments and number-puzzle projects",
-            "4-tier competency rubric (Exceeds, Meets, Approaches, Below Expectations)"
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "1.2",
+          "subStrandTitle": "Factors",
+          "suggestedLessons": 7,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 1.2",
+              "printedPages": [
+                3,
+                4
+              ],
+              "viewerPages": [
+                15,
+                16
+              ]
+            },
+            {
+              "section": "Strand 1.0 Rubric",
+              "printedPages": [
+                12
+              ],
+              "viewerPages": [
+                24
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                50
+              ],
+              "viewerPages": [
+                62
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 5,
+          "specificLearningOutcomes": [
+            "Test divisibility of numbers by 2, 3, 4, 5, 6, 8, 9, 10, and 11 across contexts.",
+            "Express composite numbers as products of prime factors.",
+            "Compute Greatest Common Divisor (GCD) and Least Common Multiple (LCM) using the factor method.",
+            "Apply GCD and LCM to solve real-life problems.",
+            "Reflect on everyday uses of factors."
+          ],
+          "suggestedLearningExperiences": [
+            "Divisibility-rule worksheets",
+            "Factor trees and factor rainbows",
+            "GCD/LCM number cards",
+            "Divisibility songs/poems via IT",
+            "Real-life GCD/LCM container-sizing tasks"
+          ],
+          "keyInquiryQuestions": [
+            "Where are factors used in daily activities?",
+            "How are factors used in daily activities?",
+            "How are GCD and LCM applied in daily activities?"
+          ],
+          "coreCompetencies": [
+            "Creativity and Imagination",
+            "Critical Thinking and Problem-solving"
+          ],
+          "values": [
+            "Unity",
+            "Respect"
+          ],
+          "pcis": [
+            "Self-awareness"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "1.3",
+          "subStrandTitle": "Fractions",
+          "suggestedLessons": 9,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 1.3",
+              "printedPages": [
+                5,
+                6
+              ],
+              "viewerPages": [
+                17,
+                18
+              ]
+            },
+            {
+              "section": "Strand 1.0 Rubric",
+              "printedPages": [
+                13
+              ],
+              "viewerPages": [
+                25
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                50
+              ],
+              "viewerPages": [
+                62
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 10,
+          "specificLearningOutcomes": [
+            "Compare fractions in varied contexts.",
+            "Add fractions.",
+            "Subtract fractions.",
+            "Multiply fractions by whole numbers, fractions, and mixed numbers in real-life contexts.",
+            "Identify reciprocals of fractions.",
+            "Divide fractions by whole numbers, fractions, and mixed fractions in real-life contexts.",
+            "Divide whole numbers by fractions.",
+            "Identify fraction number sequences.",
+            "Create fraction number sequences for number games.",
+            "Recognise real-life applications of fractions."
+          ],
+          "suggestedLearningExperiences": [
+            "Ordering fraction cards",
+            "Four operations with cut-outs & models",
+            "Flip cards for reciprocals",
+            "Fraction sequence puzzle games",
+            "IT fraction tools"
+          ],
+          "keyInquiryQuestions": [
+            "How are fractions used in daily activities?",
+            "Where are fractions used in daily activities?"
+          ],
+          "coreCompetencies": [
+            "Creativity and Imagination",
+            "Critical Thinking and Problem-solving"
+          ],
+          "values": [
+            "Social Justice",
+            "Responsibility"
+          ],
+          "pcis": [
+            "Citizenship",
+            "Social Cohesion"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "1.4",
+          "subStrandTitle": "Decimals",
+          "suggestedLessons": 6,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 1.4",
+              "printedPages": [
+                7,
+                8
+              ],
+              "viewerPages": [
+                19,
+                20
+              ]
+            },
+            {
+              "section": "Strand 1.0 Rubric",
+              "printedPages": [
+                13
+              ],
+              "viewerPages": [
+                25
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                50
+              ],
+              "viewerPages": [
+                62
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 4,
+          "specificLearningOutcomes": [
+            "Identify place value and total value of digits in decimals in real-life contexts.",
+            "Multiply decimals by whole numbers and by decimals in real-life situations.",
+            "Divide decimals by whole numbers and by decimals in real-life situations.",
+            "Recognise real-life uses of decimals."
+          ],
+          "suggestedLearningExperiences": [
+            "Decimal place-value apparatus & worksheets",
+            "Decimal operations with cut-outs & models",
+            "Calculators & IT decimal games"
+          ],
+          "keyInquiryQuestions": [
+            "Where do decimals apply in real life?",
+            "How are decimals used in daily activities?"
+          ],
+          "coreCompetencies": [
+            "Critical Thinking and Problem-solving",
+            "Digital Literacy"
+          ],
+          "values": [
+            "Unity",
+            "Responsibility"
+          ],
+          "pcis": [
+            "Safety"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "1.5",
+          "subStrandTitle": "Squares and Square Roots",
+          "suggestedLessons": 5,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 1.5",
+              "printedPages": [
+                9,
+                10
+              ],
+              "viewerPages": [
+                21,
+                22
+              ]
+            },
+            {
+              "section": "Strand 1.0 Rubric",
+              "printedPages": [
+                13
+              ],
+              "viewerPages": [
+                25
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                50
+              ],
+              "viewerPages": [
+                62
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 3,
+          "specificLearningOutcomes": [
+            "Determine squares of whole numbers, fractions, and decimals by multiplication.",
+            "Determine square roots of whole numbers, fractions, and decimals (perfect squares).",
+            "Appreciate real-life applications of squares and square roots."
+          ],
+          "suggestedLearningExperiences": [
+            "Grid/chart squares & long multiplication",
+            "Factor method & division method for square roots",
+            "Calculator & IT games"
+          ],
+          "keyInquiryQuestions": [
+            "Where are squares and square roots applied in daily activities?",
+            "How are squares and square roots applied in daily activities?"
+          ],
+          "coreCompetencies": [
+            "Critical Thinking and Problem-solving",
+            "Digital Literacy"
+          ],
+          "values": [
+            "Respect",
+            "Unity"
+          ],
+          "pcis": [
+            "Environmental Education"
+          ],
+          "suggestedAssessments": [
+            "Class written tests",
+            "Class activities",
+            "4-tier rubric"
+          ]
+        }
+      ]
+    },
+    {
+      "strandNumber": "2.0",
+      "strandTitle": "Algebra",
+      "printedStartPage": 14,
+      "rubricPrintedPages": [
+        20
+      ],
+      "rubricViewerPages": [
+        32
+      ],
+      "suggestedLessonsTotal": 19,
+      "subStrands": [
+        {
+          "subStrandNumber": "2.1",
+          "subStrandTitle": "Algebraic Expressions",
+          "suggestedLessons": 5,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 2.1",
+              "printedPages": [
+                14,
+                15
+              ],
+              "viewerPages": [
+                26,
+                27
+              ]
+            },
+            {
+              "section": "Strand 2.0 Rubric",
+              "printedPages": [
+                20
+              ],
+              "viewerPages": [
+                32
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                51
+              ],
+              "viewerPages": [
+                63
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 4,
+          "specificLearningOutcomes": [
+            "Form algebraic expressions from real-life situations.",
+            "Form algebraic expressions from simple algebraic statements.",
+            "Simplify algebraic expressions in real-life situations.",
+            "Appreciate real-life uses of algebraic expressions."
+          ],
+          "suggestedLearningExperiences": [
+            "Classifying environmental objects",
+            "Forming & simplifying expressions from statements",
+            "IT drag-and-drop grouping activities"
+          ],
+          "keyInquiryQuestions": [
+            "How are algebraic expressions used in daily activities?"
+          ],
+          "coreCompetencies": [
+            "Communication and Collaboration",
+            "Critical Thinking and Problem-solving"
+          ],
+          "values": [
+            "Unity",
+            "Respect"
+          ],
+          "pcis": [
+            "Environmental Education",
+            "Friendship formation"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "2.2",
+          "subStrandTitle": "Linear Equations",
+          "suggestedLessons": 6,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 2.2",
+              "printedPages": [
+                16,
+                17
+              ],
+              "viewerPages": [
+                28,
+                29
+              ]
+            },
+            {
+              "section": "Strand 2.0 Rubric",
+              "printedPages": [
+                20
+              ],
+              "viewerPages": [
+                32
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                51
+              ],
+              "viewerPages": [
+                63
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 4,
+          "specificLearningOutcomes": [
+            "Form linear equations in one unknown.",
+            "Solve linear equations in one unknown.",
+            "Apply linear equations in one unknown to real-life situations.",
+            "Reflect on real-life uses of linear equations."
+          ],
+          "suggestedLearningExperiences": [
+            "Beam-balance weighing & shopping role play",
+            "Forming and solving equations from scenarios",
+            "IT equation-solving practice"
+          ],
+          "keyInquiryQuestions": [
+            "How are linear equations used in real life?",
+            "Why are linear equations used in real life?"
+          ],
+          "coreCompetencies": [
+            "Communication and Collaboration",
+            "Self-efficacy",
+            "Learning to Learn"
+          ],
+          "values": [
+            "Integrity",
+            "Responsibility"
+          ],
+          "pcis": [
+            "Self-esteem"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "2.3",
+          "subStrandTitle": "Linear Inequalities",
+          "suggestedLessons": 8,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 2.3",
+              "printedPages": [
+                18,
+                19
+              ],
+              "viewerPages": [
+                30,
+                31
+              ]
+            },
+            {
+              "section": "Strand 2.0 Rubric",
+              "printedPages": [
+                20
+              ],
+              "viewerPages": [
+                32
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                51
+              ],
+              "viewerPages": [
+                63
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 6,
+          "specificLearningOutcomes": [
+            "Apply inequality symbols to inequality statements.",
+            "Form simple linear inequalities in one unknown.",
+            "Illustrate simple inequalities on a number line.",
+            "Form compound inequality statements in one unknown.",
+            "Illustrate compound inequalities in one unknown on a number line.",
+            "Appreciate real-life uses of linear inequalities."
+          ],
+          "suggestedLearningExperiences": [
+            "Inequality cards with gender-inclusive class examples",
+            "Drawing simple & compound inequalities on number lines",
+            "IT graphing tools"
+          ],
+          "keyInquiryQuestions": [
+            "How are linear inequalities used in real life?",
+            "Why are linear inequalities used in real life?"
+          ],
+          "coreCompetencies": [
+            "Communication and Collaboration",
+            "Creativity and Imagination"
+          ],
+          "values": [
+            "Integrity"
+          ],
+          "pcis": [
+            "Gender Equality"
+          ],
+          "suggestedAssessments": [
+            "Class written tests",
+            "Class activities",
+            "4-tier rubric"
+          ]
+        }
+      ]
+    },
+    {
+      "strandNumber": "3.0",
+      "strandTitle": "Measurements",
+      "printedStartPage": 21,
+      "rubricPrintedPages": [
+        36,
+        37,
+        38
+      ],
+      "rubricViewerPages": [
+        48,
+        49,
+        50
+      ],
+      "suggestedLessonsTotal": 54,
+      "subStrands": [
+        {
+          "subStrandNumber": "3.1",
+          "subStrandTitle": "Pythagorean Relationship",
+          "suggestedLessons": 4,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 3.1",
+              "printedPages": [
+                21,
+                22
+              ],
+              "viewerPages": [
+                33,
+                34
+              ]
+            },
+            {
+              "section": "Strand 3.0 Rubric",
+              "printedPages": [
+                36
+              ],
+              "viewerPages": [
+                48
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                51
+              ],
+              "viewerPages": [
+                63
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 4,
+          "specificLearningOutcomes": [
+            "Recognise sides of a right-angled triangle.",
+            "Identify Pythagorean relationships.",
+            "Apply the Pythagorean relationship to real-life situations.",
+            "Promote the use of Pythagoras Theorem in real-life situations."
+          ],
+          "suggestedLearningExperiences": [
+            "Ladder-against-wall right-angled triangle sketches",
+            "Counting squares on 3-4-5 right triangles",
+            "Pythagorean puzzles & IT exploration"
+          ],
+          "keyInquiryQuestions": [
+            "How do we use Pythagorean relationships in real-life situations?"
+          ],
+          "coreCompetencies": [
+            "Critical Thinking and Problem-solving",
+            "Creativity and Imagination",
+            "Learning to Learn"
+          ],
+          "values": [
+            "Unity",
+            "Respect"
+          ],
+          "pcis": [
+            "Peer Education",
+            "Safety"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "3.2",
+          "subStrandTitle": "Length",
+          "suggestedLessons": 6,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 3.2",
+              "printedPages": [
+                23,
+                24
+              ],
+              "viewerPages": [
+                35,
+                36
+              ]
+            },
+            {
+              "section": "Strand 3.0 Rubric",
+              "printedPages": [
+                36
+              ],
+              "viewerPages": [
+                48
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                51
+              ],
+              "viewerPages": [
+                63
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 5,
+          "specificLearningOutcomes": [
+            "Convert units of length (cm, dm, m, Dm, Hm).",
+            "Perform operations involving units of length.",
+            "Calculate perimeter of plane figures.",
+            "Calculate circumference of circles.",
+            "Promote use of length in real-life situations."
+          ],
+          "suggestedLearningExperiences": [
+            "Unit conversion tables",
+            "Measuring real objects & combined shapes",
+            "Measuring circumference and diameter to establish pi"
+          ],
+          "keyInquiryQuestions": [
+            "Why do we use different units of measuring length?",
+            "How do we measure the perimeter of different objects?"
+          ],
+          "coreCompetencies": [
+            "Communication and Collaboration",
+            "Self-efficacy",
+            "Critical Thinking and Problem-solving"
+          ],
+          "values": [
+            "Integrity",
+            "Unity"
+          ],
+          "pcis": [
+            "Social Cohesion",
+            "Safety",
+            "Global Citizenship"
+          ],
+          "suggestedAssessments": [
+            "Class written tests",
+            "Class activities",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "3.3",
+          "subStrandTitle": "Area",
+          "suggestedLessons": 8,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 3.3",
+              "printedPages": [
+                25,
+                26
+              ],
+              "viewerPages": [
+                37,
+                38
+              ]
+            },
+            {
+              "section": "Strand 3.0 Rubric",
+              "printedPages": [
+                36
+              ],
+              "viewerPages": [
+                48
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                52
+              ],
+              "viewerPages": [
+                64
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 5,
+          "specificLearningOutcomes": [
+            "Identify the relationship between square metres and hectares.",
+            "Calculate area of rectangles, parallelograms, rhombuses, and trapezia.",
+            "Calculate area of circles.",
+            "Calculate area of borders and combined shapes.",
+            "Recognise uses of area in real-life situations."
+          ],
+          "suggestedLearningExperiences": [
+            "m^2 to hectare conversion tables",
+            "Cut-outs for parallelograms/rhombuses/trapezia",
+            "Rearranging circle sectors into a rectangle",
+            "Decomposing combined shapes"
+          ],
+          "keyInquiryQuestions": [
+            "What are plane figures?",
+            "How do we work out the areas of plane figures?"
+          ],
+          "coreCompetencies": [
+            "Critical Thinking and Problem-solving",
+            "Creativity and Imagination",
+            "Self-efficacy"
+          ],
+          "values": [
+            "Responsibility",
+            "Integrity",
+            "Unity"
+          ],
+          "pcis": [
+            "Safety",
+            "Environmental Education"
+          ],
+          "suggestedAssessments": [
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "3.4",
+          "subStrandTitle": "Volume and Capacity",
+          "suggestedLessons": 8,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 3.4",
+              "printedPages": [
+                27,
+                28
+              ],
+              "viewerPages": [
+                39,
+                40
+              ]
+            },
+            {
+              "section": "Strand 3.0 Rubric",
+              "printedPages": [
+                36,
+                37
+              ],
+              "viewerPages": [
+                48,
+                49
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                52
+              ],
+              "viewerPages": [
+                64
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 7,
+          "specificLearningOutcomes": [
+            "Identify the metre cube (m^3) as a unit of volume.",
+            "Convert between m^3 and cm^3.",
+            "Calculate volume of cubes, cuboids, and cylinders.",
+            "Identify the relationship among cm^3, m^3, and litres.",
+            "Relate volume to capacity.",
+            "Calculate capacity of containers.",
+            "Promote the use of volume and capacity in real-life situations."
+          ],
+          "suggestedLearningExperiences": [
+            "Constructing a 1 m cube model",
+            "Volume & capacity conversion tables",
+            "Modelling cubes, cuboids, cylinders",
+            "Consumer-awareness liquid packaging checks"
+          ],
+          "keyInquiryQuestions": [
+            "Where do we use volume and capacity in daily activities?",
+            "Why do we measure volume?"
+          ],
+          "coreCompetencies": [
+            "Critical Thinking and Problem-solving",
+            "Creativity and Imagination"
+          ],
+          "values": [
+            "Responsibility",
+            "Peace"
+          ],
+          "pcis": [
+            "Environmental Education",
+            "Safety"
+          ],
+          "suggestedAssessments": [
+            "Class written tests",
+            "Class activities",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "3.5",
+          "subStrandTitle": "Time, Distance, and Speed",
+          "suggestedLessons": 8,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 3.5",
+              "printedPages": [
+                29,
+                30
+              ],
+              "viewerPages": [
+                41,
+                42
+              ]
+            },
+            {
+              "section": "Strand 3.0 Rubric",
+              "printedPages": [
+                37
+              ],
+              "viewerPages": [
+                49
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                52
+              ],
+              "viewerPages": [
+                64
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 7,
+          "specificLearningOutcomes": [
+            "Identify units of time.",
+            "Convert units of time.",
+            "Convert units of distance.",
+            "Identify speed as distance covered per unit time.",
+            "Calculate speed in km/h and m/s.",
+            "Convert speed between km/h and m/s.",
+            "Reflect on real-life uses of time, distance, and speed."
+          ],
+          "suggestedLearningExperiences": [
+            "Analog/digital clock & time conversion tables",
+            "Track event & home-to-school travel speed analysis",
+            "Road safety speed-sign interpretation"
+          ],
+          "keyInquiryQuestions": [
+            "Why do we relate distance, time, and speed?",
+            "What is the importance of speed in daily activities?"
+          ],
+          "coreCompetencies": [
+            "Critical Thinking and Problem-solving",
+            "Self-efficacy"
+          ],
+          "values": [
+            "Patriotism",
+            "Integrity"
+          ],
+          "pcis": [
+            "Disaster Risk Reduction (DRR) and Safety"
+          ],
+          "suggestedAssessments": [
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "3.6",
+          "subStrandTitle": "Temperature",
+          "suggestedLessons": 6,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 3.6",
+              "printedPages": [
+                31,
+                32
+              ],
+              "viewerPages": [
+                43,
+                44
+              ]
+            },
+            {
+              "section": "Strand 3.0 Rubric",
+              "printedPages": [
+                37,
+                38
+              ],
+              "viewerPages": [
+                49,
+                50
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                53
+              ],
+              "viewerPages": [
+                65
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 7,
+          "specificLearningOutcomes": [
+            "Describe immediate environmental temperature as warm, hot, or cold.",
+            "Compare temperatures (hotter, warmer, colder, same as).",
+            "Identify degrees Celsius and Kelvin as units of temperature.",
+            "Convert between degrees Celsius and Kelvin.",
+            "Work out temperatures in degrees Celsius and Kelvin in real life.",
+            "Use IT/other resources to read temperatures of different places.",
+            "Recognise environmental temperature changes."
+          ],
+          "suggestedLearningExperiences": [
+            "Outdoor weather observations",
+            "Using Celsius thermometers safely",
+            "Celsius-Kelvin conversion practice",
+            "Tracking weather changes with IT tools"
+          ],
+          "keyInquiryQuestions": [
+            "How does temperature affect our everyday lives?",
+            "How do we measure temperature?"
+          ],
+          "coreCompetencies": [
+            "Communication and Collaboration",
+            "Digital Literacy"
+          ],
+          "values": [
+            "Responsibility",
+            "Integrity"
+          ],
+          "pcis": [
+            "Self-awareness",
+            "Safety"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "3.7",
+          "subStrandTitle": "Money",
+          "suggestedLessons": 14,
+          "sourceDiscrepancyNote": "Summary table (printed p. xii) lists 14 lessons (summing to 150 total); sub-strand table header (printed p. 33) prints 12 lessons.",
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 3.7",
+              "printedPages": [
+                33,
+                34,
+                35
+              ],
+              "viewerPages": [
+                45,
+                46,
+                47
+              ]
+            },
+            {
+              "section": "Strand 3.0 Rubric",
+              "printedPages": [
+                37,
+                38
+              ],
+              "viewerPages": [
+                49,
+                50
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                53
+              ],
+              "viewerPages": [
+                65
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 11,
+          "specificLearningOutcomes": [
+            "Work out profit and loss.",
+            "Calculate percentage profit and loss.",
+            "Calculate discount and percentage discount.",
+            "Calculate commission and percentage commission.",
+            "Interpret home bills.",
+            "Prepare bills.",
+            "Calculate postal charges.",
+            "Identify mobile money services.",
+            "Work out mobile money transactions.",
+            "Use IT/other resources to learn about money transactions.",
+            "Recognise daily-life uses of money."
+          ],
+          "suggestedLearningExperiences": [
+            "Classroom shop profit/loss/discount/commission role play",
+            "Reading & preparing household bills",
+            "Postal tariff & mobile money tariff calculations",
+            "Digital billing practice"
+          ],
+          "keyInquiryQuestions": [
+            "Why do we use money in daily activities?",
+            "What considerations do we make when buying or selling?",
+            "What is involved in mobile money transactions?"
+          ],
+          "coreCompetencies": [
+            "Critical Thinking and Problem-solving",
+            "Communication and Collaboration",
+            "Citizenship",
+            "Self-efficacy"
+          ],
+          "values": [
+            "Patriotism",
+            "Integrity"
+          ],
+          "pcis": [
+            "Financial Literacy",
+            "Decision-making"
+          ],
+          "suggestedAssessments": [
+            "Class written tests",
+            "Class activities",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        }
+      ]
+    },
+    {
+      "strandNumber": "4.0",
+      "strandTitle": "Geometry",
+      "printedStartPage": 39,
+      "rubricPrintedPages": [
+        43,
+        44
+      ],
+      "rubricViewerPages": [
+        55,
+        56
+      ],
+      "suggestedLessonsTotal": 20,
+      "subStrands": [
+        {
+          "subStrandNumber": "4.1",
+          "subStrandTitle": "Angles",
+          "suggestedLessons": 8,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 4.1",
+              "printedPages": [
+                39,
+                40
+              ],
+              "viewerPages": [
+                51,
+                52
+              ]
+            },
+            {
+              "section": "Strand 4.0 Rubric",
+              "printedPages": [
+                43
+              ],
+              "viewerPages": [
+                55
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                53
+              ],
+              "viewerPages": [
+                65
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 8,
+          "specificLearningOutcomes": [
+            "Relate angles on a straight line.",
+            "Solve angles at a point.",
+            "Relate angles on a transversal.",
+            "Solve angles in a parallelogram.",
+            "Identify angle properties of polygons up to hexagons.",
+            "Relate interior angles, exterior angles, and number of sides up to hexagons.",
+            "Solve angles and sides of polygons up to hexagons.",
+            "Reflect on uses of angles in the environment."
+          ],
+          "suggestedLearningExperiences": [
+            "Measuring straight-line, point, transversal & parallelogram angles",
+            "Polygon cut-outs up to hexagons",
+            "Drawing angles using IT tools"
+          ],
+          "keyInquiryQuestions": [
+            "What are angles?",
+            "Where do we use angles in real-life situations?"
+          ],
+          "coreCompetencies": [
+            "Communication and Collaboration",
+            "Critical Thinking and Problem-solving"
+          ],
+          "values": [
+            "Responsibility",
+            "Unity"
+          ],
+          "pcis": [
+            "Safety"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Out-of-school assignments",
+            "4-tier rubric"
+          ]
+        },
+        {
+          "subStrandNumber": "4.2",
+          "subStrandTitle": "Geometrical Constructions",
+          "suggestedLessons": 12,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 4.2",
+              "printedPages": [
+                41,
+                42
+              ],
+              "viewerPages": [
+                53,
+                54
+              ]
+            },
+            {
+              "section": "Strand 4.0 Rubric",
+              "printedPages": [
+                44
+              ],
+              "viewerPages": [
+                56
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                53
+              ],
+              "viewerPages": [
+                65
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 6,
+          "specificLearningOutcomes": [
+            "Measure different angles.",
+            "Bisect angles using a ruler and pair of compasses only.",
+            "Construct 90, 45, 60, 30 degrees and other multiples of 7.5 degrees using ruler and compasses only.",
+            "Construct triangles using ruler and compasses only.",
+            "Construct circles using ruler and compasses only.",
+            "Recognise real-world geometric constructions in objects."
+          ],
+          "suggestedLearningExperiences": [
+            "Drawing & bisecting angles with ruler & compasses",
+            "Constructing special angles & multiples of 7.5 degrees",
+            "Constructing triangles & circles",
+            "IT geometry animations"
+          ],
+          "keyInquiryQuestions": [
+            "Where do we use geometric constructions in real-life situations?",
+            "Why do we use geometric constructions?"
+          ],
+          "coreCompetencies": [
+            "Creativity and Imagination",
+            "Digital Literacy"
+          ],
+          "values": [
+            "Responsibility",
+            "Unity"
+          ],
+          "pcis": [
+            "Safety"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "4-tier rubric"
+          ]
+        }
+      ]
+    },
+    {
+      "strandNumber": "5.0",
+      "strandTitle": "Data Handling and Probability",
+      "printedStartPage": 45,
+      "rubricPrintedPages": [
+        47
+      ],
+      "rubricViewerPages": [
+        59
+      ],
+      "suggestedLessonsTotal": 10,
+      "subStrands": [
+        {
+          "subStrandNumber": "5.1",
+          "subStrandTitle": "Data Handling",
+          "suggestedLessons": 10,
+          "pageReferences": [
+            {
+              "section": "Sub-Strand 5.1",
+              "printedPages": [
+                45,
+                46
+              ],
+              "viewerPages": [
+                57,
+                58
+              ]
+            },
+            {
+              "section": "Strand 5.0 Rubric",
+              "printedPages": [
+                47
+              ],
+              "viewerPages": [
+                59
+              ]
+            },
+            {
+              "section": "Appendix 2",
+              "printedPages": [
+                53
+              ],
+              "viewerPages": [
+                65
+              ]
+            }
+          ],
+          "expectedOutcomeCount": 12,
+          "specificLearningOutcomes": [
+            "State the meaning of data.",
+            "Collect data.",
+            "Draw frequency distribution tables.",
+            "Determine suitable graph scales.",
+            "Draw pictographs.",
+            "Draw bar graphs.",
+            "Interpret bar graphs.",
+            "Draw pie charts.",
+            "Interpret pie charts.",
+            "Draw line graphs.",
+            "Interpret travel graphs.",
+            "Promote the use of data in real-life situations."
+          ],
+          "suggestedLearningExperiences": [
+            "Collecting & tallying environmental data",
+            "Choosing scales & drawing pictographs, bar graphs, pie charts, line graphs",
+            "Interpreting travel graphs",
+            "IT charting tools & data projects"
+          ],
+          "keyInquiryQuestions": [
+            "Why do we collect data?",
+            "How do we represent data?",
+            "How do we interpret data?"
+          ],
+          "coreCompetencies": [
+            "Creativity and Imagination",
+            "Critical Thinking and Problem-solving"
+          ],
+          "values": [
+            "Responsibility",
+            "Peace"
+          ],
+          "pcis": [
+            "Decision-making"
+          ],
+          "suggestedAssessments": [
+            "Class activities",
+            "Class written tests",
+            "Data collection & presentation project",
+            "4-tier rubric"
           ]
         }
       ]

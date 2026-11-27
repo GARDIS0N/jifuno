@@ -1,0 +1,404 @@
+{
+  "generatedAt": "2026-11-27T10:52:06.660Z",
+  "gradeId": "grade-7",
+  "learningAreaCode": "MATH",
+  "sourceDocumentTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+  "isbn": "978-9914-43-932-8",
+  "accessMethod": "BROWSER_READER",
+  "commercialReuseStatus": "UNCONFIRMED",
+  "summary": {
+    "expectedStrands": 5,
+    "extractedStrands": 5,
+    "expectedSubStrands": 18,
+    "extractedSubStrands": 18,
+    "expectedOutcomes": 115,
+    "extractedOutcomes": 115,
+    "missingOrInaccessibleCurriculumPages": [],
+    "completenessPercent": 100,
+    "extractionConfidence": "HIGH",
+    "allRequiredCurriculumSectionsVerified": true
+  },
+  "strands": [
+    {
+      "strandNumber": "1.0",
+      "strandTitle": "Numbers",
+      "expectedSubStrands": 5,
+      "extractedSubStrands": 5,
+      "expectedOutcomes": 29,
+      "extractedOutcomes": 29,
+      "complete": true,
+      "subStrands": [
+        {
+          "subStrandNumber": "1.1",
+          "subStrandTitle": "Whole Numbers",
+          "suggestedLessons": 20,
+          "expectedOutcomes": 7,
+          "extractedOutcomes": 7,
+          "printedPages": [
+            1,
+            2
+          ],
+          "viewerPages": [
+            13,
+            14
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "1.2",
+          "subStrandTitle": "Factors",
+          "suggestedLessons": 7,
+          "expectedOutcomes": 5,
+          "extractedOutcomes": 5,
+          "printedPages": [
+            3,
+            4
+          ],
+          "viewerPages": [
+            15,
+            16
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "1.3",
+          "subStrandTitle": "Fractions",
+          "suggestedLessons": 9,
+          "expectedOutcomes": 10,
+          "extractedOutcomes": 10,
+          "printedPages": [
+            5,
+            6
+          ],
+          "viewerPages": [
+            17,
+            18
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "1.4",
+          "subStrandTitle": "Decimals",
+          "suggestedLessons": 6,
+          "expectedOutcomes": 4,
+          "extractedOutcomes": 4,
+          "printedPages": [
+            7,
+            8
+          ],
+          "viewerPages": [
+            19,
+            20
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "1.5",
+          "subStrandTitle": "Squares and Square Roots",
+          "suggestedLessons": 5,
+          "expectedOutcomes": 3,
+          "extractedOutcomes": 3,
+          "printedPages": [
+            9,
+            10
+          ],
+          "viewerPages": [
+            21,
+            22
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "strandNumber": "2.0",
+      "strandTitle": "Algebra",
+      "expectedSubStrands": 3,
+      "extractedSubStrands": 3,
+      "expectedOutcomes": 14,
+      "extractedOutcomes": 14,
+      "complete": true,
+      "subStrands": [
+        {
+          "subStrandNumber": "2.1",
+          "subStrandTitle": "Algebraic Expressions",
+          "suggestedLessons": 5,
+          "expectedOutcomes": 4,
+          "extractedOutcomes": 4,
+          "printedPages": [
+            14,
+            15
+          ],
+          "viewerPages": [
+            26,
+            27
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "2.2",
+          "subStrandTitle": "Linear Equations",
+          "suggestedLessons": 6,
+          "expectedOutcomes": 4,
+          "extractedOutcomes": 4,
+          "printedPages": [
+            16,
+            17
+          ],
+          "viewerPages": [
+            28,
+            29
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "2.3",
+          "subStrandTitle": "Linear Inequalities",
+          "suggestedLessons": 8,
+          "expectedOutcomes": 6,
+          "extractedOutcomes": 6,
+          "printedPages": [
+            18,
+            19
+          ],
+          "viewerPages": [
+            30,
+            31
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "strandNumber": "3.0",
+      "strandTitle": "Measurements",
+      "expectedSubStrands": 7,
+      "extractedSubStrands": 7,
+      "expectedOutcomes": 46,
+      "extractedOutcomes": 46,
+      "complete": true,
+      "subStrands": [
+        {
+          "subStrandNumber": "3.1",
+          "subStrandTitle": "Pythagorean Relationship",
+          "suggestedLessons": 4,
+          "expectedOutcomes": 4,
+          "extractedOutcomes": 4,
+          "printedPages": [
+            21,
+            22
+          ],
+          "viewerPages": [
+            33,
+            34
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "3.2",
+          "subStrandTitle": "Length",
+          "suggestedLessons": 6,
+          "expectedOutcomes": 5,
+          "extractedOutcomes": 5,
+          "printedPages": [
+            23,
+            24
+          ],
+          "viewerPages": [
+            35,
+            36
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "3.3",
+          "subStrandTitle": "Area",
+          "suggestedLessons": 8,
+          "expectedOutcomes": 5,
+          "extractedOutcomes": 5,
+          "printedPages": [
+            25,
+            26
+          ],
+          "viewerPages": [
+            37,
+            38
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "3.4",
+          "subStrandTitle": "Volume and Capacity",
+          "suggestedLessons": 8,
+          "expectedOutcomes": 7,
+          "extractedOutcomes": 7,
+          "printedPages": [
+            27,
+            28
+          ],
+          "viewerPages": [
+            39,
+            40
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "3.5",
+          "subStrandTitle": "Time, Distance, and Speed",
+          "suggestedLessons": 8,
+          "expectedOutcomes": 7,
+          "extractedOutcomes": 7,
+          "printedPages": [
+            29,
+            30
+          ],
+          "viewerPages": [
+            41,
+            42
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "3.6",
+          "subStrandTitle": "Temperature",
+          "suggestedLessons": 6,
+          "expectedOutcomes": 7,
+          "extractedOutcomes": 7,
+          "printedPages": [
+            31,
+            32
+          ],
+          "viewerPages": [
+            43,
+            44
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "3.7",
+          "subStrandTitle": "Money",
+          "suggestedLessons": 14,
+          "expectedOutcomes": 11,
+          "extractedOutcomes": 11,
+          "printedPages": [
+            33,
+            34,
+            35
+          ],
+          "viewerPages": [
+            45,
+            46,
+            47
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "strandNumber": "4.0",
+      "strandTitle": "Geometry",
+      "expectedSubStrands": 2,
+      "extractedSubStrands": 2,
+      "expectedOutcomes": 14,
+      "extractedOutcomes": 14,
+      "complete": true,
+      "subStrands": [
+        {
+          "subStrandNumber": "4.1",
+          "subStrandTitle": "Angles",
+          "suggestedLessons": 8,
+          "expectedOutcomes": 8,
+          "extractedOutcomes": 8,
+          "printedPages": [
+            39,
+            40
+          ],
+          "viewerPages": [
+            51,
+            52
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        },
+        {
+          "subStrandNumber": "4.2",
+          "subStrandTitle": "Geometrical Constructions",
+          "suggestedLessons": 12,
+          "expectedOutcomes": 6,
+          "extractedOutcomes": 6,
+          "printedPages": [
+            41,
+            42
+          ],
+          "viewerPages": [
+            53,
+            54
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        }
+      ]
+    },
+    {
+      "strandNumber": "5.0",
+      "strandTitle": "Data Handling and Probability",
+      "expectedSubStrands": 1,
+      "extractedSubStrands": 1,
+      "expectedOutcomes": 12,
+      "extractedOutcomes": 12,
+      "complete": true,
+      "subStrands": [
+        {
+          "subStrandNumber": "5.1",
+          "subStrandTitle": "Data Handling",
+          "suggestedLessons": 10,
+          "expectedOutcomes": 12,
+          "extractedOutcomes": 12,
+          "printedPages": [
+            45,
+            46
+          ],
+          "viewerPages": [
+            57,
+            58
+          ],
+          "missingOrInaccessiblePages": [],
+          "extractionConfidence": "HIGH",
+          "complete": true
+        }
+      ]
+    }
+  ]
+}
