@@ -1,0 +1,1145 @@
+{
+  "batchId": "batch-13-grade5-wave3-backfilled",
+  "batchTitle": "Batch 13: Grade 5 Wave 3 Core & Expansion Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T19:25:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u2",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u2-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers and Operations",
+      "subStrandCode": "substrand-g5-math-u2",
+      "subStrand": "Addition and Subtraction of Whole Numbers up to 6 Digits",
+      "learningOutcome": "Add whole numbers with sums up to 1,000,000 with and without regrouping in authentic problem scenarios.",
+      "title": "6-Digit Addition and Subtraction up to 1,000,000",
+      "introduction": "In Grade 5, you move from five-digit numbers to solving real problems with six-digit whole numbers up to 1,000,000. Kenyan county budgets, coffee cooperative earnings, tree-planting drives, and school book distributions all use numbers in the hundred thousands. In this lesson, you will practise vertical addition and subtraction with and without regrouping, estimate answers by rounding, and solve multi-step word problems accurately.",
+      "explanation": "To add or subtract six-digit numbers accurately, always align the digits vertically by place value: Ones under Ones, Tens under Tens, Hundreds under Hundreds, Thousands under Thousands, Ten Thousands under Ten Thousands, and Hundred Thousands under Hundred Thousands. Start computing from the Ones column on the right and move left. In addition, whenever a column sums to 10 or more, write the ones digit of that sum and carry (regroup) the tens digit into the next column on the left. In subtraction, if the top digit in a column is smaller than the bottom digit, borrow (regroup) 1 from the next column to the left, which adds 10 to your current column. When subtracting across zeros (for example, from 500,000 or 900,000), regroup step by step from the first non-zero digit on the left so every intermediate zero becomes 9 and the final Ones column gets 10. Finally, check your answer using rounding estimation or the inverse operation (addition checks subtraction, and subtraction checks addition).",
+      "workedExamples": [
+        {
+          "problem": "A coffee cooperative in Nyeri earned KES 418,750 in October and KES 265,250 in November. Calculate the total earnings for the two months.",
+          "steps": [
+            "Align the two six-digit numbers vertically by place value: 418,750 + 265,250.",
+            "Add from right to left: Ones (0 + 0 = 0), Tens (5 + 5 = 10, write 0 carry 1), Hundreds (7 + 2 + 1 = 10, write 0 carry 1).",
+            "Add Thousands (8 + 5 + 1 = 14, write 4 carry 1), Ten Thousands (1 + 6 + 1 = 8), and Hundred Thousands (4 + 2 = 6).",
+            "Write the final sum with a comma: KES 684,000."
+          ],
+          "answer": "KES 684,000"
+        },
+        {
+          "problem": "A county library had 500,000 exercise books in its store and distributed 175,400 books to schools. How many books remained?",
+          "steps": [
+            "Set up the vertical subtraction: 500,000 - 175,400.",
+            "Ones and Tens columns are 0 - 0 = 0.",
+            "In the Hundreds column, 0 < 4, so regroup from 500 thousands: 5 becomes 4 Hundred Thousands, 0 becomes 9 Ten Thousands, 0 becomes 9 Thousands, and the Hundreds column becomes 10.",
+            "Subtract column by column: 10 - 4 = 6 Hundreds, 9 - 5 = 4 Thousands, 9 - 7 = 2 Ten Thousands, and 4 - 1 = 3 Hundred Thousands.",
+            "The remaining number of books is 324,600."
+          ],
+          "answer": "324,600"
+        }
+      ],
+      "kenyanContext": "Across Kenya, six-digit numbers appear daily in agricultural cooperatives, county infrastructure projects, and community campaigns. Farmers' societies in Kiambu and Kisii track hundreds of thousands of Kenya Shillings in milk or coffee sales, while the Ministry of Education distributes hundreds of thousands of textbooks to primary schools nationwide.",
+      "guidedPractice": {
+        "title": "Place-Value Column Check & Inverse Verification",
+        "instructions": "Work in pairs on a lined sheet. One learner solves 345,600 + 289,400 vertically while the partner solves 635,000 - 289,400 vertically. Compare your answers and verify that subtraction reverses addition.",
+        "expectedOutcome": "Learners obtain 635,000 for the sum and confirm that subtracting 289,400 returns 345,600."
+      },
+      "independentPractice": {
+        "title": "Six-Digit Regrouping & Budget Challenge",
+        "instructions": "Solve independently: (a) 245,310 + 132,480; (b) 684,500 - 251,300; (c) 900,000 - 345,600 - 254,400. Check each answer by rounding to the nearest ten thousand first.",
+        "expectedOutcome": "Learners correctly compute 377,790, 433,200, and 300,000 with clear regrouping steps."
+      },
+      "keyTakeaways": [
+        "Always line up digits by place value from Ones on the right to Hundred Thousands on the left before adding or subtracting.",
+        "Regroup (carry in addition, borrow in subtraction) carefully whenever a column reaches 10 or more or when the top digit is smaller than the bottom digit.",
+        "Check six-digit calculations by estimating with rounded numbers or using the inverse operation."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "Calculate the sum: 245,310 + 132,480.",
+          "options": [
+            "377,790",
+            "377,690",
+            "367,790",
+            "112,830"
+          ],
+          "correctAnswer": "377,790",
+          "explanation": "Add each place value from right to left without regrouping: 0+0=0, 1+8=9, 3+4=7, 5+2=7, 4+3=7, 2+1=3, giving 377,790.",
+          "commonMisconception": "Misadding a middle digit or subtracting instead of adding."
+        },
+        {
+          "id": "exp-g5-math-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "Find the difference: 684,500 - 251,300.",
+          "options": [
+            "433,200",
+            "433,800",
+            "935,800",
+            "423,200"
+          ],
+          "correctAnswer": "433,200",
+          "explanation": "Subtract column by column from right to left: 500 - 300 = 200, 4 - 1 = 3 thousands, 8 - 5 = 3 ten thousands, and 6 - 2 = 4 hundred thousands, giving 433,200.",
+          "commonMisconception": "Adding the numbers instead of subtracting or misaligning the place value columns."
+        },
+        {
+          "id": "exp-g5-math-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "True or False: When adding 346,200 + 182,500, you do not need to regroup in any column.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "In the Ten Thousands column, 4 + 8 = 12, which is 10 or more, so you must regroup 1 into the Hundred Thousands column.",
+          "commonMisconception": "Assuming no regrouping is needed simply because the Ones, Tens, and Hundreds digits are small."
+        },
+        {
+          "id": "exp-g5-math-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "Fill in the blank: 418,750 + 265,250 = ____.",
+          "correctAnswer": "684,000",
+          "explanation": "750 + 250 = 1,000 (carry 1 to Thousands), 8 + 5 + 1 = 14 (write 4, carry 1 to Ten Thousands), 1 + 6 + 1 = 8, and 4 + 2 = 6, giving 684,000.",
+          "commonMisconception": "Forgetting to carry the regrouped thousand from 750 + 250 = 1,000, leading to 683,000."
+        },
+        {
+          "id": "exp-g5-math-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "Compute 500,000 - 175,400 (write your answer using a comma).",
+          "correctAnswer": "324,600",
+          "explanation": "Regroup across the zeros from 500,000: 1,000 - 400 = 600, 9 - 5 = 4 thousands, 9 - 7 = 2 ten thousands, and 4 - 1 = 3 hundred thousands, giving 324,600.",
+          "commonMisconception": "Borrowing from the 5 without reducing intermediate zeros to 9, which often yields 424,600 or 335,600."
+        },
+        {
+          "id": "exp-g5-math-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "Pair every whole-number operation vocabulary word (Sum, Difference, Regrouping) with the definition explaining what happens during 6-digit calculation.",
+          "matchingPairs": [
+            {
+              "left": "Sum",
+              "right": "Result of addition"
+            },
+            {
+              "left": "Difference",
+              "right": "Result of subtraction"
+            },
+            {
+              "left": "Regrouping",
+              "right": "Carrying or borrowing across places"
+            }
+          ],
+          "correctAnswer": "Sum -> Result of addition; Difference -> Result of subtraction; Regrouping -> Carrying or borrowing across places",
+          "explanation": "Adding numbers produces a sum, subtracting numbers produces a difference, and carrying or borrowing between place value columns is called regrouping.",
+          "commonMisconception": "Confusing sum and difference when reading multi-step word problems."
+        },
+        {
+          "id": "exp-g5-math-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "A county road crew spent KES 345,600 on gravel in January and KES 289,400 on culvert pipes in February. How much did the crew spend altogether?",
+          "options": [
+            "KES 635,000",
+            "KES 625,000",
+            "KES 535,000",
+            "KES 56,200"
+          ],
+          "correctAnswer": "KES 635,000",
+          "explanation": "Add KES 345,600 + KES 289,400: 600 + 400 = 1,000 (carry 1), 5 + 9 + 1 = 15 (write 5, carry 1), 4 + 8 + 1 = 13 (write 3, carry 1), and 3 + 2 + 1 = 6, giving KES 635,000.",
+          "commonMisconception": "Dropping one of the carries in the thousands or ten thousands columns, producing KES 625,000 or KES 535,000."
+        },
+        {
+          "id": "exp-g5-math-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "A reforestation campaign in Rift Valley set a target of planting 812,450 tree seedlings. By May, volunteers had planted 468,200 seedlings. How many seedlings are still needed to reach the target?",
+          "options": [
+            "344,250 seedlings",
+            "354,250 seedlings",
+            "444,250 seedlings",
+            "344,650 seedlings"
+          ],
+          "correctAnswer": "344,250 seedlings",
+          "explanation": "Subtract 468,200 from 812,450: 450 - 200 = 250; regroup 1 ten thousand so 12 - 8 = 4 thousands; regroup 1 hundred thousand so 10 - 6 = 4 ten thousands; 7 - 4 = 3 hundred thousands, leaving 344,250 seedlings.",
+          "commonMisconception": "Subtracting the smaller digit from the larger digit in each column regardless of position (8 - 6 = 2 or 6 - 1 = 5)."
+        },
+        {
+          "id": "exp-g5-math-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "A regional depot stocked 900,000 science textbooks. It delivered 345,600 textbooks to schools in Zone A and 254,400 textbooks to schools in Zone B. How many textbooks remained in the depot?",
+          "options": [
+            "300,000",
+            "600,000",
+            "310,000",
+            "290,000"
+          ],
+          "correctAnswer": "300,000",
+          "explanation": "First add the delivered textbooks: 345,600 + 254,400 = 600,000. Then subtract from the initial stock: 900,000 - 600,000 = 300,000.",
+          "commonMisconception": "Stopping after finding the total delivered (600,000) instead of subtracting it from 900,000."
+        },
+        {
+          "id": "exp-g5-math-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U2-LO1",
+          "prompt": "A primary school development fund in Kisumu began the term with KES 750,000. The committee paid KES 418,500 for classroom desks and later received a county grant of KES 120,000. What was the final balance in the fund?",
+          "options": [
+            "KES 451,500",
+            "KES 331,500",
+            "KES 452,500",
+            "KES 211,500"
+          ],
+          "correctAnswer": "KES 451,500",
+          "explanation": "Subtract the payment first: KES 750,000 - KES 418,500 = KES 331,500. Then add the new grant: KES 331,500 + KES 120,000 = KES 451,500.",
+          "commonMisconception": "Subtracting the KES 120,000 grant instead of adding it (KES 211,500), or stopping after the first step (KES 331,500)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u1-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g5-eng-u1",
+      "subStrand": "School and Community Service",
+      "learningOutcome": "Distinguish between concrete nouns and abstract nouns in spoken and written sentences.",
+      "title": "Concrete & Abstract Nouns and Quantifiers in Community Service",
+      "introduction": "Whether learners are planting seedlings around their school compound, cleaning a local market, or volunteering in an environmental club, we use special naming words and quantity words to talk about our actions. Some nouns name physical objects you can touch and see, while others name feelings, values, and ideas like kindness or teamwork. In this lesson, you will learn to tell concrete nouns apart from abstract nouns and pair countable and uncountable nouns with accurate quantifiers.",
+      "explanation": "A concrete noun names a person, place, or thing that you can experience with your five senses — you can see, touch, hear, smell, or taste it (for example: broom, seedling, river, textbook, volunteer). An abstract noun names a quality, feeling, idea, or state that you cannot touch or see directly (for example: honesty, courage, cleanliness, cooperation, generosity). Many abstract nouns are uncountable, meaning they do not have a plural form and cannot be counted one by one. We also use quantifiers to show how much or how many of a noun we have. Use 'many', 'a few', and 'several' with plural countable nouns (many brooms, several volunteers, a few seedlings). Use 'much' and 'a little' with uncountable nouns (much water, a little patience, much effort). Use 'plenty of' with both plural countable nouns and uncountable nouns (plenty of gloves, plenty of courage).",
+      "workedExamples": [
+        {
+          "problem": "Identify the concrete noun and the abstract noun in this sentence: 'Our Environmental Club showed great responsibility when they planted fifty seedlings.'",
+          "steps": [
+            "Look for nouns naming physical things or people you can see and touch: 'Club' and 'seedlings' are concrete nouns.",
+            "Look for a noun naming a quality or value you cannot physically hold: 'responsibility' is an abstract noun.",
+            "Check that 'fifty' modifies the countable concrete noun 'seedlings'."
+          ],
+          "answer": "Concrete nouns: Club, seedlings | Abstract noun: responsibility"
+        },
+        {
+          "problem": "Choose the right quantifier to complete the sentence: 'The scouts needed ____ (many / much) water to irrigate the newly planted trees.'",
+          "steps": [
+            "Examine the noun after the blank: 'water'.",
+            "Determine whether 'water' is countable or uncountable: you cannot count 'one water, two waters', so it is uncountable.",
+            "Select the quantifier for uncountable nouns: 'much'."
+          ],
+          "answer": "much"
+        }
+      ],
+      "kenyanContext": "In Kenyan schools, learners take part in Harambee clean-up mornings, Wildlife and Environmental Clubs, and community tree-planting campaigns. Talking about these activities uses both concrete nouns (spades, dustbins, seedlings, water) and civic abstract nouns (teamwork, unity, kindness, discipline, citizenship).",
+      "guidedPractice": {
+        "title": "Community Service Noun Sort & Quantifier Pairing",
+        "instructions": "In groups of three, draw a two-column table labelled Concrete Nouns and Abstract Nouns. Sort these eight words: spade, generosity, bucket, teamwork, compost, honesty, broom, patience. Then write one sentence using 'several' and one using 'a little'.",
+        "expectedOutcome": "Learners place spade, bucket, compost, and broom under Concrete Nouns, and generosity, teamwork, honesty, and patience under Abstract Nouns, and write grammatically sound sentences."
+      },
+      "independentPractice": {
+        "title": "Service Report Editing Task",
+        "instructions": "Read these sentences and fix any quantifier errors, then underline one abstract noun in each: (a) There were much volunteers at the clinic cleanup, showing great kindness. (b) We need a few patience when waiting for trees to grow. (c) Several learners showed bravery during the safety drill.",
+        "expectedOutcome": "Learners change 'much volunteers' to 'many/several volunteers', 'a few patience' to 'a little patience', keep 'Several learners', and underline kindness, patience, and bravery."
+      },
+      "keyTakeaways": [
+        "Concrete nouns name physical things you can sense (tree, rake, water), whereas abstract nouns name qualities, ideas, or feelings (kindness, teamwork, responsibility).",
+        "Pair countable plural nouns with 'many', 'few', or 'several', and pair uncountable nouns with 'much' or 'little'.",
+        "'Plenty of' works correctly with both plural countable nouns and uncountable nouns."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "Which word in the sentence 'The volunteers carried heavy wheelbarrows with cheerful cooperation' is an abstract noun?",
+          "options": [
+            "cooperation",
+            "volunteers",
+            "wheelbarrows",
+            "heavy"
+          ],
+          "correctAnswer": "cooperation",
+          "explanation": "'Cooperation' names a quality or value of working together that cannot be seen or touched physically, making it an abstract noun.",
+          "commonMisconception": "Choosing an adjective like 'heavy' or a visible plural noun like 'volunteers' as an abstract noun."
+        },
+        {
+          "id": "exp-g5-eng-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "Which of the following nouns is a concrete noun?",
+          "options": [
+            "Seedling",
+            "Generosity",
+            "Honesty",
+            "Citizenship"
+          ],
+          "correctAnswer": "Seedling",
+          "explanation": "A seedling is a young plant that you can see and touch, so it is a concrete noun. Generosity, honesty, and citizenship are abstract nouns.",
+          "commonMisconception": "Confusing positive character traits with physical objects."
+        },
+        {
+          "id": "exp-g5-eng-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "True or False: In the sentence 'Kindness costs nothing during community service', the word 'Kindness' is a concrete noun.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "'Kindness' is an abstract noun because it describes a caring quality and attitude, not a physical object you can hold.",
+          "commonMisconception": "Thinking any capitalized noun at the start of a sentence is a concrete object."
+        },
+        {
+          "id": "exp-g5-eng-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "Fill in the blank with the correct quantifier ('many' or 'much'): 'How ____ plastic bottles did the Grade 5 club collect from the riverbank?'",
+          "correctAnswer": "many",
+          "explanation": "'Plastic bottles' is a plural countable noun, so we use 'many' rather than 'much'.",
+          "commonMisconception": "Using 'much' before plural countable nouns instead of reserving 'much' for uncountable nouns."
+        },
+        {
+          "id": "exp-g5-eng-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "Identify the single abstract noun in this sentence: 'Cleanliness in the school compound requires effort from every learner.'",
+          "correctAnswer": "Cleanliness",
+          "explanation": "'Cleanliness' is an abstract noun naming the state or quality of being clean; 'school' and 'compound' are concrete nouns.",
+          "commonMisconception": "Listing 'school' or 'compound' instead of the quality noun 'Cleanliness'."
+        },
+        {
+          "id": "exp-g5-eng-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "Match each word or phrase on the left with its correct grammar category on the right.",
+          "matchingPairs": [
+            {
+              "left": "Wheelbarrow",
+              "right": "Concrete noun"
+            },
+            {
+              "left": "Responsibility",
+              "right": "Abstract noun"
+            },
+            {
+              "left": "Several",
+              "right": "Quantifier for countable nouns"
+            }
+          ],
+          "correctAnswer": "Wheelbarrow -> Concrete noun; Responsibility -> Abstract noun; Several -> Quantifier for countable nouns",
+          "explanation": "'Wheelbarrow' can be touched (concrete noun), 'responsibility' is an idea/value (abstract noun), and 'several' modifies plural countable nouns.",
+          "commonMisconception": "Classifying quantifiers as abstract nouns or mixing up concrete and abstract nouns."
+        },
+        {
+          "id": "exp-g5-eng-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "Choose the grammatically correct sentence for a community service report.",
+          "options": [
+            "Several learners showed great patience while watering the garden.",
+            "Much learners showed a few patience while watering the garden.",
+            "A little learners showed many patience while watering the garden.",
+            "Few water was poured by much volunteers in the garden."
+          ],
+          "correctAnswer": "Several learners showed great patience while watering the garden.",
+          "explanation": "'Several' pairs correctly with the plural countable noun 'learners', and 'patience' is an uncountable abstract noun.",
+          "commonMisconception": "Pairing 'much' with plural nouns like 'learners' or 'few' with uncountable nouns like 'water' and 'patience'."
+        },
+        {
+          "id": "exp-g5-eng-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "Which sentence uses BOTH a concrete noun and an abstract noun correctly alongside an accurate quantifier?",
+          "options": [
+            "Plenty of spades were shared with genuine generosity by the neighbours.",
+            "Much spades were shared with a few generosity by the neighbours.",
+            "A little spades were shared with several generosity by the neighbours.",
+            "Many water was shared with few generosity by the neighbours."
+          ],
+          "correctAnswer": "Plenty of spades were shared with genuine generosity by the neighbours.",
+          "explanation": "'Plenty of' works accurately with plural countable 'spades' (concrete noun), and 'generosity' is used correctly as an uncountable abstract noun.",
+          "commonMisconception": "Using 'much' or 'a little' with countable plural nouns like 'spades', or 'few/several' with uncountable abstract nouns."
+        },
+        {
+          "id": "exp-g5-eng-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "A student wrote: 'We collected few rubbish from the field and showed many teamwork.' How should this sentence be corrected?",
+          "options": [
+            "We collected a little rubbish from the field and showed much teamwork.",
+            "We collected many rubbish from the field and showed a few teamwork.",
+            "We collected several rubbish from the field and showed few teamwork.",
+            "We collected few rubbishes from the field and showed many teamworks."
+          ],
+          "correctAnswer": "We collected a little rubbish from the field and showed much teamwork.",
+          "explanation": "Both 'rubbish' and 'teamwork' are uncountable nouns, so they require uncountable quantifiers ('a little' and 'much') rather than 'few' or 'many'.",
+          "commonMisconception": "Adding '-es' or '-s' to uncountable nouns like 'rubbish' or 'teamwork' to force them into plural form."
+        },
+        {
+          "id": "exp-g5-eng-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U1-LO1",
+          "prompt": "During a tree-planting day in Nyamira, Wanjiku wants to praise her classmates' attitude and count the tools they brought. Which statement fits best?",
+          "options": [
+            "With plenty of courage and several hoes, our class planted thirty seedlings.",
+            "With many courage and a little hoes, our class planted thirty seedlings.",
+            "With a few courage and much hoes, our class planted thirty seedlings.",
+            "With several courages and little hoes, our class planted thirty seedlings."
+          ],
+          "correctAnswer": "With plenty of courage and several hoes, our class planted thirty seedlings.",
+          "explanation": "'Plenty of' pairs naturally with the abstract noun 'courage', while 'several' pairs accurately with the countable concrete noun 'hoes'.",
+          "commonMisconception": "Treating an abstract noun like 'courage' as countable or pairing 'much' with a countable tool like 'hoes'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u3",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u3-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things and Environment",
+      "subStrandCode": "substrand-g5-sci-u3",
+      "subStrand": "Invertebrates and Insect Metamorphosis",
+      "learningOutcome": "Classify common invertebrates based on observable physical features like body segments and number of legs.",
+      "title": "Classifying Invertebrates & Insect Metamorphosis",
+      "introduction": "Most animals on Earth do not have a backbone! From honeybees pollinating mango flowers in Makueni to earthworms loosening rich soil in Kisii, invertebrates play vital roles around us. In this lesson, you will learn how to group invertebrates using observable body parts and leg counts, and compare complete and incomplete insect metamorphosis.",
+      "explanation": "Invertebrates are animals without a backbone (vertebral column). We classify common land invertebrates into major groups by observing their body segments and legs. Insects (such as bees, butterflies, grasshoppers, and houseflies) have 3 main body parts (head, thorax, and abdomen), 3 pairs of legs (6 legs total), and a pair of antennae. Arachnids (such as spiders, ticks, and scorpions) have 2 main body parts, 4 pairs of legs (8 legs total), and no antennae or wings. Myriapods (centipedes and millipedes) have long segmented bodies with many legs. Molluscs (snails and slugs) have soft unsegmented bodies, often protected by a hard shell, while worms (such as earthworms) have soft, segmented, legless bodies. Insects also grow through metamorphosis — a series of major body changes. Complete metamorphosis has 4 stages: Egg -> Larva -> Pupa -> Adult (seen in butterflies, houseflies, and mosquitoes). Incomplete metamorphosis has 3 stages: Egg -> Nymph -> Adult (seen in grasshoppers and cockroaches), where the young nymph looks like a smaller wingless adult.",
+      "workedExamples": [
+        {
+          "problem": "A learner observes an organism on a maize leaf with 2 main body parts, 8 legs, and no antennae. Which invertebrate group does it belong to, and why is it not an insect?",
+          "steps": [
+            "Count the body parts: 2 main body parts (cephalothorax and abdomen) instead of 3.",
+            "Count the legs: 8 legs (4 pairs) instead of 6 legs (3 pairs).",
+            "Notice there are no antennae.",
+            "Conclude that the organism is an arachnid (such as a spider), not an insect."
+          ],
+          "answer": "Arachnid; insects have 3 body parts, 6 legs, and antennae, whereas arachnids have 2 body parts, 8 legs, and no antennae."
+        },
+        {
+          "problem": "Compare the life cycle of a butterfly with that of a grasshopper.",
+          "steps": [
+            "List the stages of a butterfly: Egg -> Larva (caterpillar) -> Pupa (chrysalis) -> Adult. This is 4-stage complete metamorphosis.",
+            "List the stages of a grasshopper: Egg -> Nymph -> Adult. This is 3-stage incomplete metamorphosis.",
+            "Note the key difference: a butterfly passes through a resting pupa stage and its larva looks completely different from the adult, whereas a grasshopper has no pupa stage."
+          ],
+          "answer": "Butterfly undergoes 4-stage complete metamorphosis (includes larva and pupa), while grasshopper undergoes 3-stage incomplete metamorphosis (egg -> nymph -> adult)."
+        }
+      ],
+      "kenyanContext": "Kenyan farms and ecosystems depend heavily on invertebrates. Honeybees and butterflies pollinate passion fruit, coffee, and sunflower crops; earthworms aerate farm soil; while mosquitoes (which undergo complete metamorphosis in stagnant water) spread malaria, and desert locusts (incomplete metamorphosis) can damage crops if swarms are not controlled.",
+      "guidedPractice": {
+        "title": "Schoolyard Invertebrate Observation Chart",
+        "instructions": "With a partner, safely observe (without harming) three invertebrates in the school garden or from class specimen pictures: a butterfly, a spider, and a garden snail. Record each animal's body parts, number of legs, presence of a shell, and invertebrate group.",
+        "expectedOutcome": "Learners classify the butterfly as an insect (3 body parts, 6 legs), the spider as an arachnid (2 body parts, 8 legs), and the snail as a mollusc (soft body with shell, 0 legs)."
+      },
+      "independentPractice": {
+        "title": "Metamorphosis Sequence & Roles Worksheet",
+        "instructions": "Draw and label the 4 stages of complete metamorphosis for a housefly and the 3 stages of incomplete metamorphosis for a cockroach. Then write one sentence explaining why earthworms are helpful to Kenyan farmers.",
+        "expectedOutcome": "Learners draw Egg -> Larva -> Pupa -> Adult (housefly) and Egg -> Nymph -> Adult (cockroach), and state that earthworms aerate soil and help decompose organic matter."
+      },
+      "keyTakeaways": [
+        "Invertebrates have no backbone; insects have 3 body parts and 6 legs, whereas arachnids have 2 body parts and 8 legs.",
+        "Complete metamorphosis has 4 stages (Egg -> Larva -> Pupa -> Adult), while incomplete metamorphosis has 3 stages (Egg -> Nymph -> Adult).",
+        "Invertebrates play major roles in Kenya as pollinators (bees), soil aerators (earthworms), disease vectors (mosquitoes), and crop pests (locusts)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "How many legs and main body parts does an adult insect have?",
+          "options": [
+            "6 legs and 3 main body parts",
+            "8 legs and 2 main body parts",
+            "4 legs and 3 main body parts",
+            "10 legs and 2 main body parts"
+          ],
+          "correctAnswer": "6 legs and 3 main body parts",
+          "explanation": "Every insect has 3 main body parts (head, thorax, and abdomen) and 3 pairs of legs (6 legs in total).",
+          "commonMisconception": "Confusing insects with arachnids (like spiders), which have 8 legs and 2 main body parts."
+        },
+        {
+          "id": "exp-g5-sci-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "Which animal below is an arachnid rather than an insect?",
+          "options": [
+            "Tick",
+            "Honeybee",
+            "Grasshopper",
+            "Housefly"
+          ],
+          "correctAnswer": "Tick",
+          "explanation": "A tick has 8 legs and 2 main body parts with no antennae, placing it in the arachnid group alongside spiders and scorpions.",
+          "commonMisconception": "Assuming all small creeping garden creatures like ticks and spiders are insects."
+        },
+        {
+          "id": "exp-g5-sci-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "True or False: In incomplete metamorphosis, an insect passes through a pupa stage before becoming an adult.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Incomplete metamorphosis has only 3 stages (Egg -> Nymph -> Adult) and has no pupa stage. Only complete metamorphosis includes a pupa stage.",
+          "commonMisconception": "Believing that all insects form a pupa or chrysalis as they grow."
+        },
+        {
+          "id": "exp-g5-sci-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "Fill in the blank: The four stages of complete metamorphosis in order are Egg, Larva, ____, and Adult.",
+          "correctAnswer": "Pupa",
+          "explanation": "In complete metamorphosis (such as in butterflies and mosquitoes), the larva transforms inside a resting Pupa stage before emerging as an adult.",
+          "commonMisconception": "Writing 'Nymph' instead of 'Pupa', even though nymphs belong to incomplete metamorphosis."
+        },
+        {
+          "id": "exp-g5-sci-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "Name the invertebrate group that includes soft-bodied animals with an outer shell, such as a garden snail.",
+          "correctAnswer": "Molluscs",
+          "explanation": "Snails and slugs belong to the molluscs group because they have soft, unsegmented bodies and no jointed legs.",
+          "commonMisconception": "Grouping snails with worms or insects simply because they move slowly on plants."
+        },
+        {
+          "id": "exp-g5-sci-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "Match each invertebrate on the left with its correct observable feature on the right.",
+          "matchingPairs": [
+            {
+              "left": "Butterfly",
+              "right": "6 legs and complete metamorphosis"
+            },
+            {
+              "left": "Spider",
+              "right": "8 legs and 2 body parts"
+            },
+            {
+              "left": "Earthworm",
+              "right": "Soft segmented body with no legs"
+            }
+          ],
+          "correctAnswer": "Butterfly -> 6 legs and complete metamorphosis; Spider -> 8 legs and 2 body parts; Earthworm -> Soft segmented body with no legs",
+          "explanation": "Butterflies are insects (6 legs, 4-stage life cycle), spiders are arachnids (8 legs, 2 body parts), and earthworms are legless segmented worms.",
+          "commonMisconception": "Thinking spiders are insects or mistaking earthworms for myriapods like millipedes."
+        },
+        {
+          "id": "exp-g5-sci-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "A Grade 5 class in Kisumu wants to reduce malaria by breaking the mosquito life cycle around the school. Which action targets the aquatic larva and pupa stages?",
+          "options": [
+            "Draining stagnant water from puddles, old tyres, and blocked gutters",
+            "Sweeping dry classroom floors every Friday afternoon",
+            "Pruning dry branches from shade trees near the gate",
+            "Spreading dry sand over the school football pitch"
+          ],
+          "correctAnswer": "Draining stagnant water from puddles, old tyres, and blocked gutters",
+          "explanation": "Mosquitoes undergo complete metamorphosis and lay eggs in stagnant water, where larvae (wrigglers) and pupae live. Removing stagnant water stops them from maturing into biting adults.",
+          "commonMisconception": "Thinking mosquitoes breed in dry grass or soil rather than stagnant water."
+        },
+        {
+          "id": "exp-g5-sci-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "A fruit farmer in Makueni notices fewer mangoes forming after spraying broad pesticides that killed many insects in the orchard. Which ecological role of invertebrates explains the drop in harvest?",
+          "options": [
+            "Bees and butterflies were lost, reducing flower pollination needed for fruit formation",
+            "Spiders stopped spinning webs that hold mangoes onto branches",
+            "Grasshoppers stopped eating ripe mangoes before harvest",
+            "Snails stopped carrying mango seeds up into the tree canopy"
+          ],
+          "correctAnswer": "Bees and butterflies were lost, reducing flower pollination needed for fruit formation",
+          "explanation": "Insects such as honeybees and butterflies transfer pollen between flowers; without pollinators, far fewer flowers are fertilized to develop into fruits.",
+          "commonMisconception": "Assuming all insects on a farm are harmful pests rather than recognizing vital pollinators."
+        },
+        {
+          "id": "exp-g5-sci-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "While inspecting garden compost, Kamau finds a long cylindrical creature with many body segments and two pairs of legs per segment that curls into a spiral when touched. How should he classify it?",
+          "options": [
+            "A myriapod (millipede)",
+            "An insect larva (caterpillar)",
+            "An arachnid (scorpion)",
+            "A worm (earthworm)"
+          ],
+          "correctAnswer": "A myriapod (millipede)",
+          "explanation": "Myriapods have elongated segmented bodies with many legs; millipedes specifically have two pairs of legs on most body segments and curl up when disturbed.",
+          "commonMisconception": "Confusing millipedes with earthworms (which have no legs) or caterpillars (which have true jointed legs only on the thorax)."
+        },
+        {
+          "id": "exp-g5-sci-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U3-LO1",
+          "prompt": "During a nature walk, Achieng finds a young insect on a bean plant. It looks almost like an adult grasshopper except it is smaller and lacks fully developed wings. Which stage and type of metamorphosis is she observing?",
+          "options": [
+            "A nymph undergoing incomplete metamorphosis",
+            "A larva undergoing complete metamorphosis",
+            "A pupa undergoing incomplete metamorphosis",
+            "A caterpillar undergoing 3-stage metamorphosis"
+          ],
+          "correctAnswer": "A nymph undergoing incomplete metamorphosis",
+          "explanation": "A nymph hatches from an egg in incomplete metamorphosis (Egg -> Nymph -> Adult) and resembles a smaller, wingless version of the adult.",
+          "commonMisconception": "Calling a young grasshopper a larva or thinking every immature insect looks like a worm-like caterpillar."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u2",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u2-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Conserving Agricultural Environment",
+      "subStrandCode": "substrand-g5-agri-u2",
+      "subStrand": "Organic Compost and Soil Fertility",
+      "learningOutcome": "Identify suitable organic materials for making farm compost manure.",
+      "title": "Making Organic Compost Manure for Soil Fertility",
+      "introduction": "Healthy crops start with fertile soil rich in organic matter and nutrients. Instead of burning dry maize stalks or throwing away vegetable peelings, Kenyan farmers and school gardens recycle organic waste into dark, nutrient-rich compost manure. In this lesson, you will learn how to choose suitable organic materials, build a compost pit or heap, manage moisture and air, and test when compost is ready for the garden.",
+      "explanation": "Compost manure is decayed organic matter (humus) formed when microorganisms break down plant and animal waste. Suitable organic materials include dry plant materials (dry maize stalks, dry grass, leaves), fresh green materials (kitchen vegetable peelings, fresh weeds without seeds), animal manure (cow, goat, or poultry droppings to supply microbes), wood ash (adds minerals and reduces acidity), and a thin layer of topsoil. Never add non-biodegradable waste like plastics, broken glass, or metal, and avoid diseased plants or fresh dog and cat waste. Farmers use two main composting methods depending on local rainfall: the heap (stack) method is best in wet areas so rainwater drains off without waterlogging the pile, whereas the pit method is best in dry or semi-arid areas because it traps scarce moisture. Build the compost in alternating layers (coarse dry stalks at the bottom for air flow, followed by green waste, animal manure, wood ash, and topsoil). Keep the pile moist like a wrung-out sponge, turn it regularly for aeration, and check maturity after several weeks: mature compost is dark brown or black, crumbly, cool to the touch, and smells like fresh earth.",
+      "workedExamples": [
+        {
+          "problem": "A school garden in semi-arid Kitui wants to make compost manure from dry bean trash, kitchen peelings, goat manure, and wood ash. Should they choose the pit method or the heap method, and why?",
+          "steps": [
+            "Check the climate of Kitui: it is a relatively dry area with low rainfall.",
+            "Compare the two methods: the heap method sheds excess water in wet zones, while the pit method retains moisture inside the soil.",
+            "Choose the pit method so the compost does not dry out quickly, and layer coarse stalks at the base, followed by green peelings, goat manure, wood ash, and topsoil."
+          ],
+          "answer": "Pit method, because digging into the ground helps conserve scarce moisture in dry areas like Kitui."
+        },
+        {
+          "problem": "After eight weeks, learners insert a wooden stick into the centre of their compost heap and pull it out. How can they tell whether the compost is mature and ready for sukuma wiki beds?",
+          "steps": [
+            "Touch the stick: if it feels cool rather than hot, active decomposition is complete.",
+            "Examine the compost texture and colour: mature compost is dark brown or black and crumbly, with original leaves and stalks no longer recognizable.",
+            "Smell a handful: ready compost has a pleasant earthy smell, not a foul rotting odour."
+          ],
+          "answer": "Mature compost is cool (stick comes out cool), dark brown/black, crumbly, and has a pleasant earthy smell."
+        }
+      ],
+      "kenyanContext": "Across Kenyan shambas and school 4-K Clubs, compost manure reduces the cost of buying commercial fertilizers while protecting soils from erosion and crusting. In high-rainfall counties like Kericho or Nyeri, farmers prefer raised compost heaps, whereas in drier counties like Machakos or Kitui, sunken compost pits preserve moisture for healthy vegetable beds.",
+      "guidedPractice": {
+        "title": "Sorting Compost Materials & Layering Model",
+        "instructions": "In groups of four, sort these items into Suitable vs Unsuitable for compost: banana peels, plastic bread wrapper, dry maize stover, cow dung, broken bottle, wood ash, green grass, rusted nails. Sketch the vertical layers of a compost heap from bottom to top.",
+        "expectedOutcome": "Learners exclude the plastic wrapper, broken bottle, and rusted nails, and draw coarse dry stalks at the base followed by green waste, cow dung, wood ash, and topsoil."
+      },
+      "independentPractice": {
+        "title": "Compost Management Plan",
+        "instructions": "Write three maintenance steps needed after building a compost heap in your school garden, and explain what happens if the heap becomes completely dry or completely waterlogged.",
+        "expectedOutcome": "Learners list watering lightly, turning for aeration, and covering to retain heat/moisture; they explain that dryness stops decomposition while waterlogging blocks oxygen and causes foul smells."
+      },
+      "keyTakeaways": [
+        "Use biodegradable materials such as dry crop residues, green kitchen peelings, animal manure, wood ash, and topsoil; never add plastics, glass, or metal.",
+        "Choose the heap method in wet regions to prevent waterlogging and the pit method in dry regions to conserve moisture.",
+        "Turn the compost for oxygen, keep it moist, and apply it once it becomes cool, dark, crumbly, and earthy-smelling."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "Which of the following items should NEVER be placed into an organic compost heap?",
+          "options": [
+            "Plastic polythene bags",
+            "Dry maize stalks",
+            "Vegetable peelings",
+            "Wood ash"
+          ],
+          "correctAnswer": "Plastic polythene bags",
+          "explanation": "Plastic polythene bags do not decompose naturally and pollute the soil, whereas dry maize stalks, vegetable peelings, and wood ash are suitable composting materials.",
+          "commonMisconception": "Thinking wood ash cannot go into compost or that any household rubbish breaks down in soil."
+        },
+        {
+          "id": "exp-g5-agri-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "Why is a layer of animal manure (such as cow or goat dung) added to a compost pile?",
+          "options": [
+            "To introduce helpful microorganisms and nitrogen that speed up decay",
+            "To keep rainwater from touching the vegetable peelings",
+            "To make the compost pile harden like concrete",
+            "To prevent earthworms from entering the soil"
+          ],
+          "correctAnswer": "To introduce helpful microorganisms and nitrogen that speed up decay",
+          "explanation": "Animal manure supplies bacteria and nitrogen that help decompose dry plant stalks into rich humus.",
+          "commonMisconception": "Thinking animal manure is added only for weight or to block water."
+        },
+        {
+          "id": "exp-g5-agri-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "True or False: Turning a compost heap regularly slows down decomposition because it lets oxygen inside.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Turning the compost supplies oxygen (aeration) needed by beneficial aerobic microbes to break down organic matter faster without bad odours.",
+          "commonMisconception": "Believing compost should remain sealed without air until it rots."
+        },
+        {
+          "id": "exp-g5-agri-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "Fill in the blank: In dry, low-rainfall areas, farmers prefer the compost ____ method because digging into the soil helps retain moisture.",
+          "correctAnswer": "pit",
+          "explanation": "The pit method stores organic layers below ground level, reducing evaporation and conserving scarce moisture in dry regions.",
+          "commonMisconception": "Confusing the pit method (dry areas) with the heap method (wet areas)."
+        },
+        {
+          "id": "exp-g5-agri-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "Which composting method is recommended in areas with heavy rainfall so excess water can drain away without waterlogging the organic matter?",
+          "correctAnswer": "Heap method",
+          "explanation": "A raised compost heap allows extra rainwater to drain away from the base, keeping air spaces open in wet climates.",
+          "commonMisconception": "Recommending a sunken pit in high-rainfall zones, which fills with standing water and drowns helpful microbes."
+        },
+        {
+          "id": "exp-g5-agri-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "Match each compost ingredient on the left with its main role in the pile on the right.",
+          "matchingPairs": [
+            {
+              "left": "Coarse dry stalks at base",
+              "right": "Allows air circulation and drainage"
+            },
+            {
+              "left": "Wood ash",
+              "right": "Adds minerals and reduces acidity"
+            },
+            {
+              "left": "Topsoil layer",
+              "right": "Supplies soil microbes and holds warmth"
+            }
+          ],
+          "correctAnswer": "Coarse dry stalks at base -> Allows air circulation and drainage; Wood ash -> Adds minerals and reduces acidity; Topsoil layer -> Supplies soil microbes and holds warmth",
+          "explanation": "Each layer in a compost pile has a purpose: coarse stalks keep air flowing from below, wood ash supplies potassium and balances pH, and topsoil introduces decomposer microbes.",
+          "commonMisconception": "Dumping materials in randomly without putting coarse stalks at the bottom for aeration."
+        },
+        {
+          "id": "exp-g5-agri-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "The Grade 5 4-K Club notices their compost heap has a foul rotten-egg smell and feels soggy inside. What is the best corrective action?",
+          "options": [
+            "Turn the heap to let in air and mix in dry stalks or leaves",
+            "Pour several buckets of water on top of the heap immediately",
+            "Cover the heap tightly with a sealed plastic sheet to trap all air",
+            "Add broken glass bottles to create gaps between the layers"
+          ],
+          "correctAnswer": "Turn the heap to let in air and mix in dry stalks or leaves",
+          "explanation": "A soggy, foul-smelling heap lacks oxygen and has too much moisture. Turning it and adding dry brown plant material restores aeration and absorbs excess water.",
+          "commonMisconception": "Adding even more water or sealing out air when a compost pile smells bad."
+        },
+        {
+          "id": "exp-g5-agri-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "Why should learners avoid throwing diseased tomato vines or seeding weeds like black jack into a school compost pile?",
+          "options": [
+            "Plant diseases and weed seeds can survive and spread back onto vegetable beds when compost is applied",
+            "Diseased vines attract honeybees away from maize flowers",
+            "Weed seeds turn wood ash into hard clay",
+            "Tomato vines stop earthworms from breathing in the topsoil"
+          ],
+          "correctAnswer": "Plant diseases and weed seeds can survive and spread back onto vegetable beds when compost is applied",
+          "explanation": "If compost does not reach sustained high temperatures everywhere, pathogens and weed seeds survive and infest the crops when the manure is spread.",
+          "commonMisconception": "Assuming all green plant material is safe for compost, including diseased crops and mature weed seeds."
+        },
+        {
+          "id": "exp-g5-agri-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "Mutua pushes a dry wooden stick into the centre of his compost pit after six weeks and pulls it out feeling very hot and covered in recognizable green leaves. What does this tell him?",
+          "options": [
+            "Decomposition is still actively taking place, so the compost is not yet mature",
+            "The compost is fully mature and ready to plant spinach seeds directly in it",
+            "The pit has dried out completely and no microbes are alive",
+            "Too much wood ash was added at the bottom of the pit"
+          ],
+          "correctAnswer": "Decomposition is still actively taking place, so the compost is not yet mature",
+          "explanation": "Microbes release heat while breaking down fresh plant waste. Compost is only ready when the pile cools down and materials turn dark and crumbly.",
+          "commonMisconception": "Thinking hot compost is ready for immediate planting, when in fact active heat can scorch young seedlings."
+        },
+        {
+          "id": "exp-g5-agri-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U2-LO1",
+          "prompt": "A farmer in rainy Kisii County wants to recycle Napier grass trimmings, kitchen peelings, and cow dung into compost for her sukuma wiki plot. Which plan is best?",
+          "options": [
+            "Build a raised compost heap over coarse dry stalks, turn it regularly, and apply once cool, dark, and earthy-smelling",
+            "Dig a deep unlined pit in the lowest corner of the shamba so rainwater collects inside it",
+            "Mix the kitchen peelings with plastic wrappers and bury them directly under sukuma wiki roots",
+            "Leave dry Napier grass uncovered on concrete without moisture or animal manure"
+          ],
+          "correctAnswer": "Build a raised compost heap over coarse dry stalks, turn it regularly, and apply once cool, dark, and earthy-smelling",
+          "explanation": "Kisii receives heavy rainfall, so a raised heap prevents waterlogging, coarse stalks allow aeration, turning supports microbes, and maturity tests ensure safe application.",
+          "commonMisconception": "Digging a pit in a wet region or applying undecomposed organic waste directly onto growing crops."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u2",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u2-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments",
+      "subStrandCode": "substrand-g5-soc-u2",
+      "subStrand": "Physical Features and Drainage in Kenya",
+      "learningOutcome": "Identify and describe the major relief features and mountains of Kenya.",
+      "title": "Relief Features, Mountains, and Drainage Systems in Kenya",
+      "introduction": "Kenya has a dramatic variety of landscapes, from snow-capped peaks and deep rift valleys to wide plateaus, coastal lowlands, winding rivers, and shimmering lakes. These physical features and drainage systems shape where Kenyans live, farm, generate electricity, and welcome tourists. In this lesson, you will explore Kenya's major relief features, trace key rivers to their destinations, distinguish freshwater lakes from soda lakes, and examine how to conserve drainage basins.",
+      "explanation": "Relief refers to the shape and height of the land surface. Kenya's main relief features include mountains (such as Mount Kenya, the highest peak in Kenya at 5,199 m, and Mount Elgon on the Uganda border), the Great Rift Valley (a long, deep trough running north to south with steep escarpments), plateaus (high flat-topped lands like the Yatta and Uasin Gishu plateaus), plains (wide flat low-lying lands like the Athi-Kapiti and Kano plains), valleys, and coastal lowlands along the Indian Ocean. Drainage refers to surface water systems made of rivers, swamps, and lakes. Major Kenyan rivers include River Tana (Kenya's longest river, flowing into the Indian Ocean), River Athi / Galana-Sabaki (flowing into the Indian Ocean), River Nzoia (flowing into Lake Victoria), and River Ewaso Ng'iro North (draining into the Lorian Swamp). Along the floor of the Rift Valley lie both freshwater lakes (Lake Naivasha and Lake Baringo) and salty alkaline soda lakes (Lake Nakuru, Lake Bogoria, Lake Elementaita, and Lake Magadi). Drainage basins provide water for irrigation, domestic use, fishing, tourism, soda ash mining, and hydroelectric power (HEP) such as the Seven Forks dams along River Tana, so protecting water towers and riverbanks is essential.",
+      "workedExamples": [
+        {
+          "problem": "Classify these four Rift Valley lakes as freshwater lakes or soda (alkaline) lakes: Lake Naivasha, Lake Nakuru, Lake Baringo, and Lake Magadi.",
+          "steps": [
+            "Recall the two main freshwater lakes inside the Kenyan Rift Valley: Lake Naivasha and Lake Baringo.",
+            "Recall the salty alkaline (soda) lakes in the Rift Valley: Lake Nakuru, Lake Bogoria, Lake Elementaita, and Lake Magadi.",
+            "Group them accurately."
+          ],
+          "answer": "Freshwater lakes: Lake Naivasha, Lake Baringo | Soda lakes: Lake Nakuru, Lake Magadi"
+        },
+        {
+          "problem": "Trace where River Tana and River Nzoia empty their waters, and state one major economic use of River Tana.",
+          "steps": [
+            "Follow River Tana from the slopes of Mount Kenya and the Aberdares eastward: it empties into the Indian Ocean.",
+            "Follow River Nzoia from Mount Elgon and Cherangany Hills westward: it empties into Lake Victoria.",
+            "Identify a major economic use of River Tana: generating hydroelectric power (Seven Forks dams) and supporting irrigation schemes such as Bura and Hola."
+          ],
+          "answer": "River Tana empties into the Indian Ocean (used for Seven Forks HEP and irrigation); River Nzoia empties into Lake Victoria."
+        }
+      ],
+      "kenyanContext": "Kenya's relief and drainage directly support livelihoods across all regions: Mount Kenya and the Mau Forest act as vital water towers feeding rivers; Lake Naivasha supports horticulture and fishing; Lake Nakuru and Lake Bogoria attract tourists to see flamingos and hot springs; Lake Magadi yields trona (soda ash); and the Seven Forks dams on River Tana supply electricity nationwide.",
+      "guidedPractice": {
+        "title": "Kenya Physical Features & Rivers Mapping Drill",
+        "instructions": "Working with a partner using an atlas map of Kenya, locate Mount Kenya, Mount Elgon, the Great Rift Valley, Yatta Plateau, Lake Naivasha, and Lake Nakuru. Trace River Tana, River Athi, River Nzoia, and River Ewaso Ng'iro from source to destination.",
+        "expectedOutcome": "Learners accurately point out each relief feature and match each river to its destination (Indian Ocean, Lake Victoria, or Lorian Swamp)."
+      },
+      "independentPractice": {
+        "title": "Drainage Conservation & Economic Value Table",
+        "instructions": "Create a three-row table with columns for Feature, Economic Importance, and One Conservation Measure for: (1) Mount Kenya water tower, (2) River Tana, and (3) Lake Naivasha.",
+        "expectedOutcome": "Learners connect each feature to real uses (water supply, HEP/irrigation, farming/fishing) and practical conservation steps (afforestation, preventing riverbank cultivation, controlling pollution)."
+      },
+      "keyTakeaways": [
+        "Kenya's main relief features include mountains (Mount Kenya, Mount Elgon), the Great Rift Valley, plateaus, plains, valleys, and coastal lowlands.",
+        "Rivers Tana and Athi drain into the Indian Ocean, River Nzoia drains into Lake Victoria, and River Ewaso Ng'iro drains into the Lorian Swamp.",
+        "Lake Naivasha and Lake Baringo are freshwater Rift Valley lakes, whereas Lakes Nakuru, Bogoria, Elementaita, and Magadi are soda lakes."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "Which is the highest mountain in Kenya?",
+          "options": [
+            "Mount Kenya",
+            "Mount Elgon",
+            "Mount Longonot",
+            "Mount Marsabit"
+          ],
+          "correctAnswer": "Mount Kenya",
+          "explanation": "Mount Kenya rises to 5,199 metres in central Kenya, making it the highest mountain in the country and the second highest in Africa.",
+          "commonMisconception": "Confusing Mount Kenya with Mount Elgon on the Kenya-Uganda border or Mount Kilimanjaro in Tanzania."
+        },
+        {
+          "id": "exp-g5-soc-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "Which of the following is a freshwater lake located in the Kenyan Rift Valley?",
+          "options": [
+            "Lake Naivasha",
+            "Lake Magadi",
+            "Lake Nakuru",
+            "Lake Bogoria"
+          ],
+          "correctAnswer": "Lake Naivasha",
+          "explanation": "Lake Naivasha (along with Lake Baringo) is a freshwater Rift Valley lake, whereas Lakes Magadi, Nakuru, and Bogoria are salty soda lakes.",
+          "commonMisconception": "Assuming all lakes inside the Great Rift Valley are salty soda lakes."
+        },
+        {
+          "id": "exp-g5-soc-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "True or False: River Nzoia drains its water eastward into the Indian Ocean.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "River Nzoia flows westward through western Kenya and empties into Lake Victoria, whereas Rivers Tana and Athi flow into the Indian Ocean.",
+          "commonMisconception": "Thinking every major Kenyan river flows to the Indian Ocean."
+        },
+        {
+          "id": "exp-g5-soc-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "Fill in the blank: River Ewaso Ng'iro North drains its water into the ____ Swamp in northern Kenya.",
+          "correctAnswer": "Lorian",
+          "explanation": "River Ewaso Ng'iro North flows across northern Kenya and terminates inland at the Lorian Swamp.",
+          "commonMisconception": "Mistaking Lorian Swamp for Lake Turkana or the Indian Ocean."
+        },
+        {
+          "id": "exp-g5-soc-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "Name Kenya's longest river, which hosts the Seven Forks hydroelectric power dams before emptying into the Indian Ocean.",
+          "correctAnswer": "River Tana",
+          "explanation": "River Tana is Kenya's longest river and generates major hydroelectric power at the Seven Forks cascade (including Masinga, Kamburu, Gitaru, Kindaruma, and Kiambere).",
+          "commonMisconception": "Confusing River Tana with River Athi (Galana-Sabaki), which also drains into the Indian Ocean."
+        },
+        {
+          "id": "exp-g5-soc-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "Connect Mount Elgon, Lake Magadi, and Yatta Plateau to their accurate landform type and location in Kenya.",
+          "matchingPairs": [
+            {
+              "left": "Mount Elgon",
+              "right": "Volcanic mountain on the Kenya-Uganda border"
+            },
+            {
+              "left": "Lake Magadi",
+              "right": "Rift Valley soda lake mined for trona"
+            },
+            {
+              "left": "Yatta Plateau",
+              "right": "High flat-topped lava ridge in eastern Kenya"
+            }
+          ],
+          "correctAnswer": "Mount Elgon -> Volcanic mountain on the Kenya-Uganda border; Lake Magadi -> Rift Valley soda lake mined for trona; Yatta Plateau -> High flat-topped lava ridge in eastern Kenya",
+          "explanation": "Mount Elgon straddles the Kenya-Uganda border, Lake Magadi is famous for trona (soda ash) mining, and the Yatta Plateau is a prominent eastern plateau.",
+          "commonMisconception": "Mixing up plateaus with low coastal plains or confusing Lake Magadi with freshwater Lake Naivasha."
+        },
+        {
+          "id": "exp-g5-soc-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "A county government in the Rift Valley wants to build a flower-farming irrigation intake from a nearby lake without harming crops with excess salt. Which lake is suitable?",
+          "options": [
+            "Lake Naivasha",
+            "Lake Nakuru",
+            "Lake Bogoria",
+            "Lake Elementaita"
+          ],
+          "correctAnswer": "Lake Naivasha",
+          "explanation": "Lake Naivasha contains fresh water suitable for horticultural irrigation and drinking water supply after treatment, whereas Nakuru, Bogoria, and Elementaita are alkaline soda lakes.",
+          "commonMisconception": "Assuming water from soda lakes like Lake Nakuru or Lake Bogoria can be pumped directly onto crops."
+        },
+        {
+          "id": "exp-g5-soc-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "Why does heavy deforestation on the slopes of Mount Kenya and the Aberdare Range reduce electricity production at the Seven Forks dams far downstream?",
+          "options": [
+            "Removing forest cover destroys water catchment capacity, reducing steady river flow into the reservoirs",
+            "Trees along the mountain slopes generate electrical sparks that travel down power lines",
+            "Deforestation turns the Indian Ocean into a freshwater lake",
+            "Cutting mountain trees prevents the Great Rift Valley from draining into Lake Victoria"
+          ],
+          "correctAnswer": "Removing forest cover destroys water catchment capacity, reducing steady river flow into the reservoirs",
+          "explanation": "Mountain forests soak up rainfall and release clean water steadily into River Tana tributaries; clearing them causes flash floods followed by low dry-season water levels in hydroelectric reservoirs.",
+          "commonMisconception": "Treating mountain forests and downstream hydroelectric dams as unrelated systems."
+        },
+        {
+          "id": "exp-g5-soc-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "Community members living along River Nzoia observe muddy brown water and seasonal flooding after farmers plough right up to the river edge. Which conservation action directly solves this problem?",
+          "options": [
+            "Establishing a vegetated riparian buffer zone and planting trees along the riverbanks",
+            "Dumping quarry stones across the river mouth at Lake Victoria",
+            "Clearing all remaining bushes along the riverbank to speed up runoff",
+            "Pumping salty water from Lake Magadi into River Nzoia"
+          ],
+          "correctAnswer": "Establishing a vegetated riparian buffer zone and planting trees along the riverbanks",
+          "explanation": "Leaving an unploughed grass and tree strip along the riverbank holds soil in place, filters runoff, and reduces siltation and flooding.",
+          "commonMisconception": "Believing that clearing riverbank vegetation helps rivers flow safely without eroding soil."
+        },
+        {
+          "id": "exp-g5-soc-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U2-LO1",
+          "prompt": "A Grade 5 tour group travels from Mombasa's coastal lowlands up to the Athi-Kapiti plains, crosses into the Great Rift Valley past Lake Elementaita, and finishes near Lake Baringo. Which pair of lakes did they visit in order?",
+          "options": [
+            "First a soda lake (Lake Elementaita), then a freshwater lake (Lake Baringo)",
+            "First a freshwater lake (Lake Elementaita), then a soda lake (Lake Baringo)",
+            "Two coastal lagoons formed along the Indian Ocean",
+            "Two freshwater lakes draining directly into River Tana"
+          ],
+          "correctAnswer": "First a soda lake (Lake Elementaita), then a freshwater lake (Lake Baringo)",
+          "explanation": "Lake Elementaita is an alkaline soda lake in the Rift Valley, while Lake Baringo further north is one of the Rift Valley's two main freshwater lakes.",
+          "commonMisconception": "Reversing the classification of Lake Elementaita and Lake Baringo."
+        }
+      ]
+    }
+  ]
+}

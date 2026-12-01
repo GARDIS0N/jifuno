@@ -1,0 +1,1140 @@
+{
+  "batchId": "batch-12-grade4-wave3-backfilled",
+  "batchTitle": "Batch 12: Grade 4 Wave 3 Core Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T19:22:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-curr",
+      "inventoryRecordId": "inv-grade-4-substrand-currency-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement & Kenyan Currency",
+      "subStrandCode": "substrand-currency",
+      "subStrand": "Kenyan Shillings & Market Change",
+      "learningOutcome": "Calculate the total cost of goods and determine the correct balance in Kenyan Shillings when buying items at a local market.",
+      "title": "Kenyan Shillings, Shopping Totals, and Market Change",
+      "introduction": "Whether you are buying fresh sukuma wiki at a local market, paying bus fare, or purchasing exercise books at a bookshop, you use Kenyan Shillings (KES) every day. Knowing how to add coin and note values and subtract the total cost from the money you give ensures you always receive the right balance.",
+      "explanation": "Kenya uses coins (KES 1, KES 5, KES 10, and KES 20) and banknotes (KES 50, KES 100, KES 200, KES 500, and KES 1,000). When shopping, follow two clear steps. First, add the prices of all the items you want to buy to find the total cost. If you buy more than one of the same item, multiply its price by the quantity. Second, subtract the total cost from the amount of money you hand to the trader. The remaining amount is your change or balance. You can also check your subtraction by adding the balance back to the total cost to make sure it equals the money you paid.",
+      "workedExamples": [
+        {
+          "problem": "Wanjiku buys a loaf of bread for KES 65 and a packet of milk for KES 55 at a kiosk in Nyeri. She pays with a KES 200 note. How much balance should she receive?",
+          "steps": [
+            "Find the total cost of the items: KES 65 + KES 55 = KES 120.",
+            "Subtract the total cost from the KES 200 note paid: KES 200 - KES 120 = KES 80.",
+            "Check by adding back: KES 120 + KES 80 = KES 200."
+          ],
+          "answer": "KES 80"
+        },
+        {
+          "problem": "Omondi buys 2 pens at KES 25 each and 1 ruler at KES 30. He pays with a KES 100 note. Calculate his balance.",
+          "steps": [
+            "Find the cost of 2 pens: 2 × KES 25 = KES 50.",
+            "Add the ruler cost: KES 50 + KES 30 = KES 80 total cost.",
+            "Subtract from the note given: KES 100 - KES 80 = KES 20."
+          ],
+          "answer": "KES 20"
+        }
+      ],
+      "kenyanContext": "Across Kenya, from Kongowea Market in Mombasa to Kibuye Market in Kisumu and neighbourhood dukas, shoppers count change quickly using KES 10 and KES 20 coins alongside KES 50, KES 100, KES 200, KES 500, and KES 1,000 notes. Checking your balance protects your household budget and builds strong financial literacy.",
+      "guidedPractice": {
+        "title": "Classroom Duka Role-Play",
+        "instructions": "Work in pairs with paper cutouts of KES 20 coins and KES 50, KES 100, and KES 200 notes. Take turns as the shopkeeper and buyer. Buy two items priced at KES 45 and KES 75 using a KES 200 note, then count out the exact balance together.",
+        "expectedOutcome": "Learners add KES 45 + KES 75 = KES 120 and give back KES 80 using a KES 50 note, a KES 20 coin, and a KES 10 coin (or equivalent denominations)."
+      },
+      "independentPractice": {
+        "title": "Saturday Shopping List Calculations",
+        "instructions": "Work on your own to find the change for these purchases: (a) Paying KES 100 for a KES 45 mango, (b) Paying KES 500 for items costing KES 160 and KES 190, and (c) Paying KES 1,000 for 4 notebooks at KES 120 each.",
+        "expectedOutcome": "Learners accurately calculate balances of KES 55, KES 150, and KES 520 and show their addition and subtraction steps."
+      },
+      "keyTakeaways": [
+        "Kenyan currency uses KES 1, 5, 10, and 20 coins and KES 50, 100, 200, 500, and 1,000 notes.",
+        "Always find the total cost of all items first before subtracting from the money paid.",
+        "Balance (change) = Amount Paid - Total Cost, and you can verify it by checking Total Cost + Balance = Amount Paid."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-curr-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-curr-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "You buy a loaf of bread costing KES 65 and pay the shopkeeper with a KES 100 note. How much change should you receive?",
+          "options": [
+            "KES 35",
+            "KES 45",
+            "KES 25",
+            "KES 165"
+          ],
+          "correctAnswer": "KES 35",
+          "explanation": "Subtract the item cost from the note given: KES 100 - KES 65 = KES 35.",
+          "commonMisconception": "Forgetting to regroup when subtracting 65 from 100 (giving KES 45 instead of KES 35) or adding the numbers."
+        },
+        {
+          "id": "exp-g4-math-curr-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "Kamau counts the money in his savings tin: one KES 50 note, two KES 20 coins, and one KES 10 coin. How much money does he have altogether?",
+          "options": [
+            "KES 100",
+            "KES 80",
+            "KES 90",
+            "KES 110"
+          ],
+          "correctAnswer": "KES 100",
+          "explanation": "Add all the notes and coins: KES 50 + KES 20 + KES 20 + KES 10 = KES 100.",
+          "commonMisconception": "Counting only one KES 20 coin instead of two, which gives KES 80."
+        },
+        {
+          "id": "exp-g4-math-curr-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "True or False: Five KES 20 coins have the exact same total value as one KES 100 note.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Five coins of KES 20 equal 5 × KES 20 = KES 100, which matches one KES 100 note.",
+          "commonMisconception": "Thinking five coins must be worth less than a single banknote."
+        },
+        {
+          "id": "exp-g4-math-curr-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "Fill in the blank with the exact amount (include 'KES'): You pay with a KES 200 note for a packet of maize flour costing KES 135. Your balance is ____.",
+          "correctAnswer": "KES 65",
+          "explanation": "Subtract KES 135 from KES 200: 200 - 135 = 65, so your balance is KES 65.",
+          "commonMisconception": "Subtracting tens carelessly without borrowing, leading to KES 75 instead of KES 65."
+        },
+        {
+          "id": "exp-g4-math-curr-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "A Grade 4 learner buys a school bag worth KES 340 and hands the cashier a KES 500 note. How much change should the cashier return? (Include 'KES' in your answer.)",
+          "correctAnswer": "KES 160",
+          "explanation": "Compute KES 500 - KES 340 = KES 160.",
+          "commonMisconception": "Writing KES 260 by forgetting that 1 hundred was regrouped into tens during subtraction."
+        },
+        {
+          "id": "exp-g4-math-curr-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "Match each group of Kenyan currency notes or coins on the left with its total value in Kenyan Shillings on the right.",
+          "matchingPairs": [
+            {
+              "left": "Two KES 50 notes",
+              "right": "KES 100"
+            },
+            {
+              "left": "Five KES 20 coins",
+              "right": "KES 100"
+            },
+            {
+              "left": "Two KES 200 notes",
+              "right": "KES 400"
+            }
+          ],
+          "correctAnswer": "Two KES 50 notes -> KES 100; Five KES 20 coins -> KES 100; Two KES 200 notes -> KES 400",
+          "explanation": "2 × KES 50 = KES 100, 5 × KES 20 = KES 100, and 2 × KES 200 = KES 400.",
+          "commonMisconception": "Mixing up the number of coins or notes with their face value when multiplying."
+        },
+        {
+          "id": "exp-g4-math-curr-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "At Wakulima Market, Amina buys tomatoes for KES 120, onions for KES 85, and dhania for KES 45. If she pays with a KES 500 note, what is her correct change?",
+          "options": [
+            "KES 250",
+            "KES 205",
+            "KES 350",
+            "KES 150"
+          ],
+          "correctAnswer": "KES 250",
+          "explanation": "First find the total cost: KES 120 + KES 85 + KES 45 = KES 250. Then subtract from KES 500: KES 500 - KES 250 = KES 250.",
+          "commonMisconception": "Stopping after adding the three items (KES 250) or subtracting only the first item from KES 500."
+        },
+        {
+          "id": "exp-g4-math-curr-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "Kiprop buys 3 hardcover exercise books at KES 150 each and hands the bookshop attendant a KES 1,000 note. How much balance should Kiprop get?",
+          "options": [
+            "KES 550",
+            "KES 450",
+            "KES 850",
+            "KES 650"
+          ],
+          "correctAnswer": "KES 550",
+          "explanation": "First multiply to get the total cost of 3 books: 3 × KES 150 = KES 450. Then subtract from the KES 1,000 note: KES 1,000 - KES 450 = KES 550.",
+          "commonMisconception": "Selecting KES 450 (the total cost) instead of subtracting KES 450 from KES 1,000, or subtracting only one book (KES 150)."
+        },
+        {
+          "id": "exp-g4-math-curr-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "A matatu conductor in Nakuru wants to change a KES 200 note completely into KES 20 coins. How many KES 20 coins make KES 200?",
+          "options": [
+            "10 coins",
+            "5 coins",
+            "20 coins",
+            "8 coins"
+          ],
+          "correctAnswer": "10 coins",
+          "explanation": "Divide KES 200 by KES 20: 200 ÷ 20 = 10 coins. Checking: 10 × KES 20 = KES 200.",
+          "commonMisconception": "Confusing the number of coins (10) with the coin value (20) and choosing 20 coins."
+        },
+        {
+          "id": "exp-g4-math-curr-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-CURR-LO1",
+          "prompt": "Mama Njeri sends Baraka to the shop with a KES 1,000 note to buy cooking oil for KES 240, sugar for KES 180, and tea leaves for KES 130. How much change must Baraka bring home?",
+          "options": [
+            "KES 450",
+            "KES 550",
+            "KES 350",
+            "KES 420"
+          ],
+          "correctAnswer": "KES 450",
+          "explanation": "Add the prices of all three items: KES 240 + KES 180 + KES 130 = KES 550. Subtract from KES 1,000: KES 1,000 - KES 550 = KES 450.",
+          "commonMisconception": "Reporting the total spent (KES 550) as the change instead of subtracting it from KES 1,000."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-hab",
+      "inventoryRecordId": "inv-grade-4-substrand-habitats",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "subStrandCode": "substrand-habitats",
+      "subStrand": "Kenyan Wildlife & National Parks",
+      "learningOutcome": "Classify Kenyan wildlife into herbivores, carnivores, and omnivores, and describe how major national parks such as Maasai Mara, Tsavo, and Lake Nakuru provide suitable habitats.",
+      "title": "Kenyan Wildlife Diets and National Park Habitats",
+      "introduction": "Kenya is famous around the world for its rich wildlife and protected national parks and reserves. Every wild animal lives in a habitat that gives it the right food, water, and shelter to survive. In this lesson, you will explore what different Kenyan animals eat and why parks like Maasai Mara, Tsavo, and Lake Nakuru are ideal homes for them.",
+      "explanation": "A habitat is the natural home where an animal or plant lives and gets everything it needs: food, water, air, and shelter. Wild animals are grouped by what they eat. Herbivores eat only plants such as grass, leaves, and acacia branches; examples in Kenya include zebras, giraffes, elephants, buffaloes, and Thomson's gazelles. Carnivores eat only meat from other animals; examples include lions, cheetahs, leopards, and crocodiles. Omnivores eat both plants and animals, such as baboons and warthogs. Different Kenyan parks suit different wildlife: Maasai Mara has wide savanna grasslands for grazing herds and big cats, Tsavo has dry bushland and red soil famous for elephants and baobab trees, and Lake Nakuru has a soda lake and shoreline forests that attract flamingos, rhinos, and waterbirds.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 4 learner observes a giraffe stretching its neck to eat acacia leaves and a lion resting nearby in Maasai Mara. Classify each animal by its diet and explain why the savanna habitat suits both.",
+          "steps": [
+            "Check what the giraffe eats: acacia leaves (plants only), so the giraffe is a herbivore.",
+            "Check what the lion eats: meat from other animals, so the lion is a carnivore.",
+            "Connect to the Maasai Mara habitat: open grasslands and scattered acacia trees feed herbivores like giraffes and zebras, which in turn provide food for carnivores like lions."
+          ],
+          "answer": "Giraffe: herbivore; Lion: carnivore. The savanna provides acacia trees and grass for herbivores, and prey for carnivores."
+        },
+        {
+          "problem": "Why do thousands of lesser flamingos gather at Lake Nakuru National Park instead of Tsavo East's dry plains?",
+          "steps": [
+            "Identify what flamingos need in their habitat: shallow alkaline (soda) water containing tiny algae to eat.",
+            "Compare the two parks: Lake Nakuru has a shallow soda lake rich in algae, whereas Tsavo East is mostly dry bushland and savanna.",
+            "State the conclusion clearly."
+          ],
+          "answer": "Lake Nakuru is a shallow soda lake rich in the algae that flamingos eat, unlike dry Tsavo bushland."
+        }
+      ],
+      "kenyanContext": "Kenya's Kenya Wildlife Service (KWS) protects ecosystems such as Maasai Mara National Reserve, Tsavo East and Tsavo West National Parks, Lake Nakuru National Park, and Nairobi National Park. Protecting wildlife habitats prevents human-wildlife conflict, supports tourism jobs, and preserves Kenya's natural heritage for future generations.",
+      "guidedPractice": {
+        "title": "Park Habitat Sorting Table",
+        "instructions": "Work with a classmate to draw a three-column chart labelled 'Herbivores', 'Carnivores', and 'Omnivores'. Sort these Kenyan animals into the right columns: zebra, cheetah, baboon, elephant, crocodile, giraffe, warthog, and leopard. Next to each animal, name one Kenyan park where it lives.",
+        "expectedOutcome": "Learners correctly classify zebra, elephant, and giraffe as herbivores; cheetah, crocodile, and leopard as carnivores; baboon and warthog as omnivores; and match them to Kenyan parks."
+      },
+      "independentPractice": {
+        "title": "Wildlife Conservation Mini-Poster",
+        "instructions": "Choose one Kenyan national park or reserve (Maasai Mara, Tsavo, or Lake Nakuru). Write four sentences describing its main habitat features, two animals found there, what those animals eat, and one way Kenyans can protect that habitat.",
+        "expectedOutcome": "Learners accurately describe the chosen park's habitat, diet classifications of two resident animals, and a practical conservation action such as stopping poaching or keeping rivers clean."
+      },
+      "keyTakeaways": [
+        "A habitat provides living things with food, water, air, and shelter.",
+        "Herbivores eat plants (e.g., zebra, giraffe), carnivores eat meat (e.g., lion, cheetah), and omnivores eat both (e.g., baboon).",
+        "Maasai Mara (savanna grasslands), Tsavo (bushland and red elephants), and Lake Nakuru (soda lake for flamingos and rhinos) support diverse Kenyan wildlife."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-habitats",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-hab-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "What do we call an animal like a zebra or elephant that eats only plants?",
+          "options": [
+            "Herbivore",
+            "Carnivore",
+            "Omnivore",
+            "Decomposer"
+          ],
+          "correctAnswer": "Herbivore",
+          "explanation": "Herbivores feed strictly on plant parts such as grass, leaves, bark, and fruits.",
+          "commonMisconception": "Confusing herbivores (plant-eaters) with carnivores (meat-eaters) or omnivores."
+        },
+        {
+          "id": "exp-g4-sci-hab-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "Which group of animals in Kenyan national parks consists only of carnivores?",
+          "options": [
+            "Lion, cheetah, and leopard",
+            "Giraffe, zebra, and buffalo",
+            "Baboon, impala, and elephant",
+            "Flamingo, hippo, and rhinoceros"
+          ],
+          "correctAnswer": "Lion, cheetah, and leopard",
+          "explanation": "Lions, cheetahs, and leopards all hunt and eat meat from other animals, making them carnivores.",
+          "commonMisconception": "Thinking large animals like hippos or rhinos are carnivores because of their size."
+        },
+        {
+          "id": "exp-g4-sci-hab-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "True or False: Lake Nakuru National Park is famous for a shallow soda lake where flamingos feed on tiny algae.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Lake Nakuru's alkaline water grows abundant algae that attracts flocks of flamingos, alongside rhinos and woodland wildlife.",
+          "commonMisconception": "Assuming all Kenyan national parks have the exact same dry savanna environment."
+        },
+        {
+          "id": "exp-g4-sci-hab-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "Complete the sentence with one scientific word: The natural home where a wild animal finds food, water, air, and shelter is called its ____.",
+          "correctAnswer": "habitat",
+          "explanation": "A habitat is the natural environment that meets a living organism's basic survival needs.",
+          "commonMisconception": "Writing 'cage' or 'zoo' instead of the natural habitat."
+        },
+        {
+          "id": "exp-g4-sci-hab-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "Baboons in Tsavo eat fruits, roots, insects, and small lizards. What diet group do baboons belong to? (One word)",
+          "correctAnswer": "Omnivore",
+          "explanation": "Because baboons eat both plant foods and animal foods, they are omnivores.",
+          "commonMisconception": "Classifying baboons as herbivores just because they eat fruits and leaves."
+        },
+        {
+          "id": "exp-g4-sci-hab-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "Match each Kenyan wildlife park or reserve on the left with the well-known habitat feature and animal on the right.",
+          "matchingPairs": [
+            {
+              "left": "Maasai Mara",
+              "right": "Wide savanna grasslands with wildebeest and lions"
+            },
+            {
+              "left": "Tsavo",
+              "right": "Dry bushland and red soil with large elephant herds"
+            },
+            {
+              "left": "Lake Nakuru",
+              "right": "Shallow soda lake attracting flamingos and rhinos"
+            }
+          ],
+          "correctAnswer": "Maasai Mara -> Wide savanna grasslands with wildebeest and lions; Tsavo -> Dry bushland and red soil with large elephant herds; Lake Nakuru -> Shallow soda lake attracting flamingos and rhinos",
+          "explanation": "Each Kenyan park has distinct landscapes: Maasai Mara's grasslands, Tsavo's red-earth bushland, and Lake Nakuru's alkaline lake.",
+          "commonMisconception": "Swapping Lake Nakuru's lake habitat with Tsavo's dry bushland."
+        },
+        {
+          "id": "exp-g4-sci-hab-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "During a dry season along the Mara River, thousands of wildebeest and zebras migrate across the grasslands while crocodiles wait in the water. Why do the wildebeest move across the reserve?",
+          "options": [
+            "To search for fresh green grass and drinking water",
+            "To hunt crocodiles and lions for food",
+            "To escape into deep ocean water",
+            "Because herbivores do not need plants during dry weather"
+          ],
+          "correctAnswer": "To search for fresh green grass and drinking water",
+          "explanation": "Wildebeest and zebras are herbivores that migrate following rains to find fresh pasture and water.",
+          "commonMisconception": "Thinking herbivores migrate to hunt carnivores rather than to find pasture and water."
+        },
+        {
+          "id": "exp-g4-sci-hab-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "If a severe drought dried up all the grass and acacia shrubs in a reserve, which group of animals would be directly affected first, and what would happen to the carnivores later?",
+          "options": [
+            "Herbivores would lose food first, and carnivores would later starve as prey numbers drop",
+            "Carnivores would lose food first because they eat acacia leaves",
+            "Neither group would be affected because rocks provide shelter",
+            "Herbivores would turn into carnivores overnight"
+          ],
+          "correctAnswer": "Herbivores would lose food first, and carnivores would later starve as prey numbers drop",
+          "explanation": "Plants are the base of the food chain. When plants disappear, herbivores starve first, reducing prey for carnivores.",
+          "commonMisconception": "Thinking carnivores are unaffected when plant life disappears from a habitat."
+        },
+        {
+          "id": "exp-g4-sci-hab-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "A giraffe has a very long neck and a tough tongue, while a lion has sharp canine teeth and strong claws. How do these body features match their habitats and diets?",
+          "options": [
+            "The giraffe reaches high acacia leaves as a herbivore, while the lion catches and tears meat as a carnivore",
+            "The giraffe uses its neck to swim in Lake Nakuru, while the lion chews tree bark",
+            "Both animals use sharp claws to climb tall baobab trees for nectar",
+            "The lion uses its teeth to grind grass, while the giraffe hunts zebras"
+          ],
+          "correctAnswer": "The giraffe reaches high acacia leaves as a herbivore, while the lion catches and tears meat as a carnivore",
+          "explanation": "Animal body parts are adapted to their diets: tall necks help giraffes browse acacia canopies, and sharp teeth help lions hunt.",
+          "commonMisconception": "Ignoring how teeth and body structures connect to an animal's diet."
+        },
+        {
+          "id": "exp-g4-sci-hab-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-HAB-LO1",
+          "prompt": "Factories and farms near a river flowing into Lake Nakuru start dumping plastic waste and dirty chemicals into the water. What is the most responsible conservation action to protect the park's wildlife?",
+          "options": [
+            "Treat wastewater properly, stop dumping plastics, and plant trees along the riverbanks",
+            "Drain the entire lake so flamingos move onto tarmac roads",
+            "Remove all herbivores from the park permanently",
+            "Pour more soap into the river to cover the chemicals"
+          ],
+          "correctAnswer": "Treat wastewater properly, stop dumping plastics, and plant trees along the riverbanks",
+          "explanation": "Stopping pollution and protecting riverbanks keeps Lake Nakuru's water clean for algae, flamingos, rhinos, and other wildlife.",
+          "commonMisconception": "Assuming polluted water entering a national park will not harm the animals living there."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-ngeli",
+      "inventoryRecordId": "inv-grade-4-substrand-ngeli",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-ngeli",
+      "subStrand": "Ngeli za Nomino (A-WA & KI-VI)",
+      "learningOutcome": "Kutambua nomino za ngeli ya A-WA (viumbe hai) na ngeli ya KI-VI (vitu visivyo na uhai) na kuzitumia kwa upatanisho sahihi wa kisarufi katika umoja na wingi.",
+      "title": "Ngeli za Nomino: A-WA na KI-VI Katika Sentensi",
+      "introduction": "Katika lugha ya Kiswahili, nomino zimepangwa katika makundi yanayoitwa ngeli kulingana na maana na upatanisho wake wa kisarufi. Kujua ngeli kunakusaidia kuunganisha maneno kwa usahihi unapozungumza au kuandika insha. Katika somo hili, utajifunza ngeli ya A-WA na ngeli ya KI-VI.",
+      "explanation": "Ngeli ya A-WA hujumuisha majina ya viumbe wenye uhai kama watu, wanyama, ndege, wadudu, na samaki (kwa mfano: mtoto/watoto, mwalimu/walimu, simba, mbuzi, kuku). Katika upatanisho wa kitenzi, umoja hutumia kiambishi 'a-' na wingi hutumia 'wa-', kwa mfano: 'Mtoto anasoma' (umoja) na 'Watoto wanasoma' (wingi), au 'Simba anakimbia' na 'Simba wanakimbia'. Ngeli ya KI-VI hujumuisha vitu visivyo na uhai ambavyo vingi huanza kwa 'ki-' au 'ch-' katika umoja na 'vi-' au 'vy-' katika wingi (kwa mfano: kiti/viti, kitabu/vitabu, kikapu/vikapu, chakula/vyakula). Katika upatanisho wa kitenzi, umoja hutumia 'ki-' na wingi hutumia 'vi-', kwa mfano: 'Kiti kimevunjika' na 'Viti vimevunjika'.",
+      "workedExamples": [
+        {
+          "problem": "Badilisha sentensi hii kutoka umoja kwenda wingi kwa kuzingatia ngeli ya A-WA: 'Mkulima analima shamba lake.'",
+          "steps": [
+            "Tambua nomino ya kiumbe hai: 'Mkulima' (umoja) inakuwa 'Wakulima' (wingi).",
+            "Badilisha kiambishi awali cha kitenzi kutoka 'a-' kwenda 'wa-': 'analima' inakuwa 'wanalima'.",
+            "Badilisha kivumishi cha umilikaji: 'lake' inakuwa 'lao' (au shamba lao)."
+          ],
+          "answer": "Wakulima wanalima shamba lao."
+        },
+        {
+          "problem": "Tunga sentensi katika umoja na wingi ukitumia nomino 'kitabu' (ngeli ya KI-VI) na kitenzi '-potea'.",
+          "steps": [
+            "Tambua ngeli ya 'kitabu': ni kitu kisicho na uhai kinachoanza kwa 'ki-', hivyo kipo katika ngeli ya KI-VI.",
+            "Katika umoja tumia kiambishi 'ki-': 'Kitabu kimepotea.'",
+            "Katika wingi badilisha 'kitabu' kuwa 'vitabu' na kiambishi 'ki-' kuwa 'vi-': 'Vitabu vimepotea.'"
+          ],
+          "answer": "Umoja: Kitabu kimepotea. | Wingi: Vitabu vimepotea."
+        }
+      ],
+      "kenyanContext": "Katika masoko na shule za Kenya, tunatumia nomino za ngeli hizi kila siku: wanafunzi wanaketi kwenye viti, walimu wanaandika ubaoni, na mama anabeba vikapu vya matunda. Upatanisho sahihi wa A-WA na KI-VI hufanya Kiswahili chetu kiwe fasaha na cha kupendeza.",
+      "guidedPractice": {
+        "title": "Mchezo wa Kutenga Ngeli Darasani",
+        "instructions": "Fanyeni kazi wawiliwawili. Pangeni maneno haya katika makundi mawili (Ngeli ya A-WA na Ngeli ya KI-VI): mwalimu, kikombe, ng'ombe, kiatu, kipepeo, chupa, chakula, samaki. Kisha andikeni wingi wa kila neno.",
+        "expectedOutcome": "Wanafunzi wanatenga mwalimu/walimu, ng'ombe/ng'ombe, kipepeo/vipepeo (A-WA kwa kuwa ni mdudu hai), na samaki/samaki katika A-WA; na kikombe/vikombe, kiatu/viatu, chakula/vyakula katika KI-VI."
+      },
+      "independentPractice": {
+        "title": "Kubadilisha Sentensi kwenda Wingi",
+        "instructions": "Andika sentensi hizi katika wingi: (1) Mtoto mdogo anakunywa maziwa. (2) Kiti kirefu kimeletwa darasani. (3) Ndege mzuri anatua mtini. (4) Kikapu kipya kimejaa maembe.",
+        "expectedOutcome": "Mwanafunzi anaandika: (1) Watoto wadogo wanakunywa maziwa. (2) Viti virefu vimeletwa darasani. (3) Ndege wazuri wanatua mtini. (4) Vikapu vipya vimejaa maembe."
+      },
+      "keyTakeaways": [
+        "Ngeli ya A-WA ni ya viumbe hai (watu, wanyama, ndege, wadudu) na hutumia viambishi 'a-' (umoja) na 'wa-' (wingi).",
+        "Ngeli ya KI-VI ni ya vitu visivyo na uhai vinavyoanza kwa ki-/ch- (umoja) na vi-/vy- (wingi), vikitumia viambishi 'ki-' na 'vi-'.",
+        "Jihadharini na maneno kama 'kipepeo' au 'kiboko' ambayo huanza kwa 'ki-' lakini yako katika ngeli ya A-WA kwa sababu ni viumbe hai."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-ngeli",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-ngeli-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Ni kundi lipi lenye nomino za ngeli ya A-WA pekee?",
+          "options": [
+            "Mwalimu, mbuzi, na samaki",
+            "Kitabu, kiti, na kikapu",
+            "Kiatu, meza, na mwalimu",
+            "Chakula, simba, na kalamu"
+          ],
+          "correctAnswer": "Mwalimu, mbuzi, na samaki",
+          "explanation": "Mwalimu, mbuzi, na samaki wote ni viumbe wenye uhai, hivyo wote wako katika ngeli ya A-WA.",
+          "commonMisconception": "Kudhani wanyama au samaki hawako katika ngeli ya A-WA kama binadamu."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Wingi wa sentensi 'Kikapu kimejaa matunda' ni upi?",
+          "options": [
+            "Vikapu vimejaa matunda",
+            "Vikapu zimejaa matunda",
+            "Makapu yamejaa matunda",
+            "Vikapu wamejaa matunda"
+          ],
+          "correctAnswer": "Vikapu vimejaa matunda",
+          "explanation": "Nomino 'kikapu' iko katika ngeli ya KI-VI; katika wingi inakuwa 'vikapu' na kitenzi huchukua kiambishi 'vi-' (vimejaa).",
+          "commonMisconception": "Kutumia kiambishi 'zi-' au 'wa-' badala ya 'vi-' kwa wingi wa ngeli ya KI-VI."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Nomino 'simba' iko katika ngeli ya A-WA kwa sababu simba ni kiumbe hai.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Ingawa neno 'simba' halibadiliki umbo katika wingi, simba ni mnyama hai na hufuata upatanisho wa A-WA (Simba anakula / Simba wanakula).",
+          "commonMisconception": "Kuamini nomino ambazo hazianzi kwa m-/wa- haziwezi kuwa katika ngeli ya A-WA."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Jaza pengo kwa kiambishi sahihi cha ngeli: Vitabu vipya ____mepangwa vizuri kabatini.",
+          "correctAnswer": "vi",
+          "explanation": "Neno 'vitabu' ni wingi wa ngeli ya KI-VI, kwa hivyo kitenzi huanza na kiambishi 'vi-' na kuwa 'vimepangwa'.",
+          "commonMisconception": "Kuandika 'zi-' (zimepangwa) kwa kukisia bila kufuata ngeli ya KI-VI."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Andika wingi wa neno la ngeli ya KI-VI lifuatalo: 'chakula' (neno moja).",
+          "correctAnswer": "vyakula",
+          "explanation": "Nomino zinazoanza kwa 'ch-' katika ngeli ya KI-VI hubadilika kuwa 'vy-' katika wingi, hivyo 'chakula' huwa 'vyakula'.",
+          "commonMisconception": "Kuandika 'machakula' au 'vichakula' badala ya 'vyakula'."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Oanisha sentensi ya umoja upande wa kushoto na wingi wake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Mtoto anacheza uwanjani",
+              "right": "Watoto wanacheza uwanjani"
+            },
+            {
+              "left": "Kiti kimeoshwa leo",
+              "right": "Viti vimeoshwa leo"
+            },
+            {
+              "left": "Chombo kimevunjika",
+              "right": "Vyombo vimevunjika"
+            }
+          ],
+          "correctAnswer": "Mtoto anacheza uwanjani -> Watoto wanacheza uwanjani; Kiti kimeoshwa leo -> Viti vimeoshwa leo; Chombo kimevunjika -> Vyombo vimevunjika",
+          "explanation": "Mtoto/Watoto huchukua a-/wa- (A-WA), huku Kiti/Viti na Chombo/Vyombo vikichukua ki-/vi- (KI-VI).",
+          "commonMisconception": "Kuchanganya viambishi vya ch-/vy- na m-/wa- wakati wa kuunda wingi."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Chagua sentensi yenye upatanisho sahihi wa kisarufi katika ngeli ya A-WA.",
+          "options": [
+            "Ng'ombe wetu wanakunywa maji mtoni.",
+            "Ng'ombe zetu zinakunywa maji mtoni.",
+            "Ng'ombe wetu inakunywa maji mtoni.",
+            "Ng'ombe yetu yanakunywa maji mtoni."
+          ],
+          "correctAnswer": "Ng'ombe wetu wanakunywa maji mtoni.",
+          "explanation": "Ng'ombe ni kiumbe hai katika ngeli ya A-WA, kwa hivyo wingi hutumia 'wetu' na 'wanakunywa'.",
+          "commonMisconception": "Kutumia ngeli ya I-ZI ('zetu zinakunywa') kwa wanyama hai kama ng'ombe na mbuzi."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Neno 'kipepeo' huanza kwa herufi 'ki-'. Kwa nini katika sentensi sahihi tunasema 'Kipepeo anaruka juu ya maua' badala ya 'Kipepeo kinaruka'?",
+          "options": [
+            "Kwa sababu kipepeo ni kiumbe hai hivyo anafuata upatanisho wa ngeli ya A-WA",
+            "Kwa sababu kipepeo hana mabawa ya kuruka kama ndege",
+            "Kwa sababu vitu vyote vyenye rangi nzuri hutumia kiambishi 'a-'",
+            "Kwa sababu neno kipepeo halina wingi katika Kiswahili"
+          ],
+          "correctAnswer": "Kwa sababu kipepeo ni kiumbe hai hivyo anafuata upatanisho wa ngeli ya A-WA",
+          "explanation": "Licha ya kuanza kwa 'ki-' (na wingi wake 'vipepeo'), kipepeo ni mdudu mwenye uhai, hivyo hufuata ngeli ya A-WA: 'Kipepeo anaruka / Vipepeo wanaruka'.",
+          "commonMisconception": "Kuangalia herufi mbili za mwanzo pekee ('ki-') bila kuangalia kama nomino ni kiumbe hai."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Sentensi ifuatayo ina makosa ya ngeli: 'Viatu hizi zimenunuliwa dukani, na wageni kimefika nyumbani.' Ni marekebisho yapi ni sahihi?",
+          "options": [
+            "Viatu hivi vimenunuliwa dukani, na wageni wamefika nyumbani.",
+            "Viatu hizi vimenunuliwa dukani, na wageni amefika nyumbani.",
+            "Viatu hivi zimenunuliwa dukani, na wageni wamefika nyumbani.",
+            "Viatu hili limenunuliwa dukani, na wageni limefika nyumbani."
+          ],
+          "correctAnswer": "Viatu hivi vimenunuliwa dukani, na wageni wamefika nyumbani.",
+          "explanation": "'Viatu' (wingi wa kiatu) ni ngeli ya KI-VI ('hivi vimenunuliwa'), na 'wageni' (wingi wa mgeni) ni ngeli ya A-WA ('wamefika').",
+          "commonMisconception": "Kusahau kubadilisha kiashiria ('hizi' kuwa 'hivi') pamoja na kiambishi cha kitenzi."
+        },
+        {
+          "id": "exp-g4-kisw-ngeli-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-NGELI-LO1",
+          "prompt": "Mwalimu Wanjala anamwomba Zawadi aandike sentensi moja inayotumia ngeli zote mbili (A-WA na KI-VI) kwa usahihi wakati wa maandalizi ya chakula shuleni. Chagua sentensi sahihi.",
+          "options": [
+            "Mpishi anapika vyakula vitamu huku wanafunzi wakisafisha vikombe.",
+            "Mpishi kinapika vyakula zitamu huku wanafunzi wakisafisha kikombe.",
+            "Mpishi wanapika chakula kitamu huku wanafunzi zikisafisha vikombe.",
+            "Mpishi anapika vyakula matamu huku wanafunzi wakisafisha mikombe."
+          ],
+          "correctAnswer": "Mpishi anapika vyakula vitamu huku wanafunzi wakisafisha vikombe.",
+          "explanation": "'Mpishi anapika' na 'wanafunzi wakisafisha' zinafuata ngeli ya A-WA kwa usahihi; 'vyakula vitamu' na 'vikombe' zinafuata ngeli ya KI-VI kwa usahihi.",
+          "commonMisconception": "Kutumia vivumishi visivyolingana na ngeli (kama 'vyakula matamu' au 'vyakula zitamu')."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u2",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u2-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u2",
+      "subStrand": "Family and Home",
+      "learningOutcome": "Identify and use family vocabulary (uncle, aunt, cousin, grandparents) and possessive adjectives (my, our, your, his, her, their).",
+      "title": "Extended Family Vocabulary and Possessive Adjectives",
+      "introduction": "Home is where we grow, learn good values, and care for one another. Besides our parents, brothers, and sisters, many of us visit uncles, aunts, cousins, and grandparents during weekends and holidays. In this lesson, you will learn how to name extended family members accurately and use possessive adjectives to show who something belongs to.",
+      "explanation": "Family words help us describe exact relationships. Your grandparents are your mother's or father's parents (grandmother and grandfather). Your uncle is your mother's or father's brother, and your aunt is your mother's or father's sister. Their children are your cousins. To show ownership or family belonging before a noun, we use possessive adjectives: 'my' (belongs to me), 'our' (belongs to us), 'your' (belongs to you), 'his' (belongs to a boy or man), 'her' (belongs to a girl or woman), and 'their' (belongs to two or more people). Always place a possessive adjective directly before a noun—for example, 'her grandfather', 'his bicycle', or 'their homestead'. We also use the simple present tense for daily routines at home, such as 'My cousin waters the garden every morning.'",
+      "workedExamples": [
+        {
+          "problem": "Complete the sentences with the right family word and possessive adjective: 'My mother has a younger brother named Peter. Peter is ____ ____, and his daughter Faith is my ____.'",
+          "steps": [
+            "Identify who owns the relationship: 'my' shows the speaker's relationship to Peter.",
+            "Determine the family term for a mother's brother: uncle.",
+            "Determine the family term for an uncle's daughter: cousin."
+          ],
+          "answer": "my uncle; cousin"
+        },
+        {
+          "problem": "Choose the correct possessive adjective for this sentence: 'Chebet and Kipchoge help ____ grandmother shell dry maize after school.'",
+          "steps": [
+            "Look at the subject doing the action: 'Chebet and Kipchoge' (two people = plural).",
+            "Choose the possessive adjective that refers to two or more people: 'their'.",
+            "Read the sentence aloud to confirm: 'Chebet and Kipchoge help their grandmother shell dry maize after school.'"
+          ],
+          "answer": "their"
+        }
+      ],
+      "kenyanContext": "In Kenyan communities, extended families often gather in rural homesteads in counties like Murang'a, Kakamega, Kisii, or Machakos during school holidays. Grandparents share folk stories, cousins play together, and everyone shares home chores such as fetching water, sweeping the compound, and feeding poultry.",
+      "guidedPractice": {
+        "title": "My Family Tree Sentences",
+        "instructions": "Work with a partner to draw a simple four-box family tree showing your grandparents, parents, an aunt or uncle, and a cousin. Write three sentences about them using at least three different possessive adjectives (my, his, her, our, their).",
+        "expectedOutcome": "Learners correctly label family relationships and write three grammatical sentences using possessive adjectives before nouns."
+      },
+      "independentPractice": {
+        "title": "Home Routine Paragraph",
+        "instructions": "Write a short four-sentence paragraph describing how members of your family share chores at home. Include at least two extended family words (uncle, aunt, cousin, or grandparents) and three possessive adjectives (my, our, his, her, or their).",
+        "expectedOutcome": "Learners produce four clear simple-present sentences demonstrating accurate family vocabulary and possessive adjectives."
+      },
+      "keyTakeaways": [
+        "Your parents' parents are your grandparents, their brothers are uncles, their sisters are aunts, and your aunts' and uncles' children are your cousins.",
+        "Possessive adjectives (my, our, your, his, her, their) come before nouns to show who owns or belongs to something.",
+        "Use 'his' for one male, 'her' for one female, 'our' for a group including yourself, and 'their' for a group of two or more other people."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Your father's sister is your ____.",
+          "options": [
+            "aunt",
+            "uncle",
+            "cousin",
+            "grandmother"
+          ],
+          "correctAnswer": "aunt",
+          "explanation": "Your father's or mother's sister is called your aunt.",
+          "commonMisconception": "Confusing 'aunt' (parent's sister) with 'cousin' (aunt's or uncle's child)."
+        },
+        {
+          "id": "exp-g4-eng-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Choose the correct possessive adjective to complete the sentence: 'Atieno is sweeping ____ bedroom before breakfast.'",
+          "options": [
+            "her",
+            "his",
+            "their",
+            "our"
+          ],
+          "correctAnswer": "her",
+          "explanation": "Atieno is one female person, so 'her' is the correct possessive adjective before 'bedroom'.",
+          "commonMisconception": "Mixing up 'his' and 'her' when referring to female and male subjects."
+        },
+        {
+          "id": "exp-g4-eng-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "True or False: The son or daughter of your uncle or aunt is your cousin.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Your aunts' and uncles' children—whether boys or girls—are your cousins.",
+          "commonMisconception": "Thinking cousins are called brothers or uncles in formal English family trees."
+        },
+        {
+          "id": "exp-g4-eng-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Fill in the blank with the right possessive adjective: 'My brother and I help ____ grandparents weed the shamba every Saturday.'",
+          "correctAnswer": "our",
+          "explanation": "'My brother and I' means 'we', so the matching possessive adjective is 'our'.",
+          "commonMisconception": "Writing 'their' or 'my' when the subject includes the speaker ('My brother and I')."
+        },
+        {
+          "id": "exp-g4-eng-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Write one English word for your mother's or father's brother.",
+          "correctAnswer": "uncle",
+          "explanation": "Your mother's or father's brother is your uncle.",
+          "commonMisconception": "Writing 'aunt' or 'grandfather' instead of 'uncle'."
+        },
+        {
+          "id": "exp-g4-eng-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Match each subject on the left with the correct possessive adjective on the right.",
+          "matchingPairs": [
+            {
+              "left": "Mwangi (one boy)",
+              "right": "his"
+            },
+            {
+              "left": "Halima and Fatuma (two girls)",
+              "right": "their"
+            },
+            {
+              "left": "You and your sister (addressed directly)",
+              "right": "your"
+            }
+          ],
+          "correctAnswer": "Mwangi (one boy) -> his; Halima and Fatuma (two girls) -> their; You and your sister (addressed directly) -> your",
+          "explanation": "We use 'his' for one male, 'their' for two or more other people, and 'your' when speaking directly to one or more people.",
+          "commonMisconception": "Using 'her' for plural girls instead of 'their'."
+        },
+        {
+          "id": "exp-g4-eng-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Which sentence uses both a family noun and a possessive adjective correctly?",
+          "options": [
+            "My uncle drives his blue pickup truck to Eldoret market.",
+            "Me uncle drives him blue pickup truck to Eldoret market.",
+            "My uncle drives her blue pickup truck for himself.",
+            "Mine uncle drives he blue pickup truck to Eldoret market."
+          ],
+          "correctAnswer": "My uncle drives his blue pickup truck to Eldoret market.",
+          "explanation": "'My' modifies 'uncle' and 'his' matches the male subject ('uncle') before 'blue pickup truck'.",
+          "commonMisconception": "Using object pronouns ('me', 'him') or standalone possessive pronouns ('mine') before a noun."
+        },
+        {
+          "id": "exp-g4-eng-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Read the family note: 'Brian's mother, Mama Grace, has a sister named Auntie Ruth. Auntie Ruth's son is Kevin.' How are Brian and Kevin related?",
+          "options": [
+            "Brian and Kevin are cousins",
+            "Brian is Kevin's uncle",
+            "Kevin is Brian's grandfather",
+            "Brian and Kevin are brothers"
+          ],
+          "correctAnswer": "Brian and Kevin are cousins",
+          "explanation": "Kevin is the son of Brian's aunt (Mama Grace's sister), so Brian and Kevin are cousins.",
+          "commonMisconception": "Calling a mother's sister's son a brother instead of a cousin in formal English."
+        },
+        {
+          "id": "exp-g4-eng-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "Spot and fix the two errors in this sentence: 'Wanjiru and Muthoni wash they plates, and then Wanjiru folds him blanket neatly.'",
+          "options": [
+            "Change 'they' to 'their' and 'him' to 'her'",
+            "Change 'they' to 'our' and 'him' to 'his'",
+            "Change 'they' to 'your' and 'him' to 'their'",
+            "Change 'they' to 'her' and 'him' to 'my'"
+          ],
+          "correctAnswer": "Change 'they' to 'their' and 'him' to 'her'",
+          "explanation": "'Wanjiru and Muthoni' are plural ('their plates'), and 'Wanjiru' is female ('her blanket').",
+          "commonMisconception": "Using subject/object pronouns ('they', 'him') where possessive adjectives ('their', 'her') are required."
+        },
+        {
+          "id": "exp-g4-eng-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U2-LO1",
+          "prompt": "You are welcoming your grandparents, Auntie Asha, and your cousins to your family home in Kisumu. Which greeting sentence is grammatically accurate and polite?",
+          "options": [
+            "Welcome to our home, grandparents; my parents prepared your rooms and our cousins' play area.",
+            "Welcome to us home, grandparents; me parents prepared you rooms and they play area.",
+            "Welcome to their home, grandparents; mine parents prepared his rooms and her play area.",
+            "Welcome to your home, grandparents; we parents prepared theirs rooms and me play area."
+          ],
+          "correctAnswer": "Welcome to our home, grandparents; my parents prepared your rooms and our cousins' play area.",
+          "explanation": "'Our home', 'my parents', 'your rooms', and 'our cousins' play area' all pair the right possessive adjectives with their nouns.",
+          "commonMisconception": "Using 'us', 'me', or 'theirs' before nouns instead of 'our', 'my', and 'their'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u2",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u2-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments",
+      "subStrandCode": "substrand-g4-soc-u2",
+      "subStrand": "Physical Features in the County",
+      "learningOutcome": "Identify relief features (mountains, hills, valleys, plains) and drainage features (rivers, lakes, swamps, oceans) in the local county and across Kenya.",
+      "title": "Relief and Drainage Physical Features in Our County",
+      "introduction": "Look outside your classroom or travel across a Kenyan county and you will notice different natural landforms and water bodies. Some places rise high like mountains and hills, while others lie flat like plains or hold water like rivers and lakes. In this lesson, you will learn how to classify relief and drainage features and explain how they help people in our counties.",
+      "explanation": "Physical features are natural landforms and water bodies on the Earth's surface. Scientists and geographers divide them into two main groups: relief features and drainage features. Relief features refer to the shape and height of the land: mountains (very high landforms with peaks, like Mount Kenya or Mount Elgon), hills (smaller raised landforms, like Ngong Hills or Taita Hills), valleys (low-lying land between hills or mountains, like the Rift Valley or Kerio Valley), and plains (wide, flat or gently rolling land, like the Athi-Kapiti Plains). Drainage features refer to water bodies: rivers (flowing water in channels, like River Tana, River Athi, and River Nzoia), lakes (large bodies of water surrounded by land, like Lake Victoria and Lake Turkana), swamps (wet, marshy land with reeds, like Yala Swamp), and oceans (vast salty water bodies, like the Indian Ocean bordering Kenya's coastal counties). Physical features shape how communities farm, fish, fetch water, build roads, and attract tourists.",
+      "workedExamples": [
+        {
+          "problem": "A pupil travels from Nyeri County past Mount Kenya and crosses the Tana River before reaching flat grazing plains. Sort these three physical features into relief features and drainage features.",
+          "steps": [
+            "Check Mount Kenya: it is a high landform on land, so it is a relief feature.",
+            "Check flat grazing plains: they describe the level shape of the land, so they are a relief feature.",
+            "Check Tana River: it is a flowing body of water, so it is a drainage feature."
+          ],
+          "answer": "Relief features: Mount Kenya, plains | Drainage feature: Tana River"
+        },
+        {
+          "problem": "Explain two ways a major river such as River Nzoia or River Tana benefits people living in the surrounding county.",
+          "steps": [
+            "Think about household and farming uses: people fetch water for drinking and cooking, and irrigate crops during dry seasons.",
+            "Think about energy or livelihoods: fast-flowing rivers like River Tana generate hydroelectric power and support fishing."
+          ],
+          "answer": "Rivers supply water for domestic use and crop irrigation, and support fishing or hydroelectric power generation."
+        }
+      ],
+      "kenyanContext": "Every Kenyan county has valuable physical features: Mombasa, Kilifi, and Kwale border the Indian Ocean; Kisumu, Homa Bay, and Siaya border Lake Victoria and Yala Swamp; Nyeri, Kirinyaga, and Meru share the fertile slopes of Mount Kenya; and Nakuru and Baringo sit inside the Rift Valley. Caring for trees on hills and keeping rivers free of waste protects water and soil for all citizens.",
+      "guidedPractice": {
+        "title": "County Physical Features Map Check",
+        "instructions": "Work in small groups to list at least two relief features and two drainage features found in your county or a neighbouring Kenyan county. Share one economic activity (such as farming, fishing, tourism, or transport) linked to each feature.",
+        "expectedOutcome": "Learners correctly separate relief landforms (hills, valleys, plains, mountains) from drainage water bodies (rivers, lakes, swamps, ocean) and explain their community uses."
+      },
+      "independentPractice": {
+        "title": "Conservation Pledge for Local Features",
+        "instructions": "Draw a neat two-column table in your book with headings 'Relief Features' and 'Drainage Features'. List three Kenyan examples in each column, then write two sentences explaining why we must protect hills from deforestation and rivers from pollution.",
+        "expectedOutcome": "Learners accurately classify six Kenyan examples and state clear conservation actions such as planting trees on hills and avoiding dumping waste into rivers."
+      },
+      "keyTakeaways": [
+        "Relief features describe landforms on the ground: mountains, hills, valleys, and plains.",
+        "Drainage features describe water bodies: rivers, lakes, swamps, and oceans.",
+        "Physical features support farming, fishing, water supply, tourism, and electricity generation, so we must conserve hills, soil, and water bodies."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "Which list contains ONLY relief features?",
+          "options": [
+            "Mountains, hills, valleys, and plains",
+            "Rivers, lakes, swamps, and oceans",
+            "Mountains, rivers, lakes, and hills",
+            "Plains, swamps, oceans, and valleys"
+          ],
+          "correctAnswer": "Mountains, hills, valleys, and plains",
+          "explanation": "Relief features are landforms showing the height and shape of the land: mountains, hills, valleys, and plains.",
+          "commonMisconception": "Mixing water bodies like rivers and lakes into relief features."
+        },
+        {
+          "id": "exp-g4-soc-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "Which major drainage feature borders Kenya's coastal counties such as Mombasa, Kilifi, and Kwale?",
+          "options": [
+            "The Indian Ocean",
+            "Lake Turkana",
+            "Yala Swamp",
+            "Kerio Valley"
+          ],
+          "correctAnswer": "The Indian Ocean",
+          "explanation": "The Indian Ocean is the vast body of salty water along Kenya's coast in Mombasa, Kilifi, Kwale, Tana River, and Lamu.",
+          "commonMisconception": "Confusing Lake Victoria (an inland freshwater lake) with the Indian Ocean on the coast."
+        },
+        {
+          "id": "exp-g4-soc-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "True or False: A valley is a low-lying area of land found between hills or mountains.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Valleys sit lower than the surrounding hills or mountains, such as Kenya's Rift Valley and Kerio Valley.",
+          "commonMisconception": "Thinking a valley is a raised landform higher than a hill."
+        },
+        {
+          "id": "exp-g4-soc-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "Fill in the blank with one word: Physical features that contain water—such as rivers, lakes, swamps, and oceans—are called ____ features.",
+          "correctAnswer": "drainage",
+          "explanation": "Geographers group water bodies like rivers, lakes, swamps, and oceans as drainage features.",
+          "commonMisconception": "Writing 'relief' for water bodies instead of 'drainage'."
+        },
+        {
+          "id": "exp-g4-soc-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "Name the tallest mountain in Kenya, which is a major relief feature shared by counties such as Nyeri, Kirinyaga, and Meru.",
+          "correctAnswer": "Mount Kenya",
+          "explanation": "Mount Kenya is the highest mountain in Kenya and provides water towers, fertile volcanic soils, and tourism.",
+          "commonMisconception": "Naming Mount Kilimanjaro (which is in Tanzania) as Kenya's own mountain."
+        },
+        {
+          "id": "exp-g4-soc-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "Pair Ngong Hills, River Tana, and Yala Swamp with whether each belongs to relief landforms or drainage water bodies.",
+          "matchingPairs": [
+            {
+              "left": "Ngong Hills",
+              "right": "Relief feature (hill)"
+            },
+            {
+              "left": "River Tana",
+              "right": "Drainage feature (river)"
+            },
+            {
+              "left": "Yala Swamp",
+              "right": "Drainage feature (swamp)"
+            }
+          ],
+          "correctAnswer": "Ngong Hills -> Relief feature (hill); River Tana -> Drainage feature (river); Yala Swamp -> Drainage feature (swamp)",
+          "explanation": "Ngong Hills is a landform (relief feature), while River Tana and Yala Swamp are water features (drainage features).",
+          "commonMisconception": "Classifying swamps as dry relief features rather than water-logged drainage features."
+        },
+        {
+          "id": "exp-g4-soc-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "Why are plains such as the Athi-Kapiti Plains often easier for building tarmac roads and railway lines than steep mountain slopes?",
+          "options": [
+            "Plains are wide and mostly flat, so builders do not need to cut through steep rock slopes",
+            "Plains have deep ocean water that floats trains and buses",
+            "Mountains have no soil or rocks to hold roads",
+            "Plains never receive any rain throughout the year"
+          ],
+          "correctAnswer": "Plains are wide and mostly flat, so builders do not need to cut through steep rock slopes",
+          "explanation": "Flat or gently rolling plains make road and railway construction safer, faster, and less costly than steep mountain terrain.",
+          "commonMisconception": "Assuming relief features have no effect on how people build roads and towns."
+        },
+        {
+          "id": "exp-g4-soc-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "In many Kenyan counties, dense settlements and vegetable farms grow along river valleys and near lakeshores. Which reason best explains this settlement pattern?",
+          "options": [
+            "Water is easily available for drinking, cooking, and irrigating crops, and valley soils are often fertile",
+            "People prefer building houses inside swamp water so roads cannot reach them",
+            "Rivers always prevent mosquitoes and floods from reaching farms",
+            "Mountain peaks are warmer than river valleys at night"
+          ],
+          "correctAnswer": "Water is easily available for drinking, cooking, and irrigating crops, and valley soils are often fertile",
+          "explanation": "Drainage features and river valleys provide reliable water and rich alluvial soils that support farming and daily household life.",
+          "commonMisconception": "Thinking settlement patterns happen by chance without connection to water and soil."
+        },
+        {
+          "id": "exp-g4-soc-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "If farmers cut down all the trees on a steep hill in their county to clear land for charcoal, what happens to the nearby river when heavy rain falls?",
+          "options": [
+            "Rainwater washes loose topsoil down the bare hill into the river, causing soil erosion and muddy floods",
+            "The hill turns into a saltwater ocean overnight",
+            "The river becomes cleaner because bare soil filters dirty water",
+            "Tree roots grow back faster without water or soil"
+          ],
+          "correctAnswer": "Rainwater washes loose topsoil down the bare hill into the river, causing soil erosion and muddy floods",
+          "explanation": "Tree roots hold soil in place on hills. Without trees, heavy rain erodes fertile soil and washes silt into rivers.",
+          "commonMisconception": "Believing cutting down hillside forests has no effect on downstream rivers."
+        },
+        {
+          "id": "exp-g4-soc-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U2-LO1",
+          "prompt": "Your county environment club visits a local river and notices plastic bottles along the banks and eroded gullies on a nearby hill. Which pair of actions best conserves both physical features?",
+          "options": [
+            "Organize a riverbank cleanup with bins and plant indigenous trees along the hill slopes",
+            "Push the plastic bottles into the middle of the river so the banks look tidy",
+            "Burn dry grass on the hill every month to clear the gullies",
+            "Dig deeper sand pits right next to the river bridge"
+          ],
+          "correctAnswer": "Organize a riverbank cleanup with bins and plant indigenous trees along the hill slopes",
+          "explanation": "Removing plastics keeps drainage water clean, and planting trees stabilizes hillside soil to prevent further erosion.",
+          "commonMisconception": "Thinking dumping waste into flowing water solves littering, or burning vegetation helps hillsides."
+        }
+      ]
+    }
+  ]
+}

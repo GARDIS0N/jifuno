@@ -121,6 +121,29 @@ export class PostgresContentReviewRepository {
     return mapDbRowToReviewItem(data);
   }
 
+  /**
+   * Atomic compare-and-swap update guarding against concurrent state/version races.
+   * Returns null if the row's status or current_version changed before this update ran.
+   */
+  public async updateItemOptimistic(
+    item: ContentReviewItem,
+    expectedStatus: string,
+    expectedVersion: number
+  ): Promise<ContentReviewItem | null> {
+    const row = mapReviewItemToDbRow(item);
+    delete row.id;
+    const { data, error } = await this.client
+      .from('content_review_items')
+      .update(row)
+      .eq('id', item.id)
+      .eq('status', expectedStatus)
+      .eq('current_version', expectedVersion)
+      .select('*')
+      .maybeSingle();
+    if (error) throw mapPostgresError(error, 'content_review_items.updateOptimistic');
+    return data ? mapDbRowToReviewItem(data) : null;
+  }
+
   public async insertVersionSnapshot(itemId: string, version: ContentReviewVersion): Promise<void> {
     const { error } = await this.client.from('content_review_versions').insert({
       content_item_id: itemId,
@@ -148,6 +171,100 @@ export class PostgresContentReviewRepository {
       content_changes: entry.contentChanges
     });
     if (error) throw mapPostgresError(error, 'content_review_audit_logs.insert');
+  }
+
+  public async hasVersion(itemId: string, versionNumber: number): Promise<boolean> {
+    const { data, error } = await this.client
+      .from('content_review_versions')
+      .select('id')
+      .eq('content_item_id', itemId)
+      .eq('version_number', versionNumber)
+      .maybeSingle();
+    if (error) throw mapPostgresError(error, 'content_review_versions.hasVersion');
+    return Boolean(data);
+  }
+
+  public async listVersions(itemId: string): Promise<ContentReviewVersion[]> {
+    const { data, error } = await this.client
+      .from('content_review_versions')
+      .select('*')
+      .eq('content_item_id', itemId)
+      .order('version_number', { ascending: true });
+    if (error) throw mapPostgresError(error, 'content_review_versions.select');
+    return (data || []).map((row: any): ContentReviewVersion => ({
+      versionNumber: row.version_number,
+      statusAtSnapshot: row.status_at_snapshot,
+      wasApproved: row.status_at_snapshot === 'APPROVED' || row.status_at_snapshot === 'PUBLISHED',
+      contentSnapshot: row.content_snapshot || {},
+      qualityChecksSnapshot: row.quality_checks_snapshot || { checks_passed: false },
+      provenanceSnapshot: row.provenance_snapshot || {},
+      createdBy: row.created_by || 'system',
+      revisionFeedback: row.revision_feedback ?? null,
+      createdAt: row.created_at
+    }));
+  }
+
+  public async listAuditLogs(options?: {
+    itemId?: string;
+    limit?: number;
+  }): Promise<ContentReviewAuditEntry[]> {
+    const limit = Math.min(500, Math.max(1, options?.limit ?? 200));
+    let query = this.client
+      .from('content_review_audit_logs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(limit);
+    if (options?.itemId) {
+      query = query.eq('content_item_id', options.itemId);
+    }
+    const { data, error } = await query;
+    if (error) throw mapPostgresError(error, 'content_review_audit_logs.select');
+    return (data || []).map((row: any): ContentReviewAuditEntry => ({
+      id: row.id,
+      contentItemId: row.content_item_id,
+      versionNumber: row.version_number,
+      adminId: row.admin_id,
+      adminRole: row.admin_role,
+      action: row.action,
+      previousStatus: row.previous_status ?? null,
+      newStatus: row.new_status,
+      reason: row.reason ?? null,
+      contentChanges: row.content_changes || {},
+      timestamp: row.created_at
+    }));
+  }
+
+  public async hasVerifiedApprovalAudit(
+    itemId: string,
+    versionNumber: number,
+    reviewerId: string
+  ): Promise<boolean> {
+    const { data, error } = await this.client
+      .from('content_review_audit_logs')
+      .select('id')
+      .eq('content_item_id', itemId)
+      .eq('version_number', versionNumber)
+      .eq('action', 'APPROVE')
+      .eq('new_status', 'APPROVED')
+      .eq('admin_id', reviewerId)
+      .limit(1);
+    if (error) throw mapPostgresError(error, 'content_review_audit_logs.verifyApproval');
+    return Array.isArray(data) && data.length > 0;
+  }
+
+  public async findPublishedByContentHash(
+    contentHash: string,
+    excludeId: string
+  ): Promise<string | null> {
+    const { data, error } = await this.client
+      .from('content_review_items')
+      .select('id')
+      .eq('status', 'PUBLISHED')
+      .eq('published_content_hash', contentHash)
+      .neq('id', excludeId)
+      .limit(1);
+    if (error) throw mapPostgresError(error, 'content_review_items.findDuplicateHash');
+    return Array.isArray(data) && data.length > 0 ? data[0].id : null;
   }
 }
 
@@ -252,6 +369,40 @@ export class PostgresCurriculumInventoryRepository {
       .from('curriculum_inventory_records')
       .upsert(record, { onConflict: 'id' });
     if (error) throw mapPostgresError(error, 'curriculum_inventory_records.upsert');
+  }
+
+  public async listInventoryRecords(filters?: {
+    gradeId?: string;
+    learningAreaCode?: string;
+    verificationStatus?: string;
+    track?: string;
+  }): Promise<CurriculumInventoryRecord[]> {
+    const all: CurriculumInventoryRecord[] = [];
+    const pageSize = 1000;
+    let from = 0;
+    while (true) {
+      let query = this.client
+        .from('curriculum_inventory_records')
+        .select('*')
+        .order('id', { ascending: true })
+        .range(from, from + pageSize - 1);
+      if (filters?.gradeId && filters.gradeId !== 'ALL') query = query.eq('grade_id', filters.gradeId);
+      if (filters?.learningAreaCode && filters.learningAreaCode !== 'ALL') {
+        query = query.eq('learning_area_code', filters.learningAreaCode);
+      }
+      if (filters?.verificationStatus && filters.verificationStatus !== 'ALL') {
+        query = query.eq('verification_status', filters.verificationStatus);
+      }
+      if (filters?.track && filters.track !== 'ALL') query = query.eq('track', filters.track);
+
+      const { data, error } = await query;
+      if (error) throw mapPostgresError(error, 'curriculum_inventory_records.select');
+      const batch = (data || []) as CurriculumInventoryRecord[];
+      all.push(...batch);
+      if (batch.length < pageSize) break;
+      from += pageSize;
+    }
+    return all;
   }
 
   public async listAcquisitionQueue(gradeId?: string): Promise<AcquisitionQueueItem[]> {

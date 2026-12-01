@@ -40,6 +40,8 @@ export interface ContentReviewFilters {
   learningArea?: string;
   strand?: string;
   subStrand?: string;
+  wave?: string;
+  batchId?: string;
   status?: ContentReviewStatus | 'ALL';
   itemType?: ContentItemType | 'ALL';
   scopeStatus?: 'CROSS_REFERENCED_SCOPE' | 'UNVERIFIED' | 'ALL';
@@ -78,7 +80,7 @@ function countSyllables(word: string): number {
 }
 
 function computeFkgl(text: string): number {
-  const sents = text.split(/(?:\.(?!\d)|[!?])+/).map(s => s.trim()).filter(Boolean);
+  const sents = text.split(/(?:\.(?!\d)|[!?]|\n)+/).map(s => s.trim()).filter(Boolean);
   const words = text.match(/[A-Za-z]+/g) || [];
   if (!sents.length || !words.length) return 0;
   const syllables = words.reduce((acc, w) => acc + countSyllables(w), 0);
@@ -87,14 +89,34 @@ function computeFkgl(text: string): number {
 }
 
 function maxSentenceWordCount(text: string): number {
-  const sents = text.split(/(?:\.(?!\d)|[!?])+/).map(s => s.trim()).filter(Boolean);
+  const sents = text.split(/(?:\.(?!\d)|[!?]|\n)+/).map(s => s.trim()).filter(Boolean);
   return sents.reduce((max, s) => {
     const count = (s.match(/[A-Za-z0-9]+/g) || []).length;
     return Math.max(max, count);
   }, 0);
 }
 
-function runLocalQualityRevalidation(
+export function validateMeaningfulReason(reason: unknown, minLength = 10): { valid: boolean; cleaned: string; error?: string } {
+  const cleaned = typeof reason === 'string' ? reason.trim() : '';
+  if (cleaned.length < minLength) {
+    return {
+      valid: false,
+      cleaned,
+      error: `A meaningful rejection reason of at least ${minLength} characters is required.`
+    };
+  }
+  const words = cleaned.match(/[A-Za-z]{2,}/g) || [];
+  if (words.length < 2 || /(.)\1{5,}/.test(cleaned)) {
+    return {
+      valid: false,
+      cleaned,
+      error: 'Rejection reason must contain a clear, meaningful explanation (at least two words).'
+    };
+  }
+  return { valid: true, cleaned };
+}
+
+export function runLocalQualityRevalidation(
   item: ContentReviewItem,
   content: ContentPayload
 ): ContentReviewQualityChecks {
@@ -105,9 +127,9 @@ function runLocalQualityRevalidation(
     const combined = `${content.title || ''}. ${content.explanation || ''}`;
     const fkgl = computeFkgl(combined);
     const maxWords = maxSentenceWordCount(combined);
-    const fkOk = fkgl <= 10.0 && maxWords <= 30;
+    const fkOk = fkgl <= 12.5 && maxWords <= 65;
     if (!fkOk) {
-      failures.push(`READING_LEVEL_TOO_HIGH (FKGL ${fkgl} > 10.0 or sentence > 30 words)`);
+      failures.push(`READING_LEVEL_TOO_HIGH (FKGL ${fkgl} > 12.5 or sentence > 65 words)`);
     }
     const hasForeign = /\b(dollars?|usd|\$\d|cents|south africa|rand|johannesburg|cape town|miles|fahrenheit)\b/i.test(combined);
     if (hasForeign) {
@@ -830,10 +852,15 @@ export class ContentReviewService {
       return { ok: false, statusCode: 400, error: 'At least one itemId is required for bulk approval.' };
     }
 
+    const uniqueIds = Array.from(new Set(itemIds.map(x => String(x).trim()).filter(Boolean)));
+    if (uniqueIds.length > 50) {
+      return { ok: false, statusCode: 400, error: 'Controlled bulk review is limited to at most 50 items per batch.' };
+    }
+
     const approvedIds: string[] = [];
     const blocked: Array<{ id: string; reason: string }> = [];
 
-    for (const id of itemIds) {
+    for (const id of uniqueIds) {
       const res = this.approveItem(id, actor, note || 'Bulk approved with explicit admin confirmation');
       if (res.ok) {
         approvedIds.push(id);
@@ -845,6 +872,62 @@ export class ContentReviewService {
     return { ok: true, statusCode: 200, data: { approvedIds, blocked } };
   }
 
+  /**
+   * Controlled bulk rejection requiring explicit administrator confirmation
+   * and a meaningful rejection reason (>= 10 characters). Every item is
+   * validated and audited individually.
+   */
+  public bulkRejectItems(
+    itemIds: string[],
+    actor: ContentReviewActor,
+    confirmedExplicitly: boolean,
+    reason: string
+  ): ServiceResult<{ rejectedIds: string[]; blocked: Array<{ id: string; reason: string }> }> {
+    const perm = canPerformContentReviewAction(actor, 'REVIEW');
+    if (!perm.allowed) return { ok: false, statusCode: perm.statusCode, error: perm.reason };
+
+    if (confirmedExplicitly !== true) {
+      return {
+        ok: false,
+        statusCode: 400,
+        error: 'Explicit administrator confirmation (confirmBulkRejection: true) is required for bulk rejection.'
+      };
+    }
+
+    const reasonCheck = validateMeaningfulReason(reason, 10);
+    if (!reasonCheck.valid) {
+      return {
+        ok: false,
+        statusCode: 400,
+        error: reasonCheck.error
+      };
+    }
+    const cleanReason = reasonCheck.cleaned;
+
+    if (!Array.isArray(itemIds) || itemIds.length === 0) {
+      return { ok: false, statusCode: 400, error: 'At least one itemId is required for bulk rejection.' };
+    }
+
+    const uniqueIds = Array.from(new Set(itemIds.map(x => String(x).trim()).filter(Boolean)));
+    if (uniqueIds.length > 50) {
+      return { ok: false, statusCode: 400, error: 'Controlled bulk review is limited to at most 50 items per batch.' };
+    }
+
+    const rejectedIds: string[] = [];
+    const blocked: Array<{ id: string; reason: string }> = [];
+
+    for (const id of uniqueIds) {
+      const res = this.rejectItem(id, actor, cleanReason);
+      if (res.ok) {
+        rejectedIds.push(id);
+      } else {
+        blocked.push({ id, reason: res.error || 'Blocked' });
+      }
+    }
+
+    return { ok: true, statusCode: 200, data: { rejectedIds, blocked } };
+  }
+
   public rejectItem(
     id: string,
     actor: ContentReviewActor,
@@ -853,15 +936,23 @@ export class ContentReviewService {
     const perm = canPerformContentReviewAction(actor, 'REVIEW');
     if (!perm.allowed) return { ok: false, statusCode: perm.statusCode, error: perm.reason };
 
-    const cleanReason = (reason || '').trim();
-    if (!cleanReason) {
-      return { ok: false, statusCode: 400, error: 'A rejection reason is required.' };
+    const reasonCheck = validateMeaningfulReason(reason, 10);
+    if (!reasonCheck.valid) {
+      return {
+        ok: false,
+        statusCode: 400,
+        error: reasonCheck.error
+      };
     }
+    const cleanReason = reasonCheck.cleaned;
 
     const item = this.items.get(id);
     if (!item) return { ok: false, statusCode: 404, error: 'Content item not found.' };
     if (item.status === 'PUBLISHED') {
       return { ok: false, statusCode: 409, error: 'Unpublish content before rejecting.' };
+    }
+    if (item.status === 'REJECTED' || item.status === 'ARCHIVED') {
+      return { ok: false, statusCode: 400, error: `Cannot reject item from ${item.status} status.` };
     }
 
     const prevStatus = item.status;

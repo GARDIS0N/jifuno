@@ -1,0 +1,1144 @@
+{
+  "batchId": "batch-30-grades3-6-re-creative-agri-wave6-backfilled",
+  "batchTitle": "Batch 30: Grades 3–6 Religious Education, Creative Arts & Agriculture Wave 6 (Backfilled)",
+  "gradeIds": [
+    "grade-3",
+    "grade-4",
+    "grade-5",
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T10:55:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-hre-u3",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-hre-u3-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "HINDU_RELIGIOUS_EDUCATIO",
+      "learningArea": "Hindu Religious Education",
+      "strand": "Sadachar, Dharma and Festivals",
+      "subStrandCode": "substrand-g3-hre-u3",
+      "subStrand": "Virtues, Sewa and Joyful Festivals",
+      "learningOutcome": "Demonstrate noble virtues (Sadachar): Satya (truthfulness), Ahimsa (non-violence to all creatures), and Sewa (selfless service).",
+      "title": "Noble Virtues, Sewa, and Joyful Hindu Festivals",
+      "introduction": "Hinduism teaches children to live with good character every day. Good conduct is called Sadachar. Practicing honesty, kindness, and service brings joy to our homes and schools.",
+      "explanation": "Satya means always speaking the truth and acting honestly. When we tell the truth, our parents and teachers trust us. Ahimsa means non-violence and kindness to all living creatures. We show Ahimsa by using gentle words and caring for animals and plants. Sewa means selfless service to others without expecting a reward. Helping an elderly neighbour carry water or cleaning the classroom is Sewa. Hindus also celebrate joyful festivals that remind everyone of these virtues. Diwali is the Festival of Lights. Families clean their homes, light clay lamps called Diyas, and share sweets. Diwali celebrates goodness winning over evil and light beating darkness. Holi is the Festival of Colours. People greet friends with bright safe powders and forgive past quarrels. Janmashtami celebrates the birthday of Lord Krishna. Devotees sing hymns, share prasad, and remember Lord Krishna's love and wisdom.",
+      "workedExamples": [
+        {
+          "problem": "Aarav accidentally knocks over a flower pot in the school compound. Nobody saw him do it. How can he practice Satya?",
+          "steps": [
+            "Remember that Satya means truthfulness even when it feels hard.",
+            "Walk to the teacher and explain honestly what happened.",
+            "Offer to help sweep up the soil and care for the plant."
+          ],
+          "answer": "Aarav should admit his mistake truthfully and help clean up the mess."
+        },
+        {
+          "problem": "During the school break, Meera notices a tiny injured weaver bird on the grass while other children run nearby. Which Hindu virtue guides her response?",
+          "steps": [
+            "Think about Ahimsa, which teaches kindness and non-harm to every living creature.",
+            "Ask classmates to step back gently so the bird is not frightened.",
+            "Call a teacher to help place the bird safely in a shaded bush."
+          ],
+          "answer": "Ahimsa guides Meera to protect the bird gently without hurting it."
+        }
+      ],
+      "kenyanContext": "Across Kenya in Nairobi, Mombasa, Nakuru, and Kisumu, Hindu communities practice Sewa through food drives and tree planting, and invite neighbours of all faiths to share sweets at Diwali and colours at Holi.",
+      "guidedPractice": {
+        "title": "Sadachar Virtue Action Cards",
+        "instructions": "Fold a sheet of paper into three columns labeled Satya, Ahimsa, and Sewa. Under each heading, draw one picture and write one short sentence showing how a Grade 3 learner practices that virtue at home or school.",
+        "expectedOutcome": "Learners correctly match truthfulness, non-violence, and selfless service to everyday examples."
+      },
+      "independentPractice": {
+        "title": "My Weekly Sewa and Festival Journal",
+        "instructions": "Perform two small acts of Sewa at home or school this week without asking for praise. Write down what you did and name one joyful lesson from Diwali, Holi, or Janmashtami.",
+        "expectedOutcome": "Learners demonstrate selfless service in daily life and explain the message of Hindu festivals."
+      },
+      "keyTakeaways": [
+        "Satya means speaking and living the truth, while Ahimsa means kindness and non-harm toward all creatures.",
+        "Sewa is selfless service given freely to help family, friends, and the wider community.",
+        "Joyful festivals like Diwali, Holi, and Janmashtami celebrate light, forgiveness, devotion, and shared happiness."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "FOUNDATION",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Hindu Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-hre-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-hre-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "In Hindu teachings, what does the noble virtue Satya mean?",
+          "options": [
+            "Truthfulness in words and actions",
+            "Shouting loudly during playtime",
+            "Keeping all snacks hidden from friends",
+            "Running faster than everyone else"
+          ],
+          "correctAnswer": "Truthfulness in words and actions",
+          "explanation": "Satya means always telling the truth and being honest in everything we say and do.",
+          "commonMisconception": "Confusing Satya (truthfulness) with Sewa (selfless service)."
+        },
+        {
+          "id": "exp-g3-hre-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "Which Hindu festival is known as the Festival of Lights where families light clay Diyas?",
+          "options": [
+            "Diwali",
+            "Holi",
+            "Janmashtami",
+            "Makar Sankranti"
+          ],
+          "correctAnswer": "Diwali",
+          "explanation": "Diwali is the joyful Festival of Lights celebrating goodness defeating darkness and ignorance.",
+          "commonMisconception": "Mixing up Diwali (lights) with Holi (colours) or Janmashtami (Lord Krishna's birthday)."
+        },
+        {
+          "id": "exp-g3-hre-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "True or False: Ahimsa teaches us to show kindness and avoid harming people, animals, and plants.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Ahimsa is non-violence in thought, word, and action toward every living creature.",
+          "commonMisconception": "Thinking Ahimsa only applies to people and not to birds, pets, or trees."
+        },
+        {
+          "id": "exp-g3-hre-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "Helping others freely without expecting money, prizes, or praise is called _____.",
+          "correctAnswer": "Sewa",
+          "explanation": "Sewa means selfless service offered with love to support people in need.",
+          "commonMisconception": "Writing Satya instead of Sewa when describing selfless helping."
+        },
+        {
+          "id": "exp-g3-hre-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "Name the joyful Hindu festival that celebrates the birthday of Lord Krishna with hymns and prasad.",
+          "correctAnswer": "Janmashtami",
+          "explanation": "Janmashtami marks the birth of Lord Krishna and reminds believers of love, joy, and devotion.",
+          "commonMisconception": "Naming Diwali instead of Janmashtami for Lord Krishna's birthday celebration."
+        },
+        {
+          "id": "exp-g3-hre-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "Pair the three Hindu terms (Satya, Ahimsa, Holi) on the left with their accurate meaning or celebration on the right.",
+          "matchingPairs": [
+            {
+              "left": "Satya",
+              "right": "Speaking honestly even when no one watches"
+            },
+            {
+              "left": "Ahimsa",
+              "right": "Treating animals and classmates gently without harm"
+            },
+            {
+              "left": "Holi",
+              "right": "Festival of Colours celebrating friendship and forgiveness"
+            }
+          ],
+          "correctAnswer": "Satya -> Speaking honestly even when no one watches; Ahimsa -> Treating animals and classmates gently without harm; Holi -> Festival of Colours celebrating friendship and forgiveness",
+          "explanation": "Satya builds trust through honesty, Ahimsa protects living beings through kindness, and Holi spreads joy and forgiveness.",
+          "commonMisconception": "Swapping the definitions of Satya and Ahimsa or mistaking Holi for the Festival of Lights."
+        },
+        {
+          "id": "exp-g3-hre-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "Rohan sees a stray puppy shivering outside the school gate while some boys throw small pebbles near it. How should Rohan practice Ahimsa?",
+          "options": [
+            "Ask the boys kindly to stop throwing stones and give the puppy clean water",
+            "Join the boys in throwing pebbles to chase the puppy away",
+            "Shout at the boys angrily and push them onto the path",
+            "Lock the puppy inside a dark cupboard all afternoon"
+          ],
+          "correctAnswer": "Ask the boys kindly to stop throwing stones and give the puppy clean water",
+          "explanation": "Ahimsa protects animals gently and also avoids harsh or violent words toward classmates.",
+          "commonMisconception": "Thinking protecting an animal allows using anger or violence against other children."
+        },
+        {
+          "id": "exp-g3-hre-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "Why does sharing food with needy families during Diwali show both joy and Sewa?",
+          "options": [
+            "It spreads festival happiness to neighbours through selfless giving",
+            "It proves who has the largest house on the street",
+            "It ensures people receive expensive toys in return",
+            "It stops children from cleaning their bedrooms"
+          ],
+          "correctAnswer": "It spreads festival happiness to neighbours through selfless giving",
+          "explanation": "Sharing meals and sweets freely during Diwali turns celebration into Sewa, helping everyone feel included and cared for.",
+          "commonMisconception": "Believing festivals are only about personal fun rather than caring for the community."
+        },
+        {
+          "id": "exp-g3-hre-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "Devika and her friend Kavi argued yesterday, and today is Holi. How can Devika apply the true spirit of Holi?",
+          "options": [
+            "Forgive Kavi, apologize for her part, and greet Kavi warmly with colour",
+            "Refuse to speak to Kavi for the rest of the school term",
+            "Throw dirty mud in Kavi's eyes without asking",
+            "Hide Kavi's school shoes behind the classroom door"
+          ],
+          "correctAnswer": "Forgive Kavi, apologize for her part, and greet Kavi warmly with colour",
+          "explanation": "Holi celebrates letting go of anger, forgiving friends, and renewing joyful friendship safely.",
+          "commonMisconception": "Thinking Holi is just throwing messy things without respect, safety, or forgiveness."
+        },
+        {
+          "id": "exp-g3-hre-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u3-1",
+          "prompt": "A Grade 3 class in Kisumu visits an elders' home on Saturday morning. They sweep the courtyard, serve warm tea politely, and never ask for payment. Which Sadachar virtue are they demonstrating?",
+          "options": [
+            "Sewa, because they offered selfless service with respect and joy",
+            "Pride, because they wanted everyone to clap for them",
+            "Greed, because they expected money after sweeping",
+            "Anger, because sweeping outdoors is a punishment"
+          ],
+          "correctAnswer": "Sewa, because they offered selfless service with respect and joy",
+          "explanation": "Serving elders cheerfully without seeking a reward is a living example of Sewa.",
+          "commonMisconception": "Thinking chores only count as Sewa if done inside a temple rather than in the community."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-agri-u5",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-agri-u5-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production & Gardening",
+      "subStrandCode": "substrand-g4-agri-u5",
+      "subStrand": "Innovative Gardening & Container Gardening",
+      "learningOutcome": "Explain the importance of container gardening for households with limited spaces, small homesteads, and urban environments.",
+      "title": "Innovative Gardening and Container Gardening",
+      "introduction": "Not every home in Kenya has a large shamba or wide backyard for planting crops. Innovative container gardening allows families in apartments, small homesteads, and paved school compounds to grow fresh, nutritious vegetables right at their doorstep.",
+      "explanation": "Container gardening is the practice of growing crops in movable or upright containers instead of directly in open ground. It is especially important in Kenyan towns and small homesteads where space is limited, soil is rocky or poor, or water is scarce. Families can recycle clean discarded items—such as old plastic buckets, broken basins, wooden crates, gunny sacks, used tyres, and cut 2-litre plastic bottles—keeping plastic and rubber waste out of the environment while saving money on buying pots. Container gardens also conserve water because moisture stays inside the container instead of soaking away into surrounding paths, and learners can move containers onto sunny balconies or verandas. To build a healthy container garden, three essentials are needed: first, punch small drainage holes at the bottom or lower sides so excess water escapes and plant roots do not rot; second, fill the container with loose, fertile growing soil mixed with well-rotted compost or farmyard manure; third, plant shallow-rooted, fast-growing crops such as sukuma wiki, spinach, coriander (dhania), spring onions, or strawberries. Vertical containers like hanging plastic bottles or simple sack gardens multiply harvest space by stacking plants upward rather than spreading sideways.",
+      "workedExamples": [
+        {
+          "problem": "Mama Kamau lives in an apartment in Nairobi with only a narrow sunny balcony and wants fresh dhania and spinach for her family's meals. How can container gardening solve her problem?",
+          "steps": [
+            "Identify the challenge: zero open garden soil and very narrow floor space.",
+            "Choose clean recycled containers such as a wooden crate for spinach and hanging cut plastic bottles along the balcony rail for dhania.",
+            "Make drainage holes at the base, fill with loam soil mixed with compost, place a catch tray underneath, and water gently."
+          ],
+          "answer": "She can grow spinach in a wooden crate and dhania in hanging plastic bottles on her sunny balcony, producing fresh greens without open farmland."
+        },
+        {
+          "problem": "A Grade 4 learner planted sukuma wiki in an old plastic paint bucket without making holes in the bottom. After a week of watering, the leaves turned yellow and the stem rotted. What went wrong and how should it be fixed?",
+          "steps": [
+            "Observe the symptom: yellow leaves and rotting stems in an unperforated bucket.",
+            "Diagnose the cause: water pooled at the bottom, suffocating roots and causing root rot.",
+            "Fix the container by punching 4 to 6 drainage holes in the base and placing small pebbles at the bottom before refilling with loose soil."
+          ],
+          "answer": "Lack of drainage holes caused waterlogging and root rot; punching drainage holes in the bucket base fixes the problem."
+        }
+      ],
+      "kenyanContext": "In densely populated estates across Nairobi, Eldoret, and Mombasa, as well as dry rural homesteads in Kitui and Kajiado, Kenyan households use recycled gunny sacks, old tyres, and hanging plastic bottles to produce clean vegetables and cut daily grocery costs.",
+      "guidedPractice": {
+        "title": "Recycled Container Design Blueprint",
+        "instructions": "Inspect three reusable household containers in class (a plastic bucket, a 2-litre bottle, and a wooden crate). Sketch one container, label where drainage holes go, list the soil-and-compost mix, and choose two suitable short-season crops.",
+        "expectedOutcome": "Learners design a practical recycled container garden incorporating drainage, fertile media, and appropriate crop selection."
+      },
+      "independentPractice": {
+        "title": "Home Hanging Bottle Micro-Garden",
+        "instructions": "With an adult's help, safely cut an opening in a clean 2-litre plastic bottle, pierce tiny drainage holes underneath, fill it with soil and compost, plant coriander or spring onion bulbs, and record its growth for two weeks.",
+        "expectedOutcome": "Learners successfully establish and care for a recycled bottle garden in a small space."
+      },
+      "keyTakeaways": [
+        "Container gardening lets households with limited space, rocky soil, or urban balconies grow fresh, safe vegetables.",
+        "Reusing buckets, wooden crates, tyres, sacks, and plastic bottles recycles waste and saves money.",
+        "Proper drainage holes, loose compost-enriched soil, and suitable shallow-rooted crops prevent root rot and boost harvests."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-agri-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-agri-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "Why is container gardening especially helpful for families living in urban apartments or small homesteads?",
+          "options": [
+            "It allows fresh vegetables to grow in small spaces like balconies and paved yards",
+            "It turns concrete floors into deep underground wells",
+            "It prevents crops from ever needing sunlight or water",
+            "It only works for tall timber trees that need wide forests"
+          ],
+          "correctAnswer": "It allows fresh vegetables to grow in small spaces like balconies and paved yards",
+          "explanation": "Container gardens need very little ground area, making vegetable production possible on verandas, balconies, and tiny compounds.",
+          "commonMisconception": "Thinking vegetables can only be grown on large rural farms with open soil."
+        },
+        {
+          "id": "exp-g4-agri-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "Which group of discarded items can be safely recycled into low-cost container gardens at school?",
+          "options": [
+            "Clean plastic buckets, wooden crates, and 2-litre plastic bottles",
+            "Broken glass sheets and rusted razor blades",
+            "Leaking car batteries and used motor oil cans",
+            "Empty chemical pesticide drums from factories"
+          ],
+          "correctAnswer": "Clean plastic buckets, wooden crates, and 2-litre plastic bottles",
+          "explanation": "Clean food-safe buckets, wooden crates, sacks, and plastic bottles safely hold soil for edible vegetables while reducing litter.",
+          "commonMisconception": "Assuming any discarded container—even chemical or battery containers—is safe for growing food."
+        },
+        {
+          "id": "exp-g4-agri-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "True or False: Container gardens help save water because water stays near the roots instead of spreading across bare ground.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Containing the soil reduces runoff and evaporation into surrounding paths, making water use much more efficient.",
+          "commonMisconception": "Believing containers waste more water than open unmulched field beds."
+        },
+        {
+          "id": "exp-g4-agri-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "Before adding soil to a plastic bucket for planting, punch small _____ holes at the bottom so extra water can escape.",
+          "correctAnswer": "drainage",
+          "explanation": "Drainage holes allow excess water to flow out so plant roots still get oxygen and do not rot.",
+          "commonMisconception": "Leaving the bottom of a plastic bucket completely sealed to hold as much standing water as possible."
+        },
+        {
+          "id": "exp-g4-agri-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "Name one common Kenyan leafy vegetable or herb that grows well in shallow recycled containers on a sunny veranda.",
+          "correctAnswer": "Spinach",
+          "explanation": "Spinach, sukuma wiki, coriander (dhania), and spring onions have compact roots suited to container beds.",
+          "commonMisconception": "Choosing deep-rooted orchard trees like avocado or mango for a small 2-litre bottle."
+        },
+        {
+          "id": "exp-g4-agri-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "Connect the three recycled garden containers (Wooden crate, Hanging plastic bottle, Gunny sack) with their best feature on the right.",
+          "matchingPairs": [
+            {
+              "left": "Wooden crate",
+              "right": "Wide shallow box ideal for leafy spinach or lettuce rows"
+            },
+            {
+              "left": "Hanging plastic bottle",
+              "right": "Suspends herbs like dhania along sunny walls or fences"
+            },
+            {
+              "left": "Gunny sack",
+              "right": "Grows vegetables vertically along side openings in tiny yards"
+            }
+          ],
+          "correctAnswer": "Wooden crate -> Wide shallow box ideal for leafy spinach or lettuce rows; Hanging plastic bottle -> Suspends herbs like dhania along sunny walls or fences; Gunny sack -> Grows vegetables vertically along side openings in tiny yards",
+          "explanation": "Matching crop size to container shape makes maximum use of vertical and horizontal spaces.",
+          "commonMisconception": "Confusing narrow hanging bottles for herbs with wide crates or upright sacks."
+        },
+        {
+          "id": "exp-g4-agri-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "A Grade 4 class compound in Mombasa has hard coral rock just below the surface, making digging normal garden beds impossible. Which farming method solves this?",
+          "options": [
+            "Set up raised tyre, crate, and sack container gardens filled with fertile loam and compost",
+            "Pour water directly onto the bare coral rock and scatter seeds on top",
+            "Plant crops in dry beach sand without adding any organic manure",
+            "Wait five years until the coral rock turns into deep clay soil"
+          ],
+          "correctAnswer": "Set up raised tyre, crate, and sack container gardens filled with fertile loam and compost",
+          "explanation": "Container gardens sit above rocky or infertile surfaces, allowing learners to supply clean, fertile soil right where roots grow.",
+          "commonMisconception": "Thinking you can never grow vegetables where the ground beneath is rocky or paved."
+        },
+        {
+          "id": "exp-g4-agri-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "How does reusing old tyres and plastic bottles for urban container gardening protect both family nutrition and the local environment?",
+          "options": [
+            "It supplies fresh vitamin-rich vegetables at home while stopping waste tyres and bottles from blocking drains",
+            "It encourages families to burn plastic waste inside their kitchens",
+            "It removes all oxygen from the soil around school classrooms",
+            "It stops rain from reaching local rivers and lakes"
+          ],
+          "correctAnswer": "It supplies fresh vitamin-rich vegetables at home while stopping waste tyres and bottles from blocking drains",
+          "explanation": "Upcycling bottles and tyres into productive gardens improves household nutrition and reduces litter and mosquito-breeding stagnant water.",
+          "commonMisconception": "Viewing environmental conservation and food production as separate goals rather than connected benefits."
+        },
+        {
+          "id": "exp-g4-agri-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "A small wooden balcony measures 2 m by 1 m. If each square sack garden occupies a 0.5 m by 0.5 m footprint and needs no extra gap around it, how many sack gardens can fit across the balcony?",
+          "options": [
+            "8 sack gardens",
+            "4 sack gardens",
+            "6 sack gardens",
+            "2 sack gardens"
+          ],
+          "correctAnswer": "8 sack gardens",
+          "explanation": "Four 0.5 m sacks fit along the 2 m length (2 ÷ 0.5 = 4) and two fit along the 1 m width (1 ÷ 0.5 = 2), giving 4 × 2 = 8 sack gardens.",
+          "commonMisconception": "Adding 4 + 2 = 6 instead of multiplying 4 × 2 for the rectangular area."
+        },
+        {
+          "id": "exp-g4-agri-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u5-1",
+          "prompt": "Achieng planted spring onions in a hanging bottle garden on her shady kitchen wall, and the shoots grew pale, thin, and bent toward the doorway. What adjustment should she make?",
+          "options": [
+            "Move the movable hanging bottle to a brighter sunny spot on the veranda or fence",
+            "Seal all drainage holes at the bottom of the bottle with glue",
+            "Pack heavy wet clay tightly over the top of the onion leaves",
+            "Stop watering the bottle completely for three weeks"
+          ],
+          "correctAnswer": "Move the movable hanging bottle to a brighter sunny spot on the veranda or fence",
+          "explanation": "One key advantage of container gardens is portability—moving the bottle to full sunlight lets the onions photosynthesize strongly.",
+          "commonMisconception": "Forgetting that containers can be relocated easily when sunlight conditions change."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-ca-u3",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-ca-u3-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "CREATIVE_ARTS_AND_SPORTS",
+      "learningArea": "Creative Arts and Sports",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g5-ca-u3",
+      "subStrand": "Clay Modeling, Coil / Slab Pottery, Carving & Sculpting",
+      "learningOutcome": "Prepare clay properly through wedging and build hollow ceramic pots using pinch and coil methods.",
+      "title": "Clay Pottery, Surface Decoration, and Soapstone Carving",
+      "introduction": "For centuries, Kenyan artisans have shaped clay into cooking pots and carved Kisii soapstone into graceful sculptures. Learning how to prepare clay, build hollow vessels, decorate surfaces, and carve safely connects traditional craft to modern creative art.",
+      "explanation": "Making strong pottery begins with careful clay preparation. Natural clay dug from riverbanks contains stones, twigs, and trapped air pockets. Artisans first slake dry clay in water, sieve out grit, let excess water drain until plastic, and then wedge (knead) the clay firmly on a dry board. Wedging removes trapped air bubbles that would otherwise expand and crack the pot during firing. Three main hand-building techniques create ceramic vessels: the pinch method presses a thumb into a clay ball and squeezes walls evenly upward; the coil method rolls uniform clay ropes and stacks them on a flat base; and the slab method rolls flat clay sheets and joins cut walls together. Whenever two clay pieces are joined—such as coils or slab corners—artists use the score-and-slip rule: scratch cross-hatch lines (score) on both surfaces and brush watery clay paste (slip) between them so the joint welds tightly. When a pot reaches the firm, cool leather-hard stage, artists decorate it by incising patterns with a pointed stick, stamping textures, or burnishing (rubbing with a smooth pebble for a shiny finish) before firing in an open pit or kiln. Beyond clay, Kenyan sculptors practice subtractive carving—cutting away material rather than adding it—using soft wood or authentic Kisii soapstone (steatite) with gouges, rasps, sandpaper, and finishing wax while wearing dust protection and cutting away from the body.",
+      "workedExamples": [
+        {
+          "problem": "Juma rolled neat clay coils to build a tall water vase, stacked them dry without scratching or wetting the joints, and left the vase to dry. The next morning, the coils separated into rings. Why did this happen and how should he build the next pot?",
+          "steps": [
+            "Identify the error: smooth dry clay coils do not bond permanently when merely pressed together.",
+            "Apply the score-and-slip method: scratch small cross-hatch marks (score) on the top of the lower coil and bottom of the upper coil.",
+            "Apply creamy clay slip along the scored lines, press firmly, and smooth the inside seam."
+          ],
+          "answer": "Dry joints cracked apart because they were not scored and slipped; scoring and applying slip locks each coil securely."
+        },
+        {
+          "problem": "Mercy is carving a small bird sculpture from Kisii soapstone in the Art room. What safety steps and finishing sequence should she follow?",
+          "steps": [
+            "Wear a dust mask and safety goggles, secure the soapstone block on a non-slip mat, and carve away from her hands.",
+            "Shape the main form with a rasp, refine smooth curves with fine sandpaper while wet-sanding to keep dust down.",
+            "Wipe dry and buff the sculpture with clear wax or polish to reveal the stone's natural colour."
+          ],
+          "answer": "Wear goggles and a dust mask, carve away from the body, smooth with wet sandpaper, and finish with wax polish."
+        }
+      ],
+      "kenyanContext": "Kenyan potters in Nyando, Bungoma, and Machakos fire burnished cooking pots and water coolers in traditional open pits, while master carvers in Tabaka, Kisii County, sculpt world-famous steatite soapstone figures finished with beeswax.",
+      "guidedPractice": {
+        "title": "Wedging and Score-and-Slip Coil Bowl",
+        "instructions": "Wedge a fist-sized lump of clay for two minutes to remove air pockets, cut it in half with a wire or thread to check for holes, then form a flat circular base and build three stacked coils joined cleanly with scoring and slip.",
+        "expectedOutcome": "Learners verify bubble-free wedged clay and construct a firm, well-bonded coil bowl."
+      },
+      "independentPractice": {
+        "title": "Leather-Hard Surface Decoration Study",
+        "instructions": "When your pinch or coil vessel reaches the leather-hard stage, create a band of incised geometric patterns around the rim and burnish the lower body using a smooth river pebble.",
+        "expectedOutcome": "Learners demonstrate controlled incising and pebble burnishing without collapsing the pot walls."
+      },
+      "keyTakeaways": [
+        "Wedging kneads clay to remove trapped air bubbles and make the moisture even before modeling.",
+        "Joining clay parts in coil or slab pottery requires scoring both edges and brushing on slip so seams never crack.",
+        "Leather-hard pots can be incised, stamped, or burnished before firing, while subtractive soapstone carving requires goggles, dust control, and cutting away from the body."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Creative Arts and Sports (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-ca-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-ca-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "Why do potters wedge natural clay thoroughly before shaping a pot?",
+          "options": [
+            "To push out trapped air bubbles and create an even texture",
+            "To dry the clay completely into hard dust",
+            "To mix sharp pebbles into the pot walls",
+            "To paint bright colours onto wet mud"
+          ],
+          "correctAnswer": "To push out trapped air bubbles and create an even texture",
+          "explanation": "Wedging removes air pockets that can expand with steam and shatter the pot during firing.",
+          "commonMisconception": "Thinking wedging is only done to flatten clay like chapati dough rather than expelling air bubbles."
+        },
+        {
+          "id": "exp-g5-ca-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "Which hand-building pottery method shapes a bowl by pressing a thumb into a clay ball and squeezing the walls upward?",
+          "options": [
+            "Pinch method",
+            "Slab method",
+            "Wheel-throwing method",
+            "Stone carving method"
+          ],
+          "correctAnswer": "Pinch method",
+          "explanation": "The pinch method uses thumb and fingers to open and evenly thin a single ball of clay into a hollow vessel.",
+          "commonMisconception": "Confusing pinch pottery with slab pottery made from rolled flat clay sheets."
+        },
+        {
+          "id": "exp-g5-ca-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "True or False: Carving a sculpture out of Kisii soapstone is a subtractive process because the artist cuts away unwanted stone.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Subtractive sculpting removes material from a solid block using chisels, gouges, or rasps to reveal the form inside.",
+          "commonMisconception": "Confusing subtractive stone carving with additive clay modeling where pieces are added on."
+        },
+        {
+          "id": "exp-g5-ca-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "To join two clay coils firmly, scratch cross-hatch lines on both surfaces and brush on creamy liquid clay called _____.",
+          "correctAnswer": "slip",
+          "explanation": "Scoring roughs up the surface and slip acts as clay glue so joined coils or slabs weld into one solid piece.",
+          "commonMisconception": "Using cooking oil or plain glue instead of clay slip to join wet pottery parts."
+        },
+        {
+          "id": "exp-g5-ca-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "Name the surface decoration technique where a potter rubs a leather-hard pot with a smooth pebble to create a shiny polish.",
+          "correctAnswer": "Burnishing",
+          "explanation": "Burnishing compresses fine clay particles on a leather-hard surface so the fired pot has a natural sheen.",
+          "commonMisconception": "Confusing burnishing (rubbing smooth) with incising (carving lines into the clay)."
+        },
+        {
+          "id": "exp-g5-ca-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "Link these three pottery and carving terms (Slaking, Incising, Kisii soapstone) to their exact meaning on the right.",
+          "matchingPairs": [
+            {
+              "left": "Slaking",
+              "right": "Soaking dry clay lumps in water to break them down evenly"
+            },
+            {
+              "left": "Incising",
+              "right": "Carving decorative lines into leather-hard clay with a pointed tool"
+            },
+            {
+              "left": "Kisii soapstone",
+              "right": "Soft Kenyan steatite rock shaped with rasps, sandpaper, and wax"
+            }
+          ],
+          "correctAnswer": "Slaking -> Soaking dry clay lumps in water to break them down evenly; Incising -> Carving decorative lines into leather-hard clay with a pointed tool; Kisii soapstone -> Soft Kenyan steatite rock shaped with rasps, sandpaper, and wax",
+          "explanation": "Slaking prepares raw dry clay, incising decorates leather-hard ceramic surfaces, and Kisii soapstone is sculpted subtractively.",
+          "commonMisconception": "Confusing clay soaking (slaking) with surface line carving (incising)."
+        },
+        {
+          "id": "exp-g5-ca-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "A Grade 5 learner tries to carve incised geometric patterns on a newly made, very wet coil pot, and the clay smears and collapses. What should she do instead?",
+          "options": [
+            "Cover the pot loosely until it reaches the firm leather-hard stage before incising",
+            "Pour more water over the pot so the clay becomes runny mud",
+            "Place the wet pot straight into a roaring bonfire right away",
+            "Hammer nails deeply into the wet base to make it stiff"
+          ],
+          "correctAnswer": "Cover the pot loosely until it reaches the firm leather-hard stage before incising",
+          "explanation": "Leather-hard clay is firm enough to hold its shape while still damp enough to carve clean incised patterns without crumbling.",
+          "commonMisconception": "Trying to incise or burnish soggy wet clay instead of waiting for the leather-hard stage."
+        },
+        {
+          "id": "exp-g5-ca-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "Why did an unwedged clay pot with thick walls explode inside a hot open-pit fire during a school craft demonstration?",
+          "options": [
+            "Trapped air pockets and unescaped moisture expanded rapidly as steam in the intense heat",
+            "The smooth pebble used for burnishing melted inside the clay",
+            "Clay pots always explode unless painted with watercolours first",
+            "Too much scoring on the outside made the fire burn colder"
+          ],
+          "correctAnswer": "Trapped air pockets and unescaped moisture expanded rapidly as steam in the intense heat",
+          "explanation": "Air bubbles left by poor wedging and damp thick walls turn water into expanding steam, cracking or shattering the pot in firing.",
+          "commonMisconception": "Blaming open-pit firing itself instead of trapped air bubbles and incomplete drying before firing."
+        },
+        {
+          "id": "exp-g5-ca-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "A ceramic artist builds a rectangular slab planter box with a base slab and four vertical side slabs. How many separate clay slab edges meet along the bottom and four corners that must be scored and slipped?",
+          "options": [
+            "8 edges (4 bottom wall edges plus 4 corner vertical seams)",
+            "2 edges (only the front and back corners)",
+            "4 edges (only the bottom rim without corner seams)",
+            "1 edge (only the top rim of the planter)"
+          ],
+          "correctAnswer": "8 edges (4 bottom wall edges plus 4 corner vertical seams)",
+          "explanation": "Each of the 4 walls meets the base slab (4 seams) and meets its neighbour at the 4 corners (4 seams), totaling 8 scored-and-slipped joints.",
+          "commonMisconception": "Remembering to score the base seam while forgetting to score and slip the four vertical corner seams."
+        },
+        {
+          "id": "exp-g5-ca-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u3-1",
+          "prompt": "During a wood and soapstone carving lesson in Kisii, Otieno holds a wooden block in his left palm while pushing a sharp gouge directly toward his chest. What immediate safety correction must his teacher give?",
+          "options": [
+            "Clamp or rest the block firmly on a bench and always push the gouge away from hands and body",
+            "Push the gouge faster toward his palm so the cut finishes quickly",
+            "Take off his safety goggles so he can see tiny flying chips better",
+            "Switch to dry-sanding soapstone inside a closed room with no mask"
+          ],
+          "correctAnswer": "Clamp or rest the block firmly on a bench and always push the gouge away from hands and body",
+          "explanation": "Carving tools can slip suddenly; securing the workpiece on a bench and cutting away from the body prevents serious hand injuries.",
+          "commonMisconception": "Holding a carving block in a bare hand in front of the cutting edge for convenience."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-agri-u5",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-agri-u5",
+      "gradeId": "grade-6",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production and Organic Practices",
+      "subStrandCode": "substrand-g6-agri-u5",
+      "subStrand": "Innovative Kitchen and Container Gardening",
+      "learningOutcome": "Design and manage space-saving container gardens including multi-storey sack gardens, stacked tyre towers, vertical wall pockets, growing media preparation, and bottle drip irrigation.",
+      "title": "Vertical Multi-Storey Kitchen Gardens and Bottle Drip Systems",
+      "introduction": "Upper Primary learners can engineer high-yield vertical micro-farms that produce food throughout dry seasons using minimal ground space and water. By combining multi-storey structures, balanced growing media, and bottle drip irrigation, one square metre can feed an entire household.",
+      "explanation": "Innovative kitchen gardening maximizes crop output per square metre by building vertically and controlling water delivery precisely. A multi-storey sack garden uses a strong 90 kg polypropylene gunny sack anchored upright. Inside the centre of the sack, a perforated cylinder or open wire/plastic pipe filled with clean gravel or crushed stones forms a central drainage and watering column. Around this stone core, layers of prepared growing media are packed firmly. A high-performing container growing medium blends 2 parts fertile topsoil (for mineral nutrition and root anchorage), 1 part well-rotted compost or farmyard manure (for organic nutrients and moisture holding), and 1 part coarse sand or cocopeat (to keep pore spaces open so water drains without compacting). Staggered X-shaped slits are cut along the sides of the sack every 20–25 cm so seedlings receive sunlight without shading plants below, while extra crops grow across the open top ring. Other vertical designs include stacked tyre towers (3 to 4 old tyres staggered or stepped with soil ridges for strawberries, kale, or herbs) and vertical wall pockets sewn from UV-stabilized shade cloth or cut from heavy bottles mounted on sunny perimeter walls. To beat dry spells without wasting water, learners install bottle drip irrigation: invert or bury a clean water-filled bottle with tiny pinhole punctures near the root zone, loosening the cap slightly to regulate slow gravity-fed moisture directly to roots while slashing surface evaporation.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 6 4K Club wants to prepare 16 buckets of balanced container growing media for a vertical tyre tower using the 2:1:1 ratio (topsoil : well-rotted compost : coarse sand). How many buckets of each ingredient should they measure?",
+          "steps": [
+            "Add the ratio parts: 2 + 1 + 1 = 4 total parts.",
+            "Divide the total 16 buckets by 4 parts to find 1 part = 4 buckets.",
+            "Multiply each ingredient's ratio: topsoil = 2 × 4 = 8 buckets; compost = 1 × 4 = 4 buckets; coarse sand = 1 × 4 = 4 buckets."
+          ],
+          "answer": "Mix 8 buckets of fertile topsoil, 4 buckets of well-rotted compost, and 4 buckets of coarse sand."
+        },
+        {
+          "problem": "A learner built a 90 kg sack garden filled strictly with dense clay soil and no central stone column. When she poured water on top, the top turned muddy while seedlings planted in the middle and bottom side slits stayed bone dry. How can she redesign the sack garden?",
+          "steps": [
+            "Identify both engineering flaws: dense clay seals out water flow, and no central gravel column carries water downward.",
+            "Build a central vertical gravel column inside the sack so water poured into the top stone core trickles outward to every layer.",
+            "Replace pure clay with the 2:1:1 topsoil-compost-coarse-sand mix so moisture spreads evenly and drains cleanly."
+          ],
+          "answer": "Install a central gravel watering column and use a loose 2:1:1 topsoil, compost, and coarse sand growing mix."
+        }
+      ],
+      "kenyanContext": "Kenyan urban and peri-urban youth clubs in Kibera, Nakuru, and Machakos build multi-storey sack gardens, stepped tyre towers, and bottle drip-irrigated wall pockets to grow sukuma wiki, managu, strawberries, and spinach year-round.",
+      "guidedPractice": {
+        "title": "Multi-Storey Sack & Drip Bottle Engineering Plan",
+        "instructions": "In teams, draw a cross-section of a multi-storey sack garden showing the central gravel watering column, 2:1:1 growing media layers, staggered side slits, and a pinhole bottle dripper mounted in the top soil ring. Label the function of each component.",
+        "expectedOutcome": "Learners accurately diagram internal watering, aeration, and staggered planting architecture."
+      },
+      "independentPractice": {
+        "title": "Bottle Drip Rate Calibration Experiment",
+        "instructions": "Fill two 1-litre plastic bottles with water, pierce two tiny pinholes near the base of each, and place one with its cap tightly shut and one with its cap slightly loosened beside potted herbs. Record how long each bottle takes to empty and compare soil moisture.",
+        "expectedOutcome": "Learners observe how air pressure regulated by the bottle cap controls slow, targeted drip irrigation."
+      },
+      "keyTakeaways": [
+        "Multi-storey sack gardens rely on a central stone/gravel core to distribute water evenly from top to bottom.",
+        "A 2:1:1 growing medium (topsoil : compost : coarse sand) balances nutrients, water retention, and root aeration.",
+        "Bottle drip irrigation delivers slow moisture straight to the root zone, cutting evaporation and supporting stacked tyre towers and wall pockets during dry weather."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Agriculture & Nutrition (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-agri-u5",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-agri-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "What is the main job of the central gravel column inside a multi-storey sack garden?",
+          "options": [
+            "To carry poured water down evenly to roots at all side levels and drain excess moisture",
+            "To stop any plant roots from ever growing inside the soil",
+            "To bake the compost manure under midday heat",
+            "To block sunlight from hitting the top of the sack"
+          ],
+          "correctAnswer": "To carry poured water down evenly to roots at all side levels and drain excess moisture",
+          "explanation": "Water poured into the central stone core filters outward at every depth so lower side-slit plants get watered just like top plants.",
+          "commonMisconception": "Thinking the gravel column is purely for adding weight rather than distributing water vertically."
+        },
+        {
+          "id": "exp-g6-agri-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "Why is coarse sand added to topsoil and compost when preparing growing media for vertical pockets and tyre towers?",
+          "options": [
+            "To improve drainage and keep air spaces open for healthy roots",
+            "To turn the growing mix into hard concrete after rain",
+            "To replace all organic nitrogen needed by leafy crops",
+            "To attract termites into wooden support posts"
+          ],
+          "correctAnswer": "To improve drainage and keep air spaces open for healthy roots",
+          "explanation": "Coarse sand prevents compaction and waterlogging in enclosed containers so roots breathe freely.",
+          "commonMisconception": "Confusing coarse sand's physical drainage role with compost's nutrient role."
+        },
+        {
+          "id": "exp-g6-agri-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "True or False: Side planting slits on a multi-storey sack garden should be staggered rather than stacked directly in one vertical line so lower leaves receive sunlight.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Staggering slits prevents upper crops from shading or dripping mud straight onto lower plants directly underneath.",
+          "commonMisconception": "Cutting side holes in neat vertical columns without noticing upper plants block light below."
+        },
+        {
+          "id": "exp-g6-agri-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "Slowly releasing water through tiny pinholes in a recycled plastic bottle placed beside a crop's roots is called bottle _____ irrigation.",
+          "correctAnswer": "drip",
+          "explanation": "Bottle drip irrigation supplies steady droplets directly to the root zone, conserving water in dry periods.",
+          "commonMisconception": "Writing flood or sprinkler instead of drip for pinpoint pinhole watering."
+        },
+        {
+          "id": "exp-g6-agri-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "Name the vertical kitchen garden structure built by piling 3 to 4 discarded vehicle tyres in stepped layers filled with fertile growing media.",
+          "correctAnswer": "Stacked tyre tower",
+          "explanation": "A stacked tyre tower turns durable old tyres into multi-tier planting rings for herbs, strawberries, or leafy greens.",
+          "commonMisconception": "Confusing a stacked tyre tower with a fabric vertical wall pocket."
+        },
+        {
+          "id": "exp-g6-agri-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "Pair each vertical engineering component (Central gravel core, Vertical wall pocket, Loosened drip bottle cap) with its exact agricultural role.",
+          "matchingPairs": [
+            {
+              "left": "Central gravel core",
+              "right": "Distributes irrigation water laterally through every sack layer"
+            },
+            {
+              "left": "Vertical wall pocket",
+              "right": "Supports shallow herbs and greens mounted along sunlit perimeter fences"
+            },
+            {
+              "left": "Loosened drip bottle cap",
+              "right": "Admits gentle air pressure to sustain steady root-zone dripping"
+            }
+          ],
+          "correctAnswer": "Central gravel core -> Distributes irrigation water laterally through every sack layer; Vertical wall pocket -> Supports shallow herbs and greens mounted along sunlit perimeter fences; Loosened drip bottle cap -> Admits gentle air pressure to sustain steady root-zone dripping",
+          "explanation": "Each component solves a vertical space, water delivery, or airflow challenge in high-density kitchen gardens.",
+          "commonMisconception": "Mixing up how air pressure regulates bottle dripping versus how gravel distributes sack moisture."
+        },
+        {
+          "id": "exp-g6-agri-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "Wambui installed an upright bottle dripper next to her kale seedlings, poked two pinholes near the base, filled the bottle, and screwed the cap on as tightly as possible. After three hours, the bottle is still full and the soil is dry. Why?",
+          "options": [
+            "Tightly sealing the cap creates a vacuum inside the bottle so water cannot drip out",
+            "Kale roots push water backward up into plastic bottles",
+            "Pinholes only work if the bottle is painted solid black",
+            "Compost manure blocks air inside the sky above the bottle"
+          ],
+          "correctAnswer": "Tightly sealing the cap creates a vacuum inside the bottle so water cannot drip out",
+          "explanation": "Without air entering slightly at the top cap, atmospheric pressure holds water inside the bottle; loosening the cap a quarter-turn starts steady dripping.",
+          "commonMisconception": "Assuming larger holes are needed instead of understanding how loosening the top cap regulates air entry."
+        },
+        {
+          "id": "exp-g6-agri-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "Why does a multi-storey sack garden irrigated through a central gravel core plus bottle drippers outperform flat open beds during dry months in Machakos?",
+          "options": [
+            "It packs more plants per square metre while directing water straight to internal roots with minimal evaporation loss",
+            "It turns dry sandy soil into heavy clay that holds floodwater on top",
+            "It prevents sunlight from reaching any leaves during midday",
+            "It eliminates the need to add compost manure across seasons"
+          ],
+          "correctAnswer": "It packs more plants per square metre while directing water straight to internal roots with minimal evaporation loss",
+          "explanation": "Vertical stacking multiplies planting area, while internal core and drip delivery keep moisture shielded underground near roots.",
+          "commonMisconception": "Believing stacked gardens require more total water per plant than wide sun-baked ground beds."
+        },
+        {
+          "id": "exp-g6-agri-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "A Grade 6 class mixes 20 wheelbarrows of growing media using the 2:1:1 ratio (topsoil : compost : coarse sand). How many wheelbarrows of well-rotted compost do they need?",
+          "options": [
+            "5 wheelbarrows",
+            "10 wheelbarrows",
+            "4 wheelbarrows",
+            "8 wheelbarrows"
+          ],
+          "correctAnswer": "5 wheelbarrows",
+          "explanation": "The ratio 2:1:1 has 4 total parts; 1 part out of 4 of 20 wheelbarrows equals 20 ÷ 4 = 5 wheelbarrows of compost.",
+          "commonMisconception": "Dividing 20 by 3 ingredients equally instead of dividing by the 4 total ratio parts."
+        },
+        {
+          "id": "exp-g6-agri-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U5-LO1",
+          "prompt": "A school in Eldoret builds a vertical wall pocket garden facing an east wall, fills the pockets with pure black cotton clay soil, and leaves no bottom weep holes. After heavy April rains, the bottom pockets sag and seedlings turn yellow. What two upgrades will restore the wall garden?",
+          "options": [
+            "Add bottom drainage slits and refill pockets with a lightweight 2:1:1 topsoil-compost-sand/cocopeat mix",
+            "Cover the entire wall with airtight polythene sheeting to keep oxygen out",
+            "Remove all pockets and glue seedlings directly onto the painted stone wall",
+            "Replace the clay with pure dry gravel containing zero organic compost"
+          ],
+          "correctAnswer": "Add bottom drainage slits and refill pockets with a lightweight 2:1:1 topsoil-compost-sand/cocopeat mix",
+          "explanation": "Heavy clay holds too much weight and water; adding drainage slits and a loose, well-aerated growing mix protects roots and reduces wall strain.",
+          "commonMisconception": "Thinking waterlogged vertical pockets only need less sunlight rather than proper drainage and aerated growing media."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-cre-u2",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-cre-u2",
+      "gradeId": "grade-6",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "Creation and Environmental Stewardship",
+      "subStrandCode": "substrand-g6-cre-u2",
+      "subStrand": "Stewardship of Personal Talents & Ethical Digital Living",
+      "learningOutcome": "Discover and develop God-given talents based on the Parable of the Talents and apply Christian ethics to responsible, safe, and respectful digital living.",
+      "title": "Stewardship of Personal Talents and Ethical Digital Living",
+      "introduction": "God has blessed every young person with unique abilities—whether in music, mathematics, coding, leadership, art, or peacemaking. Just as Christians are stewards of nature, we are called to invest our personal talents faithfully and live with integrity in today's digital world.",
+      "explanation": "Scripture teaches that talents are gifts entrusted to us by God to serve others and glorify Him. In 1 Peter 4:10, believers are urged to use whatever gift each has received to serve one another as faithful stewards of God's grace. Romans 12:6–8 reminds us that our gifts differ—some teach, some encourage, some give generously, and some lead diligently—and every gift strengthens the community. In Jesus' Parable of the Talents (Matthew 25:14–30), a master entrusts five, two, and one bag of gold (talents) to three servants before going on a journey. The first two servants worked faithfully and doubled their master's trust, earning the praise, 'Well done, good and faithful servant!' The third servant buried his talent out of fear and laziness and lost it. Today, Grade 6 learners also use smartphones, school tablets, and the internet, which require Christian ethical discernment. Ethical digital living means avoiding cyberbullying (mocking or harassing others online), refusing to spread unverified rumours or misinformation, guarding against digital addiction that steals time from study, family, and prayer, and rejecting inappropriate online content. Instead, Christians use digital platforms positively—to learn, encourage classmates, verify facts before sharing, protect privacy, and promote truth and peace.",
+      "workedExamples": [
+        {
+          "problem": "Baraka is gifted at drawing comic strips and repairing broken radios, but he hides his work because he fears classmates might laugh. Using the Parable of the Talents (Matthew 25:14–30), what advice should his CRE teacher give him?",
+          "steps": [
+            "Recall the third servant in Matthew 25:14–30 who hid his talent in the ground out of fear and received rebuke.",
+            "Compare this to the first two servants who stepped out courageously, practiced their gifts, and multiplied them.",
+            "Encourage Baraka to practice his art and repair skills, share positive educational drawings, and serve his school club."
+          ],
+          "answer": "Baraka should overcome fear, develop his drawing and repair gifts faithfully, and use them to serve and encourage others."
+        },
+        {
+          "problem": "A viral message in a class WhatsApp group claims a classmate cheated on a test and urges everyone to post mean stickers about them. How should a Christian learner respond?",
+          "steps": [
+            "Recognize two digital dangers here: spreading unverified misinformation and participating in cyberbullying.",
+            "Refuse to forward the rumour or post mocking stickers, remembering Ephesians 4:29 to speak only words that build up.",
+            "Privately check on the classmate with kindness and report the harassment to a trusted parent or teacher."
+          ],
+          "answer": "Refuse to forward unverified claims or mocking stickers, speak encouragingly, and alert a trusted adult to stop the cyberbullying."
+        }
+      ],
+      "kenyanContext": "Kenyan school Christian Unions, Youth Alive clubs, and Digital Literacy programmes encourage Grade 6 learners to showcase God-given talents in Music and Science Festivals while practicing safe, respectful citizenship on smartphones and school tablets.",
+      "guidedPractice": {
+        "title": "Talent Inventory & Digital Ethics Charter",
+        "instructions": "List two personal talents you enjoy and write one way each can serve your school or church this term. Underneath, draft three Christian Digital Living rules covering truthfulness online, kind speech, and healthy screen-time limits.",
+        "expectedOutcome": "Learners connect scriptural talent stewardship (1 Peter 4:10, Matthew 25:14–30) with concrete ethical digital habits."
+      },
+      "independentPractice": {
+        "title": "Truth-Check Before You Share Reflection",
+        "instructions": "Write a short paragraph explaining three questions a Christian learner should ask before forwarding a message, photo, or video online (Is it true? Is it kind? Does it protect dignity and safety?).",
+        "expectedOutcome": "Learners apply moral discernment to prevent misinformation and cyberbullying."
+      },
+      "keyTakeaways": [
+        "1 Peter 4:10 and Romans 12:6–8 teach that every person has unique God-given gifts meant to serve others faithfully.",
+        "The Parable of the Talents (Matthew 25:14–30) warns against burying our gifts out of fear and rewards diligent growth.",
+        "Ethical digital living rejects cyberbullying, misinformation, and digital addiction, using technology to share truth, peace, and encouragement."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Christian Religious Education (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-cre-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-cre-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "According to 1 Peter 4:10, why should Christians use their unique God-given gifts and talents?",
+          "options": [
+            "To serve one another faithfully as stewards of God's grace",
+            "To boast loudly and make weaker classmates feel small",
+            "To hide their abilities away until adulthood",
+            "To avoid helping anyone inside the community"
+          ],
+          "correctAnswer": "To serve one another faithfully as stewards of God's grace",
+          "explanation": "1 Peter 4:10 teaches that talents are given for loving service to others, not for selfish pride or hiding.",
+          "commonMisconception": "Thinking personal talents belong solely to us for bragging rather than serving others."
+        },
+        {
+          "id": "exp-g6-cre-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "In the Parable of the Talents (Matthew 25:14–30), what did the third servant do with the one talent entrusted to him?",
+          "options": [
+            "He dug a hole in the ground and hid it out of fear",
+            "He invested it wisely and doubled his master's money",
+            "He shared it generously to feed hungry neighbours",
+            "He built a school library for the master's village"
+          ],
+          "correctAnswer": "He dug a hole in the ground and hid it out of fear",
+          "explanation": "Out of fear and laziness, the third servant buried his talent instead of putting it to faithful use.",
+          "commonMisconception": "Confusing the third servant's fearful hiding with the faithful trading of the first two servants."
+        },
+        {
+          "id": "exp-g6-cre-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "True or False: Forwarding an unverified rumour about a schoolmate on social media violates Christian honesty and ethical digital living.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Spreading unverified claims spreads misinformation and harms a neighbour's reputation, breaking the command to speak truth in love.",
+          "commonMisconception": "Thinking forwarding someone else's rumour carries no moral responsibility if you did not write it first."
+        },
+        {
+          "id": "exp-g6-cre-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "Using phones or the internet to insult, threaten, or embarrass another person repeatedly is called _____.",
+          "correctAnswer": "cyberbullying",
+          "explanation": "Cyberbullying uses digital tools to hurt others, which goes directly against Christ's call to love and encourage our neighbours.",
+          "commonMisconception": "Assuming unkind jokes online are harmless because they happen behind a screen."
+        },
+        {
+          "id": "exp-g6-cre-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "Name the New Testament book and chapter (such as 'Romans 12' or 'Matthew 25') that records Jesus' Parable of the Talents.",
+          "correctAnswer": "Matthew 25",
+          "explanation": "Matthew 25:14–30 tells the Parable of the Talents, teaching diligent stewardship of what God entrusts to us.",
+          "commonMisconception": "Confusing Matthew 25 (Parable of the Talents) with Romans 12 (diversity of spiritual gifts)."
+        },
+        {
+          "id": "exp-g6-cre-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "Match these three digital living practices (Fact-checking before sharing, Screen-time balance, Encouraging online messages) with the Christian value each upholds.",
+          "matchingPairs": [
+            {
+              "left": "Fact-checking before sharing",
+              "right": "Truthfulness and stopping harmful misinformation"
+            },
+            {
+              "left": "Screen-time balance",
+              "right": "Self-control against digital addiction while prioritizing study and family"
+            },
+            {
+              "left": "Encouraging online messages",
+              "right": "Promoting peace and building others up in love"
+            }
+          ],
+          "correctAnswer": "Fact-checking before sharing -> Truthfulness and stopping harmful misinformation; Screen-time balance -> Self-control against digital addiction while prioritizing study and family; Encouraging online messages -> Promoting peace and building others up in love",
+          "explanation": "Truthfulness, self-control, and loving speech translate biblical values directly into daily smartphone and internet habits.",
+          "commonMisconception": "Treating screen-time balance as unrelated to Christian self-control or confusing it with fact-checking."
+        },
+        {
+          "id": "exp-g6-cre-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "Faith spends four hours every evening scrolling short videos on a tablet, skipping homework, evening chores, and family prayer, and feels irritable whenever asked to stop. What practical step helps her restore healthy digital stewardship?",
+          "options": [
+            "Set a clear daily screen timer, finish homework and chores first, and keep devices off during family time",
+            "Hide the tablet under her pillow and watch videos secretly past midnight",
+            "Delete all school learning apps so she only watches entertainment clips",
+            "Refuse to speak to her parents whenever they mention bedtime"
+          ],
+          "correctAnswer": "Set a clear daily screen timer, finish homework and chores first, and keep devices off during family time",
+          "explanation": "Healthy boundaries and self-control overcome digital addiction so technology serves life rather than controlling it.",
+          "commonMisconception": "Thinking digital addiction can be fixed without setting clear time limits and offline priorities."
+        },
+        {
+          "id": "exp-g6-cre-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "How does Romans 12:6–8 ('having gifts that differ according to the grace given to us') guide a Grade 6 class preparing for a community charity event?",
+          "options": [
+            "Learners combine diverse skills—singing, organizing, drawing posters, and welcoming guests—instead of competing jealously",
+            "Only learners who sing solo are allowed to join the project",
+            "Everyone copies the exact same task even if they dislike it",
+            "Learners refuse to help unless paid cash for using their gifts"
+          ],
+          "correctAnswer": "Learners combine diverse skills—singing, organizing, drawing posters, and welcoming guests—instead of competing jealously",
+          "explanation": "Romans 12:6–8 celebrates diverse gifts working together harmoniously so every learner contributes meaningfully.",
+          "commonMisconception": "Valuing only stage or sports talents while overlooking service, encouragement, and organizational gifts."
+        },
+        {
+          "id": "exp-g6-cre-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "A Grade 6 Digital Club monitors its weekly tablet usage: 180 minutes are spent on educational coding and CRE research, 90 minutes on creating positive anti-bullying posters, and 30 minutes on verified news reading. What fraction of total time was spent creating anti-bullying posters?",
+          "options": [
+            "3/10",
+            "1/2",
+            "1/5",
+            "2/5"
+          ],
+          "correctAnswer": "3/10",
+          "explanation": "Total tablet time is 180 + 90 + 30 = 300 minutes; 90 / 300 simplifies by 30 to 3/10.",
+          "commonMisconception": "Dividing 90 by 180 instead of dividing by the combined total of 300 minutes."
+        },
+        {
+          "id": "exp-g6-cre-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U2-LO1",
+          "prompt": "While browsing on a school tablet in Kisii, Neema receives a pop-up link promising free phone airtime if she uploads photos of classmates without permission and enters her family's phone number. Guided by Christian digital ethics, what should she do?",
+          "options": [
+            "Close the suspicious link immediately, protect classmates' privacy, and inform her teacher",
+            "Upload three group photos quickly so she can test whether the airtime arrives",
+            "Share the link in the class chat so other learners try it first",
+            "Enter her neighbour's phone number instead of her own"
+          ],
+          "correctAnswer": "Close the suspicious link immediately, protect classmates' privacy, and inform her teacher",
+          "explanation": "Ethical digital stewardship refuses scams, guards others' privacy and dignity, and reports unsafe online content to trusted adults.",
+          "commonMisconception": "Thinking sharing classmates' photos without consent is harmless when tempted by fake online rewards."
+        }
+      ]
+    }
+  ]
+}

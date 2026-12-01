@@ -1,0 +1,1139 @@
+{
+  "batchId": "batch-29-grade6-wave6-backfilled",
+  "batchTitle": "Batch 29: Grade 6 Wave 6 Core & Expansion (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T10:55:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u6",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u6",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement, Travel and Financial Literacy",
+      "subStrandCode": "substrand-g6-math-u6",
+      "subStrand": "Area of Plane Figures (Triangles, Parallelograms, Trapezia & Circles)",
+      "learningOutcome": "Calculate the area of triangles, parallelograms, trapezia, circles, semicircles, and composite plane figures accurately using standard formulas and π = 22/7 in everyday Kenyan contexts.",
+      "title": "Area of Plane Figures (Triangles, Parallelograms, Trapezia & Circles)",
+      "introduction": "Whether a surveyor is measuring a triangular plot in Kisii, a tiler is covering a trapezoidal verandah in Mombasa, or a groundsman is turfing a circular school lawn in Eldoret, knowing how to compute area is essential. In this lesson, you will derive and apply the area formulas for triangles, parallelograms, trapezia, circles, and composite shapes.",
+      "explanation": "Area measures the flat surface enclosed inside a closed two-dimensional figure and is recorded in square units such as cm² or m². A rectangle of length b and height h has Area = b × h. A parallelogram can be cut and rearranged into a rectangle with the same base and perpendicular height, so Area of a parallelogram = b × h (always use the perpendicular height h, never the slanted side). Two identical triangles join to form a parallelogram, so Area of a triangle = 1/2 × b × h; if you know the area and base, you can reverse the formula to find height: h = (2 × Area) ÷ b. A trapezium has one pair of parallel sides of lengths a and b separated by perpendicular height h, giving Area = 1/2 × (a + b) × h. For a circle of radius r, the area is A = π × r² (taking π = 22/7 when r is a multiple of 7), and for a semicircle (half a circle), Area = 1/2 × π × r². To find the area of a shaded or composite plot, split the figure into known shapes or subtract an unshaded cut-out area from the larger enclosing figure.",
+      "workedExamples": [
+        {
+          "problem": "A trapezium-shaped flowerbed in Nakuru has parallel sides of 12 cm and 18 cm on a scale drawing and a perpendicular height of 7 cm. Find its area on the drawing.",
+          "steps": [
+            "Add the two parallel sides: a + b = 12 + 18 = 30 cm.",
+            "Apply the trapezium area formula: Area = 1/2 × (a + b) × h = 1/2 × 30 × 7.",
+            "Simplify: 1/2 × 30 = 15, then 15 × 7 = 105 cm²."
+          ],
+          "answer": "105 cm²"
+        },
+        {
+          "problem": "A rectangular community compound measures 20 m by 14 m. A triangular section of base 10 m and perpendicular height 8 m inside it is paved with cabro, while the rest is planted with grass. What is the area planted with grass?",
+          "steps": [
+            "Compute the area of the full rectangle: 20 × 14 = 280 m².",
+            "Compute the area of the triangular paved section: 1/2 × 10 × 8 = 40 m².",
+            "Subtract the triangle from the rectangle: 280 - 40 = 240 m²."
+          ],
+          "answer": "240 m²"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers, masons, and land surveyors regularly compute the areas of irregular shambas using trapezia and triangles, estimate paint or floor tiles for classrooms, and calculate circular water pond liners and school lawns using π = 22/7.",
+      "guidedPractice": {
+        "title": "Grid Paper Cut-Out & Formula Discovery Lab",
+        "instructions": "Work in pairs with squared paper. Draw a parallelogram of base 15 cm and perpendicular height 8 cm, plus a triangle of base 16 cm and height 9 cm. Verify that cutting and sliding a right triangle turns the parallelogram into a 15 cm × 8 cm rectangle, then calculate the area of a circle of radius 7 cm using π = 22/7.",
+        "expectedOutcome": "Learners verify parallelogram area = 120 cm², triangle area = 72 cm², and circle area = 154 cm²."
+      },
+      "independentPractice": {
+        "title": "Composite Plot & Semicircle Lawn Challenge",
+        "instructions": "Solve independently: (a) Find the area of a circular fishpond of radius 14 m (π = 22/7). (b) A triangle has area 96 cm² and base 16 cm; calculate its perpendicular height. (c) Find the area of a semicircular garden of radius 14 m (π = 22/7).",
+        "expectedOutcome": "Learners correctly compute 616 m², 12 cm, and 308 m² with clear formula substitution."
+      },
+      "keyTakeaways": [
+        "Triangle area is 1/2 × b × h, parallelogram area is b × h, and trapezium area is 1/2 × (a + b) × h, always using perpendicular height.",
+        "Circle area is π × r² (and semicircle area is 1/2 × π × r²), taking π = 22/7 when radius is divisible by 7.",
+        "Composite and shaded regions are solved by adding component areas or subtracting cut-out regions from the enclosing shape."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u6",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U6-LO1",
+          "prompt": "A triangle has a base of 16 cm and a perpendicular height of 9 cm. What is its area?",
+          "options": [
+            "72 cm²",
+            "144 cm²",
+            "25 cm²",
+            "50 cm²"
+          ],
+          "correctAnswer": "72 cm²",
+          "explanation": "Area of a triangle = 1/2 × base × height = 1/2 × 16 × 9 = 8 × 9 = 72 cm².",
+          "commonMisconception": "Forgetting to multiply by 1/2 and computing 16 × 9 = 144 cm²."
+        },
+        {
+          "id": "exp-g6-math-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U6-LO1",
+          "prompt": "Find the area of a parallelogram with a base of 15 cm and a perpendicular height of 8 cm.",
+          "options": [
+            "120 cm²",
+            "60 cm²",
+            "46 cm²",
+            "240 cm²"
+          ],
+          "correctAnswer": "120 cm²",
+          "explanation": "Area of a parallelogram = base × perpendicular height = 15 × 8 = 120 cm².",
+          "commonMisconception": "Dividing by 2 as if the shape were a triangle, giving 60 cm²."
+        },
+        {
+          "id": "exp-g6-math-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U6-LO1",
+          "prompt": "True or False: When calculating the area of a parallelogram, you must multiply the base by the perpendicular height rather than the slanted side length.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Only the perpendicular height meets the base at 90° and matches the height of the equivalent rearranged rectangle.",
+          "commonMisconception": "Multiplying the base by the slanted edge, which overestimates the area."
+        },
+        {
+          "id": "exp-g6-math-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U6-LO2",
+          "prompt": "A trapezium has parallel sides measuring 12 cm and 18 cm, and a perpendicular height of 7 cm. Its area is ____ (include cm²).",
+          "correctAnswer": "105 cm²",
+          "explanation": "Area = 1/2 × (12 + 18) × 7 = 1/2 × 30 × 7 = 15 × 7 = 105 cm².",
+          "commonMisconception": "Multiplying 12 × 18 or forgetting the 1/2 factor in the trapezium formula."
+        },
+        {
+          "id": "exp-g6-math-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U6-LO2",
+          "prompt": "Calculate the area of a circular coaster with a radius of 7 cm, taking π = 22/7 (include cm²).",
+          "correctAnswer": "154 cm²",
+          "explanation": "Area = π × r² = (22/7) × 7 × 7 = 22 × 7 = 154 cm².",
+          "commonMisconception": "Using 2πr (44) instead of πr² (154), confusing circumference with area."
+        },
+        {
+          "id": "exp-g6-math-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U6-LO1",
+          "prompt": "Associate each plane geometry area label (Triangle area, Parallelogram area, Trapezium area) with its exact mathematical formula.",
+          "matchingPairs": [
+            {
+              "left": "Triangle area",
+              "right": "1/2 × b × h"
+            },
+            {
+              "left": "Parallelogram area",
+              "right": "b × h"
+            },
+            {
+              "left": "Trapezium area",
+              "right": "1/2 × (a + b) × h"
+            }
+          ],
+          "correctAnswer": "Triangle area -> 1/2 × b × h; Parallelogram area -> b × h; Trapezium area -> 1/2 × (a + b) × h",
+          "explanation": "Triangles take half of base times height, parallelograms use base times perpendicular height, and trapezia average the parallel sides (a + b)/2 times height.",
+          "commonMisconception": "Mixing up the trapezium formula with the parallelogram formula."
+        },
+        {
+          "id": "exp-g6-math-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U6-LO2",
+          "prompt": "A circular fishpond at a school farm in Murang'a has a radius of 14 m. Taking π = 22/7, what is the surface area of the pond?",
+          "options": [
+            "616 m²",
+            "88 m²",
+            "308 m²",
+            "154 m²"
+          ],
+          "correctAnswer": "616 m²",
+          "explanation": "Area = (22/7) × 14 × 14 = 22 × 2 × 14 = 44 × 14 = 616 m².",
+          "commonMisconception": "Computing 2πr = 88 m (circumference) or halving the answer to 308 m²."
+        },
+        {
+          "id": "exp-g6-math-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U6-LO3",
+          "prompt": "A rectangular courtyard measures 20 m by 14 m. Inside it, a triangular corner of base 10 m and height 8 m is paved with stone, and the remaining area is grass. What is the area of the grass?",
+          "options": [
+            "240 m²",
+            "200 m²",
+            "280 m²",
+            "320 m²"
+          ],
+          "correctAnswer": "240 m²",
+          "explanation": "Rectangle area = 20 × 14 = 280 m². Triangle area = 1/2 × 10 × 8 = 40 m². Grass area = 280 - 40 = 240 m².",
+          "commonMisconception": "Adding 40 m² instead of subtracting, or forgetting the 1/2 in the triangle area (280 - 80 = 200 m²)."
+        },
+        {
+          "id": "exp-g6-math-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U6-LO3",
+          "prompt": "A triangular signboard has an area of 96 cm² and a base of 16 cm. What is its perpendicular height?",
+          "options": [
+            "12 cm",
+            "6 cm",
+            "24 cm",
+            "8 cm"
+          ],
+          "correctAnswer": "12 cm",
+          "explanation": "Since Area = 1/2 × b × h, h = (2 × Area) ÷ b = (2 × 96) ÷ 16 = 192 ÷ 16 = 12 cm.",
+          "commonMisconception": "Dividing 96 by 16 directly to get 6 cm without first doubling the area."
+        },
+        {
+          "id": "exp-g6-math-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U6-LO3",
+          "prompt": "A community park in Kisumu has a semicircular flower lawn with a radius of 14 m. Taking π = 22/7, what area of turf grass is needed to cover the entire semicircle?",
+          "options": [
+            "308 m²",
+            "616 m²",
+            "154 m²",
+            "44 m²"
+          ],
+          "correctAnswer": "308 m²",
+          "explanation": "A semicircle is half of a full circle: Area = 1/2 × (22/7) × 14 × 14 = 1/2 × 616 = 308 m².",
+          "commonMisconception": "Forgetting to divide the full circle area (616 m²) by 2 for a semicircle."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u5",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u5",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g6-eng-u5",
+      "subStrand": "Financial Literacy, Trade, Mobile Money & Advanced Conjunctions",
+      "learningOutcome": "Use financial literacy, trade, and mobile money vocabulary accurately in polite commercial communication, and construct complex sentences using conjunctions of concession, contrast, reason, and condition.",
+      "title": "Financial Literacy, Trade, Mobile Money & Advanced Conjunctions",
+      "introduction": "Every day across Kenya, traders in open-air markets, shopkeepers using Lipa na M-Pesa Till numbers, and families planning monthly household budgets make financial decisions. Communicating clearly and courteously during trade—while explaining reasons, conditions, and contrasts—requires both accurate money vocabulary and advanced conjunctions. In this lesson, you will master commercial literacy terms and subordinating conjunctions.",
+      "explanation": "Key financial literacy and trade terms include: budget (a written plan showing expected income and expenses), savings (money set aside for future needs or emergencies), investment (putting money into an asset or business to earn returns), profit (money left after subtracting costs from sales revenue), receipt (written or SMS proof of payment), and mobile money (digital transactions via phone using a Paybill, Till number, agent withdrawal, and a secret PIN that must never be shared). In polite commercial negotiation, buyers and sellers use courteous phrases such as 'Could you consider a small discount?' or 'Thank you for your fair price.' Grammatically, advanced conjunctions link clauses precisely: (1) Concession and contrast: 'although' and 'though' introduce a full clause ('Although the goods were costly, they were durable'); 'whereas' contrasts two opposite facts ('Whereas cash can be misplaced, mobile money leaves a digital receipt'); 'despite' and 'in spite of' show contrast too, but they MUST be followed by a noun phrase or -ing verb, never a full clause and never 'despite of' ('Despite the heavy rain, traders opened early'). (2) Reason: 'since' and 'as' give causes ('Since Wanjiku verified the Till number, she paid safely'). (3) Condition: 'provided that' and 'unless' set strict rules ('You can withdraw money provided that you present your national ID').",
+      "workedExamples": [
+        {
+          "problem": "Choose between 'although' and 'despite' to join these ideas correctly: 'the sudden price rise' / 'the cooperative continued saving every month'.",
+          "steps": [
+            "Inspect what follows the connector: 'the sudden price rise' is a noun phrase, not a full clause with a verb.",
+            "Remember that 'although' requires a full clause (subject + verb), whereas 'despite' (without 'of') takes a noun phrase.",
+            "Form the sentence: 'Despite the sudden price rise, the cooperative continued saving every month.'"
+          ],
+          "answer": "Despite the sudden price rise, the cooperative continued saving every month."
+        },
+        {
+          "problem": "Complete this mobile money safety rule using an appropriate conditional conjunction: 'Never share your M-Pesa PIN with anyone ____ you want to risk losing your savings.'",
+          "steps": [
+            "Check the logical relationship: the second clause states the only condition under which a negative outcome happens ('if not' -> 'unless').",
+            "Test 'unless' in the sentence: 'Never share your M-Pesa PIN with anyone unless you want to risk losing your savings.'",
+            "Confirm grammatical and commercial accuracy."
+          ],
+          "answer": "unless"
+        }
+      ],
+      "kenyanContext": "Across Kenya—from Wakulima Market in Nairobi to kiosk agents in Kisumu and Garissa—small traders rely on mobile money Paybill and Till numbers, keep simple cashbooks, and protect customers against fraud by advising them never to reveal their PIN or trust fake confirmation messages.",
+      "guidedPractice": {
+        "title": "Market Stall Negotiation & Conjunction Clinic",
+        "instructions": "Role-play a respectful price negotiation between a stationery seller and a Grade 6 class treasurer buying exercise books via Lipa na M-Pesa. Include at least three financial terms (budget, receipt, discount) and two sentences using 'although' and 'provided that'.",
+        "expectedOutcome": "Learners demonstrate courteous trade etiquette and accurately distinguish clause-taking conjunctions ('although', 'provided that') from prepositional phrases ('despite', 'in spite of')."
+      },
+      "independentPractice": {
+        "title": "Personal Savings Plan & Subordination Writing Task",
+        "instructions": "Write a four-sentence paragraph explaining how a Grade 6 learner can save KES 500 from pocket money or chores. Use: (1) 'although' or 'whereas', (2) 'despite' or 'in spite of' followed by a noun phrase, (3) 'provided that', and (4) at least three financial terms.",
+        "expectedOutcome": "Learners write cohesive, grammatically sound sentences demonstrating sound budgeting habits and correct subordination."
+      },
+      "keyTakeaways": [
+        "Sound financial habits include drawing up a budget, saving regularly, verifying mobile money Till details, and keeping your PIN strictly secret.",
+        "Use 'although' and 'whereas' before full clauses (subject + verb), and use 'despite' or 'in spite of' before noun phrases or -ing verbs.",
+        "Never write 'despite of'; use either 'despite' alone or 'in spite of'."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u5",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U5-LO1",
+          "prompt": "Which financial term describes a written plan showing expected income and planned spending over a period of time?",
+          "options": [
+            "Budget",
+            "Discount",
+            "Debt",
+            "Commission"
+          ],
+          "correctAnswer": "Budget",
+          "explanation": "A budget helps individuals and families plan how much money they earn and how they will allocate it to needs, wants, and savings.",
+          "commonMisconception": "Confusing a budget (a spending and saving plan) with a discount (a price reduction)."
+        },
+        {
+          "id": "exp-g6-eng-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U5-LO2",
+          "prompt": "Choose the grammatically correct sentence expressing contrast.",
+          "options": [
+            "Despite the high demand for maize, the farmer charged a fair price.",
+            "Despite of the high demand for maize, the farmer charged a fair price.",
+            "Although the high demand for maize, the farmer charged a fair price.",
+            "In spite the high demand for maize, the farmer charged a fair price."
+          ],
+          "correctAnswer": "Despite the high demand for maize, the farmer charged a fair price.",
+          "explanation": "'Despite' is used directly before a noun phrase without 'of', whereas 'in spite of' requires 'of' and 'although' requires a full clause.",
+          "commonMisconception": "Adding 'of' after 'despite' ('despite of') by blending it with 'in spite of'."
+        },
+        {
+          "id": "exp-g6-eng-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U5-LO2",
+          "prompt": "True or False: The conjunction 'although' should always be followed by a clause containing a subject and a verb.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. 'Although' is a subordinating conjunction that introduces a full clause, e.g., 'Although the shop was busy, the cashier gave a receipt.'",
+          "commonMisconception": "Using 'although' directly before a short noun phrase like 'although the rain'."
+        },
+        {
+          "id": "exp-g6-eng-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U5-LO2",
+          "prompt": "Complete the conditional sentence using a two-word conjunction meaning 'only if': 'The mobile money agent will hand over the cash ____ that you show your original ID card.'",
+          "correctAnswer": "provided",
+          "explanation": "'Provided that' introduces a strict requirement ('provided that you show your original ID card'). Since 'that' already follows the blank, the missing word is 'provided'.",
+          "commonMisconception": "Writing 'providing of' or using 'despite' in a conditional sentence."
+        },
+        {
+          "id": "exp-g6-eng-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U5-LO1",
+          "prompt": "What three-letter abbreviation names the confidential personal code that protects a mobile money account from unauthorised access?",
+          "correctAnswer": "PIN",
+          "explanation": "PIN stands for Personal Identification Number and must be kept private when making mobile money transactions.",
+          "commonMisconception": "Confusing a private PIN with a public business Till or Paybill number."
+        },
+        {
+          "id": "exp-g6-eng-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U5-LO2",
+          "prompt": "Group each subordinating expression (Although, Whereas, Provided that) with the logical relationship it signals in commercial writing.",
+          "matchingPairs": [
+            {
+              "left": "Although",
+              "right": "Concession before a clause"
+            },
+            {
+              "left": "Whereas",
+              "right": "Direct contrast between two facts"
+            },
+            {
+              "left": "Provided that",
+              "right": "Strict condition to be met"
+            }
+          ],
+          "correctAnswer": "Although -> Concession before a clause; Whereas -> Direct contrast between two facts; Provided that -> Strict condition to be met",
+          "explanation": "'Although' concedes an opposing clause, 'whereas' contrasts two situations, and 'provided that' states a necessary condition.",
+          "commonMisconception": "Treating 'whereas' as a reason conjunction like 'since' or 'because'."
+        },
+        {
+          "id": "exp-g6-eng-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U5-LO1",
+          "prompt": "A buyer wants to negotiate a better price on five school bags in Gikomba without offending the seller. Which opening line shows the best commercial etiquette?",
+          "options": [
+            "'Your bags are well made; if I buy all five, could you kindly offer a small discount?'",
+            "'These bags are far too expensive; drop the price right now or I walk away.'",
+            "'Only foolish shoppers pay the price written on your stall sign.'",
+            "'Give me five bags for half price immediately because I am in a hurry.'"
+          ],
+          "correctAnswer": "'Your bags are well made; if I buy all five, could you kindly offer a small discount?'",
+          "explanation": "Polite negotiation respects the trader's work, states the bulk quantity, and makes a courteous request using 'could you kindly'.",
+          "commonMisconception": "Thinking effective bargaining requires harsh criticism or rude demands."
+        },
+        {
+          "id": "exp-g6-eng-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U5-LO2",
+          "prompt": "Which sentence combines both a contrast conjunction ('whereas') and accurate financial literacy vocabulary?",
+          "options": [
+            "A needs-first budget builds steady savings, whereas impulse buying quickly drains your wallet.",
+            "A needs-first budget builds steady savings, whereas impulse buying means you spend wisely.",
+            "Despite a needs-first budget builds steady savings, impulse buying drains your wallet.",
+            "Whereas you save regularly, in spite of you will earn zero profit from your business."
+          ],
+          "correctAnswer": "A needs-first budget builds steady savings, whereas impulse buying quickly drains your wallet.",
+          "explanation": "'Whereas' accurately contrasts disciplined budgeting (building savings) with impulse buying (draining money).",
+          "commonMisconception": "Using 'despite' before a full clause or failing to pair 'whereas' with two genuinely contrasting ideas."
+        },
+        {
+          "id": "exp-g6-eng-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U5-LO2",
+          "prompt": "Repair this ungrammatical sentence from a business report: 'In spite of the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.'",
+          "options": [
+            "Although the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
+            "Despite the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
+            "In spite of the trader received a fake SMS, whereas she checked her M-Pesa balance.",
+            "Provided that the trader received a fake SMS, she checked her M-Pesa balance."
+          ],
+          "correctAnswer": "Although the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
+          "explanation": "Because 'the trader received a fake SMS' is a complete clause with a verb, 'in spite of' must be replaced with 'although' (or rewritten as 'In spite of receiving a fake SMS...').",
+          "commonMisconception": "Placing a full subject-verb clause directly after 'in spite of' or 'despite'."
+        },
+        {
+          "id": "exp-g6-eng-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U5-LO1",
+          "prompt": "Otieno receives a phone call from someone claiming to be from a mobile money office, asking him to read out a six-digit verification code and his PIN to claim a cash prize. What should Otieno do?",
+          "options": [
+            "End the call immediately, never share his PIN or code, and report the number to the official customer care line.",
+            "Share the PIN quickly so that the prize money can be deposited into his savings account.",
+            "Send half of his account balance to the caller first to unlock the full reward.",
+            "Read out his national ID number and PIN so the caller can confirm he owns the SIM card."
+          ],
+          "correctAnswer": "End the call immediately, never share his PIN or code, and report the number to the official customer care line.",
+          "explanation": "Legitimate mobile money providers never ask customers for their PIN or one-time verification codes over the phone; such calls are social-engineering scams.",
+          "commonMisconception": "Believing that sharing a PIN or verification code is necessary to receive money."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u5",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u5",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g6-kisw-u5",
+      "subStrand": "Elimu ya Kifedha, Biashara, M-Pesa & Hali za Masharti (KI, NGE, NGALI)",
+      "learningOutcome": "Kutumia msamiati wa elimu ya kifedha, biashara na huduma za M-Pesa kwa usahihi katika mazungumzo yenye adabu, na kutunga sentensi katika hali za masharti (-ki-, -nge-, -ngali-) pamoja na ukanushaji wake.",
+      "title": "Elimu ya Kifedha, Biashara, M-Pesa & Hali za Masharti (KI, NGE, NGALI)",
+      "introduction": "Katika maisha ya kila siku nchini Kenya, watu huuza na kununua bidhaa sokoni, hupanga bajeti za familia, huweka akiba benki na hulipa kwa kutumia huduma za simu kama M-Pesa. Tunapozungumza kuhusu mipango ya pesa au matokeo ya maamuzi ya kibiashara, mara nyingi hutumia hali za masharti katika Kiswahili. Katika somo hili, tutajifunza msamiati wa kifedha na kibiashara pamoja na hali za masharti (-ki-, -nge-, -ngali-) na ukanushaji wake.",
+      "explanation": "Elimu ya kifedha hutusaidia kutumia pesa kwa busara. Msamiati muhimu wa mada hii ni: bajeti (mpango wa mapato na matumizi), akiba (fedha zinazotengwa kwa matumizi ya baadaye), faida (ziada inayopatikana baada ya kutoa gharama zote), hasara (upungufu wa mtaji biasharani), hisa (sehemu ya umiliki wa kampuni au ushirika), risiti (hati au ujumbe wa uthibitisho wa malipo), wakala wa M-Pesa (mhudumu anayesaidia kuweka na kutoa pesa), na nambari ya siri (PIN ambayo haifai kushirikishwa mtu yeyote). Katika mazungumzo ya upatano wa bei sokoni, mnunuzi na muuzaji hutumia lugha ya adabu kama 'Tafadhali, ninaweza kupata punguzo kidogo nikinunua pakiti tatu?'. Kisarufi, Kiswahili kina hali tatu kuu za masharti: (1) Hali ya '-ki-' huonyesha sharti lenye uwezekano mkubwa wa kutokea ('Ukiweka akiba, utanunua sare mpya'), na hukanushwa kwa '-sipo-' ('Usipoweka akiba, hutanunua sare'). (2) Hali ya '-nge-' huonyesha sharti la uwezekano au jambo linaloweza kufanyika sasa au baadaye lakini bado halijatimizwa ('Ningekuwa na bajeti, ningeweka akiba'), na hukanushwa kwa '-singe-' ('Nisingekuwa na bajeti, nisingeweka akiba'). (3) Hali ya '-ngali-' huonyesha sharti lisilowezekana tena kwa sababu wakati wake umeshapita ('Wafanyabiashara wangalitunza risiti, wangalijua faida yao'), na hukanushwa kwa '-singali-' ('Wasingalitunza risiti, wasingalijua faida').",
+      "workedExamples": [
+        {
+          "problem": "Tofautisha matumizi ya '-ki-', '-nge-' na '-ngali-' kwa kitenzi 'kuweka' (nafsi ya kwanza umoja 'ni-') katika muktadha wa akiba.",
+          "steps": [
+            "Kwa sharti la kawaida linalowezekana (-ki-): 'Nikiweka akiba benki, nitapata riba.' Ukanushaji: 'Nisipoweka akiba benki, sitapata riba.'",
+            "Kwa sharti la uwezekano wa kubuniwa (-nge-): 'Ningeweka akiba benki, ningepata riba.' Ukanushaji: 'Nisingeweka akiba benki, nisingepata riba.'",
+            "Kwa sharti lililopita lisilowezekana tena (-ngali-): 'Ningaliweka akiba mwaka jana, ningalipata riba.' Ukanushaji: 'Nisingaliweka akiba mwaka jana, nisingalipata riba.'"
+          ],
+          "answer": "-ki- -> Nikiweka / Nisipoweka; -nge- -> Ningeweka / Nisingeweka; -ngali- -> Ningaliweka / Nisingaliweka"
+        },
+        {
+          "problem": "Kanusha sentensi hii ya biashara: 'Mnunuzi angekagua nambari ya biashara (Till), angeepuka hasara.'",
+          "steps": [
+            "Tambua kiambishi cha sharti kilichotumika: '-nge-' katika 'angekagua' na 'angeepuka'.",
+            "Badilisha '-nge-' kuwa '-singe-' katika vitenzi vyote viwili vya sharti na tokeo.",
+            "Andika sentensi kamili iliyokanushwa: 'Mnunuzi asingekagua nambari ya biashara (Till), asingeepuka hasara.'"
+          ],
+          "answer": "Mnunuzi asingekagua nambari ya biashara (Till), asingeepuka hasara."
+        }
+      ],
+      "kenyanContext": "Katika masoko ya Kenya kama Kongowea, Kibuye na Gikomba, wafanyabiashara wadogo hutumia Lipa na M-Pesa, huandika daftari la bajeti, na kuweka akiba katika SACCO au benki za simu ili kupanua biashara zao kwa usalama.",
+      "guidedPractice": {
+        "title": "Igizo la Soko na Mabadiliko ya Masharti",
+        "instructions": "Katika jozi, fanyeni igizo fupi la upatano wa bei ya matunda na malipo kwa M-Pesa kwa lugha ya heshima. Baadaye, tungeni sentensi tatu zinazoeleza matokeo ya kutunza bajeti kwa kutumia '-ki-', '-nge-' na '-ngali-'.",
+        "expectedOutcome": "Wanafunzi wanatumia msamiati wa M-Pesa (nambari ya Till, risiti, siri) kwa ufasaha na kubadilisha viambishi vya masharti na ukanushaji wake bila makosa."
+      },
+      "independentPractice": {
+        "title": "Daftari la Akiba na Ukanushaji wa Masharti",
+        "instructions": "Andika sentensi nne kuhusu nidhamu ya kifedha: moja yenye '-ki-', moja yenye '-sipo-', moja yenye '-nge-' na moja yenye '-ngali-', ukitumia maneno kama bajeti, faida, akiba na risiti.",
+        "expectedOutcome": "Mwanafunzi anazalisha sentensi sahihi kisarufi zinazoonyesha tofauti ya wakati na uwezekano kati ya -ki-, -nge- na -ngali-."
+      },
+      "keyTakeaways": [
+        "Nidhamu ya kifedha inahusisha kupanga bajeti, kuweka akiba, kuhakiki nambari za M-Pesa na kulinda nambari ya siri (PIN).",
+        "Hali ya '-ki-' (ukanushaji '-sipo-') huonyesha sharti la wazi linalowezekana; '-nge-' (ukanushaji '-singe-') huonyesha uwezekano wa sasa au ujao; '-ngali-' (ukanushaji '-singali-') huonyesha sharti la zamani lisiloweza kubadilishwa tena.",
+        "Katika sentensi ya '-nge-' au '-ngali-', kishazi cha sharti na kishazi cha tokeo vyote hubeba kiambishi hicho cha sharti."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u5",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U5-LO1",
+          "prompt": "Katika biashara na usimamizi wa fedha, neno 'bajeti' lina maana gani?",
+          "options": [
+            "Mpango wa mapato na matumizi ya fedha kwa kipindi fulani",
+            "Kiasi cha pesa kinachopotea bidhaa zinapoharibika",
+            "Ujumbe wa simu unaoomba nambari ya siri ya mteja",
+            "Bei ya juu kupita kiasi inayotozwa sokoni"
+          ],
+          "correctAnswer": "Mpango wa mapato na matumizi ya fedha kwa kipindi fulani",
+          "explanation": "Bajeti ni orodha iliyopangwa inayoonyesha pesa zinazoingia (mapato) na jinsi zitakavyotumika au kuwekwa akiba.",
+          "commonMisconception": "Kudhani bajeti ni hasara au pesa taslimu zilizoko mfukoni pekee."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U5-LO2",
+          "prompt": "Sentensi ipi iko katika hali ya masharti yasiyowezekana tena (-ngali-)?",
+          "options": [
+            "Amina angaliweka akiba mwaka jana, angalinunua baiskeli ya shule.",
+            "Amina akiweka akiba mwezi huu, atanunua baiskeli ya shule.",
+            "Amina angeweka akiba leo, angenunua baiskeli ya shule.",
+            "Amina aliweka akiba benki na akanunua baiskeli ya shule."
+          ],
+          "correctAnswer": "Amina angaliweka akiba mwaka jana, angalinunua baiskeli ya shule.",
+          "explanation": "Kiambishi '-ngali-' katika 'angaliweka' na 'angalinunua' huonyesha jambo la wakati uliopita ambalo halikutokea na haliwezi kubadilishwa tena.",
+          "commonMisconception": "Kuchanganya '-ngali-' (jambo lililopita) na '-nge-' (uwezekano wa sasa au ujao)."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U5-LO2",
+          "prompt": "Kweli au Si kweli: Ukanushaji sahihi wa hali ya masharti '-ki-' katika Kiswahili hutumia kiambishi '-sipo-'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Kwa mfano, 'Ukipanga bajeti' hukanushwa kuwa 'Usipopanga bajeti'.",
+          "commonMisconception": "Kutumia 'ha-...-ki-' (kama 'haukiweka') badala ya '-sipo-'."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U5-LO2",
+          "prompt": "Kamilisha ukanushaji wa sharti la '-nge-': 'Wauzaji wangeheshimu wateja, wangepata faida' -> 'Wauzaji ____ wateja, wasingepata faida.'",
+          "correctAnswer": "wasingeheshimu",
+          "explanation": "Kiambishi '-nge-' kikikanushwa katika nafsi ya tatu wingi ('wa-') huwa '-singe-': 'wasingeheshimu'.",
+          "commonMisconception": "Kuandika 'hawangeheshimu' badala ya muundo sahihi wa kisharti 'wasingeheshimu'."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U5-LO2",
+          "prompt": "Andika neno moja linalokanusha kitenzi 'ukinunua' katika sharti la '-ki-' ('Ukinunua bila kupanga, utamaliza akiba').",
+          "correctAnswer": "usiponunua",
+          "explanation": "Sharti la '-ki-' likikanushwa katika nafsi ya pili umoja ('u-') huchukua '-sipo-': 'usiponunua'.",
+          "commonMisconception": "Kuandika 'hunakununua' au 'hautanunua' katika kishazi cha sharti."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U5-LO2",
+          "prompt": "Linganisha kila kiambishi cha sharti (KI, NGE, NGALI) na ukanushaji wake mwafaka katika tungo za kibiashara.",
+          "matchingPairs": [
+            {
+              "left": "Hali ya -ki-",
+              "right": "Hukanushwa kwa -sipo-"
+            },
+            {
+              "left": "Hali ya -nge-",
+              "right": "Hukanushwa kwa -singe-"
+            },
+            {
+              "left": "Hali ya -ngali-",
+              "right": "Hukanushwa kwa -singali-"
+            }
+          ],
+          "correctAnswer": "Hali ya -ki- -> Hukanushwa kwa -sipo-; Hali ya -nge- -> Hukanushwa kwa -singe-; Hali ya -ngali- -> Hukanushwa kwa -singali-",
+          "explanation": "Viambishi kanushi vya hali za masharti ni '-sipo-' kwa '-ki-', '-singe-' kwa '-nge-', na '-singali-' kwa '-ngali-'.",
+          "commonMisconception": "Kuchanganya ukanushaji wa '-nge-' (-singe-) na ule wa '-ngali-' (-singali-)."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U5-LO1",
+          "prompt": "Wakati wa upatano wa bei katika soko la Kariokor, ni kauli ipi inayoonyesha adabu ya kibiashara kwa muuzaji?",
+          "options": [
+            "'Samahani mama, viatu hivi ni vizuri sana; ninaweza kuvipata kwa shilingi mia tisa?'",
+            "'Viatu vyako ni vibaya mno, nipunguzie bei au nivitupe chini.'",
+            "'Hujui kupanga bei sokoni; nipe kwa pesa ninayotaka mimi.'",
+            "'Usinipotezee muda wangu, lete risiti bila mazungumzo.'"
+          ],
+          "correctAnswer": "'Samahani mama, viatu hivi ni vizuri sana; ninaweza kuvipata kwa shilingi mia tisa?'",
+          "explanation": "Lugha ya adabu hutumia maneno ya heshima kama 'samahani', huthamini bidhaa ya muuzaji, na hupendekeza bei kwa upole.",
+          "commonMisconception": "Kudhani kupatana bei sokoni ni kukosoa ubora wa bidhaa za muuzaji kwa dharau."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U5-LO2",
+          "prompt": "Chagua sentensi iliyotumia hali ya masharti '-ngali-' na ukanushaji wake ipasavyo katika kishazi chote.",
+          "options": [
+            "Tusingalitumia pesa ovyo mwaka jana, tungalikuwa na mtaji wa duka leo.",
+            "Hatungalitumia pesa ovyo mwaka jana, tungalikuwa na mtaji wa duka leo.",
+            "Tusingalitumia pesa ovyo mwaka jana, tungekuwa na mtaji wa duka leo.",
+            "Tusipotumia pesa ovyo mwaka jana, tungalikuwa na mtaji wa duka leo."
+          ],
+          "correctAnswer": "Tusingalitumia pesa ovyo mwaka jana, tungalikuwa na mtaji wa duka leo.",
+          "explanation": "Kishazi cha sharti kinakanushwa kwa '-singali-' ('tusingalitumia') na kishazi cha tokeo kinabeba '-ngali-' ('tungalikuwa') kwa upatanisho wa hali.",
+          "commonMisconception": "Kutumia 'ha-' mwanzoni ('hatungalitumia') au kuchanganya '-ngali-' na '-nge-' au '-sipo-'."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U5-LO2",
+          "prompt": "Rekebisha kosa la kisarufi katika sentensi hii: 'Kama wakulima wangeuza mahindi kwa ushirika, watapata faida kubwa.'",
+          "options": [
+            "Kama wakulima wangeuza mahindi kwa ushirika, wangepata faida kubwa.",
+            "Kama wakulima wangeuza mahindi kwa ushirika, walipata faida kubwa.",
+            "Kama wakulima wangeuza mahindi kwa ushirika, wamepata faida kubwa.",
+            "Kama wakulima wangaliuza mahindi kwa ushirika, watapata faida kubwa."
+          ],
+          "correctAnswer": "Kama wakulima wangeuza mahindi kwa ushirika, wangepata faida kubwa.",
+          "explanation": "Katika masharti ya '-nge-', kishazi cha tokeo pia lazima kichukue '-nge-' ('wangepata'), si wakati ujao '-ta-' ('watapata').",
+          "commonMisconception": "Kuingiza kiambishi cha wakati ujao '-ta-' katika tokeo la sharti la '-nge-'."
+        },
+        {
+          "id": "exp-g6-kisw-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U5-LO1",
+          "prompt": "Juma anatuma pesa za vitabu kwa duka kupitia M-Pesa, lakini ghafla anagundua nambari ya Till ina herufi tofauti na jina la duka baada ya kubofya 'Tuma'. Ni hatua ipi ya busara ya kifedha anayopaswa kuchukua?",
+          "options": [
+            "Kukataa kuweka nambari yake ya siri (PIN) au kuwasiliana na huduma kwa wateja mara moja ili kuzuia au kurejesha muamala.",
+            "Kumpa mtu asiyejulikana nambari yake ya siri ili aharakishe kurekebisha muamala.",
+            "Kutuma pesa mara ya pili kwa nambari hiyohiyo ili mfumo ujirekebishe wenyewe.",
+            "Kufuta ujumbe wote wa M-Pesa kwenye simu ili hakuna ushahidi utakaobaki."
+          ],
+          "correctAnswer": "Kukataa kuweka nambari yake ya siri (PIN) au kuwasiliana na huduma kwa wateja mara moja ili kuzuia au kurejesha muamala.",
+          "explanation": "Kuhakiki jina la mpokeaji kabla ya kuingiza PIN huzuia makosa, na kuwasiliana na huduma rasmi kwa wateja (kwa kuhifadhi ujumbe wa uthibitisho) husaidia kurejesha pesa zilizotumwa kimakosa.",
+          "commonMisconception": "Kudhani kutuma pesa tena au kufuta ujumbe wa muamala husaidia kurejesha fedha."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u6",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u6",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Matter and Energy",
+      "subStrandCode": "substrand-g6-sci-u6",
+      "subStrand": "Matter: Properties, Changes of State & Mixtures",
+      "learningOutcome": "Compare the physical properties of solids, liquids, and gases, explain reversible changes of state caused by heat gain or heat loss, and select appropriate methods to separate mixtures.",
+      "title": "Matter: Properties, Changes of State & Mixtures",
+      "introduction": "Everything around us—the desks in our classroom, the water in Lake Victoria, and the air we breathe—is made of matter. Matter can change from one state to another when heated or cooled, and different materials often combine into mixtures that we need to separate in kitchens, farms, and factories. In this lesson, you will investigate the three states of matter, changes of state, and practical separation techniques.",
+      "explanation": "Matter is anything that has mass and occupies space (volume). It exists in three main states: (1) Solids (such as stone, timber, salt crystals) have a fixed shape and fixed volume because their particles are packed tightly in fixed positions and cannot be compressed easily. (2) Liquids (such as water, cooking oil, milk) have a fixed volume but take the shape of their container because their particles can slide past one another. (3) Gases (such as air, oxygen, steam) have no fixed shape and no fixed volume, expanding to fill any container and compressing easily because their particles are far apart. Heating or cooling drives reversible physical changes of state: heat gain causes melting (solid to liquid, e.g., ice to water), evaporation or boiling (liquid to gas, e.g., water drying in the sun), and sublimation (solid directly to gas, e.g., mothballs/naphthalene or dry ice). Heat loss causes freezing (liquid to solid), condensation (gas to liquid, e.g., morning dew on grass or droplets on a cold bottle), and deposition (gas directly to solid). A mixture contains two or more substances physically combined without forming a new substance, and can be separated by physical methods: winnowing (wind separates light chaff from heavy beans), sieving (separates different-sized solids), magnetic separation (magnet pulls iron filings from sand or maize flour), decanting and filtration (separates insoluble solids like mud or tea leaves from liquid), and evaporation (recovers dissolved salt from salt water).",
+      "workedExamples": [
+        {
+          "problem": "A learner accidentally spills iron nails and fine sand into a bucket of clean water. List the two physical separation steps needed to recover the iron nails, the sand, and the water separately.",
+          "steps": [
+            "First, pass a magnet through the mixture (or after draining) to attract the magnetic iron nails away from the non-magnetic sand and water.",
+            "Second, pour the remaining sand-and-water mixture through filter paper in a funnel (filtration): sand remains on the filter paper as the residue, and clear water passes through as the filtrate."
+          ],
+          "answer": "Step 1: Magnetic separation to remove iron nails; Step 2: Filtration to separate sand from water."
+        },
+        {
+          "problem": "Explain the two state changes that happen when water vapour in warm air touches a cold soda bottle taken out of a fridge, and then the wet bottle warms in the afternoon sun.",
+          "steps": [
+            "When warm water vapour touches the cold bottle surface, it loses heat and changes from gas to liquid—this is condensation (forming droplets).",
+            "Later in the afternoon sun, the liquid droplets gain heat and change from liquid to gas—this is evaporation."
+          ],
+          "answer": "First condensation (gas to liquid by heat loss), then evaporation (liquid to gas by heat gain)."
+        }
+      ],
+      "kenyanContext": "In Kenya, changes of state and mixture separation power everyday livelihoods: solar evaporation harvests salt at Lake Magadi and Ngomeni, winnowing separates husks from harvested millet and beans in rural homesteads, filtration cleans muddy river water before boiling, and morning condensation waters highland pastures.",
+      "guidedPractice": {
+        "title": "State Changes & Separation Station Investigation",
+        "instructions": "In small groups, observe an ice cube melting on a saucer, droplets forming on a cold metal cup, and separate a mixture of dry sand, salt, and iron filings using a magnet, water, a filter funnel, and gentle heating.",
+        "expectedOutcome": "Learners correctly identify melting and condensation as physical state changes and sequence magnetic separation -> dissolving -> filtration -> evaporation."
+      },
+      "independentPractice": {
+        "title": "Real-Life Mixture & State-Change Matching Task",
+        "instructions": "Choose the best method to separate: (a) tea leaves from brewed chai, (b) chaff from threshed sorghum, (c) dissolved salt from ocean water, and (d) iron pins from sawdust. State whether each state change involves heat gain or heat loss.",
+        "expectedOutcome": "Learners select filtration/straining, winnowing, evaporation, and magnetic separation, and classify melting/evaporation/sublimation as heat gain and freezing/condensation as heat loss."
+      },
+      "keyTakeaways": [
+        "Solids have fixed shape and volume; liquids have fixed volume and variable shape; gases have neither fixed shape nor fixed volume and are compressible.",
+        "Heat gain causes melting, evaporation, and sublimation; heat loss causes freezing and condensation.",
+        "Mixtures are separated by physical properties: magnets for iron, sieves for particle size, filtration for insoluble solids in liquids, and evaporation for dissolved solutes."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u6",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U6-LO1",
+          "prompt": "Which state of matter has a definite volume but takes the shape of the container it is poured into?",
+          "options": [
+            "Liquid",
+            "Solid",
+            "Gas",
+            "Vapour"
+          ],
+          "correctAnswer": "Liquid",
+          "explanation": "Liquids such as water and milk keep a fixed volume, while their particles slide past one another so the liquid adopts the shape of its container.",
+          "commonMisconception": "Thinking liquids change their volume when poured from a tall bottle into a wide basin."
+        },
+        {
+          "id": "exp-g6-sci-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U6-LO2",
+          "prompt": "What is the change of state called when a solid turns directly into a gas without first becoming a liquid?",
+          "options": [
+            "Sublimation",
+            "Condensation",
+            "Freezing",
+            "Decanting"
+          ],
+          "correctAnswer": "Sublimation",
+          "explanation": "Sublimation occurs when a solid like naphthalene (mothballs) or dry ice absorbs heat and changes directly into a gas.",
+          "commonMisconception": "Confusing sublimation with evaporation, which starts from a liquid rather than a solid."
+        },
+        {
+          "id": "exp-g6-sci-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U6-LO2",
+          "prompt": "True or False: Condensation happens when a gas loses heat and changes into a liquid.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Cooling water vapour (gas) removes heat energy, causing particles to come closer together and form liquid droplets.",
+          "commonMisconception": "Believing condensation is caused by heating rather than cooling."
+        },
+        {
+          "id": "exp-g6-sci-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U6-LO3",
+          "prompt": "At Lake Magadi, salt crystals are recovered from salty lake water using solar ____.",
+          "correctAnswer": "evaporation",
+          "explanation": "Solar heat causes the water to evaporate into the air, leaving the dissolved salt crystals behind in the pans.",
+          "commonMisconception": "Writing 'filtration' for dissolved salt, even though dissolved salt passes straight through filter paper."
+        },
+        {
+          "id": "exp-g6-sci-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U6-LO3",
+          "prompt": "Name the traditional separation method farmers use when they pour threshed grain from a height so wind blows away the light husks.",
+          "correctAnswer": "Winnowing",
+          "explanation": "Winnowing uses moving air (wind) to blow away lighter chaff while the heavier grain falls straight down onto a mat.",
+          "commonMisconception": "Confusing winnowing (wind separation) with sieving (mesh size separation)."
+        },
+        {
+          "id": "exp-g6-sci-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U6-LO2",
+          "prompt": "Pair each thermal state-change transition (Melting, Freezing, Condensation) with the particle transformation it represents.",
+          "matchingPairs": [
+            {
+              "left": "Melting",
+              "right": "Solid to liquid by heat gain"
+            },
+            {
+              "left": "Freezing",
+              "right": "Liquid to solid by heat loss"
+            },
+            {
+              "left": "Condensation",
+              "right": "Gas to liquid by heat loss"
+            }
+          ],
+          "correctAnswer": "Melting -> Solid to liquid by heat gain; Freezing -> Liquid to solid by heat loss; Condensation -> Gas to liquid by heat loss",
+          "explanation": "Melting absorbs heat to turn solids into liquids, while freezing and condensation release heat as particles slow down.",
+          "commonMisconception": "Reversing heat gain and heat loss for melting and freezing."
+        },
+        {
+          "id": "exp-g6-sci-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U6-LO3",
+          "prompt": "A pupil accidentally drops steel thumbtacks into a bowl of white maize flour. Which tool provides the fastest, cleanest way to remove every thumbtack?",
+          "options": [
+            "A bar magnet moved through the flour",
+            "Pouring water into the flour and decanting",
+            "Heating the bowl over a stove to evaporate the flour",
+            "Using a fan to blow the thumbtacks away"
+          ],
+          "correctAnswer": "A bar magnet moved through the flour",
+          "explanation": "Steel thumbtacks are magnetic whereas maize flour is non-magnetic, so a magnet attracts the tacks cleanly without spoiling the flour.",
+          "commonMisconception": "Trying to dissolve or wash dry flour with water, which ruins the flour."
+        },
+        {
+          "id": "exp-g6-sci-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U6-LO3",
+          "prompt": "Why does filtration separate mud from muddy river water, yet fail to separate dissolved sugar from sweet tea?",
+          "options": [
+            "Mud particles are insoluble and larger than filter paper pores, while dissolved sugar particles are tiny enough to pass through with the water.",
+            "Mud is heavier than iron, whereas sugar floats above the filter funnel.",
+            "Filter paper absorbs sugar molecules permanently while pushing water upwards.",
+            "Mud evaporates during filtration while sugar freezes on the paper."
+          ],
+          "correctAnswer": "Mud particles are insoluble and larger than filter paper pores, while dissolved sugar particles are tiny enough to pass through with the water.",
+          "explanation": "Filtration only traps undissolved (insoluble) solid particles larger than the pores of the filter medium; dissolved solutes pass through in the filtrate.",
+          "commonMisconception": "Thinking filter paper can trap dissolved substances like salt or sugar."
+        },
+        {
+          "id": "exp-g6-sci-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U6-LO3",
+          "prompt": "A science group has a dry mixture of coarse sand and table salt and wants to recover BOTH clean dry sand and clean dry salt. Which sequence of steps works?",
+          "options": [
+            "Add water to dissolve the salt, filter to collect the sand, then evaporate the salty filtrate to recover the salt.",
+            "Heat the dry mixture directly in a pan until the sand evaporates, leaving the salt behind.",
+            "Pass a magnet over the mixture to lift the salt crystals away from the sand.",
+            "Pour cooking oil onto the mixture and use a sieve to catch the dissolved salt."
+          ],
+          "correctAnswer": "Add water to dissolve the salt, filter to collect the sand, then evaporate the salty filtrate to recover the salt.",
+          "explanation": "Salt dissolves in water while sand does not; filtration isolates the sand, and evaporation removes the water to crystallise the salt.",
+          "commonMisconception": "Trying to filter a dry sand-and-salt mixture without dissolving the salt first."
+        },
+        {
+          "id": "exp-g6-sci-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U6-LO1",
+          "prompt": "A boda boda rider pumps air into a bicycle tyre until it feels firm, yet can still squeeze a few more pumps of air inside the same tyre. Which particle property of gases explains this?",
+          "options": [
+            "Gas particles have large empty spaces between them, allowing more particles to be compressed into the same volume.",
+            "Gas particles melt into solid rubber inside the tyre as soon as the pump moves.",
+            "Gas particles have fixed positions and never move inside a closed tube.",
+            "Air has zero mass, so adding more air takes up no extra space."
+          ],
+          "correctAnswer": "Gas particles have large empty spaces between them, allowing more particles to be compressed into the same volume.",
+          "explanation": "Because gas particles are widely spaced, pressure pushes them closer together—making gases compressible unlike solids and liquids.",
+          "commonMisconception": "Thinking air has no mass or cannot be compressed inside a closed container."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u5",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u5",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "People, Population and Cultural Heritage",
+      "subStrandCode": "substrand-g6-soc-u5",
+      "subStrand": "Language Groups, Historical Migrations & Population in Eastern Africa",
+      "learningOutcome": "Trace the origins, migration routes, and reasons for settlement of the major language groups in Eastern Africa, explain their historical interactions, and analyse factors shaping population distribution.",
+      "title": "Language Groups, Historical Migrations & Population in Eastern Africa",
+      "introduction": "Eastern Africa—spanning Kenya, Uganda, Tanzania, Ethiopia, Somalia, South Sudan, Rwanda, Burundi, Eritrea, and Djibouti—is home to diverse peoples who speak hundreds of languages yet share deeply connected histories. Over centuries, communities migrated, traded, intermarried, and settled across fertile highlands, river valleys, and coastal towns. In this lesson, you will trace Eastern Africa's major language groups, their migrations, and today's population patterns.",
+      "explanation": "Eastern Africa's peoples belong to four major language groups based on shared linguistic roots: (1) The Bantu originated in the Congo Basin (around Cameroon-Nigeria) and migrated eastwards and southwards seeking fertile farming land, iron-working opportunities, and escaping population pressure; examples include the Baganda, Basoga, Abaluhya, Agikuyu, Akamba, Mijikenda, Chagga, Sukuma, and Nyamwezi. (2) The Nilotes originated from the Bahr-el-Ghazal region of South Sudan and migrated southwards along the Nile Valley in search of pasture, water, and escape from drought and conflict; they divide into River-Lake Nilotes (Luo, Acholi, Langi), Highland Nilotes (Kalenjin, Sebei), and Plain Nilotes (Maasai, Turkana, Samburu, Karamojong). (3) The Cushites originated in the Horn of Africa (Southern Ethiopia) and settled across arid and semi-arid plains as pastoralists; examples include the Somali, Borana, Oromo, Rendille, and Iraqw. (4) The Semites originated from the Arabian Peninsula across the Red Sea and Indian Ocean for trade and settlement, including the Amhara, Tigray, and coastal Arab communities whose interaction with Bantu speakers shaped Swahili culture. As groups met, they interacted through barter trade, intermarriage, borrowing of words and tools, and cultural assimilation. Today, population distribution across Eastern Africa is uneven: high population density occurs in areas with reliable rainfall and fertile volcanic soils (the Kenya Highlands, Lake Victoria Basin, Ethiopian Highlands), coastal ports (Mombasa, Dar es Salaam), and capital cities (Nairobi, Kampala, Addis Ababa), while low population density occurs in hot arid deserts (Chalbi, Turkana, Ogaden), tsetse-fly infested woodlands, and steep mountain peaks.",
+      "workedExamples": [
+        {
+          "problem": "Classify the following Eastern African communities into their correct main language group and state their historical cradleland: Baganda, Luo, Borana, Amhara.",
+          "steps": [
+            "Baganda -> Bantu (historical origin: Congo Basin).",
+            "Luo -> River-Lake Nilotes (historical origin: Bahr-el-Ghazal in South Sudan).",
+            "Borana -> Cushites (historical origin: Horn of Africa / Southern Ethiopia).",
+            "Amhara -> Semites (historical origin: Arabian Peninsula across the Red Sea)."
+          ],
+          "answer": "Baganda: Bantu (Congo Basin); Luo: Nilotes (Bahr-el-Ghazal); Borana: Cushites (Horn of Africa); Amhara: Semites (Arabian Peninsula)"
+        },
+        {
+          "problem": "Explain two reasons why the Lake Victoria Basin has a much higher population density than the Chalbi Desert in northern Kenya.",
+          "steps": [
+            "First, the Lake Victoria Basin receives reliable rainfall and has fertile soils that support intensive farming and fishing, attracting dense settlement.",
+            "Second, the Chalbi Desert is extremely hot and arid with scarce surface water and limited crop potential, leading to sparse nomadic settlement."
+          ],
+          "answer": "Reliable rainfall, fertile farming soils, and fishing support dense settlement around Lake Victoria, whereas extreme aridity and scarce water limit population in the Chalbi Desert."
+        }
+      ],
+      "kenyanContext": "Kenya itself brings all major Eastern African language families together: Bantu, Nilotic, and Cushitic communities live side by side across counties, sharing markets, Swahili as a unifying national language, and counties such as Kiambu, Kisii, and Nairobi with high population densities compared to arid northern counties like Marsabit and Turkana.",
+      "guidedPractice": {
+        "title": "Eastern Africa Migration Map & Interaction Trace",
+        "instructions": "On an outline map of Eastern Africa, trace the entry directions of the Bantu (from the west/Congo Basin), Nilotes (from the northwest/Bahr-el-Ghazal), Cushites (from the northeast/Horn of Africa), and Semites (across the Red Sea/Indian Ocean). List two positive outcomes of their historical interaction.",
+        "expectedOutcome": "Learners accurately place the four origin directions and explain how trade, intermarriage, and shared agricultural or pastoral skills enriched Eastern African heritage."
+      },
+      "independentPractice": {
+        "title": "Population Distribution Factor Analysis",
+        "instructions": "Compare one densely populated zone (Kenya Highlands or Nairobi) with one sparsely populated zone (Turkana Basin or Ogaden). Identify three physical or economic factors that explain the difference in population density.",
+        "expectedOutcome": "Learners cite rainfall, soil fertility, employment/urban services, and aridity/climate constraints accurately."
+      },
+      "keyTakeaways": [
+        "Eastern Africa's four main language groups are the Bantu (Congo Basin), Nilotes (Bahr-el-Ghazal), Cushites (Horn of Africa), and Semites (Arabian Peninsula).",
+        "Communities migrated due to population pressure, search for fertile land or pasture, drought, conflict, and trade, resulting in cultural exchange and interdependence.",
+        "Population distribution is strongly shaped by rainfall, soil fertility, altitude, pest presence, and urban economic opportunities."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u5",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U5-LO1",
+          "prompt": "From which historical cradleland did the Nilotes migrate southwards into Eastern Africa?",
+          "options": [
+            "Bahr-el-Ghazal in South Sudan",
+            "Congo Basin in Central Africa",
+            "Arabian Peninsula across the Red Sea",
+            "Southern tip of Madagascar"
+          ],
+          "correctAnswer": "Bahr-el-Ghazal in South Sudan",
+          "explanation": "Historians trace the Nilotic groups (River-Lake, Highland, and Plain Nilotes) to the Bahr-el-Ghazal region along the upper Nile.",
+          "commonMisconception": "Confusing the Nilotic cradleland (Bahr-el-Ghazal) with the Bantu cradleland (Congo Basin)."
+        },
+        {
+          "id": "exp-g6-soc-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U5-LO1",
+          "prompt": "Which of the following Eastern African communities belongs to the Bantu language group?",
+          "options": [
+            "Baganda",
+            "Borana",
+            "Maasai",
+            "Amhara"
+          ],
+          "correctAnswer": "Baganda",
+          "explanation": "The Baganda of Uganda are a Bantu-speaking community, whereas the Borana are Cushites, the Maasai are Plain Nilotes, and the Amhara are Semites.",
+          "commonMisconception": "Assuming all communities living around Lake Victoria belong to the same language group."
+        },
+        {
+          "id": "exp-g6-soc-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U5-LO2",
+          "prompt": "True or False: Historical migrations in Eastern Africa led to trade, intermarriage, and cultural borrowing among different language groups.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Migrating groups exchanged crops, iron tools, livestock, and words, creating rich cultural interdependence.",
+          "commonMisconception": "Thinking migrating communities remained completely isolated from one another."
+        },
+        {
+          "id": "exp-g6-soc-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U5-LO1",
+          "prompt": "The Cushites migrated into Eastern Africa from the ____ of Africa (Southern Ethiopia).",
+          "correctAnswer": "Horn",
+          "explanation": "The Horn of Africa (covering Southern Ethiopia and Somalia) is the historical origin of Eastern and Southern Cushitic peoples.",
+          "commonMisconception": "Naming the Congo Basin instead of the Horn of Africa for Cushitic origins."
+        },
+        {
+          "id": "exp-g6-soc-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U5-LO1",
+          "prompt": "Name the subdivision of Nilotes to which the Luo, Acholi, and Langi belong.",
+          "correctAnswer": "River-Lake Nilotes",
+          "explanation": "The Luo, Acholi, and Langi settled largely along rivers and lakes such as the Nile and Lake Victoria, forming the River-Lake Nilotes.",
+          "commonMisconception": "Grouping the Luo with Highland Nilotes (Kalenjin) or Plain Nilotes (Maasai)."
+        },
+        {
+          "id": "exp-g6-soc-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U5-LO1",
+          "prompt": "Assign each Eastern African linguistic family (Bantu speakers, Cushitic speakers, Semitic speakers) to its documented historical origin.",
+          "matchingPairs": [
+            {
+              "left": "Bantu speakers",
+              "right": "Congo Basin"
+            },
+            {
+              "left": "Cushitic speakers",
+              "right": "Horn of Africa"
+            },
+            {
+              "left": "Semitic speakers",
+              "right": "Arabian Peninsula"
+            }
+          ],
+          "correctAnswer": "Bantu speakers -> Congo Basin; Cushitic speakers -> Horn of Africa; Semitic speakers -> Arabian Peninsula",
+          "explanation": "Bantu peoples spread from the Congo Basin, Cushites from the Horn of Africa, and Semites from the Arabian Peninsula.",
+          "commonMisconception": "Swapping the Congo Basin origin of Bantu speakers with the Horn of Africa origin of Cushites."
+        },
+        {
+          "id": "exp-g6-soc-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U5-LO3",
+          "prompt": "Why do the Kenya Highlands and Ethiopian Highlands record much higher population densities than the Ogaden and Chalbi regions?",
+          "options": [
+            "Cool highland climates, reliable rainfall, and fertile volcanic soils support productive farming and dense towns.",
+            "Highland regions receive zero rainfall all year and have no rivers or roads.",
+            "Desert regions prohibit people from keeping any goats or camels.",
+            "Highland areas lie below sea level and are covered in salt lakes."
+          ],
+          "correctAnswer": "Cool highland climates, reliable rainfall, and fertile volcanic soils support productive farming and dense towns.",
+          "explanation": "Favourable rainfall and fertile volcanic soils allow intensive food and cash-crop agriculture, supporting large populations.",
+          "commonMisconception": "Assuming high altitude always causes low population without considering rainfall and fertile volcanic soils."
+        },
+        {
+          "id": "exp-g6-soc-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U5-LO2",
+          "prompt": "Which statement best explains how coastal trade between Bantu speakers and Semitic Arab merchants shaped Eastern Africa's cultural heritage?",
+          "options": [
+            "Long-term trade, settlement, and intermarriage along the coast gave rise to Swahili language, towns, and maritime culture.",
+            "Bantu speakers abandoned farming completely and migrated back across the Red Sea.",
+            "Coastal trade prevented any languages from borrowing vocabulary from one another.",
+            "Arab merchants forced every inland pastoralist to move to the Congo Basin."
+          ],
+          "correctAnswer": "Long-term trade, settlement, and intermarriage along the coast gave rise to Swahili language, towns, and maritime culture.",
+          "explanation": "Kiswahili has a Bantu grammatical structure enriched with Arabic trade vocabulary, reflecting centuries of peaceful coastal interaction.",
+          "commonMisconception": "Believing Kiswahili is purely an imported language rather than a Bantu language enriched by coastal trade."
+        },
+        {
+          "id": "exp-g6-soc-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U5-LO3",
+          "prompt": "A county planner notices that a fertile lowland valley in Tanzania has very few settlements despite good rainfall. Which biological factor most likely explains this low population density?",
+          "options": [
+            "Infestation by tsetse flies that spread sleeping sickness to people and nagana to livestock",
+            "Excessive snowfall blocking mountain passes throughout the year",
+            "Presence of deep ocean ports and large industrial factories",
+            "High concentration of universities and tarmac highways"
+          ],
+          "correctAnswer": "Infestation by tsetse flies that spread sleeping sickness to people and nagana to livestock",
+          "explanation": "Tsetse-fly belts in certain wooded valleys discourage human settlement and cattle keeping even where rainfall is adequate.",
+          "commonMisconception": "Assuming rainfall alone guarantees dense human settlement without checking for pests, diseases, or protected reserves."
+        },
+        {
+          "id": "exp-g6-soc-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U5-LO2",
+          "prompt": "During a Regional Cultural Day at school, learners represent Bantu, Nilotic, Cushitic, and Semitic traditions. Which conclusion best promotes national unity and regional harmony?",
+          "options": [
+            "Recognising that all Eastern African groups migrated, interacted, and contributed skills, trade, and heritage to our shared society today.",
+            "Claiming that only one language group built every town and farm in Eastern Africa.",
+            "Dividing school clubs strictly by ancestral origin so communities never mix.",
+            "Ignoring historical migration routes because communities have no connections."
+          ],
+          "correctAnswer": "Recognising that all Eastern African groups migrated, interacted, and contributed skills, trade, and heritage to our shared society today.",
+          "explanation": "Understanding shared migration histories and cultural interdependence builds respect, cohesion, and appreciation of diversity across Eastern Africa.",
+          "commonMisconception": "Viewing different language groups as rivals rather than historically interconnected neighbours."
+        }
+      ]
+    }
+  ]
+}

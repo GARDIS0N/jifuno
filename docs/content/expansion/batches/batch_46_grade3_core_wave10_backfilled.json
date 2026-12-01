@@ -1,0 +1,1143 @@
+{
+  "batchId": "batch-46-grade3-core-wave10-backfilled",
+  "batchTitle": "Wave 10 Batch 46 — Grade 3 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T16:45:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u12",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u12-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Geometry",
+      "subStrandCode": "substrand-g3-math-u12",
+      "subStrand": "Lines (Straight & Curved Lines)",
+      "learningOutcome": "Identify and draw straight lines (vertical, horizontal, slanting) and curved lines in the immediate environment.",
+      "title": "Identifying and Drawing Straight and Curved Lines",
+      "introduction": "Look around your classroom and school compound. Every desk, door, and bicycle wheel is made of lines. Today we will learn how to spot and draw straight lines and curved lines.",
+      "explanation": "A straight line goes in one steady direction without bending. Straight lines can stand upright as vertical lines, lie flat as horizontal lines, or lean as slanting lines. You can use a ruler to draw neat straight lines in your exercise book. A curved line bends smoothly and changes direction gently. You see curved lines on round bowls, car tyres, and the rim of a sufuria lid. Many everyday objects combine both straight and curved lines.",
+      "workedExamples": [
+        {
+          "problem": "Sort two classroom items as straight or curved lines. Check the edge of a wooden ruler and the rim of a wall clock.",
+          "steps": [
+            "Check the edge of the wooden ruler. It does not bend at all.",
+            "Name the edge of the ruler as a straight line.",
+            "Check the rim of the round wall clock. It bends smoothly all the way around.",
+            "Name the rim of the wall clock as a curved line."
+          ],
+          "answer": "Ruler edge: straight line; wall clock rim: curved line"
+        },
+        {
+          "problem": "Amina draws one square and one triangle side by side. How many straight lines does she draw in total?",
+          "steps": [
+            "Count the straight sides of the square. A square has 4 straight lines.",
+            "Count the straight sides of the triangle. A triangle has 3 straight lines.",
+            "Add both counts together: 4 + 3 = 7 straight lines."
+          ],
+          "answer": "7 straight lines"
+        }
+      ],
+      "kenyanContext": "Grade 3 learners in Nairobi, Kisumu, and Mombasa see straight lines on chalkboard frames and mabati roofs. They also see curved lines on sufurias, calabashes, and bicycle wheels.",
+      "guidedPractice": {
+        "title": "Classroom Line Hunt",
+        "instructions": "Walk around your classroom with a partner. Point to three objects that show straight lines and three objects that show curved lines. Sketch one vertical, one horizontal, and one curved line on the board.",
+        "expectedOutcome": "Learners correctly distinguish straight lines from curved lines in real classroom objects."
+      },
+      "independentPractice": {
+        "title": "My Kenyan Homestead Picture",
+        "instructions": "Use a ruler to draw a house with straight walls and a slanting roof. Add a round sun and a curved path leading to the door. Label two straight lines and two curved lines.",
+        "expectedOutcome": "Learners draw and label both straight and curved lines neatly in a picture."
+      },
+      "keyTakeaways": [
+        "A straight line does not bend and can be vertical, horizontal, or slanting.",
+        "A curved line bends smoothly without sharp corners.",
+        "A ruler helps us draw clean straight lines."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u12-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u12-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "What kind of line is shown along the long edge of a wooden ruler?",
+          "options": [
+            "Straight line",
+            "Curved line",
+            "Spiral line",
+            "Broken circle"
+          ],
+          "correctAnswer": "Straight line",
+          "explanation": "The edge of a ruler does not bend anywhere, so it forms a straight line.",
+          "commonMisconception": "Confusing a flat straight edge with a curved line."
+        },
+        {
+          "id": "exp-g3-math-u12-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "Which type of line goes all the way around the rim of a round sufuria lid?",
+          "options": [
+            "Straight line",
+            "Curved line",
+            "Vertical line",
+            "Slanting line"
+          ],
+          "correctAnswer": "Curved line",
+          "explanation": "The round rim of a sufuria lid bends smoothly in a circle, so it is a curved line.",
+          "commonMisconception": "Thinking a smooth round edge is made of straight lines."
+        },
+        {
+          "id": "exp-g3-math-u12-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "True or False: A straight line never bends or turns along its path.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. A straight line stays in one constant direction without bending.",
+          "commonMisconception": "Believing a line that bends gently can still be called straight."
+        },
+        {
+          "id": "exp-g3-math-u12-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "Fill in the blank: Kamau uses a _____ to draw a neat straight line in his exercise book.",
+          "correctAnswer": "Ruler",
+          "explanation": "A ruler has a firm straight edge that guides your pencil to draw a straight line.",
+          "commonMisconception": "Naming a round coin or bottle cap instead of a ruler."
+        },
+        {
+          "id": "exp-g3-math-u12-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "A rectangular exercise book cover has four edges. Describe how many straight lines form its border.",
+          "correctAnswer": "4 straight lines",
+          "explanation": "A rectangle has 4 straight sides, so 4 straight lines form the border of the cover.",
+          "commonMisconception": "Counting only two opposite sides or thinking a book cover has curved edges."
+        },
+        {
+          "id": "exp-g3-math-u12-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "Match each everyday object with the type of line shown by its edge or rim.",
+          "matchingPairs": [
+            {
+              "left": "Edge of a desk",
+              "right": "Straight line"
+            },
+            {
+              "left": "Bicycle wheel rim",
+              "right": "Curved line"
+            },
+            {
+              "left": "Chalkboard frame",
+              "right": "Straight line"
+            }
+          ],
+          "correctAnswer": "Edge of a desk -> Straight line; Bicycle wheel rim -> Curved line; Chalkboard frame -> Straight line",
+          "explanation": "A desk edge and chalkboard frame do not bend, while a bicycle wheel rim bends in a circle.",
+          "commonMisconception": "Mixing up curved rims on wheels with straight edges on furniture."
+        },
+        {
+          "id": "exp-g3-math-u12-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "Wanjiku uses sticks to make one triangle on the classroom floor. How many straight lines does her triangle have?",
+          "options": [
+            "2 straight lines",
+            "3 straight lines",
+            "4 straight lines",
+            "5 straight lines"
+          ],
+          "correctAnswer": "3 straight lines",
+          "explanation": "Every triangle is made of 3 straight sides joined at 3 corners.",
+          "commonMisconception": "Confusing a triangle with a rectangle and choosing 4 straight lines."
+        },
+        {
+          "id": "exp-g3-math-u12-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "During sports day in Eldoret, a runner sprints around a circular track. What kind of line does the runner's path follow?",
+          "options": [
+            "Straight line",
+            "Curved line",
+            "Vertical line",
+            "Horizontal line"
+          ],
+          "correctAnswer": "Curved line",
+          "explanation": "Because the track is circular, the runner keeps turning smoothly along a curved line.",
+          "commonMisconception": "Thinking running fast turns a circular path into a straight line."
+        },
+        {
+          "id": "exp-g3-math-u12-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "Otieno draws a separate rectangle and a separate triangle on manila paper. How many straight lines did he draw altogether?",
+          "options": [
+            "5 straight lines",
+            "6 straight lines",
+            "7 straight lines",
+            "8 straight lines"
+          ],
+          "correctAnswer": "7 straight lines",
+          "explanation": "A rectangle has 4 straight lines and a triangle has 3 straight lines, making 4 + 3 = 7 straight lines.",
+          "commonMisconception": "Forgetting to add one of the shapes or counting shared lines where shapes are separate."
+        },
+        {
+          "id": "exp-g3-math-u12-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u12-01",
+          "prompt": "Achieng draws a house with straight walls, a slanting roof, and one round window. Which lines appear in her drawing?",
+          "options": [
+            "Only straight lines",
+            "Only curved lines",
+            "Both straight and curved lines",
+            "Only vertical lines"
+          ],
+          "correctAnswer": "Both straight and curved lines",
+          "explanation": "The walls and roof use straight lines, while the round window uses a curved line.",
+          "commonMisconception": "Ignoring the round window and choosing only straight lines."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u10",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u10-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Writing",
+      "subStrandCode": "substrand-g3-eng-u10",
+      "subStrand": "Guided Creative Writing & Friendly Notes",
+      "learningOutcome": "Write a well-organized 3 to 5 sentence paragraph on a familiar topic with a clear topic sentence, supporting details, and a conclusion.",
+      "title": "Writing Short Paragraphs and Friendly Notes",
+      "introduction": "Good writers share ideas clearly with friends and family. You can write a short paragraph about your day or send a polite thank-you note. Today we will learn how to organize paragraphs and friendly notes.",
+      "explanation": "A clear paragraph has three to five connected sentences about one topic. Start with a topic sentence that names the main idea. Add two or three detail sentences that explain what happened. Finish with a closing sentence that wraps up your thought. A friendly note or thank-you card also follows a simple layout. Begin with a warm greeting like Dear Auntie, write your message, and end with a polite sign-off like Your friend, Kamau.",
+      "workedExamples": [
+        {
+          "problem": "Arrange these three parts into a neat paragraph about visiting a farm: 'I fed the brown goats.' / 'Last Saturday I visited my grandmother's farm.' / 'I had a wonderful day in the village.'",
+          "steps": [
+            "Pick the topic sentence that introduces the visit: 'Last Saturday I visited my grandmother's farm.'",
+            "Place the supporting detail next: 'I fed the brown goats.'",
+            "Finish with the closing sentence: 'I had a wonderful day in the village.'"
+          ],
+          "answer": "Last Saturday I visited my grandmother's farm. I fed the brown goats. I had a wonderful day in the village."
+        },
+        {
+          "problem": "Check what is missing from this thank-you note: 'Thank you for buying me a new storybook. I enjoy reading it after school. Best wishes, Zawadi.'",
+          "steps": [
+            "Look at the three parts of a friendly note: greeting, message, and sign-off.",
+            "The message and sign-off ('Best wishes, Zawadi.') are present.",
+            "Notice there is no greeting at the top, such as 'Dear Uncle,'."
+          ],
+          "answer": "The greeting (for example, Dear Uncle,)"
+        }
+      ],
+      "kenyanContext": "Grade 3 learners in Nakuru, Mombasa, and Kisumu write short paragraphs about planting trees at school and send friendly notes to relatives during holidays.",
+      "guidedPractice": {
+        "title": "Build a Class Paragraph Together",
+        "instructions": "Work in small groups with sentence strips on your desk. Put the topic sentence first, two detail sentences in the middle, and the closing sentence last. Read your finished paragraph aloud.",
+        "expectedOutcome": "Learners sequence a topic sentence, supporting details, and a conclusion in logical order."
+      },
+      "independentPractice": {
+        "title": "A Thank-You Note to a Helper",
+        "instructions": "Write a short thank-you note to a school worker, friend, or parent. Include a greeting, two sentences in the message, and a polite sign-off with your name.",
+        "expectedOutcome": "Learners compose a polite, neatly laid-out friendly note with all three required parts."
+      },
+      "keyTakeaways": [
+        "A good paragraph starts with a topic sentence, adds supporting details, and ends with a conclusion.",
+        "Keep every sentence in a paragraph focused on the same main idea.",
+        "A friendly note needs three parts: a greeting, a clear message, and a polite sign-off."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u10-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u10-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Which sentence in a short paragraph introduces the main idea at the beginning?",
+          "options": [
+            "Topic sentence",
+            "Sign-off",
+            "Greeting",
+            "Title label"
+          ],
+          "correctAnswer": "Topic sentence",
+          "explanation": "A topic sentence comes first and tells the reader what the whole paragraph is about.",
+          "commonMisconception": "Confusing the topic sentence of a paragraph with the greeting of a note."
+        },
+        {
+          "id": "exp-g3-eng-u10-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Which line is the best greeting for a friendly thank-you note to your aunt?",
+          "options": [
+            "Dear Auntie,",
+            "Best wishes,",
+            "The end,",
+            "Thank you very much."
+          ],
+          "correctAnswer": "Dear Auntie,",
+          "explanation": "A friendly note starts with a warm greeting such as 'Dear Auntie,' followed by a comma.",
+          "commonMisconception": "Putting the sign-off 'Best wishes,' at the start of the note instead of the greeting."
+        },
+        {
+          "id": "exp-g3-eng-u10-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "True or False: Supporting details give extra facts or examples about the topic sentence.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Supporting detail sentences explain and expand the main idea named in the topic sentence.",
+          "commonMisconception": "Thinking supporting details should start a brand-new unrelated story."
+        },
+        {
+          "id": "exp-g3-eng-u10-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Complete the sign-off at the bottom of a note to your classmate: 'Your _____, Brian.'",
+          "correctAnswer": "friend",
+          "explanation": "'Your friend, Brian.' is a warm and polite sign-off for a note to a classmate.",
+          "commonMisconception": "Writing a greeting word like 'Hello' inside the closing sign-off."
+        },
+        {
+          "id": "exp-g3-eng-u10-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Name the final sentence of a paragraph that wraps up the writer's main thought.",
+          "correctAnswer": "Conclusion",
+          "explanation": "A conclusion (or concluding sentence) closes the paragraph cleanly and reminds the reader of the main idea.",
+          "commonMisconception": "Calling the last sentence a greeting or an introduction."
+        },
+        {
+          "id": "exp-g3-eng-u10-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Match each line from a friendly note with its correct part in the note layout.",
+          "matchingPairs": [
+            {
+              "left": "Dear Halima,",
+              "right": "Greeting"
+            },
+            {
+              "left": "Thank you for lending me your ruler.",
+              "right": "Message"
+            },
+            {
+              "left": "Your friend, Njeri",
+              "right": "Sign-off"
+            }
+          ],
+          "correctAnswer": "Dear Halima, -> Greeting; Thank you for lending me your ruler. -> Message; Your friend, Njeri -> Sign-off",
+          "explanation": "'Dear Halima,' greets the reader, the thank-you sentence is the message, and 'Your friend, Njeri' is the sign-off.",
+          "commonMisconception": "Swapping the greeting and the sign-off in a friendly note."
+        },
+        {
+          "id": "exp-g3-eng-u10-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Faith starts a paragraph with: 'Our school garden in Kisumu is clean and green.' Which sentence belongs next as a supporting detail?",
+          "options": [
+            "We water the spinach beds every morning.",
+            "My uncle drives a blue matatu in Nairobi.",
+            "Fish live in deep ocean water.",
+            "January is the first month of the year."
+          ],
+          "correctAnswer": "We water the spinach beds every morning.",
+          "explanation": "Watering the spinach beds directly supports the topic about the clean and green school garden.",
+          "commonMisconception": "Picking an unrelated sentence about a matatu or fish that breaks paragraph unity."
+        },
+        {
+          "id": "exp-g3-eng-u10-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Read this paragraph: 'Football is my favourite game. We pass the ball across the field. _____.' Which closing sentence fits best?",
+          "options": [
+            "Playing football keeps our team happy and fit.",
+            "Dear Teacher, please give me a pencil.",
+            "A triangle has three straight sides.",
+            "First, wash your hands with clean soap."
+          ],
+          "correctAnswer": "Playing football keeps our team happy and fit.",
+          "explanation": "That sentence sums up why football is the writer's favourite game and closes the paragraph smoothly.",
+          "commonMisconception": "Adding a greeting or an unrelated fact as a paragraph conclusion."
+        },
+        {
+          "id": "exp-g3-eng-u10-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Juma wrote: 'Dear Grandpa, Thank you for the sweet mangoes.' What important part must he add at the end of his note?",
+          "options": [
+            "A polite sign-off and his name",
+            "Another greeting at the bottom",
+            "A list of math sums",
+            "A topic sentence about clouds"
+          ],
+          "correctAnswer": "A polite sign-off and his name",
+          "explanation": "Juma already wrote a greeting and a message, so he needs a polite sign-off and his name to finish.",
+          "commonMisconception": "Leaving off the sender's name so Grandpa cannot tell who sent the note."
+        },
+        {
+          "id": "exp-g3-eng-u10-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u10-01",
+          "prompt": "Your friend Wambui shared her lunch with you when you forgot yours in Nakuru. Which friendly note is polite and complete?",
+          "options": [
+            "Dear Wambui, Thank you for sharing your chapati with me today. You are very kind. Your friend, Atieno.",
+            "Wambui, give me more chapati tomorrow. Bye.",
+            "Thank you for the chapati. I like riding bicycles on Sunday.",
+            "Dear Teacher, Wambui ate lunch at break time."
+          ],
+          "correctAnswer": "Dear Wambui, Thank you for sharing your chapati with me today. You are very kind. Your friend, Atieno.",
+          "explanation": "It uses a warm greeting, expresses clear gratitude in the message, and ends with a polite sign-off.",
+          "commonMisconception": "Writing a demanding or incomplete message without a greeting and sign-off."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u9",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u9-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Writing",
+      "subStrandCode": "substrand-g3-kisw-u9",
+      "subStrand": "Mwandiko na Alama za Uakifishaji",
+      "learningOutcome": "Kutumia herufi kubwa kwa usahihi mwanzoni mwa sentensi, majina ya watu, miji, nchi (Kenya), siku za juma, na miezi ya mwaka.",
+      "title": "Matumizi ya Herufi Kubwa na Alama za Uakifishaji",
+      "introduction": "Mwandiko mzuri hufanya habari isomeke kwa urahisi. Herufi kubwa na alama za uakifishaji huongoza msomaji anaposoma sentensi. Leo tutajifunza kutumia herufi kubwa, kitone, alama ya kuuliza, na mkato.",
+      "explanation": "Anza kila sentensi kwa herufi kubwa. Tumia herufi kubwa pia kuandika majina ya watu kama Wanjiku, miji kama Kisumu, na nchi kama Kenya. Siku za juma kama Jumatatu na miezi kama Mei pia huanza kwa herufi kubwa. Weka kitone (.) mwishoni mwa sentensi ya kawaida. Weka alama ya kuuliza (?) mwishoni mwa swali. Tumia mkato (,) kutenganisha vitu vitatu au zaidi katika orodha.",
+      "workedExamples": [
+        {
+          "problem": "Sahihisha herufi kubwa na alama ya mwisho katika sentensi hii: 'siku ya ijumaa baraka alisafiri hadi mombasa'",
+          "steps": [
+            "Anza sentensi kwa herufi kubwa: 'Siku'.",
+            "Andika siku ya juma, jina la mtu, na mji kwa herufi kubwa: 'Ijumaa', 'Baraka', na 'Mombasa'.",
+            "Weka kitone (.) mwishoni mwa sentensi: 'Siku ya Ijumaa Baraka alisafiri hadi Mombasa.'"
+          ],
+          "answer": "Siku ya Ijumaa Baraka alisafiri hadi Mombasa."
+        },
+        {
+          "problem": "Weka mkato na alama sahihi ya mwisho katika swali hili: 'Je ulileta kalamu kifutio na rula'",
+          "steps": [
+            "Weka mkato baada ya neno 'Je' na kati ya vitu vya orodha: 'Je, ulileta kalamu, kifutio, na rula'.",
+            "Tambua kuwa hii ni sentensi ya swali.",
+            "Malizia kwa alama ya kuuliza (?): 'Je, ulileta kalamu, kifutio, na rula?'"
+          ],
+          "answer": "Je, ulileta kalamu, kifutio, na rula?"
+        }
+      ],
+      "kenyanContext": "Wanafunzi wa Gredi ya 3 kote Kenya hutumia herufi kubwa na alama za uakifishaji wanapoandika barua fupi. Pia huzitumia wanapoandika majina ya miji kama Eldoret na Nakuru, na orodha za matunda sokoni.",
+      "guidedPractice": {
+        "title": "Mchezo wa Kurekebisha Ubaoni",
+        "instructions": "Mwalimu ataandika sentensi tatu zisizo na herufi kubwa wala alama za uakifishaji ubaoni. Shirikiana na mwenzako kuzisahihisha kwa kuweka herufi kubwa, mkato, kitone, au alama ya kuuliza.",
+        "expectedOutcome": "Wanafunzi wanabaini sehemu zinazohitaji herufi kubwa na kuweka alama sahihi za uakifishaji."
+      },
+      "independentPractice": {
+        "title": "Kadi Yangu ya Safari",
+        "instructions": "Andika sentensi tatu fupi kuhusu safari ya mji mmoja wa Kenya. Tumia jina la siku ya juma, mwezi wa mwaka, orodha yenye mkato, kitone, na swali moja.",
+        "expectedOutcome": "Wanafunzi wanaandika sentensi safi zenye herufi kubwa na alama za uakifishaji ipasavyo."
+      },
+      "keyTakeaways": [
+        "Tumia herufi kubwa mwanzoni mwa sentensi, majina ya watu, miji, nchi, siku, na miezi.",
+        "Weka kitone (.) mwishoni mwa sentensi ya maelezo na alama ya kuuliza (?) mwishoni mwa swali.",
+        "Tumia mkato (,) kutenganisha maneno katika orodha."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u9-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Ni neno lipi kati ya haya linapaswa kuanza kwa herufi kubwa wakati wote?",
+          "options": [
+            "Kenya",
+            "meza",
+            "kitabu",
+            "kalamu"
+          ],
+          "correctAnswer": "Kenya",
+          "explanation": "'Kenya' ni jina halisi la nchi, kwa hivyo huanza kwa herufi kubwa popote lilipo katika sentensi.",
+          "commonMisconception": "Kudhani nomino za kawaida kama meza au kitabu huanza kwa herufi kubwa katikati ya sentensi."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Ni alama ipi huwekwa mwishoni mwa swali kama 'Unakwenda shuleni lini'?",
+          "options": [
+            "Alama ya kuuliza (?)",
+            "Kitone (.)",
+            "Mkato (,)",
+            "Kistari (-)"
+          ],
+          "correctAnswer": "Alama ya kuuliza (?)",
+          "explanation": "Kila sentensi inayouliza swali humalizika kwa alama ya kuuliza (?).",
+          "commonMisconception": "Kuweka kitone (.) mwishoni mwa sentensi ya swali."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Kweli au Si Kweli: Siku za juma kama Jumanne na miezi kama Agosti huanza kwa herufi kubwa.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Majina ya siku za juma na miezi ya mwaka huanza kwa herufi kubwa kila mara.",
+          "commonMisconception": "Kuandika majina ya siku na miezi kwa herufi ndogo katikati ya sentensi."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Jaza nafasi kwa jina sahihi la mji: 'Shangazi yangu anaishi katika mji wa _____.' (nairobi / Nairobi)",
+          "correctAnswer": "Nairobi",
+          "explanation": "Majina ya miji kama Nairobi lazima yaanze kwa herufi kubwa.",
+          "commonMisconception": "Kuandika jina la mji kwa herufi ndogo kama 'nairobi'."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Taja alama ya uakifishaji inayotenganisha maneno katika orodha hii: 'maembe, ndizi, na machungwa'.",
+          "correctAnswer": "Mkato",
+          "explanation": "Mkato (,) hutumika kutenganisha majina ya vitu vilivyoorodheshwa katika sentensi.",
+          "commonMisconception": "Kuchanganya mkato (,) na kitone (.) katikati ya orodha."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Oanisha kila alama ya uakifishaji na kazi yake sahihi katika uandishi.",
+          "matchingPairs": [
+            {
+              "left": "Kitone (.)",
+              "right": "Humaliza sentensi ya maelezo"
+            },
+            {
+              "left": "Alama ya kuuliza (?)",
+              "right": "Humaliza sentensi ya swali"
+            },
+            {
+              "left": "Mkato (,)",
+              "right": "Hutenganisha vitu katika orodha"
+            }
+          ],
+          "correctAnswer": "Kitone (.) -> Humaliza sentensi ya maelezo; Alama ya kuuliza (?) -> Humaliza sentensi ya swali; Mkato (,) -> Hutenganisha vitu katika orodha",
+          "explanation": "Kitone humaliza maelezo, alama ya kuuliza humaliza swali, na mkato hutenganisha orodha.",
+          "commonMisconception": "Kuchanganya kazi ya kitone na kazi ya mkato katika sentensi."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Chagua sentensi iliyotumia herufi kubwa na kitone kwa usahihi:",
+          "options": [
+            "Mwezi wa Desemba, Amina atatembelea Eldoret.",
+            "mwezi wa desemba amina alisafiri kwenda eldoret",
+            "Mwezi wa Desemba, amina atatembelea Eldoret?",
+            "Mwezi wa desemba Amina alirudi kutoka Mombasa,"
+          ],
+          "correctAnswer": "Mwezi wa Desemba, Amina atatembelea Eldoret.",
+          "explanation": "Sentensi huanza kwa 'Mwezi', na 'Desemba', 'Amina', na 'Eldoret' zinaanza kwa herufi kubwa, kisha kitone mwishoni.",
+          "commonMisconception": "Kusahau herufi kubwa kwenye mwezi wa Desemba au mji wa Eldoret."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Soma sentensi hii: 'leo jumamosi mutua alinunua sukari unga na maziwa' Ni maneno mangapi yanapaswa kuanza kwa herufi kubwa?",
+          "options": [
+            "Maneno 2",
+            "Maneno 3",
+            "Maneno 4",
+            "Maneno 5"
+          ],
+          "correctAnswer": "Maneno 3",
+          "explanation": "Maneno matatu yanahitaji herufi kubwa: 'Leo' (mwanzo wa sentensi), 'Jumamosi' (siku), na 'Mutua' (jina la mtu).",
+          "commonMisconception": "Kuhesabu maneno kama 'sukari' au 'maziwa' kuwa yanahitaji herufi kubwa."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Ni sentensi ipi iliyoandikwa na kuakifishwa ipasavyo kwa orodha na swali?",
+          "options": [
+            "Je, uliona simba, twiga, na tembo katika mbuga ya Nairobi?",
+            "Je uliona simba twiga na tembo katika mbuga ya Nairobi.",
+            "Je, uliwaona chui, swala, na pundamilia kule nairobi.",
+            "Je, uliona simba. twiga. na tembo katika mbuga ya Nairobi?"
+          ],
+          "correctAnswer": "Je, uliona simba, twiga, na tembo katika mbuga ya Nairobi?",
+          "explanation": "Ina herufi kubwa kwenye 'Je' na 'Nairobi', mkato kati ya wanyama, na alama ya kuuliza mwishoni.",
+          "commonMisconception": "Kuweka vitone katikati ya orodha au kusahau alama ya kuuliza."
+        },
+        {
+          "id": "exp-g3-kisw-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u9-01",
+          "prompt": "Neema anaandika ujumbe kuhusu shule yake ya Kisumu. Ni chaguo lipi halina makosa yoyote ya uakifishaji?",
+          "options": [
+            "Kila Alhamisi, Neema na Kiprop husoma vitabu katika maktaba ya Kisumu.",
+            "Kila alhamisi, neema na Kiprop husoma hadithi katika maktaba.",
+            "Kila Alhamisi Neema na Kiprop husoma vitabu katika maktaba ya kisumu",
+            "Kila Alhamisi, Neema na kiprop husoma vitabu katika maktaba ya Kisumu?"
+          ],
+          "correctAnswer": "Kila Alhamisi, Neema na Kiprop husoma vitabu katika maktaba ya Kisumu.",
+          "explanation": "Maneno 'Kila', 'Alhamisi', 'Neema', 'Kiprop', na 'Kisumu' yana herufi kubwa sahihi, na sentensi ina kitone mwishoni.",
+          "commonMisconception": "Kuweka alama ya kuuliza kwenye sentensi ya maelezo au kusahau herufi kubwa kwenye majina."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u10",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u10-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Social Environment",
+      "subStrandCode": "substrand-g3-env-u10",
+      "subStrand": "Sanitation, Waste Management, and Personal Safety",
+      "learningOutcome": "Categorize solid waste into organic (biodegradable) and plastic/metal (non-biodegradable), apply the 3Rs (Reduce, Reuse, Recycle), and use compost pits for organic recycling.",
+      "title": "Waste Sorting, the 3Rs, Hygiene, and Personal Safety",
+      "introduction": "Keeping our homes and schools clean protects everyone from sickness. When we sort waste, wash our hands, and care for small cuts, our community stays safe. Today we will learn about waste sorting, the 3Rs, and personal safety.",
+      "explanation": "Solid waste falls into two main groups. Organic waste, like banana peels and dry leaves, rots naturally in a compost pit to make rich garden manure. Plastic bottles and metal cans do not rot easily, so they are non-biodegradable. We manage waste using the 3Rs: Reduce what we throw away, Reuse containers, and Recycle old items into new things. Personal hygiene also matters every day. Wash your hands with soap and clean water before eating and after using the toilet. For a small scrape or mild burn, cool the skin with clean water, clean gently, and ask an adult for help. Never accept gifts or rides from strangers.",
+      "workedExamples": [
+        {
+          "problem": "Sort four school dustbin items into a compost pit or recycling bin. Check mango peels, a plastic bottle, dry grass, and a soda can.",
+          "steps": [
+            "Find items that come from plants and rot easily: mango peels and dry grass.",
+            "Put mango peels and dry grass into the compost pit.",
+            "Find non-biodegradable items: plastic water bottle and old soda can.",
+            "Put the plastic bottle and soda can into the recycling bin."
+          ],
+          "answer": "Compost pit: mango peels, dry grass; Recycling bin: plastic water bottle, old soda can"
+        },
+        {
+          "problem": "While playing in the compound, Musa gets a small scrape on his knee. What should he do first?",
+          "steps": [
+            "Wash the scraped knee gently with clean running water and mild soap.",
+            "Pat the area dry with a clean cloth or tissue.",
+            "Tell a teacher or parent so they can cover it with a clean bandage."
+          ],
+          "answer": "Wash gently with clean water, dry it, and tell a teacher or parent"
+        }
+      ],
+      "kenyanContext": "Kenyan schools in Nairobi, Kisumu, and Mombasa keep separate waste bins and dig compost pits for school shambas. Learners also use handwashing stations with soap and water.",
+      "guidedPractice": {
+        "title": "School Compound Waste Audit",
+        "instructions": "Look at picture cards of waste items with your group. Place organic items under the 'Compost Pit' card and plastic or metal items under the 'Reuse or Recycle' card. Discuss one way to reuse a plastic bottle.",
+        "expectedOutcome": "Learners sort organic and non-biodegradable waste accurately and suggest practical 3R ideas."
+      },
+      "independentPractice": {
+        "title": "My Clean and Safe Home Poster",
+        "instructions": "Draw two bins on a page: one for organic kitchen scraps and one for plastic and metal. Beside them, write two critical times to wash your hands and one rule for staying safe around strangers.",
+        "expectedOutcome": "Learners illustrate proper waste sorting, handwashing hygiene, and stranger safety."
+      },
+      "keyTakeaways": [
+        "Organic waste rots in a compost pit to make manure, while plastic and metal do not rot easily.",
+        "The 3Rs stand for Reduce, Reuse, and Recycle.",
+        "Wash hands with soap at critical times, treat minor cuts cleanly, and stay safe around strangers."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u10-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u10-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "Which of these waste items is organic and can go into a school compost pit?",
+          "options": [
+            "Banana peels",
+            "Plastic bag",
+            "Broken glass bottle",
+            "Metal bottle top"
+          ],
+          "correctAnswer": "Banana peels",
+          "explanation": "Banana peels come from plants and rot naturally in a compost pit to form manure.",
+          "commonMisconception": "Throwing plastic bags or metal caps into a compost pit."
+        },
+        {
+          "id": "exp-g3-env-u10-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "What should you always use together with clean water when washing your hands after visiting the toilet?",
+          "options": [
+            "Soap",
+            "Dry sand",
+            "Cooking oil",
+            "Chalk dust"
+          ],
+          "correctAnswer": "Soap",
+          "explanation": "Soap and clean running water remove germs and dirt from your hands effectively.",
+          "commonMisconception": "Thinking rinsing with plain water alone removes all invisible germs."
+        },
+        {
+          "id": "exp-g3-env-u10-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "True or False: Plastic bottles are non-biodegradable because they do not rot easily in the soil.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Plastic stays in the soil for a very long time without rotting, so it should be reused or recycled.",
+          "commonMisconception": "Believing buried plastic turns into garden compost like food scraps."
+        },
+        {
+          "id": "exp-g3-env-u10-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "Fill in the missing R from the 3Rs of waste management: Reduce, _____, and Recycle.",
+          "correctAnswer": "Reuse",
+          "explanation": "The 3Rs stand for Reduce, Reuse, and Recycle.",
+          "commonMisconception": "Replacing Reuse with 'Remove' or 'Throw'."
+        },
+        {
+          "id": "exp-g3-env-u10-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "Where on a Kenyan school farm or compound should learners put vegetable peelings and dry leaves so they turn into manure?",
+          "correctAnswer": "Compost pit",
+          "explanation": "A compost pit holds organic waste so it breaks down into rich manure for crops.",
+          "commonMisconception": "Burning dry leaves and food scraps instead of composting them."
+        },
+        {
+          "id": "exp-g3-env-u10-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "Match each waste action with the matching 3R practice.",
+          "matchingPairs": [
+            {
+              "left": "Using a cloth kiondo instead of new plastic bags",
+              "right": "Reduce"
+            },
+            {
+              "left": "Using a clean yoghurt tin to store pencils",
+              "right": "Reuse"
+            },
+            {
+              "left": "Sending old metal cans to a factory for new tins",
+              "right": "Recycle"
+            }
+          ],
+          "correctAnswer": "Using a cloth kiondo instead of new plastic bags -> Reduce; Using a clean yoghurt tin to store pencils -> Reuse; Sending old metal cans to a factory for new tins -> Recycle",
+          "explanation": "Carrying a cloth kiondo reduces waste, using a tin for pencils reuses it, and factory processing recycles metal.",
+          "commonMisconception": "Confusing reusing an intact container at home with factory recycling."
+        },
+        {
+          "id": "exp-g3-env-u10-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "Halima accidentally touches a hot sufuria lid and gets a mild burn on her finger. What is the safest first step?",
+          "options": [
+            "Hold the finger under cool clean running water",
+            "Rub soil and ash onto the burn",
+            "Wrap the burn tightly with dirty paper",
+            "Ignore it and keep touching the hot lid"
+          ],
+          "correctAnswer": "Hold the finger under cool clean running water",
+          "explanation": "Cool clean running water calms a mild burn safely before an adult checks it.",
+          "commonMisconception": "Putting soil, toothpaste, or butter on a burn, which can cause infection."
+        },
+        {
+          "id": "exp-g3-env-u10-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "Why should a school never burn plastic waste in an open pit next to classrooms?",
+          "options": [
+            "Burning plastic makes harmful smoke that hurts lungs and pollutes air",
+            "Plastic turns into sweet compost when burned in fire",
+            "Burning plastic cleans the classroom windows automatically",
+            "Plastic makes the soil grow taller maize plants"
+          ],
+          "correctAnswer": "Burning plastic makes harmful smoke that hurts lungs and pollutes air",
+          "explanation": "Burning plastic releases toxic smoke that harms breathing and pollutes the school environment.",
+          "commonMisconception": "Thinking burning plastic makes it disappear harmlessly."
+        },
+        {
+          "id": "exp-g3-env-u10-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "On your walk home in Mombasa, an unfamiliar person offers you sweets and asks you to enter their car. What should you do?",
+          "options": [
+            "Say no firmly, walk away to a safe adult, and report it",
+            "Take the sweets quickly and get inside the car",
+            "Stand quietly beside the car door alone",
+            "Follow the stranger down an empty path"
+          ],
+          "correctAnswer": "Say no firmly, walk away to a safe adult, and report it",
+          "explanation": "Never accept gifts or rides from strangers; move quickly to a trusted adult like a teacher or parent.",
+          "commonMisconception": "Accepting sweets from strangers out of politeness."
+        },
+        {
+          "id": "exp-g3-env-u10-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u10-01",
+          "prompt": "After school clean-up in Kisumu, Grade 3 has sukuma wiki stalks, empty plastic jerrycans, and rusty nails. How should they manage all three safely?",
+          "options": [
+            "Put stalks in the compost pit, reuse or recycle clean jerrycans, and ask an adult to dispose of nails safely",
+            "Mix stalks, jerrycans, and rusty nails together in the shamba",
+            "Burn the jerrycans and leave the rusty nails on the playground",
+            "Throw everything into a nearby river"
+          ],
+          "correctAnswer": "Put stalks in the compost pit, reuse or recycle clean jerrycans, and ask an adult to dispose of nails safely",
+          "explanation": "Organic stalks compost cleanly, jerrycans fit the 3Rs, and sharp nails need careful adult handling to prevent injuries.",
+          "commonMisconception": "Dumping sharp metal or plastic into a garden or river."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-cr-u8",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u8-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Physical and Health Education",
+      "subStrandCode": "substrand-g3-cr-u8",
+      "subStrand": "Ball Handling and Traditional Kenyan Games",
+      "learningOutcome": "Demonstrate ball handling skills (catching with soft hands, chest pass, bounce pass, instep kicking, and controlled foot dribbling) using standard or improvised balls.",
+      "title": "Ball Handling Skills and Traditional Kenyan Games",
+      "introduction": "Playing ball games builds strong muscles, sharp eyes, and happy friendships. In Kenya, children enjoy both modern ball skills and lively traditional playground games. Today we will practice safe ball handling and fair play.",
+      "explanation": "When catching a ball, keep your eyes on it and catch with soft hands that bend slightly as the ball arrives. For a chest pass, hold the ball at chest level and push it straight to a partner. For a bounce pass, bounce the ball once on the ground between you and your teammate. When playing with your feet, kick using the wide inside part of your foot, called the instep, and dribble using gentle taps. You can practice with a leather ball or an improvised ball made from tied rags or banana fibres. Traditional Kenyan games like kati, kibe, bano, and bladder ball teach teamwork, honesty, and following rules.",
+      "workedExamples": [
+        {
+          "problem": "Baraka wants to pass a ball cleanly to his partner standing three metres away without kicking it high. Which two passes work best?",
+          "steps": [
+            "For a direct hand pass at chest height, use a chest pass.",
+            "To send the ball past a defender by bouncing it once, use a bounce pass.",
+            "Make sure the partner is looking and ready to catch with soft hands."
+          ],
+          "answer": "Chest pass or bounce pass"
+        },
+        {
+          "problem": "During a game of kati, the ball lightly touches Njeri's sleeve before hitting the ground. What does fair play ask Njeri to do?",
+          "steps": [
+            "Remember the rules of kati and the value of honesty.",
+            "Admit honestly that the ball touched her sleeve.",
+            "Step out cheerfully and cheer on the other players."
+          ],
+          "answer": "Admit honestly that the ball touched her and follow the game rules"
+        }
+      ],
+      "kenyanContext": "On school fields across Nakuru, Eldoret, and Mombasa, learners weave improvised balls from sisal string and play kati, kibe, and bano during break time.",
+      "guidedPractice": {
+        "title": "Partner Passing and Instep Dribble",
+        "instructions": "Stand three paces from a partner. Practice five chest passes and five bounce passes while catching with soft hands. Next, tap the ball gently around four cones using the inside of your foot.",
+        "expectedOutcome": "Learners control passes and dribble smoothly without losing balance or kicking wildly."
+      },
+      "independentPractice": {
+        "title": "Traditional Game Rules Card",
+        "instructions": "Pick one traditional Kenyan game such as kati, kibe, or bano. Draw a small picture of children playing it and write two rules that keep the game fair and safe.",
+        "expectedOutcome": "Learners explain rules and fair play values for a traditional Kenyan playground game."
+      },
+      "keyTakeaways": [
+        "Catch with soft hands, pass from the chest or with one bounce, and kick accurately with the instep.",
+        "Improvised balls made from safe local materials work well for skill practice.",
+        "Traditional games like kati, kibe, and bano require honesty, teamwork, and fair play."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u8-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "Which part of your foot gives the best control for an accurate short pass along the ground?",
+          "options": [
+            "The instep (inside of the foot)",
+            "The back heel only",
+            "The tip of the big toe",
+            "The top of the knee"
+          ],
+          "correctAnswer": "The instep (inside of the foot)",
+          "explanation": "The wide inside part of the foot, called the instep, guides the ball smoothly and accurately.",
+          "commonMisconception": "Kicking hard with the tip of the toe, which sends the ball in random directions."
+        },
+        {
+          "id": "exp-g3-cr-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "Which traditional Kenyan game uses small round marbles or pebbles rolled toward a target hole?",
+          "options": [
+            "Bano",
+            "Swimming",
+            "Chess",
+            "Skipping rope"
+          ],
+          "correctAnswer": "Bano",
+          "explanation": "Bano is a popular traditional Kenyan game played with marbles aimed into small holes or at other marbles.",
+          "commonMisconception": "Confusing bano (marbles) with dodging ball games like kati."
+        },
+        {
+          "id": "exp-g3-cr-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "True or False: Catching a ball with soft hands helps stop the ball from bouncing away.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Relaxed fingers and slightly bent elbows absorb the ball's force so it stays safely in your hands.",
+          "commonMisconception": "Stiffening arms and palms straight out, which makes the ball bounce off."
+        },
+        {
+          "id": "exp-g3-cr-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "Fill in the pass name: When you push a ball straight from your chest to a teammate, you are doing a _____ pass.",
+          "correctAnswer": "chest",
+          "explanation": "A chest pass starts at chest level and travels directly to your teammate's hands.",
+          "commonMisconception": "Calling a straight chest-level pass a kick or a bounce pass."
+        },
+        {
+          "id": "exp-g3-cr-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "Name one safe local material Kenyan children use to make an improvised ball for playground practice.",
+          "correctAnswer": "Banana fibres",
+          "explanation": "Banana fibres (or old clean rags tied with sisal string) can be wrapped tightly into a safe improvised ball.",
+          "commonMisconception": "Using heavy stones or broken glass inside an improvised ball."
+        },
+        {
+          "id": "exp-g3-cr-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "Match each ball skill with how a learner performs it correctly.",
+          "matchingPairs": [
+            {
+              "left": "Bounce pass",
+              "right": "Ball bounces once on the ground to a partner"
+            },
+            {
+              "left": "Foot dribbling",
+              "right": "Gentle taps with the feet while moving forward"
+            },
+            {
+              "left": "Soft hands catch",
+              "right": "Relaxed fingers pull in slightly as the ball arrives"
+            }
+          ],
+          "correctAnswer": "Bounce pass -> Ball bounces once on the ground to a partner; Foot dribbling -> Gentle taps with the feet while moving forward; Soft hands catch -> Relaxed fingers pull in slightly as the ball arrives",
+          "explanation": "Each skill relies on controlled movement: one bounce for a bounce pass, gentle taps for dribbling, and relaxed hands for catching.",
+          "commonMisconception": "Confusing dribbling with kicking the ball as far away as possible."
+        },
+        {
+          "id": "exp-g3-cr-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "Kiprop is dribbling a ball down the field in Eldoret, but the ball keeps rolling far ahead of him. How should he fix his dribbling?",
+          "options": [
+            "Use lighter, closer taps with the inside of his foot",
+            "Kick the ball with maximum power every step",
+            "Close his eyes while running down the field",
+            "Pick up the ball and run holding it"
+          ],
+          "correctAnswer": "Use lighter, closer taps with the inside of his foot",
+          "explanation": "Controlled dribbling needs gentle taps so the ball stays close to your feet at all times.",
+          "commonMisconception": "Thinking faster dribbling means kicking the ball as hard as possible."
+        },
+        {
+          "id": "exp-g3-cr-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "Why is it unsafe to stuff sharp stones inside an improvised ball made from paper and string?",
+          "options": [
+            "A heavy stone can injure a player's toes, legs, or face during play",
+            "Stones make the ball bounce too high over the school roof",
+            "Stones make the ball completely invisible on grass",
+            "Paper and string dissolve when touching a stone"
+          ],
+          "correctAnswer": "A heavy stone can injure a player's toes, legs, or face during play",
+          "explanation": "Improvised balls must use soft, light materials like rags or banana fibres so nobody gets hurt when kicking or catching.",
+          "commonMisconception": "Adding stones to make an improvised ball heavier without thinking about injury."
+        },
+        {
+          "id": "exp-g3-cr-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "A tall player stands directly between Faith and her teammate during a passing drill. Which hand pass goes around or under the blocker best?",
+          "options": [
+            "A quick bounce pass to the side of the blocker",
+            "Rolling a heavy rock across the pitch",
+            "Throwing the ball straight into the blocker's face",
+            "Turning away and dropping the ball"
+          ],
+          "correctAnswer": "A quick bounce pass to the side of the blocker",
+          "explanation": "A low bounce pass angled past the blocker lets your teammate catch the ball safely on the bounce.",
+          "commonMisconception": "Throwing the ball directly at the blocker instead of passing around them."
+        },
+        {
+          "id": "exp-g3-cr-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u8-01",
+          "prompt": "In a game of kibe at break time in Nairobi, Mutiso tags a teammate, and the teammate says he was tagged fairly. How do both show good sportsmanship?",
+          "options": [
+            "They follow the rules honestly, smile, and keep the game friendly",
+            "They shout and argue until the teacher stops the game",
+            "They hide the ball so nobody else can play",
+            "They push each other off the playground"
+          ],
+          "correctAnswer": "They follow the rules honestly, smile, and keep the game friendly",
+          "explanation": "Traditional Kenyan games like kibe and kati are fun when everyone plays honestly and treats teammates with respect.",
+          "commonMisconception": "Thinking winning by arguing is better than playing fairly."
+        }
+      ]
+    }
+  ]
+}

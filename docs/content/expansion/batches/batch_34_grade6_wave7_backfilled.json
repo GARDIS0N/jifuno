@@ -1,0 +1,1134 @@
+{
+  "batchId": "batch-34-grade6-wave7-backfilled",
+  "batchTitle": "Batch 34: Grade 6 Wave 7 Core & Expansion (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:10:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u7",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u7",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement, Travel and Financial Literacy",
+      "subStrandCode": "substrand-g6-math-u7",
+      "subStrand": "Volume, Capacity, Mass & Density Conversions",
+      "learningOutcome": "Calculate the volume of cubes and cuboids, convert between metric units of volume, capacity, and mass (cm³, m³, ml, litres, g, kg, tonnes), calculate density from mass and volume, and solve practical packaging and haulage problems.",
+      "title": "Volume, Capacity, Mass & Density Conversions",
+      "introduction": "From sizing rectangular school water tanks in Kitui to weighing bags of maize onto Mombasa-bound haulage trucks and measuring cooking oil in local shops, Kenyan daily life depends on accurate three-dimensional measurement. Understanding how volume, capacity, mass, and density connect lets you convert metric units effortlessly and solve real packaging problems. In this lesson, you will compute cuboid volumes, interconvert capacity and mass units, and calculate density.",
+      "explanation": "Volume measures the amount of three-dimensional space occupied by a solid or enclosed inside a container, recorded in cubic centimetres (cm³) or cubic metres (m³). For a cuboid of length l, width w, and height h, Volume = l × w × h (and for a cube of side s, Volume = s × s × s). Capacity measures the liquid a container can hold, usually in millilitres (ml) or litres (l). Volume and capacity link directly through standard metric equivalences: 1 litre = 1,000 ml, 1 litre = 1,000 cm³ (so 1 ml = 1 cm³), and 1 cubic metre (1 m³) = 1,000 litres. For mass, standard metric conversions move in steps of 1,000: 1 kilogram (kg) = 1,000 grams (g), and 1 tonne = 1,000 kg. To convert from a larger unit to a smaller unit (such as kg to g, litres to ml, or m³ to litres), multiply by 1,000; to convert from a smaller unit to a larger unit (such as kg to tonnes), divide by 1,000. Finally, density compares how much mass is packed into each unit of volume: Density = Mass ÷ Volume. If mass is measured in grams (g) and volume in cm³, density is expressed in g/cm³.",
+      "workedExamples": [
+        {
+          "problem": "A rectangular carton in a Naivasha supermarket measures 12 cm long, 5 cm wide, and 4 cm high. Find its volume in cm³, and state how many millilitres of juice it would hold if filled completely.",
+          "steps": [
+            "Apply the cuboid volume formula: Volume = length × width × height = 12 × 5 × 4.",
+            "Multiply step by step: 12 × 5 = 60, then 60 × 4 = 240 cm³.",
+            "Use the equivalence 1 cm³ = 1 ml: 240 cm³ = 240 ml."
+          ],
+          "answer": "240 cm³ (which equals 240 ml)"
+        },
+        {
+          "problem": "A metallic sculpture block has a mass of 2,700 g and a volume of 900 cm³. Calculate its density in g/cm³, and convert its mass into kilograms.",
+          "steps": [
+            "Apply the density formula: Density = Mass ÷ Volume = 2,700 g ÷ 900 cm³ = 3 g/cm³.",
+            "Convert mass from grams to kilograms by dividing by 1,000: 2,700 ÷ 1,000 = 2.7 kg."
+          ],
+          "answer": "Density = 3 g/cm³; Mass = 2.7 kg"
+        }
+      ],
+      "kenyanContext": "Across Kenya, grain millers pack 2 kg and 50 kg sacks of unga weighed in tonnes on weighbridges along the Northern Corridor, dairy cooperatives measure milk in litres and millilitres, and rural schools build masonry water tanks sized in cubic metres to harvest rainwater.",
+      "guidedPractice": {
+        "title": "Carton Volume & Metric Conversion Workbench",
+        "instructions": "Work in pairs with a ruler and empty rectangular juice or soap cartons. Measure length, width, and height to the nearest centimetre, calculate volume (l × w × h), then convert 3.5 kg to grams, 4.2 litres to millilitres, and 2,500 kg to tonnes.",
+        "expectedOutcome": "Learners accurately compute cuboid volumes and convert 3.5 kg = 3,500 g, 4.2 litres = 4,200 ml, and 2,500 kg = 2.5 tonnes."
+      },
+      "independentPractice": {
+        "title": "Tank Capacity, Packaging & Density Problem Set",
+        "instructions": "Solve independently: (a) Find the capacity in litres of a rectangular tank measuring 6 m by 4 m by 3 m. (b) How many 250 g packets can be packed from 2.5 kg of tea leaves? (c) Calculate the density of a stone block of mass 1,800 g and volume 900 cm³.",
+        "expectedOutcome": "Learners correctly determine 72,000 litres, 10 packets, and 2 g/cm³ with clear unit steps."
+      },
+      "keyTakeaways": [
+        "Cuboid volume is l × w × h, and capacity links directly to volume via 1 litre = 1,000 cm³ = 1,000 ml and 1 m³ = 1,000 litres.",
+        "Mass conversions use factors of 1,000: 1 kg = 1,000 g and 1 tonne = 1,000 kg.",
+        "Density equals Mass divided by Volume (Density = Mass ÷ Volume), commonly measured in g/cm³."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u7",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U7-LO1",
+          "prompt": "A rectangular spice box measures 6 cm long, 5 cm wide, and 4 cm high. What is its volume?",
+          "options": [
+            "120 cm³",
+            "15 cm³",
+            "60 cm³",
+            "240 cm³"
+          ],
+          "correctAnswer": "120 cm³",
+          "explanation": "Volume of a cuboid = length × width × height = 6 × 5 × 4 = 30 × 4 = 120 cm³.",
+          "commonMisconception": "Adding the three dimensions (6 + 5 + 4 = 15) instead of multiplying them."
+        },
+        {
+          "id": "exp-g6-math-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U7-LO2",
+          "prompt": "A packet of dry beans weighs 3.5 kg. Express this mass in grams.",
+          "options": [
+            "3,500 g",
+            "350 g",
+            "35,000 g",
+            "305 g"
+          ],
+          "correctAnswer": "3,500 g",
+          "explanation": "Since 1 kg = 1,000 g, multiply by 1,000: 3.5 × 1,000 = 3,500 g.",
+          "commonMisconception": "Multiplying by 100 instead of 1,000 and writing 350 g."
+        },
+        {
+          "id": "exp-g6-math-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U7-LO2",
+          "prompt": "True or False: One cubic metre (1 m³) of space has a liquid capacity of 1,000 litres, and 1 litre equals 1,000 cm³.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Standard metric capacity defines 1 litre = 1,000 cm³, and 1 m³ = 1,000,000 cm³ = 1,000 litres.",
+          "commonMisconception": "Thinking 1 m³ holds only 100 litres or 1,000 cm³."
+        },
+        {
+          "id": "exp-g6-math-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U7-LO2",
+          "prompt": "A jerrycan holds 4.2 litres of fresh milk. Expressed in millilitres, this capacity is ____ (include ml).",
+          "correctAnswer": "4,200 ml",
+          "explanation": "Since 1 litre = 1,000 ml, 4.2 × 1,000 = 4,200 ml.",
+          "commonMisconception": "Shifting the decimal point only two places to get 420 ml."
+        },
+        {
+          "id": "exp-g6-math-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U7-LO2",
+          "prompt": "A pickup truck at Eldoret market carries 2,500 kg of potatoes. Convert this load into tonnes (include tonnes).",
+          "correctAnswer": "2.5 tonnes",
+          "explanation": "Because 1 tonne = 1,000 kg, divide 2,500 by 1,000: 2,500 ÷ 1,000 = 2.5 tonnes.",
+          "commonMisconception": "Dividing by 100 instead of 1,000 and writing 25 tonnes."
+        },
+        {
+          "id": "exp-g6-math-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U7-LO2",
+          "prompt": "Link each benchmark metric unit (1 kg, 1 tonne, and 1 litre) to its equivalent thousand-fold subunit used in Kenyan packaging and transport.",
+          "matchingPairs": [
+            {
+              "left": "1 kg",
+              "right": "1,000 g"
+            },
+            {
+              "left": "1 tonne",
+              "right": "1,000 kg"
+            },
+            {
+              "left": "1 litre",
+              "right": "1,000 ml"
+            }
+          ],
+          "correctAnswer": "1 kg -> 1,000 g; 1 tonne -> 1,000 kg; 1 litre -> 1,000 ml",
+          "explanation": "In the metric system, 1 kilogram equals 1,000 grams, 1 tonne equals 1,000 kilograms, and 1 litre equals 1,000 millilitres.",
+          "commonMisconception": "Mixing up mass units (kg, g, tonnes) with liquid capacity units (litres, ml)."
+        },
+        {
+          "id": "exp-g6-math-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U7-LO1",
+          "prompt": "A rectangular laundry soap bar in Kisumu measures 10 cm long, 5 cm wide, and 4 cm thick. What is the volume of the soap bar?",
+          "options": [
+            "200 cm³",
+            "19 cm³",
+            "100 cm³",
+            "400 cm³"
+          ],
+          "correctAnswer": "200 cm³",
+          "explanation": "Volume = 10 × 5 × 4 = 50 × 4 = 200 cm³.",
+          "commonMisconception": "Computing only the base area (10 × 5 = 50) or adding the edges (10 + 5 + 4 = 19)."
+        },
+        {
+          "id": "exp-g6-math-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U7-LO3",
+          "prompt": "A shopkeeper in Kericho buys 2.5 kg of loose tea leaves and repacks all of it into smaller 250 g packets for retail sale. How many packets does she obtain?",
+          "options": [
+            "10 packets",
+            "100 packets",
+            "25 packets",
+            "4 packets"
+          ],
+          "correctAnswer": "10 packets",
+          "explanation": "First convert 2.5 kg to grams: 2.5 × 1,000 = 2,500 g. Then divide by packet size: 2,500 ÷ 250 = 10 packets.",
+          "commonMisconception": "Dividing 2.5 directly by 250 without converting kilograms into grams first."
+        },
+        {
+          "id": "exp-g6-math-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U7-LO3",
+          "prompt": "A primary school in Machakos constructs a rectangular rainwater storage tank measuring 6 m long, 4 m wide, and 3 m deep. How many litres of water can it hold when completely full?",
+          "options": [
+            "72,000 litres",
+            "72 litres",
+            "7,200 litres",
+            "720 litres"
+          ],
+          "correctAnswer": "72,000 litres",
+          "explanation": "Volume = 6 × 4 × 3 = 72 m³. Since 1 m³ = 1,000 litres, capacity = 72 × 1,000 = 72,000 litres.",
+          "commonMisconception": "Finding 72 m³ and forgetting to multiply by 1,000 to convert cubic metres into litres."
+        },
+        {
+          "id": "exp-g6-math-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U7-LO3",
+          "prompt": "During a Grade 6 science and maths investigation, a solid stone block has a mass of 1,800 g and a volume of 900 cm³. What is the density of the stone?",
+          "options": [
+            "2 g/cm³",
+            "0.5 g/cm³",
+            "900 g/cm³",
+            "2,700 g/cm³"
+          ],
+          "correctAnswer": "2 g/cm³",
+          "explanation": "Density = Mass ÷ Volume = 1,800 g ÷ 900 cm³ = 2 g/cm³.",
+          "commonMisconception": "Dividing volume by mass (900 ÷ 1,800 = 0.5) instead of mass by volume."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u6",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u6",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Listening and Speaking",
+      "subStrandCode": "substrand-g6-eng-u6",
+      "subStrand": "Transport, Road Safety, Highway Code & Prepositions of Movement",
+      "learningOutcome": "Engage in structured debates comparing transport modes, interpret Highway Code signs and pedestrian safety rules, apply travel phrasal verbs accurately, and use prepositions of movement, place, and direction in clear sentences.",
+      "title": "Transport, Road Safety, Highway Code & Prepositions of Movement",
+      "introduction": "Every morning across Kenya, learners walk along village paths, cross busy highways at zebra crossings, board matatus, or travel on the Madaraka Express Standard Gauge Railway (SGR). Speaking clearly about transport choices, obeying the Highway Code, and giving exact directions all depend on choosing the right prepositions of movement and travel phrasal verbs. In this lesson, you will explore road safety debates and master spatial prepositions.",
+      "explanation": "Kenya's transport network includes road transport (matatus, buses, boda bodas, and cargo trucks), rail transport (the SGR passenger and freight trains linking Mombasa, Voi, Nairobi, and Suswa), water transport, and air travel. In structured debates comparing SGR rail freight with road haulage, strong speakers state clear claims backed by evidence—for example, rail haulage reduces highway congestion, lowers road wear, and handles bulk containers safely, whereas trucks offer flexible door-to-door delivery to farms and shops. Regardless of transport mode, the Highway Code protects every road user: pedestrians must use footbridges or zebra crossings, look right, left, and right again before crossing, wear bright or reflective clothing at dusk, and walk facing oncoming traffic if there is no footpath. Passengers must fasten seatbelts, cyclists and boda boda riders must wear helmets and reflective vests, and drivers must obey traffic lights (red = stop, amber = prepare to stop, green = proceed only when the junction is clear). Grammatically, prepositions of movement show direction along a path: 'across' means moving from one side to the other ('walk across the zebra crossing'); 'through' means entering and passing inside to exit the other side ('the train sped through the tunnel'); 'along' means following the length of a road, river, or rail line ('walk along the footpath'); 'into' shows movement from outside to inside ('step into the taxi'); 'onto' shows movement onto a raised surface ('climb onto the railway platform'); and 'over' shows passing above something ('walk over the footbridge'). Travel phrasal verbs also follow fixed patterns: we 'get on' or 'get off' a bus or train, 'get into' or 'get out of' a car or taxi, 'set off' to begin a journey, and 'pull over' when a vehicle stops safely at the roadside.",
+      "workedExamples": [
+        {
+          "problem": "Choose the accurate preposition of movement for each sentence: (a) 'The SGR freight train passed ____ the Tsavo underpass.' (b) 'Learners walked ____ the paved footpath beside the highway.'",
+          "steps": [
+            "In (a), the train enters an enclosed passage and comes out the other side, which requires 'through'.",
+            "In (b), the learners follow the length of the path parallel to the road, which requires 'along'."
+          ],
+          "answer": "(a) through; (b) along"
+        },
+        {
+          "problem": "Select the correct travel phrasal verb: 'We waited for the school bus to come to a complete halt before we ____ it.' ('got on' / 'got into')",
+          "steps": [
+            "Check the vehicle type: a bus is a large public vehicle you can stand and walk inside.",
+            "Standard English uses 'get on / get off' for buses, trains, and planes, and 'get into / get out of' for smaller cars and taxis."
+          ],
+          "answer": "got on"
+        }
+      ],
+      "kenyanContext": "Along Kenya's busy Mombasa–Nairobi highway, Thika Superhighway, and county feeder roads, NTSA road safety campaigns remind pedestrians to use footbridges and zebra crossings, encourage boda boda riders to wear helmets and reflective jackets, and promote SGR freight haulage to reduce heavy truck accidents.",
+      "guidedPractice": {
+        "title": "SGR vs Road Haulage Mini-Debate & Direction Mapping",
+        "instructions": "In groups of four, hold a three-minute structured debate on the motion: 'Shifting heavy cargo from road trucks to the SGR improves national road safety.' Use at least three prepositions of movement (across, through, along, over) and two travel phrasal verbs (set off, get off) in your speeches.",
+        "expectedOutcome": "Learners present balanced arguments supported by safety and logistics evidence while using prepositions of movement and phrasal verbs accurately."
+      },
+      "independentPractice": {
+        "title": "Highway Code Safety Advisory Leaflet",
+        "instructions": "Write five clear road safety instructions for younger pupils walking to school. Include the prepositions 'across', 'along', and 'over', plus one rule about traffic lights and one rule about boarding vehicles safely.",
+        "expectedOutcome": "Learners produce clear imperative safety rules with accurate prepositions of movement and Highway Code facts."
+      },
+      "keyTakeaways": [
+        "The Highway Code requires pedestrians to cross at zebra crossings or footbridges, look right-left-right, and walk facing oncoming traffic where there is no pavement.",
+        "Prepositions of movement express exact paths: 'across' (side to side), 'through' (inside an enclosed space), 'along' (following a line), and 'over' (above).",
+        "Use 'get on / get off' for buses and trains, 'get into / get out of' for cars and taxis, and 'set off' to mean starting a journey."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u6",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U6-LO1",
+          "prompt": "According to the Highway Code, what must a pedestrian do immediately before stepping onto a zebra crossing?",
+          "options": [
+            "Stop at the kerb, look right, left, and right again, and wait until approaching vehicles halt completely.",
+            "Run across quickly while waving at drivers without checking the opposite lane.",
+            "Put on headphones so traffic noise does not distract them while crossing.",
+            "Step straight onto the road because cars are expected to swerve around pedestrians."
+          ],
+          "correctAnswer": "Stop at the kerb, look right, left, and right again, and wait until approaching vehicles halt completely.",
+          "explanation": "Even at a zebra crossing, pedestrians must stop at the kerb, check traffic in both directions (right, left, right on left-hand-drive roads), and confirm vehicles have stopped before crossing.",
+          "commonMisconception": "Assuming a zebra crossing guarantees drivers will always stop without checking oncoming vehicles first."
+        },
+        {
+          "id": "exp-g6-eng-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U6-LO2",
+          "prompt": "Choose the correct preposition of movement: 'The Madaraka Express train glided smoothly ____ the long concrete tunnel beneath the hill.'",
+          "options": [
+            "through",
+            "across",
+            "onto",
+            "between"
+          ],
+          "correctAnswer": "through",
+          "explanation": "'Through' describes movement into one end of an enclosed space (such as a tunnel) and out the other side.",
+          "commonMisconception": "Using 'across' for enclosed three-dimensional passages instead of flat open surfaces."
+        },
+        {
+          "id": "exp-g6-eng-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U6-LO1",
+          "prompt": "True or False: When walking beside a rural road that has no pavement or footpath, pedestrians should walk on the right-hand side facing oncoming traffic.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Walking facing oncoming traffic lets pedestrians see approaching vehicles early and step safely onto the verge if needed.",
+          "commonMisconception": "Walking with your back to approaching vehicles in the same direction as the traffic lane."
+        },
+        {
+          "id": "exp-g6-eng-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U6-LO2",
+          "prompt": "Complete the safety instruction with the exact preposition of movement: 'Always wait for the green pedestrian signal before walking ____ the road from one side to the other.'",
+          "correctAnswer": "across",
+          "explanation": "'Across' expresses movement from one side of a flat surface or road to the opposite side.",
+          "commonMisconception": "Writing 'along' (which means moving parallel beside the road) instead of 'across'."
+        },
+        {
+          "id": "exp-g6-eng-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U6-LO2",
+          "prompt": "Write the two-word travel phrasal verb that means 'to begin a journey', as used in: 'The Nairobi-bound bus will ____ at dawn.'",
+          "correctAnswer": "set off",
+          "explanation": "'Set off' is the standard travel phrasal verb meaning to start or depart on a journey.",
+          "commonMisconception": "Writing 'pull over' (which means stopping at the roadside) instead of 'set off'."
+        },
+        {
+          "id": "exp-g6-eng-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U6-LO2",
+          "prompt": "Connect each preposition of movement (Across, Through, and Along) with the exact spatial pathway it describes during travel.",
+          "matchingPairs": [
+            {
+              "left": "Across",
+              "right": "From one side of a surface to the other"
+            },
+            {
+              "left": "Through",
+              "right": "Inside an enclosed space from entry to exit"
+            },
+            {
+              "left": "Along",
+              "right": "Following the length of a road or path"
+            }
+          ],
+          "correctAnswer": "Across -> From one side of a surface to the other; Through -> Inside an enclosed space from entry to exit; Along -> Following the length of a road or path",
+          "explanation": "'Across' spans side-to-side, 'through' penetrates an enclosed passage, and 'along' follows a linear route.",
+          "commonMisconception": "Confusing 'across' (crossing a road) with 'along' (walking beside the length of a road)."
+        },
+        {
+          "id": "exp-g6-eng-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U6-LO2",
+          "prompt": "Which sentence uses BOTH a travel phrasal verb and a preposition of movement correctly?",
+          "options": [
+            "Wanjiku got on the Madaraka Express train at Syokimau and walked into Coach 4.",
+            "Wanjiku got into the Madaraka Express train at Syokimau and walked along Coach 4's seat.",
+            "Wanjiku got on her father's saloon car and drove across the narrow railway tunnel.",
+            "Wanjiku got off the small taxi and walked through the top of the footbridge."
+          ],
+          "correctAnswer": "Wanjiku got on the Madaraka Express train at Syokimau and walked into Coach 4.",
+          "explanation": "'Get on' is correct for a train, and 'walk into' accurately shows movement from outside the carriage to the inside.",
+          "commonMisconception": "Using 'get on' for private saloon cars or 'across' for enclosed tunnels."
+        },
+        {
+          "id": "exp-g6-eng-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U6-LO1",
+          "prompt": "During a class debate on transport infrastructure in Kenya, which statement gives the strongest balanced argument comparing SGR rail freight with road haulage?",
+          "options": [
+            "Heavy SGR freight trains move bulk containers safely off congested highways, whereas road trucks remain essential for flexible last-mile delivery to rural markets.",
+            "Road haulage should be banned completely because SGR tracks already reach every village shop and farm gate.",
+            "SGR trains travel much slower than pedestrians and cannot carry heavy cargo between Mombasa and Nairobi.",
+            "Heavy trucks never cause traffic delays or road damage, so building railways brings zero transport benefits."
+          ],
+          "correctAnswer": "Heavy SGR freight trains move bulk containers safely off congested highways, whereas road trucks remain essential for flexible last-mile delivery to rural markets.",
+          "explanation": "Effective debate reasoning recognises the complementary strengths of both systems: SGR for high-capacity, safer trunk haulage and trucks for flexible local distribution.",
+          "commonMisconception": "Assuming one transport mode must be 100% superior in every situation instead of weighing trunk capacity against last-mile flexibility."
+        },
+        {
+          "id": "exp-g6-eng-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U6-LO2",
+          "prompt": "Edit this flawed direction from a tour guide's note: 'Walk across the pavement beside Moi Avenue, climb through the footbridge, and get in the yellow bus at the terminal.'",
+          "options": [
+            "Walk along the pavement beside Moi Avenue, climb over the footbridge, and get on the yellow bus at the terminal.",
+            "Walk into the pavement beside Moi Avenue, climb across the footbridge, and get into the yellow bus at the terminal.",
+            "Walk through the pavement beside Moi Avenue, climb along the footbridge, and get out of the yellow bus at the terminal.",
+            "Walk over the pavement beside Moi Avenue, climb into the footbridge, and get off the yellow bus at the terminal."
+          ],
+          "correctAnswer": "Walk along the pavement beside Moi Avenue, climb over the footbridge, and get on the yellow bus at the terminal.",
+          "explanation": "You follow 'along' a pavement, cross 'over' a footbridge, and board ('get on') a bus.",
+          "commonMisconception": "Using 'across' instead of 'along' for pavements and 'get in' instead of 'get on' for buses."
+        },
+        {
+          "id": "exp-g6-eng-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U6-LO1",
+          "prompt": "A Grade 6 pupil is returning home at dusk in heavy rain when a matatu slows down slightly in the middle of a busy roundabout instead of pulling over at the designated bus stage. What is the safest decision?",
+          "options": [
+            "Stay seated with the seatbelt fastened and politely ask the conductor to let passengers get off only when the matatu pulls over safely at the designated stage.",
+            "Jump out quickly while the vehicle is still rolling so you do not miss your turning.",
+            "Open the door inside the roundabout and run blindly across the wet traffic lanes.",
+            "Unbuckle your seatbelt early and stand on the step while the driver accelerates through the junction."
+          ],
+          "correctAnswer": "Stay seated with the seatbelt fastened and politely ask the conductor to let passengers get off only when the matatu pulls over safely at the designated stage.",
+          "explanation": "Alighting in moving traffic or inside a roundabout on a wet evening creates extreme collision risk; passengers must wait until the vehicle pulls over completely at a safe stage.",
+          "commonMisconception": "Thinking it is safe to alight from a slowing vehicle anywhere before it stops at a designated stage."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u6",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u6",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g6-kisw-u6",
+      "subStrand": "Usalama Barabarani, Usafiri wa SGR & Mnyambuliko wa Vitenzi",
+      "learningOutcome": "Kueleza sheria za usalama barabarani na manufaa ya usafiri wa reli ya kisasa (SGR), na kunyambua vitenzi kwa usahihi katika kauli za kutenda, kutendwa, kutendea, kutendesha, kutendana na kutendeka.",
+      "title": "Usalama Barabarani, Usafiri wa SGR & Mnyambuliko wa Vitenzi",
+      "introduction": "Kila siku katika miji na vijiji vya Kenya, wanafunzi huvuka barabara zenye shughuli nyingi, abiria hufunga mikanda ndani ya matatu, na wasafiri wengi hupanda treni ya kisasa ya Madaraka Express (SGR) kati ya Mombasa na Nairobi. Tunaposimulia vitendo vya safari na usalama barabarani, vitenzi hubadilika kimaumbo kulingana na anayefanya au anayefanyiwa kitendo. Katika somo hili, tutajifunza sheria za usalama barabarani, usafiri wa SGR, na mnyambuliko wa vitenzi.",
+      "explanation": "Usalama barabarani unahitaji ushirikiano wa kila mtumiaji wa barabara. Watembea kwa miguu wanapaswa kutumia kivukio cha punda milia (zebra crossing) au daraja la juu, kutazama kulia, kushoto na kulia tena kabla ya kuvuka, na kutotumia simu wala vifaa vya masikioni wanapovuka. Taa za trafiki huongoza magari na watembea kwa miguu: nyekundu humaanisha simama, manjano huashiria jiandae au subiri, na kijani humaanisha endelea baada ya kuhakikisha njia iko salama. Ndani ya magari, abiria wote lazima wafunge mikanda ya usalama, na waendesha pikipiki (bodaboda) pamoja na abiria wao wavae kofia ngumu (helmet) na jaketi zenye mng'ao usiku. Usafiri wa reli ya kisasa ya SGR (Madaraka Express) huleta manufaa makubwa kama usafiri wa haraka na wa uhakika kwa wakati, kupunguza msongamano wa malori makubwa barabarani, kupunguza ajali, na kusafirisha abiria na makontena mengi kwa gharama nafuu. Kisarufi, mnyambuliko wa vitenzi ni kubadilisha mzizi wa kitenzi kwa kuongeza viambishi tamati ili kuunda kauli mbalimbali: (1) Kauli ya Kutenda ni kitenzi cha msingi ('vuka', 'funga', 'safiri'). (2) Kauli ya Kutendwa (-wa/-liwa/-lewa) huonyesha kitendo kimefanyiwa nomino ('Mkanda ulifungwa na abiria'). (3) Kauli ya Kutendea (-ia/-ea/-lia/-lea) huonyesha kufanya jambo kwa niaba ya au kuelekea mtu ('Askari aliwavukia wazee barabara' au 'Dereva alitufungulia mlango'). (4) Kauli ya Kutendesha (-isha/-esha/-za) huonyesha kusababisha au kuwezesha kitendo ('Treni ya SGR husafirisha abiria na mizigo'; 'Askari aliwavukisha wanafunzi'). (5) Kauli ya Kutendana (-ana) huonyesha kutendeana pamoja ('Madereva wanapaswa kuheshimiana barabarani'). (6) Kauli ya Kutendeka (-ika/-eka) huonyesha uwezekano au hali ya jambo kutimia ('Barabara iliyokarabatiwa inapitika kwa urahisi').",
+      "workedExamples": [
+        {
+          "problem": "Nyambua kitenzi 'safiri' katika kauli za kutendesha, kutendea, na kutendeka ukitoa mfano mmoja wa sentensi ya usafiri kwa kila kauli.",
+          "steps": [
+            "Kauli ya kutendesha (kusababisha safari): 'safirisha' -> 'Treni ya SGR husafirisha maelfu ya abiria kila wiki.'",
+            "Kauli ya kutendea (kusafiri kwa niaba ya au kwenda kwa): 'safiria' -> 'Amina alisafiria treni ya asubuhi kwenda Voi.'",
+            "Kauli ya kutendeka (hali ya kuweza kusafiriwa): 'safirika' -> 'Reli mpya inasafirika kwa utulivu na usalama.'"
+          ],
+          "answer": "Kutendesha: safirisha; Kutendea: safiria; Kutendeka: safirika"
+        },
+        {
+          "problem": "Eleza maana ya rangi tatu za taa za trafiki (nyekundu, manjano, kijani) na utunge sentensi moja ukitumia kauli ya kutendwa ya kitenzi 'zingatia'.",
+          "steps": [
+            "Taa nyekundu = simama kabisa; taa ya manjano = jiandae kusimama au kuondoka kwa tahadhari; taa ya kijani = endelea safari ikiwa njia iko wazi.",
+            "Badilisha 'zingatia' kuwa kauli ya kutendwa ('zingatiwa'): 'Sheria zote za trafiki zilizingatiwa na dereva wa basi.'"
+          ],
+          "answer": "Nyekundu (simama), Manjano (subiri/jiandae), Kijani (endelea kwa tahadhari); Sentensi: Sheria zote za trafiki zilizingatiwa na dereva wa basi."
+        }
+      ],
+      "kenyanContext": "Nchini Kenya, vituo vya SGR kama Mombasa Terminus (Miritini), Voi, Mtito Andei na Nairobi Terminus (Syokimau) vinafuata utaratibu mkali wa ukaguzi na usalama, huku Mamlaka ya Usalama Barabarani (NTSA) ikihimiza matumizi ya kivukio cha punda milia, mikanda ya usalama na kofia ngumu kote nchini.",
+      "guidedPractice": {
+        "title": "Warsha ya Mnyambuliko wa Vitenzi vya Safari",
+        "instructions": "Katika vikundi vya wanafunzi watatu, chukueni vitenzi 'vuka', 'funga' na 'soma' na kuvinyambua katika kauli za kutendwa, kutendea, kutendesha, kutendana na kutendeka. Kisha fanyeni igizo fupi la askari wa trafiki akiwavukisha wanafunzi salama kwenye kivukio cha punda milia.",
+        "expectedOutcome": "Wanafunzi wananyambua vitenzi kwa usahihi na kueleza maana ya kila kauli katika muktadha wa usalama barabarani."
+      },
+      "independentPractice": {
+        "title": "Insha Fupi ya Usalama Barabarani na SGR",
+        "instructions": "Andika aya moja yenye sentensi tano ukieleza faida mbili za usafiri wa SGR na sheria tatu za usalama barabarani. Tumia angalau kauli tatu tofauti za mnyambuliko (kama 'husafirisha', 'hufungwa', 'hupitika', au 'huheshimiana').",
+        "expectedOutcome": "Mwanafunzi anaandika aya iliyoandikwa kwa Kiswahili fasaha yenye hoja sahihi za usalama na mnyambuliko uliokubalika."
+      },
+      "keyTakeaways": [
+        "Sheria kuu za usalama barabarani ni kutumia kivukio cha punda milia, kuheshimu taa za trafiki, kufunga mkanda wa usalama na kuvaa kofia ngumu kwenye pikipiki.",
+        "Usafiri wa SGR (Madaraka Express) huokoa muda, hupunguza msongamano wa malori barabarani, na huimarisha usalama wa abiria na mizigo.",
+        "Kauli za mnyambuliko hubadilisha maana ya kitenzi: kutendwa (-wa), kutendea (-ia/-ea), kutendesha (-isha/-esha), kutendana (-ana), na kutendeka (-ika/-eka)."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u6",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U6-LO1",
+          "prompt": "Taa ya trafiki inapowaka rangi nyekundu makutano ya barabara, dereva anapaswa kufanya nini?",
+          "options": [
+            "Kusimama kabisa nyuma ya mstari mweupe hadi taa ya kijani iwake",
+            "Kuongeza mwendo kasi ili apite kabla ya magari mengine kuingia",
+            "Kupiga honi mfululizo na kuvuka haraka bila kusubiri",
+            "Kugeuza gari upande wa watembea kwa miguu na kuendelea"
+          ],
+          "correctAnswer": "Kusimama kabisa nyuma ya mstari mweupe hadi taa ya kijani iwake",
+          "explanation": "Katika mfumo wa taa za trafiki, rangi nyekundu ni amri ya kusimama kabisa ili kuzuia migongano makutanoni.",
+          "commonMisconception": "Kudhani taa nyekundu inamaanisha kupunguza mwendo tu badala ya kusimama kabisa."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U6-LO2",
+          "prompt": "Katika sentensi 'Treni ya Madaraka Express husafirisha abiria wengi kila siku', kitenzi 'husafirisha' kiko katika kauli gani?",
+          "options": [
+            "Kauli ya kutendesha",
+            "Kauli ya kutendwa",
+            "Kauli ya kutendana",
+            "Kauli ya kutendeka"
+          ],
+          "correctAnswer": "Kauli ya kutendesha",
+          "explanation": "Kiambishi tamati '-isha' katika 'husafirisha' kinaonyesha kauli ya kutendesha—yaani treni inasababisha au kuwezesha abiria wasafiri.",
+          "commonMisconception": "Kuchanganya kauli ya kutendesha (-isha) na kauli ya kutendea (-ia)."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U6-LO2",
+          "prompt": "Kweli au Si kweli: Kauli ya kutendana huundwa kwa kuongeza kiambishi tamati '-ana' ili kuonyesha wahusika wanafanyiana kitendo kwa pamoja.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Mfano ni vitenzi kama 'saidiana', 'heshimiana' na 'pendana' vinavyoonyesha tendo la pande mbili.",
+          "commonMisconception": "Kudhani kiambishi '-ana' hutumika kwa kauli ya kutendeka badala ya kutendana."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U6-LO2",
+          "prompt": "Nyambua kitenzi 'soma' katika kauli ya kutendeka (hali ya maandishi ya alama ya barabarani kuweza kusomwa kwa urahisi): 'Alama ile ya usalama ina____ vizuri hata kwa mbali.'",
+          "correctAnswer": "someka",
+          "explanation": "Mzizi 'som-' ukiongezewa kiishio cha kauli ya kutendeka '-eka' unakuwa 'someka' (inayoweza kusomwa).",
+          "commonMisconception": "Kuandika 'somwa' (kauli ya kutendwa) badala ya 'someka' (kauli ya kutendeka)."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U6-LO2",
+          "prompt": "Andika kitenzi 'funga' katika kauli ya kutendwa (kitendo cha kufanyiwa na abiria kwenye mkanda wa usalama).",
+          "correctAnswer": "fungwa",
+          "explanation": "Katika kauli ya kutendwa, kitenzi 'funga' hubadilika kuwa 'fungwa' (kwa mfano: 'Mkanda wa usalama ulifungwa vizuri').",
+          "commonMisconception": "Kuandika 'fungika' (kutendeka) au 'fungia' (kutendea) badala ya 'fungwa'."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U6-LO2",
+          "prompt": "Oanisha kila kauli ya mnyambuliko wa vitenzi (Kutendwa, Kutendea, na Kutendesha) na mfano wake mwafaka katika muktadha wa safari.",
+          "matchingPairs": [
+            {
+              "left": "Kutendwa",
+              "right": "Tiketi ilikaguliwa kituoni"
+            },
+            {
+              "left": "Kutendea",
+              "right": "Mhudumu alimfungulia mlango"
+            },
+            {
+              "left": "Kutendesha",
+              "right": "Askari aliwavukisha watoto"
+            }
+          ],
+          "correctAnswer": "Kutendwa -> Tiketi ilikaguliwa kituoni; Kutendea -> Mhudumu alimfungulia mlango; Kutendesha -> Askari aliwavukisha watoto",
+          "explanation": "'Ilikaguliwa' (-wa) ni kutendwa, 'alimfungulia' (-lia) ni kutendea (kwa ajili ya mtu), na 'aliwavukisha' (-isha) ni kutendesha.",
+          "commonMisconception": "Kuchanganya kauli ya kutendea (kufanyia mtu) na kauli ya kutendesha (kusababisha afanye)."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U6-LO1",
+          "prompt": "Kwa nini serikali na wasafiri nchini Kenya wanathamini usafiri wa treni ya SGR (Madaraka Express) kati ya Mombasa na Nairobi?",
+          "options": [
+            "Huwasafirisha abiria na mizigo kwa haraka na kwa wakati huku ikipunguza msongamano wa malori na ajali barabarani.",
+            "Huruka angani juu ya bahari na halihitaji vituo vya abiria wala tiketi.",
+            "Husimama kila mita mia moja ili kuchukua abiria katikati ya mbuga za wanyama.",
+            "Hutumia barabara kuu za matatu hivyo huongeza msongamano mjini Nairobi."
+          ],
+          "correctAnswer": "Huwasafirisha abiria na mizigo kwa haraka na kwa wakati huku ikipunguza msongamano wa malori na ajali barabarani.",
+          "explanation": "Reli ya SGR hupunguza mzigo wa malori kwenye barabara kuu, hufika kwa muda uliopangwa, na hutoa usafiri salama kwa idadi kubwa ya abiria.",
+          "commonMisconception": "Kudhani treni hutumia barabara za kawaida za magari au husimama kiholela njiani."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U6-LO2",
+          "prompt": "Chagua sentensi iliyotumia vitenzi viwili katika kauli ya kutendeka na kauli ya kutendana kwa usahihi wa kisarufi.",
+          "options": [
+            "Barabara hii inapitika kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimiana.",
+            "Barabara hii inapitwa kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimisha.",
+            "Barabara hii inapitia kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimiwa.",
+            "Barabara hii inapitisha kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimika."
+          ],
+          "correctAnswer": "Barabara hii inapitika kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimiana.",
+          "explanation": "'Inapitika' (-ika) iko katika kauli ya kutendeka (hali ya barabara kuweza kupitwa), na 'kuheshimiana' (-ana) iko katika kauli ya kutendana.",
+          "commonMisconception": "Kuchanganya 'inapitika' (hali ya njia) na 'inapitia' (kutendea) au 'inapitisha' (kutendesha)."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U6-LO2",
+          "prompt": "Sahihisha kosa la mnyambuliko katika sentensi hii: 'Mwalimu wa zamu aliwavukia wanafunzi wa Darasa la Kwanza kwenye kivukio cha punda milia ili wasigongwe na magari.'",
+          "options": [
+            "Mwalimu wa zamu aliwavukisha wanafunzi wa Darasa la Kwanza kwenye kivukio cha punda milia ili wasigongwe na magari.",
+            "Mwalimu wa zamu aliwavukwa wanafunzi wa Darasa la Kwanza kwenye kivukio cha punda milia ili wasigongwe na magari.",
+            "Mwalimu wa zamu aliwavukika wanafunzi wa Darasa la Kwanza kwenye kivukio cha punda milia ili wasigongwe na magari.",
+            "Mwalimu wa zamu aliwavukana wanafunzi wa Darasa la Kwanza kwenye kivukio cha punda milia ili wasigongwe na magari."
+          ],
+          "correctAnswer": "Mwalimu wa zamu aliwavukisha wanafunzi wa Darasa la Kwanza kwenye kivukio cha punda milia ili wasigongwe na magari.",
+          "explanation": "Mwalimu anawasaidia au kuwasababisha wanafunzi wavuke salama; hivyo kauli sahihi ni kutendesha ('aliwavukisha'), si kutendea ('aliwavukia').",
+          "commonMisconception": "Kutumia kiishio '-ia' mahali pa '-isha' panapotakiwa kuonyesha usaidizi wa kusababisha kitendo."
+        },
+        {
+          "id": "exp-g6-kisw-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U6-LO1",
+          "prompt": "Jioni yenye ukungu na mvua nyepesi, Achieng anapanda bodaboda kurudi nyumbani na pia anatarajia kuvuka barabara kuu baadaye. Ni mchanganyiko upi wa hatua unaolinda maisha yake ipasavyo?",
+          "options": [
+            "Kuvaa kofia ngumu (helmet) na jaketi yenye mng'ao wakati wa kupanda bodaboda, kisha kutumia kivukio cha punda milia huku akitazama pande zote bila kutumia simu.",
+            "Kupanda bodaboda bila kofia ngumu kwa sababu safari ni fupi, na kuvuka barabara haraka huku akisikiliza muziki kwa masikioni.",
+            "Kukaa watu watatu kwenye bodaboda moja ili wafike mapema kabla ya giza kuingia.",
+            "Kuvuka barabara katikati ya magari yaliyoegeshwa bila kuangalia taa za trafiki."
+          ],
+          "correctAnswer": "Kuvaa kofia ngumu (helmet) na jaketi yenye mng'ao wakati wa kupanda bodaboda, kisha kutumia kivukio cha punda milia huku akitazama pande zote bila kutumia simu.",
+          "explanation": "Kofia ngumu hulinda kichwa, jaketi yenye mng'ao huongeza uonekanaji katika ukungu, na umakini kwenye kivukio bila simu huzuia ajali.",
+          "commonMisconception": "Kupuuza kofia ngumu kwenye safari fupi au kuvuka barabara ukitumia simu."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u7",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u7",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Matter and Energy",
+      "subStrandCode": "substrand-g6-sci-u7",
+      "subStrand": "Energy: Light and Sound",
+      "learningOutcome": "Demonstrate how light travels in straight lines, reflects off mirrors, refracts across media, and disperses into rainbows; explain how sound is produced, transmitted through solids, liquids, and gases, reflected as echoes, and controlled to prevent hearing loss.",
+      "title": "Energy: Light and Sound",
+      "introduction": "Sunlight sparkling on Lake Naivasha, a rainbow arching over Mount Kenya after an afternoon shower, and the deep beat of an isukuti drum echoing across a school field are all everyday encounters with light and sound energy. Both light and sound allow us to see, communicate, and navigate our world, yet they behave in distinct physical ways. In this lesson, you will investigate the properties of light and sound and learn how to protect your eyes and ears.",
+      "explanation": "Light is a form of energy that travels in straight lines (rectilinear propagation) at tremendous speed and can even travel through empty space (a vacuum), which is how sunlight reaches Earth. Depending on how materials let light pass, we group them into transparent materials (clear glass, clean air—light passes clearly), translucent materials (frosted glass, oiled paper—some light passes but images look blurred), and opaque materials (wood, brick, metal—block light completely and cast sharp shadows). When light strikes a smooth shiny surface such as a plane mirror, it bounces back—this is reflection, which allows periscopes and vehicle wing mirrors to work. When light passes obliquely from one transparent medium to another of different density (such as air into water), it bends—this is refraction, making a straight ruler in a glass of water appear bent and a clear swimming pool look shallower than it truly is. White sunlight is actually a blend of seven colours (red, orange, yellow, green, blue, indigo, violet); passing through a glass prism or falling raindrops refracts and splits white light into those seven colours in a process called dispersion, forming a rainbow. Sound energy, by contrast, is produced by vibrating objects (such as a plucked guitar string, beating drum skin, or vibrating vocal cords) and requires a material medium—solid, liquid, or gas—to travel; sound CANNOT travel through a vacuum. Sound travels fastest in solids (where particles are tightly packed), slower in liquids, and slowest in gases. Two key properties distinguish sounds: pitch (how high or low a sound is, controlled by vibration speed—short, tight, thin strings vibrate faster and produce higher pitch) and volume or loudness (controlled by vibration strength/amplitude). When sound hits a hard, flat surface like a cliff or bare concrete wall, it reflects back as an echo; soft curtains, carpets, and acoustic tiles absorb sound to reduce unwanted echoes. Finally, excessive loud sound causes noise pollution and permanent hearing damage, so workers near noisy machines should wear ear protectors and learners should keep headphone volumes moderate.",
+      "workedExamples": [
+        {
+          "problem": "A pupil places a straight wooden pencil halfway into a clear beaker of water and views it from the side. Explain why the pencil appears broken at the water surface, and state whether light or sound is responsible.",
+          "steps": [
+            "Identify the energy form: seeing the pencil depends on light energy travelling from the pencil to the eye.",
+            "Observe the media boundary: light rays coming from the submerged part travel from water into air before reaching the eye.",
+            "Apply refraction: because light bends (refracts) as it changes speed between water and air, the underwater part appears shifted, making the pencil look bent or broken."
+          ],
+          "answer": "Light energy undergoes refraction (bending) as it passes from water into air, making the straight pencil appear bent at the surface."
+        },
+        {
+          "problem": "A school hall built with bare concrete walls produces strong echoes during assembly, and a pupil plays a two-stringed nyatiti where String A is short and tightly stretched while String B is long and loose. How can the echoes be reduced, and which string gives a higher pitch?",
+          "steps": [
+            "Echo reduction: hard flat concrete reflects sound waves. Hanging heavy curtains, placing carpets, or installing soft acoustic boards absorbs sound energy and stops echoes.",
+            "Pitch comparison: shorter, tighter strings vibrate faster (higher frequency), producing a higher-pitched note than longer, looser strings."
+          ],
+          "answer": "Hang soft curtains or acoustic panels to absorb reflected sound; String A (short and tight) produces the higher pitch."
+        }
+      ],
+      "kenyanContext": "Kenyan science clubs build simple cardboard periscopes using plane mirrors to see over walls, observe rainbows over Kisii hills and Victoria Falls spray, listen to approaching trains through steel railway rails before hearing them in air, and protect hearing near busy Mombasa Road traffic and stone quarries.",
+      "guidedPractice": {
+        "title": "Mirror Reflection, Water Refraction & Vibrating Ruler Lab",
+        "instructions": "Work in small groups at three stations: (1) Shine a torch through aligned holes in three cards to confirm light travels in straight lines and bounce the beam off a plane mirror. (2) Dip a coin or pencil in a clear glass of water to observe refraction. (3) Hold a plastic ruler partly over a desk edge, pluck it at long and short overhangs, and compare how vibration speed changes pitch.",
+        "expectedOutcome": "Learners verify straight-line light travel, reflection, refraction, and observe that shorter overhangs vibrate faster to produce a higher pitch."
+      },
+      "independentPractice": {
+        "title": "Echo Control & Noise Safety Action Plan",
+        "instructions": "Explain in four sentences: (a) why astronauts cannot hear explosions in outer space, (b) how sunlight and raindrops create a rainbow, and (c) two practical ways to reduce noise pollution and echoes in a school or workshop.",
+        "expectedOutcome": "Learners state that sound needs a material medium (not a vacuum), link rainbows to refraction and dispersion of white light, and recommend sound-absorbing materials and ear protection."
+      },
+      "keyTakeaways": [
+        "Light travels in straight lines, bounces off mirrors (reflection), bends across transparent media (refraction), and splits into seven colours in a rainbow (dispersion).",
+        "Sound is produced by vibrations, travels fastest in solids and slowest in gases, and cannot travel through a vacuum.",
+        "Pitch depends on vibration speed (short, tight strings give high pitch), volume depends on vibration strength, echoes are reflected sound, and soft materials absorb echoes and noise."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u7",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U7-LO2",
+          "prompt": "Which term describes a material such as frosted bathroom glass or oiled paper that lets some light pass through, but blurs objects behind it?",
+          "options": [
+            "Translucent",
+            "Transparent",
+            "Opaque",
+            "Reflective"
+          ],
+          "correctAnswer": "Translucent",
+          "explanation": "Translucent materials scatter some light as it passes through, so brightness enters without forming a clear, sharp image.",
+          "commonMisconception": "Confusing translucent (partial, blurred light) with transparent (clear vision) or opaque (blocks all light)."
+        },
+        {
+          "id": "exp-g6-sci-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U7-LO3",
+          "prompt": "How is every sound initially produced?",
+          "options": [
+            "By the rapid vibration of an object",
+            "By light bending through clear water",
+            "By heat escaping into outer space",
+            "By shadows forming on a concrete wall"
+          ],
+          "correctAnswer": "By the rapid vibration of an object",
+          "explanation": "Whether beating a drum, plucking a string, or speaking, back-and-forth vibrations push surrounding particles to create sound waves.",
+          "commonMisconception": "Thinking silence in a drum means sound comes from the air outside without the drumhead vibrating."
+        },
+        {
+          "id": "exp-g6-sci-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U7-LO3",
+          "prompt": "True or False: Sound waves can travel easily across a complete vacuum where there are no particles of matter.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Sound requires particles (in a solid, liquid, or gas) to pass vibrations along; only light, not sound, travels through a vacuum.",
+          "commonMisconception": "Assuming sound travels through outer space the same way sunlight does."
+        },
+        {
+          "id": "exp-g6-sci-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U7-LO1",
+          "prompt": "The bending of light as it passes obliquely from air into water—making a spoon in a clear glass appear bent—is called ____.",
+          "correctAnswer": "refraction",
+          "explanation": "Refraction occurs because light changes speed when moving between two transparent media of different optical densities, such as air and water.",
+          "commonMisconception": "Confusing refraction (bending through a boundary) with reflection (bouncing off a mirror)."
+        },
+        {
+          "id": "exp-g6-sci-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U7-LO4",
+          "prompt": "What single word names the reflected sound heard a fraction of a second after shouting towards a steep cliff or bare hall wall?",
+          "correctAnswer": "Echo",
+          "explanation": "An echo is heard when sound waves bounce off a distant hard surface and return to the listener's ears.",
+          "commonMisconception": "Calling an echo 'pitch' or 'refraction' instead of reflected sound."
+        },
+        {
+          "id": "exp-g6-sci-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U7-LO1",
+          "prompt": "Pair each wave or optical phenomenon (Reflection, Refraction, and Dispersion) with the physical light behaviour it demonstrates.",
+          "matchingPairs": [
+            {
+              "left": "Reflection",
+              "right": "Bouncing of light off a smooth mirror"
+            },
+            {
+              "left": "Refraction",
+              "right": "Bending of light between air and water"
+            },
+            {
+              "left": "Dispersion",
+              "right": "Splitting white sunlight into seven colours"
+            }
+          ],
+          "correctAnswer": "Reflection -> Bouncing of light off a smooth mirror; Refraction -> Bending of light between air and water; Dispersion -> Splitting white sunlight into seven colours",
+          "explanation": "Mirrors cause reflection, media boundaries cause refraction, and prisms or raindrops cause dispersion into the rainbow spectrum.",
+          "commonMisconception": "Mixing up dispersion (splitting white light into colours) with ordinary single-surface mirror reflection."
+        },
+        {
+          "id": "exp-g6-sci-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U7-LO3",
+          "prompt": "Why can a person placing an ear safely near a metal fence rail hear a distant tap along the metal sooner than another person listening only through the air?",
+          "options": [
+            "Particles in a solid metal rail are packed tightly together, so sound vibrations travel faster through solids than through air.",
+            "Metal rails produce light beams that carry sound waves through a vacuum.",
+            "Sound travels fastest in gases and stops completely inside solid metals.",
+            "Air absorbs 100% of vibrations within one metre of any tap."
+          ],
+          "correctAnswer": "Particles in a solid metal rail are packed tightly together, so sound vibrations travel faster through solids than through air.",
+          "explanation": "Sound speed increases when particles are closer together: fastest in solids, medium in liquids, and slowest in gases like air.",
+          "commonMisconception": "Believing sound moves fastest through air because we usually hear through air."
+        },
+        {
+          "id": "exp-g6-sci-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U7-LO1",
+          "prompt": "After an afternoon rain shower in Kericho, sunlight shines onto mist droplets suspended in the sky and forms a bright rainbow. Which optical processes explain the rainbow?",
+          "options": [
+            "Each water droplet acts like a tiny prism that refracts, internally reflects, and disperses white sunlight into seven spectrum colours.",
+            "Raindrops block sunlight completely like opaque stones, casting colourful shadows on the clouds.",
+            "Dark storm clouds emit green and red sound waves that turn into light rays.",
+            "Air freezes into flat silver mirrors that reflect only blue light downwards."
+          ],
+          "correctAnswer": "Each water droplet acts like a tiny prism that refracts, internally reflects, and disperses white sunlight into seven spectrum colours.",
+          "explanation": "White sunlight is composed of seven colours; raindrops refract and disperse these colours at slightly different angles to reveal a rainbow.",
+          "commonMisconception": "Thinking clouds paint colours onto sunlight rather than raindrops splitting existing colours inside white light."
+        },
+        {
+          "id": "exp-g6-sci-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U7-LO3",
+          "prompt": "A pupil builds a homemade tin-can guitar with two nylon strings: String X is short and pulled very tight, whereas String Y is long and left loose. When both are plucked with equal force, how do their sounds compare?",
+          "options": [
+            "String X vibrates faster and produces a higher-pitched sound than String Y.",
+            "String Y vibrates faster and produces a higher-pitched sound than String X.",
+            "Both strings produce the exact same pitch because they are attached to the same tin can.",
+            "String X produces zero sound because tight strings cannot vibrate at all."
+          ],
+          "correctAnswer": "String X vibrates faster and produces a higher-pitched sound than String Y.",
+          "explanation": "Shorter, tighter strings vibrate at a higher frequency, producing a higher pitch, while longer, looser strings vibrate more slowly for a lower pitch.",
+          "commonMisconception": "Confusing pitch (high/low tone from vibration speed) with volume (loud/soft from plucking force)."
+        },
+        {
+          "id": "exp-g6-sci-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U7-LO4",
+          "prompt": "A newly built county hall near a busy highway suffers from loud road noise outside and confusing echoes inside whenever speakers use the microphone. Which combination of measures solves BOTH problems effectively?",
+          "options": [
+            "Plant dense tree belts outside as a sound buffer, hang heavy fabric curtains and install acoustic ceiling tiles inside to absorb echoes, and provide earmuffs for workers operating loud equipment.",
+            "Cover every inside wall with smooth polished metal sheets and remove all carpets so sound bounces faster.",
+            "Turn the microphone amplifiers up to maximum volume so the echoes are drowned out by louder noise.",
+            "Replace wooden doors with thin gaps and ask all listeners to wear sunglasses."
+          ],
+          "correctAnswer": "Plant dense tree belts outside as a sound buffer, hang heavy fabric curtains and install acoustic ceiling tiles inside to absorb echoes, and provide earmuffs for workers operating loud equipment.",
+          "explanation": "Soft porous materials (curtains, acoustic tiles) absorb indoor sound waves to eliminate echoes, while vegetation buffers and ear protectors safeguard hearing from noise pollution.",
+          "commonMisconception": "Installing smooth hard surfaces or raising speaker volume to cure echoes—both actually worsen reverberation and hearing risk."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u6",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u6",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "People, Population and Cultural Heritage",
+      "subStrandCode": "substrand-g6-soc-u6",
+      "subStrand": "Cultural Heritage, Social Systems, Age Sets & Indigenous Ceremonies",
+      "learningOutcome": "Describe traditional African social structures including extended families, clans, age sets, and councils of elders, explain how indigenous education and ceremonies transmitted values, and propose respectful ways to preserve positive cultural heritage.",
+      "title": "Cultural Heritage, Social Systems, Age Sets & Indigenous Ceremonies",
+      "introduction": "Long before modern parliaments and classrooms, African communities organised orderly societies built on kinship, shared responsibility, and deep respect for elders and heritage. Through age sets, councils of elders, apprenticeship, music, and community ceremonies, values such as honesty, solidarity, and stewardship of the land passed from one generation to the next. In this lesson, you will explore traditional social systems and how we preserve positive Kenyan heritage today.",
+      "explanation": "Traditional Kenyan and African social organisation began with the family (nuclear and extended), where grandparents, aunts, uncles, and cousins shared childcare, food security, and moral guidance. Several related families claiming descent from a common ancestor formed a clan, which safeguarded ancestral land, supported bereaved or needy members, and settled family disputes. Across generations, peers born or initiated around the same time formed an age group or age set (such as 'rika' among the Agikuyu or 'ilporror' among the Maasai), uniting age-mates in community defence, livestock herding, and lifelong mutual aid. Community leadership and justice were upheld by respected Councils of Elders—such as the Njuri Ncheke among the Ameru, the Kiama among the Agikuyu, and spiritual-prophetic leaders like the Orkoiyot among the Nandi—who resolved conflicts peacefully, protected sacred forests, and advised on planting and community welfare. Young people learned practical survival skills and civic morals through indigenous education: listening to folktales, riddles, and proverbs around the evening fire, and completing hands-on apprenticeship under master blacksmiths, potters, basket weavers, woodcarvers, and herbalists. Cultural identity also shone through ceremonies and artefacts—naming ceremonies welcoming newborns, rites of passage marking responsible adulthood, marriage negotiations uniting two clans, and harvest thanksgiving festivals accompanied by instruments like the nyatiti, isukuti drums, coro horn, and kayamba. Today, Kenyans preserve positive cultural heritage through national museums, heritage sites (such as Bomas of Kenya, Kit Mikayi, and sacred Kaya forests), Kenya Music and Drama Festivals, and digital archives, while leaving behind any outdated practices that violate children's rights.",
+      "workedExamples": [
+        {
+          "problem": "Explain the difference between a clan and an age set in traditional African social organisation, giving one function of each.",
+          "steps": [
+            "Define a clan: a group of families linked by shared ancestry from a common forefather or foremother; it regulated marriage rules, protected family land, and settled inheritance or domestic disputes.",
+            "Define an age set: a group of peers initiated or born within the same period across different families; it built lifelong brotherhood/sisterhood and organised community defence, herding, and public works."
+          ],
+          "answer": "A clan unites related families by shared ancestry (land stewardship and dispute resolution), whereas an age set unites same-generation peers (solidarity, defence, and shared community duties)."
+        },
+        {
+          "problem": "How did traditional indigenous apprenticeship prepare youth for adult life, and how can a Grade 6 class preserve such heritage today?",
+          "steps": [
+            "Apprenticeship role: youths worked directly alongside skilled elders (blacksmiths, potters, weavers) to gain self-reliant livelihoods, patience, and community ethics.",
+            "Modern preservation: learners can invite local artisans and elders for cultural days, document oral histories and proverbs, and safeguard local crafts and folk music."
+          ],
+          "answer": "Apprenticeship built practical trades and moral discipline; today learners can document elders' stories, exhibit traditional crafts, and perform folk music at school festivals."
+        }
+      ],
+      "kenyanContext": "In Kenya today, cultural institutions remain respected partners in peace and conservation: the Njuri Ncheke council helps protect Meru sacred groves and mediate community disputes, coastal Mijikenda elders safeguard Kaya forests, and school learners showcase folk songs, isukuti dances, and traditional artefacts at the annual Kenya Music Festival.",
+      "guidedPractice": {
+        "title": "Traditional Institutions & Heritage Preservation Dialogue",
+        "instructions": "In groups of four, compare the roles of the Njuri Ncheke, Kiama, and Orkoiyot, then list two positive cultural traditions from your community (such as harvest thanksgiving, proverbs, or harambee teamwork) and one way young people can keep them alive respectfully.",
+        "expectedOutcome": "Learners accurately match each institution to its community and duty and articulate respectful heritage preservation strategies."
+      },
+      "independentPractice": {
+        "title": "Cultural Artefact & Ceremony Profile",
+        "instructions": "Select one traditional Kenyan ceremony (naming, rite of passage, or harvest thanksgiving) or musical instrument (nyatiti, isukuti, kayamba). Write four sentences describing its community purpose, the values it teaches, and how it is celebrated responsibly today.",
+        "expectedOutcome": "Learners demonstrate cultural literacy, respect for diverse Kenyan traditions, and clear distinction between positive heritage and harmful practices."
+      },
+      "keyTakeaways": [
+        "Traditional African societies were structured through extended families, clans (shared ancestry), age sets (peer solidarity), and councils of elders such as Njuri Ncheke and Kiama.",
+        "Indigenous education used proverbs, oral history, and apprenticeship to cultivate practical skills, respect, and community self-reliance.",
+        "Preserving cultural heritage means celebrating positive traditions, artefacts, and ceremonies through museums and festivals while upholding modern human rights."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u6",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U6-LO1",
+          "prompt": "Which respected council of elders among the Ameru settled major community disputes and enforced customary laws?",
+          "options": [
+            "Njuri Ncheke",
+            "Orkoiyot",
+            "Nabongo",
+            "Ilporror"
+          ],
+          "correctAnswer": "Njuri Ncheke",
+          "explanation": "The Njuri Ncheke is the supreme council of elders among the Ameru, known for conflict resolution, moral leadership, and environmental protection.",
+          "commonMisconception": "Confusing the Ameru Njuri Ncheke council with the Nandi spiritual leader (Orkoiyot) or Wanga ruler (Nabongo)."
+        },
+        {
+          "id": "exp-g6-soc-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U6-LO1",
+          "prompt": "What was the main social role of age sets (age groups) in traditional Kenyan communities?",
+          "options": [
+            "Uniting peers of the same generation for mutual support, shared work, and community defence",
+            "Separating parents completely from their own children permanently",
+            "Replacing all extended families with solitary living",
+            "Collecting digital taxes for foreign shipping companies"
+          ],
+          "correctAnswer": "Uniting peers of the same generation for mutual support, shared work, and community defence",
+          "explanation": "Age sets bonded peers initiated together, creating lifelong camaraderie and organised teams for herding, defence, and civic projects.",
+          "commonMisconception": "Thinking an age set was a blood clan rather than a generation-based peer group."
+        },
+        {
+          "id": "exp-g6-soc-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U6-LO2",
+          "prompt": "True or False: Traditional indigenous education taught young people practical livelihoods, moral values, and community history through apprenticeship, proverbs, and storytelling.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Even without formal written textbooks, indigenous education trained youth effectively in trades, ethics, and civic responsibility.",
+          "commonMisconception": "Believing education in Africa only began when written school classrooms were introduced."
+        },
+        {
+          "id": "exp-g6-soc-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U6-LO1",
+          "prompt": "In traditional African social systems, a group of related families tracing their descent back to a common ancestor is called a ____.",
+          "correctAnswer": "clan",
+          "explanation": "A clan links extended families through shared ancestry and governs kinship support, ancestral land, and family mediation.",
+          "commonMisconception": "Writing 'age set' instead of 'clan' for ancestry-linked families."
+        },
+        {
+          "id": "exp-g6-soc-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U6-LO1",
+          "prompt": "Name the traditional spiritual and prophetic leader who advised the Nandi community on planting seasons, rituals, and defence.",
+          "correctAnswer": "Orkoiyot",
+          "explanation": "The Orkoiyot served as a central spiritual advisor, prophet, and unifying figure among the Nandi.",
+          "commonMisconception": "Confusing the Nandi Orkoiyot with the Agikuyu Kiama council."
+        },
+        {
+          "id": "exp-g6-soc-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U6-LO1",
+          "prompt": "Assign each Kenyan traditional council or spiritual institution (Njuri Ncheke, Kiama, and Orkoiyot) to the community and governance duty it upheld.",
+          "matchingPairs": [
+            {
+              "left": "Njuri Ncheke",
+              "right": "Ameru council resolving disputes"
+            },
+            {
+              "left": "Kiama",
+              "right": "Agikuyu elders upholding customary justice"
+            },
+            {
+              "left": "Orkoiyot",
+              "right": "Nandi spiritual and prophetic advisor"
+            }
+          ],
+          "correctAnswer": "Njuri Ncheke -> Ameru council resolving disputes; Kiama -> Agikuyu elders upholding customary justice; Orkoiyot -> Nandi spiritual and prophetic advisor",
+          "explanation": "Njuri Ncheke led the Ameru, Kiama guided judicial matters among the Agikuyu, and the Orkoiyot served as spiritual advisor to the Nandi.",
+          "commonMisconception": "Swapping the Agikuyu Kiama council with the Ameru Njuri Ncheke council."
+        },
+        {
+          "id": "exp-g6-soc-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U6-LO2",
+          "prompt": "How did traditional apprenticeship under skilled blacksmiths, potters, and weavers strengthen community self-reliance?",
+          "options": [
+            "Youths learned hands-on toolmaking, food storage pottery, and weaving by practising beside masters, ensuring communities produced essential goods locally.",
+            "Apprentices were forbidden from ever touching clay, iron, or sisal fibres.",
+            "Every young person had to abandon practical work and wait for imported goods.",
+            "Elders kept all craft skills completely secret until they passed away."
+          ],
+          "correctAnswer": "Youths learned hands-on toolmaking, food storage pottery, and weaving by practising beside masters, ensuring communities produced essential goods locally.",
+          "explanation": "Apprenticeship passed vital technical skills across generations, equipping communities with hoes, cooking pots, baskets, and respected livelihoods.",
+          "commonMisconception": "Assuming indigenous learning consisted solely of listening to stories without hands-on vocational training."
+        },
+        {
+          "id": "exp-g6-soc-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U6-LO2",
+          "prompt": "Why were harvest thanksgiving ceremonies and rites of passage central to traditional Kenyan community life?",
+          "options": [
+            "They expressed collective gratitude for good yields, reinforced moral responsibilities as youths entered new life stages, and strengthened unity across clans.",
+            "They existed only to waste stored grain and discourage neighbours from helping one another.",
+            "They forced elders and youth never to speak or sing together in public.",
+            "They replaced all farming work with permanent holidays throughout the year."
+          ],
+          "correctAnswer": "They expressed collective gratitude for good yields, reinforced moral responsibilities as youths entered new life stages, and strengthened unity across clans.",
+          "explanation": "Ceremonies marked key life transitions, celebrated shared agricultural effort, and bound communities together through song, dance, and shared meals.",
+          "commonMisconception": "Viewing indigenous ceremonies merely as entertainment rather than structured social and moral institutions."
+        },
+        {
+          "id": "exp-g6-soc-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U6-LO3",
+          "prompt": "A county youth forum wants to honour local cultural heritage while protecting modern human rights. Which approach demonstrates the wisest cultural stewardship?",
+          "options": [
+            "Preserving positive traditions such as harambee mutual aid, peaceful elder mediation, folk music, and indigenous conservation while replacing harmful practices that violate children's rights.",
+            "Rejecting all Kenyan languages, folk songs, and traditional dishes because they are old.",
+            "Keeping harmful practices unchanged even when they endanger children's health or schooling.",
+            "Destroying historic Kaya forests and local museums to erase community memory."
+          ],
+          "correctAnswer": "Preserving positive traditions such as harambee mutual aid, peaceful elder mediation, folk music, and indigenous conservation while replacing harmful practices that violate children's rights.",
+          "explanation": "Balanced cultural preservation celebrates identity, solidarity, and environmental wisdom while upholding constitutional rights and child welfare.",
+          "commonMisconception": "Thinking cultural preservation means either keeping every harmful custom blindly or abandoning all heritage."
+        },
+        {
+          "id": "exp-g6-soc-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U6-LO3",
+          "prompt": "A Grade 6 Social Studies club in Kisumu notices that elders' oral stories, traditional proverbs, and beadwork patterns are being forgotten by younger pupils. What practical project best preserves this heritage for the school?",
+          "options": [
+            "Invite respected elders to demonstrate crafts and share proverbs, record a school heritage booklet and artefact display, and perform traditional music at the Kenya Music Festival.",
+            "Lock away any traditional artefacts in an unmarked storeroom where learners can never see or study them.",
+            "Tell pupils that learning proverbs and folk songs has no value in modern Kenya.",
+            "Invent fictional stories instead of listening to community elders."
+          ],
+          "correctAnswer": "Invite respected elders to demonstrate crafts and share proverbs, record a school heritage booklet and artefact display, and perform traditional music at the Kenya Music Festival.",
+          "explanation": "Intergenerational dialogue, documented school exhibitions, and live cultural performances keep positive heritage vibrant and accessible.",
+          "commonMisconception": "Thinking cultural preservation only happens inside distant national buildings rather than active school and community projects."
+        }
+      ]
+    }
+  ]
+}

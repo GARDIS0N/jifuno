@@ -1,0 +1,1366 @@
+{
+  "batchId": "batch-09-grades3-4-expansion-backfilled",
+  "batchTitle": "Batch 9: Grades 3 & 4 Expansion Subjects (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-3",
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T08:35:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-cr-u2",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u2-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g3-cr-u2",
+      "subStrand": "Painting and Mosaic / Collage",
+      "learningOutcome": "Identify the three primary colors (Red, Yellow, Blue) and mix them in pairs to create secondary colors (Orange, Green, Purple) using water paints.",
+      "title": "Primary Colors, Color Mixing, and Mosaic Collage",
+      "introduction": "Colors make our artwork bright and lively. Some colors cannot be made by mixing other paints. We can mix paints and glue small materials to make lovely pictures.",
+      "explanation": "Red, Yellow, and Blue are the three primary colors. You cannot mix other colors to make them. When you mix two primary colors, you get a secondary color. Red and Yellow make Orange. Yellow and Blue make Green. Blue and Red make Purple. We can also make mosaic and collage pictures. A mosaic uses tiny colored paper pieces or seeds placed close together. A collage glues fabric scraps, dry maize, and leaves onto paper.",
+      "workedExamples": [
+        {
+          "problem": "Wanjiku wants to paint green sukuma wiki leaves, but she only has Red, Yellow, and Blue water paints. How can she make Green?",
+          "steps": [
+            "Check which two primary colors mix to form Green.",
+            "Put a drop of Yellow paint and a drop of Blue paint on a palette.",
+            "Mix them gently with a clean wet brush until they turn Green."
+          ],
+          "answer": "Mix Yellow and Blue water paints to make Green."
+        },
+        {
+          "problem": "Baraka wants to make a bean mosaic picture of a Kenyan clay pot. What steps should he follow?",
+          "steps": [
+            "Draw a big, clear outline of a clay pot on cardboard.",
+            "Spread glue neatly inside a small section of the outline.",
+            "Press dry beans and colored paper pieces close together with tiny neat gaps."
+          ],
+          "answer": "Draw an outline, apply glue in small areas, and press dry beans neatly inside."
+        }
+      ],
+      "kenyanContext": "Kenyan artists and pupils use water paints, banana fibres, dry maize, beans, and bright kitenge fabric scraps to decorate classroom walls and cultural posters.",
+      "guidedPractice": {
+        "title": "Primary-to-Secondary Color Wheel",
+        "instructions": "Work in pairs with Red, Yellow, and Blue water paints. Mix pairs of primary colors in clean bottle tops to paint Orange, Green, and Purple circles on manila paper.",
+        "expectedOutcome": "Learners correctly mix Red+Yellow=Orange, Yellow+Blue=Green, and Blue+Red=Purple without muddying the brush."
+      },
+      "independentPractice": {
+        "title": "Seed and Paper Collage Fruit",
+        "instructions": "Draw one large mango or pineapple on stiff paper. Fill the shape using small torn pieces of colored paper or dry sorghum and bean seeds glued neatly inside the outline.",
+        "expectedOutcome": "Learners produce a neat mosaic or collage picture staying within the drawn outline."
+      },
+      "keyTakeaways": [
+        "Red, Yellow, and Blue are the three primary colors.",
+        "Mixing two primary colors makes secondary colors: Orange, Green, and Purple.",
+        "Mosaic and collage artworks glue paper pieces, dry seeds, and fabric onto outlines."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u2-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Which group lists the three primary colors?",
+          "options": [
+            "Red, Yellow, and Blue",
+            "Green, Orange, and Purple",
+            "Black, White, and Grey",
+            "Pink, Brown, and Green"
+          ],
+          "correctAnswer": "Red, Yellow, and Blue",
+          "explanation": "Red, Yellow, and Blue are the three primary colors used to mix secondary colors.",
+          "commonMisconception": "Confusing primary colors with secondary colors like Green and Orange."
+        },
+        {
+          "id": "exp-g3-cr-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Which secondary color do you get when you mix Red and Yellow paint?",
+          "options": [
+            "Purple",
+            "Green",
+            "Orange",
+            "Blue"
+          ],
+          "correctAnswer": "Orange",
+          "explanation": "Mixing Red and Yellow water paint together creates Orange.",
+          "commonMisconception": "Thinking Red and Yellow mix to make Green or Purple."
+        },
+        {
+          "id": "exp-g3-cr-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "True or False: You can mix Blue and Yellow paint to create Green.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Blue and Yellow are primary colors that mix together to make Green.",
+          "commonMisconception": "Thinking Green is a primary color that cannot be mixed."
+        },
+        {
+          "id": "exp-g3-cr-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "When you mix Blue and Red paint together, you get the secondary color _____.",
+          "correctAnswer": "Purple",
+          "explanation": "Mixing the primary colors Blue and Red produces Purple.",
+          "commonMisconception": "Writing Orange or Green instead of Purple for Blue plus Red."
+        },
+        {
+          "id": "exp-g3-cr-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Name the craft picture made by gluing small colored paper squares or dry seeds close together inside an outline (one word).",
+          "correctAnswer": "Mosaic",
+          "explanation": "A mosaic is made by arranging and gluing small pieces like paper tiles or dry seeds inside a drawing.",
+          "commonMisconception": "Calling any glued seed artwork a drawing instead of a mosaic."
+        },
+        {
+          "id": "exp-g3-cr-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Match each pair of primary colors on the left with the secondary color it makes on the right.",
+          "matchingPairs": [
+            {
+              "left": "Red + Yellow",
+              "right": "Orange"
+            },
+            {
+              "left": "Yellow + Blue",
+              "right": "Green"
+            },
+            {
+              "left": "Blue + Red",
+              "right": "Purple"
+            }
+          ],
+          "correctAnswer": "Red + Yellow -> Orange; Yellow + Blue -> Green; Blue + Red -> Purple",
+          "explanation": "Red and Yellow make Orange, Yellow and Blue make Green, and Blue and Red make Purple.",
+          "commonMisconception": "Swapping the secondary color results for Blue+Red and Red+Yellow."
+        },
+        {
+          "id": "exp-g3-cr-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Achieng painted a yellow sun, then dipped the same unwashed brush straight into blue paint. Why did her blue paint turn muddy green?",
+          "options": [
+            "Yellow paint on the brush mixed with the blue paint in the jar",
+            "Blue paint always turns green when it dries in the sun",
+            "Paper absorbs blue paint and changes it to yellow",
+            "Water paint cannot stay blue inside a plastic bottle top"
+          ],
+          "correctAnswer": "Yellow paint on the brush mixed with the blue paint in the jar",
+          "explanation": "Always rinse your brush in clean water before dipping into a new color so colors stay pure.",
+          "commonMisconception": "Forgetting to rinse the brush between colors during painting."
+        },
+        {
+          "id": "exp-g3-cr-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Why should you spread glue on only one small part of your collage picture at a time before placing dry maize seeds?",
+          "options": [
+            "So the glue does not dry up before you stick the seeds down",
+            "So the seeds melt and change into water paint",
+            "Because glue only sticks to paper when it is completely dry",
+            "To make the outline disappear before you finish"
+          ],
+          "correctAnswer": "So the glue does not dry up before you stick the seeds down",
+          "explanation": "If you spread glue everywhere at once, it dries quickly and the seeds will fall off.",
+          "commonMisconception": "Spreading glue over the entire cardboard before preparing the seeds."
+        },
+        {
+          "id": "exp-g3-cr-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Mutiso wants to paint a Kenyan ripe mango with a bright orange skin and green leaf. He only has Red, Yellow, and Blue paints. Which two mixtures must he prepare?",
+          "options": [
+            "Red + Yellow for orange, and Yellow + Blue for green",
+            "Blue + Red for orange, and Red + Yellow for green",
+            "Red + Blue for orange, and Blue + Red for green",
+            "Yellow + Blue for orange, and Red + Blue for green"
+          ],
+          "correctAnswer": "Red + Yellow for orange, and Yellow + Blue for green",
+          "explanation": "Red + Yellow makes Orange for the mango, and Yellow + Blue makes Green for the leaf.",
+          "commonMisconception": "Mixing up which pair makes Orange versus Purple."
+        },
+        {
+          "id": "exp-g3-cr-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u2-01",
+          "prompt": "Your Grade 3 Creative Activities group in Eldoret wants to make a collage of a traditional hut using free local materials. Which set of materials is best for a neat, textured collage?",
+          "options": [
+            "Dry grass stalks, kitenge fabric scraps, small brown paper bits, and glue",
+            "Wet mud poured over thin tissue paper without any outline",
+            "Heavy stones glued onto thin exercise book pages",
+            "Only plain water brushed onto white manila paper"
+          ],
+          "correctAnswer": "Dry grass stalks, kitenge fabric scraps, small brown paper bits, and glue",
+          "explanation": "Dry grass, kitenge fabric scraps, and colored paper stick well and give realistic texture to a hut collage.",
+          "commonMisconception": "Choosing overly heavy items like stones that tear paper and fall off."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u2",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u2-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Listening & Speaking",
+      "subStrandCode": "substrand-g3-eng-u2",
+      "subStrand": "Oral Language & Narrative Retelling",
+      "learningOutcome": "Listen attentively to short oral narratives and answer direct and inferential questions regarding characters, setting, and moral lessons.",
+      "title": "Listening to Oral Stories and Retelling in Order",
+      "introduction": "Oral stories teach us wisdom and joy. When we listen carefully, we remember who is in the story and where it happens. We can also retell the story in order.",
+      "explanation": "Every good story has three key parts. The characters are the people or animals in the story. The setting is the place and time where the story happens. The moral lesson is the good behaviour the story teaches us. When you retell a story, keep events in order from start to end. Use order words like first, then, next, and finally. Listen with your eyes on the speaker and do not interrupt.",
+      "workedExamples": [
+        {
+          "problem": "Read this short Kenyan tale: 'Long ago in a quiet forest near Mount Kenya, Hare tricked Tortoise into racing. First, Hare ran fast and fell asleep under an acacia tree. Next, Tortoise walked steadily without stopping. Finally, Tortoise crossed the finish line first.' Identify the characters, setting, and moral.",
+          "steps": [
+            "Find who is in the story: Hare and Tortoise.",
+            "Find where and when it happens: long ago in a forest near Mount Kenya.",
+            "Find what it teaches: steady effort beats pride and laziness."
+          ],
+          "answer": "Characters: Hare and Tortoise; Setting: forest near Mount Kenya, long ago; Moral: steady effort wins."
+        },
+        {
+          "problem": "Put these story events in order using transition words: (a) Kamau thanked his neighbour. (b) Kamau found a lost goat on the road. (c) Kamau returned the goat to its owner.",
+          "steps": [
+            "Start with what happened at the beginning: finding the goat.",
+            "Add what happened in the middle: returning it to the owner.",
+            "End with the closing event: thanking each other."
+          ],
+          "answer": "First, Kamau found a lost goat. Next, he returned it to the owner. Finally, they thanked each other."
+        }
+      ],
+      "kenyanContext": "In Kenyan homes and schools, grandparents and teachers tell oral folk tales about Hare, Hyena, and Tortoise to teach honesty, kindness, and hard work.",
+      "guidedPractice": {
+        "title": "Story Chain with Transition Words",
+        "instructions": "Work in a group of four. Listen as one learner tells a four-sentence story about helping at home. Each learner then repeats one step using First, Then, Next, or Finally.",
+        "expectedOutcome": "Learners listen attentively and retell events in logical chronological order using First, Then, Next, and Finally."
+      },
+      "independentPractice": {
+        "title": "Story Map Builder",
+        "instructions": "Think of your favourite Kenyan folk tale. Write one sentence for the characters, one for the setting, and one for the moral lesson in your notebook.",
+        "expectedOutcome": "Learners correctly distinguish characters, setting, and moral lesson in complete simple sentences."
+      },
+      "keyTakeaways": [
+        "Characters are who acts in the story, and setting is where and when it happens.",
+        "A moral lesson is the good value or wisdom a story teaches us.",
+        "Words like first, then, next, and finally help us retell stories in order."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u2-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "In a story, what do we call the people or animals who take part in the action?",
+          "options": [
+            "Characters",
+            "Setting",
+            "Moral",
+            "Title"
+          ],
+          "correctAnswer": "Characters",
+          "explanation": "Characters are the people or animals that do things and speak in a story.",
+          "commonMisconception": "Confusing characters (who) with setting (where and when)."
+        },
+        {
+          "id": "exp-g3-eng-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "Which transition word best introduces the very last event when retelling a story?",
+          "options": [
+            "First",
+            "Before",
+            "Finally",
+            "Next"
+          ],
+          "correctAnswer": "Finally",
+          "explanation": "We use 'Finally' to show the last event at the end of a story.",
+          "commonMisconception": "Using 'First' or 'Next' for the ending of a story."
+        },
+        {
+          "id": "exp-g3-eng-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "True or False: The setting of a story tells us where and when the story happens.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Setting describes both the place (such as a village market) and the time (such as morning or long ago).",
+          "commonMisconception": "Thinking setting only means the lesson at the end of a tale."
+        },
+        {
+          "id": "exp-g3-eng-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "Complete the story beginning with the right order word: _____, Monkey climbed the mango tree to pick ripe fruit.",
+          "correctAnswer": "First",
+          "explanation": "'First' starts a sequence of events in chronological order.",
+          "commonMisconception": "Starting the first sentence of a retelling with 'Finally' or 'Lastly'."
+        },
+        {
+          "id": "exp-g3-eng-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "Read: 'Early one morning at Kisumu market, Mama Atieno dropped her basket of tomatoes, and two schoolboys helped pick them up.' Where is the setting of this story? (two words)",
+          "correctAnswer": "Kisumu market",
+          "explanation": "The place where the events happen is Kisumu market.",
+          "commonMisconception": "Naming the characters (Mama Atieno) instead of the place (Kisumu market)."
+        },
+        {
+          "id": "exp-g3-eng-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "Match each story part on the left with its meaning on the right.",
+          "matchingPairs": [
+            {
+              "left": "Characters",
+              "right": "People or animals in the story"
+            },
+            {
+              "left": "Setting",
+              "right": "Place and time of the story"
+            },
+            {
+              "left": "Moral lesson",
+              "right": "Good behaviour the story teaches"
+            }
+          ],
+          "correctAnswer": "Characters -> People or animals in the story; Setting -> Place and time of the story; Moral lesson -> Good behaviour the story teaches",
+          "explanation": "Characters are who is in the tale, setting is where/when it happens, and the moral lesson is what it teaches.",
+          "commonMisconception": "Mixing up the setting with the moral lesson of a narrative."
+        },
+        {
+          "id": "exp-g3-eng-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "Read the story: 'Hyena ate all the meat alone and refused to share with Fox. Later, Hyena got stuck in a muddy pit and nobody came to pull him out.' What moral lesson does this tale teach?",
+          "options": [
+            "Selfishness makes you lose friends who could help you later",
+            "Always look for meat inside muddy pits at night",
+            "Foxes are faster runners than hyenas in the forest",
+            "Never talk to any animals when walking outside"
+          ],
+          "correctAnswer": "Selfishness makes you lose friends who could help you later",
+          "explanation": "Because Hyena refused to share, no one helped him in trouble, teaching us to share and be kind.",
+          "commonMisconception": "Picking a literal detail from the story instead of the deeper moral lesson."
+        },
+        {
+          "id": "exp-g3-eng-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "Which retelling puts the story of planting beans in the correct chronological order?",
+          "options": [
+            "First, dig the soil. Then, plant the bean seeds. Next, water the soil. Finally, watch the seedlings sprout.",
+            "First, watch the seedlings sprout. Then, dig the soil. Next, water the soil. Finally, plant the seeds.",
+            "Finally, dig the soil. First, water the soil. Then, watch seedlings sprout. Next, plant the seeds.",
+            "Next, water the soil. First, plant the seeds. Finally, dig the soil. Then, watch seedlings sprout."
+          ],
+          "correctAnswer": "First, dig the soil. Then, plant the bean seeds. Next, water the soil. Finally, watch the seedlings sprout.",
+          "explanation": "You must dig first, plant second, water third, and wait for sprouting last.",
+          "commonMisconception": "Placing the final outcome before the steps that cause it."
+        },
+        {
+          "id": "exp-g3-eng-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "Read carefully: 'Every time Crow sang, she dropped her piece of ugali? No, she held a chapati in her beak! Clever Jackal praised Crow's sweet voice. Crow felt proud and opened her beak to sing, so the chapati fell down for Jackal.' Why did Jackal praise Crow's voice?",
+          "options": [
+            "To trick Crow into opening her beak so the chapati would fall",
+            "Because Jackal wanted to learn how to sing songs like a bird",
+            "To warn Crow that rain was starting to fall on the tree",
+            "Because Crow had already given half the chapati to Jackal"
+          ],
+          "correctAnswer": "To trick Crow into opening her beak so the chapati would fall",
+          "explanation": "By inference, Jackal used flattery so proud Crow would open her beak and drop the chapati.",
+          "commonMisconception": "Taking Jackal's praise at face value instead of inferring his trick."
+        },
+        {
+          "id": "exp-g3-eng-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u2-01",
+          "prompt": "During Storytelling Friday in your Grade 3 class, Grandmother Wambogo begins telling a tale about Lion and Mouse. What shows good attentive listening?",
+          "options": [
+            "Sit quietly, look at the speaker, picture the events in order, and wait to ask questions at the end",
+            "Whisper loudly to your deskmate while Grandmother is speaking",
+            "Shout out the ending of the story before she finishes the middle",
+            "Turn away and draw unrelated pictures while ignoring her voice"
+          ],
+          "correctAnswer": "Sit quietly, look at the speaker, picture the events in order, and wait to ask questions at the end",
+          "explanation": "Attentive listeners focus on the speaker, follow the sequence mentally, and ask questions politely afterward.",
+          "commonMisconception": "Thinking interrupting the storyteller shows excitement and good listening."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u1",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u1-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Environment and Its Resources",
+      "subStrandCode": "substrand-g3-env-u1",
+      "subStrand": "Weather and Sky Conditions",
+      "learningOutcome": "Identify and record daily weather conditions using standard meteorological symbols accurately in a class weather chart.",
+      "title": "Observing Sky Conditions and Recording Daily Weather",
+      "introduction": "Look outside your classroom window each morning. Sometimes the sun shines brightly, and other times dark clouds bring rain. We call this daily change in the sky weather.",
+      "explanation": "Weather tells us how the sky and air look and feel on a given day. Five common weather conditions are sunny, rainy, cloudy, windy, and calm. We draw simple weather symbols on a class weather chart every morning and afternoon. A bright sun shows sunny weather. A cloud with raindrops shows rainy weather. A grey cloud shows cloudy weather, and swaying trees show windy weather. Weather helps us choose the right clothes and plan farm work.",
+      "workedExamples": [
+        {
+          "problem": "On Tuesday morning in Nyeri, the sky is full of grey clouds, raindrops are falling, and the air feels cool. Which symbol and clothes fit this weather?",
+          "steps": [
+            "Look at the sky condition: grey clouds and falling raindrops mean rainy weather.",
+            "Choose the standard symbol: a cloud with falling raindrops.",
+            "Pick suitable clothes: a warm sweater, raincoat, and gumboots."
+          ],
+          "answer": "Rainy symbol (cloud with raindrops); wear a sweater, raincoat, and gumboots."
+        },
+        {
+          "problem": "A farmer in Eldoret sees bright sun and gentle wind all week. Which farm activity fits sunny weather best?",
+          "steps": [
+            "Check what sunshine and dry air help do: they dry wet items quickly.",
+            "Match to farm work: drying harvested maize and beans on mats in the sun."
+          ],
+          "answer": "Drying harvested maize and beans in the sunshine."
+        }
+      ],
+      "kenyanContext": "Across Kenya, schools keep a morning and afternoon weather chart. Farmers in Rift Valley and Western Kenya watch clouds and rain closely before planting or harvesting maize.",
+      "guidedPractice": {
+        "title": "Five-Day Class Weather Chart",
+        "instructions": "Work with your deskmate to draw a 5-day table from Monday to Friday. Look at the sky outside today and draw the matching weather symbol in today's box.",
+        "expectedOutcome": "Learners draw neat standard weather symbols for sunny, rainy, cloudy, windy, or calm days accurately."
+      },
+      "independentPractice": {
+        "title": "Weather and Clothing Match",
+        "instructions": "In your exercise book, draw the symbol for sunny weather and the symbol for rainy weather. Below each symbol, write two clothes people wear during that weather.",
+        "expectedOutcome": "Learners match light cotton clothes/sunhat to sunny weather and raincoat/sweater/gumboots to rainy weather."
+      },
+      "keyTakeaways": [
+        "Common weather conditions are sunny, rainy, cloudy, windy, and calm.",
+        "We record morning and afternoon weather on a class chart using clear symbols.",
+        "Weather guides the clothes we wear and when farmers plant, weed, or dry crops."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u1-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "Which symbol is drawn on a weather chart to show a rainy day?",
+          "options": [
+            "A cloud with falling raindrops",
+            "A bright yellow sun with rays",
+            "A kite flying high in clear air",
+            "A single straight flat line"
+          ],
+          "correctAnswer": "A cloud with falling raindrops",
+          "explanation": "A cloud with raindrops beneath it is the standard weather symbol for rain.",
+          "commonMisconception": "Drawing only a sun or an empty cloud to represent rain."
+        },
+        {
+          "id": "exp-g3-env-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "Which clothing is best to wear on a hot, sunny afternoon in Mombasa?",
+          "options": [
+            "A light cotton T-shirt and sunhat",
+            "A heavy wool coat and thick gloves",
+            "A rubber raincoat and heavy gumboots",
+            "Three thick sweaters layered together"
+          ],
+          "correctAnswer": "A light cotton T-shirt and sunhat",
+          "explanation": "Light cotton clothes and a sunhat keep our bodies cool and protect us from strong sunshine.",
+          "commonMisconception": "Choosing heavy rainy-day or cold-weather clothing for hot sunny weather."
+        },
+        {
+          "id": "exp-g3-env-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "True or False: When the weather is calm, tree branches stay still and smoke rises straight up.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Calm weather means there is little or no wind blowing, so leaves and smoke stay steady.",
+          "commonMisconception": "Confusing calm weather (no wind) with windy weather (strong moving air)."
+        },
+        {
+          "id": "exp-g3-env-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "When the sky is covered with thick clouds that hide the sun without rain falling, the weather condition is called _____.",
+          "correctAnswer": "cloudy",
+          "explanation": "Cloudy weather happens when clouds cover the sky and block sunlight.",
+          "commonMisconception": "Calling any cloudy sky rainy even when no raindrops are falling."
+        },
+        {
+          "id": "exp-g3-env-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "What weather condition makes flags flutter strongly, bends tree branches, and helps farmers winnow dry beans? (one word)",
+          "correctAnswer": "Windy",
+          "explanation": "Windy weather is caused by fast-moving air, which bends trees and helps winnow chaff from beans.",
+          "commonMisconception": "Saying 'sunny' or 'calm' when describing moving air that blows flags and chaff."
+        },
+        {
+          "id": "exp-g3-env-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "Match each weather condition on the left with the matching observation on the right.",
+          "matchingPairs": [
+            {
+              "left": "Sunny",
+              "right": "Bright sun shining in a clear sky"
+            },
+            {
+              "left": "Rainy",
+              "right": "Water drops falling from dark clouds"
+            },
+            {
+              "left": "Windy",
+              "right": "Fast-moving air bending trees and flags"
+            }
+          ],
+          "correctAnswer": "Sunny -> Bright sun shining in a clear sky; Rainy -> Water drops falling from dark clouds; Windy -> Fast-moving air bending trees and flags",
+          "explanation": "Sunny brings bright sunshine, rainy brings falling drops, and windy brings strong moving air.",
+          "commonMisconception": "Mixing up cloudy and windy observations."
+        },
+        {
+          "id": "exp-g3-env-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "A class weather chart shows Rainy on Monday, Rainy on Tuesday, Cloudy on Wednesday, and Sunny on Thursday and Friday. How many days had rain that week?",
+          "options": [
+            "2 days",
+            "3 days",
+            "4 days",
+            "5 days"
+          ],
+          "correctAnswer": "2 days",
+          "explanation": "Only Monday and Tuesday recorded Rainy, which makes 2 rainy days.",
+          "commonMisconception": "Counting the Cloudy day as a rainy day."
+        },
+        {
+          "id": "exp-g3-env-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "Why do Kenyan farmers wait for the start of the rainy weather season before planting maize seeds in their shambas?",
+          "options": [
+            "Seeds need soil moisture from rain to soften and germinate",
+            "Maize seeds only grow when covered by heavy hailstones",
+            "Rainwater turns green maize leaves into dry yellow stalks",
+            "Farmers cannot see the soil lines when the sun is shining"
+          ],
+          "correctAnswer": "Seeds need soil moisture from rain to soften and germinate",
+          "explanation": "Rainwater wets the soil so seeds absorb moisture and germinate into healthy seedlings.",
+          "commonMisconception": "Thinking seeds germinate best in completely dry, hot dust."
+        },
+        {
+          "id": "exp-g3-env-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "In the morning, the school weather chart showed Sunny. At 2:00 p.m., dark clouds covered the sky and rain fell heavily. What should the class weather monitor do?",
+          "options": [
+            "Record Sunny for morning and Rainy for afternoon on the chart",
+            "Erase the morning Sunny symbol because it rained later",
+            "Leave the afternoon box blank until next Monday",
+            "Write Windy for both morning and afternoon"
+          ],
+          "correctAnswer": "Record Sunny for morning and Rainy for afternoon on the chart",
+          "explanation": "Weather can change during the day, so recording both morning and afternoon keeps the chart accurate.",
+          "commonMisconception": "Thinking weather stays the same all day or erasing valid morning records."
+        },
+        {
+          "id": "exp-g3-env-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u1-01",
+          "prompt": "Mama Kiptoo washed heavy blankets and also spread newly harvested beans on mats outside in Kericho. Suddenly, dark nimbus clouds gather and strong cold wind starts blowing. What should she do first?",
+          "options": [
+            "Quickly carry the dry beans and blankets indoors before rain falls",
+            "Pour buckets of water over the beans on the mat",
+            "Wait until the heavy rain wets the beans and blankets",
+            "Hang more wet clothes outside under the dark clouds"
+          ],
+          "correctAnswer": "Quickly carry the dry beans and blankets indoors before rain falls",
+          "explanation": "Dark clouds and strong cool wind signal incoming rain, so protecting dry beans and laundry prevents spoilage.",
+          "commonMisconception": "Ignoring sky clues like dark clouds until heavy rain has already started."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-math-frac",
+      "inventoryRecordId": "inv-grade-4-substrand-fractions-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-fractions",
+      "subStrand": "Fractions of a Whole (Chapatis & Fruit)",
+      "learningOutcome": "Identify and represent fractions (1/2, 1/4, 3/4) by dividing whole foods such as chapatis and watermelons equally.",
+      "title": "Fractions of a Whole and Groups (1/2, 1/4, 3/4)",
+      "introduction": "A fraction shows equal parts of a whole object or a group of objects. When we share one chapati or a bowl of oranges fairly among friends, we use fractions every day.",
+      "explanation": "A fraction has two numbers separated by a line. The bottom number (denominator) tells how many equal parts the whole is divided into. The top number (numerator) tells how many parts are taken or shaded. Dividing a chapati into 2 equal parts gives halves (1/2 each). Dividing it into 4 equal parts gives quarters (1/4 each). Taking 3 out of 4 equal pieces gives three-quarters (3/4). Notice that 2/4 equals 1/2 because two quarters make one half. To find a fraction of a group—like 1/4 of 12 oranges—divide the total by 4, then multiply by the numerator.",
+      "workedExamples": [
+        {
+          "problem": "A round chapati is cut into 4 equal slices. Otieno eats 3 slices. What fraction of the chapati did Otieno eat?",
+          "steps": [
+            "Count the total equal parts of the whole chapati: 4 parts (denominator = 4).",
+            "Count the parts Otieno ate: 3 parts (numerator = 3).",
+            "Write the fraction as numerator over denominator: 3/4."
+          ],
+          "answer": "3/4"
+        },
+        {
+          "problem": "There are 16 ripe mangoes in a basket. Wanjiru shares 3/4 of them with her classmates. How many mangoes did she share?",
+          "steps": [
+            "First find 1/4 of 16 mangoes by dividing 16 ÷ 4 = 4 mangoes.",
+            "Since she shared 3 quarters (3/4), multiply 4 × 3 = 12 mangoes."
+          ],
+          "answer": "12 mangoes"
+        }
+      ],
+      "kenyanContext": "At home and school across Kenya, families divide chapatis, mandazis, watermelons, and sugarcane pieces into equal halves and quarters so everyone gets a fair share.",
+      "guidedPractice": {
+        "title": "Paper Chapati Folding Lab",
+        "instructions": "Take two circular paper cut-outs representing chapatis. Fold the first circle into 2 equal halves and shade 1/2. Fold the second circle into 4 equal quarters, shade 2/4, and compare both circles side by side.",
+        "expectedOutcome": "Learners observe directly that 1/2 and 2/4 cover the exact same half-circle area, and identify 1/4 and 3/4."
+      },
+      "independentPractice": {
+        "title": "Fruit Basket Sharing Drill",
+        "instructions": "In your notebook, draw 12 oranges and circle 1/4 of them. Then draw 20 watermelon slices and shade 1/2 of them. Write the number answer beside each drawing.",
+        "expectedOutcome": "Learners accurately circle 3 oranges for 1/4 of 12 and shade 10 slices for 1/2 of 20."
+      },
+      "keyTakeaways": [
+        "All parts of a fraction must be equal in size.",
+        "The denominator (bottom) counts total equal parts; the numerator (top) counts chosen parts.",
+        "1/2 is equivalent to 2/4, and to find 3/4 of a number, divide by 4 and multiply by 3."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-frac-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-frac-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "A chapati is cut into 4 equal quarters. Chebet takes 1 piece. What fraction of the chapati did Chebet take?",
+          "options": [
+            "1/4",
+            "1/2",
+            "3/4",
+            "4/1"
+          ],
+          "correctAnswer": "1/4",
+          "explanation": "One out of four equal parts is written with numerator 1 and denominator 4, which is 1/4.",
+          "commonMisconception": "Writing 4/1 by reversing the numerator and denominator."
+        },
+        {
+          "id": "exp-g4-math-frac-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "A watermelon is cut into 4 equal slices. Three slices are eaten during break time. What fraction of the watermelon was eaten?",
+          "options": [
+            "1/4",
+            "2/4",
+            "3/4",
+            "1/3"
+          ],
+          "correctAnswer": "3/4",
+          "explanation": "3 slices out of 4 equal slices equals 3/4.",
+          "commonMisconception": "Giving the remaining fraction (1/4) or writing 1/3 instead of 3/4."
+        },
+        {
+          "id": "exp-g4-math-frac-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "True or False: Dividing a whole bread into 2 equal pieces gives two halves, and each piece is 1/2.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Each of 2 equal parts of a whole is called one half and written as 1/2.",
+          "commonMisconception": "Thinking 1/2 means splitting into unequal pieces of any size."
+        },
+        {
+          "id": "exp-g4-math-frac-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "Fill in the fraction: When one whole chapati is shared equally between 2 pupils, each pupil gets _____ of the chapati.",
+          "correctAnswer": "1/2",
+          "explanation": "Sharing 1 whole equally among 2 gives 1 out of 2 equal parts, written 1/2.",
+          "commonMisconception": "Writing '2' instead of the fraction '1/2'."
+        },
+        {
+          "id": "exp-g4-math-frac-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "A fruit vendor in Kisii has 12 oranges. She packs 1/4 of them into a paper bag. How many oranges are in the bag? (Write number followed by 'oranges')",
+          "correctAnswer": "3 oranges",
+          "explanation": "To find 1/4 of 12, divide 12 by 4: 12 ÷ 4 = 3 oranges.",
+          "commonMisconception": "Subtracting 4 from 12 (getting 8) instead of dividing 12 by 4."
+        },
+        {
+          "id": "exp-g4-math-frac-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "Match each fraction on the left with its meaning on the right.",
+          "matchingPairs": [
+            {
+              "left": "1/2",
+              "right": "One of two equal parts"
+            },
+            {
+              "left": "1/4",
+              "right": "One of four equal parts"
+            },
+            {
+              "left": "3/4",
+              "right": "Three of four equal parts"
+            }
+          ],
+          "correctAnswer": "1/2 -> One of two equal parts; 1/4 -> One of four equal parts; 3/4 -> Three of four equal parts",
+          "explanation": "The denominator tells total equal parts (2 or 4), and the numerator tells how many parts are chosen.",
+          "commonMisconception": "Confusing 1/4 (one of four) with 3/4 (three of four)."
+        },
+        {
+          "id": "exp-g4-math-frac-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "Kamau picked 16 ripe mangoes from the farm. He gave 3/4 of the mangoes to his neighbours. How many mangoes did he give away?",
+          "options": [
+            "4 mangoes",
+            "8 mangoes",
+            "12 mangoes",
+            "13 mangoes"
+          ],
+          "correctAnswer": "12 mangoes",
+          "explanation": "First find 1/4 of 16: 16 ÷ 4 = 4 mangoes. Then 3/4 is 3 × 4 = 12 mangoes.",
+          "commonMisconception": "Stopping after finding 1/4 (4 mangoes) instead of multiplying by 3."
+        },
+        {
+          "id": "exp-g4-math-frac-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "Nanjala ate 1/2 of a chapati, and Kiprop ate an equal amount from a chapati cut into 4 equal quarters. Which fraction in quarters equals 1/2?",
+          "options": [
+            "1/4",
+            "2/4",
+            "3/4",
+            "4/4"
+          ],
+          "correctAnswer": "2/4",
+          "explanation": "Two quarters (2/4) cover the exact same half of a whole chapati as 1/2.",
+          "commonMisconception": "Thinking 1/4 equals 1/2 because both have numerator 1."
+        },
+        {
+          "id": "exp-g4-math-frac-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "A teacher cuts pawpaws into 20 equal slices for Grade 4 learners. Before break, 1/2 of the slices are served. How many slices are served?",
+          "options": [
+            "5 slices",
+            "10 slices",
+            "15 slices",
+            "18 slices"
+          ],
+          "correctAnswer": "10 slices",
+          "explanation": "Half (1/2) of 20 slices is 20 ÷ 2 = 10 slices.",
+          "commonMisconception": "Dividing by 4 (getting 5) instead of dividing by 2 for 1/2."
+        },
+        {
+          "id": "exp-g4-math-frac-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-frac-01",
+          "prompt": "Auntie Mercy spent KES 400 at Marikiti market. She spent 1/4 of her money on ripe bananas and tomatoes. How much money did she spend on bananas and tomatoes?",
+          "options": [
+            "KES 100",
+            "KES 200",
+            "KES 300",
+            "KES 50"
+          ],
+          "correctAnswer": "KES 100",
+          "explanation": "One quarter (1/4) of KES 400 is 400 ÷ 4 = KES 100.",
+          "commonMisconception": "Calculating 1/2 (KES 200) or 3/4 (KES 300) instead of 1/4."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-agri-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-agri-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Conserving Agricultural Environment",
+      "subStrandCode": "substrand-g4-agri-u1",
+      "subStrand": "Soil Conservation & Organic Compost",
+      "learningOutcome": "Identify the importance of fertile topsoil in farming and describe common causes of soil erosion including running water, wind, and overgrazing.",
+      "title": "Protecting Fertile Topsoil and Making Organic Compost",
+      "introduction": "Healthy crops start with dark, fertile topsoil rich in plant food and moisture. When rain or wind carries topsoil away, farms lose their strength. Farmers protect soil and rebuild it using compost.",
+      "explanation": "Topsoil is the uppermost layer of soil where crop roots grow and absorb nutrients and water. Soil erosion happens when running water, strong wind, or overgrazing by too many livestock strips away bare topsoil. Farmers conserve soil on shambas using trash lines (rows of dry stalks laid across slopes), mulching, cover crops, and contour grass strips like Napier grass. To restore soil fertility naturally, we build organic compost by layering green kitchen peelings, dry maize stalks, dry leaves, animal manure, and soil, keeping the heap moist and turning it regularly.",
+      "workedExamples": [
+        {
+          "problem": "A sloping shamba in Murang'a loses dark soil whenever heavy rain flows downhill. Which two soil conservation methods can slow the water and trap soil?",
+          "steps": [
+            "Identify that fast-flowing rainwater needs barriers built across (not down) the slope.",
+            "Place trash lines of maize stalks across the slope and plant Napier grass strips along the contour.",
+            "Add mulch around young crops to soften raindrop impact."
+          ],
+          "answer": "Laying trash lines across the slope and planting contour grass strips."
+        },
+        {
+          "problem": "Grade 4 pupils collect banana peels, dry fallen leaves, goat manure, and wood ash at school. How should they arrange a compost pit or heap?",
+          "steps": [
+            "Place dry sticks or maize stalks at the bottom for air circulation.",
+            "Add alternating layers of green kitchen waste, dry leaves, animal manure, and a thin layer of topsoil.",
+            "Sprinkle water to keep it damp like a wrung sponge and turn it every two to three weeks."
+          ],
+          "answer": "Layer dry stalks, green waste, dry leaves, manure, and topsoil; keep moist and turn regularly."
+        }
+      ],
+      "kenyanContext": "Smallholder farmers in counties like Kiambu, Bungoma, and Meru use Napier grass contour strips and homemade compost heaps to keep steep shambas fertile without wasting kitchen and farm scraps.",
+      "guidedPractice": {
+        "title": "School Shamba Erosion Walk & Trash Line",
+        "instructions": "Walk around the school garden with your teacher to spot signs of soil washed away near paths or gutters. In small groups, gather dry maize stalks or weeds and lay a neat trash line across a gentle slope.",
+        "expectedOutcome": "Learners recognize washed-out topsoil and position trash lines perpendicular to water flow."
+      },
+      "independentPractice": {
+        "title": "Compost Layering Diagram",
+        "instructions": "Draw and label a 5-layer compost heap in your exercise book showing dry sticks at the base, dry leaves, green kitchen scraps, animal manure, and topsoil, plus one note on why turning matters.",
+        "expectedOutcome": "Learners correctly sequence compost ingredients and explain aeration and moisture."
+      },
+      "keyTakeaways": [
+        "Topsoil holds nutrients and water needed for healthy crop growth.",
+        "Running water, wind, and overgrazing cause soil erosion on bare land.",
+        "Trash lines, mulching, cover crops, contour grass strips, and organic compost protect and enrich soil."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-agri-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-agri-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Why is topsoil the most valuable soil layer for growing crops on a farm?",
+          "options": [
+            "It contains rich nutrients, organic matter, and moisture for roots",
+            "It is made of solid bedrock that stops roots from growing",
+            "It has no air spaces and repels all rainwater away",
+            "It stays completely sterile without any living organisms"
+          ],
+          "correctAnswer": "It contains rich nutrients, organic matter, and moisture for roots",
+          "explanation": "Fertile topsoil holds humus, mineral nutrients, air, and water that crop roots need.",
+          "commonMisconception": "Thinking deeper subsoil or rock has more plant nutrients than dark topsoil."
+        },
+        {
+          "id": "exp-g4-agri-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Which three things commonly cause soil erosion when land is left bare?",
+          "options": [
+            "Running water, strong wind, and overgrazing",
+            "Compost manure, mulching, and cover crops",
+            "Contour grass strips, terracing, and shade trees",
+            "Drip irrigation, weeding, and timely harvesting"
+          ],
+          "correctAnswer": "Running water, strong wind, and overgrazing",
+          "explanation": "Running water, wind, and livestock overgrazing strip away unprotected topsoil.",
+          "commonMisconception": "Confusing soil conservation practices with causes of erosion."
+        },
+        {
+          "id": "exp-g4-agri-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "True or False: Plastics, broken glass, and metal tins should be added into an organic compost heap to make manure.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Plastics, glass, and metal do not rot and pollute compost; only biodegradable plant and animal waste belong in compost.",
+          "commonMisconception": "Treating a compost heap like a general rubbish pit for all household trash."
+        },
+        {
+          "id": "exp-g4-agri-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Heaping dry maize stalks and crop residues in rows across a farm slope to slow runoff water creates _____ lines.",
+          "correctAnswer": "trash",
+          "explanation": "Rows of dry crop stalks placed across a slope are called trash lines because they trap soil and slow water.",
+          "commonMisconception": "Calling crop-residue barriers 'gullies' instead of trash lines."
+        },
+        {
+          "id": "exp-g4-agri-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Name the dark, crumbly organic fertiliser made from rotted kitchen peelings, dry leaves, crop residues, and animal manure (one word).",
+          "correctAnswer": "Compost",
+          "explanation": "Compost is decomposed organic matter that returns nutrients and moisture-holding humus to soil.",
+          "commonMisconception": "Confusing homemade organic compost with manufactured chemical fertiliser."
+        },
+        {
+          "id": "exp-g4-agri-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Match each compost material on the left with its role in the compost heap on the right.",
+          "matchingPairs": [
+            {
+              "left": "Dry sticks at the base",
+              "right": "Allow air to enter from underneath"
+            },
+            {
+              "left": "Green kitchen peelings",
+              "right": "Provide moisture and nitrogen for rotting"
+            },
+            {
+              "left": "Topsoil and animal manure",
+              "right": "Add helpful microbes that break down waste"
+            }
+          ],
+          "correctAnswer": "Dry sticks at the base -> Allow air to enter from underneath; Green kitchen peelings -> Provide moisture and nitrogen for rotting; Topsoil and animal manure -> Add helpful microbes that break down waste",
+          "explanation": "Dry sticks aerate the heap, green waste feeds decay, and manure plus topsoil supply decomposer microbes.",
+          "commonMisconception": "Thinking soil and sticks are added to compost just to make the pile heavier."
+        },
+        {
+          "id": "exp-g4-agri-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Too many goats graze on the same hillside pasture in Kajiado every day until the grass disappears down to bare roots. How does this lead to soil erosion?",
+          "options": [
+            "Without grass cover and roots, rain and wind easily carry away loose soil",
+            "Goat hooves turn the soil into deep compost manure overnight",
+            "Removing grass causes more springs of clean water to burst out",
+            "Bare soil becomes too hard for wind or rainwater to move"
+          ],
+          "correctAnswer": "Without grass cover and roots, rain and wind easily carry away loose soil",
+          "explanation": "Overgrazing removes protective plant cover and loosens soil with hooves, leaving topsoil exposed to wind and rain.",
+          "commonMisconception": "Thinking bare trampled ground resists erosion better than grass-covered land."
+        },
+        {
+          "id": "exp-g4-agri-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Why should contour Napier grass strips and trash lines be placed ACROSS a hillside slope rather than straight UP and DOWN the slope?",
+          "options": [
+            "Across-slope lines act like barriers that slow runoff and trap soil",
+            "Up-and-down rows help rainwater rush faster into nearby rivers",
+            "Grass roots only grow horizontally when planted facing downhill",
+            "Across-slope lines remove all moisture from the crop roots"
+          ],
+          "correctAnswer": "Across-slope lines act like barriers that slow runoff and trap soil",
+          "explanation": "Barriers across the contour intercept flowing water, giving it time to soak in while trapping washed soil.",
+          "commonMisconception": "Building ridges or rows straight down a slope, which speeds up water channels."
+        },
+        {
+          "id": "exp-g4-agri-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "After six weeks, Muthoni inspects her school compost heap and finds the dry maize leaves inside have not rotted at all and feel completely dusty. What should she do?",
+          "options": [
+            "Sprinkle water to dampen the heap, mix in green waste and manure, and turn it",
+            "Cover the heap tightly with plastic sheets and never add water",
+            "Burn the dry leaves inside the heap to speed up composting",
+            "Pack the dry unrotted leaves straight onto tomato seedlings"
+          ],
+          "correctAnswer": "Sprinkle water to dampen the heap, mix in green waste and manure, and turn it",
+          "explanation": "Decomposers need moisture, nitrogen-rich green materials, and oxygen from turning to break down dry leaves.",
+          "commonMisconception": "Thinking compost should stay bone-dry or burning crop waste instead of composting it."
+        },
+        {
+          "id": "exp-g4-agri-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u1-1",
+          "prompt": "Mzee Cheruiyot farms cabbages and maize on a gentle slope in Bomet. His soil looks pale and rainwater washes mud down after storms. Which complete plan best restores fertility and stops erosion?",
+          "options": [
+            "Plant contour grass strips across the slope, mulch between cabbages, and dig well-rotted compost into planting holes",
+            "Clear every weed and stalk off the field and plough straight up and down the slope",
+            "Graze thirty cattle on the cabbage beds after harvest until the ground is dusty",
+            "Pour raw plastic bags and broken tiles along the bottom fence of the farm"
+          ],
+          "correctAnswer": "Plant contour grass strips across the slope, mulch between cabbages, and dig well-rotted compost into planting holes",
+          "explanation": "Contour grass strips slow runoff, mulch shields soil from raindrop splash, and organic compost restores dark fertile humus.",
+          "commonMisconception": "Relying on bare clean-weeding or ploughing downhill, which worsens topsoil loss."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-cr-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-cr-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g4-cr-u1",
+      "subStrand": "Drawing, Shading & Still Life",
+      "learningOutcome": "Identify and apply fundamental elements of art (lines, geometric and organic shapes, texture, and form) in preliminary observational sketches.",
+      "title": "Elements of Art, Pencil Shading, and Still Life",
+      "introduction": "Observational drawing helps us show real objects on flat paper so they look solid and lifelike. Using lines, shapes, shading, and shadows, we can draw everyday Kenyan objects clearly.",
+      "explanation": "Good drawing starts with four elements of art: line (straight, curved, or jagged marks), shape (flat geometric circles or organic fruit outlines), texture (how a surface feels, like rough bark or smooth clay), and form (3D solid appearance). We turn flat shapes into 3D form using pencil shading techniques: cross-hatching (criss-crossing lines), stippling (tiny dots), smudging or blending (smoothly rubbing pencil tone), and tonal gradation (shifting from light to dark). In a still life arrangement of non-moving objects—like a clay pot, a calabash, and mangoes—observe where the light source comes from. The side facing light has bright highlights, the middle shows mid-tones, and the side away from light has dark shade plus a cast shadow on the table.",
+      "workedExamples": [
+        {
+          "problem": "Atieno wants to draw a round clay cooking pot (nyungu) with a rough woven basket beside it. How should she show the difference in surface texture and make the pot look 3D?",
+          "steps": [
+            "Sketch the basic oval and circular shapes lightly first.",
+            "Use smooth smudging/blending with tonal gradation on the pot, leaving a bright highlight where window light hits.",
+            "Use criss-crossing cross-hatching lines on the woven basket to suggest rough texture."
+          ],
+          "answer": "Blend smooth tones with a highlight on the pot for 3D form, and use cross-hatching on the basket for rough texture."
+        },
+        {
+          "problem": "Sunlight enters a classroom from a window on the LEFT onto a mango placed on a desk. Where should the highlight and the cast shadow be drawn?",
+          "steps": [
+            "Identify the light source direction: from the LEFT.",
+            "Leave the bright highlight on the LEFT side of the mango facing the window.",
+            "Shade the RIGHT side darker and draw the cast shadow stretching onto the desk to the RIGHT."
+          ],
+          "answer": "Highlight on the left side facing the window; dark shade and cast shadow on the right side."
+        }
+      ],
+      "kenyanContext": "Grade 4 learners across Kenya set up classroom still life tables using local treasures such as traditional clay pots (nyungu), decorated calabashes (kibuyu), ripe mangoes, bananas, and woven kiondos.",
+      "guidedPractice": {
+        "title": "Four-Technique Shading Strip",
+        "instructions": "Draw four long rectangles in your sketchbook. Practice tonal gradation from dark to light inside each box using (1) cross-hatching, (2) stippling, (3) smudging/blending, and (4) circular pencil shading.",
+        "expectedOutcome": "Learners control pencil pressure smoothly from heavy dark tones to soft light tones across all four techniques."
+      },
+      "independentPractice": {
+        "title": "Calabash & Banana Still Life Sketch",
+        "instructions": "Place a cup or calabash slightly in front of a fruit on your desk near a window. Lightly sketch the overlapping shapes, shade from light to dark, and add the cast shadow opposite the window.",
+        "expectedOutcome": "Learners compose a balanced still life showing overlap, light source consistency, tonal gradation, and a cast shadow."
+      },
+      "keyTakeaways": [
+        "Line, shape, texture, and form are key elements of art in drawing.",
+        "Cross-hatching, stippling, smudging, and tonal gradation create realistic 3D form.",
+        "In still life drawing, highlights face the light source while dark shade and cast shadows fall on the opposite side."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-cr-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-cr-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "Which element of art describes how a surface looks or feels, such as rough tree bark or a smooth calabash?",
+          "options": [
+            "Texture",
+            "Highlight",
+            "Cast shadow",
+            "Horizon"
+          ],
+          "correctAnswer": "Texture",
+          "explanation": "Texture refers to the surface quality of an object—whether it looks or feels rough, smooth, bumpy, or soft.",
+          "commonMisconception": "Confusing texture (surface feel) with cast shadow (blocked light on the ground)."
+        },
+        {
+          "id": "exp-g4-cr-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "Which pencil shading technique uses tiny dots placed close together for dark areas and spaced apart for light areas?",
+          "options": [
+            "Cross-hatching",
+            "Stippling",
+            "Smudging",
+            "Outlining"
+          ],
+          "correctAnswer": "Stippling",
+          "explanation": "Stippling builds tonal value using patterns of small dots—dense dots for dark tones and sparse dots for light tones.",
+          "commonMisconception": "Confusing stippling (dots) with cross-hatching (criss-crossing lines)."
+        },
+        {
+          "id": "exp-g4-cr-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "True or False: A still life drawing shows arranged non-moving objects such as a clay pot, a calabash, and fresh fruits.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Still life artwork depicts stationary everyday or natural objects carefully arranged together.",
+          "commonMisconception": "Thinking still life means drawing fast-running animals or sports players."
+        },
+        {
+          "id": "exp-g4-cr-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "The brightest spot on an object where light shines directly on it is called the _____.",
+          "correctAnswer": "highlight",
+          "explanation": "The highlight is the brightest area facing the light source, often left almost unshaded white paper.",
+          "commonMisconception": "Calling the bright side a cast shadow instead of a highlight."
+        },
+        {
+          "id": "exp-g4-cr-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "What shading technique uses two or more sets of parallel pencil lines crossing over each other to build darker tones? (one hyphenated word)",
+          "correctAnswer": "Cross-hatching",
+          "explanation": "Cross-hatching layers overlapping criss-cross lines to create rich shadow and texture.",
+          "commonMisconception": "Writing 'stippling' or 'smudging' when intersecting lines are described."
+        },
+        {
+          "id": "exp-g4-cr-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "Match each shading or light term on the left with its correct description on the right.",
+          "matchingPairs": [
+            {
+              "left": "Smudging",
+              "right": "Blending pencil marks smoothly with tissue or finger"
+            },
+            {
+              "left": "Tonal gradation",
+              "right": "Gradual change from dark shade to bright light"
+            },
+            {
+              "left": "Cast shadow",
+              "right": "Dark shape thrown onto the table beside an object"
+            }
+          ],
+          "correctAnswer": "Smudging -> Blending pencil marks smoothly with tissue or finger; Tonal gradation -> Gradual change from dark shade to bright light; Cast shadow -> Dark shape thrown onto the table beside an object",
+          "explanation": "Smudging softens tones, tonal gradation transitions smoothly from dark to light, and a cast shadow falls on the surface.",
+          "commonMisconception": "Mixing up the object's own shadow side with the cast shadow on the table."
+        },
+        {
+          "id": "exp-g4-cr-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "Onyango drew a clay pot using only one dark outline and left the inside completely blank white. Why does his pot look flat instead of round and solid?",
+          "options": [
+            "He did not add tonal shading and shadows to show 3D form",
+            "He forgot to colour the entire paper with dark black ink",
+            "Clay pots only look round when drawn with a straight ruler",
+            "He should have drawn the pot upside down at the top edge"
+          ],
+          "correctAnswer": "He did not add tonal shading and shadows to show 3D form",
+          "explanation": "Tonal gradation from highlights through mid-tones to dark shade turns a flat 2D outline into a solid 3D form.",
+          "commonMisconception": "Thinking a heavy outer line alone creates three-dimensional volume."
+        },
+        {
+          "id": "exp-g4-cr-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "A lamp shines from the RIGHT side onto a calabash sitting on a table. Where should you shade the darkest shadow on the calabash and draw its cast shadow?",
+          "options": [
+            "Shade the left side of the calabash dark and draw the cast shadow stretching to the left",
+            "Shade the right side dark and draw the cast shadow stretching toward the lamp",
+            "Place bright highlights on both the left and right edges equally",
+            "Draw the cast shadow floating above the mouth of the calabash"
+          ],
+          "correctAnswer": "Shade the left side of the calabash dark and draw the cast shadow stretching to the left",
+          "explanation": "Since light comes from the right, the blocked side and cast shadow fall on the opposite (left) side.",
+          "commonMisconception": "Drawing the cast shadow on the same side as the light source."
+        },
+        {
+          "id": "exp-g4-cr-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "When arranging a mango in front of a tall clay pot for a still life sketch, how should you draw the lines where the mango sits in front of the pot?",
+          "options": [
+            "Erase the hidden back outline of the pot behind the mango so they overlap naturally",
+            "Draw the pot's dark lines straight through the middle of the mango",
+            "Push the mango far off the edge of the paper away from the pot",
+            "Make the mango three times taller than the clay pot"
+          ],
+          "correctAnswer": "Erase the hidden back outline of the pot behind the mango so they overlap naturally",
+          "explanation": "Overlapping—hiding the covered edge of the back object—creates realistic depth in a still life composition.",
+          "commonMisconception": "Leaving x-ray lines visible through solid objects in front."
+        },
+        {
+          "id": "exp-g4-cr-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-cr-u1-1",
+          "prompt": "Before starting a finished still life drawing of a woven basket, a calabash, and two bananas in class, what is the smartest order of steps for Wambui to follow?",
+          "options": [
+            "Sketch light geometric/organic guide shapes for layout, refine outlines and overlap, add tonal shading and textures, then finish cast shadows",
+            "Press as hard as possible with a pencil on dark shadows first before checking object sizes",
+            "Smudge black graphite across the whole page before drawing any outlines",
+            "Draw each object in a separate corner without looking at the still life table"
+          ],
+          "correctAnswer": "Sketch light geometric/organic guide shapes for layout, refine outlines and overlap, add tonal shading and textures, then finish cast shadows",
+          "explanation": "Starting with light construction shapes helps check proportion and balance before committing to dark shading and shadows.",
+          "commonMisconception": "Pressing dark lines and heavy shading before sketching light proportion guides."
+        }
+      ]
+    }
+  ]
+}

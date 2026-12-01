@@ -1,0 +1,1138 @@
+{
+  "batchId": "batch-43-grade5-core-wave9-backfilled",
+  "batchTitle": "Wave 9 Batch 43 — Grade 5 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T12:00:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u8",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u8-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement and Financial Literacy",
+      "subStrandCode": "substrand-g5-math-u8",
+      "subStrand": "Volume, Capacity, and Mass",
+      "learningOutcome": "Calculate the volume of cubes and cuboids using standard cubic units (cm³ and m³), convert units of capacity and mass, and relate capacity to volume.",
+      "title": "Volume of Cubes and Cuboids, Capacity and Mass Conversions",
+      "introduction": "At a dairy collection centre in Eldoret, workers measure fresh milk in litres and pack small cartons in millilitres; at a tea buying shed in Kericho, clerks weigh plucked green leaves in kilograms; and carpenters in Nairobi build rectangular storage crates measured in cubic centimetres. Understanding volume, capacity, and mass lets you measure liquids, solids, and three-dimensional containers accurately in everyday Kenyan life.",
+      "explanation": "Volume is the amount of space occupied by a three-dimensional solid, measured in cubic units such as cubic centimetres (cm³) or cubic metres (m³). For a cuboid with length l, width w, and height h, Volume = l × w × h. For a cube where every edge has equal length s, Volume = s × s × s. Capacity is the amount of liquid a container can hold, measured in litres and millilitres (ml). In the metric system, 1 litre = 1,000 ml, and 1 cubic centimetre (1 cm³) holds exactly 1 ml of liquid, so 1,000 cm³ equals 1 litre. To convert litres to millilitres, multiply by 1,000; to convert millilitres to litres, divide by 1,000. Mass measures how heavy an object is, commonly expressed in grams (g), kilograms (kg), and tonnes (t). One kilogram equals 1,000 grams (1 kg = 1,000 g), and one tonne equals 1,000 kilograms. Multiply by 1,000 when converting kilograms to grams, and divide by 1,000 when converting grams to kilograms.",
+      "workedExamples": [
+        {
+          "problem": "A rectangular wooden spice crate made in Mombasa measures 8 cm long, 6 cm wide, and 5 cm high. Calculate its volume in cm³.",
+          "steps": [
+            "Write the formula for the volume of a cuboid: V = l × w × h.",
+            "Substitute the dimensions: V = 8 cm × 6 cm × 5 cm.",
+            "Multiply step by step: 8 × 6 = 48, then 48 × 5 = 240 cm³."
+          ],
+          "answer": "240 cm³"
+        },
+        {
+          "problem": "A smallholder dairy farmer in Kiambu delivers 3 litres of fresh milk to a shop that packs milk into 250 ml bottles. How many full bottles are filled?",
+          "steps": [
+            "Convert 3 litres into millilitres using 1 litre = 1,000 ml: 3 × 1,000 = 3,000 ml.",
+            "Divide the total millilitres by the capacity of each bottle: 3,000 ml ÷ 250 ml = 12.",
+            "Conclude that 12 bottles are filled."
+          ],
+          "answer": "12 bottles"
+        }
+      ],
+      "kenyanContext": "Across Kenya, New KCC and county dairy cooperatives track milk deliveries in litres and millilitres, smallholder tea farmers in Nyeri and Kericho weigh daily harvests in kilograms on electronic scales, and hardware stores stack water tanks and storage boxes sized by cubic volume and litre capacity.",
+      "guidedPractice": {
+        "title": "Unit-Cube Box Building & Measuring Jug Lab",
+        "instructions": "Working in pairs with 1-cm unit cubes and a 1-litre graduated measuring jug, build a cuboid measuring 5 cm × 4 cm × 3 cm and count the total cubes. Then pour 500 ml of water twice into the 1-litre jug to observe that 1,000 ml fills exactly 1 litre.",
+        "expectedOutcome": "Learners verify V = l × w × h using physical unit cubes and confirm that 1,000 ml equals 1 litre."
+      },
+      "independentPractice": {
+        "title": "Volume, Capacity & Mass Practice Sheet",
+        "instructions": "Solve on your own: (a) Convert 4.5 kg to grams; (b) Convert 3,500 ml to litres; (c) Find the volume of a cube with edge 5 cm; and (d) Add 1.5 kg of maize flour and 1.25 kg of beans.",
+        "expectedOutcome": "Learners compute 4,500 g, 3.5 litres, 125 cm³, and 2.75 kg accurately with correct units."
+      },
+      "keyTakeaways": [
+        "Volume of a cuboid is V = l × w × h, and volume of a cube is V = s × s × s, expressed in cubic units (cm³ or m³).",
+        "1 litre equals 1,000 ml, and 1 cm³ of space holds exactly 1 ml of liquid (so 1,000 cm³ = 1 litre).",
+        "1 kilogram equals 1,000 grams; always convert quantities to the same unit before adding, subtracting, or dividing."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u8-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "A school canteen in Kisumu buys 1 litre of cooking oil. How many millilitres are in 1 litre?",
+          "options": [
+            "100 ml",
+            "1,000 ml",
+            "10,000 ml",
+            "500 ml"
+          ],
+          "correctAnswer": "1,000 ml",
+          "explanation": "In the metric system, 1 litre is equal to 1,000 millilitres (ml).",
+          "commonMisconception": "Confusing 1 litre = 1,000 ml with 1 metre = 100 cm and picking 100 ml."
+        },
+        {
+          "id": "exp-g5-math-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "A tea picker in Kericho weighs 4.5 kg of green tea leaves. What is this mass in grams?",
+          "options": [
+            "450 g",
+            "4,500 g",
+            "45,000 g",
+            "405 g"
+          ],
+          "correctAnswer": "4,500 g",
+          "explanation": "Since 1 kg = 1,000 g, multiply 4.5 by 1,000: 4.5 × 1,000 = 4,500 g.",
+          "commonMisconception": "Multiplying by 100 instead of 1,000 to get 450 g."
+        },
+        {
+          "id": "exp-g5-math-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "True or False: A small hollow cube with a volume of 1 cm³ holds exactly 1 ml of liquid.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Capacity and cubic volume are directly linked: 1 cm³ holds 1 ml, and 1,000 cm³ holds 1 litre (1,000 ml).",
+          "commonMisconception": "Thinking cubic centimetres and millilitres are unrelated units."
+        },
+        {
+          "id": "exp-g5-math-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "A rectangular chalk box measures 8 cm long, 6 cm wide, and 5 cm high. Its volume is ____.",
+          "correctAnswer": "240 cm³",
+          "explanation": "Volume of a cuboid = length × width × height = 8 cm × 6 cm × 5 cm = 240 cm³.",
+          "commonMisconception": "Adding the three dimensions (8 + 6 + 5 = 19) instead of multiplying them, or omitting cm³."
+        },
+        {
+          "id": "exp-g5-math-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "A rainwater harvesting jug in Machakos holds 3,500 ml of water. Express this capacity in litres (write your answer using the word 'litres').",
+          "correctAnswer": "3.5 litres",
+          "explanation": "Divide millilitres by 1,000 to convert to litres: 3,500 ÷ 1,000 = 3.5 litres.",
+          "commonMisconception": "Dividing by 100 instead of 1,000, giving 35 litres."
+        },
+        {
+          "id": "exp-g5-math-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "Match each measurement unit or formula (1 litre, 1 kg, Volume of cuboid) to its equivalent expression.",
+          "matchingPairs": [
+            {
+              "left": "1 litre",
+              "right": "1,000 ml"
+            },
+            {
+              "left": "1 kg",
+              "right": "1,000 g"
+            },
+            {
+              "left": "Volume of cuboid",
+              "right": "l × w × h"
+            }
+          ],
+          "correctAnswer": "1 litre -> 1,000 ml; 1 kg -> 1,000 g; Volume of cuboid -> l × w × h",
+          "explanation": "One litre equals 1,000 ml, one kilogram equals 1,000 g, and cuboid volume multiplies length, width, and height (l × w × h).",
+          "commonMisconception": "Confusing cuboid volume (l × w × h) with rectangle perimeter or area."
+        },
+        {
+          "id": "exp-g5-math-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "A wooden dice-shaped building block in a Nakuru school has each edge measuring 5 cm. What is the volume of the cube?",
+          "options": [
+            "15 cm³",
+            "25 cm³",
+            "125 cm³",
+            "150 cm³"
+          ],
+          "correctAnswer": "125 cm³",
+          "explanation": "Volume of a cube = side × side × side = 5 cm × 5 cm × 5 cm = 125 cm³.",
+          "commonMisconception": "Multiplying 5 by 3 (15 cm³) or finding the area of one face (25 cm²) instead of cubing 5."
+        },
+        {
+          "id": "exp-g5-math-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "A dairy vendor in Nyeri packs 3 litres of fresh milk into small bottles holding 250 ml each. How many bottles can be filled completely?",
+          "options": [
+            "8 bottles",
+            "10 bottles",
+            "12 bottles",
+            "15 bottles"
+          ],
+          "correctAnswer": "12 bottles",
+          "explanation": "Convert 3 litres to millilitres: 3 × 1,000 = 3,000 ml. Divide 3,000 ml by 250 ml per bottle to get 12 bottles.",
+          "commonMisconception": "Dividing 250 by 3 or converting 3 litres to 300 ml instead of 3,000 ml."
+        },
+        {
+          "id": "exp-g5-math-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "At a posho mill in Bungoma, Amina buys 1.5 kg of maize and 1.25 kg of beans. What is the combined mass of her grains in kilograms?",
+          "options": [
+            "2.25 kg",
+            "2.75 kg",
+            "2.85 kg",
+            "3.25 kg"
+          ],
+          "correctAnswer": "2.75 kg",
+          "explanation": "Align the decimal points to add: 1.50 kg + 1.25 kg = 2.75 kg.",
+          "commonMisconception": "Adding 1.5 + 1.25 as 1.30 (misaligning tenths and hundredths) instead of 1.50 + 1.25."
+        },
+        {
+          "id": "exp-g5-math-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U8-LO1",
+          "prompt": "A Grade 5 classroom storage box in Thika has internal dimensions 15 cm long, 8 cm wide, and 5 cm deep. What is the interior volume of the storage box?",
+          "options": [
+            "120 cm³",
+            "400 cm³",
+            "600 cm³",
+            "750 cm³"
+          ],
+          "correctAnswer": "600 cm³",
+          "explanation": "Multiply all three dimensions: 15 cm × 8 cm = 120 cm², then 120 × 5 cm = 600 cm³.",
+          "commonMisconception": "Forgetting to multiply by the depth of 5 cm (stopping at 120 cm³)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u8",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u8-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g5-eng-u8",
+      "subStrand": "Environmental Protection and Climate Action",
+      "learningOutcome": "Form and use adverbs of manner, frequency, and time accurately in speaking and writing about environmental conservation and climate action.",
+      "title": "Adverbs of Manner, Frequency & Time in Environmental Action",
+      "introduction": "When Kenyan pupils plant indigenous tree seedlings in Karura Forest to honour Nobel Laureate Prof. Wangari Maathai, or visit the Olkaria geothermal wells in Naivasha, clear verbs alone do not tell the full story. Adverbs explain how, when, and how often we act to protect our land, rivers, and climate. In this lesson, you will form adverbs of manner from adjectives, place adverbs of frequency and time accurately in sentences, and build strong climate-action vocabulary.",
+      "explanation": "An adverb modifies a verb, an adjective, or another adverb. Three adverb types are essential when writing about environmental protection. First, adverbs of manner tell us how an action is performed. Most are formed by adding '-ly' to an adjective: 'careful' becomes 'carefully' ('Volunteers planted seedlings carefully'), 'quick' becomes 'quickly', and 'gentle' becomes 'gently'. Notice spelling rules: when an adjective ends in '-y' preceded by a consonant (such as 'happy' or 'steady'), change 'y' to 'i' before adding '-ly' ('happily', 'steadily'); when an adjective ends in '-le' (such as 'gentle' or 'responsible'), replace '-e' with '-y' ('gently', 'responsibly'). A few adverbs are irregular, such as 'good' becoming 'well' and 'fast' staying 'fast'. Second, adverbs of frequency tell us how often something happens—'always', 'often', 'sometimes', 'rarely', and 'never'. In a sentence, adverbs of frequency normally stand right before the main verb ('Our eco-club always sorts plastic waste') or directly after the verb 'to be' ('Lake Turkana wind turbines are often turning'). Third, adverbs of time tell us when an action occurs—such as 'today', 'yesterday', 'soon', and 'now'—and usually appear at the end or beginning of a sentence.",
+      "workedExamples": [
+        {
+          "problem": "Convert the adjectives 'steady', 'responsible', and 'good' into adverbs of manner to complete this paragraph: 'Technicians at Olkaria ____ monitor geothermal steam, learners ____ sort litter, and wind turbines work ____.'",
+          "steps": [
+            "For 'steady' (ends in consonant + y), change 'y' to 'i' and add '-ly' -> 'steadily'.",
+            "For 'responsible' (ends in '-le'), drop the 'e' and add '-y' -> 'responsibly'.",
+            "For 'good' (irregular), use its adverb form -> 'well'."
+          ],
+          "answer": "steadily, responsibly, well"
+        },
+        {
+          "problem": "Rewrite this sentence by placing the adverb of frequency 'always' in the correct standard English position: 'Eco-club members always are watering the tree nursery.'",
+          "steps": [
+            "Identify the verb phrase: 'are watering', which begins with the auxiliary verb 'are' (a form of 'to be').",
+            "Place the adverb of frequency after the first auxiliary verb ('are') and before the main participle ('watering').",
+            "Write the corrected sentence: 'Eco-club members are always watering the tree nursery.'"
+          ],
+          "answer": "Eco-club members are always watering the tree nursery."
+        }
+      ],
+      "kenyanContext": "Kenya leads Africa in clean energy and conservation—generating electricity from Olkaria geothermal fields in Nakuru County and Lake Turkana Wind Power in Marsabit, banning single-use plastic carrier bags nationwide, and restoring forests in Karura and the Mau complex inspired by Prof. Wangari Maathai's Green Belt Movement.",
+      "guidedPractice": {
+        "title": "Green Belt Adverb Transformation Relay",
+        "instructions": "Work in groups of four. One learner reads an adjective aloud ('silent', 'easy', 'neat', 'safe', 'gentle'), the second converts it into an adverb of manner with correct spelling, the third uses it in a sentence about Kenya's forests or plastic ban, and the fourth adds an adverb of frequency ('always', 'often', 'rarely').",
+        "expectedOutcome": "Learners accurately spell '-ly', '-ily', and '-ly/-y' adverbs and place frequency adverbs cleanly in environmental sentences."
+      },
+      "independentPractice": {
+        "title": "Climate Action Pledge Paragraph",
+        "instructions": "Write a 5-sentence pledge explaining how your school helps protect Kenya's environment. Include at least three adverbs of manner (one ending in '-ily' or '-bly'), two adverbs of frequency ('always', 'never', or 'often'), and one adverb of time ('today' or 'weekly').",
+        "expectedOutcome": "Learners compose a cohesive environmental paragraph applying accurate adverb formation and placement."
+      },
+      "keyTakeaways": [
+        "Adverbs of manner describe how an action is done and are usually formed by adding '-ly' to adjectives (with spelling shifts like 'happy -> happily' and 'gentle -> gently').",
+        "Irregular adverbs do not follow '-ly': the adverb form of 'good' is 'well', and 'fast' remains 'fast'.",
+        "Adverbs of frequency ('always', 'often', 'rarely', 'never') go before main action verbs or right after 'am/is/are/was/were'."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u8-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Choose the correct adverb of manner to complete the sentence: 'The Grade 5 scouts watered the young acacia seedlings ____ so the soil would not wash away.'",
+          "options": [
+            "gentle",
+            "gently",
+            "gentleness",
+            "gentlest"
+          ],
+          "correctAnswer": "gently",
+          "explanation": "Adjectives ending in '-le' like 'gentle' replace the final '-e' with '-y' to form the adverb of manner 'gently'.",
+          "commonMisconception": "Writing 'gentlely' or using the adjective 'gentle' directly to modify the verb 'watered'."
+        },
+        {
+          "id": "exp-g5-eng-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Which word in the sentence is an adverb of frequency? 'Learners in Kisumu always carry reusable cloth bags to the market.'",
+          "options": [
+            "reusable",
+            "always",
+            "cloth",
+            "market"
+          ],
+          "correctAnswer": "always",
+          "explanation": "'Always' tells how often the learners carry reusable bags, making it an adverb of frequency.",
+          "commonMisconception": "Picking the adjective 'reusable' instead of the frequency word 'always'."
+        },
+        {
+          "id": "exp-g5-eng-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "True or False: The correct adverb of manner formed from the adjective 'good' is 'goodly' in the sentence 'The solar panel works goodly.'",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "'Good' has an irregular adverb form, 'well'. You should write 'The solar panel works well.'",
+          "commonMisconception": "Assuming every adjective forms an adverb simply by attaching '-ly'."
+        },
+        {
+          "id": "exp-g5-eng-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Change the adjective 'steady' into a correctly spelled adverb of manner: 'Breezes blow ____ across the Lake Turkana wind turbines.'",
+          "correctAnswer": "steadily",
+          "explanation": "When an adjective ends in consonant + 'y' ('steady'), change 'y' to 'i' and add '-ly' to form 'steadily'.",
+          "commonMisconception": "Keeping the 'y' and spelling it 'steadyly'."
+        },
+        {
+          "id": "exp-g5-eng-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Write the one-word adverb of manner formed from the adjective 'responsible' to describe how factories should dispose of waste.",
+          "correctAnswer": "responsibly",
+          "explanation": "Drop the final '-e' of 'responsible' and add '-y' to form 'responsibly'.",
+          "commonMisconception": "Adding '-ly' directly to get the misspelling 'responsiblely'."
+        },
+        {
+          "id": "exp-g5-eng-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Pair each adverb category (Adverb of manner, Adverb of frequency, Adverb of time) with its matching example.",
+          "matchingPairs": [
+            {
+              "left": "Adverb of manner",
+              "right": "carefully"
+            },
+            {
+              "left": "Adverb of frequency",
+              "right": "seldom"
+            },
+            {
+              "left": "Adverb of time",
+              "right": "tomorrow"
+            }
+          ],
+          "correctAnswer": "Adverb of manner -> carefully; Adverb of frequency -> seldom; Adverb of time -> tomorrow",
+          "explanation": "'Carefully' tells how an action is done (manner), 'seldom' tells how often (frequency), and 'tomorrow' tells when (time).",
+          "commonMisconception": "Confusing 'seldom' (how often) with an adverb of time."
+        },
+        {
+          "id": "exp-g5-eng-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Which sentence places the adverb of frequency 'rarely' in the grammatically correct position?",
+          "options": [
+            "Rarely rivers stay clean when factories dump waste.",
+            "Our town's river is rarely polluted now that recycling bins are used.",
+            "Our town's river polluted is rarely now that recycling bins are used.",
+            "Our town's river is polluted rarely bins are used."
+          ],
+          "correctAnswer": "Our town's river is rarely polluted now that recycling bins are used.",
+          "explanation": "Adverbs of frequency such as 'rarely' appear immediately after the linking verb 'is' ('is rarely polluted').",
+          "commonMisconception": "Placing 'rarely' before 'is' or at the wrong end of a clause."
+        },
+        {
+          "id": "exp-g5-eng-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Why is the phrase 'geothermal steam power' considered renewable energy at Olkaria in Kenya's Rift Valley?",
+          "options": [
+            "Natural heat deep underground continuously warms water into steam without burning coal or diesel",
+            "Workers dump plastic bottles into volcanic craters to boil river water",
+            "Geothermal wells run only once a year during heavy coastal monsoons",
+            "Steam turbines consume crude oil faster than petrol engines"
+          ],
+          "correctAnswer": "Natural heat deep underground continuously warms water into steam without burning coal or diesel",
+          "explanation": "Geothermal energy taps Earth's continuous internal heat, generating clean electricity with far lower greenhouse gas emissions than fossil fuels.",
+          "commonMisconception": "Confusing geothermal underground heat with fossil-fuel burning power plants."
+        },
+        {
+          "id": "exp-g5-eng-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Spot and fix the two adverb errors in this draft: 'Prof. Wangari Maathai worked tireless and spoke hopeful about planting trees.'",
+          "options": [
+            "Prof. Wangari Maathai worked tirelessly and spoke hopefully about planting trees.",
+            "Prof. Wangari Maathai worked tireless and spoke hopefully about planting trees.",
+            "Prof. Wangari Maathai worked tirelessly and spoke hopeful about planting trees.",
+            "Prof. Wangari Maathai worked tiredly and spoke hope about planting trees."
+          ],
+          "correctAnswer": "Prof. Wangari Maathai worked tirelessly and spoke hopefully about planting trees.",
+          "explanation": "Both 'worked' and 'spoke' are action verbs requiring adverbs of manner: 'tirelessly' and 'hopefully'.",
+          "commonMisconception": "Leaving adjectives ('tireless', 'hopeful') unchanged after action verbs."
+        },
+        {
+          "id": "exp-g5-eng-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U8-LO1",
+          "prompt": "Your school in Nyeri is preparing a poster for World Environment Day about preventing plastic pollution in streams. Which slogan uses both an adverb of manner and an adverb of frequency correctly?",
+          "options": [
+            "Always dispose of plastic waste safely so Kenya's rivers flow cleanly!",
+            "Dispose always of plastic waste safe so Kenya's rivers flow clean!",
+            "Safe dispose plastic waste never so Kenya's rivers flow dirtily!",
+            "Always plastic waste safely so rivers flow good!"
+          ],
+          "correctAnswer": "Always dispose of plastic waste safely so Kenya's rivers flow cleanly!",
+          "explanation": "'Always' (frequency) sits before the imperative verb 'dispose', and 'safely' and 'cleanly' (manner) accurately describe how actions happen.",
+          "commonMisconception": "Using 'safe' or 'good' instead of '-ly' adverbs to modify action verbs."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-kisw-u2",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-kisw-u2",
+      "gradeId": "grade-5",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g5-kisw-u2",
+      "subStrand": "Lishe Bora, Usafi wa Mazingira na Ngeli ya YA-YA / Vihusishi",
+      "learningOutcome": "Kutambua na kutumia msamiati wa lishe bora na usafi wa mazingira, kubainisha nomino za ngeli ya YA-YA pamoja na upatanisho wake wa kisarufi, na kutumia vihusishi vya mahali na nafasi kwa usahihi.",
+      "title": "Lishe Bora, Usafi wa Mazingira, Ngeli ya YA-YA na Vihusishi",
+      "introduction": "Mwili wenye afya njema na mazingira safi hutusaidia kusoma vizuri na kuepuka maradhi. Tunapokula mlo kamili wenye ugali, maharagwe, managu na matunda, na kunywa maji safi yaliyochemshwa, tunaimarisha afya zetu. Katika somo hili la Gredi ya 5, tutajifunza msamiati wa lishe bora na usafi wa mazingira pamoja na sarufi ya ngeli ya YA-YA na vihusishi vya mahali na nafasi.",
+      "explanation": "Lishe bora ni mlo uliokamilika unaojumuisha makundi matatu makuu ya vyakula: vyakula vya kutia mwili nguvu (kama ugali, wali, viazi vitamu na nduma), vyakula vya kujenga mwili (kama maharagwe, ndengu, mayai, maziwa na samaki kama omena), na vyakula vya kulinda mwili dhidi ya magonjwa (mboga za majani kama terere na sukuma wiki, pamoja na matunda kama maembe na machungwa). Usafi wa mazingira huhusisha kutupa taka katika pipa la taka, kufyeka nyasi ndefu, kuchemsha maji ya kunywa na kupanda miti. Kisarufi, ngeli ya YA-YA hujumuisha nomino zisizohesabika zinazoanza kwa 'ma-' na huchukua kiambishi 'ya-' katika vitenzi, vivumishi na viashiria—kwa mfano: maji (maji safi yanamwagika), maziwa (maziwa haya ni matamu), mafuta (mafuta yale yamechemka), marashi, mate na mazingira (mazingira yetu yanapendeza). Viashiria vyake ni 'haya' (karibu), 'hayo' (karibu kiasi) na 'yale' (mbali). Vihusishi vya mahali na nafasi huonyesha mahali kitu kilipo vikilinganishwa na kingine, kama vile 'ndani ya' (mfano: maji yamo ndani ya mtungi), 'nje ya' (pipa liko nje ya darasa), 'juu ya' (sahani iko juu ya meza), 'chini ya' (kiatu kiko chini ya kiti), 'kando ya' (miti imepandwa kando ya barabara) na 'katikati ya'.",
+      "workedExamples": [
+        {
+          "problem": "Kamilisha sentensi zifuatazo kwa kutumia kiambishi au kiashiria sahihi cha ngeli ya YA-YA: (a) 'Maji safi ____chemshwa kabla ya kunywa.' (b) 'Mazingira ____ ya shule yetu yanavutia.'",
+          "steps": [
+            "Tambua ngeli ya nomino 'maji' na 'mazingira': zote ziko katika ngeli ya YA-YA.",
+            "Tumia kiambishi kipatanishi 'ya-' kwenye kitenzi: 'Maji safi yanachemshwa kabla ya kunywa.'",
+            "Tumia kiashiria cha mbali au karibu cha YA-YA ('yale' au 'haya'): 'Mazingira haya ya shule yetu yanavutia.'"
+          ],
+          "answer": "(a) yana- (yanachemshwa); (b) haya / yale"
+        },
+        {
+          "problem": "Chagua kihusishi sahihi cha mahali ('ndani ya', 'kando ya', au 'juu ya') kwa sentensi: 'Wanafunzi waliweka matunda yaliyooshwa ____ meza safi na kupanda maua ____ uwanja wa michezo.'",
+          "steps": [
+            "Matunda huwekwa juu ya uso wa meza, kwa hivyo tumia 'juu ya'.",
+            "Maua hupandwa pembezoni mwa uwanja, kwa hivyo tumia 'kando ya'."
+          ],
+          "answer": "juu ya; kando ya"
+        }
+      ],
+      "kenyanContext": "Katika shule na miji ya Kenya kama Kisumu, Nairobi na Mombasa, wanafunzi huandaa bustani za mboga za kienyeji (managu na terere) shuleni, hutunza mazingira kama Msitu wa Karura, na hutumia vichujio au kuchemsha maji ya kunywa ili kujikinga dhidi ya kipindupindu na magonjwa ya tumbo.",
+      "guidedPractice": {
+        "title": "Mchezo wa Ngeli ya YA-YA na Vihusishi Darasani",
+        "instructions": "Katika jozi, mmoja ataje nomino ya ngeli ya YA-YA ('maji', 'maziwa', 'mafuta', 'mazingira') na mwenzake atunge sentensi kamili yenye kitenzi cha 'ya-' na kihusishi kimoja cha mahali ('ndani ya', 'nje ya', 'juu ya' au 'kando ya').",
+        "expectedOutcome": "Wanafunzi wanatunga sentensi sahihi zinazooanisha ngeli ya YA-YA na vihusishi vya mahali."
+      },
+      "independentPractice": {
+        "title": "Aya ya Lishe Bora na Usafi wa Mazingira",
+        "instructions": "Andika sentensi nne kuhusu jinsi familia yenu hula lishe bora na kutunza usafi wa mazingira. Tumia nomino mbili za ngeli ya YA-YA ('maji' na 'maziwa') na vihusishi viwili vya mahali ('ndani ya' na 'nje ya').",
+        "expectedOutcome": "Mwanafunzi anaandika aya fasaha yenye upatanisho wa ngeli ya YA-YA na matumizi sahihi ya vihusishi."
+      },
+      "keyTakeaways": [
+        "Lishe bora hujumuisha vyakula vya kutia nguvu (wanga), kujenga mwili (protini) na kulinda mwili (vitamini na madini) pamoja na maji safi.",
+        "Nomino za ngeli ya YA-YA (maji, maziwa, mafuta, marashi, mazingira) huchukua kiambishi 'ya-' na viashiria 'haya', 'hayo', 'yale'.",
+        "Vihusishi vya mahali kama 'ndani ya', 'nje ya', 'juu ya', 'chini ya' na 'kando ya' hueleza uhusiano wa nafasi baina ya vitu."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g5-kisw-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-kisw-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Ni kundi lipi la vyakula linajenga mwili na kurekebisha seli zilizoharibika mwilini?",
+          "options": [
+            "Vyakula vya wanga kama ugali na wali",
+            "Vyakula vya protini kama maharagwe, omena na maziwa",
+            "Sukari nyeupe na peremende pekee",
+            "Chumvi nyingi na mafuta ya kukaangia"
+          ],
+          "correctAnswer": "Vyakula vya protini kama maharagwe, omena na maziwa",
+          "explanation": "Protini inayopatikana katika maharagwe, ndengu, omena, mayai na maziwa hujenga misuli na kukarabati tishu za mwili.",
+          "commonMisconception": "Kudhani ugali au wali pekee unatosha kujenga mwili bila protini."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Ni nomino ipi kati ya hizi zifuatazo inapatikana katika ngeli ya YA-YA?",
+          "options": [
+            "kikombe",
+            "maziwa",
+            "kalamu",
+            "mti"
+          ],
+          "correctAnswer": "maziwa",
+          "explanation": "'Maziwa' ni nomino ya ngeli ya YA-YA (maziwa haya yanochemka), ilhali 'kikombe' ni KI-VI, 'kalamu' ni I-ZI, na 'mti' ni U-I.",
+          "commonMisconception": "Kudhani kila neno linaloanza kwa 'm-' liko katika ngeli ya A-WA au U-I."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Kweli au Si kweli: Kinyume cha kihusishi 'ndani ya' katika kueleza mahali ni 'nje ya'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). 'Ndani ya' huonyesha kitu kimefungwa au kuingizwa ndani ya chombo au chumba, ilhali 'nje ya' huonyesha kipo upande wa nje.",
+          "commonMisconception": "Kuchanganya 'nje ya' na 'juu ya' kama kinyume cha 'ndani ya'."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Kamilisha sentensi kwa kihusishi sahihi cha mahali: 'Wanafunzi walipanda miche ya miti ____ barabara ya shule.' (kando ya / ndani ya)",
+          "correctAnswer": "kando ya",
+          "explanation": "Miti hupandwa pembezoni mwa barabara, kwa hiyo kihusishi sahihi ni 'kando ya'.",
+          "commonMisconception": "Kuandika 'ndani ya barabara' jambo ambalo lingezuia magari na wapita njia."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Andika kiashiria cha mbali cha ngeli ya YA-YA (neno moja lenye herufi nne) kinachokamilisha sentensi: 'Mazingira ____ ya Mlima Kenya yanapendeza sana.'",
+          "correctAnswer": "yale",
+          "explanation": "Viashiria vya ngeli ya YA-YA ni 'haya' (karibu), 'hayo' (karibu kiasi) na 'yale' (mbali).",
+          "commonMisconception": "Kuandika 'zile' au 'lile' badala ya kiashiria sahihi cha YA-YA 'yale'."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Oanisha kila kihusishi cha mahali (juu ya, chini ya, ndani ya) na mfano wake unaofaa.",
+          "matchingPairs": [
+            {
+              "left": "juu ya",
+              "right": "Chupa ya maji imewekwa mezani"
+            },
+            {
+              "left": "chini ya",
+              "right": "Ndoo imehifadhiwa uvunguni mwa meza"
+            },
+            {
+              "left": "ndani ya",
+              "right": "Taka zote zimetupwa kwenye pipa"
+            }
+          ],
+          "correctAnswer": "juu ya -> Chupa ya maji imewekwa mezani; chini ya -> Ndoo imehifadhiwa uvunguni mwa meza; ndani ya -> Taka zote zimetupwa kwenye pipa",
+          "explanation": "'Juu ya' inalingana na sehemu ya juu ya meza, 'chini ya' na uvunguni, na 'ndani ya' na kuwekwa katika pipa.",
+          "commonMisconception": "Kutofautisha vibaya 'juu ya' na 'chini ya' katika maelezo ya nafasi."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Mwanafunzi anapochemsha maji ya kunywa nyumbani ili kuepuka magonjwa, ni sentensi ipi kati ya hizi nne inayotumia upatanisho sahihi wa nomino 'maji'?",
+          "options": [
+            "Maji safi zinachemshwa katika sufuria kubwa.",
+            "Maji safi yanachemshwa katika sufuria kubwa.",
+            "Maji safi linachemshwa katika sufuria kubwa.",
+            "Maji safi kinachemshwa katika sufuria kubwa."
+          ],
+          "correctAnswer": "Maji safi yanachemshwa katika sufuria kubwa.",
+          "explanation": "Nomino 'maji' iko katika ngeli ya YA-YA, hivyo kitenzi huchukua kiambishi 'ya-' ('yanachemshwa').",
+          "commonMisconception": "Kutumia kiambishi cha wingi wa I-ZI ('zi-') au LI-YA ('li-') na nomino 'maji'."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Kwa nini ni muhimu kufyeka nyasi ndefu na kuziba madimbwi ya maji yaliyosimama karibu na nyumba?",
+          "options": [
+            "Ili kuzuia mbu wanaoeneza malaria wasizaliane katika mazingira yetu",
+            "Ili udongo wote usombwe na upepo mkali wa kiangazi",
+            "Ili vyura wahamie ndani ya vyumba vya kulala",
+            "Ili kupunguza kiwango cha hewa safi ya oksijeni hewani"
+          ],
+          "correctAnswer": "Ili kuzuia mbu wanaoeneza malaria wasizaliane katika mazingira yetu",
+          "explanation": "Maji yaliyosimama na vichaka virefu ni mazalia ya mbu wa malaria; usafi wa mazingira huvunja mzunguko huo na kulinda afya ya jamii.",
+          "commonMisconception": "Kudhani malaria husababishwa na mvua tu bila kujua nafasi ya maji yaliyosimama katika kuzalisha mbu."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Sahihisha makosa mawili katika sentensi hii: 'Mafuta ile ya kupikia yalimwagika ndani ya sakafu safi.'",
+          "options": [
+            "Mafuta yale ya kupikia yalimwagika juu ya sakafu safi.",
+            "Mafuta ile ya kupikia zilimwagika juu ya sakafu safi.",
+            "Mafuta yale ya kupikia zilimwagika ndani ya sakafu safi.",
+            "Mafuta lile ya kupikia yalimwagika chini ya sakafu safi."
+          ],
+          "correctAnswer": "Mafuta yale ya kupikia yalimwagika juu ya sakafu safi.",
+          "explanation": "'Mafuta' ni ngeli ya YA-YA hivyo hutumia kiashiria 'yale' (si 'ile'), na vimiminika humwagika 'juu ya' uso wa sakafu.",
+          "commonMisconception": "Kutumia 'ile' kwa 'mafuta' na 'ndani ya' badala ya 'juu ya' kwa uso ulio wazi."
+        },
+        {
+          "id": "exp-g5-kisw-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U2-LO1",
+          "prompt": "Kamati ya afya ya shule huko Eldoret inatayarisha chakula cha mchana chenye usawa na kuweka tangazo la usafi. Ni chaguo lipi linalokamilisha lishe bora na kutumia ngeli ya YA-YA kwa usahihi?",
+          "options": [
+            "Kula ugali na maharagwe pamoja na mboga za managu na chungwa, na kuhakikisha maji haya safi yanachemshwa kabla ya kunywa.",
+            "Kula ugali na viazi pekee bila mboga, na kunywa maji zile za mfereji moja kwa moja.",
+            "Kunywa soda tamu na keki kila siku, na kutupa makaratasi chini ya darasa.",
+            "Kupika wali mtupu bila chumvi wala protini, na kuacha maziwa ile wazi nje ya jiko."
+          ],
+          "correctAnswer": "Kula ugali na maharagwe pamoja na mboga za managu na chungwa, na kuhakikisha maji haya safi yanachemshwa kabla ya kunywa.",
+          "explanation": "Ugali (nguvu), maharagwe (kujenga mwili), na managu na chungwa (kulinda mwili) huunda lishe bora, huku 'maji haya safi yanachemshwa' ikizingatia sarufi sahihi ya YA-YA.",
+          "commonMisconception": "Kuchagua vyakula vya wanga pekee au kutumia viambishi visivyo vya YA-YA kama 'zile' au 'ile'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u9",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u9-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Digital Technology and Mechanics",
+      "subStrandCode": "substrand-g5-sci-u9",
+      "subStrand": "Word Processing and Digital Tools",
+      "learningOutcome": "Use word processing tools to create, edit, format, illustrate, and safely save documents while applying healthy ergonomics and digital ethics.",
+      "title": "Word Processing, Document Formatting and Safe Digital Habits",
+      "introduction": "Whether you are typing a Science Club report on Lake Nakuru flamingos or designing an invitation for your school's Parents' Day, a word processor turns ideas into neat, readable documents. Knowing how to format text, insert tables and pictures, organise folders safely, sit comfortably at a keyboard, and protect your personal details online equips you for modern Kenyan classrooms and future careers.",
+      "explanation": "A word processing application (such as LibreOffice Writer, Microsoft Word, or Google Docs) lets users create, edit, format, and save text documents. Essential formatting tools include changing font style (such as Arial or Times New Roman), adjusting font size and colour for headings versus body text, applying bold (Ctrl+B), italics (Ctrl+I), or underline (Ctrl+U) for emphasis, setting text alignment (left, centre, right, or justified), and creating bulleted or numbered lists to organise steps clearly. Learners can also insert tables (arranged in rows and columns) to present data neatly and insert digital images to illustrate reports. When saving work, 'Save' updates an existing file, whereas 'Save As' lets you choose a new filename or folder location—always use clear, descriptive file names inside organised folders (for example, 'Grade5_Science/Water_Report') so work is never lost. Healthy typing ergonomics prevents neck, back, and wrist strain: sit upright with feet flat on the floor, keep wrists level rather than bent, place the monitor at eye level about an arm's length away, and take short eye breaks every 20 minutes. Finally, digital citizenship and cybersecurity ethics require keeping passwords private, avoiding suspicious links, and never copying someone else's work without permission.",
+      "workedExamples": [
+        {
+          "problem": "A pupil typed a list of five Kenyan National Parks in a word processor and wants to add a clear centred title plus a numbered list. Which formatting tools should they apply?",
+          "steps": [
+            "Highlight the title line and click 'Center' alignment, then increase font size and click 'Bold'.",
+            "Highlight the five park names and select the 'Numbered List' button so items appear as 1, 2, 3, 4, 5."
+          ],
+          "answer": "Center alignment + Bold + larger font size for the title; Numbered List for the five parks."
+        },
+        {
+          "problem": "Before shutting down a school laptop in Mombasa, how should a learner store a newly typed project file so they can find it easily next week?",
+          "steps": [
+            "Click 'File -> Save As' because it is the document's first save.",
+            "Choose the 'Documents/Grade5_Science' folder rather than leaving it unnamed on the Desktop.",
+            "Give it a descriptive name such as 'Coastal_Mangroves_Report' and click Save."
+          ],
+          "answer": "Use Save As to store the file with a descriptive name inside a dedicated subject folder."
+        }
+      ],
+      "kenyanContext": "Under Kenya's Digital Literacy Programme, primary school learners use tablets and desktop labs in counties from Turkana to Kiambu to draft class newsletters, type environmental club minutes, tabulate science fair data, and practise safe online habits.",
+      "guidedPractice": {
+        "title": "Formatted School Notice Workshop",
+        "instructions": "In pairs on a school computer or tablet, open a word processor and type a 4-line notice for a tree-planting Saturday. Centre and bold the heading, bullet three items learners should bring, insert a 2-column table of duties, and save the file inside a 'Grade5_Projects' folder.",
+        "expectedOutcome": "Learners demonstrate text alignment, bold styling, bulleted lists, table insertion, and organised folder saving."
+      },
+      "independentPractice": {
+        "title": "Ergonomics & Formatting Checklist Audit",
+        "instructions": "Check your workstation posture against four ergonomics rules (back upright, feet flat, screen at eye level, wrists straight). Then write down the exact keyboard shortcuts for Bold, Save, and Copy, and explain why strong passwords should never be shared with classmates.",
+        "expectedOutcome": "Learners apply healthy posture, recall core shortcuts (Ctrl+B, Ctrl+S, Ctrl+C), and articulate basic cybersecurity rules."
+      },
+      "keyTakeaways": [
+        "Word processors combine text editing with formatting tools—font styles, sizes, colours, alignment, lists, tables, and images—to make documents clear.",
+        "Use descriptive file names and organised folders via 'Save As' on first save so documents are easy to retrieve and back up.",
+        "Practise healthy typing ergonomics (upright posture, eye-level screen, level wrists) and responsible digital ethics (private passwords, honest credit)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "Which alignment button places a document heading evenly in the middle between the left and right page margins?",
+          "options": [
+            "Align Left",
+            "Center",
+            "Align Right",
+            "Bullet List"
+          ],
+          "correctAnswer": "Center",
+          "explanation": "Center alignment positions text symmetrically midway between the left and right margins, ideal for titles and headings.",
+          "commonMisconception": "Pressing the spacebar repeatedly to push a title near the middle instead of using Center alignment."
+        },
+        {
+          "id": "exp-g5-sci-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "Which feature in a word processor organises information neatly into horizontal rows and vertical columns?",
+          "options": [
+            "A table",
+            "Font colour",
+            "Spell check",
+            "Page orientation"
+          ],
+          "correctAnswer": "A table",
+          "explanation": "A table arranges related facts or numbers into structured rows and columns for easy reading.",
+          "commonMisconception": "Confusing a structured table with a bulleted list."
+        },
+        {
+          "id": "exp-g5-sci-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "True or False: Sitting upright with feet flat on the floor and the screen at eye level helps prevent neck and back strain while typing.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Good typing ergonomics keeps the spine neutral, shoulders relaxed, wrists straight, and eyes level with the top of the screen.",
+          "commonMisconception": "Thinking hunching close over a laptop keyboard has no effect on muscles or eyes."
+        },
+        {
+          "id": "exp-g5-sci-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "In a word processor, making important headings darker and thicker so they stand out from regular text is called making the text ____.",
+          "correctAnswer": "bold",
+          "explanation": "Bold formatting thickens letter strokes so titles and key terms stand out clearly.",
+          "commonMisconception": "Confusing bold (thick text) with italics (slanted text)."
+        },
+        {
+          "id": "exp-g5-sci-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "Write the standard keyboard shortcut (using Ctrl + a letter) used to save changes quickly in most desktop word processors.",
+          "correctAnswer": "Ctrl+S",
+          "explanation": "Pressing Ctrl+S saves the current document immediately, protecting work from sudden power cuts.",
+          "commonMisconception": "Confusing Ctrl+S (Save) with Ctrl+C (Copy) or Ctrl+P (Print)."
+        },
+        {
+          "id": "exp-g5-sci-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "Match each word processing command (Ctrl+B, Bullet list, Save As) with its main purpose.",
+          "matchingPairs": [
+            {
+              "left": "Ctrl+B",
+              "right": "Toggle bold formatting on selected text"
+            },
+            {
+              "left": "Bullet list",
+              "right": "Show unordered points with dots or symbols"
+            },
+            {
+              "left": "Save As",
+              "right": "Store a copy with a new filename or folder"
+            }
+          ],
+          "correctAnswer": "Ctrl+B -> Toggle bold formatting on selected text; Bullet list -> Show unordered points with dots or symbols; Save As -> Store a copy with a new filename or folder",
+          "explanation": "Ctrl+B bolds text, bullet lists mark unordered items, and Save As lets you pick a new name or folder location.",
+          "commonMisconception": "Using 'Save' instead of 'Save As' when trying to save a file under a brand-new name."
+        },
+        {
+          "id": "exp-g5-sci-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "Wanjiku saves all 25 of her school files on the Desktop named 'doc1', 'doc2', 'new', and 'test'. Why is this a problem, and what is the best fix?",
+          "options": [
+            "Generic names make files hard to find; rename them descriptively and group them inside subject folders",
+            "Desktop files delete automatically every Monday morning unless named 'doc1'",
+            "Word processors refuse to print files stored inside folders",
+            "Renaming files with numbers makes the computer run faster"
+          ],
+          "correctAnswer": "Generic names make files hard to find; rename them descriptively and group them inside subject folders",
+          "explanation": "Clear file names and subject folders (like 'Science/Heat_Report') save time and prevent accidentally overwriting documents.",
+          "commonMisconception": "Assuming the computer knows what is inside 'doc1' without descriptive naming."
+        },
+        {
+          "id": "exp-g5-sci-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "Why does good cybersecurity ethics advise learners never to share their school portal password even with a close friend?",
+          "options": [
+            "Anyone with your password can read private data, alter or delete your saved work, or impersonate you online",
+            "Sharing a password wears out the keyboard keys faster",
+            "Two people typing the same password doubles the electricity bill",
+            "Passwords expire immediately if spoken aloud near a monitor"
+          ],
+          "correctAnswer": "Anyone with your password can read private data, alter or delete your saved work, or impersonate you online",
+          "explanation": "Passwords guard personal identity and saved files; keeping them private protects both your work and your online safety.",
+          "commonMisconception": "Thinking trusting a friend means password security risks do not apply."
+        },
+        {
+          "id": "exp-g5-sci-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "Kamau copied an entire paragraph about Mount Kenya from a website and pasted it into his Science report without naming the author or rewriting it in his own words. What digital ethics rule did he break, and how should he fix it?",
+          "options": [
+            "Plagiarism; rewrite the ideas in his own words and cite the source website honestly",
+            "Hardware misuse; unplug the mouse and restart the monitor",
+            "Font violation; change the paragraph colour from black to bright yellow",
+            "Alignment error; right-align the copied text without editing"
+          ],
+          "correctAnswer": "Plagiarism; rewrite the ideas in his own words and cite the source website honestly",
+          "explanation": "Presenting someone else's writing as your own is plagiarism; ethical digital citizens paraphrase in their own words and credit sources.",
+          "commonMisconception": "Thinking any text found publicly on the internet can be copied into schoolwork without credit."
+        },
+        {
+          "id": "exp-g5-sci-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U9-LO1",
+          "prompt": "In a Garissa primary school computer lab, power sometimes flickers briefly. Which workflow best protects a learner's half-finished Geography essay and keeps the document neatly formatted?",
+          "options": [
+            "Format headings clearly, press Ctrl+S every few minutes inside a named folder, and sit upright with wrists level",
+            "Type the entire 2-page essay without saving once until the bell rings",
+            "Save the blank page only at the start and leave the screen tilted downward",
+            "Use bright neon yellow text on a white page and turn off the monitor while typing"
+          ],
+          "correctAnswer": "Format headings clearly, press Ctrl+S every few minutes inside a named folder, and sit upright with wrists level",
+          "explanation": "Frequent saving (Ctrl+S) into an organised folder prevents data loss during power flickers, while clean formatting and ergonomic posture ensure quality and comfort.",
+          "commonMisconception": "Waiting until an assignment is completely finished before saving it for the first time."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u8",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u8-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities",
+      "subStrandCode": "substrand-g5-soc-u8",
+      "subStrand": "Mining, Forestry and Trade in Kenya",
+      "learningOutcome": "Identify major minerals mined in Kenya and their extraction methods, explain the economic and ecological roles of forests, and describe Kenya's domestic and EAC trade.",
+      "title": "Mining, Forestry Conservation and Trade in Kenya",
+      "introduction": "From the glistening white soda ash crust of Lake Magadi and the misty slopes of the Mau and Mount Kenya water towers to busy cargo cranes at Mombasa's Kilindini Port, Kenya's economy runs on natural resources and trade. Mining supplies industrial raw materials, forests safeguard rainfall and rivers, and domestic and regional trade connect farmers and factories with buyers. In this lesson, you will explore Kenya's key minerals, forest conservation, and East African trade.",
+      "explanation": "Mining extracts valuable minerals from Earth's crust. Kenya's major minerals include soda ash (trona) dredged from saline Lake Magadi in Kajiado County (used to make glass and detergents), titanium heavy mineral sands mined in Kwale County, limestone quarried at Bamburi (Mombasa) and Athi River (Machakos) for cement, diatomite mined at Kariandusi near Gilgil (used in water filtration), gemstones such as green tsavorite in Taita Taveta, and crude oil discovered in Turkana County's Lokichar basin. Common extraction methods are open-cast (surface) mining and dredging. To prevent land scars and dust pollution, miners must rehabilitate exhausted pits by refilling soil and planting trees. Forestry covers both indigenous natural forests—especially Kenya's five major water towers (Mau Forest Complex, Mount Kenya, Aberdare Range, Cherangani Hills, and Mount Elgon) plus Kakamega tropical rainforest—and planted exotic softwood plantations (pine and cypress) managed for timber and paper. Forests purify air, prevent soil erosion, shelter wildlife, and feed rivers; Kenya protects them through Kenya Forest Service rangers, community forest associations, and nationwide tree-planting drives. Trade is the buying and selling of goods and services. Domestic trade moves goods inside Kenya (for example, Rift Valley maize sold in Nairobi or Kisumu), whereas international trade links Kenya globally through Mombasa Port and JKIA: Kenya mainly exports tea, coffee, cut flowers, and horticultural produce, while importing machinery, petroleum products, vehicles, and electronics. Regionally, Kenya trades duty-free or at lower tariffs within the East African Community (EAC) alongside neighbours such as Uganda, Tanzania, Rwanda, and Burundi.",
+      "workedExamples": [
+        {
+          "problem": "Match three Kenyan counties—Kajiado (Lake Magadi), Kwale, and Kariandusi (Nakuru County)—to the major mineral mined in each and one everyday use.",
+          "steps": [
+            "Lake Magadi (Kajiado): Soda ash (trona) extracted by dredging, used in glass and soap manufacturing.",
+            "Kwale County: Titanium minerals extracted from coastal sands, used in paints, aircraft alloys, and electronics.",
+            "Kariandusi (Nakuru County): Diatomite, used in industrial filters and insulation."
+          ],
+          "answer": "Lake Magadi = soda ash; Kwale = titanium; Kariandusi = diatomite."
+        },
+        {
+          "problem": "Explain why protecting the Mau Forest Complex and Mount Kenya is essential for farmers living hundreds of kilometres downstream.",
+          "steps": [
+            "Identify their role as water towers: dense forest canopies and deep roots soak up rain and release it steadily into major Kenyan rivers such as the Mara, Sondu, Ewaso Ng'iro, and Tana.",
+            "Show downstream impact: without forest cover, heavy rain causes flash floods followed by dry riverbeds, hurting irrigation farms and hydroelectric dams."
+          ],
+          "answer": "Water towers regulate river flow steadily all year, preventing floods and droughts for downstream farms and power stations."
+        }
+      ],
+      "kenyanContext": "Lake Magadi's soda ash industry supports rail transport and glassmaking; Karura Forest in Nairobi and Kakamega Forest demonstrate urban and rural conservation; and Mombasa Port plus the Northern Corridor highway carry Kenyan tea, coffee, and manufactured goods into Uganda, Rwanda, and South Sudan under the East African Community.",
+      "guidedPractice": {
+        "title": "Kenya Mineral, Forest & Trade Flow Map",
+        "instructions": "Work in pairs with an outline map of Kenya. Mark Lake Magadi (soda ash), Kwale (titanium), Bamburi (limestone), Turkana (oil), and Kariandusi (diatomite); shade the Mau and Mount Kenya water towers; and draw export arrows out of Mombasa Port and JKIA.",
+        "expectedOutcome": "Learners locate Kenya's major mineral sites, water towers, and trade gateways accurately."
+      },
+      "independentPractice": {
+        "title": "Exports, Imports & Mine Rehabilitation Brief",
+        "instructions": "List three top Kenyan export goods, two major import goods, and two steps mining companies must take after closing an open-cast limestone quarry so the land stays useful.",
+        "expectedOutcome": "Learners distinguish exports from imports and explain mine rehabilitation through backfilling and reforestation."
+      },
+      "keyTakeaways": [
+        "Key Kenyan minerals include Lake Magadi soda ash, Kwale titanium, Bamburi/Athi River limestone, Kariandusi diatomite, Taita Taveta gemstones, and Turkana oil.",
+        "Indigenous water towers (Mau, Mount Kenya, Aberdares, Cherangani, Mount Elgon) sustain rivers and biodiversity, while plantation forests supply sustainable timber.",
+        "Kenya exports tea, flowers, coffee, and minerals, imports machinery and fuel, and benefits from regional market access through the East African Community (EAC)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u8-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "Which mineral is mined by dredging at Lake Magadi in Kajiado County and used to manufacture glass and soap?",
+          "options": [
+            "Gold",
+            "Soda ash",
+            "Coal",
+            "Diamonds"
+          ],
+          "correctAnswer": "Soda ash",
+          "explanation": "Lake Magadi in Kenya's southern Rift Valley contains rich deposits of trona, processed into soda ash for glassmaking and detergents.",
+          "commonMisconception": "Confusing Lake Magadi soda ash with gold mined in western Kenya."
+        },
+        {
+          "id": "exp-g5-soc-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "Which of the following is one of Kenya's major agricultural exports shipped to international markets?",
+          "options": [
+            "Crude petroleum",
+            "Heavy industrial tractors",
+            "Tea",
+            "Smartphone microchips"
+          ],
+          "correctAnswer": "Tea",
+          "explanation": "Kenya is a world-leading exporter of black tea (alongside cut flowers and coffee), whereas heavy machinery, electronics, and crude oil are mainly imported.",
+          "commonMisconception": "Mixing up goods Kenya imports (machinery, fuel) with top agricultural exports (tea, flowers)."
+        },
+        {
+          "id": "exp-g5-soc-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "True or False: Kenya's indigenous water towers, such as the Mau Forest Complex and Mount Kenya, help trap rainwater and feed major rivers throughout the year.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Forest canopies and sponge-like humus soils absorb heavy rain and release water gradually into rivers, preventing dry-season water shortages.",
+          "commonMisconception": "Thinking forests use up rivers rather than protecting their headwaters."
+        },
+        {
+          "id": "exp-g5-soc-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "Limestone quarried at Bamburi near Mombasa and Athi River in Machakos is the main raw material used to manufacture ____ for building.",
+          "correctAnswer": "cement",
+          "explanation": "Limestone is crushed and heated in kilns at Bamburi and Athi River factories to produce cement for Kenya's construction industry.",
+          "commonMisconception": "Thinking limestone is used mainly to make glass (which uses soda ash and silica sand)."
+        },
+        {
+          "id": "exp-g5-soc-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "Name the coastal Kenyan port city where ocean ships load and unload most of Kenya's international exports and imports.",
+          "correctAnswer": "Mombasa",
+          "explanation": "Kilindini Harbour in Mombasa is Kenya's principal deep-water seaport serving Kenya and landlocked EAC neighbours.",
+          "commonMisconception": "Naming Kisumu (an inland lake port on Lake Victoria) as Kenya's Indian Ocean seaport."
+        },
+        {
+          "id": "exp-g5-soc-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "Connect each Kenyan mineral site (Kwale, Kariandusi, Taita Taveta) to the key mineral mined there.",
+          "matchingPairs": [
+            {
+              "left": "Kwale",
+              "right": "Titanium mineral sands"
+            },
+            {
+              "left": "Kariandusi",
+              "right": "Diatomite"
+            },
+            {
+              "left": "Taita Taveta",
+              "right": "Gemstones such as tsavorite"
+            }
+          ],
+          "correctAnswer": "Kwale -> Titanium mineral sands; Kariandusi -> Diatomite; Taita Taveta -> Gemstones such as tsavorite",
+          "explanation": "Kwale produces titanium sands, Kariandusi near Gilgil is famed for diatomite, and Taita Taveta produces precious gemstones.",
+          "commonMisconception": "Swapping coastal Kwale titanium with Rift Valley diatomite."
+        },
+        {
+          "id": "exp-g5-soc-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "How does membership in the East African Community (EAC) benefit Kenyan manufacturers and farmers?",
+          "options": [
+            "It reduces border taxes and widens the regional market across neighbouring countries",
+            "It bans Kenyan trucks from crossing into Uganda and Tanzania",
+            "It forces Kenya to stop growing tea and coffee",
+            "It closes Mombasa Port to all regional cargo"
+          ],
+          "correctAnswer": "It reduces border taxes and widens the regional market across neighbouring countries",
+          "explanation": "The EAC lowers customs tariffs and eases cross-border trade, letting Kenyan businesses sell goods more easily to millions of regional consumers.",
+          "commonMisconception": "Thinking regional trade blocs block exports instead of opening larger shared markets."
+        },
+        {
+          "id": "exp-g5-soc-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "Why does Kenya import heavy factory machinery and refined fuels even though it exports high-value tea and fresh flowers?",
+          "options": [
+            "No country produces every item efficiently; international trade lets Kenya earn foreign currency from agricultural strengths to buy specialized machines",
+            "Tea and flowers cannot be sold inside Kenya at all",
+            "Import ships refuse to travel empty across the Indian Ocean",
+            "Machines grow naturally only in cold climates"
+          ],
+          "correctAnswer": "No country produces every item efficiently; international trade lets Kenya earn foreign currency from agricultural strengths to buy specialized machines",
+          "explanation": "Countries specialize in goods suited to their climate and resources, then trade to obtain technology, fuel, and equipment they do not produce locally.",
+          "commonMisconception": "Viewing imports as unnecessary rather than part of mutually beneficial specialization."
+        },
+        {
+          "id": "exp-g5-soc-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "An open-cast quarry outside Athi River has finished extracting limestone, leaving deep, bare pits that fill with stagnant rainwater. What is the best environmental rehabilitation plan?",
+          "options": [
+            "Backfill and level the pits with topsoil, plant indigenous trees and grass, and turn safe basins into managed ponds",
+            "Dump uncollected plastic garbage into the deep pits and leave them unfenced",
+            "Blast deeper holes so groundwater drains away permanently",
+            "Cover the entire quarry with thick asphalt and ban all plants"
+          ],
+          "correctAnswer": "Backfill and level the pits with topsoil, plant indigenous trees and grass, and turn safe basins into managed ponds",
+          "explanation": "Land rehabilitation restores soil stability, prevents accidents and mosquito breeding, and returns mined land to productive forest or recreation—as seen at Bamburi Haller Park.",
+          "commonMisconception": "Assuming abandoned quarries can never support trees, wildlife, or safe community use again."
+        },
+        {
+          "id": "exp-g5-soc-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U8-LO1",
+          "prompt": "A community near Kakamega Forest needs firewood and timber for desks, while Kenya Forest Service rangers warn against cutting indigenous hardwood trees. Which balanced solution protects the natural forest while meeting local needs?",
+          "options": [
+            "Establish fast-growing plantation woodlots on nearby farms and use energy-saving jikos while guarding the indigenous forest",
+            "Clear half of Kakamega Forest every five years without replanting seedlings",
+            "Burn the undergrowth so hardwood seedlings cannot sprout",
+            "Import all classroom desks from overseas and stop all tree planting"
+          ],
+          "correctAnswer": "Establish fast-growing plantation woodlots on nearby farms and use energy-saving jikos while guarding the indigenous forest",
+          "explanation": "Farm agroforestry and plantation woodlots supply sustainable firewood and timber while efficient stoves cut wood demand, leaving ancient indigenous biodiversity intact.",
+          "commonMisconception": "Believing communities must choose either zero wood use or destroying indigenous forests."
+        }
+      ]
+    }
+  ]
+}

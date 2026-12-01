@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-21-grade3-wave5-backfilled",
+  "batchTitle": "Batch 21: Grade 3 Wave 5 Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T06:46:30.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u7",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u7-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Measurement",
+      "subStrandCode": "substrand-g3-math-u7",
+      "subStrand": "Length (Non-Standard Units & The Metre)",
+      "learningOutcome": "Estimate and measure lengths of classroom and home objects using non-standard units (foot steps, handspans, sticks).",
+      "title": "Measuring Length with Non-Standard Units and the Metre",
+      "introduction": "Length tells us how long, tall, or wide an object is. We can measure things around us using body parts, sticks, or a metre rule. Today we learn when to use non-standard units and why the metre is a standard unit.",
+      "explanation": "A hand span, foot step, or stride is a non-standard unit. Different people have different hand and foot sizes. That means two learners can get different answers when measuring the same desk with their hands. To get the exact same answer everywhere, we use a standard unit called the metre (m). A metre rule or tape measure is 1 metre long. We can add lengths in metres to find total distance, or subtract to find how much longer one object is. We can also multiply when several equal lengths are placed end to end.",
+      "workedExamples": [
+        {
+          "problem": "A classroom chalkboard is 3 metres long, and the teacher's table next to it is 2 metres long. What is their total length?",
+          "steps": [
+            "Read both measurements carefully: 3 m and 2 m.",
+            "Add the lengths together: 3 m + 2 m = 5 m.",
+            "Include the unit 'm' for metres in the final answer."
+          ],
+          "answer": "5 m"
+        },
+        {
+          "problem": "Kamau wants to fence a small rectangular seedbed that is 5 m long and 3 m wide. How many metres of wire does he need around all four sides?",
+          "steps": [
+            "List all four sides of the rectangle: two lengths of 5 m and two widths of 3 m.",
+            "Add the four sides together: 5 + 5 + 3 + 3 = 16.",
+            "Write the total length with the unit: 16 m."
+          ],
+          "answer": "16 m"
+        }
+      ],
+      "kenyanContext": "Kenyan tailors in markets, fundis building desks, and farmers measuring shamba beds all use metre rules and tape measures so every measurement is fair and accurate.",
+      "guidedPractice": {
+        "title": "Hand Spans vs. the Metre Rule",
+        "instructions": "First, measure the length of your classroom desk using your hand span and write down the number. Next, ask a taller classmate to measure the same desk with their hand span. Finally, measure the desk with a 1-metre rule and compare all three results.",
+        "expectedOutcome": "Learners notice their hand-span counts differ, while the metre rule gives one shared standard measurement."
+      },
+      "independentPractice": {
+        "title": "Classroom and Compound Length Hunt",
+        "instructions": "Measure your exercise book using pencil lengths and write the result. Then estimate and measure the width of your classroom door using a metre stick. Work out: (1) 10 m + 7 m, (2) 20 m - 6 m, and (3) 3 pieces of sisal rope each 4 m long.",
+        "expectedOutcome": "Learners record reasonable estimates and solve the problems accurately as 17 m, 14 m, and 12 m."
+      },
+      "keyTakeaways": [
+        "Non-standard units like hand spans, strides, and sticks give different counts for different people.",
+        "The metre (m) is a standard unit of length that stays the same for everyone.",
+        "We can add, subtract, and multiply lengths measured in metres to solve everyday problems."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u7-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:30.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "Which of these is a standard unit used by everyone to measure length accurately?",
+          "options": [
+            "Metre",
+            "Hand span",
+            "Foot step",
+            "Thumb width"
+          ],
+          "correctAnswer": "Metre",
+          "explanation": "The metre is a standard unit of length, while hand spans, foot steps, and thumb widths vary from person to person.",
+          "commonMisconception": "Thinking a body part like a hand span gives the exact same length for every person."
+        },
+        {
+          "id": "exp-g3-math-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "A garden path is 12 m long in the front yard and 8 m long behind the house. What is the total length of the path?",
+          "options": [
+            "4 m",
+            "18 m",
+            "20 m",
+            "22 m"
+          ],
+          "correctAnswer": "20 m",
+          "explanation": "Add the two lengths together: 12 m + 8 m = 20 m.",
+          "commonMisconception": "Subtracting 8 from 12 instead of adding both path lengths."
+        },
+        {
+          "id": "exp-g3-math-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "True or False: Two learners with different hand sizes can get different counts when measuring the same table with hand spans.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Because a hand span is a non-standard unit, a bigger hand needs fewer spans than a smaller hand.",
+          "commonMisconception": "Assuming all Grade 3 learners have hands of the exact same length."
+        },
+        {
+          "id": "exp-g3-math-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "Fill in the blank with the unit m: A sisal rope is 25 m long. After cutting off 9 m, _____ of rope remains.",
+          "correctAnswer": "16 m",
+          "explanation": "Subtract the cut piece from the whole rope: 25 m - 9 m = 16 m.",
+          "commonMisconception": "Adding 25 + 9 to get 34 m or forgetting to include the unit m."
+        },
+        {
+          "id": "exp-g3-math-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "A tailor joins 3 pieces of ribbon end to end, and each piece is 5 m long. What is the total length? (Write the number followed by m)",
+          "correctAnswer": "15 m",
+          "explanation": "Three equal pieces of 5 m each give 3 × 5 m = 15 m.",
+          "commonMisconception": "Adding 3 + 5 to get 8 m instead of multiplying 3 by 5."
+        },
+        {
+          "id": "exp-g3-math-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "Pair each classroom measuring tool (Metre rule, Hand span, Stride) with its measurement category.",
+          "matchingPairs": [
+            {
+              "left": "Metre rule",
+              "right": "Standard unit"
+            },
+            {
+              "left": "Hand span",
+              "right": "Non-standard unit"
+            },
+            {
+              "left": "Stride",
+              "right": "Non-standard unit"
+            }
+          ],
+          "correctAnswer": "Metre rule -> Standard unit; Hand span -> Non-standard unit; Stride -> Non-standard unit",
+          "explanation": "A metre rule measures in standard metres, whereas a hand span and a stride are body-based non-standard units.",
+          "commonMisconception": "Classifying a stride or hand span as a standard unit because people use it often."
+        },
+        {
+          "id": "exp-g3-math-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "A rectangular vegetable plot at school is 14 m long and 6 m wide. How many metres of fence go all the way around its four sides?",
+          "options": [
+            "20 m",
+            "34 m",
+            "40 m",
+            "84 m"
+          ],
+          "correctAnswer": "40 m",
+          "explanation": "A rectangle has two lengths of 14 m and two widths of 6 m. Total distance = 14 + 14 + 6 + 6 = 40 m.",
+          "commonMisconception": "Adding only one length and one width (14 + 6 = 20 m) instead of all four sides."
+        },
+        {
+          "id": "exp-g3-math-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "The school assembly ground is 30 m long, while the library corridor is 12 m long. How much longer is the assembly ground than the library corridor?",
+          "options": [
+            "16 m",
+            "18 m",
+            "22 m",
+            "42 m"
+          ],
+          "correctAnswer": "18 m",
+          "explanation": "To find how much longer one length is than another, subtract: 30 m - 12 m = 18 m.",
+          "commonMisconception": "Adding 30 m and 12 m to get 42 m instead of finding the difference."
+        },
+        {
+          "id": "exp-g3-math-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "A square tree nursery has 4 equal sides, and each side measures 7 m. What is the total distance around the nursery?",
+          "options": [
+            "11 m",
+            "21 m",
+            "28 m",
+            "49 m"
+          ],
+          "correctAnswer": "28 m",
+          "explanation": "All 4 sides of a square are equal, so the total distance is 4 × 7 m = 28 m.",
+          "commonMisconception": "Counting only 3 sides (21 m) or multiplying 7 × 7 to get 49 m."
+        },
+        {
+          "id": "exp-g3-math-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u7-01",
+          "prompt": "Amina walks 18 m from her desk to the gate, 15 m to the water tap, and 12 m to the garden. What total distance does she walk?",
+          "options": [
+            "33 m",
+            "42 m",
+            "45 m",
+            "55 m"
+          ],
+          "correctAnswer": "45 m",
+          "explanation": "Add all three stages of her walk: 18 m + 15 m + 12 m = 45 m.",
+          "commonMisconception": "Adding only the first two distances (18 + 15 = 33 m) and forgetting the last 12 m."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u5",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u5-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g3-eng-u5",
+      "subStrand": "Nouns & Pronouns",
+      "learningOutcome": "Form and use regular and irregular plural nouns correctly in speech and writing.",
+      "title": "Singular and Plural Nouns and Pronouns",
+      "introduction": "Nouns name people, places, animals, and things. Pronouns are short words that take the place of nouns so we do not repeat names. Today we will learn regular plurals, irregular plurals, and useful pronouns.",
+      "explanation": "A singular noun names one thing, like 'book' or 'mango'. Most regular plural nouns add '-s' (books, desks) or '-es' after s, x, ch, or sh (boxes, dishes). Some nouns are irregular and change their spelling completely in the plural. For example, one child becomes many children, one tooth becomes many teeth, one foot becomes two feet, and one mouse becomes many mice. Pronouns take the place of nouns. Personal pronouns include I, you, he, she, it, we, and they. Possessive pronouns like my, her, his, our, and their show who owns something.",
+      "workedExamples": [
+        {
+          "problem": "Change the underlined singular nouns to plural in this sentence: 'One child brushed one tooth.'",
+          "steps": [
+            "Notice that 'child' and 'tooth' are irregular nouns.",
+            "Recall the plural of 'child' is 'children', and the plural of 'tooth' is 'teeth'.",
+            "Rewrite the sentence cleanly: 'Two children brushed their teeth.'"
+          ],
+          "answer": "children, teeth"
+        },
+        {
+          "problem": "Replace the repeated noun with a pronoun: 'Neema has a new bag. Neema carries the bag to school.'",
+          "steps": [
+            "Find the repeated name in the second sentence: 'Neema'.",
+            "Choose the singular pronoun for a girl: 'She'.",
+            "Read the smoother sentence: 'Neema has a new bag. She carries it to school.'"
+          ],
+          "answer": "She (and 'it' for the bag)"
+        }
+      ],
+      "kenyanContext": "In Kenyan classrooms, learners talk about many children playing football, brushing teeth every morning, and sharing our books during group work.",
+      "guidedPractice": {
+        "title": "Noun and Pronoun Sorting Circle",
+        "instructions": "Work in pairs with word cards showing singular nouns (box, child, foot, bench, leaf) and pronouns (he, she, they, our, my). Say the plural of each noun aloud and make one short sentence using a pronoun.",
+        "expectedOutcome": "Learners correctly form boxes, children, feet, benches, and leaves, and use pronouns naturally in sentences."
+      },
+      "independentPractice": {
+        "title": "Plural and Pronoun Notebook Check",
+        "instructions": "Write the plural forms of: (1) tooth, (2) bus, (3) mouse, (4) mango. Then rewrite 'Juma and Achieng are reading. Juma and Achieng love stories.' using a pronoun.",
+        "expectedOutcome": "Learners write teeth, buses, mice, and mangoes, and replace the names with 'They'."
+      },
+      "keyTakeaways": [
+        "Regular plural nouns end in -s or -es, while irregular plurals change spelling, like child to children.",
+        "Personal pronouns (he, she, we, they) replace nouns to avoid repeating names.",
+        "Possessive pronouns (my, his, her, our, their) show ownership clearly."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u5-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:30.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "What is the correct plural form of the noun 'child'?",
+          "options": [
+            "childs",
+            "childes",
+            "children",
+            "childrens"
+          ],
+          "correctAnswer": "children",
+          "explanation": "'Child' is an irregular noun, so its plural form is 'children' without adding -s.",
+          "commonMisconception": "Adding -s to irregular nouns to write 'childs' or 'childrens'."
+        },
+        {
+          "id": "exp-g3-eng-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Which pronoun best replaces 'Mwangi and I' in the sentence: 'Mwangi and I planted trees yesterday'?",
+          "options": [
+            "She",
+            "He",
+            "We",
+            "It"
+          ],
+          "correctAnswer": "We",
+          "explanation": "When talking about another person and yourself together ('Mwangi and I'), use the pronoun 'We'.",
+          "commonMisconception": "Choosing 'He' or 'She' and forgetting that 'I' makes the group 'We'."
+        },
+        {
+          "id": "exp-g3-eng-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "True or False: The plural of the word 'tooth' is 'teeth'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. 'Tooth' is an irregular noun whose vowel changes to 'ee' in the plural 'teeth'.",
+          "commonMisconception": "Thinking the plural of tooth should be 'tooths'."
+        },
+        {
+          "id": "exp-g3-eng-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Fill in the blank with the correct irregular plural: Amina wore clean socks on both of her _____.",
+          "correctAnswer": "feet",
+          "explanation": "The plural of 'foot' is 'feet', so both feet wear socks.",
+          "commonMisconception": "Writing 'foots' instead of the irregular plural 'feet'."
+        },
+        {
+          "id": "exp-g3-eng-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Write the correct plural form of the noun 'box' when there is more than one box on the shelf.",
+          "correctAnswer": "boxes",
+          "explanation": "Nouns ending in -x take -es in the plural, so 'box' becomes 'boxes'.",
+          "commonMisconception": "Adding only -s and writing 'boxs'."
+        },
+        {
+          "id": "exp-g3-eng-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Link each singular English word (mouse, brush, man) to its accurate plural spelling.",
+          "matchingPairs": [
+            {
+              "left": "mouse",
+              "right": "mice"
+            },
+            {
+              "left": "brush",
+              "right": "brushes"
+            },
+            {
+              "left": "man",
+              "right": "men"
+            }
+          ],
+          "correctAnswer": "mouse -> mice; brush -> brushes; man -> men",
+          "explanation": "'Mouse' becomes 'mice' and 'man' becomes 'men' (irregular), while 'brush' ends in -sh and takes -es to become 'brushes'.",
+          "commonMisconception": "Trying to add -s to every singular noun regardless of spelling rules."
+        },
+        {
+          "id": "exp-g3-eng-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Choose the sentence that uses a possessive pronoun correctly to show the red pencil belongs to Brian.",
+          "options": [
+            "That red pencil is his.",
+            "That red pencil is him.",
+            "That red pencil is he.",
+            "That red pencil is they."
+          ],
+          "correctAnswer": "That red pencil is his.",
+          "explanation": "'His' is a possessive pronoun showing ownership by Brian, while 'he' and 'him' do not show ownership at the end of this sentence.",
+          "commonMisconception": "Using object pronoun 'him' instead of possessive pronoun 'his'."
+        },
+        {
+          "id": "exp-g3-eng-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Read: 'Grace and Faith packed Grace and Faith's lunches, and Grace and Faith walked to school.' Which pronouns best replace the repeated names?",
+          "options": [
+            "their, they",
+            "her, she",
+            "our, we",
+            "his, he"
+          ],
+          "correctAnswer": "their, they",
+          "explanation": "Grace and Faith are two other people, so 'their' shows ownership of the lunches and 'they' replaces the subject names.",
+          "commonMisconception": "Using singular 'her' and 'she' when two people are mentioned."
+        },
+        {
+          "id": "exp-g3-eng-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Which sentence has BOTH an irregular plural noun AND a personal pronoun used correctly?",
+          "options": [
+            "The women carried baskets as they walked home.",
+            "The womans carried baskets as them walked home.",
+            "The woman carried basket as her walked home.",
+            "The mices ran fast when it saw the cat."
+          ],
+          "correctAnswer": "The women carried baskets as they walked home.",
+          "explanation": "'Women' is the irregular plural of 'woman', and 'they' is the correct plural personal pronoun.",
+          "commonMisconception": "Writing 'womans' or 'mices', or pairing a plural noun with singular 'it'."
+        },
+        {
+          "id": "exp-g3-eng-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u5-01",
+          "prompt": "Your friend wrote: 'Five sheeps ate dry grass near our classroom.' How should you help your friend fix the noun mistake?",
+          "options": [
+            "Change 'sheeps' to 'sheep' because the plural stays the same",
+            "Change 'sheeps' to 'sheepes' by adding -es at the end",
+            "Change 'grass' to 'grasses' and keep 'sheeps' as it is",
+            "Change 'our' to 'us' so the sentence talks about the class"
+          ],
+          "correctAnswer": "Change 'sheeps' to 'sheep' because the plural stays the same",
+          "explanation": "'Sheep' is a special irregular noun whose singular and plural forms are both 'sheep'.",
+          "commonMisconception": "Assuming every animal noun needs an -s or -es when there are many."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u4",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u4-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Reading",
+      "subStrandCode": "substrand-g3-kisw-u4",
+      "subStrand": "Ufahamu wa Kifungu",
+      "learningOutcome": "Kusoma kifungu cha hadithi fupi kwa mtiririko mzuri na kutambua wazo kuu pamoja na wahusika wakuu.",
+      "title": "Ufahamu wa Kifungu cha Hadithi Fupi",
+      "introduction": "Ufahamu ni kusoma hadithi fupi na kuelewa ujumbe wake kikamilifu. Tunaposoma kifungu kwa utulivu, tunaweza kuwataja wahusika wakuu, mahali, na matukio. Leo tutasoma vifungu vifupi na kujibu maswali ya ufahamu.",
+      "explanation": "Ili ufaulu katika ufahamu wa kifungu, fuata hatua tatu rahisi. Kwanza, soma kifungu chote kutoka mwanzo hadi mwisho kwa mtiririko mzuri. Pili, tambua wahusika wakuu (watu au wanyama wanaotenda vitendo), mahali hadithi ilipotokea, na wakati wake. Tatu, tafuta wazo kuu, yaani jambo muhimu zaidi ambalo hadithi inatufundisha au kueleza. Unapoulizwa swali, rudi kwenye kifungu kutafuta ushahidi kabla ya kuchagua jibu.",
+      "workedExamples": [
+        {
+          "problem": "Soma kifungu: 'Jumamosi asubuhi, Neema na kaka yake Baraka walisafiri kwa treni ya SGR kutoka Nairobi hadi Mombasa. Walifurahia kuwaona twiga na tembo katika mbuga ya Tsavo.' Taja wahusika na usafiri waliotumia.",
+          "steps": [
+            "Tafuta majina ya watu katika sentensi ya kwanza: Neema na Baraka.",
+            "Tafuta chombo walichotumia kusafiria: treni ya SGR.",
+            "Andika jibu fupi kulingana na kifungu."
+          ],
+          "answer": "Wahusika ni Neema na Baraka; walitumia treni ya SGR."
+        },
+        {
+          "problem": "Katika kifungu hicho cha safari ya SGR, waliona wanyama gani njiani, na tukio hilo lilitokea wapi?",
+          "steps": [
+            "Soma sentensi ya pili kwa makini.",
+            "Tambua wanyama waliotajwa: twiga na tembo.",
+            "Tambua mahali palipotajwa: mbuga ya Tsavo."
+          ],
+          "answer": "Waliona twiga na tembo katika mbuga ya Tsavo."
+        }
+      ],
+      "kenyanContext": "Watoto wa Kenya hufurahia kusoma hadithi kuhusu safari ya treni ya SGR kupitia Tsavo na siku ya mavuno ya mahindi na maharagwe shambani.",
+      "guidedPractice": {
+        "title": "Usomaji wa Pamoja na Maswali ya Ufahamu",
+        "instructions": "Katika vikundi vya wanafunzi watatu, someni kifungu kifupi kuhusu Siku ya Mavuno Shambani kwa zamu. Kisha kila mwanafunzi ataje mhusika mmoja, mahali pa tukio, na jambo moja lililofanyika.",
+        "expectedOutcome": "Wanafunzi wanasoma kwa mtiririko mzuri na kutoa majibu sahihi yanayotokana na kifungu."
+      },
+      "independentPractice": {
+        "title": "Kutambua Wazo Kuu la Hadithi",
+        "instructions": "Soma hadithi fupi ya darasani katika kitabu chako cha Kiswahili. Andika katika daftari: (1) kichwa cha hadithi, (2) majina ya wahusika wakuu wawili, na (3) sentensi moja inayoeleza wazo kuu la kifungu.",
+        "expectedOutcome": "Mwanafunzi anaandika wahusika sahihi na muhtasari mfupi wa wazo kuu."
+      },
+      "keyTakeaways": [
+        "Kusoma kwa mtiririko mzuri hukusaidia kuelewa maana ya hadithi yote.",
+        "Wahusika wakuu ni watu au wanyama wanaofanya matendo muhimu katika kifungu.",
+        "Wazo kuu ni ujumbe mkuu wa hadithi, na majibu ya ufahamu hupatikana ndani ya kifungu."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u4-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:30.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Soma kifungu: 'Asubuhi mapema, Babu Juma alienda shambani kuvuna mahindi mabichi.' Nani alienda shambani?",
+          "options": [
+            "Babu Juma",
+            "Mwalimu Sara",
+            "Kaka Otieno",
+            "Daktari Ali"
+          ],
+          "correctAnswer": "Babu Juma",
+          "explanation": "Kifungu kinataja wazi kuwa Babu Juma ndiye aliyeenda shambani asubuhi mapema.",
+          "commonMisconception": "Kuchagua jina jingine ambalo halimo katika kifungu."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Katika hadithi ya 'Safari ya Treni ya SGR', abiria walitoka Nairobi kuelekea mji gani wa pwani?",
+          "options": [
+            "Kisumu",
+            "Mombasa",
+            "Nakuru",
+            "Eldoret"
+          ],
+          "correctAnswer": "Mombasa",
+          "explanation": "Treni ya SGR kutoka Nairobi kwenda pwani hufika Mombasa kama hadithi inavyoeleza.",
+          "commonMisconception": "Kuchanganya mji wa pwani Mombasa na miji mingine ya bara."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Katika ufahamu wa kifungu, wahusika ni watu au wanyama wanaotajwa wakitenda matendo hadithini.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Wahusika katika hadithi ni viumbe wanaotenda matukio yaliyomo kwenye kifungu.",
+          "commonMisconception": "Kudhani wahusika ni mahali au majina ya siku za wiki."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Soma na ukamilishe kwa neno moja: 'Amina alipanda mbegu za maharagwe. Mvua iliponyesha, mbegu ziliota na kumea.' Mvua ilisaidia _____ ziote.",
+          "correctAnswer": "mbegu",
+          "explanation": "Kifungu kinasema mvua iliponyesha, mbegu za maharagwe ziliota na kumea.",
+          "commonMisconception": "Kuandika neno lisilohusiana na kile kilichopandwa shambani."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Soma sentensi hii: 'Watoto walikusanya matunda ya maembe na kuyaosha kwa maji safi kabla ya kula.' Waliosha matunda kwa nini? (Andika maneno mawili)",
+          "correctAnswer": "maji safi",
+          "explanation": "Kifungu kinasema wazi kuwa waliosha maembe kwa maji safi kabla ya kuyala.",
+          "commonMisconception": "Kuandika neno moja tu au kutaja juisi badala ya maji safi."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Unganisha vipengele vitatu vya ufahamu (Mhusika mkuu, Mahali pa tukio, Wazo kuu) na maana yake katika hadithi.",
+          "matchingPairs": [
+            {
+              "left": "Mhusika mkuu",
+              "right": "Mtu muhimu hadithini"
+            },
+            {
+              "left": "Mahali pa tukio",
+              "right": "Sehemu hadithi ilipotokea"
+            },
+            {
+              "left": "Wazo kuu",
+              "right": "Ujumbe muhimu wa kifungu"
+            }
+          ],
+          "correctAnswer": "Mhusika mkuu -> Mtu muhimu hadithini; Mahali pa tukio -> Sehemu hadithi ilipotokea; Wazo kuu -> Ujumbe muhimu wa kifungu",
+          "explanation": "Mhusika mkuu ni mtendaji mkuu, mahali pa tukio ni eneo la hadithi, na wazo kuu ni ujumbe wa kifungu.",
+          "commonMisconception": "Kuchanganya wazo kuu na jina la mhusika mmoja tu."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Soma kifungu: 'Kila Ijumaa, wanafunzi wa Gredi ya Tatu hufanya usafi wa darasa. Wengine hufagia sakafu na wengine hupanga vitabu kabatini.' Wazo kuu la kifungu hiki ni lipi?",
+          "options": [
+            "Wanafunzi hushirikiana kusafisha na kupanga darasa lao",
+            "Wanafunzi husafiri kwa treni kwenda Mombasa Ijumaa",
+            "Wanafunzi hununua vitabu vipya sokoni kila asubuhi",
+            "Wanafunzi hucheza mpira wa miguu uwanjani pekee"
+          ],
+          "correctAnswer": "Wanafunzi hushirikiana kusafisha na kupanga darasa lao",
+          "explanation": "Sentensi zote mbili zinaeleza jinsi wanafunzi wanavyoshirikiana kusafisha sakafu na kupanga vitabu darasani.",
+          "commonMisconception": "Kuchagua wazo zuri lakini ambalo halimo kabisa katika kifungu."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Soma kifungu: 'Wanyama wa msituni walipata shida ya kiu kwa sababu mto ulikauka. Kobe mwenye busara aliwaongoza kuchimba kisima na wakapata maji.' Kwa nini wanyama walimshukuru Kobe?",
+          "options": [
+            "Aliwasaidia kupata maji kwa kuchimba kisima",
+            "Aliwapa mahindi na maharagwe kutoka shambani",
+            "Aliwajengea nyumba kubwa ya matofali msituni",
+            "Aliwakimbiza mbali na mbuga yote ya wanyama"
+          ],
+          "correctAnswer": "Aliwasaidia kupata maji kwa kuchimba kisima",
+          "explanation": "Wanyama walikuwa na kiu na Kobe aliwaongoza kuchimba kisima hadi wakapata maji.",
+          "commonMisconception": "Kuchagua tendo ambalo halikutajwa kwenye hadithi ya Kobe."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Soma matukio haya: (1) Mama alipika uji mtamu. (2) Watoto waliwasha moto jikoni. (3) Familia ilikunywa uji pamoja. Mpangilio upi wa matukio una mtiririko sahihi?",
+          "options": [
+            "2, 1, 3",
+            "1, 2, 3",
+            "3, 2, 1",
+            "1, 3, 2"
+          ],
+          "correctAnswer": "2, 1, 3",
+          "explanation": "Kwanza moto huwashwa (2), kisha uji hupikwa (1), na mwisho familia hunywa uji pamoja (3).",
+          "commonMisconception": "Kuweka kupika au kunywa kabla ya kuwasha moto jikoni."
+        },
+        {
+          "id": "exp-g3-kisw-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u4-01",
+          "prompt": "Katika mtihani wa ufahamu, Kamau haelewi swali la 'Kwa nini Musa alifurahi?' baada ya kusoma mara moja. Hatua ipi itamsaidia kupata jibu sahihi?",
+          "options": [
+            "Asome kifungu tena akitafuta neno 'alifurahi' na sababu yake",
+            "Aandike jibu lolote la haraka bila kurejelea hadithi tena",
+            "Aache swali wazi na afunge kitabu chake cha Kiswahili",
+            "Aanike picha za wanyama kando ya ukurasa wa maswali"
+          ],
+          "correctAnswer": "Asome kifungu tena akitafuta neno 'alifurahi' na sababu yake",
+          "explanation": "Kurudia kusoma kifungu kutafuta neno muhimu na maelezo yanayofuata husaidia kupata ushahidi wa jibu sahihi.",
+          "commonMisconception": "Kubahatisha jibu bila kurudia sehemu husika ya kifungu."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u5",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u5-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Environment and Its Resources",
+      "subStrandCode": "substrand-g3-env-u5",
+      "subStrand": "Animals in Our Local Environment",
+      "learningOutcome": "Identify domestic animals (cattle, goats, sheep, poultry, donkeys, dogs) and wild animals, detailing their specific shelters, feeds, and useful products.",
+      "title": "Domestic and Wild Animals in Our Environment",
+      "introduction": "Many animals live in our local environment around homes, farms, and parks. Some animals are tame and cared for by people, while others live free in the wild. Today we learn about domestic and wild animals, their shelters, feeds, and safety.",
+      "explanation": "Domestic animals are tamed animals kept at home or on farms. Examples include cattle, goats, sheep, poultry (chickens and ducks), donkeys, and dogs. Cattle give us milk, meat, hides, and manure. Sheep give wool and meat, while chickens lay eggs. Donkeys carry heavy loads, and dogs guard our homes. Every domestic animal needs clean water, proper food like grass, hay, or grains, and a safe shelter such as a cowshed, chicken coop, or kennel. Wild animals like lions, elephants, giraffes, and snakes live in forests, rivers, and national parks. They find their own food and can be dangerous, so we must always keep a safe distance.",
+      "workedExamples": [
+        {
+          "problem": "Match these three farm animals to one useful product or service each gives us: cow, hen, donkey.",
+          "steps": [
+            "Think about what people get from cattle: milk, meat, and manure.",
+            "Think about poultry like hens: eggs and meat.",
+            "Think about donkeys in rural and town markets: carrying heavy loads and water."
+          ],
+          "answer": "Cow gives milk; hen gives eggs; donkey carries heavy loads."
+        },
+        {
+          "problem": "A pupil sees a stray snake near the school fence during break time. What is the safest thing to do?",
+          "steps": [
+            "Remember that snakes are wild animals and some are dangerous.",
+            "Do not touch, chase, or throw stones at the snake.",
+            "Step back calmly and call a teacher or adult immediately."
+          ],
+          "answer": "Keep a safe distance and inform a teacher or adult right away."
+        }
+      ],
+      "kenyanContext": "Across Kenya, families keep dairy cows, goats, and chickens in homesteads for food and income, while parks like Nairobi National Park and Maasai Mara protect wild animals.",
+      "guidedPractice": {
+        "title": "Animal Care and Shelter Table",
+        "instructions": "In groups, draw a three-column chart for four domestic animals: cow, goat, chicken, and dog. Write what each animal eats, the name of its shelter, and how we care for it every day.",
+        "expectedOutcome": "Learners correctly pair each animal with its feed, clean shelter, and daily care duties."
+      },
+      "independentPractice": {
+        "title": "My Neighbourhood Animal Survey",
+        "instructions": "List three domestic animals and two wild animals found in your county. Beside each domestic animal, write one product or help it gives people and one rule for keeping it healthy.",
+        "expectedOutcome": "Learners distinguish domestic from wild animals and explain useful products and responsible care."
+      },
+      "keyTakeaways": [
+        "Domestic animals are kept by people for food, wool, transport, manure, and security.",
+        "Domestic animals need clean shelters, safe water, proper feed, and gentle care.",
+        "Wild animals live in nature and can be dangerous, so we observe them safely from a distance."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u5-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:30.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "Which of the following is a domestic animal kept on Kenyan farms for milk and manure?",
+          "options": [
+            "Lion",
+            "Giraffe",
+            "Cow",
+            "Hyena"
+          ],
+          "correctAnswer": "Cow",
+          "explanation": "A cow is a domestic animal kept on farms for milk, meat, hides, and manure.",
+          "commonMisconception": "Confusing wild park animals like giraffes with farm animals."
+        },
+        {
+          "id": "exp-g3-env-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "What is the proper shelter built to keep chickens safe from rain and predators at night?",
+          "options": [
+            "Kennel",
+            "Poultry coop",
+            "Fish pond",
+            "Bird nest in a forest"
+          ],
+          "correctAnswer": "Poultry coop",
+          "explanation": "Chickens and other poultry sleep safely in a clean poultry coop (or chicken house).",
+          "commonMisconception": "Mixing up a dog's kennel with a poultry coop."
+        },
+        {
+          "id": "exp-g3-env-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "True or False: Wild animals find their own food in forests, rivers, or parks instead of being fed at home.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Wild animals live in natural habitats and find their own food without human care.",
+          "commonMisconception": "Thinking wild animals depend on farmers to bring them hay and water every day."
+        },
+        {
+          "id": "exp-g3-env-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "Fill in the blank: Farmers keep sheep mainly for meat and warm _____ used to make sweaters.",
+          "correctAnswer": "wool",
+          "explanation": "Sheep grow thick coats of wool that are sheared and spun into warm clothes.",
+          "commonMisconception": "Writing 'milk' or 'eggs' as the main material used to knit sweaters from sheep."
+        },
+        {
+          "id": "exp-g3-env-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "Name the domestic animal commonly used in Kenyan rural areas to carry heavy jerrycans of water and farm produce.",
+          "correctAnswer": "Donkey",
+          "explanation": "Donkeys are strong domestic animals widely used to carry water, firewood, and crops.",
+          "commonMisconception": "Naming a goat or chicken, which cannot carry heavy jerrycans."
+        },
+        {
+          "id": "exp-g3-env-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "Connect each local Kenyan farm animal (Dairy goat, Guard dog, Laying hen) to its everyday feed.",
+          "matchingPairs": [
+            {
+              "left": "Dairy goat",
+              "right": "Green leaves and grass"
+            },
+            {
+              "left": "Guard dog",
+              "right": "Meat scraps and bones"
+            },
+            {
+              "left": "Laying hen",
+              "right": "Maize grains and mash"
+            }
+          ],
+          "correctAnswer": "Dairy goat -> Green leaves and grass; Guard dog -> Meat scraps and bones; Laying hen -> Maize grains and mash",
+          "explanation": "Goats browse on grass and leaves, dogs eat meat and bones, and hens eat grains and poultry mash.",
+          "commonMisconception": "Giving dogs grass or feeding bones to goats."
+        },
+        {
+          "id": "exp-g3-env-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "The goats in Uncle Peter's boma look weak and thirsty on a hot afternoon. What should he check and provide first?",
+          "options": [
+            "Clean drinking water and fresh pasture or hay",
+            "A heavy saddle to carry bags of maize to town",
+            "Loud music beside the gate to keep them awake",
+            "Cold mud on their feeding trough without any grass"
+          ],
+          "correctAnswer": "Clean drinking water and fresh pasture or hay",
+          "explanation": "All domestic animals need clean water and nutritious feed every day, especially in hot weather.",
+          "commonMisconception": "Forgetting that animals need fresh water just as much as food."
+        },
+        {
+          "id": "exp-g3-env-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "Why should farmers clean the cowshed regularly and spread animal manure onto their garden crops?",
+          "options": [
+            "A clean shed stops diseases, and manure helps crops grow healthy",
+            "Manure attracts dangerous wild lions to guard the vegetable garden",
+            "Cows sleep better only when the garden soil stays dry and empty",
+            "Cleaning the cowshed turns cattle into wild forest animals"
+          ],
+          "correctAnswer": "A clean shed stops diseases, and manure helps crops grow healthy",
+          "explanation": "Removing waste keeps cows healthy and turns useful animal manure into rich natural fertilizer for plants.",
+          "commonMisconception": "Thinking animal waste is useless rubbish instead of helpful farm manure."
+        },
+        {
+          "id": "exp-g3-env-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "During a nature walk near a bush, two learners spot a puff adder snake resting on a warm rock. Which action keeps everyone safe?",
+          "options": [
+            "Stop quietly, step back slowly, and alert the teacher at once",
+            "Pick up a stick to poke the snake and see how fast it moves",
+            "Run closer to take a photo right next to the snake's head",
+            "Try to catch the snake in a school bag to show the class"
+          ],
+          "correctAnswer": "Stop quietly, step back slowly, and alert the teacher at once",
+          "explanation": "Snakes bite when threatened or cornered. Stepping back calmly and calling an adult keeps learners safe.",
+          "commonMisconception": "Thinking poking or chasing a wild snake with a stick makes it go away safely."
+        },
+        {
+          "id": "exp-g3-env-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u5-01",
+          "prompt": "Wanjiru notices her family's donkey has a sore back from carrying sacks without padding. What responsible care should the family take?",
+          "options": [
+            "Rest the donkey, treat the sore, and use a soft padded blanket",
+            "Load even heavier sacks so the donkey finishes the trip faster",
+            "Keep the donkey tied in the hot sun without water all day",
+            "Beat the donkey with a stick whenever it slows down on hills"
+          ],
+          "correctAnswer": "Rest the donkey, treat the sore, and use a soft padded blanket",
+          "explanation": "Caring for working animals means giving rest, medical care, gentle handling, and soft padding under loads.",
+          "commonMisconception": "Believing working animals like donkeys do not feel pain or need gentle care."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-cr-u3",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u3-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g3-cr-u3",
+      "subStrand": "Indigenous Crafts and Weaving",
+      "learningOutcome": "Demonstrate basic plain weaving (over-and-under pattern) using paper strips, banana fibers, or sisal strands to make small functional mats.",
+      "title": "Indigenous Kenyan Crafts and Plain Weaving",
+      "introduction": "Kenyan communities have woven useful items from natural plants for many generations. Weaving joins strips together in a neat pattern to make mats, baskets, and trays. Today we explore local weaving materials and the plain over-and-under weave.",
+      "explanation": "Plain weaving uses two sets of strips that cross each other at right angles. The strips that stay straight up and down are called the warp. The strips that move across from side to side are called the weft. In plain weaving, each weft strip goes over one warp strip, then under the next warp strip, repeating 'over, under, over, under'. On the next row, you start the opposite way so the strips lock tightly together. Local materials used in Kenya include banana fibres, sisal strands, reeds, palm leaves, and coloured paper strips. Neat weaving makes strong table mats and kiondo baskets.",
+      "workedExamples": [
+        {
+          "problem": "Describe how to weave the first two rows on a simple paper loom with four vertical warp strips.",
+          "steps": [
+            "Row 1: Take the first weft strip and weave it over strip 1, under strip 2, over strip 3, and under strip 4.",
+            "Push Row 1 gently to the top edge so there are no wide gaps.",
+            "Row 2: Start the opposite way—under strip 1, over strip 2, under strip 3, and over strip 4."
+          ],
+          "answer": "Alternate over-and-under on each row so the strips lock neatly."
+        },
+        {
+          "problem": "How can you prepare dry banana fibres before weaving a small table mat?",
+          "steps": [
+            "Collect clean, dry banana leaf sheaths from the garden.",
+            "Tear or cut them carefully into even strips of the same width.",
+            "Dampen stiff strips lightly with water so they bend smoothly without cracking."
+          ],
+          "answer": "Cut even strips and soften them slightly so they weave easily."
+        }
+      ],
+      "kenyanContext": "Across Kenya, skilled artisans weave sisal kiondo baskets in Ukambani and Central Kenya, palm-leaf mkeka mats along the Coast, and reed baskets near Lake Victoria.",
+      "guidedPractice": {
+        "title": "Two-Colour Paper Plain Weave Mat",
+        "instructions": "Take one folded sheet of paper with straight slits cut as your warp frame. Choose coloured paper strips as your weft. Weave four rows using the over-under pattern, reversing the start on every new row.",
+        "expectedOutcome": "Learners produce a tight checkerboard mat with no skipped warp strips."
+      },
+      "independentPractice": {
+        "title": "Natural Fibre Mini-Mat Design",
+        "instructions": "Collect dry banana fibres, grass stems, or paper strips from home. Weave a small coaster mat using at least six weft strips. Glue or tuck the loose ends neatly behind the mat so it does not unravel.",
+        "expectedOutcome": "Learners complete a neat functional mat using a consistent plain-weave pattern."
+      },
+      "keyTakeaways": [
+        "Plain weaving uses an alternating over-and-under pattern with vertical warp and horizontal weft strips.",
+        "Kenyan indigenous weavers use sisal strands, banana fibres, reeds, palm leaves, and paper strips.",
+        "Keeping strips even and tucking loose ends makes woven mats strong and neat."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u3-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:30.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "Which natural plant material is commonly used in Kenya to weave traditional kiondo baskets?",
+          "options": [
+            "Sisal strands",
+            "Iron nails",
+            "Glass bottles",
+            "Wet clay"
+          ],
+          "correctAnswer": "Sisal strands",
+          "explanation": "Sisal plant fibres are strong and flexible, making them ideal for weaving Kenyan kiondo baskets.",
+          "commonMisconception": "Thinking hard materials like iron nails or glass can be woven into baskets."
+        },
+        {
+          "id": "exp-g3-cr-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "What pattern is used when making a basic plain-woven mat?",
+          "options": [
+            "Over and under",
+            "Fold and tear",
+            "Glue and paint",
+            "Roll and press"
+          ],
+          "correctAnswer": "Over and under",
+          "explanation": "Plain weaving moves each strip over one strand and under the next in a steady pattern.",
+          "commonMisconception": "Confusing weaving with clay modelling (roll and press) or paper tearing."
+        },
+        {
+          "id": "exp-g3-cr-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "True or False: Local materials like dry banana fibres, reeds, and paper strips can all be used to practise weaving.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Flexible strips from banana fibres, reeds, palm leaves, and paper all work well for plain weaving.",
+          "commonMisconception": "Believing weaving can only be done with factory-made plastic threads."
+        },
+        {
+          "id": "exp-g3-cr-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "Fill in the blank: In weaving, the fixed vertical strips that go up and down on the frame are called the _____.",
+          "correctAnswer": "warp",
+          "explanation": "The warp strips stay fixed vertically while the weft strips weave across them horizontally.",
+          "commonMisconception": "Mixing up the vertical warp with the horizontal weft."
+        },
+        {
+          "id": "exp-g3-cr-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "What is the name of the horizontal strip that you pass over and under across the vertical strips during weaving?",
+          "correctAnswer": "weft",
+          "explanation": "The weft is the moving horizontal strip woven left to right across the vertical warp.",
+          "commonMisconception": "Calling both the vertical and horizontal strips 'warp'."
+        },
+        {
+          "id": "exp-g3-cr-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "Associate each Kenyan traditional weaving material (Palm leaves, Reeds, Paper strips) with a craft item learners or artisans make from it.",
+          "matchingPairs": [
+            {
+              "left": "Palm leaves",
+              "right": "Coastal mkeka floor mat"
+            },
+            {
+              "left": "Reeds",
+              "right": "Sturdy harvest basket"
+            },
+            {
+              "left": "Paper strips",
+              "right": "Classroom table coaster"
+            }
+          ],
+          "correctAnswer": "Palm leaves -> Coastal mkeka floor mat; Reeds -> Sturdy harvest basket; Paper strips -> Classroom table coaster",
+          "explanation": "Palm leaves weave coastal mkeka mats, reeds form strong baskets, and paper strips make colourful classroom coasters.",
+          "commonMisconception": "Assuming classroom paper strips are strong enough for heavy harvest baskets."
+        },
+        {
+          "id": "exp-g3-cr-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "If Row 1 of your paper mat starts 'Over, Under, Over, Under', how should Row 2 start so the weave stays tight?",
+          "options": [
+            "Under, Over, Under, Over",
+            "Over, Under, Over, Under",
+            "Over, Over, Over, Over",
+            "Under, Under, Under, Under"
+          ],
+          "correctAnswer": "Under, Over, Under, Over",
+          "explanation": "Each new row reverses the row before it so the strips lock together and do not slide apart.",
+          "commonMisconception": "Repeating the exact same start on every row, which leaves strips loose."
+        },
+        {
+          "id": "exp-g3-cr-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "Why do weavers gently push each finished row up against the row above it while making a mat?",
+          "options": [
+            "To remove empty gaps and make the mat strong and neat",
+            "To tear the warp strips so the mat becomes much shorter",
+            "To change the colour of the banana fibres to bright blue",
+            "To make the loose ends fall out along the side edges"
+          ],
+          "correctAnswer": "To remove empty gaps and make the mat strong and neat",
+          "explanation": "Pushing rows together packs the weft tightly so there are no holes and the mat holds its shape.",
+          "commonMisconception": "Leaving wide spaces between rows, which makes a weak, floppy mat."
+        },
+        {
+          "id": "exp-g3-cr-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "Atieno's woven banana-fibre mat keeps unravelling at the edges after she finishes. What finishing step did she forget?",
+          "options": [
+            "Tucking or gluing the loose strip ends securely on the back",
+            "Soaking the finished mat in muddy water overnight",
+            "Cutting all the middle warp strips with sharp scissors",
+            "Painting the top of the mat with thick cooking oil"
+          ],
+          "correctAnswer": "Tucking or gluing the loose strip ends securely on the back",
+          "explanation": "Securing loose ends at the borders locks the woven rows in place so they cannot slip out.",
+          "commonMisconception": "Leaving loose strip ends hanging freely after completing the last row."
+        },
+        {
+          "id": "exp-g3-cr-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u3-01",
+          "prompt": "Brian wants to weave a small mat using dry banana fibres, but the strips snap whenever he bends them. How can he solve this?",
+          "options": [
+            "Dampen the dry fibres slightly with clean water so they soften",
+            "Bake the dry fibres over a hot fire before starting to weave",
+            "Use heavy rocks to crush the fibres into tiny dusty pieces",
+            "Throw away all the fibres and weave with dry sand instead"
+          ],
+          "correctAnswer": "Dampen the dry fibres slightly with clean water so they soften",
+          "explanation": "Lightly dampening dry plant fibres makes them pliable so they bend smoothly during weaving without snapping.",
+          "commonMisconception": "Heating or drying fibres further, which makes them even more brittle."
+        }
+      ]
+    }
+  ]
+}

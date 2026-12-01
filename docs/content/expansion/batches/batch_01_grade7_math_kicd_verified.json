@@ -1,0 +1,1193 @@
+{
+  "batchId": "batch-01-grade7-math-kicd-verified",
+  "batchTitle": "Grade 7 Mathematics — KICD-Verified Core Strands (Batch 1)",
+  "gradeIds": [
+    "grade-7"
+  ],
+  "verificationStatus": "KICD_VERIFIED",
+  "generatedAt": "2026-11-29T07:55:00Z",
+  "lessons": [
+    {
+      "id": "exp-g7-math-1-1",
+      "inventoryRecordId": "inv-grade-7-math-1_1-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "1.0 Numbers",
+      "subStrandCode": "1.1",
+      "subStrand": "Whole Numbers",
+      "learningOutcome": "Use place value and total value of digits up to hundreds of millions in real-life contexts.",
+      "title": "Place Value, Total Value, and Rounding up to Hundreds of Millions",
+      "introduction": "Large nine-digit numbers appear daily in Kenyan county budgets, census counts, and national infrastructure plans. Understanding place value and total value lets you read, compare, round, and compute accurately with numbers up to hundreds of millions.",
+      "explanation": "In the base-ten system, a nine-digit whole number extends across three periods: units, thousands, and millions. Moving from right to left, the places are Ones, Tens, Hundreds, Thousands, Ten Thousands, Hundred Thousands, Millions, Ten Millions, and Hundred Millions. Each step to the left multiplies the place value by 10. A digit's place value names the column it occupies, whereas its total value is found by multiplying the digit by the value of that place. For example, in 674,218,309, the digit 7 is in the Ten Millions column, so its total value is 7 × 10,000,000 = 70,000,000. When rounding to a target place such as ten millions or hundred millions, inspect the digit immediately to the right: if it is 5 or greater, round up; if it is 4 or less, keep the target digit unchanged and replace all digits to its right with zeros.",
+      "workedExamples": [
+        {
+          "problem": "In Kenya's national education infrastructure estimate of KES 482,750,600, state the place value and total value of the digit 8.",
+          "steps": [
+            "Write the number in a place-value chart from right to left: 0 Ones, 0 Tens, 6 Hundreds, 0 Thousands, 5 Ten Thousands, 7 Hundred Thousands, 2 Millions, 8 Ten Millions, 4 Hundred Millions.",
+            "Identify the column holding the digit 8: it sits in the eighth column from the right, which is Ten Millions.",
+            "Multiply the digit by its place value to obtain the total value: 8 × 10,000,000 = 80,000,000."
+          ],
+          "answer": "Place value: Ten Millions; Total value: 80,000,000"
+        },
+        {
+          "problem": "Round 738,490,210 to the nearest ten million.",
+          "steps": [
+            "Locate the ten millions digit: in 738,490,210, the ten millions digit is 3.",
+            "Look at the digit immediately to its right in the millions place, which is 8.",
+            "Since 8 is 5 or greater, round 3 up to 4 and replace all digits to the right with zeros."
+          ],
+          "answer": "740,000,000"
+        }
+      ],
+      "kenyanContext": "County treasuries in Kenya publish annual allocations in hundreds of millions of Kenya Shillings (KES), and national population censuses and dummy bank cheques require writing large figures accurately in both numerals and words.",
+      "guidedPractice": {
+        "title": "County Budget Place-Value Chart & Dummy Cheques",
+        "instructions": "Work in pairs with a nine-column place-value chart. Take turns reading aloud county water project figures such as KES 345,820,000, identifying the total value of any highlighted digit, and writing out a matching dummy cheque.",
+        "expectedOutcome": "Learners accurately separate nine-digit figures into periods, state place value vs. total value, and verify cheque amounts in numerals and words."
+      },
+      "independentPractice": {
+        "title": "National Infrastructure Rounding & Comparison",
+        "instructions": "Create three original nine-digit figures representing road, school, and hospital budgets. Round each figure to the nearest ten million and compute the difference between the highest and lowest allocations.",
+        "expectedOutcome": "Learners independently round nine-digit whole numbers and perform multi-digit addition and subtraction without place-alignment errors."
+      },
+      "keyTakeaways": [
+        "Place value names a digit's position (e.g., Ten Millions), whereas total value equals the digit multiplied by that position's value (e.g., 70,000,000).",
+        "Each place to the left in base ten is 10 times greater than the place immediately to its right.",
+        "When rounding to a given place, check the next digit to the right: round up for 5–9 and keep the digit unchanged for 0–4.",
+        "Align digits by place value (ones under ones, millions under millions) before adding or subtracting large numbers."
+      ],
+      "estimatedDurationMinutes": 18,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-1-1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q1",
+          "prompt": "In the number 572,849,130, which place value position does the digit 7 occupy?",
+          "options": [
+            "Millions",
+            "Ten Millions",
+            "Hundred Millions",
+            "Hundred Thousands"
+          ],
+          "correctAnswer": "Ten Millions",
+          "explanation": "Counting from the right, 0 is Ones, 3 is Tens, 1 is Hundreds, 9 is Thousands, 4 is Ten Thousands, 8 is Hundred Thousands, 2 is Millions, and 7 is in the Ten Millions place.",
+          "commonMisconception": "Confusing the second digit from the left with Millions instead of checking all nine positions from the ones column."
+        },
+        {
+          "id": "exp-g7-math-1-1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q2",
+          "prompt": "A county infrastructure ledger records an allocation of KES 374,218,900. What is the total value of the digit 7 in this figure?",
+          "options": [
+            "7,000,000",
+            "70,000,000",
+            "700,000,000",
+            "700,000"
+          ],
+          "correctAnswer": "70,000,000",
+          "explanation": "The digit 7 stands in the Ten Millions column, so its total value is 7 × 10,000,000 = 70,000,000.",
+          "commonMisconception": "Stating the face value 7 or miscounting the number of zeros in ten million (seven zeros, not six or eight)."
+        },
+        {
+          "id": "exp-g7-math-1-1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q3",
+          "prompt": "True or False: In the nine-digit whole number 600,000,000, the digit 6 stands in the hundred millions place.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "A nine-digit whole number reaches the ninth place from the right, which is the hundred millions place; hence 6 in 600,000,000 is in the hundred millions place.",
+          "commonMisconception": "Assuming the ninth digit from the right represents billions rather than hundred millions."
+        },
+        {
+          "id": "exp-g7-math-1-1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q4",
+          "prompt": "Round the number 846,320,190 to the nearest ten million: ________.",
+          "correctAnswer": "850,000,000",
+          "explanation": "The ten millions digit is 4 and the millions digit to its right is 6. Because 6 ≥ 5, round 4 up to 5 and replace all remaining digits with zeros to get 850,000,000.",
+          "commonMisconception": "Rounding down to 840,000,000 by ignoring the 6 in the millions place or rounding to the nearest million instead."
+        },
+        {
+          "id": "exp-g7-math-1-1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q5",
+          "prompt": "During the first half of the financial year, a regional road authority received 450,000,000 shillings, followed by a supplementary grant of 38,500,000 shillings. Calculate the combined total in numerals.",
+          "correctAnswer": "488,500,000",
+          "explanation": "Aligning by place value and adding 450,000,000 + 38,500,000 gives 488,500,000.",
+          "commonMisconception": "Misaligning 38,500,000 under the hundred millions column and erroneously obtaining 835,000,000."
+        },
+        {
+          "id": "exp-g7-math-1-1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q6",
+          "prompt": "Match each total value of the digit 9 on the left to its corresponding place value name on the right.",
+          "matchingPairs": [
+            {
+              "left": "900,000,000",
+              "right": "Hundred Millions"
+            },
+            {
+              "left": "90,000,000",
+              "right": "Ten Millions"
+            },
+            {
+              "left": "9,000,000",
+              "right": "Millions"
+            }
+          ],
+          "correctAnswer": "900,000,000 -> Hundred Millions; 90,000,000 -> Ten Millions; 9,000,000 -> Millions",
+          "explanation": "9 followed by 8 zeros is Hundred Millions (900,000,000), 9 followed by 7 zeros is Ten Millions (90,000,000), and 9 followed by 6 zeros is Millions (9,000,000).",
+          "commonMisconception": "Mixing up the number of trailing zeros between Millions (6 zeros) and Ten Millions (7 zeros)."
+        },
+        {
+          "id": "exp-g7-math-1-1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q7",
+          "prompt": "A national grain reserve held maize valued at KES 612,400,000 at the start of the season. After distributing stock worth KES 485,150,000 to county depots, what value of maize remained?",
+          "options": [
+            "KES 127,250,000",
+            "KES 137,250,000",
+            "KES 127,350,000",
+            "KES 227,250,000"
+          ],
+          "correctAnswer": "KES 127,250,000",
+          "explanation": "Subtracting KES 485,150,000 from KES 612,400,000 with proper regrouping gives KES 127,250,000.",
+          "commonMisconception": "Forgetting to reduce the hundred thousands or millions digit after borrowing across zeros."
+        },
+        {
+          "id": "exp-g7-math-1-1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q8",
+          "prompt": "Consider the number 49,392,105. How many times greater is the total value of the digit 9 in the millions place than the total value of the digit 9 in the ten thousands place?",
+          "options": [
+            "10",
+            "100",
+            "1,000",
+            "10,000"
+          ],
+          "correctAnswer": "100",
+          "explanation": "The 9 in the millions place has a total value of 9,000,000, while the 9 in the ten thousands place has a total value of 90,000. Dividing 9,000,000 by 90,000 gives 100 (two place-value jumps).",
+          "commonMisconception": "Assuming any two repeated digits differ by a factor of 10 instead of counting the number of place shifts between them."
+        },
+        {
+          "id": "exp-g7-math-1-1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q9",
+          "prompt": "When rounded to the nearest hundred million, a country's annual export earnings equal 400,000,000. What is the largest possible whole-number value those earnings could be before rounding?",
+          "options": [
+            "449,999,999",
+            "450,000,000",
+            "499,999,999",
+            "449,000,000"
+          ],
+          "correctAnswer": "449,999,999",
+          "explanation": "Any number from 450,000,000 upward rounds up to 500,000,000 to the nearest hundred million, so the greatest whole number that still rounds down to 400,000,000 is 449,999,999.",
+          "commonMisconception": "Choosing 450,000,000 (which rounds up to 500,000,000) or 499,999,999 (which forgets the midpoint rule)."
+        },
+        {
+          "id": "exp-g7-math-1-1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.1-LO1",
+          "oracleKey": "exp-g7-math-1-1-q10",
+          "prompt": "Three neighbouring counties each sign a dummy cheque of KES 125,000,000 to jointly fund a clean-water pipeline. What total amount appears across all three cheques combined?",
+          "options": [
+            "KES 250,000,000",
+            "KES 350,000,000",
+            "KES 375,000,000",
+            "KES 425,000,000"
+          ],
+          "correctAnswer": "KES 375,000,000",
+          "explanation": "Multiplying KES 125,000,000 by 3 (or adding 125,000,000 three times) equals KES 375,000,000.",
+          "commonMisconception": "Multiplying 125 by 3 as 350 or dropping a zero when writing the millions total."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-2-1",
+      "inventoryRecordId": "inv-grade-7-math-2_1-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "2.0 Algebra",
+      "subStrandCode": "2.1",
+      "subStrand": "Algebraic Expressions",
+      "learningOutcome": "Form algebraic expressions from real-life situations.",
+      "title": "Forming, Simplifying, and Evaluating Algebraic Expressions",
+      "introduction": "Algebra turns everyday shopping lists, perimeter measurements, and transport fares into concise mathematical expressions. Using letters to represent unknown or changing quantities allows you to write general rules and solve problems for any input value.",
+      "explanation": "An algebraic expression combines variables (letters such as x, m, or p), numbers (constants), and operation signs without an equals sign. To form an expression from a situation, define a variable for the unknown quantity and translate keywords accurately: 'sum' or 'more than' signals addition, 'difference' or 'less than' signals subtraction, and 'cost per item' signals multiplication (written without a × sign, e.g., 20p). When simplifying expressions, collect only like terms—terms with the exact same variable part—by adding or subtracting their coefficients; unlike terms such as 6a and 6b cannot be merged. To expand brackets such as 2(3k + 7), apply the distributive law by multiplying the outside factor by every term inside: 2 × 3k + 2 × 7 = 6k + 14. Finally, to evaluate an expression, substitute the given numerical value for each variable and follow the order of operations.",
+      "workedExamples": [
+        {
+          "problem": "A school bookshop sells pens at x shillings each and geometry sets at y shillings each. Write a simplified expression for the cost of 4 pens, 2 geometry sets, and 3 more pens.",
+          "steps": [
+            "Write each purchase as an algebraic term: 4 pens cost 4x, 2 geometry sets cost 2y, and 3 more pens cost 3x.",
+            "Combine the terms into one expression: 4x + 2y + 3x.",
+            "Group and add the like terms (4x and 3x): (4 + 3)x + 2y = 7x + 2y."
+          ],
+          "answer": "7x + 2y"
+        },
+        {
+          "problem": "Expand and simplify 3(2a + 5) - 4a, then evaluate the result when a = 7.",
+          "steps": [
+            "Multiply 3 by each term inside the brackets: 3 × 2a + 3 × 5 - 4a = 6a + 15 - 4a.",
+            "Collect like terms: (6a - 4a) + 15 = 2a + 15.",
+            "Substitute a = 7: 2(7) + 15 = 14 + 15 = 29."
+          ],
+          "answer": "Simplified: 2a + 15; Value at a = 7: 29"
+        }
+      ],
+      "kenyanContext": "From calculating matatu and boda boda fares with a base charge plus per-kilometre rate to pricing crates of mangoes and exercise books in a local duka, algebraic expressions capture everyday Kenyan transactions cleanly.",
+      "guidedPractice": {
+        "title": "Classroom Object Grouping & Expression Builder",
+        "instructions": "Collect chalks, bottle tops, and rulers in small groups. Let c represent chalks and b represent bottle tops, then combine piles from two groups and write both the unsimplified and simplified algebraic expressions.",
+        "expectedOutcome": "Learners visually distinguish like terms from unlike terms and correctly simplify expressions using concrete objects."
+      },
+      "independentPractice": {
+        "title": "Market Basket Cost Formula",
+        "instructions": "Write an algebraic expression for buying 4 kg of sugar at s shillings per kg and 3 packets of tea leaves at t shillings per packet. Expand 2(s + 15) and evaluate your basket cost for sample market prices.",
+        "expectedOutcome": "Learners formulate multi-variable expressions from word descriptions, expand brackets accurately, and substitute values."
+      },
+      "keyTakeaways": [
+        "Variables represent unknown or changing quantities, and multiplication between a number and a letter is written concisely (e.g., 4s).",
+        "Only like terms with identical variable parts can be combined by adding or subtracting coefficients.",
+        "Expanding a(bx + c) multiplies the factor outside the bracket by every term inside: abx + ac.",
+        "Evaluating an expression means substituting numbers for the letters and computing according to order of operations."
+      ],
+      "estimatedDurationMinutes": 16,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-2-1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q1",
+          "prompt": "Amina buys 3 exercise books costing x shillings each and a mathematical set for 40 shillings. Which algebraic expression represents her total expenditure?",
+          "options": [
+            "3x + 40",
+            "40x + 3",
+            "3(x + 40)",
+            "43x"
+          ],
+          "correctAnswer": "3x + 40",
+          "explanation": "Three books at x shillings each cost 3x shillings, plus the fixed 40 shillings for the set gives 3x + 40.",
+          "commonMisconception": "Adding the constant 40 to the coefficient 3 to form 43x, which treats 40 as if it were multiplied by x."
+        },
+        {
+          "id": "exp-g7-math-2-1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q2",
+          "prompt": "Simplify the algebraic expression 9m + 5n - 4m + 3n by collecting like terms.",
+          "options": [
+            "5m + 8n",
+            "13m + 8n",
+            "5m + 2n",
+            "13mn"
+          ],
+          "correctAnswer": "5m + 8n",
+          "explanation": "Group the m terms (9m - 4m = 5m) and the n terms (5n + 3n = 8n) to get 5m + 8n.",
+          "commonMisconception": "Adding 9m and 4m instead of subtracting 4m, or attempting to combine 5m and 8n into 13mn."
+        },
+        {
+          "id": "exp-g7-math-2-1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q3",
+          "prompt": "True or False: The terms 6a and 6b are like terms and can therefore be added together to give 12ab.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Like terms must have the exact same variable letter(s). Because a and b are different variables, 6a and 6b are unlike terms and remain 6a + 6b.",
+          "commonMisconception": "Believing two terms are alike just because they share the same numerical coefficient (6)."
+        },
+        {
+          "id": "exp-g7-math-2-1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q4",
+          "prompt": "Expand the brackets in the expression 2(3k + 7) to write it without parentheses: ________.",
+          "correctAnswer": "6k + 14",
+          "explanation": "Distributing 2 over both terms inside the brackets yields (2 × 3k) + (2 × 7) = 6k + 14.",
+          "commonMisconception": "Multiplying only the first term by 2 and leaving + 7 unchanged as 6k + 7."
+        },
+        {
+          "id": "exp-g7-math-2-1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q5",
+          "prompt": "Evaluate the expression 4p - 5 when p = 6.",
+          "correctAnswer": "19",
+          "explanation": "Substitute p = 6 into 4p - 5: 4(6) - 5 = 24 - 5 = 19.",
+          "commonMisconception": "Concatenating 4 and 6 as 46 instead of multiplying 4 × 6."
+        },
+        {
+          "id": "exp-g7-math-2-1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q6",
+          "prompt": "Match each real-life verbal statement on the left to its correct algebraic expression on the right.",
+          "matchingPairs": [
+            {
+              "left": "Perimeter of square side s",
+              "right": "4s"
+            },
+            {
+              "left": "Cost of p pens at KES 20",
+              "right": "20p"
+            },
+            {
+              "left": "Sum of a and 12",
+              "right": "a + 12"
+            }
+          ],
+          "correctAnswer": "Perimeter of square side s -> 4s; Cost of p pens at KES 20 -> 20p; Sum of a and 12 -> a + 12",
+          "explanation": "A square has 4 equal sides of length s (perimeter = 4s), p pens at KES 20 each cost 20p, and 'sum' means addition (a + 12).",
+          "commonMisconception": "Confusing 'sum of a and 12' (a + 12) with 'product' (12a)."
+        },
+        {
+          "id": "exp-g7-math-2-1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q7",
+          "prompt": "A school kiosk models daily snack sales using the expression 5a + 3b, where a is the price of a loaf of bread and b is the price of a bottle of juice. Find the total cost when a = KES 80 and b = KES 50.",
+          "options": [
+            "KES 490",
+            "KES 550",
+            "KES 640",
+            "KES 400"
+          ],
+          "correctAnswer": "KES 550",
+          "explanation": "Substitute a = 80 and b = 50: 5(80) + 3(50) = 400 + 150 = KES 550.",
+          "commonMisconception": "Swapping the values of a and b to compute 5(50) + 3(80) = KES 490."
+        },
+        {
+          "id": "exp-g7-math-2-1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q8",
+          "prompt": "Wanjiku simplifies 2(y + 3) + 3y - 4 step by step. What is the correct simplified expression?",
+          "options": [
+            "5y + 2",
+            "5y - 1",
+            "5y + 10",
+            "6y + 2"
+          ],
+          "correctAnswer": "5y + 2",
+          "explanation": "First expand 2(y + 3) to 2y + 6. Then combine like terms in 2y + 6 + 3y - 4: (2y + 3y) + (6 - 4) = 5y + 2.",
+          "commonMisconception": "Writing 2(y + 3) as 2y + 3 and then getting 5y - 1 instead of distributing 2 to the 3."
+        },
+        {
+          "id": "exp-g7-math-2-1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q9",
+          "prompt": "A rectangular kitchen garden has a length of x metres and a width of 5 metres. Write a simplified algebraic expression for its perimeter in metres.",
+          "options": [
+            "2x + 10",
+            "2x + 5",
+            "5x + 2",
+            "x + 10"
+          ],
+          "correctAnswer": "2x + 10",
+          "explanation": "The perimeter of a rectangle is 2(length + width) = 2(x + 5) = 2x + 10.",
+          "commonMisconception": "Adding only one length and one width (x + 5), or multiplying length by width (5x) which finds area instead of perimeter."
+        },
+        {
+          "id": "exp-g7-math-2-1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.1-LO1",
+          "oracleKey": "exp-g7-math-2-1-q10",
+          "prompt": "A boda boda rider in Kisumu charges a fixed flag-fall fee of KES 150 plus KES 60 per kilometre travelled, represented by 60d + 150. How much does a passenger pay for a 4 km journey?",
+          "options": [
+            "KES 240",
+            "KES 350",
+            "KES 390",
+            "KES 660"
+          ],
+          "correctAnswer": "KES 390",
+          "explanation": "Substitute d = 4 into 60d + 150: 60(4) + 150 = 240 + 150 = KES 390.",
+          "commonMisconception": "Adding 60 + 150 first and then multiplying by 4, or forgetting the fixed KES 150 fee."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-3-7",
+      "inventoryRecordId": "inv-grade-7-math-3_7-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "3.0 Measurements",
+      "subStrandCode": "3.7",
+      "subStrand": "Money",
+      "learningOutcome": "Work out profit and loss.",
+      "title": "Profit, Loss, Percentage Margin, Discount, Commission, and Bills",
+      "introduction": "Whether running a market stall, verifying a supermarket receipt, or comparing sales commissions, financial arithmetic helps you make sound everyday decisions. Mastering profit, loss, discounts, and billing ensures you never lose track of value in real transactions.",
+      "explanation": "In buying and selling, the buying price (cost price) is what a trader pays to acquire goods, while the selling price is what the customer pays. A profit occurs when Selling Price > Buying Price, and Profit = Selling Price − Buying Price. A loss occurs when Buying Price > Selling Price, and Loss = Buying Price − Selling Price. To compare fairness across differently priced items, express profit or loss as a percentage of the buying price: Percentage Profit = (Profit / Buying Price) × 100%, and Percentage Loss = (Loss / Buying Price) × 100%. Shops also offer discounts—a reduction off the marked price (Selling Price = Marked Price − Discount)—while sales agents earn commission calculated as a percentage of total sales. Finally, household bills sum the unit cost multiplied by quantity for each item purchased.",
+      "workedExamples": [
+        {
+          "problem": "A trader buys a sack of green grams for KES 4,000 and sells it for KES 4,600. Find the profit and the percentage profit.",
+          "steps": [
+            "Compare selling price and buying price: KES 4,600 > KES 4,000, so the trader made a profit.",
+            "Calculate the profit: KES 4,600 − KES 4,000 = KES 600.",
+            "Divide profit by buying price and multiply by 100%: (600 / 4,000) × 100% = 15%."
+          ],
+          "answer": "Profit: KES 600; Percentage profit: 15%"
+        },
+        {
+          "problem": "A school uniform set has a marked price of KES 2,500 and is sold at a 10% discount. How much does the parent pay?",
+          "steps": [
+            "Calculate the 10% discount on the marked price: 0.10 × 2,500 = KES 250.",
+            "Subtract the discount from the marked price: KES 2,500 − KES 250 = KES 2,250."
+          ],
+          "answer": "KES 2,250"
+        }
+      ],
+      "kenyanContext": "Kenyan dukas, open-air markets in Nakuru and Kisii, wholesale depots, and sales agents rely on transparent billing, cash discounts, and commission calculations every day.",
+      "guidedPractice": {
+        "title": "Classroom Shop Role Play & Bill Preparation",
+        "instructions": "Set up a mock classroom shop with price tags in KES. One learner acts as the shopkeeper applying a 10% cash discount or calculating profit from wholesale receipts, while the customer checks the itemised bill for accuracy.",
+        "expectedOutcome": "Learners compute item subtotals, discounts, and profit/loss accurately using authentic Kenyan retail prices."
+      },
+      "independentPractice": {
+        "title": "Personal Market Transaction Analysis",
+        "instructions": "Record three household grocery items with their quantities and unit prices, compute the total bill, and determine the percentage profit if a trader bought stock for KES 2,000 and sold it for KES 2,400.",
+        "expectedOutcome": "Learners independently build an itemised bill and calculate percentage profit against buying price."
+      },
+      "keyTakeaways": [
+        "Profit = Selling Price − Buying Price (when selling price is higher); Loss = Buying Price − Selling Price (when buying price is higher).",
+        "Percentage profit and percentage loss are always calculated as a fraction of the buying price, not the selling price.",
+        "A discount is subtracted from the marked price to find the final selling price.",
+        "Total bill = sum of (quantity × unit price) across all items on the receipt."
+      ],
+      "estimatedDurationMinutes": 20,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-3-7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q1",
+          "prompt": "A trader in Nakuru buys a crate of tomatoes for KES 1,200 and sells all the tomatoes for KES 1,500. How much profit does the trader make?",
+          "options": [
+            "KES 200",
+            "KES 300",
+            "KES 400",
+            "KES 2,700"
+          ],
+          "correctAnswer": "KES 300",
+          "explanation": "Profit = Selling Price − Buying Price = KES 1,500 − KES 1,200 = KES 300.",
+          "commonMisconception": "Adding the buying price and selling price together instead of finding their difference."
+        },
+        {
+          "id": "exp-g7-math-3-7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q2",
+          "prompt": "A shopkeeper earns a profit of KES 300 on a pair of school shoes whose buying price was KES 1,200. What is the percentage profit?",
+          "options": [
+            "20%",
+            "25%",
+            "30%",
+            "40%"
+          ],
+          "correctAnswer": "25%",
+          "explanation": "Percentage Profit = (Profit / Buying Price) × 100% = (300 / 1,200) × 100% = 0.25 × 100% = 25%.",
+          "commonMisconception": "Dividing the profit by the selling price (300 / 1,500 = 20%) instead of the buying price."
+        },
+        {
+          "id": "exp-g7-math-3-7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q3",
+          "prompt": "True or False: A business owner incurs a loss whenever the buying price of an item is greater than its selling price.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "When the cost to buy an item exceeds the money received from selling it, the trader loses money, so Loss = Buying Price − Selling Price.",
+          "commonMisconception": "Confusing profit and loss conditions by thinking a higher buying price means a higher profit."
+        },
+        {
+          "id": "exp-g7-math-3-7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q4",
+          "prompt": "A jacket has a marked price of KES 4,000, and the shop offers a 15% discount for cash payment. The cash price paid by the customer is ________.",
+          "correctAnswer": "KES 3,400",
+          "explanation": "The discount is 15% of KES 4,000 = 0.15 × 4,000 = KES 600. Subtracting from KES 4,000 leaves KES 3,400.",
+          "commonMisconception": "Stopping after computing the KES 600 discount instead of subtracting it from the marked price."
+        },
+        {
+          "id": "exp-g7-math-3-7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q5",
+          "prompt": "A sales representative in Mombasa earns a 4% commission on monthly hardware sales of KES 80,000. Calculate the commission earned.",
+          "correctAnswer": "KES 3,200",
+          "explanation": "Commission = 4% of KES 80,000 = (4 / 100) × 80,000 = KES 3,200.",
+          "commonMisconception": "Computing 40% (KES 32,000) or 0.4% (KES 320) due to misplacing a decimal point."
+        },
+        {
+          "id": "exp-g7-math-3-7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q6",
+          "prompt": "Match each commercial arithmetic term on the left with its correct definition on the right.",
+          "matchingPairs": [
+            {
+              "left": "Profit",
+              "right": "Selling Price > Buying Price"
+            },
+            {
+              "left": "Loss",
+              "right": "Buying Price > Selling Price"
+            },
+            {
+              "left": "Discount",
+              "right": "Reduction on Marked Price"
+            }
+          ],
+          "correctAnswer": "Profit -> Selling Price > Buying Price; Loss -> Buying Price > Selling Price; Discount -> Reduction on Marked Price",
+          "explanation": "Profit happens when you sell for more than you bought, loss happens when you sell for less than you bought, and discount reduces the marked price.",
+          "commonMisconception": "Thinking discount is calculated on the trader's buying price rather than the marked price."
+        },
+        {
+          "id": "exp-g7-math-3-7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q7",
+          "prompt": "A bookshop owner purchases a set of science encyclopedias for KES 2,400 and wishes to sell it at a 25% profit. At what price should the set be sold?",
+          "options": [
+            "KES 2,650",
+            "KES 2,800",
+            "KES 3,000",
+            "KES 3,200"
+          ],
+          "correctAnswer": "KES 3,000",
+          "explanation": "A 25% profit on KES 2,400 is 0.25 × 2,400 = KES 600. Adding this profit to the buying price gives KES 2,400 + KES 600 = KES 3,000.",
+          "commonMisconception": "Adding 25 directly to 2,400 or estimating 25% as KES 250."
+        },
+        {
+          "id": "exp-g7-math-3-7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q8",
+          "prompt": "Prepare a household bill for Kamau's Saturday shopping: 5 loaves of bread at KES 65 each, 2 packets of milk at KES 180 each, and 1 tin of cooking fat at KES 210. What is the total bill?",
+          "options": [
+            "KES 795",
+            "KES 855",
+            "KES 895",
+            "KES 945"
+          ],
+          "correctAnswer": "KES 895",
+          "explanation": "Bread: 5 × 65 = KES 325; Milk: 2 × 180 = KES 360; Cooking fat: 1 × 210 = KES 210. Total = 325 + 360 + 210 = KES 895.",
+          "commonMisconception": "Adding the unit prices once (65 + 180 + 210) instead of multiplying each item by its quantity."
+        },
+        {
+          "id": "exp-g7-math-3-7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q9",
+          "prompt": "A vendor buys a 2-kg tin of cooking oil for KES 450, but because the tin gets dented, she sells it for KES 360. Calculate her percentage loss.",
+          "options": [
+            "15%",
+            "20%",
+            "25%",
+            "90%"
+          ],
+          "correctAnswer": "20%",
+          "explanation": "The loss is KES 450 − KES 360 = KES 90. Percentage Loss = (90 / 450) × 100% = 20%.",
+          "commonMisconception": "Dividing KES 90 by the selling price KES 360 (getting 25%) or reporting the loss amount KES 90 as 90%."
+        },
+        {
+          "id": "exp-g7-math-3-7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.7-LO1",
+          "oracleKey": "exp-g7-math-3-7-q10",
+          "prompt": "A dairy cooperative buys a milk churn for KES 12,000 and sells it to a member at an 8% profit. How much does the member pay for the milk churn?",
+          "options": [
+            "KES 12,080",
+            "KES 12,800",
+            "KES 12,960",
+            "KES 13,040"
+          ],
+          "correctAnswer": "KES 12,960",
+          "explanation": "An 8% profit on KES 12,000 is 0.08 × 12,000 = KES 960. Adding this to the buying price gives KES 12,000 + KES 960 = KES 12,960.",
+          "commonMisconception": "Calculating 8% of 1,000 (KES 80) or 8% of 10,000 (KES 800) instead of 8% of 12,000."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-4-1",
+      "inventoryRecordId": "inv-grade-7-math-4_1-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "4.0 Geometry",
+      "subStrandCode": "4.1",
+      "subStrand": "Angles",
+      "learningOutcome": "Relate angles on a straight line.",
+      "title": "Angles on a Straight Line, at a Point, and in Polygons",
+      "introduction": "Angles govern how roofs are pitched, roads intersect, and geometric tiles fit together without gaps. By learning fundamental angle relationships—on a straight line, around a point, and inside triangles and polygons—you can calculate unknown angles without always needing a protractor.",
+      "explanation": "A right angle measures 90°, a straight angle (half turn) measures 180°, and a full turn around a point measures 360°. Consequently, adjacent angles that form a straight line are supplementary and always add up to 180°, while angles meeting around a single point always add up to 360°. Inside any triangle, the three interior angles add up to 180°; in an isosceles triangle, the two base angles opposite the equal sides are equal. In a parallelogram, opposite angles are equal and adjacent (co-interior) angles between parallel sides sum to 180°. For any n-sided polygon, the sum of interior angles is (n − 2) × 180°, and for any regular polygon with n sides, each exterior angle is 360° / n, so its adjacent interior angle on the straight line is 180° − (360° / n).",
+      "workedExamples": [
+        {
+          "problem": "Three angles on a straight line measure 45°, x, and 62°. Find the value of angle x.",
+          "steps": [
+            "Recall that angles on a straight line sum to 180°.",
+            "Add the two known angles: 45° + 62° = 107°.",
+            "Subtract from 180°: x = 180° − 107° = 73°."
+          ],
+          "answer": "73°"
+        },
+        {
+          "problem": "Find each exterior angle and each interior angle of a regular hexagon (6 sides).",
+          "steps": [
+            "The exterior angles of any convex polygon sum to 360°. For 6 equal exterior angles: 360° ÷ 6 = 60°.",
+            "Since an interior angle and its exterior angle lie on a straight line, subtract from 180°: 180° − 60° = 120°."
+          ],
+          "answer": "Exterior angle: 60°; Interior angle: 120°"
+        }
+      ],
+      "kenyanContext": "Kenyan carpenters building mabati roof trusses, engineers aligning highway junctions, and artisans laying hexagonal paving blocks rely on exact angle sums to make joints fit tightly.",
+      "guidedPractice": {
+        "title": "Polygon Cut-Outs & Protractor Verification",
+        "instructions": "Cut out a triangle, a parallelogram, and a pentagon from manila paper. Measure each interior angle with a protractor, sum your measurements, and compare them against the angle-sum formulas.",
+        "expectedOutcome": "Learners verify experimentally that triangles sum to 180°, quadrilaterals to 360°, and pentagons to 540°."
+      },
+      "independentPractice": {
+        "title": "Angle Puzzle Sketchbook",
+        "instructions": "Draw two straight-line intersections and one regular polygon sketch. Label all angles except one unknown angle on each diagram, then write step-by-step calculations to solve for each missing angle.",
+        "expectedOutcome": "Learners apply straight-line, point, and polygon angle properties independently with clear geometric reasoning."
+      },
+      "keyTakeaways": [
+        "Adjacent angles on a straight line always add up to 180°.",
+        "Angles meeting around a single point always add up to 360°.",
+        "The interior angles of a triangle sum to 180°, and any n-sided polygon has an interior angle sum of (n − 2) × 180°.",
+        "For a regular polygon with n sides, each exterior angle equals 360° ÷ n, and each interior angle equals 180° minus the exterior angle."
+      ],
+      "estimatedDurationMinutes": 18,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-4-1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q1",
+          "prompt": "Two adjacent angles lie on a straight line. If one angle measures 128°, what is the size of the other angle?",
+          "options": [
+            "42°",
+            "52°",
+            "62°",
+            "232°"
+          ],
+          "correctAnswer": "52°",
+          "explanation": "Angles on a straight line add up to 180°. Subtracting 128° from 180° gives 52°.",
+          "commonMisconception": "Subtracting 128° from 360° (getting 232°) instead of 180°, or making a borrowing error to get 62°."
+        },
+        {
+          "id": "exp-g7-math-4-1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q2",
+          "prompt": "Four angles meet at a single point. Three of them measure 95°, 115°, and 80°. Calculate the size of the fourth angle.",
+          "options": [
+            "60°",
+            "70°",
+            "80°",
+            "90°"
+          ],
+          "correctAnswer": "70°",
+          "explanation": "Angles around a point add up to 360°. The three known angles sum to 95° + 115° + 80° = 290°, leaving 360° − 290° = 70°.",
+          "commonMisconception": "Using 180° instead of 360° for angles around a point, or misadding 95 + 115 as 200."
+        },
+        {
+          "id": "exp-g7-math-4-1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q3",
+          "prompt": "True or False: Any three angles drawn on a straight line always add up to 360°.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Angles forming a straight line make a half turn, so their sum is always 180°, not 360°.",
+          "commonMisconception": "Confusing a straight angle (180°) with a full turn around a point (360°)."
+        },
+        {
+          "id": "exp-g7-math-4-1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q4",
+          "prompt": "In a triangle, two interior angles measure 48° and 67°. The size of the third interior angle is ________.",
+          "correctAnswer": "65°",
+          "explanation": "The interior angles of a triangle sum to 180°. Adding 48° + 67° = 115°, then 180° − 115° = 65°.",
+          "commonMisconception": "Adding 48° + 67° = 115° and leaving that as the answer without subtracting from 180°."
+        },
+        {
+          "id": "exp-g7-math-4-1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q5",
+          "prompt": "Determine the sum of all interior angles of a five-sided polygon (pentagon).",
+          "correctAnswer": "540°",
+          "explanation": "Using (n − 2) × 180° with n = 5 gives (5 − 2) × 180° = 3 × 180° = 540°.",
+          "commonMisconception": "Multiplying 5 × 180° = 900° instead of subtracting 2 from the number of sides first."
+        },
+        {
+          "id": "exp-g7-math-4-1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q6",
+          "prompt": "Match each angle type on the left to its exact degree measure on the right.",
+          "matchingPairs": [
+            {
+              "left": "Right angle",
+              "right": "90°"
+            },
+            {
+              "left": "Straight angle",
+              "right": "180°"
+            },
+            {
+              "left": "Full turn",
+              "right": "360°"
+            }
+          ],
+          "correctAnswer": "Right angle -> 90°; Straight angle -> 180°; Full turn -> 360°",
+          "explanation": "A quarter turn is a right angle (90°), a half turn is a straight angle (180°), and one complete revolution is a full turn (360°).",
+          "commonMisconception": "Swapping straight angle (180°) and full turn (360°)."
+        },
+        {
+          "id": "exp-g7-math-4-1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q7",
+          "prompt": "A regular octagon is cut out of card for a classroom geometry display. What is the size of each exterior angle of the regular octagon?",
+          "options": [
+            "36°",
+            "45°",
+            "60°",
+            "135°"
+          ],
+          "correctAnswer": "45°",
+          "explanation": "The exterior angles of any polygon add up to 360°. Since an octagon has 8 equal sides and angles, each exterior angle is 360° ÷ 8 = 45°.",
+          "commonMisconception": "Dividing 180° by 8 or computing the interior angle (135°) instead of the exterior angle."
+        },
+        {
+          "id": "exp-g7-math-4-1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q8",
+          "prompt": "Using the fact that an exterior angle and its adjacent interior angle lie on a straight line, calculate the size of each interior angle of a regular octagon.",
+          "options": [
+            "120°",
+            "135°",
+            "140°",
+            "144°"
+          ],
+          "correctAnswer": "135°",
+          "explanation": "Each exterior angle of a regular octagon is 360° ÷ 8 = 45°. Because the interior and exterior angles sit on a straight line, each interior angle is 180° − 45° = 135°.",
+          "commonMisconception": "Dividing 360° by 6 (getting 60° exterior and 120° interior) or confusing an octagon with a decagon (144°)."
+        },
+        {
+          "id": "exp-g7-math-4-1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q9",
+          "prompt": "An isosceles triangular roof truss has a top vertex angle of 40°. What is the measure of each of its two equal base angles?",
+          "options": [
+            "40°",
+            "60°",
+            "70°",
+            "80°"
+          ],
+          "correctAnswer": "70°",
+          "explanation": "Subtract the top angle from 180°: 180° − 40° = 140°. Since the two base angles are equal, divide by 2: 140° ÷ 2 = 70°.",
+          "commonMisconception": "Forgetting to divide 140° by 2, or assuming all angles are equal to 60° like an equilateral triangle."
+        },
+        {
+          "id": "exp-g7-math-4-1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-4.1-LO1",
+          "oracleKey": "exp-g7-math-4-1-q10",
+          "prompt": "A carpenter constructs a parallelogram window frame where one interior angle is 72°. Using the co-interior angle property between parallel sides, find the size of the adjacent interior angle.",
+          "options": [
+            "72°",
+            "98°",
+            "108°",
+            "118°"
+          ],
+          "correctAnswer": "108°",
+          "explanation": "Adjacent (co-interior) angles between parallel sides of a parallelogram are supplementary (sum to 180°), so the adjacent angle is 180° − 72° = 108°.",
+          "commonMisconception": "Thinking adjacent angles in a parallelogram are equal (72°) rather than opposite angles being equal."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-5-1",
+      "inventoryRecordId": "inv-grade-7-math-5_1-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "5.0 Data Handling and Probability",
+      "subStrandCode": "5.1",
+      "subStrand": "Data Handling",
+      "learningOutcome": "State the meaning of data.",
+      "title": "Meaning of Data, Averages, Percentages, and Pie Charts",
+      "introduction": "Schools, weather stations, and environmental clubs collect data every day—from rainfall measurements and test scores to modes of transport. Organising raw facts into frequency tables, means, and pie charts turns scattered numbers into clear insights.",
+      "explanation": "Data consists of raw facts, observations, counts, or measurements collected to answer questions or support decisions. Once collected and tallied, data can be summarised numerically or displayed visually. The arithmetic mean (average) summarises a dataset in one value: Mean = (Sum of all values) ÷ (Number of values). Conversely, if you know the mean and how many items there are, you can recover the total sum using Sum = Mean × Count. To display parts of a whole on a circular pie chart, every category receives a central sector angle proportional to its share of the total, because the full circle equals 360°. Specifically, Sector Angle = (Category Frequency ÷ Total Frequency) × 360°. Conversely, given a sector angle θ, the number of items in that category is (θ ÷ 360°) × Total Frequency, and its percentage is (θ ÷ 360°) × 100%.",
+      "workedExamples": [
+        {
+          "problem": "In a class survey of 40 learners, 10 walk to school. What sector angle and percentage represent walkers on a pie chart?",
+          "steps": [
+            "Find the fraction of walkers out of the total: 10 / 40 = 1 / 4.",
+            "Multiply by 360° to get the sector angle: (1 / 4) × 360° = 90°.",
+            "Multiply by 100% to get the percentage: (1 / 4) × 100% = 25%."
+          ],
+          "answer": "Sector angle: 90°; Percentage: 25%"
+        },
+        {
+          "problem": "Four learners scored 14, 18, 12, and 16 marks on a quiz. Find their mean score.",
+          "steps": [
+            "Add all four scores: 14 + 18 + 12 + 16 = 60.",
+            "Divide the sum by the number of learners (4): 60 ÷ 4 = 15."
+          ],
+          "answer": "15"
+        }
+      ],
+      "kenyanContext": "Kenyan Meteorological Department rainfall logs, school tree-planting tallies, and CBC learner assessment summaries all use tallies, means, and pie charts to communicate progress clearly.",
+      "guidedPractice": {
+        "title": "Class Transport Tally & Pie Chart Sectors",
+        "instructions": "Tally how learners in your group travel to school (walking, matatu, bicycle, school bus). Compute the total count, calculate each group's sector angle out of 360°, and verify that all angles sum to 360°.",
+        "expectedOutcome": "Learners gather primary tally data, convert frequencies into exact pie-chart sector angles, and check the 360° total."
+      },
+      "independentPractice": {
+        "title": "Five-Day Weather & Mean Worksheet",
+        "instructions": "Collect or invent five daily temperature or rainfall readings, calculate the mean, and convert one sub-category out of 36 items into both a percentage and a pie-chart sector angle.",
+        "expectedOutcome": "Learners independently compute arithmetic means and switch fluently between counts, percentages, and 360° sector angles."
+      },
+      "keyTakeaways": [
+        "Data refers to facts, counts, or measurements collected to answer questions and guide decisions.",
+        "Mean = (Sum of all values) ÷ (Number of values), and Sum = Mean × Number of values.",
+        "A complete pie chart totals 360°; Sector Angle = (Part ÷ Whole) × 360°.",
+        "To find a count from a pie chart sector, multiply (Sector Angle ÷ 360°) by the total sample size."
+      ],
+      "estimatedDurationMinutes": 18,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-5-1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q1",
+          "prompt": "When representing collected data on a circular pie chart, what is the sum of all the central sector angles?",
+          "options": [
+            "90°",
+            "180°",
+            "270°",
+            "360°"
+          ],
+          "correctAnswer": "360°",
+          "explanation": "A pie chart is a full circle around a central point, so all sector angles together total 360°.",
+          "commonMisconception": "Confusing a full circle (360°) with a percentage total (100%) or a straight angle (180°)."
+        },
+        {
+          "id": "exp-g7-math-5-1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q2",
+          "prompt": "In a school survey of 60 Grade 7 learners, 15 learners travel to school by bicycle. What sector angle represents bicycle riders on a pie chart?",
+          "options": [
+            "45°",
+            "60°",
+            "90°",
+            "120°"
+          ],
+          "correctAnswer": "90°",
+          "explanation": "Sector Angle = (15 / 60) × 360° = (1 / 4) × 360° = 90°.",
+          "commonMisconception": "Multiplying 15 / 60 by 100 instead of 360° (confusing percentage 25% with degrees)."
+        },
+        {
+          "id": "exp-g7-math-5-1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q3",
+          "prompt": "True or False: Data refers to a collection of facts, counts, or measurements gathered to answer a question or make informed decisions.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Data is any set of recorded observations, counts, or measurements collected for analysis and decision-making.",
+          "commonMisconception": "Thinking that data only means charts or computers rather than the underlying collected facts and numbers."
+        },
+        {
+          "id": "exp-g7-math-5-1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q4",
+          "prompt": "A rainfall station recorded 12 mm, 18 mm, 15 mm, 19 mm, and 16 mm over five days. The mean daily rainfall for the five days is ________ mm.",
+          "correctAnswer": "16",
+          "explanation": "Sum = 12 + 18 + 15 + 19 + 16 = 80 mm. Dividing by 5 days gives Mean = 80 ÷ 5 = 16 mm.",
+          "commonMisconception": "Picking the middle number in the listed order (15) or forgetting to divide the sum 80 by 5."
+        },
+        {
+          "id": "exp-g7-math-5-1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q5",
+          "prompt": "A pie chart summarizes the favourite fruits of 72 learners. If the sector for mangoes has an angle of 120°, how many learners chose mangoes?",
+          "correctAnswer": "24",
+          "explanation": "The fraction is 120° / 360° = 1 / 3. Multiplying by 72 learners gives (1 / 3) × 72 = 24 learners.",
+          "commonMisconception": "Dividing 120 by 72 instead of dividing 120° by 360° first."
+        },
+        {
+          "id": "exp-g7-math-5-1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q6",
+          "prompt": "Match each pie chart sector angle on the left to the percentage of total data it represents on the right.",
+          "matchingPairs": [
+            {
+              "left": "90° sector",
+              "right": "25% of data"
+            },
+            {
+              "left": "180° sector",
+              "right": "50% of data"
+            },
+            {
+              "left": "72° sector",
+              "right": "20% of data"
+            }
+          ],
+          "correctAnswer": "90° sector -> 25% of data; 180° sector -> 50% of data; 72° sector -> 20% of data",
+          "explanation": "(90/360)×100% = 25%, (180/360)×100% = 50%, and (72/360)×100% = 20%.",
+          "commonMisconception": "Treating the degree measure as if it were already a percentage."
+        },
+        {
+          "id": "exp-g7-math-5-1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q7",
+          "prompt": "Five environmental club members planted 14, 16, 18, 20, and 22 tree seedlings respectively during a tree-planting drive. What was the mean number of seedlings planted per learner?",
+          "options": [
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          "correctAnswer": "18",
+          "explanation": "Add the counts: 14 + 16 + 18 + 20 + 22 = 90. Divide by 5 members: 90 ÷ 5 = 18.",
+          "commonMisconception": "Dividing 90 by 6 instead of 5, or computing 22 − 14 = 8 (the range) instead of the mean."
+        },
+        {
+          "id": "exp-g7-math-5-1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q8",
+          "prompt": "A teacher tallies the scores of 36 learners on a mathematics quiz and finds that 9 learners earned an Exceeding Expectations grade. What sector angle should represent this group on a pie chart?",
+          "options": [
+            "72°",
+            "90°",
+            "108°",
+            "120°"
+          ],
+          "correctAnswer": "90°",
+          "explanation": "9 out of 36 learners is 9 / 36 = 1 / 4 of the class. Multiplying 1 / 4 by 360° gives 90°.",
+          "commonMisconception": "Multiplying 9 × 36° or dividing 360° by 9 (getting 40°) instead of forming the fraction 9 / 36."
+        },
+        {
+          "id": "exp-g7-math-5-1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q9",
+          "prompt": "Six learners recorded an average score of 15 marks out of 25 on a mental math drill. Five of the scores were 12, 14, 16, 15, and 13. What was the sixth learner's score?",
+          "options": [
+            "15",
+            "18",
+            "20",
+            "22"
+          ],
+          "correctAnswer": "20",
+          "explanation": "The total for all 6 learners is 6 × 15 = 90. The sum of the five known scores is 12 + 14 + 16 + 15 + 13 = 70. Therefore, the sixth score is 90 − 70 = 20.",
+          "commonMisconception": "Calculating the mean of the five known scores (14) instead of multiplying the target mean 15 by 6 to get the required total."
+        },
+        {
+          "id": "exp-g7-math-5-1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-5.1-LO1",
+          "oracleKey": "exp-g7-math-5-1-q10",
+          "prompt": "A Grade 7 class tracks waste sorting in the school compound over a week and counts 60 total items, of which 24 are plastic bottles. What percentage of the collected items are plastic bottles?",
+          "options": [
+            "24%",
+            "36%",
+            "40%",
+            "45%"
+          ],
+          "correctAnswer": "40%",
+          "explanation": "Divide the plastic bottles by the total items and multiply by 100%: (24 / 60) × 100% = 0.4 × 100% = 40%.",
+          "commonMisconception": "Reporting the raw count 24 as 24% without dividing by the total sample of 60."
+        }
+      ]
+    }
+  ]
+}

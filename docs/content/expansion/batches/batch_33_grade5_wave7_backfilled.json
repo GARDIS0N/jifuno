@@ -1,0 +1,1142 @@
+{
+  "batchId": "batch-33-grade5-wave7-backfilled",
+  "batchTitle": "Batch 33: Grade 5 Wave 7 Core & Expansion Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:10:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u6",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u6-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers and Operations",
+      "subStrandCode": "substrand-g5-math-u6",
+      "subStrand": "Decimals and Percentages",
+      "learningOutcome": "Identify place value and value of digits in decimals up to thousandths and order decimals.",
+      "title": "Decimals, Place Value up to Thousandths and Percentages",
+      "introduction": "Whether a runner in Eldoret checks split times on a digital stopwatch or a shopkeeper in Kisumu adds shillings and cents on a receipt, decimals and percentages appear everywhere in daily Kenyan life. In this lesson, you will identify decimal place values up to thousandths, compare and order decimals, add and subtract decimal amounts, and convert effortlessly between decimals, fractions, and percentages.",
+      "explanation": "A decimal point separates the whole-number part on the left from the fractional part on the right. Moving right from the decimal point, the first digit occupies the tenths place (value 1/10 or 0.1), the second digit occupies the hundredths place (value 1/100 or 0.01), and the third digit occupies the thousandths place (value 1/1000 or 0.001). When comparing or ordering decimals, compare place by place from left to right; appending trailing zeros such as writing 0.4 as 0.40 helps reveal that 0.4 is greater than 0.35. To add or subtract decimals accurately, always line up the decimal points vertically, pad shorter decimals with zeros on the right, and regroup across columns just as with whole numbers. Percentages mean 'out of 100' (per cent). To convert a decimal to a percentage, multiply by 100 (or shift the decimal point two places right) and attach the % sign: for example, 0.25 = 25% and 0.5 = 50%. To find a percentage of a quantity, express the percentage as a fraction over 100 and multiply by the total amount; to express a score as a percentage, divide the part by the whole and multiply by 100%.",
+      "workedExamples": [
+        {
+          "problem": "Subtract 3.75 from 9.5 and show every alignment step.",
+          "steps": [
+            "Write 9.5 with two decimal places as 9.50 so both numbers align to hundredths.",
+            "Line up the decimal points vertically: 9.50 minus 3.75.",
+            "Subtract hundredths: borrow 1 tenth (10 hundredths) from 5 tenths, leaving 4 tenths; 10 - 5 = 5 hundredths.",
+            "Subtract tenths: borrow 1 whole from 9, making 14 tenths; 14 - 7 = 7 tenths. Subtract ones: 8 - 3 = 5. Result: 5.75."
+          ],
+          "answer": "5.75"
+        },
+        {
+          "problem": "A primary school in Nyeri plants 200 indigenous seedlings during tree-planting week. If 30% of them are Grevillea trees, how many Grevillea trees are planted?",
+          "steps": [
+            "Write 30% as a fraction over 100: 30/100.",
+            "Multiply by the total number of seedlings: (30/100) × 200.",
+            "Simplify 200 ÷ 100 = 2, then multiply 30 × 2 = 60 trees."
+          ],
+          "answer": "60 trees"
+        }
+      ],
+      "kenyanContext": "Kenyan athletics timers record marathon and 100 m sprint finishes to hundredths and thousandths of a second; M-PESA and supermarket receipts display Kenyan shillings and cents to two decimal places; and SACCOs, agrovet shops, and school clubs regularly express savings dividends, discounts, and attendance rates as percentages.",
+      "guidedPractice": {
+        "title": "Place Value Grid & Hundred-Square Percentage Chart",
+        "instructions": "Work in pairs with a 10×10 hundred-square grid and a decimal place-value mat (Ones | . | Tenths | Hundredths | Thousandths). Shade 25 squares to represent 0.25 and 25%, then shade 75 squares for 0.75 and 75%. Place 12.475 on the mat and name the place value of each digit.",
+        "expectedOutcome": "Learners connect shaded hundredths directly to percentages (0.25 = 25%, 0.75 = 75%) and read digits in tenths, hundredths, and thousandths."
+      },
+      "independentPractice": {
+        "title": "Duka Receipt & Percentage Calculation Practice",
+        "instructions": "Solve independently: (a) Compute 4.35 + 2.45; (b) Find the total cost of items priced at KES 12.50, KES 18.75, and KES 8.75; (c) Subtract 6.85 kg from 15.4 kg; and (d) Convert a score of 40 out of 50 into a percentage.",
+        "expectedOutcome": "Learners calculate 6.8, KES 40.00, 8.55 kg, and 80% with aligned decimal points and clear percentage steps."
+      },
+      "keyTakeaways": [
+        "Digits right of the decimal point follow the place values Tenths (0.1), Hundredths (0.01), and Thousandths (0.001).",
+        "Align decimal points vertically and pad with trailing zeros before adding or subtracting decimal numbers.",
+        "Convert a decimal to a percentage by multiplying by 100%, and compute a percentage of a total using (percent / 100) × whole."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "In the decimal number 14.386, what is the place value of the digit 3?",
+          "options": [
+            "Tenths",
+            "Hundredths",
+            "Thousandths",
+            "Tens"
+          ],
+          "correctAnswer": "Tenths",
+          "explanation": "The digit 3 is in the first position immediately to the right of the decimal point, which is the tenths place (3/10).",
+          "commonMisconception": "Confusing the first decimal place after the point with tens or hundredths."
+        },
+        {
+          "id": "exp-g5-math-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "Calculate the sum: 4.35 + 2.45.",
+          "options": [
+            "6.8",
+            "6.7",
+            "6.85",
+            "7.8"
+          ],
+          "correctAnswer": "6.8",
+          "explanation": "Aligning the decimal points gives 4.35 + 2.45 = 6.80, which simplifies to 6.8.",
+          "commonMisconception": "Forgetting to carry 1 tenth from 5 + 5 = 10 hundredths, producing 6.70."
+        },
+        {
+          "id": "exp-g5-math-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "True or False: The decimal 0.4 is smaller than 0.35 because 4 is less than 35.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Writing 0.4 to two decimal places gives 0.40, and 40 hundredths is greater than 35 hundredths, so 0.4 > 0.35.",
+          "commonMisconception": "Comparing digits after the decimal point as whole numbers (4 vs 35) without equalising decimal places."
+        },
+        {
+          "id": "exp-g5-math-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "Compute the decimal subtraction by aligning tenths and hundredths places: 9.5 minus 3.75 equals ____.",
+          "correctAnswer": "5.75",
+          "explanation": "Rewrite 9.5 as 9.50 and subtract 3.75 column by column with regrouping to obtain 5.75.",
+          "commonMisconception": "Leaving out the trailing zero on 9.5 and writing 6.25 instead of borrowing from the tenths column."
+        },
+        {
+          "id": "exp-g5-math-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "Express the decimal 0.25 as a percentage.",
+          "correctAnswer": "25%",
+          "explanation": "Multiply 0.25 by 100 to convert to hundredths per hundred: 0.25 × 100 = 25%.",
+          "commonMisconception": "Writing 2.5% or 0.25% instead of shifting the decimal point two places to the right."
+        },
+        {
+          "id": "exp-g5-math-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "Link each benchmark decimal value (0.5, 0.25, and 0.75) to its exact percentage form.",
+          "matchingPairs": [
+            {
+              "left": "0.5",
+              "right": "50%"
+            },
+            {
+              "left": "0.25",
+              "right": "25%"
+            },
+            {
+              "left": "0.75",
+              "right": "75%"
+            }
+          ],
+          "correctAnswer": "0.5 -> 50%; 0.25 -> 25%; 0.75 -> 75%",
+          "explanation": "Multiplying each decimal by 100 yields 0.5 = 50%, 0.25 = 25%, and 0.75 = 75%.",
+          "commonMisconception": "Reading 0.5 as 5% instead of 50% because only one decimal digit is visible."
+        },
+        {
+          "id": "exp-g5-math-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "At a school tuck shop in Thika, Amina buys a pencil for KES 12.50, an exercise book for KES 18.75, and a rubber for KES 8.75. What is her total bill?",
+          "options": [
+            "KES 40.00",
+            "KES 39.00",
+            "KES 40.50",
+            "KES 38.75"
+          ],
+          "correctAnswer": "KES 40.00",
+          "explanation": "Add the three amounts with aligned decimal points: 12.50 + 18.75 = 31.25, and 31.25 + 8.75 = KES 40.00.",
+          "commonMisconception": "Misaligning 8.75 under the tens column or dropping the carried shilling from the cents column."
+        },
+        {
+          "id": "exp-g5-math-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "A Grade 5 environmental club in Kericho plants 200 seedlings on their school compound. If 30% of the seedlings are cypress trees, how many cypress trees did they plant?",
+          "options": [
+            "60 trees",
+            "30 trees",
+            "140 trees",
+            "600 trees"
+          ],
+          "correctAnswer": "60 trees",
+          "explanation": "Compute 30% of 200 as (30 / 100) × 200 = 30 × 2 = 60 trees.",
+          "commonMisconception": "Calculating the remaining 70% (140 trees) or simply multiplying 30 × 20 without dividing by 100."
+        },
+        {
+          "id": "exp-g5-math-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "A sack in a Bungoma kitchen store originally contains 15.4 kg of beans. After a family cooks 6.85 kg during the month, how many kilograms of beans remain?",
+          "options": [
+            "8.55 kg",
+            "9.45 kg",
+            "8.65 kg",
+            "9.55 kg"
+          ],
+          "correctAnswer": "8.55 kg",
+          "explanation": "Write 15.4 as 15.40 and subtract 6.85: 15.40 - 6.85 = 8.55 kg.",
+          "commonMisconception": "Subtracting 40 from 85 backwards to get .45 instead of regrouping across the decimal point."
+        },
+        {
+          "id": "exp-g5-math-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U6-LO1",
+          "prompt": "Kiprop scores 40 marks out of 50 in his end-of-term Mathematics assessment. What percentage mark does he achieve?",
+          "options": [
+            "80%",
+            "40%",
+            "85%",
+            "75%"
+          ],
+          "correctAnswer": "80%",
+          "explanation": "Divide the score by the total marks and multiply by 100%: (40 / 50) × 100% = 0.8 × 100% = 80%.",
+          "commonMisconception": "Reporting the raw score 40 as 40% without scaling the denominator from 50 to 100."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u6",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u6-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g5-eng-u6",
+      "subStrand": "Digital Learning and Modern Inventions",
+      "learningOutcome": "Use conjunctions of reason (because, since, as) and result (so, therefore) to explain technological processes.",
+      "title": "Digital Learning, Inventions and Conjunctions of Reason and Result",
+      "introduction": "In Kenyan upper primary classrooms, learners use educational tablets, solar-powered projectors, and beginner coding kits to explore science diagrams and digital encyclopedias. When you explain why a device works or what happens after you press a button, you connect causes and outcomes clearly. In this lesson, you will use conjunctions of reason (because, since, as), result (so, therefore), contrast, and condition to describe modern technology accurately.",
+      "explanation": "Conjunctions join clauses and show the logical relationship between ideas. Conjunctions of reason—'because', 'since', and 'as'—introduce the cause or explanation for an event: 'The tablet screen stayed bright because the solar battery was fully charged.' When 'since' or 'as' begins a sentence, place a comma after the reason clause ('Since the internet router was offline, the class used the cached encyclopedia.'). Conjunctions of result—'so' and 'therefore'—introduce the consequence or outcome: 'The power went out, so the computer lab switched to solar backup.' Notice that 'so' is a coordinating conjunction usually preceded by a comma, whereas 'therefore' is a conjunctive adverb often preceded by a semicolon or starting a new sentence followed by a comma ('The coding club saved its file; therefore, no work was lost.'). Do not use 'because' and 'so' together in the same two-clause sentence ('Because the Wi-Fi dropped, so we stopped' is incorrect—choose one). In addition, contrast conjunctions ('although', 'even though') show unexpected outcomes, while condition conjunctions ('if', 'unless') state requirements for a digital process to succeed.",
+      "workedExamples": [
+        {
+          "problem": "Combine these two ideas using an appropriate conjunction of reason: 'The teacher turned on the offline server.' / 'The school did not have fibre internet.'",
+          "steps": [
+            "Identify which clause is the action/result ('The teacher turned on the offline server') and which is the reason ('The school did not have fibre internet').",
+            "Join the result first with 'because' (no comma needed before 'because' in the middle): 'The teacher turned on the offline server because the school did not have fibre internet.'",
+            "Alternatively, begin with 'Since' or 'As' and place a comma between clauses: 'Since the school did not have fibre internet, the teacher turned on the offline server.'"
+          ],
+          "answer": "The teacher turned on the offline server because the school did not have fibre internet."
+        },
+        {
+          "problem": "Fix the error in this sentence: 'Because Wanjiku backed up her presentation on a flash drive, so she did not lose her slides.'",
+          "steps": [
+            "Spot the double conjunction error: both 'because' (reason) and 'so' (result) are used for two clauses.",
+            "Keep 'so' to emphasize the result: 'Wanjiku backed up her presentation on a flash drive, so she did not lose her slides.'",
+            "Or keep 'Because' at the start and remove 'so': 'Because Wanjiku backed up her presentation on a flash drive, she did not lose her slides.'"
+          ],
+          "answer": "Wanjiku backed up her presentation on a flash drive, so she did not lose her slides."
+        }
+      ],
+      "kenyanContext": "Across Kenya, the Digital Literacy Programme places learning tablets in primary schools, solar mini-grids in Turkana and Kajiado power classroom charging stations, and young innovators in Nairobi's iHub and Mombasa's Swahilipot Hub build mobile tools for farming and healthcare.",
+      "guidedPractice": {
+        "title": "Cause-and-Effect Tech Sentence Builder",
+        "instructions": "Work in pairs using sentence strips from a school computer lab (e.g., 'The tablet battery died', 'We connected the solar charger', 'The algorithm contained a bug', 'The robot turned left'). Pair each cause with its effect and write one sentence using 'because' and another using 'so' or 'therefore'.",
+        "expectedOutcome": "Learners produce paired reason and result sentences with accurate punctuation and no double-conjunction errors."
+      },
+      "independentPractice": {
+        "title": "Digital Invention Process Paragraph",
+        "instructions": "Write a 5-sentence explanation of how a solar-powered radio or school tablet works. Include at least one conjunction of reason ('because', 'since', or 'as'), one conjunction of result ('so' or 'therefore'), and one conditional clause ('if' or 'unless').",
+        "expectedOutcome": "Learners compose a coherent paragraph explaining technological steps with varied, grammatically correct conjunctions."
+      },
+      "keyTakeaways": [
+        "Use 'because', 'since', and 'as' to introduce the cause or reason why something happens in a process.",
+        "Use 'so' and 'therefore' to introduce the result or outcome, and never pair 'because' and 'so' in the same two-clause sentence.",
+        "Use 'although' for contrast and 'if' or 'unless' to state conditions required for digital tools to work."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Which conjunction best completes the sentence to show reason? 'The school solar panel generates clean electricity ____ the roof receives strong sunlight.'",
+          "options": [
+            "because",
+            "therefore",
+            "although",
+            "unless"
+          ],
+          "correctAnswer": "because",
+          "explanation": "'Because' introduces the reason (strong sunlight on the roof) that explains why the solar panel generates electricity.",
+          "commonMisconception": "Selecting 'therefore', which introduces a result rather than a cause."
+        },
+        {
+          "id": "exp-g5-eng-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Choose the best conjunction of result to complete the sentence: 'Otieno forgot to plug in the laptop charger, ____ the battery ran empty during the coding lesson.'",
+          "options": [
+            "so",
+            "since",
+            "although",
+            "unless"
+          ],
+          "correctAnswer": "so",
+          "explanation": "'So' connects the cause (forgetting to plug in the charger) to its result (the battery running empty).",
+          "commonMisconception": "Using 'since', which introduces a reason rather than a result."
+        },
+        {
+          "id": "exp-g5-eng-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "True or False: In standard English grammar, it is correct to write 'Because the internet was fast, so we downloaded the digital encyclopedia quickly.'",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Using both 'because' and 'so' in a two-clause sentence is redundant; keep only one ('Because the internet was fast, we downloaded...' or 'The internet was fast, so we downloaded...').",
+          "commonMisconception": "Translating stacked cause-and-effect markers directly from informal speech into written English."
+        },
+        {
+          "id": "exp-g5-eng-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Fill in the blank with the formal conjunction of result: 'The weather sensor detected heavy rain; ____, the automated greenhouse roof closed immediately.'",
+          "correctAnswer": "therefore",
+          "explanation": "Following a semicolon and preceding a comma, 'therefore' formally introduces the result of the sensor detecting rain.",
+          "commonMisconception": "Inserting 'because' after a semicolon when the second clause states the outcome rather than the cause."
+        },
+        {
+          "id": "exp-g5-eng-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Rewrite this sentence by replacing 'because' with 'since' at the beginning of the sentence: 'Learners enjoy digital quizzes because they receive instant feedback.'",
+          "correctAnswer": "Since they receive instant feedback, learners enjoy digital quizzes.",
+          "explanation": "Move the reason clause to the front with 'Since' and place a comma before the main clause.",
+          "commonMisconception": "Leaving out the comma after the opening 'Since...' clause or placing 'since' in front of the result clause."
+        },
+        {
+          "id": "exp-g5-eng-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Pair each technological discourse marker (since, therefore, and although) with the logical function it performs inside an explanation.",
+          "matchingPairs": [
+            {
+              "left": "since",
+              "right": "introduces a reason or cause"
+            },
+            {
+              "left": "therefore",
+              "right": "introduces a logical result"
+            },
+            {
+              "left": "although",
+              "right": "introduces a contrast or surprise"
+            }
+          ],
+          "correctAnswer": "since -> introduces a reason or cause; therefore -> introduces a logical result; although -> introduces a contrast or surprise",
+          "explanation": "'Since' explains why something happens, 'therefore' states what follows as a result, and 'although' contrasts two unexpected facts.",
+          "commonMisconception": "Treating 'since' exclusively as a time word and overlooking its role as a conjunction of reason."
+        },
+        {
+          "id": "exp-g5-eng-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Which sentence combines these two ideas accurately to show a cause-and-result sequence? Idea 1: 'The keyboard had dust under the keys.' Idea 2: 'The spacebar stopped working.'",
+          "options": [
+            "The keyboard had dust under the keys, so the spacebar stopped working.",
+            "The keyboard had dust under the keys because the spacebar stopped working.",
+            "Because the keyboard had dust under the keys, so the spacebar stopped working.",
+            "The spacebar stopped working; therefore, the keyboard had dust under the keys."
+          ],
+          "correctAnswer": "The keyboard had dust under the keys, so the spacebar stopped working.",
+          "explanation": "Dust under the keys caused the spacebar to fail, so 'so' correctly links the cause to the result.",
+          "commonMisconception": "Reversing cause and effect with 'because' or combining 'because' and 'so' in one sentence."
+        },
+        {
+          "id": "exp-g5-eng-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Read the note: 'A digital thermometer will not turn on ____ you insert fresh batteries.' Which conditional conjunction completes the rule accurately?",
+          "options": [
+            "unless",
+            "therefore",
+            "because",
+            "although"
+          ],
+          "correctAnswer": "unless",
+          "explanation": "'Unless' means 'except if', correctly stating the condition required for the digital thermometer to switch on.",
+          "commonMisconception": "Confusing 'unless' (negative condition) with 'because' (cause) when writing user instructions."
+        },
+        {
+          "id": "exp-g5-eng-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "Identify the sentence that uses a conjunction of reason AND correct punctuation.",
+          "options": [
+            "As the coding club tested the solar irrigation pump carefully, the sensor triggered on time.",
+            "As the coding club tested the solar irrigation pump carefully so the sensor triggered on time.",
+            "The coding club tested the solar irrigation pump carefully because, the sensor triggered on time.",
+            "Therefore the coding club tested the solar irrigation pump carefully, the sensor triggered on time."
+          ],
+          "correctAnswer": "As the coding club tested the solar irrigation pump carefully, the sensor triggered on time.",
+          "explanation": "'As' correctly introduces the reason at the start of the sentence, and a comma separates the subordinate clause from the main clause.",
+          "commonMisconception": "Misplacing a comma after 'because' or adding an extra 'so' after an opening 'As' clause."
+        },
+        {
+          "id": "exp-g5-eng-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U6-LO1",
+          "prompt": "During a Grade 5 science fair in Kisumu, Mwende explains how her water-filter alert works: 'The green LED lights up when clean water fills the bottle; ____, the buzzer stays silent until the filter gets blocked.' Which word best completes her explanation of the second result?",
+          "options": [
+            "therefore",
+            "because",
+            "unless",
+            "since"
+          ],
+          "correctAnswer": "therefore",
+          "explanation": "The buzzer remaining silent is a consequence of clean water filling the bottle normally, so 'therefore' connects the two clauses smoothly.",
+          "commonMisconception": "Using 'because' or 'since' after a semicolon when the second clause gives the outcome rather than the cause."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u7",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u7-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Matter and Energy",
+      "subStrandCode": "substrand-g5-sci-u7",
+      "subStrand": "Light Energy, Shadows and Reflection",
+      "learningOutcome": "Demonstrate that light travels in straight lines and classify materials into transparent, translucent, and opaque.",
+      "title": "Light Propagation, Material Transparency, Shadows and Reflection",
+      "introduction": "When morning sunlight streams through a classroom window in Kakamega or a bicycle headlamp lights up an evening road, light behaves in predictable ways. Light is a form of energy that enables us to see objects when rays travel into our eyes. In this lesson, you will investigate natural and artificial light sources, prove that light travels in straight lines, classify transparent, translucent, and opaque materials, and explain how shadows and mirror reflections form.",
+      "explanation": "Light sources are either natural (such as the Sun, stars, fireflies, and lightning) or artificial (such as LED torches, candles, and kerosene lamps). Objects like the Moon and road reflectors do not make their own light—they reflect light from another source. A fundamental property of light is rectilinear propagation: light travels in straight lines through a uniform medium, which is why you can only see a candle flame through three aligned pinholes in cardboards when all holes lie on a straight line. Materials interact with light in three ways: transparent materials (clear glass, clean water, clear air) allow almost all light to pass through so objects behind them appear sharp; translucent materials (frosted glass, oiled paper, tracing paper) allow only some scattered light through so objects look blurry; and opaque materials (wood, brick walls, sheet iron, human bodies) block light completely. When an opaque object blocks straight light rays, a dark area called a shadow forms on the screen behind it. Moving the opaque object closer to the light source blocks a wider cone of rays, making the shadow larger; moving it closer to the screen makes the shadow smaller. Smooth, shiny surfaces such as plane mirrors bounce light rays back evenly in a process called regular reflection, forming an upright, laterally inverted virtual image, which is how a simple periscope using two mirrors tilted at 45° lets you see over a wall.",
+      "workedExamples": [
+        {
+          "problem": "A learner places three cardboard squares with pinholes in a row in front of a lit torch, then shifts the middle cardboard 2 cm sideways. Predict what happens and explain why.",
+          "steps": [
+            "Recall that light travels in straight lines (rectilinear propagation).",
+            "When all three pinholes are aligned, straight rays from the torch pass through all three holes to reach the eye.",
+            "When the middle cardboard is shifted sideways, the straight ray hits the solid part of the middle cardboard and is blocked, so the light can no longer be seen."
+          ],
+          "answer": "The light disappears because light travels in straight lines and cannot bend around the shifted cardboard."
+        },
+        {
+          "problem": "A pupil holds a wooden ruler between a torch and a classroom wall. How can the pupil make the shadow on the wall bigger without changing the torch?",
+          "steps": [
+            "Check the geometry of shadow size: a shadow grows larger when the opaque object blocks a wider angle of light rays.",
+            "Move the wooden ruler closer to the torch (and further from the wall).",
+            "Because more rays are intercepted near the point source, the shadow cast on the wall becomes larger."
+          ],
+          "answer": "Move the wooden ruler closer to the torch (further from the wall)."
+        }
+      ],
+      "kenyanContext": "Kenyan households use frosted or translucent bathroom glass for privacy while letting daylight in, solar-lit walkways cast crisp shadows at dusk, and Mombasa and Kisumu coastal divers and motorists rely on clean car mirrors and shiny road reflectors to see clearly around corners.",
+      "guidedPractice": {
+        "title": "Three-Cardboard Alignment & Material Sorting Lab",
+        "instructions": "In small groups, align three pierced cards using a string and shine a torch through the holes to observe rectilinear propagation. Then shine the torch through clear plastic, tracing paper, frosted glass, and a wooden block, recording whether the object behind each material appears sharp, blurry, or invisible.",
+        "expectedOutcome": "Learners verify straight-line light travel and accurately sort materials into transparent, translucent, and opaque categories."
+      },
+      "independentPractice": {
+        "title": "Shadow Size & Periscope Design Challenge",
+        "instructions": "Place a pencil at 10 cm, 25 cm, and 40 cm from a torch facing a wall 60 cm away, and sketch how the shadow height changes. Next, draw a labelled diagram of a two-mirror periscope showing the 45° mirror angles and arrows tracing the straight-line path of light rays.",
+        "expectedOutcome": "Learners demonstrate that closer objects cast larger shadows and show how two 45° plane mirrors reflect light around an obstacle."
+      },
+      "keyTakeaways": [
+        "Light travels in straight lines (rectilinear propagation) and cannot bend around opaque obstacles.",
+        "Transparent materials transmit light clearly, translucent materials scatter partial light, and opaque materials block light to cast shadows.",
+        "Shadow size increases when an opaque object moves closer to the light source, and plane mirrors reflect light smoothly in tools like periscopes."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "Which of the following is a natural source of light energy?",
+          "options": [
+            "The Sun",
+            "An LED torch",
+            "The Moon",
+            "A plane mirror"
+          ],
+          "correctAnswer": "The Sun",
+          "explanation": "The Sun produces its own light naturally, whereas an LED torch is artificial and the Moon and plane mirror only reflect light.",
+          "commonMisconception": "Thinking the Moon produces its own light instead of reflecting sunlight."
+        },
+        {
+          "id": "exp-g5-sci-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "Which material is classified as translucent because it lets only some scattered light pass through?",
+          "options": [
+            "Frosted bathroom glass",
+            "Clear window glass",
+            "Corrugated iron sheet",
+            "Wooden classroom door"
+          ],
+          "correctAnswer": "Frosted bathroom glass",
+          "explanation": "Frosted glass allows partial, diffused light through without showing sharp shapes, making it translucent.",
+          "commonMisconception": "Labeling translucent materials as transparent simply because brightness passes through."
+        },
+        {
+          "id": "exp-g5-sci-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "True or False: Light travels in straight lines unless it hits a mirror, lens, or boundary between materials.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Rectilinear propagation means light travels in straight paths through a uniform medium such as air.",
+          "commonMisconception": "Believing light rays curve around corners on their own like sound waves."
+        },
+        {
+          "id": "exp-g5-sci-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "Fill in the blank: A dark region formed behind an ____ object when it blocks straight light rays is called a shadow.",
+          "correctAnswer": "opaque",
+          "explanation": "Only opaque objects completely block light rays to create a distinct dark shadow behind them.",
+          "commonMisconception": "Writing 'transparent', even though transparent materials let almost all light pass through without a dark shadow."
+        },
+        {
+          "id": "exp-g5-sci-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "Name the simple optical instrument made using two plane mirrors tilted at 45° inside a tube to see over a high wall.",
+          "correctAnswer": "Periscope",
+          "explanation": "A periscope reflects light off an upper 45° mirror down to a lower 45° mirror and into the observer's eye.",
+          "commonMisconception": "Confusing a periscope with a telescope or magnifying glass, which use curved lenses instead of flat mirrors."
+        },
+        {
+          "id": "exp-g5-sci-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "Classify each everyday classroom item (Clear glass pane, Oiled tracing paper, and Brick wall) by its optical light-transmission property.",
+          "matchingPairs": [
+            {
+              "left": "Clear glass pane",
+              "right": "Transparent"
+            },
+            {
+              "left": "Oiled tracing paper",
+              "right": "Translucent"
+            },
+            {
+              "left": "Brick wall",
+              "right": "Opaque"
+            }
+          ],
+          "correctAnswer": "Clear glass pane -> Transparent; Oiled tracing paper -> Translucent; Brick wall -> Opaque",
+          "explanation": "Clear glass transmits light cleanly (transparent), oiled paper transmits diffused light (translucent), and brick blocks all light (opaque).",
+          "commonMisconception": "Mixing up the terms transparent and translucent during sorting activities."
+        },
+        {
+          "id": "exp-g5-sci-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "During a shadow experiment, Atieno holds a wooden puppet 15 cm from a wall and shines a torch from 60 cm away. What happens to the puppet's shadow on the wall if she moves the puppet closer to the torch?",
+          "options": [
+            "The shadow becomes larger",
+            "The shadow becomes smaller",
+            "The shadow disappears completely",
+            "The shadow turns into a rainbow"
+          ],
+          "correctAnswer": "The shadow becomes larger",
+          "explanation": "Moving an opaque object closer to the point light source blocks a wider cone of light rays, casting a larger shadow on the screen.",
+          "commonMisconception": "Assuming moving the object away from the wall shrinks the shadow, when it actually enlarges it."
+        },
+        {
+          "id": "exp-g5-sci-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "Why do drivers see a clear reflected image of traffic behind them in a clean side mirror, whereas a rough mud-walled house does not show an image?",
+          "options": [
+            "A smooth mirror causes regular reflection in parallel directions, while a rough wall scatters light in many directions",
+            "A mirror absorbs all light rays, while mud walls emit their own light",
+            "Light travels in curved loops off a mirror but in straight lines off mud",
+            "Mud walls are transparent and let every light ray pass straight through"
+          ],
+          "correctAnswer": "A smooth mirror causes regular reflection in parallel directions, while a rough wall scatters light in many directions",
+          "explanation": "Smooth shiny surfaces produce regular (specular) reflection that preserves images, whereas rough surfaces scatter light randomly (diffuse reflection).",
+          "commonMisconception": "Thinking rough surfaces do not reflect any light at all, when they actually reflect light diffusely."
+        },
+        {
+          "id": "exp-g5-sci-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "A pupil tests an unknown sheet of plastic: she can see bright sunlight glowing through it, yet cannot read the letters on a book held right behind it. How should she classify the sheet?",
+          "options": [
+            "Translucent",
+            "Transparent",
+            "Opaque",
+            "Luminous"
+          ],
+          "correctAnswer": "Translucent",
+          "explanation": "Because some light passes through but objects behind look blurry and unreadable, the sheet is translucent.",
+          "commonMisconception": "Classifying any material that admits light as transparent even when details cannot be seen clearly."
+        },
+        {
+          "id": "exp-g5-sci-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U7-LO1",
+          "prompt": "At 12:30 p.m. on a sunny day in Machakos, a school flagpole casts a very short shadow directly around its base, whereas at 4:30 p.m. it casts a long shadow eastward. What explains this change?",
+          "options": [
+            "The angle of the Sun changes across the sky, altering the straight-line path of rays blocked by the pole",
+            "The flagpole shrinks at noon and stretches taller in the late afternoon",
+            "The flagpole turns translucent at midday so sunlight passes through it",
+            "Light rays bend sideways in the afternoon heat"
+          ],
+          "correctAnswer": "The angle of the Sun changes across the sky, altering the straight-line path of rays blocked by the pole",
+          "explanation": "At midday the Sun is high overhead so straight rays strike near the pole's base, producing a short shadow; late in the afternoon low-angle rays create a long shadow.",
+          "commonMisconception": "Believing shadows change length because the object's size or light's speed changes during the day."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u6",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u6-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Domestic Animal Production & Welfare",
+      "subStrandCode": "substrand-g5-agri-u6",
+      "subStrand": "Small Animal Health and Hygiene",
+      "learningOutcome": "Recognize observable symptoms of ill health and abnormal behavior in poultry and rabbits.",
+      "title": "Small Animal Health, Parasite Control and Biosecurity Hygiene",
+      "introduction": "Many Kenyan households and school 4-K clubs rear indigenous kienyeji chickens and rabbits for nutritious eggs, meat, and manure. Keeping these small animals healthy depends on spotting early signs of sickness before disease spreads through an entire coop or hutch. In this lesson, you will distinguish healthy from sick poultry and rabbits, identify common external and internal parasites, and practise routine hygiene and biosecurity.",
+      "explanation": "Healthy chickens and rabbits are alert, move actively, eat and drink regularly, and have bright eyes, smooth shiny feathers or fur, and firm droppings. Observable symptoms of ill health include ruffled or drooping wings, huddled posture, loss of appetite, watery or blood-stained diarrhoea, coughing or sneezing, pale combs in poultry, ear-shaking or crusty scabs in rabbits, and sudden weight loss. Small animals suffer from external parasites (ectoparasites) such as fleas, mites, lice, and ticks—which live on skin, feathers, or ears and cause itching, blood loss, and scaly legs—and internal parasites (endoparasites) such as roundworms and tapeworms, which live inside the gut, steal nutrients, and cause stunted growth. Routine hygiene prevents most outbreaks: clean and scrub feeding and water troughs daily so droppings do not contaminate feed, replace damp litter and bedding regularly, disinfect empty pens between flocks, and dust birds and hutches with approved veterinary powder to control mites and lice. Strong biosecurity protects the farm by isolating newly bought or sick animals in a separate quarantine pen for 14 days, restricting visitors from walking directly between coops, and safely burying or burning dead carcasses away from water sources.",
+      "workedExamples": [
+        {
+          "problem": "A farmer in Kiambu notices three hens sitting huddled in a corner with ruffled feathers, closed eyes, and blood-stained droppings. What immediate biosecurity steps should the farmer take?",
+          "steps": [
+            "Recognize the symptoms (huddled posture, ruffled feathers, bloody droppings) as warning signs of serious ill health.",
+            "Immediately isolate the three sick hens in a separate quarantine pen away from the healthy flock.",
+            "Clean and disinfect the main coop's waterers and feeders, replace soiled litter, and call a qualified veterinary officer for diagnosis."
+          ],
+          "answer": "Isolate the sick hens immediately, clean and disinfect equipment, and consult a veterinary officer."
+        },
+        {
+          "problem": "Explain why elevating rabbit hutches off the ground with wire-mesh floors improves hygiene and parasite control.",
+          "steps": [
+            "Observe that urine and faecal pellets fall straight through the wire mesh instead of soaking the bedding.",
+            "Dry, clean floors prevent bacteria, fungi, and worm eggs from building up on the rabbits' paws and fur.",
+            "Raising the hutch also keeps predators and damp ground moisture away from the animals."
+          ],
+          "answer": "Elevated wire-mesh floors let waste drop clear, keeping rabbits dry and reducing worm and bacterial build-up."
+        }
+      ],
+      "kenyanContext": "School 4-K clubs across Nyeri, Kisii, and Nakuru rear improved kienyeji poultry and New Zealand White rabbits using raised wooden hutches, clean drinker troughs, ash or veterinary dust baths for poultry mite control, and veterinary extension advice from county agricultural officers.",
+      "guidedPractice": {
+        "title": "Health Check & Parasite Comparison Chart",
+        "instructions": "Work in pairs to draw a two-column observation chart comparing a healthy chicken and a sick chicken across five signs (eyes, posture/wings, appetite, feathers/comb, and droppings). Then list two external parasites and one internal parasite and write the control method for each.",
+        "expectedOutcome": "Learners accurately contrast healthy vs. sick indicators and match ectoparasites and endoparasites with appropriate control practices."
+      },
+      "independentPractice": {
+        "title": "Weekly Coop Hygiene & Biosecurity Plan",
+        "instructions": "Design a 7-day hygiene and biosecurity checklist for a school poultry house housing 25 chickens. Specify daily drinker washing, weekly litter inspection, dust-bath maintenance, isolation rules for new birds, and safe carcass disposal.",
+        "expectedOutcome": "Learners produce a practical biosecurity schedule covering sanitation, pest control, isolation, and safe disposal."
+      },
+      "keyTakeaways": [
+        "Alert behaviour, bright eyes, good appetite, and firm droppings show good health; ruffled feathers, drooping wings, diarrhoea, and isolation signal illness.",
+        "External parasites (mites, lice, fleas) live on the skin and feathers, while internal parasites (worms) live inside the digestive tract.",
+        "Daily trough cleaning, dry bedding, quarantine of sick or new stock, and sanitary carcass disposal prevent disease spread."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "Which observable sign suggests that a chicken in a school coop may be unwell?",
+          "options": [
+            "Ruffled feathers, drooping wings, and huddling alone in a corner",
+            "Bright open eyes and active scratching in dry litter",
+            "Eating grain eagerly and drinking clean water",
+            "Smooth, glossy feathers and steady movement"
+          ],
+          "correctAnswer": "Ruffled feathers, drooping wings, and huddling alone in a corner",
+          "explanation": "Huddling quietly with ruffled feathers and drooping wings are classic early symptoms of ill health in poultry.",
+          "commonMisconception": "Assuming a quiet bird sitting still in a corner is simply resting rather than showing signs of illness."
+        },
+        {
+          "id": "exp-g5-agri-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "Which of the following is an internal parasite (endoparasite) of poultry and rabbits?",
+          "options": [
+            "Roundworm",
+            "Flea",
+            "Mite",
+            "Louse"
+          ],
+          "correctAnswer": "Roundworm",
+          "explanation": "Roundworms live inside the animal's digestive system, whereas fleas, mites, and lice live on the outer skin, fur, or feathers.",
+          "commonMisconception": "Grouping all small pests together without distinguishing external skin parasites from internal gut worms."
+        },
+        {
+          "id": "exp-g5-agri-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "True or False: Newly purchased chickens should be placed directly into the main flock on arrival so they do not feel lonely.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "New birds should be kept in a separate quarantine pen for observation first so hidden infections or parasites do not spread to healthy birds.",
+          "commonMisconception": "Mixing new stock immediately into existing pens without a quarantine observation period."
+        },
+        {
+          "id": "exp-g5-agri-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "Fill in the blank: Scrubbing feeding and drinking troughs daily and keeping visitors out of poultry pens are examples of farm ____ measures.",
+          "correctAnswer": "biosecurity",
+          "explanation": "Biosecurity refers to hygiene and access-control practices designed to prevent disease germs and pests from entering or spreading on a farm.",
+          "commonMisconception": "Thinking biosecurity only means vaccinating animals after an outbreak has already started."
+        },
+        {
+          "id": "exp-g5-agri-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "Name one common external parasite of rabbits that causes crusty scabs inside the ears and frequent head-shaking.",
+          "correctAnswer": "Ear mite",
+          "explanation": "Ear mites burrow into the ear canal of rabbits, causing irritation, head-shaking, and thick crusts.",
+          "commonMisconception": "Blaming ear crusts on normal dirt and failing to treat the parasitic mite infestation."
+        },
+        {
+          "id": "exp-g5-agri-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "Associate each small-animal husbandry practice (Isolating sick poultry, Dusting perches with approved powder, and Giving prescribed dewormer) with its main health purpose.",
+          "matchingPairs": [
+            {
+              "left": "Isolating sick poultry",
+              "right": "Stops contagious disease spreading"
+            },
+            {
+              "left": "Dusting perches with approved powder",
+              "right": "Controls external mites and lice"
+            },
+            {
+              "left": "Giving prescribed dewormer",
+              "right": "Removes internal gut worms"
+            }
+          ],
+          "correctAnswer": "Isolating sick poultry -> Stops contagious disease spreading; Dusting perches with approved powder -> Controls external mites and lice; Giving prescribed dewormer -> Removes internal gut worms",
+          "explanation": "Quarantine blocks transmission, dusting targets ectoparasites on perches/feathers, and dewormers clear internal worms.",
+          "commonMisconception": "Using external dusting powder expecting it to cure internal roundworm infections."
+        },
+        {
+          "id": "exp-g5-agri-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "A Grade 5 4-K club notices damp, smelly sawdust on the floor of their brooder and several chicks developing watery diarrhoea. Which corrective action addresses the root hygiene problem first?",
+          "options": [
+            "Remove the damp litter, disinfect the floor, replace with dry bedding, and wash drinkers",
+            "Throw more grain on top of the wet sawdust to cover the smell",
+            "Close every ventilation window tightly so no fresh air enters",
+            "Move healthy chicks from another coop into the damp brooder"
+          ],
+          "correctAnswer": "Remove the damp litter, disinfect the floor, replace with dry bedding, and wash drinkers",
+          "explanation": "Wet, contaminated bedding harbours coccidia and bacteria; removing it, disinfecting, and keeping drinkers clean restores a healthy environment.",
+          "commonMisconception": "Adding fresh bedding on top of wet litter without cleaning out the contaminated base."
+        },
+        {
+          "id": "exp-g5-agri-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "Why is throwing a dead chicken into a nearby bush or seasonal stream dangerous for the whole community?",
+          "options": [
+            "Scavengers and flowing water spread infectious germs to neighbouring farms and water supplies",
+            "The feathers block sunlight from reaching nearby crops",
+            "Dead birds turn into internal parasites that fly into rabbit hutches",
+            "Burying or burning takes longer than throwing carcasses into bushes"
+          ],
+          "correctAnswer": "Scavengers and flowing water spread infectious germs to neighbouring farms and water supplies",
+          "explanation": "Improper carcass disposal lets dogs, wild birds, and rainwater carry pathogens across farms; deep burial or incineration keeps the area safe.",
+          "commonMisconception": "Believing a single dead bird left outside the fence no longer poses a risk to the flock."
+        },
+        {
+          "id": "exp-g5-agri-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "A rabbit farmer in Meru notices one rabbit losing weight rapidly despite eating well, while its belly looks swollen. A vet recommends deworming and raising the water bowl off the floor. Why?",
+          "options": [
+            "Internal worms steal digested nutrients and spread through droppings contaminating floor-level water",
+            "Raising the water bowl makes the rabbit grow longer ears",
+            "Internal worms jump from the ceiling into the water bowl",
+            "Deworming removes external fleas from the rabbit's fur"
+          ],
+          "correctAnswer": "Internal worms steal digested nutrients and spread through droppings contaminating floor-level water",
+          "explanation": "Worms absorb nutrients in the gut and shed eggs in droppings; elevating waterers prevents faecal contamination and reinfection.",
+          "commonMisconception": "Thinking weight loss despite good appetite must only be caused by too little feed rather than internal parasites."
+        },
+        {
+          "id": "exp-g5-agri-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U6-LO1",
+          "prompt": "Wambua visits a neighbour's poultry farm where birds are coughing, then returns straight to his own chicken house wearing the same muddy gumboots. Two days later, his hens begin coughing too. Which biosecurity breakdown caused this?",
+          "options": [
+            "Failure to disinfect or change footwear before entering his own poultry pen",
+            "Giving the hens clean borehole water instead of rainwater",
+            "Providing a dry sand-and-ash dust bath inside the coop",
+            "Collecting eggs twice a day instead of once a week"
+          ],
+          "correctAnswer": "Failure to disinfect or change footwear before entering his own poultry pen",
+          "explanation": "Mud and manure on boots carry respiratory viruses and bacteria between farms; footbaths with disinfectant and dedicated boots block transmission.",
+          "commonMisconception": "Assuming infectious poultry diseases only spread through direct bird-to-bird contact and not on boots or clothing."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u6",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u6-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities",
+      "subStrandCode": "substrand-g5-soc-u6",
+      "subStrand": "Agriculture and Crop Farming in Kenya",
+      "learningOutcome": "Identify major cash crops grown in Kenya and explain their ecological requirements and growing regions.",
+      "title": "Cash Crops, Irrigation Schemes and Agricultural Economy in Kenya",
+      "introduction": "Agriculture is the backbone of Kenya's economy, feeding families across every county and earning vital foreign exchange from global exports. While subsistence farmers grow maize, beans, and sukuma wiki mainly for household food, commercial farmers cultivate cash crops tailored to Kenya's diverse altitudes, soils, and rainfall zones. In this lesson, you will explore Kenya's major cash crops, national irrigation schemes, economic contributions, and solutions to farming challenges.",
+      "explanation": "Subsistence farming produces food primarily for the farmer's family, whereas commercial cash-crop farming grows crops mainly for sale in local and export markets. Each major Kenyan cash crop thrives in specific ecological conditions: tea requires cool highland temperatures, deep well-drained volcanic soils, and high well-distributed rainfall above 1,200 mm per year (grown in Kericho, Bomet, Nyeri, Murang'a, and Nandi); coffee grows in slightly warmer highland zones on rich volcanic soils (Kiambu, Nyeri, Kirinyaga, Bungoma, and Meru); pyrethrum thrives in very cool high-altitude highlands above 1,800 m (Nakuru, Nyandarua, and Kisii); sugarcane needs warm humid lowlands and heavy rainfall (Mumias, Nzoia, Chemelil, and Muhoroni in Western and Nyanza); cotton suits warm, drier lowlands (Makueni, Kitui, and Bura); and horticulture/cut flowers flourish around Naivasha, Thika, Eldoret, and Mount Kenya slopes. In semi-arid areas where rain is unreliable, Kenya operates major irrigation schemes such as Mwea Tebere (Kirinyaga—famous for rice), Perkerra (Baringo—onions, chillies, seed maize), Ahero (Kisumu—rice), and Bura (Tana River—maize and cotton). Agriculture employs millions of Kenyans, supplies raw materials to factories, ensures food security, and earns foreign exchange, though farmers face challenges like erratic rainfall, pests, high input costs, and fluctuating prices—addressed through drought-tolerant seeds, irrigation, cooperative societies, and value addition.",
+      "workedExamples": [
+        {
+          "problem": "Compare the ecological requirements of tea in Kericho with sugarcane in Mumias.",
+          "steps": [
+            "Examine tea: grown in cool highland areas (1,500–2,200 m) with volcanic soils and high, well-distributed rainfall.",
+            "Examine sugarcane: grown in warm, humid lowland plains (below 1,400 m) with deep soils and high temperatures.",
+            "Conclude that altitude and temperature separate their growing zones even though both require plenty of moisture."
+          ],
+          "answer": "Tea requires cool highland temperatures and volcanic soils (Kericho), while sugarcane requires warm, humid lowland conditions (Mumias)."
+        },
+        {
+          "problem": "Why was the Mwea Tebere Irrigation Scheme established in Kirinyaga County, and what is its flagship crop?",
+          "steps": [
+            "Locate Mwea Tebere in the lower plains south of Mount Kenya where rivers Nyamindi and Thiba provide steady water.",
+            "Explain the purpose: steady river-fed irrigation supports reliable crop farming even when seasonal rains vary.",
+            "Identify its main crop: Mwea Tebere is Kenya's leading producer of irrigated rice (basmati and sindano varieties)."
+          ],
+          "answer": "Mwea Tebere uses river water from Mt Kenya slopes to irrigate rice reliably, making it Kenya's leading rice-growing scheme."
+        }
+      ],
+      "kenyanContext": "Kenyan tea from Kericho and Nandi, AA coffee from Nyeri and Kirinyaga, fresh roses from Lake Naivasha, and fragrant Mwea Pishori rice support millions of smallholder families, tea factories, SACCOs, and export workers from Mombasa port to Jomo Kenyatta International Airport.",
+      "guidedPractice": {
+        "title": "Kenya Cash Crop & Irrigation Atlas Mapping",
+        "instructions": "Work in pairs with a blank county outline map of Kenya. Mark and colour-code key growing regions for tea (Kericho/Nyeri), coffee (Kiambu/Kirinyaga), sugarcane (Kakamega/Kisumu), pyrethrum (Nakuru/Nyandarua), and horticulture (Naivasha), then pin Mwea Tebere, Perkerra, Ahero, and Bura irrigation schemes.",
+        "expectedOutcome": "Learners accurately link each cash crop and irrigation scheme to its Kenyan county and climate zone."
+      },
+      "independentPractice": {
+        "title": "Agricultural Challenge & Solution Brief",
+        "instructions": "Choose one major challenge facing Kenyan crop farmers (such as unreliable rainfall, post-harvest spoilage, or middlemen exploitation) and write a structured 4-sentence solution explaining how irrigation, cooperatives, or value-added processing helps farmers.",
+        "expectedOutcome": "Learners propose realistic, evidence-based solutions that strengthen farmers' incomes and national food security."
+      },
+      "keyTakeaways": [
+        "Tea, coffee, and pyrethrum thrive in cool Kenyan highlands with volcanic soils, while sugarcane and cotton suit warmer lowlands.",
+        "Major national irrigation schemes—Mwea Tebere, Perkerra, Ahero, and Bura—stabilize rice, vegetable, and cotton production in drier zones.",
+        "Agriculture drives Kenya's GDP, employment, and foreign exchange, strengthened by cooperatives, irrigation, and drought-resilient seeds."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "Which pair of Kenyan regions is most famous for growing tea in cool, wet highland conditions?",
+          "options": [
+            "Kericho and Nyeri",
+            "Garissa and Wajir",
+            "Lodwar and Mandera",
+            "Lamu and Malindi"
+          ],
+          "correctAnswer": "Kericho and Nyeri",
+          "explanation": "Kericho and Nyeri lie in Kenya's cool, high-rainfall highlands with deep volcanic soils ideal for tea cultivation.",
+          "commonMisconception": "Thinking tea grows in hot, arid northern counties rather than cool highlands."
+        },
+        {
+          "id": "exp-g5-soc-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "What is the main difference between subsistence farming and commercial cash-crop farming?",
+          "options": [
+            "Subsistence farming grows food mainly for family use, while commercial farming grows crops mainly for sale",
+            "Subsistence farming uses aeroplanes, while commercial farming uses only hand hoes",
+            "Subsistence farming takes place only under irrigation, while commercial farming never uses water",
+            "Commercial farming grows only maize, while subsistence farming grows only tea"
+          ],
+          "correctAnswer": "Subsistence farming grows food mainly for family use, while commercial farming grows crops mainly for sale",
+          "explanation": "Subsistence crops feed the household directly, whereas cash crops such as tea, coffee, and cut flowers are sold for income.",
+          "commonMisconception": "Assuming cash crops cannot be grown by smallholder family farmers."
+        },
+        {
+          "id": "exp-g5-soc-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "True or False: Mwea Tebere in Kirinyaga County is Kenya's largest rice-producing irrigation scheme.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Mwea Tebere uses water from rivers draining Mount Kenya to irrigate vast paddy fields, producing most of Kenya's rice.",
+          "commonMisconception": "Confusing Mwea Tebere (rice) with Perkerra (seed maize and onions) or Kericho (rain-fed tea)."
+        },
+        {
+          "id": "exp-g5-soc-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "Fill in the blank: Selling Kenyan tea, coffee, and fresh flowers to other countries earns Kenya valuable ____ exchange.",
+          "correctAnswer": "foreign",
+          "explanation": "Agricultural exports bring foreign currency (foreign exchange) into Kenya to pay for imports and national development.",
+          "commonMisconception": "Confusing export earnings (foreign exchange) with local county market fees."
+        },
+        {
+          "id": "exp-g5-soc-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "Name the warm-climate Kenyan cash crop widely grown in Mumias, Nzoia, and Chemelil for sugar production.",
+          "correctAnswer": "Sugarcane",
+          "explanation": "Sugarcane thrives in the warm, humid plains of western Kenya around Mumias, Nzoia, Chemelil, and Muhoroni.",
+          "commonMisconception": "Confusing western Kenya sugarcane zones with high-altitude pyrethrum zones."
+        },
+        {
+          "id": "exp-g5-soc-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "Connect each Kenyan agricultural zone or irrigation project (Lake Naivasha farms, Ahero Irrigation Scheme, and Nakuru-Nyandarua highlands) to the signature crop grown there.",
+          "matchingPairs": [
+            {
+              "left": "Lake Naivasha farms",
+              "right": "Cut flowers and horticulture"
+            },
+            {
+              "left": "Ahero Irrigation Scheme",
+              "right": "Irrigated rice"
+            },
+            {
+              "left": "Nakuru-Nyandarua highlands",
+              "right": "Pyrethrum"
+            }
+          ],
+          "correctAnswer": "Lake Naivasha farms -> Cut flowers and horticulture; Ahero Irrigation Scheme -> Irrigated rice; Nakuru-Nyandarua highlands -> Pyrethrum",
+          "explanation": "Naivasha leads Kenya's greenhouse flower horticulture, Ahero in Kisumu irrigates rice, and cool high-altitude Nakuru-Nyandarua grows pyrethrum.",
+          "commonMisconception": "Mixing up Ahero (Kisumu rice) with Naivasha's flower industry."
+        },
+        {
+          "id": "exp-g5-soc-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "Farmers in a semi-arid part of Baringo County experience failed maize harvests whenever seasonal rains arrive late. Which farming strategy best stabilizes their harvest?",
+          "options": [
+            "Channel river water through an irrigation scheme like Perkerra and plant drought-tolerant varieties",
+            "Switch to planting high-altitude tea bushes on dry sandy soil",
+            "Stop weeding the fields so dust covers the maize roots",
+            "Wait until floods cover the entire county before sowing"
+          ],
+          "correctAnswer": "Channel river water through an irrigation scheme like Perkerra and plant drought-tolerant varieties",
+          "explanation": "Controlled irrigation and drought-tolerant crops overcome erratic rainfall in semi-arid areas like Perkerra in Baringo.",
+          "commonMisconception": "Recommending highland crops like tea for semi-arid lowlands."
+        },
+        {
+          "id": "exp-g5-soc-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "Why do smallholder coffee and tea farmers in Kenya form cooperative societies and SACCOs instead of selling individually at farm gates?",
+          "options": [
+            "Cooperatives pool harvests, process crops for better quality, bargain for fairer prices, and offer affordable farm credit",
+            "Cooperatives replace all soil nutrients so farmers never need compost or manure",
+            "Cooperatives prevent rainfall from reaching the bushes during harvest",
+            "Cooperatives force farmers to stop growing food crops for their families"
+          ],
+          "correctAnswer": "Cooperatives pool harvests, process crops for better quality, bargain for fairer prices, and offer affordable farm credit",
+          "explanation": "Agricultural cooperatives strengthen farmers' bargaining power, fund shared processing factories, and provide input loans.",
+          "commonMisconception": "Thinking cooperatives only collect membership fees without improving processing, credit, or market prices."
+        },
+        {
+          "id": "exp-g5-soc-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "During a bumper tomato harvest in Kirinyaga, prices drop sharply and ripe tomatoes rot before reaching distant towns. Which value-addition solution directly solves this problem?",
+          "options": [
+            "Process surplus tomatoes into tomato paste or solar-dried tomatoes for longer storage and higher profit",
+            "Leave the ripe tomatoes unpicked on the vines until the next rainy season",
+            "Dump surplus tomatoes into nearby irrigation canals to clear the market",
+            "Plant even more tomatoes on every acre without any storage plan"
+          ],
+          "correctAnswer": "Process surplus tomatoes into tomato paste or solar-dried tomatoes for longer storage and higher profit",
+          "explanation": "Value addition extends shelf life, cuts post-harvest losses, and fetches better prices than raw perishable produce during gluts.",
+          "commonMisconception": "Believing farmers can only sell crops fresh and raw immediately after harvest."
+        },
+        {
+          "id": "exp-g5-soc-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U6-LO1",
+          "prompt": "An investor plans to build a modern flower-export greenhouse farm near a reliable freshwater lake with cool nights, sunny days, and fast highway access to Jomo Kenyatta International Airport. Which Kenyan location best fits this scenario?",
+          "options": [
+            "Naivasha in Nakuru County",
+            "Wajir town in Wajir County",
+            "Lodwar in Turkana County",
+            "Lamu Island in Lamu County"
+          ],
+          "correctAnswer": "Naivasha in Nakuru County",
+          "explanation": "Naivasha offers freshwater from Lake Naivasha, cool highland nights with bright sunshine, and rapid road transport to JKIA for air freight.",
+          "commonMisconception": "Ignoring transport speed and cool-night climate requirements for perishable export cut flowers."
+        }
+      ]
+    }
+  ]
+}

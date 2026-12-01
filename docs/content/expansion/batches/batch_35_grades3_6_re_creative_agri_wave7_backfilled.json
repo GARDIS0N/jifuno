@@ -1,0 +1,1144 @@
+{
+  "batchId": "batch-35-grades3-6-re-creative-agri-wave7-backfilled",
+  "batchTitle": "Batch 35: Grades 3–6 Religious Education, Creative Arts & Agriculture Wave 7 (Backfilled)",
+  "gradeIds": [
+    "grade-3",
+    "grade-4",
+    "grade-5",
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:10:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-cre-u2",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cre-u2-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "The Holy Bible",
+      "subStrandCode": "substrand-g3-cre-u2",
+      "subStrand": "The Bible as the Word of God",
+      "learningOutcome": "Identify the two major divisions of the Holy Bible (Old Testament with 39 books, New Testament with 27 books; 66 books in total) and demonstrate reverent care for the Holy Scriptures.",
+      "title": "The Holy Bible as the Inspired Word of God",
+      "introduction": "The Holy Bible is God's special message to all people. It teaches us how to love God and live peacefully with others. Every child can learn to read and respect the Bible.",
+      "explanation": "The Holy Bible has 66 books in total. It is divided into two main parts. The first part is the Old Testament. It has 39 books written before Jesus Christ was born. The second part is the New Testament. It has 27 books about the life and teachings of Jesus. We show reverence when we handle the Bible with clean hands. We never step on it, tear its pages, or drop it on the floor. The Bible shares wonderful stories of faith and listening to God. Young Samuel lived in the temple with Eli the priest. One night, God called Samuel's name three times. Samuel listened carefully and answered, 'Speak, Lord, for your servant is listening.' Another Bible hero is David, a young shepherd boy. A giant soldier named Goliath mocked God's people. David trusted God completely and used a sling and stone to defeat Goliath. God helps children who listen, obey, and trust Him.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 3 learner wants to check how many books are inside a complete Holy Bible. She counts 39 books in the Old Testament and 27 books in the New Testament. How many books are there altogether?",
+          "steps": [
+            "Write down the 39 books of the Old Testament.",
+            "Write down the 27 books of the New Testament.",
+            "Add them together: 39 + 27 = 66 books."
+          ],
+          "answer": "A complete Holy Bible has 66 books in total."
+        },
+        {
+          "problem": "Baraka finishes reading his Bible before lunch and notices muddy hands from playing football. What should he do before putting his Bible away?",
+          "steps": [
+            "Keep the Bible safely on a clean table first.",
+            "Wash and dry his hands thoroughly with soap and water.",
+            "Close the Bible gently and place it on a high, clean shelf."
+          ],
+          "answer": "Baraka should wash his hands clean and place the Bible neatly on a safe shelf."
+        }
+      ],
+      "kenyanContext": "Across Kenyan Sunday schools and primary classrooms in Nyeri, Eldoret, and Mombasa, learners carry Bibles in clean book bags and recite memory verses from Psalms and the Gospels during morning assemblies.",
+      "guidedPractice": {
+        "title": "Bible Divisions and Care Chart",
+        "instructions": "Fold a clean page into two halves. On the left write 'Old Testament — 39 Books' and name Samuel and David. On the right write 'New Testament — 27 Books' and list two ways to care for your Bible respectfully.",
+        "expectedOutcome": "Learners accurately state the two divisions, book counts (39 and 27), and practical habits of Bible care."
+      },
+      "independentPractice": {
+        "title": "My Reverent Bible Reading Habit",
+        "instructions": "At home, find a quiet, clean place with an adult to open a Bible. Practice locating the Old Testament and New Testament, wash your hands beforehand, and write one sentence about how Samuel listened to God.",
+        "expectedOutcome": "Learners handle scripture respectfully and recall Samuel's obedient response to God's call."
+      },
+      "keyTakeaways": [
+        "The Holy Bible is God's inspired Word made up of 66 books in total.",
+        "The Old Testament has 39 books and the New Testament has 27 books.",
+        "We honour God's Word by handling the Bible gently with clean hands and obeying His voice like Samuel and David."
+      ],
+      "estimatedDurationMinutes": 25,
+      "difficulty": "FOUNDATION",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Christian Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cre-u2-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cre-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "How many books are in the complete Holy Bible altogether?",
+          "options": [
+            "66 books",
+            "39 books",
+            "27 books",
+            "50 books"
+          ],
+          "correctAnswer": "66 books",
+          "explanation": "The Old Testament has 39 books and the New Testament has 27 books, making 66 books in total.",
+          "commonMisconception": "Counting only the 39 Old Testament books or only the 27 New Testament books."
+        },
+        {
+          "id": "exp-g3-cre-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "Which part of the Holy Bible contains 27 books about Jesus Christ and His followers?",
+          "options": [
+            "New Testament",
+            "Old Testament",
+            "Book of Samuel",
+            "Table of Songs"
+          ],
+          "correctAnswer": "New Testament",
+          "explanation": "The New Testament holds 27 books telling about Jesus' birth, ministry, death, resurrection, and early church.",
+          "commonMisconception": "Mixing up the New Testament (27 books) with the Old Testament (39 books)."
+        },
+        {
+          "id": "exp-g3-cre-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "True or False: The Old Testament is the first major division of the Holy Bible and has 39 books.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The Old Testament is the first division of the Bible, containing 39 books written before Jesus' birth.",
+          "commonMisconception": "Thinking the Old Testament has 27 books instead of 39."
+        },
+        {
+          "id": "exp-g3-cre-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "The young boy living in the temple who listened carefully when God called his name at night was _____.",
+          "correctAnswer": "Samuel",
+          "explanation": "Young Samuel answered God respectfully with the help of Eli the priest.",
+          "commonMisconception": "Writing David or Goliath instead of Samuel for the boy who heard God in the temple."
+        },
+        {
+          "id": "exp-g3-cre-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "Name the young shepherd boy who trusted God and defeated the giant Goliath using a sling and stone.",
+          "correctAnswer": "David",
+          "explanation": "David had strong faith in God and overcame Goliath without heavy armour.",
+          "commonMisconception": "Naming Eli or Samuel as the shepherd boy who fought Goliath."
+        },
+        {
+          "id": "exp-g3-cre-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "Link each Bible scripture detail or person (Old Testament, New Testament, Samuel) to its matching fact on the right.",
+          "matchingPairs": [
+            {
+              "left": "Old Testament",
+              "right": "First division with 39 books"
+            },
+            {
+              "left": "New Testament",
+              "right": "Second division with 27 books"
+            },
+            {
+              "left": "Samuel",
+              "right": "Boy who listened and answered God's call"
+            }
+          ],
+          "correctAnswer": "Old Testament -> First division with 39 books; New Testament -> Second division with 27 books; Samuel -> Boy who listened and answered God's call",
+          "explanation": "Knowing the two Bible divisions and key Bible examples helps learners read scripture with understanding.",
+          "commonMisconception": "Swapping the 39 and 27 book counts between the Old and New Testaments."
+        },
+        {
+          "id": "exp-g3-cre-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "Amani finds his little brother drawing scribbles inside their family Bible with a blue pen. What is the best reverent action for Amani?",
+          "options": [
+            "Gently take the pen away, give his brother plain drawing paper, and place the Bible safely on a high shelf",
+            "Shout angrily and tear out the scribbled page immediately",
+            "Throw the Bible under the bed where nobody can see it",
+            "Draw more pictures on the next page so it looks colourful"
+          ],
+          "correctAnswer": "Gently take the pen away, give his brother plain drawing paper, and place the Bible safely on a high shelf",
+          "explanation": "Caring for the Bible means keeping its pages clean and intact while guiding younger children kindly.",
+          "commonMisconception": "Tearing pages or hiding the Bible rather than protecting it peacefully."
+        },
+        {
+          "id": "exp-g3-cre-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "Why does showing physical care for the Holy Bible, such as keeping it off the dusty floor, matter for Christians?",
+          "options": [
+            "It shows honour and respect for God, whose Word is written inside the Bible",
+            "It makes the cardboard cover heavier to carry in a school bag",
+            "It turns the paper pages into solid gold overnight",
+            "It stops anyone else from ever reading the verses"
+          ],
+          "correctAnswer": "It shows honour and respect for God, whose Word is written inside the Bible",
+          "explanation": "Reverent handling reflects love and respect for God and helps the sacred book last for daily reading.",
+          "commonMisconception": "Thinking Bible care is only about keeping a neat desk rather than honouring God's Word."
+        },
+        {
+          "id": "exp-g3-cre-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "Neema feels afraid before speaking her memory verse in front of the whole school assembly. How can David's story encourage her?",
+          "options": [
+            "She can pray and trust God to give her courage, just as God helped young David face Goliath",
+            "She can refuse to go to school until the end of the term",
+            "She can shout loudly at her classmates so nobody claps",
+            "She can pretend to lose her Bible under the desk"
+          ],
+          "correctAnswer": "She can pray and trust God to give her courage, just as God helped young David face Goliath",
+          "explanation": "David's victory teaches children that trusting God brings real courage even when a task feels scary.",
+          "commonMisconception": "Believing Bible stories are only ancient tales with no help for children's fears today."
+        },
+        {
+          "id": "exp-g3-cre-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u2-01",
+          "prompt": "During a CRE lesson in Nakuru, the teacher asks learners to find the story of Jesus calming the storm and the story of young Samuel. Which two divisions should they open?",
+          "options": [
+            "The New Testament for Jesus calming the storm, and the Old Testament for young Samuel",
+            "The Old Testament for Jesus calming the storm, and the New Testament for young Samuel",
+            "Only the Old Testament for both stories",
+            "Only the New Testament for both stories"
+          ],
+          "correctAnswer": "The New Testament for Jesus calming the storm, and the Old Testament for young Samuel",
+          "explanation": "Samuel's call happened before Jesus' birth and is in the Old Testament, while Jesus' miracles are in the New Testament.",
+          "commonMisconception": "Looking for Old Testament prophets in the New Testament or Jesus' earthly ministry in the Old Testament."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-agri-u6",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-agri-u6-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Domestic Animal Production & Care",
+      "subStrandCode": "substrand-g4-agri-u6",
+      "subStrand": "Domestic Animals: Types, Uses & Handling",
+      "learningOutcome": "Identify and classify common domestic animals reared in Kenyan communities (cattle, goats, sheep, poultry, rabbits, donkeys, camels).",
+      "title": "Domestic Animals in Kenyan Homesteads: Types, Uses, and Gentle Handling",
+      "introduction": "Tamed animals kept at home or on farms are vital partners in Kenyan agriculture. From dairy cows in Nyeri to camels in Garissa and backyard chickens across every county, domestic animals provide food, income, farmyard manure, and transport when treated with care.",
+      "explanation": "Domestic animals are animals tamed and cared for by people at home or on farms for food, income, work, or companionship. Across Kenyan communities, common domestic animals fall into clear groups: large livestock (dairy and beef cattle, camels, donkeys), medium livestock (dairy and meat goats, sheep, pigs), and small stock or poultry (chickens, ducks, turkeys, rabbits). Each species serves distinct economic and household uses. Cattle and dairy goats supply fresh milk rich in protein and calcium, as well as beef or chevon and hides. Sheep provide mutton and warm wool for textiles, while hens and ducks lay nutritious eggs and supply meat. Rabbits reproduce rapidly in small backyard hutches and yield lean white meat plus fine pelts. Donkeys and camels serve as sturdy pack and draught animals, carrying water jerrycans, firewood, or farm produce across steep or arid terrain, while also providing milk in pastoral regions. Almost all farm animals produce droppings that rot into rich organic farmyard manure to fertilize kitchen gardens. To keep both people and animals safe, farmers practice humane, gentle handling: approach animals calmly from the side in their field of vision rather than sneaking from behind, speak in a soft reassuring voice, never hit, kick, or lift rabbits by their ears, and avoid overloading donkeys.",
+      "workedExamples": [
+        {
+          "problem": "A farming family in Kitui County lives far from a borehole and also grows maize and kale on a small shamba. Which two domestic animals could best support both their water transport needs and soil fertility?",
+          "steps": [
+            "Identify the transport challenge: carrying heavy water jerrycans along dry rural paths requires a reliable pack animal such as a donkey.",
+            "Identify the soil fertility need: cows, goats, or chickens produce droppings that decompose into nutrient-rich farmyard manure for maize and kale.",
+            "Combine humane care for both animals—avoiding overloading the donkey and collecting goat/cow manure safely—for a productive homestead."
+          ],
+          "answer": "A donkey helps carry water safely without exhaustion when properly loaded, while cattle or goats provide milk and farmyard manure to enrich the shamba."
+        },
+        {
+          "problem": "A Grade 4 learner visits a school rabbit hutch and reaches in to pick up a rabbit by pulling its long ears. Why is this wrong, and how should she hold it?",
+          "steps": [
+            "Recognize that pulling a rabbit's ears causes severe pain and injury to sensitive blood vessels and cartilage.",
+            "Approach the rabbit quietly from the front or side without sudden loud shouting.",
+            "Support the rabbit securely by placing one hand gently under its chest and cradling its hindquarters and weight with the other hand against your body."
+          ],
+          "answer": "Never lift a rabbit by its ears; instead, support its chest with one hand and cradle its hindquarters gently with the other."
+        }
+      ],
+      "kenyanContext": "In Kenya, dairy cattle thrive in Kiambu and Uasin Gishu highlands, camels sustain pastoral families in Marsabit and Garissa, donkeys ease transport in rural Limuru and Turkana, and indigenous kienyeji chickens support nutrition in homesteads countrywide.",
+      "guidedPractice": {
+        "title": "Kenyan Domestic Animal Classification Table",
+        "instructions": "Create a three-column chart titled Animal Name, Group (Poultry / Small Mammal / Large or Medium Livestock), and Main Uses. Fill in six animals commonly reared in your county—such as cow, goat, sheep, indigenous chicken, rabbit, and donkey or camel.",
+        "expectedOutcome": "Learners accurately classify six Kenyan domestic animals and match each to food, fibre, draught power, or manure uses."
+      },
+      "independentPractice": {
+        "title": "Humane Handling Observation Walk",
+        "instructions": "With an adult or teacher, observe one domestic animal in your home or school compound. Note three safe, gentle habits the caretaker uses when feeding, watering, or guiding the animal, and write one hazard to avoid.",
+        "expectedOutcome": "Learners identify respectful, stress-free handling practices that prevent injury to animals and handlers."
+      },
+      "keyTakeaways": [
+        "Kenyan communities rear diverse domestic animals including cattle, goats, sheep, poultry, rabbits, donkeys, and camels.",
+        "Domestic animals supply nutritious foods (milk, meat, eggs), materials (wool, hides), draught transport, and organic farmyard manure.",
+        "Humane handling—approaching calmly in plain sight, speaking softly, supporting rabbits properly, and never beating or overloading animals—protects animal welfare and handler safety."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "FOUNDATION",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-agri-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-agri-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "Which group of domestic animals consists of birds kept for eggs and meat?",
+          "options": [
+            "Poultry such as chickens, ducks, and turkeys",
+            "Large pack animals such as donkeys and camels",
+            "Burrowing mammals such as rabbits",
+            "Wool-producing ruminants such as sheep"
+          ],
+          "correctAnswer": "Poultry such as chickens, ducks, and turkeys",
+          "explanation": "Poultry are domesticated birds reared by households primarily for eggs, meat, and feathers.",
+          "commonMisconception": "Grouping rabbits with poultry just because both are small backyard animals."
+        },
+        {
+          "id": "exp-g4-agri-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "Besides milk, meat, and eggs, what valuable soil-enriching product do almost all domestic farm animals provide for crops?",
+          "options": [
+            "Farmyard manure",
+            "Plastic mulch",
+            "Coarse quarry gravel",
+            "Synthetic pesticide"
+          ],
+          "correctAnswer": "Farmyard manure",
+          "explanation": "Animal droppings mixed with bedding decompose into organic farmyard manure that boosts crop growth.",
+          "commonMisconception": "Forgetting that animal waste can be composted into useful crop nutrients."
+        },
+        {
+          "id": "exp-g4-agri-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "True or False: Lifting a rabbit by its ears is a safe and painless way to carry it across a compound.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Lifting a rabbit by its ears causes severe pain and injury; you must support its chest and hindquarters.",
+          "commonMisconception": "Assuming long rabbit ears act as sturdy carrying handles."
+        },
+        {
+          "id": "exp-g4-agri-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "In arid regions of northern Kenya such as Marsabit and Garissa, the hardy domestic animal widely kept for milk, meat, and long-distance desert transport is the _____.",
+          "correctAnswer": "camel",
+          "explanation": "Camels are well adapted to hot dry environments and supply vital milk and pack transport in northern Kenya.",
+          "commonMisconception": "Writing pig or duck instead of camel for arid northern Kenyan transport and milk."
+        },
+        {
+          "id": "exp-g4-agri-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "Name the tough, sure-footed domestic animal commonly used in rural Kenya to pull carts or carry water jerrycans and harvest sacks.",
+          "correctAnswer": "Donkey",
+          "explanation": "Donkeys provide essential draught and pack transport for water, firewood, and crops in many Kenyan communities.",
+          "commonMisconception": "Naming sheep or rabbits as pack animals for carrying water jerrycans."
+        },
+        {
+          "id": "exp-g4-agri-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "Connect each Kenyan farm animal (Sheep, Indigenous chicken, Dairy goat) with its primary homestead output listed opposite.",
+          "matchingPairs": [
+            {
+              "left": "Sheep",
+              "right": "Wool for warm clothing and mutton"
+            },
+            {
+              "left": "Indigenous chicken",
+              "right": "Nutritious eggs and poultry meat"
+            },
+            {
+              "left": "Dairy goat",
+              "right": "Easy-to-digest milk in small spaces"
+            }
+          ],
+          "correctAnswer": "Sheep -> Wool for warm clothing and mutton; Indigenous chicken -> Nutritious eggs and poultry meat; Dairy goat -> Easy-to-digest milk in small spaces",
+          "explanation": "Different domestic species specialize in wool, eggs, milk, or meat to support balanced family nutrition and income.",
+          "commonMisconception": "Confusing wool from sheep with dairy milk from goats or eggs from poultry."
+        },
+        {
+          "id": "exp-g4-agri-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "Kibet needs to lead a dairy cow into the milking shed, so he walks silently right behind the cow's tail and slaps its back legs with a stick. Why is this unsafe?",
+          "options": [
+            "Cows have a blind spot directly behind them and may kick out in fear when startled or struck",
+            "Walking behind a cow makes its milk turn immediately sour",
+            "Cows fall asleep instantly whenever someone taps their legs",
+            "Dairy cows only recognize people wearing bright purple boots"
+          ],
+          "correctAnswer": "Cows have a blind spot directly behind them and may kick out in fear when startled or struck",
+          "explanation": "Approaching calmly from the side where the cow can see and hear you prevents panic and dangerous kicks.",
+          "commonMisconception": "Believing livestock should be frightened or struck with sticks to make them move faster."
+        },
+        {
+          "id": "exp-g4-agri-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "Why do many Kenyan families with only a small quarter-acre plot prefer rearing rabbits and dairy goats instead of large beef cattle herds?",
+          "options": [
+            "Rabbits and dairy goats need much less space and feed while still yielding steady protein, milk, and manure",
+            "Rabbits and dairy goats never drink clean water or eat vegetation",
+            "Beef cattle cannot survive anywhere inside Kenya",
+            "Goats and rabbits produce wool carpets every single week"
+          ],
+          "correctAnswer": "Rabbits and dairy goats need much less space and feed while still yielding steady protein, milk, and manure",
+          "explanation": "Matching animal size to available land and forage ensures healthy livestock without overgrazing small homesteads.",
+          "commonMisconception": "Thinking larger livestock are always better regardless of land size and feed availability."
+        },
+        {
+          "id": "exp-g4-agri-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "Moraa notices a neighbour's donkey limping with sore skin under a rough, unpadded rope carrying six heavy sacks of charcoal. What humane advice addresses the root cause?",
+          "options": [
+            "Reduce the load to a safe weight, use a soft padded saddle blanket, and rest the donkey to heal",
+            "Beat the donkey harder so it ignores the sore back and walks faster",
+            "Add two extra sacks on the neck to balance the charcoal",
+            "Stop giving the donkey drinking water during midday heat"
+          ],
+          "correctAnswer": "Reduce the load to a safe weight, use a soft padded saddle blanket, and rest the donkey to heal",
+          "explanation": "Fair weight limits, soft harness padding, and rest protect draught animals from painful sores and exhaustion.",
+          "commonMisconception": "Treating working donkeys like machines that can carry unlimited loads without padding or rest."
+        },
+        {
+          "id": "exp-g4-agri-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u6-1",
+          "prompt": "A Grade 4 Agriculture club in Eldoret plans to raise an animal project that gives quick income, needs little land, and turns kitchen greens and weeds into meat and garden manure. Which choice fits best?",
+          "options": [
+            "Rearing rabbits in clean raised hutches with gentle two-handed handling",
+            "Buying three adult camels to graze on the school netball court",
+            "Catching wild hares from a forest reserve without shelter",
+            "Keeping donkeys inside the classroom overnight"
+          ],
+          "correctAnswer": "Rearing rabbits in clean raised hutches with gentle two-handed handling",
+          "explanation": "Rabbits thrive in compact school hutches, multiply quickly, utilize safe greens, and enrich school gardens with manure.",
+          "commonMisconception": "Choosing large desert or wild animals instead of well-suited school small stock."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-ca-u4",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-ca-u4-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "CREATIVE_ARTS_AND_SPORTS",
+      "learningArea": "Creative Arts and Sports",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g5-ca-u4",
+      "subStrand": "Indigenous Kenyan Crafts: Basketry, Leather Craft & Traditional Beadwork",
+      "learningOutcome": "Demonstrate fiber preparation, natural dyeing, and weaving of a traditional Kenyan kiondo basket.",
+      "title": "Indigenous Kenyan Crafts: Basketry, Leather Craft, and Beadwork",
+      "introduction": "Long before factories existed, Kenyan artisans engineered durable baskets, treated leather goods, and vibrant beaded ornaments from local plants, hides, and beads. Learning these indigenous crafts preserves cultural heritage while building patience, geometry, and creative enterprise.",
+      "explanation": "Indigenous Kenyan crafts turn natural materials into functional art rich with community identity. In basketry, weavers harvest sisal leaves (makonge), palm fronds (mkindu), or reed grasses, scrape away the green pulp to extract clean white fibres, wash and dry them in the sun, and twist strands into strong cords. Before weaving a traditional Akamba or Kikuyu kiondo basket, artisans dye sisal fibres using natural plant pigments—such as boiled bark, turmeric roots, red ochre soil, hibiscus petals, or marigold blossoms—often adding salt or wood ash as a mordant to fix colours permanently. Basket makers then shape baskets using twining (crossing two flexible weft strands around upright warps), coiling (wrapping a continuous bundle spiral-wise and stitching coils together), or plaiting (crisscrossing flat strips over-and-under). Kenyan leather craft transforms cured animal hides through clean cutting, awl punching (piercing evenly spaced stitch holes with a pointed metal awl), thonging (lacing leather strips neatly through punched holes to join seams), and tooling (impressing decorative lines and patterns into damp leather). Meanwhile, traditional beadwork among Maasai, Samburu, Turkana, and Pokot women arranges tiny glass beads into symmetrical collars, bracelets, and belts where colour carries deep symbolism: red stands for bravery and strength, white represents peace and milk, blue symbolizes the sky and rain, green honours fertile pastures, and black reflects unity and endurance.",
+      "workedExamples": [
+        {
+          "problem": "Njeri wants to weave a two-tone kiondo using raw sisal leaves from her grandmother's shamba. What exact sequence prepares and dyes the sisal before she starts twining?",
+          "steps": [
+            "Scrape the fleshy green outer tissue off the sisal leaf to expose long white fibres, then wash and sun-dry them.",
+            "Twist batches of dry fibre across the thigh or by hand into smooth, even sisal yarn.",
+            "Simmer half the yarn in natural dye bath (such as boiled turmeric or mango bark) with a pinch of salt, rinse gently, and shade-dry before weaving."
+          ],
+          "answer": "Extract and wash the sisal fibres, sun-dry and twist into even cords, dye the coloured portion in a natural plant bath, and shade-dry before twining."
+        },
+        {
+          "problem": "A Grade 5 craft team is making a Maasai-inspired beaded wristband and wants the colours to celebrate peaceful rain and lush grass after drought. Which bead colours match those traditional meanings?",
+          "steps": [
+            "Recall traditional Kenyan beadwork colour symbolism.",
+            "Select white beads for peace and purity, blue beads for sky and rain, and green beads for healthy pasture and land.",
+            "String the beads in a repeating symmetrical pattern so the cultural message reads clearly."
+          ],
+          "answer": "Combine white (peace), blue (sky/rain), and green (fertile pasture) beads in a balanced repeating pattern."
+        }
+      ],
+      "kenyanContext": "Women's weaving cooperatives in Machakos, Kitui, and Murang'a export hand-twined sisal kiondo baskets worldwide, while Maasai and Samburu beadwork collectives in Kajiado and Laikipia sustain families through authentic cultural jewellery and leather-trimmed crafts.",
+      "guidedPractice": {
+        "title": "Natural Fibre Twining & Bead Pattern Strip",
+        "instructions": "Prepare three natural cord or raffia strips, braid or twine them tightly over a 15 cm base, and design a small geometric bead pattern diagram using at least three Kenyan symbolic colours with labels explaining each colour's meaning.",
+        "expectedOutcome": "Learners demonstrate even tension in fibre twisting/twining and explain symbolic beadwork colour choices."
+      },
+      "independentPractice": {
+        "title": "Local Craft Heritage Investigation",
+        "instructions": "Examine one woven basket, leather sheath, or beaded ornament in your community. Sketch it and record the local materials used, the joining or weaving technique (twining, coiling, plaiting, or thonging), and one way to market it fairly.",
+        "expectedOutcome": "Learners identify authentic indigenous materials and techniques while appreciating craft entrepreneurship."
+      },
+      "keyTakeaways": [
+        "Kiondo basketry begins by scraping sisal fibres clean, drying and twisting cords, and fixing natural plant dyes before twining, coiling, or plaiting.",
+        "Leather craft uses cutting, awl punching, thonging with leather strips, and surface tooling to produce strong, decorated goods.",
+        "Traditional Kenyan beadwork combines symmetrical geometry with cultural colour symbolism—such as red for bravery, white for peace, blue for rain, and green for pasture."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Creative Arts and Sports (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-ca-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-ca-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "Which natural plant fibre is traditionally extracted, twisted, and dyed to weave Kenyan kiondo baskets?",
+          "options": [
+            "Sisal fibre",
+            "Molten glass",
+            "Copper wire",
+            "Polythene tape"
+          ],
+          "correctAnswer": "Sisal fibre",
+          "explanation": "Sisal (makonge) fibres are scraped from succulent leaves, dried, spun into twine, and woven into durable kiondo baskets.",
+          "commonMisconception": "Thinking synthetic plastic tape is the traditional indigenous kiondo fibre."
+        },
+        {
+          "id": "exp-g5-ca-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "In Maasai and Samburu traditional beadwork, what do green beads symbolize?",
+          "options": [
+            "Fertile land, grass, and pasture",
+            "Thunderstorms and lightning",
+            "Dry desert sand",
+            "Angry arguments"
+          ],
+          "correctAnswer": "Fertile land, grass, and pasture",
+          "explanation": "Green represents healthy vegetation and grazing pasture that sustain livestock and families.",
+          "commonMisconception": "Confusing green (pasture/land) with blue (sky/rain) or white (peace/milk)."
+        },
+        {
+          "id": "exp-g5-ca-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "True or False: In leather craft, thonging joins two cut leather pieces together by lacing narrow leather strips through holes punched with an awl.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "An awl pierces neat spacing holes along leather edges so leather thongs can bind seams tightly.",
+          "commonMisconception": "Thinking thonging means melting plastic onto leather with fire."
+        },
+        {
+          "id": "exp-g5-ca-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "In leather craft, piercing small, evenly spaced stitch holes through cured hide using a pointed metal tool is called _____ punching.",
+          "correctAnswer": "awl",
+          "explanation": "A sharp awl punches tidy holes without tearing the tough hide prior to thonging.",
+          "commonMisconception": "Writing coil or loom instead of awl for the pointed leather-punching tool."
+        },
+        {
+          "id": "exp-g5-ca-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "Name the basket-weaving technique where flat palm or reed strips crisscross over and under one another at right angles.",
+          "correctAnswer": "Plaiting",
+          "explanation": "Plaiting weaves flat strips over-and-under like a chequerboard, commonly used for mkindu mats and baskets.",
+          "commonMisconception": "Confusing flat-strip plaiting with spiral-wrapped coiling."
+        },
+        {
+          "id": "exp-g5-ca-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "Associate each indigenous craft process (Coiling, Tooling, Natural dyeing) with its accurate craft description.",
+          "matchingPairs": [
+            {
+              "left": "Coiling",
+              "right": "Wrapping and stitching a continuous grass bundle in spirals"
+            },
+            {
+              "left": "Tooling",
+              "right": "Pressing decorative motifs onto damp leather surfaces"
+            },
+            {
+              "left": "Natural dyeing",
+              "right": "Simmering clean sisal cords in plant bark or turmeric baths"
+            }
+          ],
+          "correctAnswer": "Coiling -> Wrapping and stitching a continuous grass bundle in spirals; Tooling -> Pressing decorative motifs onto damp leather surfaces; Natural dyeing -> Simmering clean sisal cords in plant bark or turmeric baths",
+          "explanation": "Each indigenous technique uses specialized handling of grasses, hides, or plant pigments for lasting beauty.",
+          "commonMisconception": "Swapping leather tooling with basket coiling."
+        },
+        {
+          "id": "exp-g5-ca-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "Mutua boiled white sisal cords in crushed marigold petals, but when he rinsed the yarn in cold water, almost all the yellow colour washed straight out. What improvement helps fix natural plant dye onto sisal?",
+          "options": [
+            "Simmer the fibres with a natural mordant such as salt or wood ash and dry in the shade",
+            "Soak the sisal in diesel fuel for two days",
+            "Freeze the wet sisal inside ice cubes before scraping the leaves",
+            "Skip scraping the green pulp off the raw sisal leaf"
+          ],
+          "correctAnswer": "Simmer the fibres with a natural mordant such as salt or wood ash and dry in the shade",
+          "explanation": "Mordants like common salt or wood ash help plant pigments bond chemically to sisal fibres, while shade-drying prevents sun fading.",
+          "commonMisconception": "Believing natural dyes hold strongly without proper fibre cleaning, simmering, or a mordant."
+        },
+        {
+          "id": "exp-g5-ca-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "Why is preserving indigenous kiondo weaving and beadwork knowledge important for Kenyan youth beyond passing art lessons?",
+          "options": [
+            "It safeguards cultural heritage, uses sustainable renewable local fibres, and creates dignified income through craft enterprises",
+            "It replaces all modern farming and school textbooks completely",
+            "It ensures every citizen stops using bicycles and buses",
+            "It forces weavers to import expensive plastic beads from factories only"
+          ],
+          "correctAnswer": "It safeguards cultural heritage, uses sustainable renewable local fibres, and creates dignified income through craft enterprises",
+          "explanation": "Traditional crafts link cultural storytelling and eco-friendly materials with real cooperative entrepreneurship.",
+          "commonMisconception": "Viewing indigenous crafts as outdated hobbies with no modern economic or environmental value."
+        },
+        {
+          "id": "exp-g5-ca-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "Wanjiru is joining two leather panels for a kiondo strap, but when she pulls the leather thong tight, the holes rip toward the edge. How should she fix her awl-punching technique?",
+          "options": [
+            "Punch holes farther inward from the cut edge at even spacing so leather around each hole resists pulling tension",
+            "Cut giant triangular notches right on the outer edge of the hide",
+            "Wet the leather in boiling water until it dissolves",
+            "Pull the leather thong twice as hard with pliers"
+          ],
+          "correctAnswer": "Punch holes farther inward from the cut edge at even spacing so leather around each hole resists pulling tension",
+          "explanation": "Leaving an adequate seam allowance between awl holes and the hide edge keeps thonging strong under load.",
+          "commonMisconception": "Punching awl holes too close to the leather edge, causing tears under tension."
+        },
+        {
+          "id": "exp-g5-ca-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u4-1",
+          "prompt": "During Cultural Heritage Day in Kajiado, Grade 5 learners create a beaded collar featuring red, white, and blue bands finished with a tooled leather clasp. Which statement accurately describes their craft choices?",
+          "options": [
+            "The colours honour bravery (red), peace (white), and rain/sky (blue), while the clasp uses patterned leather craft",
+            "The colours represent plastic waste, rust, and night-time traffic",
+            "A tooled leather clasp is woven by coiling wet sisal grass",
+            "Blue beads stand for fire and danger in pastoral culture"
+          ],
+          "correctAnswer": "The colours honour bravery (red), peace (white), and rain/sky (blue), while the clasp uses patterned leather craft",
+          "explanation": "Combining symbolic Maasai bead colours with stamped leatherwork showcases authentic Kenyan ornamental craft.",
+          "commonMisconception": "Misreading traditional colour meanings or confusing leather tooling with grass basketry."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-agri-u6",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-agri-u6",
+      "gradeId": "grade-6",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Animal Production and Health Management",
+      "subStrandCode": "substrand-g6-agri-u6",
+      "subStrand": "Small Stock & Domestic Poultry Management",
+      "learningOutcome": "Manage domestic poultry (indigenous chickens, ducks, turkeys) and small mammals (rabbits, guinea pigs) through hygienic housing, elevated hutches, balanced feeding, brooding, and biosecurity.",
+      "title": "Small Stock and Domestic Poultry Management",
+      "introduction": "Raising poultry and small mammals gives Kenyan households quick protein, daily eggs, and steady income even on compact plots. Success depends on dry, predator-proof housing, clean brooding for chicks, safe balanced rations, and strict biosecurity.",
+      "explanation": "Small stock management covers domestic poultry—such as improved indigenous (kienyeji) chickens, ducks, and turkeys—as well as small mammals like rabbits and guinea pigs. Proper housing protects animals from rain, extreme temperatures, disease, and predators such as mongooses, kites, dogs, and rats. Poultry coops require dry wood-shaving or straw litter, raised perches, clean nesting boxes, strong wire mesh windows for draft-free ventilation, and secure locks. Rabbits and guinea pigs thrive in elevated hutches raised 75–90 cm off the ground with wire-mesh or slatted floors so droppings fall away, keeping coats clean and preventing dampness-related foot infections. Young chicks during their first 3–4 weeks need artificial brooding—a warm, draft-free brooder ring heated safely by a charcoal jiko guard or infrared lamp, with shallow drinkers lined with clean pebbles so chicks do not drown. Balanced feeding combines energy (maize germ, wheat bran), protein (omena fishmeal, sunflower cake, lucerne), minerals (crushed eggshells or limestone grit for strong eggshells), and constant clean water. Crucially, rabbits and guinea pigs must NEVER be fed freshly cut, wet, or mouldy greens—wilting sukuma wiki, weeds, or sweet potato vines in the sun for a few hours removes excess moisture that causes fatal bloating, while avoiding poisonous plants like nightshade or wilted cassava leaves. Finally, routine health and biosecurity practices—footbath disinfection at coop doors, isolating sick birds promptly, cleaning feeders daily, and timely vaccination against Newcastle disease—keep entire flocks thriving.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 6 4K Club wants to feed freshly harvested rainy-morning kale and garden weeds to their hutch rabbits at 7:00 a.m. Why must they wait, and how should they prepare the forage?",
+          "steps": [
+            "Recognize the hazard: dew-wet or succulent fresh greens ferment rapidly in a rabbit's digestive tract, causing painful, often fatal bloat (tympany).",
+            "Spread the clean kale and safe grasses on a raised dry rack in gentle morning sun or shade for 3–4 hours to wilt excess moisture.",
+            "Discard any slimy, mouldy, or soil-contaminated leaves before placing the wilted greens in a clean hay rack inside the elevated hutch."
+          ],
+          "answer": "Wilt the wet greens on a clean rack until dry on the surface and free of mould before feeding them to rabbits, preventing fatal digestive bloat."
+        },
+        {
+          "problem": "Fifty day-old kienyeji chicks arrive at a school brooder. Within an hour, all the chicks crowd tightly in a noisy pile right under the heat lamp while shivering. What does their behaviour show, and how should learners adjust the brooder?",
+          "steps": [
+            "Observe chick distribution: chicks piling together directly under the heat source signals the brooder is too cold or has cold floor drafts.",
+            "Seal gaps along the cardboard or plywood brooder guard to block chilly air currents.",
+            "Lower the heat source slightly or add clean dry wood-shaving litter until chicks spread evenly across the brooder floor, eating and chirping softly."
+          ],
+          "answer": "Piling directly under the heater shows the chicks are too cold; block drafts and adjust heat height until chicks spread evenly and comfortably."
+        }
+      ],
+      "kenyanContext": "Smallholder families in Kakamega, Makueni, and Kiambu earn reliable household income from improved kienyeji poultry and elevated rabbit hutches, using wire-mesh predator guards, wilted sweet potato vines, and regular Newcastle disease vaccination.",
+      "guidedPractice": {
+        "title": "Elevated Rabbit Hutch & Brooder Design Audit",
+        "instructions": "Sketch a cross-section of a hygienic elevated rabbit hutch alongside a circular chick brooder. Label five essential features: elevated leg height, slatted/mesh floor, predator-proof wire netting, safe drinker with pebbles, and draft-free brooder guard.",
+        "expectedOutcome": "Learners design housing and brooding setups that prevent dampness, drowning, drafts, and predator entry."
+      },
+      "independentPractice": {
+        "title": "Balanced Ration & Biosecurity Checklist",
+        "instructions": "Prepare a five-point daily care checklist for a poultry coop or rabbit hutch covering clean water, safe feed storage (dry, mould-free), manure removal, predator latch inspection, and isolating sick stock.",
+        "expectedOutcome": "Learners apply preventive biosecurity and balanced nutrition routines in small-stock care."
+      },
+      "keyTakeaways": [
+        "Elevated rabbit hutches with slatted/mesh floors keep small mammals dry, clean, and safe from ground predators and dampness diseases.",
+        "Brooding day-old chicks requires steady warmth, draft guards, dry litter, and shallow pebble-lined drinkers, reading chick spacing to adjust temperature.",
+        "Feeding clean, wilted forage (never wet or mouldy) plus protein, minerals, and strict biosecurity (footbaths, isolation, vaccination) prevents fatal bloat and flock outbreaks."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Agriculture & Nutrition (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-agri-u6",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-agri-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "Why are rabbit hutches built on legs 75–90 cm above the ground with slatted or wire-mesh floors?",
+          "options": [
+            "To let urine and droppings fall away while blocking ground dampness and predators",
+            "To train rabbits to climb vertical ladders into trees",
+            "To make sure rainwater collects inside the sleeping box",
+            "To stop fresh air from circulating underneath the hutch"
+          ],
+          "correctAnswer": "To let urine and droppings fall away while blocking ground dampness and predators",
+          "explanation": "Elevated mesh or slatted floors keep rabbits dry and clean, lowering skin and respiratory infections while deterring rats and stray dogs.",
+          "commonMisconception": "Thinking raised hutches are only for making it easier for people to reach inside."
+        },
+        {
+          "id": "exp-g6-agri-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "Why do poultry keepers place clean small pebbles around the rim of a chick drinker during brooding?",
+          "options": [
+            "To prevent tiny day-old chicks from stepping inside, soaking their feathers, and drowning",
+            "To turn drinking water into solid mineral feed",
+            "To keep adult turkeys from drinking at night",
+            "To cool the water down with ice stones"
+          ],
+          "correctAnswer": "To prevent tiny day-old chicks from stepping inside, soaking their feathers, and drowning",
+          "explanation": "Pebbles let chicks sip safely between stones without falling in and getting chilled.",
+          "commonMisconception": "Assuming chicks need pebbles in water to sharpen their beaks."
+        },
+        {
+          "id": "exp-g6-agri-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "True or False: Feeding freshly cut, dew-wet kale or mouldy pellets to rabbits and guinea pigs can cause dangerous digestive bloat.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Wet, fermented, or mouldy feed causes gas buildup (bloat) and toxins in small mammals' sensitive stomachs.",
+          "commonMisconception": "Believing wetter greens automatically hydrate rabbits better without needing to wilt them first."
+        },
+        {
+          "id": "exp-g6-agri-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "Providing controlled warmth, shelter from drafts, feed, and water to newly hatched chicks during their first weeks is called _____.",
+          "correctAnswer": "brooding",
+          "explanation": "Brooding replaces the mother hen's warmth and protection until chicks grow insulating feathers.",
+          "commonMisconception": "Writing weaning or grazing instead of brooding for early chick warmth management."
+        },
+        {
+          "id": "exp-g6-agri-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "Name the poultry management practice of placing a disinfectant tray at the coop entrance, isolating sick birds, and limiting outside visitors to stop disease spread.",
+          "correctAnswer": "Biosecurity",
+          "explanation": "Biosecurity creates protective barriers that keep contagious pathogens out of poultry and small-stock units.",
+          "commonMisconception": "Confusing preventive biosecurity with emergency surgical treatment."
+        },
+        {
+          "id": "exp-g6-agri-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "Align each small-stock feed ingredient (Crushed eggshells, Omena fishmeal, Wilted sweet potato vines) with the vital dietary benefit it supplies.",
+          "matchingPairs": [
+            {
+              "left": "Crushed eggshells",
+              "right": "Calcium mineral for strong laying-hen shells"
+            },
+            {
+              "left": "Omena fishmeal",
+              "right": "Rich protein for rapid growth and egg production"
+            },
+            {
+              "left": "Wilted sweet potato vines",
+              "right": "Safe dry fibre and vitamins without causing rabbit bloat"
+            }
+          ],
+          "correctAnswer": "Crushed eggshells -> Calcium mineral for strong laying-hen shells; Omena fishmeal -> Rich protein for rapid growth and egg production; Wilted sweet potato vines -> Safe dry fibre and vitamins without causing rabbit bloat",
+          "explanation": "Balanced rations pair energy, protein, minerals, and safe dry roughage for productive small stock.",
+          "commonMisconception": "Mixing up calcium mineral supplements with protein concentrates or safe forage."
+        },
+        {
+          "id": "exp-g6-agri-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "During brooding, a learner opens the curtain and sees all 40 chicks pressed tightly against the outer cardboard wall, panting with open beaks as far from the heater as possible. What is happening?",
+          "options": [
+            "The brooder is dangerously overheated; raise the heat source and improve gentle top ventilation",
+            "The chicks are freezing cold and need two extra charcoal jikos inside",
+            "The chicks are trying to push the cardboard wall down for fun",
+            "The drinking water has too much calcium grit"
+          ],
+          "correctAnswer": "The brooder is dangerously overheated; raise the heat source and improve gentle top ventilation",
+          "explanation": "Chicks scattering to the outer edges while panting signals excessive heat; raising the lamp restores comfort.",
+          "commonMisconception": "Misreading chicks crowding at the far perimeter as coldness instead of overheating."
+        },
+        {
+          "id": "exp-g6-agri-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "Why should a poultry farmer isolate two coughing, droopy hens into a separate sick bay immediately rather than treating them inside the main coop?",
+          "options": [
+            "Contagious viruses like Newcastle disease spread rapidly through shared water and air, so early isolation protects the healthy flock",
+            "Healthy hens always steal medicine pellets from sick birds",
+            "Isolating sick birds makes the remaining hens lay double-yolk eggs overnight",
+            "Sick birds prefer dark mud puddles outside the fence"
+          ],
+          "correctAnswer": "Contagious viruses like Newcastle disease spread rapidly through shared water and air, so early isolation protects the healthy flock",
+          "explanation": "Quarantining sick stock early breaks the chain of infection before an entire flock is lost.",
+          "commonMisconception": "Waiting until many birds fall ill before separating symptomatic poultry."
+        },
+        {
+          "id": "exp-g6-agri-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "In Kakamega, a family notices three laying hens killed overnight inside their timber coop, with small burrows dug under the wooden wall. Which two structural upgrades fix both vulnerabilities?",
+          "options": [
+            "Sink heavy wire mesh 30 cm underground around the coop perimeter and install strong latch locks on all doors",
+            "Remove the coop roof completely so owls can guard the hens",
+            "Feed the hens whole maize late at midnight",
+            "Paint the wooden door bright yellow without fixing the floor"
+          ],
+          "correctAnswer": "Sink heavy wire mesh 30 cm underground around the coop perimeter and install strong latch locks on all doors",
+          "explanation": "Buried wire aprons stop digging predators like mongooses and rats, while secure latches block climbing or pushing predators.",
+          "commonMisconception": "Only locking the door while leaving soft earthen coop borders unguarded against burrowing predators."
+        },
+        {
+          "id": "exp-g6-agri-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U6-LO1",
+          "prompt": "A Grade 6 class starts a mixed small-stock project with ducks and guinea pigs. A learner suggests sharing one wet pond enclosure for both species and feeding unwashed, damp kitchen scraps. Why must the class reject this plan?",
+          "options": [
+            "Guinea pigs require dry elevated hutches and clean wilted forage to avoid dampness and bloat, unlike ducks that enjoy shallow bathing water",
+            "Ducks cannot drink clean water unless it is mixed with rabbit pellets",
+            "Guinea pigs lay eggs inside duck ponds during rainy months",
+            "Kitchen scraps always turn into toxic rocks inside wooden hutches"
+          ],
+          "correctAnswer": "Guinea pigs require dry elevated hutches and clean wilted forage to avoid dampness and bloat, unlike ducks that enjoy shallow bathing water",
+          "explanation": "Good small-stock management matches housing and feeding to each species' biological needs—dry hutches and wilted greens for guinea pigs, separate clean splash water for ducks.",
+          "commonMisconception": "Housing waterfowl and dry-land small mammals in identical wet conditions."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-cre-u3",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-cre-u3",
+      "gradeId": "grade-6",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "The Holy Bible and Moral Decisions",
+      "subStrandCode": "substrand-g6-cre-u3",
+      "subStrand": "The Bible as a Guide in Daily Life & Translations in Kenya",
+      "learningOutcome": "Explain the authority of the Holy Bible as God-breathed scripture (2 Timothy 3:16-17, Psalm 119:105), trace its translation from Hebrew, Aramaic, and Greek into Kenyan indigenous languages via the Bible Society of Kenya, and apply biblical wisdom to moral decisions.",
+      "title": "The Bible as a Daily Moral Guide and Translations in Kenya",
+      "introduction": "Why can Kenyans read scripture in Kiswahili, Kikuyu, Dholuo, Kalenjin, and over twenty other local languages today? Discovering how God-breathed scripture travelled across ancient languages into Kenyan mother tongues helps Grade 6 learners treasure the Bible and apply its wisdom to tough daily choices.",
+      "explanation": "Christians regard the Holy Bible as the inspired, God-breathed Word of God. In 2 Timothy 3:16-17, scripture teaches that all Scripture is God-breathed and useful for teaching, rebuking, correcting, and training in righteousness so believers are equipped for every good work. Psalm 119:105 compares God's Word to 'a lamp for my feet, a light on my path,' showing that biblical wisdom illuminates right choices when life feels confusing. Originally, the Bible was not written in English or Kiswahili: most of the Old Testament was written in Hebrew (with small sections in Aramaic), while the New Testament was written in Greek. For people everywhere to understand God's message in their own heart language, scholars translated scripture from those original languages into Latin, English, and later Kenyan languages. Pioneer missionary Johann Ludwig Krapf translated parts of the Bible into Kiswahili and Kikamba along the Kenyan coast in the mid-1800s. Today, the Bible Society of Kenya (BSK) partners with churches and linguists to translate, publish, and distribute complete Bibles and audio scriptures in Kiswahili and indigenous Kenyan languages—including Kikuyu, Dholuo, Luhya, Kalenjin, Kamba, Ekegusii, Maasai, Rendille, and Borana—so every community hears God speak clearly. Because the Bible is sacred, Christians treat it with both physical reverence (keeping it clean, intact, and stored respectfully) and spiritual obedience—applying its teachings on honesty, forgiveness, resisting negative peer pressure, and peaceful conflict resolution.",
+      "workedExamples": [
+        {
+          "problem": "Before translating the Book of Psalms and the Gospel of Luke into Ekegusii or Rendille, which ancient original languages must Bible translators consult for the Old and New Testaments?",
+          "steps": [
+            "Check which Testament each book belongs to: Psalms is in the Old Testament, while the Gospel of Luke is in the New Testament.",
+            "Match Old Testament manuscripts to their original languages: Hebrew (and small Aramaic portions).",
+            "Match New Testament manuscripts to their original language: Greek."
+          ],
+          "answer": "Translators consult Hebrew (and Aramaic) for Old Testament books like Psalms and Greek for New Testament books like Luke."
+        },
+        {
+          "problem": "During break time, Brian's friends urge him to copy answers from a hidden paper during a Science quiz, saying everyone does it. How can Brian apply Psalm 119:105 and 2 Timothy 3:16-17?",
+          "steps": [
+            "Recall that Psalm 119:105 calls God's Word a lamp guiding our steps away from dishonesty.",
+            "Remember 2 Timothy 3:16-17 teaches that scripture corrects and trains believers in righteousness.",
+            "Politely refuse peer pressure, keep his own integrity during the quiz, and encourage his friends to revise honestly together afterward."
+          ],
+          "answer": "Brian uses biblical teaching on honesty as a moral lamp, resists cheating despite peer pressure, and invites friends to study truthfully."
+        }
+      ],
+      "kenyanContext": "Headquartered in Nairobi, the Bible Society of Kenya (BSK) translates and distributes Bibles across Kiswahili, Kikuyu, Dholuo, Luhya, Kalenjin, Kamba, Ekegusii, Maasai, Rendille, Borana, and Kenyan Sign Language so families from Turkana to Mombasa read scripture in their mother tongue.",
+      "guidedPractice": {
+        "title": "Kenyan Bible Translation Journey Timeline",
+        "instructions": "Draw a four-step horizontal flowchart showing how the Bible reached your home language: (1) Original Hebrew, Aramaic, and Greek manuscripts -> (2) Early English & Kiswahili translations (Krapf) -> (3) Bible Society of Kenya local language teams -> (4) Applying scripture to daily moral decisions.",
+        "expectedOutcome": "Learners trace Bible translation accurately from biblical languages to Kenyan indigenous languages and everyday moral application."
+      },
+      "independentPractice": {
+        "title": "Psalm 119:105 Moral Decision Case Study",
+        "instructions": "Write a short paragraph describing one real challenge a Grade 6 learner faces—such as gossip on social groups, bullying, or returning lost money—and explain how applying 2 Timothy 3:16-17 or Psalm 119:105 guides a wise choice.",
+        "expectedOutcome": "Learners connect memorized scripture verses to ethical behaviour, peer resistance, and peaceful conflict resolution."
+      },
+      "keyTakeaways": [
+        "Scripture is God-breathed (2 Timothy 3:16-17) and acts as a guiding lamp (Psalm 119:105) for moral decisions, resisting peer pressure, and resolving conflicts.",
+        "The Old Testament was originally written mainly in Hebrew (with some Aramaic) and the New Testament in Greek before translation into English, Kiswahili, and Kenyan indigenous languages.",
+        "The Bible Society of Kenya (BSK) translates and distributes Bibles into languages like Kikuyu, Dholuo, Luhya, Kalenjin, Kamba, Ekegusii, Maasai, Rendille, and Borana so all Kenyans understand God's Word."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Christian Religious Education (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-cre-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-cre-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "In which ancient language was the entire New Testament originally written?",
+          "options": [
+            "Greek",
+            "English",
+            "Kiswahili",
+            "Latin"
+          ],
+          "correctAnswer": "Greek",
+          "explanation": "The New Testament books were written in Koine Greek so believers across the Mediterranean world could read them.",
+          "commonMisconception": "Thinking the New Testament was originally written in English or Hebrew."
+        },
+        {
+          "id": "exp-g6-cre-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "Which Bible verse describes God's Word as 'a lamp for my feet, a light on my path'?",
+          "options": [
+            "Psalm 119:105",
+            "Genesis 1:1",
+            "Exodus 20:1",
+            "Matthew 28:20"
+          ],
+          "correctAnswer": "Psalm 119:105",
+          "explanation": "Psalm 119:105 compares scripture to a bright lamp guiding each moral step through daily life.",
+          "commonMisconception": "Mixing up Psalm 119:105 (light/lamp) with 2 Timothy 3:16 (God-breathed)."
+        },
+        {
+          "id": "exp-g6-cre-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "True or False: Most of the Old Testament was originally written in Hebrew, with a few sections written in Aramaic.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Ancient Israelite prophets and scribes recorded Old Testament scriptures primarily in Hebrew alongside short Aramaic passages.",
+          "commonMisconception": "Believing the Old Testament was originally written in Kiswahili or Greek."
+        },
+        {
+          "id": "exp-g6-cre-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "According to 2 Timothy 3:16, all Scripture is _____-breathed and useful for teaching, correcting, and training in righteousness.",
+          "correctAnswer": "God",
+          "explanation": "Saying scripture is God-breathed means God inspired human authors to communicate His truth faithfully.",
+          "commonMisconception": "Writing prophet or angel instead of God in the phrase from 2 Timothy 3:16."
+        },
+        {
+          "id": "exp-g6-cre-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "Name the organization in Kenya dedicated to translating, publishing, and distributing the Holy Bible into Kiswahili and indigenous Kenyan languages.",
+          "correctAnswer": "Bible Society of Kenya",
+          "explanation": "The Bible Society of Kenya (BSK) coordinates mother-tongue translations across Kenyan communities including Kikuyu, Dholuo, Kalenjin, Maasai, and Borana.",
+          "commonMisconception": "Confusing the Bible Society of Kenya with a school sports board."
+        },
+        {
+          "id": "exp-g6-cre-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "Pair each Bible translation milestone (Hebrew and Aramaic, Johann Ludwig Krapf, Bible Society of Kenya) with its historical role.",
+          "matchingPairs": [
+            {
+              "left": "Hebrew and Aramaic",
+              "right": "Original languages of the Old Testament"
+            },
+            {
+              "left": "Johann Ludwig Krapf",
+              "right": "Pioneered early Kiswahili and Kikamba Bible translation"
+            },
+            {
+              "left": "Bible Society of Kenya",
+              "right": "Translates scripture into mother tongues like Dholuo and Rendille"
+            }
+          ],
+          "correctAnswer": "Hebrew and Aramaic -> Original languages of the Old Testament; Johann Ludwig Krapf -> Pioneered early Kiswahili and Kikamba Bible translation; Bible Society of Kenya -> Translates scripture into mother tongues like Dholuo and Rendille",
+          "explanation": "Tracing original manuscripts, early coastal pioneers, and BSK clarifies how scripture reached Kenyan communities.",
+          "commonMisconception": "Mixing up ancient Old Testament languages with modern Kenyan translators."
+        },
+        {
+          "id": "exp-g6-cre-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "A grandmother in Lodwar understands Turkana fluently, cannot read English, and wants to hear the Gospel clearly at home. How does the work of Kenyan Bible translators solve her barrier?",
+          "options": [
+            "Mother-tongue print and audio Bibles let her hear God's Word directly in her own heart language",
+            "Translators ask her to learn ancient Greek grammar before reading",
+            "Churches lock English Bibles inside glass display cases",
+            "Translators remove half the chapters so the book fits in a pocket"
+          ],
+          "correctAnswer": "Mother-tongue print and audio Bibles let her hear God's Word directly in her own heart language",
+          "explanation": "Translating scripture into indigenous Kenyan languages removes language barriers so elders and children alike understand God's message.",
+          "commonMisconception": "Assuming English is the only accurate language for reading scripture."
+        },
+        {
+          "id": "exp-g6-cre-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "Why does 2 Timothy 3:16-17 list both 'teaching' and 'correcting' as purposes of the Bible for daily Christian living?",
+          "options": [
+            "Scripture both shows us what is right to believe and warns us gently to turn away when our actions go wrong",
+            "The Bible is meant only for memorizing verse numbers without changing behaviour",
+            "Correction means arguing loudly with neighbours whenever they disagree",
+            "Teaching applies only to pastors and never to upper primary learners"
+          ],
+          "correctAnswer": "Scripture both shows us what is right to believe and warns us gently to turn away when our actions go wrong",
+          "explanation": "God's Word actively shapes conscience, helping learners celebrate good habits and correct mistakes humbly.",
+          "commonMisconception": "Thinking Bible study is only academic memory work rather than personal moral transformation."
+        },
+        {
+          "id": "exp-g6-cre-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "Two Grade 6 classmates in Kisii fall out after a rumour spreads about a missing geometry set, and neither wants to speak first. How can they apply biblical guidance to resolve the conflict?",
+          "options": [
+            "Meet calmly with a trusted teacher or mediator, speak truth respectfully, forgive, and restore friendship",
+            "Spread worse rumours on class WhatsApp groups to get even",
+            "Hide each other's exercise books until end-of-term exams",
+            "Refuse ever to sit in the same classroom again"
+          ],
+          "correctAnswer": "Meet calmly with a trusted teacher or mediator, speak truth respectfully, forgive, and restore friendship",
+          "explanation": "Biblical wisdom promotes honesty, gentle dialogue, and forgiveness to heal broken relationships peacefully.",
+          "commonMisconception": "Equating silence, revenge, or gossip with peaceful conflict resolution."
+        },
+        {
+          "id": "exp-g6-cre-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U3-LO1",
+          "prompt": "On the walk home in Thika, older boys offer Otieno a stolen smartphone to sell for quick pocket money and mock him when he hesitates. Which response demonstrates authentic spiritual reverence for the Bible?",
+          "options": [
+            "Refuse the stolen phone firmly because God's Word guides his moral choices even when mocked by peers",
+            "Keep his Bible neatly wrapped in plastic at home while selling the stolen phone secretly",
+            "Take the phone and promise to read two psalms afterward to cancel the theft",
+            "Throw away his Bible because peer pressure feels too strong"
+          ],
+          "correctAnswer": "Refuse the stolen phone firmly because God's Word guides his moral choices even when mocked by peers",
+          "explanation": "True reverence pairs respectful care for the physical Bible with courageous obedience to its moral guidance under peer pressure.",
+          "commonMisconception": "Thinking physical care for a Bible replaces obeying its ethical commands in real-life temptations."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1188 @@
+{
+  "batchId": "batch-08-grade7-math-meas2-geom-kicd-verified",
+  "batchTitle": "Grade 7 Mathematics — KICD-Verified Measurements (Part 2) & Geometry (Batch 8)",
+  "gradeIds": [
+    "grade-7"
+  ],
+  "verificationStatus": "KICD_VERIFIED",
+  "generatedAt": "2026-11-29T08:31:00Z",
+  "lessons": [
+    {
+      "id": "exp-g7-math-3-3",
+      "inventoryRecordId": "inv-grade-7-math-3_3-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "3.0 Measurements",
+      "subStrandCode": "3.3",
+      "subStrand": "Area",
+      "learningOutcome": "Identify the relationship between square metres and hectares.",
+      "title": "Hectares, Quadrilaterals, Circles, and Combined Shapes",
+      "introduction": "Farmers, surveyors, and builders constantly measure land and surfaces using square centimetres, square metres, and hectares. Knowing how area units relate and how to compute the area of triangles, parallelograms, trapezia, and circles lets you solve real spatial problems.",
+      "explanation": "A square measuring 100 m by 100 m covers an area of 10,000 m², which is defined as 1 hectare (1 ha). Therefore, to convert hectares to square metres, multiply by 10,000; to convert square metres to hectares, divide by 10,000. For plane figures, each shape follows a clear geometric rule: a rectangle's area is length × width; a triangle's area is 1/2 × base × perpendicular height; a parallelogram's area is base × perpendicular height; and a trapezium's area is 1/2 × (sum of parallel sides) × perpendicular height. For a circle of radius r, rearranging small sectors into a near-rectangle shows that Area = πr² (commonly taking π ≈ 22/7). Combined or shaded figures are solved by splitting them into standard shapes or subtracting cut-out regions from the outer shape.",
+      "workedExamples": [
+        {
+          "problem": "A rectangular tea estate measures 250 m by 160 m. Calculate its area in square metres and in hectares.",
+          "steps": [
+            "Compute the area in square metres: Area = 250 m × 160 m = 40,000 m².",
+            "Convert square metres to hectares by dividing by 10,000: 40,000 ÷ 10,000 = 4 ha."
+          ],
+          "answer": "40,000 m² (4 ha)"
+        },
+        {
+          "problem": "Find the area of a trapezium whose parallel sides are 12 cm and 18 cm, with a perpendicular height of 8 cm.",
+          "steps": [
+            "Add the lengths of the two parallel sides: 12 cm + 18 cm = 30 cm.",
+            "Multiply half of that sum by the perpendicular height: 1/2 × 30 × 8 = 15 × 8 = 120 cm²."
+          ],
+          "answer": "120 cm²"
+        }
+      ],
+      "kenyanContext": "Kenyan land titles, county agricultural extension plots in Kericho and Trans Nzoia, and circular water-pan liners use hectares and square metres for planning harvests, fencing, and roofing.",
+      "guidedPractice": {
+        "title": "Paper Cut-Out Proofs for Quadrilaterals and Circles",
+        "instructions": "Cut out a paper parallelogram and slice a right triangle off one end to slide it to the opposite side, forming a rectangle. Repeat with a circle divided into 16 equal sectors arranged head-to-tail, and verify each area formula with a ruler.",
+        "expectedOutcome": "Learners visually explain why parallelogram area equals base × height and why circle area equals πr²."
+      },
+      "independentPractice": {
+        "title": "School Compound Land & Lawn Survey",
+        "instructions": "Sketch a rectangular school plot of 120 m by 100 m containing a circular flower lawn of radius 7 m. Convert the total plot area into hectares and calculate the area of the circular lawn using π = 22/7.",
+        "expectedOutcome": "Learners convert between m² and hectares accurately and decompose combined plane figures without formula mix-ups."
+      },
+      "keyTakeaways": [
+        "1 hectare (ha) = 10,000 m²; multiply by 10,000 to change ha to m² and divide by 10,000 to change m² to ha.",
+        "Always use the perpendicular height—never the slanted side—for triangles, parallelograms, and trapezia.",
+        "Area of a trapezium = 1/2 × (a + b) × h, where a and b are the parallel sides.",
+        "Area of a circle = πr², using π = 22/7 when the radius is a multiple of 7."
+      ],
+      "estimatedDurationMinutes": 20,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:31:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-3-3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q1",
+          "prompt": "A smallholding in Kiambu has an area of 3 hectares. What is this area expressed in square metres?",
+          "options": [
+            "300 m²",
+            "3,000 m²",
+            "30,000 m²",
+            "300,000 m²"
+          ],
+          "correctAnswer": "30,000 m²",
+          "explanation": "Since 1 hectare equals 10,000 m², multiplying 3 by 10,000 gives 30,000 m².",
+          "commonMisconception": "Confusing 1 hectare with 1,000 m² and writing 3,000 m²."
+        },
+        {
+          "id": "exp-g7-math-3-3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q2",
+          "prompt": "A triangular road-safety sign has a base of 14 cm and a perpendicular height of 9 cm. What is its area?",
+          "options": [
+            "23 cm²",
+            "46 cm²",
+            "63 cm²",
+            "126 cm²"
+          ],
+          "correctAnswer": "63 cm²",
+          "explanation": "Area of a triangle = 1/2 × base × height = 1/2 × 14 × 9 = 7 × 9 = 63 cm².",
+          "commonMisconception": "Forgetting to divide by 2 and reporting base × height = 126 cm²."
+        },
+        {
+          "id": "exp-g7-math-3-3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q3",
+          "prompt": "True or False: One hectare represents the area of a square field measuring 100 metres on each side, which equals 10,000 m².",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "A square with side 100 m has area 100 m × 100 m = 10,000 m², which is the exact definition of 1 hectare.",
+          "commonMisconception": "Thinking a hectare is 100 m² because 100 appears in the side length."
+        },
+        {
+          "id": "exp-g7-math-3-3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q4",
+          "prompt": "A parallelogram tile has a base of 12 cm and a perpendicular height of 7 cm. Its area is ________.",
+          "correctAnswer": "84 cm²",
+          "explanation": "Area of a parallelogram = base × perpendicular height = 12 cm × 7 cm = 84 cm².",
+          "commonMisconception": "Halving the product like a triangle and writing 42 cm²."
+        },
+        {
+          "id": "exp-g7-math-3-3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q5",
+          "prompt": "A garden bed shaped like a trapezium has parallel sides measuring 10 cm and 16 cm on a scale drawing, with a perpendicular height of 6 cm. Calculate the area of the scale drawing.",
+          "correctAnswer": "78 cm²",
+          "explanation": "Area of a trapezium = 1/2 × (10 + 16) × 6 = 1/2 × 26 × 6 = 13 × 6 = 78 cm².",
+          "commonMisconception": "Multiplying only one parallel side by the height or forgetting the 1/2 factor."
+        },
+        {
+          "id": "exp-g7-math-3-3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q6",
+          "prompt": "Match each area unit or plane figure on the left to its correct equivalent or formula on the right.",
+          "matchingPairs": [
+            {
+              "left": "1 hectare",
+              "right": "10,000 m²"
+            },
+            {
+              "left": "Area of triangle",
+              "right": "1/2 × base × height"
+            },
+            {
+              "left": "Area of circle",
+              "right": "πr²"
+            }
+          ],
+          "correctAnswer": "1 hectare -> 10,000 m²; Area of triangle -> 1/2 × base × height; Area of circle -> πr²",
+          "explanation": "1 hectare equals 10,000 m², a triangle's area is half base times perpendicular height, and a circle's area is πr².",
+          "commonMisconception": "Confusing circle area (πr²) with circumference (2πr)."
+        },
+        {
+          "id": "exp-g7-math-3-3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q7",
+          "prompt": "A circular woven coaster has a radius of 7 cm. Taking π = 22/7, calculate the area of the coaster.",
+          "options": [
+            "44 cm²",
+            "88 cm²",
+            "154 cm²",
+            "308 cm²"
+          ],
+          "correctAnswer": "154 cm²",
+          "explanation": "Area = πr² = (22/7) × 7 × 7 = 22 × 7 = 154 cm².",
+          "commonMisconception": "Computing the circumference 2πr = 44 cm instead of the area πr²."
+        },
+        {
+          "id": "exp-g7-math-3-3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q8",
+          "prompt": "A rectangular courtyard measures 14 m by 10 m. Inside it, an 8 m by 5 m rectangular section is reserved for a sandpit, and the remaining space is paved with cabro blocks. What area is paved?",
+          "options": [
+            "40 m²",
+            "100 m²",
+            "140 m²",
+            "180 m²"
+          ],
+          "correctAnswer": "100 m²",
+          "explanation": "Total courtyard area = 14 × 10 = 140 m². Sandpit area = 8 × 5 = 40 m². Paved area = 140 − 40 = 100 m².",
+          "commonMisconception": "Adding the two areas (140 + 40 = 180 m²) instead of subtracting the inner sandpit."
+        },
+        {
+          "id": "exp-g7-math-3-3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q9",
+          "prompt": "A maize demonstration plot in Eldoret covers 45,000 m². Express the size of this plot in hectares.",
+          "options": [
+            "0.45 ha",
+            "4.5 ha",
+            "45 ha",
+            "450 ha"
+          ],
+          "correctAnswer": "4.5 ha",
+          "explanation": "Divide square metres by 10,000 to convert to hectares: 45,000 ÷ 10,000 = 4.5 ha.",
+          "commonMisconception": "Dividing by 1,000 instead of 10,000, yielding 45 ha."
+        },
+        {
+          "id": "exp-g7-math-3-3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.3-LO1",
+          "oracleKey": "exp-g7-math-3-3-q10",
+          "prompt": "A town council plants grass over a circular roundabout lawn of radius 14 m. Using π = 22/7, what area of grass is planted?",
+          "options": [
+            "88 m²",
+            "308 m²",
+            "616 m²",
+            "1,232 m²"
+          ],
+          "correctAnswer": "616 m²",
+          "explanation": "Area = πr² = (22/7) × 14 × 14 = 22 × 2 × 14 = 616 m².",
+          "commonMisconception": "Using 2πr = 88 m or forgetting to square the radius (calculating 22/7 × 14 = 44)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-3-4",
+      "inventoryRecordId": "inv-grade-7-math-3_4-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "3.0 Measurements",
+      "subStrandCode": "3.4",
+      "subStrand": "Volume and Capacity",
+      "learningOutcome": "Identify the metre cube (m^3) as a unit of volume.",
+      "title": "Cubic Metres, Solid Volumes, and Liquid Capacity",
+      "introduction": "Understanding how much space a storage tank occupies and how many litres of water it holds is vital for households, farms, and schools. Connecting cubic centimetres, cubic metres, and litres empowers you to plan water storage and container sizes accurately.",
+      "explanation": "Volume measures the three-dimensional space a solid occupies, expressed in cubic centimetres (cm³) or cubic metres (m³). Because 1 m = 100 cm, a cube measuring 1 m along every edge equals 100 cm × 100 cm × 100 cm = 1,000,000 cm³. For standard solids, a cube of side s has Volume = s³, a cuboid has Volume = length × width × height, and a cylinder of radius r and height h has Volume = πr²h. Capacity measures how much liquid a container holds, typically in litres (L) or millilitres (mL). The key conversion bridges link volume and capacity directly: 1 litre = 1,000 cm³, and 1 m³ = 1,000 litres. Thus, multiplying any volume in cubic metres by 1,000 gives its full capacity in litres.",
+      "workedExamples": [
+        {
+          "problem": "A rectangular carton measures 10 cm long, 6 cm wide, and 5 cm high. Find its volume in cm³ and its capacity in litres if sealed.",
+          "steps": [
+            "Multiply length × width × height: 10 cm × 6 cm × 5 cm = 300 cm³.",
+            "Divide by 1,000 to convert cm³ to litres: 300 ÷ 1,000 = 0.3 litres."
+          ],
+          "answer": "300 cm³ (0.3 litres)"
+        },
+        {
+          "problem": "A cylindrical drum has a radius of 7 cm and a height of 10 cm. Taking π = 22/7, find its volume.",
+          "steps": [
+            "Calculate the circular base area: πr² = (22/7) × 7 × 7 = 154 cm².",
+            "Multiply the base area by the height: 154 cm² × 10 cm = 1,540 cm³."
+          ],
+          "answer": "1,540 cm³"
+        }
+      ],
+      "kenyanContext": "Kenyan homesteads, schools, and dispensaries harvest roof rainwater into plastic and masonry tanks measured in cubic metres and distribute it in 20-litre jerrycans, while milk and juice cartons list capacity in millilitres and litres.",
+      "guidedPractice": {
+        "title": "Constructing a 1-Metre Cube Frame & Capacity Check",
+        "instructions": "Use twelve 1-metre sticks or rolled newspaper rods to assemble a 1 m × 1 m × 1 m cube skeleton in class. Estimate how many 1-litre milk packets would fit inside, then check packaged beverage cartons to compare cm³ and mL.",
+        "expectedOutcome": "Learners appreciate the physical size of 1 m³ and link 1 m³ = 1,000 litres and 1,000 cm³ = 1 litre."
+      },
+      "independentPractice": {
+        "title": "School Rainwater Tank Capacity Audit",
+        "instructions": "Given a cuboid rainwater tank measuring 2.5 m by 2 m by 1.8 m, compute its volume in m³, convert that volume to litres, and determine how many 10-litre buckets it would fill.",
+        "expectedOutcome": "Learners fluently convert m³ to litres and solve multi-step capacity distribution problems."
+      },
+      "keyTakeaways": [
+        "1 m³ = 1,000,000 cm³ because 100 × 100 × 100 = 1,000,000.",
+        "1 litre = 1,000 cm³, and 1 m³ = 1,000 litres.",
+        "Cube volume = s³; cuboid volume = l × w × h; cylinder volume = πr²h.",
+        "To find a missing dimension of a cuboid, divide its volume by the product of the other two dimensions."
+      ],
+      "estimatedDurationMinutes": 20,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:31:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-3-4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q1",
+          "prompt": "How many cubic centimetres (cm³) make 1 cubic metre (1 m³)?",
+          "options": [
+            "1,000 cm³",
+            "10,000 cm³",
+            "100,000 cm³",
+            "1,000,000 cm³"
+          ],
+          "correctAnswer": "1,000,000 cm³",
+          "explanation": "Since 1 m = 100 cm, a cube of side 1 m has volume 100 cm × 100 cm × 100 cm = 1,000,000 cm³.",
+          "commonMisconception": "Multiplying 100 by 3 (300) or using area conversion (10,000) instead of cubing 100."
+        },
+        {
+          "id": "exp-g7-math-3-4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q2",
+          "prompt": "A cuboid soap box measures 8 cm long, 5 cm wide, and 4 cm high. What is its volume?",
+          "options": [
+            "17 cm³",
+            "80 cm³",
+            "160 cm³",
+            "320 cm³"
+          ],
+          "correctAnswer": "160 cm³",
+          "explanation": "Volume of a cuboid = length × width × height = 8 × 5 × 4 = 160 cm³.",
+          "commonMisconception": "Adding the dimensions (8 + 5 + 4 = 17) instead of multiplying them."
+        },
+        {
+          "id": "exp-g7-math-3-4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q3",
+          "prompt": "True or False: A volume of 1 cubic metre (1 m³) holds 1,000 litres of water, and 1 litre is equal to 1,000 cm³.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "1 m³ = 1,000,000 cm³ and 1 litre = 1,000 cm³, so 1,000,000 ÷ 1,000 = 1,000 litres per cubic metre.",
+          "commonMisconception": "Thinking 1 m³ equals 100 litres or 1,000,000 litres."
+        },
+        {
+          "id": "exp-g7-math-3-4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q4",
+          "prompt": "A wooden cube used for classroom modelling has an edge length of 6 cm. Its volume is ________.",
+          "correctAnswer": "216 cm³",
+          "explanation": "Volume of a cube = s³ = 6 × 6 × 6 = 216 cm³.",
+          "commonMisconception": "Computing 6 × 3 = 18 or surface area 6 × 6 = 36 instead of 6³."
+        },
+        {
+          "id": "exp-g7-math-3-4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q5",
+          "prompt": "A cylindrical tin of cooking oil has a radius of 7 cm and a height of 12 cm. Taking π = 22/7, calculate its volume.",
+          "correctAnswer": "1,848 cm³",
+          "explanation": "Volume = πr²h = (22/7) × 7 × 7 × 12 = 154 × 12 = 1,848 cm³.",
+          "commonMisconception": "Using 2πrh (curved surface area = 528) instead of πr²h."
+        },
+        {
+          "id": "exp-g7-math-3-4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q6",
+          "prompt": "Match each volume unit or formula on the left to its correct equivalent on the right.",
+          "matchingPairs": [
+            {
+              "left": "1 m³",
+              "right": "1,000 litres"
+            },
+            {
+              "left": "1 litre",
+              "right": "1,000 cm³"
+            },
+            {
+              "left": "Cube volume",
+              "right": "s³"
+            }
+          ],
+          "correctAnswer": "1 m³ -> 1,000 litres; 1 litre -> 1,000 cm³; Cube volume -> s³",
+          "explanation": "1 m³ holds 1,000 litres, 1 litre occupies 1,000 cm³, and a cube's volume is side cubed (s³).",
+          "commonMisconception": "Swapping the conversions for 1 m³ and 1 litre or writing s² for cube volume."
+        },
+        {
+          "id": "exp-g7-math-3-4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q7",
+          "prompt": "A rectangular masonry water tank measures 4 m long, 3 m wide, and 2 m deep. How many litres of water does it hold when filled to the brim?",
+          "options": [
+            "24 litres",
+            "2,400 litres",
+            "24,000 litres",
+            "240,000 litres"
+          ],
+          "correctAnswer": "24,000 litres",
+          "explanation": "Volume = 4 × 3 × 2 = 24 m³. Since 1 m³ = 1,000 litres, capacity = 24 × 1,000 = 24,000 litres.",
+          "commonMisconception": "Stopping at 24 m³ or multiplying by 100 instead of 1,000."
+        },
+        {
+          "id": "exp-g7-math-3-4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q8",
+          "prompt": "A rectangular lunchbox has a volume of 450 cm³, a length of 9 cm, and a width of 5 cm. What is the height of the lunchbox?",
+          "options": [
+            "5 cm",
+            "9 cm",
+            "10 cm",
+            "45 cm"
+          ],
+          "correctAnswer": "10 cm",
+          "explanation": "Height = Volume ÷ (length × width) = 450 ÷ (9 × 5) = 450 ÷ 45 = 10 cm.",
+          "commonMisconception": "Dividing 450 by 9 only (getting 50) and forgetting to also divide by the width 5."
+        },
+        {
+          "id": "exp-g7-math-3-4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q9",
+          "prompt": "A farmer's storage tank has an internal volume of 3.5 m³. How many litres of water can this tank store?",
+          "options": [
+            "35 litres",
+            "350 litres",
+            "3,500 litres",
+            "35,000 litres"
+          ],
+          "correctAnswer": "3,500 litres",
+          "explanation": "Multiply cubic metres by 1,000: 3.5 × 1,000 = 3,500 litres.",
+          "commonMisconception": "Moving the decimal point two places instead of three when multiplying by 1,000."
+        },
+        {
+          "id": "exp-g7-math-3-4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.4-LO1",
+          "oracleKey": "exp-g7-math-3-4-q10",
+          "prompt": "A community water kiosk stores rainwater in a rectangular tank measuring 3 m long, 2 m wide, and 1.5 m high. When full, how many 20-litre jerrycans can be filled completely from the tank?",
+          "options": [
+            "45 jerrycans",
+            "180 jerrycans",
+            "450 jerrycans",
+            "900 jerrycans"
+          ],
+          "correctAnswer": "450 jerrycans",
+          "explanation": "Volume = 3 × 2 × 1.5 = 9 m³, which equals 9 × 1,000 = 9,000 litres. Dividing by 20 litres per jerrycan gives 9,000 ÷ 20 = 450 jerrycans.",
+          "commonMisconception": "Forgetting to convert 9 m³ into 9,000 litres before dividing by 20."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-3-5",
+      "inventoryRecordId": "inv-grade-7-math-3_5-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "3.0 Measurements",
+      "subStrandCode": "3.5",
+      "subStrand": "Time, Distance, and Speed",
+      "learningOutcome": "Identify units of time.",
+      "title": "Time Conversions, Speed, Distance, and Journey Calculations",
+      "introduction": "Whether timing a school athletics race, reading a bus timetable, or respecting highway speed limits, connecting time, distance, and speed helps you plan journeys safely and accurately.",
+      "explanation": "Time is measured in seconds, minutes, and hours, where 1 minute = 60 seconds and 1 hour = 60 minutes. Always convert mixed times such as hours and minutes consistently before computing. Speed measures how much distance is covered per unit of time: Speed = Distance ÷ Time. Rearranging this relationship gives Distance = Speed × Time and Time = Distance ÷ Speed. In Kenya, highway speed signs use kilometres per hour (km/h), while athletics and physics measurements often use metres per second (m/s). Because 1 km = 1,000 m and 1 hour = 3,600 s, 1,000 / 3,600 simplifies to 5/18: multiply km/h by 5/18 to get m/s, and multiply m/s by 18/5 to get km/h. Average speed over a multi-part trip equals Total Distance divided by Total Time.",
+      "workedExamples": [
+        {
+          "problem": "A school bus travels 180 km from Nairobi to Nakuru in 3 hours. Find its average speed in km/h and convert that speed to m/s (to the nearest whole number or exact fraction).",
+          "steps": [
+            "Divide distance by time: Speed = 180 km ÷ 3 h = 60 km/h.",
+            "Multiply by 5/18 to convert to m/s: 60 × (5/18) = 300 / 18 = 16 2/3 m/s."
+          ],
+          "answer": "60 km/h (16 2/3 m/s)"
+        },
+        {
+          "problem": "An express bus leaves Kisumu at 7:40 a.m. and travels for 4 hours 35 minutes. At what time does it arrive?",
+          "steps": [
+            "Add 4 hours to 7:40 a.m. to reach 11:40 a.m.",
+            "Add 35 minutes to 11:40 a.m.: 20 minutes reaches 12:00 noon, and the remaining 15 minutes gives 12:15 p.m."
+          ],
+          "answer": "12:15 p.m."
+        }
+      ],
+      "kenyanContext": "Kenyan Standard Gauge Railway (SGR) timetables, highway speed limits (such as 50 km/h near schools and 80 km/h for PSVs), and national 100 m track sprints rely on precise time and speed conversions.",
+      "guidedPractice": {
+        "title": "Track Speed & Road-Sign Conversion Lab",
+        "instructions": "Time a partner walking or jogging a measured 50-metre strip on the school field using a stopwatch. Compute the speed in m/s, then convert it to km/h and compare with Kenyan road speed limits.",
+        "expectedOutcome": "Learners measure time accurately, compute Speed = Distance ÷ Time, and convert between m/s and km/h."
+      },
+      "independentPractice": {
+        "title": "Two-Stage Journey Timetable Challenge",
+        "instructions": "Plan a hypothetical bus trip with two legs—90 km in 1.5 hours followed by 150 km in 2.5 hours—and calculate both the arrival time from an 8:00 a.m. departure and the overall average speed.",
+        "expectedOutcome": "Learners correctly compute total distance divided by total time instead of averaging two speeds."
+      },
+      "keyTakeaways": [
+        "1 hour = 60 minutes = 3,600 seconds.",
+        "Speed = Distance ÷ Time; Distance = Speed × Time; Time = Distance ÷ Speed.",
+        "To convert km/h to m/s, multiply by 5/18; to convert m/s to km/h, multiply by 18/5.",
+        "Overall average speed = Total Distance ÷ Total Time."
+      ],
+      "estimatedDurationMinutes": 20,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:31:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-3-5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q1",
+          "prompt": "A science documentary lasts 3 hours and 25 minutes. How many minutes long is the documentary in total?",
+          "options": [
+            "185 minutes",
+            "205 minutes",
+            "225 minutes",
+            "325 minutes"
+          ],
+          "correctAnswer": "205 minutes",
+          "explanation": "Convert 3 hours to minutes (3 × 60 = 180 minutes) and add 25 minutes: 180 + 25 = 205 minutes.",
+          "commonMisconception": "Treating 1 hour as 100 minutes and writing 325 minutes."
+        },
+        {
+          "id": "exp-g7-math-3-5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q2",
+          "prompt": "A commuter coach covers a distance of 240 km in 4 hours. What is its average speed?",
+          "options": [
+            "40 km/h",
+            "50 km/h",
+            "60 km/h",
+            "80 km/h"
+          ],
+          "correctAnswer": "60 km/h",
+          "explanation": "Speed = Distance ÷ Time = 240 km ÷ 4 hours = 60 km/h.",
+          "commonMisconception": "Multiplying 240 by 4 or misdividing 240 by 4 as 80."
+        },
+        {
+          "id": "exp-g7-math-3-5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q3",
+          "prompt": "True or False: To convert a speed given in kilometres per hour (km/h) into metres per second (m/s), you multiply by 18/5.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "To convert km/h to m/s, multiply by 5/18 (since 1,000 / 3,600 = 5/18); multiplying by 18/5 converts m/s to km/h.",
+          "commonMisconception": "Reversing the conversion factor between km/h → m/s (5/18) and m/s → km/h (18/5)."
+        },
+        {
+          "id": "exp-g7-math-3-5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q4",
+          "prompt": "A bus travels at 72 km/h along the highway. Expressed in metres per second, this speed is ________.",
+          "correctAnswer": "20 m/s",
+          "explanation": "Multiply by 5/18: 72 × (5/18) = 4 × 5 = 20 m/s.",
+          "commonMisconception": "Dividing 72 by 5/18 instead of multiplying, or multiplying by 18/5."
+        },
+        {
+          "id": "exp-g7-math-3-5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q5",
+          "prompt": "A cyclist rides at a steady speed of 15 m/s during a road race. Convert this speed into km/h.",
+          "correctAnswer": "54 km/h",
+          "explanation": "Multiply by 18/5: 15 × (18/5) = 3 × 18 = 54 km/h.",
+          "commonMisconception": "Multiplying 15 by 5/18 or multiplying 15 by 3.6 incorrectly as 45 km/h."
+        },
+        {
+          "id": "exp-g7-math-3-5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q6",
+          "prompt": "Match each motion quantity on the left with its correct formula on the right.",
+          "matchingPairs": [
+            {
+              "left": "Speed",
+              "right": "Distance ÷ Time"
+            },
+            {
+              "left": "Distance",
+              "right": "Speed × Time"
+            },
+            {
+              "left": "Time",
+              "right": "Distance ÷ Speed"
+            }
+          ],
+          "correctAnswer": "Speed -> Distance ÷ Time; Distance -> Speed × Time; Time -> Distance ÷ Speed",
+          "explanation": "Using the D-S-T triangle, Speed = Distance ÷ Time, Distance = Speed × Time, and Time = Distance ÷ Speed.",
+          "commonMisconception": "Thinking Time equals Speed ÷ Distance instead of Distance ÷ Speed."
+        },
+        {
+          "id": "exp-g7-math-3-5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q7",
+          "prompt": "A parcel van drives at an average speed of 80 km/h for 3.5 hours without stopping. What total distance does it cover?",
+          "options": [
+            "240 km",
+            "260 km",
+            "280 km",
+            "320 km"
+          ],
+          "correctAnswer": "280 km",
+          "explanation": "Distance = Speed × Time = 80 km/h × 3.5 h = 280 km.",
+          "commonMisconception": "Multiplying 80 × 3 = 240 and forgetting the extra 0.5 hour (40 km)."
+        },
+        {
+          "id": "exp-g7-math-3-5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q8",
+          "prompt": "A delivery truck must travel 315 km to Mombasa at a steady speed of 70 km/h. How many hours will the trip take?",
+          "options": [
+            "4 hours",
+            "4.25 hours",
+            "4.5 hours",
+            "5 hours"
+          ],
+          "correctAnswer": "4.5 hours",
+          "explanation": "Time = Distance ÷ Speed = 315 ÷ 70 = 4.5 hours (4 hours 30 minutes).",
+          "commonMisconception": "Treating the remainder 35 km as 0.35 hours instead of 35/70 = 0.5 hours."
+        },
+        {
+          "id": "exp-g7-math-3-5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q9",
+          "prompt": "A passenger train departs from the station at 8:15 a.m. and travels for 3 hours and 30 minutes. At what time does the train reach its destination?",
+          "options": [
+            "11:35 a.m.",
+            "11:45 a.m.",
+            "12:15 p.m.",
+            "12:45 p.m."
+          ],
+          "correctAnswer": "11:45 a.m.",
+          "explanation": "Adding 3 hours to 8:15 a.m. gives 11:15 a.m., and adding 30 minutes gives 11:45 a.m.",
+          "commonMisconception": "Counting 8:15 + 3 hours as 12:15 or misadding minutes past the hour."
+        },
+        {
+          "id": "exp-g7-math-3-5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.5-LO1",
+          "oracleKey": "exp-g7-math-3-5-q10",
+          "prompt": "On a two-part road trip, a motorist drives 120 km in 2 hours along a steep climb and then 180 km in 3 hours on a flat highway. What is the motorist's average speed for the entire journey?",
+          "options": [
+            "50 km/h",
+            "60 km/h",
+            "65 km/h",
+            "75 km/h"
+          ],
+          "correctAnswer": "60 km/h",
+          "explanation": "Total distance = 120 + 180 = 300 km; Total time = 2 + 3 = 5 hours. Average speed = 300 ÷ 5 = 60 km/h.",
+          "commonMisconception": "Adding only the two distances and dividing by 2 instead of dividing total distance by total time."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-3-6",
+      "inventoryRecordId": "inv-grade-7-math-3_6-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "3.0 Measurements",
+      "subStrandCode": "3.6",
+      "subStrand": "Temperature",
+      "learningOutcome": "Describe immediate environmental temperature as warm, hot, or cold.",
+      "title": "Temperature Scales, Celsius–Kelvin Conversions, and Weather Tracking",
+      "introduction": "Temperature tells us how hot or cold our surroundings are—from chilly highland mornings in Limuru to hot afternoons in Turkana. Measuring temperature accurately in degrees Celsius and Kelvin is essential for weather tracking, health, and science.",
+      "explanation": "Everyday environmental temperature can be described qualitatively as cold, cool, warm, or hot, and measured precisely with a thermometer. Two scientific scales are used in Junior School Mathematics: degrees Celsius (°C) and Kelvin (K). On the Celsius scale, pure ice melts at 0 °C, normal human body temperature is 37 °C, and water boils at 100 °C at sea level. On the Kelvin (absolute) scale, 0 °C corresponds to 273 K. Because the size of one degree Celsius equals the size of one Kelvin, converting between the scales is simple addition or subtraction: K = °C + 273, and °C = K − 273. Notice also that temperature rises and drops are the same number of units on both scales.",
+      "workedExamples": [
+        {
+          "problem": "A clinical thermometer reads normal body temperature as 37 °C. Express this temperature in Kelvin.",
+          "steps": [
+            "Write the conversion rule from Celsius to Kelvin: K = °C + 273.",
+            "Add 273 to 37: 37 + 273 = 310 K."
+          ],
+          "answer": "310 K"
+        },
+        {
+          "problem": "A cold-room monitor reads 268 K. Convert this temperature to degrees Celsius.",
+          "steps": [
+            "Write the conversion rule from Kelvin to Celsius: °C = K − 273.",
+            "Subtract 273 from 268: 268 − 273 = −5 °C."
+          ],
+          "answer": "-5 °C"
+        }
+      ],
+      "kenyanContext": "Kenya's diverse climates—cool highland nights in Nyeri and Nyahururu, mild days in Nairobi, and high afternoon temperatures in Garissa and Lodwar—alongside cold-chain vaccine storage and school weather stations make temperature measurement practical every day.",
+      "guidedPractice": {
+        "title": "School Weather Station Readings & Scale Conversion",
+        "instructions": "Read a Celsius thermometer safely in the shade at morning break and at midday. Record both temperatures in °C, convert each reading to Kelvin by adding 273, and describe how the weather felt.",
+        "expectedOutcome": "Learners read thermometers accurately without touching the bulb and convert reliably between °C and K."
+      },
+      "independentPractice": {
+        "title": "Regional Temperature Range Comparison",
+        "instructions": "Compare a morning temperature of 12 °C in Limuru with an afternoon reading of 309 K in Mombasa. Convert both to the same scale and find the difference between them.",
+        "expectedOutcome": "Learners convert Kelvin and Celsius into a common unit before computing temperature differences."
+      },
+      "keyTakeaways": [
+        "Use K = °C + 273 to convert degrees Celsius to Kelvin.",
+        "Use °C = K − 273 to convert Kelvin to degrees Celsius.",
+        "Key benchmarks: 0 °C = 273 K (freezing), 37 °C = 310 K (body temperature), 100 °C = 373 K (boiling).",
+        "A temperature change of 1 °C is identical in size to a change of 1 K."
+      ],
+      "estimatedDurationMinutes": 16,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:31:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-3-6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q1",
+          "prompt": "Room temperature in a Nairobi classroom is measured at 25 °C. What is this temperature in Kelvin?",
+          "options": [
+            "248 K",
+            "273 K",
+            "298 K",
+            "308 K"
+          ],
+          "correctAnswer": "298 K",
+          "explanation": "Add 273 to the Celsius reading: 25 + 273 = 298 K.",
+          "commonMisconception": "Subtracting 25 from 273 (getting 248 K) instead of adding."
+        },
+        {
+          "id": "exp-g7-math-3-6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q2",
+          "prompt": "A science laboratory sensor records an air temperature of 300 K. Express this reading in degrees Celsius (°C).",
+          "options": [
+            "17 °C",
+            "27 °C",
+            "37 °C",
+            "573 °C"
+          ],
+          "correctAnswer": "27 °C",
+          "explanation": "Subtract 273 from the Kelvin reading: 300 − 273 = 27 °C.",
+          "commonMisconception": "Adding 273 instead of subtracting (getting 573 °C) or miscalculating 300 − 273 as 37."
+        },
+        {
+          "id": "exp-g7-math-3-6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q3",
+          "prompt": "True or False: To convert a temperature from degrees Celsius (°C) to Kelvin (K), you add 273 to the Celsius value.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The Kelvin scale begins at 273 K for 0 °C, so K = °C + 273.",
+          "commonMisconception": "Thinking you should subtract 273 when moving from Celsius to Kelvin."
+        },
+        {
+          "id": "exp-g7-math-3-6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q4",
+          "prompt": "Pure water boils at 100 °C at standard sea-level pressure. On the Kelvin scale, this boiling point is ________.",
+          "correctAnswer": "373 K",
+          "explanation": "K = 100 + 273 = 373 K.",
+          "commonMisconception": "Confusing freezing point (273 K) with boiling point (373 K)."
+        },
+        {
+          "id": "exp-g7-math-3-6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q5",
+          "prompt": "Outside in Garissa the afternoon temperature is 32 °C, while inside a cooled storage office it is 14 °C. Calculate the difference in temperature between outside and inside.",
+          "correctAnswer": "18 °C",
+          "explanation": "Subtract the lower temperature from the higher temperature: 32 °C − 14 °C = 18 °C.",
+          "commonMisconception": "Adding 32 + 14 = 46 °C instead of finding the difference."
+        },
+        {
+          "id": "exp-g7-math-3-6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q6",
+          "prompt": "Match each Celsius benchmark on the left to its exact Kelvin equivalent on the right.",
+          "matchingPairs": [
+            {
+              "left": "0 °C",
+              "right": "273 K"
+            },
+            {
+              "left": "37 °C",
+              "right": "310 K"
+            },
+            {
+              "left": "100 °C",
+              "right": "373 K"
+            }
+          ],
+          "correctAnswer": "0 °C -> 273 K; 37 °C -> 310 K; 100 °C -> 373 K",
+          "explanation": "Adding 273 to 0, 37, and 100 gives 273 K, 310 K, and 373 K respectively.",
+          "commonMisconception": "Adding 273 incorrectly to 37 to get 300 K instead of 310 K."
+        },
+        {
+          "id": "exp-g7-math-3-6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q7",
+          "prompt": "At 6:00 a.m. in Eldoret, the thermometer reads 19 °C. By noon, the temperature has risen by 9 °C. What is the noon temperature?",
+          "options": [
+            "10 °C",
+            "26 °C",
+            "28 °C",
+            "29 °C"
+          ],
+          "correctAnswer": "28 °C",
+          "explanation": "Adding a 9 °C rise to 19 °C gives 19 + 9 = 28 °C.",
+          "commonMisconception": "Subtracting 9 instead of adding, or miscounting 19 + 9 as 29."
+        },
+        {
+          "id": "exp-g7-math-3-6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q8",
+          "prompt": "During a science heating investigation, a beaker of water warms from 285 K to 315 K. By how many degrees Celsius did the water temperature increase?",
+          "options": [
+            "15 °C",
+            "30 °C",
+            "42 °C",
+            "303 °C"
+          ],
+          "correctAnswer": "30 °C",
+          "explanation": "Since 1 K change equals 1 °C change, the rise is 315 − 285 = 30 °C (from 12 °C to 42 °C).",
+          "commonMisconception": "Converting only 315 K to 42 °C and reporting 42 °C as the increase, or subtracting 273 from 30."
+        },
+        {
+          "id": "exp-g7-math-3-6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q9",
+          "prompt": "A vaccine cold-storage freezer starts at −4 °C and rises by 12 °C while a technician services the door seal. What temperature does the freezer reach?",
+          "options": [
+            "-16 °C",
+            "4 °C",
+            "8 °C",
+            "16 °C"
+          ],
+          "correctAnswer": "8 °C",
+          "explanation": "Starting at −4 °C and adding +12 °C passes 0 °C after 4 °C and continues 8 °C above zero to reach 8 °C.",
+          "commonMisconception": "Adding 4 + 12 = 16 °C and ignoring the negative sign on −4 °C."
+        },
+        {
+          "id": "exp-g7-math-3-6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.6-LO1",
+          "oracleKey": "exp-g7-math-3-6-q10",
+          "prompt": "A digital weather station in Lodwar logs a peak afternoon reading of 308 K. Convert this reading to degrees Celsius for the local radio bulletin.",
+          "options": [
+            "25 °C",
+            "35 °C",
+            "45 °C",
+            "581 °C"
+          ],
+          "correctAnswer": "35 °C",
+          "explanation": "°C = K − 273 = 308 − 273 = 35 °C.",
+          "commonMisconception": "Adding 273 to 308 instead of subtracting, or borrowing incorrectly to get 45 °C."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-4-2",
+      "inventoryRecordId": "inv-grade-7-math-4_2-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "4.0 Geometry",
+      "subStrandCode": "4.2",
+      "subStrand": "Geometrical Constructions",
+      "learningOutcome": "Measure different angles.",
+      "title": "Bisecting Lines and Constructing Special Angles with Compasses",
+      "introduction": "Architects, carpenters, and engineers draw exact right angles, hexagons, and roof trusses using nothing more than a straightedge and a pair of compasses. Learning how to bisect segments and construct special angles builds precision and geometric insight.",
+      "explanation": "A geometric construction uses only an unmarked ruler (straightedge) and a pair of compasses—never guessing by eye. To construct the perpendicular bisector of a line segment AB, open the compasses wider than half of AB, draw intersecting arcs above and below AB from both A and B, and join the intersections; this line meets AB at 90° and cuts it into two equal halves. Keeping the same compass radius from two points on a ray constructs an equilateral triangle, giving a 60° angle. Bisecting an angle splits it into two equal parts: bisecting 60° produces 30°, and bisecting 30° produces 15°. Likewise, constructing a perpendicular at a point gives 90°, bisecting 90° gives 45°, and combining adjacent constructed angles creates 75° (60° + 15°), 120° (180° − 60°), and 135° (90° + 45°).",
+      "workedExamples": [
+        {
+          "problem": "Explain how to construct a 30° angle using only a ruler and a pair of compasses.",
+          "steps": [
+            "Draw a ray OA, place the compass point at O, and draw an arc crossing OA at P.",
+            "Without changing the compass width, place the point at P and draw an arc cutting the first arc at Q; joining OQ forms a 60° angle.",
+            "Bisect angle POQ by drawing equal-radius arcs from P and Q to meet at R, then draw ray OR so angle POR = 60° ÷ 2 = 30°."
+          ],
+          "answer": "30°"
+        },
+        {
+          "problem": "How can you construct an angle of 135° using compasses and a straightedge?",
+          "steps": [
+            "Draw a straight line passing through point O (180° total) and construct a perpendicular ray OB so it forms 90° on both sides.",
+            "Bisect one of the 90° angles to obtain a 45° ray inside that quadrant.",
+            "Measure the angle from the opposite straight-line ray through the 90° quadrant plus the adjacent 45°: 90° + 45° = 135°."
+          ],
+          "answer": "135°"
+        }
+      ],
+      "kenyanContext": "Kenyan fundis framing pitched roofs, artisans laying octagonal paving patterns, and technical drawing students in Junior School use perpendicular bisectors and 30°–60°–90° constructions to keep structures symmetrical and square.",
+      "guidedPractice": {
+        "title": "Compass-Only Special Angle Workshop",
+        "instructions": "Using a sharp pencil, ruler, and pair of compasses, construct 60°, bisect it to get 30°, and construct 90° and bisect it to get 45°. Check each finished angle with a protractor to confirm it is within 1° of the target.",
+        "expectedOutcome": "Learners leave clean construction arcs visible and accurately bisect 60° and 90° angles."
+      },
+      "independentPractice": {
+        "title": "Constructing 75° and 120° Without a Protractor",
+        "instructions": "On a blank page, draw a 10 cm line segment, construct its perpendicular bisector to locate the 5 cm midpoint, and then construct both a 120° angle and a 75° angle (60° + 15°) using compass arcs.",
+        "expectedOutcome": "Learners combine special angles by bisection and addition and verify midpoints on bisected segments."
+      },
+      "keyTakeaways": [
+        "Every equilateral triangle construction gives 60° without needing a protractor.",
+        "Bisecting an angle divides it into two equal angles (60° → 30°, 90° → 45°, 120° → 60°).",
+        "Combining constructed angles gives multiples of 15° and 7.5°, such as 75° = 60° + 15° and 135° = 90° + 45°.",
+        "A perpendicular bisector cuts a line segment into two equal halves at a 90° right angle."
+      ],
+      "estimatedDurationMinutes": 20,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:31:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-4-2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q1",
+          "prompt": "A learner constructs a 60° angle with a pair of compasses and then bisects it. What is the size of each resulting angle?",
+          "options": [
+            "15°",
+            "30°",
+            "45°",
+            "120°"
+          ],
+          "correctAnswer": "30°",
+          "explanation": "Bisecting an angle divides it into two equal parts, so 60° ÷ 2 = 30°.",
+          "commonMisconception": "Thinking bisecting means doubling (120°) or subtracting 15° (45°)."
+        },
+        {
+          "id": "exp-g7-math-4-2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q2",
+          "prompt": "If a 90° right angle is bisected using a ruler and compasses, what angle does each half measure?",
+          "options": [
+            "30°",
+            "40°",
+            "45°",
+            "60°"
+          ],
+          "correctAnswer": "45°",
+          "explanation": "Dividing a 90° right angle into two equal halves yields 90° ÷ 2 = 45°.",
+          "commonMisconception": "Misdividing 90 by 2 as 40° instead of 45°."
+        },
+        {
+          "id": "exp-g7-math-4-2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q3",
+          "prompt": "True or False: Keeping the same compass radius to mark an arc across a base arc constructs a 60° angle without using a protractor.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Equal radii from two endpoints form an equilateral triangle whose three equal sides guarantee a 60° interior angle.",
+          "commonMisconception": "Assuming compasses alone can only draw circles and cannot produce exact 60° angles."
+        },
+        {
+          "id": "exp-g7-math-4-2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q4",
+          "prompt": "When an obtuse angle of 120° is bisected accurately, each of the two equal angles measures ________.",
+          "correctAnswer": "60°",
+          "explanation": "Bisecting 120° cuts it into two equal angles of 120° ÷ 2 = 60°.",
+          "commonMisconception": "Confusing 120° with a straight angle (180°) and answering 90°."
+        },
+        {
+          "id": "exp-g7-math-4-2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q5",
+          "prompt": "A technical drawing student constructs a 60° angle and builds an adjacent 30° angle right next to it by bisecting the neighbouring 60° sector. What total angle is formed?",
+          "correctAnswer": "90°",
+          "explanation": "Adding the two adjacent angles gives 60° + 30° = 90° (a right angle).",
+          "commonMisconception": "Adding 60° + 60° = 120° instead of using the bisected 30° angle."
+        },
+        {
+          "id": "exp-g7-math-4-2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q6",
+          "prompt": "Match each geometric construction action on the left to the angle size it produces on the right.",
+          "matchingPairs": [
+            {
+              "left": "Equilateral triangle angle",
+              "right": "60°"
+            },
+            {
+              "left": "Bisect 60°",
+              "right": "30°"
+            },
+            {
+              "left": "Bisect 90°",
+              "right": "45°"
+            }
+          ],
+          "correctAnswer": "Equilateral triangle angle -> 60°; Bisect 60° -> 30°; Bisect 90° -> 45°",
+          "explanation": "Each equilateral triangle corner measures 60°, half of 60° is 30°, and half of 90° is 45°.",
+          "commonMisconception": "Mixing up 30° and 45° when matching bisections of 60° and 90°."
+        },
+        {
+          "id": "exp-g7-math-4-2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q7",
+          "prompt": "On a straight line measuring 180°, a learner constructs a 60° angle on one side of a point. What is the measure of the remaining angle on the other side of the ray?",
+          "options": [
+            "30°",
+            "90°",
+            "120°",
+            "240°"
+          ],
+          "correctAnswer": "120°",
+          "explanation": "Angles on a straight line sum to 180°, so the remaining angle is 180° − 60° = 120°.",
+          "commonMisconception": "Subtracting 60° from 90° (getting 30°) instead of from 180°."
+        },
+        {
+          "id": "exp-g7-math-4-2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q8",
+          "prompt": "To construct an acute angle without a protractor, Amina draws a 60° angle and adds an adjacent 15° angle made by bisecting a 30° sector. What total angle does Amina construct?",
+          "options": [
+            "65°",
+            "75°",
+            "85°",
+            "90°"
+          ],
+          "correctAnswer": "75°",
+          "explanation": "Combining the 60° angle and the adjacent 15° angle produces 60° + 15° = 75°.",
+          "commonMisconception": "Adding 60° + 30° = 90° before completing the final bisection to 15°."
+        },
+        {
+          "id": "exp-g7-math-4-2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q9",
+          "prompt": "Using compasses and a ruler, Brian constructs a 90° perpendicular angle and then adds an adjacent 45° angle (by bisecting the neighbouring 90° quadrant). What obtuse angle does he form?",
+          "options": [
+            "105°",
+            "120°",
+            "135°",
+            "150°"
+          ],
+          "correctAnswer": "135°",
+          "explanation": "Adding the 90° right angle and the adjacent 45° angle gives 90° + 45° = 135°.",
+          "commonMisconception": "Confusing 90° + 45° with 120° or subtracting 45° from 90°."
+        },
+        {
+          "id": "exp-g7-math-4-2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-4.2-LO1",
+          "oracleKey": "exp-g7-math-4-2-q10",
+          "prompt": "A carpenter draws a 12 cm line segment AB on a timber board and constructs its perpendicular bisector using a pair of compasses. How far is the bisector's intersection point from endpoint A?",
+          "options": [
+            "3 cm",
+            "4 cm",
+            "6 cm",
+            "12 cm"
+          ],
+          "correctAnswer": "6 cm",
+          "explanation": "A perpendicular bisector passes through the exact midpoint of the segment, so the distance from A is 12 cm ÷ 2 = 6 cm.",
+          "commonMisconception": "Dividing by 4 (3 cm) or thinking the perpendicular bisector does not cut the segment in half."
+        }
+      ]
+    }
+  ]
+}

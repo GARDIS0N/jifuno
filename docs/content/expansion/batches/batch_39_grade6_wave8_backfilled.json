@@ -1,0 +1,1136 @@
+{
+  "batchId": "batch-39-grade6-wave8-backfilled",
+  "batchTitle": "Batch 39: Grade 6 Wave 8 Core & Expansion (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:35:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u8",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u8",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement, Travel and Financial Literacy",
+      "subStrandCode": "substrand-g6-math-u8",
+      "subStrand": "Time, 24-Hour Clock, Speed, Distance & Travel Graphs",
+      "learningOutcome": "Read and convert between 12-hour and 24-hour clock notation, calculate journey durations including trips crossing midnight, compute speed, distance, and time (S = D/T), convert between km/h and m/s, and interpret distance-time travel graphs.",
+      "title": "Time, 24-Hour Clock, Speed, Distance & Travel Graphs",
+      "introduction": "Whenever passengers board the Madaraka Express SGR train at Syokimau, check bus departure boards in Eldoret, or track delivery vans from Mombasa to Nairobi, schedules rely on the 24-hour clock and accurate speed calculations. Understanding how time, distance, speed, and travel graphs fit together empowers you to plan journeys reliably. In this lesson, you will convert clock formats, solve kinematics problems, and read travel graphs.",
+      "explanation": "The 12-hour clock divides the 24-hour day into a.m. (midnight to just before noon) and p.m. (noon to just before midnight). In contrast, the 24-hour clock writes time using four digits from 00:00 (midnight) to 23:59 without a.m. or p.m. To convert an afternoon or evening p.m. time (from 1:00 p.m. onwards) to 24-hour notation, add 12 to the hours: for example, 3:30 p.m. becomes 15:30, while 12:20 p.m. stays 12:20 and 12:15 a.m. becomes 00:15. To convert a 24-hour time greater than 12:59 back to 12-hour notation, subtract 12 from the hours and add 'p.m.': for instance, 19:45 becomes 7:45 p.m. When calculating elapsed journey time, count hours and minutes forward carefully—especially across midnight (count up to 24:00 first, then add the morning hours). Speed measures how fast an object covers distance over time: Speed = Distance ÷ Time (S = D / T). Rearranging gives Distance = Speed × Time (D = S × T) and Time = Distance ÷ Speed (T = D / S). Average speed for a multi-stage trip equals Total Distance ÷ Total Time. To convert speed from km/h to m/s, multiply by 1,000 and divide by 3,600 (which simplifies to dividing by 3.6, or multiplying by 5/18): for example, 36 km/h = 36 × 5/18 = 10 m/s. Finally, on a distance-time travel graph (time on the horizontal axis, distance on the vertical axis), an upward sloping line shows steady movement away from the start, a steeper slope shows a higher speed, and a horizontal flat line means zero distance change—the vehicle has stopped to rest.",
+      "workedExamples": [
+        {
+          "problem": "An overnight coach departs Kisumu at 21:40 and arrives in Nairobi at 05:15 the next morning. How long did the journey take?",
+          "steps": [
+            "Find the time from 21:40 to midnight (24:00): 24:00 - 21:40 = 2 hours 20 minutes.",
+            "Add the time from midnight (00:00) to 05:15: 5 hours 15 minutes.",
+            "Sum the two parts: 2 h 20 min + 5 h 15 min = 7 hours 35 minutes."
+          ],
+          "answer": "7 hours 35 minutes"
+        },
+        {
+          "problem": "A parcel van travels 140 km in 2 hours along the Nakuru highway, then covers 160 km in 3 hours. Calculate the van's average speed for the entire journey, and convert 36 km/h to m/s.",
+          "steps": [
+            "Compute total distance: 140 km + 160 km = 300 km.",
+            "Compute total time: 2 hours + 3 hours = 5 hours.",
+            "Apply Average Speed = Total Distance ÷ Total Time: 300 ÷ 5 = 60 km/h.",
+            "Convert 36 km/h to m/s: 36 × 1,000 ÷ 3,600 = 10 m/s."
+          ],
+          "answer": "Average speed = 60 km/h; 36 km/h = 10 m/s"
+        }
+      ],
+      "kenyanContext": "Kenya Railways timetables for the Madaraka Express, Kenya Airways flight boards at JKIA, and regional long-distance bus operators all publish schedules in 24-hour clock format to avoid a.m./p.m. confusion, while NTSA speed limits on highways (80 km/h for buses and 100 km/h for private cars) rely directly on speed-distance-time monitoring.",
+      "guidedPractice": {
+        "title": "SGR Timetable & Speed Triangle Workshop",
+        "instructions": "In pairs, convert three 12-hour departure times (8:00 a.m., 2:15 p.m., and 10:30 p.m.) into 24-hour notation, then compute the speed of a train travelling 480 km in 6 hours and sketch a distance-time graph showing a 1-hour rest stop halfway.",
+        "expectedOutcome": "Learners produce 08:00, 14:15, and 22:30, calculate 80 km/h, and draw a flat horizontal segment representing the rest stop."
+      },
+      "independentPractice": {
+        "title": "Kinematics & Travel Graph Problem Sheet",
+        "instructions": "Solve independently: (a) Express 19:45 in 12-hour format. (b) Find the distance covered by a lorry moving at 75 km/h for 4 hours. (c) Calculate how long a train travelling at 90 km/h takes to cover 360 km.",
+        "expectedOutcome": "Learners correctly determine 7:45 p.m., 300 km, and 4 hours with clear formula steps."
+      },
+      "keyTakeaways": [
+        "The 24-hour clock runs from 00:00 to 23:59; add 12 to afternoon hours (1:00 p.m.–11:59 p.m.) to convert to 24-hour time, and subtract 12 for times from 13:00–23:59 to return to p.m.",
+        "Speed = Distance ÷ Time, Distance = Speed × Time, Time = Distance ÷ Speed, and Average Speed = Total Distance ÷ Total Time.",
+        "On a distance-time travel graph, slope shows speed, and a horizontal flat line indicates the vehicle is stationary (stopped to rest)."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u8",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U8-LO1",
+          "prompt": "The afternoon Madaraka Express passenger train departs Voi Station at 3:30 p.m. How is this departure time written on a 24-hour railway timetable?",
+          "options": [
+            "15:30",
+            "03:30",
+            "13:30",
+            "17:30"
+          ],
+          "correctAnswer": "15:30",
+          "explanation": "To convert an afternoon p.m. time to 24-hour notation, add 12 to the hour: 3 + 12 = 15, giving 15:30.",
+          "commonMisconception": "Forgetting to add 12 to p.m. hours and writing 03:30 (which means 3:30 a.m.)."
+        },
+        {
+          "id": "exp-g6-math-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U8-LO1",
+          "prompt": "An airport display at Moi International Airport shows a flight arriving at 19:45. What is this time in the 12-hour clock system?",
+          "options": [
+            "7:45 p.m.",
+            "9:45 p.m.",
+            "7:45 a.m.",
+            "5:45 p.m."
+          ],
+          "correctAnswer": "7:45 p.m.",
+          "explanation": "Since 19:45 is after 12:59, subtract 12 from the hours (19 - 12 = 7) and attach p.m., giving 7:45 p.m.",
+          "commonMisconception": "Subtracting 10 instead of 12 and reading 19:45 as 9:45 p.m."
+        },
+        {
+          "id": "exp-g6-math-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U8-LO2",
+          "prompt": "True or False: Speed is calculated by dividing distance by time (S = D ÷ T), and a speed of 36 km/h is equal to 10 m/s.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Speed = Distance ÷ Time, and 36 km/h = (36 × 1,000 m) ÷ 3,600 s = 10 m/s.",
+          "commonMisconception": "Multiplying 36 by 3.6 instead of dividing by 3.6 when converting from km/h to m/s."
+        },
+        {
+          "id": "exp-g6-math-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U8-LO2",
+          "prompt": "A county school bus covers a distance of 300 km from Nakuru to Eldoret and back in 5 hours. Its average speed is ____ (include km/h).",
+          "correctAnswer": "60 km/h",
+          "explanation": "Speed = Distance ÷ Time = 300 km ÷ 5 hours = 60 km/h.",
+          "commonMisconception": "Multiplying 300 by 5 instead of dividing distance by time."
+        },
+        {
+          "id": "exp-g6-math-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U8-LO2",
+          "prompt": "A horticultural refrigerated lorry travels at a constant speed of 75 km/h for 4 hours along the Mombasa highway. Calculate the total distance it covers (include km).",
+          "correctAnswer": "300 km",
+          "explanation": "Distance = Speed × Time = 75 km/h × 4 hours = 300 km.",
+          "commonMisconception": "Dividing 75 by 4 instead of multiplying speed by time."
+        },
+        {
+          "id": "exp-g6-math-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U8-LO1",
+          "prompt": "Pair each 24-hour railway timetable entry (08:00, 14:15, and 22:30) with its corresponding 12-hour clock reading.",
+          "matchingPairs": [
+            {
+              "left": "08:00",
+              "right": "8:00 a.m."
+            },
+            {
+              "left": "14:15",
+              "right": "2:15 p.m."
+            },
+            {
+              "left": "22:30",
+              "right": "10:30 p.m."
+            }
+          ],
+          "correctAnswer": "08:00 -> 8:00 a.m.; 14:15 -> 2:15 p.m.; 22:30 -> 10:30 p.m.",
+          "explanation": "Morning hours keep their digits with a.m. (08:00 = 8:00 a.m.), while afternoon and night hours subtract 12 with p.m. (14 - 12 = 2, 22 - 12 = 10).",
+          "commonMisconception": "Subtracting 10 from 22:30 to get 12:30 p.m. instead of subtracting 12."
+        },
+        {
+          "id": "exp-g6-math-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U8-LO2",
+          "prompt": "An express train travels at a steady speed of 90 km/h across a 360 km stretch of track. How long does the journey take?",
+          "options": [
+            "4 hours",
+            "3 hours",
+            "5 hours",
+            "6 hours"
+          ],
+          "correctAnswer": "4 hours",
+          "explanation": "Time = Distance ÷ Speed = 360 km ÷ 90 km/h = 4 hours.",
+          "commonMisconception": "Subtracting 90 from 360 or dividing incorrectly to obtain 3 or 5 hours."
+        },
+        {
+          "id": "exp-g6-math-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U8-LO1",
+          "prompt": "A science field-trip bus leaves Kisii at 09:45 in the morning and travels for 3 hours and 30 minutes to reach its destination. At what 24-hour clock time does the bus arrive?",
+          "options": [
+            "13:15",
+            "12:75",
+            "12:15",
+            "14:15"
+          ],
+          "correctAnswer": "13:15",
+          "explanation": "Add 3 hours to 09:45 to reach 12:45, then add 30 minutes: 45 + 30 = 75 minutes = 1 hour 15 minutes, giving 13:15.",
+          "commonMisconception": "Adding minutes past 60 without regrouping 60 minutes into 1 hour (writing 12:75)."
+        },
+        {
+          "id": "exp-g6-math-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U8-LO2",
+          "prompt": "A delivery truck travels 140 km in 2 hours during the morning and then 160 km in 3 hours during the afternoon. What is the truck's average speed for the whole trip?",
+          "options": [
+            "60 km/h",
+            "61.7 km/h",
+            "50 km/h",
+            "70 km/h"
+          ],
+          "correctAnswer": "60 km/h",
+          "explanation": "Average Speed = Total Distance ÷ Total Time = (140 + 160) km ÷ (2 + 3) hours = 300 ÷ 5 = 60 km/h.",
+          "commonMisconception": "Averaging the two separate speeds (70 and 53.3) instead of dividing total distance by total time."
+        },
+        {
+          "id": "exp-g6-math-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U8-LO3",
+          "prompt": "Wanjiku studies a distance-time travel graph of a coach journey from Nairobi to Meru. Between 11:00 and 12:00, the plotted line stays completely flat and horizontal at the 180 km mark. What does this flat section represent?",
+          "options": [
+            "The vehicle stopped to rest",
+            "The coach accelerated rapidly downhill",
+            "The coach turned around and drove back to Nairobi",
+            "The coach maintained a constant speed of 180 km/h"
+          ],
+          "correctAnswer": "The vehicle stopped to rest",
+          "explanation": "A horizontal segment on a distance-time graph means time advances while distance stays unchanged at 180 km, showing the vehicle stopped to rest.",
+          "commonMisconception": "Reading a flat line on a distance-time graph as constant driving speed rather than zero movement."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u7",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u7",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Writing and Composition",
+      "subStrandCode": "substrand-g6-eng-u7",
+      "subStrand": "Agriculture, Agro-Processing, Horticultural Exports & Active/Passive Voice",
+      "learningOutcome": "Use modern agribusiness and agro-processing vocabulary accurately in procedural logs, construct clear sentences in both active and passive voice across tenses, and transform active sentences into passive voice with appropriate agent phrases.",
+      "title": "Agriculture, Agro-Processing, Horticultural Exports & Active/Passive Voice",
+      "introduction": "From fertile avocado orchards in Murang'a to automated tea factories in Kericho and flower greenhouses around Lake Naivasha, Kenyan agriculture relies on disciplined value addition and clear procedural communication. When engineers and exporters write factory manuals or inspection logs, they frequently shift between Active Voice and Passive Voice to highlight the process itself. In this lesson, you will explore agro-processing while mastering active-to-passive transformations.",
+      "explanation": "Modern agribusiness turns raw farm produce into high-value goods through agro-processing, cold-chain handling, and horticultural exports. In Kenya, smallholder farmers adopt drip irrigation (delivering measured water directly to plant roots to conserve moisture), grow export-grade Hass avocados, and deliver fresh green tea leaves to cooperative factories for withering, rolling, fermentation, and drying. Value addition—such as pressing avocados into oil, drying mangoes, or grading roses in refrigerated packhouses—raises farmer incomes and opens international markets via air freight from Jomo Kenyatta International Airport (JKIA). In English grammar, sentences appear in either Active Voice or Passive Voice. In the Active Voice, the subject performs the action: 'Farmers sort the ripe avocados.' In the Passive Voice, the receiver (object) moves to the subject position, followed by the appropriate tense of the verb 'to be' plus the past participle (V3): 'The ripe avocados are sorted by farmers.' Notice how the tense stays identical across the transformation: (1) Present Simple: 'Workers pack the tea' -> 'The tea is packed by workers.' (2) Past Simple: 'The technician repaired the irrigation pump' -> 'The irrigation pump was repaired by the technician.' (3) Future Simple: 'The cooperative will export the flowers' -> 'The flowers will be exported by the cooperative.' (4) Present Continuous: 'Inspectors are grading the beans' -> 'The beans are being graded by inspectors.' Writers use an agent phrase ('by + doer') only when the doer adds essential meaning; in procedural manuals and scientific reports, the agent is often omitted when the action matters more than who performs it ('The green leaves are weighed at the buying centre').",
+      "workedExamples": [
+        {
+          "problem": "Convert this agribusiness sentence from Active Voice to Passive Voice while keeping the exact tense: 'The Murang'a cooperative exported forty tonnes of Hass avocados last month.'",
+          "steps": [
+            "Identify the tense: 'exported' is Past Simple, and the object receiving the action is 'forty tonnes of Hass avocados'.",
+            "Move the object ('forty tonnes of Hass avocados') to the subject position and use the plural past 'to be' form ('were') + past participle ('exported').",
+            "Include the agent phrase and time expression: 'Forty tonnes of Hass avocados were exported by the Murang'a cooperative last month.'"
+          ],
+          "answer": "Forty tonnes of Hass avocados were exported by the Murang'a cooperative last month."
+        },
+        {
+          "problem": "Transform this Present Continuous active instruction into Passive Voice for a factory log: 'Workers are drying the fermented tea leaves in hot air chambers.'",
+          "steps": [
+            "Identify the tense: 'are drying' is Present Continuous.",
+            "Use the Passive Present Continuous structure: 'are being' + past participle ('dried').",
+            "Place 'The fermented tea leaves' first: 'The fermented tea leaves are being dried in hot air chambers (by workers).'"
+          ],
+          "answer": "The fermented tea leaves are being dried in hot air chambers by workers."
+        }
+      ],
+      "kenyanContext": "Kenya is a leading global exporter of black tea, cut roses from Naivasha, and Hass avocados from Murang'a and Kiambu. At KTDA tea factories and horticultural packhouses near JKIA, quality-assurance teams maintain strict procedural logs written largely in the passive voice to document washing, grading, cold storage, and export dispatch.",
+      "guidedPractice": {
+        "title": "Packhouse Procedural Log & Voice Transformer",
+        "instructions": "Work in pairs to write a four-step procedural log for preparing mangoes for export (harvesting, washing, grading, packing). Write each step first in Active Voice, then rewrite it in Passive Voice, deciding whether an agent phrase ('by + doer') is needed.",
+        "expectedOutcome": "Learners produce four accurate Active-Passive sentence pairs with correct 'to be + past participle' verb forms and appropriate tense preservation."
+      },
+      "independentPractice": {
+        "title": "Agribusiness Report Voice Conversion",
+        "instructions": "Convert these three sentences into Passive Voice: (a) 'Drip pipes deliver water to the seedlings.' (b) 'The agronomist inspected the greenhouse yesterday.' (c) 'The factory will process the fresh leaves tomorrow.'",
+        "expectedOutcome": "Learners correctly write 'Water is delivered to the seedlings by drip pipes', 'The greenhouse was inspected by the agronomist yesterday', and 'The fresh leaves will be processed by the factory tomorrow'."
+      },
+      "keyTakeaways": [
+        "Agro-processing and value addition (grading, cold-chain storage, drying, and oil extraction) increase agricultural earnings and support horticultural exports.",
+        "In Passive Voice, the receiver of the action becomes the grammatical subject, paired with the matching tense of 'to be' + past participle (e.g., is sorted, was packed, will be exported).",
+        "Use a 'by' agent phrase when identifying the doer is important, and omit it in technical or procedural manuals when the process itself is the focus."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u7",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U7-LO1",
+          "prompt": "What does 'value addition' mean in modern Kenyan agro-processing?",
+          "options": [
+            "Processing raw farm harvests into higher-value products such as dried fruit, avocado oil, or packaged tea",
+            "Selling raw crops unwashed straight from the soil at the lowest possible price",
+            "Leaving ripe horticultural produce in the open sun until it spoils",
+            "Doubling the amount of chemical fertiliser applied after harvesting"
+          ],
+          "correctAnswer": "Processing raw farm harvests into higher-value products such as dried fruit, avocado oil, or packaged tea",
+          "explanation": "Value addition transforms raw agricultural produce through cleaning, grading, drying, or packaging so farmers earn higher returns and extend shelf life.",
+          "commonMisconception": "Thinking value addition simply means raising market prices without processing or improving the product."
+        },
+        {
+          "id": "exp-g6-eng-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U7-LO2",
+          "prompt": "Which sentence is written in the Passive Voice?",
+          "options": [
+            "The fresh rose stems are graded carefully in the Naivasha packhouse.",
+            "Workers grade the fresh rose stems carefully in the Naivasha packhouse.",
+            "The greenhouse manager checks the cold-room thermometer every morning.",
+            "Drip emitters supply measured water directly to the tomato roots."
+          ],
+          "correctAnswer": "The fresh rose stems are graded carefully in the Naivasha packhouse.",
+          "explanation": "In 'The fresh rose stems are graded...', the subject ('stems') receives the action and uses 'are' + past participle ('graded').",
+          "commonMisconception": "Confusing a plural active verb ('Workers grade') with a passive verb construction."
+        },
+        {
+          "id": "exp-g6-eng-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U7-LO1",
+          "prompt": "True or False: Drip irrigation conserves water by delivering droplets slowly directly to plant root zones rather than flooding entire fields.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Drip irrigation reduces evaporation and runoff by targeting plant roots efficiently.",
+          "commonMisconception": "Thinking drip irrigation wastes more water than open furrow flooding."
+        },
+        {
+          "id": "exp-g6-eng-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U7-LO2",
+          "prompt": "Complete the Passive Voice sentence in Past Simple tense: 'The green tea leaves ____ weighed at the buying centre yesterday morning.'",
+          "correctAnswer": "were",
+          "explanation": "Because 'leaves' is plural and 'yesterday morning' indicates Past Simple, the passive auxiliary must be 'were'.",
+          "commonMisconception": "Using singular 'was' or present 'are' instead of plural past 'were'."
+        },
+        {
+          "id": "exp-g6-eng-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U7-LO2",
+          "prompt": "Rewrite the verb in brackets into the three-word Future Simple passive form: 'The export crates ____ (ship) to Nairobi tonight.'",
+          "correctAnswer": "will be shipped",
+          "explanation": "Future Simple passive uses 'will + be + past participle', giving 'will be shipped'.",
+          "commonMisconception": "Writing 'will shipped' and omitting the passive auxiliary 'be'."
+        },
+        {
+          "id": "exp-g6-eng-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U7-LO2",
+          "prompt": "Associate each tense category (Present Simple Passive, Past Simple Passive, and Future Simple Passive) with its matching agro-processing verb phrase.",
+          "matchingPairs": [
+            {
+              "left": "Present Simple Passive",
+              "right": "is packed"
+            },
+            {
+              "left": "Past Simple Passive",
+              "right": "was harvested"
+            },
+            {
+              "left": "Future Simple Passive",
+              "right": "will be exported"
+            }
+          ],
+          "correctAnswer": "Present Simple Passive -> is packed; Past Simple Passive -> was harvested; Future Simple Passive -> will be exported",
+          "explanation": "Present Simple Passive uses 'is/are + V3', Past Simple Passive uses 'was/were + V3', and Future Simple Passive uses 'will be + V3'.",
+          "commonMisconception": "Mixing up past participle forms or using 'was' for future passive constructions."
+        },
+        {
+          "id": "exp-g6-eng-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U7-LO2",
+          "prompt": "Transform this Active Voice sentence accurately into Passive Voice: 'The Kericho factory processes fresh tea leaves every afternoon.'",
+          "options": [
+            "Fresh tea leaves are processed by the Kericho factory every afternoon.",
+            "Fresh tea leaves is processed by the Kericho factory every afternoon.",
+            "Fresh tea leaves were processing by the Kericho factory every afternoon.",
+            "The Kericho factory is processed by fresh tea leaves every afternoon."
+          ],
+          "correctAnswer": "Fresh tea leaves are processed by the Kericho factory every afternoon.",
+          "explanation": "'Processes' is Present Simple, and the plural subject 'Fresh tea leaves' requires 'are processed' plus the agent phrase 'by the Kericho factory'.",
+          "commonMisconception": "Using singular 'is' with plural 'leaves' or swapping subject and agent roles."
+        },
+        {
+          "id": "exp-g6-eng-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U7-LO2",
+          "prompt": "Why do quality-assurance manuals in horticultural packhouses often use Passive Voice sentences without an agent phrase, such as 'Avocados are cooled to 5 °C before loading'?",
+          "options": [
+            "Because the required cooling procedure matters more to the reader than naming which individual worker turned on the chiller.",
+            "Because English grammar forbids ever mentioning workers inside agricultural factories.",
+            "Because passive sentences have no verbs and require zero punctuation.",
+            "Because removing the agent phrase changes the tense from present to past."
+          ],
+          "correctAnswer": "Because the required cooling procedure matters more to the reader than naming which individual worker turned on the chiller.",
+          "explanation": "Technical and procedural manuals omit unnecessary 'by' agent phrases so readers stay focused on exact process standards.",
+          "commonMisconception": "Believing every passive sentence must always end with 'by someone'."
+        },
+        {
+          "id": "exp-g6-eng-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U7-LO2",
+          "prompt": "Which sentence correctly converts the Present Continuous active statement 'Inspectors are checking the export consignment at JKIA' into Passive Voice?",
+          "options": [
+            "The export consignment is being checked by inspectors at JKIA.",
+            "The export consignment is checked by inspectors at JKIA.",
+            "The export consignment was being checked by inspectors at JKIA.",
+            "The export consignment has been checked by inspectors at JKIA."
+          ],
+          "correctAnswer": "The export consignment is being checked by inspectors at JKIA.",
+          "explanation": "Present Continuous Active ('are checking') converts to Present Continuous Passive ('is being checked') to preserve ongoing present time.",
+          "commonMisconception": "Dropping 'being' and turning Present Continuous into Present Simple ('is checked')."
+        },
+        {
+          "id": "exp-g6-eng-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U7-LO1",
+          "prompt": "A Murang'a agribusiness club is drafting an export readiness log for Hass avocados destined for Europe. Which log entry combines accurate horticultural practice with grammatical Passive Voice?",
+          "options": [
+            "Mature Hass avocados are harvested with short stems, washed in sanitised water, and stored in refrigerated crates before transport to JKIA.",
+            "Unripe Hass avocados is throwed in muddy sacks and left under direct midday sun until the export plane arrives.",
+            "Mature Hass avocados are harvesting by farmers and putted inside airtight plastic drums with boiling water.",
+            "Hass avocados will shipped yesterday after workers was grading them in the open dust."
+          ],
+          "correctAnswer": "Mature Hass avocados are harvested with short stems, washed in sanitised water, and stored in refrigerated crates before transport to JKIA.",
+          "explanation": "This log entry uses correct cold-chain horticultural handling (short stems, sanitised washing, refrigeration) and consistent Present Simple Passive verbs ('are harvested', 'washed', 'stored').",
+          "commonMisconception": "Using irregular past participles incorrectly ('throwed', 'putted') or violating cold-chain hygiene."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u7",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u7",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g6-kisw-u7",
+      "subStrand": "Kilimo Biashara, Ufugaji Bora & Vitate, Vitateka, Visawe na Vinyume",
+      "learningOutcome": "Kutumia msamiati wa kilimo biashara na ufugaji bora kwa ufasaha, na kupambanua kwa usahihi vitate (maneno yanayotatanisha kimatamshi), vitateka, visawe na vinyume vya maneno katika sentensi.",
+      "title": "Kilimo Biashara, Ufugaji Bora & Vitate, Vitateka, Visawe na Vinyume",
+      "introduction": "Katika kaunti nyingi za Kenya kuanzia Murang'a na Kericho hadi Uasin Gishu, wakulima wanabadilisha mashamba yao kuwa miradi ya kilimo biashara na ufugaji wa kisasa unaoingiza kipato kizuri. Tunapoandika taarifa za kilimo biashara au kuzungumza, ni muhimu kuchagua maneno kwa uangalifu ili tusichanganye vitate na tuweze kutumia visawe na vinyume ipasavyo. Katika somo hili, tutajifunza kilimo biashara pamoja na stadi za kisarufi za vitate, vitateka, visawe na vinyume.",
+      "explanation": "Kilimo biashara ni ukulima wa mazao na ufugaji wa mifugo kwa lengo la kuuza sokoni na kupata faida badala ya kujikimu tu nyumbani. Mifano mikuu nchini Kenya ni ukulima wa parachichi za aina ya Hass kwa ajili ya soko la nje, majani chai katika nyanda za juu za Kericho na Nyeri, umwagiliaji wa matone (drip irrigation) unaohifadhi maji wakati wa kiangazi, na kilimo cha mseto ambapo mazao tofauti kama mahindi na maharagwe hupandwa pamoja shambani ili kuongeza rutuba. Katika ufugaji bora, wakulima hufuga ng'ombe wa maziwa walioboreshwa (kama Friesian na Ayrshire), huwalisha malisho bora na maji safi, na kuwachanja dhidi ya magonjwa. Kisarufi, uchaguzi sahihi wa maneno huepusha utata: (1) Vitate (vitateka/vitatanishi) ni jozi za maneno zenye sauti au maandishi yanayokaribiana lakini yana maana tofauti kabisa, kama 'kula' (kutafuna chakula) na 'kura' (chaguo la kupiga kura), 'zaa' (leta kiumbe) na 'saa' (kipimo cha muda), 'doa' (alama chafu) na 'toa' (weka nje au patia), au 'barabara' (njia ya magari) na 'barabara' (sawasawa kabisa). (2) Visawe ni maneno mawili au zaidi yenye maana sawa au inayokaribiana sana, kama 'pesa' na 'fedha', 'haraka' na 'upesi', 'barua' na 'waraka', 'tembo' na 'ndovu', au 'rafiki' na 'sahibu'. (3) Vinyume ni maneno yenye maana zinazopingana moja kwa moja, kama 'faida' na 'hasara', 'nunua' na 'uza', 'panda' na 'vuna', 'safisha' na 'chafua', au 'tajiri' na 'maskini'.",
+      "workedExamples": [
+        {
+          "problem": "Tofautisha vitate viwili vifuatavyo kwa maana na sentensi ya kilimo: 'kula' na 'kura'; 'toa' na 'doa'.",
+          "steps": [
+            "'Kula' ni kutia chakula kinywani; 'kura' ni chaguo la mwanachama katika uchaguzi. Mfano: 'Ng'ombe walikula nyasi mbichi baada ya wanachama kupiga kura ya kuchagua mwenyekiti wa ushirika.'",
+            "'Toa' ni kuweka kitu nje au kupatia; 'doa' ni baka au alama chafu. Mfano: 'Mkulima alitoa maziwa safi yasiyo na doa lolote.'"
+          ],
+          "answer": "Kula (chakula) vs Kura (uchaguzi); Toa (patia/ondoa) vs Doa (alama chafu)"
+        },
+        {
+          "problem": "Taja kisawe kimoja na kinyume kimoja kwa maneno haya yanayotumika katika biashara ya shambani: 'pesa', 'faida', na 'haraka'.",
+          "steps": [
+            "Kisawe cha 'pesa' ni 'fedha', na kisawe cha 'haraka' ni 'upesi'.",
+            "Kinyume cha 'faida' ni 'hasara', na kinyume cha 'haraka' ni 'polepole'."
+          ],
+          "answer": "Visawe: pesa = fedha, haraka = upesi; Vinyume: faida ≠ hasara, haraka ≠ polepole"
+        }
+      ],
+      "kenyanContext": "Nchini Kenya, vyama vya ushirika vya maziwa (kama NKCC) na wakulima wa parachichi za Hass kaunti ya Murang'a huweka rekodi za mauzo kwa Kiswahili sanifu, wakitumia mbinu za umwagiliaji wa matone na kilimo cha mseto kuhakikisha ubora wa mazao katika soko la ndani na la kimataifa.",
+      "guidedPractice": {
+        "title": "Mchezo wa Vitate, Visawe na Vinyume Shambani",
+        "instructions": "Katika vikundi vya wanafunzi watatu, tungeni sentensi tatu za kilimo biashara zinazotumia jozi za vitate ('kula'/'kura', 'zaa'/'saa', 'toa'/'doa'), kisha badilisheni maneno 'fedha', 'upesi' na 'hasara' kwa visawe au vinyume vyake.",
+        "expectedOutcome": "Wanafunzi wanatunga sentensi fasaha zinazotofautisha vitate na kutambua visawe na vinyume bila makosa."
+      },
+      "independentPractice": {
+        "title": "Zoezi la Kilimo Biashara na Msamiati",
+        "instructions": "Andika maelezo mafupi yenye sentensi nne kuhusu faida za umwagiliaji wa matone na ufugaji wa ng'ombe wa maziwa. Hakikisha umetumia angalau jozi moja ya kinyume ('nunua'/'uza' au 'faida'/'hasara') na kisawe kimoja.",
+        "expectedOutcome": "Mwanafunzi anaandika aya iliyo sahihi kisarufi inayoonyesha ufahamu wa kilimo biashara, visawe na vinyume."
+      },
+      "keyTakeaways": [
+        "Kilimo biashara (kama parachichi za Hass, majani chai, umwagiliaji wa matone, kilimo cha mseto na ufugaji wa ng'ombe wa maziwa) hulenga faida na usalama wa chakula.",
+        "Vitate (vitateka) ni maneno yenye matamshi au tahajia zinazokaribiana lakini maana tofauti (k.m. kula/kura, toa/doa, zaa/saa).",
+        "Visawe vina maana sawa (fedha = pesa, barua = waraka), ilhali vinyume vina maana zinazopingana (faida ≠ hasara, nunua ≠ uza)."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u7",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U7-LO1",
+          "prompt": "Ni mbinu ipi ya kilimo ambapo mkulima hupanda mazao mawili au zaidi (kama mahindi na maharagwe) katika shamba lilelile kwa wakati mmoja?",
+          "options": [
+            "Kilimo cha mseto",
+            "Kilimo cha kukata miti yote",
+            "Ufugaji wa kuhamahama pekee",
+            "Uvuvi wa bahari kuu"
+          ],
+          "correctAnswer": "Kilimo cha mseto",
+          "explanation": "Kilimo cha mseto ni upandaji wa mazao mchanganyiko shambani pamoja ili kuongeza rutuba ya udongo (k.m. maharagwe kuongeza naitrojeni) na kupata mavuno mbalimbali.",
+          "commonMisconception": "Kuchanganya kilimo cha mseto na upandaji wa zao moja tu kila msimu."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U7-LO2",
+          "prompt": "Chagua kisawe sahihi cha neno 'fedha' katika sentensi hii: 'Mkulima aliweka fedha zake za mauzo ya parachichi benkini.'",
+          "options": [
+            "pesa",
+            "deni",
+            "hasara",
+            "mali ghafi"
+          ],
+          "correctAnswer": "pesa",
+          "explanation": "'Fedha' na 'pesa' ni visawe—maneno mawili tofauti yenye maana sawa.",
+          "commonMisconception": "Kuchagua kinyume ('deni' au 'hasara') badala ya kisawe chenye maana sawa."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U7-LO2",
+          "prompt": "Kweli au Si kweli: Maneno 'zaa' na 'saa' ni vitate kwa sababu yanakaribiana kimatamshi lakini yana maana tofauti kabisa.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). 'Zaa' linahusu uzazi au kutoa mazao (mti unazaa matunda), ilhali 'saa' ni kipimo cha muda; tofauti ya sauti za /z/ na /s/ huyafanya kuwa vitate.",
+          "commonMisconception": "Kudhani maneno yenye irabu sawa yana maana sawa kama visawe."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U7-LO2",
+          "prompt": "Andika kinyume cha neno 'faida' ili kukamilisha sentensi hii: 'Mkulima asipotunza kumbukumbu za matumizi anaweza kupata ____ badala ya faida.'",
+          "correctAnswer": "hasara",
+          "explanation": "Kinyume cha 'faida' (mapato yanayozidi gharama) ni 'hasara' (kupoteza fedha au mtaji).",
+          "commonMisconception": "Kuandika 'akiba' au 'mtaji' badala ya kinyume halisi 'hasara'."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U7-LO2",
+          "prompt": "Andika kisawe kimoja cha neno 'haraka' (chenye herufi tano) kinachofaa katika sentensi: 'Maziwa mapya hupelekwa kiwandani kwa ____ ili yasiharibike.'",
+          "correctAnswer": "upesi",
+          "explanation": "'Upesi' ni kisawe cha 'haraka', vyote vikimaanisha kufanya jambo bila kuchelewa.",
+          "commonMisconception": "Kuandika 'polepole' ambacho ni kinyume chake badala ya kisawe chake."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U7-LO2",
+          "prompt": "Husianisha kila aina ya uhusiano wa kimsamiati (Vitate, Visawe, na Vinyume) na jozi yake halisi ya maneno.",
+          "matchingPairs": [
+            {
+              "left": "Vitate",
+              "right": "kula na kura"
+            },
+            {
+              "left": "Visawe",
+              "right": "barua na waraka"
+            },
+            {
+              "left": "Vinyume",
+              "right": "nunua na uza"
+            }
+          ],
+          "correctAnswer": "Vitate -> kula na kura; Visawe -> barua na waraka; Vinyume -> nunua na uza",
+          "explanation": "'Kula/kura' hutatanisha kimatamshi (vitate), 'barua/waraka' vina maana sawa (visawe), na 'nunua/uza' vinapingana (vinyume).",
+          "commonMisconception": "Kuchanganya maana ya istilahi 'visawe' (maana sawa) na 'vitate' (matamshi yanayotatanisha)."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U7-LO2",
+          "prompt": "Chagua sentensi iliyotumia jozi ya vitate 'toa' na 'doa' kwa usahihi wa maana.",
+          "options": [
+            "Mfugaji alitoa maziwa meupe yasiyo na doa lolote kwenye chombo chake safi.",
+            "Mfugaji alidoa maziwa meupe yasiyo na toa lolote kwenye chombo chake safi.",
+            "Mfugaji alitoa shati lenye toa jeupe kisha akadoa maziwa sokoni.",
+            "Doa la ng'ombe lilimsaidia mkulima kutoa uwanja wa michezo."
+          ],
+          "correctAnswer": "Mfugaji alitoa maziwa meupe yasiyo na doa lolote kwenye chombo chake safi.",
+          "explanation": "'Alitoa' ni kitenzi chenye maana ya kukamua/kuleta nje, na 'doa' ni nomino yenye maana ya uchafu au baka.",
+          "commonMisconception": "Kubadilisha herufi za mwanzo 't' na 'd' bila kuzingatia upatanisho wa kisarufi na maana."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U7-LO1",
+          "prompt": "Kwa nini wakulima wa kilimo biashara katika maeneo yenye mvua chache wanapendelea umwagiliaji wa matone (drip irrigation) kuliko kumwaga maji kwa mifereji mikubwa?",
+          "options": [
+            "Hupunguza upotevu wa maji kwa kupeleka matone moja kwa moja kwenye mizizi ya mimea na kupunguza uotaji wa magugu.",
+            "Huoshwa udongo wote wenye rutuba hadi mtoni na kuongeza gharama za umeme bila sababu.",
+            "Hulowesha barabara za kijiji ili magari ya mazao yashindwe kupita.",
+            "Hufanya mimea ya parachichi izae mawe badala ya matunda."
+          ],
+          "correctAnswer": "Hupunguza upotevu wa maji kwa kupeleka matone moja kwa moja kwenye mizizi ya mimea na kupunguza uotaji wa magugu.",
+          "explanation": "Umwagiliaji wa matone huokoa maji mengi kwa kudhibiti mvukizo na kuelekeza unyevunyevu kwenye shina la mmea pekee.",
+          "commonMisconception": "Kudhani mifereji ya wazi hutumia maji kidogo kuliko mipira ya matone."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U7-LO2",
+          "prompt": "Katika tangazo hili kuna kosa la kitate: 'Wanachama wa ushirika wa majani chai watapiga kula saa nne asubuhi kabla ya kura chakula cha mchana.' Sahihisha sentensi hiyo.",
+          "options": [
+            "Wanachama wa ushirika wa majani chai watapiga kura saa nne asubuhi kabla ya kula chakula cha mchana.",
+            "Wanachama wa ushirika wa majani chai watapiga kula saa nne asubuhi kabla ya kula chakula cha mchana.",
+            "Wanachama wa ushirika wa majani chai watapiga kura saa nne asubuhi kabla ya kura chakula cha mchana.",
+            "Wanachama wa ushirika wa majani chai watapiga saa nne asubuhi kabla ya kura chakula cha mchana."
+          ],
+          "correctAnswer": "Wanachama wa ushirika wa majani chai watapiga kura saa nne asubuhi kabla ya kula chakula cha mchana.",
+          "explanation": "Kwenye uchaguzi tunapiga 'kura', na tunapopata mlo tunatumia kitenzi 'kula'.",
+          "commonMisconception": "Kuchanganya matamshi ya /l/ na /r/ katika uandishi wa Kiswahili sanifu."
+        },
+        {
+          "id": "exp-g6-kisw-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U7-LO1",
+          "prompt": "Juma anaanza mradi wa ufugaji wa ng'ombe wa maziwa huko Limuru ili auze maziwa kwa ushirika. Ni mpango upi unaoonyesha misingi bora ya ufugaji wa kibiashara na matumizi sahihi ya kinyume?",
+          "options": [
+            "Kujenga banda safi badala ya kuchafua mazingira, kuwalisha ng'ombe lishe bora na maji safi, na kuuza maziwa mengi ili kupata faida badala ya hasara.",
+            "Kuwafungia ng'ombe kwenye tope bila maji na kununua dawa zilizopitwa na wakati ili kupata hasara kubwa.",
+            "Kuacha kuchanja mifugo dhidi ya magonjwa na kumwaga maziwa yote chini bila kuuza sokoni.",
+            "Kuwapa ng'ombe plastiki badala ya nyasi mbichi ili wapunguze uzalishaji wa maziwa."
+          ],
+          "correctAnswer": "Kujenga banda safi badala ya kuchafua mazingira, kuwalisha ng'ombe lishe bora na maji safi, na kuuza maziwa mengi ili kupata faida badala ya hasara.",
+          "explanation": "Usafi wa banda, lishe bora, maji safi, na usimamizi wa biashara huongeza maziwa na kuleta faida, huku jozi 'safi/chafua' na 'faida/hasara' zikionyesha vinyume sahihi.",
+          "commonMisconception": "Kudhani ufugaji bora unategemea wingi wa ng'ombe tu bila usafi, chanjo, au lishe bora."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u8",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u8",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Matter and Energy",
+      "subStrandCode": "substrand-g6-sci-u8",
+      "subStrand": "Electricity and Simple Electrical Circuits",
+      "learningOutcome": "Identify major sources of electrical energy in Kenya, construct complete simple electrical circuits, classify everyday materials into conductors and insulators, compare series and parallel bulb circuits, and apply electrical safety rules.",
+      "title": "Electricity and Simple Electrical Circuits",
+      "introduction": "Whether switching on classroom lights powered by Olkaria geothermal turbines, charging solar lanterns in rural homes, or building a science-fair torch circuit with dry cells, electricity powers modern Kenyan life. Yet electric current flows only along complete conductive paths and demands careful safety habits. In this lesson, you will explore Kenya's electricity sources, build circuits, test conductors, and compare series and parallel wiring.",
+      "explanation": "Electricity is a form of energy resulting from the flow of electric charge through a closed path. Kenya generates electricity from diverse renewable and portable sources: geothermal steam energy at Olkaria in Naivasha (Kenya's largest grid contributor), hydroelectric power along the Tana River Seven Forks dams and Turkwel Gorge, wind turbines at the Lake Turkana Wind Power station, solar photovoltaic panels on rooftops and off-grid mini-grids, and portable dry cells (batteries) that store chemical energy. A simple electrical circuit requires a complete closed loop containing four basic components: (1) an energy source (such as dry cells), (2) conductive connecting wires (usually copper), (3) a load/appliance (such as a light bulb), and (4) a switch to open or close the loop. When the switch is closed, current flows smoothly and the bulb lights; when the switch is open or a wire is broken, the circuit is incomplete and the bulb goes off. Materials differ in how they respond to current: electrical conductors allow current to pass easily (metals such as copper, aluminium, iron, steel, and brass, as well as carbon/graphite rods), whereas electrical insulators block current flow (dry wood, plastic, rubber, glass, and dry cloth). That is why copper wires carry current inside cables while plastic or rubber jackets coat the outside to protect hands. Bulbs can be arranged in two main ways: in a series circuit, components are connected end-to-end along one single path—adding extra bulbs dims all bulbs because they share the voltage, and if one bulb blows or is removed, the single loop breaks and every bulb goes out. In a parallel circuit, each bulb sits on its own separate branch across the power source—bulbs glow brightly, and if one bulb blows, current still flows through the other intact branches, which is why household lighting is wired in parallel. Finally, electrical safety is essential: never touch switches or plugs with wet hands (impure water conducts electricity), never poke metal objects into sockets, replace frayed wires immediately, avoid overloading multi-plug extensions, and stay clear of fallen power lines.",
+      "workedExamples": [
+        {
+          "problem": "A learner connects two dry cells, a switch, and a bulb using copper wires, but the bulb fails to light even with the switch closed. One terminal is taped with dry masking tape instead of touching bare metal. Explain why the bulb stays off and how to fix it.",
+          "steps": [
+            "Identify the material: masking tape (paper/adhesive) is an electrical insulator that blocks electric current.",
+            "Removing the tape and pressing the bare copper wire firmly against the metal battery terminal restores a continuous conductive path, closing the circuit so the bulb lights."
+          ],
+          "answer": "Insulating tape broke the conductive loop; connecting bare copper wire directly to the metal terminal completes the circuit."
+        },
+        {
+          "problem": "In a classroom investigation, two identical bulbs are wired first in series and then in parallel to the same two dry cells. If Bulb 1 is unscrewed in each setup, what happens to Bulb 2?",
+          "steps": [
+            "In the series circuit, there is only one path for electric current. Unscrewing Bulb 1 creates an open gap, so Bulb 2 goes off immediately.",
+            "In the parallel circuit, Bulb 2 has its own independent branch connected to the dry cells, so Bulb 2 remains lit brightly."
+          ],
+          "answer": "In series, Bulb 2 goes off; in parallel, Bulb 2 stays lit."
+        }
+      ],
+      "kenyanContext": "Kenya leads Africa in geothermal electricity generation at Olkaria (Nakuru County) alongside Lake Turkana wind farms, Seven Forks hydropower dams, and solar home systems across rural counties. Inside Kenyan homes and schools, circuits are wired in parallel with miniature circuit breakers (MCBs) and earthing to protect families from shocks and electrical fires.",
+      "guidedPractice": {
+        "title": "Conductors Tester & Series vs Parallel Lab",
+        "instructions": "In groups of four, build a simple circuit tester with two dry cells, copper leads, and a small bulb. Test a steel nail, rubber eraser, aluminium foil, plastic ruler, and pencil graphite rod to classify each as a conductor or insulator, then wire two bulbs in series and compare their brightness to two bulbs in parallel.",
+        "expectedOutcome": "Learners verify that the nail, foil, and graphite conduct (lighting the bulb), whereas the eraser and plastic ruler insulate, and observe brighter, independent bulbs in parallel."
+      },
+      "independentPractice": {
+        "title": "Electricity Sources & Safety Checklist",
+        "instructions": "Name three renewable sources used to generate Kenya's national grid electricity, explain why copper wires are coated in plastic, and list three electrical safety rules to follow at home.",
+        "expectedOutcome": "Learners cite geothermal, hydro, wind, or solar; explain copper conducts while plastic insulates; and state valid safety rules (dry hands, intact insulation, no overloaded sockets)."
+      },
+      "keyTakeaways": [
+        "Kenya generates grid electricity from geothermal (Olkaria), hydroelectric dams, wind, and solar energy, while dry cells power portable circuits.",
+        "Electric current flows only through a closed loop of conductors (metals like copper and aluminium); insulators (plastic, rubber, dry wood) block current and protect users.",
+        "In a series circuit, one broken bulb turns off the entire loop; in a parallel circuit, separate branches keep other bulbs glowing brightly."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u8",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U8-LO1",
+          "prompt": "Which power station site in Nakuru County uses underground volcanic steam to generate a major share of Kenya's electricity?",
+          "options": [
+            "Olkaria Geothermal Power Station",
+            "Masinga Hydroelectric Dam",
+            "Lamu Coal Terminal",
+            "Mombasa Tidal Barrage"
+          ],
+          "correctAnswer": "Olkaria Geothermal Power Station",
+          "explanation": "Olkaria in the Rift Valley harnesses natural geothermal steam from deep underground rocks to spin turbines and generate clean electricity.",
+          "commonMisconception": "Confusing Olkaria geothermal steam plants with Tana River hydroelectric dams such as Masinga."
+        },
+        {
+          "id": "exp-g6-sci-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U8-LO3",
+          "prompt": "Which group contains ONLY materials that act as electrical insulators?",
+          "options": [
+            "Plastic ruler, rubber band, dry wood",
+            "Copper wire, rubber band, iron nail",
+            "Aluminium foil, steel spoon, brass key",
+            "Pencil graphite rod, glass marble, copper coin"
+          ],
+          "correctAnswer": "Plastic ruler, rubber band, dry wood",
+          "explanation": "Plastic, rubber, and dry wood do not allow electric current to pass through easily, making them insulators.",
+          "commonMisconception": "Thinking graphite or metals such as brass and steel are insulators."
+        },
+        {
+          "id": "exp-g6-sci-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U8-LO2",
+          "prompt": "True or False: Electric current can still light a bulb even when the switch in a simple circuit is open.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Opening a switch creates an air gap that breaks the closed loop, stopping electric current from flowing.",
+          "commonMisconception": "Confusing an 'open' switch (broken loop, off) with an 'open' tap (water flowing)."
+        },
+        {
+          "id": "exp-g6-sci-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U8-LO3",
+          "prompt": "Materials such as copper and aluminium that allow electric current to flow easily through them are called electrical ____.",
+          "correctAnswer": "conductors",
+          "explanation": "Electrical conductors allow charges to move freely, which is why household and school circuit wires are made from copper or aluminium.",
+          "commonMisconception": "Writing 'insulators' (which block current) instead of 'conductors'."
+        },
+        {
+          "id": "exp-g6-sci-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U8-LO1",
+          "prompt": "State the form of energy stored inside a new torch dry cell before it is connected in a circuit.",
+          "correctAnswer": "chemical energy",
+          "explanation": "A dry cell stores chemical energy and converts it into electrical energy when connected inside a closed circuit.",
+          "commonMisconception": "Thinking a dry cell stores heat or mechanical energy instead of chemical energy."
+        },
+        {
+          "id": "exp-g6-sci-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U8-LO2",
+          "prompt": "Link each simple circuit component (Dry cell, Switch, and Copper wire) to its exact electrical function.",
+          "matchingPairs": [
+            {
+              "left": "Dry cell",
+              "right": "Supplies chemical energy as electric power"
+            },
+            {
+              "left": "Switch",
+              "right": "Opens or closes the circuit path"
+            },
+            {
+              "left": "Copper wire",
+              "right": "Conducts current between components"
+            }
+          ],
+          "correctAnswer": "Dry cell -> Supplies chemical energy as electric power; Switch -> Opens or closes the circuit path; Copper wire -> Conducts current between components",
+          "explanation": "The dry cell supplies electrical energy, the switch controls whether the loop is closed or open, and copper wire carries current around the circuit.",
+          "commonMisconception": "Assuming the switch generates electricity instead of controlling the circuit path."
+        },
+        {
+          "id": "exp-g6-sci-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U8-LO4",
+          "prompt": "In a classroom demonstration, three identical bulbs are wired in a single continuous series loop to a battery. What happens if the middle bulb burns out?",
+          "options": [
+            "All three bulbs go out immediately because the single current path is broken.",
+            "Only the middle bulb goes out while the other two glow twice as brightly.",
+            "The battery explodes instantly because current speeds up.",
+            "The first bulb stays lit while the third bulb flashes red."
+          ],
+          "correctAnswer": "All three bulbs go out immediately because the single current path is broken.",
+          "explanation": "In a series circuit, every bulb shares one single pathway; a blown filament opens the loop and stops current everywhere.",
+          "commonMisconception": "Thinking bulbs in series behave independently like parallel household lamps."
+        },
+        {
+          "id": "exp-g6-sci-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U8-LO4",
+          "prompt": "Why do electricians wire bedroom, kitchen, and classroom lights in parallel rather than in series?",
+          "options": [
+            "Each lamp receives full voltage on its own branch, glows brightly, and continues working even if another lamp is switched off or blows.",
+            "Parallel wiring stops all electric current from reaching any light switch.",
+            "Parallel wiring forces every lamp in the building to turn on and off simultaneously.",
+            "Series wiring makes bulbs brighter than parallel wiring using the same battery."
+          ],
+          "correctAnswer": "Each lamp receives full voltage on its own branch, glows brightly, and continues working even if another lamp is switched off or blows.",
+          "explanation": "Parallel branches operate independently and receive the full supply voltage, keeping rooms bright and functional if one bulb fails.",
+          "commonMisconception": "Assuming series wiring keeps other bulbs working when one bulb is switched off."
+        },
+        {
+          "id": "exp-g6-sci-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U8-LO3",
+          "prompt": "An electrician strips back plastic insulation to twist two copper wires together, then wraps the bare joint tightly with black insulating tape. Why are both materials essential?",
+          "options": [
+            "Copper conducts electricity efficiently along the wire, while the plastic and insulating tape prevent short circuits and electric shock.",
+            "Copper blocks current from escaping, while plastic carries electric power between rooms.",
+            "Black tape increases the voltage of the wire so bulbs shine twice as brightly.",
+            "Both copper and plastic are insulators that keep the wire completely cool."
+          ],
+          "correctAnswer": "Copper conducts electricity efficiently along the wire, while the plastic and insulating tape prevent short circuits and electric shock.",
+          "explanation": "Copper serves as the internal conductor, whereas outer plastic and PVC tape insulate live wires from touching people or other conductors.",
+          "commonMisconception": "Thinking the outer plastic sheath carries electric current."
+        },
+        {
+          "id": "exp-g6-sci-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U8-LO5",
+          "prompt": "After washing dishes at home, Kevin notices that the electric kettle cord has cracked insulation exposing bare copper wires, and an extension socket is overloaded with four heavy appliances. What is the safest action?",
+          "options": [
+            "Dry his hands thoroughly, switch off the wall socket without touching exposed metal, unplug the overloaded appliances, and ask an adult or qualified electrician to replace the damaged kettle cord.",
+            "Dry the bare copper wire with a damp cloth and plug the kettle into the overloaded extension anyway.",
+            "Touch the metal kettle plug with wet hands to test whether electricity is still flowing.",
+            "Wrap ordinary tissue paper around the exposed copper wire and turn on all four appliances."
+          ],
+          "correctAnswer": "Dry his hands thoroughly, switch off the wall socket without touching exposed metal, unplug the overloaded appliances, and ask an adult or qualified electrician to replace the damaged kettle cord.",
+          "explanation": "Drying hands prevents water-conducted shock, cutting power stops electrocution risk, removing excess load prevents overheating fires, and a qualified electrician repairs damaged cords safely.",
+          "commonMisconception": "Handling switches with wet hands or using damaged cords with makeshift paper wrapping."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u7",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u7",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities in Eastern Africa",
+      "subStrandCode": "substrand-g6-soc-u7",
+      "subStrand": "Agriculture, Cash Crops, Dairy Farming & Pastoralism in Eastern Africa",
+      "learningOutcome": "Locate and describe major cash crops and livestock farming systems in Eastern Africa, analyze key challenges facing farmers and pastoralists, and evaluate government and cooperative interventions that strengthen food security and incomes.",
+      "title": "Agriculture, Cash Crops, Dairy Farming & Pastoralism in Eastern Africa",
+      "introduction": "Agriculture forms the backbone of Eastern Africa's economy, feeding millions of families and earning vital foreign exchange through exports. Across varied landscapes—from misty highland tea estates and lakeside flower greenhouses to semi-arid grazing rangelands—communities practise distinct crop and livestock systems shaped by rainfall, altitude, and soil. In this lesson, you will explore Eastern Africa's cash crops, dairy and pastoral systems, farming challenges, and solutions.",
+      "explanation": "Eastern Africa's varied climates support major cash crops grown primarily for commercial sale and export: (1) Tea thrives in cool, wet, volcanic highlands with acidic soils—especially Kericho, Nandi, Bomet, and Nyeri in Kenya, and parts of Uganda and Rwanda. (2) Coffee grows in rich volcanic slopes around Mount Kenya (Kirinyaga, Kiambu, Nyeri), Mount Elgon, and Mount Kilimanjaro in Tanzania. (3) Sugarcane flourishes in warm, humid lowlands and basins such as Mumias, Nzoia, Chemelil, and Muhoroni in western Kenya and around Lake Victoria in Uganda. (4) Pyrethrum—used to manufacture natural, eco-friendly insecticides—grows in high-altitude cool areas such as Nakuru and Nyandarua. (5) Cloves are a historic spice export concentrated on Zanzibar and Pemba islands in Tanzania. (6) Cut flowers (horticulture) thrive in controlled greenhouses near Lake Naivasha and Athi River thanks to reliable irrigation water and closeness to JKIA air freight. Alongside crop farming, livestock systems differ by environment: commercial dairy farming (keeping exotic high-yield breeds like Friesian, Ayrshire, and Jersey through zero-grazing or paddocking) flourishes in cool Kenyan highlands (Kiambu, Nyandarua, Uasin Gishu) supported by cooperative creameries; commercial beef ranching operates on large ranches in Laikipia, Kajiado, and western Uganda; and nomadic or semi-nomadic pastoralism is practised in arid and semi-arid lands (ASALs) such as Turkana, Marsabit, Karamoja (Uganda), and the Horn lowlands, where herders move cattle, camels, goats, and sheep seasonally in search of pasture and water. Farmers across the region face challenges including erratic rainfall and prolonged droughts, crop pests and livestock diseases (such as locusts, fall armyworm, and East Coast fever), soil exhaustion, post-harvest spoilage, and fluctuating global market prices. Governments and farmer cooperatives respond through subsidised fertilisers, irrigation schemes (such as Mwea and Perkerra), agricultural extension officers, drought-tolerant seeds, livestock vaccination campaigns, and cooperative marketing boards like KTDA.",
+      "workedExamples": [
+        {
+          "problem": "Compare commercial dairy farming in Kenya's central highlands with nomadic pastoralism in ASAL regions by climate, breed/livestock type, and mobility.",
+          "steps": [
+            "Commercial dairy farming occurs in cool, high-rainfall highlands (e.g., Kiambu, Uasin Gishu), keeps exotic dairy breeds like Friesian or Ayrshire on permanent farms or zero-grazing stalls, and sells milk daily through cooperatives.",
+            "Nomadic pastoralism occurs in hot, dry ASAL areas (e.g., Turkana, Karamoja), keeps hardy indigenous cattle, camels, goats, and sheep, and involves seasonal movement to locate pasture and water."
+          ],
+          "answer": "Dairy farming uses settled high-rainfall farms with exotic dairy breeds for commercial milk sales, whereas pastoralism relies on seasonal movement of hardy indigenous herds in dry ASAL regions."
+        },
+        {
+          "problem": "Why is Lake Naivasha a leading centre for Eastern Africa's cut-flower exports, and how do cooperatives help smallholder tea farmers?",
+          "steps": [
+            "Naivasha provides abundant freshwater from Lake Naivasha for greenhouse irrigation, bright equatorial sunlight, cool nights, and a short highway route to JKIA cargo flights for European flower markets.",
+            "Cooperatives (such as KTDA) collect green leaf from smallholders, process it in shared factories, negotiate bulk fertiliser prices, and market export tea globally."
+          ],
+          "answer": "Naivasha combines freshwater, mild climate, and proximity to JKIA air freight; cooperatives pool smallholder harvests, process crops, and lower input costs."
+        }
+      ],
+      "kenyanContext": "In Kenya, smallholder farmers produce most of the nation's tea through the Kenya Tea Development Agency (KTDA), dairy farmers deliver chilled milk to county cooperatives and New KCC, Naivasha greenhouses export roses worldwide, and county governments in ASAL areas drill boreholes and insure livestock against drought.",
+      "guidedPractice": {
+        "title": "Eastern Africa Agricultural Atlas & Challenge Matrix",
+        "instructions": "In groups of four, match six cash crops (tea, coffee, sugarcane, pyrethrum, cloves, cut flowers) to an Eastern African growing area, then choose two farming challenges (drought and price drops) and propose one practical government or cooperative intervention for each.",
+        "expectedOutcome": "Learners accurately link crops to regions (e.g., cloves to Zanzibar, flowers to Naivasha, tea to Kericho) and propose realistic interventions like irrigation and value addition."
+      },
+      "independentPractice": {
+        "title": "Livestock Systems & Food Security Brief",
+        "instructions": "Write a four-sentence paragraph contrasting commercial dairy farming in Uasin Gishu with pastoralism in Turkana, and suggest two ways county governments can support pastoralists during dry seasons.",
+        "expectedOutcome": "Learners explain environmental adaptations of both systems and identify valid interventions such as boreholes, pasture storage (hay), livestock vaccination, and off-take markets."
+      },
+      "keyTakeaways": [
+        "Eastern Africa produces major cash crops suited to distinct climates: tea and coffee in cool volcanic highlands, sugarcane in warm lowlands, pyrethrum in high-altitude zones, cloves in Zanzibar, and cut flowers in Naivasha.",
+        "Livestock farming adapts to rainfall: settled commercial dairy farming thrives in wet highlands, while pastoralism supports hardy herds across dry ASAL rangelands.",
+        "Irrigation schemes, drought-tolerant seeds, extension services, disease control, and strong cooperatives help overcome climate variability, pests, and market price swings."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u7",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U7-LO1",
+          "prompt": "Which coastal islands in Tanzania are world-famous in Eastern Africa for growing cloves as a major export crop?",
+          "options": [
+            "Zanzibar and Pemba",
+            "Rusinga and Mfangano",
+            "Lamu and Pate",
+            "Sesse and Ukerewe"
+          ],
+          "correctAnswer": "Zanzibar and Pemba",
+          "explanation": "The humid tropical islands of Zanzibar and Pemba in Tanzania are historically renowned for large-scale clove cultivation.",
+          "commonMisconception": "Confusing Lake Victoria islands (Rusinga, Sesse) with Indian Ocean spice islands (Zanzibar and Pemba)."
+        },
+        {
+          "id": "exp-g6-soc-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U7-LO1",
+          "prompt": "Which highland cash crop grown in cool areas of Nakuru and Nyandarua is processed to make natural, eco-friendly insecticides?",
+          "options": [
+            "Pyrethrum",
+            "Sugarcane",
+            "Sisal",
+            "Cotton"
+          ],
+          "correctAnswer": "Pyrethrum",
+          "explanation": "Pyrethrum flowers contain natural pyrethrins used worldwide in biodegradable pest-control products and thrive in cool high-altitude Kenyan farms.",
+          "commonMisconception": "Confusing pyrethrum (a cool-highland flower crop) with warm-lowland crops like sugarcane or cotton."
+        },
+        {
+          "id": "exp-g6-soc-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U7-LO2",
+          "prompt": "True or False: Commercial dairy farming in Kenya is concentrated mostly in cool, wet highland counties where green fodder and water are plentiful for exotic breeds like Friesian and Ayrshire.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Cool highland temperatures, fertile soils for napier grass, and lower tick-borne disease pressure make counties like Kiambu, Nyandarua, and Uasin Gishu ideal for dairy cattle.",
+          "commonMisconception": "Thinking high-yielding exotic dairy cows thrive best in scorching arid lowlands without zero-grazing shade or fodder."
+        },
+        {
+          "id": "exp-g6-soc-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U7-LO1",
+          "prompt": "In Kenya, major greenhouse cut-flower farms export roses to Europe from the shores of Lake ____ because of reliable irrigation water and quick highway access to JKIA.",
+          "correctAnswer": "Naivasha",
+          "explanation": "Lake Naivasha supplies irrigation water for the largest concentration of export flower greenhouses in Eastern Africa.",
+          "commonMisconception": "Naming salty soda lakes such as Lake Magadi or Lake Natron instead of freshwater Lake Naivasha."
+        },
+        {
+          "id": "exp-g6-soc-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U7-LO2",
+          "prompt": "Name the livestock-keeping system in arid regions of Turkana and Karamoja where herders move seasonally with camels, cattle, and goats in search of water and pasture.",
+          "correctAnswer": "nomadic pastoralism",
+          "explanation": "Nomadic pastoralism adapts to sparse, seasonal rainfall in arid and semi-arid rangelands by moving herds to available grazing and water points.",
+          "commonMisconception": "Confusing mobile pastoralism with settled zero-grazing dairy farming."
+        },
+        {
+          "id": "exp-g6-soc-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U7-LO1",
+          "prompt": "Match three major Eastern African cash crops (Tea, Sugarcane, and Coffee) to the classic growing environment where each thrives.",
+          "matchingPairs": [
+            {
+              "left": "Tea",
+              "right": "Cool wet volcanic highlands like Kericho"
+            },
+            {
+              "left": "Sugarcane",
+              "right": "Warm humid lowlands like Mumias"
+            },
+            {
+              "left": "Coffee",
+              "right": "Volcanic slopes like Mount Kenya and Kilimanjaro"
+            }
+          ],
+          "correctAnswer": "Tea -> Cool wet volcanic highlands like Kericho; Sugarcane -> Warm humid lowlands like Mumias; Coffee -> Volcanic slopes like Mount Kenya and Kilimanjaro",
+          "explanation": "Tea prefers cool, misty highlands such as Kericho; sugarcane thrives in warm, moist lowlands like Mumias; coffee flourishes on fertile volcanic slopes like Mount Kenya and Kilimanjaro.",
+          "commonMisconception": "Swapping warm-lowland sugarcane with cool-highland tea regions."
+        },
+        {
+          "id": "exp-g6-soc-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U7-LO3",
+          "prompt": "Smallholder farmers in a Rift Valley county complain that middlemen buy their raw maize at very low prices right after harvest, and prolonged dry spells reduce yields. Which combined intervention best solves both problems?",
+          "options": [
+            "Forming a marketing cooperative with shared dry grain silos and expanding small-scale irrigation plus drought-tolerant seed varieties.",
+            "Destroying all local storage granaries so crops must be sold wet on harvest day.",
+            "Banning farmers from ever talking to agricultural extension officers.",
+            "Cutting down all windbreak trees around farms to increase soil evaporation."
+          ],
+          "correctAnswer": "Forming a marketing cooperative with shared dry grain silos and expanding small-scale irrigation plus drought-tolerant seed varieties.",
+          "explanation": "Cooperatives with safe storage let farmers wait for fair prices instead of selling cheaply to middlemen, while irrigation and drought-tolerant seeds protect yields during dry spells.",
+          "commonMisconception": "Assuming farmers can fix low harvest prices by selling earlier without storage or collective bargaining."
+        },
+        {
+          "id": "exp-g6-soc-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U7-LO3",
+          "prompt": "Why do fluctuating international commodity prices pose a serious risk to Eastern African countries that depend heavily on exporting raw unprocessed tea and coffee?",
+          "options": [
+            "When global market prices fall, national export earnings and farmer incomes drop sharply unless countries diversify crops and process value-added goods locally.",
+            "Falling global prices automatically double the rainfall on Kenyan tea estates.",
+            "Raw unprocessed tea always earns more money than packaged branded tea in supermarkets.",
+            "International price changes only affect gold mines and never touch agricultural exports."
+          ],
+          "correctAnswer": "When global market prices fall, national export earnings and farmer incomes drop sharply unless countries diversify crops and process value-added goods locally.",
+          "explanation": "Over-reliance on raw commodity exports leaves economies vulnerable to world price swings; local roasting, blending, packaging, and diversification stabilise earnings.",
+          "commonMisconception": "Believing global prices for raw agricultural exports remain fixed every year."
+        },
+        {
+          "id": "exp-g6-soc-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U7-LO2",
+          "prompt": "Pastoralists in an arid northern county face shrinking dry-season grazing and frequent livestock losses from East Coast fever and drought. Which package of government support is most sustainable?",
+          "options": [
+            "Drilling solar-powered boreholes along grazing corridors, running regular veterinary vaccination dips, promoting hay conservation, and linking herders to meat off-take markets before severe drought hits.",
+            "Forcing all camel and goat herders to plant water-intensive sugarcane in the desert without irrigation.",
+            "Closing every veterinary clinic and blocking access to dry-season water pans.",
+            "Confiscating all indigenous hardy breeds and replacing them with unshaded Friesian dairy cows."
+          ],
+          "correctAnswer": "Drilling solar-powered boreholes along grazing corridors, running regular veterinary vaccination dips, promoting hay conservation, and linking herders to meat off-take markets before severe drought hits.",
+          "explanation": "Sustainable ASAL policy strengthens water access, disease control, fodder reserves, and timely market off-take rather than imposing crops or breeds unsuited to dry climates.",
+          "commonMisconception": "Assuming arid rangelands should copy wet-highland sugarcane or exotic dairy farming without water infrastructure."
+        },
+        {
+          "id": "exp-g6-soc-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U7-LO3",
+          "prompt": "A county agricultural taskforce in western Kenya is advising sugarcane and dairy farmers who are losing money to high fertiliser costs and milk spoilage on poor feeder roads. Which action plan addresses all three bottlenecks effectively?",
+          "options": [
+            "Supply subsidised fertilisers through farmer cooperatives, install solar-powered milk cooling tanks at collection centres, and upgrade rural feeder roads to factories and towns.",
+            "Ask dairy farmers to leave raw milk unchilled by the roadside for two days until lorries arrive.",
+            "Stop supporting cooperatives and double import taxes on farm tools.",
+            "Instruct farmers to abandon both livestock and crops completely."
+          ],
+          "correctAnswer": "Supply subsidised fertilisers through farmer cooperatives, install solar-powered milk cooling tanks at collection centres, and upgrade rural feeder roads to factories and towns.",
+          "explanation": "Subsidised inputs cut production costs, solar chillers prevent milk spoilage before transport, and better feeder roads connect farms reliably to markets and factories.",
+          "commonMisconception": "Trying to solve agricultural losses by focusing only on planting while ignoring cold-chain storage and transport infrastructure."
+        }
+      ]
+    }
+  ]
+}

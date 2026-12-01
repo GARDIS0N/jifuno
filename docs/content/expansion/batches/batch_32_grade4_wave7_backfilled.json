@@ -1,0 +1,1143 @@
+{
+  "batchId": "batch-32-grade4-wave7-backfilled",
+  "batchTitle": "Batch 32: Grade 4 Wave 7 Core Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:10:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-u4",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-math-u4-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g4-math-u4",
+      "subStrand": "Multiplication of 2-Digit Numbers",
+      "learningOutcome": "Multiply a 2-digit number by a 1-digit number without and with regrouping.",
+      "title": "Multiplying 2-Digit Numbers Without and With Regrouping",
+      "introduction": "In Grade 4, multiplying 2-digit numbers helps us solve everyday problems quickly without adding the same number over and over again. Whether you are counting rows of tree seedlings at a school nursery, finding the cost of 12 exercise books at a bookshop, or arranging chairs for a school assembly, mastering 2-digit multiplication makes your calculations fast and reliable.",
+      "explanation": "To multiply a 2-digit number by a 1-digit number, multiply the Ones digit first and then the Tens digit, regrouping (carrying) any Tens produced when a product is 10 or more. When multiplying by a multiple of 10—such as 10 × 23 or 20 × 15—multiply by the non-zero Tens digit and append one zero in the Ones place because every digit shifts one place value to the left. When multiplying a 2-digit number by another 2-digit number such as 24 × 12 or 15 × 14, break the second number into Tens and Ones (expanded form or column method). First multiply the top number by the Ones digit to get the first partial product. Next, place a zero placeholder in the Ones column and multiply the top number by the Tens digit to get the second partial product. Finally, add the two partial products carefully by place value to find the total product. You can check any product by estimating with rounded numbers, such as checking that 22 × 16 is close to 20 × 16 = 320.",
+      "workedExamples": [
+        {
+          "problem": "Multiply 24 × 12 using partial products.",
+          "steps": [
+            "Break 12 into 10 + 2.",
+            "Multiply 24 by the Ones digit (2): 24 × 2 = 48.",
+            "Multiply 24 by the Tens value (10): 24 × 10 = 240.",
+            "Add the two partial products: 240 + 48 = 288."
+          ],
+          "answer": "288"
+        },
+        {
+          "problem": "Find the cost of 12 exercise books at KES 35 each.",
+          "steps": [
+            "Set up the multiplication 35 × 12 and split 12 into 10 + 2.",
+            "Multiply 35 × 2 = 70 (cost of 2 books).",
+            "Multiply 35 × 10 = 350 (cost of 10 books).",
+            "Add 350 + 70 = 420, so the total cost is KES 420."
+          ],
+          "answer": "KES 420"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers, shopkeepers, and school clubs use 2-digit multiplication daily—such as calculating total seedlings planted in 25 rows of 12 in Nyeri, finding the revenue from selling 40 trays of eggs in Thika, or counting 18 shelves of 15 storybooks in a school library.",
+      "guidedPractice": {
+        "title": "Partial Products Grid Challenge",
+        "instructions": "Work in pairs with squared paper. Break each factor into Tens and Ones to compute 12 × 11, 15 × 14, and 22 × 16. Partner A finds the Ones partial product while Partner B finds the Tens partial product, then add both together and verify by estimation.",
+        "expectedOutcome": "Learners accurately obtain 132, 210, and 352 and explain why a zero placeholder is needed in the Tens row."
+      },
+      "independentPractice": {
+        "title": "Market and School Supply Multiplication Drill",
+        "instructions": "Solve these problems independently in your exercise book: (a) 10 × 23; (b) 20 × 15; (c) 25 rows × 12 seedlings; and (d) 18 shelves × 15 books.",
+        "expectedOutcome": "Learners correctly calculate 230, 300, 300 seedlings, and 270 books."
+      },
+      "keyTakeaways": [
+        "Multiply a 2-digit number by a 2-digit number by splitting the multiplier into Tens and Ones to form two partial products.",
+        "Always place a zero in the Ones column when multiplying by the Tens digit, then add the partial products.",
+        "Multiplying any whole number by 10 shifts each digit one place value to the left and adds a zero at the end."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-math-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "Multiply 12 by 11.",
+          "options": [
+            "132",
+            "122",
+            "142",
+            "121"
+          ],
+          "correctAnswer": "132",
+          "explanation": "Split 11 into 10 + 1: (12 × 10) + (12 × 1) = 120 + 12 = 132.",
+          "commonMisconception": "Multiplying only 12 × 10 = 120 and forgetting to add the final 12, or multiplying 1 × 1 and 2 × 1 to get 122."
+        },
+        {
+          "id": "exp-g4-math-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "Calculate the product of 24 × 12.",
+          "options": [
+            "288",
+            "268",
+            "284",
+            "248"
+          ],
+          "correctAnswer": "288",
+          "explanation": "Multiply 24 × 2 = 48 and 24 × 10 = 240. Adding 240 + 48 gives 288.",
+          "commonMisconception": "Forgetting the zero placeholder in the Tens row (adding 24 + 48 = 72) or adding 24 + 240 wrongly."
+        },
+        {
+          "id": "exp-g4-math-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "True or False: When multiplying a 2-digit number by 10, such as 34 × 10, every digit shifts one place value to the left and a zero fills the Ones column to give 340.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Multiplying by 10 increases the value of each digit tenfold, shifting 3 Tens to 3 Hundreds and 4 Ones to 4 Tens, giving 340.",
+          "commonMisconception": "Thinking 34 × 10 equals 34 + 10 = 44 instead of shifting place values."
+        },
+        {
+          "id": "exp-g4-math-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "Find the product using partial products: 15 × 14 = ____.",
+          "correctAnswer": "210",
+          "explanation": "Multiply 15 × 4 = 60 and 15 × 10 = 150. Add 150 + 60 = 210.",
+          "commonMisconception": "Multiplying 1 × 1 = 1 and 5 × 4 = 20 to write 120 instead of computing full partial products."
+        },
+        {
+          "id": "exp-g4-math-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "A forestry club in Nyeri planted 25 rows of tree seedlings with 12 seedlings in each row. Write the total number of seedlings planted (format your answer as 'XXX seedlings').",
+          "correctAnswer": "300 seedlings",
+          "explanation": "Multiply 25 × 12: (25 × 10) + (25 × 2) = 250 + 50 = 300 seedlings.",
+          "commonMisconception": "Adding 25 + 12 = 37 instead of multiplying groups by items per group."
+        },
+        {
+          "id": "exp-g4-math-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "Connect each two-digit multiplication pair below with its exact calculated product.",
+          "matchingPairs": [
+            {
+              "left": "10 × 23",
+              "right": "230"
+            },
+            {
+              "left": "20 × 15",
+              "right": "300"
+            },
+            {
+              "left": "12 × 12",
+              "right": "144"
+            }
+          ],
+          "correctAnswer": "10 × 23 -> 230; 20 × 15 -> 300; 12 × 12 -> 144",
+          "explanation": "10 × 23 = 230; 20 × 15 = 2 × 15 × 10 = 300; and 12 × 12 = 120 + 24 = 144.",
+          "commonMisconception": "Leaving off the zero when multiplying 20 × 15 and writing 30 instead of 300."
+        },
+        {
+          "id": "exp-g4-math-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "A stationery vendor in Kisumu sells exercise books at KES 35 each. How much will 12 exercise books cost?",
+          "options": [
+            "KES 420",
+            "KES 380",
+            "KES 410",
+            "KES 450"
+          ],
+          "correctAnswer": "KES 420",
+          "explanation": "Multiply 35 × 12: 35 × 10 = 350 and 35 × 2 = 70. Adding 350 + 70 gives KES 420.",
+          "commonMisconception": "Forgetting to carry 1 Ten when multiplying 35 × 2 = 70 and computing 60 instead."
+        },
+        {
+          "id": "exp-g4-math-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "A Grade 4 classroom library in Nakuru has 18 shelves, and each shelf holds 15 storybooks. How many storybooks are in the library altogether?",
+          "options": [
+            "270 books",
+            "260 books",
+            "280 books",
+            "255 books"
+          ],
+          "correctAnswer": "270 books",
+          "explanation": "Compute 18 × 15: 18 × 10 = 180 and 18 × 5 = 90. Adding 180 + 90 gives 270 books.",
+          "commonMisconception": "Regrouping wrongly when multiplying 18 × 5 (getting 80 instead of 90) and reaching 260."
+        },
+        {
+          "id": "exp-g4-math-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "For a school prize-giving ceremony in Eldoret, prefects arrange 22 rows of chairs with 16 chairs in every row. How many chairs are arranged in total?",
+          "options": [
+            "352 chairs",
+            "342 chairs",
+            "362 chairs",
+            "332 chairs"
+          ],
+          "correctAnswer": "352 chairs",
+          "explanation": "Compute 22 × 16: 22 × 6 = 132 and 22 × 10 = 220. Add 220 + 132 = 352 chairs.",
+          "commonMisconception": "Forgetting the carried 1 Hundred when adding 220 + 132 or slipping in 22 × 6."
+        },
+        {
+          "id": "exp-g4-math-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U4-LO1",
+          "prompt": "A youth poultry group in Thika sells 40 trays of eggs to a local boarding school and earns KES 25 profit per tray. How much total profit does the group earn from the sale?",
+          "options": [
+            "KES 1,000",
+            "KES 900",
+            "KES 1,100",
+            "KES 850"
+          ],
+          "correctAnswer": "KES 1,000",
+          "explanation": "Multiply 40 × 25: think of 4 × 25 = 100, then multiply by 10 to get KES 1,000.",
+          "commonMisconception": "Writing KES 100 by forgetting the zero from 40 when multiplying 4 × 25."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u6",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u6-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u6",
+      "subStrand": "Technology and Communication",
+      "learningOutcome": "Construct correct past simple tense sentences using regular verbs ending in -ed or -d (called, typed, charged, switched).",
+      "title": "Technology, Digital Safety, and Past Simple Tense",
+      "introduction": "Every day we use communication technology such as mobile phones, radios, televisions, and computers to share news, study online, and keep in touch with family. When we talk or write about what we did yesterday or last week on a phone or computer, we use the past simple tense. Learning both regular and irregular past simple verbs alongside safe digital habits helps us communicate clearly and responsibly.",
+      "explanation": "The past simple tense describes actions that started and finished at a definite time in the past (for example, yesterday, last night, or two hours ago). Regular verbs form the past simple by adding '-ed' or '-d' to the base verb: 'call' becomes 'called', 'switch' becomes 'switched', 'type' becomes 'typed', and 'charge' becomes 'charged' (we add only '-d' when the verb already ends in '-e'). Many common communication verbs are irregular, meaning they do not take '-ed' and must be memorized: 'send' -> 'sent', 'write' -> 'wrote', 'speak' -> 'spoke', 'see' -> 'saw', 'hear' -> 'heard', 'buy' -> 'bought', and 'keep' -> 'kept'. In negative sentences and questions with 'did' or 'didn't', always return the main verb to its base form—write 'Did you send the email?' or 'She did not call her aunt', never 'Did you sent'. Alongside grammar, responsible digital citizenship means asking an adult before downloading apps, never sharing passwords or personal addresses with strangers, and avoiding suspicious links.",
+      "workedExamples": [
+        {
+          "problem": "Rewrite these verbs in the past simple tense to complete the report: Yesterday, Wanjiku ____ (charge) the tablet, ____ (type) her homework, and ____ (send) it to her teacher.",
+          "steps": [
+            "Check 'charge': it is a regular verb ending in '-e', so add '-d' -> 'charged'.",
+            "Check 'type': it is a regular verb ending in '-e', so add '-d' -> 'typed'.",
+            "Check 'send': it is an irregular verb, so its past simple form is 'sent' (never 'sended')."
+          ],
+          "answer": "charged, typed, sent"
+        },
+        {
+          "problem": "Correct the grammar error in: 'Did Brian switched off the radio before he went to sleep?'",
+          "steps": [
+            "Spot the helping verb 'Did' at the start of the past simple question.",
+            "Remember that after 'Did', the main verb returns to its base form without '-ed'.",
+            "Replace 'switched' with 'switch'."
+          ],
+          "answer": "Did Brian switch off the radio before he went to sleep?"
+        }
+      ],
+      "kenyanContext": "Across Kenya, families and learners listen to educational radio programmes, watch news on television, use school tablets in computer labs, and communicate through mobile phones and M-Pesa messages. Practicing good digital etiquette keeps children safe online and respectful in every message they send.",
+      "guidedPractice": {
+        "title": "Tech Action Verb Sorting & Dialogue",
+        "instructions": "In pairs, sort eight communication verbs ('call', 'type', 'charge', 'switch', 'send', 'write', 'speak', 'hear') into two columns: Regular (-ed/-d) and Irregular. Then take turns saying one past-tense sentence about how you used a radio, phone, or computer yesterday.",
+        "expectedOutcome": "Learners correctly sort regular vs. irregular verbs and speak accurate past simple sentences such as 'I heard the weather report on the radio last night.'"
+      },
+      "independentPractice": {
+        "title": "Safe Digital Citizenship Journal",
+        "instructions": "Write four past simple sentences describing how you or your family safely used a communication gadget this week. Include at least two regular '-ed/-d' verbs, one irregular verb ('sent', 'wrote', 'spoke', or 'kept'), and one rule for staying safe online.",
+        "expectedOutcome": "Learners produce four grammatically correct past simple sentences that highlight responsible technology use."
+      },
+      "keyTakeaways": [
+        "Regular verbs form the past simple with '-ed' or '-d' (called, switched, typed, charged).",
+        "Irregular communication verbs change form in the past simple (send -> sent, write -> wrote, speak -> spoke, hear -> heard, buy -> bought, keep -> kept).",
+        "After 'did' or 'didn't', use the base verb—and always protect passwords, personal details, and devices."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Choose the correct past simple verb to complete the sentence: Yesterday evening, Muthoni ____ a short message to her grandmother on the family laptop.",
+          "options": [
+            "typed",
+            "typeed",
+            "typing",
+            "types"
+          ],
+          "correctAnswer": "typed",
+          "explanation": "'Type' is a regular verb that already ends in '-e', so we add only '-d' to form 'typed'.",
+          "commonMisconception": "Adding '-ed' directly after the silent 'e' to spell 'typeed' or using present tense 'types'."
+        },
+        {
+          "id": "exp-g4-eng-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Which irregular past simple verb completes the sentence: Last Monday, our headteacher ____ an announcement to all parents.",
+          "options": [
+            "sent",
+            "sended",
+            "sending",
+            "send"
+          ],
+          "correctAnswer": "sent",
+          "explanation": "'Send' is an irregular verb whose past simple form is 'sent'.",
+          "commonMisconception": "Adding '-ed' to an irregular verb and writing 'sended'."
+        },
+        {
+          "id": "exp-g4-eng-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "True or False: To stay safe online, a Grade 4 learner should share their home address and account passwords with friendly strangers on social media.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Safe digital citizens never share passwords, home addresses, or private details with strangers online.",
+          "commonMisconception": "Assuming anyone who sounds friendly online is safe to trust with personal information."
+        },
+        {
+          "id": "exp-g4-eng-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Fill in the blank with the past simple form of 'charge' (write one word in lowercase): Before leaving for school, Father ____ the solar radio fully.",
+          "correctAnswer": "charged",
+          "explanation": "Because 'charge' is a regular verb ending in '-e', add '-d' to form 'charged'.",
+          "commonMisconception": "Writing 'chargeed' or forgetting to put the verb into the past tense."
+        },
+        {
+          "id": "exp-g4-eng-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Write the irregular past simple form of the verb 'write' (one word in lowercase) to complete: 'Last week, Hassan ____ an email to his cousin in Mombasa.'",
+          "correctAnswer": "wrote",
+          "explanation": "'Write' is an irregular verb whose past simple form is 'wrote' (never 'writed').",
+          "commonMisconception": "Writing 'writed' or confusing the past participle 'written' with the past simple 'wrote'."
+        },
+        {
+          "id": "exp-g4-eng-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Pair each communication verb in its base form on the left with its irregular past simple form on the right.",
+          "matchingPairs": [
+            {
+              "left": "speak",
+              "right": "spoke"
+            },
+            {
+              "left": "buy",
+              "right": "bought"
+            },
+            {
+              "left": "hear",
+              "right": "heard"
+            }
+          ],
+          "correctAnswer": "speak -> spoke; buy -> bought; hear -> heard",
+          "explanation": "The irregular past simple forms are 'spoke' (from speak), 'bought' (from buy), and 'heard' (from hear).",
+          "commonMisconception": "Trying to add '-ed' to irregular verbs ('speaked', 'buyed', 'heared')."
+        },
+        {
+          "id": "exp-g4-eng-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Read the short note: 'Yesterday afternoon, Otieno switched on the classroom television, watched a science programme, and kept his notes neatly in a folder.' Which statement is true according to the note?",
+          "options": [
+            "Otieno watched a science programme on television and saved his notes neatly.",
+            "Otieno forgot to switch on the classroom television yesterday afternoon.",
+            "Otieno threw away his science notes after watching a football match.",
+            "Otieno bought a brand-new radio at the market yesterday morning."
+          ],
+          "correctAnswer": "Otieno watched a science programme on television and saved his notes neatly.",
+          "explanation": "The note states that Otieno switched on the television, watched a science programme, and kept his notes neatly.",
+          "commonMisconception": "Choosing details not mentioned in the note rather than reading the past-tense actions carefully."
+        },
+        {
+          "id": "exp-g4-eng-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Which question uses the past simple tense with complete grammatical accuracy?",
+          "options": [
+            "Did Achieng call her uncle and switch off the computer after class?",
+            "Did Achieng called her uncle and switched off the computer after class?",
+            "Did Achieng calling her uncle and switch off the computer after class?",
+            "Was Achieng call her uncle and switched off the computer after class?"
+          ],
+          "correctAnswer": "Did Achieng call her uncle and switch off the computer after class?",
+          "explanation": "When 'Did' forms a past simple question, both main verbs ('call' and 'switch') stay in their base form.",
+          "commonMisconception": "Adding '-ed' to main verbs even when 'Did' already marks the past tense."
+        },
+        {
+          "id": "exp-g4-eng-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "Choose the sentence that corrects BOTH past-tense errors in: 'Last night, Kamau buyed airtime and writed a polite SMS to his aunt.'",
+          "options": [
+            "Last night, Kamau bought airtime and wrote a polite SMS to his aunt.",
+            "Last night, Kamau bought airtime and writed a polite SMS to his aunt.",
+            "Last night, Kamau buyed airtime and wrote a polite SMS to his aunt.",
+            "Last night, Kamau buys airtime and written a polite SMS to his aunt."
+          ],
+          "correctAnswer": "Last night, Kamau bought airtime and wrote a polite SMS to his aunt.",
+          "explanation": "Both 'buy' and 'write' are irregular verbs: their past simple forms are 'bought' and 'wrote'.",
+          "commonMisconception": "Fixing only one irregular verb while leaving the other with an incorrect '-ed' ending."
+        },
+        {
+          "id": "exp-g4-eng-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U6-LO1",
+          "prompt": "While using your parent's smartphone to research a Grade 4 project, a pop-up message appears saying you won a free phone and asks you to tap a link and enter a PIN. What is the safest response?",
+          "options": [
+            "Close the pop-up without tapping the link and report it to your parent immediately.",
+            "Tap the link quickly and enter your parent's mobile PIN to claim the prize.",
+            "Forward the pop-up link to ten classmates so they can try winning too.",
+            "Reply with your full name, school name, and home estate."
+          ],
+          "correctAnswer": "Close the pop-up without tapping the link and report it to your parent immediately.",
+          "explanation": "Unknown prize pop-ups asking for PINs are scams; closing them and telling a trusted adult protects the device and account.",
+          "commonMisconception": "Believing unsolicited online prize messages or sharing PIN numbers on unknown web links."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u5",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u5-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u5",
+      "subStrand": "Afya na Lishe Bora",
+      "learningOutcome": "Kutambua na kutumia msamiati wa lishe bora (mlo kamili, wanga, protini, vitamini, maji safi) na watoa huduma za afya (daktari, muuguzi, zahanati).",
+      "title": "Afya, Lishe Bora, Nyakati za Vitenzi na Ukanusho",
+      "introduction": "Afya njema ni msingi wa kujifunza vyema shuleni na kuishi kwa furaha nyumbani. Ili miili yetu ikue imara na kujikinga na magonjwa, tunahitaji kula mlo kamili na kunywa maji safi kila siku, na tunapougua tunatembelea watoa huduma za afya. Katika somo hili, tutajifunza msamiati wa lishe bora na afya pamoja na nyakati za vitenzi (-na-, -li-, -ta-) na jinsi ya kukanusha sentensi kwa usahihi.",
+      "explanation": "Mlo kamili ni chakula chenye makundi yote muhimu ya virutubisho kwa uwiano unaofaa: wanga (kama ugali, wali, mihogo, na viazi) ambao huupa mwili nguvu; protini (kama maharagwe, samaki, nyama, mayai, na maziwa) ambayo hujenga na kurekebisha mwili; na vitamini pamoja na madini (kutoka kwa matunda na mboga za majani kama sukuma wiki, mchicha, machungwa, na maembe) zinazoulinda mwili dhidi ya magonjwa. Kunywa maji safi yaliyochemshwa au kutiwa dawa ya kusafisha maji husaidia mmeng'enyo na kuondoa uchafu mwilini. Tunapoumwa, tunamwona daktari au muuguzi katika zahanati, kituo cha afya, au hospitali. Katika sarufi ya Kiswahili, vitenzi hubeba viambishi vya nyakati: wakati uliopo hutumia '-na-' (Mwanafunzi anakunywa maji safi), wakati uliopita hutumia '-li-' (Muuguzi alipima joto la mgonjwa), na wakati ujao hutumia '-ta-' (Daktari atashauri familia kuhusu chanjo). Tunapokanusha sentensi katika ngeli ya A-WA (umoja 'a-'), wakati uliopo hubadilika kuwa 'ha-...-i' (anakula -> hali; anakunywa -> hanywi), wakati uliopita huwa 'ha-...-ku-' (alikunywa -> hakunywa), na wakati ujao huwa 'ha-...-ta-' (atakula -> hatakula).",
+      "workedExamples": [
+        {
+          "problem": "Panga vyakula hivi katika makundi matatu ya mlo kamili: ugali, samaki, mchicha, maharagwe, maembe, wali.",
+          "steps": [
+            "Tambua vyakula vya wanga vinavyotoa nguvu: ugali na wali.",
+            "Tambua vyakula vya protini vinavyojenga mwili: samaki na maharagwe.",
+            "Tambua vyakula vya vitamini vinavyolinda mwili: mchicha na maembe."
+          ],
+          "answer": "Wanga: ugali, wali; Protini: samaki, maharagwe; Vitamini: mchicha, maembe."
+        },
+        {
+          "problem": "Badilisha sentensi hii kutoka wakati uliopita kwenda ukanusho wake: 'Asha alikula matunda mabovu kabla ya kuyaodha.'",
+          "steps": [
+            "Tambua kiambishi cha wakati uliopita katika 'alikula': ni '-li-'.",
+            "Katika ukanusho wa wakati uliopita (umoja), 'a-li-' hubadilika kuwa 'ha-ku-'.",
+            "Unganisha mzizi '-la' kupata 'hakula'."
+          ],
+          "answer": "Asha hakula matunda mabovu kabla ya kuyaodha."
+        }
+      ],
+      "kenyanContext": "Katika shule nyingi za msingi nchini Kenya, wanafunzi hujifunza kuhusu afya kupitia klabu za usafi na lishe, wakiosha mikono kwa sabuni na maji tiririka kabla ya kula mlo wa mchana kama githeri yenye mboga za majani, na kupata chanjo au uchunguzi wa afya kutoka kwa wauguzi wa zahanati za kaunti.",
+      "guidedPractice": {
+        "title": "Jedwali la Mlo Kamili na Nyakati za Vitenzi",
+        "instructions": "Katika jozi, andikeni menyu moja ya chakula cha mchana chenye wanga, protini, vitamini, na maji safi. Kisha tungeni sentensi tatu kuhusu menyu hiyo: moja katika wakati uliopo (-na-), moja katika wakati uliopita (-li-), na moja katika wakati ujao (-ta-), halafu mzikanushe zote.",
+        "expectedOutcome": "Wanafunzi huandaa mlo kamili halisi na kunyambua vitenzi kwa usahihi katika nyakati zote tatu na ukanusho wake."
+      },
+      "independentPractice": {
+        "title": "Kadi ya Ushauri wa Zahanati",
+        "instructions": "Andika aya yenye sentensi nne ukimshauri rafiki yako jinsi ya kuepuka magonjwa ya tumbo. Tumia maneno 'maji safi', 'muuguzi' au 'daktari', kitenzi kimoja cha wakati ujao (-ta-), na sentensi moja iliyokanushwa.",
+        "expectedOutcome": "Mwanafunzi anaandika ushauri sahihi wa kiafya akitumia msamiati lengwa na sarufi fasaha."
+      },
+      "keyTakeaways": [
+        "Mlo kamili huwa na wanga (nguvu), protini (kujenga mwili), vitamini na madini (kinga), pamoja na maji safi.",
+        "Watoa huduma za afya kama daktari na muuguzi hufanya kazi katika zahanati na hospitali ili kulinda afya ya jamii.",
+        "Viambishi vya nyakati ni '-na-' (uliopo), '-li-' (uliopita), na '-ta-' (ujao); ukanusho wake hubadilika kuwa 'ha-...-i', 'ha-...-ku-', na 'ha-...-ta-'."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Ni vyakula vipi kati ya hivi vifuatavyo vinavyoupa mwili protini nyingi ili kujenga misuli na tishu?",
+          "options": [
+            "Maharagwe, samaki, na mayai",
+            "Sukari, asali, na soda",
+            "Maji ya kunywa na chumvi",
+            "Ugali mtupu na viazi vitamu"
+          ],
+          "correctAnswer": "Maharagwe, samaki, na mayai",
+          "explanation": "Maharagwe, samaki, mayai, nyama, na maziwa ni vyanzo vikuu vya protini zinazojenga na kurekebisha mwili.",
+          "commonMisconception": "Kuchanganya vyakula vya wanga (kama ugali na viazi) au sukari na vyakula vya protini."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Kituo kidogo cha afya katika kijiji au mtaa ambapo wagonjwa hupata matibabu ya msingi na chanjo huitwa nini?",
+          "options": [
+            "Zahanati",
+            "Maktaba",
+            "Gereji",
+            "Sokoni"
+          ],
+          "correctAnswer": "Zahanati",
+          "explanation": "Zahanati ni kituo cha afya cha karibu na jamii ambako madaktari na wauguzi hutoa huduma za matibabu ya kwanza.",
+          "commonMisconception": "Kutoelewa maana ya neno 'zahanati' au kulichanganya na mahali pa biashara au vitabu."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Mlo kamili sharti ujumuishe vyakula vya wanga, protini, vitamini, pamoja na maji safi ya kunywa.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Mwili unahitaji mchanganyiko wa wanga, protini, vitamini/madini, na maji safi ili kukua vyema na kuepuka maradhi.",
+          "commonMisconception": "Kudhani kula chakula kingi cha aina moja tu (kama ugali peke yake) kunatosha kuwa mlo kamili."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Kamilisha sentensi kwa wakati ujao wa kitenzi 'pima' (andika neno moja kwa herufi ndogo): Kesho asubuhi, daktari ____ afya ya wanafunzi wote.",
+          "correctAnswer": "atapima",
+          "explanation": "Neno 'kesho' linaonyesha wakati ujao ambao huchukua kiambishi '-ta-'; hivyo 'a- + -ta- + pima' huwa 'atapima'.",
+          "commonMisconception": "Kutumia kiambishi cha wakati uliopo ('anapima') au uliopita ('alipima') licha ya kuwepo neno 'kesho'."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Taja jina la mtaalamu wa afya anayefanya kazi na daktari kutunza wagonjwa, kupima joto, na kufunga vidonda katika zahanati (andika neno moja kwa herufi ndogo).",
+          "correctAnswer": "muuguzi",
+          "explanation": "Muuguzi ni mtoa huduma za afya anayewahudumia wagonjwa kwa karibu hospitalini au zahanatini.",
+          "commonMisconception": "Kuandika neno la Kiingereza au kumtaja mwalimu badala ya msamiati sahihi wa Kiswahili 'muuguzi'."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Unganisha kila kundi la virutubisho vilivyo upande wa kushoto na kazi yake kuu mwilini upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Wanga",
+              "right": "Hupa mwili nguvu na nishati"
+            },
+            {
+              "left": "Protini",
+              "right": "Hujenga na kurekebisha mwili"
+            },
+            {
+              "left": "Vitamini",
+              "right": "Hulinda mwili dhidi ya magonjwa"
+            }
+          ],
+          "correctAnswer": "Wanga -> Hupa mwili nguvu na nishati; Protini -> Hujenga na kurekebisha mwili; Vitamini -> Hulinda mwili dhidi ya magonjwa",
+          "explanation": "Wanga hutoa nishati, protini hujenga seli na misuli, na vitamini huongeza kinga ya mwili.",
+          "commonMisconception": "Kuchanganya kazi ya wanga (nishati) na kazi ya protini (kujenga mwili)."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Chagua ukanusho sahihi wa sentensi hii katika wakati uliopita: 'Juma alikunywa maji yasiyochemshwa.'",
+          "options": [
+            "Juma hakunywa maji yasiyochemshwa.",
+            "Juma hanywi maji yasiyochemshwa.",
+            "Juma hatakunywa maji yasiyochemshwa.",
+            "Juma hakukunywa maji yasiyochemshwa."
+          ],
+          "correctAnswer": "Juma hakunywa maji yasiyochemshwa.",
+          "explanation": "Katika ukanusho wa wakati uliopita wa kitenzi cha silabi moja ('nywa'), 'a-li-ku-nywa' hubadilika kuwa 'ha-ku-nywa' (hakunywa).",
+          "commonMisconception": "Kuweka 'ku-' mara mbili ('hakukunywa') au kutumia ukanusho wa wakati uliopo ('hanywi')."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Ni sentensi ipi iliyoandikwa katika wakati ujao kwa usahihi na inahimiza usafi wa lishe?",
+          "options": [
+            "Wanafunzi wataosha matunda kwa maji safi kabla ya kuyala.",
+            "Wanafunzi waliosha matunda kwa maji safi kabla ya kuyala.",
+            "Wanafunzi wanaosha matunda kwa maji safi kabla ya kuyala.",
+            "Wanafunzi hawakuosha matunda kwa maji safi kabla ya kuyala."
+          ],
+          "correctAnswer": "Wanafunzi wataosha matunda kwa maji safi kabla ya kuyala.",
+          "explanation": "Kiambishi '-ta-' katika 'wataosha' kinaonyesha tendo litakalofanyika wakati ujao, na kuosha matunda kunalinda afya.",
+          "commonMisconception": "Kuchanganya viambishi '-li-' (uliopita) au '-na-' (uliopo) na wakati ujao '-ta-'."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Kanusha sentensi hii ya wakati uliopo kwa usahihi: 'Mtoto mwerevu anakula vyakula vyenye sukari nyingi kila siku.'",
+          "options": [
+            "Mtoto mwerevu hali vyakula vyenye sukari nyingi kila siku.",
+            "Mtoto mwerevu hakula vyakula vyenye sukari nyingi kila siku.",
+            "Mtoto mwerevu hatakula vyakula vyenye sukari nyingi kila siku.",
+            "Mtoto mwerevu haakuli vyakula vyenye sukari nyingi kila siku."
+          ],
+          "correctAnswer": "Mtoto mwerevu hali vyakula vyenye sukari nyingi kila siku.",
+          "explanation": "Katika ukanusho wa wakati uliopo, kitenzi cha silabi moja 'kula' hudondosha 'ku-' na kuchukua 'ha-' na '-i' mwishoni: 'hali'.",
+          "commonMisconception": "Kuandika 'haakuli' au kuchanganya wakati uliopo na wakati uliopita ('hakula')."
+        },
+        {
+          "id": "exp-g4-kisw-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U5-LO1",
+          "prompt": "Mdogo wako anahisi maumivu ya tumbo baada ya kunywa maji ya mtoni yasiyochemshwa na kukosa kunawa mikono. Hatua ipi inaonyesha uwajibikaji bora wa kiafya?",
+          "options": [
+            "Mwambie mzazi au mlezi ampeleke zahanatini akachunguzwe na daktari, na mhakikishe mnachemsha maji ya kunywa kila siku.",
+            "Mpe peremende nyingi na soda baridi ili asahau maumivu ya tumbo bila kwenda zahanatini.",
+            "Mwambie aendelee kunywa maji hayo hayo ya mtoni ili tumbo lizoee uchafu.",
+            "Mfiche chumbani siku tatu bila kumweleza mtu yeyote mzima."
+          ],
+          "correctAnswer": "Mwambie mzazi au mlezi ampeleke zahanatini akachunguzwe na daktari, na mhakikishe mnachemsha maji ya kunywa kila siku.",
+          "explanation": "Kupata matibabu mapema kutoka kwa daktari au muuguzi zahanatini na kutumia maji safi yaliyochemshwa huzuia magonjwa ya kuambukiza.",
+          "commonMisconception": "Kupuuza dalili za ugonjwa au kutumia sukari badala ya kutafuta huduma za afya zahanatini."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-u4",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-sci-u4-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Human Body & Health",
+      "subStrandCode": "substrand-g4-sci-u4",
+      "subStrand": "Human Body: Digestive System",
+      "learningOutcome": "Identify and label the main organs of the human digestive system: mouth, gullet (oesophagus), stomach, small intestine, large intestine, rectum, and anus.",
+      "title": "Human Digestive System: Organs, Functions, and Healthy Habits",
+      "introduction": "The food we eat—such as ugali, beans, mangoes, and sukuma wiki—cannot give our body energy or help us grow until it is broken down into tiny dissolved nutrients. Our human digestive system is a long, coordinated pathway of seven main organs that breaks food down, absorbs nutrients and water, and removes solid waste safely.",
+      "explanation": "Digestion begins in the mouth, where teeth mechanically chew food into smaller pieces and saliva moistens it while starting to break down starch. Swallowed food travels down a muscular food pipe called the gullet (or oesophagus) into the stomach. The stomach is a muscular bag that churns the food and mixes it with gastric juice and acid to kill germs and break down proteins into a thick liquid. Next, the food moves into the long, coiled small intestine, where digestive juices finish breaking down carbohydrates, proteins, and fats so that useful nutrients pass through the thin walls into the bloodstream. Whatever cannot be digested enters the large intestine (colon), where water and mineral salts are absorbed back into the body. The remaining solid waste (faeces) is stored temporarily in the rectum and finally passed out of the body through the opening called the anus. To keep the digestive system working smoothly, chew food thoroughly, wash hands with soap before eating, drink plenty of clean water, and eat foods rich in dietary fibre (roughage) such as vegetables, fruits, and whole grains to prevent constipation.",
+      "workedExamples": [
+        {
+          "problem": "Trace the path of a mouthful of boiled beans and ugali from the moment you take a bite until waste leaves the body.",
+          "steps": [
+            "Mouth: teeth chew the ugali and beans while saliva moistens them.",
+            "Gullet (oesophagus) -> Stomach -> Small intestine: the food travels down the gullet, is churned with acid in the stomach, and nutrients are absorbed into the blood in the small intestine.",
+            "Large intestine -> Rectum -> Anus: water is absorbed in the large intestine, waste is stored in the rectum, and egested through the anus."
+          ],
+          "answer": "Mouth -> Gullet (oesophagus) -> Stomach -> Small intestine -> Large intestine -> Rectum -> Anus."
+        },
+        {
+          "problem": "A learner complains of hard stools and pain when visiting the toilet (constipation). Which two dietary habits should they improve?",
+          "steps": [
+            "Identify what keeps stool soft: drinking enough clean water every day.",
+            "Identify what helps muscles push waste smoothly through the large intestine: eating dietary fibre (roughage) from leafy greens, whole maize, and fresh fruits.",
+            "Combine both habits for healthy digestion."
+          ],
+          "answer": "Drink plenty of clean water and eat more foods rich in roughage (dietary fibre) such as sukuma wiki, mangoes, and whole grains."
+        }
+      ],
+      "kenyanContext": "Kenyan school science clubs build labelled models of the digestive system using clay, strings, and recycled bottles. Meals common in Kenya—such as whole-grain githeri, ugali wa wimbi, beans, pawpaw, and sukuma wiki—supply balanced nutrients plus the roughage and water needed for smooth digestion.",
+      "guidedPractice": {
+        "title": "Digestive Pathway Sequencing & Function Cards",
+        "instructions": "Work in groups of three to arrange seven organ cards (mouth, gullet, stomach, small intestine, large intestine, rectum, anus) in the exact order food passes through the body. Beside each card, write one short phrase explaining whether mechanical breakdown, chemical digestion, nutrient absorption, water absorption, or waste storage occurs there.",
+        "expectedOutcome": "Learners sequence all seven organs accurately and match each organ to its main digestive role."
+      },
+      "independentPractice": {
+        "title": "Digestive Health Meal & Habit Check",
+        "instructions": "Draw and label a simple diagram of the human digestive system in your exercise book, then list three healthy habits (for example, chewing thoroughly, drinking water, and eating roughage) that protect your digestive organs.",
+        "expectedOutcome": "Learners produce a correctly labelled 7-organ diagram and explain practical habits that prevent indigestion and constipation."
+      },
+      "keyTakeaways": [
+        "The seven main parts of the digestive tract in order are: mouth, gullet (oesophagus), stomach, small intestine, large intestine, rectum, and anus.",
+        "Nutrient absorption into the blood takes place mainly in the small intestine, while water is absorbed in the large intestine.",
+        "Chewing food well, drinking clean water, washing hands, and eating roughage keep the digestive system healthy."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-sci-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "In which part of the human digestive system does digestion begin as teeth chew food and saliva moistens it?",
+          "options": [
+            "Mouth",
+            "Stomach",
+            "Large intestine",
+            "Rectum"
+          ],
+          "correctAnswer": "Mouth",
+          "explanation": "Digestion starts in the mouth, where teeth break food mechanically and saliva begins softening and digesting starch.",
+          "commonMisconception": "Thinking digestion starts only after food reaches the stomach."
+        },
+        {
+          "id": "exp-g4-sci-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "Which muscular tube carries swallowed food directly from the mouth down to the stomach?",
+          "options": [
+            "Gullet (oesophagus)",
+            "Small intestine",
+            "Anus",
+            "Windpipe (trachea)"
+          ],
+          "correctAnswer": "Gullet (oesophagus)",
+          "explanation": "The gullet, also called the oesophagus, pushes swallowed food from the mouth into the stomach.",
+          "commonMisconception": "Confusing the gullet (food pipe) with the windpipe (breathing tube) or small intestine."
+        },
+        {
+          "id": "exp-g4-sci-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "True or False: Most digested nutrients pass from the digestive tract into the bloodstream through the walls of the small intestine.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. The small intestine completes digestion and absorbs dissolved nutrients into the blood.",
+          "commonMisconception": "Assuming nutrients are absorbed into the blood from the stomach or large intestine."
+        },
+        {
+          "id": "exp-g4-sci-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "Fill in the missing organ name (one word in lowercase): After passing down the gullet, food enters the ____ where it is churned and mixed with acid to kill germs.",
+          "correctAnswer": "stomach",
+          "explanation": "The stomach is the muscular organ between the gullet and small intestine that churns food with digestive juices and acid.",
+          "commonMisconception": "Naming the mouth or large intestine instead of the stomach."
+        },
+        {
+          "id": "exp-g4-sci-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "Write the one-word term beginning with 'r' (in lowercase) for dietary plant fibre found in sukuma wiki and fruits that prevents constipation.",
+          "correctAnswer": "roughage",
+          "explanation": "Roughage (dietary fibre) adds bulk to undigested food so the intestines can move waste out smoothly.",
+          "commonMisconception": "Writing 'protein' or 'fat' instead of 'roughage'."
+        },
+        {
+          "id": "exp-g4-sci-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "Link each digestive organ listed on the left to its main biological function on the right.",
+          "matchingPairs": [
+            {
+              "left": "Small intestine",
+              "right": "Absorbs digested nutrients into the blood"
+            },
+            {
+              "left": "Large intestine",
+              "right": "Absorbs water from undigested waste"
+            },
+            {
+              "left": "Rectum",
+              "right": "Stores solid waste before egestion"
+            }
+          ],
+          "correctAnswer": "Small intestine -> Absorbs digested nutrients into the blood; Large intestine -> Absorbs water from undigested waste; Rectum -> Stores solid waste before egestion",
+          "explanation": "The small intestine absorbs nutrients, the large intestine absorbs water, and the rectum stores faeces until leaving through the anus.",
+          "commonMisconception": "Swapping the absorption roles of the small intestine (nutrients) and large intestine (water)."
+        },
+        {
+          "id": "exp-g4-sci-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "Which sequence shows the correct order of organs as food travels through the digestive system?",
+          "options": [
+            "Mouth -> Gullet -> Stomach -> Small intestine -> Large intestine -> Rectum -> Anus",
+            "Mouth -> Stomach -> Gullet -> Large intestine -> Small intestine -> Rectum -> Anus",
+            "Mouth -> Gullet -> Small intestine -> Stomach -> Large intestine -> Anus -> Rectum",
+            "Gullet -> Mouth -> Stomach -> Small intestine -> Rectum -> Large intestine -> Anus"
+          ],
+          "correctAnswer": "Mouth -> Gullet -> Stomach -> Small intestine -> Large intestine -> Rectum -> Anus",
+          "explanation": "Food enters at the mouth, passes down the gullet into the stomach, moves through the small and large intestines, is held in the rectum, and exits via the anus.",
+          "commonMisconception": "Placing the large intestine before the small intestine or reversing the rectum and anus."
+        },
+        {
+          "id": "exp-g4-sci-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "Why does chewing food thoroughly in the mouth help the rest of the digestive system work better?",
+          "options": [
+            "It breaks food into tiny pieces with more surface area and mixes it with saliva, making it easier to swallow and digest.",
+            "It turns all food directly into solid waste so the stomach does not need to work.",
+            "It prevents any water from entering the large intestine later.",
+            "It pushes food into the windpipe faster during lunchtime."
+          ],
+          "correctAnswer": "It breaks food into tiny pieces with more surface area and mixes it with saliva, making it easier to swallow and digest.",
+          "explanation": "Thorough chewing increases surface area for digestive juices in the mouth, stomach, and small intestine and prevents choking.",
+          "commonMisconception": "Believing swallowing big unchewed bites is harmless or saves digestive work."
+        },
+        {
+          "id": "exp-g4-sci-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "For three days, Kevin ate only white bread and fried chips with very little water, and now he has painful constipation. What change will best restore healthy digestion?",
+          "options": [
+            "Drink more clean water and add roughage-rich foods such as sukuma wiki, beans, and ripe pawpaw.",
+            "Stop drinking all water completely so the large intestine dries out faster.",
+            "Eat only sweets and biscuits while skipping every vegetable meal.",
+            "Swallow food quickly without chewing so it reaches the rectum sooner."
+          ],
+          "correctAnswer": "Drink more clean water and add roughage-rich foods such as sukuma wiki, beans, and ripe pawpaw.",
+          "explanation": "Water and dietary fibre (roughage) keep stools soft and help the large intestine move waste smoothly.",
+          "commonMisconception": "Thinking reducing water or eating refined snacks relieves constipation."
+        },
+        {
+          "id": "exp-g4-sci-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U4-LO1",
+          "prompt": "At break time in school, your friend drops a peeled mango onto dusty soil and wants to eat it right away without washing hands or rinsing the fruit. What should you advise?",
+          "options": [
+            "Wash the mango with clean running water and wash hands with soap first so harmful germs do not enter the mouth and upset the stomach.",
+            "Eat the mango immediately because stomach acid always destroys every single germ instantly.",
+            "Wipe the soil onto a school uniform and swallow it fast without chewing.",
+            "Share the dirty mango with everyone because roughage cleans away mud automatically."
+          ],
+          "correctAnswer": "Wash the mango with clean running water and wash hands with soap first so harmful germs do not enter the mouth and upset the stomach.",
+          "explanation": "Clean hands and washed fruits prevent harmful bacteria and parasites from entering the digestive system and causing diarrhoea or stomach pain.",
+          "commonMisconception": "Assuming wiping food with cloth removes invisible germs or relying solely on stomach acid for protection."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u6",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u6-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities",
+      "subStrandCode": "substrand-g4-soc-u6",
+      "subStrand": "Economic Activities: Agriculture & Farming",
+      "learningOutcome": "Distinguish between subsistence crop farming and cash crop farming in Kenyan counties.",
+      "title": "Kenyan Agriculture: Subsistence Farming, Cash Crops & Livestock",
+      "introduction": "Agriculture is the backbone of Kenya's economy and feeds millions of families across all 47 counties. Farmers in Kenya practice both subsistence farming to feed their households and commercial cash crop and livestock farming to earn income. Understanding how crops and livestock match Kenya's varied climates—and how farmers overcome challenges like drought—helps us value rural work and food security.",
+      "explanation": "Subsistence farming is growing crops or keeping animals mainly to provide food for the farmer's family, usually on small plots with simple tools; common Kenyan subsistence food crops include maize, beans, bananas, potatoes, cassava, and sorghum. By contrast, cash crop (commercial) farming involves growing crops mainly to sell in local markets or export abroad for money; major Kenyan cash crops include tea (grown in cool, wet highlands such as Kericho, Nandi, and Nyeri), coffee (in Kiambu, Murang'a, and Embu), sugarcane (in western counties like Kakamega and Kisumu), and pyrethrum (in Nakuru and Nyandarua). Livestock farming also thrives across climatic zones: dairy cattle produce milk in cool highlands, beef cattle and camels provide meat and milk in arid and semi-arid counties such as Turkana, Garissa, Samburu, and Kajiado, and poultry farming supplies eggs and meat across towns and villages. Agriculture strengthens Kenya by ensuring food security, creating jobs on farms and in transport, earning county revenue and foreign exchange, and supplying raw materials to factories. When farmers face hurdles such as drought, crop pests, or poor rural roads, solutions include drip irrigation, planting drought-tolerant crops like millet, using certified seeds, and building better storage facilities.",
+      "workedExamples": [
+        {
+          "problem": "Compare two farms in Murang'a County: Mama Wambui grows maize and beans on a half-acre plot for her family's meals, while a neighbouring cooperative grows coffee berries to sell to a factory.",
+          "steps": [
+            "Check the purpose of Mama Wambui's crops: feeding her own household -> subsistence farming.",
+            "Check the purpose of the coffee cooperative: selling to a factory for income -> cash crop (commercial) farming.",
+            "Note how both farms help the county: food security at home and cash income in the local economy."
+          ],
+          "answer": "Mama Wambui practices subsistence crop farming; the coffee cooperative practices cash crop farming."
+        },
+        {
+          "problem": "A farmer in semi-arid Kitui County loses maize crops every time rains fail early. Suggest two practical solutions.",
+          "steps": [
+            "Replace water-thirsty crops with drought-tolerant food crops such as sorghum, millet, or green grams.",
+            "Harvest rainwater in farm ponds and use simple drip irrigation to water crops efficiently.",
+            "Explain how these steps protect household food security."
+          ],
+          "answer": "Plant drought-tolerant crops (sorghum or millet) and use rainwater harvesting with drip irrigation."
+        }
+      ],
+      "kenyanContext": "Across Kenya, county economies reflect local climate and soil: tea estates in Kericho and Bomet, rice irrigation in Mwea (Kirinyaga), dairy cooperatives in Kiambu and Uasin Gishu, and camel pastoralism in Garissa and Marsabit. Young people also join 4-K Clubs in primary schools to learn smart kitchen gardening and poultry keeping.",
+      "guidedPractice": {
+        "title": "County Farming & Climate Map Match",
+        "instructions": "In pairs, list four Kenyan counties from different climate zones (for example, Kericho, Kiambu, Kisumu, and Garissa). Next to each county, write one major food crop, cash crop, or livestock activity practiced there and state whether it is mainly subsistence or commercial.",
+        "expectedOutcome": "Learners accurately connect climate zones to Kenyan crops and livestock and distinguish subsistence from cash crop farming."
+      },
+      "independentPractice": {
+        "title": "4-K Club Agricultural Solutions Plan",
+        "instructions": "Write a short four-sentence plan for a school 4-K Club garden in your county. Name one food crop and one cash crop suitable for your area, explain two benefits of farming to your county, and suggest one solution to either drought or crop pests.",
+        "expectedOutcome": "Learners identify locally suitable crops, explain economic benefits of farming, and propose a realistic remedy for a farming challenge."
+      },
+      "keyTakeaways": [
+        "Subsistence farming grows food mainly for family use (maize, beans, bananas), while cash crop farming grows crops mainly for sale (tea, coffee, sugarcane, pyrethrum).",
+        "Livestock varies by climate: dairy cattle thrive in cool highlands, while camels and hardy beef cattle suit arid and semi-arid counties.",
+        "Agriculture ensures food security, employment, and county revenue; drought and pests can be tackled with irrigation, certified seeds, and drought-tolerant crops."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:10:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "What is the main purpose of subsistence crop farming in Kenyan counties?",
+          "options": [
+            "Growing food crops mainly to feed the farmer's own household",
+            "Growing flowers only for export by aeroplane to Europe",
+            "Keeping wild lions inside fenced national parks",
+            "Importing canned food from other countries for supermarkets"
+          ],
+          "correctAnswer": "Growing food crops mainly to feed the farmer's own household",
+          "explanation": "Subsistence farming focuses on producing enough staple food (such as maize, beans, and vegetables) for the family's daily meals.",
+          "commonMisconception": "Confusing subsistence farming (home consumption) with large-scale commercial export farming."
+        },
+        {
+          "id": "exp-g4-soc-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "Which major Kenyan cash crop thrives in cool, wet highland counties such as Kericho, Bomet, and Nandi?",
+          "options": [
+            "Tea",
+            "Mangroves",
+            "Sisal",
+            "Dates"
+          ],
+          "correctAnswer": "Tea",
+          "explanation": "Tea requires cool temperatures and heavy, well-distributed rainfall found in Kenya's highland counties like Kericho and Nandi.",
+          "commonMisconception": "Mixing up highland tea with coastal or dryland crops."
+        },
+        {
+          "id": "exp-g4-soc-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "True or False: Camels are well suited to livestock farming in arid and semi-arid Kenyan counties such as Turkana, Garissa, and Wajir.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Camels tolerate dry heat, walk long distances for pasture, and survive with little water, making them vital in northern Kenya.",
+          "commonMisconception": "Thinking dairy cows or camels thrive equally in every climate without adaptation."
+        },
+        {
+          "id": "exp-g4-soc-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "Fill in the missing word (one word in lowercase): Coffee and sugarcane are grown mainly to be sold for money, so they are examples of ____ crops.",
+          "correctAnswer": "cash",
+          "explanation": "Crops grown primarily for sale in local or international markets are called cash crops.",
+          "commonMisconception": "Writing 'subsistence' instead of 'cash' for commercial crops sold to factories."
+        },
+        {
+          "id": "exp-g4-soc-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "Name the weather-related farming challenge (one word in lowercase) that happens when a county experiences a long period without rain, causing crops to wilt.",
+          "correctAnswer": "drought",
+          "explanation": "Drought is a prolonged dry spell with insufficient rain that threatens crops, livestock, and food security.",
+          "commonMisconception": "Writing 'flooding' (too much water) instead of 'drought' (lack of rain)."
+        },
+        {
+          "id": "exp-g4-soc-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "Group each Kenyan farming product on the left with its correct agricultural category on the right.",
+          "matchingPairs": [
+            {
+              "left": "Maize and beans",
+              "right": "Subsistence food crops"
+            },
+            {
+              "left": "Tea and coffee",
+              "right": "Commercial cash crops"
+            },
+            {
+              "left": "Dairy cattle and poultry",
+              "right": "Livestock farming"
+            }
+          ],
+          "correctAnswer": "Maize and beans -> Subsistence food crops; Tea and coffee -> Commercial cash crops; Dairy cattle and poultry -> Livestock farming",
+          "explanation": "Maize and beans are staple food crops, tea and coffee are commercial cash crops, and cattle and poultry are livestock.",
+          "commonMisconception": "Classifying tea and coffee as subsistence food staples or confusing crops with livestock."
+        },
+        {
+          "id": "exp-g4-soc-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "Mzee Kiprop harvests 50 bags of pyrethrum flowers in Nakuru to sell to a processing factory, while Mama Akinyi harvests 3 bags of maize and beans in Siaya solely to feed her family. Which statement accurately describes their farming?",
+          "options": [
+            "Mzee Kiprop practices cash crop farming, whereas Mama Akinyi practices subsistence farming.",
+            "Both farmers practice subsistence farming because they live in rural counties.",
+            "Mzee Kiprop practices subsistence farming, whereas Mama Akinyi practices cash crop farming.",
+            "Neither farmer contributes to food or economic activity in Kenya."
+          ],
+          "correctAnswer": "Mzee Kiprop practices cash crop farming, whereas Mama Akinyi practices subsistence farming.",
+          "explanation": "Selling pyrethrum to a factory for money is cash crop farming, while growing maize and beans only to feed one's family is subsistence farming.",
+          "commonMisconception": "Assuming all small-town or rural crop growing counts as subsistence farming even when grown for factories."
+        },
+        {
+          "id": "exp-g4-soc-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "Farmers in a dry county lose half their harvest during dry seasons. Which pair of actions offers the most effective long-term solution?",
+          "options": [
+            "Adopt drip irrigation from harvested rainwater and plant drought-tolerant crops such as sorghum and millet.",
+            "Wait silently for heavier rains next year without changing seeds or saving water.",
+            "Cut down all trees around the farms to make more space for dry dust.",
+            "Stop growing any food crops and burn leftover crop stalks every season."
+          ],
+          "correctAnswer": "Adopt drip irrigation from harvested rainwater and plant drought-tolerant crops such as sorghum and millet.",
+          "explanation": "Water harvesting, drip irrigation, and drought-tolerant crops help farms stay productive even when rainfall is low.",
+          "commonMisconception": "Clearing trees (which worsens soil erosion and heat) or taking no action against recurring drought."
+        },
+        {
+          "id": "exp-g4-soc-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "How does a strong agriculture sector benefit a Kenyan county beyond simply feeding families?",
+          "options": [
+            "It creates jobs for farm workers and transporters, supplies raw materials to factories, and earns county revenue.",
+            "It forces all schools and hospitals in the county to close during planting season.",
+            "It removes the need for roads, markets, and clean water storage in towns.",
+            "It prevents citizens from trading goods with neighbouring counties."
+          ],
+          "correctAnswer": "It creates jobs for farm workers and transporters, supplies raw materials to factories, and earns county revenue.",
+          "explanation": "Agriculture drives employment, agro-processing industries (like tea, dairy, and sugar mills), and local county tax and market income.",
+          "commonMisconception": "Thinking farming only feeds households and has no link to jobs, factories, or county revenue."
+        },
+        {
+          "id": "exp-g4-soc-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U6-LO1",
+          "prompt": "In your county, farmers complain that insect pests destroy stored maize and tomatoes rot before reaching town markets because rural roads are muddy. What balanced advice should your 4-K Club share?",
+          "options": [
+            "Dry maize properly into airtight storage bags, rotate crops to control pests, and encourage the county government to improve rural feeder roads.",
+            "Sell rotten tomatoes to school kitchens anyway so farmers do not lose money.",
+            "Pour large amounts of unsafe chemical sprays directly onto harvested food ready for eating.",
+            "Stop transporting farm produce to markets and throw surplus harvests into rivers."
+          ],
+          "correctAnswer": "Dry maize properly into airtight storage bags, rotate crops to control pests, and encourage the county government to improve rural feeder roads.",
+          "explanation": "Proper drying, hermetic storage bags, crop rotation, and better rural feeder roads reduce post-harvest loss safely and sustainably.",
+          "commonMisconception": "Misusing unsafe pesticides on harvested food or ignoring transport and storage solutions."
+        }
+      ]
+    }
+  ]
+}

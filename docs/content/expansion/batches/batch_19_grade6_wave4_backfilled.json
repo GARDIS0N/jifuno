@@ -1,0 +1,1138 @@
+{
+  "batchId": "batch-19-grade6-wave4-backfilled",
+  "batchTitle": "Batch 19: Grade 6 Wave 4 Core & Expansion (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T03:15:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u4",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u4",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers, Operations, and Number Theory",
+      "subStrandCode": "substrand-g6-math-u4",
+      "subStrand": "Fractions, Decimals, Percentages & Rate of Change",
+      "learningOutcome": "Convert fluently between fractions, decimals, and percentages, calculate percentage quantities, discounts, and mark-ups, and determine percentage rate of change in real-world Kenyan contexts.",
+      "title": "Fractions, Decimals, Percentages & Rate of Change",
+      "introduction": "Whether you are checking a 20% discount at a Nairobi bookshop, comparing rainfall increases in Kisumu, or reading test scores out of 45, fractions, decimals, and percentages all describe parts of a whole. Being able to switch between these three forms and calculate percentage change helps you make smart financial and everyday decisions. In this lesson, you will master conversions and percentage rate of change.",
+      "explanation": "A fraction, a decimal, and a percentage can represent the exact same value in different forms. Percent means 'out of 100', so any percentage p% equals p/100 as a fraction (which you should simplify by dividing numerator and denominator by their greatest common factor) or p ÷ 100 as a decimal. To convert a fraction to a percentage, multiply it by 100% (or write an equivalent fraction with denominator 100); to convert a fraction to a decimal, divide the numerator by the denominator. To find a percentage of a quantity, convert the percentage to a fraction or decimal and multiply by the whole amount. Percentage rate of change measures how much a quantity increases or decreases compared to its original value: Percentage Change = (Change ÷ Original Value) × 100%. For discounts, subtract the percentage discount from the marked price; for percentage increases or mark-ups, add the percentage increase to the original price.",
+      "workedExamples": [
+        {
+          "problem": "Express 3/4 as a percentage and 60% as a fraction in its simplest form.",
+          "steps": [
+            "To convert 3/4 to a percentage, multiply by 100%: (3/4) × 100% = 300% ÷ 4 = 75%.",
+            "To convert 60% to a fraction, write it over 100: 60/100.",
+            "Divide both numerator and denominator by their greatest common factor, 20: (60 ÷ 20)/(100 ÷ 20) = 3/5."
+          ],
+          "answer": "3/4 = 75%; 60% = 3/5"
+        },
+        {
+          "problem": "A school bag in Eldoret originally costs KES 2,500 and is sold at a 20% discount. Calculate the discount and the final selling price.",
+          "steps": [
+            "Find 20% of KES 2,500: (20/100) × 2,500 = 0.2 × 2,500 = KES 500.",
+            "Subtract the discount from the original marked price: 2,500 - 500 = KES 2,000.",
+            "Check using the remaining percentage: 100% - 20% = 80%, and 0.8 × 2,500 = KES 2,000."
+          ],
+          "answer": "Discount = KES 500; Selling Price = KES 2,000"
+        }
+      ],
+      "kenyanContext": "Kenyan shoppers and traders in Gikomba, Mombasa, and Kisumu use percentages every day when negotiating seasonal discounts, computing M-Pesa transaction fees, and comparing price changes on maize or cooking oil. Farmers and agricultural officers also track percentage increases in harvest yields after adopting certified seeds or drip irrigation.",
+      "guidedPractice": {
+        "title": "Triple-Form Conversion Relay",
+        "instructions": "Work in pairs to complete a three-column table (Fraction | Decimal | Percentage) for 1/4, 2/5, 3/4, 4/5, and 60%. Then compute 20% of 450 and explain two different methods to get the answer.",
+        "expectedOutcome": "Learners accurately match 1/4 = 0.25 = 25%, 2/5 = 0.4 = 40%, 3/4 = 0.75 = 75%, 4/5 = 0.8 = 80%, 3/5 = 0.6 = 60%, and find 20% of 450 = 90."
+      },
+      "independentPractice": {
+        "title": "Commercial Percentage & Rate of Change Check",
+        "instructions": "Independently solve: (a) A dairy cooperative's daily milk collection rises from 500 litres to 600 litres; find the percentage increase. (b) A learner scores 36 out of 45 in a Science quiz; express this as a percentage. (c) A bicycle priced at KES 1,800 increases in price by 15%; find the new price.",
+        "expectedOutcome": "Learners calculate a 20% increase, 80% score, and KES 2,070 new price with clear step-by-step working."
+      },
+      "keyTakeaways": [
+        "Fractions, decimals, and percentages are interchangeable ways of expressing parts of a whole (percent means per 100).",
+        "To convert a fraction to a percentage multiply by 100%; to convert a percentage to a simplest fraction divide by 100 and simplify.",
+        "Percentage change always divides the amount of increase or decrease by the original value, then multiplies by 100%."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u4",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U4-LO1",
+          "prompt": "Express the fraction 3/4 as a percentage.",
+          "options": [
+            "75%",
+            "34%",
+            "25%",
+            "70%"
+          ],
+          "correctAnswer": "75%",
+          "explanation": "Multiply 3/4 by 100%: (3/4) × 100% = 300% ÷ 4 = 75%.",
+          "commonMisconception": "Combining the digits 3 and 4 directly to write 34% instead of scaling the denominator to 100."
+        },
+        {
+          "id": "exp-g6-math-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U4-LO1",
+          "prompt": "Convert the fraction 2/5 into a decimal.",
+          "options": [
+            "0.4",
+            "0.25",
+            "0.2",
+            "0.5"
+          ],
+          "correctAnswer": "0.4",
+          "explanation": "Divide 2 by 5 (or write the equivalent fraction 4/10): 2 ÷ 5 = 0.4.",
+          "commonMisconception": "Writing the numerator and denominator side by side as 0.25 instead of dividing 2 by 5."
+        },
+        {
+          "id": "exp-g6-math-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U4-LO1",
+          "prompt": "True or False: The decimal 0.5, the fraction 1/2, and 50% all represent the exact same value.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. One half (1/2) equals 50/100 = 50% = 0.50 = 0.5.",
+          "commonMisconception": "Thinking 0.5 represents 5% rather than 5 tenths (50 hundredths = 50%)."
+        },
+        {
+          "id": "exp-g6-math-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U4-LO2",
+          "prompt": "Calculate 20% of 450 and fill in the exact whole number: ____.",
+          "correctAnswer": "90",
+          "explanation": "20% equals 20/100 = 0.2 (or 1/5). Multiplying 0.2 × 450 (or 450 ÷ 5) gives 90.",
+          "commonMisconception": "Dividing 450 by 20 instead of multiplying 450 by 20/100."
+        },
+        {
+          "id": "exp-g6-math-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U4-LO1",
+          "prompt": "Write 60% as a fraction in its simplest form.",
+          "correctAnswer": "3/5",
+          "explanation": "60% = 60/100. Dividing numerator and denominator by 20 simplifies the fraction to 3/5.",
+          "commonMisconception": "Leaving the answer unsimplified as 60/100 or stopping halfway at 6/10."
+        },
+        {
+          "id": "exp-g6-math-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U4-LO1",
+          "prompt": "Match each percentage on the left with its equivalent fraction or decimal on the right.",
+          "matchingPairs": [
+            {
+              "left": "25%",
+              "right": "1/4"
+            },
+            {
+              "left": "50%",
+              "right": "0.5"
+            },
+            {
+              "left": "80%",
+              "right": "4/5"
+            }
+          ],
+          "correctAnswer": "25% -> 1/4; 50% -> 0.5; 80% -> 4/5",
+          "explanation": "25/100 simplifies to 1/4, 50/100 equals 0.5, and 80/100 simplifies to 4/5.",
+          "commonMisconception": "Confusing 25% with 1/25 or matching 80% with 0.08."
+        },
+        {
+          "id": "exp-g6-math-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U4-LO2",
+          "prompt": "A textbook set in a Nakuru bookshop has a marked price of KES 2,500. During a holiday sale, a 20% discount is offered. How much does a parent pay after the discount?",
+          "options": [
+            "KES 2,000",
+            "KES 500",
+            "KES 2,480",
+            "KES 3,000"
+          ],
+          "correctAnswer": "KES 2,000",
+          "explanation": "The 20% discount is 0.20 × 2,500 = KES 500. Subtracting from KES 2,500 gives a final price of KES 2,000.",
+          "commonMisconception": "Selecting KES 500 (the discount amount only) or subtracting 20 shillings instead of 20%."
+        },
+        {
+          "id": "exp-g6-math-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U4-LO3",
+          "prompt": "A community tree nursery in Nyeri increased its monthly seedling output from 500 seedlings to 600 seedlings. What was the percentage increase?",
+          "options": [
+            "20%",
+            "100%",
+            "16.7%",
+            "25%"
+          ],
+          "correctAnswer": "20%",
+          "explanation": "The increase is 600 - 500 = 100 seedlings. Divide by the original 500 and multiply by 100%: (100 ÷ 500) × 100% = 20%.",
+          "commonMisconception": "Dividing the increase of 100 by the new total 600 instead of the original amount 500."
+        },
+        {
+          "id": "exp-g6-math-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U4-LO2",
+          "prompt": "A Grade 6 learner answered 36 out of 45 questions correctly in an end-of-term assessment. What percentage score did the learner achieve?",
+          "options": [
+            "80%",
+            "75%",
+            "81%",
+            "72%"
+          ],
+          "correctAnswer": "80%",
+          "explanation": "Form the fraction 36/45 and simplify by dividing by 9 to get 4/5. Converting 4/5 to a percentage gives (4/5) × 100% = 80%.",
+          "commonMisconception": "Subtracting 45 - 36 = 9 and guessing 91% instead of dividing 36 by 45."
+        },
+        {
+          "id": "exp-g6-math-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U4-LO3",
+          "prompt": "A hardware trader in Kisumu bought a wheelbarrow for KES 1,800 and increased the price by 15% to cover transport and profit. What is the new selling price?",
+          "options": [
+            "KES 2,070",
+            "KES 1,815",
+            "KES 2,020",
+            "KES 1,530"
+          ],
+          "correctAnswer": "KES 2,070",
+          "explanation": "Calculate the 15% increase: 0.15 × 1,800 = KES 270. Add this to the original KES 1,800: 1,800 + 270 = KES 2,070.",
+          "commonMisconception": "Subtracting KES 270 as a discount (giving KES 1,530) or miscalculating 15% of 1,800 as KES 220."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u3",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u3",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g6-eng-u3",
+      "subStrand": "Health, Balanced Diet, Wellness & Modal Verbs of Obligation",
+      "learningOutcome": "Use nutrition, disease-prevention, and wellness vocabulary accurately, and apply modal verbs of obligation, necessity, and advice (must, should, ought to, have to, need to) in spoken and written sentences.",
+      "title": "Health, Balanced Diet, Wellness & Modal Verbs of Obligation",
+      "introduction": "Staying healthy allows us to learn, play sports, and grow strong. A balanced diet combines carbohydrates for energy, proteins for body building, and vitamins and minerals from fruits and vegetables to protect us from illness. In this lesson, you will build vocabulary around balanced nutrition and disease prevention while mastering modal verbs of obligation and advice.",
+      "explanation": "A balanced diet contains all essential nutrients in the right proportions: carbohydrates (such as ugali, arrowroots, and brown rice) supply energy; proteins (such as beans, green grams, eggs, and omena) repair and build body tissues; vitamins and minerals (from indigenous vegetables like managu, terere, and sukumawiki, plus fruits like pawpaw and mangoes) boost immunity; and clean water aids digestion. Preventing communicable diseases (like cholera, typhoid, and malaria) requires washing hands with soap, drinking boiled or treated water, and sleeping under treated mosquito nets, while preventing lifestyle conditions requires regular exercise and limiting sugary or overly salty foods. In English grammar, modal auxiliary verbs express obligation, necessity, and advice, and are always followed by the base form of the main verb without '-s' or '-ed'. Use 'must' and 'have to' for strict rules and urgent necessity (e.g., 'We must wash our hands before eating'); use 'must not' (mustn't) for strict prohibition; and use 'should', 'ought to', and 'need to' for helpful advice and strong recommendations (e.g., 'You should eat fresh vegetables daily').",
+      "workedExamples": [
+        {
+          "problem": "Choose the most suitable modal verb to complete each health sentence and explain why: (a) Learners ____ drink unboiled river water because it can cause cholera. (b) You ____ include dark green vegetables like terere in your supper for iron and vitamins.",
+          "steps": [
+            "Sentence (a) states a strict prohibition to prevent a dangerous waterborne disease, so use 'must not' (mustn't).",
+            "Sentence (b) offers helpful nutritional advice for better health, so use 'should' or 'ought to'.",
+            "Check that the main verbs ('drink' and 'include') remain in their base forms after the modal verbs."
+          ],
+          "answer": "(a) must not; (b) should (or ought to)"
+        },
+        {
+          "problem": "Read this short clinic dialogue: 'Nurse Achieng: You have been coughing for a week. You ought to cover your mouth when coughing, and you have to finish the entire course of medicine.' Identify the two modal expressions and explain their functions.",
+          "steps": [
+            "Locate 'ought to cover': 'ought to' gives polite, sensible health advice to protect others from airborne germs.",
+            "Locate 'have to finish': 'have to' expresses a necessary medical rule that must be followed for full recovery."
+          ],
+          "answer": "'ought to' gives strong advice; 'have to' expresses strict necessity."
+        }
+      ],
+      "kenyanContext": "Across Kenyan households and school feeding programmes, indigenous foods like finger millet (wimbi), sorghum, pumpkin leaves, cowpeas, and omena provide affordable, nutrient-rich meals. Community health promoters in counties such as Kakamega, Kilifi, and Machakos also teach families clear health rules using modal verbs—reminding everyone that children must receive immunisation and families should keep compounds free of stagnant water.",
+      "guidedPractice": {
+        "title": "Healthy Menu & Modal Clinic Posters",
+        "instructions": "Work in groups of three. Design a balanced Kenyan lunch using locally available foods from all three food groups, then write four wellness rules for your school using 'must', 'must not', 'should', and 'ought to'.",
+        "expectedOutcome": "Learners produce a balanced menu (e.g., brown ugali, beans, sukumawiki, and mango) and grammatically accurate sentences where base verbs follow each modal."
+      },
+      "independentPractice": {
+        "title": "Wellness Advice Paragraph",
+        "instructions": "Write a five-sentence paragraph advising a younger sibling on how to avoid both communicable diseases and unhealthy junk-food habits, correctly using at least three different modal verbs ('must', 'should', 'need to', or 'ought to') and one health idiom such as 'an apple a day' or 'prevention is better than cure'.",
+        "expectedOutcome": "Learners write a cohesive paragraph demonstrating accurate modal verb structure and health literacy."
+      },
+      "keyTakeaways": [
+        "A balanced diet pairs energy-giving carbohydrates, body-building proteins, and protective vitamins and minerals with clean water.",
+        "Modal verbs of obligation and advice ('must', 'have to', 'should', 'ought to', 'need to') are always followed by the base form of the main verb.",
+        "Use 'must' or 'have to' for strict rules and safety necessity, 'must not' for prohibition, and 'should' or 'ought to' for advice."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U3-LO1",
+          "prompt": "Which group of Kenyan indigenous foods provides rich vitamins and minerals to protect the body against diseases?",
+          "options": [
+            "Managu, terere, and ripe pawpaw",
+            "White bread, soda, and sweets",
+            "Cooking oil, butter, and lard",
+            "Table salt and refined sugar"
+          ],
+          "correctAnswer": "Managu, terere, and ripe pawpaw",
+          "explanation": "Dark green leafy vegetables like managu and terere, together with fresh fruits like pawpaw, are protective foods rich in vitamins and minerals.",
+          "commonMisconception": "Confusing sugary snacks or fats with protective vitamin-rich foods."
+        },
+        {
+          "id": "exp-g6-eng-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U3-LO2",
+          "prompt": "Choose the grammatically correct sentence using a modal verb of advice.",
+          "options": [
+            "You should wash fresh mangoes before eating them.",
+            "You should washes fresh mangoes before eating them.",
+            "You should to wash fresh mangoes before eating them.",
+            "You should washed fresh mangoes before eating them."
+          ],
+          "correctAnswer": "You should wash fresh mangoes before eating them.",
+          "explanation": "After the modal verb 'should', the main verb always stays in its base form ('wash') without '-s', '-ed', or 'to'.",
+          "commonMisconception": "Adding 'to' after 'should' or inflecting the main verb with '-s' or '-ed'."
+        },
+        {
+          "id": "exp-g6-eng-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U3-LO2",
+          "prompt": "True or False: The modal verb 'must not' expresses a strict rule telling someone not to do something harmful.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. 'Must not' (mustn't) expresses prohibition—for example, 'You must not leave food uncovered around flies.'",
+          "commonMisconception": "Confusing 'must not' (prohibition) with 'do not have to' (lack of necessity)."
+        },
+        {
+          "id": "exp-g6-eng-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U3-LO2",
+          "prompt": "Complete the sentence with the correct preposition that forms a modal of advice with 'ought': Learners ____ to sleep under treated mosquito nets in malaria-prone areas.",
+          "correctAnswer": "ought",
+          "explanation": "'Ought to' is a modal expression meaning 'should'. Together, 'ought to sleep' gives strong, practical health advice.",
+          "commonMisconception": "Writing 'should' before 'to' ('should to sleep') instead of 'ought to sleep'."
+        },
+        {
+          "id": "exp-g6-eng-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U3-LO1",
+          "prompt": "Give the one-word term for diseases such as cholera, flu, and malaria that can pass from one person to another or through vectors and contaminated water.",
+          "correctAnswer": "communicable",
+          "explanation": "Communicable (infectious) diseases can spread from person to person, through vectors like mosquitoes, or via contaminated food and water.",
+          "commonMisconception": "Confusing communicable diseases with lifestyle (non-communicable) conditions like diabetes or obesity."
+        },
+        {
+          "id": "exp-g6-eng-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U3-LO2",
+          "prompt": "Match each modal verb on the left with its primary function on the right.",
+          "matchingPairs": [
+            {
+              "left": "must",
+              "right": "Strict obligation or urgent necessity"
+            },
+            {
+              "left": "should",
+              "right": "Helpful advice or recommendation"
+            },
+            {
+              "left": "must not",
+              "right": "Strict prohibition"
+            }
+          ],
+          "correctAnswer": "must -> Strict obligation or urgent necessity; should -> Helpful advice or recommendation; must not -> Strict prohibition",
+          "explanation": "'Must' expresses strong obligation, 'should' offers advice, and 'must not' forbids an unsafe or wrong action.",
+          "commonMisconception": "Treating 'should' and 'must not' as interchangeable in meaning."
+        },
+        {
+          "id": "exp-g6-eng-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U3-LO1",
+          "prompt": "Which lunch tray represents the best balanced diet for a growing Grade 6 learner?",
+          "options": [
+            "Ugali, stewed beans, sukumawiki, and an orange",
+            "White rice, fried potatoes, and a sweet biscuit",
+            "Boiled cassava, roasted maize, and plain tea",
+            "Two slices of cake, chips, and a sugary soda"
+          ],
+          "correctAnswer": "Ugali, stewed beans, sukumawiki, and an orange",
+          "explanation": "Ugali supplies carbohydrates, beans provide protein, and sukumawiki with an orange provide essential vitamins, minerals, and dietary fibre.",
+          "commonMisconception": "Assuming a large plate of starches (such as rice and potatoes, or cassava and maize) counts as a balanced meal."
+        },
+        {
+          "id": "exp-g6-eng-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U3-LO2",
+          "prompt": "Read the sentence: 'Wanjiku has a high fever, so she ____ see a doctor right away, and her classmates ____ share her drinking bottle.' Which pair of modals fits best?",
+          "options": [
+            "must / must not",
+            "might / ought to",
+            "could / have to",
+            "should / need to"
+          ],
+          "correctAnswer": "must / must not",
+          "explanation": "Seeing a doctor for a high fever is an urgent necessity ('must'), while sharing a drinking bottle risks spreading infection and is strictly prohibited ('must not').",
+          "commonMisconception": "Using a weak possibility modal like 'might' for urgent medical care or failing to negate the second clause."
+        },
+        {
+          "id": "exp-g6-eng-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U3-LO1",
+          "prompt": "During a health talk, the speaker says, 'Remember, prevention is better than cure.' Which sentence best applies this proverb to community wellness?",
+          "options": [
+            "Families ought to drain stagnant water and wash hands regularly before illnesses start.",
+            "People should wait until a fever becomes severe before visiting a health centre.",
+            "Learners need to buy expensive medicines even when they feel healthy.",
+            "Communities must ignore dirty drainage channels until the rainy season ends."
+          ],
+          "correctAnswer": "Families ought to drain stagnant water and wash hands regularly before illnesses start.",
+          "explanation": "'Prevention is better than cure' means taking proactive hygiene and safety steps beforehand to stop diseases before they occur.",
+          "commonMisconception": "Interpreting 'prevention' as taking medicine after falling ill rather than stopping illness from starting."
+        },
+        {
+          "id": "exp-g6-eng-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U3-LO2",
+          "prompt": "As the Grade 6 Health Club secretary, you notice stagnant water in old tyres behind the school kitchen and several learners buying sugary sweets instead of fruit. Which announcement uses modal verbs most accurately to address both issues?",
+          "options": [
+            "We must clear the old tyres immediately to stop mosquitoes, and everyone should choose fresh fruit over sugary snacks.",
+            "We must to clear the old tyres immediately, and everyone ought choosing fresh fruit.",
+            "We should not cleared the old tyres, and everyone has to eating sugary snacks.",
+            "We need clear the old tyres, and everyone musts choose fresh fruit."
+          ],
+          "correctAnswer": "We must clear the old tyres immediately to stop mosquitoes, and everyone should choose fresh fruit over sugary snacks.",
+          "explanation": "'We must clear' correctly pairs 'must' with the base verb 'clear' for urgent mosquito control, and 'everyone should choose' pairs 'should' with the base verb 'choose' for healthy diet advice.",
+          "commonMisconception": "Adding '-s' to a modal ('musts'), putting 'to' after 'must', or omitting 'to' after 'need' or 'ought'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u3",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u3",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Kusikiliza na Kuzungumza",
+      "subStrandCode": "substrand-g6-kisw-u3",
+      "subStrand": "Lishe Bora, Afya ya Jamii & Ngeli za Nomino (I-I, U-U, KU na PA-MU-KU)",
+      "learningOutcome": "Kutumia msamiati wa lishe bora na afya ya jamii kwa ufasaha katika mazungumzo, na kutumia upatanisho sahihi wa kisarufi wa ngeli za I-I, U-U, KU na PA-MU-KU.",
+      "title": "Lishe Bora, Afya ya Jamii & Ngeli za I-I, U-U, KU na PA-MU-KU",
+      "introduction": "Afya njema ni msingi wa mafanikio darasani na maishani. Ili mwili uwe imara dhidi ya maradhi, tunahitaji kula mlo kamili wenye vyakula vya kienyeji kama vile managu, sukumawiki, maharagwe na ugali wa mtama, pamoja na kudumisha usafi na chanjo. Katika somo hili, tutajifunza msamiati wa afya na lishe bora, kisha tuzingatie upatanisho wa ngeli nne muhimu za Kiswahili: I-I, U-U, KU na PA-MU-KU.",
+      "explanation": "Katika mazungumzo ya afya ya jamii, mlo kamili huchanganya vyakula vya kujenga mwili (protini kama samaki, mayai na maharagwe), vyakula vya kutia nguvu (wanga kama ugali wa mtama na viazi vitamu), na vyakula vya kulinda mwili (vitamini kutoka kwa managu, mchicha na matunda). Maneno ya afya ni pamoja na chanjo (kinga inayotolewa kabla ya ugonjwa), utapiamlo (ukosefu wa virutubisho mwilini), zahanati (kituo kidogo cha matibabu), na usafi wa mazingira. Kisarufi, ngeli hizi nne zina kanuni zifuatazo za upatanisho: Ngeli ya I-I hubeba nomino zisizobadilika kati ya umoja na wingi (kama vile chumvi, sukari, chai, asali, afya, nyama) na hutumia kiambishi 'i-', mfano 'Afya njema inalindwa'. Ngeli ya U-U hubeba nomino za hali au vitu visivyohesabika vinavyoanza kwa 'u-' (kama vile uji, ugali, usafi, uzima, utapiamlo) na hutumia kiambishi 'u-', mfano 'Uji wa wimbi umepikwa'. Ngeli ya KU- hubeba vitenzi-jina vinavyoanza kwa 'ku-' (kama vile kula, kunawa, kufanya mazoezi) na hutumia kiambishi 'ku-', mfano 'Kunawa mikono kunazuia magonjwa'. Ngeli ya mahali ya PA-MU-KU hutumia 'pa-' kuonyesha mahali dhahiri au kamili ('Mezani pamewekwa matunda'), 'ku-' kuonyesha mahali kwa jumla au mbali ('Zahanatini kuna daktari'), na 'mu-' kuonyesha ndani ya mahali ('Jikoni mmeoshwa vizuri').",
+      "workedExamples": [
+        {
+          "problem": "Tambua ngeli ya kila sentensi ifuatayo na ueleze kiambishi chake cha upatanisho: (a) Chumvi nyingi inaweza kuleta madhara mwilini. (b) Usafi wa nyumbani unazuia kipindupindu. (c) Kula mboga za majani kunaimarisha kinga.",
+          "steps": [
+            "Katika (a), nomino 'chumvi' iko katika ngeli ya I-I; kiambishi chake katika kitenzi 'inaweza' ni 'i-'.",
+            "Katika (b), nomino 'usafi' iko katika ngeli ya U-U; kiambishi chake katika kitenzi 'unazuia' ni 'u-'.",
+            "Katika (c), kitenzi-jina 'kula' kiko katika ngeli ya KU-; kiambishi chake katika kitenzi 'kunaimarisha' ni 'ku-'."
+          ],
+          "answer": "(a) Ngeli ya I-I (kiambishi i-); (b) Ngeli ya U-U (kiambishi u-); (c) Ngeli ya KU- (kiambishi ku-)."
+        },
+        {
+          "problem": "Chagua kiambishi sahihi cha ngeli ya mahali (pa-, ku-, au mu-) kukamilisha sentensi hizi: (a) Ndani ya chupa ____mejaa maji safi yaliyochemshwa. (b) Kwenye meza hii ____mewekwa sahani ya matunda.",
+          "steps": [
+            "Sentensi (a) inaeleza hali ya ndani ya chombo ('ndani ya chupa'), hivyo kiambishi sahihi cha ndani ni 'm-' / 'mu-' ('mumejaa' au 'mmejaa').",
+            "Sentensi (b) inaeleza sehemu maalum iliyo dhahiri juu ya meza ('kwenye meza hii'), hivyo kiambishi sahihi ni 'pa-' ('pamewekwa')."
+          ],
+          "answer": "(a) m- / mu- (mmejaa); (b) pa- (pamewekwa)."
+        }
+      ],
+      "kenyanContext": "Katika zahanati za vijijini na kliniki za kaunti kama Kisii, Turkana na Kilifi, wahudumu wa afya ya jamii hutumia Kiswahili sanifu kuelekeza familia kuhusu umuhimu wa chanjo kwa watoto na matumizi ya vyakula vya asili kama vile kunde, omena, uji wa wimbi na terere ili kukomesha utapiamlo.",
+      "guidedPractice": {
+        "title": "Mdahalo wa Lishe Bora na Jedwali la Ngeli",
+        "instructions": "Katika vikundi vya wanafunzi wanne, sikilizeni mwenzake akisoma taarifa fupi ya mtaalamu wa afya kuhusu mlo kamili, kisha mtenge sentensi nne sahihi: moja kwa ngeli ya I-I, moja ya U-U, moja ya KU-, na moja ya PA-MU-KU.",
+        "expectedOutcome": "Kila kikundi kinatamka msamiati wa lishe na afya kwa usahihi na kuonyesha upatanisho sahihi wa viambishi i-, u-, ku- na pa-/mu-/ku-."
+      },
+      "independentPractice": {
+        "title": "Ujenzi wa Sentensi za Afya ya Jamii",
+        "instructions": "Andika sentensi tano zinazohusu usafi wa chakula na kinga dhidi ya maradhi kwa kutumia nomino hizi: asali (I-I), ugali (U-U), kuchemsha maji (KU-), sokoni (PA-MU-KU), na jikoni (PA-MU-KU).",
+        "expectedOutcome": "Mwanafunzi anaandika sentensi tano zenye maana kamili za kiafya na upatanisho sahihi wa kisarufi kwa kila ngeli."
+      },
+      "keyTakeaways": [
+        "Mlo kamili unahitaji wanga, protini, vitamini kutoka mboga za kienyeji na matunda, pamoja na maji safi.",
+        "Ngeli ya I-I hutumia kiambishi i-, ngeli ya U-U hutumia u-, na ngeli ya KU- (vitenzi-jina) hutumia ku-.",
+        "Katika ngeli ya mahali (PA-MU-KU), 'pa-' hutaja mahali dhahiri, 'ku-' mahali kwa jumla, na 'mu-' ndani ya mahali."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U3-LO1",
+          "prompt": "Neno lipi la Kiswahili sanifu hutumiwa kueleza dawa inayotolewa ili kumkinga mtoto dhidi ya maradhi kabla hayajatokea?",
+          "options": [
+            "Chanjo",
+            "Chumvi",
+            "Kipimo",
+            "Bandeji"
+          ],
+          "correctAnswer": "Chanjo",
+          "explanation": "'Chanjo' ni kinga ya kiafya inayotolewa ili kuzuia magonjwa kama surua na polio kabla hayajamshambulia mtu.",
+          "commonMisconception": "Kuchanganya 'chanjo' (kinga ya awali) na 'bandeji' (kitambaa cha kufungia jeraha)."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U3-LO2",
+          "prompt": "Chagua sentensi iliyo na upatanisho sahihi wa ngeli ya U-U.",
+          "options": [
+            "Uji wa mtama umepikwa kwa usafi.",
+            "Uji wa mtama imepikwa kwa usafi.",
+            "Uji wa mtama kimepikwa kwa usafi.",
+            "Uji wa mtama yamepikwa kwa usafi."
+          ],
+          "correctAnswer": "Uji wa mtama umepikwa kwa usafi.",
+          "explanation": "Nomino 'uji' iko katika ngeli ya U-U, kwa hivyo kitenzi huchukua kiambishi 'u-' ('umepikwa').",
+          "commonMisconception": "Kutumia kiambishi 'i-' cha ngeli ya I-I au 'ya-' cha ngeli ya LI-YA kwa nomino 'uji'."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U3-LO2",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Nomino 'kunawa' katika sentensi 'Kunawa mikono kunazuia magonjwa' iko katika ngeli ya KU-.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). 'Kunawa' ni kitenzi-jina kinachoanza kwa 'ku-' na huchukua kiambishi 'ku-' katika kitenzi ('kunazuia').",
+          "commonMisconception": "Kudhani kuwa kila neno linaloanza kwa 'ku-' ni kitenzi cha wakati ujao badala ya kitenzi-jina cha ngeli ya KU-."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U3-LO2",
+          "prompt": "Jaza pengo kwa kiambishi sahihi cha ngeli ya I-I: Asali safi ya nyuki ____meuzwa katika soko la kijiji.",
+          "correctAnswer": "i",
+          "explanation": "Nomino 'asali' iko katika ngeli ya I-I, hivyo kitenzi huchukua kiambishi 'i-' na kuwa 'imeuzwa'.",
+          "commonMisconception": "Kutumia kiambishi 'ya-' au 'u-' kwa nomino za vyakula vilivyo katika ngeli ya I-I kama asali, chumvi na nyama."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U3-LO1",
+          "prompt": "Andika neno moja la Kiswahili sanifu linalomaanisha hali ya mwili kudhoofika kutokana na kukosa virutubisho bora vya chakula.",
+          "correctAnswer": "utapiamlo",
+          "explanation": "'Utapiamlo' ni hali ya kiafya inayosababishwa na kutopata mlo kamili wenye virutubisho vyote vinavyohitajika mwilini.",
+          "commonMisconception": "Kuandika 'njaa' pekee; mtu anaweza kushiba wanga mtupu lakini bado akapata utapiamlo."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U3-LO2",
+          "prompt": "Unganisha kila tungo inayohusu lishe na usafi katika safu ya A na kundi lake mwafaka la kisarufi katika safu ya B.",
+          "matchingPairs": [
+            {
+              "left": "Nyama safi imehifadhiwa vizuri",
+              "right": "Ngeli ya I-I"
+            },
+            {
+              "left": "Usafi wa maji unalinda jamii",
+              "right": "Ngeli ya U-U"
+            },
+            {
+              "left": "Kufanya mazoezi kunaimarisha moyo",
+              "right": "Ngeli ya KU-"
+            }
+          ],
+          "correctAnswer": "Nyama safi imehifadhiwa vizuri -> Ngeli ya I-I; Usafi wa maji unalinda jamii -> Ngeli ya U-U; Kufanya mazoezi kunaimarisha moyo -> Ngeli ya KU-",
+          "explanation": "'Nyama' huchukua 'i-' (I-I), 'usafi' huchukua 'u-' (U-U), na kitenzi-jina 'kufanya' huchukua 'ku-' (KU-).",
+          "commonMisconception": "Kuchanganya ngeli ya I-I na U-I, au kutotambua kitenzi-jina kama nomino ya ngeli ya KU-."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U3-LO2",
+          "prompt": "Kamilisha sentensi hii inayoeleza sehemu ya ndani kwa kutumia upatanisho sahihi wa ngeli ya mahali (PA-MU-KU): 'Ndani ya jiko letu ____ na sufuria safi za kupikia managu.'",
+          "options": [
+            "mna",
+            "pana",
+            "kuna",
+            "ina"
+          ],
+          "correctAnswer": "mna",
+          "explanation": "Neno 'ndani ya' linaonyesha mahali pa ndani, kwa hivyo kiambishi cha ngeli ya mahali ni 'm-' ('mna').",
+          "commonMisconception": "Kutumia 'kuna' au 'pana' hata pale ambapo hali ya ndani ('ndani ya') imebainishwa wazi."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U3-LO2",
+          "prompt": "Chagua sentensi iliyo sahihi kabisa kisarufi ikitumia ngeli ya I-I na ngeli ya KU- kwa pamoja.",
+          "options": [
+            "Chumvi nyingi ina hatari, ilhali kula matunda mabichi kunalinda afya.",
+            "Chumvi nyingi una hatari, ilhali kula matunda mabichi inalinda afya.",
+            "Chumvi nyingi lina hatari, ilhali kula matunda mabichi kunalinda afya.",
+            "Chumvi nyingi ina hatari, ilhali kula matunda mabichi yanalinda afya."
+          ],
+          "correctAnswer": "Chumvi nyingi ina hatari, ilhali kula matunda mabichi kunalinda afya.",
+          "explanation": "'Chumvi' (ngeli ya I-I) hupatanishwa kwa 'i-' ('ina'), na kitenzi-jina 'kula' (ngeli ya KU-) hupatanishwa kwa 'ku-' ('kunalinda').",
+          "commonMisconception": "Kupatanisha kitenzi cha pili na nomino 'matunda' ('yanalinda') badala ya kiima halisi 'kula matunda mabichi' ('kunalinda')."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U3-LO1",
+          "prompt": "Daktari mgeni kijijini anashauri: 'Kila mlo unapaswa kuwa na ugali wa mtama, maharagwe, sukumawiki na maji ya kuchemshwa.' Kwa nini mlo huu unaitwa mlo kamili?",
+          "options": [
+            "Kwa sababu unachanganya vyakula vya wanga, protini, vitamini na maji safi kwa uwiano bora.",
+            "Kwa sababu vyakula vyote vilivyotajwa vinatoka shambani bila kupikwa.",
+            "Kwa sababu sukumawiki pekee ina protini na mafuta ya kutosha mwili mzima.",
+            "Kwa sababu maji ya kuchemshwa huchukua nafasi ya chakula cha kujenga mwili."
+          ],
+          "correctAnswer": "Kwa sababu unachanganya vyakula vya wanga, protini, vitamini na maji safi kwa uwiano bora.",
+          "explanation": "Ugali wa mtama hutoa wanga (nguvu), maharagwe hutoa protini (kujenga mwili), sukumawiki hutoa vitamini na madini (kinga), na maji safi husaidia mwili kufanya kazi vyema.",
+          "commonMisconception": "Kudhani kuwa mlo kamili unamaanisha kula chakula kingi cha aina moja pekee."
+        },
+        {
+          "id": "exp-g6-kisw-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U3-LO2",
+          "prompt": "Katika klabu ya afya shuleni, Amina aliandika tangazo hili: 'Mahali pale pana uchafu wa plastiki, lakini uwanjani kule kumefagiliwa.' Je, matumizi yake ya ngeli ya PA-MU-KU ni sahihi?",
+          "options": [
+            "Ndiyo, kwa sababu 'pana' hutaja mahali dhahiri penye uchafu na 'kule kumefagiliwa' hutaja eneo pana la mbali.",
+            "Hapana, alipaswa kuandika 'mahali pale ina uchafu' na 'uwanjani kule imefagiliwa'.",
+            "Hapana, kwa sababu 'uwanjani' hutumia kiambishi 'mu-' pekee hata nje ya nyumba.",
+            "Ndiyo, lakini 'pana' na 'kuna' hutumika tu kwa viumbe hai wala si mahali."
+          ],
+          "correctAnswer": "Ndiyo, kwa sababu 'pana' hutaja mahali dhahiri penye uchafu na 'kule kumefagiliwa' hutaja eneo pana la mbali.",
+          "explanation": "Matumizi yake ni sahihi kabisa: 'pa-' hupatana na mahali dhahiri ('mahali pale pana'), ilhali 'ku-' hupatana na mahali kwa jumla au mbali ('kule kumefagiliwa').",
+          "commonMisconception": "Kuchanganya ngeli ya mahali (PA-MU-KU) na ngeli ya I-I kwa sababu nomino zinazoishia kwa '-ni' hazina kiambishi cha mwanzo."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u4",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u4",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Human Body and Health",
+      "subStrandCode": "substrand-g6-sci-u4",
+      "subStrand": "The Human Excretory System",
+      "learningOutcome": "Identify the main human excretory organs (kidneys, skin, and lungs), describe the waste products each removes, explain the parts of the urinary system, and practise healthy habits that protect excretory organs.",
+      "title": "The Human Excretory System",
+      "introduction": "Every day, your body's cells turn food and oxygen into energy to keep you moving and growing. Just like a busy kitchen produces peelings and smoke, your body cells produce waste substances that would poison you if they built up inside. Excretion is the removal of these metabolic wastes from the body. In this lesson, you will explore the three main human excretory organs—the kidneys, skin, and lungs—and learn how to care for them.",
+      "explanation": "Excretion is the process by which living things remove metabolic waste products formed inside body cells (note that removing undigested food as faeces is egestion, not excretion). Humans have three major excretory organs: the kidneys, the skin, and the lungs. The urinary system contains two bean-shaped kidneys located near the back of the abdomen; they filter blood to remove urea, excess salts, and excess water, forming urine. Two thin tubes called ureters carry urine from the kidneys down to the urinary bladder, a muscular sac that stores urine temporarily until it leaves the body through the urethra. The skin is the largest organ of the body; sweat glands in the dermis layer produce sweat (made of water, salts, and small amounts of urea), which leaves through tiny pores on the epidermis and evaporates to cool the body. The lungs excrete carbon dioxide and water vapour every time you breathe out (exhale). To keep these organs healthy, drink plenty of clean, safe water, never hold urine for long periods, bathe daily with clean water and soap to keep skin pores clear, and avoid tobacco smoke and polluted air.",
+      "workedExamples": [
+        {
+          "problem": "Trace the path of urine from where it is formed in the body until it is released outside, naming all four parts of the urinary system in order.",
+          "steps": [
+            "Step 1: Blood is filtered inside the two kidneys, where urea, excess salts, and excess water form urine.",
+            "Step 2: Urine flows down two narrow tubes called the ureters.",
+            "Step 3: The urinary bladder stores the urine temporarily.",
+            "Step 4: During urination, urine passes out of the body through a single tube called the urethra."
+          ],
+          "answer": "Kidneys -> Ureters -> Urinary bladder -> Urethra"
+        },
+        {
+          "problem": "After playing football on a warm afternoon in Mombasa, Kamau breathes faster and his shirt becomes damp with sweat. Identify the two excretory organs active here and the wastes each removes.",
+          "steps": [
+            "Rapid breathing uses the lungs, which excrete extra carbon dioxide and water vapour produced by active muscles.",
+            "Damp skin shows active sweat glands in the skin, which excrete sweat containing water, salts, and traces of urea while cooling his body."
+          ],
+          "answer": "Lungs (carbon dioxide and water vapour) and Skin (water, salts, and traces of urea in sweat)"
+        }
+      ],
+      "kenyanContext": "In hot, sunny regions of Kenya such as Turkana, Garissa, and Mombasa, people lose large amounts of water through sweating, so doctors advise drinking safe water regularly to help the kidneys flush out urea without strain. Similarly, using clean cooking stoves with proper ventilation helps rural and urban families protect their lungs from smoke so carbon dioxide exchange stays efficient.",
+      "guidedPractice": {
+        "title": "Excretory Organ & Waste Sorting Lab",
+        "instructions": "Work in pairs. Draw and label a simple diagram of the human urinary system (kidneys, ureters, bladder, urethra). Next to it, create a three-row table matching each excretory organ (kidneys, skin, lungs) to its exact metabolic waste products.",
+        "expectedOutcome": "Learners correctly label all four urinary system parts without confusing ureter and urethra, and match urine wastes to kidneys, sweat to skin, and carbon dioxide/water vapour to lungs."
+      },
+      "independentPractice": {
+        "title": "Healthy Excretory Habits Audit",
+        "instructions": "Independently write three practical daily habits that keep each excretory organ (kidneys, skin, and lungs) functioning properly, and explain in two sentences why removing faeces is NOT called excretion.",
+        "expectedOutcome": "Learners cite hydration and not holding urine for kidneys, bathing for skin, clean air/exercise for lungs, and distinguish egestion (undigested food) from metabolic excretion."
+      },
+      "keyTakeaways": [
+        "The three main human excretory organs are the kidneys (urine), skin (sweat), and lungs (carbon dioxide and water vapour).",
+        "Urine follows the exact path: Kidneys -> Ureters -> Urinary bladder -> Urethra.",
+        "Drinking enough clean water, bathing regularly, and avoiding smoke protect the kidneys, skin, and lungs."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u4",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U4-LO1",
+          "prompt": "Which organ filters urea, excess salts, and excess water from the blood to form urine?",
+          "options": [
+            "Kidney",
+            "Lung",
+            "Stomach",
+            "Heart"
+          ],
+          "correctAnswer": "Kidney",
+          "explanation": "The two bean-shaped kidneys filter metabolic waste—mainly urea, excess salts, and excess water—out of the blood to produce urine.",
+          "commonMisconception": "Thinking the stomach or urinary bladder produces urine rather than the kidneys."
+        },
+        {
+          "id": "exp-g6-sci-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U4-LO1",
+          "prompt": "Which two metabolic waste products are excreted by the human lungs during exhalation?",
+          "options": [
+            "Carbon dioxide and water vapour",
+            "Urea and undigested food",
+            "Oxygen and mineral salts",
+            "Nitrogen and red blood cells"
+          ],
+          "correctAnswer": "Carbon dioxide and water vapour",
+          "explanation": "Every time we exhale, our lungs remove carbon dioxide and moisture (water vapour) produced during respiration in body cells.",
+          "commonMisconception": "Thinking the lungs excrete oxygen (the gas we breathe in and use) or urea."
+        },
+        {
+          "id": "exp-g6-sci-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U4-LO1",
+          "prompt": "True or False: In addition to removing water, salts, and traces of urea through sweat, the skin helps cool the human body.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. When sweat evaporates from the skin surface, it draws heat away from the body, preventing overheating.",
+          "commonMisconception": "Assuming sweat only exists to wet the skin rather than excreting waste and regulating body temperature."
+        },
+        {
+          "id": "exp-g6-sci-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U4-LO2",
+          "prompt": "Complete the statement with the correct urinary system organ: The muscular sac that temporarily stores urine before it leaves the body is the urinary ____.",
+          "correctAnswer": "bladder",
+          "explanation": "The urinary bladder collects urine flowing down the ureters and holds it until it is released through the urethra.",
+          "commonMisconception": "Confusing the urinary bladder (storage sac) with the kidneys (filters) or ureters (connecting tubes)."
+        },
+        {
+          "id": "exp-g6-sci-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U4-LO2",
+          "prompt": "Name the single tube through which urine exits the urinary bladder to the outside of the body.",
+          "correctAnswer": "urethra",
+          "explanation": "Urine travels from the kidneys through the two ureters to the bladder, and finally leaves the body through one tube called the urethra.",
+          "commonMisconception": "Mixing up the names 'ureter' (from kidney to bladder) and 'urethra' (from bladder to outside)."
+        },
+        {
+          "id": "exp-g6-sci-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U4-LO1",
+          "prompt": "Match each human excretory organ on the left with the main waste it removes on the right.",
+          "matchingPairs": [
+            {
+              "left": "Kidneys",
+              "right": "Urine (urea, excess salts, and water)"
+            },
+            {
+              "left": "Skin",
+              "right": "Sweat (water, salts, and traces of urea)"
+            },
+            {
+              "left": "Lungs",
+              "right": "Carbon dioxide and water vapour"
+            }
+          ],
+          "correctAnswer": "Kidneys -> Urine (urea, excess salts, and water); Skin -> Sweat (water, salts, and traces of urea); Lungs -> Carbon dioxide and water vapour",
+          "explanation": "Kidneys excrete urine, sweat glands in the skin excrete sweat, and lungs excrete carbon dioxide and water vapour.",
+          "commonMisconception": "Assigning carbon dioxide to the kidneys or urea primarily to the lungs."
+        },
+        {
+          "id": "exp-g6-sci-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U4-LO2",
+          "prompt": "Which sequence shows the correct order in which urine moves through the human urinary system?",
+          "options": [
+            "Kidneys -> Ureters -> Urinary bladder -> Urethra",
+            "Kidneys -> Urethra -> Urinary bladder -> Ureters",
+            "Urinary bladder -> Kidneys -> Ureters -> Urethra",
+            "Ureters -> Kidneys -> Urethra -> Urinary bladder"
+          ],
+          "correctAnswer": "Kidneys -> Ureters -> Urinary bladder -> Urethra",
+          "explanation": "Kidneys produce urine, ureters transport it to the urinary bladder for storage, and the urethra releases it outside.",
+          "commonMisconception": "Reversing the positions of the urethra and ureters in the pathway."
+        },
+        {
+          "id": "exp-g6-sci-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U4-LO1",
+          "prompt": "A learner asks why removing solid faeces from the large intestine is NOT classified as excretion in Science. Which explanation is scientifically accurate?",
+          "options": [
+            "Faeces consist of undigested food that never entered body cells, whereas excretion removes metabolic wastes made inside cells.",
+            "Faeces contain only clean water and vitamins needed by the kidneys.",
+            "Excretion only happens during sleep when the digestive system stops working.",
+            "The large intestine belongs to the respiratory system rather than the body."
+          ],
+          "correctAnswer": "Faeces consist of undigested food that never entered body cells, whereas excretion removes metabolic wastes made inside cells.",
+          "explanation": "Removing undigested food through the anus is called egestion, whereas excretion eliminates chemical wastes (like urea and carbon dioxide) produced by cell activities.",
+          "commonMisconception": "Assuming any waste leaving the body counts as excretion without distinguishing cellular metabolic waste from undigested food."
+        },
+        {
+          "id": "exp-g6-sci-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U4-LO3",
+          "prompt": "On a cold rainy morning in Limuru, Wambui notices she sweats very little yet passes pale urine more frequently than on a hot afternoon. Why does this happen?",
+          "options": [
+            "Because less water is lost as sweat in cold weather, the kidneys excrete the extra water as urine.",
+            "Because cold air forces the lungs to stop exhaling water vapour completely.",
+            "Because the urinary bladder shrinks in cold weather and holds no water.",
+            "Because skin pores turn urine directly into sweat during hot weather."
+          ],
+          "correctAnswer": "Because less water is lost as sweat in cold weather, the kidneys excrete the extra water as urine.",
+          "explanation": "The kidneys and skin balance the body's water levels: when cold weather reduces sweating, more excess water remains in the blood for the kidneys to remove as urine.",
+          "commonMisconception": "Thinking the kidneys work independently of sweating or that the body produces extra water when cold."
+        },
+        {
+          "id": "exp-g6-sci-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U4-LO3",
+          "prompt": "Otieno plays athletics for two hours in Garissa without drinking water, and later notices dark yellow urine and mild dizziness. Which action best restores healthy kidney and skin function?",
+          "options": [
+            "Drink clean, safe water steadily and rest in the shade so the kidneys can dilute and flush out wastes.",
+            "Hold his urine for the rest of the day to save water inside the bladder.",
+            "Avoid bathing for a week so sweat glands close permanently.",
+            "Drink salty soda only and continue running under the midday sun."
+          ],
+          "correctAnswer": "Drink clean, safe water steadily and rest in the shade so the kidneys can dilute and flush out wastes.",
+          "explanation": "Dark yellow urine is a sign of dehydration; drinking clean water replaces fluid lost in sweat and allows the kidneys to excrete urea safely without strain.",
+          "commonMisconception": "Thinking holding urine saves water for the body; in fact, urine in the bladder cannot be reused and holding it risks bladder infections."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u3",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u3",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments of Eastern Africa",
+      "subStrandCode": "substrand-g6-soc-u3",
+      "subStrand": "Weather Elements, Climatic Regions & Climate Change in Eastern Africa",
+      "learningOutcome": "Identify weather elements and their measuring instruments, explain factors influencing climate and major climatic regions of Eastern Africa, and propose community strategies to mitigate and adapt to climate change.",
+      "title": "Weather Elements, Climatic Regions & Climate Change in Eastern Africa",
+      "introduction": "Before farmers in Nakuru plant maize or fishermen on Lake Victoria set sail, they pay close attention to the sky, wind, and temperature. Weather describes daily atmospheric conditions, whereas climate is the average weather pattern observed over many years (typically 30 or more). In this lesson, you will explore weather instruments, the climatic regions of Eastern Africa, and how communities respond to climate change.",
+      "explanation": "At a school weather station, key weather elements are measured with specific instruments: rainfall is measured in millimetres using a rain gauge; air temperature is measured in degrees Celsius using a thermometer; wind speed is measured with an anemometer; wind direction is shown by a wind vane; atmospheric pressure is measured with a barometer; and relative humidity is measured with a hygrometer. Across Eastern Africa (Kenya, Uganda, Tanzania, Ethiopia, Somalia, South Sudan, Rwanda, Burundi, Eritrea, and Djibouti), climate is shaped by altitude (higher places like Mount Kenya and the Ethiopian Highlands are cooler), latitude (nearness to the Equator brings high temperatures), distance from the sea or large lakes, prevailing winds (such as the North-East and South-East Trade Winds), ocean currents, and relief (windward slopes receive heavy relief rainfall while leeward slopes lie in a rain shadow). These factors create five main climatic regions: Modified Equatorial (warm and wet around Lake Victoria and the coast), Tropical Continental or Savannah (distinct wet and dry seasons across much of Tanzania and inland Kenya), Semi-Desert (low, unreliable rainfall in Turkana and Karamoja), Desert (very hot and dry, e.g., Chalbi Desert and Ogaden), and Montane or Highland (cool temperatures and heavy rainfall on mountains). Today, climate change—driven largely by greenhouse gas emissions and deforestation—causes erratic rains, prolonged droughts, flash floods, and rising lake levels. Communities adapt and mitigate by planting trees (agroforestry), harvesting rainwater, growing drought-tolerant crops like sorghum and millet, and using clean energy such as solar power.",
+      "workedExamples": [
+        {
+          "problem": "Eldoret and Mombasa are almost at the same latitude near the Equator, yet Eldoret is much cooler than Mombasa. Explain the geographical factor responsible for this difference.",
+          "steps": [
+            "Compare the elevation of both towns: Mombasa sits at sea level along the Indian Ocean coast, while Eldoret sits high on the Uasin Gishu plateau (over 2,000 m above sea level).",
+            "Apply the altitude rule: temperature drops as altitude rises (roughly 6.5 °C per 1,000 m).",
+            "Conclude that higher altitude makes Eldoret cooler despite its nearness to the Equator."
+          ],
+          "answer": "Altitude (elevation above sea level)—higher altitude lowers air temperature."
+        },
+        {
+          "problem": "A pastoralist community in Turkana faces repeated prolonged droughts that dry up pasture and boreholes. Suggest two climate adaptation strategies suited to their region.",
+          "steps": [
+            "Water adaptation: Construct sand dams, rock catchments, and water pans to harvest and store seasonal rainwater underground or in lined reservoirs.",
+            "Livelihood and vegetation adaptation: Grow drought-tolerant crops like sorghum along seasonal rivers and plant hardy indigenous trees to shade soil and reduce evaporation."
+          ],
+          "answer": "Rainwater harvesting (sand dams/water pans) and drought-tolerant crops or indigenous tree planting."
+        }
+      ],
+      "kenyanContext": "Kenya experiences all five Eastern African climatic zones within one country—from the Modified Equatorial coast of Mombasa and Lake Victoria basin of Kisumu to the cool Montane slopes of Mount Kenya and the arid Chalbi Desert in Marsabit. Across counties, initiatives such as Wangari Maathai's Green Belt legacy, school tree nurseries, and M-KOPA solar lanterns help communities cut carbon emissions and build resilience against droughts and floods.",
+      "guidedPractice": {
+        "title": "Eastern Africa Climate & Instrument Map",
+        "instructions": "Work in groups of four. Match six weather instruments to the elements they measure, then locate one Eastern African example for each of the five climatic regions (Modified Equatorial, Savannah, Semi-Desert, Desert, Montane).",
+        "expectedOutcome": "Learners correctly pair rain gauge, thermometer, anemometer, wind vane, barometer, and hygrometer, and accurately map regional examples such as Kisumu, Serengeti, Turkana, Chalbi, and Mount Kenya."
+      },
+      "independentPractice": {
+        "title": "Climate Change Action Plan",
+        "instructions": "Write a short action plan for your home or school listing: (a) two local signs of climate change (such as delayed rains or flooding), (b) one human activity that worsens climate change, and (c) three practical mitigation or adaptation actions learners can carry out.",
+        "expectedOutcome": "Learners connect human actions like charcoal burning/deforestation to climate change and propose feasible solutions like agroforestry, rainwater harvesting, and clean cookstoves."
+      },
+      "keyTakeaways": [
+        "Weather is the daily condition of the atmosphere, while climate is the average weather pattern recorded over many years.",
+        "Altitude, latitude, prevailing winds, relief, ocean currents, and distance from water bodies shape Eastern Africa's five climatic regions.",
+        "Agroforestry, rainwater harvesting, drought-tolerant crops, and clean renewable energy help Eastern African communities mitigate and adapt to climate change."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U3-LO1",
+          "prompt": "Which weather instrument is used at a school weather station to measure wind speed?",
+          "options": [
+            "Anemometer",
+            "Rain gauge",
+            "Barometer",
+            "Thermometer"
+          ],
+          "correctAnswer": "Anemometer",
+          "explanation": "An anemometer has spinning cups that measure how fast the wind is blowing, whereas a wind vane shows wind direction.",
+          "commonMisconception": "Confusing an anemometer (wind speed) with a wind vane (wind direction) or barometer (air pressure)."
+        },
+        {
+          "id": "exp-g6-soc-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U3-LO2",
+          "prompt": "Which climatic region of Eastern Africa covers the Lake Victoria basin and the coastal strip, featuring warm temperatures and rainfall throughout most of the year?",
+          "options": [
+            "Modified Equatorial climate",
+            "Desert climate",
+            "Montane climate",
+            "Semi-Desert climate"
+          ],
+          "correctAnswer": "Modified Equatorial climate",
+          "explanation": "Lake Victoria and the Indian Ocean supply moisture that creates the warm, wet Modified Equatorial climate around Kisumu, Kampala, and Mombasa.",
+          "commonMisconception": "Thinking the entire Equator belt in Eastern Africa has pure rainforest or desert climate."
+        },
+        {
+          "id": "exp-g6-soc-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U3-LO1",
+          "prompt": "True or False: Climate describes the average weather conditions of a place recorded over a long period of time, whereas weather describes daily atmospheric conditions.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Weather changes from hour to hour or day to day, while climate is the long-term pattern averaged over 30 or more years.",
+          "commonMisconception": "Using 'weather' and 'climate' as exact synonyms for a single rainy afternoon."
+        },
+        {
+          "id": "exp-g6-soc-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U3-LO2",
+          "prompt": "Fill in the blank with the correct geographical factor: High mountain areas such as Mount Kenya and Mount Kilimanjaro are much cooler than coastal lowlands mainly because of high ____.",
+          "correctAnswer": "altitude",
+          "explanation": "Altitude is height above sea level; air becomes thinner and cooler as you climb higher up a mountain.",
+          "commonMisconception": "Blaming distance from the Equator (latitude) when comparing two places at the same latitude but different elevations."
+        },
+        {
+          "id": "exp-g6-soc-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U3-LO1",
+          "prompt": "Name the weather instrument used to measure atmospheric air pressure.",
+          "correctAnswer": "barometer",
+          "explanation": "A barometer measures atmospheric pressure, helping meteorologists forecast approaching storms or clear skies.",
+          "commonMisconception": "Confusing a barometer (air pressure) with a hygrometer (humidity) or thermometer (temperature)."
+        },
+        {
+          "id": "exp-g6-soc-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U3-LO1",
+          "prompt": "Match each weather element on the left with the instrument that measures it on the right.",
+          "matchingPairs": [
+            {
+              "left": "Rainfall",
+              "right": "Rain gauge"
+            },
+            {
+              "left": "Humidity",
+              "right": "Hygrometer"
+            },
+            {
+              "left": "Wind direction",
+              "right": "Wind vane"
+            }
+          ],
+          "correctAnswer": "Rainfall -> Rain gauge; Humidity -> Hygrometer; Wind direction -> Wind vane",
+          "explanation": "A rain gauge collects and measures rainfall in millimetres, a hygrometer measures humidity, and a wind vane points in the direction from which wind blows.",
+          "commonMisconception": "Mixing up hygrometer (humidity) with thermometer (temperature) or wind vane with anemometer."
+        },
+        {
+          "id": "exp-g6-soc-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U3-LO2",
+          "prompt": "As moist South-East Trade Winds climb the slopes of Mount Kenya, they cool and drop heavy rain on Embu and Meru, while areas on the opposite side like Nanyuki receive much less rain. What is the drier side of the mountain called?",
+          "options": [
+            "The leeward side (rain shadow)",
+            "The windward slope",
+            "The equatorial belt",
+            "The coastal plain"
+          ],
+          "correctAnswer": "The leeward side (rain shadow)",
+          "explanation": "After dropping moisture on the windward slope, dry winds descend the opposite leeward side, creating a drier rain shadow zone.",
+          "commonMisconception": "Reversing windward (wet, facing the wind) and leeward (dry, sheltered rain shadow)."
+        },
+        {
+          "id": "exp-g6-soc-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U3-LO3",
+          "prompt": "How does widespread deforestation for charcoal burning worsen climate change across Eastern Africa?",
+          "options": [
+            "Fewer trees absorb carbon dioxide from the atmosphere, increasing heat-trapping greenhouse gases.",
+            "Cutting down trees immediately turns savannah plains into ocean currents.",
+            "Trees release toxic nitrogen gas whenever rain falls on soil.",
+            "Deforestation increases the altitude of plateaus and cools down cities."
+          ],
+          "correctAnswer": "Fewer trees absorb carbon dioxide from the atmosphere, increasing heat-trapping greenhouse gases.",
+          "explanation": "Forests act as carbon sinks by absorbing carbon dioxide during photosynthesis; clearing and burning trees releases carbon and leaves more greenhouse gas in the air.",
+          "commonMisconception": "Thinking trees only provide shade and have no role in absorbing atmospheric carbon dioxide."
+        },
+        {
+          "id": "exp-g6-soc-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U3-LO3",
+          "prompt": "Farmers in Makueni County have noticed that seasonal rains have become shorter and more unpredictable. Which combination of strategies best helps them adapt to climate change?",
+          "options": [
+            "Harvesting roof and road runoff in water pans while planting drought-tolerant sorghum and green grams",
+            "Clearing all riverbank trees to expand maize fields that need heavy rain",
+            "Burning crop residues before the rains and relying solely on open charcoal fires",
+            "Waiting until rivers flood before buying water storage tanks"
+          ],
+          "correctAnswer": "Harvesting roof and road runoff in water pans while planting drought-tolerant sorghum and green grams",
+          "explanation": "Rainwater harvesting stores scarce water during brief showers, and drought-tolerant crops like sorghum and green grams mature well with low rainfall.",
+          "commonMisconception": "Assuming high-water-demand crops or clearing riverbank trees can survive shorter, erratic rainy seasons."
+        },
+        {
+          "id": "exp-g6-soc-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U3-LO3",
+          "prompt": "Your school's Environmental Club wants to reduce greenhouse gas emissions and protect the compound from soil erosion during sudden heavy storms. Which two-part project achieves both goals?",
+          "options": [
+            "Planting indigenous trees and fruit trees around the compound (agroforestry) and installing solar lighting with clean cookstoves in the kitchen",
+            "Paving the entire compound with concrete and burning dry leaves every Friday",
+            "Replacing school gardens with diesel generators and removing roof gutters",
+            "Cutting down mature shade trees so rain falls faster onto bare soil"
+          ],
+          "correctAnswer": "Planting indigenous trees and fruit trees around the compound (agroforestry) and installing solar lighting with clean cookstoves in the kitchen",
+          "explanation": "Tree roots hold soil firmly against storm erosion while absorbing carbon dioxide, and solar power with clean cookstoves reduces fossil-fuel and firewood emissions.",
+          "commonMisconception": "Thinking concrete paving stops erosion safely without realizing it increases flash flooding and heat."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1143 @@
+{
+  "batchId": "batch-18-grade5-wave4-backfilled",
+  "batchTitle": "Batch 18: Grade 5 Wave 4 Core & Expansion Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T03:15:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u3",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u3-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers and Operations",
+      "subStrandCode": "substrand-g5-math-u3",
+      "subStrand": "Multiplication and Division of Whole Numbers",
+      "learningOutcome": "Multiply a 3-digit number by a 2-digit number using standard vertical multiplication.",
+      "title": "Multiplying and Dividing Whole Numbers in Everyday Kenya",
+      "introduction": "Whether a Murang'a farmer is packing avocados into export crates, a school bursar is calculating textbook costs, or a transport coordinator is arranging buses for a science fair, multiplication and division make big counting tasks fast and accurate. In this lesson, you will multiply 2-digit and 3-digit numbers by 2-digit numbers using standard vertical multiplication, divide up to 4-digit numbers by 2-digit numbers, and check your answers with estimation and inverse operations.",
+      "explanation": "To multiply a 3-digit number by a 2-digit number using standard vertical multiplication, write the larger number on top and align the ones and tens digits on the right. First, multiply the entire top number by the ones digit of the bottom number to get the first partial product. Next, write a placeholder zero in the ones column, then multiply the entire top number by the tens digit of the bottom number to get the second partial product. Add both partial products carefully, regrouping whenever a column reaches 10 or more. For division, use long division (or repeated multiples of the divisor) from left to right: ask how many times the divisor fits into the leading digits, multiply, subtract, and bring down the next digit until all digits are used. Always remember that multiplication and division are inverse operations: you can check a division answer by multiplying the quotient by the divisor (and adding any remainder). Rounding factors before computing also helps you spot misplaced zeros or carrying errors.",
+      "workedExamples": [
+        {
+          "problem": "A school ordered 240 packs of chalk, with 15 sticks in each pack. How many chalk sticks did the school receive in total?",
+          "steps": [
+            "Set up vertical multiplication: 240 × 15.",
+            "Multiply 240 by the ones digit (5): 240 × 5 = 1,200.",
+            "Place a zero in the ones column, then multiply 240 by the tens digit (1 ten = 10): 240 × 10 = 2,400.",
+            "Add the two partial products: 1,200 + 2,400 = 3,600 chalk sticks."
+          ],
+          "answer": "3,600"
+        },
+        {
+          "problem": "An egg distributor in Kiambu collected 1,440 eggs and packed them equally into trays holding 16 eggs each. How many trays were filled?",
+          "steps": [
+            "Set up the division: 1,440 ÷ 16.",
+            "Check how many times 16 divides into 144: 16 × 9 = 144, leaving a remainder of 0.",
+            "Bring down the final 0: 0 ÷ 16 = 0.",
+            "Check by inverse multiplication: 90 × 16 = 1,440. Therefore, 90 trays were filled."
+          ],
+          "answer": "90 trays"
+        }
+      ],
+      "kenyanContext": "Across Kenya, wholesalers in Wakulima Market, farmers in Eldoret, and school suppliers in Kisumu rely on multiplication and division daily to price bulk bags of maize, pack mangoes into crates, calculate total classroom desks, and share learning materials fairly across streams.",
+      "guidedPractice": {
+        "title": "Partial Products & Inverse Check Workshop",
+        "instructions": "Work in pairs with squared exercise books. Partner A computes 18 × 32 using vertical multiplication while Partner B computes 576 ÷ 18 using long division. Swap books and verify each other's steps.",
+        "expectedOutcome": "Learners obtain 576 from 18 × 32 (36 + 540) and confirm that 576 ÷ 18 equals 32."
+      },
+      "independentPractice": {
+        "title": "Farm Packaging & School Supply Drills",
+        "instructions": "Solve independently without a calculator: (a) 125 × 4, (b) 960 ÷ 12, (c) 45 × 24, and (d) 750 ÷ 25. Write one sentence showing how you checked each answer.",
+        "expectedOutcome": "Learners accurately compute 500, 80, 1,080, and 30, showing clear place-value alignment and inverse checks."
+      },
+      "keyTakeaways": [
+        "In vertical multiplication by a 2-digit number, always place a zero in the ones column before multiplying by the tens digit.",
+        "Long division breaks a large dividend into manageable steps from left to right: divide, multiply, subtract, and bring down.",
+        "Multiplication and division are inverse operations—always multiply your quotient by the divisor to verify a division answer."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "What is the product of 125 × 4?",
+          "options": [
+            "500",
+            "480",
+            "520",
+            "400"
+          ],
+          "correctAnswer": "500",
+          "explanation": "Multiply by place value: (100 × 4) + (20 × 4) + (5 × 4) = 400 + 80 + 20 = 500.",
+          "commonMisconception": "Forgetting to carry the 2 tens from 5 × 4 = 20 into the tens column, giving 480."
+        },
+        {
+          "id": "exp-g5-math-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "Evaluate the quotient: 360 ÷ 9.",
+          "options": [
+            "40",
+            "4",
+            "30",
+            "45"
+          ],
+          "correctAnswer": "40",
+          "explanation": "Since 36 ÷ 9 = 4, dividing 36 tens by 9 gives 4 tens, which is 40.",
+          "commonMisconception": "Dropping the trailing zero from 360 and writing 4 instead of 40."
+        },
+        {
+          "id": "exp-g5-math-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "True or False: In standard vertical multiplication of 342 × 25, you place a zero in the ones column before multiplying 342 by the tens digit 2.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The digit 2 is in the tens place (representing 20), so placing a placeholder zero in the ones column ensures the second partial product aligns properly by place value.",
+          "commonMisconception": "Multiplying by the tens digit without a placeholder zero, which makes the second partial product ten times too small."
+        },
+        {
+          "id": "exp-g5-math-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "Fill in the blank using a comma: 240 × 15 = ____.",
+          "correctAnswer": "3,600",
+          "explanation": "First compute 240 × 5 = 1,200 and 240 × 10 = 2,400. Adding both partial products gives 1,200 + 2,400 = 3,600.",
+          "commonMisconception": "Adding 1,200 + 240 = 1,440 because the placeholder zero was omitted when multiplying by the tens digit."
+        },
+        {
+          "id": "exp-g5-math-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "Divide 960 by 12 and write the exact whole-number quotient.",
+          "correctAnswer": "80",
+          "explanation": "12 × 8 = 96, so 96 ÷ 12 = 8. Bringing down the final zero gives 960 ÷ 12 = 80.",
+          "commonMisconception": "Stopping after dividing 96 by 12 and answering 8 instead of 80."
+        },
+        {
+          "id": "exp-g5-math-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "Match each multiplication or division expression (25 × 8, 480 ÷ 6, 15 × 12) to its exact numerical result.",
+          "matchingPairs": [
+            {
+              "left": "25 × 8",
+              "right": "200"
+            },
+            {
+              "left": "480 ÷ 6",
+              "right": "80"
+            },
+            {
+              "left": "15 × 12",
+              "right": "180"
+            }
+          ],
+          "correctAnswer": "25 × 8 -> 200; 480 ÷ 6 -> 80; 15 × 12 -> 180",
+          "explanation": "25 × 8 = 200, 480 ÷ 6 = 80 (since 6 × 8 = 48), and 15 × 12 = (15 × 10) + (15 × 2) = 150 + 30 = 180.",
+          "commonMisconception": "Confusing 15 × 12 with 15 + 12 or dropping the zero in 480 ÷ 6."
+        },
+        {
+          "id": "exp-g5-math-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "A school bookshop in Nakuru sold 24 geometry sets at KES 45 each. How much money did the bookshop collect in total?",
+          "options": [
+            "KES 1,080",
+            "KES 980",
+            "KES 270",
+            "KES 1,180"
+          ],
+          "correctAnswer": "KES 1,080",
+          "explanation": "Multiply 45 × 24: 45 × 4 = 180 and 45 × 20 = 900. Adding 180 + 900 gives KES 1,080.",
+          "commonMisconception": "Forgetting the carried 1 hundred when adding 180 + 900, resulting in KES 980."
+        },
+        {
+          "id": "exp-g5-math-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "A horticultural farm in Naivasha harvested 750 ripe mangoes and packed 25 mangoes into each carton. How many cartons were completely filled?",
+          "options": [
+            "30 boxes",
+            "25 boxes",
+            "35 boxes",
+            "300 boxes"
+          ],
+          "correctAnswer": "30 boxes",
+          "explanation": "Divide 750 ÷ 25: since 25 × 3 = 75, 25 × 30 = 750. Thus 30 boxes were filled.",
+          "commonMisconception": "Misplacing the quotient digit or thinking 75 ÷ 25 = 25."
+        },
+        {
+          "id": "exp-g5-math-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "A newly built primary school in Kakamega has 18 classrooms, and each classroom is fitted with 32 learner desks. How many desks are in the school altogether?",
+          "options": [
+            "576 desks",
+            "476 desks",
+            "546 desks",
+            "160 desks"
+          ],
+          "correctAnswer": "576 desks",
+          "explanation": "Multiply 18 × 32: 18 × 2 = 36 and 18 × 30 = 540. Adding 36 + 540 = 576 desks.",
+          "commonMisconception": "Omitting the tens digit carry or misaligning 540 under 36, leading to 90 or 476."
+        },
+        {
+          "id": "exp-g5-math-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U3-LO1",
+          "prompt": "During a county school feeding supply run, 1,440 loaves of bread were loaded equally onto trays that hold 16 loaves each. How many trays were needed to pack all the loaves?",
+          "options": [
+            "90 trays",
+            "80 trays",
+            "9 trays",
+            "96 trays"
+          ],
+          "correctAnswer": "90 trays",
+          "explanation": "Compute 1,440 ÷ 16: 16 × 9 = 144, so 16 × 90 = 1,440. Exactly 90 trays were needed.",
+          "commonMisconception": "Estimating 144 ÷ 16 as 8 (giving 80 trays) or leaving off the final zero (giving 9 trays)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u3",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u3-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Listening and Speaking",
+      "subStrandCode": "substrand-g5-eng-u3",
+      "subStrand": "Good Manners and Digital Etiquette",
+      "learningOutcome": "Use modal verbs (could, would, may) to make polite requests and ask for permission in formal and informal situations.",
+      "title": "Polite Requests, Modal Verbs, and Digital Etiquette (Netiquette)",
+      "introduction": "Good manners help us build trust and respect whether we are speaking face-to-face in class, answering a parent's phone call, or posting in a school online group. In English, modal verbs such as 'could', 'would', 'may', 'might', and 'should' soften our requests so we sound respectful rather than demanding. In this lesson, you will learn how to choose the right modal verb for formal and informal permission or requests, and how to practise safe, kind digital etiquette.",
+      "explanation": "Modal verbs are helping verbs placed before the base form of a main verb (without adding '-s' or 'to'). To ask for permission politely in formal settings (such as speaking to a teacher, headteacher, or librarian), 'May I...?' and 'Could I...?' are the most appropriate choices—for example, 'May I borrow the atlas, Madam?' or 'Could I use the school tablet to check the weather chart?' When asking someone to do something for you, 'Could you...?' and 'Would you mind...?' sound courteous and respectful, whereas blunt commands like 'Give me that!' sound rude. Notice that 'Would you mind...' is followed by a verb ending in '-ing' ('Would you mind sharing your notes?'). Good manners also extend to digital spaces (netiquette). Responsible digital citizens greet others politely in messages, avoid writing entire texts in ALL CAPITALS (which feels like shouting), never share private passwords or photos without permission, and think carefully before forwarding unverified rumours or hurtful comments.",
+      "workedExamples": [
+        {
+          "problem": "Rewrite the blunt command 'Open the window now!' as a polite request to your class teacher using a modal verb.",
+          "steps": [
+            "Identify the speaker and listener: a Grade 5 learner addressing a teacher (formal/respectful context).",
+            "Choose a polite modal verb for a request, such as 'Could' or 'Would'.",
+            "Keep the base form of the verb ('open') and add 'please' for extra courtesy.",
+            "Write the polite sentence: 'Could you please open the window, Teacher?' or 'Would you mind opening the window, Teacher?'"
+          ],
+          "answer": "Could you please open the window, Teacher?"
+        },
+        {
+          "problem": "A classmate posts a message in ALL CAPS mocking another learner's spelling mistake in the school study chat. Explain two netiquette rules that were broken and how to respond respectfully.",
+          "steps": [
+            "First rule broken: typing in ALL CAPITALS looks like shouting and feels aggressive online.",
+            "Second rule broken: mocking someone online is cyberbullying and disrespects their dignity.",
+            "Respectful action: send a kind, supportive message privately or politely remind the group to encourage one another and speak respectfully."
+          ],
+          "answer": "Typing in all caps (shouting) and cyberbullying/mocking were broken; respond kindly and promote respectful encouragement."
+        }
+      ],
+      "kenyanContext": "In Kenyan schools and homes, learners increasingly use tablets during Digital Literacy Programme (DLP) lessons, send SMS messages to parents, or join supervised class WhatsApp and learning portals. Combining traditional Kenyan values of respect for elders and peers ('utu' and 'heshima') with safe online habits keeps every digital space welcoming and secure.",
+      "guidedPractice": {
+        "title": "Formal vs. Informal Polite Role-Play",
+        "instructions": "In pairs, act out two short dialogues: (1) asking the school librarian for permission to borrow a Kiswahili dictionary using 'May I', and (2) asking a classmate to lower the tablet volume using 'Would you mind'.",
+        "expectedOutcome": "Learners use 'May I borrow a Kiswahili dictionary, please?' and 'Would you mind lowering the volume, please?' with polite tone and active listening."
+      },
+      "independentPractice": {
+        "title": "Netiquette & Modal Verb Makeover",
+        "instructions": "Rewrite these three rude messages into polite requests using 'could', 'would', or 'may': (a) 'Send me the homework now!' (b) 'I want to use your phone.' (c) 'STOP TYPING SO FAST!' Then write two rules for protecting personal privacy online.",
+        "expectedOutcome": "Learners produce courteous modal sentences (e.g., 'Could you please send me the homework?') and list privacy rules such as keeping passwords secret and asking consent before posting photos."
+      },
+      "keyTakeaways": [
+        "Use 'May I...?' and 'Could I...?' to ask permission politely, especially in formal situations with teachers and elders.",
+        "Use 'Could you please...?' or 'Would you mind + -ing...?' to make polite requests instead of giving blunt commands.",
+        "Digital etiquette (netiquette) means speaking kindly online, avoiding ALL CAPS shouting, protecting private information, and rejecting cyberbullying."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "Which sentence uses a modal verb most politely to ask your teacher for permission to leave the classroom?",
+          "options": [
+            "May I step outside for a moment, Madam?",
+            "I am going outside right now, Madam.",
+            "Let me go outside immediately, Madam.",
+            "Must I leave the room now, Madam?"
+          ],
+          "correctAnswer": "May I step outside for a moment, Madam?",
+          "explanation": "'May I...?' is the standard, most respectful modal expression for asking formal permission from a teacher or elder.",
+          "commonMisconception": "Using commands like 'Let me' or 'Must I', which sound demanding or express obligation rather than permission."
+        },
+        {
+          "id": "exp-g5-eng-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "In digital etiquette (netiquette), what does writing an entire message in CAPITAL LETTERS usually communicate?",
+          "options": [
+            "Shouting or anger at the reader",
+            "Polite agreement and calm listening",
+            "Asking a formal question respectfully",
+            "Protecting a private account password"
+          ],
+          "correctAnswer": "Shouting or anger at the reader",
+          "explanation": "Online messages written completely in uppercase letters appear aggressive, as if the sender is shouting.",
+          "commonMisconception": "Thinking ALL CAPS is simply a harmless way to make everyday sentences look neat."
+        },
+        {
+          "id": "exp-g5-eng-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "True or False: Saying 'Could you please pass the dictionary?' is more polite than saying 'Pass the dictionary now!'",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Using the modal verb 'Could' together with 'please' turns a blunt order into a respectful request.",
+          "commonMisconception": "Believing that adding a louder voice or exclamation mark makes a direct command polite."
+        },
+        {
+          "id": "exp-g5-eng-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "Complete the polite request with the correct '-ing' form of the verb 'share': Would you mind ____ your science tablet with me?",
+          "correctAnswer": "sharing",
+          "explanation": "The polite expression 'Would you mind...' is always followed by a gerund (verb + '-ing'), so 'sharing' is correct.",
+          "commonMisconception": "Writing 'to share' or 'share' after 'Would you mind', which is ungrammatical."
+        },
+        {
+          "id": "exp-g5-eng-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "Write the single modal verb that best completes this formal permission question to a headteacher: '____ I submit the club report tomorrow morning, Sir?'",
+          "correctAnswer": "May",
+          "explanation": "'May' is the most polite formal modal verb for requesting permission from someone in authority.",
+          "commonMisconception": "Using 'Must' or 'Shall' when asking permission, which changes the meaning to obligation or future intention."
+        },
+        {
+          "id": "exp-g5-eng-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "Match each polite modal expression (May I...?, Could you...?, You should...) with its main communication purpose.",
+          "matchingPairs": [
+            {
+              "left": "May I...?",
+              "right": "Asking formal permission"
+            },
+            {
+              "left": "Could you...?",
+              "right": "Making a polite request"
+            },
+            {
+              "left": "You should...",
+              "right": "Giving helpful advice"
+            }
+          ],
+          "correctAnswer": "May I...? -> Asking formal permission; Could you...? -> Making a polite request; You should... -> Giving helpful advice",
+          "explanation": "'May I' requests formal permission, 'Could you' asks someone politely to perform an action, and 'You should' offers friendly advice.",
+          "commonMisconception": "Using 'You should' to ask for permission or 'May I' to give someone else advice."
+        },
+        {
+          "id": "exp-g5-eng-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "Wambui wants to ask her uncle on the phone to repeat his directions because the network broke up. Which reply shows the best telephone and modal etiquette?",
+          "options": [
+            "Excuse me, Uncle, could you please repeat the directions? The signal broke up.",
+            "Hey, talk louder because I did not hear anything you said!",
+            "You must say that again right now, Uncle!",
+            "Why are you speaking so fast on the phone?"
+          ],
+          "correctAnswer": "Excuse me, Uncle, could you please repeat the directions? The signal broke up.",
+          "explanation": "Starting with 'Excuse me', using the polite modal 'could you please', and calmly explaining the signal issue demonstrates respectful telephone manners.",
+          "commonMisconception": "Blaming the caller or issuing an imperative demand instead of using a polite modal request."
+        },
+        {
+          "id": "exp-g5-eng-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "During a class discussion on digital safety, Otieno disagrees with his friend's view about sharing photos online. Which response models respectful disagreement?",
+          "options": [
+            "I understand your point, but I think we should ask permission before posting anyone's photo.",
+            "That idea makes zero sense, and you clearly do not know anything about tablets.",
+            "Stop talking because everyone knows my opinion is the only right one.",
+            "WHO ASKED YOU TO POST PHOTOS WITHOUT TELLING US?"
+          ],
+          "correctAnswer": "I understand your point, but I think we should ask permission before posting anyone's photo.",
+          "explanation": "Acknowledging the speaker's view first ('I understand your point, but...') and using 'should' respectfully maintains harmony and digital safety.",
+          "commonMisconception": "Thinking that disagreeing politely means staying silent or attacking the person rather than addressing the idea."
+        },
+        {
+          "id": "exp-g5-eng-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "A Grade 5 learner receives a stranger's text asking for their parents' M-Pesa PIN and home address in exchange for a free game prize. What is the safest action?",
+          "options": [
+            "Do not reply, never share private details, and inform a parent or teacher immediately.",
+            "Send a polite message asking 'Could you please prove you are real?' and share the address.",
+            "Reply in capital letters telling the stranger to stop bothering them, then click the link.",
+            "Share only the home address so the prize can arrive safely without giving the PIN."
+          ],
+          "correctAnswer": "Do not reply, never share private details, and inform a parent or teacher immediately.",
+          "explanation": "Responsible netiquette and cyber-safety require never sharing personal addresses, PINs, or passwords with strangers and reporting suspicious messages to trusted adults.",
+          "commonMisconception": "Believing that replying politely or sharing 'just' an address is safe when dealing with unknown online senders."
+        },
+        {
+          "id": "exp-g5-eng-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U3-LO1",
+          "prompt": "Amina wants to borrow her elder sister's laptop to finish a Science & Technology diagram, and also wants to show good netiquette when emailing her teacher. Which pair of actions is best?",
+          "options": [
+            "Ask 'Could I please borrow your laptop for twenty minutes?' and open her teacher's email with a polite greeting and clear request.",
+            "Take the laptop while her sister is out and send the teacher a one-word message saying 'DIAGRAM.'",
+            "Say 'Give me the laptop now' and forward an unverified chain message to her class email group.",
+            "Ask 'Would you mind lend me this?' and attach a classmate's private photo without asking."
+          ],
+          "correctAnswer": "Ask 'Could I please borrow your laptop for twenty minutes?' and open her teacher's email with a polite greeting and clear request.",
+          "explanation": "Asking permission politely with 'Could I please...' and opening an email with a respectful greeting and clear message shows both good manners and strong digital etiquette.",
+          "commonMisconception": "Using informal or abrupt one-word messages to teachers or forgetting that 'Would you mind' requires a '-ing' verb."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u4",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u4-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Human Body and Health",
+      "subStrandCode": "substrand-g5-sci-u4",
+      "subStrand": "Human Breathing System",
+      "learningOutcome": "Name and describe the functions of the main organs of the human breathing system.",
+      "title": "Organs and Mechanics of the Human Breathing System",
+      "introduction": "Every time you run across the school pitch, sing a song, or sleep peacefully at night, your breathing system works non-stop to supply your body with oxygen and remove waste carbon dioxide. In this lesson, you will trace the path of air through the main organs of the human breathing system, learn how the diaphragm and ribs move during inhalation and exhalation, and discover healthy habits that protect your lungs.",
+      "explanation": "The human breathing (respiratory) system brings air into the body so oxygen can enter the blood and carbon dioxide can leave. Air enters through the nose (nasal cavity), where tiny hairs and sticky mucus trap dust and germs while blood vessels warm and moisten the air. Next, air passes down the windpipe, known scientifically as the trachea, which is held open by C-shaped rings of cartilage so it never collapses. The trachea splits into two tubes called bronchi (singular: bronchus), one entering the left lung and the other entering the right lung. Inside the lungs, the bronchi branch into narrower tubes called bronchioles, ending in millions of tiny, thin-walled air sacs called alveoli. Gas exchange takes place in the alveoli: oxygen passes through their thin walls into tiny blood vessels, while carbon dioxide moves from the blood into the alveoli to be breathed out. Beneath the lungs sits a dome-shaped sheet of muscle called the diaphragm. When you breathe in (inhale), the diaphragm contracts and flattens downward while the rib cage moves upward and outward, increasing chest space so air rushes into the lungs. When you breathe out (exhale), the diaphragm relaxes upward into a dome and the ribs move downward and inward, pushing air out. Keeping rooms well ventilated, avoiding tobacco smoke and dusty air, and exercising regularly help prevent respiratory illnesses such as asthma attacks, bronchitis, and pneumonia.",
+      "workedExamples": [
+        {
+          "problem": "Trace the exact order of organs through which fresh air travels from outside the body to the site of gas exchange.",
+          "steps": [
+            "Air enters through the nose, where it is filtered, warmed, and moistened.",
+            "It moves down the trachea (windpipe).",
+            "It branches into the two bronchi leading into the left and right lungs.",
+            "Inside the lungs, it flows through smaller bronchioles into the alveoli, where oxygen enters the blood."
+          ],
+          "answer": "Nose -> Trachea -> Bronchi -> Bronchioles -> Alveoli"
+        },
+        {
+          "problem": "Explain what happens to the diaphragm, rib cage, and chest volume when a learner takes a deep breath in (inhalation).",
+          "steps": [
+            "The diaphragm contracts and moves downward (flattens).",
+            "The muscles between the ribs pull the rib cage upward and outward.",
+            "Together, these movements increase the volume inside the chest cavity, causing air to rush into the lungs."
+          ],
+          "answer": "Diaphragm contracts downward, rib cage moves upward and outward, chest volume increases, and air enters the lungs."
+        }
+      ],
+      "kenyanContext": "In many Kenyan households, smoky indoor cooking fires (jikos or three-stone hearths in poorly ventilated kitchens) and dusty roads during the dry season can irritate the trachea and lungs. Using improved cookstoves, keeping classroom windows open for fresh air, and wearing masks when sweeping dusty compounds help protect everyone's breathing system.",
+      "guidedPractice": {
+        "title": "Balloon Lung Model Observation",
+        "instructions": "In small groups, examine a clear plastic-bottle lung model where a cut balloon at the bottom represents the diaphragm and two small balloons inside represent the lungs. Pull the bottom balloon gently downward and release it, recording how the inner balloons inflate and deflate.",
+        "expectedOutcome": "Learners observe that pulling the 'diaphragm' downward lowers pressure inside the bottle and inflates the 'lungs' (inhalation), while releasing it pushes air out (exhalation)."
+      },
+      "independentPractice": {
+        "title": "Respiratory Pathway & Hygiene Check",
+        "instructions": "Draw a neat labelled diagram of the human breathing system showing the nose, trachea, bronchi, lungs, and diaphragm. Next to each label, write one clear sentence describing the organ's job, and list two ways to keep your breathing system healthy at home.",
+        "expectedOutcome": "Learners accurately label all five structures, describe their functions (including warming/filtering air in the nose and gas exchange in the alveoli), and state hygiene practices like avoiding smoke and ventilating rooms."
+      },
+      "keyTakeaways": [
+        "Air travels from the nose -> trachea -> bronchi -> bronchioles -> alveoli, where oxygen enters the blood and carbon dioxide leaves.",
+        "The nose cleans, warms, and moistens incoming air using hairs and mucus, while cartilage rings keep the trachea open.",
+        "During inhalation, the diaphragm contracts downward and the ribs move upward and outward; during exhalation, the diaphragm relaxes upward and the ribs move inward."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "Which part of the human breathing system warms, moistens, and filters dust from the air we breathe in?",
+          "options": [
+            "Nose",
+            "Diaphragm",
+            "Alveoli",
+            "Rib cage"
+          ],
+          "correctAnswer": "Nose",
+          "explanation": "Tiny hairs and mucus inside the nose trap dust and germs while blood vessels warm and moisten incoming air before it reaches the lungs.",
+          "commonMisconception": "Thinking the mouth filters and warms air just as effectively as the nose."
+        },
+        {
+          "id": "exp-g5-sci-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "What is the scientific name for the windpipe that carries air from the throat toward the lungs?",
+          "options": [
+            "Trachea",
+            "Bronchiole",
+            "Diaphragm",
+            "Alveolus"
+          ],
+          "correctAnswer": "Trachea",
+          "explanation": "The trachea is the windpipe supported by rings of cartilage that keep the airway open at all times.",
+          "commonMisconception": "Confusing the trachea (air passage) with the gullet or oesophagus (food passage)."
+        },
+        {
+          "id": "exp-g5-sci-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "True or False: Gas exchange, where oxygen enters the blood and carbon dioxide leaves, takes place in the alveoli inside the lungs.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The alveoli are millions of microscopic, thin-walled air sacs surrounded by blood vessels where oxygen moves into the blood and carbon dioxide moves out.",
+          "commonMisconception": "Assuming gas exchange happens in the trachea or the bronchi before air reaches the air sacs."
+        },
+        {
+          "id": "exp-g5-sci-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "Complete the sentence: The dome-shaped sheet of muscle located just below the lungs that helps us breathe in and out is called the ____.",
+          "correctAnswer": "diaphragm",
+          "explanation": "The diaphragm separates the chest cavity from the abdomen and contracts downward during inhalation or relaxes upward during exhalation.",
+          "commonMisconception": "Confusing the diaphragm with the rib cage bones or the bronchi."
+        },
+        {
+          "id": "exp-g5-sci-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "Name the two main tubes that branch off the bottom of the trachea to enter the left and right lungs.",
+          "correctAnswer": "Bronchi",
+          "explanation": "At its lower end, the trachea divides into two branches called bronchi (each one is a bronchus), leading into each lung.",
+          "commonMisconception": "Naming alveoli instead of bronchi, which are the much smaller air sacs at the end of bronchioles."
+        },
+        {
+          "id": "exp-g5-sci-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "Match each respiratory organ (Trachea, Alveoli, Diaphragm) to its primary function in the human breathing system.",
+          "matchingPairs": [
+            {
+              "left": "Trachea",
+              "right": "Carries air down via cartilage rings"
+            },
+            {
+              "left": "Alveoli",
+              "right": "Site of oxygen and carbon dioxide exchange"
+            },
+            {
+              "left": "Diaphragm",
+              "right": "Muscle changing chest volume during breathing"
+            }
+          ],
+          "correctAnswer": "Trachea -> Carries air down via cartilage rings; Alveoli -> Site of oxygen and carbon dioxide exchange; Diaphragm -> Muscle changing chest volume during breathing",
+          "explanation": "The trachea keeps the main airway open with cartilage rings, the alveoli exchange gases with blood, and the diaphragm changes chest volume.",
+          "commonMisconception": "Mixing up the structural role of the trachea with the muscular pumping role of the diaphragm."
+        },
+        {
+          "id": "exp-g5-sci-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "During a science experiment, Kiprop pulls down the rubber sheet at the base of a plastic-bottle lung model. What happens to the balloons inside the bottle, and why?",
+          "options": [
+            "They inflate because the volume inside increases and air rushes in.",
+            "They deflate because the rubber sheet squeezes all air out.",
+            "They stay flat because air can only enter through the ribs.",
+            "They burst because carbon dioxide builds up inside the bottle."
+          ],
+          "correctAnswer": "They inflate because the volume inside increases and air rushes in.",
+          "explanation": "Pulling the rubber sheet down mimics the diaphragm contracting downward; this increases space inside the bottle and draws air into the balloons just like inhalation.",
+          "commonMisconception": "Thinking the lungs suck air in on their own before the diaphragm moves."
+        },
+        {
+          "id": "exp-g5-sci-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "Why does the trachea have stiff C-shaped rings of cartilage along its wall instead of being made purely of soft muscle?",
+          "options": [
+            "To keep the windpipe open so air can flow freely without collapsing.",
+            "To produce mucus that traps dust before air enters the nose.",
+            "To push oxygen directly into red blood cells inside the neck.",
+            "To allow food and water to pass smoothly into the stomach."
+          ],
+          "correctAnswer": "To keep the windpipe open so air can flow freely without collapsing.",
+          "explanation": "Cartilage rings provide firm support so the airway never collapses when chest pressure drops during inhalation.",
+          "commonMisconception": "Believing cartilage rings digest food or perform gas exchange in the throat."
+        },
+        {
+          "id": "exp-g5-sci-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "A Grade 5 class keeps all classroom windows tightly shut on a cold morning while thirty-five learners are inside. Why does the room soon feel stuffy, and how should they fix it?",
+          "options": [
+            "Exhaled carbon dioxide and moisture build up; open windows for fresh oxygen circulation.",
+            "The learners' diaphragms stop moving; turn off the lights until break time.",
+            "Dust inside the trachea freezes; ask everyone to breathe through their mouths.",
+            "The alveoli stop absorbing nitrogen; spray perfume around the desks."
+          ],
+          "correctAnswer": "Exhaled carbon dioxide and moisture build up; open windows for fresh oxygen circulation.",
+          "explanation": "People continuously inhale oxygen and exhale carbon dioxide; cross-ventilation through open windows brings in fresh oxygen and removes stale air and airborne germs.",
+          "commonMisconception": "Thinking spraying scent cleans stale air or that breathing through the mouth improves ventilation."
+        },
+        {
+          "id": "exp-g5-sci-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U4-LO1",
+          "prompt": "At Mama Chebet's homestead, firewood smoke fills a closed kitchen every evening, causing family members to cough. Which two practical changes will best protect their breathing systems?",
+          "options": [
+            "Install a chimney or ventilated window and switch to a clean-burning improved jiko.",
+            "Close the door tighter so smoke stays warm and tell everyone to hold their breath.",
+            "Only cook when everyone has a cold and sweep the ash dry without damping it.",
+            "Cover the nose with plastic wrap while cooking and keep children next to the fire."
+          ],
+          "correctAnswer": "Install a chimney or ventilated window and switch to a clean-burning improved jiko.",
+          "explanation": "Good ventilation and cleaner-burning cookstoves drastically reduce toxic smoke and soot particles that irritate the trachea, bronchi, and alveoli.",
+          "commonMisconception": "Assuming indoor smoke is harmless as long as people cough occasionally to clear their throats."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u3",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u3-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production & Innovative Gardening",
+      "subStrandCode": "substrand-g5-agri-u3",
+      "subStrand": "Container Gardening and Innovative Cropping",
+      "learningOutcome": "Identify suitable containers and prepare well-drained fertile potting soil mixtures.",
+      "title": "Container Gardening, Soil Mixtures, and Innovative Urban Cropping",
+      "introduction": "You do not need a huge shamba to grow fresh, nutritious vegetables at home or school! With container gardening and innovative cropping—such as multi-storey sack gardens, hanging bottles, and old tyres—families on small plots, balconies, and paved schoolyards can harvest sukuma wiki, spinach, coriander (dhania), and spring onions year-round. In this lesson, you will learn how to select and prepare safe containers and mix fertile, well-drained potting soil.",
+      "explanation": "Container gardening grows crops in portable or vertical holders when open farmland is scarce or soil is rocky. Good containers include recycled 20-litre plastic jerrycans cut open, gunny or woven sisal sacks (multi-storey gardens), old buckets, wooden crates, and discarded car tyres. Before adding soil, every container must be cleaned thoroughly (never use containers that held toxic chemicals or motor oil) and have drainage holes punched at the bottom so excess water escapes and plant roots do not rot. A layer of small gravel or broken pot shards at the base prevents drainage holes from clogging. Next, prepare a fertile potting soil mixture instead of plain hard clay. A balanced Kenyan potting mix combines topsoil (for minerals and root anchorage), well-decomposed organic manure or compost (for nutrients and moisture retention), and clean coarse sand (for aeration and drainage), commonly in a ratio such as 2 parts topsoil : 1 part compost or manure : 1 part sand. In multi-storey sack gardens, placing a vertical column of small stones in the centre lets water trickle evenly to lower plant pockets. Mulching the surface with dry grass reduces evaporation, and progressive harvesting—picking mature outer leaves first—keeps vegetables producing for months.",
+      "workedExamples": [
+        {
+          "problem": "A family living in an estate in Nairobi wants to grow spinach on their balcony using a recycled 20-litre plastic water jerrycan. List the exact preparation steps before planting seedlings.",
+          "steps": [
+            "Confirm the jerrycan only held clean water or food-grade items, then wash it thoroughly.",
+            "Cut open the top or side neatly to create a planting mouth and punch 5 to 6 drainage holes in the base.",
+            "Place a 3 cm layer of small pebbles at the bottom so soil does not block the holes.",
+            "Fill with a mixed potting blend of 2 parts topsoil, 1 part well-rotted manure, and 1 part coarse sand, then water lightly before transplanting seedlings."
+          ],
+          "answer": "Wash safe container -> punch bottom drainage holes -> add pebble drainage layer -> fill with topsoil-manure-sand mix."
+        },
+        {
+          "problem": "Why does pure heavy clay soil perform poorly inside a container garden, and what fixes it?",
+          "steps": [
+            "Heavy clay holds too much water and compacts tightly, leaving too little air space for roots and causing root rot.",
+            "Mixing in coarse sand opens pores for drainage and oxygen, while compost/manure adds nutrients and crumbly structure."
+          ],
+          "answer": "Pure clay waterlogs and suffocates roots; mixing topsoil with coarse sand and compost creates drainage and fertility."
+        }
+      ],
+      "kenyanContext": "In densely populated estates in Nairobi, Mombasa, and Kisumu—as well as arid areas like Turkana and Machakos where water must be conserved—multi-storey sack gardens and drip-watered plastic bottles help families cut grocery costs and harvest pesticide-free greens right outside their doors.",
+      "guidedPractice": {
+        "title": "Class Potting Mix & Drainage Test",
+        "instructions": "In groups, prepare two small containers: one with drainage holes filled with a 2:1:1 mix of topsoil, compost, and sand, and a sample of plain compacted clay. Pour one cup of water into each and observe how fast excess water drains without pooling on top.",
+        "expectedOutcome": "Learners see excess water drain steadily from the 2:1:1 potting mixture while water puddles on top of compacted clay."
+      },
+      "independentPractice": {
+        "title": "Homestead Container Garden Plan",
+        "instructions": "Design a container garden for your home or school compound. Draw and label: (1) two safe recycled containers you would use, (2) the three ingredients in your potting mixture, (3) where drainage holes go, and (4) two suitable vegetables to plant.",
+        "expectedOutcome": "Learners draw containers (e.g., cut jerrycan and woven sack) with bottom drainage holes, list topsoil, compost/manure, and sand, and choose vegetables like sukuma wiki, spinach, or dhania."
+      },
+      "keyTakeaways": [
+        "Always choose clean, non-toxic containers and punch drainage holes at the base so excess water escapes and roots do not rot.",
+        "A fertile, well-drained potting mixture blends topsoil, well-decomposed compost or manure, and coarse sand.",
+        "Innovative systems like multi-storey sack gardens, micro-mulching, and progressive leaf harvesting maximize food production in small Kenyan spaces."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "Why must you punch holes at the bottom of a bucket or jerrycan before planting vegetables in it?",
+          "options": [
+            "To allow excess water to drain out so roots do not rot",
+            "To let earthworms climb out onto the concrete floor",
+            "To stop sunlight from warming the potting soil",
+            "To make the container lighter when lifting dry sand"
+          ],
+          "correctAnswer": "To allow excess water to drain out so roots do not rot",
+          "explanation": "Without drainage holes, water collects at the bottom of the container, fills all air spaces, and causes roots to suffocate and rot.",
+          "commonMisconception": "Thinking sealed containers are better because they keep every drop of water inside forever."
+        },
+        {
+          "id": "exp-g5-agri-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "Which container is unsafe for growing edible vegetables like sukuma wiki and spinach?",
+          "options": [
+            "An empty pesticide or motor-oil drum",
+            "A clean 20-litre cooking-oil jerrycan",
+            "A woven sisal or gunny grain sack",
+            "A washed plastic water bucket"
+          ],
+          "correctAnswer": "An empty pesticide or motor-oil drum",
+          "explanation": "Containers that stored toxic pesticides, chemicals, or engine oil can leach poisonous residues into the soil and food crops.",
+          "commonMisconception": "Assuming rinsing a chemical container once with cold water makes it safe for food production."
+        },
+        {
+          "id": "exp-g5-agri-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "True or False: Adding well-decomposed organic manure or compost to potting soil supplies plant nutrients and improves soil structure.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Well-rotted compost or farmyard manure enriches the potting mixture with essential nutrients and helps hold gentle moisture without waterlogging.",
+          "commonMisconception": "Confusing fresh, hot animal dung (which can burn young roots) with well-decomposed manure."
+        },
+        {
+          "id": "exp-g5-agri-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "Fill in the blank: Alongside topsoil and organic compost, farmers add clean coarse ____ to a potting mix to improve drainage and aeration.",
+          "correctAnswer": "sand",
+          "explanation": "Coarse sand creates tiny air spaces between soil particles so water drains cleanly and roots receive oxygen.",
+          "commonMisconception": "Adding fine clay dust instead of sand, which makes drainage even worse."
+        },
+        {
+          "id": "exp-g5-agri-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "What innovative container-gardening method uses a tall woven sack filled with soil and side pockets plus a central stone column for watering?",
+          "correctAnswer": "Multi-storey sack garden",
+          "explanation": "A multi-storey sack garden (vertical sack garden) grows crops both on top and in side slits while a central gravel column distributes water downward.",
+          "commonMisconception": "Confusing a multi-storey sack garden with flat open-field furrow irrigation."
+        },
+        {
+          "id": "exp-g5-agri-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "Match each potting mixture ingredient (Topsoil, Compost/Manure, Coarse Sand) to its main role in container gardening.",
+          "matchingPairs": [
+            {
+              "left": "Topsoil",
+              "right": "Anchors roots and provides minerals"
+            },
+            {
+              "left": "Compost/Manure",
+              "right": "Supplies rich nutrients and retains moisture"
+            },
+            {
+              "left": "Coarse Sand",
+              "right": "Improves drainage and root aeration"
+            }
+          ],
+          "correctAnswer": "Topsoil -> Anchors roots and provides minerals; Compost/Manure -> Supplies rich nutrients and retains moisture; Coarse Sand -> Improves drainage and root aeration",
+          "explanation": "Each ingredient has a specific job: topsoil gives body and minerals, compost feeds plants and holds light moisture, and sand prevents waterlogging.",
+          "commonMisconception": "Assuming compost alone or sand alone can support healthy vegetable growth."
+        },
+        {
+          "id": "exp-g5-agri-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "Juma planted coriander in an old plastic basin filled with pure sticky clay and no bottom holes. After three days of watering, the leaves turned yellow and wilted. What caused the problem?",
+          "options": [
+            "Waterlogging in undrained clay suffocated and rotted the roots.",
+            "The coriander received too much oxygen through the plastic walls.",
+            "Coarse sand drained the water away too quickly for the leaves.",
+            "Progressive harvesting removed too many mature outer leaves."
+          ],
+          "correctAnswer": "Waterlogging in undrained clay suffocated and rotted the roots.",
+          "explanation": "Without drainage holes and sand, heavy clay becomes waterlogged, starving roots of oxygen and causing yellowing and wilting.",
+          "commonMisconception": "Thinking wilted yellow leaves always mean the plant needs even more water."
+        },
+        {
+          "id": "exp-g5-agri-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "Why do learners place a thin layer of small pebbles or broken clay pot pieces at the bottom of a container before pouring in the potting soil?",
+          "options": [
+            "To stop fine soil particles from washing into and blocking the drainage holes.",
+            "To provide nitrogen fertilizer directly to the top leaves.",
+            "To force plant roots to grow out through the bottom of the bucket.",
+            "To keep the soil completely dry even after heavy watering."
+          ],
+          "correctAnswer": "To stop fine soil particles from washing into and blocking the drainage holes.",
+          "explanation": "A pebble or shard layer acts like a sieve, keeping drainage holes clear while letting excess water trickle out freely.",
+          "commonMisconception": "Thinking stones at the bottom release plant food or prevent water from entering the soil."
+        },
+        {
+          "id": "exp-g5-agri-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "During a dry spell in Machakos, a school club wants its container-grown sukuma wiki to lose less water between waterings and keep producing leaves. Which pair of practices works best?",
+          "options": [
+            "Spread dry grass mulch around the stems and harvest only mature outer leaves progressively.",
+            "Remove all topsoil from the containers and pull out the whole plant at first harvest.",
+            "Place containers on hot iron sheets in midday sun and skip drainage holes.",
+            "Water the leaves at noon without wetting the soil and strip the central growing bud."
+          ],
+          "correctAnswer": "Spread dry grass mulch around the stems and harvest only mature outer leaves progressively.",
+          "explanation": "Micro-mulching shades the soil to cut evaporation, while progressive harvesting leaves the central shoot intact to grow new leaves continuously.",
+          "commonMisconception": "Harvesting the entire stalk or watering hot leaves at midday instead of mulching the soil."
+        },
+        {
+          "id": "exp-g5-agri-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U3-LO1",
+          "prompt": "A family in a third-floor apartment in Mombasa has only a narrow sunny balcony, two clean 20-litre jerrycans, and one woven sack. They want fresh greens every week. What is their best plan?",
+          "options": [
+            "Prepare drainage holes, fill with a 2:1:1 topsoil-compost-sand mix, build a sack garden with a central stone column, and plant sukuma wiki and dhania.",
+            "Plant deep-rooted mango trees inside sealed jerrycans filled with beach sand only.",
+            "Fill the woven sack with pure clay from a ditch and avoid punching any drainage holes.",
+            "Use empty paint tins without washing them and plant maize stalks on the balcony."
+          ],
+          "correctAnswer": "Prepare drainage holes, fill with a 2:1:1 topsoil-compost-sand mix, build a sack garden with a central stone column, and plant sukuma wiki and dhania.",
+          "explanation": "Shallow-rooted fast-growing greens like sukuma wiki and dhania thrive in well-drained potting soil inside jerrycans and vertical sack gardens.",
+          "commonMisconception": "Choosing deep-rooted tree crops or unwashed chemical containers for small urban balcony spaces."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u3",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u3-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments",
+      "subStrandCode": "substrand-g5-soc-u3",
+      "subStrand": "Weather and Climate of Kenya",
+      "learningOutcome": "Identify elements of weather and demonstrate the proper use and construction of weather instruments.",
+      "title": "Weather Elements, Weather Instruments, and Climate Zones of Kenya",
+      "introduction": "Before farmers plant maize in Trans Nzoia, fishermen launch boats on Lake Victoria, or pilots take off from Wilson Airport, they check the weather! While weather changes from hour to hour and day to day, climate describes the long-term weather pattern of a place over many years. In this lesson, you will explore the elements of weather, learn how common weather instruments work, and see how Kenya's diverse climatic zones shape daily life.",
+      "explanation": "Weather is the day-to-day condition of the atmosphere at a particular place over a short period, whereas climate is the average weather condition recorded over a long period (usually 30 to 35 years). Six key elements make up weather: temperature (how hot or cold the air is), rainfall (moisture falling as rain), wind direction, wind speed, air pressure, and humidity or cloud cover. At a school weather station, each element is measured using a specific instrument. A thermometer measures temperature in degrees Celsius (°C). A rain gauge—planted partly in the ground away from buildings and trees so splashes do not enter—measures rainfall in millimetres (mm). A wind vane shows wind direction (the arrow points into the direction the wind is blowing from), while a cup anemometer measures wind speed. A barometer measures air pressure, and a hygrometer measures humidity. Across Kenya, altitude, distance from large water bodies, and winds create distinct climatic zones: hot and wet Modified Equatorial climate along the Coast and Lake Victoria basin; cool and wet Highland (Modified Tropical) climate in central and western highlands like Nyeri and Kericho; warm Tropical climate in parts of the western plateau; and hot Semi-Arid and Arid climates in northern and eastern regions such as Turkana, Garissa, and Wajir.",
+      "workedExamples": [
+        {
+          "problem": "A school weather club wants to set up a rain gauge on the school compound. Should they place it under a mango tree, next to a classroom wall, or in an open grassy field? Explain why.",
+          "steps": [
+            "Check what happens under a tree or beside a wall: leaves and roofs block some rain and cause extra drips or splashes to enter the funnel, making readings inaccurate.",
+            "Choose an open, flat grassy area far from tall trees and buildings, with the rim about 30 cm above the ground to stop mud splashes."
+          ],
+          "answer": "Place the rain gauge in an open grassy space away from trees and buildings so rainfall readings are accurate."
+        },
+        {
+          "problem": "Explain the difference between saying 'It rained heavily in Eldoret this afternoon' and 'Eldoret experiences a cool and wet highland climate.'",
+          "steps": [
+            "The first statement describes a single afternoon's atmospheric condition—this is weather.",
+            "The second statement summarizes decades of temperature and rainfall records for Eldoret—this is climate."
+          ],
+          "answer": "This afternoon's rain is weather (short-term), while Eldoret's cool and wet pattern over decades is climate (long-term)."
+        }
+      ],
+      "kenyanContext": "Kenya Meteorological Department stations across all 47 counties track daily weather to guide farmers on planting dates, warn coastal communities about strong winds, and help county governments prepare for droughts or floods linked to climate change.",
+      "guidedPractice": {
+        "title": "Improvised Rain Gauge & Wind Vane Assembly",
+        "instructions": "In small groups, turn a clear straight-sided plastic bottle into a simple rain gauge by cutting off the top third, inverting it as a funnel, and taping a millimetre scale along the side. Use a straw, card arrow, and pin on a pencil eraser to test a model wind vane outdoors.",
+        "expectedOutcome": "Learners correctly invert the bottle top as a funnel, align zero at the base, and observe the wind vane arrow pointing toward the direction from which the wind blows."
+      },
+      "independentPractice": {
+        "title": "Five-Day School Weather Log",
+        "instructions": "Create a five-day table with columns for Date, Sky/Cloud Cover, Estimated Temperature (Cool/Warm/Hot), Wind Direction, and Rainfall (mm). Compare your week's weather observations with the general climate of your county.",
+        "expectedOutcome": "Learners record daily weather changes accurately and explain how daily weather differs from their county's long-term climate."
+      },
+      "keyTakeaways": [
+        "Weather is the short-term daily state of the atmosphere, while climate is the long-term average pattern over about 30 years or more.",
+        "Key weather instruments include the thermometer (temperature), rain gauge (rainfall), wind vane (wind direction), anemometer (wind speed), and barometer (air pressure).",
+        "Kenya's climatic zones—from humid Coastal and cool Highlands to Arid and Semi-Arid lands—are shaped by altitude, water bodies, and wind patterns."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Which weather instrument is used to measure the amount of rainfall in millimetres?",
+          "options": [
+            "Rain gauge",
+            "Thermometer",
+            "Wind vane",
+            "Anemometer"
+          ],
+          "correctAnswer": "Rain gauge",
+          "explanation": "A rain gauge collects falling rain through a funnel into a graduated measuring cylinder calibrated in millimetres (mm).",
+          "commonMisconception": "Confusing a rain gauge with a hygrometer, which measures moisture (humidity) in the air rather than fallen rain."
+        },
+        {
+          "id": "exp-g5-soc-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Which weather element does a cup anemometer measure?",
+          "options": [
+            "Wind speed",
+            "Air temperature",
+            "Wind direction",
+            "Cloud cover"
+          ],
+          "correctAnswer": "Wind speed",
+          "explanation": "As wind blows, the spinning cups of an anemometer rotate faster or slower, measuring wind speed.",
+          "commonMisconception": "Mixing up an anemometer (wind speed) with a wind vane (wind direction)."
+        },
+        {
+          "id": "exp-g5-soc-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "True or False: Weather describes the short-term atmospheric conditions of a place over hours or days, whereas climate describes the average pattern over many years.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Weather changes quickly day by day, while climate is calculated by averaging weather data over 30 years or more.",
+          "commonMisconception": "Thinking weather and climate mean exactly the same thing and can be judged from a single rainy afternoon."
+        },
+        {
+          "id": "exp-g5-soc-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Fill in the blank: A weather instrument called a ____ is used to measure air temperature in degrees Celsius.",
+          "correctAnswer": "thermometer",
+          "explanation": "A thermometer measures how hot or cold the surrounding air is, usually in degrees Celsius (°C).",
+          "commonMisconception": "Writing barometer (which measures air pressure) instead of thermometer."
+        },
+        {
+          "id": "exp-g5-soc-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "If the arrow of a wind vane points toward the East, from which compass direction is the wind blowing?",
+          "correctAnswer": "East",
+          "explanation": "A wind vane's pointed arrow turns into the oncoming breeze, so it always points to the direction the wind is blowing from (East).",
+          "commonMisconception": "Assuming the arrow points toward where the wind is going instead of where it comes from."
+        },
+        {
+          "id": "exp-g5-soc-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Match each weather instrument (Barometer, Wind Vane, Hygrometer) with the atmospheric element it measures.",
+          "matchingPairs": [
+            {
+              "left": "Barometer",
+              "right": "Air pressure"
+            },
+            {
+              "left": "Wind Vane",
+              "right": "Wind direction"
+            },
+            {
+              "left": "Hygrometer",
+              "right": "Humidity (water vapour in air)"
+            }
+          ],
+          "correctAnswer": "Barometer -> Air pressure; Wind Vane -> Wind direction; Hygrometer -> Humidity (water vapour in air)",
+          "explanation": "A barometer tracks atmospheric pressure, a wind vane shows wind direction, and a hygrometer measures atmospheric humidity.",
+          "commonMisconception": "Confusing hygrometer (humidity) with thermometer (temperature) or rain gauge (rainfall)."
+        },
+        {
+          "id": "exp-g5-soc-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Why is a school weather station's Stevenson screen painted white and built with slatted louvred sides?",
+          "options": [
+            "To reflect sunlight heat and let air circulate freely around the thermometers.",
+            "To trap rainwater inside so the hygrometer stays wet all week.",
+            "To block all wind from reaching the outside anemometer.",
+            "To make the wooden box heavier so strong gusts cannot move the rain gauge."
+          ],
+          "correctAnswer": "To reflect sunlight heat and let air circulate freely around the thermometers.",
+          "explanation": "White paint reflects direct solar heat while louvred slats allow free airflow, ensuring thermometers measure true shade air temperature.",
+          "commonMisconception": "Thinking thermometers should sit in direct sunlight to measure air temperature."
+        },
+        {
+          "id": "exp-g5-soc-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Mombasa at sea level has a warm, humid climate, whereas Kericho at high elevation has a cool, wet climate even though both are near the equator. Which factor explains this difference?",
+          "options": [
+            "Altitude (height above sea level)",
+            "Number of wind vanes installed",
+            "Length of the school term",
+            "Type of soil used in containers"
+          ],
+          "correctAnswer": "Altitude (height above sea level)",
+          "explanation": "Temperature drops as altitude increases, making high-altitude areas like Kericho and Nyeri much cooler than low-lying coastal Mombasa.",
+          "commonMisconception": "Believing every region near the equator must have identical hot temperatures regardless of elevation."
+        },
+        {
+          "id": "exp-g5-soc-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Learners placed their improvised rain gauge right beside a corrugated-iron classroom roof. After a storm, their reading was much higher than the nearby meteorological station. Why?",
+          "options": [
+            "Water pouring off the roof splashed extra rain into the funnel.",
+            "The plastic bottle melted and doubled the height of the water.",
+            "Wind blew all the fallen rain out of the measuring cylinder.",
+            "Air pressure pushed groundwater upward into the bottle."
+          ],
+          "correctAnswer": "Water pouring off the roof splashed extra rain into the funnel.",
+          "explanation": "Runoff and splashes from nearby roofs or trees inflate rainfall totals; rain gauges must always stand in an open space away from structures.",
+          "commonMisconception": "Thinking placing a rain gauge near a wall protects it and improves accuracy."
+        },
+        {
+          "id": "exp-g5-soc-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U3-LO1",
+          "prompt": "Pastoralist and farming communities in a semi-arid Kenyan county notice shorter rainy seasons and hotter dry months over recent decades. Which pair of local actions helps them adapt to and reduce climate change effects?",
+          "options": [
+            "Plant drought-tolerant trees and harvest rainwater in earth pans or tanks.",
+            "Clear all remaining riverbank bushes and burn charcoal daily.",
+            "Stop recording rainfall data and wait to plant only after floods end.",
+            "Drain local wetlands and pump water continuously onto bare sand at noon."
+          ],
+          "correctAnswer": "Plant drought-tolerant trees and harvest rainwater in earth pans or tanks.",
+          "explanation": "Afforestation absorbs carbon dioxide and protects soil, while rainwater harvesting stores scarce water for dry periods.",
+          "commonMisconception": "Believing charcoal burning or clearing vegetation helps stabilize local rainfall patterns."
+        }
+      ]
+    }
+  ]
+}

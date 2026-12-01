@@ -1,0 +1,1144 @@
+{
+  "batchId": "batch-40-grades3-6-re-creative-agri-wave8-backfilled",
+  "batchTitle": "Batch 40: Grades 3–6 Religious Education, Creative Arts & Agriculture Wave 8 (Backfilled)",
+  "gradeIds": [
+    "grade-3",
+    "grade-4",
+    "grade-5",
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:34:07.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-cre-u3",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cre-u3-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "The Early Life and Ministry of Jesus Christ",
+      "subStrandCode": "substrand-g3-cre-u3",
+      "subStrand": "The Birth and Baptism of Jesus",
+      "learningOutcome": "Relate the nativity events of Jesus in Bethlehem (manger, shepherds, Wise Men with gold, frankincense, and myrrh) and explain why Christmas is a season of giving and joy.",
+      "title": "The Birth and Baptism of Jesus Christ",
+      "introduction": "Jesus Christ came into the world to bring love and peace. His birth in Bethlehem filled people with great joy. Later, His baptism showed obedience to God.",
+      "explanation": "Mary and Joseph travelled to Bethlehem for a census. There was no room in the inn. Baby Jesus was born in a humble stable and placed in a manger. An angel told shepherds watching sheep nearby about the good news. Many angels sang praises to God in the sky. The shepherds hurried to Bethlehem and found Baby Jesus. Wise Men from the East followed a bright star to see Him. They knelt down and gave Him gold, frankincense, and myrrh. That is why Christmas is a happy season of sharing gifts. When Jesus grew up, He went to the River Jordan. John the Baptist baptized Him in the water. The sky opened, and the Spirit of God came down like a dove. A voice from heaven said, 'This is my beloved Son.' Soon after, Jesus called four fishermen to follow Him. Their names were Peter, Andrew, James, and John. They left their nets right away to learn from Jesus.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 3 class is preparing a Christmas play. They need to place three gifts on a tray for the Wise Men to carry to Baby Jesus. Which three gifts should they prepare?",
+          "steps": [
+            "Remember the three gifts brought by the Wise Men from the East.",
+            "Choose gold to represent a king, frankincense for worship, and myrrh as a precious spice.",
+            "Place labels on all three gift boxes for the play."
+          ],
+          "answer": "Gold, frankincense, and myrrh."
+        },
+        {
+          "problem": "Wanjiku wants to celebrate Christmas in a caring way with her neighbours in Kiambu. What can she do to follow the example of the shepherds and Wise Men?",
+          "steps": [
+            "Remember that the shepherds shared good news and the Wise Men gave generous gifts.",
+            "Think of someone nearby who needs kindness, such as a lonely elder or a younger child.",
+            "Share food, a kind song, or a small gift with joy."
+          ],
+          "answer": "Wanjiku can share a kind gift, food, or joyful Christmas greetings with her neighbours."
+        }
+      ],
+      "kenyanContext": "Across Kenya from Kisumu to Mombasa, families attend Christmas church services, sing carols, share meals with neighbours, and visit rivers or churches where new believers are baptized.",
+      "guidedPractice": {
+        "title": "Nativity and Baptism Story Strip",
+        "instructions": "Fold a sheet of paper into four boxes. Draw and label: (1) Baby Jesus in a manger, (2) Shepherds and Wise Men with three gifts, (3) John baptizing Jesus in River Jordan, and (4) Jesus calling Peter, Andrew, James, and John.",
+        "expectedOutcome": "Learners retell the birth, baptism, and calling of the first four disciples in the right order."
+      },
+      "independentPractice": {
+        "title": "My Christmas Kindness Note",
+        "instructions": "Write three short sentences explaining why Christians share gifts at Christmas and one way you can obey Jesus gladly like the first disciples.",
+        "expectedOutcome": "Learners connect the nativity story to joyful giving and willing obedience."
+      },
+      "keyTakeaways": [
+        "Jesus was born in a humble manger in Bethlehem and visited by shepherds and Wise Men bearing gold, frankincense, and myrrh.",
+        "Christmas is a season of joy, love, and sharing gifts with others.",
+        "John baptized Jesus in River Jordan before Jesus called Peter, Andrew, James, and John to follow Him."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "FOUNDATION",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Christian Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cre-u3-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:34:07.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cre-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "In which town was Baby Jesus born when Mary and Joseph travelled for the census?",
+          "options": [
+            "Bethlehem",
+            "Jericho",
+            "Nazareth",
+            "Egypt"
+          ],
+          "correctAnswer": "Bethlehem",
+          "explanation": "Mary and Joseph travelled to Bethlehem, where Baby Jesus was born and laid in a manger.",
+          "commonMisconception": "Confusing Bethlehem, where Jesus was born, with Nazareth, where He grew up."
+        },
+        {
+          "id": "exp-g3-cre-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "Who came first to see Baby Jesus after an angel told them the good news in the fields?",
+          "options": [
+            "Shepherds",
+            "Roman soldiers",
+            "Fishermen",
+            "Carpenters"
+          ],
+          "correctAnswer": "Shepherds",
+          "explanation": "Angels announced the birth of Jesus to shepherds watching their sheep at night.",
+          "commonMisconception": "Thinking fishermen or soldiers visited the manger before the shepherds."
+        },
+        {
+          "id": "exp-g3-cre-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "True or False: The Wise Men brought Baby Jesus three special gifts called gold, frankincense, and myrrh.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The Wise Men followed a bright star and honoured Jesus with gold, frankincense, and myrrh.",
+          "commonMisconception": "Thinking the Wise Men brought silver coins or bread instead of gold, frankincense, and myrrh."
+        },
+        {
+          "id": "exp-g3-cre-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "Because there was no room in the inn, Mary laid Baby Jesus inside a _____.",
+          "correctAnswer": "manger",
+          "explanation": "A manger is a clean feeding trough for animals where Mary placed Baby Jesus warmly.",
+          "commonMisconception": "Writing palace or boat instead of manger for Jesus' first bed."
+        },
+        {
+          "id": "exp-g3-cre-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "Write the name of the river where John baptized Jesus Christ.",
+          "correctAnswer": "River Jordan",
+          "explanation": "John the Baptist baptized Jesus in the River Jordan, and God's Spirit came down like a dove.",
+          "commonMisconception": "Naming the Nile or River Tana instead of the River Jordan."
+        },
+        {
+          "id": "exp-g3-cre-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "Connect each nativity and baptism figure (Wise Men, John the Baptist, Peter and Andrew) to the event they took part in.",
+          "matchingPairs": [
+            {
+              "left": "Wise Men",
+              "right": "Followed a star with gold, frankincense, and myrrh"
+            },
+            {
+              "left": "John the Baptist",
+              "right": "Baptized Jesus in the River Jordan"
+            },
+            {
+              "left": "Peter and Andrew",
+              "right": "Left fishing nets to follow Jesus"
+            }
+          ],
+          "correctAnswer": "Wise Men -> Followed a star with gold, frankincense, and myrrh; John the Baptist -> Baptized Jesus in the River Jordan; Peter and Andrew -> Left fishing nets to follow Jesus",
+          "explanation": "Each group played a special part in Jesus' birth, baptism, and early ministry.",
+          "commonMisconception": "Mixing up who brought gifts with who baptized Jesus in the river."
+        },
+        {
+          "id": "exp-g3-cre-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "During Christmas in Eldoret, Kamau has two pencils and notices his deskmate has none. How can Kamau show the true spirit of Christmas?",
+          "options": [
+            "Share his extra pencil cheerfully with his deskmate",
+            "Hide both pencils inside his bag until January",
+            "Demand money before lending the second pencil",
+            "Laugh at his deskmate for forgetting stationery"
+          ],
+          "correctAnswer": "Share his extra pencil cheerfully with his deskmate",
+          "explanation": "Christmas celebrates God's gift of Jesus by inspiring us to give joyfully and help others.",
+          "commonMisconception": "Thinking Christmas is only about receiving new clothes for oneself rather than sharing."
+        },
+        {
+          "id": "exp-g3-cre-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "Why does the Bible record that Jesus was placed in a humble manger rather than a rich king's palace?",
+          "options": [
+            "It shows Jesus came with humility to welcome poor and rich people alike",
+            "It means shepherds could not walk through town gates",
+            "It proves Bethlehem had no houses at all",
+            "It shows Mary and Joseph forgot how to knock on doors"
+          ],
+          "correctAnswer": "It shows Jesus came with humility to welcome poor and rich people alike",
+          "explanation": "Jesus' humble birth in a stable shows that God's love welcomes everyone, from ordinary shepherds to visiting Wise Men.",
+          "commonMisconception": "Thinking the manger meant Jesus was unimportant rather than showing humility."
+        },
+        {
+          "id": "exp-g3-cre-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "At Jesus' baptism, the Spirit came like a dove and God spoke from heaven. What lesson does Jesus' baptism teach Grade 3 learners today?",
+          "options": [
+            "Obeying God humbly pleases our Heavenly Father",
+            "We should only pray when standing inside a river",
+            "John the Baptist was older so Jesus had to fear him",
+            "Doves are the only birds allowed near churches"
+          ],
+          "correctAnswer": "Obeying God humbly pleases our Heavenly Father",
+          "explanation": "Even though Jesus had no sin, He obeyed God's plan humbly at His baptism and received His Father's blessing.",
+          "commonMisconception": "Thinking baptism was a magic show rather than an act of humble obedience to God."
+        },
+        {
+          "id": "exp-g3-cre-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u3-01",
+          "prompt": "In Sunday school, Amina learns how Peter, Andrew, James, and John left their fishing nets immediately when Jesus called them. When her mother asks her to help clear plates before playing, how can Amina follow their example?",
+          "options": [
+            "Respond right away with a willing smile and help her mother first",
+            "Pretend not to hear and run outside to play football",
+            "Complain loudly until her older sister does the chores",
+            "Wait two hours before picking up one spoon"
+          ],
+          "correctAnswer": "Respond right away with a willing smile and help her mother first",
+          "explanation": "Just as the first four disciples answered Jesus' call promptly, children follow Jesus by obeying parents and teachers cheerfully.",
+          "commonMisconception": "Thinking following Jesus only happens in church on Sunday rather than in daily obedience at home."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-agri-u7",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-agri-u7-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Domestic Animal Production & Care",
+      "subStrandCode": "substrand-g4-agri-u7",
+      "subStrand": "Animal Care: Feeding, Housing & Health",
+      "learningOutcome": "Identify basic animal feed categories (fresh green forage, hay, commercial concentrates, mineral licks, clean water) and explain why animals need balanced diets.",
+      "title": "Caring for Domestic Animals: Balanced Feeding, Hygienic Housing, and Health",
+      "introduction": "Healthy farm animals grow quickly, produce rich milk or eggs, and stay strong against diseases. Just like human beings, domestic animals in Kenyan homesteads depend on balanced feeds, clean water, safe shelters, and regular hygiene to thrive.",
+      "explanation": "Proper care of domestic animals rests on three pillars: balanced feeding, hygienic housing, and proactive health management. First, animals require a balanced diet made up of distinct feed categories. Fresh green forage (such as Napier grass, lucerne, and sweet potato vines) supplies energy, vitamins, and fibre. Hay—sun-dried grass stored for dry seasons—provides vital roughage when pastures turn brown. Commercial concentrates (like dairy meal and layers mash) deliver concentrated protein and energy for high milk or egg yields, while mineral licks supply essential salt, calcium, and phosphorus for strong bones. Above all, clean, cool drinking water must be available daily because water aids digestion and body temperature control. Second, animals need safe, hygienic housing suited to each species—such as ventilated zero-grazing cow sheds, raised slatted-floor rabbit hutches, and predator-proof chicken coops. Good shelters feature dry floors to prevent foot rot, sturdy mesh or walls to block dogs, mongooses, and hawks, and adequate airflow without cold drafts. Third, farmers maintain daily sanitation by sweeping droppings into compost pits, scrubbing water troughs, dusting poultry nests against mites, deticking cattle carefully, and watching for early signs of illness—such as drooping wings, loss of appetite, coughing, or dull fur—so a veterinary officer can treat sick animals promptly.",
+      "workedExamples": [
+        {
+          "problem": "A dairy farmer in Nyandarua feeds her cow plenty of dry maize stover and Napier grass during the dry season, but milk production still drops. Which two nutritional items are likely missing from the cow's ration?",
+          "steps": [
+            "Identify what the cow already receives: maize stover and Napier grass provide roughage and basic energy.",
+            "Check what supports high milk yield and strong minerals: protein-rich dairy meal (concentrate), a mineral lick block, and plenty of clean drinking water.",
+            "Add balanced dairy meal, unrestricted clean water, and a mineral lick to complete the ration."
+          ],
+          "answer": "The cow needs commercial concentrates (dairy meal), a mineral lick, and ample clean water alongside forage to restore healthy milk production."
+        },
+        {
+          "problem": "A Grade 4 learner notices damp, smelly sawdust inside a school rabbit hutch and two rabbits scratching their ears constantly. What housing and health steps should the class take?",
+          "steps": [
+            "Move the rabbits gently into a clean temporary carrier.",
+            "Scrape out wet bedding, wash and dry the raised slatted floor, and replace with dry clean bedding.",
+            "Report the ear scratching to the agriculture teacher so a veterinary officer can check for ear mites or fleas."
+          ],
+          "answer": "Clean and dry the rabbit hutch immediately, improve ventilation, and call the teacher/veterinarian to inspect and treat for mites."
+        }
+      ],
+      "kenyanContext": "From smallholder zero-grazing cows in Murang'a and Kericho to backyard kienyeji chicken coops in Bungoma and Machakos, Kenyan farmers conserve Napier grass as hay or silage for dry months and build raised wire-mesh hutches to protect rabbits and chicks from predators and dampness.",
+      "guidedPractice": {
+        "title": "Five-Part Animal Care Audit Sheet",
+        "instructions": "Draw a two-column chart listing five essential feeds (green forage, hay, concentrates, mineral licks, clean water) and three housing features (ventilation, dry raised floor, predator mesh). Match each item to why it keeps a chicken, rabbit, or dairy goat healthy.",
+        "expectedOutcome": "Learners accurately connect feed categories and housing features to animal growth, production, and disease prevention."
+      },
+      "independentPractice": {
+        "title": "Homestead Animal Shelter & Trough Check",
+        "instructions": "Inspect a poultry coop, goat shed, or rabbit hutch at home or school with an adult. Record two clean practices already done (such as scrubbed waterers or raised floors) and suggest one improvement to keep parasites or predators away.",
+        "expectedOutcome": "Learners apply practical sanitation, predator-proofing, and illness-observation skills in real life."
+      },
+      "keyTakeaways": [
+        "Balanced animal diets combine fresh green forage, dry-season hay, nutrient-dense concentrates, mineral licks, and constant clean water.",
+        "Hygienic animal housing requires dry raised floors, fresh ventilation, and predator-proof fencing or wire mesh.",
+        "Daily waste clearance, clean troughs, parasite control (ticks and poultry mites), and early spotting of illness signs keep livestock productive."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "FOUNDATION",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-agri-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:34:07.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-agri-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "Which animal feed is grass that has been cut and sun-dried so livestock can eat roughage during the dry season?",
+          "options": [
+            "Hay",
+            "Mineral lick",
+            "Layers mash",
+            "Clean water"
+          ],
+          "correctAnswer": "Hay",
+          "explanation": "Hay is dried pasture grass conserved during rainy months to provide steady fibre when fresh pasture is scarce.",
+          "commonMisconception": "Confusing dried grass hay with manufactured mineral blocks or commercial mash."
+        },
+        {
+          "id": "exp-g4-agri-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "Why do farmers place a mineral lick block inside a dairy cow or goat shed?",
+          "options": [
+            "To supply vital salts, calcium, and phosphorus for strong bones and good appetite",
+            "To replace all green pasture and drinking water completely",
+            "To chase away wild birds from the iron-sheet roof",
+            "To colour the cow's coat darker brown"
+          ],
+          "correctAnswer": "To supply vital salts, calcium, and phosphorus for strong bones and good appetite",
+          "explanation": "Mineral licks provide trace elements and salts that support bone strength, milk formation, and healthy digestion.",
+          "commonMisconception": "Believing a mineral lick alone feeds an animal without forage or water."
+        },
+        {
+          "id": "exp-g4-agri-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "True or False: Domestic animals need clean drinking water every day to digest their feed and cool their bodies.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Clean water is essential daily for digestion, blood circulation, milk production, and temperature regulation.",
+          "commonMisconception": "Assuming goats or rabbits get enough moisture from dry grass without fresh water."
+        },
+        {
+          "id": "exp-g4-agri-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "High-nutrient manufactured feeds such as dairy meal and chick mash are called commercial _____.",
+          "correctAnswer": "concentrates",
+          "explanation": "Concentrates pack concentrated protein and energy into small portions to boost growth, milk, and egg yields.",
+          "commonMisconception": "Calling dairy meal or chick mash green forage instead of concentrates."
+        },
+        {
+          "id": "exp-g4-agri-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "Name one common external parasite that sucks blood from cattle skin or irritates chickens in dirty nests.",
+          "correctAnswer": "Ticks",
+          "explanation": "Ticks (and poultry mites or fleas) attach to skin and feathers, causing anaemia, itching, and disease unless controlled.",
+          "commonMisconception": "Naming a predator like a hawk instead of a small skin parasite."
+        },
+        {
+          "id": "exp-g4-agri-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "Pair each livestock care item (Napier grass, Raised wire hutch floor, Drooping wings and dull eyes) with its role in animal care.",
+          "matchingPairs": [
+            {
+              "left": "Napier grass",
+              "right": "Fresh green forage supplying energy and fibre"
+            },
+            {
+              "left": "Raised wire hutch floor",
+              "right": "Keeps rabbits dry and safe from predators"
+            },
+            {
+              "left": "Drooping wings and dull eyes",
+              "right": "Early warning signs of poultry illness"
+            }
+          ],
+          "correctAnswer": "Napier grass -> Fresh green forage supplying energy and fibre; Raised wire hutch floor -> Keeps rabbits dry and safe from predators; Drooping wings and dull eyes -> Early warning signs of poultry illness",
+          "explanation": "Combining nutritious forage, dry ventilated shelters, and early symptom checks keeps homestead animals healthy.",
+          "commonMisconception": "Ignoring behaviour changes like drooping wings as normal tiredness rather than possible sickness."
+        },
+        {
+          "id": "exp-g4-agri-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "Wambui's hens in Nakuru stop laying eggs after stray dogs and mongooses dig under the old timber coop at night. Which housing fix solves this problem best?",
+          "options": [
+            "Raise the coop on sturdy posts with strong wire mesh walls and a locked door",
+            "Leave the coop door open all night so hens can run into the maize field",
+            "Feed the hens extra dry stones instead of layers mash",
+            "Turn off ventilation completely by sealing every window with mud"
+          ],
+          "correctAnswer": "Raise the coop on sturdy posts with strong wire mesh walls and a locked door",
+          "explanation": "A raised coop with tight wire mesh and secure latches keeps burrowing predators out while allowing fresh air to circulate.",
+          "commonMisconception": "Blocking all airflow to protect hens, which traps ammonia fumes and causes breathing diseases."
+        },
+        {
+          "id": "exp-g4-agri-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "Why is feeding a dairy goat only dry maize stalks without concentrates, green forage, or clean water harmful even when its stomach looks full?",
+          "options": [
+            "A full stomach of low-protein stalks lacks balanced protein, vitamins, minerals, and water needed for milk and health",
+            "Maize stalks automatically turn into mineral licks inside the stomach",
+            "Goats can manufacture water inside their horns when chewing dry stalks",
+            "Dry stalks contain too much calcium and make goats grow feathers"
+          ],
+          "correctAnswer": "A full stomach of low-protein stalks lacks balanced protein, vitamins, minerals, and water needed for milk and health",
+          "explanation": "Bulk roughage alone cannot supply essential proteins, vitamins, and minerals; a balanced diet combines forage, concentrates, minerals, and water.",
+          "commonMisconception": "Equating a full belly of low-grade roughage with complete, balanced nutrition."
+        },
+        {
+          "id": "exp-g4-agri-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "During rainy weather in Kisii, rainwater leaks onto a calf pen floor, leaving muddy manure around the hooves. What two actions prevent foot rot and parasite build-up?",
+          "options": [
+            "Repair the roof leak, scrape out wet manure, spread dry bedding, and improve floor drainage",
+            "Pour cold water over the calf's back every morning to wash away mud",
+            "Keep the calf tied outside in heavy rain without shelter",
+            "Cover the wet mud with plastic bags so water stays trapped underneath"
+          ],
+          "correctAnswer": "Repair the roof leak, scrape out wet manure, spread dry bedding, and improve floor drainage",
+          "explanation": "Dry, drained, and regularly cleaned floors prevent hoof infections (foot rot) and stop flies and parasites from breeding.",
+          "commonMisconception": "Covering wet manure instead of removing moisture and fixing roof leaks."
+        },
+        {
+          "id": "exp-g4-agri-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u7-1",
+          "prompt": "On Tuesday morning, Kiprop checks the school poultry house and sees one hen huddled alone in a corner with ruffled feathers, watery droppings, and untouched mash. What is the safest immediate action?",
+          "options": [
+            "Separate the sick hen in an isolation coop, inform the teacher for veterinary care, and clean the main waterers",
+            "Mix extra salt into the water so the sick hen drinks faster",
+            "Leave the sick hen huddled with healthy layers for a whole week to see if it recovers",
+            "Sell the sick hen immediately at the roadside market"
+          ],
+          "correctAnswer": "Separate the sick hen in an isolation coop, inform the teacher for veterinary care, and clean the main waterers",
+          "explanation": "Isolating a bird showing illness symptoms stops contagious diseases from spreading across the entire flock while awaiting veterinary diagnosis.",
+          "commonMisconception": "Leaving an unwell bird inside the shared flock or selling a sick animal."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-ca-u5",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-ca-u5-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "CREATIVE_ARTS_AND_SPORTS",
+      "learningArea": "Creative Arts and Sports",
+      "strand": "Music and Performing Arts",
+      "subStrandCode": "substrand-g5-ca-u5",
+      "subStrand": "Musical Rhythms, Staff Notation, Sol-fa & Vocal Performance of Folk Songs",
+      "learningOutcome": "Read, clap, and write rhythmic note values and rests in simple time signatures.",
+      "title": "Rhythm, Treble Stave, Tonic Sol-fa, and Kenyan Folk Song Performance",
+      "introduction": "Music comes alive when performers combine steady rhythm, accurate pitch, and expressive singing. In Grade 5 Creative Arts and Sports, learners read musical notes and rests, sign tonic sol-fa pitches, and perform vibrant Kenyan folk songs with confidence.",
+      "explanation": "Every musical piece is built on measured time and pitch. In simple time signatures—such as 2/4 (two crotchet beats per bar), 3/4 (three crotchet beats per bar), and 4/4 (four crotchet beats per bar)—performers count note values using French time names. A semibreve lasts 4 beats ('taa-aa-aa-aa'), a minim lasts 2 beats ('taa-aa'), a crotchet lasts 1 beat ('taa'), and a pair of quavers shares 1 beat ('ta-te'). Each note value has a matching silent rest of equal duration so musicians know exactly when to pause. Pitch is written on the five-line, four-space musical stave using the treble (G) clef, which curls around the second line to fix the note G. Using the spaces ('F-A-C-E' from bottom to top) and lines ('E-G-B-D-F'), singers read melodies accurately. Alongside staff notation, tonic sol-fa (d, r, m, f, s, l, t, d') paired with Curwen hand signs trains the ear and voice to hear intervals clearly. When performing indigenous Kenyan folk songs—categorized by social role into lullabies (soothing babies), work songs (coordinating farming or paddling), initiation songs, and celebration songs—singers apply good posture, deep breath support from the diaphragm, clear diction, and expressive dynamics (loud 'forte' and soft 'piano'), even blending into rich two-part choral harmony.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 5 choir is reading a four-beat bar in 4/4 time containing one minim followed by two crotchets. Clap and chant the French time names to verify the bar adds up to 4 beats.",
+          "steps": [
+            "Check the time signature: 4/4 means each bar must total 4 crotchet beats.",
+            "Assign beats and French time names: minim = 2 beats ('taa-aa'), first crotchet = 1 beat ('taa'), second crotchet = 1 beat ('taa').",
+            "Sum the beats: 2 + 1 + 1 = 4 beats, then clap steadily on 'taa-aa (hold), taa, taa'."
+          ],
+          "answer": "The bar totals 4 beats and is chanted as 'taa-aa, taa, taa'."
+        },
+        {
+          "problem": "Before performing a Luhya celebration folk song in two-part harmony, two singers notice their words sound mumbled from the back of the hall and their voices run out of breath mid-phrase. Which vocal habits fix both issues?",
+          "steps": [
+            "Fix breath support: stand upright with relaxed shoulders and take a deep breath from the diaphragm before each phrase.",
+            "Fix diction: open the mouth clearly and pronounce consonants and vowels crisply.",
+            "Listen carefully to the partner voice part to keep balanced two-part harmony and dynamics."
+          ],
+          "answer": "Standing with upright posture, breathing deeply from the diaphragm, and articulating words clearly (good diction) solves both problems."
+        }
+      ],
+      "kenyanContext": "Across Kenyan primary schools preparing for the Kenya Music Festival, choirs perform Gusii, Kikuyu, Luo, Giriama, and Maasai folk songs using traditional ululations, kayamba shakers, and crisp sol-fa warm-ups before stepping onto the stage.",
+      "guidedPractice": {
+        "title": "4/4 Rhythm Bar & Treble Stave Builder",
+        "instructions": "Draw two bars in 4/4 time using at least one minim, two crotchets, and one pair of quavers ('ta-te'), then draw a five-line treble stave and label the four spaces F-A-C-E from bottom to top.",
+        "expectedOutcome": "Learners compose valid 4/4 rhythmic bars and accurately map treble stave spaces and French time names."
+      },
+      "independentPractice": {
+        "title": "Curwen Hand-Sign & Folk Song Classification Log",
+        "instructions": "Practice singing 'd - r - m - f - s' with Curwen hand signs in front of a mirror, then interview an elder or parent to name one Kenyan folk song from your community and classify whether it is a lullaby, work song, initiation song, or celebration song.",
+        "expectedOutcome": "Learners link tonic sol-fa hand signs to pitch movement and classify authentic Kenyan folk song traditions."
+      },
+      "keyTakeaways": [
+        "Simple time signatures (2/4, 3/4, 4/4) organize beats using semibreves (4), minims (2), crotchets (1), quavers (1/2), and matching rests.",
+        "The treble stave has five lines and four spaces (F-A-C-E), while tonic sol-fa with Curwen hand signs builds accurate pitch singing.",
+        "Kenyan folk songs—lullabies, work, initiation, and celebration songs—require strong posture, breath control, clear diction, and expressive dynamics."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Creative Arts and Sports (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-ca-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:34:07.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-ca-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "In simple time, how many crotchet beats does a minim ('taa-aa') receive?",
+          "options": [
+            "2 beats",
+            "4 beats",
+            "1 beat",
+            "Half a beat"
+          ],
+          "correctAnswer": "2 beats",
+          "explanation": "A minim has an open note head with a stem and lasts for 2 crotchet beats ('taa-aa').",
+          "commonMisconception": "Confusing a 2-beat minim with a 4-beat semibreve or 1-beat crotchet."
+        },
+        {
+          "id": "exp-g5-ca-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "Which French time name is chanted for a pair of quavers sharing one beat?",
+          "options": [
+            "ta-te",
+            "taa-aa-aa-aa",
+            "taa-aa",
+            "taa"
+          ],
+          "correctAnswer": "ta-te",
+          "explanation": "Two joined quavers split one crotchet beat evenly into two halves, chanted as 'ta-te'.",
+          "commonMisconception": "Using 'taa-aa' (minim) for quick quaver notes."
+        },
+        {
+          "id": "exp-g5-ca-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "True or False: A standard musical stave consists of five horizontal lines and four spaces between them.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Staff notation writes pitches on five parallel horizontal lines and the four spaces between them.",
+          "commonMisconception": "Thinking a musical stave has six or four lines instead of five."
+        },
+        {
+          "id": "exp-g5-ca-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "Reading from the bottom space to the top space of a treble stave spells the English word _____.",
+          "correctAnswer": "FACE",
+          "explanation": "The four spaces of the treble clef stave from bottom to top are F, A, C, and E, spelling FACE.",
+          "commonMisconception": "Reversing the order from top to bottom or mixing spaces with the line notes E-G-B-D-F."
+        },
+        {
+          "id": "exp-g5-ca-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "What category of traditional Kenyan folk song is sung gently to calm and send a baby to sleep?",
+          "correctAnswer": "Lullaby",
+          "explanation": "Lullabies use soft dynamics, gentle rocking rhythms, and soothing words to comfort babies to sleep.",
+          "commonMisconception": "Confusing quiet lullabies with energetic work songs or harvest celebration songs."
+        },
+        {
+          "id": "exp-g5-ca-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "Relate each rhythm and sol-fa symbol (Semibreve, 3/4 time signature, Curwen hand signs) to its musical function.",
+          "matchingPairs": [
+            {
+              "left": "Semibreve",
+              "right": "Note held for 4 steady beats (taa-aa-aa-aa)"
+            },
+            {
+              "left": "3/4 time signature",
+              "right": "Organizes music into 3 crotchet beats per bar"
+            },
+            {
+              "left": "Curwen hand signs",
+              "right": "Physical gestures showing tonic sol-fa pitches"
+            }
+          ],
+          "correctAnswer": "Semibreve -> Note held for 4 steady beats (taa-aa-aa-aa); 3/4 time signature -> Organizes music into 3 crotchet beats per bar; Curwen hand signs -> Physical gestures showing tonic sol-fa pitches",
+          "explanation": "Connecting note durations, metre, and visual hand signs helps singers perform rhythms and melodies accurately.",
+          "commonMisconception": "Thinking the bottom number '4' in 3/4 means 4 beats per bar instead of crotchet-type beats."
+        },
+        {
+          "id": "exp-g5-ca-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "Baraka is writing a bar of rhythm in 2/4 time. He has already drawn one crotchet (1 beat) and one quaver (1/2 beat). What symbol completes the bar?",
+          "options": [
+            "One quaver or one quaver rest (1/2 beat)",
+            "One minim (2 beats)",
+            "One semibreve (4 beats)",
+            "Two extra crotchets (2 beats)"
+          ],
+          "correctAnswer": "One quaver or one quaver rest (1/2 beat)",
+          "explanation": "A 2/4 bar holds 2 beats total; 1 + 1/2 = 1 1/2 beats, so 1/2 beat (one quaver or quaver rest) is needed.",
+          "commonMisconception": "Adding a full crotchet (1 beat), which makes 2 1/2 beats and breaks the 2/4 bar."
+        },
+        {
+          "id": "exp-g5-ca-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "Why are silent musical rests just as important as sounded notes when a choir performs a Kenyan folk song?",
+          "options": [
+            "Rests mark exact silent beats for synchronized breathing, dramatic contrast, and keeping everyone together in time",
+            "Rests tell singers to leave the stage before the chorus finishes",
+            "Rests erase the key signature from the treble stave",
+            "Rests allow drummers to stop counting the time signature"
+          ],
+          "correctAnswer": "Rests mark exact silent beats for synchronized breathing, dramatic contrast, and keeping everyone together in time",
+          "explanation": "Counting rests carefully keeps the whole choir unified during call-and-response pauses and shapes expressive phrasing.",
+          "commonMisconception": "Treating rests as moments to guess or ignore the steady beat."
+        },
+        {
+          "id": "exp-g5-ca-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "During a Music Festival rehearsal in Kisumu, the soprano and alto sections sing a traditional Luo work song together, but the loud alto part completely drowns out the melody. How should the choir fix this?",
+          "options": [
+            "Balance dynamics by asking altos to sing slightly softer and listen across to the soprano melody",
+            "Ask the soprano section to stop singing and clap only",
+            "Speed up the tempo twice as fast so nobody hears the imbalance",
+            "Slouch forward in chairs while singing the chorus"
+          ],
+          "correctAnswer": "Balance dynamics by asking altos to sing slightly softer and listen across to the soprano melody",
+          "explanation": "Two-part choral harmony sounds rich when both parts control their volume (dynamics) and listen to keep the main melody clear.",
+          "commonMisconception": "Thinking good choral singing means singing as loudly as possible regardless of balance."
+        },
+        {
+          "id": "exp-g5-ca-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u5-1",
+          "prompt": "A Grade 5 group in Mombasa wants to perform a lively Giriama harvest celebration song with a soloist and chorus. Which combination of performance techniques will earn top marks for authenticity and musicianship?",
+          "options": [
+            "Upright posture, steady pulse, crisp diction in the local language, expressive dynamics, and respectful traditional movement",
+            "Singing while looking down at the floor with muffled words and flat monotone volume",
+            "Changing the traditional song into a rushed chant without breathing pauses",
+            "Ignoring the soloist's cue so every singer starts on a different beat"
+          ],
+          "correctAnswer": "Upright posture, steady pulse, crisp diction in the local language, expressive dynamics, and respectful traditional movement",
+          "explanation": "Authentic folk song performance blends technical vocal discipline (posture, breath, diction, dynamics) with cultural accuracy and rhythmic unity.",
+          "commonMisconception": "Assuming traditional folk songs need no vocal technique, breath support, or rhythmic precision."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-agri-u7",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-agri-u7",
+      "gradeId": "grade-6",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Animal Production and Health Management",
+      "subStrandCode": "substrand-g6-agri-u7",
+      "subStrand": "Animal Parasites & Livestock Health Management",
+      "learningOutcome": "Classify external and internal livestock parasites, explain their economic and health effects, and apply safe routine parasite control and biosecurity measures.",
+      "title": "Controlling External and Internal Livestock Parasites",
+      "introduction": "Even well-fed cattle, goats, sheep, and poultry lose weight and fall seriously ill when parasites invade their bodies. Understanding how external and internal parasites spread helps Kenyan livestock keepers protect animal welfare and farm profits.",
+      "explanation": "A parasite is an organism that lives on or inside another animal (the host), feeding on its blood, skin, or digested nutrients and causing harm. Livestock parasites fall into two main categories. External parasites (ectoparasites) live on the outside of the animal's body. Examples include ticks (which attach to ears, udder, and dewlap and transmit deadly diseases such as East Coast Fever and redwater), fleas, lice, and mange mites (which cause severe itching, hair loss, and crusty scabs). Internal parasites (endoparasites) live inside organs such as the intestines, stomach, lungs, or liver. Examples include roundworms (causing pot-bellies and stunted growth in calves and kids), tapeworms, liver flukes (carried by water snails in swampy grazing areas, damaging liver tissue), and microscopic coccidia (causing bloody diarrhoea in young chicks). Left uncontrolled, parasites cause anaemia, poor milk and egg production, damaged hides, slow growth, and even death. Farmers prevent and control parasites using integrated management: routine dipping or spraying cattle and goats with approved acaricides against ticks, dusting poultry houses with safe insecticidal powder against fleas and mites, scheduled drenching (deworming) with veterinary anthelmintics, rotational grazing to break worm life cycles on pasture, draining stagnant water snails to block liver flukes, and keeping pens dry and clean.",
+      "workedExamples": [
+        {
+          "problem": "A farmer in Bomet notices three calves with swollen jaws ('bottle jaw'), pot-bellies, rough staring coats, and pale gums after grazing beside a marshy stream. What parasite is most likely responsible, and what two steps control it?",
+          "steps": [
+            "Connect the clues: marshy stream habitat plus pale gums and bottle jaw point to internal worms, especially liver flukes (spread by freshwater snails) and roundworms.",
+            "Consult a veterinarian to administer the right oral drench (dewormer) at the correct body-weight dose.",
+            "Prevent re-infection by fencing off marshy snail habitats, draining stagnant puddles, and practicing rotational grazing on dry paddocks."
+          ],
+          "answer": "Liver flukes and roundworms are likely present; treat with veterinary dewormers and fence or drain marshy snail habitats while rotating pastures."
+        },
+        {
+          "problem": "Inspecting dairy goats in Kitui, a learner finds dark brown ticks attached inside the ears and under the tail. Why must the farmer act immediately, and what safe method should be used?",
+          "steps": [
+            "Recognize the danger: ticks suck blood (causing anaemia) and transmit fatal tick-borne diseases while damaging skin.",
+            "Apply an approved acaricide spray or dip carefully following veterinary label instructions, paying attention to ears and undersides.",
+            "Clear tall bushes around the boma and spray cracks in timber posts regularly."
+          ],
+          "answer": "Immediate acaricide spraying/dipping and bush clearing around the boma eliminate ticks before they spread tick-borne diseases."
+        }
+      ],
+      "kenyanContext": "Across Kenya, community cattle dips in Uasin Gishu and Kajiado, knapsack acaricide spraying in Meru, and routine deworming before rainy seasons in Tharaka Nithi protect dairy cattle, Dorper sheep, and indigenous goats from East Coast Fever and worm infestations.",
+      "guidedPractice": {
+        "title": "External vs. Internal Parasite Diagnostic Matrix",
+        "instructions": "Build a four-column table comparing External Parasites (ticks, fleas, lice, mites) and Internal Parasites (roundworms, tapeworms, liver flukes, coccidia). List where each lives, two harm effects on livestock, and one proven control method.",
+        "expectedOutcome": "Learners accurately distinguish ectoparasites from endoparasites and match each to targeted control practices."
+      },
+      "independentPractice": {
+        "title": "Farm Biosecurity & Deworming Calendar",
+        "instructions": "Design a simple 12-month livestock health calendar for a small Kenyan farm keeping dairy goats and chickens. Mark seasonal tasks including weekly tick checks, quarterly deworming, dry litter changes to stop coccidia, and drainage checks around water troughs.",
+        "expectedOutcome": "Learners integrate preventive sanitation, rotational grazing, and scheduled veterinary treatments into a workable plan."
+      },
+      "keyTakeaways": [
+        "External parasites (ticks, fleas, lice, mites) live on skin and feathers, causing irritation, anaemia, hide damage, and tick-borne diseases.",
+        "Internal parasites (roundworms, tapeworms, liver flukes, coccidia) harm the gut and liver, reducing growth, milk, and poultry survival.",
+        "Effective control combines routine dipping/spraying, scheduled deworming, rotational grazing, dry litter hygiene, and draining snail-infested swamps."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Agriculture & Nutrition (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-agri-u7",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:34:07.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-agri-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "Which of the following is an external parasite (ectoparasite) that attaches to cattle ears and transmits diseases such as East Coast Fever?",
+          "options": [
+            "Tick",
+            "Liver fluke",
+            "Roundworm",
+            "Tapeworm"
+          ],
+          "correctAnswer": "Tick",
+          "explanation": "Ticks live externally on livestock skin and carry dangerous pathogens such as the parasite causing East Coast Fever.",
+          "commonMisconception": "Confusing external ticks with internal worms like liver flukes or roundworms."
+        },
+        {
+          "id": "exp-g6-agri-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "Which internal parasite depends on freshwater snails in marshy pastures and damages the liver of sheep and cattle?",
+          "options": [
+            "Liver fluke",
+            "Poultry flea",
+            "Mange mite",
+            "Louse"
+          ],
+          "correctAnswer": "Liver fluke",
+          "explanation": "Liver flukes pass part of their life cycle inside mud snails near stagnant water before infecting grazing animals.",
+          "commonMisconception": "Thinking mange mites or fleas live inside an animal's liver."
+        },
+        {
+          "id": "exp-g6-agri-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "True or False: Keeping poultry litter dry and clean helps prevent coccidia parasites from causing bloody diarrhoea in chicks.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Coccidia multiply rapidly in warm, wet, soiled litter; dry bedding and clean feeders sharply reduce coccidiosis outbreaks.",
+          "commonMisconception": "Believing damp brooder litter has no connection to internal coccidia infections."
+        },
+        {
+          "id": "exp-g6-agri-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "Giving livestock liquid medicine orally using a dosing gun to clear internal worms is called _____.",
+          "correctAnswer": "drenching",
+          "explanation": "Drenching delivers measured deworming medicine directly into the mouth to eliminate internal roundworms, tapeworms, or flukes.",
+          "commonMisconception": "Using the word dipping (external bath) when referring to oral deworming medicine."
+        },
+        {
+          "id": "exp-g6-agri-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "Name the chemical solution used in cattle dips and knapsack sprayers to kill external ticks, mites, and lice.",
+          "correctAnswer": "Acaricide",
+          "explanation": "Acaricides are veterinary chemical preparations formulated to eliminate external arachnid and insect parasites such as ticks and mites.",
+          "commonMisconception": "Confusing external acaricides with internal dewormers or crop fertilizers."
+        },
+        {
+          "id": "exp-g6-agri-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "Associate each livestock parasite (Mange mites, Roundworms, Coccidia) with its typical symptom or host site.",
+          "matchingPairs": [
+            {
+              "left": "Mange mites",
+              "right": "Crusty skin scabs and patchy fur loss"
+            },
+            {
+              "left": "Roundworms",
+              "right": "Pot-belly and stunted growth in intestines"
+            },
+            {
+              "left": "Coccidia",
+              "right": "Bloody droppings in crowded damp brooders"
+            }
+          ],
+          "correctAnswer": "Mange mites -> Crusty skin scabs and patchy fur loss; Roundworms -> Pot-belly and stunted growth in intestines; Coccidia -> Bloody droppings in crowded damp brooders",
+          "explanation": "Recognizing symptom patterns allows livestock farmers to choose targeted external or internal treatments quickly.",
+          "commonMisconception": "Treating skin mange with oral worm drenches or treating gut worms with surface sprays."
+        },
+        {
+          "id": "exp-g6-agri-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "A pastoralist in Narok grazes 40 sheep in the exact same small paddock every single week without resting the grass, and worm infections keep returning even after deworming. Which grazing change breaks the worm cycle?",
+          "options": [
+            "Divide the pasture into paddocks and rotate sheep regularly so worm larvae die off on rested grass",
+            "Keep the sheep locked inside the same muddy paddock day and night",
+            "Stop giving the sheep clean drinking water for three days",
+            "Spray the grass with salty cooking oil"
+          ],
+          "correctAnswer": "Divide the pasture into paddocks and rotate sheep regularly so worm larvae die off on rested grass",
+          "explanation": "Rotational grazing moves animals to clean paddocks while sunlight and time reduce infective worm larvae on rested pastures.",
+          "commonMisconception": "Relying on medicine alone while leaving animals on heavily contaminated pasture."
+        },
+        {
+          "id": "exp-g6-agri-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "Why does draining stagnant puddles around water troughs protect sheep and cattle from liver flukes even without touching the animals themselves?",
+          "options": [
+            "It removes the damp habitat of freshwater snails that carry liver fluke larvae before livestock swallow them on grass",
+            "It forces ticks to jump into the water trough and drown",
+            "It turns dry grass into concentrated dairy meal overnight",
+            "It prevents sheep from needing mineral licks during the wet season"
+          ],
+          "correctAnswer": "It removes the damp habitat of freshwater snails that carry liver fluke larvae before livestock swallow them on grass",
+          "explanation": "Liver flukes cannot complete their life cycle without intermediate freshwater snail hosts; eliminating stagnant pools breaks transmission.",
+          "commonMisconception": "Thinking liver flukes spread directly from cow to cow in dry air without snail hosts."
+        },
+        {
+          "id": "exp-g6-agri-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "In Murang'a, a farmer buys three new goats from an open market and plans to put them straight into his clean dairy goat shed that same evening. What biosecurity error could harm his existing herd, and how should he prevent it?",
+          "options": [
+            "New goats may carry hidden ticks, mange, or worms; isolate, inspect, spray, and deworm them in quarantine first",
+            "New goats will eat too slowly unless mixed immediately with older bucks",
+            "Washing the goats' hooves with muddy water before entry prevents all parasites",
+            "Putting new goats straight into the shed scares away existing fleas"
+          ],
+          "correctAnswer": "New goats may carry hidden ticks, mange, or worms; isolate, inspect, spray, and deworm them in quarantine first",
+          "explanation": "Quarantining and treating newly bought stock for 2–3 weeks stops external and internal parasites from invading a healthy herd.",
+          "commonMisconception": "Assuming animals that look lively on market day are completely free of parasites."
+        },
+        {
+          "id": "exp-g6-agri-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U7-LO1",
+          "prompt": "During a dry spell in Machakos, Muthoni notices her dairy cow losing weight rapidly, rubbing its neck raw against fence posts, and showing thick scabs plus clusters of blue ticks near its udder. Which combined action plan restores herd health safely?",
+          "options": [
+            "Call an animal health assistant to treat mange and dip/spray with the right acaricide strength, clear nearby bushes, and inspect the rest of the herd",
+            "Rub motor oil over the cow's skin and skip calling any veterinary officer",
+            "Give the cow double doses of poultry coccidia medicine in its hay",
+            "Tie the cow in a dark corner and stop brushing or checking its udder"
+          ],
+          "correctAnswer": "Call an animal health assistant to treat mange and dip/spray with the right acaricide strength, clear nearby bushes, and inspect the rest of the herd",
+          "explanation": "Safe veterinary acaricides, proper diagnosis of mange vs. ticks, bush clearing, and herd-wide checks protect both animal skin and milk safety.",
+          "commonMisconception": "Using unsafe household oils or random poultry drugs instead of approved veterinary treatments."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-cre-u4",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-cre-u4",
+      "gradeId": "grade-6",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "The Holy Bible and Moral Decisions",
+      "subStrandCode": "substrand-g6-cre-u4",
+      "subStrand": "Old Testament Heroes of Faith, Courage & Servant Leadership",
+      "learningOutcome": "Analyze the character traits, faith, courage, and servant leadership of Old Testament heroes (Moses, Deborah, Gideon, David, Solomon) and apply those virtues in school and community life.",
+      "title": "Old Testament Heroes of Faith, Courage, and Servant Leadership",
+      "introduction": "Long before modern textbooks on leadership existed, the Old Testament recorded ordinary men and women whom God strengthened to serve His people with humility, justice, and courage. Studying their examples helps Grade 6 learners lead classmates with integrity rather than pride.",
+      "explanation": "True biblical leadership is servant leadership—using authority to protect, guide, and uplift others under God's wisdom rather than seeking selfish praise. Five Old Testament heroes illustrate distinct pillars of faithful character. Moses showed deep meekness and intercession: though slow of speech, he trusted God to confront Pharaoh and repeatedly prayed for the Israelites even when they complained in the wilderness. Deborah, a prophetess and judge in Israel (Judges 4–5), demonstrated wisdom, fairness, and moral courage; she settled disputes honestly beneath a palm tree and bravely accompanied Barak to deliver Israel from oppression. Gideon (Judges 6–7) began hiding in fear of Midianite raiders and doubting his small clan, yet he obeyed God step by step—even reducing his army to 300 men—proving that victory belongs to God rather than human numbers. Young David showed unwavering faith against Goliath without heavy armour and later demonstrated remarkable mercy by sparing King Saul's life twice instead of taking revenge. Finally, when God offered young King Solomon anything he wished (1 Kings 3), Solomon prayed not for wealth or long life, but for a discerning, understanding heart to govern God's people justly. Together, these heroes teach Kenyan learners how to serve as honest class prefects, fair team captains, peacemakers, and courageous defenders of truth.",
+      "workedExamples": [
+        {
+          "problem": "A newly elected Grade 6 class prefect in Nyeri feels nervous about speaking up when older learners bully younger pupils near the water tap. Which two Old Testament heroes best encourage her, and why?",
+          "steps": [
+            "Recall Gideon, who felt small and afraid yet obeyed God with courage to protect his community.",
+            "Recall Deborah, who stood up fearlessly for justice and guided Israel when leaders hesitated.",
+            "Apply their courage: report bullying calmly to a teacher on duty and stand beside vulnerable learners kindly."
+          ],
+          "answer": "Gideon and Deborah inspire her to overcome fear through faith in God and act bravely for fairness and protection."
+        },
+        {
+          "problem": "Before sitting end-of-term duties as games captain, Chebet must settle an argument between two football teams over a disputed goal. How can she follow King Solomon's example from 1 Kings 3?",
+          "steps": [
+            "Remember Solomon prayed for an understanding, discerning heart to judge fairly rather than favouring friends.",
+            "Listen calmly to both captains without shouting or taking bribes or sides.",
+            "Make a fair, transparent decision based on the rules so both teams respect the outcome."
+          ],
+          "answer": "Chebet asks God for wisdom, listens carefully to both sides without bias, and gives a fair ruling rooted in truth."
+        }
+      ],
+      "kenyanContext": "In Kenyan primary schools across Kakamega, Mombasa, and Nakuru, learners practice servant leadership as class monitors, Environmental Club leaders, and peer mediators—cleaning classrooms alongside classmates rather than bossing others around.",
+      "guidedPractice": {
+        "title": "Five-Hero Leadership Virtue Chart",
+        "instructions": "Create a three-column chart listing Moses, Deborah, Gideon, David, and Solomon. In column two write one key Bible event for each leader, and in column three write one practical way a Grade 6 prefect can show that virtue at school.",
+        "expectedOutcome": "Learners accurately connect each Old Testament figure's biblical story to concrete school and family leadership habits."
+      },
+      "independentPractice": {
+        "title": "Servant Leadership Action Reflection",
+        "instructions": "Think of one group activity at home or school where you recently led or collaborated with others. Write a short paragraph explaining how showing Moses' patience, David's forgiveness, or Solomon's fairness improves teamwork.",
+        "expectedOutcome": "Learners apply biblical servant leadership and moral courage to real peer and family relationships."
+      },
+      "keyTakeaways": [
+        "Moses modelled meekness and intercession, while Deborah led Israel with wisdom, justice, and fearless courage.",
+        "Gideon overcame self-doubt through obedience, and David combined bold faith in God with mercy toward his enemies.",
+        "Solomon asked for an understanding heart to serve justly (1 Kings 3), showing that true leaders seek wisdom to serve others."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Christian Religious Education (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-cre-u4",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:34:07.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-cre-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "Which female prophetess and judge held court under a palm tree and showed military and moral courage in Judges 4–5?",
+          "options": [
+            "Deborah",
+            "Miriam",
+            "Esther",
+            "Hannah"
+          ],
+          "correctAnswer": "Deborah",
+          "explanation": "Deborah served faithfully as both prophetess and judge, settling disputes justly and inspiring Israel to courage.",
+          "commonMisconception": "Confusing Judge Deborah with Miriam (Moses' sister) or Queen Esther."
+        },
+        {
+          "id": "exp-g6-cre-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "In 1 Kings 3, what did young King Solomon ask God to give him so he could govern Israel well?",
+          "options": [
+            "A wise and discerning heart to judge fairly",
+            "Gold mines and towering palaces",
+            "Speed to win chariot races",
+            "Longer life than his enemies"
+          ],
+          "correctAnswer": "A wise and discerning heart to judge fairly",
+          "explanation": "Solomon put the welfare of his people first by asking God for wisdom to tell right from wrong.",
+          "commonMisconception": "Thinking Solomon asked God primarily for riches and military power."
+        },
+        {
+          "id": "exp-g6-cre-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "True or False: God reduced Gideon's army to 300 men so Israel would know victory came from God's power rather than their own numbers.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "In Judges 7, God pared Gideon's army down to 300 faithful men so Israel could trust Him completely instead of boasting.",
+          "commonMisconception": "Assuming Gideon won only because he gathered the largest army in the region."
+        },
+        {
+          "id": "exp-g6-cre-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "Despite feeling inadequate at the burning bush, _____ led the Israelites out of Egypt with meekness and prayed for them as an intercessor.",
+          "correctAnswer": "Moses",
+          "explanation": "Moses relied on God's strength, led Israel faithfully, and repeatedly interceded when the people sinned.",
+          "commonMisconception": "Naming David or Solomon as the leader who led Israel out of Egypt."
+        },
+        {
+          "id": "exp-g6-cre-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "Name the Israelite king and former shepherd who showed mercy by sparing King Saul's life instead of taking revenge.",
+          "correctAnswer": "David",
+          "explanation": "David trusted God against Goliath and later refused to harm King Saul even when Saul hunted him.",
+          "commonMisconception": "Naming Gideon or Moses as the shepherd who spared King Saul."
+        },
+        {
+          "id": "exp-g6-cre-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "Align each Old Testament leader (Moses, Gideon, Solomon) with the standout leadership quality shown in scripture.",
+          "matchingPairs": [
+            {
+              "left": "Moses",
+              "right": "Meekness and faithful prayer for stubborn people"
+            },
+            {
+              "left": "Gideon",
+              "right": "Conquering self-doubt to obey God with 300 men"
+            },
+            {
+              "left": "Solomon",
+              "right": "Praying for discerning wisdom rather than selfish wealth"
+            }
+          ],
+          "correctAnswer": "Moses -> Meekness and faithful prayer for stubborn people; Gideon -> Conquering self-doubt to obey God with 300 men; Solomon -> Praying for discerning wisdom rather than selfish wealth",
+          "explanation": "Each leader reveals a timeless quality—meek intercession, obedient courage, and selfless wisdom—that strengthens Christian character.",
+          "commonMisconception": "Mixing up Gideon's 300-man army with Solomon's prayer for wisdom."
+        },
+        {
+          "id": "exp-g6-cre-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "Brian is chosen to lead a four-pupil Science project in Kisumu, but he feels too shy to speak up when teammates argue. What lesson from Gideon's life helps Brian move forward?",
+          "options": [
+            "Acknowledge his doubts honestly, ask God for courage, and take one faithful step at a time with his team",
+            "Quit the group immediately and tell the teacher everyone else failed",
+            "Wait until the last morning and copy another group's poster",
+            "Shout insults so teammates feel too scared to talk"
+          ],
+          "correctAnswer": "Acknowledge his doubts honestly, ask God for courage, and take one faithful step at a time with his team",
+          "explanation": "Gideon started timid and doubtful, yet trusting God turned his weakness into calm, steady leadership.",
+          "commonMisconception": "Believing true leaders never feel nervous at the start of a hard task."
+        },
+        {
+          "id": "exp-g6-cre-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "Why does David's decision to spare King Saul's life in the cave matter just as much to servant leadership as his victory over Goliath?",
+          "options": [
+            "It proves real strength includes self-control, respect for authority, and forgiving enemies instead of taking revenge",
+            "It shows David had forgotten where he kept his sling and smooth stones",
+            "It means leaders should never defend innocent neighbours from harm",
+            "It proves Saul was actually stronger than Goliath"
+          ],
+          "correctAnswer": "It proves real strength includes self-control, respect for authority, and forgiving enemies instead of taking revenge",
+          "explanation": "Servant leaders combine outward bravery with inward mercy, refusing to abuse power for personal vengeance.",
+          "commonMisconception": "Equating leadership courage only with fighting battles rather than showing restraint and forgiveness."
+        },
+        {
+          "id": "exp-g6-cre-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "During Saturday compound cleaning at home, a senior prefect orders younger siblings to fetch all the water while she sits scrolling on a tablet. Why does this fail the biblical model of Moses and Deborah?",
+          "options": [
+            "Biblical servant leaders work humbly alongside others, guide with fairness, and share responsibilities rather than bossing people around",
+            "Moses and Deborah never spoke to anyone younger than themselves",
+            "Prefects are supposed to fetch water only on Sundays",
+            "Servant leadership means letting younger children do nothing at all"
+          ],
+          "correctAnswer": "Biblical servant leaders work humbly alongside others, guide with fairness, and share responsibilities rather than bossing people around",
+          "explanation": "Moses served tirelessly for his people and Deborah stood actively with Barak; servant leadership leads by humble example.",
+          "commonMisconception": "Confusing leadership rank with privilege to avoid hard work."
+        },
+        {
+          "id": "exp-g6-cre-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U4-LO1",
+          "prompt": "As Grade 6 dining-hall prefect in Kakamega, Otieno catches his close friend sneaking double portions while younger pupils wait hungry at the back of the line. Which action demonstrates Solomon's wisdom and Deborah's justice?",
+          "options": [
+            "Gently ask his friend to return the extra food, ensure younger pupils are served fairly, and model honesty without favouritism",
+            "Wink at his friend and eat an extra plate together behind the kitchen",
+            "Blame the youngest pupils at the back for walking too slowly",
+            "Resign on the spot so he never has to make an uncomfortable choice"
+          ],
+          "correctAnswer": "Gently ask his friend to return the extra food, ensure younger pupils are served fairly, and model honesty without favouritism",
+          "explanation": "Just leadership protects the vulnerable and treats friends and strangers equally by clear moral standards.",
+          "commonMisconception": "Thinking loyalty to a friend justifies unfairness toward everyone else."
+        }
+      ]
+    }
+  ]
+}

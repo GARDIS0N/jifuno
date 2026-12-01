@@ -1,6 +1,14 @@
 import { ContentReviewItem } from '../src/types/contentReview.js';
 import { ContentReviewService, contentReviewService } from './contentReviewService.js';
 
+export interface LearnerPublishedLessonQuestion {
+  id: string;
+  type: string;
+  prompt: string;
+  options: string[];
+  difficulty: string;
+}
+
 export interface LearnerPublishedLesson {
   id: string;
   gradeId: string;
@@ -9,13 +17,32 @@ export interface LearnerPublishedLesson {
   subStrandId: string;
   subStrand: string;
   title: string;
+  difficulty: string;
   learningObjectives: string[];
+  outcomeMappings: Array<{ outcomeCode: string; summary: string }>;
+  prerequisites: string[];
+  kenyanContext?: string;
   explanation: string;
   workedExample?: {
     problem: string;
     steps: string[];
     answer: string;
   };
+  workedExamples: Array<{
+    problem: string;
+    steps: string[];
+    answer: string;
+  }>;
+  interactiveActivities: Array<{
+    type: string;
+    instructions: string;
+    mobileFriendlyTip?: string;
+  }>;
+  /**
+   * Learner-safe practice questions: `correctAnswer` and `explanation` are
+   * intentionally stripped so learners cannot inspect answer keys before submitting.
+   */
+  practiceQuestions: LearnerPublishedLessonQuestion[];
   publishedVersionId: string;
   publishedVersion: number;
   publishedAt: string;
@@ -46,6 +73,24 @@ export interface LearnerPublishedQuestion {
   governanceOrigin: 'ADMIN_PUBLISHED_GOVERNED';
 }
 
+export interface PublishedAnswerEvaluation {
+  questionId: string;
+  isCorrect: boolean;
+  correctAnswer: string;
+  explanation: string;
+  difficulty: string;
+}
+
+export interface PublishedLessonGradingSummary {
+  lessonId: string;
+  correctCount: number;
+  totalQuestions: number;
+  scorePercentage: number;
+  stars: number;
+  xpEarned: number;
+  questionResults: PublishedAnswerEvaluation[];
+}
+
 /**
  * Strict Published-Only Gate:
  * Returns true ONLY if the item is explicitly PUBLISHED with a valid version ID,
@@ -63,7 +108,29 @@ export function isStrictlyLearnerPublishable(item: ContentReviewItem): boolean {
   );
 }
 
-function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson {
+export function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson {
+  const objectives =
+    item.content.learning_objectives && item.content.learning_objectives.length > 0
+      ? item.content.learning_objectives
+      : item.content.learningObjectives && item.content.learningObjectives.length > 0
+        ? item.content.learningObjectives
+        : item.content.learningObjective
+          ? [item.content.learningObjective]
+          : [];
+  const workedExamples =
+    item.content.workedExamples && item.content.workedExamples.length > 0
+      ? item.content.workedExamples
+      : item.content.worked_example
+        ? [item.content.worked_example]
+        : [];
+  const practiceQuestions: LearnerPublishedLessonQuestion[] = (item.content.practiceQuestions || []).map(pq => ({
+    id: pq.id,
+    type: pq.type || 'MULTIPLE_CHOICE',
+    prompt: pq.prompt,
+    options: Array.isArray(pq.options) ? [...pq.options] : [],
+    difficulty: pq.difficulty || 'CORE'
+  }));
+
   return {
     id: item.id,
     gradeId: item.gradeId,
@@ -72,9 +139,19 @@ function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson {
     subStrandId: item.topicId,
     subStrand: item.subStrand,
     title: item.content.title || item.topicTitle,
-    learningObjectives: item.content.learning_objectives || [],
+    difficulty: item.difficulty || 'CORE',
+    learningObjectives: objectives,
+    outcomeMappings: (item.content.outcomeMappings || []).map(om => ({
+      outcomeCode: om.outcomeCode,
+      summary: om.summary
+    })),
+    prerequisites: item.content.prerequisites || [],
+    kenyanContext: item.content.kenyanContext,
     explanation: item.content.explanation || '',
-    workedExample: item.content.worked_example,
+    workedExample: workedExamples[0],
+    workedExamples,
+    interactiveActivities: item.content.interactiveActivities || [],
+    practiceQuestions,
     publishedVersionId: item.publishedVersionId!,
     publishedVersion: item.publishedVersion!,
     publishedAt: item.publishedAt || item.updatedAt,
@@ -83,7 +160,7 @@ function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson {
   };
 }
 
-function toLearnerQuestion(item: ContentReviewItem): LearnerPublishedQuestion {
+export function toLearnerQuestion(item: ContentReviewItem): LearnerPublishedQuestion {
   const opts = item.content.options || {};
   const mappedOptions = Object.entries(opts).map(([key, text]) => ({
     id: `opt-${key.toLowerCase()}`,
@@ -109,6 +186,88 @@ function toLearnerQuestion(item: ContentReviewItem): LearnerPublishedQuestion {
   };
 }
 
+function normalizeAnswer(val: unknown): string {
+  return String(val ?? '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+/**
+ * Server-authoritative single-question answer validation for PUBLISHED lessons.
+ * Never trusts client-supplied correct answers or flags.
+ */
+export function evaluatePublishedLessonAnswer(
+  item: ContentReviewItem,
+  questionId: string,
+  selectedAnswer: unknown
+): PublishedAnswerEvaluation | null {
+  if (!isStrictlyLearnerPublishable(item) || item.itemType !== 'LESSON') {
+    return null;
+  }
+  const pq = (item.content.practiceQuestions || []).find(q => q.id === questionId);
+  if (!pq) return null;
+
+  const isCorrect = normalizeAnswer(selectedAnswer) === normalizeAnswer(pq.correctAnswer);
+  return {
+    questionId: pq.id,
+    isCorrect,
+    correctAnswer: pq.correctAnswer,
+    explanation: pq.explanation,
+    difficulty: pq.difficulty || 'CORE'
+  };
+}
+
+/**
+ * Server-authoritative full lesson grading for PUBLISHED lessons.
+ * Re-validates every question against the canonical server-side answer key.
+ */
+export function gradePublishedLessonSubmission(
+  item: ContentReviewItem,
+  answers: Array<{ questionId: string; selectedAnswer: unknown }>
+): PublishedLessonGradingSummary | null {
+  if (!isStrictlyLearnerPublishable(item) || item.itemType !== 'LESSON') {
+    return null;
+  }
+
+  const answerMap = new Map<string, unknown>();
+  for (const ans of answers || []) {
+    if (ans && typeof ans.questionId === 'string') {
+      answerMap.set(ans.questionId, ans.selectedAnswer);
+    }
+  }
+
+  const questions = item.content.practiceQuestions || [];
+  const questionResults: PublishedAnswerEvaluation[] = questions.map(pq => {
+    const submitted = answerMap.get(pq.id);
+    const isCorrect = submitted !== undefined && normalizeAnswer(submitted) === normalizeAnswer(pq.correctAnswer);
+    return {
+      questionId: pq.id,
+      isCorrect,
+      correctAnswer: pq.correctAnswer,
+      explanation: pq.explanation,
+      difficulty: pq.difficulty || 'CORE'
+    };
+  });
+
+  const totalQuestions = questions.length;
+  const correctCount = questionResults.filter(r => r.isCorrect).length;
+  const scorePercentage =
+    totalQuestions === 0 ? 100 : Math.round((correctCount / totalQuestions) * 100);
+  const stars = scorePercentage >= 90 ? 3 : scorePercentage >= 60 ? 2 : scorePercentage > 0 ? 1 : 0;
+  const xpEarned = 10 + correctCount * 10;
+
+  return {
+    lessonId: item.id,
+    correctCount,
+    totalQuestions,
+    scorePercentage,
+    stars,
+    xpEarned,
+    questionResults
+  };
+}
+
 export class LearnerPublishedContentService {
   constructor(private readonly reviewService: ContentReviewService = contentReviewService) {}
 
@@ -118,6 +277,12 @@ export class LearnerPublishedContentService {
 
   public isGovernanceManagedId(id: string): boolean {
     return this.reviewService.getItemDetail(id) !== null;
+  }
+
+  public getPublishedRawItemById(id: string): ContentReviewItem | null {
+    const detail = this.reviewService.getItemDetail(id);
+    if (!detail || !isStrictlyLearnerPublishable(detail.item)) return null;
+    return detail.item;
   }
 
   public listPublishedLessons(filters?: {

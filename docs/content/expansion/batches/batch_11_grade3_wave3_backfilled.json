@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-11-grade3-wave3-backfilled",
+  "batchTitle": "Batch 11: Grade 3 Wave 3 Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T19:22:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u5",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u5-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g3-math-u5",
+      "subStrand": "Division (Equal Sharing & Grouping)",
+      "learningOutcome": "Model and explain division as equal sharing and repeated subtraction using familiar objects such as bottle tops, pencils, and fruit.",
+      "title": "Division by Equal Sharing and Grouping",
+      "introduction": "Division means sharing a number of items equally so every group has the same amount. We also use division to put objects into equal groups. The symbol ÷ stands for divided by.",
+      "explanation": "You can divide in two simple ways. First, share objects one by one into equal groups until none are left. For example, 12 mangoes shared among 3 children gives 4 mangoes each. Second, use repeated subtraction by taking away the same number until you reach zero. Division is the opposite of multiplication. If 4 × 5 = 20, then 20 ÷ 4 = 5.",
+      "workedExamples": [
+        {
+          "problem": "Share 15 bottle tops equally among 3 learners. How many bottle tops does each learner get?",
+          "steps": [
+            "Draw 3 circles for the 3 learners.",
+            "Give 1 bottle top to each circle at a time until all 15 are shared.",
+            "Count the bottle tops in one circle: there are 5."
+          ],
+          "answer": "15 ÷ 3 = 5 bottle tops each"
+        },
+        {
+          "problem": "Use repeated subtraction to work out 20 ÷ 5.",
+          "steps": [
+            "Start at 20 and subtract 5 again and again until you reach 0.",
+            "20 - 5 = 15, 15 - 5 = 10, 10 - 5 = 5, 5 - 5 = 0.",
+            "Count how many times you subtracted 5: 4 times."
+          ],
+          "answer": "20 ÷ 5 = 4"
+        }
+      ],
+      "kenyanContext": "In Kenyan classrooms and homes, we use division when sharing mandazi, fruits, exercise books, or bottle tops equally among friends and classmates.",
+      "guidedPractice": {
+        "title": "Bottle Top Equal Sharing",
+        "instructions": "Count 24 bottle tops with your partner. Share them equally into 4 plastic cups, one by one. Write the division sentence in your exercise book.",
+        "expectedOutcome": "Learners find 6 bottle tops in each cup and write 24 ÷ 4 = 6."
+      },
+      "independentPractice": {
+        "title": "Repeated Subtraction Practice",
+        "instructions": "Use repeated subtraction to work out these three division sums: (1) 18 ÷ 3, (2) 25 ÷ 5, (3) 30 ÷ 10.",
+        "expectedOutcome": "Learners correctly compute 6, 5, and 3 by counting equal subtractions down to zero."
+      },
+      "keyTakeaways": [
+        "Division shares a total equally or puts items into equal groups.",
+        "Repeated subtraction takes away the same number until zero is left.",
+        "Multiplication helps you check division because 5 × 4 = 20 means 20 ÷ 4 = 5."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u5-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "Divide 20 bottle tops equally into 4 groups. How many bottle tops are in each group?",
+          "options": [
+            "4",
+            "5",
+            "6",
+            "16"
+          ],
+          "correctAnswer": "5",
+          "explanation": "When 20 items are shared equally into 4 groups, each group gets 5 items because 4 × 5 = 20.",
+          "commonMisconception": "Subtracting 4 from 20 to get 16 instead of dividing."
+        },
+        {
+          "id": "exp-g3-math-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "Work out: 24 ÷ 6",
+          "options": [
+            "3",
+            "4",
+            "6",
+            "18"
+          ],
+          "correctAnswer": "4",
+          "explanation": "6 goes into 24 exactly 4 times because 6 × 4 = 24.",
+          "commonMisconception": "Confusing 24 ÷ 6 with 24 - 6 = 18 or picking 3."
+        },
+        {
+          "id": "exp-g3-math-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "True or False: Dividing 15 bottle tops equally among 3 learners gives each learner 5 bottle tops.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "15 ÷ 3 = 5, because 5 + 5 + 5 = 15 bottle tops.",
+          "commonMisconception": "Thinking equal sharing gives uneven groups or adding 15 + 3."
+        },
+        {
+          "id": "exp-g3-math-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "Fill in the missing number: 35 ÷ 5 = _____.",
+          "correctAnswer": "7",
+          "explanation": "Subtracting 5 from 35 seven times reaches 0, and 5 × 7 = 35.",
+          "commonMisconception": "Writing 6 or 8 by miscounting the 5 times table."
+        },
+        {
+          "id": "exp-g3-math-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "Njeri shares 18 ripe bananas equally among 3 friends. How many bananas does each friend get? (Include the word bananas)",
+          "correctAnswer": "6 bananas",
+          "explanation": "18 ÷ 3 = 6, so each friend gets 6 bananas.",
+          "commonMisconception": "Forgetting to write the unit 'bananas' or multiplying 18 × 3."
+        },
+        {
+          "id": "exp-g3-math-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "Match each division sum on the left with its correct answer on the right.",
+          "matchingPairs": [
+            {
+              "left": "12 ÷ 3",
+              "right": "4"
+            },
+            {
+              "left": "16 ÷ 4",
+              "right": "4"
+            },
+            {
+              "left": "30 ÷ 5",
+              "right": "6"
+            }
+          ],
+          "correctAnswer": "12 ÷ 3 -> 4; 16 ÷ 4 -> 4; 30 ÷ 5 -> 6",
+          "explanation": "12 ÷ 3 = 4, 16 ÷ 4 = 4, and 30 ÷ 5 = 6.",
+          "commonMisconception": "Thinking two different division sums cannot share the same answer 4."
+        },
+        {
+          "id": "exp-g3-math-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "Mr. Ochieng has 28 pencils in a box. He gives 4 pencils to each learner until the box is empty. How many learners receive pencils?",
+          "options": [
+            "6 learners",
+            "7 learners",
+            "8 learners",
+            "24 learners"
+          ],
+          "correctAnswer": "7 learners",
+          "explanation": "Divide 28 pencils into groups of 4: 28 ÷ 4 = 7 learners.",
+          "commonMisconception": "Subtracting 28 - 4 = 24 instead of grouping by 4."
+        },
+        {
+          "id": "exp-g3-math-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "If 7 × 6 = 42, which number correctly completes the related division fact 42 ÷ 7 = ___?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "35"
+          ],
+          "correctAnswer": "6",
+          "explanation": "Since multiplication and division are opposites, 7 × 6 = 42 tells us that 42 ÷ 7 = 6.",
+          "commonMisconception": "Repeating 7 as the answer instead of picking the missing factor 6."
+        },
+        {
+          "id": "exp-g3-math-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "A shopkeeper in Kisumu packs 36 sodas into crates. Each crate holds 6 sodas. How many crates does the shopkeeper fill?",
+          "options": [
+            "5 crates",
+            "6 crates",
+            "7 crates",
+            "30 crates"
+          ],
+          "correctAnswer": "6 crates",
+          "explanation": "Divide 36 sodas into groups of 6: 36 ÷ 6 = 6 crates.",
+          "commonMisconception": "Subtracting 6 from 36 to get 30 instead of dividing."
+        },
+        {
+          "id": "exp-g3-math-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u5-01",
+          "prompt": "Your Grade 3 reading corner gets 45 new storybooks. You place them equally on 5 wooden shelves. How many storybooks go on each shelf?",
+          "options": [
+            "8 books",
+            "9 books",
+            "10 books",
+            "40 books"
+          ],
+          "correctAnswer": "9 books",
+          "explanation": "Share 45 storybooks equally across 5 shelves: 45 ÷ 5 = 9 books on each shelf.",
+          "commonMisconception": "Dividing incorrectly to get 8 or subtracting 45 - 5 = 40."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u3",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u3-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Reading",
+      "subStrandCode": "substrand-g3-eng-u3",
+      "subStrand": "Phonics, Digraphs & Sight Words",
+      "learningOutcome": "Identify, pronounce, and spell words with consonant digraphs (ch, sh, th, wh) and diphthongs (oi, oy) accurately.",
+      "title": "Consonant Digraphs, Diphthongs, and Sight Words",
+      "introduction": "Letters team up to make special sounds when we read. Two consonants together can make one brand-new sound. Two vowels can also glide together inside a word.",
+      "explanation": "A consonant digraph is two consonants that make one sound. Examples are ch in chair, sh in shop, th in thumb, and wh in wheel. A diphthong is two vowels that glide together, like oi in coin and oy in boy. Usually, oi sits in the middle of a word, while oy comes at the end. We also practice sight words like because, friend, and through so we read smoothly.",
+      "workedExamples": [
+        {
+          "problem": "Sort these words by their digraph or diphthong: 'chalk', 'shirt', 'whale', 'boil', 'enjoy'.",
+          "steps": [
+            "Listen to the starting sound in chalk (ch), shirt (sh), and whale (wh).",
+            "Listen to the middle vowel glide in boil (oi).",
+            "Listen to the ending vowel glide in enjoy (oy)."
+          ],
+          "answer": "Digraphs: chalk (ch), shirt (sh), whale (wh). Diphthongs: boil (oi), enjoy (oy)."
+        },
+        {
+          "problem": "Should you spell the word meaning 'a round piece of money' as 'coin' or 'coyn'?",
+          "steps": [
+            "Say the word 'coin' slowly and notice the /oi/ sound is in the middle.",
+            "Remember that 'oi' is normally used in the middle of a word, before another letter like 'n'.",
+            "Write c-o-i-n."
+          ],
+          "answer": "coin"
+        }
+      ],
+      "kenyanContext": "Grade 3 pupils in Kenyan schools read storybooks, market labels like 'fresh fish' and 'choice tea', and classroom wall charts full of digraphs and sight words.",
+      "guidedPractice": {
+        "title": "Digraph Sound Hunt",
+        "instructions": "Work with a deskmate. Read your English reader page and find two words each for ch, sh, th, and wh. Say each word aloud clearly.",
+        "expectedOutcome": "Learners pronounce and group at least eight digraph words accurately."
+      },
+      "independentPractice": {
+        "title": "Word Builder Notebook",
+        "instructions": "Write two sentences using 'oi' or 'oy' words (such as soil, coin, boy, toy) and underline one sight word like 'friend' or 'because'.",
+        "expectedOutcome": "Learners spell oi/oy words correctly in clear, simple sentences."
+      },
+      "keyTakeaways": [
+        "Consonant digraphs ch, sh, th, and wh pair two letters to make one sound.",
+        "The diphthongs oi and oy share the same sound, with oi in the middle and oy at the end.",
+        "Quickly knowing sight words like because, friend, and through helps fluent reading."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u3-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Which word begins with the consonant digraph 'sh'?",
+          "options": [
+            "chair",
+            "sheep",
+            "wheel",
+            "thumb"
+          ],
+          "correctAnswer": "sheep",
+          "explanation": "The word 'sheep' starts with the 'sh' digraph sound /sh/.",
+          "commonMisconception": "Confusing the 'sh' sound with 'ch' in chair."
+        },
+        {
+          "id": "exp-g3-eng-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Which word contains the diphthong 'oi'?",
+          "options": [
+            "soil",
+            "toy",
+            "joy",
+            "play"
+          ],
+          "correctAnswer": "soil",
+          "explanation": "The word 'soil' has the 'oi' diphthong in the middle of the word.",
+          "commonMisconception": "Choosing 'toy' or 'joy' which use 'oy' instead of 'oi'."
+        },
+        {
+          "id": "exp-g3-eng-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "True or False: In the word 'wheel', the two letters 'wh' work together as a consonant digraph.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Yes, 'wh' is a consonant digraph found at the start of words like wheel, white, and whale.",
+          "commonMisconception": "Thinking only vowels can pair together to make one sound."
+        },
+        {
+          "id": "exp-g3-eng-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Complete the word for a small round piece of money: c __ __ n.",
+          "correctAnswer": "oi",
+          "explanation": "The /oi/ sound in the middle of 'coin' is spelled with 'oi'.",
+          "commonMisconception": "Writing 'oy' in the middle of the word ('coyn')."
+        },
+        {
+          "id": "exp-g3-eng-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Write one word ending with the diphthong 'oy' that means a plaything for children.",
+          "correctAnswer": "toy",
+          "explanation": "'Toy' ends with the 'oy' diphthong and means a plaything.",
+          "commonMisconception": "Spelling it 'toi' at the end of a word instead of 'toy'."
+        },
+        {
+          "id": "exp-g3-eng-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Match each digraph on the left with a word that uses it on the right.",
+          "matchingPairs": [
+            {
+              "left": "ch",
+              "right": "church"
+            },
+            {
+              "left": "th",
+              "right": "thorn"
+            },
+            {
+              "left": "sh",
+              "right": "brush"
+            }
+          ],
+          "correctAnswer": "ch -> church; th -> thorn; sh -> brush",
+          "explanation": "Church uses 'ch', thorn begins with 'th', and brush ends with 'sh'.",
+          "commonMisconception": "Swapping 'ch' and 'sh' when reading words aloud."
+        },
+        {
+          "id": "exp-g3-eng-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Wambui wrote: 'My frend gave me a ripe mango.' Which sight word is spelled wrong, and how should it be written?",
+          "options": [
+            "frend -> friend",
+            "ripe -> rype",
+            "gave -> gaiv",
+            "mango -> mangoe"
+          ],
+          "correctAnswer": "frend -> friend",
+          "explanation": "The sight word 'friend' has a silent 'i' before 'e': f-r-i-e-n-d.",
+          "commonMisconception": "Dropping the silent 'i' in 'friend' because it is not heard when spoken."
+        },
+        {
+          "id": "exp-g3-eng-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Why is the word 'enjoy' spelled with 'oy' while 'boil' is spelled with 'oi'?",
+          "options": [
+            "Because 'oy' usually comes at the end of a word or syllable, and 'oi' comes in the middle",
+            "Because 'oy' is always silent and 'oi' is always loud",
+            "Because 'boil' is a consonant digraph and 'enjoy' is a verb",
+            "Because English words never put 'oi' next to the letter 'b'"
+          ],
+          "correctAnswer": "Because 'oy' usually comes at the end of a word or syllable, and 'oi' comes in the middle",
+          "explanation": "In English spelling, 'oi' normally appears inside a syllable (boil, coin) while 'oy' appears at the end (enjoy, boy).",
+          "commonMisconception": "Thinking 'oi' and 'oy' can be swapped anywhere in a word."
+        },
+        {
+          "id": "exp-g3-eng-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "Which sentence has every digraph, diphthong, and sight word spelled correctly?",
+          "options": [
+            "The boy pushed the heavy wheel because his friend asked.",
+            "The boi pushed the heavy weel becoz his frend asked.",
+            "The boy pusht the heavy wheel becaus his friend asked.",
+            "The boiy pushed the heavy whil because his friend asked."
+          ],
+          "correctAnswer": "The boy pushed the heavy wheel because his friend asked.",
+          "explanation": "'Boy' (oy), 'pushed' (sh), 'wheel' (wh), 'because', and 'friend' are all spelled accurately.",
+          "commonMisconception": "Spelling sight words like 'because' phonetically as 'becoz' or 'becaus'."
+        },
+        {
+          "id": "exp-g3-eng-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u3-01",
+          "prompt": "You are making a class phonics poster for a fish market in Mombasa. Which set of words correctly includes 'sh', 'ch', 'oi', and 'oy' words?",
+          "options": [
+            "fresh fish, choice, oyster, shell",
+            "fres fis, choys, oister, sel",
+            "frech fich, choise, oystir, shel",
+            "flesh chish, coice, oister, sell"
+          ],
+          "correctAnswer": "fresh fish, choice, oyster, shell",
+          "explanation": "'Fresh fish' and 'shell' use 'sh', 'choice' uses 'ch' and 'oi', and 'oyster' uses 'oy'.",
+          "commonMisconception": "Mixing up 'oi' in choice with 'oy' in oyster."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u2",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u2-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Listening and Speaking",
+      "subStrandCode": "substrand-g3-kisw-u2",
+      "subStrand": "Sauti Mseto, Vitendawili na Ushairi",
+      "learningOutcome": "Kutamka sauti mseto (/ch/, /dh/, /gh/, /ng'/, /ny/, /th/) kwa usahihi na kutofautisha sauti zake katika maneno ya Kiswahili.",
+      "title": "Sauti Mseto, Vitendawili na Mashairi Mepesi",
+      "introduction": "Kiswahili kina sauti nzuri zinazoundwa na herufi mbili au tatu pamoja. Sauti hizi huitwa sauti mseto. Pia tunafurahia kujifunza kwa kutegua vitendawili na kughani mashairi.",
+      "explanation": "Sauti mseto ni kama /ch/ katika chungwa, /dh/ katika dhahabu, na /gh/ katika ghali. Zingine ni /ng'/ katika ng'ombe, /ny/ katika nyumba, na /th/ katika thelathini. Tunapotamka kwa usahihi, maneno hayachanganyiki. Kitendawili ni fumbo fupi la kutegua, kama 'Kuku wangu hutagia mibani' na jibu ni 'nanasi'. Shairi ni wimbo wenye beti, mistari, na vina vinavyofanana mwishoni.",
+      "workedExamples": [
+        {
+          "problem": "Tenganisha sauti mseto katika maneno haya: 'nyota', 'dhambi', 'ghala', 'ng'aa'.",
+          "steps": [
+            "Angalia herufi za mwanzo katika kila neno.",
+            "Neno 'nyota' lina sauti /ny/, 'dhambi' lina /dh/, na 'ghala' lina /gh/.",
+            "Neno 'ng'aa' lina sauti ya puani /ng'/ yenye alama ya ritifaa (')."
+          ],
+          "answer": "nyota (/ny/), dhambi (/dh/), ghala (/gh/), ng'aa (/ng'/)"
+        },
+        {
+          "problem": "Tegua kitendawili hiki: 'Kitendawili!' 'Tega!' 'Nyumba yangu haina mlango.'",
+          "steps": [
+            "Fikiria kitu kilichofungwa pande zote kama nyumba ndogo.",
+            "Ndani yake kuna kiini na ute, na nje kuna gamba gumu lisilo na mlango.",
+            "Kitu hicho ni yai."
+          ],
+          "answer": "Yai"
+        }
+      ],
+      "kenyanContext": "Katika shule na vijiji vya Kenya, watoto hukusanyika jioni kutegua vitendawili vya babu na nyanya na kuimba mashairi mepesi ya shuleni.",
+      "guidedPractice": {
+        "title": "Mashindano ya Sauti Mseto na Vitendawili",
+        "instructions": "Fanyeni kazi katika vikundi vya wanafunzi watatu. Mmoja atamke maneno yenye sauti /dh/, /gh/, /ng'/, na /th/, kisha mteguane vitendawili viwili vya nyumbani.",
+        "expectedOutcome": "Wanafunzi wanatamka sauti mseto kwa ufasaha na kutegua vitendawili sahihi."
+      },
+      "independentPractice": {
+        "title": "Uundaji wa Maneno na Ubeti",
+        "instructions": "Andika maneno mawili kwa kila sauti: /ch/, /ny/, na /ng'/. Kisha soma ubeti mmoja mfupi wa shairi kwa sauti ya kuvutia.",
+        "expectedOutcome": "Mwanafunzi anaandika maneno sahihi ya sauti mseto na kusoma shairi kwa mahadhi."
+      },
+      "keyTakeaways": [
+        "Sauti mseto (/ch/, /dh/, /gh/, /ng'/, /ny/, /th/) huundwa na herufi mbili au zaidi.",
+        "Vitendawili hunoa akili na hutufundisha kuhusu vitu vya mazingira yetu.",
+        "Ushairi wa watoto una mistari mifupi yenye sauti za mwisho zinazovutia."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u2-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Ni neno lipi lililo na sauti mseto /ng'/?",
+          "options": [
+            "ngoma",
+            "ng'ombe",
+            "nyumba",
+            "dhahabu"
+          ],
+          "correctAnswer": "ng'ombe",
+          "explanation": "Neno 'ng'ombe' lina sauti ya puani /ng'/ yenye alama ya ritifaa (').",
+          "commonMisconception": "Kuchanganya /ng/ katika 'ngoma' na /ng'/ katika 'ng'ombe'."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Chagua neno linaloanza kwa sauti mseto /dh/.",
+          "options": [
+            "thelathini",
+            "dhahabu",
+            "chungwa",
+            "ghali"
+          ],
+          "correctAnswer": "dhahabu",
+          "explanation": "'Dhahabu' huanza na sauti mseto /dh/.",
+          "commonMisconception": "Kuchanganya sauti /dh/ na sauti /th/."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Jibu la kitendawili 'Kuku wangu hutagia mibani' ni nanasi.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Nanasi hukua katikati ya majani yenye miiba kama kuku anayetagia mibani.",
+          "commonMisconception": "Kudhani kitendawili hicho kinahusu kuku halisi bandani."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Kamilisha neno linalomaanisha bei kubwa kwa herufi mbili za sauti mseto: _____ali.",
+          "correctAnswer": "gh",
+          "explanation": "Herufi 'gh' huunda neno 'ghali' linalomaanisha kitu chenye bei kubwa.",
+          "commonMisconception": "Kuandika 'gali' bila herufi 'h' na kubadili maana kuwa gari."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Tegua kitendawili hiki kwa neno moja: 'Askari wangu wanalinda lango jeupe.'",
+          "correctAnswer": "Meno",
+          "explanation": "Meno ni meupe na hukaa mdomoni kama askari wanaolinda lango.",
+          "commonMisconception": "Kutaja askari wa shuleni badala ya kufananisha vitu katika fumbo."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Oanisha sauti mseto upande wa kushoto na neno lake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "/ch/",
+              "right": "chungwa"
+            },
+            {
+              "left": "/ny/",
+              "right": "nyuki"
+            },
+            {
+              "left": "/th/",
+              "right": "thamani"
+            }
+          ],
+          "correctAnswer": "/ch/ -> chungwa; /ny/ -> nyuki; /th/ -> thamani",
+          "explanation": "Chungwa lina /ch/, nyuki lina /ny/, na thamani lina /th/.",
+          "commonMisconception": "Kuchanganya herufi za mwanzo za maneno yenye sauti mseto."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Amina aliandika: 'Baba alinunua gari la bei gali.' Rekebisha kosa la tahajia ya sauti mseto katika neno la mwisho.",
+          "options": [
+            "ghali",
+            "dhali",
+            "chali",
+            "thali"
+          ],
+          "correctAnswer": "ghali",
+          "explanation": "Neno sahihi linalomaanisha bei ya juu ni 'ghali' lenye sauti mseto /gh/.",
+          "commonMisconception": "Kusahau kuweka 'h' baada ya 'g' katika neno ghali."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Soma mistari hii miwili ya shairi: 'Twende shule asubuhi, tukasome kwa furaha / Tuwe watoto wema, tuepuke zote raha.' Kwa nini maneno 'furaha' na 'raha' yanapendeza mwishoni?",
+          "options": [
+            "Yana vina vinavyofanana (-ha) na kuleta mahadhi mazuri",
+            "Yote yana sauti mseto /ng'/ mwanzoni",
+            "Ni majina ya wanyama wa porini wa Kenya",
+            "Ni vitendawili visivyokuwa na majibu"
+          ],
+          "correctAnswer": "Yana vina vinavyofanana (-ha) na kuleta mahadhi mazuri",
+          "explanation": "Sauti za mwisho zinazofanana (-ha) huitwa vina na hufanya shairi liimbike vizuri.",
+          "commonMisconception": "Kudhani shairi halihitaji mpangilio wa sauti za mwisho."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Ni orodha ipi iliyo na maneno matatu tu yenye sauti mseto sahihi za Kiswahili?",
+          "options": [
+            "ng'ambo, dharau, ghorofa",
+            "ngambo, zarau, gorofa",
+            "chali, nyama, n'gombe",
+            "thamani, dahabu, chukula"
+          ],
+          "correctAnswer": "ng'ambo, dharau, ghorofa",
+          "explanation": "Maneno 'ng'ambo' (/ng'/), 'dharau' (/dh/), na 'ghorofa' (/gh/) yote yameandikwa kwa usahihi.",
+          "commonMisconception": "Kuacha ritifaa kwenye ng'ambo au kubadili /dh/ kuwa /z/."
+        },
+        {
+          "id": "exp-g3-kisw-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u2-01",
+          "prompt": "Kwenye tamasha la muziki na ushairi la shule yako mjini Nakuru, unatakiwa kutoa kitendawili kimoja kuhusu chakula cha shambani. Utachagua kipi?",
+          "options": [
+            "Mtoto wangu amevaa nguo nyingi — Mahindi",
+            "Nyumba yangu ni ya chuma — Baiskeli",
+            "Ndege wangu huruka juu — Ndege ya abiria",
+            "Mto wangu hauna maji — Barabara"
+          ],
+          "correctAnswer": "Mtoto wangu amevaa nguo nyingi — Mahindi",
+          "explanation": "Mahindi ni chakula cha shambani chenye maganda mengi yanayofanana na nguo nyingi.",
+          "commonMisconception": "Kuchagua kitendawili cha barabara au baiskeli ambacho hakihusu chakula."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u3",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u3-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Environment and Its Resources",
+      "subStrandCode": "substrand-g3-env-u3",
+      "subStrand": "Soil Types and Uses",
+      "learningOutcome": "Compare physical properties of sand, clay, and loam soil (texture, particle size, water holding capacity) through simple hands-on investigations.",
+      "title": "Comparing Sand, Clay, and Loam Soils",
+      "introduction": "Soil covers the land where we walk, build, and grow food. Not all soil looks or feels the same. There are three main types of soil: sand, clay, and loam.",
+      "explanation": "Sandy soil has large particles and feels rough between your fingers. Water passes through sand very fast, so it dries quickly. Clay soil has tiny particles that feel smooth and sticky when wet. Clay holds a lot of water and is great for molding pots. Loam soil has a mix of sand, clay, and humus from dead plants. Loam holds the right amount of water and air, making it best for farming.",
+      "workedExamples": [
+        {
+          "problem": "Juma pours one cup of water into three funnels filled with sand, clay, and loam. Which funnel lets the most water drip out first?",
+          "steps": [
+            "Remember the particle size of each soil.",
+            "Sand has large particles with big spaces between them.",
+            "Water runs through the big spaces in sand fastest, while clay holds most of the water."
+          ],
+          "answer": "The funnel with sandy soil lets the most water drip out first."
+        },
+        {
+          "problem": "Atieno wants to mold a small cooking pot (nyungu) in art class. Which soil should she pick and why?",
+          "steps": [
+            "Think about which soil becomes smooth and sticky when mixed with water.",
+            "Clay soil sticks together easily and keeps its shape when dry.",
+            "Sand crumbles apart, so clay is best for modeling."
+          ],
+          "answer": "She should pick clay soil because it is smooth, sticky when wet, and holds its shape."
+        }
+      ],
+      "kenyanContext": "Across Kenya, farmers plant maize, beans, and sukuma wiki in rich loam soil, builders mix river sand with cement for houses, and potters shape clay pots.",
+      "guidedPractice": {
+        "title": "Feel and Roll Soil Test",
+        "instructions": "Collect small samples of sand, clay, and loam in three labelled tins. Add a few drops of water to each sample and gently rub it between your fingers.",
+        "expectedOutcome": "Learners observe that sand feels gritty, clay rolls into a smooth ribbon, and loam feels soft and dark."
+      },
+      "independentPractice": {
+        "title": "Soil Uses Chart",
+        "instructions": "Draw a three-column table in your book for Sand, Clay, and Loam. Write how each soil feels and one way Kenyans use it every day.",
+        "expectedOutcome": "Learners correctly match sand to building, clay to pottery/bricks, and loam to crop farming."
+      },
+      "keyTakeaways": [
+        "Sand has large, rough particles and drains water very quickly.",
+        "Clay has tiny, smooth particles, feels sticky when wet, and holds lots of water.",
+        "Loam has mixed particles plus humus and is the best soil for growing crops."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u3-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Which type of soil has the largest particles and feels rough between your fingers?",
+          "options": [
+            "Clay soil",
+            "Sand soil",
+            "Loam soil",
+            "Black cotton soil"
+          ],
+          "correctAnswer": "Sand soil",
+          "explanation": "Sand has large, gritty particles that feel rough when rubbed between fingers.",
+          "commonMisconception": "Thinking clay has large particles because it clumps into hard lumps."
+        },
+        {
+          "id": "exp-g3-env-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Which soil is best for growing vegetables like sukuma wiki and spinach?",
+          "options": [
+            "Loam soil",
+            "Pure river sand",
+            "Dry gravel",
+            "Pure sticky clay"
+          ],
+          "correctAnswer": "Loam soil",
+          "explanation": "Loam soil contains humus and holds both water and air well for healthy plant roots.",
+          "commonMisconception": "Thinking clay is best for crops because it holds the most water."
+        },
+        {
+          "id": "exp-g3-env-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "True or False: Clay soil lets water pass through it faster than sandy soil.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Sand lets water pass through fastest because it has large spaces between particles, while clay holds water.",
+          "commonMisconception": "Confusing water holding with fast drainage."
+        },
+        {
+          "id": "exp-g3-env-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Wet _____ soil feels smooth and sticky, so potters use it to model pots and bowls.",
+          "correctAnswer": "clay",
+          "explanation": "Clay soil becomes sticky and easy to shape when mixed with water.",
+          "commonMisconception": "Writing 'sand' instead of 'clay' for modeling pots."
+        },
+        {
+          "id": "exp-g3-env-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Name the dark, decayed plant and animal matter in loam soil that gives nutrients to crops (one word).",
+          "correctAnswer": "Humus",
+          "explanation": "Humus is decayed plant and animal matter that makes loam soil dark and fertile.",
+          "commonMisconception": "Calling humus 'sand' or 'stones'."
+        },
+        {
+          "id": "exp-g3-env-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Match each soil type on the left with its main everyday use in Kenya on the right.",
+          "matchingPairs": [
+            {
+              "left": "Sand",
+              "right": "Mixing with cement to build houses"
+            },
+            {
+              "left": "Clay",
+              "right": "Making cooking pots and bricks"
+            },
+            {
+              "left": "Loam",
+              "right": "Farming maize and vegetables"
+            }
+          ],
+          "correctAnswer": "Sand -> Mixing with cement to build houses; Clay -> Making cooking pots and bricks; Loam -> Farming maize and vegetables",
+          "explanation": "Builders use sand, potters and brickmakers use clay, and farmers grow crops in loam.",
+          "commonMisconception": "Matching clay to house mortar instead of pottery and bricks."
+        },
+        {
+          "id": "exp-g3-env-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Kamau poured water into three bottles cut into funnels. Bottle A drained almost all the water in 10 seconds. Bottle B held water on top and only a few drops fell. Which soils were in A and B?",
+          "options": [
+            "A had sand and B had clay",
+            "A had clay and B had sand",
+            "A had loam and B had sand",
+            "Both A and B had pure clay"
+          ],
+          "correctAnswer": "A had sand and B had clay",
+          "explanation": "Sand drains water very fast (Bottle A), while clay slows water down and holds it (Bottle B).",
+          "commonMisconception": "Reversing sand and clay in water drainage experiments."
+        },
+        {
+          "id": "exp-g3-env-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Why do bean seeds often rot if planted in a flat garden of pure clay during heavy rains?",
+          "options": [
+            "Clay holds too much water, leaving little air for the seeds and roots",
+            "Clay has giant particles that wash all the seeds down into rocks",
+            "Clay dries up within five seconds after every rain shower",
+            "Clay has no weight to cover seeds under the ground"
+          ],
+          "correctAnswer": "Clay holds too much water, leaving little air for the seeds and roots",
+          "explanation": "Clay holds water tightly and blocks air spaces, causing waterlogging that rots seeds.",
+          "commonMisconception": "Believing more water in soil is always better for every seed."
+        },
+        {
+          "id": "exp-g3-env-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Wanjiru wants to make a model of Mount Kenya for her school project. She tries wet sand, but the mountain keeps collapsing. What should she use instead?",
+          "options": [
+            "Moist clay soil because its fine particles stick together and dry hard",
+            "Dry gravel because big stones stick together without water",
+            "Pure beach sand mixed with extra water",
+            "Dry leaves mixed with loose sand"
+          ],
+          "correctAnswer": "Moist clay soil because its fine particles stick together and dry hard",
+          "explanation": "Moist clay is plastic and sticky, so it holds tall shapes without collapsing.",
+          "commonMisconception": "Adding more water to sand hoping it will behave like clay."
+        },
+        {
+          "id": "exp-g3-env-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u3-01",
+          "prompt": "Your school Environmental Club in Machakos wants to start a tree nursery and build a neat concrete border around it. Which two soils should the club gather?",
+          "options": [
+            "Loam soil for the tree seedlings and sand to mix with cement for the border",
+            "Clay soil for cement mortar and pure sand for the seedling bags",
+            "Only pure clay for both the concrete border and seedling bags",
+            "Gravel for growing seedlings and loam for mixing cement"
+          ],
+          "correctAnswer": "Loam soil for the tree seedlings and sand to mix with cement for the border",
+          "explanation": "Tree seedlings thrive in fertile loam soil, while clean sand mixes with cement to build borders.",
+          "commonMisconception": "Using humus-rich loam to mix cement instead of sand."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-cre-u1",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cre-u1-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "Creation",
+      "subStrandCode": "substrand-g3-cre-u1",
+      "subStrand": "God’s Creation and My Body",
+      "learningOutcome": "Recognize that each person is fearfully and wonderfully made by God in His image, identifying the five senses as divine gifts to enjoy and protect.",
+      "title": "Fearfully and Wonderfully Made by God",
+      "introduction": "Look around at the sky, trees, and animals. God created our wonderful world. Even more special, God made each one of us in His own image.",
+      "explanation": "The Bible tells us in Genesis 1:27 that God made people in His image. Psalm 139:14 reminds us that we are fearfully and wonderfully made. God gave us five special senses to enjoy His world. We see with our eyes, hear with our ears, smell with our nose, taste with our tongue, and touch with our skin. We thank God by keeping our bodies clean, safe, and healthy, and by caring for nature.",
+      "workedExamples": [
+        {
+          "problem": "Akinyi hears church bells ringing, smells fresh chapati, and sees bright jacaranda flowers on her walk. Which body parts and senses is she using?",
+          "steps": [
+            "Hearing the bells uses her ears (sense of hearing).",
+            "Smelling chapati uses her nose (sense of smell).",
+            "Seeing jacaranda flowers uses her eyes (sense of sight)."
+          ],
+          "answer": "Ears for hearing, nose for smelling, and eyes for seeing."
+        },
+        {
+          "problem": "How can a Grade 3 learner show thankfulness to God for a healthy body?",
+          "steps": [
+            "Wash hands, brush teeth, and bathe every day to keep clean.",
+            "Eat healthy foods like ugali, beans, greens, and fruits, and rest well.",
+            "Protect the eyes and ears from sharp objects or loud noise."
+          ],
+          "answer": "By staying clean, eating healthy food, resting well, and protecting body parts from harm."
+        }
+      ],
+      "kenyanContext": "Kenyan children thank God for their bodies and creation through songs in Sunday school, sharing clean water, planting trees at school, and keeping home compounds tidy.",
+      "guidedPractice": {
+        "title": "Thankful Five Senses Circle",
+        "instructions": "Sit in a small group and name one thing in God's creation you enjoy with each of your five senses. Say a short thank-you prayer for your wonderful body.",
+        "expectedOutcome": "Learners name all five senses and connect each sense to God's care and creation."
+      },
+      "independentPractice": {
+        "title": "Caring for My Body Poster",
+        "instructions": "Trace your hand in your exercise book. On each of the five fingers, write one sense and one way you protect that body part.",
+        "expectedOutcome": "Learners list sight, hearing, smell, taste, and touch with practical care habits."
+      },
+      "keyTakeaways": [
+        "God created every person uniquely in His image (Genesis 1:27).",
+        "Our five senses—sight, hearing, smell, taste, and touch—are special gifts from God.",
+        "We honour God by keeping our bodies clean and safe, and caring for His creation."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Christian Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cre-u1-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:22:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cre-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "According to the Bible in Genesis 1:27, in whose image did God create human beings?",
+          "options": [
+            "In God's own image",
+            "In the image of tall trees",
+            "In the image of birds",
+            "In the image of stars"
+          ],
+          "correctAnswer": "In God's own image",
+          "explanation": "Genesis 1:27 teaches that God created human beings in His own image.",
+          "commonMisconception": "Thinking people were made in the image of animals or nature."
+        },
+        {
+          "id": "exp-g3-cre-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "Which body part did God give us for the sense of tasting sweet mango or sour lemon?",
+          "options": [
+            "Ears",
+            "Nose",
+            "Tongue",
+            "Hands"
+          ],
+          "correctAnswer": "Tongue",
+          "explanation": "God gave us the tongue to taste different flavours in food.",
+          "commonMisconception": "Confusing the nose (smell) with the tongue (taste)."
+        },
+        {
+          "id": "exp-g3-cre-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "True or False: Psalm 139:14 teaches that each person is fearfully and wonderfully made by God.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Psalm 139:14 praises God because we are fearfully and wonderfully made.",
+          "commonMisconception": "Feeling that some people are less special or not wonderfully made."
+        },
+        {
+          "id": "exp-g3-cre-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "God gave us our _____ to feel whether water is warm or cold through the sense of touch.",
+          "correctAnswer": "skin",
+          "explanation": "Our skin covers our body and gives us the sense of touch.",
+          "commonMisconception": "Thinking only fingers can feel touch instead of the skin all over the body."
+        },
+        {
+          "id": "exp-g3-cre-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "How many special senses did God give our bodies to enjoy His creation? (Write a number)",
+          "correctAnswer": "5",
+          "explanation": "God gave us 5 senses: sight, hearing, smell, taste, and touch.",
+          "commonMisconception": "Forgetting one of the senses, such as touch or smell, and saying 4."
+        },
+        {
+          "id": "exp-g3-cre-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "Match each body part on the left with the God-given sense on the right.",
+          "matchingPairs": [
+            {
+              "left": "Eyes",
+              "right": "Sense of sight"
+            },
+            {
+              "left": "Ears",
+              "right": "Sense of hearing"
+            },
+            {
+              "left": "Nose",
+              "right": "Sense of smell"
+            }
+          ],
+          "correctAnswer": "Eyes -> Sense of sight; Ears -> Sense of hearing; Nose -> Sense of smell",
+          "explanation": "Eyes let us see, ears let us hear, and the nose lets us smell.",
+          "commonMisconception": "Mixing up the body organs and their matching senses."
+        },
+        {
+          "id": "exp-g3-cre-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "Kiprop is tempted to put a small stick inside his ear to scratch an itch. Why should he NOT do this?",
+          "options": [
+            "It can damage his eardrum and harm his God-given sense of hearing",
+            "It will turn his ears into a nose",
+            "Because ears are only used for tasting food",
+            "Because sticks only clean eyes, not ears"
+          ],
+          "correctAnswer": "It can damage his eardrum and harm his God-given sense of hearing",
+          "explanation": "Putting sharp objects or sticks in the ear can injure the eardrum. Use a soft damp cloth on the outside only.",
+          "commonMisconception": "Thinking poking inside the ear with sticks or pins is a safe way to clean it."
+        },
+        {
+          "id": "exp-g3-cre-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "How does caring for trees, rivers, and animals around our school relate to thanking God for our bodies?",
+          "options": [
+            "God made both our bodies and nature, and clean air, water, and food keep us healthy",
+            "Because trees and rivers do not need any care from human beings",
+            "Only pastors should care for nature while children stay indoors",
+            "Throwing rubbish in rivers makes our five senses stronger"
+          ],
+          "correctAnswer": "God made both our bodies and nature, and clean air, water, and food keep us healthy",
+          "explanation": "God placed people to care for creation; clean rivers and trees give us safe water, fresh air, and food for our bodies.",
+          "commonMisconception": "Separating care for our own bodies from care for God's creation around us."
+        },
+        {
+          "id": "exp-g3-cre-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "Mwende's classmate has weak eyesight and wears glasses. How should Mwende treat her classmate as someone made in God's image?",
+          "options": [
+            "Show kindness, respect her, and invite her to sit near the chalkboard",
+            "Laugh at her glasses during break time",
+            "Hide her glasses so she cannot read",
+            "Refuse to share storybooks with her"
+          ],
+          "correctAnswer": "Show kindness, respect her, and invite her to sit near the chalkboard",
+          "explanation": "Every person is made in God's image and deserves love, respect, and helpfulness.",
+          "commonMisconception": "Teasing others for wearing glasses or having different abilities."
+        },
+        {
+          "id": "exp-g3-cre-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u1-01",
+          "prompt": "After playing football on a dusty field in Eldoret, your Grade 3 team is ready for lunch. What is the best way to honour God by caring for your body?",
+          "options": [
+            "Wash your hands with soap and clean water before eating your healthy lunch",
+            "Eat straight away with muddy hands so you save time",
+            "Skip drinking water for the whole day",
+            "Rub dusty hands near your eyes before washing"
+          ],
+          "correctAnswer": "Wash your hands with soap and clean water before eating your healthy lunch",
+          "explanation": "Washing hands with soap and clean water keeps germs away and protects the wonderful body God gave you.",
+          "commonMisconception": "Thinking dirty hands do not matter if food looks clean."
+        }
+      ]
+    }
+  ]
+}

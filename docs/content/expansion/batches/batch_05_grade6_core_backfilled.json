@@ -1,0 +1,1143 @@
+{
+  "batchId": "batch_05_grade6_core_backfilled",
+  "batchTitle": "Batch 5: Grade 6 Core Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T08:00:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u2",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u2",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers, Operations, and Number Theory",
+      "subStrandCode": "substrand-g6-math-u2",
+      "subStrand": "Multi-digit Operations & Order of Operations (BODMAS)",
+      "learningOutcome": "Perform multi-digit operations accurately and evaluate combined numerical expressions using the BODMAS order of operations in everyday Kenyan contexts.",
+      "title": "Multi-Digit Operations and Order of Operations (BODMAS)",
+      "introduction": "Whether you are totalling school supplies, calculating water collected in tanks, or checking change at a local shop, you often need to combine more than one operation in a single calculation. Without a shared rule for which operation comes first, two people solving the same expression could get different answers. In this lesson, you will master multi-digit arithmetic and apply the BODMAS order of operations accurately.",
+      "explanation": "When a mathematical expression contains more than one operation, we follow the BODMAS rule so everyone arrives at the same correct answer: Brackets first (B), Orders/powers (O), Division and Multiplication (D and M) worked from left to right, and finally Addition and Subtraction (A and S) worked from left to right. Notice that Division does not always beat Multiplication—whichever appears first on the left is solved first—and the same left-to-right rule applies between Addition and Subtraction. When brackets are present, always compute the value inside the brackets before multiplying, dividing, adding, or subtracting outside them. For multi-digit multiplication and division inside an expression, align place values carefully and estimate first to check whether your final answer is reasonable.",
+      "workedExamples": [
+        {
+          "problem": "Evaluate 100 - 3 × (8 + 4) using BODMAS.",
+          "steps": [
+            "Start with Brackets (B): add inside the parentheses first, 8 + 4 = 12.",
+            "Rewrite the expression: 100 - 3 × 12.",
+            "Next perform Multiplication (M) before Subtraction: 3 × 12 = 36.",
+            "Finally subtract from left to right: 100 - 36 = 64."
+          ],
+          "answer": "64"
+        },
+        {
+          "problem": "A trader in Nakuru buys 4 crates of soda at KES 450 per crate and 2 boxes of biscuits at KES 600 per box. She pays with KES 3,500. Write one BODMAS expression for her change and solve it.",
+          "steps": [
+            "Set up the expression with brackets around the total purchase cost: 3,500 - (4 × 450 + 2 × 600).",
+            "Inside the brackets, multiply first: 4 × 450 = 1,800 and 2 × 600 = 1,200.",
+            "Finish inside the brackets by adding: 1,800 + 1,200 = 3,000.",
+            "Subtract from the money paid: 3,500 - 3,000 = KES 500."
+          ],
+          "answer": "KES 500"
+        }
+      ],
+      "kenyanContext": "Across Kenya, cooperative societies in Kericho, Murang'a, and Meru use combined arithmetic daily to calculate total tea or coffee deliveries minus transport and sack deductions. Similarly, school bursars and M-Pesa agents rely on correct order of operations when multiplying unit fees by learner counts and subtracting discounts or deposits.",
+      "guidedPractice": {
+        "title": "Step-by-Step BODMAS Relay",
+        "instructions": "Work in pairs. One partner circles the operation that must be done first according to BODMAS, and the other evaluates that step, passing the book back and forth until solved: (a) 24 + 6 × 5, (b) (24 + 6) × 5, and (c) 84 ÷ (3 + 4) + 18.",
+        "expectedOutcome": "Learners correctly distinguish expressions with and without brackets, arriving at 54, 150, and 30 respectively."
+      },
+      "independentPractice": {
+        "title": "Market Receipt Check",
+        "instructions": "Independently evaluate: (a) 64 ÷ 8 + 9 × 3, (b) 250 - 4 × (15 + 10), and (c) write and solve a single BODMAS expression for buying 3 packets of maize flour at KES 185 each and 2 litres of cooking oil at KES 310 each from KES 1,500.",
+        "expectedOutcome": "Learners compute 35, 150, and KES 325 change with every intermediate step clearly shown."
+      },
+      "keyTakeaways": [
+        "BODMAS sets a universal order: Brackets, Orders, Division/Multiplication (left to right), Addition/Subtraction (left to right).",
+        "Brackets always override outside operations; changing bracket placement changes the value of an expression.",
+        "Grouping multi-step real-life expenses inside brackets prevents subtracting partial costs incorrectly."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U2-LO1",
+          "prompt": "Evaluate 12 + 4 × 5 using the correct BODMAS order of operations.",
+          "options": [
+            "32",
+            "80",
+            "21",
+            "28"
+          ],
+          "correctAnswer": "32",
+          "explanation": "By BODMAS, multiplication comes before addition: 4 × 5 = 20, then 12 + 20 = 32.",
+          "commonMisconception": "Working strictly from left to right without BODMAS by adding 12 + 4 = 16 first and multiplying by 5 to get 80."
+        },
+        {
+          "id": "exp-g6-math-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U2-LO1",
+          "prompt": "What is the value of (12 + 4) × 5?",
+          "options": [
+            "80",
+            "32",
+            "64",
+            "21"
+          ],
+          "correctAnswer": "80",
+          "explanation": "Brackets are solved first: 12 + 4 = 16. Then multiply by 5: 16 × 5 = 80.",
+          "commonMisconception": "Ignoring the brackets and multiplying 4 × 5 first, which incorrectly gives 32."
+        },
+        {
+          "id": "exp-g6-math-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U2-LO1",
+          "prompt": "True or False: In the BODMAS rule, multiplication and division are performed before addition and subtraction.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. After brackets and orders, division and multiplication are always completed from left to right before addition and subtraction.",
+          "commonMisconception": "Thinking every expression should simply be solved from left to right regardless of the operation."
+        },
+        {
+          "id": "exp-g6-math-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U2-LO1",
+          "prompt": "Apply BODMAS step by step to complete the equation: 48 ÷ 6 + 7 × 2 = ____.",
+          "correctAnswer": "22",
+          "explanation": "Divide and multiply first: 48 ÷ 6 = 8 and 7 × 2 = 14. Then add: 8 + 14 = 22.",
+          "commonMisconception": "Adding 6 + 7 before dividing and multiplying, or computing (8 + 7) × 2 = 30."
+        },
+        {
+          "id": "exp-g6-math-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U2-LO1",
+          "prompt": "Work out the expression 100 - 3 × (8 + 4) carefully using BODMAS and write the final number.",
+          "correctAnswer": "64",
+          "explanation": "First solve the brackets: 8 + 4 = 12. Next multiply: 3 × 12 = 36. Finally subtract: 100 - 36 = 64.",
+          "commonMisconception": "Subtracting 100 - 3 = 97 before multiplying by (8 + 4)."
+        },
+        {
+          "id": "exp-g6-math-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U2-LO1",
+          "prompt": "Match each BODMAS group on the left with the correct rule on the right.",
+          "matchingPairs": [
+            {
+              "left": "Brackets",
+              "right": "First in BODMAS"
+            },
+            {
+              "left": "Division/Multiplication",
+              "right": "Before Addition"
+            },
+            {
+              "left": "Addition/Subtraction",
+              "right": "Left to Right"
+            }
+          ],
+          "correctAnswer": "Brackets -> First in BODMAS; Division/Multiplication -> Before Addition; Addition/Subtraction -> Left to Right",
+          "explanation": "In BODMAS, Brackets are evaluated first, Division and Multiplication come before Addition and Subtraction, and Addition and Subtraction are worked from left to right.",
+          "commonMisconception": "Believing Addition always comes before Subtraction even when Subtraction appears on the left."
+        },
+        {
+          "id": "exp-g6-math-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U2-LO2",
+          "prompt": "Amina goes to a Kisumu bookshop with a KES 500 note. She buys 4 exercise books at KES 45 each and 2 geometry sets at KES 60 each. How much change does she receive?",
+          "options": [
+            "KES 200",
+            "KES 300",
+            "KES 395",
+            "KES 180"
+          ],
+          "correctAnswer": "KES 200",
+          "explanation": "Total spent = 4 × 45 + 2 × 60 = 180 + 120 = KES 300. Change = 500 - 300 = KES 200.",
+          "commonMisconception": "Reporting the total cost (KES 300) instead of subtracting it from KES 500 to find the change."
+        },
+        {
+          "id": "exp-g6-math-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U2-LO2",
+          "prompt": "A Grade 6 learner solves 72 ÷ (4 + 5) + 11. Which answer correctly follows the order of operations?",
+          "options": [
+            "19",
+            "34",
+            "29",
+            "17"
+          ],
+          "correctAnswer": "19",
+          "explanation": "Brackets first: 4 + 5 = 9. Divide next: 72 ÷ 9 = 8. Add last: 8 + 11 = 19.",
+          "commonMisconception": "Dividing 72 ÷ 4 = 18 first and then adding 5 + 11 to get 34."
+        },
+        {
+          "id": "exp-g6-math-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U2-LO2",
+          "prompt": "During the rainy season in Eldoret, a school collects 24 litres of water per hour from the hall roof and 16 litres per hour from the library roof. How many litres are collected in total over 6 hours, represented by (24 + 16) × 6?",
+          "options": [
+            "240 litres",
+            "120 litres",
+            "160 litres",
+            "46 litres"
+          ],
+          "correctAnswer": "240 litres",
+          "explanation": "Add the two hourly rates inside the brackets first: 24 + 16 = 40 litres per hour. Then multiply by 6 hours: 40 × 6 = 240 litres.",
+          "commonMisconception": "Multiplying only 16 × 6 = 96 and adding 24 to get 120 litres instead of multiplying the sum of both roofs."
+        },
+        {
+          "id": "exp-g6-math-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U2-LO2",
+          "prompt": "Five Grade 6 scouts each contribute KES 120 for bus fare and KES 80 for lunch for a tree-planting trip. After receiving a KES 150 group discount on the trip bill, how much do they spend in total, given by (120 + 80) × 5 - 150?",
+          "options": [
+            "KES 850",
+            "KES 370",
+            "KES 1,000",
+            "KES 250"
+          ],
+          "correctAnswer": "KES 850",
+          "explanation": "Brackets first: 120 + 80 = KES 200 per scout. Multiply by 5 scouts: 200 × 5 = KES 1,000. Subtract the KES 150 discount: 1,000 - 150 = KES 850.",
+          "commonMisconception": "Forgetting brackets and calculating 120 + (80 × 5) - 150 = KES 370, or forgetting to subtract the KES 150 discount."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u2",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u2",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Reading and Comprehension",
+      "subStrandCode": "substrand-g6-eng-u2",
+      "subStrand": "Environmental Conservation, Tree Growing & Conditional Sentences",
+      "learningOutcome": "Read and comprehend passages on environmental conservation and tree growing, build ecology vocabulary using prefixes and suffixes, and construct accurate Type 1 and Type 2 conditional sentences.",
+      "title": "Protecting Our Forests: Conservation Vocabulary and Conditional Sentences",
+      "introduction": "Forests are the lungs and water towers of our country. When we read articles about protecting Kenya's trees and rivers, writers often explain cause and effect—what will happen if we act, or what would happen if we imagined a different choice. In this lesson, you will explore environmental conservation texts, decode word parts (prefixes and suffixes), and master Conditional Sentences Type 1 and Type 2.",
+      "explanation": "Persuasive conservation texts use vivid ecological vocabulary such as deforestation, reforestation, biodiversity, watershed, and soil erosion. Notice how prefixes and suffixes change word meanings: the prefix 'de-' means removing (deforestation = clearing forests), 're-' means doing again (reforestation = planting trees again), and the suffix '-ation' turns a verb into a noun (conserve -> conservation). To express possibilities and consequences in environmental writing, we use conditional sentences made of an 'if-clause' (condition) and a 'main clause' (result). Conditional Type 1 describes a real, likely future situation using 'If + present simple, ... will + base verb' (Example: 'If our school plants 200 seedlings, the compound will stay cool'). Conditional Type 2 describes an imaginary or unlikely situation using 'If + past simple, ... would + base verb' (Example: 'If every river dried up, farmers would struggle to grow food'). Always place a comma after the if-clause when it comes first.",
+      "workedExamples": [
+        {
+          "problem": "Identify whether the sentence is Conditional Type 1 or Type 2, and explain the verb tenses used: 'If communities protect the Mau Forest, downstream rivers will continue flowing steadily.'",
+          "steps": [
+            "Look at the if-clause: 'If communities protect the Mau Forest' uses the present simple verb 'protect'.",
+            "Look at the main clause: 'downstream rivers will continue' uses 'will + base verb'.",
+            "Because it uses present simple + will, it describes a real, achievable outcome, so it is Conditional Type 1."
+          ],
+          "answer": "Conditional Type 1 (If + present simple 'protect', ... 'will continue')."
+        },
+        {
+          "problem": "Complete this Type 2 conditional sentence using the verb in brackets: 'If illegal loggers ____ (stop) cutting indigenous trees tomorrow, wildlife habitats would recover faster.'",
+          "steps": [
+            "Check the main clause: 'would recover' signals a Conditional Type 2 (hypothetical) sentence.",
+            "In Type 2, the if-clause requires the past simple form of the verb.",
+            "The past simple of 'stop' is 'stopped'."
+          ],
+          "answer": "stopped"
+        }
+      ],
+      "kenyanContext": "Kenya's five major water towers—including the Mau Forest Complex, Mount Kenya, the Aberdares, Mount Elgon, and Cherangani Hills—supply water to millions of citizens and hydro-electric dams. Inspired by Nobel Peace Prize laureate Prof. Wangari Maathai and the Green Belt Movement, Kenyan schools join national tree-growing campaigns each rainy season to plant indigenous species like croton, elgon teak, and acacia.",
+      "guidedPractice": {
+        "title": "Cause-and-Effect Tree Pledge",
+        "instructions": "Read a short paragraph about the Green Belt Movement with your partner. Underline three words with prefixes or suffixes (such as reforestation, conservation, or unsustainable), define them, and write one Type 1 sentence and one Type 2 sentence about your school's environment.",
+        "expectedOutcome": "Learners accurately break down ecological words by prefix/suffix and construct grammatically sound Type 1 and Type 2 sentences."
+      },
+      "independentPractice": {
+        "title": "Conservation Editorial Paragraph",
+        "instructions": "Write a 5-sentence persuasive paragraph urging your county youth club to protect local riverbanks. Include the words 'reforestation' and 'watershed', plus at least one Type 1 conditional and one Type 2 conditional sentence.",
+        "expectedOutcome": "Learners produce a coherent paragraph using accurate ecological terms and correctly punctuated conditional clauses."
+      },
+      "keyTakeaways": [
+        "Prefixes like 'de-' and 're-' and suffixes like '-ation' unlock the meaning of unfamiliar environmental terms.",
+        "Conditional Type 1 (If + present simple, will + verb) expresses real, probable future results.",
+        "Conditional Type 2 (If + past simple, would + verb) expresses imaginary or unlikely situations."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U2-LO1",
+          "prompt": "Which word formed with the prefix 're-' means planting trees again in an area where forests were cleared?",
+          "options": [
+            "Reforestation",
+            "Deforestation",
+            "Erosion",
+            "Evaporation"
+          ],
+          "correctAnswer": "Reforestation",
+          "explanation": "The prefix 're-' means 'again', so reforestation means restoring or planting forest trees again.",
+          "commonMisconception": "Confusing 'reforestation' (replanting) with 'deforestation' (cutting down forests)."
+        },
+        {
+          "id": "exp-g6-eng-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U2-LO2",
+          "prompt": "Choose the verb form that correctly completes this Type 1 conditional sentence: 'If our class waters the seedlings every morning, they ____ quickly.'",
+          "options": [
+            "will grow",
+            "would grew",
+            "grew",
+            "had grown"
+          ],
+          "correctAnswer": "will grow",
+          "explanation": "Type 1 conditionals pair 'If + present simple' ('waters') with 'will + base verb' ('will grow') for a likely future result.",
+          "commonMisconception": "Mixing Type 1 and Type 2 forms by using 'would' or past tense after a present-simple if-clause."
+        },
+        {
+          "id": "exp-g6-eng-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U2-LO2",
+          "prompt": "True or False: In a Conditional Type 2 sentence, we use 'If + past simple' in the condition clause and 'would + base verb' in the main clause.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Conditional Type 2 expresses hypothetical situations using past simple in the if-clause and 'would + base verb' in the result clause.",
+          "commonMisconception": "Thinking Type 2 uses the future tense 'will' in the if-clause."
+        },
+        {
+          "id": "exp-g6-eng-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U2-LO2",
+          "prompt": "Complete this Type 2 conditional sentence with one word: 'If I ____ the Environment Club chairperson, I would start a tree nursery at school.'",
+          "correctAnswer": "were",
+          "explanation": "In formal Type 2 conditionals, 'were' is used with 'I' in the hypothetical if-clause ('If I were...').",
+          "commonMisconception": "Using present tense 'am' in a hypothetical 'would' sentence."
+        },
+        {
+          "id": "exp-g6-eng-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U2-LO1",
+          "prompt": "Write the noun form of the verb 'conserve' by adding a suffix, as used in the phrase 'wildlife ____'.",
+          "correctAnswer": "conservation",
+          "explanation": "Adding the suffix '-ation' to 'conserve' (dropping the final silent 'e') forms the noun 'conservation'.",
+          "commonMisconception": "Keeping the silent 'e' ('conserveation') or using the adjective 'conservative'."
+        },
+        {
+          "id": "exp-g6-eng-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U2-LO1",
+          "prompt": "Match each environmental term on the left with its correct meaning on the right.",
+          "matchingPairs": [
+            {
+              "left": "Watershed",
+              "right": "Area draining into a river"
+            },
+            {
+              "left": "Biodiversity",
+              "right": "Variety of living things"
+            },
+            {
+              "left": "Deforestation",
+              "right": "Large-scale clearing of trees"
+            }
+          ],
+          "correctAnswer": "Watershed -> Area draining into a river; Biodiversity -> Variety of living things; Deforestation -> Large-scale clearing of trees",
+          "explanation": "A watershed is the land area feeding water to a river or lake, biodiversity is the variety of plants and animals, and deforestation is clearing forest cover.",
+          "commonMisconception": "Confusing 'watershed' with a storage building rather than a natural river catchment area."
+        },
+        {
+          "id": "exp-g6-eng-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U2-LO2",
+          "prompt": "Read the passage excerpt: 'Wangari Maathai encouraged rural women to plant seedlings because tree roots bind topsoil together and slow rainwater.' According to the excerpt, why do trees reduce soil erosion?",
+          "options": [
+            "Their roots hold the soil in place and slow down flowing rainwater.",
+            "Their leaves absorb all sunlight so grass cannot grow underneath.",
+            "They prevent rain clouds from forming over farmlands.",
+            "They turn clay soil into dry sand during storms."
+          ],
+          "correctAnswer": "Their roots hold the soil in place and slow down flowing rainwater.",
+          "explanation": "The passage directly states that tree roots bind topsoil together and slow rainwater, which prevents soil from being washed away.",
+          "commonMisconception": "Choosing a detail not supported by the passage instead of using textual evidence."
+        },
+        {
+          "id": "exp-g6-eng-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U2-LO2",
+          "prompt": "Which sentence below is grammatically correct and properly punctuated as a Conditional Type 2 sentence?",
+          "options": [
+            "If we lost the Mau Forest, many Kenyan rivers would dry up.",
+            "If we will lose the Mau Forest, many Kenyan rivers would dry up.",
+            "If we lose the Mau Forest, many Kenyan rivers would dry up.",
+            "If we lost the Mau Forest many Kenyan rivers will dry up."
+          ],
+          "correctAnswer": "If we lost the Mau Forest, many Kenyan rivers would dry up.",
+          "explanation": "Type 2 requires past simple ('lost') in the if-clause, a comma after the leading if-clause, and 'would + base verb' ('would dry') in the main clause.",
+          "commonMisconception": "Combining present or future tense in the if-clause with 'would' in the result clause."
+        },
+        {
+          "id": "exp-g6-eng-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U2-LO1",
+          "prompt": "Read the notice: 'Due to prolonged drought, the county forestry office urges residents to adopt agroforestry—growing crops alongside useful trees.' What does the word 'agroforestry' mean in this notice?",
+          "options": [
+            "Integrating trees and agricultural crops on the same piece of land",
+            "Replacing all farm crops with concrete buildings",
+            "Burning tree stumps before planting maize seeds",
+            "Importing timber exclusively from neighbouring countries"
+          ],
+          "correctAnswer": "Integrating trees and agricultural crops on the same piece of land",
+          "explanation": "The dash introduces a context clue defining agroforestry as 'growing crops alongside useful trees'.",
+          "commonMisconception": "Guessing from 'forest' alone that farmers must abandon crop farming completely."
+        },
+        {
+          "id": "exp-g6-eng-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U2-LO2",
+          "prompt": "Your school is preparing a realistic action plan for next month's rainy season. Which Type 1 conditional pledge best fits a real, achievable plan?",
+          "options": [
+            "If every Grade 6 learner brings one indigenous seedling next Friday, we will plant a 45-tree windbreak.",
+            "If every Grade 6 learner brought one indigenous seedling next Friday, we will plant a 45-tree windbreak.",
+            "If every Grade 6 learner will bring one indigenous seedling next Friday, we plant a 45-tree windbreak.",
+            "If every Grade 6 learner brings one indigenous seedling next Friday, we would planted a 45-tree windbreak."
+          ],
+          "correctAnswer": "If every Grade 6 learner brings one indigenous seedling next Friday, we will plant a 45-tree windbreak.",
+          "explanation": "A realistic future plan uses Conditional Type 1: present simple in the if-clause ('brings') and 'will + base verb' ('will plant') in the main clause.",
+          "commonMisconception": "Placing 'will' inside the if-clause ('If ... will bring'), which is ungrammatical in standard English conditionals."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u2",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u2",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Kusoma na Ufahamu",
+      "subStrandCode": "substrand-g6-kisw-u2",
+      "subStrand": "Uhifadhi wa Mazingira, Misitu ya Mau & Ngeli za U-I, U-YA, YA-YA na I-ZI",
+      "learningOutcome": "Kusoma na kufahamu makala kuhusu uhifadhi wa misitu ya Mau na vyanzo vya maji, na kutumia upatanisho sahihi wa ngeli za U-I, U-YA, YA-YA na I-ZI.",
+      "title": "Uhifadhi wa Misitu ya Mau na Upatanisho wa Ngeli (U-I, U-YA, YA-YA, I-ZI)",
+      "introduction": "Misitu yetu kama vile Msitu wa Mau na Mlima Kenya ndiyo vyanzo vikuu vya mito mingi nchini Kenya. Tunaposoma makala ya mazingira kwa Kiswahili sanifu, tunahitaji kuelewa msamiati wa ikolojia na kuhakikisha nomino na vitenzi vinakubaliana kisarufi. Katika somo hili, utachunguza umuhimu wa kuhifadhi mazingira na kutawala ngeli za U-I, U-YA, YA-YA na I-ZI.",
+      "explanation": "Uhifadhi wa mazingira unahusisha kulinda misitu, chemchemi za maji, na udongo dhidi ya ukataji miti kiholela na mmomonyoko. Ili kuandika na kuzungumza Kiswahili fasaha kuhusu mazingira, lazima tuzingatie upatanisho wa kisarufi wa ngeli nne muhimu. Kwanza, ngeli ya U-I hujumuisha majina ya miti na vitu vingi vinavyoanza kwa m- katika umoja na mi- katika wingi (mfano: mti umepandwa -> miti imepandwa; mto unatiririka -> mito inatiririka). Pili, ngeli ya U-YA hujumuisha nomino zinazoanza kwa u- katika umoja na ma- katika wingi (mfano: uamuzi umetolewa -> maamuzi yametolewa; ugonjwa umeenea -> magonjwa yameenea). Tatu, ngeli ya YA-YA hubeba viowevu na nomino zisizo na umoja (mfano: maji safi yanahifadhiwa; mazingira yatunzwe). Nne, ngeli ya I-ZI hutumiwa kwa nomino nyingi zinazofanana umoja na wingi (mfano: chemchemi imehifadhiwa -> chemchemi zimehifadhiwa; mbegu imepandwa -> mbegu zimepandwa).",
+      "workedExamples": [
+        {
+          "problem": "Badilisha sentensi ifuatayo katika wingi kwa kuzingatia ngeli ya U-I: 'Mti wa mkuyu uliopandwa karibu na mto unazuia mmomonyoko.'",
+          "steps": [
+            "Tambua nomino za ngeli ya U-I: 'mti' (umoja) inakuwa 'miti' (wingi), 'mkuyu' inakuwa 'mikuyu', na 'mto' inakuwa 'mito'.",
+            "Badilisha viambishi awali vya U-I kutoka 'u-' kwenda 'i-': 'uliopandwa' inakuwa 'iliyopandwa', na 'unazuia' inakuwa 'inazuia'.",
+            "Soma sentensi kamili: 'Miti ya mikuyu iliyopandwa karibu na mito inazuia mmomonyoko.'"
+          ],
+          "answer": "Miti ya mikuyu iliyopandwa karibu na mito inazuia mmomonyoko."
+        },
+        {
+          "problem": "Chagua kiambishi sahihi cha ngeli ya YA-YA na I-ZI kukamilisha sentensi: 'Maji ya Mto Mara ___natiririka vyema kwa sababu chemchemi nyingi ___mehifadhiwa.'",
+          "steps": [
+            "Angalia nomino ya kwanza: 'maji' iko katika ngeli ya YA-YA, hivyo kiambishi chake ni 'ya-' -> 'yanatiririka'.",
+            "Angalia nomino ya pili: 'chemchemi nyingi' iko katika wingi wa ngeli ya I-ZI, hivyo kiambishi chake ni 'zi-' -> 'zimehifadhiwa'.",
+            "Unganisha sentensi sahihi."
+          ],
+          "answer": "yanatiririka ... zimehifadhiwa"
+        }
+      ],
+      "kenyanContext": "Msitu wa Mau ni mnara mkubwa zaidi wa maji nchini Kenya na huchangia mito muhimu kama Mto Mara, Mto Sondu Miriu na Mto Njoro inayotegemewa na wakulima, wanyamapori wa Maasai Mara, na mitambo ya umeme. Wanafunzi wa shule za msingi za Kenya hushiriki katika kampeni za upanzi wa miti za klabu za mazingira ili kulinda chemchemi hizi muhimu.",
+      "guidedPractice": {
+        "title": "Uchambuzi wa Ngeli za Mazingira",
+        "instructions": "Fanyeni kazi wawiliwawili darasani. Pangenisha nomino zifuatazo katika jedwali la ngeli za U-I, U-YA, YA-YA na I-ZI, kisha mtunge sentensi moja kwa kila nomino: msitu, maji, chemchemi, uharibifu, mazingira, mto.",
+        "expectedOutcome": "Wanafunzi wanaweka msitu na mto katika U-I, uharibifu katika U-YA, maji na mazingira katika YA-YA, na chemchemi katika I-ZI wakitumia viambishi sahihi."
+      },
+      "independentPractice": {
+        "title": "Barua ya Kuhifadhi Msitu wa Mau",
+        "instructions": "Andika aya fupi ya sentensi tano ukihimiza jamii yenu kuhifadhi misitu na mito. Tumia angalau nomino moja kutoka kila moja ya ngeli nne za U-I, U-YA, YA-YA na I-ZI ukiwa na upatanisho sahihi wa vitenzi.",
+        "expectedOutcome": "Mwanafunzi anaandika aya sanifu inayoonyesha ufahamu wa uhifadhi wa mazingira na upatanisho sahihi wa ngeli zote nne."
+      },
+      "keyTakeaways": [
+        "Misitu kama Msitu wa Mau ni vyanzo muhimu vya mito, mvua na uhai wa wanyamapori na binadamu.",
+        "Ngeli ya U-I hutumia u- (umoja) na i- (wingi), ilhali U-YA hutumia u- (umoja) na ya- (wingi).",
+        "Ngeli ya YA-YA hutumia ya- kwa nomino kama maji na mazingira, nayo I-ZI hutumia i- (umoja) na zi- (wingi)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U2-LO1",
+          "prompt": "Ni sentensi ipi iliyoandikwa kwa upatanisho sahihi wa ngeli ya U-I katika wingi?",
+          "options": [
+            "Misitu ya Mau imelindwa na wananchi.",
+            "Misitu ya Mau umelindwa na wananchi.",
+            "Misitu ya Mau yamelindwa na wananchi.",
+            "Misitu ya Mau zimelindwa na wananchi."
+          ],
+          "correctAnswer": "Misitu ya Mau imelindwa na wananchi.",
+          "explanation": "Nomino 'misitu' iko katika wingi wa ngeli ya U-I (msitu – misitu), kwa hivyo kiambishi cha kitenzi ni 'i-' ('imelindwa').",
+          "commonMisconception": "Kutumia kiambishi 'u-' cha umoja au 'ya-' cha wingi wa ngeli nyingine kwenye nomino za mi-."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U2-LO1",
+          "prompt": "Nomino 'mazingira' na 'maji' hupatikana katika ngeli gani ya Kiswahili?",
+          "options": [
+            "Ngeli ya YA-YA",
+            "Ngeli ya U-I",
+            "Ngeli ya I-ZI",
+            "Ngeli ya A-WA"
+          ],
+          "correctAnswer": "Ngeli ya YA-YA",
+          "explanation": "Nomino kama 'maji', 'mazingira', na 'mafuta' hazibadiliki kati ya umoja na wingi na huchukua kiambishi 'ya-' katika ngeli ya YA-YA.",
+          "commonMisconception": "Kudhani 'mazingira' iko katika ngeli ya I-ZI kwa sababu haina umoja wa kuhesabika."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U2-LO2",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Kulinda misitu iliyoko milimani kama Msitu wa Mau husaidia kudumisha mtiririko wa mito mwaka mzima.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Misitu ya milimani hunyonya maji ya mvua kama sifongo na kuyaachilia taratibu kwenye chemchemi na mito hata wakati wa kiangazi.",
+          "commonMisconception": "Kufikiri miti hutumia maji yote ardhini na kusababisha mito kukauka badala ya kulinda vyanzo vya maji."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U2-LO1",
+          "prompt": "Jaza pengo kwa neno sahihi la kiambishi cha ngeli ya U-YA: Maamuzi ya baraza la kijiji ____meleta matumaini mapya ya kupanda miti.",
+          "correctAnswer": "ya",
+          "explanation": "Wingi wa 'uamuzi' (ngeli ya U-YA) ni 'maamuzi', na kiambishi chake cha kitenzi ni 'ya-' -> 'yameleta'.",
+          "commonMisconception": "Kuandika 'u-' (kiambishi cha umoja 'uamuzi') au 'i-' badala ya 'ya-'."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U2-LO2",
+          "prompt": "Andika kisawe au neno moja la Kiswahili linalomaanisha hali ya udongo kusombwa na maji au upepo kwa sababu ya ukosefu wa miti na nyasi.",
+          "correctAnswer": "mmomonyoko",
+          "explanation": "Mmomonyoko wa udongo ni usombaji wa tabaka la juu la udongo unaosababishwa na maji au upepo ardhi inapobaki wazi.",
+          "commonMisconception": "Kutumia neno 'ukame' (ukosefu wa mvua) badala ya 'mmomonyoko' (kusombwa kwa udongo)."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U2-LO1",
+          "prompt": "Oanisha nomino iliyo upande wa kushoto na ngeli yake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Msitu - Misitu",
+              "right": "Ngeli ya U-I"
+            },
+            {
+              "left": "Uamuzi - Maamuzi",
+              "right": "Ngeli ya U-YA"
+            },
+            {
+              "left": "Chemchemi - Chemchemi",
+              "right": "Ngeli ya I-ZI"
+            }
+          ],
+          "correctAnswer": "Msitu - Misitu -> Ngeli ya U-I; Uamuzi - Maamuzi -> Ngeli ya U-YA; Chemchemi - Chemchemi -> Ngeli ya I-ZI",
+          "explanation": "'Msitu/misitu' huchukua u-/i- (U-I), 'uamuzi/maamuzi' huchukua u-/ya- (U-YA), na 'chemchemi' huchukua i-/zi- (I-ZI).",
+          "commonMisconception": "Kuchanganya ngeli ya U-I na ngeli ya U-YA kwa sababu zote mbili zinaanza kwa 'u-' katika kiambishi cha umoja."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U2-LO1",
+          "prompt": "Soma kifungu kifuatacho: 'Chemchemi zote katika bonde la Mau zikilindwa, mito ya mkoa wetu itaendelea kuwa na maji safi.' Ni sentensi ipi inayoakisi maana ya kifungu hiki kwa usahihi?",
+          "options": [
+            "Kulinda chemchemi za Mau kutahakikisha mito inabaki na maji safi.",
+            "Mito itakauka hata kama chemchemi zote za Mau zitalindwa.",
+            "Maji safi hayategemei kabisa hali ya chemchemi za misituni.",
+            "Bonde la Mau lina chemchemi moja tu isiyohitaji ulinzi."
+          ],
+          "correctAnswer": "Kulinda chemchemi za Mau kutahakikisha mito inabaki na maji safi.",
+          "explanation": "Kifungu kinaonyesha uhusiano wa moja kwa moja wa sababu na matokeo kati ya kulinda chemchemi na kudumisha maji safi mitoni.",
+          "commonMisconception": "Kuchagua maelezo yanayokanusha uhusiano wa wazi uliotajwa katika kifungu."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U2-LO1",
+          "prompt": "Ni sentensi ipi iliyo sahihi kisarufi katika ngeli ya I-ZI ikiwa katika wingi?",
+          "options": [
+            "Mbegu za mti wa mkuyu zimeota baada ya mvua kunyesha.",
+            "Mbegu za mti wa mkuyu imeota baada ya mvua kunyesha.",
+            "Mbegu ya mti wa mkuyu zimeota baada ya mvua kunyesha.",
+            "Mbegu za mti wa mkuyu yameota baada ya mvua kunyesha."
+          ],
+          "correctAnswer": "Mbegu za mti wa mkuyu zimeota baada ya mvua kunyesha.",
+          "explanation": "Katika wingi wa ngeli ya I-ZI, kihusishi ni 'za' na kiambishi cha kitenzi ni 'zi-' ('Mbegu za ... zimeota').",
+          "commonMisconception": "Kutumia kihusishi 'ya' pamoja na kitenzi 'zimeota' au 'imeota' katika wingi wa I-ZI."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U2-LO2",
+          "prompt": "Soma taarifa hii: 'Kwa miaka mingi, ukataji wa miti ya kiasili ulisababisha mto kupungua, lakini baada ya jamii kuanzisha kitalu cha miche na kupanda miti kando ya kingo, kiwango cha maji kimeanza kuongezeka.' Ni uamuzi upi wa kisayansi na kimazingira unaothibitishwa na taarifa hii?",
+          "options": [
+            "Upandaji wa miti kando ya kingo za mto husaidia kurejesha na kuongeza maji.",
+            "Kukata miti ya kiasili huongeza kiwango cha maji katika mito.",
+            "Vitalu vya miche hukausha mito haraka kuliko ukataji wa miti.",
+            "Jamii haiwezi kubadilisha hali ya mto hata ikipanda miti."
+          ],
+          "correctAnswer": "Upandaji wa miti kando ya kingo za mto husaidia kurejesha na kuongeza maji.",
+          "explanation": "Taarifa inaonyesha kuwa baada ya kupanda miti kutoka kwenye kitalu, maji mtoni yalianza kuongezeka tena.",
+          "commonMisconception": "Kuchanganya athari za ukataji miti na matokeo ya juhudi za upandaji miti."
+        },
+        {
+          "id": "exp-g6-kisw-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U2-LO1",
+          "prompt": "Klabu ya Mazingira shuleni kwenu inaandika bango la Kiswahili sanifu lenye maneno ya ngeli ya YA-YA na U-I. Ni bango lipi lililo sahihi kabisa kisarufi?",
+          "options": [
+            "Mazingira yetu yatunzwe, nayo mito yetu iachwe itiririke kwa uhuru.",
+            "Mazingira zetu zitunzwe, nayo mito yetu uachwe utiririke kwa uhuru.",
+            "Mazingira letu litunzwe, nayo mito zetu ziachwe zitiririke kwa uhuru.",
+            "Mazingira yetu itunzwe, nayo mito yetu yaachwe yatiririke kwa uhuru."
+          ],
+          "correctAnswer": "Mazingira yetu yatunzwe, nayo mito yetu iachwe itiririke kwa uhuru.",
+          "explanation": "'Mazingira' (ngeli ya YA-YA) huchukua 'yetu' na 'yatunzwe'; 'mito' (wingi wa ngeli ya U-I) huchukua 'yetu', 'iachwe', na 'itiririke'.",
+          "commonMisconception": "Kuchanganya viambishi vya YA-YA ('ya-') na U-I wingi ('i-') katika sentensi moja."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u1",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u1",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things and Environment",
+      "subStrandCode": "substrand-g6-sci-u1",
+      "subStrand": "Classification of Living Things: Vertebrates and Invertebrates",
+      "learningOutcome": "Classify animals into vertebrates and invertebrates based on the presence of a backbone, compare the five vertebrate classes and key invertebrate groups, and explain their ecological roles in Kenya.",
+      "title": "Vertebrates and Invertebrates: Classifying Animals in Kenya",
+      "introduction": "Kenya's ecosystems—from the Indian Ocean coral reefs at Watamu to Lake Victoria and the savannahs of Tsavo—teem with millions of animal species. Scientists group animals using shared body features so they can study, protect, and understand them. The biggest dividing line in the animal kingdom is whether an animal has a backbone (vertebral column) or not.",
+      "explanation": "Animals with an internal backbone (vertebral column) are called vertebrates, while animals without a backbone are called invertebrates. Vertebrates are divided into five classes: (1) Mammals are warm-blooded, have hair or fur, give birth to live young, and feed babies with milk (e.g., lion, elephant, bat, dolphin); (2) Birds are warm-blooded, have feathers, beaks, and wings, and lay hard-shelled eggs (e.g., ostrich, weaver bird, crowned crane); (3) Reptiles are cold-blooded, have dry scaly skin, breathe with lungs, and usually lay leathery eggs on land (e.g., Nile crocodile, chameleon, tortoise); (4) Amphibians are cold-blooded, have moist smooth skin, live both in water and on land, and breathe through gills as tadpoles and lungs/skin as adults (e.g., frog, toad, salamander); (5) Fish are cold-blooded, live in water, have scales and fins, and breathe through gills (e.g., tilapia, Nile perch). Invertebrates make up over 95% of all animal species and include insects (3 body parts, 6 legs, e.g., bee, locust), arachnids (2 body parts, 8 legs, e.g., spider, scorpion), crustaceans (hard exoskeleton, jointed legs, e.g., crab, prawn), molluscs (soft body often in a shell, e.g., snail, octopus), and worms (soft segmented or unsegmented bodies, e.g., earthworm).",
+      "workedExamples": [
+        {
+          "problem": "A learner sees a bat flying at dusk and a dolphin swimming in the Indian Ocean near Mombasa. Why are neither of these animals placed in the bird or fish classes?",
+          "steps": [
+            "Check body covering and reproduction of the bat: it has fur, gives birth to live young, and feeds them milk, rather than having feathers and laying eggs.",
+            "Check breathing and reproduction of the dolphin: it breathes air with lungs, is warm-blooded, gives birth to live young, and nurses them with milk, rather than breathing through gills.",
+            "Conclude that both the bat and the dolphin belong to the Mammal class."
+          ],
+          "answer": "Both the bat and the dolphin are mammals because they are warm-blooded, breathe with lungs, give birth to live young, and feed their young with milk."
+        },
+        {
+          "problem": "Compare a housefly and a garden spider using observable body features to place each in the correct invertebrate group.",
+          "steps": [
+            "Count the legs and body sections of the housefly: 6 legs and 3 body parts (head, thorax, abdomen) -> Insect.",
+            "Count the legs and body sections of the spider: 8 legs and 2 body parts (cephalothorax, abdomen) -> Arachnid.",
+            "Note that neither has a backbone, so both are invertebrates."
+          ],
+          "answer": "A housefly is an insect (6 legs, 3 body parts) while a spider is an arachnid (8 legs, 2 body parts)."
+        }
+      ],
+      "kenyanContext": "Kenyan farmers and conservationists rely on both vertebrates and invertebrates every day. Honeybees (insects) pollinate avocado, coffee, and macadamia crops in Murang'a and Kiambu; earthworms aerate farm soils in Western Kenya; tilapia (fish) in Lake Victoria provide vital protein; and reptiles like chameleons and birds like owls control crop pests naturally.",
+      "guidedPractice": {
+        "title": "Schoolyard Dichotomous Sorting",
+        "instructions": "Walk around the school compound with a partner for 10 minutes (observe safely without harming organisms). List 6 animals you see (such as ants, spiders, snails, weaver birds, lizards, or goats). Sort them first into Vertebrates vs. Invertebrates, then name each specific class or group.",
+        "expectedOutcome": "Learners correctly separate animals by backbone presence and justify each classification using at least two observable traits."
+      },
+      "independentPractice": {
+        "title": "Five-Class Comparative Chart",
+        "instructions": "Draw a 5-row table comparing Mammals, Birds, Reptiles, Amphibians, and Fish across four columns: Body Covering, Breathing Organ, Body Temperature (warm/cold-blooded), and One Kenyan Example.",
+        "expectedOutcome": "Learners accurately complete all 20 cells without confusing reptiles and amphibians or aquatic mammals and fish."
+      },
+      "keyTakeaways": [
+        "Vertebrates have an internal backbone; invertebrates lack a backbone.",
+        "The five vertebrate classes are mammals, birds, reptiles, amphibians, and fish, distinguished by body covering, breathing organs, reproduction, and temperature regulation.",
+        "Invertebrates such as insects (6 legs) and arachnids (8 legs) perform essential ecological roles including pollination and soil aeration."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U1-LO1",
+          "prompt": "What main anatomical structure separates all vertebrates from invertebrates?",
+          "options": [
+            "Presence of an internal backbone (vertebral column)",
+            "Ability to fly or swim in water",
+            "Having six jointed legs and antennae",
+            "Living exclusively on dry land"
+          ],
+          "correctAnswer": "Presence of an internal backbone (vertebral column)",
+          "explanation": "Vertebrates possess a backbone made of vertebrae, whereas invertebrates lack a backbone.",
+          "commonMisconception": "Thinking hard outer shells (like a crab's or snail's shell) count as a backbone."
+        },
+        {
+          "id": "exp-g6-sci-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U1-LO1",
+          "prompt": "Which group of vertebrates is cold-blooded, has moist smooth skin without scales, and lives both in water and on land?",
+          "options": [
+            "Amphibians",
+            "Reptiles",
+            "Mammals",
+            "Birds"
+          ],
+          "correctAnswer": "Amphibians",
+          "explanation": "Amphibians such as frogs and toads have moist, smooth skin, are cold-blooded, and begin life in water before living on land.",
+          "commonMisconception": "Confusing amphibians (moist smooth skin) with reptiles (dry scaly skin)."
+        },
+        {
+          "id": "exp-g6-sci-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U1-LO2",
+          "prompt": "True or False: Spiders and scorpions are classified as insects because they have jointed legs and lack a backbone.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Spiders and scorpions have 8 legs and 2 body parts, making them arachnids—not insects, which have 6 legs and 3 body parts.",
+          "commonMisconception": "Calling all small creeping invertebrates 'insects' instead of checking leg count and body segments."
+        },
+        {
+          "id": "exp-g6-sci-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U1-LO1",
+          "prompt": "Fill in the blank: Fish such as tilapia in Lake Victoria take in dissolved oxygen from water using organs called ____.",
+          "correctAnswer": "gills",
+          "explanation": "Fish extract dissolved oxygen from water as it passes over their gills.",
+          "commonMisconception": "Assuming fish breathe with lungs like whales or dolphins."
+        },
+        {
+          "id": "exp-g6-sci-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U1-LO2",
+          "prompt": "Name the invertebrate group to which land snails, slugs, and octopuses belong.",
+          "correctAnswer": "molluscs",
+          "explanation": "Snails, slugs, and octopuses are molluscs—soft-bodied invertebrates that often produce a protective shell.",
+          "commonMisconception": "Placing snails in crustaceans because of their hard shell."
+        },
+        {
+          "id": "exp-g6-sci-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U1-LO1",
+          "prompt": "Match each Kenyan animal on the left with its correct vertebrate class on the right.",
+          "matchingPairs": [
+            {
+              "left": "Nile crocodile",
+              "right": "Reptile"
+            },
+            {
+              "left": "Crowned crane",
+              "right": "Bird"
+            },
+            {
+              "left": "Fruit bat",
+              "right": "Mammal"
+            }
+          ],
+          "correctAnswer": "Nile crocodile -> Reptile; Crowned crane -> Bird; Fruit bat -> Mammal",
+          "explanation": "The Nile crocodile has dry scales (Reptile), the crowned crane has feathers (Bird), and the fruit bat has fur and nurses young with milk (Mammal).",
+          "commonMisconception": "Classifying a fruit bat as a bird simply because it can fly, or a crocodile as an amphibian because it swims in rivers."
+        },
+        {
+          "id": "exp-g6-sci-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U1-LO2",
+          "prompt": "While inspecting a bean farm in Bungoma, a pupil finds an organism with a soft, segmented body, no legs, and no shell, burrowing through damp soil. How should the pupil classify it and what is its benefit to the farm?",
+          "options": [
+            "An earthworm (worm invertebrate) that aerates the soil and mixes organic matter",
+            "An insect larva that eats every bean root in the field",
+            "An amphibian that lays eggs in dry dust",
+            "A reptile that cools the soil with dry scales"
+          ],
+          "correctAnswer": "An earthworm (worm invertebrate) that aerates the soil and mixes organic matter",
+          "explanation": "A soft segmented body without legs belongs to worms (annelids), and earthworms improve drainage, aeration, and fertility in farm soil.",
+          "commonMisconception": "Assuming every organism found in soil is a harmful pest."
+        },
+        {
+          "id": "exp-g6-sci-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U1-LO1",
+          "prompt": "A Grade 6 class observes a leopard tortoise and a marsh frog. Both are cold-blooded and lay eggs, yet they belong to different vertebrate classes. Which pair of observations correctly justifies placing them in different classes?",
+          "options": [
+            "The tortoise has dry scaly skin and lays leathery eggs on land, whereas the frog has moist smooth skin and lays jelly-like eggs in water.",
+            "The tortoise breathes with gills, whereas the frog has feathers and wings.",
+            "The tortoise feeds milk to its young, whereas the frog gives birth to live young.",
+            "The tortoise lacks a backbone, whereas the frog has an internal spine."
+          ],
+          "correctAnswer": "The tortoise has dry scaly skin and lays leathery eggs on land, whereas the frog has moist smooth skin and lays jelly-like eggs in water.",
+          "explanation": "Reptiles (tortoises) have dry, scaly skin and land eggs, while amphibians (frogs) have moist, smooth skin and aquatic jelly-coated eggs.",
+          "commonMisconception": "Thinking cold-blooded animals all belong to one single class."
+        },
+        {
+          "id": "exp-g6-sci-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U1-LO2",
+          "prompt": "A farmer in Kiambu sprays broad-spectrum pesticide heavily across flowering avocado trees during midday. Two weeks later, many flowers fall off without forming fruit, even though no disease is present. Which invertebrate group was most likely harmed?",
+          "options": [
+            "Pollinating insects such as honeybees",
+            "Marine crustaceans such as lobsters",
+            "Freshwater fish such as tilapia",
+            "Shelled molluscs such as pond snails"
+          ],
+          "correctAnswer": "Pollinating insects such as honeybees",
+          "explanation": "Avocado flowers depend on insect pollinators like honeybees; midday pesticide spraying kills foraging bees and prevents pollination.",
+          "commonMisconception": "Assuming pesticides only affect target pests and never harm beneficial pollinating insects."
+        },
+        {
+          "id": "exp-g6-sci-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U1-LO1",
+          "prompt": "At a coastal marine park in Malindi, a ranger shows learners a small crab, a sea turtle, and a humpback whale seen offshore. How should the learners classify these three animals?",
+          "options": [
+            "Crab: crustacean (invertebrate); Sea turtle: reptile (vertebrate); Humpback whale: mammal (vertebrate)",
+            "Crab: mollusc (vertebrate); Sea turtle: amphibian (vertebrate); Humpback whale: fish (vertebrate)",
+            "Crab: arachnid (invertebrate); Sea turtle: fish (vertebrate); Humpback whale: reptile (vertebrate)",
+            "Crab: crustacean (vertebrate); Sea turtle: reptile (invertebrate); Humpback whale: fish (vertebrate)"
+          ],
+          "correctAnswer": "Crab: crustacean (invertebrate); Sea turtle: reptile (vertebrate); Humpback whale: mammal (vertebrate)",
+          "explanation": "A crab has an exoskeleton and no backbone (crustacean invertebrate); a sea turtle has dry scales and a backbone (reptile vertebrate); a whale breathes air, is warm-blooded, and nurses young (mammal vertebrate).",
+          "commonMisconception": "Grouping all ocean-dwelling animals together as fish or invertebrates."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-agri-u2",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-agri-u2",
+      "gradeId": "grade-6",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Conservation of Agricultural Resources",
+      "subStrandCode": "substrand-g6-agri-u2",
+      "subStrand": "Water Harvesting & Soil Moisture Conservation",
+      "learningOutcome": "Design and apply rainwater harvesting and soil moisture conservation methods—including roof catchments, retention ditches, earth basins, sunken beds, and organic mulching—to sustain crops during dry spells.",
+      "title": "Water Harvesting and Soil Moisture Conservation on the Farm",
+      "introduction": "In many parts of Kenya, rain falls heavily during short wet seasons and is followed by weeks or months of dry weather. If rainwater simply rushes away over bare ground as surface runoff, crops suffer once the rains stop and fertile topsoil is washed away. In this lesson, you will learn practical ways farmers harvest water and lock moisture into the soil.",
+      "explanation": "Water harvesting means collecting and storing rainwater so it can be used later for crops, livestock, and household needs. Common methods include roof catchment (collecting rain from iron-sheet roofs via gutters into storage tanks) and surface runoff structures such as retention ditches (deep trenches dug across a slope to trap flowing rainwater and let it soak slowly into the root zone) and earth basins (shallow circular or rectangular depressions built around fruit trees to hold water). Once water enters the soil, farmers protect it through soil moisture conservation. Organic mulching—spreading dry grass, maize stalks, or leaves around crop stems—shades the soil from hot sunlight, reduces evaporation, slows runoff, and adds humus as it rots. Sunken beds are seedbeds dug slightly below the surrounding ground level so rainfall and irrigation water collect inside the bed instead of spilling out, making them ideal for semi-arid areas.",
+      "workedExamples": [
+        {
+          "problem": "A farmer in Machakos plants young mango trees on a gentle slope where rain normally runs off quickly. Which two conservation structures should she combine to keep the trees watered?",
+          "steps": [
+            "To capture water flowing down the slope before it washes away, dig a retention ditch across the slope above the trees.",
+            "Around the base of each mango tree, build a shallow earth basin so any rain or poured water stays right over the roots.",
+            "Add dry grass mulch inside each basin to stop sunlight from evaporating the trapped moisture."
+          ],
+          "answer": "Combine a retention ditch across the slope with earth basins (and organic mulch) around each tree."
+        },
+        {
+          "problem": "Why does a vegetable grower in Kitui choose sunken beds instead of raised beds during dry-season gardening?",
+          "steps": [
+            "Raised beds sit above ground level, so water drains away quickly and sides dry out fast in hot wind.",
+            "Sunken beds are excavated below the surrounding soil surface, forming a shallow rim that holds rainwater and irrigation water inside the bed.",
+            "This keeps moisture near the vegetable roots for a longer period."
+          ],
+          "answer": "Sunken beds trap and hold limited rainwater and irrigation water around plant roots instead of letting it run off."
+        }
+      ],
+      "kenyanContext": "Across semi-arid counties such as Makueni, Kitui, Turkana, and Laikipia, Kenyan farmers and 4-K Clubs in schools use roof-catchment tanks, zai pits, sunken beds, and dry maize-stover mulching to grow vegetables like sukuma wiki, cowpeas, and tomatoes long after the rains end.",
+      "guidedPractice": {
+        "title": "School Garden Moisture Audit",
+        "instructions": "Visit the school garden with your group and inspect one bare plot and one mulched plot. Feel the soil 3 cm below the surface in both plots, record differences in dampness and weed growth, and sketch where a roof gutter or retention ditch could direct runoff into the garden.",
+        "expectedOutcome": "Learners observe cooler, moister soil beneath mulch and propose a sensible runoff-capture layout."
+      },
+      "independentPractice": {
+        "title": "Design a Dryland Kitchen Garden",
+        "instructions": "Draw and label a plan for a small home kitchen garden in a dry county using three techniques: roof catchment, sunken beds, and organic mulching. Write one sentence explaining the role of each technique.",
+        "expectedOutcome": "Learners produce a clear labelled diagram linking collection (roof catchment), retention (sunken beds), and evaporation control (mulching)."
+      },
+      "keyTakeaways": [
+        "Water harvesting captures rainwater via roof catchments, retention ditches, and earth basins before it runs away.",
+        "Organic mulching protects soil from direct sun, cuts evaporation, suppresses weeds, and enriches the soil as it decomposes.",
+        "Sunken beds hold scarce water in dry regions, whereas raised beds are better suited for waterlogged areas."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Agriculture & Nutrition (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-agri-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-agri-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U2-LO1",
+          "prompt": "Which material is best suited for organic mulching around vegetable crops to conserve soil moisture?",
+          "options": [
+            "Dry grass and chopped maize stalks",
+            "Broken glass and plastic bottle caps",
+            "Large concrete blocks placed on seedlings",
+            "Freshly poured cooking oil"
+          ],
+          "correctAnswer": "Dry grass and chopped maize stalks",
+          "explanation": "Dry grass and maize stalks are organic materials that shade the soil, reduce evaporation, and decompose into helpful humus.",
+          "commonMisconception": "Thinking non-biodegradable plastics or stones enrich the soil like organic plant residues."
+        },
+        {
+          "id": "exp-g6-agri-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U2-LO1",
+          "prompt": "What is the main purpose of gutters and downpipes attached to a classroom iron-sheet roof?",
+          "options": [
+            "To harvest rainwater and channel it into a storage tank",
+            "To heat up the roof sheets during the dry season",
+            "To wash topsoil directly into nearby streams",
+            "To block sunlight from reaching school crops"
+          ],
+          "correctAnswer": "To harvest rainwater and channel it into a storage tank",
+          "explanation": "Roof catchment uses gutters and downpipes to collect clean rainwater from roofs and store it in tanks for later use.",
+          "commonMisconception": "Assuming gutters exist only to drip water randomly away from walls without storage."
+        },
+        {
+          "id": "exp-g6-agri-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U2-LO2",
+          "prompt": "True or False: Sunken beds are dug below the surrounding ground level so that rainwater collects inside the bed rather than running off.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Because sunken beds sit slightly lower than the surrounding path, water pools gently inside the bed and soaks into the root zone.",
+          "commonMisconception": "Confusing sunken beds (for dry areas) with raised beds (used where soil is too wet)."
+        },
+        {
+          "id": "exp-g6-agri-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U2-LO1",
+          "prompt": "Fill in the blank: A shallow circular depression built around the base of a fruit tree to trap rainwater is called an earth ____.",
+          "correctAnswer": "basin",
+          "explanation": "An earth basin (or water-retention basin) holds rainwater or irrigation water directly over a tree's root zone.",
+          "commonMisconception": "Calling a circular tree-base depression a 'gutter' instead of an earth basin."
+        },
+        {
+          "id": "exp-g6-agri-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U2-LO2",
+          "prompt": "State the name of the deep trench dug across a hillside slope to trap fast-flowing surface runoff so it can soak into the ground.",
+          "correctAnswer": "retention ditch",
+          "explanation": "A retention ditch runs across a slope along the contour to intercept runoff water, slow it down, and allow infiltration.",
+          "commonMisconception": "Digging a ditch straight down the slope, which speeds up erosion instead of trapping water."
+        },
+        {
+          "id": "exp-g6-agri-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U2-LO1",
+          "prompt": "Match each water or moisture conservation method on the left with how it works on the right.",
+          "matchingPairs": [
+            {
+              "left": "Organic mulching",
+              "right": "Reduces evaporation from soil"
+            },
+            {
+              "left": "Roof catchment",
+              "right": "Stores rain from roofs"
+            },
+            {
+              "left": "Retention ditch",
+              "right": "Traps hillside surface runoff"
+            }
+          ],
+          "correctAnswer": "Organic mulching -> Reduces evaporation from soil; Roof catchment -> Stores rain from roofs; Retention ditch -> Traps hillside surface runoff",
+          "explanation": "Mulch shields soil to reduce evaporation, roof catchment stores rainwater from roofs, and retention ditches intercept hillside runoff.",
+          "commonMisconception": "Confusing surface runoff structures (retention ditches) with roof-based water collection."
+        },
+        {
+          "id": "exp-g6-agri-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U2-LO2",
+          "prompt": "Two neighbouring plots in Makueni are planted with kale using the same amount of irrigation water. Plot A is bare soil, while Plot B is covered with a 5 cm layer of dry grass mulch. After five hot, sunny days, why does Plot B remain healthier?",
+          "options": [
+            "The mulch shades the soil, keeping it cooler and slowing water evaporation.",
+            "The dry grass absorbs water away from the kale roots.",
+            "Bare soil in Plot A traps too much moisture and rots the roots.",
+            "Mulch attracts hot wind to dry out weeds faster."
+          ],
+          "correctAnswer": "The mulch shades the soil, keeping it cooler and slowing water evaporation.",
+          "explanation": "Organic mulch acts as a protective blanket against direct sunlight and wind, dramatically slowing water loss from the soil.",
+          "commonMisconception": "Worrying that dry grass mulch will steal water from crops instead of protecting existing moisture."
+        },
+        {
+          "id": "exp-g6-agri-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U2-LO2",
+          "prompt": "A Grade 6 agriculture club wants to dig a retention ditch on a sloping school farm in Nyeri. Which orientation and maintenance practice will make the ditch work safely without causing gully erosion?",
+          "options": [
+            "Dig it across the slope along the contour and plant grass along its lower embankment to hold the soil.",
+            "Dig it straight down the steepest slope so rainwater rushes to the bottom quickly.",
+            "Leave the soil dug from the trench loose on the uphill side with no vegetation.",
+            "Fill the trench completely with smooth plastic sheets so no water enters the soil."
+          ],
+          "correctAnswer": "Dig it across the slope along the contour and plant grass along its lower embankment to hold the soil.",
+          "explanation": "Digging across the slope slows runoff safely, and grass roots on the lower ridge stabilize the soil embankment against washing away.",
+          "commonMisconception": "Digging trenches downhill, which concentrates water speed and carves deep gullies."
+        },
+        {
+          "id": "exp-g6-agri-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U2-LO1",
+          "prompt": "A farmer has an old iron-sheet cowshed roof that collects plenty of rain, but her water tank always clogs with leaves and bird droppings at the start of the rainy season. What practical improvement should she add to the roof-catchment system?",
+          "options": [
+            "Install a mesh leaf screen and a first-flush diverter pipe before water enters the tank.",
+            "Remove all gutters so rain splashes directly onto bare soil.",
+            "Paint the inside of the storage tank with mud to filter leaves.",
+            "Disconnect the tank until the dry season begins."
+          ],
+          "correctAnswer": "Install a mesh leaf screen and a first-flush diverter pipe before water enters the tank.",
+          "explanation": "A mesh screen blocks leaves while a first-flush diverter washes away the initial dirty roof runoff before clean water enters the tank.",
+          "commonMisconception": "Abandoning roof catchment altogether instead of adding simple filtration at the gutter inlet."
+        },
+        {
+          "id": "exp-g6-agri-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U2-LO2",
+          "prompt": "A youth group in Turkana plans to start a small spinach and cowpea project where rainfall is scarce and soils dry quickly. Which combination of practices gives their crops the highest chance of surviving dry spells?",
+          "options": [
+            "Planting inside sunken beds covered with organic mulch and watering from a roof-catchment tank",
+            "Planting on tall raised ridges left bare under midday sun without any storage tank",
+            "Leaving the topsoil uncovered and watering lightly at noon on windy days",
+            "Digging vertical trenches straight downhill to drain all rain off the plot"
+          ],
+          "correctAnswer": "Planting inside sunken beds covered with organic mulch and watering from a roof-catchment tank",
+          "explanation": "Sunken beds capture any rainfall, organic mulch minimizes evaporation, and a roof-catchment tank provides supplementary water during dry intervals.",
+          "commonMisconception": "Using raised beds or bare ridges in arid zones where holding every drop of water is critical."
+        }
+      ]
+    }
+  ]
+}

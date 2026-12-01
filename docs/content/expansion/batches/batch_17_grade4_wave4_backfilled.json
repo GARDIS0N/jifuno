@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-17-grade4-wave4-backfilled",
+  "batchTitle": "Batch 17: Grade 4 Wave 4 Core Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T03:15:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-math-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g4-math-u1",
+      "subStrand": "Whole Numbers up to 10,000",
+      "learningOutcome": "Identify place value and total value of digits in numbers up to 10,000.",
+      "title": "Place Value, Total Value, and Operations up to 10,000",
+      "introduction": "In Grade 4, you step up from three-digit numbers into four-digit numbers all the way to 10,000. You see these numbers every day on school fee receipts, kilometre road signs between Kenyan towns, and bags of harvest weighed at local depots. Knowing the place value and total value of each digit helps you read, round, add, and subtract big numbers with ease.",
+      "explanation": "Every digit in a four-digit number sits in a specific place value column from right to left: Ones, Tens, Hundreds, and Thousands. For example, in 6,482, the 6 is in the Thousands place, 4 is in the Hundreds place, 8 is in the Tens place, and 2 is in the Ones place. The total value of a digit equals the digit multiplied by its place value: in 7,529, the total value of 7 is 7 × 1,000 = 7,000. When writing numbers from words into symbols, insert a zero as a placeholder for any empty column—for instance, 'six thousand and forty-two' has 0 hundreds, so it is written 6,042. To round off a number to the nearest hundred, look at the Tens digit: if it is 5 or more, round the Hundreds digit up by 1 and replace Tens and Ones with zeros; if it is less than 5, keep the Hundreds digit the same. When adding or subtracting four-digit numbers, line up digits by place value and regroup whenever a column exceeds 9 or needs borrowing.",
+      "workedExamples": [
+        {
+          "problem": "Find the place value and total value of the underlined digit in 8,345 (where 8 is underlined), then round 8,345 to the nearest hundred.",
+          "steps": [
+            "List the place values from right to left: 5 is Ones, 4 is Tens, 3 is Hundreds, and 8 is Thousands.",
+            "Multiply the digit 8 by its place value (1,000) to get its total value: 8 × 1,000 = 8,000.",
+            "To round 8,345 to the nearest hundred, check the Tens digit (4). Because 4 is less than 5, round down to 8,300."
+          ],
+          "answer": "Place value: Thousands; Total value: 8,000; Rounded to nearest hundred: 8,300."
+        },
+        {
+          "problem": "A school bookshop in Nakuru had 4,250 exercise books and bought 2,675 more books for Term 2. Later, it sold 1,925 books. How many books remained?",
+          "steps": [
+            "Add the initial stock and the new delivery: 4,250 + 2,675 = 6,925 books.",
+            "Subtract the books sold from the total: 6,925 - 1,925 = 5,000 books.",
+            "Check by adding back: 5,000 + 1,925 = 6,925."
+          ],
+          "answer": "5,000 books"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers, shopkeepers, and county libraries regularly count and budget in thousands up to KES 10,000. From comparing maize harvest totals in Eldoret to checking how many textbooks a school in Kisumu has in stock, place value accuracy prevents costly counting mistakes.",
+      "guidedPractice": {
+        "title": "Four-Digit Place Value Chart Challenge",
+        "instructions": "Draw a four-column chart labelled Thousands, Hundreds, Tens, and Ones in your exercise book. Work with a desk partner to place the number cards 5, 0, 9, and 3 into the chart to make (a) the largest four-digit number possible and (b) the smallest four-digit number possible, then state the total value of 9 in each number.",
+        "expectedOutcome": "Learners form 9,530 (where 9 has total value 9,000) as the largest number and 3,059 (where 9 has total value 9) as the smallest four-digit number."
+      },
+      "independentPractice": {
+        "title": "Kilometre and Shilling Number Workouts",
+        "instructions": "Solve these on your own: (a) Write 'seven thousand, two hundred and nine' in figures; (b) Round 4,680 to the nearest hundred; (c) Calculate 3,450 + 2,310; and (d) Find KES 9,500 - KES 3,250.",
+        "expectedOutcome": "Learners correctly write 7,209, round 4,680 to 4,700, add to get 5,760, and subtract to get KES 6,250."
+      },
+      "keyTakeaways": [
+        "Place value names the position of a digit (Ones, Tens, Hundreds, Thousands), while total value is the digit multiplied by that position's value.",
+        "Always use 0 as a placeholder when a place value column is empty, such as the Hundreds place in 6,042.",
+        "When rounding to the nearest hundred, check the Tens digit: round up for 5–9 and round down for 0–4."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-math-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "In the four-digit number 6,482, what is the place value of the digit 6?",
+          "options": [
+            "Thousands",
+            "Hundreds",
+            "Tens",
+            "Ones"
+          ],
+          "correctAnswer": "Thousands",
+          "explanation": "Counting columns from right to left gives Ones (2), Tens (8), Hundreds (4), and Thousands (6).",
+          "commonMisconception": "Counting from left to right and mistaking the first digit for Ones or Hundreds."
+        },
+        {
+          "id": "exp-g4-math-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "What is the total value of the digit 7 in the number 7,529?",
+          "options": [
+            "7,000",
+            "700",
+            "70",
+            "7"
+          ],
+          "correctAnswer": "7,000",
+          "explanation": "The digit 7 is in the Thousands column, so its total value is 7 × 1,000 = 7,000.",
+          "commonMisconception": "Giving the face value (7) instead of multiplying the digit by its place value (1,000)."
+        },
+        {
+          "id": "exp-g4-math-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "True or False: In the number 5,348, the total value of the digit 3 is 30.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. The digit 3 is in the Hundreds place, so its total value is 3 × 100 = 300, not 30.",
+          "commonMisconception": "Confusing the Hundreds column with the Tens column when finding total value."
+        },
+        {
+          "id": "exp-g4-math-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "Fill in the blank (use a comma after the thousands digit): Rounding 4,680 to the nearest hundred gives ____.",
+          "correctAnswer": "4,700",
+          "explanation": "The Tens digit in 4,680 is 8, which is 5 or greater. Therefore, we round the Hundreds digit 6 up to 7, giving 4,700.",
+          "commonMisconception": "Rounding down to 4,600 instead of checking the Tens digit (8) to round up."
+        },
+        {
+          "id": "exp-g4-math-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "Calculate the sum of 3,450 and 2,310. Write your answer in figures with a comma.",
+          "correctAnswer": "5,760",
+          "explanation": "Add each place value column: Ones (0 + 0 = 0), Tens (5 + 1 = 6), Hundreds (4 + 3 = 7), and Thousands (3 + 2 = 5), giving 5,760.",
+          "commonMisconception": "Misaligning digits when adding vertically or omitting the comma separator."
+        },
+        {
+          "id": "exp-g4-math-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "Pair every expanded number below with the corresponding column name occupied by the digit 8.",
+          "matchingPairs": [
+            {
+              "left": "8,000",
+              "right": "Thousands"
+            },
+            {
+              "left": "800",
+              "right": "Hundreds"
+            },
+            {
+              "left": "80",
+              "right": "Tens"
+            }
+          ],
+          "correctAnswer": "8,000 -> Thousands; 800 -> Hundreds; 80 -> Tens",
+          "explanation": "8 × 1,000 = 8,000 (Thousands), 8 × 100 = 800 (Hundreds), and 8 × 10 = 80 (Tens).",
+          "commonMisconception": "Mixing up the number of zeros in Hundreds (two zeros) and Thousands (three zeros)."
+        },
+        {
+          "id": "exp-g4-math-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "A maize farmer in Eldoret earns KES 9,500 at the market and spends KES 3,250 on certified seeds. How much money does the farmer remain with?",
+          "options": [
+            "KES 6,250",
+            "KES 6,350",
+            "KES 5,250",
+            "KES 6,750"
+          ],
+          "correctAnswer": "KES 6,250",
+          "explanation": "Subtract KES 3,250 from KES 9,500: 9,500 - 3,250 = 6,250, so KES 6,250 remains.",
+          "commonMisconception": "Forgetting to reduce the Hundreds digit from 5 to 4 after borrowing 1 hundred for the Tens column (getting KES 6,350)."
+        },
+        {
+          "id": "exp-g4-math-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "Which of the following correctly writes the number 'six thousand and forty-two' in symbols?",
+          "options": [
+            "6,042",
+            "6,420",
+            "6,402",
+            "642"
+          ],
+          "correctAnswer": "6,042",
+          "explanation": "There are 6 thousands, 0 hundreds, 4 tens, and 2 ones, so 0 holds the Hundreds place to form 6,042.",
+          "commonMisconception": "Dropping the zero placeholder (writing 642) or placing zero in the Tens or Ones column (6,402 or 6,420)."
+        },
+        {
+          "id": "exp-g4-math-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "A school library in Kisumu had 2,850 storybooks and received a donation of 3,150 additional books. How many books are in the library altogether?",
+          "options": [
+            "6,000 books",
+            "5,900 books",
+            "5,000 books",
+            "6,100 books"
+          ],
+          "correctAnswer": "6,000 books",
+          "explanation": "Add 2,850 + 3,150: 50 + 50 = 100 (1 hundred), 800 + 100 + 100 = 1,000 (1 thousand), and 2,000 + 3,000 + 1,000 = 6,000 books.",
+          "commonMisconception": "Forgetting to carry both regrouped tens (into hundreds) and hundreds (into thousands), resulting in 5,900 books."
+        },
+        {
+          "id": "exp-g4-math-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U1-LO1",
+          "prompt": "The Grade 4 environmental club raised KES 8,400 to build a tree nursery. After paying KES 4,900 for watering cans and polythene bags, how much money is left in the club's fund?",
+          "options": [
+            "KES 3,500",
+            "KES 4,500",
+            "KES 3,400",
+            "KES 4,300"
+          ],
+          "correctAnswer": "KES 3,500",
+          "explanation": "Subtract KES 4,900 from KES 8,400. Borrowing 1 thousand (10 hundreds) from 8 gives 14 - 9 = 5 hundreds and 7 - 4 = 3 thousands, leaving KES 3,500.",
+          "commonMisconception": "Subtracting 4 from 8 without reducing 8 to 7 after borrowing, which gives KES 4,500."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u3",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u3-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u3",
+      "subStrand": "Etiquette and Good Manners",
+      "learningOutcome": "Use polite words and courteous expressions (Please, Excuse me, Thank you, I am sorry, You are welcome) across various school and community settings.",
+      "title": "Polite Expressions, Modal Requests, and Telephone Etiquette",
+      "introduction": "Using kind and respectful words helps everyone around you feel valued at home, in school, and in the wider community. Whether you are borrowing a ruler from a classmate, greeting an elder, or answering a telephone call, good manners show respect and build peaceful friendships. In this lesson, you will practise polite words, courteous modal verbs, and telephone etiquette.",
+      "explanation": "Etiquette means polite behaviour and respectful language used when interacting with others. Five everyday polite expressions are essential: say 'Please' when making a request, 'Thank you' when someone helps you or gives you something, 'You are welcome' when someone thanks you, 'Excuse me' when passing in front of someone or politely interrupting, and 'I am sorry' when you make a mistake or hurt someone by accident. When asking permission or making a request, modal verbs such as 'May', 'Could', and 'Can' make your sentences sound courteous—for example, 'May I borrow your dictionary, please?' or 'Could you pass the chalk, please?' Note that 'May' and 'Could' sound more formal and polite when speaking to teachers, elders, or visitors. On the telephone, good etiquette includes greeting the caller warmly, introducing yourself clearly, speaking at a calm volume, taking accurate messages, and saying goodbye politely before ending the call.",
+      "workedExamples": [
+        {
+          "problem": "Amina accidentally knocks Wanjiku's water bottle off the desk while walking past. What two polite expressions should Amina and Wanjiku use?",
+          "steps": [
+            "Identify what happened: Amina made a mistake by knocking the bottle over.",
+            "Choose Amina's polite response: she should say 'I am sorry' (and help pick up the bottle).",
+            "Choose Wanjiku's gracious response: after Amina apologises and helps, Wanjiku can reply 'It is alright' or 'Thank you for helping me.'"
+          ],
+          "answer": "Amina should say 'I am sorry', and Wanjiku can respond kindly with 'It is alright' or 'Thank you.'"
+        },
+        {
+          "problem": "Rewrite this rude demand as a polite request using a modal verb: 'Give me the science textbook now.'",
+          "steps": [
+            "Remove the commanding tone ('Give me... now').",
+            "Start with a courteous modal verb such as 'Could' or 'May'.",
+            "Add 'please' at the end and finish with a question mark."
+          ],
+          "answer": "Could you lend me the science textbook, please?"
+        }
+      ],
+      "kenyanContext": "Across Kenyan communities, showing respect to elders, teachers, neighbours, and visitors is a core value. Greeting visitors warmly with 'Good morning, how may I help you?', standing to offer an elder a seat on a matatu or bus, and speaking politely at the school office or local shop reflect strong Ubuntu and good citizenship.",
+      "guidedPractice": {
+        "title": "Polite Classroom and Telephone Role-Play",
+        "instructions": "Work in pairs to act out two short scenes: (1) Asking a teacher for permission to sharpen a pencil using 'May I...' and 'Thank you', and (2) Answering a phone call from a parent asking to speak with the headteacher, greeting politely, and offering to take a message.",
+        "expectedOutcome": "Learners use clear, respectful greetings, modal verbs ('May I', 'Could you'), and polite expressions ('Please', 'Excuse me', 'Thank you', 'You are welcome') in both dialogues."
+      },
+      "independentPractice": {
+        "title": "Courteous Dialogue Completion",
+        "instructions": "Write four short, polite sentences for these situations: (a) Asking your deskmate to share a pencil, (b) Passing between two teachers talking in the corridor, (c) Responding when your friend says 'Thank you', and (d) Answering a phone call at home.",
+        "expectedOutcome": "Learners write grammatically correct polite expressions matching each situation without using demanding or rude phrasing."
+      },
+      "keyTakeaways": [
+        "Use 'Please', 'Thank you', 'You are welcome', 'Excuse me', and 'I am sorry' appropriately in daily conversations.",
+        "Modal verbs like 'May' and 'Could' turn commands into courteous requests, especially with elders and teachers.",
+        "Good telephone etiquette includes greeting warmly, identifying yourself clearly, listening carefully, and saying goodbye politely."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "Which polite expression should you say when you accidentally step on a classmate's foot in the assembly line?",
+          "options": [
+            "I am sorry",
+            "You are welcome",
+            "Thank you",
+            "Good afternoon"
+          ],
+          "correctAnswer": "I am sorry",
+          "explanation": "Saying 'I am sorry' shows that you regret an accidental mistake and care about the other person's feelings.",
+          "commonMisconception": "Saying 'Excuse me' after hurting someone instead of offering a sincere apology with 'I am sorry'."
+        },
+        {
+          "id": "exp-g4-eng-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "When your friend says 'Thank you for lending me your ruler', what is the most polite reply?",
+          "options": [
+            "You are welcome",
+            "Excuse me",
+            "I am sorry",
+            "Give it back"
+          ],
+          "correctAnswer": "You are welcome",
+          "explanation": "'You are welcome' is the standard courteous response when someone thanks you.",
+          "commonMisconception": "Repeating 'Thank you' or staying silent instead of replying 'You are welcome'."
+        },
+        {
+          "id": "exp-g4-eng-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "True or False: Saying 'May I go out, please?' is more polite than saying 'I am going out now.'",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Using the modal verb 'May' together with 'please' politely asks for permission instead of making a demand.",
+          "commonMisconception": "Thinking that stating what you are about to do without asking permission is polite enough in class."
+        },
+        {
+          "id": "exp-g4-eng-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "Fill in the blank with one word (capitalise the first letter): '____ me, Madam, may I pass through the doorway?'",
+          "correctAnswer": "Excuse",
+          "explanation": "'Excuse me' is used to politely ask someone to let you pass or to get someone's attention respectfully.",
+          "commonMisconception": "Using 'Sorry' before walking past someone instead of 'Excuse me'."
+        },
+        {
+          "id": "exp-g4-eng-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "Write the single polite word you should add to the end of this request: 'Could you help me carry these exercise books, ____?'",
+          "correctAnswer": "please",
+          "explanation": "Adding 'please' makes any request warm, respectful, and courteous.",
+          "commonMisconception": "Assuming that using 'Could' alone means 'please' is unnecessary."
+        },
+        {
+          "id": "exp-g4-eng-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "Match each social situation on the left with the most suitable polite expression on the right.",
+          "matchingPairs": [
+            {
+              "left": "Receiving a gift from your aunt",
+              "right": "Thank you"
+            },
+            {
+              "left": "Asking a teacher to repeat a question",
+              "right": "Excuse me, could you repeat that, please?"
+            },
+            {
+              "left": "Spilling water on a friend's desk",
+              "right": "I am sorry"
+            }
+          ],
+          "correctAnswer": "Receiving a gift from your aunt -> Thank you; Asking a teacher to repeat a question -> Excuse me, could you repeat that, please?; Spilling water on a friend's desk -> I am sorry",
+          "explanation": "Gratitude uses 'Thank you', polite interruption or clarification uses 'Excuse me' with 'could/please', and mistakes call for 'I am sorry'.",
+          "commonMisconception": "Using 'Thank you' and 'You are welcome' interchangeably or confusing 'Excuse me' with an apology."
+        },
+        {
+          "id": "exp-g4-eng-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "Baraka wants to borrow his elder sister's dictionary while she is reading. Which sentence shows the best manners?",
+          "options": [
+            "Excuse me, may I borrow your dictionary, please?",
+            "Give me your dictionary right now.",
+            "I want the dictionary, thanks.",
+            "Move your book so I can take the dictionary."
+          ],
+          "correctAnswer": "Excuse me, may I borrow your dictionary, please?",
+          "explanation": "Starting with 'Excuse me' acknowledges her reading, and 'may I borrow..., please?' makes a respectful request.",
+          "commonMisconception": "Using imperative commands like 'Give me' when speaking to family members."
+        },
+        {
+          "id": "exp-g4-eng-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "You answer the home telephone and an unfamiliar caller asks to speak to your father, who is outside in the garden. What is the most appropriate telephone etiquette response?",
+          "options": [
+            "Good afternoon. Please hold on for a moment while I call him, or may I take a message?",
+            "He is not here, bye!",
+            "Who are you and why are you calling this number?",
+            "Put the phone down and shout across the compound."
+          ],
+          "correctAnswer": "Good afternoon. Please hold on for a moment while I call him, or may I take a message?",
+          "explanation": "Polite telephone etiquette involves greeting warmly, using 'Please', and offering either to fetch the person or take a clear message.",
+          "commonMisconception": "Questioning callers rudely or hanging up abruptly without greeting or offering help."
+        },
+        {
+          "id": "exp-g4-eng-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "Two visitors arrive at your school gate looking lost while you are walking to the library. How should you show good manners?",
+          "options": [
+            "Greet them politely, say 'Good morning, how may I help you?', and guide them to the school office.",
+            "Walk past quickly without looking at them so you are not late.",
+            "Point silently in the general direction of the staffroom without speaking.",
+            "Tell them loudly that visitors are not allowed near the library."
+          ],
+          "correctAnswer": "Greet them politely, say 'Good morning, how may I help you?', and guide them to the school office.",
+          "explanation": "Welcoming visitors with a respectful greeting and offering clear assistance shows courtesy and school pride.",
+          "commonMisconception": "Ignoring guests or giving silent hand gestures instead of speaking politely."
+        },
+        {
+          "id": "exp-g4-eng-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U3-LO1",
+          "prompt": "During a Grade 4 group discussion, Muthoni disagrees with Otieno's idea for their science poster. Which response shows respectful disagreement and good etiquette?",
+          "options": [
+            "Excuse me, Otieno, I see your point, but could we also try drawing a label for the roots?",
+            "That idea makes no sense at all, let us do mine instead.",
+            "Be quiet, Otieno, nobody wants to hear your plan.",
+            "I refuse to work in this group if we use Otieno's drawing."
+          ],
+          "correctAnswer": "Excuse me, Otieno, I see your point, but could we also try drawing a label for the roots?",
+          "explanation": "Good manners in group work mean listening respectfully, acknowledging others' ideas, and using polite modal suggestions like 'could we'.",
+          "commonMisconception": "Thinking that disagreeing means speaking harshly or interrupting a classmate."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u2",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u2-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u2",
+      "subStrand": "Familia Yetu",
+      "learningOutcome": "Kutambua na kutumia msamiati wa mahusiano ya kifamilia (babu, nyanya/bibi, mjomba, shangazi, ami, halati, binamu, mpwa, shemeji, wifi).",
+      "title": "Msamiati wa Familia Yetu na Vivumishi Viashiria",
+      "introduction": "Familia ni msingi wa upendo, ushirikiano, na heshima katika jamii zetu za Kenya. Mbali na wazazi na ndugu wa karibu, tuna jamaa wengine wengi wa familia ya kupanuka ambao tunakutana nao nyumbani na kwenye sherehe. Katika somo hili, utajifunza majina sahihi ya mahusiano ya kifamilia kwa Kiswahili sanifu pamoja na matumizi ya vivumishi viashiria.",
+      "explanation": "Katika familia ya kinasaba kuna baba, mama, kaka, dada, na watoto, lakini familia ya kupanuka ina jamaa wengine wenye majina maalumu. Babu ni baba wa baba au wa mama, na nyanya (au bibi) ni mama wa baba au wa mama. Kwa upande wa baba: kaka wa baba huitwa ami, na dada wa baba huitwa shangazi. Kwa upande wa mama: kaka wa mama huitwa mjomba, na dada wa mama huitwa halati. Watoto wa mjomba, shangazi, ami, au halati ni binamu zako. Mtoto wa ndugu yako (kaka au dada) huitwa mpwa. Ndugu wa mke au mume huitwa shemeji, ilhali dada wa mume huitwa wifi kwa mke. Tunapowatambulisha jamaa hawa, tunatumia vivumishi viashiria (vionyeshi) vya ngeli ya A-WA kama 'huyu' (aliye karibu katika umoja), 'yule' (aliye mbali katika umoja), 'hawa' (walio karibu katika wingi), na 'wale' (walio mbali katika wingi), kwa mfano: 'Mjomba huyu ametoka Kisumu' au 'Binamu wale wanasoma darasa la nne.'",
+      "workedExamples": [
+        {
+          "problem": "Amani anamtembelea dada wa baba yake anayeishi Nakuru na pia kaka wa mama yake anayeishi Mombasa. Taja majina sahihi ya jamaa hao wawili kwa Kiswahili.",
+          "steps": [
+            "Tambua uhusiano wa kwanza: dada wa baba huitwa shangazi.",
+            "Tambua uhusiano wa pili: kaka wa mama huitwa mjomba.",
+            "Tunga sentensi yenye heshima: 'Shangazi yangu anaishi Nakuru na mjomba wangu anaishi Mombasa.'"
+          ],
+          "answer": "Dada wa baba ni shangazi; kaka wa mama ni mjomba."
+        },
+        {
+          "problem": "Kamilisha sentensi hizi kwa kivumishi kiashiria sahihi cha ngeli ya A-WA: (a) Babu ____ (karibu) anatusimulia hadithi. (b) Binamu ____ (mbali) wanacheza mpira uwanjani.",
+          "steps": [
+            "Katika sentensi (a), 'Babu' yuko katika umoja na karibu na mzungumzaji, hivyo tunatumia 'huyu'.",
+            "Katika sentensi (b), 'Binamu' wako katika wingi na mbali na mzungumzaji, hivyo tunatumia 'wale'.",
+            "Soma sentensi zote mbili kuhakikisha upatanisho uko sahihi."
+          ],
+          "answer": "(a) huyu; (b) wale"
+        }
+      ],
+      "kenyanContext": "Katika sherehe za familia kama harusi, sikukuu, au likizo za Disemba vijijini, familia za Kenya hukusanyika pamoja kuanzia babu na nyanya hadi binamu na wapwa. Kuwatambulisha jamaa kwa majina yao sahihi ya Kiswahili na kuwaamkia kwa heshima ('Shikamoo babu', 'Marahaba mjukuu wangu') huimarisha undugu na maadili mema.",
+      "guidedPractice": {
+        "title": "Mti wa Familia Darasani",
+        "instructions": "Fanyeni kazi katika vikundi vya wanafunzi wanne. Chora mti rahisi wa familia kisha andikeni majina ya jamaa wanane (babu, nyanya, ami, shangazi, mjomba, halati, binamu, na mpwa). Kila mwanafunzi atunge sentensi moja kwa kutumia kiashiria 'huyu', 'yule', 'hawa', au 'wale'.",
+        "expectedOutcome": "Wanafunzi wanahusisha kila neno na uhusiano wake sahihi wa kifamilia na kutunga sentensi zenye upatanisho sahihi wa vivumishi viashiria."
+      },
+      "independentPractice": {
+        "title": "Kutambulisha Jamaa wa Familia Yangu",
+        "instructions": "Andika aya fupi yenye sentensi tano ukieleza kuhusu jamaa wako wanne wa familia ya kupanuka (kwa mfano babu, shangazi, mjomba, na binamu) na kile ambacho kila mmoja hufanya ili kusaidia familia. Tumia angalau vivumishi viashiria viwili.",
+        "expectedOutcome": "Mwanafunzi anaandika aya iliyo wazi kwa Kiswahili sanifu akitumia msamiati sahihi wa familia na viashiria vya A-WA."
+      },
+      "keyTakeaways": [
+        "Upande wa baba: kaka wa baba ni ami na dada wa baba ni shangazi; upande wa mama: kaka wa mama ni mjomba na dada wa mama ni halati.",
+        "Mtoto wa ami, shangazi, mjomba, au halati ni binamu; mtoto wa ndugu yako ni mpwa.",
+        "Vivumishi viashiria vya ngeli ya A-WA ni huyu/yule (umoja) na hawa/wale (wingi)."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Kwa Kiswahili sanifu, kaka wa mama yako huitwa nani?",
+          "options": [
+            "Mjomba",
+            "Ami",
+            "Shangazi",
+            "Mpwa"
+          ],
+          "correctAnswer": "Mjomba",
+          "explanation": "Kaka wa mama huitwa mjomba, ilhali kaka wa baba huitwa ami.",
+          "commonMisconception": "Kuchanganya neno 'mjomba' (kaka wa mama) na 'ami' (kaka wa baba)."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Dada wa baba yako katika familia ya kupanuka huitwa nani?",
+          "options": [
+            "Shangazi",
+            "Halati",
+            "Wifi",
+            "Nyanya"
+          ],
+          "correctAnswer": "Shangazi",
+          "explanation": "Dada wa baba huitwa shangazi, ilhali dada wa mama huitwa halati.",
+          "commonMisconception": "Kudhani shangazi ni dada wa mama badala ya dada wa baba."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Mtoto wa shangazi au mjomba wako ni binamu yako.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Watoto wa shangazi, mjomba, ami, na halati wote ni binamu zako.",
+          "commonMisconception": "Kuchanganya neno 'binamu' (cousin) na 'mpwa' (mtoto wa ndugu yako)."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Jaza pengo kwa neno sahihi la uhusiano wa kifamilia (andika kwa herufi ndogo): Baba wa baba au mama yako huitwa ____.",
+          "correctAnswer": "babu",
+          "explanation": "'Babu' ni mzazi wa kiume wa baba au mama yako, na mzazi wa kike huitwa 'nyanya' au 'bibi'.",
+          "commonMisconception": "Kuandika 'ami' au 'mjomba' badala ya 'babu'."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Andika kivumishi kiashiria kimoja cha wingi kwa watu walio karibu kukamilisha sentensi: 'Wajomba ____ wamefika nyumbani.'",
+          "correctAnswer": "hawa",
+          "explanation": "Nomino 'wajomba' iko katika wingi wa ngeli ya A-WA; kwa kuwa wako karibu, kiashiria sahihi ni 'hawa'.",
+          "commonMisconception": "Kutumia 'hizi' au 'huyu' badala ya 'hawa' kwa wingi wa ngeli ya A-WA."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Oanisha uhusiano wa kifamilia upande wa kushoto na neno lake sahihi la Kiswahili upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Kaka wa baba",
+              "right": "Ami"
+            },
+            {
+              "left": "Dada wa mama",
+              "right": "Halati"
+            },
+            {
+              "left": "Mtoto wa ndugu yako",
+              "right": "Mpwa"
+            }
+          ],
+          "correctAnswer": "Kaka wa baba -> Ami; Dada wa mama -> Halati; Mtoto wa ndugu yako -> Mpwa",
+          "explanation": "Ami ni kaka wa baba, halati ni dada wa mama, na mpwa ni mtoto wa kaka au dada yako.",
+          "commonMisconception": "Kutofautisha vibaya majina ya jamaa wa upande wa baba (ami/shangazi) na wa upande wa mama (mjomba/halati)."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Mama ya Zawadi ana dada anayeitwa Pendo na mtoto wa Pendo anaitwa Baraka. Baraka ni nani kwa Zawadi?",
+          "options": [
+            "Binamu yake",
+            "Mpwa wake",
+            "Shemeji yake",
+            "Mjomba wake"
+          ],
+          "correctAnswer": "Binamu yake",
+          "explanation": "Pendo ni halati wa Zawadi (dada wa mama), kwa hivyo mtoto wa halati ni binamu wa Zawadi.",
+          "commonMisconception": "Kufikiri Baraka ni mpwa kwa sababu ni mtoto wa jamaa mwingine."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Ni sentensi ipi iliyoandikwa kwa kisarufi sahihi ukitumia msamiati wa familia na kivumishi kiashiria cha mbali?",
+          "options": [
+            "Nyanya yule anapanda mboga shambani.",
+            "Nyanya ile anapanda mboga shambani.",
+            "Nyanya wale anapanda mboga shambani.",
+            "Nyanya hizi wanapanda mboga shambani."
+          ],
+          "correctAnswer": "Nyanya yule anapanda mboga shambani.",
+          "explanation": "'Nyanya' ni nomino ya ngeli ya A-WA katika umoja, hivyo kiashiria cha mbali ni 'yule' na kitenzi huchukua 'a-' (anapanda).",
+          "commonMisconception": "Kutumia kiashiria 'ile' kwa kuangalia herufi ya mwisho badala ya kutambua kwamba nyanya ni kiumbe hai (A-WA)."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Asha ameolewa na Musa. Musa ana dada anayeitwa Fatuma na kaka anayeitwa Ali. Kwa Asha, Fatuma na Ali ni akina nani mtawalia?",
+          "options": [
+            "Wifi na shemeji",
+            "Shangazi na ami",
+            "Halati na mjomba",
+            "Mpwa na binamu"
+          ],
+          "correctAnswer": "Wifi na shemeji",
+          "explanation": "Dada wa mume (Fatuma) ni wifi kwa mke (Asha), na kaka wa mume (Ali) ni shemeji yake.",
+          "commonMisconception": "Kuwaita ndugu wa mume shangazi au mjomba ambao ni jamaa wa damu wa wazazi."
+        },
+        {
+          "id": "exp-g4-kisw-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U2-LO1",
+          "prompt": "Wakati wa likizo, familia yenu imewaalika wazee nyumbani: babu, nyanya, na ami. Ni njia ipi bora ya kuonyesha heshima ya kifamilia unapowakaribisha?",
+          "options": [
+            "Kuwaamkia kwa heshima ('Shikamoo'), kuwapokea mizigo yao, na kuwapa viti waketi.",
+            "Kuendelea kutazama runinga bila kuzungumza nao hadi wazazi waje.",
+            "Kuwaita kwa majina yao ya kwanza bila salamu yoyote.",
+            "Kuwatuma jikoni wajihudumie wenyewe chakula."
+          ],
+          "correctAnswer": "Kuwaamkia kwa heshima ('Shikamoo'), kuwapokea mizigo yao, na kuwapa viti waketi.",
+          "explanation": "Kuwasalimia wazee kwa adabu ('Shikamoo'), kuwasaidia mizigo, na kuwapa mahali pa kuketi huonyesha maadili mema na heshima katika familia.",
+          "commonMisconception": "Kudhani wageni wa familia hawahitaji kupokelewa kwa heshima na huduma ya haraka."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-sci-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "subStrandCode": "substrand-g4-sci-u1",
+      "subStrand": "Living Things: Plants & Fungi",
+      "learningOutcome": "Distinguish between flowering plants (e.g. maize, beans, hibiscus) and non-flowering plants (e.g. ferns, mosses, conifers) in the local environment.",
+      "title": "Flowering Plants, Non-Flowering Plants, and Fungi",
+      "introduction": "Step into any school compound, shamba, or forest edge in Kenya and you will spot dozens of living things growing in the soil or on damp tree trunks. Some produce bright flowers and fruits, others grow without flowers at all, and a special group called fungi includes mushrooms and bread mould. In this lesson, you will learn how to classify flowering plants, non-flowering plants, and fungi—and how to stay safe around unfamiliar ones.",
+      "explanation": "Scientists divide plants into two main groups: flowering plants and non-flowering plants. Flowering plants produce flowers, which later develop into fruits and seeds for reproduction; common Kenyan examples include maize, beans, hibiscus, mangoes, and sukuma wiki. Non-flowering plants never produce true flowers; instead, they reproduce using spores (such as ferns and mosses growing in damp, shady places) or cones with naked seeds (such as pine and cypress conifers). Fungi—including mushrooms, toadstools, yeast, and mould on damp ugali or bread—are NOT plants at all. Unlike green plants, fungi lack chlorophyll, so they cannot make their own food using sunlight; instead, they absorb nutrients from dead or decaying matter. Always practise safety when observing plants and fungi: wear gloves or use sticks to turn leaves, wash your hands with soap afterwards, and NEVER eat wild mushrooms or unknown berries because some are poisonous.",
+      "workedExamples": [
+        {
+          "problem": "During a nature walk around a school in Kakamega, learners spot a hibiscus bush, a fern near a damp stream, a cypress tree with cones, and mushrooms on a rotting log. Classify each organism.",
+          "steps": [
+            "Check the hibiscus: it produces bright flowers and seeds, so it is a flowering plant.",
+            "Check the fern and cypress: ferns reproduce with spores and cypress trees produce cones instead of flowers, so both are non-flowering plants.",
+            "Check the mushrooms: they have no green chlorophyll and feed on rotting wood, so they are fungi (not plants)."
+          ],
+          "answer": "Hibiscus: flowering plant; Fern and Cypress: non-flowering plants; Mushrooms: fungi."
+        },
+        {
+          "problem": "Why does green mould sometimes grow on leftover bread kept in a warm, damp plastic bag, and why should you not eat that bread?",
+          "steps": [
+            "Recognise that mould is a fungus whose tiny spores float in the air and grow quickly in warm, moist places.",
+            "Understand that mould feeds on the nutrients in the bread without needing sunlight.",
+            "Apply safety knowledge: mouldy food can contain harmful substances that cause stomach illness, so discard it safely and wash your hands."
+          ],
+          "answer": "Mould is a fungus that grows from airborne spores in warm, damp conditions; the bread should be thrown away because mould can make people sick."
+        }
+      ],
+      "kenyanContext": "Kenyan farms rely heavily on flowering food crops such as maize, beans, tomatoes, and pawpaws, while highland areas like Mt. Kenya, Aberdares, and Kakamega Forest feature lush ferns, mosses, and planted cypress conifers. Meanwhile, beneficial fungi like yeast help bakers make mandazi and bread, whereas wild mushrooms in forests must only be eaten if verified safe by knowledgeable adults.",
+      "guidedPractice": {
+        "title": "School Compound Specimen Walk and Safety Check",
+        "instructions": "Walk around the school garden in groups of four with your teacher. List at least two flowering plants, one non-flowering plant (such as a fern, moss, or cypress), and look for any fungus on damp bark without touching it with bare hands. Record how each one reproduces (flowers/seeds, spores, or cones).",
+        "expectedOutcome": "Learners correctly sort observed organisms into flowering plants, non-flowering plants, and fungi while following hand-washing and no-tasting safety rules."
+      },
+      "independentPractice": {
+        "title": "Classification and Safety Poster",
+        "instructions": "Draw a three-column table in your notebook headed 'Flowering Plants', 'Non-Flowering Plants', and 'Fungi'. Place these six examples in the right columns and write two safety rules underneath: beans, moss, bread mould, maize, fern, mushroom.",
+        "expectedOutcome": "Learners classify beans and maize under Flowering Plants; moss and fern under Non-Flowering Plants; bread mould and mushroom under Fungi; and list valid handling safety precautions."
+      },
+      "keyTakeaways": [
+        "Flowering plants (like maize, beans, and hibiscus) produce flowers, fruits, and seeds.",
+        "Non-flowering plants (like ferns, mosses, and conifers) do not produce flowers; they reproduce using spores or cones.",
+        "Fungi (like mushrooms, yeast, and mould) are not plants, cannot photosynthesise, and require strict safety rules—never taste wild mushrooms."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-sci-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "Which group below contains flowering plants only?",
+          "options": [
+            "Maize, beans, and hibiscus",
+            "Fern, moss, and pine",
+            "Mushroom, fern, and maize",
+            "Moss, cypress, and mould"
+          ],
+          "correctAnswer": "Maize, beans, and hibiscus",
+          "explanation": "Maize, beans, and hibiscus all produce flowers and seeds, making them flowering plants.",
+          "commonMisconception": "Thinking maize is non-flowering because its tassels and silks look different from colourful garden flowers."
+        },
+        {
+          "id": "exp-g4-sci-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "Which of the following is a non-flowering plant that grows in damp, shady places and reproduces using spores?",
+          "options": [
+            "Fern",
+            "Bean plant",
+            "Mango tree",
+            "Sunflower"
+          ],
+          "correctAnswer": "Fern",
+          "explanation": "Ferns do not produce flowers; they have small spore cases on the underside of their leaves.",
+          "commonMisconception": "Confusing green ferns with flowering shrubs because both have green leaves."
+        },
+        {
+          "id": "exp-g4-sci-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "True or False: Mushrooms are green plants that make their own food using sunlight.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Mushrooms are fungi, not plants; they lack chlorophyll and absorb nutrients from decaying matter.",
+          "commonMisconception": "Assuming mushrooms are plants simply because they grow out of the ground or on tree trunks."
+        },
+        {
+          "id": "exp-g4-sci-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "Fill in the blank with one word: Conifers such as pine and cypress do not produce flowers; instead, their seeds grow inside ____.",
+          "correctAnswer": "cones",
+          "explanation": "Conifers are non-flowering plants that hold their seeds inside woody cones rather than fruits formed from flowers.",
+          "commonMisconception": "Believing that every tree with seeds must have produced flowers first."
+        },
+        {
+          "id": "exp-g4-sci-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "Name the useful fungus commonly mixed into dough to make mandazi and bread rise (one word).",
+          "correctAnswer": "yeast",
+          "explanation": "Yeast is a helpful microscopic fungus that releases gas bubbles in dough, making bread and mandazi soft and fluffy.",
+          "commonMisconception": "Thinking all fungi are harmful moulds or wild mushrooms."
+        },
+        {
+          "id": "exp-g4-sci-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "Match each living thing on the left with its correct classification on the right.",
+          "matchingPairs": [
+            {
+              "left": "Hibiscus",
+              "right": "Flowering plant"
+            },
+            {
+              "left": "Moss",
+              "right": "Non-flowering plant"
+            },
+            {
+              "left": "Bread mould",
+              "right": "Fungus"
+            }
+          ],
+          "correctAnswer": "Hibiscus -> Flowering plant; Moss -> Non-flowering plant; Bread mould -> Fungus",
+          "explanation": "Hibiscus produces flowers, moss is a tiny non-flowering plant using spores, and bread mould is a fungus.",
+          "commonMisconception": "Grouping moss or mould with flowering plants because both spread quickly on surfaces."
+        },
+        {
+          "id": "exp-g4-sci-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "Kamau finds brown dots arranged neatly underneath a fern leaf near a river. What are these structures and what is their function?",
+          "options": [
+            "They are spore cases that help the non-flowering fern reproduce.",
+            "They are tiny flowers waiting to turn into mangoes.",
+            "They are insect eggs that destroy every plant in the forest.",
+            "They are roots growing upside down on the leaf."
+          ],
+          "correctAnswer": "They are spore cases that help the non-flowering fern reproduce.",
+          "explanation": "Ferns reproduce by producing spores in small brown cases (sori) on the underside of their fronds.",
+          "commonMisconception": "Mistaking fern spore cases for plant disease or insect pests."
+        },
+        {
+          "id": "exp-g4-sci-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "Why can mould grow easily inside a dark cupboard on damp ugali, whereas a bean seedling grows weak and dies in the same dark cupboard?",
+          "options": [
+            "Mould is a fungus that absorbs food from the ugali without sunlight, while a bean plant needs sunlight to make its own food.",
+            "Bean seedlings dislike warm places, whereas mould only grows in freezing temperatures.",
+            "Mould has bigger roots than bean plants to reach water through cupboard doors.",
+            "Bean plants are fungi while mould is a flowering plant."
+          ],
+          "correctAnswer": "Mould is a fungus that absorbs food from the ugali without sunlight, while a bean plant needs sunlight to make its own food.",
+          "explanation": "Green plants need light for photosynthesis, whereas fungi do not use sunlight and instead feed directly on organic matter like ugali.",
+          "commonMisconception": "Thinking fungi need sunlight to grow just like green plants."
+        },
+        {
+          "id": "exp-g4-sci-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "During a nature study in Karura Forest, a Grade 4 pupil picks up an unfamiliar bright mushroom with bare hands and asks if she can taste a tiny piece. What should the group advise?",
+          "options": [
+            "Do not taste it, put it down safely, and wash your hands thoroughly with soap and water because some wild mushrooms are poisonous.",
+            "Taste a small bit first because all white or bright mushrooms are safe vegetables.",
+            "Put it inside your lunchbox to compare with your sandwich at break time.",
+            "Rub it on your arms to check if it changes colour."
+          ],
+          "correctAnswer": "Do not taste it, put it down safely, and wash your hands thoroughly with soap and water because some wild mushrooms are poisonous.",
+          "explanation": "Many wild fungi are toxic; learners must never taste unfamiliar mushrooms or plants and should wash their hands after handling specimens.",
+          "commonMisconception": "Assuming wild mushrooms look safe or that tasting a tiny piece cannot cause harm."
+        },
+        {
+          "id": "exp-g4-sci-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U1-LO1",
+          "prompt": "A farmer clears a damp, shaded riverbank where ferns and mosses grow, then replaces them with a fence of cypress trees and rows of beans. Which pair correctly compares the new plants?",
+          "options": [
+            "Cypress is a non-flowering plant with cones, while beans are flowering plants with pods and seeds.",
+            "Both cypress and beans are flowering plants because both grow tall in soil.",
+            "Cypress is a fungus, while beans are non-flowering plants.",
+            "Both cypress and beans reproduce using spores under their leaves."
+          ],
+          "correctAnswer": "Cypress is a non-flowering plant with cones, while beans are flowering plants with pods and seeds.",
+          "explanation": "Cypress trees are conifers (non-flowering plants with cones), whereas bean plants produce flowers that form seed pods.",
+          "commonMisconception": "Classifying large trees like pine and cypress as flowering plants simply because they produce seeds."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u3",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u3-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments",
+      "subStrandCode": "substrand-g4-soc-u3",
+      "subStrand": "Weather and Climate in the County",
+      "learningOutcome": "Identify elements of weather and explain the function and handling of meteorological instruments used in a school weather station.",
+      "title": "Weather Elements, Weather Instruments, and County Climate",
+      "introduction": "Before leaving for school each morning, you probably check the sky to decide whether to carry a sweater or an umbrella. Weather affects what we wear, how farmers plant crops, and even how houses are built across Kenya's 47 counties. In this lesson, you will explore the elements of weather, learn how school weather instruments work, and see how daily weather differs from long-term climate.",
+      "explanation": "Weather is the daily condition of the atmosphere in a place over a short time, whereas climate is the average weather pattern of a place observed over many years (usually 30 years or more). Five key elements of weather are rainfall, temperature, wind, sunshine, and cloud cover. At a school weather station, simple instruments measure these elements: a rain gauge measures the amount of rainfall in millimetres (placed in an open area away from trees and buildings, partially sunk in the ground to prevent tipping and reduce evaporation); a thermometer measures air temperature in degrees Celsius inside a white wooden Stevenson screen; a wind vane shows wind direction by pointing toward where the wind is blowing from; and a windsock shows both wind direction and approximate wind strength. Across much of Kenya, rainfall follows two main rainy seasons—the long rains (Masika) from March to May and the short rains (Vuli) from October to December—which guide planting, water harvesting, and house construction (such as pitched iron roofs in rainy highlands or cool ventilated homes in hot coastal counties).",
+      "workedExamples": [
+        {
+          "problem": "A school in Kericho wants to install a rain gauge. Why should the learners place it in an open grass field rather than under a tall mango tree?",
+          "steps": [
+            "Think about how a rain gauge collects rain: raindrops must fall straight into the funnel from the open sky.",
+            "Identify what happens under a tree: leaves block part of the rain and later drip extra water into the funnel, giving false readings.",
+            "Conclude the best placement: an open, level spot away from trees and walls ensures an accurate rainfall measurement."
+          ],
+          "answer": "Place the rain gauge in an open field away from trees and buildings so leaves do not block rain or drip extra water into the funnel."
+        },
+        {
+          "problem": "Tell the difference between weather and climate using Mombasa County as an example.",
+          "steps": [
+            "Look at a single day: 'Mombasa had a brief afternoon shower today, though the morning was sunny' describes weather.",
+            "Look at long-term patterns: 'Mombasa is generally hot and humid throughout the year' describes climate.",
+            "Summarise the rule: weather changes day by day, while climate is the long-term average."
+          ],
+          "answer": "A single sunny or rainy afternoon in Mombasa is weather; Mombasa's hot and humid pattern over many years is climate."
+        }
+      ],
+      "kenyanContext": "Kenya's counties experience diverse climates—from cool, rainy highlands in Nyeri and Kericho ideal for tea and dairy farming, to warm lake breezes in Kisumu, hot humid shores in Mombasa, and arid plains in Turkana. Farmers rely on forecasts from the Kenya Meteorological Department to prepare land before the March–May long rains and October–December short rains.",
+      "guidedPractice": {
+        "title": "School Weather Station Observation Log",
+        "instructions": "Visit your school weather station (or examine diagrams of a rain gauge, thermometer, wind vane, and windsock) in small groups. Record today's cloud cover, wind direction, temperature, and any rainfall, then explain one safety or handling rule for keeping the thermometer safe.",
+        "expectedOutcome": "Learners correctly match each instrument to its weather element and state that thermometers must be handled gently inside shaded housing without shaking or dropping the glass bulb."
+      },
+      "independentPractice": {
+        "title": "County Weather and Farming Diary",
+        "instructions": "Write short answers in your exercise book: (1) List the five elements of weather; (2) Explain the difference between a wind vane and a windsock; (3) Name Kenya's two rainy seasons; and (4) Describe one way heavy rain affects roads or houses in your county.",
+        "expectedOutcome": "Learners accurately list weather elements, compare wind instruments, identify long rains (March–May) and short rains (October–December), and connect weather to community life."
+      },
+      "keyTakeaways": [
+        "Weather is the day-to-day atmospheric condition, while climate is the average weather pattern over many years.",
+        "Rain gauges measure rainfall (mm), thermometers measure temperature (°C), wind vanes show wind direction, and windsocks show both wind direction and strength.",
+        "Kenya's long rains (March–May) and short rains (October–December) strongly shape farming, shelter design, and daily life."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "Which weather instrument is used to measure the amount of rainfall at a school weather station?",
+          "options": [
+            "Rain gauge",
+            "Thermometer",
+            "Wind vane",
+            "Windsock"
+          ],
+          "correctAnswer": "Rain gauge",
+          "explanation": "A rain gauge collects falling rain through a funnel into a measuring cylinder marked in millimetres.",
+          "commonMisconception": "Confusing a rain gauge with a thermometer or wind vane."
+        },
+        {
+          "id": "exp-g4-soc-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "Which of the following lists contains ONLY elements of weather?",
+          "options": [
+            "Rainfall, temperature, wind, and sunshine",
+            "Hills, rivers, valleys, and plains",
+            "Thermometer, rain gauge, and windsock",
+            "Roads, bridges, schools, and hospitals"
+          ],
+          "correctAnswer": "Rainfall, temperature, wind, and sunshine",
+          "explanation": "Rainfall, temperature, wind, sunshine, and cloud cover are the elements of weather; the others are physical features, instruments, or built features.",
+          "commonMisconception": "Mixing up weather elements (what happens in the sky) with weather instruments (the tools used to measure them)."
+        },
+        {
+          "id": "exp-g4-soc-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "True or False: Weather describes the daily state of the atmosphere, while climate is the average weather pattern over many years.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Weather can change from morning to afternoon, whereas climate describes long-term patterns over decades.",
+          "commonMisconception": "Using the words 'weather' and 'climate' to mean the exact same short-term forecast."
+        },
+        {
+          "id": "exp-g4-soc-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "Fill in the blank with one word: Air temperature is measured using a ____ placed inside a shaded Stevenson screen.",
+          "correctAnswer": "thermometer",
+          "explanation": "A thermometer measures how hot or cold the air is in degrees Celsius (°C), and the Stevenson screen shields it from direct sunlight.",
+          "commonMisconception": "Thinking a barometer or wind vane measures temperature."
+        },
+        {
+          "id": "exp-g4-soc-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "In which unit is rainfall normally measured and recorded using a rain gauge? (Write one plural word.)",
+          "correctAnswer": "millimetres",
+          "explanation": "Rainfall depth in a rain gauge cylinder is recorded in millimetres (mm).",
+          "commonMisconception": "Saying kilograms or degrees Celsius instead of millimetres for rainfall."
+        },
+        {
+          "id": "exp-g4-soc-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "Match each meteorological instrument on the left with what it measures or shows on the right.",
+          "matchingPairs": [
+            {
+              "left": "Wind vane",
+              "right": "Direction from which the wind is blowing"
+            },
+            {
+              "left": "Windsock",
+              "right": "Both wind direction and approximate wind strength"
+            },
+            {
+              "left": "Thermometer",
+              "right": "Air temperature in degrees Celsius"
+            }
+          ],
+          "correctAnswer": "Wind vane -> Direction from which the wind is blowing; Windsock -> Both wind direction and approximate wind strength; Thermometer -> Air temperature in degrees Celsius",
+          "explanation": "A wind vane points into the wind to show direction, a windsock inflates to show both direction and strength, and a thermometer measures temperature.",
+          "commonMisconception": "Thinking a wind vane measures wind speed or that a windsock only measures rainfall."
+        },
+        {
+          "id": "exp-g4-soc-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "While checking the school weather station, a learner sees the windsock flying almost horizontally toward the West. What does this tell the learner?",
+          "options": [
+            "A strong wind is blowing from the East toward the West.",
+            "No wind is blowing at all in the compound.",
+            "Heavy rain has filled the windsock with water.",
+            "The air temperature has dropped below freezing."
+          ],
+          "correctAnswer": "A strong wind is blowing from the East toward the West.",
+          "explanation": "When a windsock stands out almost horizontally, the wind is strong, and its open tail points in the direction the wind is blowing toward (West, coming from East).",
+          "commonMisconception": "Thinking a drooping windsock means strong wind or forgetting that winds are named from where they blow."
+        },
+        {
+          "id": "exp-g4-soc-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "Why do schools sink the lower part of a rain gauge slightly into the ground and keep its top about 30 cm above grass level?",
+          "options": [
+            "To stop wind from knocking it over, reduce evaporation, and prevent rainwater splashing off the ground into the funnel.",
+            "So animals can easily drink the collected water before the teacher reads it.",
+            "To hide the rain gauge from direct sunlight just like a thermometer.",
+            "So that soil washes into the cylinder to mark the water level."
+          ],
+          "correctAnswer": "To stop wind from knocking it over, reduce evaporation, and prevent rainwater splashing off the ground into the funnel.",
+          "explanation": "Sinking the base steadies the gauge and keeps it cool, while raising the rim 30 cm above ground prevents ground splash from distorting the reading.",
+          "commonMisconception": "Thinking a rain gauge should sit flat on bare concrete or high on a classroom roof."
+        },
+        {
+          "id": "exp-g4-soc-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "A farmer in Murang'a County wants to plant maize and beans just before the main long rains begin. Which months should the farmer prepare the land and plant?",
+          "options": [
+            "Before March, ready for the March to May long rains",
+            "In June, during the cold dry season",
+            "In January, during the driest hot months",
+            "In August, after harvesting winter wheat"
+          ],
+          "correctAnswer": "Before March, ready for the March to May long rains",
+          "explanation": "In most parts of Kenya, the long rains (Masika) fall from March to May, while the short rains (Vuli) occur from October to December.",
+          "commonMisconception": "Confusing Kenya's March–May long rains with the dry June–August cool season."
+        },
+        {
+          "id": "exp-g4-soc-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U3-LO1",
+          "prompt": "In a hot, humid coastal town like Kilifi compared with a cool, rainy highland county like Nyandarua, how do weather and climate typically influence daily life and housing?",
+          "options": [
+            "Coastal homes are built airy with light walls and shading for heat, whereas highland homes use warm walls and steep roofs to shed heavy rain and keep out cold.",
+            "Coastal residents wear heavy woollen sweaters every afternoon, while highland residents build open grass shelters without walls.",
+            "Neither climate affects clothing, housing design, or the crops farmers choose to plant.",
+            "Highland counties never receive rainfall, so houses are built with flat mud roofs only."
+          ],
+          "correctAnswer": "Coastal homes are built airy with light walls and shading for heat, whereas highland homes use warm walls and steep roofs to shed heavy rain and keep out cold.",
+          "explanation": "People adapt their shelter, clothing, and crops to local county climate—using ventilation in hot regions and insulation plus pitched roofs in cool, rainy highlands.",
+          "commonMisconception": "Assuming the same house design and clothing suit every Kenyan county regardless of altitude and rainfall."
+        }
+      ]
+    }
+  ]
+}

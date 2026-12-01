@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-37-grade4-wave8-backfilled",
+  "batchTitle": "Batch 37: Grade 4 Wave 8 Core Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:35:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-u5",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-math-u5-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g4-math-u5",
+      "subStrand": "Division of Whole Numbers",
+      "learningOutcome": "Divide 2-digit whole numbers by 1-digit numbers without a remainder.",
+      "title": "Dividing Whole Numbers Without and With Remainders",
+      "introduction": "Division helps us share items fairly into equal groups or find out how many equal sets we can make from a total. Whether you are packing eggs into crates on a family shamba, sharing storybooks equally among Grade 4 reading tables, or splitting the cost of lunch snacks, division turns large quantities into equal, manageable shares.",
+      "explanation": "Division is the inverse (opposite) operation of multiplication. When you see 64 ÷ 8, you can ask, 'What number multiplied by 8 equals 64?' Since 8 × 8 = 64, we know 64 ÷ 8 = 8. Unlike multiplication, division is not commutative—changing the order of the numbers (such as 48 ÷ 6 versus 6 ÷ 48) does not give the same answer. To divide larger 2-digit or 3-digit numbers by a 1-digit divisor using long or short division, always work from the highest place value (left to right). For example, to compute 84 ÷ 4, divide the 8 Tens by 4 to get 2 Tens, then divide the 4 Ones by 4 to get 1 One, giving 21. Sometimes you must regroup a remaining Ten into Ones: in 75 ÷ 5, 7 Tens ÷ 5 gives 1 Ten with 2 Tens remaining; combine those 2 Tens (20 Ones) with 5 Ones to make 25 Ones, and 25 ÷ 5 = 5, so 75 ÷ 5 = 15. When a number cannot be shared out completely with zero left over, the leftover amount is called a remainder, which must always be smaller than the divisor. For example, 67 ÷ 5 = 13 remainder 2 because 13 × 5 = 65 and 67 - 65 = 2. You can check any division answer using: Quotient × Divisor + Remainder = Dividend.",
+      "workedExamples": [
+        {
+          "problem": "Divide 75 storybooks equally among 5 Grade 4 reading groups.",
+          "steps": [
+            "Start with the Tens digit: 7 Tens ÷ 5 = 1 Ten each, with 2 Tens left over.",
+            "Regroup the 2 remaining Tens into 20 Ones and add the 5 Ones: 20 + 5 = 25 Ones.",
+            "Divide 25 Ones ÷ 5 = 5 Ones.",
+            "Combine the Tens and Ones: 15 books per group (check: 15 × 5 = 75)."
+          ],
+          "answer": "15 books"
+        },
+        {
+          "problem": "Share 67 oranges equally into baskets holding 5 oranges each. Find the quotient and remainder.",
+          "steps": [
+            "Divide 6 Tens by 5: 1 Ten (5 × 1 = 5), leaving 1 Ten.",
+            "Bring down 7 Ones to make 17 Ones.",
+            "Divide 17 by 5: 3 full groups (5 × 3 = 15), leaving 17 - 15 = 2.",
+            "Check: (13 × 5) + 2 = 65 + 2 = 67."
+          ],
+          "answer": "13 remainder 2"
+        }
+      ],
+      "kenyanContext": "Across Kenya, fair division is used every day: learners divide 120 tree seedlings among 6 school environmental clubs in Kericho, poultry farmers pack 144 eggs into 12-egg crates in Kiambu, and families split KES 480 equally among 8 market purchases in Nakuru.",
+      "guidedPractice": {
+        "title": "Counter-Sharing & Multiplication Fact Check",
+        "instructions": "Work in pairs with 100 bottle tops or place-value strips. Solve 64 ÷ 8, 84 ÷ 4, and 96 ÷ 3 by splitting Tens first and Ones second. After each problem, your partner verifies the quotient by writing the matching multiplication fact.",
+        "expectedOutcome": "Learners correctly compute 8, 21, and 32 and explain how multiplication checks every division solution."
+      },
+      "independentPractice": {
+        "title": "Shamba and Classroom Sharing Problems",
+        "instructions": "Solve these four division tasks neatly in your exercise book showing place-value steps: (a) 60 ÷ 5; (b) 72 ÷ 6; (c) 120 seedlings ÷ 6 clubs; and (d) 67 ÷ 5 with its remainder.",
+        "expectedOutcome": "Learners accurately find 12, 12, 20 seedlings, and 13 remainder 2."
+      },
+      "keyTakeaways": [
+        "Divide from the largest place value (Tens or Hundreds) to the smallest (Ones), regrouping any leftover Tens into Ones.",
+        "Division and multiplication are inverse operations: check any exact division by multiplying Quotient × Divisor = Dividend.",
+        "When a number does not divide evenly, the leftover part is the remainder, which is always smaller than the divisor."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-math-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "Find the exact quotient when sixty-four (64) is divided equally into 8 groups.",
+          "options": [
+            "8",
+            "6",
+            "7",
+            "9"
+          ],
+          "correctAnswer": "8",
+          "explanation": "Since 8 × 8 = 64, dividing 64 into 8 equal groups gives 8 in each group.",
+          "commonMisconception": "Confusing 8 × 7 = 56 or 8 × 9 = 72 with 8 × 8 = 64."
+        },
+        {
+          "id": "exp-g4-math-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "Using place-value short division from Tens to Ones, calculate 84 divided by 4.",
+          "options": [
+            "21",
+            "12",
+            "24",
+            "18"
+          ],
+          "correctAnswer": "21",
+          "explanation": "Divide 8 Tens by 4 to get 2 Tens, and 4 Ones by 4 to get 1 One, giving 21.",
+          "commonMisconception": "Reversing the digits to write 12 or dividing only the Tens digit."
+        },
+        {
+          "id": "exp-g4-math-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "True or False: In division of whole numbers, 48 ÷ 6 gives the exact same whole-number answer as 6 ÷ 48.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Division is not commutative: 48 ÷ 6 = 8, whereas 6 cannot be divided equally into 48 whole-number groups.",
+          "commonMisconception": "Assuming division can swap numbers in any order just like addition or multiplication."
+        },
+        {
+          "id": "exp-g4-math-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "Complete the division equation: 96 ÷ 3 = ____.",
+          "correctAnswer": "32",
+          "explanation": "Divide 9 Tens by 3 to get 3 Tens, and 6 Ones by 3 to get 2 Ones, so 96 ÷ 3 = 32.",
+          "commonMisconception": "Subtracting 3 from 96 (getting 93) or miscalculating 6 ÷ 3 as 3."
+        },
+        {
+          "id": "exp-g4-math-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "A Grade 4 teacher shares 75 storybooks equally among 5 reading tables. How many books does each table receive? (Write your answer in the format 'XX books'.)",
+          "correctAnswer": "15 books",
+          "explanation": "75 ÷ 5 = 15: 50 ÷ 5 = 10 and 25 ÷ 5 = 5, so 10 + 5 = 15 books per table.",
+          "commonMisconception": "Forgetting to regroup the 2 leftover Tens into 20 Ones before dividing by 5."
+        },
+        {
+          "id": "exp-g4-math-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "Match each whole-number division card in the left list with its accurate quotient on the right.",
+          "matchingPairs": [
+            {
+              "left": "60 ÷ 5",
+              "right": "12"
+            },
+            {
+              "left": "72 ÷ 6",
+              "right": "12"
+            },
+            {
+              "left": "90 ÷ 9",
+              "right": "10"
+            }
+          ],
+          "correctAnswer": "60 ÷ 5 -> 12; 72 ÷ 6 -> 12; 90 ÷ 9 -> 10",
+          "explanation": "5 × 12 = 60, 6 × 12 = 72, and 9 × 10 = 90.",
+          "commonMisconception": "Mixing up 60 ÷ 5 (12) with 60 ÷ 6 (10) or writing 9 for 90 ÷ 9."
+        },
+        {
+          "id": "exp-g4-math-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "An environmental club in Nyeri divides 120 tree seedlings equally among 6 school classes. How many seedlings does each class plant?",
+          "options": [
+            "20 seedlings",
+            "15 seedlings",
+            "24 seedlings",
+            "18 seedlings"
+          ],
+          "correctAnswer": "20 seedlings",
+          "explanation": "12 Tens ÷ 6 = 2 Tens, and 0 Ones ÷ 6 = 0, so 120 ÷ 6 = 20 seedlings.",
+          "commonMisconception": "Dropping the trailing zero and writing 2 instead of 20."
+        },
+        {
+          "id": "exp-g4-math-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "Divide 67 by 5 and express the full answer with its remainder.",
+          "options": [
+            "13 remainder 2",
+            "12 remainder 7",
+            "14 remainder 3",
+            "13 remainder 5"
+          ],
+          "correctAnswer": "13 remainder 2",
+          "explanation": "5 × 13 = 65, leaving 67 - 65 = 2 as the remainder, so 67 ÷ 5 = 13 remainder 2.",
+          "commonMisconception": "Stopping early and leaving a remainder equal to or larger than the divisor (such as remainder 7)."
+        },
+        {
+          "id": "exp-g4-math-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "Eight identical geometry sets cost KES 480 altogether at a bookshop in Eldoret. What is the price of one geometry set?",
+          "options": [
+            "KES 60",
+            "KES 50",
+            "KES 70",
+            "KES 48"
+          ],
+          "correctAnswer": "KES 60",
+          "explanation": "48 Tens ÷ 8 = 6 Tens, with 0 in the Ones place, so 480 ÷ 8 = KES 60.",
+          "commonMisconception": "Forgetting the zero in the Ones place (writing KES 6) or confusing 8 × 6 = 48 with 8 × 7 = 56."
+        },
+        {
+          "id": "exp-g4-math-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U5-LO1",
+          "prompt": "A farmer in Kiambu collects 144 fresh mangoes and packs them into crates that hold 12 mangoes each for delivery to town. How many full crates does the farmer pack?",
+          "options": [
+            "12 crates",
+            "11 crates",
+            "14 crates",
+            "10 crates"
+          ],
+          "correctAnswer": "12 crates",
+          "explanation": "Since 12 × 12 = 144, dividing 144 ÷ 12 gives exactly 12 crates.",
+          "commonMisconception": "Subtracting 12 from 144 or misremembering 12 × 11 = 132 as 144."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u7",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u7-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u7",
+      "subStrand": "Road Safety and Travel",
+      "learningOutcome": "Identify and use prepositions of place and direction (across, along, over, into, through, opposite, between) in travel and navigation contexts.",
+      "title": "Road Safety, Safe Travel, and Prepositions of Place and Direction",
+      "introduction": "Every morning and evening, learners walk to school, board buses or matatus, and cross busy roads in towns and villages. Knowing how to follow traffic rules protects our lives and the lives of others. Using prepositions of place and direction accurately helps us give clear travel directions and describe safe road movements.",
+      "explanation": "Prepositions of place and direction show where someone or something is located or which way they are moving. Seven important travel prepositions are: 'across' (from one side of a road or zebra crossing to the other), 'along' (moving forward beside a path, pavement, or road edge), 'over' (going above something, such as walking over a footbridge), 'into' (entering an enclosed space like stepping into a bus or matatu), 'through' (moving from one end of an opening, tunnel, or gate to the other), 'opposite' (facing directly on the other side of the street), and 'between' (in the middle space separating two landmarks, vehicles, or people). In Kenya, safe pedestrians always walk along pavements or on the right-hand side facing oncoming vehicles when there is no footpath, cross only at zebra crossings or over footbridges after looking right, left, and right again, and wait for a matatu or school bus to stop completely before stepping into it and fastening a safety belt.",
+      "workedExamples": [
+        {
+          "problem": "Choose the correct preposition ('over', 'along', 'across', 'opposite') to complete each sentence: (a) Walk ____ the pavement. (b) Use the footbridge to go ____ the highway. (c) The bookshop is ____ the bus stage.",
+          "steps": [
+            "For moving beside a pavement or road edge, use 'along': Walk along the pavement.",
+            "For crossing above a busy highway on a raised footbridge, use 'over': go over the highway.",
+            "For facing directly on the other side of the street, use 'opposite': opposite the bus stage."
+          ],
+          "answer": "(a) along, (b) over, (c) opposite"
+        },
+        {
+          "problem": "A learner must pass a busy four-lane road near their school to reach the gate. What are the three safest actions using road-safety rules?",
+          "steps": [
+            "Look for a marked zebra crossing, traffic lights, or an overhead footbridge.",
+            "Stop at the kerb and look right, then left, then right again until all cars stop or the road is clear.",
+            "Walk steadily straight across the road—never run or play while crossing."
+          ],
+          "answer": "Use a zebra crossing or footbridge, look right-left-right until traffic stops, and walk straight across without running."
+        }
+      ],
+      "kenyanContext": "Along busy Kenyan highways such as Thika Superhighway, Mombasa Road, and town centres in Kisumu and Eldoret, traffic police, school crossing patrols, painted zebra crossings, speed bumps, and footbridges help learners travel safely every school day.",
+      "guidedPractice": {
+        "title": "School-Gate Navigation & Safety Map",
+        "instructions": "Work in pairs to draw a simple map showing a school gate, a zebra crossing, a footbridge, a matatu stage, and two shops. Take turns directing a classmate from the bus stage to the school gate using at least five target prepositions: across, along, over, into, through, opposite, and between.",
+        "expectedOutcome": "Learners give accurate spoken directions using target prepositions and highlight safe crossing points."
+      },
+      "independentPractice": {
+        "title": "Road Safety Pledge & Preposition Sentences",
+        "instructions": "Write five clear sentences describing your safe journey to school. Include one sentence each with 'across', 'along', 'over', 'into', and 'between', plus one rule for safe matatu or bus passengers.",
+        "expectedOutcome": "Learners write grammatically correct sentences demonstrating prepositions of place and direction alongside practical road-safety habits."
+      },
+      "keyTakeaways": [
+        "Prepositions of direction and place—across, along, over, into, through, opposite, and between—describe exact locations and safe movement routes.",
+        "Pedestrians should walk along footpaths (or face oncoming traffic), cross at zebra crossings or over footbridges, and look right-left-right before crossing.",
+        "Safe passengers queue calmly, board only when a vehicle stops completely, fasten safety belts, and never lean out of windows."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Which preposition best completes the sentence: 'Pedestrians should walk safely ____ the footpath beside the highway.'",
+          "options": [
+            "along",
+            "into",
+            "through",
+            "between"
+          ],
+          "correctAnswer": "along",
+          "explanation": "'Along' describes moving forward beside a line or path such as a footpath or road edge.",
+          "commonMisconception": "Using 'into' or 'through' when describing movement beside a path."
+        },
+        {
+          "id": "exp-g4-eng-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Which painted white-striped area on a road shows drivers where pedestrians have priority to cross?",
+          "options": [
+            "Zebra crossing",
+            "Roundabout island",
+            "Petrol pump",
+            "Bus garage"
+          ],
+          "correctAnswer": "Zebra crossing",
+          "explanation": "A zebra crossing has white stripes painted across the road to give pedestrians a safe place to cross.",
+          "commonMisconception": "Confusing a zebra crossing with a roundabout or bus stop."
+        },
+        {
+          "id": "exp-g4-eng-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "True or False: When walking on a rural road that has no pavement, pedestrians should walk facing oncoming traffic so they can see approaching vehicles.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Facing oncoming traffic lets pedestrians spot approaching vehicles early and step safely off the road if needed.",
+          "commonMisconception": "Thinking it is safer to walk with your back turned to fast-moving vehicles."
+        },
+        {
+          "id": "exp-g4-eng-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Fill in the blank with one preposition in lowercase ('across', 'into', or 'opposite'): Look right, left, and right again before walking ____ the zebra crossing.",
+          "correctAnswer": "across",
+          "explanation": "'Across' means moving from one side of a road or crossing to the other side.",
+          "commonMisconception": "Writing 'into' (entering an enclosed space) instead of 'across' (moving from side to side)."
+        },
+        {
+          "id": "exp-g4-eng-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Write the single preposition in lowercase ('over', 'between', or 'into') that completes this sentence: 'Our school van parked ____ the red matatu and the white lorry.'",
+          "correctAnswer": "between",
+          "explanation": "'Between' shows a position in the middle separating two objects—in this case, the red matatu and the white lorry.",
+          "commonMisconception": "Using 'over' or 'into' when describing something situated in the space separating two items."
+        },
+        {
+          "id": "exp-g4-eng-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Pair each travel preposition below with the movement or location it describes in navigation.",
+          "matchingPairs": [
+            {
+              "left": "over",
+              "right": "Climbing a raised footbridge above a busy road"
+            },
+            {
+              "left": "into",
+              "right": "Stepping inside a stationary school bus"
+            },
+            {
+              "left": "opposite",
+              "right": "Standing directly on the facing side of the street"
+            }
+          ],
+          "correctAnswer": "over -> Climbing a raised footbridge above a busy road; into -> Stepping inside a stationary school bus; opposite -> Standing directly on the facing side of the street",
+          "explanation": "'Over' indicates movement above something, 'into' indicates entering inside, and 'opposite' means facing directly across.",
+          "commonMisconception": "Swapping 'over' (above) with 'opposite' (facing across the street)."
+        },
+        {
+          "id": "exp-g4-eng-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Choose the sentence that uses the preposition 'through' correctly in a travel context.",
+          "options": [
+            "The express train passed smoothly through the long hill tunnel before reaching Mombasa.",
+            "The learner waited through the traffic light on top of the roof.",
+            "We fastened our seatbelts through the zebra crossing every morning.",
+            "The bus stop is located through the driver's pocket."
+          ],
+          "correctAnswer": "The express train passed smoothly through the long hill tunnel before reaching Mombasa.",
+          "explanation": "'Through' means entering at one end of an enclosed opening or passage (such as a tunnel or gate) and coming out the other side.",
+          "commonMisconception": "Using 'through' where 'across' or 'at' is required."
+        },
+        {
+          "id": "exp-g4-eng-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Why does a red traffic light with a green pedestrian symbol matter even if you only see one car far down the street?",
+          "options": [
+            "Waiting for the green pedestrian signal prevents sudden collisions with fast cars or motorbikes approaching faster than they look.",
+            "Because traffic lights only allow bicycles to cross while pedestrians stay home.",
+            "Because crossing on a red signal makes the footbridge collapse.",
+            "Because cars are required to speed up whenever a pedestrian waves."
+          ],
+          "correctAnswer": "Waiting for the green pedestrian signal prevents sudden collisions with fast cars or motorbikes approaching faster than they look.",
+          "explanation": "Vehicles and bodaboda motorcycles can close distance quickly; obeying traffic signals ensures drivers expect pedestrians to cross.",
+          "commonMisconception": "Misjudging the speed of oncoming vehicles and crossing against a red pedestrian signal."
+        },
+        {
+          "id": "exp-g4-eng-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "Read the directions: 'Walk ____ the main gate, turn left ____ the shaded avenue, and cross ____ the footbridge to reach the library.' Which three prepositions fit in order?",
+          "options": [
+            "through, along, over",
+            "between, into, opposite",
+            "over, between, into",
+            "opposite, across, under"
+          ],
+          "correctAnswer": "through, along, over",
+          "explanation": "You pass 'through' an opening like a gate, walk 'along' a street or avenue, and climb 'over' a footbridge.",
+          "commonMisconception": "Mixing up 'through' (passing a gate opening) with 'over' (crossing above a bridge)."
+        },
+        {
+          "id": "exp-g4-eng-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U7-LO1",
+          "prompt": "You are riding home in a school bus. Your seatmate stands up while the bus is moving, unbuckles their belt, and leans out of the window to wave at friends. What is the most responsible action?",
+          "options": [
+            "Politely remind your seatmate to sit down, keep arms and head inside the window, and fasten their safety belt until the bus stops.",
+            "Join your seatmate at the open window so you can both wave louder at passers-by.",
+            "Open the emergency door while the bus is moving to get fresh air.",
+            "Throw empty water bottles out into oncoming traffic."
+          ],
+          "correctAnswer": "Politely remind your seatmate to sit down, keep arms and head inside the window, and fasten their safety belt until the bus stops.",
+          "explanation": "Remaining seated with a fastened safety belt and keeping all body parts inside prevents serious injury during sudden braking or passing traffic.",
+          "commonMisconception": "Thinking safety belts are unnecessary on short town trips or leaning out of bus windows."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u6",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u6-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u6",
+      "subStrand": "Sokoni na Biashara",
+      "learningOutcome": "Kutambua na kutumia msamiati wa kibiashara (muuzaji, mnunuzi, soko, bei, faida, hasara, risiti, baki/chenji, mizani).",
+      "title": "Sokoni, Msamiati wa Biashara na Ngeli ya LI-YA",
+      "introduction": "Kila wiki familia nyingi nchini Kenya hutembelea soko, duka la mtaa, au kibanda cha mboga ili kununua na kuuza bidhaa mbalimbali. Ili tushiriki vyema katika shughuli za biashara kwa uaminifu, tunapaswa kuelewa maneno ya kibiashara, vipimo vya mizani, na jinsi ya kuhesabu pesa zetu za Kenya. Vilevile, tutajifunza upatanisho sahihi wa kisarufi wa ngeli ya LI-YA.",
+      "explanation": "Katika biashara, 'muuzaji' ni mtu anayeuza bidhaa au huduma, na 'mnunuzi' ni mteja anayenunua bidhaa hizo katika 'soko' au dukani. Kila bidhaa ina 'bei' (kiasi cha pesa kinachohitajika kuinunua). Muuzaji akipata pesa nyingi kuliko gharama aliyonunulia bidhaa, hupata 'faida'; akiuza kwa bei ya chini kuliko gharama yake, hupata 'hasara'. Baada ya malipo, mnunuzi hupokea 'risiti' (karatasi au ujumbe unaothibitisha malipo) na 'baki' au 'chenji' ikiwa alitoa noti kubwa kuliko bei ya bidhaa. Ili kuhakikisha haki kwa wote, bidhaa kama sukari, maharagwe, na nyama hupimwa kwa kutumia 'mizani' sahihi kwa vipimo kama kilogramu (kilo). Katika sarufi ya Kiswahili, nomino nyingi za sokoni huangukia katika ngeli ya LI-YA: umoja hauna kiambishi 'ma-' na hutumia 'li-' katika kitenzi au 'hili' (k.m., Soko hili linapendeza; Embe hili limeiva; Gunia hili limejaa), ilhali wingi huchukua 'ma-' na kiambishi 'ya-' au 'haya' (k.m., Masoko haya yanapendeza; Maembe haya yameiva; Magunia haya yamejaa).",
+      "workedExamples": [
+        {
+          "problem": "Mama Achieng aliuza fungu la sukuma wiki na nyanya kwa shilingi 350. Mnunuzi alimpa noti ya shilingi 500. Je, baki (chenji) ni kiasi gani, na risiti ina umuhimu gani?",
+          "steps": [
+            "Toa bei ya bidhaa kutoka kwa pesa aliyotoa mnunuzi: 500 - 350 = 150.",
+            "Mnunuzi anastahili kupata chenji ya shilingi 150.",
+            "Risiti huthibitisha kuwa bidhaa zililipiwa kihalali na husaidia kutatua makosa au kubadilisha bidhaa."
+          ],
+          "answer": "Chenji ni shilingi 150, na risiti ni uthibitisho halali wa malipo."
+        },
+        {
+          "problem": "Badilisha sentensi hii ya ngeli ya LI-YA kutoka umoja kwenda wingi: 'Tunda hili lililonunuliwa sokoni limeiva vizuri.'",
+          "steps": [
+            "Nomino 'tunda' (umoja) katika wingi huwa 'matunda'.",
+            "Kionyeshi 'hili' hubadilika kuwa 'haya', na kiambishi 'li-' katika vitenzi hubadilika kuwa 'ya-'.",
+            "Kwa hivyo: 'Matunda haya yaliyonunuliwa sokoni yameiva vizuri.'"
+          ],
+          "answer": "Matunda haya yaliyonunuliwa sokoni yameiva vizuri."
+        }
+      ],
+      "kenyanContext": "Katika masoko maarufu ya Kenya kama Wakulima (Nairobi), Kongowea (Mombasa), Kibuye (Kisumu), na Karatina (Nyeri), wachuuzi hupanga maembe, ndizi, na magunia ya mahindi, hupima kwa mizani ya kilo, na kupokea malipo kwa noti za shilingi au M-Pesa kwa uaminifu.",
+      "guidedPractice": {
+        "title": "Igizo la Soko la Darasani",
+        "instructions": "Katika vikundi vya wanafunzi watatu, igizeni mazungumzo ya sokoni kati ya muuzaji na mnunuzi. Tumieni maneno 'bei', 'mizani', 'risiti', 'chenji', na sentensi mbili za ngeli ya LI-YA (moja katika umoja na moja katika wingi, kama 'embe hili / maembe haya').",
+        "expectedOutcome": "Wanafunzi hutumia msamiati wa kibiashara kwa adabu na kupatanisha ngeli ya LI-YA bila makosa."
+      },
+      "independentPractice": {
+        "title": "Kazi ya Msamiati na Ukanusho wa LI-YA",
+        "instructions": "Andika sentensi nne katika daftari lako: mbili zikieleza tofauti ya faida na hasara, na mbili zikibadilisha nomino 'soko' na 'gunia' kutoka umoja ('li-') kwenda wingi ('ya-').",
+        "expectedOutcome": "Wanafunzi huonyesha uelewa wa faida dhidi ya hasara na kuandika sentensi sahihi katika ngeli ya LI-YA."
+      },
+      "keyTakeaways": [
+        "Msamiati muhimu wa biashara ni muuzaji, mnunuzi, soko, bei, faida, hasara, risiti, chenji (baki), na mizani.",
+        "Uaminifu sokoni huhitaji mizani iliyo sawa, bei wazi, utoaji wa risiti, na kuhesabu chenji kwa usahihi.",
+        "Katika ngeli ya LI-YA, umoja hutumia kiambishi 'li-' (Soko hili linavutia) na wingi hutumia 'ya-' (Masoko haya yanavutia)."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Kifaa kinachotumiwa sokoni au dukani kupima uzani wa sukari, unga, au nyanya katika kilogramu huitwa nini?",
+          "options": [
+            "Mizani",
+            "Risiti",
+            "Rula",
+            "Kengele"
+          ],
+          "correctAnswer": "Mizani",
+          "explanation": "Mizani ni kifaa cha kupimia uzani wa bidhaa ili mnunuzi na muuzaji wapate kipimo cha haki.",
+          "commonMisconception": "Kuchanganya 'mizani' (kifaa cha kupimia uzani) na 'risiti' (karatasi ya malipo)."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Mtu anayeenda sokoni kutoa pesa ili achukue bidhaa kama matunda au viatu huitwa nani?",
+          "options": [
+            "Mnunuzi",
+            "Muuzaji",
+            "Dereva",
+            "Mlinzi"
+          ],
+          "correctAnswer": "Mnunuzi",
+          "explanation": "Mnunuzi ni mteja anayenunua bidhaa kutoka kwa muuzaji.",
+          "commonMisconception": "Kuchanganya neno 'mnunuzi' (anayenunua) na 'muuzaji' (anayeuza)."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Muuzaji akifanya biashara na kuuza bidhaa kwa bei ya juu kuliko gharama aliyonunulia, anapata faida.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Faida hutokea wakati mapato ya mauzo yanazidi gharama ya kununua au kutengeneza bidhaa.",
+          "commonMisconception": "Kudhani kuwa kupata pesa chini ya gharama ya awali ndiko kuitwa faida."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Kamilisha sentensi hii kwa neno sahihi la ngeli ya LI-YA (andika neno moja kwa herufi ndogo): Maembe matamu ____ uzwa kwa bei nafuu sokoni.",
+          "correctAnswer": "yanauzwa",
+          "explanation": "Nomino 'maembe' iko katika wingi wa ngeli ya LI-YA na huchukua kiambishi 'ya-' (yanauzwa).",
+          "commonMisconception": "Kutumia kiambishi cha umoja 'li-' ('linauzwa') au 'zi-' ('zinauzwa') kwa nomino ya wingi 'maembe'."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Andika jina la karatasi au ujumbe rasmi anaopewa mnunuzi dukani ili kuthibitisha kuwa amelipa pesa za bidhaa alizochukua (neno moja kwa herufi ndogo).",
+          "correctAnswer": "risiti",
+          "explanation": "Risiti ni hati ya uthibitisho wa malipo kati ya muuzaji na mnunuzi.",
+          "commonMisconception": "Kuandika 'chenji' (pesa inayorudishwa) badala ya 'risiti'."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Oanisha kila msamiati wa kibiashara upande wa kushoto na maelezo yake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Hasara",
+              "right": "Kupoteza pesa kwa kuuza chini ya bei ya ununuzi"
+            },
+            {
+              "left": "Chenji (Baki)",
+              "right": "Pesa inayorudishwa baada ya kulipa noti kubwa"
+            },
+            {
+              "left": "Bei",
+              "right": "Thamani ya pesa inayotozwa kwa bidhaa"
+            }
+          ],
+          "correctAnswer": "Hasara -> Kupoteza pesa kwa kuuza chini ya bei ya ununuzi; Chenji (Baki) -> Pesa inayorudishwa baada ya kulipa noti kubwa; Bei -> Thamani ya pesa inayotozwa kwa bidhaa",
+          "explanation": "Hasara ni kupungukiwa na mtaji, chenji ni baki ya malipo, na bei ni kiasi cha pesa cha kununulia kitu.",
+          "commonMisconception": "Kuchanganya maana ya 'hasara' na 'baki/chenji'."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Chagua sentensi yenye upatanisho sahihi wa ngeli ya LI-YA katika wingi.",
+          "options": [
+            "Magunia haya makubwa ya mahindi yamepangwa vizuri sokoni.",
+            "Magunia hili kubwa ya mahindi limepangwa vizuri sokoni.",
+            "Magunia hizi kubwa za mahindi zimepangwa vizuri sokoni.",
+            "Magunia hii kubwa ya mahindi imepangwa vizuri sokoni."
+          ],
+          "correctAnswer": "Magunia haya makubwa ya mahindi yamepangwa vizuri sokoni.",
+          "explanation": "'Magunia' ni wingi wa 'gunia' katika ngeli ya LI-YA; kwa hivyo huchukua 'haya', 'makubwa', na kiambishi 'ya-' (yamepangwa).",
+          "commonMisconception": "Kutumia viambishi vya ngeli ya I-ZI ('hizi', 'zimepangwa') au umoja ('hili', 'limepangwa') kwa nomino ya 'ma-'."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Kwa nini mchuuzi mwaminifu hapaswi kuweka mawe au uchafu chini ya mizani wakati wa kupima kilo mbili za maharagwe?",
+          "options": [
+            "Kufanya hivyo ni udanganyifu unaomwibia mnunuzi haki yake ya kipimo kamili na kuharibu uaminifu wa biashara.",
+            "Kwa sababu mawe hufanya maharagwe yote yaoze ndani ya dakika tano.",
+            "Kwa sababu sheria inataka wachuuzi wagawe chakula bure bila kutumia mizani.",
+            "Kwa sababu risiti haiwezi kuandikwa ikiwa kilo mbili zimepimwa."
+          ],
+          "correctAnswer": "Kufanya hivyo ni udanganyifu unaomwibia mnunuzi haki yake ya kipimo kamili na kuharibu uaminifu wa biashara.",
+          "explanation": "Kuchezea mizani kunamnyima mnunuzi uzito alioulipia; uaminifu huvutia wateja wengi zaidi siku zijazo.",
+          "commonMisconception": "Kudhani mbinu za udanganyifu huongeza faida halali bila madhara kwa jamii na soko."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Halima alinunua kilo moja ya sukari kwa shilingi 170 na mkate kwa shilingi 65. Alimpa muuzaji noti ya shilingi 500. Ni kiasi gani cha chenji anachostahili kurudishiwa?",
+          "options": [
+            "Shilingi 265",
+            "Shilingi 235",
+            "Shilingi 330",
+            "Shilingi 275"
+          ],
+          "correctAnswer": "Shilingi 265",
+          "explanation": "Jumla ya bei ni 170 + 65 = 235. Ukitoa 500 - 235 unapata chenji ya shilingi 265.",
+          "commonMisconception": "Kujibu jumla ya gharama (shilingi 235) badala ya kutoa gharama hiyo kutoka kwa noti ya shilingi 500."
+        },
+        {
+          "id": "exp-g4-kisw-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U6-LO1",
+          "prompt": "Ulinunua kalamu nne dukani ukalipa pesa, lakini ulipofika nyumbani ukagundua muuzaji alikupa chenji iliyozidi shilingi 100 kwa bahati mbaya. Hatua ipi inaonyesha uadilifu bora?",
+          "options": [
+            "Mweleze mzazi au mlezi kisha umrudishie muuzaji ile shilingi 100 iliyozidi ili asipate hasara.",
+            "Ficha pesa hiyo kwenye mfuko na uwaambie marafiki wote wakanunue pale wakitumai kupata ziada.",
+            "Chana risiti haraka ili hakuna mtu atakayejua kiasi cha pesa kilicholipwa.",
+            "Nunua pipi zote kwa pesa hiyo kabla muuzaji hajagundua kosa lake."
+          ],
+          "correctAnswer": "Mweleze mzazi au mlezi kisha umrudishie muuzaji ile shilingi 100 iliyozidi ili asipate hasara.",
+          "explanation": "Kurudisha chenji iliyozidi huonyesha uaminifu na hulinda muuzaji dhidi ya kupata hasara bila sababu.",
+          "commonMisconception": "Kuamini kuwa kosa la muuzaji ni faida halali ya mnunuzi."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-u5",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-sci-u5-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "subStrandCode": "substrand-g4-sci-u5",
+      "subStrand": "Environment & Health: Pollution",
+      "learningOutcome": "Identify and describe four major types of environmental pollution: air, water, soil, and noise pollution, and cite common local sources.",
+      "title": "Environmental Pollution: Types, Sources, Effects & the 3Rs",
+      "introduction": "A clean environment keeps people, plants, and animals healthy and strong. However, when harmful waste, smoke, chemicals, or excessive sound enter our surroundings, they cause environmental pollution. Learning the four main types of pollution—air, water, soil, and noise—and practicing the 3Rs helps us protect our Kenyan homes, rivers, and schools.",
+      "explanation": "Environmental pollution occurs when dirty or harmful substances contaminate the air, water, land, or sound around us. First, air pollution happens when smoke, dust, and exhaust fumes enter the atmosphere from vehicle exhaust pipes, factory chimneys, burning plastic rubbish, or smoky jikos indoors; it causes coughing, asthma, and eye irritation. Second, water pollution happens when rivers, lakes, or boreholes are dirtied by raw sewage, factory chemicals, oil spills, farm fertilisers washed by rain, or people washing clothes and vehicles directly in rivers; drinking polluted water spreads typhoid, cholera, and dysentery. Third, soil (land) pollution occurs when polythene/plastic wrappers, broken glass, used batteries, and excess chemical sprays are dumped carelessly on the ground, making soil unsafe for crops and harming earthworms. Fourth, noise pollution is loud, unwanted sound from blaring matatu horns, loud nightclubs, quarry blasting, or heavy generators, which damages eardrums and disrupts sleep and study. We control pollution through the 3Rs: Reduce (buy only what we need and avoid single-use items), Reuse (turn clean containers into flower pots or water cans), and Recycle (sort paper, glass, and plastics for factories to remake), alongside planting trees and disposing of waste in covered bins.",
+      "workedExamples": [
+        {
+          "problem": "A school sits next to a busy highway where old lorries release thick black smoke and drivers honk loudly all afternoon. Identify the two types of pollution present and one health effect of each.",
+          "steps": [
+            "Thick black exhaust smoke contaminates the air -> Air pollution, which can trigger coughing, asthma, and breathing difficulties.",
+            "Continuous loud honking produces excessive unwanted sound -> Noise pollution, which can harm hearing and make it hard for learners to concentrate."
+          ],
+          "answer": "Air pollution (causes breathing problems and coughing) and noise pollution (damages hearing and disturbs learning)."
+        },
+        {
+          "problem": "How can a Grade 4 class apply the 3Rs (Reduce, Reuse, Recycle) to plastic bottles left after a school sports day?",
+          "steps": [
+            "Reduce: bring refillable water bottles next time instead of buying many single-use bottles.",
+            "Reuse: cut clean plastic bottles into tree-seedling pots or drip-watering funnels for the school garden.",
+            "Recycle: collect crushed clean bottles in a recycling bin for a local collection centre."
+          ],
+          "answer": "Reduce by carrying refillable bottles, Reuse clean bottles as seedling pots, and Recycle leftovers through a collection bin."
+        }
+      ],
+      "kenyanContext": "Across Kenya, communities protect Lake Victoria, the Nairobi River, and local forests through NEMA anti-plastic-bag rules, school environmental club clean-ups, solar lighting instead of smoky kerosene lamps, and municipal waste sorting bins.",
+      "guidedPractice": {
+        "title": "School Compound Pollution Audit & 3Rs Plan",
+        "instructions": "Walk around your school compound in small groups with a notebook. Record any signs of air, water, soil, or noise pollution you notice, name its local source, and propose one practical 3Rs action to stop it.",
+        "expectedOutcome": "Learners classify real local observations into the four pollution types and design feasible school-level solutions."
+      },
+      "independentPractice": {
+        "title": "Clean Environment Poster & Action Table",
+        "instructions": "Create a four-row table in your exercise book listing Air, Water, Soil, and Noise pollution. In each row, write one local source, one harmful effect on living things, and one control method.",
+        "expectedOutcome": "Learners accurately link each pollution type to a realistic Kenyan source, health/ecological impact, and control measure."
+      },
+      "keyTakeaways": [
+        "The four major types of environmental pollution are air pollution, water pollution, soil pollution, and noise pollution.",
+        "Pollution harms human lungs, spreads waterborne diseases like cholera, damages crops, and impairs hearing.",
+        "Practicing the 3Rs—Reduce, Reuse, Recycle—alongside planting trees and proper waste disposal keeps our environment clean and healthy."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-sci-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "Which type of environmental pollution is caused by thick smoke from burning plastics and exhaust fumes from old buses?",
+          "options": [
+            "Air pollution",
+            "Water pollution",
+            "Noise pollution",
+            "Soil pollution"
+          ],
+          "correctAnswer": "Air pollution",
+          "explanation": "Smoke, dust, and exhaust gases mix into the atmosphere and cause air pollution.",
+          "commonMisconception": "Confusing smoke rising into the air with soil or water pollution."
+        },
+        {
+          "id": "exp-g4-sci-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "Which disease can people catch from drinking river water polluted by untreated human sewage?",
+          "options": [
+            "Cholera",
+            "Sunburn",
+            "Short-sightedness",
+            "Sprained ankle"
+          ],
+          "correctAnswer": "Cholera",
+          "explanation": "Water polluted with sewage carries harmful germs that cause waterborne illnesses such as cholera and typhoid.",
+          "commonMisconception": "Thinking dirty water only causes skin scratches rather than serious waterborne diseases."
+        },
+        {
+          "id": "exp-g4-sci-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "True or False: Constant loud music from speakers and repeated vehicle horn-blaring next to a school are examples of noise pollution.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Excessive, unwanted loud sound that harms hearing or disturbs peace and concentration is noise pollution.",
+          "commonMisconception": "Thinking pollution only refers to visible garbage or smoke, forgetting harmful sound."
+        },
+        {
+          "id": "exp-g4-sci-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "Fill in the missing 'R' word in lowercase: Using an empty clean plastic jerrycan again to water school seedlings is an example of ____.",
+          "correctAnswer": "reuse",
+          "explanation": "Reuse means giving an item a second useful purpose instead of throwing it away after one use.",
+          "commonMisconception": "Confusing 'reuse' (using the item again as-is) with 'recycle' (melting or processing waste in a factory)."
+        },
+        {
+          "id": "exp-g4-sci-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "Name the type of pollution (one word in lowercase before 'pollution') that happens when broken glass, batteries, and chemical sprays are dumped on farmland.",
+          "correctAnswer": "soil",
+          "explanation": "Dumping non-biodegradable waste and toxic chemicals onto land causes soil pollution, harming crops and earthworms.",
+          "commonMisconception": "Naming 'air' or 'noise' when toxic items are buried or dumped in the ground."
+        },
+        {
+          "id": "exp-g4-sci-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "Associate each of the 3Rs conservation actions below with its practical school example.",
+          "matchingPairs": [
+            {
+              "left": "Reduce",
+              "right": "Carrying a refillable metal water flask instead of buying single-use bottles"
+            },
+            {
+              "left": "Reuse",
+              "right": "Turning clean plastic yoghurt tubs into seedling pots"
+            },
+            {
+              "left": "Recycle",
+              "right": "Sorting scrap paper for a factory to make new notebooks"
+            }
+          ],
+          "correctAnswer": "Reduce -> Carrying a refillable metal water flask instead of buying single-use bottles; Reuse -> Turning clean plastic yoghurt tubs into seedling pots; Recycle -> Sorting scrap paper for a factory to make new notebooks",
+          "explanation": "Reduce cuts waste created at the start, Reuse puts clean items to new work, and Recycle processes waste into new products.",
+          "commonMisconception": "Mixing up the meanings of Reduce, Reuse, and Recycle."
+        },
+        {
+          "id": "exp-g4-sci-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "Why does washing clothes with strong soap directly inside a community river harm aquatic life?",
+          "options": [
+            "Soap chemicals pollute the water, lower oxygen levels, and poison fish and water plants.",
+            "Soap turns river water into clean drinking water for cattle downstream.",
+            "Soap makes fish grow larger and stronger overnight.",
+            "Washing in the river reduces noise pollution in nearby towns."
+          ],
+          "correctAnswer": "Soap chemicals pollute the water, lower oxygen levels, and poison fish and water plants.",
+          "explanation": "Detergents and dirty rinse water contaminate streams, harming fish, frogs, and families who draw water downstream.",
+          "commonMisconception": "Assuming flowing river water instantly cleans away soap chemicals without harming downstream users."
+        },
+        {
+          "id": "exp-g4-sci-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "How does planting more indigenous trees around a dusty urban road help reduce both air and noise pollution?",
+          "options": [
+            "Tree leaves trap dust and absorb carbon dioxide while thick foliage helps soften loud traffic sound.",
+            "Trees produce exhaust smoke that pushes lorry fumes underground.",
+            "Tree roots drink up plastic wrappers from the tarmac road.",
+            "Trees block drivers from seeing zebra crossings and traffic lights."
+          ],
+          "correctAnswer": "Tree leaves trap dust and absorb carbon dioxide while thick foliage helps soften loud traffic sound.",
+          "explanation": "Trees filter airborne dust, take in carbon dioxide while releasing oxygen, and act as a natural sound barrier against road noise.",
+          "commonMisconception": "Believing trees only provide shade and have no effect on air quality or traffic noise."
+        },
+        {
+          "id": "exp-g4-sci-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "A family cooks indoors every evening using damp firewood in a closed kitchen without windows, and the children cough frequently. Which solution best addresses this indoor air pollution?",
+          "options": [
+            "Cook in a well-ventilated space with a chimney or improved energy-saving jiko using dry fuel or clean gas.",
+            "Close the kitchen door even tighter so smoke stays away from the yard.",
+            "Burn old plastic bags with the firewood to make flames hotter.",
+            "Play loud radio music in the kitchen to clear the smoke away."
+          ],
+          "correctAnswer": "Cook in a well-ventilated space with a chimney or improved energy-saving jiko using dry fuel or clean gas.",
+          "explanation": "Good ventilation, chimneys, dry fuel, and clean cookstoves prevent harmful smoke from building up in human lungs.",
+          "commonMisconception": "Burning plastics indoors or sealing windows while cooking, which worsens toxic indoor air pollution."
+        },
+        {
+          "id": "exp-g4-sci-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U5-LO1",
+          "prompt": "Your estate has a pile of kitchen peels, plastic bottles, and used dry-cell batteries mixed together near a shallow stream. What is the safest way for your community clean-up team to handle this waste?",
+          "options": [
+            "Wear protective gloves, compost kitchen peels in a pit away from water, place clean bottles in a recycling sack, and deliver old batteries to a safe hazardous-waste bin.",
+            "Set the entire mixed pile on fire next to the stream so it disappears quickly.",
+            "Push the pile directly into the stream so flowing water washes it away.",
+            "Bury the leaking batteries right beside the community vegetable garden."
+          ],
+          "correctAnswer": "Wear protective gloves, compost kitchen peels in a pit away from water, place clean bottles in a recycling sack, and deliver old batteries to a safe hazardous-waste bin.",
+          "explanation": "Sorting waste safely protects water from chemical leaks, turns food scraps into compost, recycles plastics, and isolates toxic battery metals.",
+          "commonMisconception": "Burning mixed plastics and batteries (releasing toxic fumes) or dumping waste into streams."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u7",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u7-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities",
+      "subStrandCode": "substrand-g4-soc-u7",
+      "subStrand": "Trade, Markets & Enterprise",
+      "learningOutcome": "Compare barter trade with modern monetary transactions using currency notes, coins, and mobile money.",
+      "title": "Trade, Kenyan Markets, Money & Financial Literacy",
+      "introduction": "Long before Kenyan Shilling notes or mobile phones existed, communities exchanged goods directly with one another through barter trade. Today, modern currency and mobile money make buying and selling fast, fair, and convenient across every county. Learning how trading centres work and how to budget, save, and protect your rights as a consumer builds strong financial literacy.",
+      "explanation": "Trade is the buying and selling or exchange of goods and services between people. Long ago, people practiced barter trade—exchanging goods directly for other goods, such as trading a bag of millet for a clay pot or dried fish. Barter trade had major drawbacks: both traders had to want what the other offered at the same time (double coincidence of wants), heavy goods were hard to carry, and items like cows were hard to divide into smaller values. Modern monetary trade solves these problems using Kenyan Shilling currency notes and coins, as well as digital mobile money services such as M-Pesa. In Kenya, trade happens in four main categories of trading centres: rural open-air markets (busy on market days), roadside kiosks and neighbourhood shops, wholesale centres (selling bulk stock to shopkeepers), and supermarkets (self-service stores with marked prices). Active trade generates household wealth, creates jobs, and provides county tax and market-fee revenue that funds local roads, hospitals, and clean water. Smart citizens practice financial literacy by making a budget before shopping, saving extra money in a bank or piggy bank, checking expiry dates and weights (consumer rights), and practicing honest business ethics.",
+      "workedExamples": [
+        {
+          "problem": "Compare barter trade with modern monetary trade using one challenge of barter and one advantage of Kenyan Shillings or M-Pesa.",
+          "steps": [
+            "Identify a challenge of barter trade: a goat owner who wants shoes must find a shoemaker who specifically wants a goat, and you cannot split a live goat into small change.",
+            "Identify an advantage of currency and mobile money: everyone accepts Kenyan Shillings or M-Pesa, prices are exact, and money is easy to carry and store safely."
+          ],
+          "answer": "Barter requires both sides to want each other's goods and is hard to divide, whereas Kenyan Shillings and M-Pesa are widely accepted, portable, and give exact change."
+        },
+        {
+          "problem": "Amina receives KES 300 pocket money. She wants to buy a KES 180 storybook and a KES 50 geometry pencil, and save the rest. Draw up her simple budget.",
+          "steps": [
+            "Add planned spending: KES 180 + KES 50 = KES 230.",
+            "Subtract total spending from income: KES 300 - KES 230 = KES 70.",
+            "Record KES 70 as planned savings."
+          ],
+          "answer": "Total spending = KES 230; Savings = KES 70."
+        }
+      ],
+      "kenyanContext": "Across Kenya, county open-air markets such as Karatina, Marikiti, and Kibuye buzz alongside local dukas, wholesale depots, and supermarkets. Traders pay county market fees to keep stalls clean and safe, while families pay swiftly with Kenyan Shilling notes, coins, and M-Pesa.",
+      "guidedPractice": {
+        "title": "Market Centres & Consumer Rights Role-Play",
+        "instructions": "In groups of four, compare two types of Kenyan trading centres (for example, an open-air market and a supermarket). Act out a short shopping scene where a learner checks a product's expiry date, confirms the marked price, pays by cash or mobile money, and checks their receipt.",
+        "expectedOutcome": "Learners contrast trading centres accurately and demonstrate smart consumer habits."
+      },
+      "independentPractice": {
+        "title": "My Weekly Budget & Barter Comparison",
+        "instructions": "In your exercise book, list two differences between barter trade and monetary trade, name two ways county market taxes help your community, and prepare a simple KES 500 family shopping budget that includes at least KES 100 in savings.",
+        "expectedOutcome": "Learners distinguish barter from currency trade, link county taxes to public services, and create a balanced budget with savings."
+      },
+      "keyTakeaways": [
+        "Barter trade exchanges goods directly for goods, while modern trade uses Kenyan Shillings (notes and coins) and mobile money (M-Pesa).",
+        "Kenyan trading centres include rural open-air markets, roadside kiosks, wholesale centres, and supermarkets.",
+        "Trade creates jobs and county revenue; wise citizens budget, save, defend consumer rights (expiry dates and fair weights), and act ethically."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "What do we call the traditional form of trade where people exchange goods directly for other goods without using money?",
+          "options": [
+            "Barter trade",
+            "Mobile banking",
+            "Wholesale shopping",
+            "Supermarket trade"
+          ],
+          "correctAnswer": "Barter trade",
+          "explanation": "Barter trade is the direct exchange of goods or services for other goods without currency.",
+          "commonMisconception": "Thinking barter trade uses coins or mobile money transfers."
+        },
+        {
+          "id": "exp-g4-soc-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "Which type of trading centre sells goods in large bulk quantities mainly to small shopkeepers and kiosk owners?",
+          "options": [
+            "Wholesale centre",
+            "Roadside kiosk",
+            "School library",
+            "Dispensary"
+          ],
+          "correctAnswer": "Wholesale centre",
+          "explanation": "Wholesale centres sell cartons, sacks, and bulk items at lower unit prices to retailers who resell them in smaller shops.",
+          "commonMisconception": "Confusing a wholesale depot with a small neighbourhood roadside kiosk."
+        },
+        {
+          "id": "exp-g4-soc-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "True or False: Checking the expiry date on packed milk or flour before paying is an important way to protect your consumer rights.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Consumers have the right to safe, fresh goods and should always inspect expiry dates and packaging seals.",
+          "commonMisconception": "Assuming every item displayed on a shop shelf is automatically fresh without checking its expiry date."
+        },
+        {
+          "id": "exp-g4-soc-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "Fill in the missing financial literacy word (one word in lowercase): A written plan showing how much money you earn, spend, and save is called a ____.",
+          "correctAnswer": "budget",
+          "explanation": "A budget helps families and learners plan spending on needs first and set aside savings.",
+          "commonMisconception": "Writing 'receipt' or 'tax' instead of 'budget' for a future spending plan."
+        },
+        {
+          "id": "exp-g4-soc-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "Write the official name of Kenya's most widely used mobile money service (one hyphenated word, e.g. X-Xxxx).",
+          "correctAnswer": "M-Pesa",
+          "explanation": "M-Pesa enables Kenyans to send money, pay market traders, and save securely using a mobile phone.",
+          "commonMisconception": "Writing the name of a physical bank note instead of Kenya's mobile money platform."
+        },
+        {
+          "id": "exp-g4-soc-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "Connect each Kenyan trading venue on the left with its distinguishing feature on the right.",
+          "matchingPairs": [
+            {
+              "left": "Rural open-air market",
+              "right": "Traders gather outdoors on set market days to sell farm produce"
+            },
+            {
+              "left": "Roadside kiosk",
+              "right": "Small neighbourhood stall selling daily items in small quantities"
+            },
+            {
+              "left": "Supermarket",
+              "right": "Large self-service store with trolleys and price tags on shelves"
+            }
+          ],
+          "correctAnswer": "Rural open-air market -> Traders gather outdoors on set market days to sell farm produce; Roadside kiosk -> Small neighbourhood stall selling daily items in small quantities; Supermarket -> Large self-service store with trolleys and price tags on shelves",
+          "explanation": "Open-air markets operate outdoors on market days, kiosks serve nearby streets in small quantities, and supermarkets offer self-service shelves.",
+          "commonMisconception": "Mixing up open-air markets with indoor self-service supermarkets."
+        },
+        {
+          "id": "exp-g4-soc-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "Why is modern money (notes, coins, and mobile money) much easier to use than barter trade when buying school shoes?",
+          "options": [
+            "Money is widely accepted by all sellers, easy to carry, and can be divided into exact change.",
+            "Money spoils quickly within two days like ripe tomatoes.",
+            "Money forces every buyer to bring a live cow to the shoe shop.",
+            "Money removes the need for shopkeepers to count prices."
+          ],
+          "correctAnswer": "Money is widely accepted by all sellers, easy to carry, and can be divided into exact change.",
+          "explanation": "Unlike bulky or perishable barter goods, money is portable, durable, divisible into exact change, and accepted everywhere.",
+          "commonMisconception": "Thinking money is harder to carry or divide than bulky farm goods."
+        },
+        {
+          "id": "exp-g4-soc-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "How do county market fees and business taxes paid by traders benefit families living in that Kenyan county?",
+          "options": [
+            "They provide county revenue used to build clean market stalls, repair feeder roads, and support local clinics and water services.",
+            "They are locked away forever so no school or clinic can ever use them.",
+            "They allow traders to sell expired food without any inspection.",
+            "They stop farmers from bringing fresh vegetables to town markets."
+          ],
+          "correctAnswer": "They provide county revenue used to build clean market stalls, repair feeder roads, and support local clinics and water services.",
+          "explanation": "Taxes and market levies fund public infrastructure such as market sheds, garbage collection, roads, and health centres.",
+          "commonMisconception": "Viewing market fees as useless payments rather than public revenue that funds county services."
+        },
+        {
+          "id": "exp-g4-soc-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "Brian has KES 400 saved from helping in his family's garden. He needs a geometry set (KES 150) and two exercise books (KES 40 each), and wants a KES 180 toy football. Using smart budgeting, what should Brian do?",
+          "options": [
+            "Buy the needed geometry set and exercise books (KES 230) first, save the remaining KES 170, and wait until he saves KES 10 more for the toy.",
+            "Buy the toy football first and skip buying the geometry set needed for mathematics class.",
+            "Borrow money from strangers at the bus stage to buy everything today.",
+            "Spend all KES 400 on sweets and forget both school supplies and savings."
+          ],
+          "correctAnswer": "Buy the needed geometry set and exercise books (KES 230) first, save the remaining KES 170, and wait until he saves KES 10 more for the toy.",
+          "explanation": "Smart budgeting prioritizes essential needs (150 + 80 = KES 230) over wants and encourages saving toward goals without debt.",
+          "commonMisconception": "Spending limited money on wants before covering essential school needs."
+        },
+        {
+          "id": "exp-g4-soc-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U7-LO1",
+          "prompt": "At a busy supermarket, you notice two packets of juice: one is discounted because it expired last month, and the other is fresh with next year's expiry date. Meanwhile, the cashier accidentally charges you twice for bread. What should you do?",
+          "options": [
+            "Choose only the fresh juice within its expiry date and politely show your receipt to the cashier so the duplicate bread charge is refunded.",
+            "Buy the expired juice anyway because it is cheap and ignore the overcharge on the receipt.",
+            "Swap price stickers on the shelf so you pay less for the fresh juice.",
+            "Argue angrily and walk out without paying for anything in your basket."
+          ],
+          "correctAnswer": "Choose only the fresh juice within its expiry date and politely show your receipt to the cashier so the duplicate bread charge is refunded.",
+          "explanation": "Checking expiry dates protects health, verifying receipts guards your money, and polite communication upholds consumer rights and ethics.",
+          "commonMisconception": "Buying expired discounted food or failing to check receipts for billing errors."
+        }
+      ]
+    }
+  ]
+}

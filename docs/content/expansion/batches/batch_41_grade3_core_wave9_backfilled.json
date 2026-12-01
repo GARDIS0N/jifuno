@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-41-grade3-core-wave9-backfilled",
+  "batchTitle": "Wave 9 Batch 41 — Grade 3 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T12:05:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u11",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u11-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Measurement",
+      "subStrandCode": "substrand-g3-math-u11",
+      "subStrand": "Kenyan Currency & Shopping within KES 1,000",
+      "learningOutcome": "Identify and state the value of Kenyan currency coins and notes up to KES 1,000.",
+      "title": "Kenyan Currency Coins, Notes, and Shopping within KES 1,000",
+      "introduction": "Kenyan money helps families buy food, books, and bus tickets every day. We use coins and paper notes in Kenyan shillings. Today we will count money up to KES 1,000 and find correct change.",
+      "explanation": "Kenya has coins for 1, 5, 10, and 20 shillings. We also use notes for 50, 100, 200, 500, and 1,000 shillings. To find a total amount, add the values of each coin and note carefully. When you shop, add the prices of all items first. Then subtract the total cost from the money you pay. The money left over is your change. Always count your change honestly before leaving the shop.",
+      "workedExamples": [
+        {
+          "problem": "Kamau has one KES 200 note, one KES 100 note, and one KES 50 note. How much money does he have in total?",
+          "steps": [
+            "List each note value: KES 200, KES 100, and KES 50.",
+            "Add the first two notes: 200 + 100 = 300.",
+            "Add the last note: 300 + 50 = 350."
+          ],
+          "answer": "KES 350"
+        },
+        {
+          "problem": "Amina buys exercise books for KES 180 and a pencil case for KES 120. She pays with a KES 500 note. How much change does she get?",
+          "steps": [
+            "Add the prices of the two items: 180 + 120 = 300.",
+            "Subtract the total cost from the money paid: 500 - 300 = 200.",
+            "Write the change with the currency unit: KES 200."
+          ],
+          "answer": "KES 200"
+        }
+      ],
+      "kenyanContext": "Learners across Nairobi, Nakuru, and Kisumu use Kenyan coins and notes at school canteens, bookshops, and open-air markets.",
+      "guidedPractice": {
+        "title": "Classroom Duka Role-Play",
+        "instructions": "Work in pairs with paper play money up to KES 1,000. One learner acts as a shopkeeper and prices three school items. The buyer pays with a note and checks the change together.",
+        "expectedOutcome": "Learners count mixed Kenyan coins and notes accurately and verify shopping change."
+      },
+      "independentPractice": {
+        "title": "My Market Shopping Receipt",
+        "instructions": "Draw three items you can buy at a Kenyan market with prices under KES 300 each. Add the total cost and subtract it from a KES 1,000 note to show your change.",
+        "expectedOutcome": "Learners write a neat shopping bill and compute the exact change within KES 1,000."
+      },
+      "keyTakeaways": [
+        "Kenyan coins include KES 1, 5, 10, and 20, while notes include KES 50, 100, 200, 500, and 1,000.",
+        "Add item prices together to find the total bill before paying.",
+        "Subtract the total cost from the amount paid to find your change."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u11-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u11-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "Otieno has two KES 20 coins and one KES 10 coin. How much money does he have?",
+          "options": [
+            "KES 30",
+            "KES 40",
+            "KES 50",
+            "KES 60"
+          ],
+          "correctAnswer": "KES 50",
+          "explanation": "Two KES 20 coins make KES 40, and adding one KES 10 coin gives KES 50.",
+          "commonMisconception": "Adding only one KES 20 coin and one KES 10 coin to get KES 30."
+        },
+        {
+          "id": "exp-g3-math-u11-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "Wanjiku saves two KES 50 notes in her money box. What is her total savings?",
+          "options": [
+            "KES 50",
+            "KES 100",
+            "KES 150",
+            "KES 200"
+          ],
+          "correctAnswer": "KES 100",
+          "explanation": "Two KES 50 notes equal 50 + 50, which is KES 100.",
+          "commonMisconception": "Counting the two notes as KES 50 or confusing them with KES 200."
+        },
+        {
+          "id": "exp-g3-math-u11-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "True or False: Five Kenyan KES 200 notes have a total value of KES 1,000.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Five notes of KES 200 equal 5 × 200 = KES 1,000.",
+          "commonMisconception": "Thinking five KES 200 notes make KES 500 or KES 1,200."
+        },
+        {
+          "id": "exp-g3-math-u11-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "Fill in the total cost: Fatuma buys bread for KES 150 and milk for KES 200, so she spends _____ in all.",
+          "correctAnswer": "KES 350",
+          "explanation": "Add KES 150 and KES 200 together: 150 + 200 = KES 350.",
+          "commonMisconception": "Subtracting 200 - 150 to get KES 50 instead of adding both prices."
+        },
+        {
+          "id": "exp-g3-math-u11-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "Kamau buys a mathematical set for KES 80 and pays with a KES 200 note. How much change does he receive?",
+          "correctAnswer": "KES 120",
+          "explanation": "Subtract the price from the note paid: 200 - 80 = KES 120.",
+          "commonMisconception": "Writing KES 280 by adding the two numbers instead of subtracting."
+        },
+        {
+          "id": "exp-g3-math-u11-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "Match each group of Kenyan currency notes and coins with its exact total value.",
+          "matchingPairs": [
+            {
+              "left": "2 × KES 50",
+              "right": "KES 100"
+            },
+            {
+              "left": "5 × KES 20",
+              "right": "KES 100"
+            },
+            {
+              "left": "2 × KES 500",
+              "right": "KES 1,000"
+            }
+          ],
+          "correctAnswer": "2 × KES 50 -> KES 100; 5 × KES 20 -> KES 100; 2 × KES 500 -> KES 1,000",
+          "explanation": "Both two KES 50 notes and five KES 20 coins equal KES 100, while two KES 500 notes equal KES 1,000.",
+          "commonMisconception": "Confusing five KES 20 coins with KES 200 or two KES 500 notes with KES 5,000."
+        },
+        {
+          "id": "exp-g3-math-u11-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "A story book costs KES 150 at an Eldoret bookshop. How much do 3 similar story books cost?",
+          "options": [
+            "KES 300",
+            "KES 350",
+            "KES 450",
+            "KES 500"
+          ],
+          "correctAnswer": "KES 450",
+          "explanation": "Add KES 150 three times: 150 + 150 + 150 = KES 450.",
+          "commonMisconception": "Adding 150 + 3 = 153 or counting only two books for KES 300."
+        },
+        {
+          "id": "exp-g3-math-u11-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "Amina buys mangoes for KES 140 and bananas for KES 90. She pays with a KES 500 note. How much change should she get?",
+          "options": [
+            "KES 230",
+            "KES 270",
+            "KES 360",
+            "KES 370"
+          ],
+          "correctAnswer": "KES 270",
+          "explanation": "First add the items: 140 + 90 = 230. Then subtract from 500: 500 - 230 = KES 270.",
+          "commonMisconception": "Stopping after finding the total bill (KES 230) instead of subtracting from KES 500."
+        },
+        {
+          "id": "exp-g3-math-u11-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "Kipchoge buys maize flour for KES 250, cooking oil for KES 180, and sugar for KES 250. What is his total bill?",
+          "options": [
+            "KES 430",
+            "KES 580",
+            "KES 680",
+            "KES 780"
+          ],
+          "correctAnswer": "KES 680",
+          "explanation": "Add 250 + 250 = 500, and then add 180 to get KES 680.",
+          "commonMisconception": "Forgetting to include the second KES 250 item when adding three prices."
+        },
+        {
+          "id": "exp-g3-math-u11-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u11-01",
+          "prompt": "At a Mombasa shop, Wanjiku buys rice for KES 420 and beans for KES 370. She pays with a KES 1,000 note. What is her change?",
+          "options": [
+            "KES 110",
+            "KES 210",
+            "KES 310",
+            "KES 790"
+          ],
+          "correctAnswer": "KES 210",
+          "explanation": "Total cost is 420 + 370 = 790. Subtract from KES 1,000: 1,000 - 790 = KES 210.",
+          "commonMisconception": "Picking the total bill KES 790 instead of the change left from KES 1,000."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u9",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u9-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Writing",
+      "subStrandCode": "substrand-g3-eng-u9",
+      "subStrand": "Capitalization & Punctuation Mechanics",
+      "learningOutcome": "Apply capital letters correctly for the beginning of sentences, proper nouns, the pronoun \"I\", days of the week, and months of the year.",
+      "title": "Using Capital Letters and Punctuation Marks Correctly",
+      "introduction": "Clean writing is easy and fun to read. Capital letters and punctuation marks guide the reader through every sentence. Today we will learn where to place capital letters, full stops, question marks, and commas.",
+      "explanation": "Always start every sentence with a capital letter. Use capital letters for proper nouns, which are special names of people, towns, and countries like Amina, Nairobi, and Kenya. Days of the week like Monday and months like April also begin with capitals. Always write the word I as a capital letter when talking about yourself. End a telling sentence with a full stop, and end an asking sentence with a question mark. Use commas to separate three or more items in a list.",
+      "workedExamples": [
+        {
+          "problem": "Fix the capital letters and end mark in this sentence: 'on friday amina and i visited nakuru'",
+          "steps": [
+            "Capitalize 'On' because it starts the sentence.",
+            "Capitalize 'Friday', 'Amina', 'I', and 'Nakuru' because they are a day, names, and the pronoun 'I'.",
+            "Place a full stop at the end: 'On Friday Amina and I visited Nakuru.'"
+          ],
+          "answer": "On Friday Amina and I visited Nakuru."
+        },
+        {
+          "problem": "Punctuate this list and question correctly: 'Did Kamau buy mangoes bananas and oranges'",
+          "steps": [
+            "Place commas between items in the list: 'mangoes, bananas, and oranges'.",
+            "Notice the sentence asks a question starting with 'Did'.",
+            "Add a question mark at the end: 'Did Kamau buy mangoes, bananas, and oranges?'"
+          ],
+          "answer": "Did Kamau buy mangoes, bananas, and oranges?"
+        }
+      ],
+      "kenyanContext": "Grade 3 learners in Kenya use capital letters and punctuation when writing about school trips to Kisumu, Mombasa, and Nairobi, or listing local market fruits.",
+      "guidedPractice": {
+        "title": "Sentence Doctor Editing Game",
+        "instructions": "Look at three unpunctuated sentences written on the chalkboard by the teacher. Work with a partner to circle every letter that needs a capital and add the missing full stop, question mark, or commas.",
+        "expectedOutcome": "Learners spot capitalization errors and choose accurate end marks and list commas."
+      },
+      "independentPractice": {
+        "title": "My Weekend Postcard",
+        "instructions": "Write three sentences about a place in Kenya you like. Include a day of the week, the pronoun I, a list of three things separated by commas, and one question for your friend.",
+        "expectedOutcome": "Learners apply capital letters, full stops, commas, and a question mark correctly in original sentences."
+      },
+      "keyTakeaways": [
+        "Use capital letters at the start of sentences, for the pronoun I, and for names of people, places, days, and months.",
+        "End statements with a full stop and end questions with a question mark.",
+        "Use commas to separate items in a list of three or more words."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u9-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Which word in the sentence 'my sister lives in Mombasa' MUST start with a capital letter at the beginning of the sentence?",
+          "options": [
+            "My",
+            "Sister",
+            "Lives",
+            "In"
+          ],
+          "correctAnswer": "My",
+          "explanation": "The first word of every sentence must begin with a capital letter, so 'my' becomes 'My'.",
+          "commonMisconception": "Capitalizing common verbs or nouns in the middle of a sentence instead of the first word."
+        },
+        {
+          "id": "exp-g3-eng-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Which punctuation mark should end the asking sentence: 'Where did Otieno put the ball'",
+          "options": [
+            "Question mark (?)",
+            "Comma (,)",
+            "Full stop (.)",
+            "Colon (:)"
+          ],
+          "correctAnswer": "Question mark (?)",
+          "explanation": "'Where did Otieno put the ball?' asks a question, so it must end with a question mark.",
+          "commonMisconception": "Putting a full stop at the end of a question that starts with Where or Who."
+        },
+        {
+          "id": "exp-g3-eng-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "True or False: The pronoun 'I' is always written as a capital letter even when it appears in the middle of a sentence.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Whenever you write the word 'I' to mean yourself, it is always capitalized.",
+          "commonMisconception": "Writing a small letter 'i' when it is not the first word of the sentence."
+        },
+        {
+          "id": "exp-g3-eng-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Rewrite the misspelled day of the week with a capital letter: 'We sing during assembly every monday.' -> _____",
+          "correctAnswer": "Monday",
+          "explanation": "Days of the week are proper nouns and always begin with a capital letter: Monday.",
+          "commonMisconception": "Leaving days of the week in lowercase letters like common nouns."
+        },
+        {
+          "id": "exp-g3-eng-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Fix the capitalization error in this phrase: 'a rainy day in april'. Write the corrected month name only.",
+          "correctAnswer": "April",
+          "explanation": "Months of the year always start with a capital letter, so 'april' becomes 'April'.",
+          "commonMisconception": "Thinking months only need capital letters when they begin a sentence."
+        },
+        {
+          "id": "exp-g3-eng-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Match each punctuation mark with how writers use it in a sentence.",
+          "matchingPairs": [
+            {
+              "left": "Full stop (.)",
+              "right": "Ends a telling sentence"
+            },
+            {
+              "left": "Question mark (?)",
+              "right": "Ends an asking sentence"
+            },
+            {
+              "left": "Comma (,)",
+              "right": "Separates items in a list"
+            }
+          ],
+          "correctAnswer": "Full stop (.) -> Ends a telling sentence; Question mark (?) -> Ends an asking sentence; Comma (,) -> Separates items in a list",
+          "explanation": "Full stops end statements, question marks end questions, and commas separate items in a list.",
+          "commonMisconception": "Using a comma to end a complete telling sentence instead of a full stop."
+        },
+        {
+          "id": "exp-g3-eng-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Which sentence uses commas correctly in a list of items?",
+          "options": [
+            "Fatuma packed pens, books, and rulers.",
+            "Fatuma, packed pens books and rulers.",
+            "Fatuma packed, pens books and, rulers.",
+            "Fatuma packed pens books and rulers,"
+          ],
+          "correctAnswer": "Fatuma packed pens, books, and rulers.",
+          "explanation": "Commas separate the three items in the list: pens, books, and rulers.",
+          "commonMisconception": "Placing a comma right after the subject or verb instead of between list items."
+        },
+        {
+          "id": "exp-g3-eng-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Why does the sentence 'kenya is in east africa' need capital letters for Kenya and East Africa?",
+          "options": [
+            "They are proper nouns naming a country and a region.",
+            "Every noun in a short sentence must be capitalized.",
+            "Only words at the end of a sentence need capitals.",
+            "Short words with five letters always use capitals."
+          ],
+          "correctAnswer": "They are proper nouns naming a country and a region.",
+          "explanation": "Specific names of countries, towns, and regions are proper nouns, so Kenya and East Africa must start with capital letters.",
+          "commonMisconception": "Thinking only names of people are proper nouns."
+        },
+        {
+          "id": "exp-g3-eng-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Choose the sentence that has ZERO capitalization or punctuation errors:",
+          "options": [
+            "On Tuesday, Wanjiku and I walked to Kisumu Market.",
+            "on tuesday, Wanjiku and i walked to the market",
+            "Did Wanjiku and Otieno walk to kisumu on Tuesday.",
+            "Last tuesday, Wanjiku and I bought fruit in kisumu?"
+          ],
+          "correctAnswer": "On Tuesday, Wanjiku and I walked to Kisumu Market.",
+          "explanation": "It starts with a capital O, capitalizes Tuesday, Wanjiku, I, and Kisumu Market, and ends with a full stop.",
+          "commonMisconception": "Forgetting to capitalize 'I', days of the week, place names, or missing the ending full stop."
+        },
+        {
+          "id": "exp-g3-eng-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u9-01",
+          "prompt": "Kamau wants to write a thank-you note to his teacher in December asking if she liked his drawing. Which sentence is written correctly?",
+          "options": [
+            "Dear Teacher, did you like the picture I drew in December?",
+            "dear Teacher, did you enjoy the picture i made in december.",
+            "Dear Teacher, have you seen the drawing i finished in december?",
+            "Dear Teacher, did you like the colorful card I painted in December."
+          ],
+          "correctAnswer": "Dear Teacher, did you like the picture I drew in December?",
+          "explanation": "The greeting begins with a capital, 'I' and 'December' are capitalized, and the question ends with a question mark.",
+          "commonMisconception": "Ending a polite question with a full stop instead of a question mark, or forgetting capitals for I and months."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u8",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u8-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Language Structures and Grammar",
+      "subStrandCode": "substrand-g3-kisw-u8",
+      "subStrand": "Vinyume vya Maneno na Vihusishi vya Mahali",
+      "learningOutcome": "Kutambua na kutoa vinyume sahihi vya maneno ya vitendo na sifa za kawaida za kila siku.",
+      "title": "Vinyume vya Maneno na Vihusishi vya Mahali",
+      "introduction": "Maneno mengi ya Kiswahili yana maana iliyo kinyume na nyingine. Pia tunatumia maneno mafupi kuonyesha mahali kitu kilipo. Leo tutajifunza vinyume vya maneno na vihusishi vya mahali.",
+      "explanation": "Kinyume ni neno lenye maana iliyo kinyume na neno jingine. Kwa mfano, kinyume cha simama ni keti, na kinyume cha cheka ni lia. Kinyume cha nene ni konda, kinyume cha panda ni shuka, na kinyume cha fungua ni funga. Vihusishi vya mahali hueleza mahali kitu au mtu alipo. Vihusishi hivyo ni kama ndani ya, juu ya, chini ya, kando ya, mbele ya, na nyuma ya. Tunaweza kusema kitabu kiko juu ya meza au kalamu iko ndani ya mkoba.",
+      "workedExamples": [
+        {
+          "problem": "Andika kinyume cha neno lililopigiwa mstari: 'Mwalimu alipotuambia tucheke, mtoto mmoja alianza _____.' (kucheka / kulia)",
+          "steps": [
+            "Soma kitenzi cha kwanza: kucheka.",
+            "Fikiria tendo lenye maana tofauti kabisa na kucheka.",
+            "Chagua neno 'kulia' kama kinyume sahihi cha kucheka."
+          ],
+          "answer": "kulia"
+        },
+        {
+          "problem": "Chagua kihusishi sahihi cha mahali: 'Paka amelala _____ meza ili kujikinga na jua.' (juu ya / chini ya)",
+          "steps": [
+            "Fikiria mahali ambapo kivuli cha kujikinga na jua hupatikana.",
+            "Kivuli kiko upande wa chini, si juu ya meza.",
+            "Kamilisha sentensi kwa kihusishi 'chini ya'."
+          ],
+          "answer": "chini ya"
+        }
+      ],
+      "kenyanContext": "Wanafunzi wa Gredi ya 3 Kenya hutumia vinyume na vihusishi vya mahali wanapopanga vitabu darasani, wanapocheza uwanjani Eldoret, na wanaposaidia nyumbani.",
+      "guidedPractice": {
+        "title": "Mchezo wa Vitendo na Mahali Darasani",
+        "instructions": "Mwalimu anasema neno kama 'simama' au 'fungua', na wanafunzi wanafanya kinyume chake haraka. Baadaye, kila jozi inaweka kalamu juu ya, chini ya, au ndani ya dawati na kusema sentensi fupi.",
+        "expectedOutcome": "Wanafunzi wanaonyesha vinyume kwa vitendo sahihi na kutaja vihusishi vya mahali kwa ufasaha."
+      },
+      "independentPractice": {
+        "title": "Jedwali la Vinyume na Mahali",
+        "instructions": "Andika jozi nne za vinyume vya maneno katika daftari lako. Kisha chora dawati na mpira mbele ya dawati, na uandike sentensi mbili ukitumia vihusishi vya mahali.",
+        "expectedOutcome": "Wanafunzi wanaunganisha vinyume sahihi na kuandika sentensi zinazoonyesha nafasi ya vitu."
+      },
+      "keyTakeaways": [
+        "Kinyume ni neno lenye maana iliyo kinyume na neno jingine, kama simama na keti.",
+        "Vinyume vya sifa ni kama nene na konda, refu na fupi, safi na chafu.",
+        "Vihusishi vya mahali kama juu ya, chini ya, ndani ya, na mbele ya huonyesha mahali kitu kilipo."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u8-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Chagua kinyume sahihi cha kitenzi 'simama':",
+          "options": [
+            "keti",
+            "kimbia",
+            "ruka",
+            "imba"
+          ],
+          "correctAnswer": "keti",
+          "explanation": "Kusimama ni kuwa wima kwa miguu, na kinyume chake ni kuketi chini.",
+          "commonMisconception": "Kuchagua kitendo kingine cha haraka kama 'kimbia' badala ya 'keti'."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Amina ameweka daftari lake katikati ya mkoba uliofungwa. Daftari liko wapi?",
+          "options": [
+            "ndani ya mkoba",
+            "juu ya paa",
+            "nyuma ya mlango",
+            "mbali na darasa"
+          ],
+          "correctAnswer": "ndani ya mkoba",
+          "explanation": "Kitu kilichowekwa katika nafasi ya kitu kinachofungwa kiko 'ndani ya' kitu hicho.",
+          "commonMisconception": "Kuchanganya 'ndani ya' na 'juu ya' au 'nyuma ya'."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Kweli au Si Kweli: Kinyume cha neno 'panda' ni 'shuka'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Kupanda ni kwenda juu, na kushuka ni kuteremka chini.",
+          "commonMisconception": "Kudhani kinyume cha 'panda' ni 'funga' au 'simama'."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Jaza pengo kwa kinyume cha neno 'cheka': 'Mtoto mdogo alipoanguka chini alianza _____.'",
+          "correctAnswer": "kulia",
+          "explanation": "Kinyume cha kucheka ni kulia (au lia).",
+          "commonMisconception": "Kuandika kitenzi 'kucheza' au 'kulala' badala ya 'kulia'."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Andika neno moja ambalo ni kinyume cha kivumishi 'nene'.",
+          "correctAnswer": "konda",
+          "explanation": "Kinyume cha nene (lenye mwili mkubwa) ni konda (au nyembamba), na konda hutumika sana kwa watu na wanyama.",
+          "commonMisconception": "Kuandika 'fupi' ambacho ni kinyume cha 'refu' badala ya 'nene'."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Oanisha kila neno la Kiswahili na kinyume chake sahihi.",
+          "matchingPairs": [
+            {
+              "left": "fungua",
+              "right": "funga"
+            },
+            {
+              "left": "safi",
+              "right": "chafu"
+            },
+            {
+              "left": "ndani",
+              "right": "nje"
+            }
+          ],
+          "correctAnswer": "fungua -> funga; safi -> chafu; ndani -> nje",
+          "explanation": "Kinyume cha fungua ni funga, safi ni chafu, na ndani ni nje.",
+          "commonMisconception": "Kuchanganya vinyume vya mahali (ndani/nje) na vinyume vya sifa (safi/chafu)."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Katika mstari wa gwaride, Otieno amesimama mbele ya Kamau. Kamau amesimama wapi ukilinganisha na Otieno?",
+          "options": [
+            "nyuma ya Otieno",
+            "juu ya Otieno",
+            "ndani ya Otieno",
+            "chini ya Otieno"
+          ],
+          "correctAnswer": "nyuma ya Otieno",
+          "explanation": "Kama Otieno yuko mbele ya Kamau, basi Kamau yuko nyuma ya Otieno.",
+          "commonMisconception": "Kusema Kamau yuko mbele ya Otieno pia, au kuchanganya nyuma na chini."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Kwa nini tunasema sentensi 'Mti mrefu uko chini ya ndege wanaoruka angani' ni sahihi?",
+          "options": [
+            "Anga iko juu kuliko kilele cha mti, kwa hivyo mti uko chini ya ndege.",
+            "Ndege hawawezi kuruka juu ya miti mirefu.",
+            "Kihusishi 'chini ya' humaanisha kitu kimepanda juu sana.",
+            "Neno 'mrefu' lina maana sawa na 'fupi' katika Kiswahili."
+          ],
+          "correctAnswer": "Anga iko juu kuliko kilele cha mti, kwa hivyo mti uko chini ya ndege.",
+          "explanation": "Ndege wako juu angani, hivyo mti ulio ardhini uko chini yao.",
+          "commonMisconception": "Kudhani kitu kirefu hakiwezi kuwa chini ya kitu kingine kilicho angani."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Soma sentensi hii: 'Mwanafunzi huyu ni mrefu na ana shati safi.' Badilisha maneno 'mrefu' na 'safi' kuwa vinyume vyake.",
+          "options": [
+            "Mwanafunzi huyu ni mfupi na ana shati chafu.",
+            "Mwanafunzi huyu ni mkubwa na ana shati zuri.",
+            "Mwanafunzi huyu ni mrefu na ana shati jipya.",
+            "Mwanafunzi huyu ni mwembamba na ana shati jeupe."
+          ],
+          "correctAnswer": "Mwanafunzi huyu ni mfupi na ana shati chafu.",
+          "explanation": "Kinyume cha 'mrefu' ni 'mfupi' na kinyume cha 'safi' ni 'chafu'.",
+          "commonMisconception": "Kubadilisha neno moja tu na kusahau neno la pili au kutumia kisawe."
+        },
+        {
+          "id": "exp-g3-kisw-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u8-01",
+          "prompt": "Fatuma anatafuta kiatu chake kilichofichwa karibu na kitanda upande wa ukuta wa kushoto. Atamwambiaje mama yake mahali kiatu kilipo?",
+          "options": [
+            "Mama, kiatu changu kiko kando ya kitanda.",
+            "Mama, kiatu changu kiko juu ya dari.",
+            "Mama, kiatu changu kiko ndani ya sufuria.",
+            "Mama, kiatu changu kiko juu ya mti."
+          ],
+          "correctAnswer": "Mama, kiatu changu kiko kando ya kitanda.",
+          "explanation": "Kihusishi 'kando ya' huonyesha kitu kilicho pembeni au karibu na kitu kingine.",
+          "commonMisconception": "Kutumia 'ndani ya' au 'juu ya' badala ya 'kando ya' kwa kitu kilicho pembeni."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u9",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u9-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Social Environment",
+      "subStrandCode": "substrand-g3-env-u9",
+      "subStrand": "Economic Activities and Markets in the Community",
+      "learningOutcome": "Identify major economic activities in the community (crop farming, dairy keeping, open-air trading, transport like boda boda/matatu, fishing, craftsmanship) and appreciate their contributions to family livelihoods.",
+      "title": "Community Economic Activities, Markets, and Saving",
+      "introduction": "People in our Kenyan communities work hard every day to support their families. Some grow food, while others drive vehicles, sell goods, or make crafts. Today we learn about jobs, markets, needs, wants, and saving.",
+      "explanation": "Economic activities are jobs people do to earn money and meet family needs. In rural areas, farmers practice crop farming like growing maize and tea, or dairy keeping for milk. Near lakes and the ocean, people go fishing. In towns and villages, traders sell goods in open-air markets and shops. Transport workers drive matatus and boda bodas, while carpenters and tailors practice craftsmanship. Families use Kenyan currency to buy needs like food and shelter before wants like toys. Saving some money in a bank or piggy bank helps during emergencies.",
+      "workedExamples": [
+        {
+          "problem": "On market day in Eldoret, Mama Wanjiku sells sukuma wiki and tomatoes to earn money for school fees. Which economic activity is she doing?",
+          "steps": [
+            "Look at what Mama Wanjiku is doing: selling farm vegetables at a market stall.",
+            "Recall that buying and selling goods to customers is trading.",
+            "Identify her economic activity as open-air trading."
+          ],
+          "answer": "Open-air trading"
+        },
+        {
+          "problem": "Otieno has KES 100. He wants to buy a sweet for KES 50, but he also needs an exercise book for KES 80. Which item should he buy first?",
+          "steps": [
+            "Compare the two items: an exercise book is a school need, while a sweet is a want.",
+            "Remember that basic needs come before wants when spending money.",
+            "Choose the exercise book first and save the remaining KES 20."
+          ],
+          "answer": "The exercise book (a need)"
+        }
+      ],
+      "kenyanContext": "From fishermen by Lake Victoria in Kisumu to dairy farmers in Nakuru and matatu crews in Nairobi, every honest job builds Kenyan families and communities.",
+      "guidedPractice": {
+        "title": "Community Workers Role Match",
+        "instructions": "Work in small groups to list five workers seen on your way to school, such as a farmer, matatu driver, tailor, fishmonger, or carpenter. Tell the class how each worker helps families.",
+        "expectedOutcome": "Learners name major community economic activities and explain how they support livelihoods."
+      },
+      "independentPractice": {
+        "title": "Needs, Wants, and Savings Plan",
+        "instructions": "Draw two columns in your notebook labeled 'Needs' and 'Wants'. Write three items under each column, then write one sentence telling why saving part of your pocket money is wise.",
+        "expectedOutcome": "Learners separate basic needs from wants and state a practical benefit of saving money."
+      },
+      "keyTakeaways": [
+        "Major community economic activities include farming, dairy keeping, fishing, trading, transport, and craftsmanship.",
+        "Open-air markets bring buyers and sellers together using Kenyan currency.",
+        "Wise families buy basic needs before wants and save some money for the future."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u9-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Which worker grows maize, beans, and vegetables on land to feed families and earn income?",
+          "options": [
+            "Crop farmer",
+            "Matatu conductor",
+            "Fisherman",
+            "Tailor"
+          ],
+          "correctAnswer": "Crop farmer",
+          "explanation": "A crop farmer plants and harvests food crops such as maize, beans, and vegetables.",
+          "commonMisconception": "Confusing crop farming with fishing or tailoring."
+        },
+        {
+          "id": "exp-g3-env-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Which transport vehicles commonly carry people and farm goods along Kenyan roads?",
+          "options": [
+            "Matatus and boda bodas",
+            "Fishing canoes only",
+            "Wheelbarrows on highways",
+            "Tractor ploughs only"
+          ],
+          "correctAnswer": "Matatus and boda bodas",
+          "explanation": "Matatus (public minibuses) and boda bodas (motorcycle taxis) are common road transport services in Kenya.",
+          "commonMisconception": "Thinking canoes operate on paved roads instead of lakes and rivers."
+        },
+        {
+          "id": "exp-g3-env-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "True or False: Keeping dairy cows for fresh milk is an important economic activity in many Kenyan communities.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Dairy farmers care for cows and sell fresh milk to families and shops for income.",
+          "commonMisconception": "Thinking only growing crops counts as farming."
+        },
+        {
+          "id": "exp-g3-env-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Fill in the blank: Food, clean water, clothes, and shelter are basic _____ that every person must have to live.",
+          "correctAnswer": "needs",
+          "explanation": "Needs are essential things people must have to stay healthy and safe, unlike wants.",
+          "commonMisconception": "Calling essential food and clean water 'wants' instead of 'needs'."
+        },
+        {
+          "id": "exp-g3-env-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Name the skilled craftsperson who uses wood and tools to make desks, chairs, and doors for schools and homes.",
+          "correctAnswer": "carpenter",
+          "explanation": "A carpenter practices craftsmanship by making wooden furniture, desks, doors, and roof frames.",
+          "commonMisconception": "Confusing a carpenter with a potter or tailor."
+        },
+        {
+          "id": "exp-g3-env-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Match each community worker with the main service or product they provide.",
+          "matchingPairs": [
+            {
+              "left": "Fisherman",
+              "right": "Catches fish from lakes or ocean"
+            },
+            {
+              "left": "Dairy farmer",
+              "right": "Produces fresh milk from cows"
+            },
+            {
+              "left": "Market trader",
+              "right": "Sells food and household goods"
+            }
+          ],
+          "correctAnswer": "Fisherman -> Catches fish from lakes or ocean; Dairy farmer -> Produces fresh milk from cows; Market trader -> Sells food and household goods",
+          "explanation": "Fishermen supply fish, dairy farmers supply milk, and traders sell goods at markets.",
+          "commonMisconception": "Mixing up producers (farmers/fishermen) with transport or retail roles."
+        },
+        {
+          "id": "exp-g3-env-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Fatuma lives in Kisumu near Lake Victoria where many families earn money from water resources. Which job is most common there?",
+          "options": [
+            "Fishing and selling fish",
+            "Skiing on mountain snow",
+            "Mining deep ocean oil",
+            "Building airplanes"
+          ],
+          "correctAnswer": "Fishing and selling fish",
+          "explanation": "Communities near Lake Victoria rely heavily on fishing tilapia and omena for food and income.",
+          "commonMisconception": "Forgetting that local geography shapes the economic activities in a community."
+        },
+        {
+          "id": "exp-g3-env-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Why do people in a community depend on each other's different economic activities?",
+          "options": [
+            "No single family makes every item they need, so trading helps everyone.",
+            "Everyone in a town must do the exact same job every day.",
+            "Farmers do not need transport to reach town markets.",
+            "Craftspeople never buy food from market stalls."
+          ],
+          "correctAnswer": "No single family makes every item they need, so trading helps everyone.",
+          "explanation": "Farmers grow food, drivers carry it to markets, and craftspeople make tools, so everyone benefits by trading.",
+          "commonMisconception": "Thinking one worker or family produces everything they use without needing others."
+        },
+        {
+          "id": "exp-g3-env-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "Kipchoge gets KES 200 for helping tidy his aunt's garden. He buys a warm sweater he needs for KES 150 and keeps KES 50 safely. What good habit is he showing?",
+          "options": [
+            "Prioritizing needs and saving money",
+            "Spending all his money on wants",
+            "Wasting money on broken toys",
+            "Refusing to work in the community"
+          ],
+          "correctAnswer": "Prioritizing needs and saving money",
+          "explanation": "He bought a warm sweater (a need) first and saved KES 50 for future use.",
+          "commonMisconception": "Thinking saving only happens when someone has thousands of shillings."
+        },
+        {
+          "id": "exp-g3-env-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u9-01",
+          "prompt": "At an open-air market in Nakuru, you see a trader selling fresh carrots at a fair price and keeping the stall clean. How should customers treat this trader?",
+          "options": [
+            "Speak politely, pay the exact money, and respect their honest work.",
+            "Pick up the carrots and run away without paying.",
+            "Throw rubbish around the clean market stall.",
+            "Laugh at the trader for selling vegetables."
+          ],
+          "correctAnswer": "Speak politely, pay the exact money, and respect their honest work.",
+          "explanation": "Every honest job deserves respect, fair payment, and clean surroundings.",
+          "commonMisconception": "Looking down on manual or market jobs instead of appreciating the dignity of labor."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-cr-u7",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u7-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Physical and Health Education",
+      "subStrandCode": "substrand-g3-cr-u7",
+      "subStrand": "Basic Locomotor and Non-Locomotor Movements",
+      "learningOutcome": "Perform locomotor traveling movements (running, skipping, galloping, dodging, sliding) with rhythm, agility, and spatial awareness while avoiding collisions.",
+      "title": "Locomotor and Non-Locomotor Movements in Space",
+      "introduction": "Moving our bodies keeps our hearts strong and our minds sharp. Some movements carry us across the field, while others happen in one spot. Today we practice locomotor and non-locomotor skills safely.",
+      "explanation": "Locomotor movements take your body from one place to another. Examples include running, skipping, hopping, galloping, dodging, and sliding. Non-locomotor movements happen while staying in one place on the ground. Examples include stretching, twisting, bending, and balancing on one foot. Fun gymnastics animal walks like the crab walk and frog jump build arm and leg strength. Always keep spatial awareness by looking ahead and leaving space around you so nobody collides.",
+      "workedExamples": [
+        {
+          "problem": "During a tag game in the school field, Kamau runs forward and quickly steps sideways to avoid being tagged without bumping into anyone. Which two locomotor skills did he use?",
+          "steps": [
+            "Notice that Kamau traveled across the field by running.",
+            "Notice that he changed direction fast to avoid a tagger and other pupils.",
+            "Identify the two skills as running and dodging."
+          ],
+          "answer": "Running and dodging"
+        },
+        {
+          "problem": "Amina stands on her mat, bends slowly to touch her toes, and then twists her waist gently from side to side. Are these locomotor or non-locomotor movements?",
+          "steps": [
+            "Check if Amina traveled across the room or stayed in one spot.",
+            "She stayed in one place on her mat while bending and twisting.",
+            "Classify these stationary skills as non-locomotor movements."
+          ],
+          "answer": "Non-locomotor movements"
+        }
+      ],
+      "kenyanContext": "Grade 3 pupils in Kenyan schools practice skipping, dodging, and animal walks during morning warm-ups and inter-house athletics games.",
+      "guidedPractice": {
+        "title": "Whistle Move and Freeze",
+        "instructions": "Spread out across the open field at arm's length from classmates. When the teacher blows the whistle, travel by skipping, galloping, or sliding along clear paths. When the teacher claps, freeze in a balanced non-locomotor pose.",
+        "expectedOutcome": "Learners switch smoothly between traveling movements and stationary balances without bumping into peers."
+      },
+      "independentPractice": {
+        "title": "Animal Walk and Stretch Sequence",
+        "instructions": "Practice five frog jumps forward across a short grass line, then do five crab walks sideways. Finish on one spot with a five-second tree balance and gentle arm stretches.",
+        "expectedOutcome": "Learners combine safe traveling animal walks with controlled stationary balance and stretching."
+      },
+      "keyTakeaways": [
+        "Locomotor movements like running, skipping, galloping, dodging, and sliding move the body from place to place.",
+        "Non-locomotor movements like stretching, twisting, bending, and balancing happen in one spot.",
+        "Spatial awareness means watching open paths and keeping safe space to prevent collisions."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u7-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Which of the following is a locomotor movement that travels across the school field?",
+          "options": [
+            "Skipping",
+            "Standing still",
+            "Sitting on a mat",
+            "Twisting in one spot"
+          ],
+          "correctAnswer": "Skipping",
+          "explanation": "Skipping uses a step-hop rhythm to move your body from one place to another.",
+          "commonMisconception": "Confusing stationary movements like twisting with traveling movements."
+        },
+        {
+          "id": "exp-g3-cr-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Which movement is a non-locomotor skill performed while staying in one place?",
+          "options": [
+            "Stretching arms overhead",
+            "Running across the track",
+            "Galloping around cones",
+            "Sliding sideways"
+          ],
+          "correctAnswer": "Stretching arms overhead",
+          "explanation": "Stretching happens in one spot without traveling across the floor or field.",
+          "commonMisconception": "Thinking every physical exercise must involve running or traveling."
+        },
+        {
+          "id": "exp-g3-cr-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "True or False: Keeping your eyes ahead and leaving space around yourself helps prevent collisions during games.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Watching open space around you lets you turn or stop safely before bumping into a friend.",
+          "commonMisconception": "Looking down at your feet while running fast in a crowded game."
+        },
+        {
+          "id": "exp-g3-cr-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Fill in the blank: Moving quickly to the side to avoid being tagged or hitting an obstacle is called _____.",
+          "correctAnswer": "dodging",
+          "explanation": "Dodging is an agile locomotor skill where you shift direction quickly to avoid someone or something.",
+          "commonMisconception": "Confusing dodging with standing frozen or falling down."
+        },
+        {
+          "id": "exp-g3-cr-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Name the sideways locomotor movement where one foot leads and the other foot slides quickly to meet it.",
+          "correctAnswer": "sliding",
+          "explanation": "Sliding is a smooth sideways traveling skill with one lead foot and a trailing foot.",
+          "commonMisconception": "Confusing sideways sliding with forward running or hopping on one foot."
+        },
+        {
+          "id": "exp-g3-cr-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Match each body movement with its correct movement group.",
+          "matchingPairs": [
+            {
+              "left": "Galloping",
+              "right": "Locomotor movement"
+            },
+            {
+              "left": "Balancing on one foot",
+              "right": "Non-locomotor movement"
+            },
+            {
+              "left": "Frog jump",
+              "right": "Animal walk"
+            }
+          ],
+          "correctAnswer": "Galloping -> Locomotor movement; Balancing on one foot -> Non-locomotor movement; Frog jump -> Animal walk",
+          "explanation": "Galloping travels forward, balancing stays in one place, and a frog jump is a playful animal walk.",
+          "commonMisconception": "Grouping stationary balance as a locomotor movement."
+        },
+        {
+          "id": "exp-g3-cr-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Wanjiku puts her hands and feet on the grass with her tummy facing upward and walks sideways like a sea creature. Which animal walk is she doing?",
+          "options": [
+            "Crab walk",
+            "Frog jump",
+            "Horse gallop",
+            "Stork balance"
+          ],
+          "correctAnswer": "Crab walk",
+          "explanation": "In a crab walk, you support your body on hands and feet facing up and move like a crab.",
+          "commonMisconception": "Confusing the crab walk with a frog jump where both feet push off from a squat."
+        },
+        {
+          "id": "exp-g3-cr-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Why does a coach ask pupils to stretch gently after a fast game of running and dodging?",
+          "options": [
+            "Gentle stretching cools down muscles and keeps joints flexible.",
+            "Stretching makes pupils run even faster in the classroom.",
+            "Stretching replaces drinking clean water after play.",
+            "Gentle stretching stops the heart from beating."
+          ],
+          "correctAnswer": "Gentle stretching cools down muscles and keeps joints flexible.",
+          "explanation": "Non-locomotor stretching after vigorous play helps muscles relax safely and improves flexibility.",
+          "commonMisconception": "Thinking stretching is only for before a game and never needed after running."
+        },
+        {
+          "id": "exp-g3-cr-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "During a relay race, Kipchoge must cross a narrow space between two cones without touching them and then hold a still pose at the line. Which pair of skills does he need?",
+          "options": [
+            "Dodging and balancing",
+            "Sitting and sleeping",
+            "Shouting and clapping",
+            "Drawing and coloring"
+          ],
+          "correctAnswer": "Dodging and balancing",
+          "explanation": "He uses dodging to steer safely past the cones and balancing to freeze cleanly at the finish line.",
+          "commonMisconception": "Choosing sitting or non-physical activities instead of movement skills."
+        },
+        {
+          "id": "exp-g3-cr-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u7-01",
+          "prompt": "Your class is galloping in a circle on a wet morning field in Eldoret, and two pupils nearly bump into each other. What is the safest way to fix the activity?",
+          "options": [
+            "Spread out wider, travel in one direction, and watch the open space ahead.",
+            "Tell everyone to close their eyes and gallop faster.",
+            "Push nearby classmates out of the circle.",
+            "Run across the middle of the circle without looking."
+          ],
+          "correctAnswer": "Spread out wider, travel in one direction, and watch the open space ahead.",
+          "explanation": "Creating personal space, moving in the same flow, and looking ahead prevent collisions and slips.",
+          "commonMisconception": "Speeding up or crowding closer together when space gets tight."
+        }
+      ]
+    }
+  ]
+}

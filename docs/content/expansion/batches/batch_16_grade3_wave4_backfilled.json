@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-16-grade3-wave4-backfilled",
+  "batchTitle": "Batch 16: Grade 3 Wave 4 Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T03:15:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u6",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u6-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g3-math-u6",
+      "subStrand": "Fractions (Halves, Quarters & Eighths)",
+      "learningOutcome": "Identify, name, and shade a half (1/2), quarter (1/4), and eighth (1/8) as equal parts of a whole shape (chapati, circle, rectangle).",
+      "title": "Fractions: Halves, Quarters, and Eighths",
+      "introduction": "A fraction is an equal part of a whole object or a group. All parts of a fraction must be the exact same size. Today we will learn about halves, quarters, and eighths.",
+      "explanation": "When you cut one whole chapati into 2 equal parts, each part is one half (1/2). When you fold a square paper into 4 equal parts, each part is one quarter (1/4). When you share one whole pizza or circle into 8 equal slices, each slice is one eighth (1/8). Notice that as the bottom number grows bigger, each piece gets smaller. That is why 1/2 is larger than 1/4, and 1/4 is larger than 1/8. We can also find fractions of a group by dividing equally. To find 1/2 of a group, divide by 2. To find 1/4 of a group, divide by 4. To find 1/8 of a group, divide by 8.",
+      "workedExamples": [
+        {
+          "problem": "Amina cuts a rectangular sugarcane piece into 4 equal parts and eats 1 part. What fraction did she eat?",
+          "steps": [
+            "Count the total number of equal parts in the whole: 4 parts.",
+            "Count the number of parts Amina ate: 1 part.",
+            "Write 1 over 4 to show one out of four equal parts."
+          ],
+          "answer": "1/4 (one quarter)"
+        },
+        {
+          "problem": "There are 16 mangoes in a basket. What is 1/4 of the 16 mangoes?",
+          "steps": [
+            "A quarter means 1 out of 4 equal groups.",
+            "Share the 16 mangoes equally into 4 groups.",
+            "Divide 16 by 4: 16 ÷ 4 = 4."
+          ],
+          "answer": "4 mangoes"
+        }
+      ],
+      "kenyanContext": "In Kenyan homes and school cafeterias, fractions help us share chapatis, mandazi, ugali, sugarcane, and fruit slices fairly among family and friends.",
+      "guidedPractice": {
+        "title": "Paper Folding for Halves, Quarters, and Eighths",
+        "instructions": "Take three paper circles of the same size. Fold the first circle into 2 equal parts and shade 1/2. Fold the second into 4 equal parts and shade 1/4. Fold the third into 8 equal parts and shade 1/8. Compare the shaded pieces.",
+        "expectedOutcome": "Learners correctly fold and shade 1/2, 1/4, and 1/8 and observe that 1/2 is the largest part while 1/8 is the smallest."
+      },
+      "independentPractice": {
+        "title": "Sharing Snacks Equally",
+        "instructions": "Draw three rectangles in your exercise book. Shade 1/2 of the first, 1/4 of the second, and 1/8 of the third. Then work out: (1) 1/2 of 10 pencils, (2) 1/4 of 20 bottle tops, (3) 1/8 of 16 oranges.",
+        "expectedOutcome": "Learners draw and shade accurate equal parts and calculate 5 pencils, 5 bottle tops, and 2 oranges."
+      },
+      "keyTakeaways": [
+        "A fraction shows equal parts of one whole or a shared group.",
+        "One half (1/2) is 1 of 2 equal parts, one quarter (1/4) is 1 of 4 equal parts, and one eighth (1/8) is 1 of 8 equal parts.",
+        "For unit fractions of the same whole, 1/2 is larger than 1/4, and 1/4 is larger than 1/8."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u6-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "A chapati is cut into 2 equal parts. Otieno eats 1 part. What fraction of the chapati did he eat?",
+          "options": [
+            "1/2",
+            "1/4",
+            "1/8",
+            "2/1"
+          ],
+          "correctAnswer": "1/2",
+          "explanation": "One out of two equal parts is called one half and written as 1/2.",
+          "commonMisconception": "Confusing the total parts 2 as the top number and writing 2/1."
+        },
+        {
+          "id": "exp-g3-math-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "A circular cake is cut into 8 equal slices. Which fraction shows 1 slice of the cake?",
+          "options": [
+            "1/2",
+            "1/4",
+            "1/6",
+            "1/8"
+          ],
+          "correctAnswer": "1/8",
+          "explanation": "One out of eight equal slices is written as 1/8 (one eighth).",
+          "commonMisconception": "Picking 1/4 or 1/6 without counting all 8 equal slices."
+        },
+        {
+          "id": "exp-g3-math-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "True or False: When a rectangle is folded into 4 equal parts, each single part is called one quarter (1/4).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Folding a shape into 4 equal parts makes each part one quarter (1/4).",
+          "commonMisconception": "Thinking 4 equal parts make 1/8 instead of 1/4."
+        },
+        {
+          "id": "exp-g3-math-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "Fill in the blank: Half (1/2) of 8 counters is _____.",
+          "correctAnswer": "4",
+          "explanation": "To find 1/2 of 8 counters, divide 8 into 2 equal groups: 8 ÷ 2 = 4.",
+          "commonMisconception": "Subtracting 2 from 8 to get 6 instead of dividing by 2."
+        },
+        {
+          "id": "exp-g3-math-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "Wanjiku has 16 pieces of sweet potato and gives 1/4 of them to her brother. How many pieces does her brother get? (Include the word pieces)",
+          "correctAnswer": "4 pieces",
+          "explanation": "To find 1/4 of 16 pieces, divide 16 by 4: 16 ÷ 4 = 4 pieces.",
+          "commonMisconception": "Dividing by 2 instead of 4 or leaving out the unit word 'pieces'."
+        },
+        {
+          "id": "exp-g3-math-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "Connect each Grade 3 sharing fraction (1/2, 1/4, 1/8) to the matching slice description of a mandazi.",
+          "matchingPairs": [
+            {
+              "left": "1/2",
+              "right": "One of 2 equal parts"
+            },
+            {
+              "left": "1/4",
+              "right": "One of 4 equal parts"
+            },
+            {
+              "left": "1/8",
+              "right": "One of 8 equal parts"
+            }
+          ],
+          "correctAnswer": "1/2 -> One of 2 equal parts; 1/4 -> One of 4 equal parts; 1/8 -> One of 8 equal parts",
+          "explanation": "The bottom number (denominator) tells how many equal parts make the whole: 2 for 1/2, 4 for 1/4, and 8 for 1/8.",
+          "commonMisconception": "Mixing up the bottom numbers 4 and 8."
+        },
+        {
+          "id": "exp-g3-math-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "A fruit vendor in Nakuru packs 24 apples in a crate. She sells 1/8 of the apples in the morning. How many apples did she sell?",
+          "options": [
+            "3 apples",
+            "4 apples",
+            "6 apples",
+            "16 apples"
+          ],
+          "correctAnswer": "3 apples",
+          "explanation": "To find 1/8 of 24 apples, divide 24 by 8: 24 ÷ 8 = 3 apples.",
+          "commonMisconception": "Subtracting 8 from 24 to get 16 instead of dividing."
+        },
+        {
+          "id": "exp-g3-math-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "Three identical chapatis are cut into equal parts. Ali takes 1/2 of the first chapati, Grace takes 1/4 of the second, and Tom takes 1/8 of the third. Who gets the largest piece?",
+          "options": [
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/16"
+          ],
+          "correctAnswer": "1/2",
+          "explanation": "When a whole is shared into fewer parts, each part is bigger. Therefore 1/2 is larger than 1/4 and 1/8.",
+          "commonMisconception": "Thinking 1/8 is biggest because 8 is a larger number than 2 and 4."
+        },
+        {
+          "id": "exp-g3-math-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "Mama Zawadi cooks 12 chapatis for her family. Her children eat 1/4 of the chapatis at lunch. How many chapatis did the children eat?",
+          "options": [
+            "2 chapatis",
+            "3 chapatis",
+            "4 chapatis",
+            "8 chapatis"
+          ],
+          "correctAnswer": "3 chapatis",
+          "explanation": "Find 1/4 of 12 by dividing 12 into 4 equal groups: 12 ÷ 4 = 3 chapatis.",
+          "commonMisconception": "Picking 4 chapatis because of the 4 in 1/4, or subtracting 12 - 4 = 8."
+        },
+        {
+          "id": "exp-g3-math-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u6-01",
+          "prompt": "At a Grade 3 class picnic, the teacher brings 32 watermelon slices. One table of learners receives 1/8 of all the slices. How many slices does that table receive?",
+          "options": [
+            "3 slices",
+            "4 slices",
+            "8 slices",
+            "24 slices"
+          ],
+          "correctAnswer": "4 slices",
+          "explanation": "Share 32 slices into 8 equal parts: 32 ÷ 8 = 4 slices.",
+          "commonMisconception": "Subtracting 32 - 8 = 24 instead of finding one eighth by division."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u4",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u4-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Reading",
+      "subStrandCode": "substrand-g3-eng-u4",
+      "subStrand": "Guided Reading & Reading Comprehension",
+      "learningOutcome": "Read short narrative and informational Kenyan texts with appropriate speed, accuracy, and expression.",
+      "title": "Guided Reading and Reading Comprehension",
+      "introduction": "Good readers do more than say words aloud. They read smoothly, pause at punctuation marks, and understand the story. Reading with care helps us learn new ideas every day.",
+      "explanation": "Fluency means reading at a steady pace without guessing words. When you see a comma, pause for a short breath. When you see a full stop, pause a little longer. Question marks and exclamation marks tell us to change our voice so the story sounds lively. Comprehension means understanding what we read. First, look for direct facts such as who is in the story and where it happens. Next, use nearby words to figure out the meaning of new vocabulary. Finally, think about why characters act the way they do. Always check the passage again before choosing your answer.",
+      "workedExamples": [
+        {
+          "problem": "Read this short text and answer the question: 'On Saturday morning, Kamau walked to the market with his grandmother. They bought fresh spinach and sweet bananas.' Where did Kamau go on Saturday morning?",
+          "steps": [
+            "Scan the sentences for a place name or location.",
+            "Find the sentence: 'Kamau walked to the market with his grandmother.'",
+            "State the exact place clearly."
+          ],
+          "answer": "Kamau went to the market."
+        },
+        {
+          "problem": "Read this sentence: 'The heavy rain soaked the dry soil, so the maize seedlings stood tall and green.' Why did the maize seedlings look green and healthy?",
+          "steps": [
+            "Look at the cause word 'so' connecting the two parts of the sentence.",
+            "See what happened first: the heavy rain soaked the dry soil.",
+            "Conclude that the rain gave the seedlings water to grow well."
+          ],
+          "answer": "Because the heavy rain watered the dry soil."
+        }
+      ],
+      "kenyanContext": "Kenyan learners read stories about school sports days, wildlife parks like Nairobi National Park, local markets, and family life in both towns and villages.",
+      "guidedPractice": {
+        "title": "Paired Fluency Reading",
+        "instructions": "Take turns reading a short paragraph from your English reader with your deskmate. Pause at every comma and full stop, and raise your voice slightly at question marks.",
+        "expectedOutcome": "Learners read accurately at a steady pace and use natural expression for punctuation marks."
+      },
+      "independentPractice": {
+        "title": "Story Detective Questions",
+        "instructions": "Read a short story from your class library book. Write down three facts: (1) who the main character is, (2) where the story happens, and (3) one new word you learned with its meaning.",
+        "expectedOutcome": "Learners identify story details accurately and explain one new vocabulary word from context."
+      },
+      "keyTakeaways": [
+        "Fluent readers read smoothly, accurately, and with clear expression.",
+        "Punctuation marks like commas, full stops, and question marks guide our pauses and voice.",
+        "To answer comprehension questions well, look back in the text for facts and context clues."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u4-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Read: 'Amina wakes up early to feed the brown hens before walking to school.' When does Amina feed the hens?",
+          "options": [
+            "Early in the morning",
+            "Late at night",
+            "During lunch break",
+            "After school ends"
+          ],
+          "correctAnswer": "Early in the morning",
+          "explanation": "The sentence states that Amina wakes up early before walking to school, which is in the morning.",
+          "commonMisconception": "Guessing a time of day without checking the clue 'wakes up early'."
+        },
+        {
+          "id": "exp-g3-eng-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Which punctuation mark at the end of a sentence tells a reader to make their voice sound like they are asking something?",
+          "options": [
+            "Full stop (.)",
+            "Comma (,)",
+            "Question mark (?)",
+            "Apostrophe (')"
+          ],
+          "correctAnswer": "Question mark (?)",
+          "explanation": "A question mark (?) shows a question, so the reader raises or changes their tone to ask it.",
+          "commonMisconception": "Confusing a comma or full stop with a question mark."
+        },
+        {
+          "id": "exp-g3-eng-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "True or False: Reading fluently means rushing through every sentence as fast as possible without pausing at full stops.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Fluent reading is smooth and steady, with short pauses at commas and full stops so listeners understand.",
+          "commonMisconception": "Believing faster reading is always better even when words are skipped or rushed."
+        },
+        {
+          "id": "exp-g3-eng-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Read: 'Lake Nakuru is famous for pink flamingos and white rhinos. Visitors travel from many towns to see them.' Fill in the blank: Lake Nakuru is famous for pink _____.",
+          "correctAnswer": "flamingos",
+          "explanation": "The first sentence directly states that Lake Nakuru is famous for pink flamingos.",
+          "commonMisconception": "Writing 'rhinos' without noticing the colour word 'pink' before the blank."
+        },
+        {
+          "id": "exp-g3-eng-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Read: 'Juma dropped his glass jar on the stone floor, and it shattered into tiny pieces.' Write one word from the sentence that means broke into many small pieces.",
+          "correctAnswer": "shattered",
+          "explanation": "The context clue 'into tiny pieces' shows that 'shattered' means broke into many small pieces.",
+          "commonMisconception": "Picking 'dropped' instead of the verb describing how the jar broke."
+        },
+        {
+          "id": "exp-g3-eng-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Match each reading skill on the left with what a learner does on the right.",
+          "matchingPairs": [
+            {
+              "left": "Accuracy",
+              "right": "Pronounces printed words correctly"
+            },
+            {
+              "left": "Expression",
+              "right": "Changes voice to match feelings and punctuation"
+            },
+            {
+              "left": "Comprehension",
+              "right": "Understands the meaning of the text"
+            }
+          ],
+          "correctAnswer": "Accuracy -> Pronounces printed words correctly; Expression -> Changes voice to match feelings and punctuation; Comprehension -> Understands the meaning of the text",
+          "explanation": "Accuracy is reading words right, expression is using lively voice, and comprehension is understanding the text.",
+          "commonMisconception": "Mixing up expression (how it sounds) with comprehension (what it means)."
+        },
+        {
+          "id": "exp-g3-eng-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Read: 'Neema checked her bag twice. Her red storybook was missing! Then she remembered lending it to Musa yesterday.' How can Neema find her storybook?",
+          "options": [
+            "Ask Musa to return the storybook",
+            "Buy a brand new school bag",
+            "Hide under her desk at break",
+            "Stop reading storybooks at school"
+          ],
+          "correctAnswer": "Ask Musa to return the storybook",
+          "explanation": "Since Neema lent the storybook to Musa yesterday, asking Musa is the sensible way to get it back.",
+          "commonMisconception": "Ignoring the detail in the last sentence about lending the book to Musa."
+        },
+        {
+          "id": "exp-g3-eng-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Read: 'Solar lamps use sunlight to charge during the day. At night, learners in rural homes read safely without smoke from kerosene lamps.' What is the main idea of this passage?",
+          "options": [
+            "Solar lamps help learners read cleanly at night",
+            "Kerosene lamps are bright in the afternoon",
+            "Learners should only study outside in the sun",
+            "Rural homes do not need any light at night"
+          ],
+          "correctAnswer": "Solar lamps help learners read cleanly at night",
+          "explanation": "Both sentences explain how solar lamps charge from sunlight and give learners safe, smoke-free light to read at night.",
+          "commonMisconception": "Focusing on kerosene instead of the main benefit of solar lamps."
+        },
+        {
+          "id": "exp-g3-eng-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "Read: 'The bus left Eldoret at dawn. Heavy fog covered the road, so the driver slowed down until the sun cleared the mist.' Why did the bus arrive later than usual?",
+          "options": [
+            "The driver slowed down because of heavy fog",
+            "The driver forgot the way to the bus stage",
+            "The passengers wanted to pick wild flowers",
+            "The sun rose too early in the morning"
+          ],
+          "correctAnswer": "The driver slowed down because of heavy fog",
+          "explanation": "The passage tells us heavy fog covered the road, causing the driver to slow down safely.",
+          "commonMisconception": "Inventing a reason not supported by the passage."
+        },
+        {
+          "id": "exp-g3-eng-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u4-01",
+          "prompt": "During guided reading, Peter meets the unfamiliar word 'enormous' in: 'The enormous elephant towered over the small acacia bush.' How should Peter work out what 'enormous' means?",
+          "options": [
+            "Use the clue 'towered over the small bush' to infer very big",
+            "Skip the whole page and close his reading book",
+            "Guess that the elephant is smaller than a tiny ant",
+            "Change the word 'enormous' to 'purple' when reading"
+          ],
+          "correctAnswer": "Use the clue 'towered over the small bush' to infer very big",
+          "explanation": "Context clues like 'towered over the small acacia bush' show that 'enormous' means very huge.",
+          "commonMisconception": "Skipping unknown words without checking the surrounding clue words."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u3",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u3-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Reading",
+      "subStrandCode": "substrand-g3-kisw-u3",
+      "subStrand": "Kusoma kwa Ufasaha na Msamiati",
+      "learningOutcome": "Kusoma maneno yenye silabi tatu au nne kwa ufasaha bila kusita wala kurudia silabi.",
+      "title": "Kusoma kwa Ufasaha na Msamiati",
+      "introduction": "Kusoma kwa ufasaha ni kusoma maneno kwa sauti safi bila kusita. Leo tutajifunza kusoma maneno ya silabi tatu na nne. Pia tutakuza msamiati wa shuleni, nyumbani, na sokoni.",
+      "explanation": "Silabi ni sehemu ya neno inayotamkwa kwa pamoja kama 'ka-la-mu' au 'da-ra-sa'. Neno 'kalamu' lina silabi tatu: ka, la, mu. Neno 'barabara' lina silabi nne: ba, ra, ba, ra. Ili usome kwa ufasaha, unganisha silabi moyoni kisha utamke neno zima bila kulirudia. Usome pia kwa kuzingatia alama za uakifishaji kama mkato na nukta. Msamiati mzuri hutusaidia kuelewa majina ya vifaa vya darasani, vyombo vya jikoni, na biashara ya sokoni.",
+      "workedExamples": [
+        {
+          "problem": "Gawa neno 'wanafunzi' katika silabi zake na ulisome kwa ufasaha.",
+          "steps": [
+            "Tambua silabi za neno: wa - na - fu - nzi.",
+            "Hesabu silabi zote: kuna silabi nne.",
+            "Unganisha silabi polepole kisha tamka neno zima kwa sauti moja: wanafunzi."
+          ],
+          "answer": "wa-na-fu-nzi (silabi 4): wanafunzi"
+        },
+        {
+          "problem": "Eleza maana ya msamiati wa sokoni: 'mnunuzi' na 'muuzaji'.",
+          "steps": [
+            "Fikiria watu wawili wanaokutana dukani au sokoni.",
+            "Muuzaji ni mtu anayetoa bidhaa ili alipwe fedha.",
+            "Mnunuzi ni mtu anayetoa fedha ili apate bidhaa."
+          ],
+          "answer": "Muuzaji huuza bidhaa; mnunuzi hununua bidhaa kwa pesa."
+        }
+      ],
+      "kenyanContext": "Katika masoko ya Kenya kama Gikomba, Kongowea, na Eldoret, wafanyabiashara na wanunuzi hutumia msamiati wa bidhaa na bei, nao wanafunzi husoma mabango na vitabu kwa ufasaha.",
+      "guidedPractice": {
+        "title": "Mchezo wa Kadi za Silabi",
+        "instructions": "Fanyeni kazi wawiliwawili kwa kutumia kadi zenye maneno ya silabi tatu na nne kama 'kitabu', 'dirisha', 'madawati', na 'barabara'. Kila mmoja asome maneno matano kwa sauti bila kusita.",
+        "expectedOutcome": "Wanafunzi wanasoma maneno ya silabi tatu na nne kwa haraka, usahihi, na sauti ya kusikika."
+      },
+      "independentPractice": {
+        "title": "Msamiati wa Shuleni, Nyumbani na Sokoni",
+        "instructions": "Andika maneno mawili ya silabi tatu au nne kwa kila kundi: (1) Vifaa vya shuleni, (2) Vitu vya nyumbani, (3) Vitu vya sokoni. Kisha soma orodha yako kwa sauti.",
+        "expectedOutcome": "Mwanafunzi anaandika maneno sahihi kama 'kalamu', 'sufuria', 'machungwa', na kuyasoma kwa ufasaha."
+      },
+      "keyTakeaways": [
+        "Maneno ya silabi tatu na nne husomwa kwa kuunganisha silabi bila kusita wala kurudia.",
+        "Kila silabi hutamkwa waziwazi ili msikilizaji aelewe neno lililosomwa.",
+        "Msamiati wa shuleni, nyumbani, na sokoni hutusaidia kuzungumza na kusoma kwa ufasaha."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u3-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Ni neno lipi kati ya haya lina silabi tatu?",
+          "options": [
+            "meza",
+            "kalamu",
+            "barabara",
+            "madawati"
+          ],
+          "correctAnswer": "kalamu",
+          "explanation": "Neno 'kalamu' lina silabi tatu: ka-la-mu. 'Meza' lina silabi mbili, nayo 'barabara' na 'madawati' yana silabi nne.",
+          "commonMisconception": "Kuhesabu herufi badala ya silabi za sauti."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Katika msamiati wa darasani, mwanafunzi hukalia kiti na kuandika juu ya nini?",
+          "options": [
+            "sufuria",
+            "dawati",
+            "jembe",
+            "mwiko"
+          ],
+          "correctAnswer": "dawati",
+          "explanation": "Dawati ni kifaa cha darasani ambacho mwanafunzi hutumia kuwekea vitabu na kuandika.",
+          "commonMisconception": "Kuchagua vyombo vya jikoni au shambani visivyohusiana na darasa."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Neno 'dirisha' lina silabi tatu (di-ri-sha).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Unapogawa neno 'dirisha', unapata silabi tatu: di, ri, na sha.",
+          "commonMisconception": "Kudhani 'sha' ni silabi mbili kwa sababu ina herufi tatu."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Kamilisha sentensi hii kwa neno moja la sokoni: Mtu anayeuza matunda na mboga sokoni huitwa _____.",
+          "correctAnswer": "muuzaji",
+          "explanation": "Muuzaji ni mtu anayeuza bidhaa sokoni au dukani.",
+          "commonMisconception": "Kuandika 'mnunuzi' ambaye ni yule anayenunua."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Unganisha silabi hizi kuunda neno moja lenye silabi nne: ba - ra - ba - ra.",
+          "correctAnswer": "barabara",
+          "explanation": "Silabi ba-ra-ba-ra zikiunganishwa huunda neno 'barabara' lenye silabi nne.",
+          "commonMisconception": "Kudondosha silabi moja na kuandika 'bara' pekee."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Oanisha kila neno la msamiati upande wa kushoto na mahali linapopatikana sana upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "ubao",
+              "right": "shuleni"
+            },
+            {
+              "left": "sufuria",
+              "right": "nyumbani"
+            },
+            {
+              "left": "mizani",
+              "right": "sokoni"
+            }
+          ],
+          "correctAnswer": "ubao -> shuleni; sufuria -> nyumbani; mizani -> sokoni",
+          "explanation": "Ubao hutumika darasani shuleni, sufuria hutumika kupikia nyumbani, na mizani hutumika kupima bidhaa sokoni.",
+          "commonMisconception": "Kushindwa kutambua maana ya neno 'mizani' kuwa chombo cha kupimia uzito sokoni."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Soma sentensi hii: 'Wanafunzi wazuri walisoma vitabu vya hadithi darasani.' Ni neno lipi kati ya haya lina silabi nne?",
+          "options": [
+            "wazuri",
+            "vitabu",
+            "hadithi",
+            "wanafunzi"
+          ],
+          "correctAnswer": "wanafunzi",
+          "explanation": "Neno 'wanafunzi' lina silabi nne: wa-na-fu-nzi. Maneno mengine matatu yana silabi tatu kila moja.",
+          "commonMisconception": "Kudhani 'vitabu' au 'hadithi' vina silabi nne badala ya tatu."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Soma kifungu hiki: 'Mama Juma alienda sokoni kununua nyanya na machungwa. Alilipa shilingi mia mbili kwa muuzaji na kurudi nyumbani.' Kwa nini Mama Juma alienda sokoni?",
+          "options": [
+            "Kununua nyanya na machungwa",
+            "Kufundisha wanafunzi darasani",
+            "Kujenga nyumba mpya kijijini",
+            "Kucheza mpira na marafiki"
+          ],
+          "correctAnswer": "Kununua nyanya na machungwa",
+          "explanation": "Sentensi ya kwanza inaeleza wazi kuwa Mama Juma alienda sokoni kununua nyanya na machungwa.",
+          "commonMisconception": "Kubahatisha jibu bila kurejelea sentensi ya kwanza ya habari."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Asha alipewa maneno manne ayapange kulingana na idadi ya silabi kutoka chache hadi nyingi: 'kiti', 'kalamu', 'seremala'. Mpangilio upi ni sahihi?",
+          "options": [
+            "kiti (2), kalamu (3), seremala (4)",
+            "kalamu (3), kiti (2), seremala (4)",
+            "seremala (4), kalamu (3), kiti (2)",
+            "kiti (2), seremala (4), kalamu (3)"
+          ],
+          "correctAnswer": "kiti (2), kalamu (3), seremala (4)",
+          "explanation": "Kiti kina silabi 2 (ki-ti), kalamu ina silabi 3 (ka-la-mu), na seremala ina silabi 4 (se-re-ma-la).",
+          "commonMisconception": "Kupanga kutoka nyingi hadi chache badala ya chache hadi nyingi."
+        },
+        {
+          "id": "exp-g3-kisw-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u3-01",
+          "prompt": "Katika somo la kusoma, Baraka anakutana na neno refu 'mazingira' na anaanza kurudia silabi. Mwalimu amshauri afanye nini ili asome kwa ufasaha?",
+          "options": [
+            "Aunganishe silabi ma-zi-ngi-ra kimyakimya kisha atamke neno zima",
+            "Aruke neno hilo haraka na kuacha sentensi bila kumaliza",
+            "Aseme herufi moja moja kama a-b-c bila kuunganisha silabi",
+            "Afute neno hilo kitabuni kwa kalamu ya wino mweusi"
+          ],
+          "correctAnswer": "Aunganishe silabi ma-zi-ngi-ra kimyakimya kisha atamke neno zima",
+          "explanation": "Kuunganisha silabi kwanza kimyakimya humwezesha msomaji kutamka neno zima kwa ufasaha bila kusita wala kurudia.",
+          "commonMisconception": "Kudhani kuruka maneno marefu ni njia bora ya kusoma kwa haraka."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u4",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u4-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Environment and Its Resources",
+      "subStrandCode": "substrand-g3-env-u4",
+      "subStrand": "Plants in Our Local Environment",
+      "learningOutcome": "Identify major parts of a flowering plant (roots, stem, leaves, flower, fruit) and describe their primary functions accurately.",
+      "title": "Parts of a Plant and Caring for Local Plants",
+      "introduction": "Plants grow all around our schools, farms, and homes. A flowering plant has five main parts that work together to keep it alive. We also care for plants and stay safe around thorny or poisonous ones.",
+      "explanation": "Every flowering plant has roots, a stem, leaves, flowers, and fruits. Roots grow underground to hold the plant firmly in the soil and absorb water. The stem stands upright and carries water and food between the roots and leaves. Leaves use sunlight, air, and water to make food for the plant. Flowers are colourful parts that help the plant produce seeds. Fruits protect the seeds inside them, like in a mango or bean pod. We care for crops by watering, weeding, and mulching around them. Always stay safe by avoiding thorns and never eating unknown wild berries.",
+      "workedExamples": [
+        {
+          "problem": "A tomato plant in the school garden wilts during dry weather even though its leaves are green. Which part absorbs water from the soil when you water it?",
+          "steps": [
+            "Think about which part of the plant sits inside the damp soil.",
+            "Remember that roots take in water and mineral salts from the soil.",
+            "Then the stem carries that water up to the leaves."
+          ],
+          "answer": "The roots absorb water from the soil."
+        },
+        {
+          "problem": "On a nature walk, learners see a bougainvillea bush with sharp thorns and a wild plant with bright unknown berries. How should they stay safe?",
+          "steps": [
+            "Do not touch sharp thorns with bare hands so you do not get pricked.",
+            "Never taste or eat wild fruits and berries that a teacher or parent has not checked.",
+            "Observe plants gently with your eyes and ask an adult before touching."
+          ],
+          "answer": "Avoid touching thorns and never eat unknown wild berries."
+        }
+      ],
+      "kenyanContext": "In Kenyan school gardens and farms, learners grow sukuma wiki, beans, maize, and mangoes, and learn to protect useful plants while staying safe around thorny acacia and sisal.",
+      "guidedPractice": {
+        "title": "School Compound Plant Observation",
+        "instructions": "Walk around the school compound with your teacher. Gently examine a flowering weed or bean plant and point out its roots, stem, leaves, flower, and fruit or seed pod.",
+        "expectedOutcome": "Learners correctly identify all five parts of a flowering plant without uprooting helpful crops."
+      },
+      "independentPractice": {
+        "title": "Labelled Plant Diagram",
+        "instructions": "Draw a neat flowering plant in your exercise book. Label the roots, stem, leaf, flower, and fruit, and write one short sentence explaining the job of each part.",
+        "expectedOutcome": "Learners draw and accurately label all five plant parts with correct functions."
+      },
+      "keyTakeaways": [
+        "Roots anchor the plant and absorb water; the stem holds it up and transports water and food.",
+        "Leaves make food using sunlight, flowers produce seeds, and fruits protect the seeds.",
+        "We care for plants by watering, weeding, and mulching, and stay safe around thorns and unknown plants."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u4-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "Which part of a flowering plant grows underground and absorbs water from the soil?",
+          "options": [
+            "Flower",
+            "Leaf",
+            "Roots",
+            "Fruit"
+          ],
+          "correctAnswer": "Roots",
+          "explanation": "Roots grow into the soil to hold the plant firmly and take in water.",
+          "commonMisconception": "Thinking leaves drink rain water directly from the soil."
+        },
+        {
+          "id": "exp-g3-env-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "Which part of a plant uses sunlight, air, and water to make food for the plant?",
+          "options": [
+            "Leaves",
+            "Roots",
+            "Seeds",
+            "Thorns"
+          ],
+          "correctAnswer": "Leaves",
+          "explanation": "Green leaves act like the plant's kitchen, using sunlight, water, and air to make food.",
+          "commonMisconception": "Believing the roots make food instead of absorbing water."
+        },
+        {
+          "id": "exp-g3-env-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "True or False: The stem carries water from the roots up to the leaves and holds the plant upright.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. The stem supports the branches, leaves, and flowers while carrying water and food.",
+          "commonMisconception": "Thinking the stem only holds flowers and does not move water."
+        },
+        {
+          "id": "exp-g3-env-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "Fill in the blank: Placing dry grass around crops to keep soil moist is called _____.",
+          "correctAnswer": "mulching",
+          "explanation": "Mulching covers the soil with dry grass or leaves so water does not evaporate quickly.",
+          "commonMisconception": "Confusing mulching with weeding (removing unwanted plants)."
+        },
+        {
+          "id": "exp-g3-env-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "Name the part of a flowering plant that protects the seeds inside, such as in a mango or pawpaw.",
+          "correctAnswer": "Fruit",
+          "explanation": "The fruit grows around the seeds to protect them until they are ready to grow into new plants.",
+          "commonMisconception": "Naming the leaf or stem instead of the fruit."
+        },
+        {
+          "id": "exp-g3-env-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "Match each plant part on the left with its main job on the right.",
+          "matchingPairs": [
+            {
+              "left": "Roots",
+              "right": "Absorb water and anchor the plant"
+            },
+            {
+              "left": "Stem",
+              "right": "Carries water and supports leaves"
+            },
+            {
+              "left": "Flower",
+              "right": "Helps the plant produce seeds"
+            }
+          ],
+          "correctAnswer": "Roots -> Absorb water and anchor the plant; Stem -> Carries water and supports leaves; Flower -> Helps the plant produce seeds",
+          "explanation": "Roots take in water, the stem carries it upward, and the flower makes seeds.",
+          "commonMisconception": "Mixing up the jobs of the flower and the roots."
+        },
+        {
+          "id": "exp-g3-env-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "Wambui notices tall weeds growing beside her sukuma wiki seedlings in the kitchen garden. What should she do to help her sukuma wiki grow well?",
+          "options": [
+            "Remove the weeds gently so crops get water and light",
+            "Pour salty water over all the sukuma wiki leaves",
+            "Cut off all the roots of the sukuma wiki plants",
+            "Cover the seedlings completely with heavy stones"
+          ],
+          "correctAnswer": "Remove the weeds gently so crops get water and light",
+          "explanation": "Weeding removes unwanted plants that compete with crops for water, soil nutrients, and sunlight.",
+          "commonMisconception": "Leaving weeds alone thinking they help crops grow faster."
+        },
+        {
+          "id": "exp-g3-env-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "A learner cuts off all the leaves from a young bean plant and leaves only the bare stem. Why will this plant struggle to survive?",
+          "options": [
+            "It cannot make food without leaves to catch sunlight",
+            "The roots will immediately turn into colourful flowers",
+            "The soil under the plant will suddenly turn into sand",
+            "The plant will start growing apples instead of beans"
+          ],
+          "correctAnswer": "It cannot make food without leaves to catch sunlight",
+          "explanation": "Leaves make food for the plant using sunlight. Without leaves, the plant cannot make enough food to live.",
+          "commonMisconception": "Thinking a plant can live comfortably without leaves because roots take in water."
+        },
+        {
+          "id": "exp-g3-env-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "During a dry season in Machakos, a farmer wants to keep soil moisture around young mango trees for longer. Which caring practice is best?",
+          "options": [
+            "Spread dry grass mulch around the base of each tree",
+            "Pull out the mango tree roots every afternoon",
+            "Pick all the green leaves off the young branches",
+            "Wash the tree flowers with hot soapy water"
+          ],
+          "correctAnswer": "Spread dry grass mulch around the base of each tree",
+          "explanation": "Mulching shades the soil, slows down evaporation, and keeps water near the roots for longer.",
+          "commonMisconception": "Thinking removing leaves or exposing bare soil saves water."
+        },
+        {
+          "id": "exp-g3-env-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u4-01",
+          "prompt": "While walking near a fence in Kisii, Brian sees a wild bush with sharp thorns and bright red berries he does not know. What is the safest choice?",
+          "options": [
+            "Stay back, do not touch the thorns, and never eat unknown berries",
+            "Break off a thorny branch to wave at his friends",
+            "Taste one red berry to check whether it is sweet",
+            "Rub the milky sap from the bush onto his arms"
+          ],
+          "correctAnswer": "Stay back, do not touch the thorns, and never eat unknown berries",
+          "explanation": "Some plants have sharp thorns that cut skin and berries or sap that can be poisonous.",
+          "commonMisconception": "Assuming bright-coloured wild berries are safe to eat like market fruits."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-hre-u1",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-hre-u1-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "HINDU_RELIGIOUS_EDUCATIO",
+      "learningArea": "Hindu Religious Education",
+      "strand": "Paramatma and Manifestations",
+      "subStrandCode": "substrand-g3-hre-u1",
+      "subStrand": "Paramatma and Avatars",
+      "learningOutcome": "Recognize Paramatma as the Supreme Creator, Preserver, and Transformer of the universe through the Trimurti.",
+      "title": "Paramatma, the Trimurti, and Avatars",
+      "introduction": "In Hindu belief, Paramatma is the one Supreme Being who is present everywhere. Paramatma cares for the whole universe and guides us to live good lives. We learn about Paramatma through the Trimurti and Avatars.",
+      "explanation": "Paramatma means the Supreme Soul or Almighty God. Hindus understand Paramatma's three great cosmic roles through the Trimurti. Lord Brahma is the Creator who brings the universe into existence. Lord Vishnu is the Preserver who protects and sustains all living beings. Lord Shiva is the Transformer who removes evil and brings renewal. Sometimes, when goodness is in danger, Lord Vishnu comes to earth in a special form called an Avatar. Two beloved Avatars are Sri Rama, who teaches truth and duty, and Sri Krishna, who teaches love, wisdom, and kindness.",
+      "workedExamples": [
+        {
+          "problem": "Priya sees pictures of Lord Brahma, Lord Vishnu, and Lord Shiva at her family Mandir. How should she explain what the Trimurti represents?",
+          "steps": [
+            "Remember that 'Tri' means three and 'Murti' means sacred forms of the one Paramatma.",
+            "Match each form to its role: Brahma creates, Vishnu preserves, and Shiva transforms.",
+            "Explain that all three show different powers of the same Supreme Paramatma."
+          ],
+          "answer": "The Trimurti shows the three roles of one Paramatma: Creator (Brahma), Preserver (Vishnu), and Transformer (Shiva)."
+        },
+        {
+          "problem": "Rohan asks why Hindus respect Sri Rama and Sri Krishna as Avatars. What good values do their lives teach Grade 3 learners?",
+          "steps": [
+            "Recall that an Avatar is Lord Vishnu appearing on earth to protect righteousness (dharma).",
+            "Think of Sri Rama, who always kept his promises and spoke the truth.",
+            "Think of Sri Krishna, who taught love, courage, and caring for friends and cows."
+          ],
+          "answer": "Sri Rama teaches truth and duty, while Sri Krishna teaches love, wisdom, and kindness."
+        }
+      ],
+      "kenyanContext": "Kenyan Hindu families pray at home shrines and Mandirs in Nairobi, Mombasa, Kisumu, and Nakuru, celebrating festivals like Diwali and Janmashtami while practising kindness and honesty in their communities.",
+      "guidedPractice": {
+        "title": "Trimurti Role Cards",
+        "instructions": "Work in small groups with three cards labelled Brahma, Vishnu, and Shiva. Take turns holding up each card and saying its role in caring for the universe, plus one value we learn from Sri Rama or Sri Krishna.",
+        "expectedOutcome": "Learners accurately state the three roles of the Trimurti and name positive values shown by Avatars."
+      },
+      "independentPractice": {
+        "title": "Paramatma and Good Values Chart",
+        "instructions": "In your exercise book, write a neat three-row table for the Trimurti (Brahma, Vishnu, Shiva) showing each role. Below the table, write two sentences about how you can practise truth like Sri Rama or kindness like Sri Krishna at school.",
+        "expectedOutcome": "Learners correctly record Creator, Preserver, and Transformer and connect Avatar values to daily school behaviour."
+      },
+      "keyTakeaways": [
+        "Paramatma is the one Supreme Being who creates, preserves, and transforms the universe.",
+        "The Trimurti consists of Lord Brahma (Creator), Lord Vishnu (Preserver), and Lord Shiva (Transformer).",
+        "Avatars such as Sri Rama and Sri Krishna appear to protect righteousness and teach truth, duty, and love."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Hindu Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-hre-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:15:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-hre-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "In Hindu Religious Education, what does the name Paramatma mean?",
+          "options": [
+            "The one Supreme Being",
+            "A festival sweet dish",
+            "A sacred river boat",
+            "A school prayer bell"
+          ],
+          "correctAnswer": "The one Supreme Being",
+          "explanation": "Paramatma means the Supreme Soul or Supreme God who is everywhere in the universe.",
+          "commonMisconception": "Confusing Paramatma with a festival item or temple object."
+        },
+        {
+          "id": "exp-g3-hre-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "Within the Trimurti, who is revered as the Creator of the universe?",
+          "options": [
+            "Lord Brahma",
+            "Lord Hanuman",
+            "Lord Ganesha",
+            "Lord Indra"
+          ],
+          "correctAnswer": "Lord Brahma",
+          "explanation": "Lord Brahma is the Creator in the Trimurti, while Vishnu preserves and Shiva transforms.",
+          "commonMisconception": "Confusing Brahma (Creator) with Vishnu (Preserver) or Shiva (Transformer)."
+        },
+        {
+          "id": "exp-g3-hre-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "True or False: In Hindu teaching, Lord Vishnu is known as the Preserver who protects and cares for the universe.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Lord Vishnu preserves and sustains all creation and sends Avatars to protect goodness.",
+          "commonMisconception": "Thinking Lord Vishnu is the Creator instead of the Preserver."
+        },
+        {
+          "id": "exp-g3-hre-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "Fill in the blank: The three sacred forms of Brahma, Vishnu, and Shiva together are called the _____.",
+          "correctAnswer": "Trimurti",
+          "explanation": "Trimurti means 'three forms', showing Paramatma's roles as Creator, Preserver, and Transformer.",
+          "commonMisconception": "Writing 'Avatar' instead of 'Trimurti'."
+        },
+        {
+          "id": "exp-g3-hre-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "Name the member of the Trimurti who is known as the Transformer who removes evil so new good can grow.",
+          "correctAnswer": "Lord Shiva",
+          "explanation": "Lord Shiva is the Transformer in the Trimurti, helping remove wrong and bring positive change.",
+          "commonMisconception": "Naming Lord Brahma or Lord Vishnu instead of Lord Shiva."
+        },
+        {
+          "id": "exp-g3-hre-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "Match each member of the Trimurti on the left with their role on the right.",
+          "matchingPairs": [
+            {
+              "left": "Lord Brahma",
+              "right": "Creator of the universe"
+            },
+            {
+              "left": "Lord Vishnu",
+              "right": "Preserver of the universe"
+            },
+            {
+              "left": "Lord Shiva",
+              "right": "Transformer of the universe"
+            }
+          ],
+          "correctAnswer": "Lord Brahma -> Creator of the universe; Lord Vishnu -> Preserver of the universe; Lord Shiva -> Transformer of the universe",
+          "explanation": "Brahma creates, Vishnu preserves, and Shiva transforms as the Trimurti.",
+          "commonMisconception": "Swapping the roles of Brahma and Vishnu."
+        },
+        {
+          "id": "exp-g3-hre-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "During a storytelling lesson, Kavita wants to name two Avatars of Lord Vishnu who teach truth, duty, and love. Which pair should she choose?",
+          "options": [
+            "Sri Rama and Sri Krishna",
+            "Lord Brahma and Lord Indra",
+            "Suraj and Chandra",
+            "Ganga and Yamuna"
+          ],
+          "correctAnswer": "Sri Rama and Sri Krishna",
+          "explanation": "Sri Rama and Sri Krishna are two well-known Avatars of Lord Vishnu who guide people to live righteously.",
+          "commonMisconception": "Picking sacred rivers or members of nature instead of Avatars."
+        },
+        {
+          "id": "exp-g3-hre-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "Why does Hindu teaching say Lord Vishnu comes to earth as an Avatar such as Sri Rama or Sri Krishna?",
+          "options": [
+            "To protect goodness and teach people how to live righteously",
+            "To hide away from people so no one can pray",
+            "To stop children from going to school or helping parents",
+            "To replace truth and kindness with anger"
+          ],
+          "correctAnswer": "To protect goodness and teach people how to live righteously",
+          "explanation": "Avatars appear whenever righteousness (dharma) needs protection, guiding people toward truth, love, and duty.",
+          "commonMisconception": "Thinking Avatars appear for selfish reasons rather than to protect dharma."
+        },
+        {
+          "id": "exp-g3-hre-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "At school, Dev sees a classmate drop all their books in the mud. Dev remembers Sri Krishna's message of love and caring for others. What should Dev do?",
+          "options": [
+            "Help pick up the books and clean them kindly",
+            "Laugh loudly and walk away to the playground",
+            "Kick the muddy books further across the path",
+            "Pretend he did not see his classmate fall"
+          ],
+          "correctAnswer": "Help pick up the books and clean them kindly",
+          "explanation": "Helping a classmate with kindness puts Sri Krishna's teaching of love and compassion into action.",
+          "commonMisconception": "Believing religious lessons are only for the temple and not for daily school life."
+        },
+        {
+          "id": "exp-g3-hre-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u1-1",
+          "prompt": "Meera accidentally breaks a classroom ruler and feels scared to tell the teacher. Remembering how Sri Rama always spoke the truth and kept his word, what is the right action for Meera?",
+          "options": [
+            "Tell the teacher honestly what happened and say sorry",
+            "Blame another learner who was sitting far away",
+            "Hide the broken ruler inside someone else's bag",
+            "Throw the ruler outside so nobody notices"
+          ],
+          "correctAnswer": "Tell the teacher honestly what happened and say sorry",
+          "explanation": "Speaking the truth and taking responsibility follows Sri Rama's example of honesty and duty.",
+          "commonMisconception": "Thinking hiding a mistake is better than being truthful."
+        }
+      ]
+    }
+  ]
+}

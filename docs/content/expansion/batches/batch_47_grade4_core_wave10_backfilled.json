@@ -1,0 +1,1140 @@
+{
+  "batchId": "batch-47-grade4-core-wave10-backfilled",
+  "batchTitle": "Wave 10 Batch 47 — Grade 4 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T16:40:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-u7",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-math-u7-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g4-math-u7",
+      "subStrand": "Decimals: Introduction to Tenths",
+      "learningOutcome": "Represent tenths as fractions and decimals and explain the role of the decimal point.",
+      "title": "Introduction to Decimals and Tenths",
+      "introduction": "When we measure length with a metre rule, pour milk into a measuring jug, or divide a whole bar into ten equal pieces, the answer is not always a whole number. Decimals give us a neat way to write parts of a whole—specifically tenths—using a decimal point instead of a fraction bar.",
+      "explanation": "If one whole object—such as a 1-metre ribbon, a 10-square grid, or a chapati—is divided into 10 equal parts, each equal part is called one tenth. As a fraction, one tenth is written as 1/10, and as a decimal it is written as 0.1. The dot between 0 and 1 is the decimal point. It separates whole numbers on the left (Ones, Tens, Hundreds) from parts smaller than one whole on the right (Tenths). For example, in 1.4, the digit 1 stands for 1 whole (Ones place) and the digit 4 stands for 4 tenths (4/10, in the Tenths place). Every fraction with a denominator of 10 matches a decimal in tenths: 3/10 = 0.3, 7/10 = 0.7, and 10/10 = 1.0 (ten tenths make 1 whole). To compare two decimals with the same ones digit, compare their tenths digits directly: 0.8 is greater than 0.5 because 8 tenths are more than 5 tenths. When adding or subtracting decimals in tenths, line up the decimal points vertically, add or subtract the tenths first, and regroup 10 tenths into 1 whole when needed (for instance, 2.3 + 1.4 = 3.7 and 5.8 - 2.3 = 3.5).",
+      "workedExamples": [
+        {
+          "problem": "Express 3/10 as a decimal, and write 1 whole and 4 tenths in decimal form.",
+          "steps": [
+            "3/10 means 0 wholes and 3 parts out of 10 equal parts.",
+            "Write 0 in the Ones place, place the decimal point, and write 3 in the Tenths place: 0.3.",
+            "For 1 whole and 4 tenths, write 1 in the Ones place, place the decimal point, and write 4 in the Tenths place: 1.4."
+          ],
+          "answer": "0.3 and 1.4"
+        },
+        {
+          "problem": "A tailor in Machakos joins a 2.3 m piece of kitenge ribbon to a 1.4 m piece. What is the total length of the ribbon?",
+          "steps": [
+            "Line up the decimal points one directly under the other: 2.3 + 1.4.",
+            "Add the tenths column first: 3 tenths + 4 tenths = 7 tenths.",
+            "Add the ones column: 2 ones + 1 one = 3 ones.",
+            "Place the decimal point between 3 and 7 to get 3.7 m."
+          ],
+          "answer": "3.7 m"
+        }
+      ],
+      "kenyanContext": "Across Kenya, decimals appear daily on digital scales at a duka in Kakamega weighing 0.5 kg of beans, on rain gauges at school weather stations recording 0.8 cm of rainfall, on 1-litre milk packets in Nakuru, and on metre rules used by tailors in Machakos.",
+      "guidedPractice": {
+        "title": "10-Strip Decimal Grid Lab",
+        "instructions": "Draw a long rectangle divided into 10 equal strips in your exercise book. Shade 3 strips and label the shaded part as both a fraction (3/10) and a decimal (0.3). Repeat with 7 strips shaded (7/10 = 0.7) and discuss with a partner what happens when all 10 strips are shaded.",
+        "expectedOutcome": "Learners correctly match 3/10 to 0.3, 7/10 to 0.7, and verify that 10/10 equals 1.0 (one whole)."
+      },
+      "independentPractice": {
+        "title": "Tenths Conversion & Measurement Exercises",
+        "instructions": "In your notebook: (a) convert 1/10, 5/10, and 9/10 into decimals; (b) write 0.7 and 0.4 as fractions over 10; (c) circle the greater decimal between 0.8 and 0.5; and (d) calculate 2.3 m + 1.4 m and 5.8 litres - 2.3 litres by aligning decimal points.",
+        "expectedOutcome": "Learners accurately convert between tenths fractions and decimals, compare 0.8 > 0.5, and compute 3.7 m and 3.5 litres."
+      },
+      "keyTakeaways": [
+        "One whole split into 10 equal parts gives tenths, where 1/10 = 0.1 and 10 tenths (10/10) equal 1 whole.",
+        "The decimal point separates whole numbers on the left (Ones) from fractional parts on the right (Tenths).",
+        "To add or subtract decimals in tenths, align the decimal points vertically and operate place by place from right to left."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-math-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:40:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "A 10-part grid on a Grade 4 chalkboard in Kakamega has 3 out of 10 equal parts shaded. How is 3/10 written as a decimal?",
+          "options": [
+            "0.3",
+            "3.0",
+            "0.03",
+            "1.3"
+          ],
+          "correctAnswer": "0.3",
+          "explanation": "Three tenths means 0 wholes and 3 in the tenths place after the decimal point, which is written as 0.3.",
+          "commonMisconception": "Writing 3.0 (3 wholes) or placing a zero in the tenths place to write 0.03 (three hundredths)."
+        },
+        {
+          "id": "exp-g4-math-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "A rain gauge at a school in Machakos records 0.7 cm of rain. Which fraction represents the decimal 0.7?",
+          "options": [
+            "7/10",
+            "7/100",
+            "1/7",
+            "10/7"
+          ],
+          "correctAnswer": "7/10",
+          "explanation": "The digit 7 is in the first place after the decimal point (the tenths place), so 0.7 equals 7 tenths, or 7/10.",
+          "commonMisconception": "Thinking 0.7 means 7/100 or swapping numerator and denominator to write 10/7."
+        },
+        {
+          "id": "exp-g4-math-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "True or False: Ten tenths (10/10) make exactly 1 whole.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. When a whole is divided into 10 equal parts and all 10 tenths are put together, they form 1 complete whole (1.0).",
+          "commonMisconception": "Thinking 10 tenths equal 10 wholes instead of 1 whole."
+        },
+        {
+          "id": "exp-g4-math-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "Write 1 whole and 4 tenths as a single decimal number: ____.",
+          "correctAnswer": "1.4",
+          "explanation": "Place 1 in the Ones place before the decimal point and 4 in the Tenths place after the decimal point to get 1.4.",
+          "commonMisconception": "Omitting the decimal point to write 14 or putting 4 in the ones place."
+        },
+        {
+          "id": "exp-g4-math-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "Amina measures 0.8 m of sisal string while Juma measures 0.5 m of string. Which decimal measurement is greater?",
+          "correctAnswer": "0.8",
+          "explanation": "Both decimals have 0 in the Ones place, so compare the tenths: 8 tenths is greater than 5 tenths, making 0.8 greater than 0.5.",
+          "commonMisconception": "Confusing smaller decimal numbers or ignoring the tenths digit."
+        },
+        {
+          "id": "exp-g4-math-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "Match each fraction in tenths on the left with its matching decimal on the right.",
+          "matchingPairs": [
+            {
+              "left": "1/10",
+              "right": "0.1"
+            },
+            {
+              "left": "5/10",
+              "right": "0.5"
+            },
+            {
+              "left": "9/10",
+              "right": "0.9"
+            }
+          ],
+          "correctAnswer": "1/10 -> 0.1; 5/10 -> 0.5; 9/10 -> 0.9",
+          "explanation": "Each fraction over 10 corresponds directly to the tenths digit after the decimal point: 1/10 = 0.1, 5/10 = 0.5, and 9/10 = 0.9.",
+          "commonMisconception": "Placing the numerator before the decimal point (e.g., 1.0 instead of 0.1)."
+        },
+        {
+          "id": "exp-g4-math-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "Wanjiku eats 0.4 of a large chapati at break time and 0.3 of the same chapati after lunch. What decimal part of the chapati did she eat altogether?",
+          "options": [
+            "0.7",
+            "0.1",
+            "7.0",
+            "0.07"
+          ],
+          "correctAnswer": "0.7",
+          "explanation": "Align the decimal points and add the tenths: 0.4 + 0.3 = 0.7 of the chapati.",
+          "commonMisconception": "Subtracting instead of adding (0.1) or forgetting the decimal point (7.0)."
+        },
+        {
+          "id": "exp-g4-math-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "A farmer in Nyeri weeds 0.6 of his vegetable bed before noon, where 1.0 represents the whole bed. What decimal part of the bed still needs weeding?",
+          "options": [
+            "0.4",
+            "0.6",
+            "1.6",
+            "0.04"
+          ],
+          "correctAnswer": "0.4",
+          "explanation": "One whole equals 10 tenths (1.0). Subtracting 0.6 from 1.0 leaves 4 tenths, or 0.4.",
+          "commonMisconception": "Adding 1.0 + 0.6 to get 1.6 or writing 0.04."
+        },
+        {
+          "id": "exp-g4-math-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "Mutua ties a 2.3 m rope to a 1.4 m rope to stretch across a school garden plot in Machakos. What is the total length of the joined rope?",
+          "options": [
+            "3.7 m",
+            "0.9 m",
+            "3.07 m",
+            "4.7 m"
+          ],
+          "correctAnswer": "3.7 m",
+          "explanation": "Add tenths: 3 + 4 = 7 tenths; add ones: 2 + 1 = 3 ones. Keeping the decimal point aligned gives 3.7 m.",
+          "commonMisconception": "Subtracting the lengths (0.9 m) or adding an extra whole unit by mistake."
+        },
+        {
+          "id": "exp-g4-math-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U7-LO1",
+          "prompt": "A dairy kiosk in Eldoret starts the morning with 5.8 litres of fresh milk in a steel can and sells 2.3 litres to customers. How many litres of milk remain in the can?",
+          "options": [
+            "3.5 litres",
+            "8.1 litres",
+            "3.4 litres",
+            "2.5 litres"
+          ],
+          "correctAnswer": "3.5 litres",
+          "explanation": "Line up the decimal points and subtract: 8 tenths - 3 tenths = 5 tenths; 5 ones - 2 ones = 3 ones, leaving 3.5 litres.",
+          "commonMisconception": "Adding the two volumes (8.1 litres) instead of subtracting the amount sold."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u9",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u9-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u9",
+      "subStrand": "Occupations and Talents",
+      "learningOutcome": "Identify and construct regular (-ly) and irregular adverbs of manner (well, hard, fast) describing actions.",
+      "title": "Describing Occupations and Talents with Adverbs of Manner",
+      "introduction": "Every community in Kenya depends on people using their skills, occupations, and talents—from carpenters shaping desks and nurses caring for patients to athletes sprinting on tracks and musicians performing songs. To describe how someone performs an action, English uses adverbs of manner.",
+      "explanation": "An adverb of manner tells us how an action (a verb) is done and usually answers the question 'How?'. Most adverbs of manner are regular and are formed by adding '-ly' to an adjective: 'neat' becomes 'neatly' (The tailor stitches neatly), 'careful' becomes 'carefully' (The nurse measures medicine carefully), and 'skillful' becomes 'skillfully'. Watch two spelling rules when adding '-ly': if an adjective ends in '-y' after a consonant, change 'y' to 'i' before adding '-ly' ('happy' becomes 'happily', 'busy' becomes 'busily'); if an adjective ends in '-le', drop the 'e' and add 'y' ('gentle' becomes 'gently'). Some common adverbs of manner are irregular and do NOT take '-ly'. The adjective 'good' changes to the adverb 'well' (The choir sings well), while 'hard' and 'fast' keep the exact same spelling as adverbs (The mason works hard; the runner sprints fast). Never write 'goodly' or 'fastly'. Using accurate adverbs of manner helps us show respect for honest work and describe talents clearly.",
+      "workedExamples": [
+        {
+          "problem": "Change the adjectives in brackets into adverbs of manner to complete the sentences: (a) The carpenter planes the timber ____ (careful). (b) The school goalkeeper plays ____ (good).",
+          "steps": [
+            "In sentence (a), 'careful' is a regular adjective, so add '-ly' to form 'carefully' (notice the double 'l': careful + ly = carefully).",
+            "In sentence (b), 'good' is an irregular adjective whose adverb of manner is 'well', not 'goodly'."
+          ],
+          "answer": "(a) carefully; (b) well"
+        },
+        {
+          "problem": "Identify the verb and the adverb of manner in this sentence, then explain the spelling change: 'The potter in Kisii shaped the clay pot happily.'",
+          "steps": [
+            "Find the action verb: 'shaped'.",
+            "Ask 'How did the potter shape the pot?': 'happily', which is the adverb of manner.",
+            "The base adjective is 'happy'; because it ends in consonant + 'y', the 'y' changed to 'i' before adding '-ly'."
+          ],
+          "answer": "Verb: shaped; Adverb: happily (happy -> change y to i + ly)"
+        }
+      ],
+      "kenyanContext": "From doctors and nurses serving at Kakamega County Referral Hospital to tailors in Machakos, mechanics in Mombasa, and young runners training in Eldoret, Kenyans apply their talents and occupations carefully, fast, hard, and well every day.",
+      "guidedPractice": {
+        "title": "Occupation & Adverb Charades",
+        "instructions": "Work in small groups. One learner acts out a Kenyan occupation or talent (for example, a baker kneading dough, a farmer weeding, or a painter brushing a wall) in a specific manner. Group members guess the occupation and form a full sentence using an adverb of manner such as 'She paints neatly' or 'He works hard.'",
+        "expectedOutcome": "Learners correctly match action verbs with regular (-ly) and irregular (well, hard, fast) adverbs of manner."
+      },
+      "independentPractice": {
+        "title": "Community Heroes Paragraph",
+        "instructions": "Write four sentences about two people whose occupations or talents you admire in your county. Use at least two regular adverbs ending in '-ly' (such as 'carefully' or 'happily') and two irregular adverbs ('well', 'hard', or 'fast'). Underline each adverb.",
+        "expectedOutcome": "Learners write grammatically accurate sentences describing community workers without using non-standard forms like 'goodly' or 'fastly'."
+      },
+      "keyTakeaways": [
+        "Adverbs of manner describe how an action is performed and usually answer the question 'How?'.",
+        "Most regular adverbs add '-ly' to an adjective (neat -> neatly; happy -> happily; gentle -> gently).",
+        "Irregular adverbs of manner include 'well' (from good), 'hard', and 'fast'—never add '-ly' to these words."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:40:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Choose the correct adverb of manner to complete the sentence: 'The tailor in Machakos stitches every school uniform ____.'",
+          "options": [
+            "neatly",
+            "neat",
+            "neater",
+            "neatness"
+          ],
+          "correctAnswer": "neatly",
+          "explanation": "'Neatly' is an adverb of manner formed by adding '-ly' to the adjective 'neat' to describe how the tailor stitches.",
+          "commonMisconception": "Using the bare adjective 'neat' or noun 'neatness' instead of the adverb 'neatly' after an action verb."
+        },
+        {
+          "id": "exp-g4-eng-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Which word in this sentence is the adverb of manner? 'Dr. Omondi listened patiently to every child at the clinic.'",
+          "options": [
+            "patiently",
+            "listened",
+            "clinic",
+            "every"
+          ],
+          "correctAnswer": "patiently",
+          "explanation": "'Patiently' tells us how Dr. Omondi listened, making it the adverb of manner.",
+          "commonMisconception": "Picking the verb 'listened' or the noun 'clinic' instead of the '-ly' adverb."
+        },
+        {
+          "id": "exp-g4-eng-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "True or False: The word 'well' is the correct irregular adverb of manner used to say how someone performs an action that is good.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. 'Good' is an adjective, whereas 'well' is its irregular adverb of manner (e.g., 'She draws well').",
+          "commonMisconception": "Thinking 'good' or 'goodly' should be used as the adverb instead of 'well'."
+        },
+        {
+          "id": "exp-g4-eng-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Change the adjective 'careful' into an adverb of manner to complete the sentence: 'The laboratory technician handles glass tubes ____.'",
+          "correctAnswer": "carefully",
+          "explanation": "Add '-ly' to 'careful' (keeping both 'l's) to form the adverb 'carefully'.",
+          "commonMisconception": "Dropping one 'l' to misspell the word as 'carefuly'."
+        },
+        {
+          "id": "exp-g4-eng-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Write the correct adverb of manner formed from the adjective 'happy' in the sentence: 'The market vendor smiled ____ at her customers.'",
+          "correctAnswer": "happily",
+          "explanation": "Because 'happy' ends in consonant + 'y', change the 'y' to 'i' before adding '-ly' to form 'happily'.",
+          "commonMisconception": "Writing 'happyly' without changing 'y' to 'i'."
+        },
+        {
+          "id": "exp-g4-eng-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Match each adjective on the left with its correct adverb of manner on the right.",
+          "matchingPairs": [
+            {
+              "left": "good",
+              "right": "well"
+            },
+            {
+              "left": "gentle",
+              "right": "gently"
+            },
+            {
+              "left": "quick",
+              "right": "quickly"
+            }
+          ],
+          "correctAnswer": "good -> well; gentle -> gently; quick -> quickly",
+          "explanation": "'Good' changes irregularly to 'well', 'gentle' drops 'e' and adds 'y' to become 'gently', and 'quick' adds '-ly' to become 'quickly'.",
+          "commonMisconception": "Assuming every adjective simply takes '-ly' without irregular changes or '-le' spelling rules."
+        },
+        {
+          "id": "exp-g4-eng-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Which sentence correctly uses an irregular adverb of manner to describe an athlete's talent in Eldoret?",
+          "options": [
+            "Chebet runs fast during morning practice.",
+            "Chebet runs fastly during morning practice.",
+            "Chebet runs goodly during morning practice.",
+            "Chebet runs hardly during morning practice."
+          ],
+          "correctAnswer": "Chebet runs fast during morning practice.",
+          "explanation": "'Fast' is an irregular adverb that does not take '-ly'; 'fastly' and 'goodly' are incorrect, and 'hardly' means 'almost not' rather than 'with great effort'.",
+          "commonMisconception": "Adding '-ly' to 'fast' or 'hard' when trying to form adverbs of manner."
+        },
+        {
+          "id": "exp-g4-eng-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Read the sentence: 'The mason works hardly to finish the classroom wall before the rains.' Why is 'hardly' wrong here, and which word should replace it?",
+          "options": [
+            "Replace 'hardly' with 'hard' because 'hard' is the adverb meaning with great effort.",
+            "Replace 'hardly' with 'harder' because comparative adverbs always replace '-ly'.",
+            "Replace 'hardly' with 'good' because 'good' describes every strong worker.",
+            "Keep 'hardly' because all adverbs of manner must end in '-ly'."
+          ],
+          "correctAnswer": "Replace 'hardly' with 'hard' because 'hard' is the adverb meaning with great effort.",
+          "explanation": "The adverb of manner for working with effort is 'hard' ('works hard'). 'Hardly' means 'scarcely' or 'almost not at all', which gives the opposite meaning.",
+          "commonMisconception": "Assuming 'hardly' is the adverb form of 'hard' when describing effort."
+        },
+        {
+          "id": "exp-g4-eng-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "Choose the sentence where BOTH the regular (-ly) adverb and the irregular adverb are formed and placed correctly.",
+          "options": [
+            "The nurse bandaged the injured foot gently and spoke well to the nervous boy.",
+            "The nurse bandaged the injured foot gentlely and spoke good to the nervous boy.",
+            "The nurse bandaged the injured foot gently and spoke goodly to the nervous boy.",
+            "The nurse bandaged the injured foot gentle and spoke well to the nervous boy."
+          ],
+          "correctAnswer": "The nurse bandaged the injured foot gently and spoke well to the nervous boy.",
+          "explanation": "'Gentle' drops the final 'e' before '-y' to form 'gently', and the irregular adverb from 'good' is 'well'.",
+          "commonMisconception": "Keeping the 'e' in 'gentlely' or using 'good'/'goodly' instead of 'well'."
+        },
+        {
+          "id": "exp-g4-eng-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U9-LO1",
+          "prompt": "During Career Day at Kakamega Primary School, Wamboi demonstrates her talent in traditional beadwork. Which caption best describes her skill using adverbs of manner?",
+          "options": [
+            "Wamboi threads the colourful beads skillfully and designs every bracelet well.",
+            "Wamboi threads the colourful beads skillful and designs every bracelet good.",
+            "Wamboi threads the colourful beads skillfully and designs every bracelet goodly.",
+            "Wamboi threads the colourful beads skill and designs every bracelet fastly."
+          ],
+          "correctAnswer": "Wamboi threads the colourful beads skillfully and designs every bracelet well.",
+          "explanation": "'Skillfully' (regular '-ly' adverb) and 'well' (irregular adverb) both correctly modify the action verbs 'threads' and 'designs'.",
+          "commonMisconception": "Using adjectives ('skillful', 'good') or invalid '-ly' forms ('goodly', 'fastly') to modify verbs."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u8",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u8-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u8",
+      "subStrand": "Mazingira Yetu na Upandaji Miti",
+      "learningOutcome": "Kutambua na kutumia msamiati wa utunzaji wa mazingira (kitalu cha miti, miche, mbolea, mmomonyoko wa udongo, vyanzo vya maji, pipa la taka).",
+      "title": "Utunzaji wa Mazingira, Upandaji Miti na Kauli za Vitenzi",
+      "introduction": "Mazingira safi na yenye miti mingi ni uhai kwa binadamu, wanyama na mimea. Tunapotunza misitu kama Msitu wa Kakamega na kulinda vyanzo vya maji, tunapunguza athari za ukame na mmomonyoko wa udongo. Katika somo hili, tutajifunza msamiati muhimu wa mazingira na jinsi ya kutumia vitenzi katika kauli ya kutenda na kutendwa.",
+      "explanation": "Utunzaji wa mazingira huanza kwa kuelewa msamiati wake maalum. 'Kitalu cha miti' ni sehemu maalum ambapo mbegu hupandwa na kutunzwa zikue kuwa 'miche' (miti midogo) kabla ya kuhamishiwa shambani. Ili miche ikue haraka na kwa afya, wakulima hutumia 'mbolea' kama vile mbolea ya samadi au mboji. Tunapopanda miti kando ya miteremko na kingo za mito, mizizi yake hushikilia ardhi na kuzuia 'mmomonyoko wa udongo' (kuchukuliwa kwa udongo wa juu na maji au upepo). Pia ni wajibu wetu kulinda 'vyanzo vya maji' kama chemchemi, mito na maziwa dhidi ya uchafuzi, na kutupa takataka ndani ya 'pipa la taka' badala ya kuzitupa ovyo. Katika sarufi ya Kiswahili, vitenzi vya utunzaji mazingira vinaweza kuandikwa katika kauli ya kutenda (mtenda akifanya jambo, k.m. 'kupanda', 'kumwagilia', 'kusafisha') au kauli ya kutendwa (kitu kikifanyiwa jambo, ambapo kiambishi '-w-' huongezwa kabla ya irabu ya mwisho, k.m. 'kupandwa', 'kumwagiliwa', 'kusafishwa').",
+      "workedExamples": [
+        {
+          "problem": "Eleza tofauti kati ya 'kitalu cha miti' na 'miche', kisha ubadilishe kitenzi 'kupanda' kuwa katika kauli ya kutendwa.",
+          "steps": [
+            "'Kitalu cha miti' ni mahali au bustani ndogo ambapo mbegu za miti huoteshwa na kutunzwa mwanzoni.",
+            "'Miche' ni miti midogo au mimea michanga iliyoota kwenye kitalu ikiwa tayari kupandwa mahali pa kudumu.",
+            "Kitenzi 'kupanda' (kauli ya kutenda) huchukua '-w-' kuwa 'kupandwa' (kauli ya kutendwa), k.m., 'Miche ilipandwa na wanafunzi.'"
+          ],
+          "answer": "Kitalu ni mahali pa kuoteshea mbegu; miche ni miti midogo; kauli ya kutendwa ni 'kupandwa'."
+        },
+        {
+          "problem": "Kamilisha sentensi hii kwa kutumia msamiati sahihi wa mazingira: 'Kuta za mawe na upandaji wa nyasi husaidia kuzuia ____ wakati wa mvua kubwa.'",
+          "steps": [
+            "Fikiria tatizo linalotokea mvua kubwa inapobeba udongo wenye rutuba kutoka mashambani.",
+            "Msamiati unaoeleza hali hiyo ni 'mmomonyoko wa udongo'."
+          ],
+          "answer": "mmomonyoko wa udongo"
+        }
+      ],
+      "kenyanContext": "Katika kaunti kama Kakamega, Nyeri na Machakos, shule nyingi zina klabu za mazingira zinazoanzisha kitalu cha miti shuleni, zinatumia mbolea ya asili kuotesha miche ya miti ya kienyeji, zinahifadhi vyanzo vya maji, na kuweka pipa la taka katika kila darasa.",
+      "guidedPractice": {
+        "title": "Ramani ya Maneno ya Mazingira",
+        "instructions": "Katika jozi, chora jedwali lenye safu mbili: safu ya kwanza iandikwe maneno sita ya mazingira (kitalu cha miti, miche, mbolea, mmomonyoko wa udongo, vyanzo vya maji, pipa la taka) na safu ya pili iandikwe maana au matumizi yake. Kisha unda sentensi mbili ukitumia vitenzi 'kusafisha' na 'kusafishwa'.",
+        "expectedOutcome": "Wanafunzi hutofautisha msamiati wa mazingira na kutumia kwa usahihi kauli ya kutenda na kauli ya kutendwa."
+      },
+      "independentPractice": {
+        "title": "Mpango wa Kijani Shuleni",
+        "instructions": "Andika sentensi tano ukipendekeza jinsi darasa lenu linaweza kuboresha mazingira ya shule. Hakikisha unatumia angalau maneno manne kati ya msamiati uliosoma na kitenzi kimoja katika kauli ya kutendwa.",
+        "expectedOutcome": "Wanafunzi huandika sentensi sahihi za Kiswahili kuhusu utunzaji wa mazingira na upandaji miti."
+      },
+      "keyTakeaways": [
+        "Kitalu cha miti hutumika kuotesha miche inayopandwa ili kulinda vyanzo vya maji na kuzuia mmomonyoko wa udongo.",
+        "Mbolea huongeza rutuba udongoni, ilhali pipa la taka husaidia kuweka mazingira ya shule na nyumbani yakiwa safi.",
+        "Kauli ya kutendwa huundwa kwa kuongeza '-w-' kwenye kitenzi cha kutenda, kama vile kupanda -> kupandwa na kumwagilia -> kumwagiliwa."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u8-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:40:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Mahali maalum shuleni au nyumbani ambapo mbegu za miti huoteshwa na kutunzwa kabla ya kuhamishiwa shambani huitwaje?",
+          "options": [
+            "Kitalu cha miti",
+            "Pipa la taka",
+            "Chanzo cha maji",
+            "Mmomonyoko wa udongo"
+          ],
+          "correctAnswer": "Kitalu cha miti",
+          "explanation": "Kitalu cha miti ni sehemu ya kuoteshea mbegu za miti ili kupata miche yenye afya.",
+          "commonMisconception": "Kuchanganya kitalu cha miti na pipa la taka au chanzo cha maji."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Ni kitu gani tunachopaswa kutumia darasani na uwanjani kutupia karatasi na mabaki ili kuweka shule safi?",
+          "options": [
+            "Pipa la taka",
+            "Mbolea",
+            "Kitalu cha miti",
+            "Mmomonyoko"
+          ],
+          "correctAnswer": "Pipa la taka",
+          "explanation": "Pipa la taka ni chombo cha kukusanyia takataka ili zisichafue mazingira.",
+          "commonMisconception": "Kudhani kuwa taka zote hutupwa kwenye kitalu au shambani bila kuchambuliwa."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Kupanda miti kando ya miteremko na mito husaidia kuzuia mmomonyoko wa udongo.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Mizizi ya miti hushikilia udongo imara na majani yake hupunguza nguvu ya matone ya mvua, hivyo kuzuia mmomonyoko wa udongo.",
+          "commonMisconception": "Kudhani kuwa miti husababisha mmomonyoko badala ya kuuzuia."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Kamilisha sentensi hii kwa neno moja la msamiati wa mazingira: 'Wakulima wa Machakos huongeza ____ ya mboji kwenye mashimo ya miti ili miche ikue haraka.'",
+          "correctAnswer": "mbolea",
+          "explanation": "Mbolea huongeza virutubisho udongoni ili mimea na miche ikue vizuri.",
+          "commonMisconception": "Kujaza 'taka' au 'udongo' badala ya 'mbolea'."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Andika neno la Kiswahili linalomaanisha miti midogo au mimea michanga iliyotoka kwenye kitalu tayari kupandwa shambani.",
+          "correctAnswer": "miche",
+          "explanation": "Miti midogo iliyooteshwa kwenye kitalu ili ipandwe mahali pa kudumu huitwa miche (umoja: mche).",
+          "commonMisconception": "Kuandika 'mbegu' (ambazo bado hazijaota) au 'miti mikubwa'."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Oanisha msamiati wa mazingira upande wa kushoto na maelezo yake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Vyanzo vya maji",
+              "right": "Chemchemi, mito na maziwa yanayotupa maji"
+            },
+            {
+              "left": "Mmomonyoko wa udongo",
+              "right": "Kubebwa kwa udongo wa juu na maji au upepo"
+            },
+            {
+              "left": "Kitalu cha miti",
+              "right": "Sehemu ya kuoteshea mbegu hadi kuwa miche"
+            }
+          ],
+          "correctAnswer": "Vyanzo vya maji -> Chemchemi, mito na maziwa yanayotupa maji; Mmomonyoko wa udongo -> Kubebwa kwa udongo wa juu na maji au upepo; Kitalu cha miti -> Sehemu ya kuoteshea mbegu hadi kuwa miche",
+          "explanation": "Kila dhana inalingana na maana yake katika utunzaji wa mazingira.",
+          "commonMisconception": "Kuchanganya maana ya mmomonyoko wa udongo na vyanzo vya maji."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Badilisha sentensi hii kutoka kauli ya kutenda kwenda kauli ya kutendwa: 'Wanafunzi wa Gredi ya 4 wanapanda miche ya miembe.'",
+          "options": [
+            "Miche ya miembe inapandwa na wanafunzi wa Gredi ya 4.",
+            "Miche ya miembe inapanda wanafunzi wa Gredi ya 4.",
+            "Wanafunzi wa Gredi ya 4 wanapandwa miche ya miembe.",
+            "Miche ya miembe ilipandisha wanafunzi wa Gredi ya 4."
+          ],
+          "correctAnswer": "Miche ya miembe inapandwa na wanafunzi wa Gredi ya 4.",
+          "explanation": "Katika kauli ya kutendwa, yambwa ('Miche ya miembe') huwa kiima na kitenzi 'wanapanda' hubadilika kuwa 'inapandwa' pamoja na kihusishi 'na'.",
+          "commonMisconception": "Kubakisha kitenzi katika kauli ya kutenda ('inapanda') au kutumia kauli ya kutendesha ('ilipandisha')."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Wakazi wa kijiji fulani karibu na Msitu wa Kakamega walikata miti yote iliyokuwa kando ya mto. Ni athari gani mbili kuu zinazoweza kutokea haraka?",
+          "options": [
+            "Mmomonyoko wa udongo na kukauka au kuchafuliwa kwa vyanzo vya maji",
+            "Kuongezeka kwa mbolea ya asili na kujaa kwa pipa la taka",
+            "Kustawi kwa kitalu cha miti na kuongezeka kwa samaki mtoni",
+            "Kupungua kwa joto na kuongezeka kwa mvua ya baraka"
+          ],
+          "correctAnswer": "Mmomonyoko wa udongo na kukauka au kuchafuliwa kwa vyanzo vya maji",
+          "explanation": "Bila miti kando ya mto, udongo hubebwa na maji ya mvua kuingia mtoni (mmomonyoko), na kivuli cha miti kikiondoka vyanzo vya maji hukauka au huchafuliwa.",
+          "commonMisconception": "Kudhani ukataji miti huongeza rutuba au hulinda vyanzo vya maji."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Chagua sentensi iliyo sahihi kisarufi ambayo inatumia msamiati wa mazingira na kitenzi katika kauli ya kutendwa.",
+          "options": [
+            "Mazingira ya chemchemi yalisafishwa na wakazi kisha miche ikamwagiliwa maji.",
+            "Mazingira ya chemchemi yalisafisha na wakazi kisha miche ikamwagilia maji.",
+            "Wakazi walisafishwa mazingira ya chemchemi kisha miche ikapanda maji.",
+            "Pipa la taka lilimwagiliwa mbolea ili kuzuia vyanzo vya maji."
+          ],
+          "correctAnswer": "Mazingira ya chemchemi yalisafishwa na wakazi kisha miche ikamwagiliwa maji.",
+          "explanation": "Vitenzi 'yalisafishwa' na 'ikamwagiliwa' viko katika kauli sahihi ya kutendwa na maana ya sentensi inahusu utunzaji wa mazingira.",
+          "commonMisconception": "Kutumia kauli ya kutenda ('yalisafisha', 'ikamwagilia') pale ambapo nomino isiyotenda ndiyo kiima."
+        },
+        {
+          "id": "exp-g4-kisw-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U8-LO1",
+          "prompt": "Klabu ya mazingira ya shule yako imepewa ekari ndogo yenye udongo mkavu karibu na mteremko. Ni hatua ipi bora ya kwanza hadi ya mwisho ili kufanikisha upandaji miti?",
+          "options": [
+            "Kuandaa kitalu cha miti na mbolea, kulea miche, kisha kuipanda mteremkoni kuzuia mmomonyoko wa udongo.",
+            "Kutupa taka zote kutoka pipa la taka juu ya mteremko kisha kungoja miti iote yenyewe.",
+            "Kung'oa nyasi zote zilizopo mteremkoni ili ardhi ibaki wazi bila mimea yoyote.",
+            "Kumwaga maji machafu kwenye vyanzo vya maji ili kuongeza unyevu kwenye kitalu."
+          ],
+          "correctAnswer": "Kuandaa kitalu cha miti na mbolea, kulea miche, kisha kuipanda mteremkoni kuzuia mmomonyoko wa udongo.",
+          "explanation": "Mchakato sahihi ni kuanza na kitalu na mbolea kupata miche yenye nguvu, kisha kuipanda kwenye mteremko ili mizizi izuie mmomonyoko wa udongo.",
+          "commonMisconception": "Kuondoa nyasi zote mteremkoni (jambo linalozidisha mmomonyoko) au kutumia maji machafu."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-u7",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-sci-u7-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Digital Technology & Coding",
+      "subStrandCode": "substrand-g4-sci-u7",
+      "subStrand": "Digital Technology: Devices & Components",
+      "learningOutcome": "Identify common digital devices found at home and school, such as laptops, tablets (DLP devices), desktop computers, smartphones, and digital cameras.",
+      "title": "Common Digital Devices, Computer Components, and Safe Care",
+      "introduction": "Digital technology is part of everyday learning and communication in Kenya. Whether learners in Grade 4 use Digital Literacy Programme (DLP) tablets in class, teachers prepare notes on a laptop, or parents send messages on a smartphone, knowing how digital devices and their parts work helps us use them safely and wisely.",
+      "explanation": "A digital device is an electronic tool that can receive, process, store, and display digital information. Common digital devices found in Kenyan homes and schools include desktop computers (which stay on a desk and have separate parts), laptops (portable computers that fold shut and run on a battery), DLP tablets (touchscreen learning devices used in primary schools), smartphones (handheld devices for calling, learning, and mobile money), and digital cameras (devices for taking clear photos and videos). Every computer system works through four main component roles: (1) Input devices send data into the computer—such as a keyboard, mouse, microphone, or touchscreen; (2) The Processing unit (CPU inside the system unit) thinks and carries out instructions; (3) Output devices show or play results—such as a monitor screen, printer, or speakers; and (4) Storage devices keep files for later—such as a hard drive, flash disk, or memory card. To keep digital devices safe and long-lasting, always hold tablets and laptops with both hands, keep food and water away from keyboards, shut down computers properly instead of pulling the power plug, keep dust covers on desktop computers, and never touch exposed electric sockets or tangled cables.",
+      "workedExamples": [
+        {
+          "problem": "Classify these four items found in a school ICT lab in Machakos as an Input, Processing, Output, or Storage component: (a) Keyboard, (b) Monitor, (c) Flash disk, (d) Central Processing Unit (CPU).",
+          "steps": [
+            "Keyboard: sends typed letters and numbers into the computer -> Input device.",
+            "Monitor: displays pictures and text for the user to see -> Output device.",
+            "Flash disk: saves documents and photos safely for future use -> Storage device.",
+            "CPU: processes instructions and controls how data is handled -> Processing component."
+          ],
+          "answer": "Keyboard = Input; Monitor = Output; Flash disk = Storage; CPU = Processing"
+        },
+        {
+          "problem": "A Grade 4 learner is carrying a DLP tablet from the charging cabinet to her desk while holding a bottle of water in the same hand. Identify two safety risks and state the safe practice.",
+          "steps": [
+            "Risk 1: Holding the tablet with one hand increases the chance of dropping and cracking the screen.",
+            "Risk 2: Water from the bottle could spill onto the tablet and damage its electronic circuits.",
+            "Safe practice: Carry the tablet firmly with both hands and keep all liquids away from digital devices."
+          ],
+          "answer": "Carry the tablet with both hands and keep water bottles away from all digital devices."
+        }
+      ],
+      "kenyanContext": "Under Kenya's Digital Literacy Programme (DLP), primary schools in counties from Kakamega to Mombasa use learner tablets and teacher laptops for interactive lessons, while families use smartphones for learning apps and photography.",
+      "guidedPractice": {
+        "title": "Digital Device & Component Hunt",
+        "instructions": "In pairs, inspect the digital devices available in your classroom or pictures provided by your teacher (desktop computer, laptop, DLP tablet, smartphone, digital camera). Label one input part, one output part, and one storage part on a simple sketch, and list two rules for caring for each device.",
+        "expectedOutcome": "Learners identify common school/home digital devices and classify input, output, processing, and storage components accurately."
+      },
+      "independentPractice": {
+        "title": "Safe ICT Lab Poster",
+        "instructions": "In your exercise book, draw a four-box table showing: (1) Three digital devices found at home or school; (2) Two input devices and two output devices; (3) One storage device; and (4) Three rules for safely handling a DLP tablet or desktop computer.",
+        "expectedOutcome": "Learners distinguish devices by portability and component function and articulate practical digital safety habits."
+      },
+      "keyTakeaways": [
+        "Common digital devices at home and school include desktop computers, laptops, DLP tablets, smartphones, and digital cameras.",
+        "Computer components perform four core jobs: Input (keyboard, mouse), Processing (CPU), Output (monitor, printer, speakers), and Storage (flash disk, hard drive).",
+        "Safe device care means using both hands, keeping liquids and dust away, avoiding tangled cables, and shutting down systems properly."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-sci-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:40:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "Which portable touchscreen device is commonly issued to primary school learners in Kenya under the Digital Literacy Programme (DLP)?",
+          "options": [
+            "Tablet",
+            "Desktop system unit",
+            "Laser printer",
+            "Projector screen"
+          ],
+          "correctAnswer": "Tablet",
+          "explanation": "DLP learner devices are portable touchscreen tablets designed for classroom learning.",
+          "commonMisconception": "Confusing a handheld tablet with a stationary desktop system unit or a printer."
+        },
+        {
+          "id": "exp-g4-sci-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "Which of the following is an OUTPUT device that shows pictures, videos, and typed words from a desktop computer?",
+          "options": [
+            "Monitor",
+            "Keyboard",
+            "Mouse",
+            "Microphone"
+          ],
+          "correctAnswer": "Monitor",
+          "explanation": "A monitor displays visual information from the computer, whereas keyboards, mice, and microphones are input devices.",
+          "commonMisconception": "Thinking a keyboard or mouse is an output device because we touch them."
+        },
+        {
+          "id": "exp-g4-sci-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "True or False: A laptop is easier to carry from room to room than a desktop computer because its screen, keyboard, and battery are built into one folding unit.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Laptops combine the display, keyboard, touchpad, processor, and rechargeable battery into one portable device, while desktop computers have separate parts plugged into mains power.",
+          "commonMisconception": "Assuming desktop computers run on built-in batteries like laptops and tablets."
+        },
+        {
+          "id": "exp-g4-sci-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "The hardware part inside the system unit that acts as the 'brain' of the computer by processing instructions is called the ____.",
+          "correctAnswer": "CPU",
+          "explanation": "The Central Processing Unit (CPU) processes data and carries out instructions from programs.",
+          "commonMisconception": "Thinking the monitor or keyboard is the brain of the computer."
+        },
+        {
+          "id": "exp-g4-sci-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "Name one common digital device used mainly for capturing high-quality photographs and recording school events such as Music Festivals.",
+          "correctAnswer": "digital camera",
+          "explanation": "A digital camera is built specifically for taking clear digital photographs and video recordings.",
+          "commonMisconception": "Naming a printer or flash disk, which print or store files rather than capture photos."
+        },
+        {
+          "id": "exp-g4-sci-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "Match each computer component on the left with its correct role on the right.",
+          "matchingPairs": [
+            {
+              "left": "Mouse",
+              "right": "Input device for pointing and clicking"
+            },
+            {
+              "left": "Printer",
+              "right": "Output device that puts work on paper"
+            },
+            {
+              "left": "Flash disk",
+              "right": "Storage device for saving files"
+            }
+          ],
+          "correctAnswer": "Mouse -> Input device for pointing and clicking; Printer -> Output device that puts work on paper; Flash disk -> Storage device for saving files",
+          "explanation": "The mouse inputs commands, the printer outputs hard copies on paper, and a flash disk stores files for reuse.",
+          "commonMisconception": "Mixing up output devices (printer) with storage devices (flash disk)."
+        },
+        {
+          "id": "exp-g4-sci-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "A Grade 4 learner in Kisumu types a poem on a computer, listens to a recorded voice note, and saves the poem to open next week. Which three component categories did she use in order?",
+          "options": [
+            "Input, Output, Storage",
+            "Output, Storage, Input",
+            "Storage, Input, Output",
+            "Processing, Output, Input"
+          ],
+          "correctAnswer": "Input, Output, Storage",
+          "explanation": "Typing uses an input device (keyboard), listening uses an output device (speakers/headphones), and saving for next week uses a storage device.",
+          "commonMisconception": "Confusing listening through speakers (output) with recording through a microphone (input)."
+        },
+        {
+          "id": "exp-g4-sci-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "Why should learners always click 'Shut Down' on a desktop computer rather than switching off the wall socket immediately while programs are open?",
+          "options": [
+            "Proper shut down lets the computer save open files safely and protects software and hardware from damage.",
+            "Wall sockets only work once a week if switched off before clicking Shut Down.",
+            "Clicking Shut Down cleans dust off the keyboard and monitor screen automatically.",
+            "Switching off the wall socket erases the physical keyboard letters."
+          ],
+          "correctAnswer": "Proper shut down lets the computer save open files safely and protects software and hardware from damage.",
+          "explanation": "Sudden power cuts while the computer is processing can lose unsaved work and corrupt files or hardware components.",
+          "commonMisconception": "Believing pulling the plug is just as safe as using the Shut Down command."
+        },
+        {
+          "id": "exp-g4-sci-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "Your teacher needs to record a science experiment outdoors in the school garden and later transfer the photos to a laptop without internet. Which pair of devices is best suited for this task?",
+          "options": [
+            "A digital camera and a memory card (or USB cable)",
+            "A desktop monitor and a printer",
+            "A keyboard and a speaker",
+            "A mouse and a wall socket"
+          ],
+          "correctAnswer": "A digital camera and a memory card (or USB cable)",
+          "explanation": "A digital camera captures the outdoor photos, and a memory card or USB cable transfers the stored image files directly to a laptop offline.",
+          "commonMisconception": "Selecting output-only devices like a monitor or printer to capture and transfer digital photos."
+        },
+        {
+          "id": "exp-g4-sci-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U7-LO1",
+          "prompt": "During an ICT lesson in Kakamega, you notice water spilled near a power extension cable, dust covering a desktop monitor, and a classmate carrying two tablets in one hand. Which action solves ALL three hazards?",
+          "options": [
+            "Alert the teacher to wipe the water away from power cables, cover or gently dust the monitor when off, and carry one tablet at a time with both hands.",
+            "Switch on the extension cable to dry the water quickly and stack both tablets together.",
+            "Pour more water on the monitor screen to wash off the dust while the computer is running.",
+            "Unplug the cables with wet hands and place the tablets on the wet floor."
+          ],
+          "correctAnswer": "Alert the teacher to wipe the water away from power cables, cover or gently dust the monitor when off, and carry one tablet at a time with both hands.",
+          "explanation": "Never touch water near electricity; keep digital devices dry, dust-free using safe dry cloths when powered off, and carry one tablet securely with two hands.",
+          "commonMisconception": "Touching wet electrical cables or cleaning powered-on screens with water."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u9",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u9-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Governance, Citizenship and National Cohesion",
+      "subStrandCode": "substrand-g4-soc-u9",
+      "subStrand": "County Leadership & Governance",
+      "learningOutcome": "Identify the structure and primary leaders of the County Government (Governor, Deputy Governor, Speaker, and MCAs).",
+      "title": "Structure and Leaders of Kenya's County Governments",
+      "introduction": "Under the Constitution of Kenya 2010, Kenya has 47 counties, such as Kakamega, Machakos, Mombasa, and Nakuru. Each county has its own County Government so that public services—like local dispensaries, feeder roads, markets, and ECDE centres—are brought closer to citizens. Understanding who leads our county and how the two arms of County Government work helps us become active, informed citizens.",
+      "explanation": "Every County Government in Kenya is divided into two main arms: the County Executive and the County Assembly. The County Executive runs day-to-day county services and is headed by the County Governor, who is elected directly by voters in the county. The Governor is assisted by the Deputy Governor (elected on the same ticket) and County Executive Committee (CEC) members, who oversee specific departments such as Health, Agriculture, or Education. The second arm is the County Assembly, which makes county laws (by-laws), approves the county budget, and oversees how county money is spent. The County Assembly is made up of Members of County Assembly (MCAs), each elected to represent a smaller area called a Ward (along with nominated MCAs), and its debates are chaired by the Speaker of the County Assembly. County Government leaders are different from National Government administrative officers posted in the county—such as the County Commissioner, Deputy County Commissioner, and Chiefs—who represent the National Government (including national security and civil registration at Huduma Centres). Good county leaders demonstrate integrity, fairness, transparency, accountability, and listen to citizens during public participation barazas.",
+      "workedExamples": [
+        {
+          "problem": "Match each of these county leaders to the arm of County Government they belong to: Governor, Speaker, MCA, Deputy Governor.",
+          "steps": [
+            "The Governor and Deputy Governor lead the County Executive, which implements plans and manages daily county services.",
+            "The Speaker chairs debates and keeps order in the County Assembly.",
+            "MCAs represent individual wards inside the County Assembly, where they pass county laws and budgets."
+          ],
+          "answer": "County Executive: Governor and Deputy Governor; County Assembly: Speaker and MCAs"
+        },
+        {
+          "problem": "A family in Machakos needs two services: (1) repairing a broken local market stall, and (2) applying for a Birth Certificate at a Huduma Centre. Which level of government handles each service?",
+          "steps": [
+            "Local markets, feeder roads, and ECDE classrooms are devolved functions managed by the County Government.",
+            "Civil registration (birth certificates and national IDs) and national security are handled by the National Government through agencies such as Huduma Centres and County Commissioners."
+          ],
+          "answer": "Market stall repair = County Government; Birth certificate at Huduma Centre = National Government"
+        }
+      ],
+      "kenyanContext": "In all 47 Kenyan counties—whether in Kakamega County Assembly chambers, Machakos County market projects, or local ward public participation barazas—citizens interact with their MCAs, Governors, and County Executive teams while also accessing national services at Huduma Centres.",
+      "guidedPractice": {
+        "title": "Our County Leadership Chart",
+        "instructions": "In groups of four, draw a two-column chart in your exercise book titled 'County Executive' and 'County Assembly'. Place the Governor, Deputy Governor, CEC Members, Speaker, and MCAs in the correct column, and write the name of your own county and ward at the top.",
+        "expectedOutcome": "Learners correctly separate the County Executive from the County Assembly and identify the role of each primary leader."
+      },
+      "independentPractice": {
+        "title": "Ward Citizens & Leaders Task",
+        "instructions": "Write three short sentences explaining: (a) who represents your local ward in the County Assembly; (b) one responsibility of the County Governor; and (c) two qualities of an ethical leader in your school or county.",
+        "expectedOutcome": "Learners explain county governance roles accurately and connect ethical leadership to everyday civic life."
+      },
+      "keyTakeaways": [
+        "Kenya has 47 County Governments, each organized into two arms: the County Executive (Governor, Deputy Governor, CEC members) and the County Assembly (Speaker and MCAs).",
+        "MCAs represent wards in the County Assembly to make county laws and approve budgets, while the Governor heads the County Executive that delivers county services.",
+        "County Government leaders differ from National Government officers such as County Commissioners and Chiefs, and all leaders must uphold integrity and public participation."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:40:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Who is the chief executive head elected by voters to lead a County Government in Kenya?",
+          "options": [
+            "County Governor",
+            "Speaker of the County Assembly",
+            "County Commissioner",
+            "Assistant Chief"
+          ],
+          "correctAnswer": "County Governor",
+          "explanation": "The County Governor is elected by the county's voters to head the County Executive and oversee county service delivery.",
+          "commonMisconception": "Confusing the elected County Governor with the appointed County Commissioner who represents the National Government."
+        },
+        {
+          "id": "exp-g4-soc-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Which leader chairs meetings and maintains order during debates inside the County Assembly?",
+          "options": [
+            "Speaker",
+            "Deputy Governor",
+            "Chief",
+            "CEC Member"
+          ],
+          "correctAnswer": "Speaker",
+          "explanation": "The Speaker of the County Assembly presides over assembly sittings and ensures rules of debate are followed.",
+          "commonMisconception": "Thinking the Governor or Deputy Governor chairs County Assembly debates."
+        },
+        {
+          "id": "exp-g4-soc-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "True or False: Under the Constitution of Kenya 2010, every County Government has two arms—the County Executive and the County Assembly.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Devolved county governance has an Executive arm (headed by the Governor) and a Legislative arm (the County Assembly led by the Speaker and MCAs).",
+          "commonMisconception": "Thinking a County Government has only one office or no separate assembly."
+        },
+        {
+          "id": "exp-g4-soc-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "An elected leader who represents a local ward in the County Assembly is called a Member of County Assembly, abbreviated as ____.",
+          "correctAnswer": "MCA",
+          "explanation": "MCA stands for Member of County Assembly, the representative of a specific electoral ward.",
+          "commonMisconception": "Confusing MCA with MP (Member of Parliament in the National Assembly) or CEC."
+        },
+        {
+          "id": "exp-g4-soc-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Who steps in to assist the County Governor and takes charge of executive duties if the Governor is away or unable to serve?",
+          "correctAnswer": "Deputy Governor",
+          "explanation": "The Deputy Governor is the principal assistant to the Governor in the County Executive.",
+          "commonMisconception": "Thinking the Speaker or County Commissioner is the Governor's principal deputy."
+        },
+        {
+          "id": "exp-g4-soc-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Match each county office on the left with its primary role on the right.",
+          "matchingPairs": [
+            {
+              "left": "Governor",
+              "right": "Heads the County Executive and county services"
+            },
+            {
+              "left": "MCA",
+              "right": "Represents a ward in the County Assembly"
+            },
+            {
+              "left": "Speaker",
+              "right": "Presides over County Assembly debates"
+            }
+          ],
+          "correctAnswer": "Governor -> Heads the County Executive and county services; MCA -> Represents a ward in the County Assembly; Speaker -> Presides over County Assembly debates",
+          "explanation": "The Governor leads the Executive, MCAs represent wards in the Assembly, and the Speaker chairs Assembly proceedings.",
+          "commonMisconception": "Swapping the duties of the Governor and the Speaker."
+        },
+        {
+          "id": "exp-g4-soc-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Residents of a ward in Kakamega notice that garbage is piling up near the local county market. Which two County Government offices are most directly responsible for addressing and overseeing this local service?",
+          "options": [
+            "The ward MCA and the County Executive (Governor and Environment CEC member)",
+            "The County Commissioner and the Assistant Chief",
+            "The Speaker of the National Assembly and the Inspector General of Police",
+            "The Huduma Centre clerk and the school headteacher"
+          ],
+          "correctAnswer": "The ward MCA and the County Executive (Governor and Environment CEC member)",
+          "explanation": "Market sanitation and refuse collection are County Government services: the ward MCA raises residents' concerns while the County Executive manages waste collection.",
+          "commonMisconception": "Assuming National Government administrative officers like Chiefs or Huduma Centres run county market services."
+        },
+        {
+          "id": "exp-g4-soc-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Why does Kenya's Constitution separate the County Assembly (MCAs and Speaker) from the County Executive (Governor and CEC members)?",
+          "options": [
+            "So the County Assembly can make county laws, approve budgets, and check how the County Executive spends public money.",
+            "So the Governor can appoint all MCAs without holding any ward elections.",
+            "So that counties no longer have to follow the Constitution of Kenya 2010.",
+            "So that Chiefs and County Commissioners can chair County Assembly sittings."
+          ],
+          "correctAnswer": "So the County Assembly can make county laws, approve budgets, and check how the County Executive spends public money.",
+          "explanation": "Separating the two arms provides checks and balances: the Executive runs services while the Assembly passes laws, approves budgets, and exercises oversight.",
+          "commonMisconception": "Thinking the Governor controls the County Assembly or appoints elected MCAs."
+        },
+        {
+          "id": "exp-g4-soc-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Which group lists ONLY officers of the National Government administration working within a county, rather than devolved County Government leaders?",
+          "options": [
+            "County Commissioner, Deputy County Commissioner, and Chief",
+            "Governor, Deputy Governor, and CEC Member for Health",
+            "Speaker of the County Assembly, Ward MCA, and Nominated MCA",
+            "Governor, Ward MCA, and County Assembly Speaker"
+          ],
+          "correctAnswer": "County Commissioner, Deputy County Commissioner, and Chief",
+          "explanation": "County Commissioners, Deputy County Commissioners, and Chiefs represent the National Government, whereas Governors, Deputy Governors, CECs, Speakers, and MCAs belong to County Governments.",
+          "commonMisconception": "Assuming 'County Commissioner' is a County Government officer because the title contains the word 'County'."
+        },
+        {
+          "id": "exp-g4-soc-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U9-LO1",
+          "prompt": "Machakos County invites residents to a public participation baraza before passing its annual county budget. How does attending this meeting reflect good citizenship and democratic county governance?",
+          "options": [
+            "Citizens share priority community needs—such as water boreholes or ECDE classrooms—so MCAs and the County Executive allocate funds fairly and transparently.",
+            "Citizens go there only to apply for passports and national identity cards from the Huduma Centre.",
+            "The baraza allows the Speaker to replace the elected Governor without an election.",
+            "Public participation replaces the need for the County Assembly to vote on the budget."
+          ],
+          "correctAnswer": "Citizens share priority community needs—such as water boreholes or ECDE classrooms—so MCAs and the County Executive allocate funds fairly and transparently.",
+          "explanation": "Public participation ensures county leaders listen to local needs, strengthening accountability and service delivery.",
+          "commonMisconception": "Confusing county budget barazas with Huduma Centre civil registration or thinking barazas replace County Assembly oversight."
+        }
+      ]
+    }
+  ]
+}

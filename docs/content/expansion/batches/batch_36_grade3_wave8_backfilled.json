@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-36-grade3-wave8-backfilled",
+  "batchTitle": "Batch 36: Grade 3 Wave 8 Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:35:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u10",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u10-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Measurement",
+      "subStrandCode": "substrand-g3-math-u10",
+      "subStrand": "Time (Clock Faces, Days & Months)",
+      "learningOutcome": "Read and tell time on analog and digital clock faces to the hour and half-hour.",
+      "title": "Telling Time on Clocks, Days, and Months",
+      "introduction": "Clocks and calendars help us plan every school day. An analog clock uses hands, while a digital clock shows numbers. Today we learn to tell time and count days, weeks, and months.",
+      "explanation": "An analog clock has two main hands. The short hand shows the hour, and the long hand shows the minutes. When the long hand points to 12, it is an exact hour. When the long hand points to 6, it is half past the hour. For example, if the hour hand is between 3 and 4 and the minute hand is on 6, a digital clock shows 3:30. There are 60 minutes in 1 hour and 24 hours in 1 day. Seven days make 1 week, and 12 months make 1 full year.",
+      "workedExamples": [
+        {
+          "problem": "On a classroom clock, the short hand is halfway between 7 and 8, and the long hand points straight down to 6. What time is it?",
+          "steps": [
+            "Look at the long minute hand pointing to 6, which means 30 minutes past the hour.",
+            "Check the short hour hand between 7 and 8, which means it is past 7 o'clock.",
+            "Read the time as half past 7, or 7:30 on a digital clock."
+          ],
+          "answer": "7:30 (half past 7)"
+        },
+        {
+          "problem": "A library reading challenge runs for 3 full weeks. How many days long is the challenge?",
+          "steps": [
+            "Recall that 1 week has 7 days.",
+            "Multiply the number of weeks by 7: 3 × 7 = 21.",
+            "State the answer with the unit: 21 days."
+          ],
+          "answer": "21 days"
+        }
+      ],
+      "kenyanContext": "Kenyan learners follow a daily timetable with morning assembly at 8:00 a.m., break time, and afternoon games, while school terms span the 12 months of the year.",
+      "guidedPractice": {
+        "title": "Paper Plate Clock Practice",
+        "instructions": "Work with a partner using a paper clock face. One learner sets the hands to an exact hour or half-hour, such as 9:00 or 11:30. The partner reads the time aloud and writes it in digital form.",
+        "expectedOutcome": "Learners read o'clock and half-past times accurately on both analog and digital displays."
+      },
+      "independentPractice": {
+        "title": "My Weekly and Yearly Time Log",
+        "instructions": "Draw two clock faces showing 8:00 and 3:30. Next, write all 7 days of the week in order and circle the months of the year that have 31 days on a classroom calendar.",
+        "expectedOutcome": "Learners draw correct hour and minute hand positions and list days and 31-day months accurately."
+      },
+      "keyTakeaways": [
+        "The short hand tells the hour, and the long hand on 12 or 6 tells o'clock or half past.",
+        "There are 60 minutes in 1 hour, 24 hours in 1 day, and 7 days in 1 week.",
+        "A year has 12 months, and months like March have 31 days."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u10-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u10-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "How many days make one complete week from Monday to Sunday?",
+          "options": [
+            "5 days",
+            "6 days",
+            "7 days",
+            "12 days"
+          ],
+          "correctAnswer": "7 days",
+          "explanation": "One full week has 7 days: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and Sunday.",
+          "commonMisconception": "Counting only the 5 school days from Monday to Friday and leaving out the weekend."
+        },
+        {
+          "id": "exp-g3-math-u10-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "How many months are there in one complete calendar year?",
+          "options": [
+            "7 months",
+            "10 months",
+            "12 months",
+            "24 months"
+          ],
+          "correctAnswer": "12 months",
+          "explanation": "A full year starts in January and ends in December, making 12 months in total.",
+          "commonMisconception": "Confusing the 12 months in a year with the 24 hours in a day."
+        },
+        {
+          "id": "exp-g3-math-u10-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "True or False: On an analog clock, when the long minute hand points to 6 and the short hour hand is halfway between 4 and 5, the time is half past 4.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. The minute hand on 6 shows 30 minutes (half past), and the hour hand past 4 shows the hour is 4.",
+          "commonMisconception": "Reading the time as half past 5 because the hour hand is moving toward 5."
+        },
+        {
+          "id": "exp-g3-math-u10-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "Fill in the blank with minutes: One complete hour on a clock equals _____ as the minute hand goes around once.",
+          "correctAnswer": "60 minutes",
+          "explanation": "There are 60 minutes in 1 hour, and 30 minutes in half an hour.",
+          "commonMisconception": "Thinking 1 hour has 100 minutes or 24 minutes."
+        },
+        {
+          "id": "exp-g3-math-u10-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "A wall clock shows the short hour hand between 3 and 4 and the long minute hand on 6. Write this time in digital form (like 1:30).",
+          "correctAnswer": "3:30",
+          "explanation": "Between 3 and 4 means the hour is 3, and the minute hand on 6 means 30 minutes, so the digital time is 3:30.",
+          "commonMisconception": "Writing 4:30 instead of 3:30 or writing 3:06 by reading the number 6 directly."
+        },
+        {
+          "id": "exp-g3-math-u10-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "Connect each unit of time (1 week, 1 day, 1 hour) with its exact equivalent in smaller time units.",
+          "matchingPairs": [
+            {
+              "left": "1 week",
+              "right": "7 days"
+            },
+            {
+              "left": "1 day",
+              "right": "24 hours"
+            },
+            {
+              "left": "1 hour",
+              "right": "60 minutes"
+            }
+          ],
+          "correctAnswer": "1 week -> 7 days; 1 day -> 24 hours; 1 hour -> 60 minutes",
+          "explanation": "One week equals 7 days, one day equals 24 hours, and one hour equals 60 minutes.",
+          "commonMisconception": "Mixing up 24 hours in a day with 60 minutes in an hour."
+        },
+        {
+          "id": "exp-g3-math-u10-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "Grade 3 pupils prepare a science project for 2 full weeks. How many days do they spend on the project?",
+          "options": [
+            "9 days",
+            "12 days",
+            "14 days",
+            "21 days"
+          ],
+          "correctAnswer": "14 days",
+          "explanation": "Each week has 7 days, so 2 weeks = 2 × 7 = 14 days.",
+          "commonMisconception": "Adding 2 + 7 = 9 days instead of multiplying 2 × 7."
+        },
+        {
+          "id": "exp-g3-math-u10-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "Morning lessons start at 8:00 a.m. and break time begins 2 hours later. What time does break time start?",
+          "options": [
+            "9:00 a.m.",
+            "10:00 a.m.",
+            "10:30 a.m.",
+            "11:00 a.m."
+          ],
+          "correctAnswer": "10:00 a.m.",
+          "explanation": "Count forward 2 hours from 8:00 a.m.: 9:00 a.m., then 10:00 a.m.",
+          "commonMisconception": "Counting only 1 hour ahead to 9:00 a.m. or subtracting 2 hours."
+        },
+        {
+          "id": "exp-g3-math-u10-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "Amina checks the calendar to count every day in the month of March. How many days are in March?",
+          "options": [
+            "28 days",
+            "29 days",
+            "30 days",
+            "31 days"
+          ],
+          "correctAnswer": "31 days",
+          "explanation": "March is one of the long months on the calendar and always has 31 days.",
+          "commonMisconception": "Assuming every month has 30 days instead of checking which months have 31 days."
+        },
+        {
+          "id": "exp-g3-math-u10-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u10-01",
+          "prompt": "Grandmother visits her farm for 4 full weeks during the school holiday. How many days is her holiday visit in total?",
+          "options": [
+            "21 days",
+            "24 days",
+            "28 days",
+            "30 days"
+          ],
+          "correctAnswer": "28 days",
+          "explanation": "Multiply 4 weeks by 7 days in each week: 4 × 7 = 28 days.",
+          "commonMisconception": "Confusing 4 weeks with 1 month of 30 days or multiplying 4 × 6 = 24."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u8",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u8-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g3-eng-u8",
+      "subStrand": "Conjunctions & Sentence Building",
+      "learningOutcome": "Join simple sentences logically using coordinating and subordinating conjunctions (and, but, because).",
+      "title": "Joining Ideas with Conjunctions and Inquiry Words",
+      "introduction": "Short sentences are easy to read, yet joining them makes our stories flow smoothly. Joining words are called conjunctions. Today we learn how to use and, but, because, and question words.",
+      "explanation": "A conjunction links two words or short sentences into one clear thought. We use 'and' to add similar ideas together, like 'Ochieng bought milk and bread.' We use 'but' to show a contrast or surprise, like 'The mango looked ripe, but it tasted sour.' We use 'because' to give a reason why something happened, like 'We stayed inside because it rained.' Inquiry words such as who, what, where, when, why, and how help us ask clear questions.",
+      "workedExamples": [
+        {
+          "problem": "Join these two sentences logically: 'Wambui swept the classroom.' 'Njeri arranged the desks.'",
+          "steps": [
+            "Check how the two ideas relate: both are helpful actions happening together.",
+            "Choose the conjunction 'and' to add the two actions.",
+            "Write the joined sentence: 'Wambui swept the classroom and Njeri arranged the desks.'"
+          ],
+          "answer": "Wambui swept the classroom and Njeri arranged the desks."
+        },
+        {
+          "problem": "Choose the best conjunction to complete the sentence: 'Kiptoo wore a heavy sweater _____ the morning air was cold.' (but / because)",
+          "steps": [
+            "Read both parts to see the link: cold air is the reason he wore a sweater.",
+            "'Because' introduces a reason, whereas 'but' shows an opposite idea.",
+            "Write the complete sentence with 'because'."
+          ],
+          "answer": "because"
+        }
+      ],
+      "kenyanContext": "Grade 3 learners in Kenya use conjunctions to explain school chores, tell stories about market trips, and ask polite questions using who, what, where, when, why, and how.",
+      "guidedPractice": {
+        "title": "Sentence Bridge Builders",
+        "instructions": "Work in pairs with three word cards marked 'and', 'but', and 'because'. Read two short sentences from the board and hold up the card that joins them best. Then ask your partner one question using where or why.",
+        "expectedOutcome": "Learners select the accurate conjunction for each sentence pair and form sensible inquiry questions."
+      },
+      "independentPractice": {
+        "title": "Three-Conjunction Story Strip",
+        "instructions": "Write three longer sentences about your weekend at home or school. Use 'and' in the first sentence, 'but' in the second, and 'because' in the third. Underline each conjunction.",
+        "expectedOutcome": "Learners write three grammatically sound compound or complex sentences using and, but, and because."
+      },
+      "keyTakeaways": [
+        "Use 'and' to join similar ideas or add extra information.",
+        "Use 'but' to show a contrast or difference between two ideas.",
+        "Use 'because' to explain the reason why something happens."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u8-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Which conjunction best joins two similar things in this sentence: 'Mother packed ripe bananas _____ sweet oranges for the journey.'",
+          "options": [
+            "and",
+            "but",
+            "because",
+            "why"
+          ],
+          "correctAnswer": "and",
+          "explanation": "The conjunction 'and' adds two similar items together: bananas and oranges.",
+          "commonMisconception": "Using 'but' when there is no contrast between the two fruits."
+        },
+        {
+          "id": "exp-g3-eng-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Which question word asks about a place or location?",
+          "options": [
+            "Who",
+            "When",
+            "Where",
+            "Why"
+          ],
+          "correctAnswer": "Where",
+          "explanation": "'Where' asks about a place, while 'who' asks about a person, 'when' asks about time, and 'why' asks for a reason.",
+          "commonMisconception": "Confusing 'where' (place) with 'when' (time)."
+        },
+        {
+          "id": "exp-g3-eng-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "True or False: In the sentence 'Halima ran fast, but she missed the school bus', the word 'but' shows a contrast.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Running fast usually helps you catch a bus, so missing it is a contrasting result shown by 'but'.",
+          "commonMisconception": "Thinking 'but' is only used to give reasons instead of showing contrast."
+        },
+        {
+          "id": "exp-g3-eng-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Fill in the blank with the right conjunction (and, but, because): 'We watered the young tree seedlings _____ the soil was very dry.'",
+          "correctAnswer": "because",
+          "explanation": "Dry soil is the reason for watering the seedlings, so 'because' connects the action and its reason.",
+          "commonMisconception": "Choosing 'but' instead of 'because' when explaining why an action happened."
+        },
+        {
+          "id": "exp-g3-eng-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Write the single conjunction that completes this contrast sentence: 'The sky looked dark, _____ no rain fell in the afternoon.'",
+          "correctAnswer": "but",
+          "explanation": "A dark sky makes us expect rain, so 'but' shows the surprising contrast that no rain fell.",
+          "commonMisconception": "Using 'and' or 'because' when the second part contrasts with the first."
+        },
+        {
+          "id": "exp-g3-eng-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Pair each conjunction (and, but, because) with the exact job it performs when combining clauses.",
+          "matchingPairs": [
+            {
+              "left": "and",
+              "right": "Adds two similar ideas"
+            },
+            {
+              "left": "but",
+              "right": "Shows contrast or difference"
+            },
+            {
+              "left": "because",
+              "right": "Gives a reason"
+            }
+          ],
+          "correctAnswer": "and -> Adds two similar ideas; but -> Shows contrast or difference; because -> Gives a reason",
+          "explanation": "'And' adds ideas, 'but' shows contrast, and 'because' introduces a reason.",
+          "commonMisconception": "Swapping the meanings of 'but' and 'because'."
+        },
+        {
+          "id": "exp-g3-eng-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Which sentence joins two ideas correctly using 'because'?",
+          "options": [
+            "Mutua smiled because he solved the hard sum.",
+            "Mutua smiled because he lost his new pencil.",
+            "Mutua smiled and he cried all morning.",
+            "Mutua because smiled solved the hard sum."
+          ],
+          "correctAnswer": "Mutua smiled because he solved the hard sum.",
+          "explanation": "Solving a hard sum is a logical reason to smile, and 'because' is placed between the two clauses.",
+          "commonMisconception": "Choosing a sentence whose reason does not match the feeling, or placing 'because' in the wrong word order."
+        },
+        {
+          "id": "exp-g3-eng-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Why is the sentence 'The puppy is small, because it barks loudly' incorrect in meaning?",
+          "options": [
+            "Being small is not the reason it barks loudly; 'but' should show contrast.",
+            "The word 'puppy' cannot be used with any conjunction.",
+            "A sentence with 'because' must always end with a question mark.",
+            "The word 'loudly' should be replaced with 'yesterday'."
+          ],
+          "correctAnswer": "Being small is not the reason it barks loudly; 'but' should show contrast.",
+          "explanation": "A small puppy barking loudly is a surprising contrast, so the sentence needs 'but', not 'because'.",
+          "commonMisconception": "Thinking any two clauses can be joined with 'because' without checking cause and effect."
+        },
+        {
+          "id": "exp-g3-eng-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "Read the pair of ideas: 'Baraka wanted to play football.' 'His boots were torn.' Which combined sentence makes the best sense?",
+          "options": [
+            "Baraka wanted to play football, but his boots were torn.",
+            "Baraka wanted to play football because his boots were torn.",
+            "Baraka wanted to play football, where his boots were torn.",
+            "Baraka wanted to play football, who his boots were torn."
+          ],
+          "correctAnswer": "Baraka wanted to play football, but his boots were torn.",
+          "explanation": "Torn boots stand in the way of playing football, so 'but' shows the problem clearly.",
+          "commonMisconception": "Using 'because' when torn boots did not cause him to want to play."
+        },
+        {
+          "id": "exp-g3-eng-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u8-01",
+          "prompt": "At the school gate, you want to find out the person who left a blue sweater on the bench. Which inquiry question should you ask?",
+          "options": [
+            "Who left this blue sweater on the bench?",
+            "When is the blue sweater shaped like a bench?",
+            "Why did the bench wear a blue sweater?",
+            "Where is the blue sweater sleeping?"
+          ],
+          "correctAnswer": "Who left this blue sweater on the bench?",
+          "explanation": "'Who' is the right inquiry word when asking about a person.",
+          "commonMisconception": "Using 'where' or 'when' when you actually want to identify a person."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u7",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u7-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Language Structures and Grammar",
+      "subStrandCode": "substrand-g3-kisw-u7",
+      "subStrand": "Vivumishi na Viashiria",
+      "learningOutcome": "Kutambua na kutumia vivumishi vya sifa (-zuri, -kubwa, -dogo, -tamu) kwa upatanisho sahihi wa ngeli za A-WA na KI-VI.",
+      "title": "Vivumishi vya Sifa na Viashiria (Ngeli za A-WA na KI-VI)",
+      "introduction": "Tunapozungumza au kuandika, tunapenda kueleza sifa za watu, wanyama, au vitu. Pia tunaonyesha kama kitu kiko karibu au mbali nasi. Leo tutajifunza vivumishi vya sifa na viashiria.",
+      "explanation": "Vivumishi vya sifa hueleza ubora au hali ya nomino, kama -zuri, -baya, -kubwa, -dogo, na -tamu. Katika ngeli ya A-WA (watu na wanyama), tunasema 'mtoto mzuri' na 'watoto wazuri', au 'paka mdogo' na 'paka wadogo'. Katika ngeli ya KI-VI (vitu), tunasema 'kitabu kizuri' na 'vitabu vizuri', au 'kikombe kidogo' na 'vikombe vidogo'. Viashiria huonyesha mahali: karibu ni huyu/hawa (A-WA) na hiki/hivi (KI-VI); mbali ni yule/wale (A-WA) na kile/vile (KI-VI).",
+      "workedExamples": [
+        {
+          "problem": "Kamilisha kifungu hiki kwa kivumishi sahihi kutoka (-zuri): 'Kijana _____ amesaidia kubeba kikapu _____.'",
+          "steps": [
+            "Tambua ngeli ya kila nomino: 'kijana' yuko katika A-WA (umoja), na 'kikapu' kiko katika KI-VI (umoja).",
+            "Kwa A-WA umoja tumia kiambishi m-: 'kijana mzuri'.",
+            "Kwa KI-VI umoja tumia kiambishi ki-: 'kikapu kizuri'."
+          ],
+          "answer": "Kijana mzuri amesaidia kubeba kikapu kizuri."
+        },
+        {
+          "problem": "Chagua kiashiria cha mbali kwa nomino 'vitabu': 'Lete _____ vitabu vilivyoko juu ya kabati.' (hivi / vile)",
+          "steps": [
+            "Nomino 'vitabu' iko katika wingi wa ngeli ya KI-VI.",
+            "Kiashiria cha karibu ni 'hivi', na cha mbali ni 'vile'.",
+            "Kwa kuwa vitabu viko juu ya kabati (mbali kidogo), tumia 'vile'."
+          ],
+          "answer": "vile"
+        }
+      ],
+      "kenyanContext": "Wanafunzi wa Gredi ya 3 hutumia vivumishi na viashiria kila siku sokoni, shuleni, na nyumbani wanapotaja embe tamu, vitabu vipya, au mbuzi wakubwa.",
+      "guidedPractice": {
+        "title": "Mchezo wa Kuonyesha na Kusifu Vitu",
+        "instructions": "Mwalimu anashika kitu kimoja mkononi kama kitabu na kuweka kingine mbali kama kikombe. Wanafunzi wanatunga sentensi kwa vikundi wakitumia kiashiria sahihi (hiki/kile) na kivumishi cha sifa (-zuri, -kubwa, -dogo).",
+        "expectedOutcome": "Wanafunzi wanatumia upatanisho sahihi wa ngeli ya KI-VI na A-WA bila kuchanganya umoja na wingi."
+      },
+      "independentPractice": {
+        "title": "Jedwali la A-WA na KI-VI",
+        "instructions": "Andika sentensi nne katika daftari: mbili za ngeli ya A-WA (umoja na wingi) na mbili za ngeli ya KI-VI (umoja na wingi). Tumia vivumishi -kubwa, -dogo, -zuri, -tamu na viashiria huyu, wale, hiki, vile.",
+        "expectedOutcome": "Wanafunzi wanaandika sentensi nne zenye upatanisho sahihi wa kisarufi."
+      },
+      "keyTakeaways": [
+        "Ngeli ya A-WA hutumia m-/wa- kwa vivumishi vya sifa (mzuri/wazuri) na huyu/hawa au yule/wale kwa viashiria.",
+        "Ngeli ya KI-VI hutumia ki-/vi- kwa vivumishi vya sifa (kidogo/vidogo) na hiki/hivi au kile/vile kwa viashiria.",
+        "Viashiria vya karibu ni huyu, hawa, hiki, hivi; vya mbali ni yule, wale, kile, vile."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u7-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Ni kivumishi kipi kinachopatana na nomino 'mtoto' katika ngeli ya A-WA umoja?",
+          "options": [
+            "mzuri",
+            "kizuri",
+            "vizuri",
+            "wazuri"
+          ],
+          "correctAnswer": "mzuri",
+          "explanation": "Nomino 'mtoto' iko katika umoja wa ngeli ya A-WA, kwa hivyo kivumishi cha sifa ni 'mzuri'.",
+          "commonMisconception": "Kutumia 'kizuri' au 'wazuri' kwa nomino ya umoja katika ngeli ya A-WA."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Chagua kiashiria cha ukaribu kwa nomino ya wingi 'vikapu':",
+          "options": [
+            "hiki",
+            "hivi",
+            "kile",
+            "hawa"
+          ],
+          "correctAnswer": "hivi",
+          "explanation": "'Vikapu' iko katika wingi wa ngeli ya KI-VI, hivyo kiashiria chake cha karibu ni 'hivi'.",
+          "commonMisconception": "Kutumia kiashiria cha umoja 'hiki' kwa nomino ya wingi 'vikapu'."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Kweli au Si Kweli: Kiashiria 'yule' hutumika kuonyesha mtu au mnyama aliye mbali katika umoja wa ngeli ya A-WA.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. 'Yule' ni kiashiria cha umbali kwa umoja wa ngeli ya A-WA, kama 'mwalimu yule'.",
+          "commonMisconception": "Kudhani 'yule' ni kiashiria cha karibu badala ya 'huyu'."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Jaza pengo kwa umbo sahihi la kivumishi (-tamu): 'Chakula hiki ni _____ sana.'",
+          "correctAnswer": "kitamu",
+          "explanation": "Neno 'chakula' liko katika umoja wa ngeli ya KI-VI, kwa hivyo kivumishi -tamu kinakuwa 'kitamu'.",
+          "commonMisconception": "Kuandika 'mtamu' au 'vitamu' badala ya 'kitamu' kwa nomino 'chakula'."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Andika kivumishi kimoja kinachopatana na nomino 'wanafunzi' ukitumia mzizi -kubwa.",
+          "correctAnswer": "wakubwa",
+          "explanation": "'Wanafunzi' iko katika wingi wa ngeli ya A-WA, kwa hivyo kiambishi cha wingi ni wa- na tunapata 'wakubwa'.",
+          "commonMisconception": "Kuandika 'mkubwa' (umoja) au 'vikubwa' (KI-VI)."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Oanisha kila fungu la maneno (mtoto huyu, kiti kile, vitabu hivi) na ngeli pamoja na hali yake ya ukaribu au umbali.",
+          "matchingPairs": [
+            {
+              "left": "mtoto huyu",
+              "right": "Ngeli ya A-WA karibu"
+            },
+            {
+              "left": "kiti kile",
+              "right": "Ngeli ya KI-VI mbali"
+            },
+            {
+              "left": "vitabu hivi",
+              "right": "Ngeli ya KI-VI wingi karibu"
+            }
+          ],
+          "correctAnswer": "mtoto huyu -> Ngeli ya A-WA karibu; kiti kile -> Ngeli ya KI-VI mbali; vitabu hivi -> Ngeli ya KI-VI wingi karibu",
+          "explanation": "'Huyu' ni A-WA umoja karibu, 'kile' ni KI-VI umoja mbali, na 'hivi' ni KI-VI wingi karibu.",
+          "commonMisconception": "Kuchanganya viashiria vya ngeli ya A-WA na KI-VI au karibu na mbali."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Chagua sentensi yenye upatanisho sahihi wa kivumishi na kiashiria:",
+          "options": [
+            "Wazee wale wazuri walitufundisha hadithi.",
+            "Wazee hiki kizuri walitufundisha hadithi.",
+            "Wazee yule mzuri walitufundisha hadithi.",
+            "Wazee vile vizuri walitufundisha hadithi."
+          ],
+          "correctAnswer": "Wazee wale wazuri walitufundisha hadithi.",
+          "explanation": "'Wazee' ni wingi wa A-WA, kwa hivyo inapatana na 'wale' na 'wazuri'.",
+          "commonMisconception": "Kutumia kiashiria cha umoja 'yule' au cha ngeli ya KI-VI 'vile' kwa neno 'wazee'."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Kwa nini sentensi 'Kiatu huyu mdogo kimepotea' ina kosa la kisarufi?",
+          "options": [
+            "Kiatu kiko ngeli ya KI-VI, hivyo kinafaa kiashiria hiki na kivumishi kidogo.",
+            "Neno kiatu halina wingi katika lugha ya Kiswahili.",
+            "Kitenzi kimepotea hakiwezi kutumika mwishoni mwa sentensi.",
+            "Kiatu kinafaa kutumia kiashiria hawa na kivumishi wazuri."
+          ],
+          "correctAnswer": "Kiatu kiko ngeli ya KI-VI, hivyo kinafaa kiashiria hiki na kivumishi kidogo.",
+          "explanation": "Sentensi sahihi ni 'Kiatu hiki kidogo kimepotea' kwa sababu 'kiatu' ni nomino ya ngeli ya KI-VI umoja.",
+          "commonMisconception": "Kutumia viashiria na vivumishi vya A-WA (huyu, mdogo) kwa vitu visivyo na uhai."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Badilisha sentensi hii kwenda wingi: 'Kijiko hiki kidogo ni kizuri.'",
+          "options": [
+            "Vijiko hivi vidogo ni vizuri.",
+            "Vijiko hiki vidogo ni kizuri.",
+            "Vijiko hawa wadogo ni wazuri.",
+            "Kijiko vile vidogo ni vizuri."
+          ],
+          "correctAnswer": "Vijiko hivi vidogo ni vizuri.",
+          "explanation": "Katika wingi wa KI-VI, kijiko kinakuwa vijiko, hiki -> hivi, kidogo -> vidogo, na kizuri -> vizuri.",
+          "commonMisconception": "Kubadilisha nomino kuwa wingi na kusahau kubadilisha kiashiria au vivumishi vyake."
+        },
+        {
+          "id": "exp-g3-kisw-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u7-01",
+          "prompt": "Uko darasani na unataka kumwonyesha rafiki yako vikapu viwili vikubwa vilivyo juu ya meza iliyo mbali nawe. Utatumia sentensi ipi?",
+          "options": [
+            "Tazama vikapu vile vikubwa pale mezani.",
+            "Tazama vikapu hivi vikubwa pale mezani.",
+            "Tazama kikapu kile kikubwa hapa mkononi.",
+            "Tazama wageni wale wakubwa pale mezani."
+          ],
+          "correctAnswer": "Tazama vikapu vile vikubwa pale mezani.",
+          "explanation": "Kwa vitu vingi vilivyo mbali ('pale mezani'), ngeli ya KI-VI hutumia kiashiria 'vile' na kivumishi 'vikubwa'.",
+          "commonMisconception": "Kutumia 'hivi' kwa vitu vilivyo mbali au kuchanganya 'vile' na kitu kilicho mkononi."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u8",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u8-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Social Environment",
+      "subStrandCode": "substrand-g3-env-u8",
+      "subStrand": "Culture, Heritage, and National Celebrations",
+      "learningOutcome": "Identify and celebrate diverse cultural practices in Kenya (traditional foods, dress, crafts, folklore) fostering cohesion, tolerance, and unity.",
+      "title": "Kenyan Culture, Heritage, Symbols, and National Days",
+      "introduction": "Kenya is home to many communities with rich traditions. We share delicious foods, colorful dress, woven crafts, and inspiring stories. Today we explore Kenyan culture, national symbols, and national holidays.",
+      "explanation": "Culture is the way of life of a group of people. Across Kenya, communities prepare traditional foods such as ugali, githeri, mokimo, pilau, and mursik. People wear traditional dress like kanga, kikoi, and Maasai shuka during ceremonies. Artisans weave kiondo baskets, carve wood, and shape clay pots. All Kenyans also share national symbols: the Kenyan Flag, the National Anthem, and the Coat of Arms. We unite to celebrate national holidays like Madaraka Day, Mashujaa Day, and Jamhuri Day.",
+      "workedExamples": [
+        {
+          "problem": "A school cultural day displays a hand-woven sisal kiondo, a clay cooking pot, and beadwork. What part of Kenyan heritage do these items show?",
+          "steps": [
+            "Look at what each item is: a woven basket, a pot, and beaded ornaments.",
+            "Recognize that skilled community members make these useful items by hand.",
+            "Identify them as traditional Kenyan crafts and artifacts."
+          ],
+          "answer": "Traditional Kenyan crafts and artifacts"
+        },
+        {
+          "problem": "On 12th December every year, Kenyans gather in stadiums to celebrate full independence as a republic. Which national holiday is this?",
+          "steps": [
+            "Recall Kenya's three major national celebrations: Madaraka Day, Mashujaa Day, and Jamhuri Day.",
+            "Remember that Madaraka Day is 1st June, Mashujaa Day is 20th October, and Jamhuri Day is 12th December.",
+            "Match 12th December to Jamhuri Day."
+          ],
+          "answer": "Jamhuri Day"
+        }
+      ],
+      "kenyanContext": "During school cultural festivals and national holidays across Kenya, learners sing the National Anthem in Kiswahili and English, raise the flag, and share traditional foods and dances peacefully.",
+      "guidedPractice": {
+        "title": "Classroom Cultural Heritage Showcase",
+        "instructions": "In small groups, name one traditional food, one cultural garment, and one craft from different Kenyan communities. Then draw the Kenyan Flag and label what black, red, green, and white stand for.",
+        "expectedOutcome": "Learners appreciate cultural variety across Kenya and explain the meaning of the Kenyan Flag colors."
+      },
+      "independentPractice": {
+        "title": "National Symbols and Holidays Chart",
+        "instructions": "Create a neat chart in your exercise book listing the three national holidays (Madaraka Day, Mashujaa Day, Jamhuri Day) with their dates and one way families celebrate them respectfully.",
+        "expectedOutcome": "Learners correctly pair each national holiday with its date and peaceful celebration."
+      },
+      "keyTakeaways": [
+        "Kenyan communities share diverse traditional foods, dress, songs, dances, crafts, and folklore.",
+        "Respecting different cultures builds tolerance, friendship, and national unity.",
+        "Our national symbols and national holidays (Madaraka, Mashujaa, and Jamhuri Day) unite all Kenyans."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u8-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "Which of these is a traditional Kenyan woven basket made from sisal fibers?",
+          "options": [
+            "Kiondo",
+            "Githeri",
+            "Nyatiti",
+            "Jamhuri"
+          ],
+          "correctAnswer": "Kiondo",
+          "explanation": "A kiondo is a hand-woven basket made from sisal or natural fibers, while githeri is a food and nyatiti is an instrument.",
+          "commonMisconception": "Confusing traditional crafts like the kiondo with traditional foods or musical instruments."
+        },
+        {
+          "id": "exp-g3-env-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "On the Kenyan National Flag, which color represents peace and unity among all people?",
+          "options": [
+            "Black",
+            "Red",
+            "Green",
+            "White"
+          ],
+          "correctAnswer": "White",
+          "explanation": "White stripes on the Kenyan flag stand for peace and unity, green stands for land, red for blood shed for freedom, and black for the people.",
+          "commonMisconception": "Thinking green or black stands for peace instead of white."
+        },
+        {
+          "id": "exp-g3-env-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "True or False: Standing at attention while singing the Kenya National Anthem shows respect for our country.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Standing upright and still during the National Anthem is a key sign of patriotism and respect.",
+          "commonMisconception": "Thinking learners may walk around or talk while the National Anthem is being sung."
+        },
+        {
+          "id": "exp-g3-env-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "Fill in the blank: Kenyans celebrate heroes and heroines who served the nation every 20th October during _____ Day.",
+          "correctAnswer": "Mashujaa",
+          "explanation": "Mashujaa means heroes in Kiswahili, and Mashujaa Day is celebrated every 20th October.",
+          "commonMisconception": "Mixing up Mashujaa Day (20th October) with Madaraka Day (1st June) or Jamhuri Day (12th December)."
+        },
+        {
+          "id": "exp-g3-env-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "Name the Kenyan national holiday celebrated on 1st June to mark internal self-rule.",
+          "correctAnswer": "Madaraka Day",
+          "explanation": "Madaraka Day is celebrated on 1st June every year to mark when Kenya attained internal self-rule in 1963.",
+          "commonMisconception": "Confusing Madaraka Day (1st June) with Jamhuri Day (12th December)."
+        },
+        {
+          "id": "exp-g3-env-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "Match these three Kenyan national celebrations (Madaraka Day, Mashujaa Day, Jamhuri Day) with their calendar dates.",
+          "matchingPairs": [
+            {
+              "left": "Madaraka Day",
+              "right": "1st June"
+            },
+            {
+              "left": "Mashujaa Day",
+              "right": "20th October"
+            },
+            {
+              "left": "Jamhuri Day",
+              "right": "12th December"
+            }
+          ],
+          "correctAnswer": "Madaraka Day -> 1st June; Mashujaa Day -> 20th October; Jamhuri Day -> 12th December",
+          "explanation": "Madaraka Day falls on 1st June, Mashujaa Day on 20th October, and Jamhuri Day on 12th December.",
+          "commonMisconception": "Swapping the dates of Kenya's three national holidays."
+        },
+        {
+          "id": "exp-g3-env-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "At school, learners bring traditional dishes from their homes to share. Which group lists only Kenyan traditional foods?",
+          "options": [
+            "Githeri, mokimo, and mursik",
+            "Kanga, kikoi, and shuka",
+            "Coat of Arms, flag, and anthem",
+            "Kiondo, clay pot, and carving"
+          ],
+          "correctAnswer": "Githeri, mokimo, and mursik",
+          "explanation": "Githeri, mokimo, and mursik are traditional Kenyan foods, whereas the other lists show dress, symbols, or crafts.",
+          "commonMisconception": "Mixing up traditional garments or crafts with traditional foods."
+        },
+        {
+          "id": "exp-g3-env-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "Why is it important for Grade 3 learners to listen to and appreciate songs, dances, and folklore from other Kenyan communities?",
+          "options": [
+            "It builds respect, friendship, and national unity across communities.",
+            "It forces every community to stop speaking its own language.",
+            "It helps people forget their own family traditions.",
+            "It makes all traditional foods taste the exact same."
+          ],
+          "correctAnswer": "It builds respect, friendship, and national unity across communities.",
+          "explanation": "Learning about different cultures encourages tolerance, pride in diversity, and peaceful living together.",
+          "commonMisconception": "Thinking appreciating another culture means losing or replacing your own heritage."
+        },
+        {
+          "id": "exp-g3-env-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "A pupil sees two shields, two lions, and the word 'Harambee' on an official school certificate. Which national symbol is shown?",
+          "options": [
+            "The Coat of Arms",
+            "The National Flag",
+            "A traditional kiondo",
+            "The school bell"
+          ],
+          "correctAnswer": "The Coat of Arms",
+          "explanation": "Kenya's Coat of Arms features two lions holding spears and a shield with the national motto 'Harambee'.",
+          "commonMisconception": "Confusing the Coat of Arms with the Kenyan Flag, which has horizontal stripes, a shield, and two spears."
+        },
+        {
+          "id": "exp-g3-env-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u8-01",
+          "prompt": "During a Cultural Day rehearsal, a classmate laughs at the traditional attire worn by another pupil. What is the best action to take?",
+          "options": [
+            "Kindly remind your classmate to respect all traditional dress and welcome everyone.",
+            "Join in laughing so you fit in with your classmate.",
+            "Tell the pupil in traditional attire to go home and change.",
+            "Hide all cultural outfits before the event starts."
+          ],
+          "correctAnswer": "Kindly remind your classmate to respect all traditional dress and welcome everyone.",
+          "explanation": "Standing up politely for respect and cultural tolerance helps everyone feel valued and united.",
+          "commonMisconception": "Ignoring unkind behavior toward another culture instead of promoting respect."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-cr-u6",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u6-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Music and Movement",
+      "subStrandCode": "substrand-g3-cr-u6",
+      "subStrand": "Rhythm, Tempo, and Kenyan Instruments",
+      "learningOutcome": "Demonstrate a steady beat (pulse), clap varied rhythmic patterns, and identify variations in musical tempo (fast/slow) and dynamics (loud/soft).",
+      "title": "Steady Beat, Rhythm, Tempo, and Kenyan Instruments",
+      "introduction": "Music fills Kenyan celebrations with energy and joy. Every song has a steady pulse like a heartbeat, plus patterns of long and short sounds. Today we explore beat, rhythm, tempo, and Kenyan instruments.",
+      "explanation": "A steady beat is an even, regular pulse that keeps going like a ticking clock. Rhythm is a pattern of long and short claps or sounds placed over the beat. Tempo tells us the speed of the music, whether fast or slow. Dynamics tell us the volume, whether loud or soft, while pitch tells whether a sound is high or low. In Kenya, musicians play traditional instruments such as the ngoma (drum), kayamba (reed shaker), abu (wind horn), and nyatiti (stringed lyre).",
+      "workedExamples": [
+        {
+          "problem": "How is a steady beat different from a rhythm when clapping to a class song?",
+          "steps": [
+            "Tap your foot evenly on every count: 1, 2, 3, 4 — that even pulse is the steady beat.",
+            "Clap the exact syllables of the song words, some quick and some longer.",
+            "Notice that the changing clap pattern is the rhythm, while the even pulse is the beat."
+          ],
+          "answer": "A steady beat stays even like a pulse, while rhythm has varied long and short patterns."
+        },
+        {
+          "problem": "Sort these Kenyan instruments by how they produce sound: ngoma, kayamba, abu, nyatiti.",
+          "steps": [
+            "Ngoma is hit with hands or sticks (percussion drum), and kayamba is shaken (shaker).",
+            "Abu is blown with air (wind horn).",
+            "Nyatiti has strings that are plucked (stringed lyre)."
+          ],
+          "answer": "Ngoma (drum/hit), kayamba (shaker), abu (wind/blown), nyatiti (strings/plucked)"
+        }
+      ],
+      "kenyanContext": "Kenyan choirs and folk dancers use ngoma drums, kayamba shakers, abu horns, and nyatiti lyres to keep steady beats and lively tempos at school music festivals.",
+      "guidedPractice": {
+        "title": "Beat, Tempo, and Echo Clapping",
+        "instructions": "Walk in place to a steady beat counted 1-2-3-4 while clapping short-short-long rhythmic patterns. Switch from a slow tempo to a fast tempo, and from soft dynamics to loud dynamics when the teacher raises or lowers a hand.",
+        "expectedOutcome": "Learners maintain a steady pulse, echo varied rhythms, and change tempo and dynamics accurately."
+      },
+      "independentPractice": {
+        "title": "My Kenyan Instrument Sound Card",
+        "instructions": "Draw two traditional Kenyan instruments from ngoma, kayamba, abu, and nyatiti. Under each drawing, write how it is played (hit, shaken, blown, or plucked) and whether it sounds loud or soft in your drawing.",
+        "expectedOutcome": "Learners correctly identify two Kenyan instruments, their playing methods, and dynamic qualities."
+      },
+      "keyTakeaways": [
+        "Beat is the steady, even pulse of music, while rhythm is the pattern of long and short sounds.",
+        "Tempo means speed (fast or slow), and dynamics mean volume (loud or soft).",
+        "Traditional Kenyan instruments include the ngoma, kayamba, abu, and nyatiti."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u6-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "What musical word describes how fast or slow a song is played?",
+          "options": [
+            "Tempo",
+            "Pitch",
+            "Dynamics",
+            "Lyrics"
+          ],
+          "correctAnswer": "Tempo",
+          "explanation": "Tempo is the speed of music (fast or slow), while dynamics mean loudness and pitch means highness or lowness.",
+          "commonMisconception": "Confusing tempo (fast/slow) with dynamics (loud/soft) or pitch (high/low)."
+        },
+        {
+          "id": "exp-g3-cr-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "Which traditional Kenyan musical instrument is a stringed lyre played by plucking?",
+          "options": [
+            "Nyatiti",
+            "Ngoma",
+            "Kayamba",
+            "Abu"
+          ],
+          "correctAnswer": "Nyatiti",
+          "explanation": "The nyatiti is an eight-stringed traditional lyre plucked with the fingers.",
+          "commonMisconception": "Mixing up the stringed nyatiti with the ngoma drum or abu wind horn."
+        },
+        {
+          "id": "exp-g3-cr-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "True or False: Dynamics in music describe whether a sound is loud or soft.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Musical dynamics tell performers when to sing or play loudly and when to play softly.",
+          "commonMisconception": "Thinking dynamics mean the speed of the beat instead of its volume."
+        },
+        {
+          "id": "exp-g3-cr-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "Fill in the blank: The steady, even pulse you tap with your foot throughout a song is called the _____.",
+          "correctAnswer": "beat",
+          "explanation": "The beat (or pulse) stays steady and even, just like a ticking clock or heartbeat.",
+          "commonMisconception": "Confusing the steady beat with pitch or song lyrics."
+        },
+        {
+          "id": "exp-g3-cr-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "Name the flat woven Kenyan reed shaker filled with seeds that makes a swishing rhythm when shaken.",
+          "correctAnswer": "kayamba",
+          "explanation": "A kayamba is a rectangular reed rattle containing seeds or pebbles that sounds when shaken.",
+          "commonMisconception": "Confusing the kayamba shaker with the ngoma drum."
+        },
+        {
+          "id": "exp-g3-cr-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "Group each traditional Kenyan instrument (ngoma, kayamba, abu) with the action used to make its musical sound.",
+          "matchingPairs": [
+            {
+              "left": "ngoma",
+              "right": "Struck drum"
+            },
+            {
+              "left": "kayamba",
+              "right": "Shaken reed rattle"
+            },
+            {
+              "left": "abu",
+              "right": "Blown wind horn"
+            }
+          ],
+          "correctAnswer": "ngoma -> Struck drum; kayamba -> Shaken reed rattle; abu -> Blown wind horn",
+          "explanation": "A ngoma is struck, a kayamba is shaken, and an abu is blown.",
+          "commonMisconception": "Mixing up blown wind instruments like the abu with shaken or struck percussion instruments."
+        },
+        {
+          "id": "exp-g3-cr-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "A choir starts a lullaby slowly and softly, then switches to a fast, loud dance chorus. Which two musical elements changed?",
+          "options": [
+            "Tempo and dynamics",
+            "Only the pitch of the flute",
+            "Only the names of the singers",
+            "The shape of the classroom"
+          ],
+          "correctAnswer": "Tempo and dynamics",
+          "explanation": "Moving from slow to fast changes tempo, and moving from soft to loud changes dynamics.",
+          "commonMisconception": "Thinking slow/fast is dynamics or soft/loud is tempo."
+        },
+        {
+          "id": "exp-g3-cr-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "Why does a folk dance group rely on one drummer keeping a steady beat while others clap varied rhythms?",
+          "options": [
+            "The steady beat keeps dancers and players together in time.",
+            "A steady beat makes every instrument play at the highest pitch.",
+            "The steady beat turns off the music whenever dancers jump.",
+            "A steady beat stops the kayamba from making any sound."
+          ],
+          "correctAnswer": "The steady beat keeps dancers and players together in time.",
+          "explanation": "A steady pulse acts like an anchor so varied rhythms and dance steps stay synchronized.",
+          "commonMisconception": "Thinking everyone must clap the exact same rhythm or else the music falls apart."
+        },
+        {
+          "id": "exp-g3-cr-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "A small bird whistle makes a very high sound, while a big ngoma drum makes a deep, low sound. Which musical element are you comparing?",
+          "options": [
+            "Pitch",
+            "Tempo",
+            "Steady beat",
+            "Clapping"
+          ],
+          "correctAnswer": "Pitch",
+          "explanation": "Pitch tells us how high or low a musical sound is.",
+          "commonMisconception": "Confusing high and low pitch with loud and soft dynamics."
+        },
+        {
+          "id": "exp-g3-cr-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u6-01",
+          "prompt": "During music practice, your teacher signals for a soothing lullaby to calm younger pupils down. How should your group perform it?",
+          "options": [
+            "Use a slow tempo and soft dynamics on a steady beat.",
+            "Play the ngoma as fast and loudly as possible.",
+            "Blow the abu horn loudly while sprinting around the room.",
+            "Speed up on every word until nobody can keep the pulse."
+          ],
+          "correctAnswer": "Use a slow tempo and soft dynamics on a steady beat.",
+          "explanation": "A calming lullaby works best with a gentle, slow tempo and soft dynamics.",
+          "commonMisconception": "Thinking louder and faster music is always better for every occasion."
+        }
+      ]
+    }
+  ]
+}

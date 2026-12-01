@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-27-grade4-wave6-backfilled",
+  "batchTitle": "Batch 27: Grade 4 Wave 6 Core Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T10:52:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-u3",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-math-u3-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g4-math-u3",
+      "subStrand": "Subtraction of Whole Numbers",
+      "learningOutcome": "Subtract up to 4-digit and 5-digit whole numbers without regrouping.",
+      "title": "Subtracting 4-Digit and 5-Digit Whole Numbers",
+      "introduction": "In Grade 4, you use subtraction of whole numbers up to five digits to find what remains after spending money, distributing school supplies, or using stored water. Whether a farmer checks how many bricks remain for building a classroom or a school treasurer calculates a balance in Kenyan Shillings, lining up place values carefully ensures every subtraction is accurate.",
+      "explanation": "To subtract 4-digit and 5-digit whole numbers, write the larger number (minuend) on top and the number being subtracted (subtrahend) directly below it, aligning Ones under Ones, Tens under Tens, Hundreds under Hundreds, Thousands under Thousands, and Ten Thousands under Ten Thousands. Always subtract from right to left, starting at the Ones column. When subtracting without regrouping, each top digit is greater than or equal to the digit below it, so you subtract directly in every column. When a top digit is smaller than the digit below it—including when subtracting across zeros like 6,000 - 2,450—regroup (borrow) 1 ten from the next non-zero column to the left, turning that 1 unit into 10 in the column to its right. Unlike addition, subtraction is not commutative: changing the order of the numbers does not give the same answer. You can always verify your difference by adding the difference back to the subtracted number to see if you recover the original starting amount.",
+      "workedExamples": [
+        {
+          "problem": "Subtract 5,846 - 2,314 without regrouping.",
+          "steps": [
+            "Arrange 5,846 above 2,314 with matching place-value columns aligned.",
+            "Subtract from right to left: Ones (6 - 4 = 2), Tens (4 - 1 = 3), Hundreds (8 - 3 = 5), and Thousands (5 - 2 = 3).",
+            "Write the final difference with a comma after the thousands digit: 3,532."
+          ],
+          "answer": "3,532"
+        },
+        {
+          "problem": "Solve 6,000 - 2,450 by regrouping across zeros.",
+          "steps": [
+            "Align 6,000 above 2,450. Ones: 0 - 0 = 0.",
+            "Tens needs 0 - 5, and Hundreds is also 0, so borrow 1 Thousand from 6 (leaving 5 Thousands) to make 10 Hundreds.",
+            "Borrow 1 Hundred from the 10 Hundreds (leaving 9 Hundreds) to make 10 Tens. Now subtract: Tens (10 - 5 = 5), Hundreds (9 - 4 = 5), Thousands (5 - 2 = 3)."
+          ],
+          "answer": "3,550"
+        }
+      ],
+      "kenyanContext": "Kenyan school committees, dairy cooperatives, hardware suppliers, and families use multi-digit subtraction every day—such as deducting school stationery expenses from a KES 10,000 budget, tracking remaining water in a 5,400-litre school tank during dry weather, or counting bricks left at a construction site.",
+      "guidedPractice": {
+        "title": "Place-Value Borrowing Check",
+        "instructions": "Work in pairs using a place-value chart labelled Ten Thousands, Thousands, Hundreds, Tens, and Ones. Partner A solves 5,846 - 2,314 without regrouping, while Partner B solves 7,420 - 3,185 and 6,000 - 2,450 with regrouping. Check every answer by adding the difference back to the smaller number.",
+        "expectedOutcome": "Learners correctly compute 3,532, 4,235, and 3,550 and verify each result with inverse addition."
+      },
+      "independentPractice": {
+        "title": "School Budget and Tank Balance Drill",
+        "instructions": "Complete these problems independently in your exercise book: (a) 8,500 - 4,750; (b) 6,350 bricks - 2,875 bricks; (c) 5,400 litres - 1,850 litres; and (d) KES 10,000 - KES 4,250 - KES 2,750.",
+        "expectedOutcome": "Learners accurately obtain 3,750, 3,475 bricks, 3,550 litres, and KES 3,000."
+      },
+      "keyTakeaways": [
+        "Align Ones, Tens, Hundreds, Thousands, and Ten Thousands vertically and subtract from right to left.",
+        "When subtracting across zeros, borrow from the nearest non-zero column on the left and pass 10 down one column at a time.",
+        "Check any subtraction answer by adding your difference to the number you subtracted; the sum must equal the starting number."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-math-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:52:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "Subtract 2,314 from 5,846 without regrouping.",
+          "options": [
+            "3,532",
+            "3,522",
+            "3,432",
+            "4,532"
+          ],
+          "correctAnswer": "3,532",
+          "explanation": "Subtract column by column from right to left: Ones (6 - 4 = 2), Tens (4 - 1 = 3), Hundreds (8 - 3 = 5), and Thousands (5 - 2 = 3), giving 3,532.",
+          "commonMisconception": "Misreading one digit in the Tens or Hundreds column and writing 3,522 or 3,432."
+        },
+        {
+          "id": "exp-g4-math-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "Work out 7,420 - 3,185 using regrouping.",
+          "options": [
+            "4,235",
+            "4,335",
+            "4,245",
+            "4,365"
+          ],
+          "correctAnswer": "4,235",
+          "explanation": "Ones: borrow 1 Ten so 10 - 5 = 5. Tens: 1 Ten remains, borrow 1 Hundred so 11 - 8 = 3. Hundreds: 3 - 1 = 2. Thousands: 7 - 3 = 4. The difference is 4,235.",
+          "commonMisconception": "Subtracting the smaller digit from the larger digit in each column regardless of position (8 - 2 = 6 and 5 - 0 = 5), getting 4,365."
+        },
+        {
+          "id": "exp-g4-math-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "True or False: Whole-number subtraction works in either order, so 8,450 - 3,120 gives the exact same whole-number result as 3,120 - 8,450.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Subtraction is not commutative: 8,450 - 3,120 = 5,330, whereas you cannot subtract a larger whole number (8,450) from a smaller whole number (3,120) to get 5,330.",
+          "commonMisconception": "Assuming subtraction shares the commutative property of addition."
+        },
+        {
+          "id": "exp-g4-math-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "Solve the subtraction across zeros (include a comma after the thousands digit): 6,000 - 2,450 = ____.",
+          "correctAnswer": "3,550",
+          "explanation": "Ones: 0 - 0 = 0. Regroup 6 Thousands into 5 Thousands, 9 Hundreds, and 10 Tens. Then Tens: 10 - 5 = 5; Hundreds: 9 - 4 = 5; Thousands: 5 - 2 = 3, giving 3,550.",
+          "commonMisconception": "Leaving the middle zero as 10 instead of 9 after borrowing for the Tens column, leading to 3,650 or 4,550."
+        },
+        {
+          "id": "exp-g4-math-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "A school club in Nakuru had KES 8,500 and spent KES 4,750 on seedlings and watering cans. Write the remaining amount formatted as KES X,XXX.",
+          "correctAnswer": "KES 3,750",
+          "explanation": "Subtract 8,500 - 4,750: Ones = 0; Tens = 10 - 5 = 5 (after borrowing from 5 Hundreds); Hundreds = 14 - 7 = 7 (after borrowing from 8 Thousands); Thousands = 7 - 4 = 3, giving KES 3,750.",
+          "commonMisconception": "Forgetting to reduce 8 Thousands to 7 Thousands after borrowing for the Hundreds column, giving KES 4,750."
+        },
+        {
+          "id": "exp-g4-math-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "Link each four-digit difference calculation below to its exact numerical remainder.",
+          "matchingPairs": [
+            {
+              "left": "4,500 - 1,500",
+              "right": "3,000"
+            },
+            {
+              "left": "7,200 - 2,200",
+              "right": "5,000"
+            },
+            {
+              "left": "9,000 - 3,500",
+              "right": "5,500"
+            }
+          ],
+          "correctAnswer": "4,500 - 1,500 -> 3,000; 7,200 - 2,200 -> 5,000; 9,000 - 3,500 -> 5,500",
+          "explanation": "4,500 - 1,500 = 3,000; 7,200 - 2,200 = 5,000; and 9,000 - 3,500 = 5,500.",
+          "commonMisconception": "Forgetting to borrow 1,000 from 9,000 when subtracting 500 in 9,000 - 3,500 and writing 6,500."
+        },
+        {
+          "id": "exp-g4-math-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "A primary school in Meru delivered 6,350 bricks for a new library and used 2,875 bricks in the first week. How many bricks are left?",
+          "options": [
+            "3,475 bricks",
+            "3,575 bricks",
+            "4,475 bricks",
+            "3,485 bricks"
+          ],
+          "correctAnswer": "3,475 bricks",
+          "explanation": "6,350 - 2,875: Ones = 10 - 5 = 5; Tens = 14 - 7 = 7; Hundreds = 12 - 8 = 4; Thousands = 5 - 2 = 3, leaving 3,475 bricks.",
+          "commonMisconception": "Failing to reduce the Thousands digit from 6 to 5 after regrouping into Hundreds, giving 4,475 bricks."
+        },
+        {
+          "id": "exp-g4-math-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "A Grade 4 parents' committee in Kisii began the term with KES 9,200. They spent KES 3,650 on desks and KES 1,550 on chalkboards. How much money remained?",
+          "options": [
+            "KES 4,000",
+            "KES 4,100",
+            "KES 3,900",
+            "KES 5,000"
+          ],
+          "correctAnswer": "KES 4,000",
+          "explanation": "First subtract 9,200 - 3,650 = 5,550 (or add the expenses: 3,650 + 1,550 = 5,200). Then 9,200 - 5,200 = 4,000, leaving KES 4,000.",
+          "commonMisconception": "Subtracting only the first expense (KES 3,650) or making a regrouping slip when subtracting two amounts sequentially."
+        },
+        {
+          "id": "exp-g4-math-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "A school rainwater tank in Machakos held 5,400 litres on Monday morning. By Friday, 1,850 litres had been used for cleaning and watering trees. How many litres of water remained in the tank?",
+          "options": [
+            "3,550 litres",
+            "3,650 litres",
+            "4,550 litres",
+            "3,450 litres"
+          ],
+          "correctAnswer": "3,550 litres",
+          "explanation": "Subtract 5,400 - 1,850: Ones = 0; Tens = 10 - 5 = 5 (borrow 1 Hundred); Hundreds = 13 - 8 = 5 (borrow 1 Thousand); Thousands = 4 - 1 = 3, giving 3,550 litres.",
+          "commonMisconception": "Writing 4 - 8 -> 6 in Hundreds without borrowing or forgetting to decrease 4 Hundreds to 3 before borrowing."
+        },
+        {
+          "id": "exp-g4-math-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U3-LO1",
+          "prompt": "During a community clean-up in Eldoret, a youth group started with KES 10,000 in donations. They paid KES 4,250 for gloves and rakes and KES 2,750 for litter bins. How much balance is left for tree seedlings?",
+          "options": [
+            "KES 3,000",
+            "KES 3,500",
+            "KES 2,900",
+            "KES 4,000"
+          ],
+          "correctAnswer": "KES 3,000",
+          "explanation": "Combine total expenses: 4,250 + 2,750 = 7,000. Subtract from the starting 5-digit fund: 10,000 - 7,000 = 3,000, leaving KES 3,000.",
+          "commonMisconception": "Mishandling the multiple zeros in 10,000 when subtracting 4,250 and 2,750 step by step."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u5",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u5-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u5",
+      "subStrand": "Wild Animals and Conservation",
+      "learningOutcome": "Identify and construct regular and irregular comparative (-er, more) and superlative (-est, most) adjectives describing wild animals.",
+      "title": "Wild Animals and Conservation: Comparatives & Superlatives",
+      "introduction": "Kenya's national parks and game reserves are home to iconic wild animals such as giraffes, elephants, cheetahs, lions, and black rhinos. When we describe and compare these animals in English, we use comparative and superlative adjectives. Mastering how to form regular and irregular comparisons also helps us read and write clearly about protecting Kenya's wildlife heritage.",
+      "explanation": "Adjectives describe nouns, and they change form when we compare two or more wild animals. Use the comparative degree to compare two animals (usually followed by 'than') and the superlative degree to compare three or more animals (usually preceded by 'the'). For most short, one-syllable adjectives, add '-er' and '-est': fast -> faster -> fastest; tall -> taller -> tallest. When a short adjective ends in consonant-vowel-consonant, double the final consonant: big -> bigger -> biggest. When a two-syllable adjective ends in '-y', change 'y' to 'i' before adding '-er' or '-est': heavy -> heavier -> heaviest. For longer adjectives with two or more syllables (such as dangerous, graceful, or endangered), place 'more' before the comparative and 'most' before the superlative—never write 'more faster' or 'most biggest'. A few common adjectives are irregular and change completely: good -> better -> best, bad -> worse -> worst, and far -> farther/further -> farthest/furthest. Through organizations like the Kenya Wildlife Service (KWS), rangers work hard to make habitats safer so wild animals are not threatened by poaching or habitat loss.",
+      "workedExamples": [
+        {
+          "problem": "Complete the sentences with the correct form of the adjective in brackets: (a) A giraffe is ____ than a zebra. (tall) (b) The cheetah is the ____ land animal in Maasai Mara. (fast)",
+          "steps": [
+            "In (a), we compare two animals (giraffe and zebra) using 'than', so we need the comparative of the short adjective 'tall': taller.",
+            "In (b), we compare the cheetah against all land animals using 'the', so we need the superlative of 'fast': fastest.",
+            "Verify spelling: neither 'tall' nor 'fast' needs a doubled consonant because 'tall' already ends in 'll' and 'fast' ends in two consonants 'st'."
+          ],
+          "answer": "(a) taller; (b) fastest"
+        },
+        {
+          "problem": "Choose the right comparative or superlative form: (a) Poaching is ____ for rhinos than dry weather. (bad) (b) Which animal is ____: a buffalo or an antelope? (dangerous)",
+          "steps": [
+            "Check 'bad' in (a): it is an irregular adjective comparing two threats ('than'), so its comparative form is 'worse', not 'badder'.",
+            "Check 'dangerous' in (b): it has three syllables, so we do not add '-er'; we use 'more dangerous'.",
+            "Read both sentences aloud to confirm clear, grammatical wildlife reporting."
+          ],
+          "answer": "(a) worse; (b) more dangerous"
+        }
+      ],
+      "kenyanContext": "Kenya Wildlife Service (KWS) rangers protect biodiversity in parks such as Nairobi National Park, Tsavo East and West, Amboseli, and Lake Nakuru. Learners across Kenya visit wildlife clubs and conservation centres to study how elephants, rhinos, giraffes, and birds depend on clean rivers and protected forests.",
+      "guidedPractice": {
+        "title": "Wildlife Comparison Fact Cards",
+        "instructions": "In pairs, pick four Kenyan wild animals (for example, cheetah, African elephant, giraffe, and Nile crocodile). Write one comparative sentence using '-er' or 'more ... than' and one superlative sentence using '-est' or 'the most ...', then share your sentences aloud.",
+        "expectedOutcome": "Learners accurately construct sentences such as 'An elephant is heavier than a zebra' and 'The cheetah is the fastest runner in the savannah.'"
+      },
+      "independentPractice": {
+        "title": "Park Ranger Conservation Paragraph",
+        "instructions": "Write a four-sentence paragraph about why we must conserve Kenya's national parks. Include at least one '-er' comparative, one 'more/most' adjective, and one irregular comparison ('better', 'best', 'worse', or 'worst').",
+        "expectedOutcome": "Learners produce an informative paragraph that applies regular and irregular comparative and superlative adjectives accurately."
+      },
+      "keyTakeaways": [
+        "Use '-er' / 'more' to compare two animals (with 'than') and '-est' / 'most' to compare three or more (with 'the').",
+        "Never combine 'more' with '-er' or 'most' with '-est' (say 'faster' or 'more dangerous', never 'more faster').",
+        "Irregular adjectives change completely: good -> better -> best, bad -> worse -> worst; protecting habitats keeps Kenya's wildlife safe."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:52:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Choose the correct comparative adjective to complete the sentence: A giraffe is ____ than an impala.",
+          "options": [
+            "taller",
+            "tallest",
+            "more tall",
+            "most tallest"
+          ],
+          "correctAnswer": "taller",
+          "explanation": "'Tall' is a one-syllable adjective comparing two animals with 'than', so we add '-er' to form 'taller'.",
+          "commonMisconception": "Adding 'more' before a short one-syllable adjective ('more tall') or using the superlative '-est' when comparing only two animals."
+        },
+        {
+          "id": "exp-g4-eng-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Which sentence uses the correct superlative form of 'big'?",
+          "options": [
+            "The African elephant is the biggest land animal in Amboseli.",
+            "The African elephant is the bigest land animal in Amboseli.",
+            "The African elephant is the bigger land animal in Amboseli.",
+            "The African elephant is the most biggest land animal in Amboseli."
+          ],
+          "correctAnswer": "The African elephant is the biggest land animal in Amboseli.",
+          "explanation": "'Big' ends in consonant-vowel-consonant, so we double the 'g' before '-est' to spell 'biggest'.",
+          "commonMisconception": "Forgetting to double the final 'g' ('bigest') or writing a double superlative ('most biggest')."
+        },
+        {
+          "id": "exp-g4-eng-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "True or False: The Kenya Wildlife Service (KWS) protects wild animals and manages national parks and reserves in Kenya.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. The Kenya Wildlife Service (KWS) is the national body responsible for conserving wildlife and protecting national parks and reserves.",
+          "commonMisconception": "Thinking national parks protect themselves without rangers, laws, and conservation agencies."
+        },
+        {
+          "id": "exp-g4-eng-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Fill in the blank with the comparative form of 'heavy' (write one word in lowercase): A hippopotamus is much ____ than a warthog.",
+          "correctAnswer": "heavier",
+          "explanation": "For adjectives ending in a consonant + 'y' like 'heavy', change 'y' to 'i' and add '-er' to form 'heavier'.",
+          "commonMisconception": "Writing 'heavyer' or 'more heavy' instead of changing 'y' to 'i' in 'heavier'."
+        },
+        {
+          "id": "exp-g4-eng-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Write the irregular superlative form of the adjective 'good' (one word in lowercase) to complete: 'Protecting natural forests is the ____ way to save wild birds.'",
+          "correctAnswer": "best",
+          "explanation": "'Good' is an irregular adjective whose comparative is 'better' and superlative is 'best'.",
+          "commonMisconception": "Applying regular endings to irregular adjectives and writing 'goodest' or 'most good'."
+        },
+        {
+          "id": "exp-g4-eng-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Associate each positive adjective describing wildlife on the left with its correct comparative or superlative form on the right.",
+          "matchingPairs": [
+            {
+              "left": "bad (comparative)",
+              "right": "worse"
+            },
+            {
+              "left": "graceful (superlative)",
+              "right": "most graceful"
+            },
+            {
+              "left": "fast (superlative)",
+              "right": "fastest"
+            }
+          ],
+          "correctAnswer": "bad (comparative) -> worse; graceful (superlative) -> most graceful; fast (superlative) -> fastest",
+          "explanation": "'Bad' is irregular (worse), 'graceful' has two syllables requiring 'most graceful', and 'fast' is a short adjective taking '-est' (fastest).",
+          "commonMisconception": "Using 'badder' for 'bad' or 'gracefulest' for 'graceful'."
+        },
+        {
+          "id": "exp-g4-eng-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Read the short passage: 'Nairobi National Park lies just outside Kenya's capital city. Rangers patrol its open plains daily so that black rhinos, lions, and ostriches stay safe from poachers.' Why do rangers patrol the park daily?",
+          "options": [
+            "To keep wild animals such as black rhinos and lions safe from poachers",
+            "To move all wild animals out of Kenya's capital city",
+            "To teach ostriches how to fly across the plains",
+            "To close the park permanently to visitors and learners"
+          ],
+          "correctAnswer": "To keep wild animals such as black rhinos and lions safe from poachers",
+          "explanation": "The passage directly states that rangers patrol daily so that black rhinos, lions, and ostriches stay safe from poachers.",
+          "commonMisconception": "Choosing an answer that contradicts the passage instead of reading the stated conservation purpose."
+        },
+        {
+          "id": "exp-g4-eng-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Which sentence compares three endangered species using completely correct grammar?",
+          "options": [
+            "Among the black rhino, pangolin, and hirola, poaching poses the worst threat to their survival.",
+            "Among the black rhino, pangolin, and hirola, poaching poses the baddest threat to their survival.",
+            "Among the black rhino, pangolin, and hirola, poaching poses the more worse threat to their survival.",
+            "Among the black rhino, pangolin, and hirola, poaching poses a worse threatest to their survival."
+          ],
+          "correctAnswer": "Among the black rhino, pangolin, and hirola, poaching poses the worst threat to their survival.",
+          "explanation": "When comparing three items, we use the superlative of 'bad', which is 'the worst'.",
+          "commonMisconception": "Using 'baddest' or combining 'more' with 'worse'."
+        },
+        {
+          "id": "exp-g4-eng-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "Identify the sentence that corrects BOTH errors in: 'A lion is more stronger than a jackal, and a cheetah is the most fastest cat.'",
+          "options": [
+            "A lion is stronger than a jackal, and a cheetah is the fastest cat.",
+            "A lion is more strong than a jackal, and a cheetah is the fastest cat.",
+            "A lion is strongest than a jackal, and a cheetah is the most fast cat.",
+            "A lion is stronger then a jackal, and a cheetah is the fastest cat."
+          ],
+          "correctAnswer": "A lion is stronger than a jackal, and a cheetah is the fastest cat.",
+          "explanation": "Remove 'more' from 'more stronger' (leaving 'stronger than') and remove 'most' from 'most fastest' (leaving 'the fastest').",
+          "commonMisconception": "Fixing only one double comparison or confusing 'than' (comparison) with 'then' (time)."
+        },
+        {
+          "id": "exp-g4-eng-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U5-LO1",
+          "prompt": "During a Grade 4 Wildlife Club trip to Tsavo East National Park, you see plastic wrappers blown near a watering hole where zebras drink. Which action and statement show the best conservation mindset?",
+          "options": [
+            "Pick up the litter safely into a bin and note that clean habitats are much healthier for wild animals than polluted ones.",
+            "Leave the wrappers on the ground because wild animals enjoy playing with colourful plastic.",
+            "Throw more stones into the waterhole so the zebras run faster for a photograph.",
+            "Chase the zebras closer to the road because lions are the more dangerous animals in the park."
+          ],
+          "correctAnswer": "Pick up the litter safely into a bin and note that clean habitats are much healthier for wild animals than polluted ones.",
+          "explanation": "Removing litter protects wildlife from eating plastic, and 'healthier ... than' uses the comparative form of 'healthy' accurately.",
+          "commonMisconception": "Disturbing wild animals or ignoring plastic waste inside a national park."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u4",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u4-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u4",
+      "subStrand": "Mavazi na Vyakula vya Asili",
+      "learningOutcome": "Kutambua na kutumia msamiati wa mavazi ya kitamaduni na kisasa (kanga/leso, kikoi, shuka, kanzu, hijabu, shati, rinda).",
+      "title": "Mavazi, Vyakula vya Asili, na Ngeli ya KI-VI",
+      "introduction": "Jamii mbalimbali nchini Kenya zina utajiri mkubwa wa mavazi ya kitamaduni na vyakula vya asili vinavyoonyesha utambulisho na historia yetu. Wakati huohuo, tunavaa mavazi ya kisasa shuleni na nyumbani kulingana na shughuli au hali ya hewa. Katika somo hili, tutajifunza majina ya mavazi ya kitamaduni na kisasa, vyakula asilia vyenye lishe bora, na matumizi sahihi ya ngeli ya KI-VI.",
+      "explanation": "Mavazi ya kitamaduni nchini Kenya ni pamoja na kanga (au leso) inayovaliwa sana na wanawake pamoja na ujumbe wa methali, kikoi kinachofungwa kiunoni hasa ukanda wa Pwani, shuka ya miraba maarufu miongoni mwa jamii za wafugaji kama Wamasai na Wasamburu, kanzu ndefu inayovaliwa na wanaume katika sherehe na ibada, na hijabu inayofunika kichwa kwa staha. Mavazi ya kisasa ni kama shati, suruali, rinda, tai, na sweta zinazovaliwa shuleni au kazini. Vilevile, Wakenya hufurahia vyakula vya asili vyenye virutubisho muhimu: mukimo (viazi vilivyopondwa na mboga na mahindi), matoke (ndizi za kupikwa), ugali wa mtama au wimbi, mrenda (mboga laini yenye madini), mursik (maziwa yaliyochachushwa kwenye kibuyu), na kande au githeri (mchanganyiko wa mahindi na maharagwe). Tunapotumia nomino za ngeli ya KI-VI zinazohusiana na mavazi au vyombo vya jikoni kama kikoi, kitenge, kilemba, kibuyu, kijiko, na kikombe, nomino za umoja huanza na ki- (au ch-) na wingi wake huchukua vi- (au vy-). Kwa mfano: 'Kikoi kizuri kimefuliwa' katika umoja huwa 'Vikoi vizuri vimefuliwa' katika wingi.",
+      "workedExamples": [
+        {
+          "problem": "Tofautisha mavazi manne yafuatayo katika makundi ya mavazi ya kitamaduni na mavazi ya kisasa: kanga, shati, kikoi, rinda.",
+          "steps": [
+            "Tambua mavazi yanayohusishwa na utamaduni wa jadi wa Pwani na Kenya nzima: kanga na kikoi.",
+            "Tambua mavazi ya kisasa yanayoshonwa viwandani au kuvaliwa shuleni: shati na rinda.",
+            "Hakikisha maelezo yanaonyesha matumizi halisi ya kila vazi."
+          ],
+          "answer": "Mavazi ya kitamaduni: kanga, kikoi. Mavazi ya kisasa: shati, rinda."
+        },
+        {
+          "problem": "Badilisha sentensi hii kutoka umoja kwenda wingi kwa kuzingatia ngeli ya KI-VI: 'Kibuyu hiki kipya kina mursik tamu.'",
+          "steps": [
+            "Badilisha nomino 'kibuyu' kuwa 'vibuyu'.",
+            "Badilisha kiashiria 'hiki' kuwa 'hivi' na kivumishi 'kipya' kuwa 'vipya'.",
+            "Badilisha kitenzi 'kina' kuwa 'vina', huku 'mursik tamu' ikibaki vilevile."
+          ],
+          "answer": "Vibuyu hivi vipya vina mursik tamu."
+        }
+      ],
+      "kenyanContext": "Katika tamasha za utamaduni mashuleni na katika miji mbalimbali nchini Kenya, wanafunzi huvaa kanga, shuka, kanzu, au vitenge na kuandaa vyakula asilia kama mukimo, ugali wa wimbi, na mrenda. Vyakula hivi vya kienyeji huupa mwili nguvu na kuulinda dhidi ya maradhi kuliko vyakula vyenye sukari na mafuta mengi.",
+      "guidedPractice": {
+        "title": "Maonyesho ya Mavazi na Vyakula vya Jamii",
+        "instructions": "Katika vikundi vya wanafunzi wanne, chagueni mavazi matatu ya kitamaduni na vyakula vitatu vya asili vya Kenya. Andikeni sentensi tatu sahihi mkieleza nani huvaa mavazi hayo au faida za kiafya za vyakula hivyo, na mmoja atunge sentensi moja katika ngeli ya KI-VI (umoja na wingi).",
+        "expectedOutcome": "Wanafunzi hutaja kwa ufasaha majina kama kanga, shuka, kanzu, mukimo, mursik, na mrenda, na kutunga sentensi sahihi za KI-VI."
+      },
+      "independentPractice": {
+        "title": "Barua Fupi Kuhusu Siku ya Utamaduni",
+        "instructions": "Andika aya fupi yenye sentensi tano ukimweleza rafiki yako kuhusu Siku ya Utamaduni shuleni kwenu. Tumia angalau majina mawili ya mavazi ya kitamaduni, majina mawili ya vyakula vya asili, na nomino moja ya ngeli ya KI-VI katika wingi.",
+        "expectedOutcome": "Mwanafunzi anaandika aya yenye msamiati sahihi wa mavazi, vyakula asilia, na upatanisho wa ngeli ya KI-VI."
+      },
+      "keyTakeaways": [
+        "Kanga/leso, kikoi, shuka, kanzu, na hijabu ni mifano ya mavazi ya kitamaduni; shati na rinda ni mavazi ya kisasa.",
+        "Vyakula vya asili kama mukimo, matoke, ugali wa mtama, mrenda, mursik, na kande vina virutubisho vingi vinavyojenga na kulinda mwili.",
+        "Katika ngeli ya KI-VI, viambishi vya upatanisho ni 'ki-' katika umoja (kikoi kimefuliwa) na 'vi-' katika wingi (vikoi vimefuliwa)."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:52:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Ni vazi lipi la kitamaduni ambalo mara nyingi huwa na rangi nzuri na maandishi ya methali au ujumbe wa busara?",
+          "options": [
+            "Kanga (leso)",
+            "Shati la mikono mirefu",
+            "Tai ya shule",
+            "Sweta ya sufi"
+          ],
+          "correctAnswer": "Kanga (leso)",
+          "explanation": "Kanga (pia huitwa leso) ni vazi la kitamaduni la Afrika Mashariki linalojulikana kwa nakshi za rangi na maandishi ya methali.",
+          "commonMisconception": "Kudhani shati au sweta ni mavazi ya kitamaduni yanayoandikwa methali za Kiswahili."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Chakula cha asili kinachotengenezwa kwa kuponda viazi pamoja na mahindi mabichi na mboga za majani huitwa nini?",
+          "options": [
+            "Mukimo",
+            "Mursik",
+            "Kikoi",
+            "Matoke"
+          ],
+          "correctAnswer": "Mukimo",
+          "explanation": "Mukimo ni chakula maarufu cha asili kinachochanganya viazi vilivyopondwa, mahindi, na mboga za kijani kama majani ya maboga.",
+          "commonMisconception": "Kuchanganya mukimo na matoke (ndizi za kupikwa) au mursik (maziwa yaliyochachushwa)."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Vyakula vya asili kama ugali wa mtama, mrenda, na kande huupa mwili wanga, protini, na vitamini muhimu.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Mtama hutoa wanga wa nguvu, maharagwe katika kande hutoa protini, na mrenda hutoa vitamini na madini.",
+          "commonMisconception": "Kufikiri vyakula vya viwandani vina lishe bora zaidi kuliko vyakula vya asili vya jamii za Kenya."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Kamilisha sentensi kwa wingi wa neno 'kikoi' (andika neno moja kwa herufi ndogo): Wageni wa Pwani walileta ____ vipya vitano vya rangi ya buluu.",
+          "correctAnswer": "vikoi",
+          "explanation": "Nomino 'kikoi' iko katika ngeli ya KI-VI; hivyo kiambishi 'ki-' hubadilika kuwa 'vi-' katika wingi na kuwa 'vikoi'.",
+          "commonMisconception": "Kuandika 'makikoi' au kuacha 'kikoi' bila kubadilisha kiambishi katika wingi."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Taja jina la kinywaji cha maziwa yaliyochachushwa ambacho huhifadhiwa katika kibuyu maalumu katika jamii ya Wakalenjin (andika neno moja kwa herufi ndogo).",
+          "correctAnswer": "mursik",
+          "explanation": "Mursik ni maziwa ya asili yaliyochachushwa ndani ya kibuyu kilichosafishwa kwa majivu ya miti maalumu.",
+          "commonMisconception": "Kuchanganya mursik na kande au mrenda ambavyo ni vyakula vigumu na mboga."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Husianisha kila vazi au chakula cha asili kilicho kushoto na maelezo yake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Shuka",
+              "right": "Vazi la miraba linalovaliwa na wafugaji kama Wamasai"
+            },
+            {
+              "left": "Matoke",
+              "right": "Chakula cha asili kinachopikwa kwa ndizi mbichi"
+            },
+            {
+              "left": "Kanzu",
+              "right": "Vazi refu la heshima linalovaliwa na wanaume"
+            }
+          ],
+          "correctAnswer": "Shuka -> Vazi la miraba linalovaliwa na wafugaji kama Wamasai; Matoke -> Chakula cha asili kinachopikwa kwa ndizi mbichi; Kanzu -> Vazi refu la heshima linalovaliwa na wanaume",
+          "explanation": "Shuka ni vazi la miraba la wafugaji, matoke ni ndizi za kupikwa, na kanzu ni vazi refu la heshima.",
+          "commonMisconception": "Kuchanganya shuka na kanzu au kudhani matoke hutengenezwa kwa mtama."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Ni sentensi ipi iliyo na upatanisho sahihi wa kisarufi katika ngeli ya KI-VI?",
+          "options": [
+            "Kitenge kizuri kimeshonwa na fundi hodari.",
+            "Kitenge mzuri ameshonwa na fundi hodari.",
+            "Kitenge nzuri zimeshonwa na fundi hodari.",
+            "Vitenge kizuri kimeshonwa na fundi hodari."
+          ],
+          "correctAnswer": "Kitenge kizuri kimeshonwa na fundi hodari.",
+          "explanation": "'Kitenge' kiko katika umoja wa ngeli ya KI-VI, hivyo kivumishi ('kizuri') na kitenzi ('kimeshonwa') huchukua kiambishi 'ki-'.",
+          "commonMisconception": "Kutumia viambishi vya ngeli ya A-WA ('mzuri', 'ameshonwa') au kuchanganya umoja 'kizuri' na wingi 'vitenge'."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Geuza sentensi hii kuwa wingi sahihi: 'Chakula hiki cha asili kinapendwa na wageni.'",
+          "options": [
+            "Vyakula hivi vya asili vinapendwa na wageni.",
+            "Chakula hizi za asili zinapendwa na wageni.",
+            "Machakula haya ya asili yanapendwa na wageni.",
+            "Vyakula hiki vya asili kinapendwa na wageni."
+          ],
+          "correctAnswer": "Vyakula hivi vya asili vinapendwa na wageni.",
+          "explanation": "'Chakula' kiko katika ngeli ya KI-VI (umoja ch- -> wingi vy-), hivyo linakuwa 'vyakula hivi vya asili vinapendwa'.",
+          "commonMisconception": "Kuacha kitenzi au kiashiria katika umoja ('hiki', 'kinapendwa') au kuongeza kiambishi 'ma-' ('machakula')."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Amina anajiandaa kuhudhuria harusi ya kitamaduni Lamu na pia kuwasilisha mlo wa kijadi wenye mboga za majani na nafaka. Atachagua vazi lipi la staha na mlo upi wa asili?",
+          "options": [
+            "Kanga na hijabu; mlo wa ugali wa mtama na mrenda.",
+            "Sare ya michezo; mlo wa vibanzi na soda tamu.",
+            "Shati la shule na tai; mlo wa biskuti na peremende.",
+            "Sweta nzito ya msimu wa baridi; mlo wa pipi pekee."
+          ],
+          "correctAnswer": "Kanga na hijabu; mlo wa ugali wa mtama na mrenda.",
+          "explanation": "Kanga na hijabu ni mavazi ya kitamaduni yenye staha Pwani ya Kenya, na ugali wa mtama na mrenda ni vyakula asilia vyenye lishe.",
+          "commonMisconception": "Kuchagua vyakula vya kisasa visivyo vya asili kama biskuti na vibanzi au sare za michezo badala ya mavazi ya sherehe ya kitamaduni."
+        },
+        {
+          "id": "exp-g4-kisw-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U4-LO1",
+          "prompt": "Katika mjadala wa darasa, baadhi ya wenzako wanasema vyakula vya asili kama kande na ugali wa wimbi ni vya zamani na hawavipendi. Utawashauri vipi kwa heshima?",
+          "options": [
+            "Waeleze kuwa vyakula vya asili vina virutubisho vingi vinavyojenga afya na kutunza utamaduni wetu wa Kenya.",
+            "Waambie waache kula chakula chochote shuleni hadi waletewe keki kila siku.",
+            "Wacheke mbele ya darasa kwa kutokujua majina ya vyakula vya kijadi.",
+            "Ukubaliane nao na uwahimize kutupa vyakula vyote vya asili vinavyopikwa nyumbani."
+          ],
+          "correctAnswer": "Waeleze kuwa vyakula vya asili vina virutubisho vingi vinavyojenga afya na kutunza utamaduni wetu wa Kenya.",
+          "explanation": "Kuelimisha wenzako kwa heshima kuhusu faida za lishe za vyakula vya asili kunakuza uzalendo na afya njema.",
+          "commonMisconception": "Kudharau vyakula vya asili au kuwajibu wenzako kwa kejeli badala ya hoja zenye manufaa."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-u3",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-sci-u3-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Human Body & Health",
+      "subStrandCode": "substrand-g4-sci-u3",
+      "subStrand": "Human Body: Teeth & Dental Hygiene",
+      "learningOutcome": "Identify and describe the four types of human teeth: incisors (chisel-shaped for cutting), canines (pointed for tearing), premolars (ridged for grinding), and molars (broad for crushing).",
+      "title": "Human Teeth Types, Shedding, and Dental Hygiene",
+      "introduction": "Every time you bite into a crisp mango, tear a piece of roasted maize, or chew ugali and beans, different teeth in your mouth work together as a team. Human beings grow two sets of teeth during their lifetime and have four distinct types of teeth, each shaped for a special job. Understanding how our teeth work and how to keep them clean prevents painful tooth decay.",
+      "explanation": "Human teeth are classified into four types according to their shape, position, and function. Incisors sit at the very front of the mouth (four on top and four on the bottom in adults); they have sharp, chisel-shaped edges used for biting and cutting food. Next to the incisors are canines (four in total), which are sharp and pointed for gripping and tearing tough foods such as meat or sugarcane. Behind the canines are premolars (eight in adults), which have flat, ridged surfaces with two raised cusps for crushing and grinding food. At the back of the jaw are molars (twelve in adults, including wisdom teeth), which are large, broad teeth with strong roots and uneven tops for heavy chewing and grinding. Children first grow 20 temporary milk teeth, which begin shedding around age six and are gradually replaced by 32 permanent adult teeth. To protect teeth from dental decay (cavities)—which happens when mouth bacteria feed on leftover sugars in sticky plaque and produce enamel-eating acid—brush at least twice daily using fluoride toothpaste and a soft toothbrush or a clean traditional chewing stick (mswaki), floss or rinse after meals, and limit sugary sweets and sodas.",
+      "workedExamples": [
+        {
+          "problem": "A learner bites a slice of pawpaw, tears a piece of cooked beef, and then chews the food finely before swallowing. Which teeth perform each step?",
+          "steps": [
+            "Biting/cutting the pawpaw uses the chisel-shaped front teeth: incisors.",
+            "Tearing the tougher beef uses the pointed teeth beside the incisors: canines.",
+            "Chewing and grinding the food into a soft paste uses the ridged and broad back teeth: premolars and molars."
+          ],
+          "answer": "Incisors bite/cut, canines tear, and premolars and molars grind and crush."
+        },
+        {
+          "problem": "A 7-year-old child notices a front milk tooth becoming loose. Compare the child's temporary set of teeth with a full adult set.",
+          "steps": [
+            "Recall the count of temporary milk teeth: 20 teeth in total.",
+            "Recall the count of permanent adult teeth: 32 teeth in total (8 incisors, 4 canines, 8 premolars, 12 molars).",
+            "Explain that shedding milk teeth is a normal growth stage making room for permanent teeth."
+          ],
+          "answer": "Temporary milk teeth total 20; permanent adult teeth total 32. Shedding is normal so permanent teeth can grow into place."
+        }
+      ],
+      "kenyanContext": "Across Kenya, families care for oral health using modern soft toothbrushes with fluoride toothpaste as well as traditional chewing sticks (mswaki) harvested from trees such as Salvadora persica or neem (mwarobaini). School health clubs also encourage eating crunchy fruits like carrots and guavas and drinking water instead of sugary sodas.",
+      "guidedPractice": {
+        "title": "Mirror Dental Chart Investigation",
+        "instructions": "Look safely in a clean hand mirror or study a dental diagram with a partner. Count and sketch the front incisors and pointed canines, then draw a simple four-row chart listing each tooth type, its shape, and its job in chewing.",
+        "expectedOutcome": "Learners accurately match incisors (chisel-shaped, cutting), canines (pointed, tearing), premolars (ridged, grinding), and molars (broad, crushing)."
+      },
+      "independentPractice": {
+        "title": "Personal Dental Care Plan",
+        "instructions": "Write a three-step daily dental hygiene routine in your science notebook. Include when you brush, what cleaning tool and paste you use, and two foods or drinks to avoid between meals to stop plaque acid.",
+        "expectedOutcome": "Learners describe brushing morning and night with fluoride toothpaste or a clean mswaki and limiting sugary snacks and sodas."
+      },
+      "keyTakeaways": [
+        "Humans have four types of teeth: incisors (cutting), canines (tearing), premolars (grinding), and molars (crushing and chewing).",
+        "Children have 20 temporary milk teeth that shed and are replaced by 32 permanent adult teeth.",
+        "Plaque bacteria turn leftover sugar into acid that causes tooth decay; brush twice daily and limit sugary treats."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-sci-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:52:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "Which type of human tooth is chisel-shaped and located at the front of the mouth for cutting and biting food?",
+          "options": [
+            "Incisor",
+            "Canine",
+            "Premolar",
+            "Molar"
+          ],
+          "correctAnswer": "Incisor",
+          "explanation": "Incisors are the flat, chisel-shaped front teeth designed to slice and bite off pieces of food.",
+          "commonMisconception": "Confusing incisors (front cutting teeth) with canines (pointed tearing teeth)."
+        },
+        {
+          "id": "exp-g4-sci-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "How many permanent teeth does a human adult normally have in total?",
+          "options": [
+            "32 teeth",
+            "20 teeth",
+            "24 teeth",
+            "16 teeth"
+          ],
+          "correctAnswer": "32 teeth",
+          "explanation": "A full permanent adult set contains 32 teeth (8 incisors, 4 canines, 8 premolars, and 12 molars), whereas milk teeth total 20.",
+          "commonMisconception": "Giving 20 teeth (the count of temporary milk teeth) as the adult total."
+        },
+        {
+          "id": "exp-g4-sci-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "True or False: Canines are sharp, pointed teeth that help tear tough food such as meat.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Canines sit beside the incisors and have pointed tips suited for gripping and tearing food.",
+          "commonMisconception": "Thinking canines are flat back teeth used only for grinding grains."
+        },
+        {
+          "id": "exp-g4-sci-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "Complete the sentence (one word in lowercase): Children first grow 20 temporary ____ teeth before permanent teeth replace them.",
+          "correctAnswer": "milk",
+          "explanation": "The first set of 20 temporary teeth in children are called milk teeth (or deciduous teeth).",
+          "commonMisconception": "Writing 'wisdom' or 'permanent' instead of 'milk' for the first set of 20 teeth."
+        },
+        {
+          "id": "exp-g4-sci-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "Name the sticky film of bacteria and food particles on teeth that turns sugar into enamel-damaging acid (one word in lowercase).",
+          "correctAnswer": "plaque",
+          "explanation": "Plaque is the sticky bacterial film that builds up on teeth; when it feeds on sugar, it produces acid that causes tooth decay.",
+          "commonMisconception": "Confusing plaque with fluoride (the protective mineral in toothpaste) or enamel (the hard outer layer of a tooth)."
+        },
+        {
+          "id": "exp-g4-sci-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "Connect each human tooth type listed below to its characteristic shape and main chewing function.",
+          "matchingPairs": [
+            {
+              "left": "Incisors",
+              "right": "Chisel-shaped front teeth for cutting"
+            },
+            {
+              "left": "Canines",
+              "right": "Pointed teeth for tearing"
+            },
+            {
+              "left": "Molars",
+              "right": "Broad back teeth for crushing and chewing"
+            }
+          ],
+          "correctAnswer": "Incisors -> Chisel-shaped front teeth for cutting; Canines -> Pointed teeth for tearing; Molars -> Broad back teeth for crushing and chewing",
+          "explanation": "Incisors cut with chisel edges, canines tear with pointed tips, and broad molars crush and chew food thoroughly.",
+          "commonMisconception": "Swapping the shapes or roles of pointed canines and broad back molars."
+        },
+        {
+          "id": "exp-g4-sci-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "If a healthy adult has 8 incisors, 4 canines, and 8 premolars, how many molars complete the full set of 32 permanent teeth?",
+          "options": [
+            "12 molars",
+            "8 molars",
+            "10 molars",
+            "16 molars"
+          ],
+          "correctAnswer": "12 molars",
+          "explanation": "Add the first three types: 8 + 4 + 8 = 20 teeth. Subtract from 32 total teeth: 32 - 20 = 12 molars.",
+          "commonMisconception": "Assuming there are 8 molars just like incisors and premolars, or subtracting from 20 milk teeth instead of 32."
+        },
+        {
+          "id": "exp-g4-sci-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "Why does eating sticky sweets right before bed without brushing increase the risk of tooth decay?",
+          "options": [
+            "Mouth bacteria feed on the leftover sugar overnight and produce acid that weakens tooth enamel.",
+            "Sugar freezes the gums overnight and stops permanent teeth from ever growing.",
+            "Sweets turn incisors into pointed canines while you sleep.",
+            "Toothpaste only works if you eat sweets immediately after brushing."
+          ],
+          "correctAnswer": "Mouth bacteria feed on the leftover sugar overnight and produce acid that weakens tooth enamel.",
+          "explanation": "During sleep, saliva flow slows down; bacteria in plaque ferment leftover sugar into acid that dissolves enamel and forms cavities.",
+          "commonMisconception": "Thinking sugar physically scratches teeth rather than feeding plaque bacteria that release acid."
+        },
+        {
+          "id": "exp-g4-sci-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "A Grade 4 learner has no toothbrush during a camping trip in Samburu. Which traditional dental tool can safely clean teeth when prepared cleanly, and how should it be used?",
+          "options": [
+            "A clean chewing stick (mswaki) from a safe tree, chewed lightly at one end into soft bristles and brushed gently along teeth and gums.",
+            "A sharp metal nail used to scrape between teeth after supper.",
+            "Dry sand rubbed forcefully across the enamel every hour.",
+            "A sugary soda swished around the mouth before sleeping."
+          ],
+          "correctAnswer": "A clean chewing stick (mswaki) from a safe tree, chewed lightly at one end into soft bristles and brushed gently along teeth and gums.",
+          "explanation": "A clean traditional mswaki forms natural soft fibres that safely sweep away plaque without scratching tooth enamel.",
+          "commonMisconception": "Using hard or abrasive objects like metal or sand that permanently damage enamel and injure gums."
+        },
+        {
+          "id": "exp-g4-sci-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U3-LO1",
+          "prompt": "Your younger sister in Grade 1 is crying because one of her front milk teeth is wiggling and she thinks she will never chew again. Which explanation is scientifically accurate and reassuring?",
+          "options": [
+            "Explain gently that shedding 20 milk teeth is normal and a stronger permanent incisor will soon grow in its place, while keeping the area clean.",
+            "Pull the tooth out forcefully with pliers even if it hurts and bleeds heavily.",
+            "Tell her that humans only grow one set of teeth and a missing tooth never grows back.",
+            "Give her sticky toffees to chew on that side so the gums harden."
+          ],
+          "correctAnswer": "Explain gently that shedding 20 milk teeth is normal and a stronger permanent incisor will soon grow in its place, while keeping the area clean.",
+          "explanation": "Milk teeth naturally loosen and fall out around ages 6–12 as permanent adult teeth push upward beneath them.",
+          "commonMisconception": "Confusing childhood shedding of milk teeth with losing permanent adult teeth, which do not regrow."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u5",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u5-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "People, Population and Culture",
+      "subStrandCode": "substrand-g4-soc-u5",
+      "subStrand": "Cultural Heritage & Traditional Artifacts",
+      "learningOutcome": "Identify key components of culture including indigenous foods, traditional attire, folk music, dances, and vernacular architectural styles.",
+      "title": "Kenyan Cultural Heritage, Artifacts, and Preservation",
+      "introduction": "Culture is the shared way of life of a community—its languages, foods, clothing, songs, dances, homes, and values passed down from one generation to the next. Across Kenya's diverse communities, traditional artifacts and cultural practices tell the story of how our ancestors cooked, farmed, celebrated, defended their homes, and made music. Preserving this heritage strengthens national identity and pride.",
+      "explanation": "Key components of culture include indigenous foods (such as ugali, mukimo, githeri, matoke, and mursik), traditional attire (such as Maasai shukas, Coastal kanga and kikoi, and beaded collars), folk music and dances (such as Luhya Isukuti drumming, Luo Ohangla and Nyatiti music, and Mijikenda Sengenya dance), and vernacular architectural styles adapted to local climates—like Maasai manyattas plastered with earth, round grass-thatched homesteads in western and central Kenya, makuti palm-thatched dwellings on the coast, and historic coral-stone houses in Lamu Old Town. Communities also crafted indigenous artifacts grouped by use: domestic and cooking utensils (clay cooking pots or nyungu, woven baskets or kiondo, hollowed gourds/calabashes, wooden mortars and pestles), agricultural and hunting tools (iron hoes, bows, arrows, woven fish traps), defense weapons (spears and hide shields), musical instruments (nyatiti lyre, isukuti drums, kayamba rattles, animal-horn trumpets), and personal adornments (beaded necklaces and brass bangles). We conserve Kenya's tangible and intangible cultural heritage through community elders, cultural festivals, Bomas of Kenya in Nairobi, and the National Museums of Kenya (including Fort Jesus in Mombasa and Lamu Museum).",
+      "workedExamples": [
+        {
+          "problem": "Sort these traditional artifacts by their community use: clay pot (nyungu), spear and hide shield, nyatiti lyre, woven basket (kiondo).",
+          "steps": [
+            "Identify domestic/cooking and carrying utensils: clay pot (nyungu) for cooking and woven basket (kiondo) for carrying farm produce.",
+            "Identify defense weapons: spear and hide shield used historically to protect herds and homesteads.",
+            "Identify musical instruments: nyatiti, an eight-stringed traditional lyre played during songs and storytelling."
+          ],
+          "answer": "Domestic utensils: clay pot (nyungu), kiondo. Defense weapon: spear and shield. Musical instrument: nyatiti."
+        },
+        {
+          "problem": "Give two reasons why traditional houses (vernacular architecture) looked different between Lamu on the coast and Maasai plains inland.",
+          "steps": [
+            "Examine local materials: coral stone and mangrove poles/makuti palm fronds were abundant along the Swahili coast, whereas wooden poles, grass, and soil were available inland.",
+            "Examine climate needs: thick coral walls and makuti roofs keep coastal homes cool in humid heat, while compact earthen manyattas shelter families on windy plains.",
+            "Conclude that vernacular architecture reflects both local environment and cultural traditions."
+          ],
+          "answer": "Local building materials (coral stone and makuti vs poles, grass, and earth) and climate adaptation shaped each community's traditional home."
+        }
+      ],
+      "kenyanContext": "Institutions such as the National Museums of Kenya (Nairobi National Museum, Kisumu Museum, Fort Jesus in Mombasa) and Bomas of Kenya preserve traditional artifacts, homestead models, and folk dances from all Kenyan regions so learners and visitors can experience living heritage first-hand.",
+      "guidedPractice": {
+        "title": "County Cultural Heritage Museum Display",
+        "instructions": "Work in small groups to design a mini museum card for three cultural items from your county or another Kenyan community: one indigenous food, one traditional musical instrument or attire, and one domestic or farming artifact. Write the item's name, material, and purpose.",
+        "expectedOutcome": "Learners classify cultural items accurately and explain how elders, museums, and festivals keep those traditions alive."
+      },
+      "independentPractice": {
+        "title": "Preserving Our Heritage Report",
+        "instructions": "Write four complete sentences answering: (1) What are two components of culture? (2) Name one traditional domestic utensil and one musical instrument. (3) Explain one way the National Museums of Kenya or Bomas of Kenya helps preserve heritage.",
+        "expectedOutcome": "Learners demonstrate clear understanding of cultural components, artifact categories, and national preservation institutions."
+      },
+      "keyTakeaways": [
+        "Culture includes indigenous foods, traditional attire, folk music and dances, language, and vernacular architectural styles.",
+        "Traditional artifacts serve specific roles: domestic utensils (clay pots, gourds, kiondo), farming/hunting tools, defense weapons, musical instruments, and adornments.",
+        "Kenya preserves its cultural heritage through community elders, cultural festivals, Bomas of Kenya, and the National Museums of Kenya."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:52:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "Which of the following is a traditional Kenyan domestic artifact used for cooking or storing water and milk?",
+          "options": [
+            "Clay pot and hollowed gourd",
+            "Isukuti drum and horn trumpet",
+            "Spear and buffalo-hide shield",
+            "Plastic soda bottle and steel spoon"
+          ],
+          "correctAnswer": "Clay pot and hollowed gourd",
+          "explanation": "Traditional clay pots (nyungu) were used for cooking and cooling water, while hollowed gourds (calabashes) stored milk and porridge.",
+          "commonMisconception": "Confusing cooking/storage utensils with musical instruments (isukuti drum) or modern factory-made plastics."
+        },
+        {
+          "id": "exp-g4-soc-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "Which national institution in Nairobi showcases traditional homestead models and folk dances from Kenya's diverse communities?",
+          "options": [
+            "Bomas of Kenya",
+            "Jomo Kenyatta International Airport",
+            "Kenya Ports Authority",
+            "Central Bank of Kenya"
+          ],
+          "correctAnswer": "Bomas of Kenya",
+          "explanation": "Bomas of Kenya preserves and displays traditional homesteads (bomas), crafts, and cultural dances from across Kenya.",
+          "commonMisconception": "Confusing cultural preservation centres with transport hubs or financial institutions."
+        },
+        {
+          "id": "exp-g4-soc-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "True or False: Traditional songs, dances, indigenous foods, and vernacular house styles are all important components of a community's culture.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Culture encompasses both tangible expressions (foods, attire, architecture, artifacts) and intangible heritage (music, dance, language, stories).",
+          "commonMisconception": "Thinking culture refers only to dancing and ignores foods, architecture, and daily tools."
+        },
+        {
+          "id": "exp-g4-soc-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "Fill in the blank with the traditional woven carrying bag made by Kenyan artisans (one word in lowercase): Many farmers carry harvested vegetables in a sisal ____.",
+          "correctAnswer": "kiondo",
+          "explanation": "The kiondo is a durable hand-woven sisal or baobab-bark basket traditionally crafted by Kenyan communities.",
+          "commonMisconception": "Naming a musical instrument like kayamba or a house type like manyatta instead of a woven basket."
+        },
+        {
+          "id": "exp-g4-soc-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "Write the name of the traditional Kenyan palm-frond roofing material commonly used on coastal houses for coolness (one word in lowercase).",
+          "correctAnswer": "makuti",
+          "explanation": "Makuti consists of woven coconut-palm leaves used along the Kenyan coast to build cool, breathable roofs.",
+          "commonMisconception": "Confusing makuti palm roofing with corrugated iron sheets (mabati) or Maasai earthen walls."
+        },
+        {
+          "id": "exp-g4-soc-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "Categorize each traditional Kenyan cultural artifact below according to its primary community use.",
+          "matchingPairs": [
+            {
+              "left": "Nyatiti and Isukuti drum",
+              "right": "Traditional musical instruments"
+            },
+            {
+              "left": "Spear and hide shield",
+              "right": "Defense and protection weapons"
+            },
+            {
+              "left": "Beaded collar and brass bangle",
+              "right": "Cultural personal adornment"
+            }
+          ],
+          "correctAnswer": "Nyatiti and Isukuti drum -> Traditional musical instruments; Spear and hide shield -> Defense and protection weapons; Beaded collar and brass bangle -> Cultural personal adornment",
+          "explanation": "Nyatiti and Isukuti produce folk music, spears and shields served for community defense, and beadwork ornaments served as cultural adornment.",
+          "commonMisconception": "Mixing up musical instruments with personal ornaments or defense weapons."
+        },
+        {
+          "id": "exp-g4-soc-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "A Grade 4 class visits Lamu Old Town and sees thick coral-stone houses with carved wooden doors, while on a trip to Kajiado they see low oval homes built from poles, grass, and earth. What best explains this difference?",
+          "options": [
+            "Communities designed traditional homes using locally available materials suited to their climate and way of life.",
+            "Coastal communities were forbidden by law from using mud or grass anywhere in Kenya.",
+            "Inland pastoralists only built houses as temporary museums for tourists.",
+            "Builders in Lamu imported snow blocks instead of using coral stone."
+          ],
+          "correctAnswer": "Communities designed traditional homes using locally available materials suited to their climate and way of life.",
+          "explanation": "Vernacular architecture adapts to local resources (coral stone along the coast, poles and earth inland) and daily lifestyles such as trade or pastoralism.",
+          "commonMisconception": "Assuming one community's architecture is inferior rather than adapted to local climate and materials."
+        },
+        {
+          "id": "exp-g4-soc-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "Why do the National Museums of Kenya conserve both physical artifacts (like clay pots and beadwork) and intangible traditions (like folk songs and oral proverbs)?",
+          "options": [
+            "Together they preserve the full history, values, and creativity of Kenyan communities for future generations.",
+            "Because oral proverbs cannot be spoken unless they are locked inside glass cases.",
+            "To sell all historic community treasures to private overseas collectors.",
+            "So learners stop studying modern science and technology in school."
+          ],
+          "correctAnswer": "Together they preserve the full history, values, and creativity of Kenyan communities for future generations.",
+          "explanation": "Physical objects show craftsmanship and daily tools, while songs, dances, and proverbs carry community wisdom and language across generations.",
+          "commonMisconception": "Believing heritage preservation only means collecting old objects without keeping living stories and songs alive."
+        },
+        {
+          "id": "exp-g4-soc-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "During a school heritage week, a group must present one artifact from each of three categories: agricultural tools, domestic utensils, and musical instruments. Which set meets all three requirements?",
+          "options": [
+            "An iron hoe, a wooden mortar and pestle, and a kayamba rattle",
+            "A spear, a hide shield, and a bow with arrows",
+            "Three clay cooking pots of different sizes",
+            "A Maasai shuka, a kanga, and a beaded necklace"
+          ],
+          "correctAnswer": "An iron hoe, a wooden mortar and pestle, and a kayamba rattle",
+          "explanation": "An iron hoe is an agricultural tool, a mortar and pestle is a domestic food-preparation utensil, and a kayamba is a traditional musical instrument.",
+          "commonMisconception": "Selecting three items from the same category (such as three weapons or three clothing/adornment items)."
+        },
+        {
+          "id": "exp-g4-soc-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U5-LO1",
+          "prompt": "Your grandmother has an old carved gourd (calabash) and knows many folk songs in her mother tongue, but no one in your family has recorded them yet. What is the best way for a Grade 4 learner to help preserve this heritage?",
+          "options": [
+            "Ask her permission to record the songs and stories in a notebook or audio clip, and care for the gourd safely as a family treasure.",
+            "Throw the old gourd into a rubbish pit because modern plastic jugs are newer.",
+            "Tell your grandmother to forget her folk songs so everyone speaks only one language.",
+            "Paint over the traditional carvings on the gourd with bright neon spray paint."
+          ],
+          "correctAnswer": "Ask her permission to record the songs and stories in a notebook or audio clip, and care for the gourd safely as a family treasure.",
+          "explanation": "Documenting elders' songs and stories while caring respectfully for family artifacts keeps both tangible and intangible heritage alive.",
+          "commonMisconception": "Discarding or altering historic family artifacts because they look old."
+        }
+      ]
+    }
+  ]
+}

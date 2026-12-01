@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-26-grade3-wave6-backfilled",
+  "batchTitle": "Batch 26: Grade 3 Wave 6 Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T10:55:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u8",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u8-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Measurement",
+      "subStrandCode": "substrand-g3-math-u8",
+      "subStrand": "Mass (Comparing Mass & The Kilogram)",
+      "learningOutcome": "Compare the mass of objects using terms \"heavier than\", \"lighter than\", and beam balance scales.",
+      "title": "Comparing Mass and Measuring in Kilograms",
+      "introduction": "Mass tells us how heavy or light an object is. We can hold two objects to feel which one is heavier or lighter. Today we learn to compare mass using a beam balance and measure in kilograms.",
+      "explanation": "When you hold a stone and a feather, the stone feels heavier than the feather. A beam balance scale helps us compare two objects fairly. The heavier side goes down, and the lighter side goes up. When both sides stay level, they have the same mass. To measure exact mass everywhere, we use a standard unit called the kilogram (kg). One packet of sugar or maize flour is often 1 kg. We can add, subtract, and multiply kilograms to solve market and farm problems.",
+      "workedExamples": [
+        {
+          "problem": "A bag of beans has a mass of 7 kg and a bag of maize has a mass of 5 kg. What is their total mass?",
+          "steps": [
+            "Read both masses carefully: 7 kg and 5 kg.",
+            "Add the two numbers together: 7 + 5 = 12.",
+            "Write the final answer with the unit kg: 12 kg."
+          ],
+          "answer": "12 kg"
+        },
+        {
+          "problem": "A shopkeeper has a 15 kg sack of rice and sells 6 kg to a customer. How many kilograms of rice are left?",
+          "steps": [
+            "Start with the total mass: 15 kg.",
+            "Subtract the mass sold: 15 - 6 = 9.",
+            "Include the unit kg in your answer: 9 kg."
+          ],
+          "answer": "9 kg"
+        }
+      ],
+      "kenyanContext": "In Kenyan markets and dukas, traders use beam balances, hanging scales, and 1 kg standard weights to measure sugar, rice, beans, and potatoes fairly.",
+      "guidedPractice": {
+        "title": "Classroom Beam Balance Investigation",
+        "instructions": "Place a duster on one pan of a beam balance and a small exercise book on the other pan. Observe which pan drops lower and say aloud which object is heavier than the other. Next, balance a 1 kg sandbag with small stones until the beam stays level.",
+        "expectedOutcome": "Learners correctly identify heavier and lighter objects and see how a 1 kg standard weight balances an equal mass."
+      },
+      "independentPractice": {
+        "title": "Duka Mass Calculations",
+        "instructions": "Look at three kitchen items at home (such as a 1 kg packet of salt, a 2 kg packet of unga, and a spoon) and order them from lightest to heaviest. Then solve in your book: (1) 8 kg + 4 kg, (2) 19 kg - 7 kg, and (3) 3 packets of 2 kg sugar.",
+        "expectedOutcome": "Learners order the items correctly and compute 12 kg, 12 kg, and 6 kg accurately."
+      },
+      "keyTakeaways": [
+        "We compare mass using the words heavier than, lighter than, or same mass as.",
+        "On a beam balance, the heavier object moves down and equal masses stay level.",
+        "The kilogram (kg) is the standard unit we use to measure and calculate mass."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u8-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "Which of these is the standard unit used to measure the mass of bags of sugar and maize?",
+          "options": [
+            "Kilogram",
+            "Metre",
+            "Hand span",
+            "Litre"
+          ],
+          "correctAnswer": "Kilogram",
+          "explanation": "Mass is measured in kilograms (kg), whereas metres measure length and litres measure capacity.",
+          "commonMisconception": "Confusing units of mass (kilogram) with units of length (metre) or capacity (litre)."
+        },
+        {
+          "id": "exp-g3-math-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "Wanjiku carries a 6 kg basket of tomatoes and a 9 kg bag of potatoes. What is the total mass she carries?",
+          "options": [
+            "3 kg",
+            "14 kg",
+            "15 kg",
+            "16 kg"
+          ],
+          "correctAnswer": "15 kg",
+          "explanation": "Add both masses together: 6 kg + 9 kg = 15 kg.",
+          "commonMisconception": "Subtracting 6 from 9 instead of adding both loads together."
+        },
+        {
+          "id": "exp-g3-math-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "True or False: On a beam balance, the pan holding the heavier object moves down while the lighter side moves up.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Gravity pulls the heavier pan downward, pushing the lighter pan upward.",
+          "commonMisconception": "Thinking the heavier object rises higher on a beam balance scale."
+        },
+        {
+          "id": "exp-g3-math-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "Fill in the blank with kg: A sack of beans has a mass of 20 kg. If 7 kg is cooked for school lunch, _____ remains.",
+          "correctAnswer": "13 kg",
+          "explanation": "Subtract the mass used from the starting mass: 20 kg - 7 kg = 13 kg.",
+          "commonMisconception": "Adding 20 + 7 to get 27 kg or forgetting to write the unit kg."
+        },
+        {
+          "id": "exp-g3-math-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "A farmer packs 4 boxes of mangoes, and each box has a mass of 3 kg. What is the total mass of the mangoes? (Write the number and kg)",
+          "correctAnswer": "12 kg",
+          "explanation": "Multiply the 4 boxes by 3 kg each: 4 × 3 kg = 12 kg.",
+          "commonMisconception": "Adding 4 + 3 to get 7 kg instead of multiplying 4 by 3."
+        },
+        {
+          "id": "exp-g3-math-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "Link each market mass item (1 kg sugar, Beam balance, 5 kg flour) to its fitting description.",
+          "matchingPairs": [
+            {
+              "left": "1 kg sugar",
+              "right": "Standard mass"
+            },
+            {
+              "left": "Beam balance",
+              "right": "Compares mass"
+            },
+            {
+              "left": "5 kg flour",
+              "right": "Heavier than 2 kg rice"
+            }
+          ],
+          "correctAnswer": "1 kg sugar -> Standard mass; Beam balance -> Compares mass; 5 kg flour -> Heavier than 2 kg rice",
+          "explanation": "A 1 kg packet is a standard mass, a beam balance compares masses, and 5 kg is heavier than 2 kg.",
+          "commonMisconception": "Mixing up a measuring tool (beam balance) with a standard unit packet (1 kg sugar)."
+        },
+        {
+          "id": "exp-g3-math-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "Ochieng buys 14 kg of green maize and 11 kg of dry beans at the market. What is the combined mass of his produce?",
+          "options": [
+            "3 kg",
+            "24 kg",
+            "25 kg",
+            "26 kg"
+          ],
+          "correctAnswer": "25 kg",
+          "explanation": "Add 14 kg and 11 kg together: 14 + 11 = 25 kg.",
+          "commonMisconception": "Subtracting 11 from 14 or making an addition error in the ones place."
+        },
+        {
+          "id": "exp-g3-math-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "One crate of bananas weighs 18 kg and a basket of oranges weighs 5 kg. How much heavier is the crate than the basket?",
+          "options": [
+            "12 kg",
+            "13 kg",
+            "14 kg",
+            "23 kg"
+          ],
+          "correctAnswer": "13 kg",
+          "explanation": "To find how much heavier one object is, subtract the smaller mass from the larger mass: 18 kg - 5 kg = 13 kg.",
+          "commonMisconception": "Adding 18 kg and 5 kg to get 23 kg when asked 'how much heavier'."
+        },
+        {
+          "id": "exp-g3-math-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "Mama Fatuma puts 5 packets of 2 kg flour and one 4 kg tin of cooking fat in a carton. What is the total mass inside the carton?",
+          "options": [
+            "10 kg",
+            "11 kg",
+            "14 kg",
+            "18 kg"
+          ],
+          "correctAnswer": "14 kg",
+          "explanation": "First find the mass of the flour: 5 × 2 kg = 10 kg. Then add the 4 kg tin: 10 kg + 4 kg = 14 kg.",
+          "commonMisconception": "Adding 5 + 2 + 4 = 11 kg instead of multiplying 5 packets by 2 kg first."
+        },
+        {
+          "id": "exp-g3-math-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u8-01",
+          "prompt": "A school store starts with a 50 kg sack of rice. The cooks use 18 kg on Monday and 12 kg on Tuesday. How many kilograms of rice remain?",
+          "options": [
+            "20 kg",
+            "30 kg",
+            "32 kg",
+            "38 kg"
+          ],
+          "correctAnswer": "20 kg",
+          "explanation": "Total rice used is 18 kg + 12 kg = 30 kg. Remaining rice is 50 kg - 30 kg = 20 kg.",
+          "commonMisconception": "Subtracting only Monday's 18 kg to get 32 kg and forgetting Tuesday's 12 kg."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u6",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u6-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g3-eng-u6",
+      "subStrand": "Verbs & Tenses",
+      "learningOutcome": "Identify action verbs and use the present continuous tense (-ing) to describe ongoing activities accurately.",
+      "title": "Action Verbs and Using Tenses Correctly",
+      "introduction": "Verbs are action words that tell us what people, animals, or things do. Tenses show us when an action happens, such as right now, every day, or yesterday. Today we learn action verbs and how to use present and past tenses.",
+      "explanation": "Words like run, jump, read, sweep, and cook are action verbs. When an action is happening right now, we use the present continuous tense. We put 'am', 'is', or 'are' before a verb ending in '-ing', such as 'She is reading.' For habits done every day, we use the simple present tense, like 'He walks to school.' When an action already finished, we use the simple past tense. Regular verbs add '-ed' (played, washed), while irregular verbs change spelling (go becomes went, eat becomes ate).",
+      "workedExamples": [
+        {
+          "problem": "Change the verb 'sweep' into the present continuous tense to show what Atieno is doing right now.",
+          "steps": [
+            "Choose the helping verb that matches 'Atieno' (one girl): 'is'.",
+            "Add '-ing' to the action verb 'sweep' to make 'sweeping'.",
+            "Write the full sentence: 'Atieno is sweeping the classroom.'"
+          ],
+          "answer": "is sweeping"
+        },
+        {
+          "problem": "Rewrite this sentence in the simple past tense: 'We go to the market and buy mangoes.'",
+          "steps": [
+            "Find the two irregular action verbs: 'go' and 'buy'.",
+            "Change each verb to its past form: 'go' becomes 'went', and 'buy' becomes 'bought'.",
+            "Write the finished past sentence: 'We went to the market and bought mangoes.'"
+          ],
+          "answer": "went, bought"
+        }
+      ],
+      "kenyanContext": "Kenyan Grade 3 learners use action verbs daily to tell stories about helping at home, watering tree seedlings, and playing football during break time.",
+      "guidedPractice": {
+        "title": "Action Mime and Tense Relay",
+        "instructions": "One learner acts out a silent action such as digging, clapping, or writing. Classmates describe the action in the present continuous tense ('He is digging'). Then say what the learner did after stopping ('He dug' or 'He clapped').",
+        "expectedOutcome": "Learners match helping verbs (am, is, are) with '-ing' verbs and shift smoothly to past tense forms."
+      },
+      "independentPractice": {
+        "title": "My Weekend Action Diary",
+        "instructions": "Write three short sentences in your notebook: (1) one sentence showing what you are doing right now using '-ing', (2) one sentence about what you do every morning, and (3) one sentence about what you ate or played yesterday.",
+        "expectedOutcome": "Learners produce grammatically accurate sentences across present continuous, simple present, and simple past tenses."
+      },
+      "keyTakeaways": [
+        "Action verbs name what someone or something does, such as write, jump, or sweep.",
+        "Use 'am', 'is', or 'are' + verb-ing for actions happening right now.",
+        "Simple past tense uses '-ed' for regular verbs (washed) and special forms for irregular verbs (went, ate)."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u6-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Which word in this sentence is the action verb? 'The brown puppy chases the red ball.'",
+          "options": [
+            "chases",
+            "brown",
+            "puppy",
+            "red"
+          ],
+          "correctAnswer": "chases",
+          "explanation": "'Chases' tells us what the puppy is doing, so it is the action verb.",
+          "commonMisconception": "Picking a describing word like 'brown' or a naming noun like 'puppy' instead of the action word."
+        },
+        {
+          "id": "exp-g3-eng-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Choose the correct words to show an action happening right now: 'Look! The children _____ in the school garden.'",
+          "options": [
+            "are planting",
+            "is planting",
+            "planted",
+            "was planting"
+          ],
+          "correctAnswer": "are planting",
+          "explanation": "'Children' is plural, so we use 'are' with the '-ing' verb 'planting' for an action happening right now.",
+          "commonMisconception": "Using singular 'is' with a plural subject like 'children'."
+        },
+        {
+          "id": "exp-g3-eng-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "True or False: In the sentence 'I am writing a neat story', the verb 'am writing' is in the present continuous tense.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Helping verb 'am' plus '-ing' verb 'writing' shows an ongoing action in the present continuous tense.",
+          "commonMisconception": "Thinking only '-ed' verbs show tenses or forgetting that 'am' belongs with 'I'."
+        },
+        {
+          "id": "exp-g3-eng-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Fill in the blank with the simple past tense of 'wash': Yesterday evening, Kamau _____ all the plates after supper.",
+          "correctAnswer": "washed",
+          "explanation": "'Wash' is a regular verb, so we add '-ed' to form the simple past tense 'washed'.",
+          "commonMisconception": "Leaving the verb as 'wash' or writing 'washing' without a helping verb for yesterday."
+        },
+        {
+          "id": "exp-g3-eng-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Write the simple past tense form of the irregular verb 'eat' to complete: 'Last Sunday, we _____ sweet mangoes.'",
+          "correctAnswer": "ate",
+          "explanation": "'Eat' is an irregular verb whose simple past tense is 'ate'.",
+          "commonMisconception": "Adding '-ed' to an irregular verb and writing 'eated'."
+        },
+        {
+          "id": "exp-g3-eng-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Match each base English verb (go, draw, write) with its irregular simple past tense form.",
+          "matchingPairs": [
+            {
+              "left": "go",
+              "right": "went"
+            },
+            {
+              "left": "draw",
+              "right": "drew"
+            },
+            {
+              "left": "write",
+              "right": "wrote"
+            }
+          ],
+          "correctAnswer": "go -> went; draw -> drew; write -> wrote",
+          "explanation": "These three common verbs are irregular: 'go' becomes 'went', 'draw' becomes 'drew', and 'write' becomes 'wrote'.",
+          "commonMisconception": "Adding '-ed' to irregular verbs to make 'goed', 'drawed', or 'writed'."
+        },
+        {
+          "id": "exp-g3-eng-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Which sentence uses the simple present tense correctly for a daily habit?",
+          "options": [
+            "Every morning, Njeri brushes her teeth before breakfast.",
+            "Every morning, Njeri brushing her teeth before breakfast.",
+            "Every morning, Njeri brushed her teeth tomorrow.",
+            "Every morning, Njeri are brush her teeth."
+          ],
+          "correctAnswer": "Every morning, Njeri brushes her teeth before breakfast.",
+          "explanation": "For a singular subject ('Njeri') doing a daily habit, the simple present verb takes '-es' ('brushes').",
+          "commonMisconception": "Dropping the helping verb before '-ing' or mixing past tense with 'tomorrow'."
+        },
+        {
+          "id": "exp-g3-eng-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Read: 'Yesterday, Father _____ a letter, and right now Mother _____ it.' Which pair of verb forms completes the sentence accurately?",
+          "options": [
+            "wrote, is reading",
+            "writes, read",
+            "is writing, reads",
+            "writed, are reading"
+          ],
+          "correctAnswer": "wrote, is reading",
+          "explanation": "'Yesterday' needs the past tense 'wrote', while 'right now' with singular 'Mother' needs present continuous 'is reading'.",
+          "commonMisconception": "Using present tense for 'yesterday' or using plural 'are' with 'Mother'."
+        },
+        {
+          "id": "exp-g3-eng-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Look closely at spelling rules when adding '-ing'. Which sentence spells the present continuous verb correctly?",
+          "options": [
+            "The boys are running across the green field.",
+            "The boys are runing across the green field.",
+            "The boys are writeing in their exercise books.",
+            "The boys are claping after the school song."
+          ],
+          "correctAnswer": "The boys are running across the green field.",
+          "explanation": "Short verbs like 'run' double the final consonant before '-ing' ('running'), while 'write' drops silent 'e' ('writing').",
+          "commonMisconception": "Forgetting to double the consonant in 'running'/'clapping' or keeping silent 'e' in 'writeing'."
+        },
+        {
+          "id": "exp-g3-eng-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u6-01",
+          "prompt": "Your deskmate wrote: 'We are sit at our desks and listen to the teacher right now.' How should you correct this sentence?",
+          "options": [
+            "Change it to 'We are sitting at our desks and listening to the teacher right now.'",
+            "Change it to 'We is sitting at our desks and listened to the teacher right now.'",
+            "Change it to 'We sat at our desks and listening to the teacher right now.'",
+            "Change it to 'We are sitted at our desks and listen to the teacher right now.'"
+          ],
+          "correctAnswer": "Change it to 'We are sitting at our desks and listening to the teacher right now.'",
+          "explanation": "Both ongoing actions happening 'right now' need '-ing' forms ('sitting' and 'listening') after 'are'.",
+          "commonMisconception": "Adding '-ing' or '-ed' to only one verb or forgetting to double the 't' in 'sitting'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u5",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u5-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Language Structures and Grammar",
+      "subStrandCode": "substrand-g3-kisw-u5",
+      "subStrand": "Ngeli za Nomino (A-WA na KI-VI)",
+      "learningOutcome": "Kutambua nomino zilizo katika ngeli ya A-WA na kutunga sentensi zenye upatanisho sahihi wa umoja (A-) na wingi (WA-).",
+      "title": "Ngeli za Nomino: A-WA na KI-VI",
+      "introduction": "Katika Kiswahili, majina ya vitu, watu, na wanyama hugawanywa katika makundi yanayoitwa ngeli. Kila ngeli ina viambishi vyake vya umoja na wingi katika sentensi. Leo tutajifunza ngeli ya A-WA na ngeli ya KI-VI.",
+      "explanation": "Ngeli ya A-WA hujumuisha majina ya viumbe wenye uhai kama watu, wanyama, ndege, na wadudu. Katika umoja kitenzi huchukua kiambishi a- (Mfano: Mtoto anasoma, Mbuzi anakula). Katika wingi kitenzi huchukua kiambishi wa- (Mfano: Watoto wanasoma, Mbuzi wanakula). Ngeli ya KI-VI hujumuisha majina ya vitu visivyo na uhai vinavyoanza kwa ki- au ch- katika umoja, na vi- au vy- katika wingi. Mfano: Kitabu kimepotea (umoja) na Vitabu vimepotea (wingi); Kiti kizuri (umoja) na Viti vizuri (wingi).",
+      "workedExamples": [
+        {
+          "problem": "Geuza sentensi hii kuwa katika wingi: 'Mwalimu anafundisha darasani.'",
+          "steps": [
+            "Tambua ngeli ya nomino 'Mwalimu': ni kiumbe hai, kwa hivyo imo katika ngeli ya A-WA.",
+            "Badilisha nomino kutoka umoja hadi wingi: 'Mwalimu' huwa 'Walimu'.",
+            "Badilisha kiambishi cha kitenzi kutoka a- kuwa wa-: 'anafundisha' huwa 'wanafundisha'."
+          ],
+          "answer": "Walimu wanafundisha darasani."
+        },
+        {
+          "problem": "Kamilisha upatanisho wa ngeli ya KI-VI katika umoja na wingi: 'Kikombe _____mevunjika' na 'Vikombe _____mevunjika'.",
+          "steps": [
+            "Tambua kuwa 'kikombe' na 'vikombe' vimo katika ngeli ya KI-VI.",
+            "Katika umoja tumia kiambishi ki-: 'Kikombe kimevunjika.'",
+            "Katika wingi tumia kiambishi vi-: 'Vikombe vimevunjika.'"
+          ],
+          "answer": "kimevunjika, vimevunjika"
+        }
+      ],
+      "kenyanContext": "Wanafunzi wa Kenya hutumia ngeli za A-WA na KI-VI kila siku wanapozungumza kuhusu walimu, ng'ombe shambani, na vifaa vya darasani kama vitabu na viti.",
+      "guidedPractice": {
+        "title": "Mchezo wa Kadi za Ngeli",
+        "instructions": "Katika jozi, chukueni kadi za nomino kama paka, mwanafunzi, kijiko, na kiatu. Tenganisheni kadi za ngeli ya A-WA na za KI-VI. Kisha kila mwanafunzi atunge sentensi moja fupi katika umoja na aigeuze katika wingi.",
+        "expectedOutcome": "Wanafunzi wanatofautisha nomino za A-WA na KI-VI na kutumia viambishi a-/wa- na ki-/vi- kwa usahihi."
+      },
+      "independentPractice": {
+        "title": "Zoezi la Upatanisho Daftari",
+        "instructions": "Andika sentensi nne katika daftari lako ukigeuza kutoka umoja kwenda wingi: (1) Mtoto anakunywa maziwa, (2) Samaki anaogelea majini, (3) Kiti kimepangwa vizuri, na (4) Kiatu changu ni kipya.",
+        "expectedOutcome": "Wanafunzi wanaandika kwa usahihi: Watoto wanakunywa, Samaki wanaogelea, Viti vimepangwa, na Viatu vyangu ni vipya."
+      },
+      "keyTakeaways": [
+        "Ngeli ya A-WA ni ya watu na wanyama; hutumia kiambishi a- kwa umoja na wa- kwa wingi.",
+        "Ngeli ya KI-VI ni ya vitu kama kitabu na kiti; hutumia ki- kwa umoja na vi- kwa wingi.",
+        "Upatanisho sahihi wa kisarufi hufanya sentensi ya Kiswahili isomeke vizuri na kueleweka."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u5-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Ni nomino ipi kati ya hizi imo katika ngeli ya A-WA?",
+          "options": [
+            "Ng'ombe",
+            "Kikapu",
+            "Kiti",
+            "Kitabu"
+          ],
+          "correctAnswer": "Ng'ombe",
+          "explanation": "Ng'ombe ni mnyama mwenye uhai, kwa hivyo umo katika ngeli ya A-WA.",
+          "commonMisconception": "Kudhani nomino zisizoanza kwa m- au wa- kama ng'ombe hazimo katika ngeli ya A-WA."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Chagua sentensi sahihi ya wingi kwa: 'Mtoto anacheza uwanjani.'",
+          "options": [
+            "Watoto wanacheza uwanjani.",
+            "Watoto anacheza uwanjani.",
+            "Mitoto vinacheza uwanjani.",
+            "Vitoto zinacheza uwanjani."
+          ],
+          "correctAnswer": "Watoto wanacheza uwanjani.",
+          "explanation": "Katika wingi wa ngeli ya A-WA, 'mtoto' huwa 'watoto' na kitenzi huchukua wa- ('wanacheza').",
+          "commonMisconception": "Kubadilisha nomino kuwa 'watoto' lakini kuacha kitenzi katika umoja 'anacheza'."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Nomino 'kijiko' katika wingi huwa 'vijiko' na imo katika ngeli ya KI-VI.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). 'Kijiko' huanza kwa ki- katika umoja na 'vijiko' huanza kwa vi- katika wingi (ngeli ya KI-VI).",
+          "commonMisconception": "Kuchanganya ngeli ya KI-VI na ngeli ya A-WA kwa sababu zote huchukua viambishi vifupi."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Jaza pengo kwa neno sahihi la kitenzi: Mbwa mkali _____bweka usiku kucha kulinda boma.",
+          "correctAnswer": "ana",
+          "explanation": "Mbwa ni mnyama mmoja katika ngeli ya A-WA, kwa hivyo kitenzi huanza na kiambishi a- na wakati wa sasa -na- ('anabweka').",
+          "commonMisconception": "Kutumia 'kina' au 'ina' kwa wanyama badala ya kiambishi cha A-WA ('ana')."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Andika wingi wa nomino 'kiatu' katika ngeli ya KI-VI.",
+          "correctAnswer": "viatu",
+          "explanation": "Nomino 'kiatu' hubadilisha kiambishi ki- kuwa vi- katika wingi, na kuwa 'viatu'.",
+          "commonMisconception": "Kuandika 'kiatu' vivyo hivyo katika wingi au kuandika 'machatu'."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Oanisha sentensi za umoja za ngeli ya A-WA na KI-VI (Mgeni amefika, Kiti kimevunjika, Ndege anaruka) na wingi wake.",
+          "matchingPairs": [
+            {
+              "left": "Mgeni amefika",
+              "right": "Wageni wamefika"
+            },
+            {
+              "left": "Kiti kimevunjika",
+              "right": "Viti vimevunjika"
+            },
+            {
+              "left": "Ndege anaruka",
+              "right": "Ndege wanaruka"
+            }
+          ],
+          "correctAnswer": "Mgeni amefika -> Wageni wamefika; Kiti kimevunjika -> Viti vimevunjika; Ndege anaruka -> Ndege wanaruka",
+          "explanation": "Mgeni/wageni na ndege hufuata A-WA (a-/wa-), ilhali kiti/viti hufuata KI-VI (ki-/vi-).",
+          "commonMisconception": "Kudhani neno 'ndege' hubadilika kuwa 'wandege' katika wingi."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Kamilisha sentensi hii kwa upatanisho sahihi wa ngeli ya KI-VI: 'Vitabu vyote _____pakiwa vizuri kabatini.'",
+          "options": [
+            "vimepakiwa",
+            "kimepakiwa",
+            "wamepakiwa",
+            "zimepakiwa"
+          ],
+          "correctAnswer": "vimepakiwa",
+          "explanation": "'Vitabu' vimo katika wingi wa ngeli ya KI-VI, hivyo huchukua kiambishi vi- ('vimepakiwa').",
+          "commonMisconception": "Kutumia 'zimepakiwa' au 'kimepakiwa' kwa nomino ya wingi 'vitabu'."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Kwa nini tunasema 'Mbuzi wengi wanakula majani' badala ya 'Mbuzi mengi zinakula majani'?",
+          "options": [
+            "Kwa sababu mbuzi ni wanyama walio katika ngeli ya A-WA",
+            "Kwa sababu mbuzi ni vitu visivyo na uhai katika ngeli ya KI-VI",
+            "Kwa sababu neno mbuzi huanza kwa herufi k katika wingi",
+            "Kwa sababu majani huchukua kiambishi wa- mwanzoni"
+          ],
+          "correctAnswer": "Kwa sababu mbuzi ni wanyama walio katika ngeli ya A-WA",
+          "explanation": "Wanyama wote kama mbuzi, ng'ombe, na samaki huingia katika ngeli ya A-WA, hivyo huchukua wa- katika wingi.",
+          "commonMisconception": "Kufikiria nomino isiyobadilika umbo kama 'mbuzi' haitumii kiambishi wa-."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Ni sentensi ipi ina upatanisho sahihi wa ngeli ya KI-VI katika wingi?",
+          "options": [
+            "Vikapu vikubwa vimejaa matunda matamu.",
+            "Vikapu kikubwa kimejaa matunda matamu.",
+            "Kikapu vikubwa vimejaa matunda matamu.",
+            "Vikapu wakubwa wamejaa matunda matamu."
+          ],
+          "correctAnswer": "Vikapu vikubwa vimejaa matunda matamu.",
+          "explanation": "Katika wingi wa KI-VI, nomino (vikapu), kivumishi (vikubwa), na kitenzi (vimejaa) vyote huchukua kiambishi vi-.",
+          "commonMisconception": "Kuchanganya ki- na vi- au kutumia wa- katika sentensi moja ya KI-VI."
+        },
+        {
+          "id": "exp-g3-kisw-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u5-01",
+          "prompt": "Mwenzako ameandika: 'Paka wawili inalala juu ya kiti vichafu.' Utamsaidiaje kurekebisha makosa mawili ya ngeli?",
+          "options": [
+            "Badilisha 'inalala' kuwa 'wanalala' na 'vichafu' kuwa 'kichafu'",
+            "Badilisha 'paka' kuwa 'vipaka' na 'kiti' kuwa 'miti'",
+            "Badilisha 'wawili' kuwa 'kiwili' na 'inalala' kuwa 'kinalala'",
+            "Acha 'inalala' vivyo hivyo na ubadilishe 'kiti' kuwa 'viti'"
+          ],
+          "correctAnswer": "Badilisha 'inalala' kuwa 'wanalala' na 'vichafu' kuwa 'kichafu'",
+          "explanation": "Paka wawili (A-WA wingi) huhitaji 'wanalala', na kiti kimoja (KI-VI umoja) huhitaji 'kichafu'.",
+          "commonMisconception": "Kusahau upatanisho wa viumbe hai katika wingi au kuchanganya umoja na wingi wa KI-VI."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u6",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u6-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Environment and Its Resources",
+      "subStrandCode": "substrand-g3-env-u6",
+      "subStrand": "Energy in the Environment: Light, Heat, and Sound",
+      "learningOutcome": "Identify natural and artificial sources of light and heat (Sun, fire, solar lamps, torches, stoves), describe their everyday uses, and apply precautions against eye glare and burns.",
+      "title": "Light, Heat, and Sound Energy Around Us",
+      "introduction": "Energy helps us see, stay warm, cook food, and hear sounds every day. Three important forms of energy in our environment are light, heat, and sound. Today we explore their sources, uses, and how to stay safe around them.",
+      "explanation": "Light helps us see objects clearly. The Sun is our main natural source of light and heat. Artificial sources of light include torches, solar lamps, candles, and electric bulbs. We also get heat from firewood fires, charcoal jikos, gas stoves, and electricity to cook food, boil water, and dry clothes. Never look straight at the bright Sun or welding sparks because glare harms your eyes, and keep away from open flames to avoid burns. Sound is made when objects vibrate. Pleasant sounds like songs and birds calm us, while loud noise from heavy traffic or loud speakers can hurt our ears.",
+      "workedExamples": [
+        {
+          "problem": "Sort these four items into natural or artificial sources of light: Sun, torch, stars, solar lamp.",
+          "steps": [
+            "Look for sources that exist in nature without people making them: Sun and stars.",
+            "Look for sources made by people: torch and solar lamp.",
+            "Write each group clearly."
+          ],
+          "answer": "Natural: Sun, stars. Artificial: torch, solar lamp."
+        },
+        {
+          "problem": "A pupil stands very close to a roaring wood fire and stares into a bright bulb. What two safety dangers should they avoid?",
+          "steps": [
+            "Standing too close to an open fire causes heat burns on the skin.",
+            "Staring directly into a very bright light causes eye glare damage.",
+            "State the safe rule for each danger."
+          ],
+          "answer": "Step back from the fire to avoid burns, and never stare at bright lights."
+        }
+      ],
+      "kenyanContext": "Across Kenya, families use sunshine to dry maize and clothes, solar lamps for evening homework, jikos for cooking ugali, and radios or drums for music and community news.",
+      "guidedPractice": {
+        "title": "Energy Sources and Safety Walk",
+        "instructions": "Walk quietly around the school compound with your teacher. Name one natural source of heat or light, one artificial source, one pleasant sound, and one loud noise. Share one safety rule for protecting your eyes, skin, and ears.",
+        "expectedOutcome": "Learners identify local energy sources accurately and state clear safety precautions."
+      },
+      "independentPractice": {
+        "title": "Home Energy and Ear-Safety Chart",
+        "instructions": "Draw a neat two-column table in your book. On the left, list three sources of light or heat found at home and one use for each. On the right, write one rule to keep safe from burns, eye glare, or loud noise.",
+        "expectedOutcome": "Learners connect everyday household energy sources to practical uses and safety habits."
+      },
+      "keyTakeaways": [
+        "The Sun is a natural source of light and heat, while torches, solar lamps, and stoves are artificial sources.",
+        "Light helps us see, heat cooks food and dries items, and sound helps us communicate.",
+        "Protect eyes from bright glare, skin from burns, and ears from loud harmful noise."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u6-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "Which of these is the main natural source of both light and heat on Earth?",
+          "options": [
+            "The Sun",
+            "A torch",
+            "A gas stove",
+            "A solar lamp"
+          ],
+          "correctAnswer": "The Sun",
+          "explanation": "The Sun is a natural source in the sky that gives the Earth both light and warmth every day.",
+          "commonMisconception": "Confusing a solar lamp (made by people) with the natural Sun."
+        },
+        {
+          "id": "exp-g3-env-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "Which everyday activity uses heat energy from a charcoal jiko or stove?",
+          "options": [
+            "Cooking food and boiling water",
+            "Reading a storybook at noon",
+            "Listening to birds in the trees",
+            "Sharpening a wooden pencil"
+          ],
+          "correctAnswer": "Cooking food and boiling water",
+          "explanation": "Jikos and stoves produce heat energy used to cook meals and boil water safely.",
+          "commonMisconception": "Mixing up heat uses like cooking with light uses like reading."
+        },
+        {
+          "id": "exp-g3-env-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "True or False: Looking directly at the bright midday Sun can harm your eyes.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Strong glare from the Sun can damage the delicate inside parts of the eyes.",
+          "commonMisconception": "Believing the eyes are strong enough to stare straight at the Sun without harm."
+        },
+        {
+          "id": "exp-g3-env-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "Fill in the blank: Sources of light made by people, such as torches and electric bulbs, are called _____ sources of light.",
+          "correctAnswer": "artificial",
+          "explanation": "Artificial sources are human-made tools like torches, candles, and solar lamps, unlike natural sources.",
+          "commonMisconception": "Calling human-made lamps natural sources because they give light."
+        },
+        {
+          "id": "exp-g3-env-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "Name one common artificial source of light powered by batteries that learners carry when walking outside at night.",
+          "correctAnswer": "torch",
+          "explanation": "A torch is a portable, battery-powered artificial source of light used in the dark.",
+          "commonMisconception": "Naming the moon or stars, which are natural sources in the night sky."
+        },
+        {
+          "id": "exp-g3-env-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "Connect three types of environmental energy (Sunlight, Charcoal jiko heat, Loud lorry horn) to their everyday effect.",
+          "matchingPairs": [
+            {
+              "left": "Sunlight",
+              "right": "Dries washed clothes"
+            },
+            {
+              "left": "Charcoal jiko heat",
+              "right": "Cooks family meals"
+            },
+            {
+              "left": "Loud lorry horn",
+              "right": "Noise that hurts ears"
+            }
+          ],
+          "correctAnswer": "Sunlight -> Dries washed clothes; Charcoal jiko heat -> Cooks family meals; Loud lorry horn -> Noise that hurts ears",
+          "explanation": "Sunlight warms and dries clothes, jiko heat cooks food, and a loud horn creates harmful noise.",
+          "commonMisconception": "Treating all loud sounds as harmless or mixing up light and sound effects."
+        },
+        {
+          "id": "exp-g3-env-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "A family wants clean, bright light inside their house at night without smoky paraffin fumes. Which choice is best?",
+          "options": [
+            "Use a charged solar lamp",
+            "Burn dry plastic bottles indoors",
+            "Sit right next to an open bonfire",
+            "Wait until morning to see anything"
+          ],
+          "correctAnswer": "Use a charged solar lamp",
+          "explanation": "A solar lamp uses stored solar energy to give bright, smoke-free light safely indoors.",
+          "commonMisconception": "Thinking smoky flames or burning plastic are safe indoor lighting choices."
+        },
+        {
+          "id": "exp-g3-env-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "Why should a learner wear protective goggles or look away when a metal fundi is welding nearby?",
+          "options": [
+            "Bright welding sparks create strong glare that can injure the eyes",
+            "Welding sparks make loud music that hurts the feet",
+            "Looking at welding turns a metal gate into soft clay",
+            "The sparks cool down the room and cause colds"
+          ],
+          "correctAnswer": "Bright welding sparks create strong glare that can injure the eyes",
+          "explanation": "Welding produces intense light glare and flying hot sparks that can badly harm unprotected eyes.",
+          "commonMisconception": "Thinking bright artificial sparks are harmless to watch without eye protection."
+        },
+        {
+          "id": "exp-g3-env-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "How is a pleasant sound like a school choir song different from harmful noise like a grinding mill next door?",
+          "options": [
+            "A choir song is soft and soothing, while a grinding mill is harsh and can damage hearing",
+            "A choir song uses heat energy, while a grinding mill uses sunlight",
+            "A choir song cannot be heard by ears, while a mill makes no vibration",
+            "A grinding mill helps learners sleep calmly in the classroom"
+          ],
+          "correctAnswer": "A choir song is soft and soothing, while a grinding mill is harsh and can damage hearing",
+          "explanation": "Pleasant sounds are gentle and clear, whereas very loud, harsh noise strains and harms our ears over time.",
+          "commonMisconception": "Believing only physical hits can hurt ears and that loud noise is harmless."
+        },
+        {
+          "id": "exp-g3-env-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u6-01",
+          "prompt": "Little Kiprop reaches toward a hot sufuria sitting on a lit stove in the kitchen. What is the safest action to prevent a burn?",
+          "options": [
+            "Guide Kiprop away and use thick pot holders to move hot sufurias",
+            "Tell Kiprop to touch the lid quickly with bare wet hands",
+            "Pour cold water into the hot cooking oil on the stove",
+            "Leave Kiprop alone near the stove until the fire goes out"
+          ],
+          "correctAnswer": "Guide Kiprop away and use thick pot holders to move hot sufurias",
+          "explanation": "Keeping young children away from hot stoves and using thick pot holders prevents painful heat burns.",
+          "commonMisconception": "Touching hot metal pots with bare hands or pouring water on hot oil."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-cr-u4",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u4-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g3-cr-u4",
+      "subStrand": "Modeling and Pottery",
+      "learningOutcome": "Knead and wedge moist clay to remove air pockets, and mold functional hollow pots using pinch and coil methods.",
+      "title": "Preparing Clay, Modeling, and Pottery",
+      "introduction": "Pottery is the art of shaping moist clay into useful bowls, water pots, and small animal models. Before shaping clay, we prepare it carefully so it stays smooth and strong. Today we learn kneading, pinch pots, coil pots, and decorating clay.",
+      "explanation": "Good clay should be moist, smooth, and free of pebbles or twigs. First, we knead and wedge the clay by pressing and folding it on a flat board to push out trapped air pockets. If air stays inside, the pot can crack or burst when drying or firing. We shape hollow pots using two main methods. In the pinch method, you roll a smooth ball, press your thumb into the middle, and gently pinch the walls upward. In the coil method, you roll long clay snakes called coils and stack them in rings, smoothing the joins inside. We can also sculpt simple animal figures and carve neat incised patterns with a stick.",
+      "workedExamples": [
+        {
+          "problem": "How do you shape a small hollow bowl using the pinch pot method?",
+          "steps": [
+            "Roll a well-kneaded lump of moist clay into a smooth round ball.",
+            "Press one thumb slowly into the centre without poking through the bottom.",
+            "Turn the ball slowly while pinching gently between thumb and fingers to widen the hollow walls evenly."
+          ],
+          "answer": "Press a thumb into a clay ball and pinch evenly around while turning."
+        },
+        {
+          "problem": "Why must a potter smooth the seams between clay coils on the inside of a pot?",
+          "steps": [
+            "Stacked coils rest one on top of another with small lines between them.",
+            "Use your finger or a smooth stick to blend the clay across each join.",
+            "Smooth joins lock the coils tightly so the dried pot will not crack or leak."
+          ],
+          "answer": "Smoothing joins locks the coils together so the pot does not crack."
+        }
+      ],
+      "kenyanContext": "Kenyan potters in places like Kakamega, Kisumu, and Ukambani shape traditional clay pots (nyungu) to keep drinking water cool and cook hearty stews.",
+      "guidedPractice": {
+        "title": "Clay Wedging and Pinch Bowl Workshop",
+        "instructions": "Take a fist-sized piece of moist clay, pick out any tiny stones, and knead it firmly for three minutes to remove air bubbles. Roll it into a ball and shape a small pinch bowl with even walls. Use a blunt twig to draw simple zigzag lines around the rim.",
+        "expectedOutcome": "Learners produce a smooth, crack-free pinch bowl with neat incised patterns."
+      },
+      "independentPractice": {
+        "title": "Coil Pot or Animal Figurine Project",
+        "instructions": "Roll three even clay coils on a flat surface and stack them on a flat circular clay base to make a mini coil pot, smoothing every join. Alternatively, model a small clay cow or bird and place your finished piece in the shade to dry slowly.",
+        "expectedOutcome": "Learners join clay parts firmly and dry their artwork slowly in the shade to prevent cracking."
+      },
+      "keyTakeaways": [
+        "Kneading and wedging moist clay removes trapped air pockets and makes it smooth.",
+        "Pinch pots start from a clay ball, while coil pots stack rolled clay snakes onto a flat base.",
+        "Dry clay pots slowly in the shade and decorate them with neat incised patterns using a stick."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u4-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Why do potters knead and wedge moist clay before shaping a pot?",
+          "options": [
+            "To remove trapped air pockets and make the clay smooth",
+            "To turn the moist clay into dry dusty sand",
+            "To add small pebbles and dry twigs inside the clay",
+            "To paint the outside of the pot bright green"
+          ],
+          "correctAnswer": "To remove trapped air pockets and make the clay smooth",
+          "explanation": "Kneading and wedging press out air bubbles so the clay becomes smooth and does not crack later.",
+          "commonMisconception": "Thinking air bubbles inside clay help a pot stay stronger."
+        },
+        {
+          "id": "exp-g3-cr-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Which pottery technique uses long rolled clay ropes stacked in rings on a flat base?",
+          "options": [
+            "Coil method",
+            "Weaving method",
+            "Folding method",
+            "Painting method"
+          ],
+          "correctAnswer": "Coil method",
+          "explanation": "In the coil method, learners roll long clay coils and stack them round and round to build pot walls.",
+          "commonMisconception": "Confusing coiled clay ropes with paper folding or basket weaving."
+        },
+        {
+          "id": "exp-g3-cr-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "True or False: To start a pinch pot, you roll moist clay into a ball and press your thumb into the middle.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Pressing your thumb into the clay ball creates the hollow space, which you then pinch evenly outward.",
+          "commonMisconception": "Trying to make a pinch pot by stacking flat paper strips instead of pinching a clay ball."
+        },
+        {
+          "id": "exp-g3-cr-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Fill in the blank: Using a sharp stick or twig to carve patterns into soft damp clay is called _____ decoration.",
+          "correctAnswer": "incised",
+          "explanation": "Incised decoration means gently scratching or carving lines and dots into soft clay before it dries.",
+          "commonMisconception": "Calling carved clay lines 'painted' or 'woven' decoration."
+        },
+        {
+          "id": "exp-g3-cr-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Where should you place a newly modeled wet clay pot so it dries slowly without cracking—in direct hot sun or in the shade?",
+          "correctAnswer": "in the shade",
+          "explanation": "Drying clay slowly in the shade lets moisture leave evenly, stopping cracks from forming.",
+          "commonMisconception": "Putting wet clay under fierce midday sunshine thinking faster drying is better."
+        },
+        {
+          "id": "exp-g3-cr-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Pair each Grade 3 pottery step (Wedging clay, Pinching walls, Incising patterns) with its purpose in clay work.",
+          "matchingPairs": [
+            {
+              "left": "Wedging clay",
+              "right": "Pushes out trapped air"
+            },
+            {
+              "left": "Pinching walls",
+              "right": "Shapes a hollow bowl"
+            },
+            {
+              "left": "Incising patterns",
+              "right": "Carves neat rim designs"
+            }
+          ],
+          "correctAnswer": "Wedging clay -> Pushes out trapped air; Pinching walls -> Shapes a hollow bowl; Incising patterns -> Carves neat rim designs",
+          "explanation": "Wedging removes air bubbles, pinching forms the hollow bowl, and incising adds carved surface patterns.",
+          "commonMisconception": "Mixing up clay preparation (wedging) with surface decoration (incising)."
+        },
+        {
+          "id": "exp-g3-cr-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "While kneading clay, Otieno feels hard little pebbles and bits of dry grass inside it. What should he do before modeling?",
+          "options": [
+            "Pick out the pebbles and grass so the clay stays smooth",
+            "Push the pebbles deeper inside the middle of the ball",
+            "Pour cooking oil over the pebbles to soften them",
+            "Throw away all the moist clay and draw with chalk"
+          ],
+          "correctAnswer": "Pick out the pebbles and grass so the clay stays smooth",
+          "explanation": "Removing pebbles and plant bits keeps the clay walls smooth and prevents holes or cracks as it dries.",
+          "commonMisconception": "Leaving stones inside clay, which causes weak spots and breaks."
+        },
+        {
+          "id": "exp-g3-cr-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Why must you keep the bottom and sides of a pinch pot almost the same thickness while shaping it?",
+          "options": [
+            "So the whole pot dries evenly without weak thin spots or cracks",
+            "So the pot becomes heavier on one side and tips over",
+            "So the clay dries into bright blue beads on top",
+            "So water leaks quickly through the bottom of the bowl"
+          ],
+          "correctAnswer": "So the whole pot dries evenly without weak thin spots or cracks",
+          "explanation": "Even wall thickness lets the clay dry at the same speed everywhere, making the finished pot strong.",
+          "commonMisconception": "Leaving a thick heavy base and paper-thin rim that tears easily."
+        },
+        {
+          "id": "exp-g3-cr-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Amina built a coil pot, but when it dried, the top two coils fell off in whole rings. What step did she skip?",
+          "options": [
+            "Smoothing and blending the joins between the coils inside and out",
+            "Leaving the pot out in heavy rain overnight",
+            "Rolling the coils out of dry white chalk instead of clay",
+            "Carving deep holes right through the bottom base"
+          ],
+          "correctAnswer": "Smoothing and blending the joins between the coils inside and out",
+          "explanation": "Coils only stay joined after drying when the potter presses and smooths each layer into the one below it.",
+          "commonMisconception": "Simply laying clay coils on top of each other without blending the seams."
+        },
+        {
+          "id": "exp-g3-cr-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u4-01",
+          "prompt": "Baraka wants to sculpt a small clay cow, but the clay is too dry and cracks whenever he bends the legs. How can he fix the clay?",
+          "options": [
+            "Sprinkle a little clean water and knead the clay until it is soft and moist",
+            "Bake the dry clay over a hot charcoal jiko before shaping the legs",
+            "Pound the dry clay with an iron hammer on the stone floor",
+            "Glue dry pieces of sand onto the cow with chalk dust"
+          ],
+          "correctAnswer": "Sprinkle a little clean water and knead the clay until it is soft and moist",
+          "explanation": "Adding a small amount of water and kneading restores moisture so the clay bends smoothly without cracking.",
+          "commonMisconception": "Forcing dry cracking clay into shapes or heating it before molding."
+        }
+      ]
+    }
+  ]
+}

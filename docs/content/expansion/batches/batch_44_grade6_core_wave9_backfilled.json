@@ -1,0 +1,1139 @@
+{
+  "batchId": "batch-44-grade6-core-wave9-backfilled",
+  "batchTitle": "Wave 9 Batch 44 — Grade 6 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T12:05:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u9",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u9",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement, Travel and Financial Literacy",
+      "subStrandCode": "substrand-g6-math-u9",
+      "subStrand": "Financial Literacy, Bills, Profit & Loss, Simple Interest & Postal Rates",
+      "learningOutcome": "Prepare and audit household and school shopping bills, compute profit, loss, and percentage profit or loss, calculate simple interest and total amount using I = (P × R × T) ÷ 100, and determine Posta Kenya parcel postage charges.",
+      "title": "Financial Literacy, Bills, Profit & Loss, Simple Interest & Postal Rates",
+      "introduction": "Whether you are checking a receipt at a local duka in Kisumu, helping your parents compare savings at a county SACCO, or weighing a parcel at a Posta Kenya branch in Nakuru, everyday life depends on sound consumer arithmetic. Knowing how to verify bills, spot profit or loss, calculate simple interest, and estimate postal fees helps you make wise financial choices. In this lesson, you will master bills, profit and loss, simple interest, and postal rates.",
+      "explanation": "A shopping bill lists each item, its quantity, its unit price, and the line total (Quantity × Unit Price). Adding all line totals gives the total bill, and subtracting that total from the cash paid gives the balance or change. In trade, the Buying Price (BP) is what a trader pays for an item, while the Selling Price (SP) is what the customer pays. When SP is greater than BP, the trader makes a Profit: Profit = SP - BP. When BP is greater than SP, the trader incurs a Loss: Loss = BP - SP. To compare earnings fairly across items of different prices, we compute Percentage Profit = (Profit ÷ BP) × 100% or Percentage Loss = (Loss ÷ BP) × 100%. Always divide by the Buying Price (cost price), never the Selling Price. When money is saved in a bank or SACCO or borrowed for a fixed period, it earns or attracts Simple Interest (I). The formula is I = (P × R × T) ÷ 100, where P is the Principal (starting amount), R is the annual percentage Rate (% p.a.), and T is the Time in years. The Total Amount (A) accumulated at the end of the period is A = P + I. Finally, postal services such as Posta Kenya charge parcel fees by weight bands: a fixed base charge covers the initial weight (for example, the first 500 g), and an additional fee is charged for every extra weight step (such as each extra 250 g or part thereof). Subtract the base weight first, divide the remaining weight by the step size, multiply by the extra fee, and add the base charge.",
+      "workedExamples": [
+        {
+          "problem": "A trader in Eldoret buys a crate of mangoes for KES 400 and sells all the mangoes for KES 500. Find the profit and the percentage profit.",
+          "steps": [
+            "Identify Buying Price (BP) = KES 400 and Selling Price (SP) = KES 500.",
+            "Calculate Profit: SP - BP = 500 - 400 = KES 100.",
+            "Calculate Percentage Profit: (Profit ÷ BP) × 100% = (100 ÷ 400) × 100% = 25%."
+          ],
+          "answer": "Profit = KES 100; Percentage Profit = 25%"
+        },
+        {
+          "problem": "Wambui deposits KES 3,000 in a school savings SACCO that pays 6% simple interest per annum. What total amount will be in her account after 2 years?",
+          "steps": [
+            "Identify P = KES 3,000, R = 6% p.a., and T = 2 years.",
+            "Compute Simple Interest: I = (3,000 × 6 × 2) ÷ 100 = 36,000 ÷ 100 = KES 360.",
+            "Add interest to the principal to get the Total Amount: A = 3,000 + 360 = KES 3,360."
+          ],
+          "answer": "KES 3,360"
+        }
+      ],
+      "kenyanContext": "Across Kenya, families audit M-Pesa till receipts and supermarket bills daily, cooperative SACCOs calculate annual simple interest on member deposits, and Posta Kenya publishes weight-banded domestic and regional parcel tariffs based on grams and kilograms.",
+      "guidedPractice": {
+        "title": "Duka Receipt Audit & SACCO Interest Workshop",
+        "instructions": "In pairs, prepare an itemised bill for 3 kg of sugar at KES 180 per kg, 2 litres of milk at KES 130 per litre, and 1 loaf of bread at KES 150. Then compute the simple interest earned on KES 5,000 at 6% per annum for 2 years.",
+        "expectedOutcome": "Learners calculate line totals (KES 540, KES 260, KES 150) summing to KES 950, and compute simple interest of KES 600."
+      },
+      "independentPractice": {
+        "title": "Consumer Arithmetic & Postal Tariff Exercise",
+        "instructions": "Solve on your own: (a) A book bought at KES 900 is sold for KES 780; find the loss. (b) Posta charges KES 180 for the first 500 g plus KES 60 for every extra 250 g; find the cost of sending a 1,500 g parcel.",
+        "expectedOutcome": "Learners correctly determine a loss of KES 120 and a parcel charge of KES 420 (4 extra 250 g steps)."
+      },
+      "keyTakeaways": [
+        "Profit = Selling Price - Buying Price (when SP > BP); Loss = Buying Price - Selling Price (when BP > SP); Percentage Profit = (Profit ÷ BP) × 100%.",
+        "Simple Interest I = (P × R × T) ÷ 100, and the Total Amount after T years is A = P + I.",
+        "For bills and postal tariffs, compute each item or extra weight step carefully before summing to find the total cost or change."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u9",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U9-LO1",
+          "prompt": "Mama Njoki bought a thermos flask at wholesale for KES 650 and sold it in her shop in Thika for KES 800. How much profit did she make?",
+          "options": [
+            "KES 150",
+            "KES 250",
+            "KES 130",
+            "KES 1,450"
+          ],
+          "correctAnswer": "KES 150",
+          "explanation": "Profit = Selling Price - Buying Price = KES 800 - KES 650 = KES 150.",
+          "commonMisconception": "Adding the buying and selling prices together or mis-subtracting the tens place to get KES 250."
+        },
+        {
+          "id": "exp-g6-math-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U9-LO1",
+          "prompt": "A hardware vendor in Nyeri bought a jembe for KES 900 but later sold it during a clearance sale for KES 780. Calculate the vendor's loss.",
+          "options": [
+            "KES 120",
+            "KES 220",
+            "KES 180",
+            "KES 80"
+          ],
+          "correctAnswer": "KES 120",
+          "explanation": "Loss = Buying Price - Selling Price = KES 900 - KES 780 = KES 120.",
+          "commonMisconception": "Subtracting 80 from 100 incorrectly without regrouping from 900, leading to KES 220."
+        },
+        {
+          "id": "exp-g6-math-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U9-LO2",
+          "prompt": "True or False: Simple Interest is computed using the formula (Principal × Rate × Time) ÷ 100.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Simple Interest I = (P × R × T) ÷ 100, where P is principal, R is annual rate in percent, and T is time in years.",
+          "commonMisconception": "Forgetting to divide by 100 when the interest rate R is already written as a whole percentage number."
+        },
+        {
+          "id": "exp-g6-math-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U9-LO2",
+          "prompt": "Omondi deposited KES 5,000 in a county SACCO earning simple interest at 6% per annum for 2 years. The simple interest earned is ____ (write as KES ...).",
+          "correctAnswer": "KES 600",
+          "explanation": "Simple Interest = (5,000 × 6 × 2) ÷ 100 = 60,000 ÷ 100 = KES 600.",
+          "commonMisconception": "Calculating interest for 1 year only (KES 300) instead of multiplying by 2 years."
+        },
+        {
+          "id": "exp-g6-math-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U9-LO3",
+          "prompt": "A family's grocery bill at a Kisii market includes 3 kg of sugar at KES 180 per kg, 2 litres of milk at KES 130 per litre, and 1 loaf of bread at KES 150. Calculate the total bill (write as KES ...).",
+          "correctAnswer": "KES 950",
+          "explanation": "Sugar: 3 × 180 = KES 540; Milk: 2 × 130 = KES 260; Bread: 1 × 150 = KES 150. Total = 540 + 260 + 150 = KES 950.",
+          "commonMisconception": "Adding only the unit prices (180 + 130 + 150 = KES 460) instead of multiplying each item by its quantity."
+        },
+        {
+          "id": "exp-g6-math-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U9-LO1",
+          "prompt": "Match each financial literacy term (Profit, Loss, and Simple Interest) to its correct mathematical formula.",
+          "matchingPairs": [
+            {
+              "left": "Profit",
+              "right": "Selling Price - Buying Price"
+            },
+            {
+              "left": "Loss",
+              "right": "Buying Price - Selling Price"
+            },
+            {
+              "left": "Simple Interest",
+              "right": "(P × R × T) ÷ 100"
+            }
+          ],
+          "correctAnswer": "Profit -> Selling Price - Buying Price; Loss -> Buying Price - Selling Price; Simple Interest -> (P × R × T) ÷ 100",
+          "explanation": "Profit subtracts buying price from a higher selling price, loss subtracts selling price from a higher buying price, and simple interest multiplies P, R, and T then divides by 100.",
+          "commonMisconception": "Reversing Selling Price and Buying Price in the formulas for Profit and Loss."
+        },
+        {
+          "id": "exp-g6-math-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U9-LO1",
+          "prompt": "A stationery dealer bought a box of geometry sets for KES 400 and sold it for KES 500. What percentage profit did the dealer earn?",
+          "options": [
+            "25%",
+            "20%",
+            "15%",
+            "100%"
+          ],
+          "correctAnswer": "25%",
+          "explanation": "Profit = 500 - 400 = KES 100. Percentage Profit = (100 ÷ 400) × 100% = 25%.",
+          "commonMisconception": "Dividing the profit by the selling price (100 ÷ 500 = 20%) instead of dividing by the buying price."
+        },
+        {
+          "id": "exp-g6-math-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U9-LO2",
+          "prompt": "Achieng saved KES 3,000 in a youth cooperative account that pays 6% simple interest per annum. What total amount will she have in her account after 2 years?",
+          "options": [
+            "KES 3,360",
+            "KES 3,180",
+            "KES 3,600",
+            "KES 360"
+          ],
+          "correctAnswer": "KES 3,360",
+          "explanation": "Interest = (3,000 × 6 × 2) ÷ 100 = KES 360. Total Amount = Principal + Interest = 3,000 + 360 = KES 3,360.",
+          "commonMisconception": "Reporting only the interest earned (KES 360) instead of adding it to the principal to find the total amount."
+        },
+        {
+          "id": "exp-g6-math-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U9-LO4",
+          "prompt": "At a Posta Kenya counter, sending a domestic parcel costs KES 180 for the first 500 g and KES 60 for each additional 250 g. How much will it cost to post a 1,500 g parcel of textbooks?",
+          "options": [
+            "KES 420",
+            "KES 360",
+            "KES 480",
+            "KES 240"
+          ],
+          "correctAnswer": "KES 420",
+          "explanation": "Subtract the first 500 g: 1,500 - 500 = 1,000 g remaining. Number of extra 250 g steps = 1,000 ÷ 250 = 4 steps. Extra cost = 4 × 60 = KES 240. Total postage = 180 + 240 = KES 420.",
+          "commonMisconception": "Dividing the entire 1,500 g by 250 g without subtracting the initial 500 g covered by the KES 180 base rate."
+        },
+        {
+          "id": "exp-g6-math-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U9-LO3",
+          "prompt": "Kamau goes to a bookshop in Machakos with a KES 2,000 note. He buys 4 notebooks at KES 125 each, 2 geometry sets at KES 275 each, and 1 school bag at KES 400. How much change should the cashier give him?",
+          "options": [
+            "KES 550",
+            "KES 1,450",
+            "KES 650",
+            "KES 450"
+          ],
+          "correctAnswer": "KES 550",
+          "explanation": "Notebooks: 4 × 125 = KES 500; Geometry sets: 2 × 275 = KES 550; Bag = KES 400. Total bill = 500 + 550 + 400 = KES 1,450. Change = 2,000 - 1,450 = KES 550.",
+          "commonMisconception": "Giving the total bill (KES 1,450) as the answer instead of subtracting it from KES 2,000 to find the change."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u8",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u8",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g6-eng-u8",
+      "subStrand": "Governance, Child Rights (Kenyan Constitution 2010) & Reported Speech",
+      "learningOutcome": "Explain key principles of democratic governance, devolution, Chapter Six integrity, and children's rights under Article 53 of the Constitution of Kenya 2010, punctuate direct speech accurately, and convert direct speech into indirect (reported) speech with proper backshifting and pronoun changes.",
+      "title": "Governance, Child Rights (Kenyan Constitution 2010) & Reported Speech",
+      "introduction": "In Kenyan schools, children's governments, civic clubs, and local barazas regularly discuss how leaders serve citizens and how the Constitution of Kenya 2010 protects every child. When journalists or club secretaries write minutes about what a chief, MCA, or child rights officer said, they convert spoken words into Reported Speech. In this lesson, you will explore governance and Article 53 child rights while mastering direct and indirect speech.",
+      "explanation": "Good governance means managing public affairs transparently, fairly, and accountably. Under the Constitution of Kenya 2010, power is shared between the national government and 47 county governments through devolution, bringing services such as early childhood education, county health clinics, and feeder roads closer to communities. Chapter Six of the Constitution sets strict standards of Leadership and Integrity, requiring public officers to serve with honesty, objectivity, and accountability without misusing public funds. Crucially, Article 53 of the Bill of Rights guarantees every child specific fundamental rights: (1) a name and nationality from birth, (2) free and compulsory basic education, (3) basic nutrition, shelter, and healthcare, (4) protection from abuse, neglect, harmful cultural practices, all forms of violence, inhuman treatment, and hazardous or exploitative labour, and (5) parental care and protection. When recording speeches on these civic topics, English uses two forms. Direct Speech quotes the speaker's exact words inside quotation marks, separated from the reporting clause by a comma, with the closing punctuation inside the final quotation mark: The headteacher said, \"Every child has a right to free basic education.\" Indirect (Reported) Speech summarizes what was said without quotation marks, usually introduced by 'that'. When the reporting verb is in the past tense (e.g., said, announced, explained), four adjustments take place: (a) Verb tense backshifts one step into the past (Present Simple -> Past Simple, e.g., 'need' becomes 'needed'; Present Continuous 'are building' -> 'were building'; 'will' -> 'would'; 'can' -> 'could'; Past Simple -> Past Perfect 'had + past participle'). (b) Pronouns shift to match the reporter's perspective ('I' -> 'he/she', 'we' -> 'they', 'my' -> 'his/her'). (c) Time and place words shift ('today' -> 'that day', 'tomorrow' -> 'the next day', 'yesterday' -> 'the previous day', 'here' -> 'there', 'now' -> 'then', 'this' -> 'that').",
+      "workedExamples": [
+        {
+          "problem": "Convert this direct statement about Article 53 into Indirect (Reported) Speech: The Children's Officer said, \"We will inspect this school tomorrow to protect learners here.\"",
+          "steps": [
+            "Remove the comma and quotation marks, and add the conjunction 'that' after 'said'.",
+            "Shift pronouns and modal verbs: 'We' becomes 'they', and 'will inspect' backshifts to 'would inspect'.",
+            "Adjust determiners and time/place adverbs: 'this school' becomes 'that school', 'tomorrow' becomes 'the next day', and 'here' becomes 'there'."
+          ],
+          "answer": "The Children's Officer said that they would inspect that school the next day to protect learners there."
+        },
+        {
+          "problem": "Punctuate this spoken sentence in correct Direct Speech: the county governor announced devolution brings clean water to our villages",
+          "steps": [
+            "Capitalize the start of the reporting clause and place a comma after 'announced'.",
+            "Enclose the exact spoken words in quotation marks and capitalize the first word inside the quotes ('Devolution').",
+            "Place the full stop inside the closing quotation mark."
+          ],
+          "answer": "The County Governor announced, \"Devolution brings clean water to our villages.\""
+        }
+      ],
+      "kenyanContext": "Under the Constitution of Kenya 2010, Article 53 empowers schools, chiefs, and the National Council for Children's Services to uphold child rights, while county assemblies and public participation barazas rely on accurate minutes written in reported speech.",
+      "guidedPractice": {
+        "title": "Baraza Minutes & Reported Speech Converter",
+        "instructions": "In pairs, read three direct quotes from a mock school baraza about Chapter Six integrity and Article 53 rights. Rewrite each quote in Reported Speech, checking verb backshifting, pronoun shifts, and time/place words.",
+        "expectedOutcome": "Learners accurately remove quotation marks, apply tense backshifting, and adjust words like 'today', 'tomorrow', and 'here'."
+      },
+      "independentPractice": {
+        "title": "Child Rights Advocacy Report",
+        "instructions": "Write a short two-sentence direct quote from a Grade 6 child rights ambassador about free basic education and protection from child labour, then convert your quote into Indirect Speech.",
+        "expectedOutcome": "Learners produce properly punctuated direct speech and an accurate indirect speech transformation."
+      },
+      "keyTakeaways": [
+        "Devolution shares power between national and 47 county governments, while Chapter Six demands honesty and integrity from public leaders.",
+        "Article 53 of the Constitution of Kenya 2010 guarantees every child a name and nationality, free and compulsory basic education, nutrition, shelter, healthcare, and protection from abuse or exploitative labour.",
+        "Converting Direct Speech to Reported Speech removes quotation marks and shifts verb tenses backwards, pronouns, and time/place expressions (today -> that day, tomorrow -> the next day, here -> there)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u8",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U8-LO1",
+          "prompt": "Which article of the Constitution of Kenya 2010 specifically guarantees every child's rights, including free and compulsory basic education and protection from exploitative labour?",
+          "options": [
+            "Article 53",
+            "Article 10",
+            "Article 260",
+            "Article 95"
+          ],
+          "correctAnswer": "Article 53",
+          "explanation": "Article 53 in Chapter Four (the Bill of Rights) of the Constitution of Kenya 2010 sets out the specific fundamental rights of every child.",
+          "commonMisconception": "Confusing Article 53 (Children) with Article 10 (National Values and Principles of Governance)."
+        },
+        {
+          "id": "exp-g6-eng-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U8-LO2",
+          "prompt": "Which sentence punctuates Direct Speech correctly?",
+          "options": [
+            "The chief said, \"All children must attend school regularly.\"",
+            "The chief said \"All children must attend school regularly\".",
+            "The chief said, All children must attend school regularly.",
+            "\"The chief said,\" All children must attend school regularly."
+          ],
+          "correctAnswer": "The chief said, \"All children must attend school regularly.\"",
+          "explanation": "Direct speech places a comma after the reporting verb, encloses only the spoken words in quotation marks, capitalizes the first quoted word, and puts the final period inside the closing quotation mark.",
+          "commonMisconception": "Omitting the comma after the reporting verb or placing quotation marks around the speaker's tag."
+        },
+        {
+          "id": "exp-g6-eng-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U8-LO1",
+          "prompt": "True or False: Under Chapter Six of the Constitution of Kenya 2010, public officers must practise honesty, accountability, and selfless service without misusing public office.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Chapter Six (Leadership and Integrity) obliges state and public officers to demonstrate integrity, transparency, and respect for citizens.",
+          "commonMisconception": "Assuming Chapter Six applies only to members of Parliament rather than all public officers."
+        },
+        {
+          "id": "exp-g6-eng-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U8-LO3",
+          "prompt": "Complete the Indirect Speech sentence: Asha said, \"I am reading the Constitution today.\" -> Asha said that she ____ reading the Constitution that day.",
+          "correctAnswer": "was",
+          "explanation": "In reported speech after a past reporting verb ('said'), Present Continuous ('am reading') backshifts to Past Continuous ('was reading').",
+          "commonMisconception": "Leaving the auxiliary verb in the present tense ('is') after shifting 'I' to 'she'."
+        },
+        {
+          "id": "exp-g6-eng-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U8-LO3",
+          "prompt": "When converting Direct Speech into Indirect Speech with a past reporting verb, what two-word phrase replaces the time adverb 'tomorrow'?",
+          "correctAnswer": "the next day",
+          "explanation": "'Tomorrow' shifts to 'the next day' (or 'the following day') in indirect speech because the original speaker's reference point has moved into the past.",
+          "commonMisconception": "Keeping 'tomorrow' unchanged or replacing it with 'yesterday'."
+        },
+        {
+          "id": "exp-g6-eng-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U8-LO3",
+          "prompt": "Match each Direct Speech expression (today, here, and will protect) with its correct Reported Speech transformation.",
+          "matchingPairs": [
+            {
+              "left": "today",
+              "right": "that day"
+            },
+            {
+              "left": "here",
+              "right": "there"
+            },
+            {
+              "left": "will protect",
+              "right": "would protect"
+            }
+          ],
+          "correctAnswer": "today -> that day; here -> there; will protect -> would protect",
+          "explanation": "Time, place, and modal verbs shift away from the speaker's immediate moment: 'today' becomes 'that day', 'here' becomes 'there', and 'will' backshifts to 'would'.",
+          "commonMisconception": "Changing pronouns while forgetting to backshift modal verbs like 'will' and place adverbs like 'here'."
+        },
+        {
+          "id": "exp-g6-eng-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U8-LO3",
+          "prompt": "Choose the accurate Indirect Speech version of: The MCA said, \"We are building a new health clinic here.\"",
+          "options": [
+            "The MCA said that they were building a new health clinic there.",
+            "The MCA said that we are building a new health clinic here.",
+            "The MCA said that they are building a new health clinic there.",
+            "The MCA said that he was built a new health clinic here."
+          ],
+          "correctAnswer": "The MCA said that they were building a new health clinic there.",
+          "explanation": "'We' changes to 'they', 'are building' backshifts to 'were building', and 'here' changes to 'there'.",
+          "commonMisconception": "Forgetting to backshift 'are building' to 'were building' or leaving 'here' unchanged."
+        },
+        {
+          "id": "exp-g6-eng-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U8-LO1",
+          "prompt": "How does devolution under the Constitution of Kenya 2010 strengthen democratic governance in rural counties such as Turkana or Kwale?",
+          "options": [
+            "It brings decision-making, public participation, and county funding closer to local residents so services match community priorities.",
+            "It abolishes all county assemblies so every local decision waits for approval from overseas.",
+            "It removes citizens' right to attend public budget meetings or question county spending.",
+            "It transfers primary education and local health clinics exclusively to private foreign clubs."
+          ],
+          "correctAnswer": "It brings decision-making, public participation, and county funding closer to local residents so services match community priorities.",
+          "explanation": "Devolution establishes 47 county governments with elected leaders and public participation forums so citizens can directly shape local health, ECDE, water, and agriculture services.",
+          "commonMisconception": "Thinking devolution removes accountability or separates counties from the national Constitution."
+        },
+        {
+          "id": "exp-g6-eng-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U8-LO3",
+          "prompt": "Select the grammatically accurate Indirect Speech transformation of: \"Did you register every newborn's name yesterday?\" the nurse asked the parent.",
+          "options": [
+            "The nurse asked the parent whether they had registered every newborn's name the previous day.",
+            "The nurse asked the parent that did you register every newborn's name yesterday.",
+            "The nurse asked the parent whether they register every newborn's name the next day.",
+            "The nurse told the parent had they registered every newborn's name yesterday."
+          ],
+          "correctAnswer": "The nurse asked the parent whether they had registered every newborn's name the previous day.",
+          "explanation": "Yes/no questions use 'if' or 'whether' with statement word order (subject before verb), Past Simple ('did register') backshifts to Past Perfect ('had registered'), and 'yesterday' shifts to 'the previous day'.",
+          "commonMisconception": "Keeping question inversion ('did they register') or 'that' after 'asked' in reported questions."
+        },
+        {
+          "id": "exp-g6-eng-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U8-LO3",
+          "prompt": "During a Grade 6 Child Rights Club meeting, Baraka says: \"Child labour denies learners their right to education, and I will report any abuse today.\" Which minute entry correctly reports Baraka's statement?",
+          "options": [
+            "Baraka stated that child labour denied learners their right to education and that he would report any abuse that day.",
+            "Baraka stated that child labour denies learners his right to education and that I will report any abuse today.",
+            "Baraka asked whether child labour denied learners their right to education and he reports any abuse tomorrow.",
+            "Baraka stated, \"that child labour denied learners their right to education and he would report any abuse that day.\""
+          ],
+          "correctAnswer": "Baraka stated that child labour denied learners their right to education and that he would report any abuse that day.",
+          "explanation": "The minute entry removes quotation marks, shifts 'denies' to 'denied', 'I' to 'he', 'will report' to 'would report', and 'today' to 'that day'.",
+          "commonMisconception": "Mixing quotation marks with 'that' in indirect speech or leaving first-person 'I' and 'today' unshifted."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u8",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u8",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g6-kisw-u8",
+      "subStrand": "Utawala Bora, Haki za Watoto & Kauli Halisi na Kauli Taarifa",
+      "learningOutcome": "Kueleza misingi ya utawala bora, ugatuzi, Sura ya Sita ya Katiba na haki za mtoto chini ya Kifungu cha 53 cha Katiba ya Kenya 2010, na kubadilisha sentensi kwa usahihi kutoka Kauli Halisi hadi Kauli Taarifa.",
+      "title": "Utawala Bora, Haki za Watoto & Kauli Halisi na Kauli Taarifa",
+      "introduction": "Katika baraza za shule, mikutano ya kijiji na shughuli za bunge la watoto nchini Kenya, wanafunzi na viongozi huzungumzia utawala bora, uadilifu na haki za msingi za kila mtoto. Tunaporipoti maneno yaliyosemwa na chifu, gavana au mwalimu mkuu katika muhtasari au habari, tunatumia Kauli Taarifa badala ya Kauli Halisi. Katika somo hili, tutajifunza maadili ya kikatiba na kanuni za kubadilisha kauli halisi kuwa kauli taarifa.",
+      "explanation": "Utawala bora ni uongozi unaozingatia uwazi, uwajibikaji, haki, ushirikishwaji wa wananchi na utii wa sheria. Kupitia mfumo wa ugatuzi katika Katiba ya Kenya 2010, mamlaka na rasilimali hugawanywa kati ya serikali ya kitaifa na serikali 47 za kaunti ili kuleta huduma karibu na wananchi. Aidha, Sura ya Sita ya Katiba inahusu Uongozi na Uadilifu, ikiwataka watumishi wa umma kuwa waaminifu na kuepuka ufisadi au upendeleo. Vilevile, Kifungu cha 53 cha Katiba kinatambua haki za kimsingi za kila mtoto: kupata jina na uraia tangu kuzaliwa, elimu ya msingi ya bure na ya lazima, lishe bora, makazi na huduma za afya, malezi ya wazazi, pamoja na ulinzi dhidi ya dhuluma, kutelekezwa na ajira hatarishi ya watoto. Katika sarufi ya Kiswahili, Kauli Halisi huonyesha maneno halisi ya msemaji yakiwa ndani ya alama za mtajo (\"...\") na kutanguliwa na nukta pacha au mkato: Mwalimu alisema, \"Nitawalinda wanafunzi wote leo.\" Tunapobadilisha sentensi hiyo kuwa Kauli Taarifa (ripoti ya maneno bila alama za mtajo), tunatumia kiunganishi 'kuwa' au 'kwamba', kisha tunabadilisha: (1) Viwakilishi vya nafsi ('mimi' au kiambishi 'ni-' huwa 'yeye'/'a-'; 'sisi' au 'tu-' huwa 'wao'/'wa-'; 'yangu' huwa 'yake'). (2) Vielezi vya wakati na mahali ('leo' huwa 'siku hiyo', 'kesho' huwa 'siku iliyofuata', 'jana' huwa 'siku iliyotangulia', 'hapa' huwa 'hapo' au 'pale', 'sasa' huwa 'wakati huo'). (3) Vionyeshi ('hii' huwa 'hiyo', 'huyu' huwa 'huyo'). Hivyo, sentensi ya mfano huwa: Mwalimu alisema kuwa angewalinda wanafunzi wote siku hiyo (au aliahidi kuwalinda siku hiyo).",
+      "workedExamples": [
+        {
+          "problem": "Badilisha sentensi hii kutoka Kauli Halisi hadi Kauli Taarifa: Chifu aliwaambia wazazi, \"Tutajenga darasa jipya hapa kesho.\"",
+          "steps": [
+            "Ondoa alama za mtajo na uongeze kiunganishi 'kuwa' au 'kwamba' baada ya kitenzi cha kuripoti.",
+            "Badilisha kiambishi cha nafsi ya kwanza wingi 'tu-' ('tutajenga') kuwa nafsi ya tatu wingi 'wa-' ('wangejenga').",
+            "Badilisha kielezi cha mahali 'hapa' kuwa 'hapo' (au 'pale') na kielezi cha wakati 'kesho' kuwa 'siku iliyofuata'."
+          ],
+          "answer": "Chifu aliwaambia wazazi kuwa wangejenga darasa jipya hapo siku iliyofuata."
+        },
+        {
+          "problem": "Andika sentensi hii katika Kauli Halisi yenye uakifishaji sahihi: Zawadi aliahidi kuwa angelinda haki za watoto siku hiyo.",
+          "steps": [
+            "Rejesha kiwakilishi cha nafsi ya kwanza 'ni-' badala ya nafsi ya tatu 'a-'.",
+            "Rejesha kielezi cha wakati 'siku hiyo' kuwa 'leo' na uweke alama za mtajo pamoja na mkato kabla ya usemi halisi."
+          ],
+          "answer": "Zawadi aliahidi, \"Nitalinda haki za watoto leo.\""
+        }
+      ],
+      "kenyanContext": "Nchini Kenya, baraza za shule, mabaraza ya machifu na vyombo vya habari vya Kiswahili huripoti hotuba kuhusu ugatuzi, Sura ya Sita na haki za watoto chini ya Kifungu cha 53 kwa kutumia kauli taarifa iliyo sahihi kisarufi.",
+      "guidedPractice": {
+        "title": "Ubadilishaji wa Hotuba za Haki za Watoto",
+        "instructions": "Katika jozi, badilisheni kauli halisi tatu zifuatazo kuwa kauli taarifa: (1) \"Mimi napenda elimu ya bure,\" akasema Baraka. (2) \"Tutakutana hapa leo,\" mwenyekiti alitangaza. (3) \"Wanafunzi wetu walipanda miti jana,\" mwalimu alieleza.",
+        "expectedOutcome": "Wanafunzi wanaondoa alama za mtajo, wanatumia 'kuwa'/'kwamba', na kubadilisha nafsi, vielezi ('leo' -> 'siku hiyo', 'jana' -> 'siku iliyotangulia') na vitenzi ipasavyo."
+      },
+      "independentPractice": {
+        "title": "Muhtasari wa Mkutano wa Utawala Bora",
+        "instructions": "Tunga sentensi mbili za Kauli Halisi kuhusu haki za mtoto chini ya Kifungu cha 53 au uadilifu wa viongozi (Sura ya Sita), kisha zibadilishe kuwa Kauli Taarifa.",
+        "expectedOutcome": "Mwanafunzi anaonyesha uakifishaji sahihi wa alama za mtajo na mabadiliko kamilifu katika Kauli Taarifa."
+      },
+      "keyTakeaways": [
+        "Utawala bora unajumuisha uwazi, uwajibikaji, ugatuzi wa rasilimali kwa kaunti 47, na uadilifu chini ya Sura ya Sita ya Katiba.",
+        "Kifungu cha 53 cha Katiba ya Kenya 2010 kinalinda haki ya mtoto kupata jina, uraia, elimu ya msingi bila malipo, afya, lishe, na ulinzi dhidi ya dhuluma na ajira hatarishi.",
+        "Katika Kauli Taarifa, alama za mtajo huondolewa na nafsi pamoja na vielezi hubadilika (mimi -> yeye, leo -> siku hiyo, kesho -> siku iliyofuata, hapa -> hapo/pale)."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u8",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U8-LO1",
+          "prompt": "Ni sura ipi ya Katiba ya Kenya 2010 inayosisitiza maadili ya uongozi, uaminifu na uadilifu kwa watumishi wa umma?",
+          "options": [
+            "Sura ya Sita",
+            "Sura ya Pili",
+            "Sura ya Kumi na Tano",
+            "Sura ya Kwanza"
+          ],
+          "correctAnswer": "Sura ya Sita",
+          "explanation": "Sura ya Sita ya Katiba ya Kenya 2010 inahusu Uongozi na Uadilifu na inawataka viongozi kuwa waadilifu na wawajibikaji.",
+          "commonMisconception": "Kuchanganya Sura ya Sita (Uongozi na Uadilifu) na Sura ya Kwanza (Ukuu wa Katiba)."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U8-LO2",
+          "prompt": "Ni alama zipi za uakifishaji zinazotumiwa kufungia maneno halisi ya msemaji katika Kauli Halisi?",
+          "options": [
+            "Alama za mtajo (\"...\")",
+            "Alama ya mshangao pekee (!)",
+            "Mabano ya mraba ([...])",
+            "Kistari kirefu (—)"
+          ],
+          "correctAnswer": "Alama za mtajo (\"...\")",
+          "explanation": "Kauli Halisi hutumia alama za mtajo (\"...\") kuonyesha maneno halisi yaliyonukuliwa moja kwa moja kutoka kwa msemaji.",
+          "commonMisconception": "Kudhani mabano au vistari hutumika badala ya alama za mtajo kunukuu usemi wa moja kwa moja."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U8-LO1",
+          "prompt": "Kweli au Si kweli: Kifungu cha 53 cha Katiba ya Kenya 2010 kinampa kila mtoto haki ya kupata elimu ya msingi ya bure na ya lazima pamoja na ulinzi dhidi ya ajira hatarishi.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Kifungu cha 53 kinaorodhesha haki ya mtoto kupata elimu ya msingi bila malipo, jina, uraia, afya na kulindwa dhidi ya dhuluma na ajira ya watoto.",
+          "commonMisconception": "Kudhani haki ya elimu ya msingi inawahusu watoto wa mijini pekee."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U8-LO2",
+          "prompt": "Kamilisha Kauli Taarifa hii: Amina alisema, \"Nitasoma katiba yangu leo.\" -> Amina alisema kuwa angesoma katiba ____ siku hiyo.",
+          "correctAnswer": "yake",
+          "explanation": "Katika Kauli Taarifa, kimilikishi cha nafsi ya kwanza 'yangu' hubadilika kuwa kimilikishi cha nafsi ya tatu 'yake'.",
+          "commonMisconception": "Kuacha kimilikishi 'yangu' bila kukibadilisha kuwa 'yake' wakati wa kuripoti."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U8-LO2",
+          "prompt": "Unapobadilisha Kauli Halisi kwenda Kauli Taarifa, kielezi cha wakati 'leo' hubadilika kuwa maneno gani mawili?",
+          "correctAnswer": "siku hiyo",
+          "explanation": "Kielezi 'leo' katika Kauli Halisi hubadilika kuwa 'siku hiyo' katika Kauli Taarifa kwa kuwa muda wa tukio unaripotiwa baadaye.",
+          "commonMisconception": "Kubadilisha 'leo' kuwa 'jana' au kukiacha 'leo' bila mabadiliko."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U8-LO2",
+          "prompt": "Husianisha kila neno la Kauli Halisi (mimi, hapa, na kesho) na umbo lake sahihi katika Kauli Taarifa.",
+          "matchingPairs": [
+            {
+              "left": "mimi",
+              "right": "yeye"
+            },
+            {
+              "left": "hapa",
+              "right": "hapo"
+            },
+            {
+              "left": "kesho",
+              "right": "siku iliyofuata"
+            }
+          ],
+          "correctAnswer": "mimi -> yeye; hapa -> hapo; kesho -> siku iliyofuata",
+          "explanation": "Nafsi ya kwanza 'mimi' huwa nafsi ya tatu 'yeye', mahali 'hapa' huwa 'hapo' (au pale), na wakati 'kesho' huwa 'siku iliyofuata'.",
+          "commonMisconception": "Kuchanganya 'siku iliyofuata' (kesho) na 'siku iliyotangulia' (jana)."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U8-LO2",
+          "prompt": "Chagua sentensi yenye Kauli Taarifa iliyo sahihi kwa kauli halisi: Mwalimu alisema, \"Sisi tunathamini haki za mtoto hapa shuleni.\"",
+          "options": [
+            "Mwalimu alisema kuwa wao wanathamini haki za mtoto hapo shuleni.",
+            "Mwalimu alisema kuwa sisi tunathamini haki za mtoto hapa shuleni.",
+            "Mwalimu alisema, \"kuwa wao wanathamini haki za mtoto hapo shuleni.\"",
+            "Mwalimu alisema kuwa mimi anathamini haki za mtoto pale shuleni."
+          ],
+          "correctAnswer": "Mwalimu alisema kuwa wao wanathamini haki za mtoto hapo shuleni.",
+          "explanation": "'Sisi' na 'tu-' hubadilika kuwa 'wao' na 'wa-', 'hapa' huwa 'hapo', na alama za mtajo huondolewa.",
+          "commonMisconception": "Kudumisha alama za mtajo baada ya kuongeza kiunganishi 'kuwa'."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U8-LO1",
+          "prompt": "Kwa nini Katiba ya Kenya 2010 ilianzisha mfumo wa ugatuzi wenye serikali 47 za kaunti?",
+          "options": [
+            "Ili kusogeza huduma za umma, maendeleo na ushirikishwaji wa wananchi karibu na jamii za mashinani kwa usawa.",
+            "Ili kuzuia wananchi wa kaunti kushiriki katika kupanga bajeti za maeneo yao.",
+            "Ili kuondoa haki za watoto kupata huduma za afya katika hospitali za kaunti.",
+            "Ili kila kaunti ijitegemee bila kufuata Katiba ya Jamhuri ya Kenya."
+          ],
+          "correctAnswer": "Ili kusogeza huduma za umma, maendeleo na ushirikishwaji wa wananchi karibu na jamii za mashinani kwa usawa.",
+          "explanation": "Ugatuzi unalenga kugawa rasilimali na maamuzi kwa haki ili wananchi wa kaunti zote washiriki katika maendeleo yao.",
+          "commonMisconception": "Kudhani ugatuzi unamaanisha kaunti hazifuati tena Katiba ya taifa."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U8-LO2",
+          "prompt": "Ni ipi Kauli Halisi sahihi iliyotokana na Kauli Taarifa hii: \"Mwenyekiti aliuliza kama wanafunzi walikuwa wamepokea vitabu vyao siku iliyotangulia\"?",
+          "options": [
+            "Mwenyekiti aliuliza, \"Je, wanafunzi walipokea vitabu vyao jana?\"",
+            "Mwenyekiti aliuliza, \"Je, wanafunzi watapokea vitabu vyenu kesho?\"",
+            "Mwenyekiti aliuliza kuwa, \"wanafunzi walipokea vitabu vyake jana.\"",
+            "Mwenyekiti aliuliza, \"Je, mimi nilipokea vitabu vyetu leo?\""
+          ],
+          "correctAnswer": "Mwenyekiti aliuliza, \"Je, wanafunzi walipokea vitabu vyao jana?\"",
+          "explanation": "Tunaporudisha Kauli Taarifa kuwa Kauli Halisi ya swali, tunaweka alama za mtajo na kiulizo, 'kama' inaweza kuanza na 'Je,', na 'siku iliyotangulia' inarudi kuwa 'jana'.",
+          "commonMisconception": "Kusahau kubadilisha 'siku iliyotangulia' kuwa 'jana' au kuacha kiunganishi 'kuwa' ndani ya Kauli Halisi."
+        },
+        {
+          "id": "exp-g6-kisw-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U8-LO2",
+          "prompt": "Katika kikao cha klabu ya Haki za Watoto mjini Mombasa, Neema anasema: \"Wazazi wangu wataninunulia sare mpya kesho ili niende shuleni.\" Ni lipi ripoti sahihi ya muhtasari kwa Kauli Taarifa?",
+          "options": [
+            "Neema alisema kuwa wazazi wake wangemnunulia sare mpya siku iliyofuata ili aende shuleni.",
+            "Neema alisema kuwa wazazi wangu wataninunulia sare mpya kesho ili niende shuleni.",
+            "Neema alisema kuwa wazazi wake walimnunulia sare mpya siku iliyotangulia ili niende shuleni.",
+            "Neema alitangaza, \"wazazi wake wangemnunulia sare mpya siku iliyofuata ili aende shuleni.\""
+          ],
+          "correctAnswer": "Neema alisema kuwa wazazi wake wangemnunulia sare mpya siku iliyofuata ili aende shuleni.",
+          "explanation": "Katika Kauli Taarifa, 'wangu' hubadilika kuwa 'wake', 'wataninunulia' huwa 'wangemnunulia', 'kesho' huwa 'siku iliyofuata', na 'niende' huwa 'aende'.",
+          "commonMisconception": "Kubadilisha sehemu ya mwanzo ya sentensi na kusahau kubadilisha 'niende' kuwa 'aende' au 'kesho' kuwa 'siku iliyofuata'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u9",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u9",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Digital Technology and Mechanics",
+      "subStrandCode": "substrand-g6-sci-u9",
+      "subStrand": "Digital Technology: Spreadsheets, Coding & Cyber Safety",
+      "learningOutcome": "Organize and calculate data in spreadsheets using cell references and formulas (=SUM, =AVERAGE), build and interpret bar or column charts, design step-by-step block-based coding algorithms with loops and debugging, and apply cyber safety practices.",
+      "title": "Digital Technology: Spreadsheets, Coding & Cyber Safety",
+      "introduction": "In primary schools across Kenya equipped with Digital Literacy Programme (DLP) tablets and computer labs, learners track school garden harvests in spreadsheets, animate sprites with block-based coding, and communicate safely online. Knowing how to organize data, automate steps with code, and guard your digital privacy are essential 21st-century science skills. In this lesson, you will explore spreadsheets, coding algorithms, and cyber safety.",
+      "explanation": "A spreadsheet (such as LibreOffice Calc, Microsoft Excel, or Google Sheets) arranges data in a grid of vertical columns (labelled with letters A, B, C) and horizontal rows (labelled with numbers 1, 2, 3). Each box is a cell identified by its column letter and row number—for example, B3 sits in column B, row 3. Every spreadsheet formula must begin with an equals sign (=). Two core functions are =SUM(B2:B6), which adds all numeric values in the cell range from B2 down to B6, and =AVERAGE(B2:B6), which finds the mean of those values. Spreadsheet data can be visualized as a bar chart or column chart to compare quantities visually across categories. Second, coding turns logical problem solving into step-by-step instructions called algorithms. In visual block-based coding tools such as Scratch, programmers combine three key ideas: (1) Sequencing—placing blocks in the exact order they must run; (2) Loops (repeat blocks)—repeating an action efficiently without duplicating blocks; and (3) Debugging—finding and fixing errors ('bugs') when a program behaves unexpectedly. Finally, cyber safety (digital hygiene) protects learners online: never share personal identifying information (PII) such as home addresses, phone numbers, or ID numbers with strangers; create strong passwords combining uppercase letters, lowercase letters, numbers, and symbols; avoid suspicious links; and report cyberbullying immediately to a trusted parent or teacher.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 6 science club records rainfall (mm) for five days in cells B2, B3, B4, B5, and B6: 12, 18, 0, 24, and 16. What formula calculates the total rainfall, and what formula calculates the mean daily rainfall?",
+          "steps": [
+            "Start every spreadsheet formula with an equals sign (=) and specify the continuous range B2:B6.",
+            "Use =SUM(B2:B6) to add the five rainfall figures (12 + 18 + 0 + 24 + 16 = 70 mm).",
+            "Use =AVERAGE(B2:B6) to compute the mean daily rainfall (70 ÷ 5 = 14 mm)."
+          ],
+          "answer": "Total: =SUM(B2:B6); Mean: =AVERAGE(B2:B6)"
+        },
+        {
+          "problem": "In Scratch, Wanjiku wants a sprite to draw a square of side 100 steps without stacking eight separate move-and-turn blocks. Which coding structure should she use, and how should she fix it if the sprite draws an open shape?",
+          "steps": [
+            "Place two blocks ('move 100 steps' and 'turn 90 degrees') inside a 'repeat 4' loop block.",
+            "If the shape remains open, debug by checking that the loop count is 4 and the turn angle is exactly 90 degrees (since 4 × 90° = 360°)."
+          ],
+          "answer": "Use a 'repeat 4' loop around 'move 100 steps' and 'turn 90 degrees', and debug any wrong angle or count."
+        }
+      ],
+      "kenyanContext": "Through Kenya's Digital Literacy Programme (DLP) and school ICT clubs, Grade 6 learners use spreadsheets to track tree-nursery growth, build Scratch animations of wildlife conservation, and follow the Computer Misuse and Cybercrimes Act awareness guidelines on safe internet use.",
+      "guidedPractice": {
+        "title": "Class Tree-Nursery Spreadsheet & Scratch Loop Lab",
+        "instructions": "In groups, enter seedling counts for four school houses in cells B2:B5, write =SUM(B2:B5) and =AVERAGE(B2:B5) formulas, and sketch a column chart. Then trace a four-step Scratch algorithm using a repeat loop.",
+        "expectedOutcome": "Learners correctly write formulas beginning with '=', verify total and average outputs, and explain how a loop shortens repetitive code."
+      },
+      "independentPractice": {
+        "title": "Cyber Safety & Debugging Audit",
+        "instructions": "Evaluate three sample passwords ('123456', 'kenya', and 'K1lim@nj@r0#26') to identify the strongest one, then list two steps to take if someone receives an abusive message online.",
+        "expectedOutcome": "Learners select 'K1lim@nj@r0#26' for length and character variety, and advise blocking/saving evidence and reporting to a trusted adult."
+      },
+      "keyTakeaways": [
+        "Spreadsheet cells are named by column letter then row number (e.g., C4), and formulas always begin with '=' such as =SUM(B2:B6) and =AVERAGE(B2:B6).",
+        "An algorithm is a step-by-step sequence of instructions; loops repeat commands efficiently, and debugging locates and fixes errors in code.",
+        "Good cyber safety means using strong passwords, keeping personal details private, and reporting cyberbullying to trusted adults."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u9",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U9-LO1",
+          "prompt": "In a spreadsheet worksheet, what symbol must every formula or function begin with so the software calculates a result?",
+          "options": [
+            "=",
+            "#",
+            "@",
+            "$"
+          ],
+          "correctAnswer": "=",
+          "explanation": "Every spreadsheet formula starts with an equals sign (=), such as =SUM(B2:B5), telling the program to evaluate rather than treat the entry as plain text.",
+          "commonMisconception": "Typing SUM(B2:B5) without the leading '=' sign, which displays the text literally instead of calculating."
+        },
+        {
+          "id": "exp-g6-sci-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U9-LO3",
+          "prompt": "Which of these passwords offers the strongest protection for a learner's school email account?",
+          "options": [
+            "T@n@R1v3r#26",
+            "12345678",
+            "password",
+            "grade6a"
+          ],
+          "correctAnswer": "T@n@R1v3r#26",
+          "explanation": "A strong password is long and combines uppercase letters, lowercase letters, digits, and special symbols, making it hard to guess.",
+          "commonMisconception": "Assuming simple sequential digits or dictionary words like '12345678' are safe passwords."
+        },
+        {
+          "id": "exp-g6-sci-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U9-LO2",
+          "prompt": "True or False: In coding, debugging is the process of finding and fixing errors in a program or algorithm so that it runs as intended.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Debugging systematically inspects code logic, sequences, or values to eliminate errors ('bugs') and achieve the expected output.",
+          "commonMisconception": "Thinking debugging means deleting the entire project rather than locating and repairing the faulty instruction."
+        },
+        {
+          "id": "exp-g6-sci-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U9-LO1",
+          "prompt": "In a spreadsheet grid, the cell located at the intersection of column D and row 7 has the cell address ____.",
+          "correctAnswer": "D7",
+          "explanation": "A cell address always writes the column letter first followed by the row number, giving D7.",
+          "commonMisconception": "Writing the row number before the column letter (7D instead of D7)."
+        },
+        {
+          "id": "exp-g6-sci-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U9-LO1",
+          "prompt": "Write the exact spreadsheet formula needed to calculate the mean (average) of marks stored in cells C2 through C6.",
+          "correctAnswer": "=AVERAGE(C2:C6)",
+          "explanation": "The =AVERAGE(C2:C6) function adds the numbers from C2 to C6 and divides by the count of cells.",
+          "commonMisconception": "Writing =MEAN(C2:C6) or omitting the colon and equals sign."
+        },
+        {
+          "id": "exp-g6-sci-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U9-LO2",
+          "prompt": "Match each computational thinking term (Algorithm, Loop, and Column Chart) to its correct description.",
+          "matchingPairs": [
+            {
+              "left": "Algorithm",
+              "right": "Step-by-step instructions to solve a task"
+            },
+            {
+              "left": "Loop",
+              "right": "Block that repeats actions multiple times"
+            },
+            {
+              "left": "Column Chart",
+              "right": "Visual graph comparing data across categories"
+            }
+          ],
+          "correctAnswer": "Algorithm -> Step-by-step instructions to solve a task; Loop -> Block that repeats actions multiple times; Column Chart -> Visual graph comparing data across categories",
+          "explanation": "An algorithm defines ordered problem-solving steps, a loop repeats blocks automatically, and a column chart displays spreadsheet categories as vertical bars.",
+          "commonMisconception": "Confusing a loop (repetition) with a single-run sequence."
+        },
+        {
+          "id": "exp-g6-sci-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U9-LO1",
+          "prompt": "A science teacher enters weekly rainfall totals in cells B2=10, B3=15, B4=20, and B5=15, then types =SUM(B2:B5) in cell B6. What value appears in cell B6?",
+          "options": [
+            "60",
+            "15",
+            "45",
+            "20"
+          ],
+          "correctAnswer": "60",
+          "explanation": "=SUM(B2:B5) totals 10 + 15 + 20 + 15 = 60.",
+          "commonMisconception": "Computing the average (15) instead of the sum (60)."
+        },
+        {
+          "id": "exp-g6-sci-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U9-LO2",
+          "prompt": "Mutua programmed a Scratch robot sprite to draw a regular triangle, using a 'repeat 3' loop containing 'move 80 steps' and 'turn 90 degrees'. Why did the robot fail to close the triangle?",
+          "options": [
+            "The exterior turn angle for a regular triangle must be 120 degrees (360° ÷ 3), not 90 degrees.",
+            "The sprite needs a repeat 5 loop instead of repeat 3 to draw three sides.",
+            "Move blocks cannot be placed inside repeat loops in block-based coding.",
+            "A triangle requires turning 180 degrees at every corner."
+          ],
+          "correctAnswer": "The exterior turn angle for a regular triangle must be 120 degrees (360° ÷ 3), not 90 degrees.",
+          "explanation": "To complete a closed 360° polygon in 3 equal steps, each exterior turn must be 360° ÷ 3 = 120°; turning 90° creates three corners of a square instead.",
+          "commonMisconception": "Using 90° (square turn) or the interior angle 60° instead of the 120° exterior turn angle."
+        },
+        {
+          "id": "exp-g6-sci-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U9-LO1",
+          "prompt": "A school garden team recorded maize harvest weights (kg) across three plots: B2=40, B3=50, and B4=30. They want cell B5 to show the total harvest and cell B6 to show the average per plot. Which pair of formulas works even if cell B3 is later updated to 65?",
+          "options": [
+            "B5: =SUM(B2:B4) and B6: =AVERAGE(B2:B4)",
+            "B5: =40+50+30 and B6: =120/3",
+            "B5: =SUM(B2:B4) and B6: =40",
+            "B5: SUM(B2:B4) and B6: AVERAGE(B2:B4)"
+          ],
+          "correctAnswer": "B5: =SUM(B2:B4) and B6: =AVERAGE(B2:B4)",
+          "explanation": "Using dynamic cell-range formulas (=SUM and =AVERAGE with B2:B4) recalculates automatically whenever any input cell changes.",
+          "commonMisconception": "Hardcoding numbers (=40+50+30) so the spreadsheet fails to update when plot data changes."
+        },
+        {
+          "id": "exp-g6-sci-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U9-LO3",
+          "prompt": "While using a tablet in the school ICT club, Otieno receives a message from an unknown account asking for his home address, parents' phone numbers, and school uniform photo in exchange for free game coins. What is the safest cyber-hygiene response?",
+          "options": [
+            "Refuse to share any personal information, block the sender, take a screenshot as evidence, and immediately inform a teacher or parent.",
+            "Reply with only his school name and phone number to test whether the prize is real.",
+            "Share his friend's address instead of his own so he can still claim the game coins.",
+            "Forward the suspicious link to every classmate in the club chat group."
+          ],
+          "correctAnswer": "Refuse to share any personal information, block the sender, take a screenshot as evidence, and immediately inform a teacher or parent.",
+          "explanation": "Protecting personal identifying information (PII), blocking unknown solicitations, preserving evidence, and alerting a trusted adult prevents online grooming, phishing, and cyberbullying.",
+          "commonMisconception": "Believing 'free prize' offers online or replying to strangers with partial personal details is harmless."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u8",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u8",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities in Eastern Africa",
+      "subStrandCode": "substrand-g6-soc-u8",
+      "subStrand": "Mining, Forestry, Fisheries, Transport & EAC Regional Trade",
+      "learningOutcome": "Identify major minerals, forestry resources, and inland/marine fisheries in Eastern Africa, explain the role of transport corridors (SGR, Mombasa and Lamu ports, Northern Corridor), and evaluate how the East African Community (EAC) promotes regional trade.",
+      "title": "Mining, Forestry, Fisheries, Transport & EAC Regional Trade",
+      "introduction": "Eastern Africa is rich in natural resources—from soda ash shimmering at Lake Magadi and forests on Mount Kenya to Nile perch in Lake Victoria and ocean ships docking at Kilindini Harbour in Mombasa. Moving these goods across borders relies on modern rail, road, and port networks supported by the East African Community (EAC). In this lesson, you will explore Eastern Africa's key economic resources, transport links, and regional trade.",
+      "explanation": "Mining supplies vital raw materials for industry and export in Eastern Africa. In Kenya, soda ash (trona) is mined at Lake Magadi for glass and detergent manufacturing; limestone at Bamburi (Mombasa) and Athi River supports cement production; titanium is mined in Kwale County; fluorspar is found in the Kerio Valley; and gold occurs in parts of western Kenya (such as Kakamega and Migori) as well as northern Tanzania, which also mines diamonds at Mwadui. Forestry provides timber, poles, fuelwood, and water-catchment protection from major gazetted forests such as Mau Forest, Kakamega Forest, and Mount Kenya Forest; sustainable practices like agroforestry and replanting prevent soil erosion and safeguard rivers. Fisheries fall into two categories: inland freshwater fishing (led by Lake Victoria, which supplies tilapia, Nile perch, and omena/dagaa, alongside Lakes Turkana, Naivasha, and Tanganyika) and marine fishing along the Indian Ocean coast (tuna, kingfish, prawns). Efficient transport connects producers to markets: Kenya's Standard Gauge Railway (SGR) links the deep-water Port of Mombasa through Nairobi to Naivasha; the Port of Lamu anchors the LAPSSET corridor; and the Northern Corridor road-and-rail route carries imports and exports from Mombasa through Nairobi and Kampala to Kigali and Juba. Finally, the East African Community (EAC)—headquartered in Arusha, Tanzania—unites partner states in a Customs Union and Common Market, reducing internal tariffs, easing border clearance through One-Stop Border Posts (such as Busia and Namanga), and expanding regional trade.",
+      "workedExamples": [
+        {
+          "problem": "Match three major Kenyan mineral sites (Lake Magadi, Bamburi/Athi River, and Kwale) with the mineral mined there and one industrial use.",
+          "steps": [
+            "Lake Magadi yields soda ash (trona), used in making glass, soap, and detergents.",
+            "Bamburi and Athi River yield limestone, the primary raw material for cement.",
+            "Kwale yields titanium-bearing mineral sands (ilmenite, rutile, zircon), used in aerospace alloys and white pigments."
+          ],
+          "answer": "Magadi -> Soda ash (glass/detergents); Bamburi/Athi River -> Limestone (cement); Kwale -> Titanium (alloys/pigments)"
+        },
+        {
+          "problem": "Explain how the Port of Mombasa, the Standard Gauge Railway (SGR), and One-Stop Border Posts (OSBPs) work together to support landlocked EAC partner states.",
+          "steps": [
+            "Ocean vessels unload containers at the deep-water Port of Mombasa.",
+            "The SGR and Northern Corridor highway transport cargo swiftly inland toward Naivasha, Kisumu, and the borders.",
+            "One-Stop Border Posts at Busia, Malaba, and Namanga combine customs inspections from both countries in one stop, cutting delays for Uganda, Rwanda, and South Sudan."
+          ],
+          "answer": "Mombasa receives sea cargo, the SGR/Northern Corridor moves it inland, and OSBPs speed up cross-border customs clearance."
+        }
+      ],
+      "kenyanContext": "Kenya's economy integrates mineral exports from Magadi and Kwale, Lake Victoria fish landings in Kisumu and Homa Bay, cargo trains on the Madaraka Express SGR from Mombasa to Naivasha, and busy EAC border trade through Busia, Malaba, and Namanga.",
+      "guidedPractice": {
+        "title": "Eastern Africa Resource & Corridor Mapping",
+        "instructions": "In pairs, draw a simple corridor table linking the Port of Mombasa, Nairobi, Naivasha, Kisumu, Busia, and Kampala, and list two minerals, one forest, and one fishery product traded along or near the route.",
+        "expectedOutcome": "Learners trace the Northern Corridor accurately and classify minerals, forest products, and fish species by origin."
+      },
+      "independentPractice": {
+        "title": "EAC Trade & Sustainable Resource Brief",
+        "instructions": "Write three sentences explaining (a) why Lake Victoria overfishing threatens future catches, (b) how agroforestry protects Mau Forest, and (c) one benefit of EAC tariff removal for Kenyan exporters.",
+        "expectedOutcome": "Learners connect sustainable fishing and forestry with lower trade barriers and wider regional markets under the EAC."
+      },
+      "keyTakeaways": [
+        "Key Eastern African minerals include soda ash (Lake Magadi), limestone (Bamburi/Athi River), titanium (Kwale), fluorspar (Kerio Valley), and gold (western Kenya and Tanzania).",
+        "Inland fisheries (Lake Victoria tilapia, Nile perch, omena) and marine Indian Ocean fisheries supply protein and jobs, while forests like Mau and Kakamega protect water towers.",
+        "The Port of Mombasa, Port of Lamu, SGR, Northern Corridor, and EAC One-Stop Border Posts lower transport costs and boost regional trade."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u8",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U8-LO1",
+          "prompt": "Which mineral is mined at Lake Magadi in Kajiado County and exported for making glass and detergents?",
+          "options": [
+            "Soda ash",
+            "Diamond",
+            "Coal",
+            "Bauxite"
+          ],
+          "correctAnswer": "Soda ash",
+          "explanation": "Lake Magadi holds large trona deposits processed into soda ash (sodium carbonate), used mainly in glassmaking and detergents.",
+          "commonMisconception": "Confusing Lake Magadi soda ash with diamonds mined in Tanzania or titanium mined in Kwale."
+        },
+        {
+          "id": "exp-g6-soc-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U8-LO3",
+          "prompt": "In which Eastern African city is the headquarters of the East African Community (EAC) located?",
+          "options": [
+            "Arusha",
+            "Mombasa",
+            "Kampala",
+            "Kigali"
+          ],
+          "correctAnswer": "Arusha",
+          "explanation": "The East African Community Secretariat and headquarters are situated in Arusha, northern Tanzania.",
+          "commonMisconception": "Assuming the EAC headquarters is in Nairobi or Mombasa because Kenya is a major transit hub."
+        },
+        {
+          "id": "exp-g6-soc-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U8-LO2",
+          "prompt": "True or False: Lake Victoria is Eastern Africa's largest inland freshwater fishery, supporting catches of Nile perch, tilapia, and omena.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Lake Victoria is shared by Kenya, Uganda, and Tanzania and is the region's leading freshwater fishery.",
+          "commonMisconception": "Confusing Lake Victoria's inland freshwater fishery with marine Indian Ocean fishing."
+        },
+        {
+          "id": "exp-g6-soc-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U8-LO1",
+          "prompt": "Limestone quarried at Bamburi and Athi River is the main mineral raw material used in factories to manufacture ____.",
+          "correctAnswer": "cement",
+          "explanation": "Limestone is heated with clay/shale in kilns at Bamburi and Athi River plants to produce cement for construction.",
+          "commonMisconception": "Mixing up limestone (cement) with fluorspar or soda ash (glass)."
+        },
+        {
+          "id": "exp-g6-soc-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U8-LO3",
+          "prompt": "Name the major coastal seaport in Kenya that serves as the starting gateway of the Northern Corridor and the Standard Gauge Railway (SGR).",
+          "correctAnswer": "Mombasa",
+          "explanation": "The Port of Mombasa (Kilindini Harbour) handles sea freight for Kenya and landlocked EAC neighbours along the SGR and Northern Corridor.",
+          "commonMisconception": "Naming Kisumu (an inland lake port) instead of the deep-water Indian Ocean port of Mombasa."
+        },
+        {
+          "id": "exp-g6-soc-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U8-LO1",
+          "prompt": "Match each Eastern African resource site (Kwale, Mau Complex, and Indian Ocean) with its primary economic activity.",
+          "matchingPairs": [
+            {
+              "left": "Kwale",
+              "right": "Titanium mining"
+            },
+            {
+              "left": "Mau Complex",
+              "right": "Forestry and water catchment"
+            },
+            {
+              "left": "Indian Ocean",
+              "right": "Marine fisheries"
+            }
+          ],
+          "correctAnswer": "Kwale -> Titanium mining; Mau Complex -> Forestry and water catchment; Indian Ocean -> Marine fisheries",
+          "explanation": "Kwale is known for titanium mineral sands, the Mau Complex is Kenya's largest indigenous forest water tower, and the Indian Ocean supports marine fishing.",
+          "commonMisconception": "Confusing inland Lake Victoria fisheries with marine Indian Ocean fisheries."
+        },
+        {
+          "id": "exp-g6-soc-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U8-LO2",
+          "prompt": "Fishers in Homa Bay notice that adult tilapia catches have dropped sharply because some boats are using very small-mesh nets that trap young fish. Which measure best restores sustainable fishing?",
+          "options": [
+            "Enforcing legal net-mesh sizes and seasonal breeding closures so juvenile fish grow to maturity.",
+            "Switching to poison fishing near river mouths to collect fish faster.",
+            "Draining shallow papyrus breeding swamps along the lake shore.",
+            "Removing all cold-storage facilities at the landing beaches."
+          ],
+          "correctAnswer": "Enforcing legal net-mesh sizes and seasonal breeding closures so juvenile fish grow to maturity.",
+          "explanation": "Regulating mesh sizes and protecting breeding seasons allows juvenile fish to survive, reproduce, and replenish Lake Victoria stocks.",
+          "commonMisconception": "Thinking finer nets increase long-term harvests rather than depleting immature breeding stock."
+        },
+        {
+          "id": "exp-g6-soc-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U8-LO3",
+          "prompt": "Why does the East African Community (EAC) Customs Union remove internal tariffs on goods produced within partner states?",
+          "options": [
+            "It makes locally manufactured and agricultural goods cheaper across borders, expanding markets and boosting regional employment.",
+            "It bans EAC countries from building cross-border roads or railways such as the Northern Corridor.",
+            "It forces every partner state to import staple foods from outside Africa instead of trading with neighbours.",
+            "It prevents Kenyan cement or tea factories from selling to Uganda and Tanzania."
+          ],
+          "correctAnswer": "It makes locally manufactured and agricultural goods cheaper across borders, expanding markets and boosting regional employment.",
+          "explanation": "Eliminating customs duties between EAC members lowers consumer prices, encourages regional factories and farms to scale up, and deepens economic integration.",
+          "commonMisconception": "Thinking a Customs Union raises taxes between member countries rather than removing internal tariffs."
+        },
+        {
+          "id": "exp-g6-soc-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U8-LO3",
+          "prompt": "A Ugandan tea exporter wants to ship processed tea from Kampala to Europe while avoiding border bottlenecks and long road delays. Which Eastern African transport sequence offers the most direct route to deep-sea shipping?",
+          "options": [
+            "Northern Corridor through Malaba or Busia to the SGR container depot and out via the Port of Mombasa.",
+            "Southward across Lake Tanganyika to Namibia on unpaved feeder tracks.",
+            "Up the Kerio Valley escarpment into the Chalbi Desert.",
+            "Across Mount Kenya forest trails to Lake Magadi."
+          ],
+          "correctAnswer": "Northern Corridor through Malaba or Busia to the SGR container depot and out via the Port of Mombasa.",
+          "explanation": "Uganda's exports travel along the Northern Corridor via Malaba/Busia to Kenya's SGR railhead and onwards to the deep-water Port of Mombasa.",
+          "commonMisconception": "Confusing Lake Magadi or desert basins with international deep-sea export corridors."
+        },
+        {
+          "id": "exp-g6-soc-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U8-LO1",
+          "prompt": "A county environment committee near the Mau Forest sees illegal charcoal burning shrinking forest cover and reducing river flow downstream to farms and towns. Which integrated plan best balances community livelihoods with forest conservation?",
+          "options": [
+            "Promote agroforestry woodlots on private farms, enforce forest-guard patrols, and support alternative clean cooking fuels.",
+            "Clear the remaining indigenous cedar trees so everyone can farm steep riverbanks.",
+            "Encourage unregulated timber logging and stop all tree-nursery replanting.",
+            "Close every road in the county and ban farmers from planting Grevillea trees on their own shambas."
+          ],
+          "correctAnswer": "Promote agroforestry woodlots on private farms, enforce forest-guard patrols, and support alternative clean cooking fuels.",
+          "explanation": "Agroforestry supplies household poles and fuelwood on farms while protecting indigenous catchment trees that regulate rivers.",
+          "commonMisconception": "Assuming forest conservation requires banning on-farm tree planting or ignoring community fuel needs."
+        }
+      ]
+    }
+  ]
+}

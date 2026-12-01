@@ -1,0 +1,1143 @@
+{
+  "batchId": "batch-20-grades3-6-re-creative-agri-wave4-backfilled",
+  "batchTitle": "Batch 20: Grades 3–6 Creative Activities, Agriculture & Religious Education Wave 4 (Backfilled)",
+  "gradeIds": [
+    "grade-3",
+    "grade-4",
+    "grade-5",
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T03:20:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-cr-u1",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u1-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g3-cr-u1",
+      "subStrand": "Drawing and Coloring",
+      "learningOutcome": "Identify and draw various types of lines (straight, zigzag, curved, spiral, wavy) to create expressive decorative patterns and textures.",
+      "title": "Drawing Lines, Patterns, Textures, and Coloring",
+      "introduction": "Drawing lets us share ideas and show beauty on paper. Every drawing begins with simple lines. When we join different lines and add neat colors, our pictures come alive.",
+      "explanation": "Artists use five main types of lines in their drawings. A straight line goes evenly from one point to another like a ruler edge or a hut wall. A curved line bends smoothly like a banana, a rainbow, or a clay calabash. A wavy line moves gently up and down like lake water in Kisumu. A zigzag line turns with sharp points like lightning or mountain peaks. A spiral line winds round and round from a center dot like a snail shell. Repeating lines in a steady order creates decorative patterns. Drawing lines close together or overlapping them builds texture, which shows how a surface feels. When drawing real objects like mangoes, gourds, or traditional huts, look closely at their shapes first. Sketch light outlines, add neat patterns, and color smoothly inside the borders without leaving white gaps.",
+      "workedExamples": [
+        {
+          "problem": "Amina wants to draw and decorate a traditional calabash in her sketchbook. Which types of lines should she use for the body and the decorative band?",
+          "steps": [
+            "Look carefully at the round shape of the calabash.",
+            "Draw smooth curved lines to form the rounded body and narrow neck.",
+            "Add a decorative band around the middle using repeating zigzag and wavy lines, then color neatly inside the outline."
+          ],
+          "answer": "Use curved lines for the calabash outline, and zigzag and wavy lines for the decorative pattern."
+        },
+        {
+          "problem": "Brian wants to draw a pineapple on a table and show its rough skin texture. How should he use lines and crayons?",
+          "steps": [
+            "Sketch the oval body with curved lines and the spiky crown with zigzag lines.",
+            "Draw crossing diagonal lines across the oval to create a rough diamond texture.",
+            "Color each section neatly inside the borders using even crayon strokes in one direction."
+          ],
+          "answer": "Use crossing lines to show rough texture, zigzag lines for the leaves, and neat one-direction coloring inside the borders."
+        }
+      ],
+      "kenyanContext": "Kenyan artists and craftspeople in Kitui, Kisii, and Mombasa decorate gourds, kiondo baskets, and clay pots with repeating zigzag, wavy, and spiral line patterns before coloring them with bright natural dyes.",
+      "guidedPractice": {
+        "title": "Five-Line Pattern Grid",
+        "instructions": "Divide a blank page into five strips. Draw straight lines in the first strip, curved lines in the second, wavy lines in the third, zigzag lines in the fourth, and spiral lines in the fifth. Color each strip neatly inside the lines.",
+        "expectedOutcome": "Learners accurately draw all five line types and color evenly within boundaries."
+      },
+      "independentPractice": {
+        "title": "Still-Life Fruit and Calabash Drawing",
+        "instructions": "Place a mango, banana, or calabash on your desk. Look closely at its shape, draw it using light outlines, add a decorative line pattern or texture, and color it neatly without going outside the border.",
+        "expectedOutcome": "Learners produce an observational still-life drawing with appropriate lines, texture, and neat coloring."
+      },
+      "keyTakeaways": [
+        "Five basic drawing lines are straight, curved, wavy, zigzag, and spiral lines.",
+        "Repeating lines creates patterns, while placing lines close together or crossing them shows surface texture.",
+        "Observing object shapes carefully and coloring evenly inside borders makes artwork neat and expressive."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u1-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:20:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "Which type of line turns sharply up and down with pointed corners like lightning?",
+          "options": [
+            "Zigzag line",
+            "Spiral line",
+            "Curved line",
+            "Straight line"
+          ],
+          "correctAnswer": "Zigzag line",
+          "explanation": "A zigzag line changes direction with sharp pointed angles, just like lightning or saw teeth.",
+          "commonMisconception": "Confusing a sharp zigzag line with a smooth, rounded wavy line."
+        },
+        {
+          "id": "exp-g3-cr-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "Which line winds round and round outward from a center point like a snail shell?",
+          "options": [
+            "Spiral line",
+            "Straight line",
+            "Zigzag line",
+            "Vertical line"
+          ],
+          "correctAnswer": "Spiral line",
+          "explanation": "A spiral line loops continuously around a center dot, growing wider with each turn like a snail shell.",
+          "commonMisconception": "Thinking a spiral line is the same as a simple curved arc."
+        },
+        {
+          "id": "exp-g3-cr-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "True or False: Repeating straight, wavy, or zigzag lines in a steady order creates a decorative pattern.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "A pattern is formed when lines or shapes are repeated in an organized sequence.",
+          "commonMisconception": "Believing patterns can only be made with painted circles and never with lines."
+        },
+        {
+          "id": "exp-g3-cr-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "The visual quality in a drawing that shows how a rough or smooth surface feels is called _____.",
+          "correctAnswer": "texture",
+          "explanation": "Texture in drawing uses closely spaced, dotted, or overlapping lines to show whether a surface feels rough, bumpy, or smooth.",
+          "commonMisconception": "Writing border or ruler instead of texture for surface feel in art."
+        },
+        {
+          "id": "exp-g3-cr-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "Name the gentle, flowing type of line you would draw to show calm ripples on Lake Victoria.",
+          "correctAnswer": "Wavy line",
+          "explanation": "A wavy line curves smoothly up and down without sharp points, making it ideal for showing water ripples.",
+          "commonMisconception": "Naming a zigzag line, which looks sharp and jagged rather than flowing."
+        },
+        {
+          "id": "exp-g3-cr-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "Match each type of line on the left with the real-life object it resembles on the right.",
+          "matchingPairs": [
+            {
+              "left": "Straight line",
+              "right": "Edge of a wooden ruler"
+            },
+            {
+              "left": "Curved line",
+              "right": "Side of a round calabash"
+            },
+            {
+              "left": "Spiral line",
+              "right": "Coiled shell of a snail"
+            }
+          ],
+          "correctAnswer": "Straight line -> Edge of a wooden ruler; Curved line -> Side of a round calabash; Spiral line -> Coiled shell of a snail",
+          "explanation": "A ruler edge is straight, a calabash side bends in a smooth curve, and a snail shell coils in a spiral.",
+          "commonMisconception": "Swapping curved and spiral lines when matching them to round objects."
+        },
+        {
+          "id": "exp-g3-cr-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "Juma is coloring a drawing of a mango, but his crayon strokes go outside the outline and leave big white spaces inside. What should he do to improve his work?",
+          "options": [
+            "Color slowly with even strokes in one direction and stop carefully at the border",
+            "Press as hard as possible until the crayon breaks across the whole page",
+            "Scribble fast in wide circles without looking at the outline",
+            "Leave half the mango uncolored so it finishes faster"
+          ],
+          "correctAnswer": "Color slowly with even strokes in one direction and stop carefully at the border",
+          "explanation": "Controlled, even strokes in one direction fill the shape smoothly and keep color neatly inside the boundary.",
+          "commonMisconception": "Thinking faster or harder scribbling makes a drawing look brighter and neater."
+        },
+        {
+          "id": "exp-g3-cr-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "Why does an artist look closely at a real fruit or hut on a table before starting to draw it?",
+          "options": [
+            "To observe its true outline, curved or straight lines, and surface texture accurately",
+            "To copy the exact price tag written at the market stall",
+            "To avoid using any lines when sketching on paper",
+            "To make sure every fruit is drawn as a sharp square box"
+          ],
+          "correctAnswer": "To observe its true outline, curved or straight lines, and surface texture accurately",
+          "explanation": "Drawing from observation helps learners notice real proportions, line directions, and surface textures instead of guessing.",
+          "commonMisconception": "Drawing purely from memory without checking the actual shapes of the object."
+        },
+        {
+          "id": "exp-g3-cr-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "Wanjiku wants to draw a traditional thatched hut with upright mud walls, a pointed grass roof, and rough grass texture. Which combination of lines works best?",
+          "options": [
+            "Straight vertical lines for the walls, slanted lines for the roof, and short overlapping lines for grass texture",
+            "Only spiral lines for the walls, roof, and wooden door",
+            "A single wavy line across the bottom of the page with no roof",
+            "Tiny invisible dots with no outlines at all"
+          ],
+          "correctAnswer": "Straight vertical lines for the walls, slanted lines for the roof, and short overlapping lines for grass texture",
+          "explanation": "Upright walls use straight vertical lines, a conical roof uses slanted straight lines, and overlapping short strokes show rough thatched grass.",
+          "commonMisconception": "Using only one kind of line for every part of a drawing regardless of shape or texture."
+        },
+        {
+          "id": "exp-g3-cr-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u1-01",
+          "prompt": "During a Creative Activities class in Nakuru, learners are making greeting cards decorated with a border pattern. Which plan creates a balanced and attractive border?",
+          "options": [
+            "Repeat alternating wavy and zigzag lines evenly along all four edges and color neatly inside",
+            "Draw one messy line in the corner and smear crayon over the text",
+            "Scribble randomly across the center of the card until the paper tears",
+            "Trace only half of one edge and leave the rest blank"
+          ],
+          "correctAnswer": "Repeat alternating wavy and zigzag lines evenly along all four edges and color neatly inside",
+          "explanation": "Consistent repetition of neat line motifs around all edges creates harmony and decorative balance on the card.",
+          "commonMisconception": "Adding random, unrepeated marks instead of a steady decorative sequence."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-agri-u3",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-agri-u3-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production & Gardening",
+      "subStrandCode": "substrand-g4-agri-u3",
+      "subStrand": "Nursery Beds & Seedling Preparation",
+      "learningOutcome": "Prepare a fine-tilth nursery bed with fertile topsoil and organic compost, explaining why tiny seeds require a nursery bed rather than direct planting.",
+      "title": "Preparing Nursery Beds and Raising Healthy Seedlings",
+      "introduction": "Not all crops can be planted directly into a rough shamba. Crops with tiny seeds—such as sukuma wiki, cabbage, spinach, tomatoes, and onions—need extra care when they first sprout. A well-prepared nursery bed gives delicate seedlings a safe, fertile start before transplanting.",
+      "explanation": "A nursery bed is a small, specially prepared plot of land used to raise young seedlings until they are strong enough to be moved to the main garden. Tiny seeds like tomato, cabbage, and sukuma wiki seeds would easily wash away in heavy rain, dry out in hot sun, or get buried too deep under big soil clods if planted directly in the main field. To prepare a nursery bed, first choose a level site near a clean water source with partial sunlight. Measure a narrow bed—about 1 metre wide—so learners can reach the middle for weeding and watering without stepping on the soil. Dig the soil deeply, remove weeds, stones, and roots, and break large clods with a rake to achieve a fine tilth (smooth, crumbly topsoil). Mix in well-rotted organic compost or farmyard manure to supply nutrients and hold moisture. Sow seeds thinly in shallow drills, cover lightly with fine soil, mulch with thin dry grass, and water gently with a watering can fitted with a rose. Once seeds sprout, remove the grass mulch, erect a raised shade canopy against harsh sun, thin overcrowded seedlings, and gradually harden them off by reducing shade and watering frequency a few days before transplanting.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 4 4K Club in Kiambu wants to grow sukuma wiki and tomato seedlings for their school garden. Why should they make the nursery bed 1 metre wide and work the soil to a fine tilth?",
+          "steps": [
+            "Make the bed 1 metre wide so every learner can weed, thin, and water from the paths without stepping onto and compacting the bed.",
+            "Break all soil clods into a fine tilth so tiny sukuma wiki and tomato seeds sit evenly near the surface and push up easily.",
+            "Blend in well-rotted compost so the young roots get nutrients and stay moist."
+          ],
+          "answer": "A 1-metre width prevents trampling the seedlings, and fine-tilth soil with compost lets tiny seeds germinate evenly."
+        },
+        {
+          "problem": "Five days before transplanting cabbage seedlings into the main shamba, what care practice should the learners carry out, and why?",
+          "steps": [
+            "Gradually remove the overhead shade canopy so seedlings adapt to full outdoor sunlight.",
+            "Slightly reduce watering frequency (while never letting them wilt) so stems grow sturdy and tough.",
+            "Water thoroughly the evening before moving the seedlings with a ball of soil around their roots."
+          ],
+          "answer": "Harden off the seedlings by reducing shade and watering gradually so they survive transplanting shock in the main field."
+        }
+      ],
+      "kenyanContext": "Across Kenyan counties from Meru and Nyeri to Kisii and Uasin Gishu, smallholder farmers and school 4K Clubs raise sukuma wiki, cabbage, onion, and tomato seedlings in raised 1-metre-wide nursery beds shaded with dry grass or twigs before transplanting at the onset of rains.",
+      "guidedPractice": {
+        "title": "Fine-Tilth Mini Nursery Bed Setup",
+        "instructions": "In groups, mark a 1 m by 2 m nursery plot near a water point. Clear weeds and stones, dig and mix in well-rotted compost, rake the surface to a fine tilth, make shallow drills 15 cm apart, sow sukuma wiki or spinach seeds thinly, cover lightly, and water using a fine rose.",
+        "expectedOutcome": "Learners construct a level, fine-tilth nursery bed and sow tiny vegetable seeds at shallow depth without clods or crowding."
+      },
+      "independentPractice": {
+        "title": "Seedling Care Calendar and Flowchart",
+        "instructions": "In your exercise book, draw a 5-step flowchart showing nursery management from seedbed preparation to transplanting: fine tilth preparation, sowing and mulching, shading after germination, thinning/weeding, and hardening off.",
+        "expectedOutcome": "Learners accurately sequence nursery bed preparation and seedling care steps with clear reasons for each practice."
+      },
+      "keyTakeaways": [
+        "Tiny seeds (sukuma wiki, cabbage, tomatoes, onions) need a fine-tilth nursery bed because rough soil clods and heavy rain easily bury or wash them away.",
+        "A 1-metre-wide bed enriched with well-rotted compost allows easy weeding, watering, and thinning without stepping on seedlings.",
+        "After germination, learners must remove surface mulch, provide raised shade, thin crowded plants, and harden off seedlings before transplanting."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-agri-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:20:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-agri-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "Which group of crops has tiny seeds that are best started in a nursery bed rather than planted directly in a rough field?",
+          "options": [
+            "Sukuma wiki, cabbage, tomatoes, and onions",
+            "Maize, groundnuts, and broad beans",
+            "Cassava cuttings and sweet potato vines",
+            "Sugarcane setts and banana suckers"
+          ],
+          "correctAnswer": "Sukuma wiki, cabbage, tomatoes, and onions",
+          "explanation": "Vegetable crops like sukuma wiki, cabbage, tomatoes, and onions have very small seeds that require fine soil and gentle care in a nursery bed.",
+          "commonMisconception": "Thinking large seeds like maize or vegetative cuttings need a fine-tilth vegetable nursery bed."
+        },
+        {
+          "id": "exp-g4-agri-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "What does 'fine tilth' mean when preparing a nursery bed?",
+          "options": [
+            "Soil broken into small, smooth, crumbly particles free of large clods and stones",
+            "Soil covered completely with thick layers of plastic sheeting",
+            "Hard, compacted clay baked dry in the midday sun",
+            "Flooded mud mixed with large tree roots and rocks"
+          ],
+          "correctAnswer": "Soil broken into small, smooth, crumbly particles free of large clods and stones",
+          "explanation": "Fine tilth ensures tiny seeds make good contact with moist soil and can sprout easily without being trapped under heavy clods.",
+          "commonMisconception": "Leaving big soil clods on the bed thinking seedlings will push them aside."
+        },
+        {
+          "id": "exp-g4-agri-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "True or False: Mixing well-rotted organic compost into a nursery bed helps supply nutrients and retain moisture for young seedlings.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Well-rotted compost enriches topsoil with plant nutrients and acts like a sponge to hold moisture around delicate roots.",
+          "commonMisconception": "Adding fresh, unrotted manure that can burn tender germinating seeds."
+        },
+        {
+          "id": "exp-g4-agri-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "A nursery bed is usually made about _____ metre wide so learners can weed and water from the sides without stepping on the soil.",
+          "correctAnswer": "1",
+          "explanation": "Keeping the nursery bed 1 metre wide lets a learner reach the center from either footpath without compacting the fine tilth.",
+          "commonMisconception": "Making a bed 4 or 5 metres wide so learners have to walk inside it to weed."
+        },
+        {
+          "id": "exp-g4-agri-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "What is the name of the practice where weak or overcrowded seedlings are carefully removed from a nursery bed so the remaining ones grow strong?",
+          "correctAnswer": "Thinning",
+          "explanation": "Thinning removes extra crowded seedlings so remaining seedlings have enough light, space, water, and nutrients.",
+          "commonMisconception": "Confusing thinning (removing excess crowded seedlings) with mulching or shading."
+        },
+        {
+          "id": "exp-g4-agri-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "Match each nursery management practice on the left with its main purpose on the right.",
+          "matchingPairs": [
+            {
+              "left": "Shading",
+              "right": "Protects tender seedlings from scorching midday sun"
+            },
+            {
+              "left": "Hardening off",
+              "right": "Gradually exposes seedlings to open sun and less water before transplanting"
+            },
+            {
+              "left": "Weeding",
+              "right": "Removes unwanted plants competing for water and nutrients"
+            }
+          ],
+          "correctAnswer": "Shading -> Protects tender seedlings from scorching midday sun; Hardening off -> Gradually exposes seedlings to open sun and less water before transplanting; Weeding -> Removes unwanted plants competing for water and nutrients",
+          "explanation": "Each nursery care activity supports healthy growth: shading prevents heat stress, hardening off prepares plants for the field, and weeding stops competition.",
+          "commonMisconception": "Mixing up shading with hardening off, which actually reduces shade before planting out."
+        },
+        {
+          "id": "exp-g4-agri-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "Kamau poured water directly from a big open bucket onto a newly sown onion nursery bed, and the tiny seeds washed to one corner. How should he water a nursery bed instead?",
+          "options": [
+            "Use a watering can fitted with a fine rose so water falls gently like light rain",
+            "Pour water even faster from higher up to push seeds deeper into the mud",
+            "Use a high-pressure hosepipe directly on the bare soil surface",
+            "Stop watering the nursery bed completely until harvest time"
+          ],
+          "correctAnswer": "Use a watering can fitted with a fine rose so water falls gently like light rain",
+          "explanation": "A watering can with a fine rose breaks water into soft droplets that moisten the fine tilth without washing away tiny seeds.",
+          "commonMisconception": "Assuming any bucket splash is safe for shallowly sown tiny seeds."
+        },
+        {
+          "id": "exp-g4-agri-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "Why must dry grass mulch placed directly on a nursery bed be removed as soon as the tiny seedlings begin to sprout?",
+          "options": [
+            "Leaving thick grass on top blocks sunlight and causes seedlings to grow weak, pale, and crooked",
+            "Seedlings immediately eat dry grass mulch as their main fertilizer",
+            "Removing grass mulch turns the nursery soil into solid rock",
+            "Sprouting seedlings need complete darkness for three weeks"
+          ],
+          "correctAnswer": "Leaving thick grass on top blocks sunlight and causes seedlings to grow weak, pale, and crooked",
+          "explanation": "Once seedlings emerge, they need light for photosynthesis; keeping grass flat on top smothers them or forces weak, leggy stems.",
+          "commonMisconception": "Keeping heavy surface mulch directly on top of emerging seedlings instead of lifting it into a raised shade."
+        },
+        {
+          "id": "exp-g4-agri-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "Chebet's tomato seedlings in a school nursery in Kericho look tall, thin, and pale yellow because they grew packed tightly together under dark shade. Which two actions will best solve this problem?",
+          "options": [
+            "Thin out crowded weak seedlings and adjust the shade to allow gentle morning sunlight",
+            "Sow another packet of tomato seeds right between the tall stems",
+            "Cover the whole bed with a dark tarpaulin sheet for a week",
+            "Pull out all the green leaves and water with salty water"
+          ],
+          "correctAnswer": "Thin out crowded weak seedlings and adjust the shade to allow gentle morning sunlight",
+          "explanation": "Overcrowding and excessive shade cause leggy, pale seedlings; thinning increases spacing and partial sunlight restores sturdy green stems.",
+          "commonMisconception": "Adding more shade or water to fix pale, spindly seedlings caused by too little light and overcrowding."
+        },
+        {
+          "id": "exp-g4-agri-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u3-1",
+          "prompt": "A class in Nakuru has raised healthy cabbage seedlings ready for transplanting after 4 weeks. Why do they water the nursery bed well before lifting seedlings with a trowel in the cool evening?",
+          "options": [
+            "Moist soil holds around the roots so they do not snap, and cool evening air prevents wilting",
+            "Wet soil washes all soil off the roots so they dry in the wind",
+            "Evening lifting makes cabbage roots turn into onion bulbs overnight",
+            "Watering before lifting destroys weeds in the neighbouring maize farm"
+          ],
+          "correctAnswer": "Moist soil holds around the roots so they do not snap, and cool evening air prevents wilting",
+          "explanation": "Watering softens the nursery soil so seedlings lift with a protective root ball, and evening transplanting cuts moisture loss from heat.",
+          "commonMisconception": "Pulling seedlings roughly out of dry soil at midday, which breaks root hairs and causes severe wilting."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-cre-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-cre-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "Creation and the Environment",
+      "subStrandCode": "substrand-g4-cre-u1",
+      "subStrand": "My Purpose, God-Given Talents & Emotional Well-Being",
+      "learningOutcome": "Explain that human beings are created unique in the image and likeness of God.",
+      "title": "Created in God's Image: Purpose, Talents, and Emotions",
+      "introduction": "Every person in our classroom, family, and neighbourhood has a special worth. The Bible teaches that God created human beings uniquely in His own image and likeness, gave each of us special talents, and cares about our feelings and emotional well-being.",
+      "explanation": "In Genesis 1:26–27, God created human beings—male and female—in His own image and likeness. Being made in God's image means every person has dignity, can think, love, make moral choices, and care for creation. Psalm 139:13–14 reminds us that we are 'fearfully and wonderfully made' by God, so no two people have the exact same fingerprints, voice, or personality. Alongside this uniqueness, God gives every child gifts and talents—such as singing, drawing, running, solving math puzzles, cooking, comforting friends, or organizing group work. Using our talents responsibly brings joy and serves our family, school, and community, just as the Parable of the Talents (Matthew 25:14–30) teaches us to develop what God has trusted to us rather than hiding it out of fear. Sometimes we experience strong emotions like anger, fear, jealousy, or sadness. Having feelings is human and normal, but how we handle them matters. Through prayer, deep breathing, honest respectful talk with a trusted adult, self-control, and forgiving others (Ephesians 4:26, 32), we protect our emotional well-being and live peacefully with others.",
+      "workedExamples": [
+        {
+          "problem": "Faith notices her classmate Kiprop is great at athletics while she struggles in races, though she loves drawing and helping younger pupils read. She begins to feel jealous. How can Christian teaching guide her?",
+          "steps": [
+            "Remember Genesis 1:27 and Psalm 139:14: God created both Faith and Kiprop uniquely in His image with different purposes.",
+            "Celebrate Kiprop's athletic gift instead of comparing herself negatively.",
+            "Pray for a thankful heart and actively use her own God-given talents in art and peer reading to serve her school."
+          ],
+          "answer": "Recognize that every child has unique God-given talents, thank God for her gifts, and use them to serve others without jealousy."
+        },
+        {
+          "problem": "During a football game at break time, Otieno gets fouled by mistake and feels intense anger rising. What healthy Christian steps should he take?",
+          "steps": [
+            "Pause and take calm breaths instead of shouting or hitting back (self-control).",
+            "Say a silent prayer asking God for peace and patience.",
+            "Speak calmly with his teammate or referee after cooling down, choosing forgiveness as taught in Ephesians 4:32."
+          ],
+          "answer": "Pause to calm down, pray for self-control, express feelings respectfully, and forgive."
+        }
+      ],
+      "kenyanContext": "In Kenyan schools and churches, Grade 4 learners discover and nurture their God-given talents in choir festivals, drama, athletics, 4K Clubs, and peer mentoring, while guidance clubs and Pastoral Programmes of Instruction (PPI) help children manage emotions kindly and respectfully.",
+      "guidedPractice": {
+        "title": "Talent Shield and Positive Emotion Plan",
+        "instructions": "Work in pairs. Each learner shares two God-given talents they have and one way they can use a talent to help at home or school. Together, list three healthy actions to take when feeling angry, sad, or afraid.",
+        "expectedOutcome": "Learners appreciate their uniqueness in God's image, identify practical ways to serve with their talents, and name safe emotional regulation strategies."
+      },
+      "independentPractice": {
+        "title": "My Purpose Reflection Journal",
+        "instructions": "Write a short paragraph explaining what Genesis 1:27 teaches about human dignity, list three of your personal strengths or talents, and write a short prayer asking God to help you control strong emotions kindly.",
+        "expectedOutcome": "Learners articulate human dignity in God's image, reflect on personal talents, and apply biblical guidance to emotional well-being."
+      },
+      "keyTakeaways": [
+        "All human beings are created uniquely in the image and likeness of God (Genesis 1:26–27) and deserve respect and dignity.",
+        "God equips each person with distinct talents to develop and use in service to family, school, and community.",
+        "Strong emotions like anger, fear, or sadness are normal, and we manage them well through prayer, self-control, talking to trusted adults, and kindness."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Christian Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-cre-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:20:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-cre-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "According to Genesis 1:26–27, how did God create human beings differently from all other creatures?",
+          "options": [
+            "In His own image and likeness",
+            "Out of shining gold and silver stones",
+            "With identical voices and fingerprints",
+            "Only to sleep all day without any purpose"
+          ],
+          "correctAnswer": "In His own image and likeness",
+          "explanation": "Genesis 1:26–27 teaches that God created human beings in His own image and likeness, giving every person special dignity and purpose.",
+          "commonMisconception": "Thinking being made in God's image means every human looks physically identical."
+        },
+        {
+          "id": "exp-g4-cre-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "Which Bible verse reminds believers that God carefully crafted each person as 'fearfully and wonderfully made'?",
+          "options": [
+            "Psalm 139:14",
+            "Jonah 1:1",
+            "Revelation 22:21",
+            "Ruth 1:5"
+          ],
+          "correctAnswer": "Psalm 139:14",
+          "explanation": "Psalm 139:14 praises God because every person is fearfully and wonderfully made with unique value.",
+          "commonMisconception": "Believing the Bible only talks about animals and never praises human uniqueness."
+        },
+        {
+          "id": "exp-g4-cre-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "True or False: Experiencing strong emotions such as sadness or fear means a person is bad and should never tell a trusted adult.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Feeling sad, afraid, or angry is a normal human experience; sharing feelings calmly with a parent, teacher, or pastor and praying helps us heal.",
+          "commonMisconception": "Thinking Christians must hide sad or worried feelings instead of seeking wise support and prayer."
+        },
+        {
+          "id": "exp-g4-cre-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "In the Parable of the _____, Jesus teaches us to use and grow the abilities God gives us rather than hiding them.",
+          "correctAnswer": "Talents",
+          "explanation": "The Parable of the Talents in Matthew 25 encourages believers to invest and use their God-given abilities faithfully.",
+          "commonMisconception": "Writing Coins or Sheep instead of Talents for the Matthew 25 parable."
+        },
+        {
+          "id": "exp-g4-cre-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "Which quality helps a learner pause and speak gently instead of hitting or shouting when feeling angry?",
+          "correctAnswer": "Self-control",
+          "explanation": "Self-control is a fruit of the Spirit that helps us manage anger peacefully without hurting others.",
+          "commonMisconception": "Confusing self-control with running away or bottling up resentment forever."
+        },
+        {
+          "id": "exp-g4-cre-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "Match each God-given talent on the left with a responsible way to serve the community on the right.",
+          "matchingPairs": [
+            {
+              "left": "Singing well",
+              "right": "Leading praise songs in school assembly or church choir"
+            },
+            {
+              "left": "Caring and listening",
+              "right": "Comforting a lonely new classmate during break time"
+            },
+            {
+              "left": "Drawing neatly",
+              "right": "Making clear health and cleanliness posters for the classroom"
+            }
+          ],
+          "correctAnswer": "Singing well -> Leading praise songs in school assembly or church choir; Caring and listening -> Comforting a lonely new classmate during break time; Drawing neatly -> Making clear health and cleanliness posters for the classroom",
+          "explanation": "Every ability—whether musical, artistic, or social—becomes meaningful when used kindly to help others.",
+          "commonMisconception": "Thinking only sports or singing count as real God-given talents."
+        },
+        {
+          "id": "exp-g4-cre-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "Mutua feels jealous because his neighbour won a prize in mathematics while Mutua placed fifth. What is the healthiest Christian response for Mutua?",
+          "options": [
+            "Congratulate his neighbour sincerely, thank God for his own strengths, and ask for tips to improve",
+            "Hide his neighbour's mathematics exercise book before the next test",
+            "Stop studying altogether because he did not finish first",
+            "Spread unkind rumours about how his neighbour won the prize"
+          ],
+          "correctAnswer": "Congratulate his neighbour sincerely, thank God for his own strengths, and ask for tips to improve",
+          "explanation": "Celebrating others' success and working cheerfully with our own God-given gifts removes jealousy and builds friendship.",
+          "commonMisconception": "Believing someone else's success takes away your own value in God's eyes."
+        },
+        {
+          "id": "exp-g4-cre-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "How should understanding that all classmates are created in God's image shape our behaviour toward a pupil with a physical or learning disability?",
+          "options": [
+            "We treat them with full respect, include them in games and group work, and protect their dignity",
+            "We tease them so they try harder to look like everyone else",
+            "We ignore them completely so they do not slow down the group",
+            "We assume God gave them no purpose or talents at all"
+          ],
+          "correctAnswer": "We treat them with full respect, include them in games and group work, and protect their dignity",
+          "explanation": "Because every human being bears God's image equally, discrimination or mockery dishonours God's creation; inclusion and respect honour Him.",
+          "commonMisconception": "Measuring a person's worth by physical speed or appearance rather than God-given dignity."
+        },
+        {
+          "id": "exp-g4-cre-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "Wambui feels deeply afraid before speaking her poem at the county music festival in Nyeri. Which combination of actions best supports her emotional well-being?",
+          "options": [
+            "Pray to God for courage, practise calmly with her teacher, and take slow deep breaths before stepping up",
+            "Run out of the hall without telling her teacher or parents",
+            "Shout angrily at the audience so nobody laughs at her",
+            "Tear up her poem sheet because fear means she has no talent"
+          ],
+          "correctAnswer": "Pray to God for courage, practise calmly with her teacher, and take slow deep breaths before stepping up",
+          "explanation": "Prayer, steady preparation, trusted encouragement, and calm breathing help overcome stage fear while using one's gift confidently.",
+          "commonMisconception": "Assuming feeling nervous before performing means you lack ability or God's help."
+        },
+        {
+          "id": "exp-g4-cre-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-cre-u1-1",
+          "prompt": "During a Grade 4 group project in Eldoret, Akinyi's teammate accidentally spills water on Akinyi's neat poster. Akinyi feels upset and wants to yell. Guided by Ephesians 4:26 and 4:32, what should she do?",
+          "options": [
+            "Pause to calm down, speak politely about the accident, forgive her teammate, and fix the poster together",
+            "Pour water over her teammate's desk to make things even",
+            "Refuse to speak to her teammate for the rest of the school term",
+            "Complain loudly to the whole class that her teammate is useless"
+          ],
+          "correctAnswer": "Pause to calm down, speak politely about the accident, forgive her teammate, and fix the poster together",
+          "explanation": "Ephesians 4:26–32 teaches believers not to let anger lead to sin, but to be kind, tenderhearted, and forgiving toward one another.",
+          "commonMisconception": "Thinking forgiveness means pretending nothing happened instead of calmly solving the problem with kindness."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-ire-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-ire-u1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ISLAMIC_RELIGIOUS_EDUCAT",
+      "learningArea": "Islamic Religious Education",
+      "strand": "The Holy Qur’an and Hadith",
+      "subStrandCode": "substrand-g5-ire-u1",
+      "subStrand": "Surah Al-Humazah and Surah Al-Asr: Speech Etiquette and Time Stewardship",
+      "learningOutcome": "Recite and explain the teachings of Surah Al-Humazah and Surah Al-Asr, and apply ethical speech etiquette and diligent time stewardship in school and daily life.",
+      "title": "Surah Al-Humazah and Surah Al-Asr: Speech and Time",
+      "introduction": "Our tongue and our time are two precious trusts (Amanah) from Allah (SWT). In Surah Al-Humazah and Surah Al-Asr, the Holy Qur'an teaches Muslims how to guard their speech from harming others and how to invest every hour wisely in faith, good deeds, truth, and patience.",
+      "explanation": "Surah Al-Humazah (Chapter 104, 'The Slanderer' or 'The Backbiter') contains nine verses revealed in Makkah. It begins with a strong warning ('Woe to every scorner and mocker') against people who insult others face-to-face (Lamazah) or gossip and backbite behind their backs (Humazah). It also warns against greedily hoarding wealth and counting it while forgetting Allah and neglecting the needy, reminding us that wealth cannot buy eternal life and that arrogance leads to severe punishment in Al-Hutamah (the Crushing Fire). By contrast, Surah Al-Asr (Chapter 103, 'Time' or 'The Declining Day') is one of the shortest yet most comprehensive Surahs, with three verses. Allah swears by time (Al-'Asr) that all humankind is in loss—except those who fulfil four interconnected conditions: (1) having sincere faith in Allah (Iman), (2) performing righteous deeds ('Amal Salih), (3) encouraging one another to truth (Haqq), and (4) encouraging one another to patience and perseverance (Sabr). Together, these two Surahs shape a Grade 5 learner's character: never mock, nickname hurtfully, or backbite classmates, use wealth generously to help others, and manage study, prayer, and rest time responsibly.",
+      "workedExamples": [
+        {
+          "problem": "During lunch break, some learners start making fun of a classmate's accent and whispering unkind jokes behind his back. How should Bilal apply Surah Al-Humazah and Surah Al-Asr?",
+          "steps": [
+            "Recognize that mocking and backbiting are forbidden in Surah Al-Humazah (Humazah and Lamazah).",
+            "Refuse to join in the gossip and politely advise his friends toward the truth (Haqq) as taught in Surah Al-Asr.",
+            "Include the classmate kindly and encourage patience and mutual respect."
+          ],
+          "answer": "Avoid mocking and backbiting, politely remind friends to speak kindly and truthfully, and stand up with good manners."
+        },
+        {
+          "problem": "Halima spends all evening scrolling on a phone and misses Maghrib Swalah and her homework. Using Surah Al-Asr, how can she fix her daily routine?",
+          "steps": [
+            "Remember Allah's oath by Al-'Asr: wasted time leads to spiritual and academic loss.",
+            "Schedule fixed blocks for Swalah on time, focused homework, chores, and healthy rest.",
+            "Practise Sabr (patience and self-discipline) to stick to her timetable every day."
+          ],
+          "answer": "Plan a daily timetable prioritizing punctual Swalah, homework, and chores, and exercise Sabr to avoid wasting time."
+        }
+      ],
+      "kenyanContext": "In Kenyan madrasas and primary schools from Mombasa, Lamu, and Garissa to Kisumu and Nairobi, learners memorize Surah Al-Asr and Surah Al-Humazah, often reciting Surah Al-Asr at the end of lessons to remind everyone to value time, truthfulness, and respectful speech.",
+      "guidedPractice": {
+        "title": "Four Pillars of Surah Al-Asr & Kind-Speech Pledge",
+        "instructions": "In small groups, recite Surah Al-Asr and Surah Al-Humazah together with clear pronunciation. Create a two-column chart: on the left, list the four conditions of success from Surah Al-Asr; on the right, list three speech habits prohibited by Surah Al-Humazah and their respectful alternatives.",
+        "expectedOutcome": "Learners accurately connect the verses of both Surahs to practical classroom speech etiquette and time management."
+      },
+      "independentPractice": {
+        "title": "Weekend Time Stewardship Log",
+        "instructions": "Design a Saturday schedule from Fajr to Isha showing how you will balance daily prayers, revision, helping parents, and play without wasting hours. Below it, write two sentences explaining why backbiting harms unity.",
+        "expectedOutcome": "Learners produce a balanced daily time plan reflecting Surah Al-Asr and articulate the ethical harm of slander from Surah Al-Humazah."
+      },
+      "keyTakeaways": [
+        "Surah Al-Humazah warns sternly against slander, mocking, backbiting, and selfishly hoarding wealth without helping others.",
+        "Surah Al-Asr teaches that humankind is in loss except those who have Iman (faith), do righteous deeds, advise one another to truth (Haqq), and advise patience (Sabr).",
+        "Practising respectful speech, generosity, and wise time management protects our hearts, friendships, and success in both worlds."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Islamic Religious Education (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g5-ire-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:20:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-ire-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "What does the Arabic word 'Al-Asr' refer to in Surah Al-Asr?",
+          "options": [
+            "Time or the declining afternoon",
+            "A mountain near Madinah",
+            "Hidden gold coins",
+            "A type of fruit tree"
+          ],
+          "correctAnswer": "Time or the declining afternoon",
+          "explanation": "In Surah Al-Asr, Allah (SWT) swears by Time (Al-'Asr) to show how precious and fast-passing human life is.",
+          "commonMisconception": "Thinking Al-Asr only refers to money or a place name instead of time."
+        },
+        {
+          "id": "exp-g5-ire-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "Which harmful behaviours are directly condemned in the opening verse of Surah Al-Humazah?",
+          "options": [
+            "Slandering, mocking, and backbiting others",
+            "Helping neighbours carry clean water",
+            "Studying science and mathematics carefully",
+            "Greeting elders politely with Salaam"
+          ],
+          "correctAnswer": "Slandering, mocking, and backbiting others",
+          "explanation": "Surah Al-Humazah begins by warning every scorner (Humazah) and mocker (Lamazah) who hurts people through gossip, gestures, or insults.",
+          "commonMisconception": "Thinking mocking someone silently with gestures or nicknames is harmless."
+        },
+        {
+          "id": "exp-g5-ire-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "True or False: Surah Al-Humazah teaches that counting and hoarding wealth selfishly will make a person live forever.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Surah Al-Humazah specifically warns against the false belief that hoarded wealth makes anyone immortal; true success comes from generosity and obedience to Allah.",
+          "commonMisconception": "Assuming having lots of money automatically guarantees safety without charity or good character."
+        },
+        {
+          "id": "exp-g5-ire-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "According to Surah Al-Asr, believers save themselves from loss through faith, righteous deeds, advising one another to truth, and advising one another to _____.",
+          "correctAnswer": "patience",
+          "explanation": "The fourth condition in Surah Al-Asr is Wa tawasaw bis-sabr—encouraging one another to patience and perseverance (Sabr).",
+          "commonMisconception": "Forgetting patience (Sabr) as the fourth pillar alongside faith, good deeds, and truth."
+        },
+        {
+          "id": "exp-g5-ire-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "Give the Qur'anic name of the Crushing Fire mentioned in Surah Al-Humazah for those who slander others and hoard wealth.",
+          "correctAnswer": "Al-Hutamah",
+          "explanation": "Surah Al-Humazah names the punishment Al-Hutamah ('The Crusher'), warning against arrogance, greed, and hurting people with cruel speech.",
+          "commonMisconception": "Confusing Al-Hutamah with Al-Kawthar, which means abundance in Surah Al-Kawthar."
+        },
+        {
+          "id": "exp-g5-ire-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "Match each Arabic term from Surah Al-Asr and Surah Al-Humazah on the left with its meaning on the right.",
+          "matchingPairs": [
+            {
+              "left": "Al-Haqq",
+              "right": "Truth and doing what is right"
+            },
+            {
+              "left": "As-Sabr",
+              "right": "Patience and steady self-control"
+            },
+            {
+              "left": "Humazah",
+              "right": "Backbiter or slanderer behind someone's back"
+            }
+          ],
+          "correctAnswer": "Al-Haqq -> Truth and doing what is right; As-Sabr -> Patience and steady self-control; Humazah -> Backbiter or slanderer behind someone's back",
+          "explanation": "Al-Haqq means truth, As-Sabr means patience, and Humazah refers to one who slanders or backbites others.",
+          "commonMisconception": "Mixing up Al-Haqq (truth) with Humazah (backbiting)."
+        },
+        {
+          "id": "exp-g5-ire-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "Farah's friend begins spreading an untrue rumour about a Grade 5 classmate during break. What is the best action for Farah based on Surah Al-Humazah and Surah Al-Asr?",
+          "options": [
+            "Refuse to listen to the rumour and gently remind her friend to speak only truthful, kind words",
+            "Pass the rumour quietly to three more classmates so everyone knows",
+            "Laugh loudly at the rumour without saying anything yourself",
+            "Write the classmate's nickname on the classroom chalkboard"
+          ],
+          "correctAnswer": "Refuse to listen to the rumour and gently remind her friend to speak only truthful, kind words",
+          "explanation": "Believers neither repeat slander (Surah Al-Humazah) nor stay silent when they can gently advise toward truth (Surah Al-Asr).",
+          "commonMisconception": "Thinking listening quietly and laughing along does not count as participating in gossip."
+        },
+        {
+          "id": "exp-g5-ire-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "Why does Surah Al-Asr connect faith (Iman) with righteous deeds and advising others to truth and patience?",
+          "options": [
+            "True faith shows through daily helpful actions, guarding time, and encouraging others positively",
+            "Faith only requires sitting alone and never helping family or classmates",
+            "Advising others to patience means shouting at people whenever they make mistakes",
+            "Good deeds only count if someone pays money to advertise them"
+          ],
+          "correctAnswer": "True faith shows through daily helpful actions, guarding time, and encouraging others positively",
+          "explanation": "Surah Al-Asr balances personal responsibility (Iman and good deeds) with community responsibility (mutual encouragement toward truth and patience).",
+          "commonMisconception": "Thinking private belief alone is enough without good deeds or caring for community morals."
+        },
+        {
+          "id": "exp-g5-ire-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "Rashid received KES 500 as an Eid gift. Guided by Surah Al-Humazah, how should he view and use his money?",
+          "options": [
+            "Thank Allah, save a sensible portion, and happily share part with someone in need instead of boasting",
+            "Count the note every hour and boast that he is richer than all his friends",
+            "Refuse to help a hungry classmate even when he has extra snacks",
+            "Hide the money under his mattress and laugh at pupils with torn books"
+          ],
+          "correctAnswer": "Thank Allah, save a sensible portion, and happily share part with someone in need instead of boasting",
+          "explanation": "Surah Al-Humazah warns against greedy hoarding and pride over wealth; gratitude and generosity bring real blessing.",
+          "commonMisconception": "Believing saving responsibly means refusing all charity or looking down on poorer peers."
+        },
+        {
+          "id": "exp-g5-ire-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-IRE-U1-LO1",
+          "prompt": "A Grade 5 class in Mombasa wants to finish their science project before Asr prayer while keeping a peaceful team spirit. Which plan applies all four conditions of Surah Al-Asr?",
+          "options": [
+            "Begin with Bismillah, divide tasks fairly, work diligently without wasting time, speak truthfully, and stay patient when someone struggles",
+            "Argue for twenty minutes about who is the cleverest and leave the work until tomorrow",
+            "Copy another group's poster quickly and mock the slowest teammate",
+            "Skip Asr prayer and rush home without cleaning the science table"
+          ],
+          "correctAnswer": "Begin with Bismillah, divide tasks fairly, work diligently without wasting time, speak truthfully, and stay patient when someone struggles",
+          "explanation": "Remembering Allah (Iman), working diligently ('Amal Salih), being honest (Haqq), and supporting teammates patiently (Sabr) put Surah Al-Asr into action.",
+          "commonMisconception": "Treating time management as rushing carelessly without honesty or patience toward teammates."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-agri-u3",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-agri-u3",
+      "gradeId": "grade-6",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production and Organic Practices",
+      "subStrandCode": "substrand-g6-agri-u3",
+      "subStrand": "Propagation & Management of Creepers and Climbing Crops",
+      "learningOutcome": "Explain the propagation, planting, staking, trellising, training, and pruning of creeping and climbing crops such as passion fruit, pumpkins, gourds, climbing beans, and watermelons.",
+      "title": "Propagating and Managing Creeping and Climbing Crops",
+      "introduction": "Some food crops grow upright like maize, while others spread along the ground or climb upward using tendrils and twining stems. Knowing how to propagate, support, train, and prune creeping and climbing crops helps Kenyan farmers save space, prevent rot, and harvest clean, high-yielding produce.",
+      "explanation": "Climbing crops—such as passion fruit, climbing beans, and bottle gourds—have weak stems or coiled tendrils that naturally wrap around supports to reach sunlight. Creeping crops—such as pumpkins, watermelons, and sweet melons—spread wide runners along the soil surface. These crops are propagated either from clean seeds (pumpkins, watermelons, gourds, climbing beans, and passion fruit seedlings raised in nursery polythene sleeves) or by grafting (such as purple passion fruit scions grafted onto hardy yellow passion fruit rootstocks to resist Fusarium wilt). Before planting, dig deep planting holes enriched with well-rotted organic manure or compost and space them well so vines have room to spread. Climbing crops need strong support structures early: staking uses upright wooden poles beside individual plants like climbing beans, whereas trellising uses sturdy posts joined by overhead galvanized wires or sisal/twine lines (ideal for passion fruit orchards). Farmers gently train young vines by tying or guiding shoots onto the stakes or wires without crushing the stems. Regular pruning removes dead, diseased, or overcrowded side shoots and old unproductive tendrils, improving airflow, reducing fungal diseases, and directing plant energy into large, healthy fruits. For ground creepers like pumpkins and watermelons, placing dry grass mulch beneath developing fruits prevents soil rot and keeps them clean.",
+      "workedExamples": [
+        {
+          "problem": "A school 4K Club in Thika planted 12 purple passion fruit seedlings along a fence line, and the vines are starting to trail across the muddy path. What management steps should they take?",
+          "steps": [
+            "Erect sturdy treated wooden posts every 3 metres and string strong horizontal wire lines about 1.8 metres high (trellising).",
+            "Gently train the main climbing stem of each seedling up a sisal guide string to the top wire.",
+            "Prune off low side shoots near the base and any tangled, diseased leaves so air circulates freely and fruits hang cleanly."
+          ],
+          "answer": "Build a post-and-wire trellis, train the main vines upward, and prune excess low or tangled shoots."
+        },
+        {
+          "problem": "Atieno's watermelon vines in Machakos are flowering and setting small green fruits directly on damp soil. What two practices will protect her harvest?",
+          "steps": [
+            "Spread clean dry grass mulch under the runners and developing fruits so wet mud does not cause fruit rot.",
+            "Guide wandering vines back onto the prepared garden bed (training) without snapping the stems, and prune weak excess runners if overcrowded."
+          ],
+          "answer": "Place dry grass mulch under the fruits to prevent rot and gently train runners neatly inside the bed."
+        }
+      ],
+      "kenyanContext": "Across Kenya, farmers in Kisii, Murang'a, and Embu grow grafted purple passion fruit on post-and-wire trellises, while smallholders in Makueni, Kilifi, and Machakos intercrop pumpkins, gourds, and watermelons, placing dry grass pads beneath fruits to keep them clean for market.",
+      "guidedPractice": {
+        "title": "Designing a Mini Trellis and Vine Training Model",
+        "instructions": "In groups, build a sturdy mini stake or A-frame trellis using forked wooden sticks and sisal twine beside a climbing bean or passion fruit plot. Gently coil or loosely tie young climbing shoots to the support using figure-eight knots that leave room for stem growth.",
+        "expectedOutcome": "Learners construct a stable support structure and train climbing stems safely without constricting sap flow."
+      },
+      "independentPractice": {
+        "title": "Creeper vs. Climber Management Comparison Table",
+        "instructions": "In your notebook, create a table comparing climbing crops (passion fruit, climbing beans) and creeping crops (pumpkins, watermelons) across propagation method, support or ground care, training/pruning, and common disease prevention.",
+        "expectedOutcome": "Learners clearly distinguish support systems (staking/trellising vs. mulched beds) and explain how training and pruning boost yield."
+      },
+      "keyTakeaways": [
+        "Climbing crops (passion fruit, climbing beans, gourds) use stakes or wire trellises, while creeping crops (pumpkins, watermelons) spread runners over mulched beds.",
+        "Propagation uses clean seeds or nursery seedlings, while passion fruit is often grafted onto hardy rootstocks to resist soil diseases.",
+        "Training vines onto supports, pruning overcrowded or diseased shoots, and mulching beneath creeping fruits improve airflow, sunlight, and fruit quality."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Agriculture & Nutrition (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-agri-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T03:20:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-agri-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "Which pair consists entirely of climbing or creeping crops?",
+          "options": [
+            "Passion fruit, climbing beans, pumpkins, and watermelons",
+            "Maize, sorghum, millet, and wheat",
+            "Irish potatoes, carrots, and onions",
+            "Tea bushes, coffee trees, and macadamia"
+          ],
+          "correctAnswer": "Passion fruit, climbing beans, pumpkins, and watermelons",
+          "explanation": "Passion fruit and climbing beans climb upward on supports, while pumpkins and watermelons spread creeping runners across the ground.",
+          "commonMisconception": "Confusing upright cereal or root crops with vining creepers and climbers."
+        },
+        {
+          "id": "exp-g6-agri-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "Why do climbing crops like passion fruit and climbing beans need stakes or trellises?",
+          "options": [
+            "Their weak stems need support to grow upward toward sunlight and keep fruits off damp soil",
+            "Stakes stop the plants from absorbing any water from the soil",
+            "Trellises turn climbing beans into underground tubers",
+            "Wires replace the need for organic manure in planting holes"
+          ],
+          "correctAnswer": "Their weak stems need support to grow upward toward sunlight and keep fruits off damp soil",
+          "explanation": "Supporting weak climbing stems lifts leaves into sunlight, increases airflow, and prevents pests and soil-borne rot on fruits.",
+          "commonMisconception": "Assuming climbing plants can stand upright on their own like woody fruit trees."
+        },
+        {
+          "id": "exp-g6-agri-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "True or False: Placing dry grass mulch beneath developing pumpkins and watermelons helps keep the fruits clean and prevents soil rot.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Dry grass cushions creeping fruits from wet mud, sharply reducing fungal fruit rot and keeping harvest skins clean.",
+          "commonMisconception": "Allowing heavy melons and pumpkins to sit directly in wet mud after rain."
+        },
+        {
+          "id": "exp-g6-agri-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "Supporting climbing crops such as passion fruit on sturdy posts strung with horizontal wires is called _____.",
+          "correctAnswer": "trellising",
+          "explanation": "Trellising uses posts and overhead wires or strong twine to carry heavy perennial climbing vines like passion fruit.",
+          "commonMisconception": "Writing mulching or weeding instead of trellising for post-and-wire vine support."
+        },
+        {
+          "id": "exp-g6-agri-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "Name the propagation technique commonly used in Kenya to join a purple passion fruit shoot onto a disease-resistant yellow passion fruit rootstock.",
+          "correctAnswer": "Grafting",
+          "explanation": "Grafting combines the tasty purple passion fruit scion with the hardy root system of yellow passion fruit to resist Fusarium wilt.",
+          "commonMisconception": "Confusing grafting with simple seed sowing or pruning."
+        },
+        {
+          "id": "exp-g6-agri-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "Match each vine management practice on the left with its description on the right.",
+          "matchingPairs": [
+            {
+              "left": "Staking",
+              "right": "Placing individual upright poles beside plants such as climbing beans"
+            },
+            {
+              "left": "Training",
+              "right": "Gently guiding and loosely tying young vines onto a support or bed"
+            },
+            {
+              "left": "Pruning",
+              "right": "Cutting away dead, diseased, or overcrowded shoots for better airflow"
+            }
+          ],
+          "correctAnswer": "Staking -> Placing individual upright poles beside plants such as climbing beans; Training -> Gently guiding and loosely tying young vines onto a support or bed; Pruning -> Cutting away dead, diseased, or overcrowded shoots for better airflow",
+          "explanation": "Staking provides upright poles, training directs growth along supports, and pruning clears unproductive or crowded branches.",
+          "commonMisconception": "Confusing training (guiding shoots onto supports) with pruning (cutting off unwanted shoots)."
+        },
+        {
+          "id": "exp-g6-agri-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "Mwangi tied his climbing bean stems tightly to wooden stakes using thin wire, and two weeks later the stems pinched and snapped. How should he tie climbing stems properly?",
+          "options": [
+            "Use soft sisal twine in a loose figure-eight loop so the stem can thicken without being strangled",
+            "Hammer iron nails directly through the green stems into the stake",
+            "Pull the wire even tighter so the stem cannot move in the breeze",
+            "Glue the leaves flat onto the pole with wet clay"
+          ],
+          "correctAnswer": "Use soft sisal twine in a loose figure-eight loop so the stem can thicken without being strangled",
+          "explanation": "A loose figure-eight tie with soft twine supports the vine against wind while leaving room for stem growth and sap flow.",
+          "commonMisconception": "Tying young green vines rigidly with thin wire that cuts into growing stems."
+        },
+        {
+          "id": "exp-g6-agri-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "Why does regular pruning of tangled side shoots on a passion fruit trellis increase both fruit size and plant health?",
+          "options": [
+            "It lets sunlight and air reach the canopy, reduces fungal rot, and directs nutrients into flowering shoots",
+            "It removes all leaves so the vine stops photosynthesis completely",
+            "It forces the passion fruit vine to grow underground like sweet potatoes",
+            "It prevents bees from visiting any flowers on the farm"
+          ],
+          "correctAnswer": "It lets sunlight and air reach the canopy, reduces fungal rot, and directs nutrients into flowering shoots",
+          "explanation": "Removing dense, shaded, and dead growth lowers humidity that favours fungi and channels water and nutrients into fewer, larger fruits.",
+          "commonMisconception": "Fearing that cutting any overcrowded shoots reduces yield, when untamed tangles actually reduce fruit quality."
+        },
+        {
+          "id": "exp-g6-agri-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "A farmer in Kisii planted pumpkin seeds only 25 cm apart right next to passion fruit trellises, and soon the runners choked each other and blocked the footpath. What spacing and site fix should she use next season?",
+          "options": [
+            "Give pumpkins wide spacing (about 1.5–2 m) in an open mulched bed separate from the passion fruit trellis",
+            "Plant pumpkins even closer together—5 cm apart—under deep tree shade",
+            "Force heavy pumpkin fruits to hang 2 metres high on thin bean twigs",
+            "Remove all organic manure from the planting holes so vines stop growing"
+          ],
+          "correctAnswer": "Give pumpkins wide spacing (about 1.5–2 m) in an open mulched bed separate from the passion fruit trellis",
+          "explanation": "Creeping pumpkins need wide ground spacing and sunlight in a mulched bed rather than competing directly under perennial passion fruit trellises.",
+          "commonMisconception": "Using narrow leafy-vegetable spacing for vigorous spreading cucurbits like pumpkins and watermelons."
+        },
+        {
+          "id": "exp-g6-agri-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U3-LO1",
+          "prompt": "During a Grade 6 Agriculture practical in Meru, learners are inspecting a school gourd and climbing bean plot after heavy rains. They spot two yellowing lower bean leaves, three gourds resting on wet mud, and a loose trellis post. Which action plan addresses every issue correctly?",
+          "options": [
+            "Prune the diseased yellow leaves safely away from the plot, slide dry grass pads under the gourds, and firm up the trellis post",
+            "Water the wet mud even more and shake the loose post until all vines fall down",
+            "Leave the yellow leaves on the soil around the stems and bury the gourds in mud",
+            "Cut the main climbing stems at ground level to start over immediately"
+          ],
+          "correctAnswer": "Prune the diseased yellow leaves safely away from the plot, slide dry grass pads under the gourds, and firm up the trellis post",
+          "explanation": "Removing diseased foliage stops disease spread, dry grass protects creeping gourds from rot, and re-securing the post prevents trellis collapse.",
+          "commonMisconception": "Leaving pruned diseased leaves lying directly around healthy plant bases where spores can spread."
+        }
+      ]
+    }
+  ]
+}

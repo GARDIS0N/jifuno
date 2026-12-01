@@ -1,0 +1,1139 @@
+{
+  "batchId": "batch-38-grade5-wave8-backfilled",
+  "batchTitle": "Batch 38: Grade 5 Wave 8 Core & Expansion Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:35:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u7",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u7-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement and Financial Literacy",
+      "subStrandCode": "substrand-g5-math-u7",
+      "subStrand": "Length, Perimeter, and Area",
+      "learningOutcome": "Convert between millimetres, centimetres, metres, and kilometres in practical measurement contexts.",
+      "title": "Length Conversions, Perimeter and Area of Shapes",
+      "introduction": "Whether a farmer in Murang'a measures fencing wire for a vegetable shamba or groundskeepers mark out a running track at Nyayo Stadium, accurate measurement of length, perimeter, and area keeps Kenyan projects on budget. In this lesson, you will convert between millimetres, centimetres, metres, and kilometres, calculate perimeters of polygons and fenced plots, and compute areas of squares, rectangles, and composite regions.",
+      "explanation": "The metric system measures length using base-ten relationships: 1 centimetre (cm) equals 10 millimetres (mm), 1 metre (m) equals 100 cm, and 1 kilometre (km) equals 1,000 m. When converting from a larger unit to a smaller unit (such as kilometres to metres), multiply by the conversion factor; when converting from a smaller unit to a larger unit, divide. Perimeter is the total distance around the outside boundary of a closed shape. For any rectangle of length l and width w, Perimeter = 2(l + w); for a square of side s, Perimeter = 4s. If a fence wraps around a plot multiple times (for example, 2 rounds of barbed wire), multiply the single perimeter by the number of strands. Area measures the flat surface enclosed inside a boundary in square units such as cm² or m². A rectangle has Area = l × w, and a square has Area = s × s. If you know the area and one side of a rectangle, divide the area by the known side to recover the missing dimension. For composite shapes made by removing a smaller inner rectangle (such as a flowerbed or pond) from a larger plot, subtract the inner area from the outer area.",
+      "workedExamples": [
+        {
+          "problem": "A school garden in Embu measures 25 m long and 15 m wide. How many metres of wire are needed to put 2 rounds of fencing around the garden?",
+          "steps": [
+            "Find the perimeter for 1 round using P = 2(l + w).",
+            "Add length and width: 25 m + 15 m = 40 m, then multiply by 2: 2 × 40 m = 80 m.",
+            "Multiply by 2 rounds of wire: 80 m × 2 = 160 m."
+          ],
+          "answer": "160 m"
+        },
+        {
+          "problem": "A rectangular community courtyard measures 18 m by 12 m and contains a central rectangular fish pond measuring 6 m by 4 m. What is the area of the paved courtyard surrounding the pond?",
+          "steps": [
+            "Calculate the total outer area of the courtyard: 18 m × 12 m = 216 m².",
+            "Calculate the area occupied by the fish pond: 6 m × 4 m = 24 m².",
+            "Subtract the pond area from the total courtyard area: 216 m² - 24 m² = 192 m²."
+          ],
+          "answer": "192 m²"
+        }
+      ],
+      "kenyanContext": "Across Kenya, farmers measure shamba boundaries in metres to purchase rolls of chain-link or barbed wire, road signs along the Mombasa-Nairobi Highway display distances in kilometres, and carpenters and tilers measure classroom floors in metres and centimetres to estimate square floor tiles.",
+      "guidedPractice": {
+        "title": "Classroom Perimeter & Grid-Square Area Lab",
+        "instructions": "Work in pairs with a metre rule and 1-cm squared grid paper. Measure the length and width of your desk in centimetres and calculate both its perimeter and area. Then draw a 16 cm by 8 cm rectangle on grid paper to verify its area by counting rows of 16 unit squares.",
+        "expectedOutcome": "Learners verify that Perimeter = 2(l + w) in linear units (cm) while Area = l × w in square units (cm²)."
+      },
+      "independentPractice": {
+        "title": "Fencing, Tile & Distance Conversion Worksheet",
+        "instructions": "Solve independently: (a) Convert 3.5 km to metres; (b) Find the perimeter of a 14 m by 9 m classroom floor; (c) Compute the area of a square flowerbed with side 11 m; and (d) Find the width of a rectangle whose area is 96 cm² and length is 12 cm.",
+        "expectedOutcome": "Learners calculate 3,500 m, 46 m, 121 m², and 8 cm while keeping linear and square units distinct."
+      },
+      "keyTakeaways": [
+        "Metric length conversions follow powers of ten: 1 km = 1,000 m, 1 m = 100 cm, and 1 cm = 10 mm.",
+        "Perimeter measures the outer boundary (Rectangle: 2(l + w); Square: 4s) in linear units, while Area measures surface coverage (Rectangle: l × w; Square: s²) in square units.",
+        "To find the remaining area of a large rectangle with an inner cutout, subtract the smaller area from the larger outer area."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "A cross-country practice trail in Eldoret is 3.5 km long. How many metres is this distance?",
+          "options": [
+            "350 m",
+            "3,500 m",
+            "35,000 m",
+            "305 m"
+          ],
+          "correctAnswer": "3,500 m",
+          "explanation": "Since 1 km = 1,000 m, multiply 3.5 by 1,000: 3.5 × 1,000 = 3,500 m.",
+          "commonMisconception": "Multiplying by 100 instead of 1,000, giving 350 m."
+        },
+        {
+          "id": "exp-g5-math-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "A rectangular vegetable plot in Kiambu measures 14 m long and 9 m wide. What is its perimeter?",
+          "options": [
+            "23 m",
+            "46 m",
+            "126 m",
+            "37 m"
+          ],
+          "correctAnswer": "46 m",
+          "explanation": "Perimeter = 2 × (length + width) = 2 × (14 + 9) = 2 × 23 = 46 m.",
+          "commonMisconception": "Adding only one length and one width (14 + 9 = 23 m) instead of all four sides."
+        },
+        {
+          "id": "exp-g5-math-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "True or False: One metre is equal to 100 centimetres, and one centimetre is equal to 10 millimetres.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "In the metric system, 1 m = 100 cm and 1 cm = 10 mm (so 1 m = 1,000 mm).",
+          "commonMisconception": "Confusing 1 m = 100 cm with 1 m = 1,000 cm."
+        },
+        {
+          "id": "exp-g5-math-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "A rectangular science poster has a length of 16 cm and a width of 8 cm. Its area is ____.",
+          "correctAnswer": "128 cm²",
+          "explanation": "Area of a rectangle = length × width = 16 cm × 8 cm = 128 cm².",
+          "commonMisconception": "Calculating the perimeter (48 cm) instead of multiplying length by width, or omitting square units."
+        },
+        {
+          "id": "exp-g5-math-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "Find the area of a square nursery seedbed whose side length is 11 m.",
+          "correctAnswer": "121 m²",
+          "explanation": "Area of a square = side × side = 11 m × 11 m = 121 m².",
+          "commonMisconception": "Multiplying 11 m by 4 (computing the perimeter 44 m) instead of squaring the side length."
+        },
+        {
+          "id": "exp-g5-math-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "Connect each length conversion and geometric formula to its matching expression: 1 km, Rectangle perimeter, and Rectangle area.",
+          "matchingPairs": [
+            {
+              "left": "1 km",
+              "right": "1,000 m"
+            },
+            {
+              "left": "Rectangle perimeter",
+              "right": "2(l + w)"
+            },
+            {
+              "left": "Rectangle area",
+              "right": "l × w"
+            }
+          ],
+          "correctAnswer": "1 km -> 1,000 m; Rectangle perimeter -> 2(l + w); Rectangle area -> l × w",
+          "explanation": "One kilometre equals 1,000 metres, rectangle perimeter sums all four sides as 2(l + w), and rectangle area multiplies length by width (l × w).",
+          "commonMisconception": "Swapping the perimeter formula 2(l + w) with the area formula l × w."
+        },
+        {
+          "id": "exp-g5-math-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "A square borehole enclosure in Kitui has each side measuring 15 m. How many metres of chain-link mesh are needed for one complete perimeter around it?",
+          "options": [
+            "30 m",
+            "60 m",
+            "225 m",
+            "45 m"
+          ],
+          "correctAnswer": "60 m",
+          "explanation": "Perimeter of a square = 4 × side = 4 × 15 m = 60 m.",
+          "commonMisconception": "Computing the area (15 × 15 = 225) instead of adding all four equal sides."
+        },
+        {
+          "id": "exp-g5-math-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "A rectangular slate tile has an area of 96 cm² and a length of 12 cm. What is the width of the tile?",
+          "options": [
+            "6 cm",
+            "8 cm",
+            "12 cm",
+            "84 cm"
+          ],
+          "correctAnswer": "8 cm",
+          "explanation": "Since Area = length × width, divide the area by the known length: width = 96 ÷ 12 = 8 cm.",
+          "commonMisconception": "Subtracting 12 from 96 (84 cm) instead of dividing."
+        },
+        {
+          "id": "exp-g5-math-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "A rectangular goat paddock in Kajiado measures 25 m by 15 m. If the farmer runs 2 complete rounds of wire around the paddock, what total length of wire does she use?",
+          "options": [
+            "80 m",
+            "120 m",
+            "160 m",
+            "750 m"
+          ],
+          "correctAnswer": "160 m",
+          "explanation": "One round (perimeter) is 2 × (25 + 15) = 80 m. For 2 rounds, multiply 80 m × 2 = 160 m.",
+          "commonMisconception": "Stopping after finding one perimeter (80 m) and forgetting to multiply by 2 rounds."
+        },
+        {
+          "id": "exp-g5-math-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U7-LO1",
+          "prompt": "A school courtyard in Nakuru is 18 m long and 12 m wide. Inside the courtyard is a rectangular fish pond measuring 6 m by 4 m. What area of the courtyard remains outside the pond?",
+          "options": [
+            "216 m²",
+            "192 m²",
+            "168 m²",
+            "240 m²"
+          ],
+          "correctAnswer": "192 m²",
+          "explanation": "Total courtyard area = 18 × 12 = 216 m². Pond area = 6 × 4 = 24 m². Remaining area = 216 - 24 = 192 m².",
+          "commonMisconception": "Adding the two areas (216 + 24 = 240 m²) instead of subtracting the inner pond area."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u7",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u7-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Reading and Comprehension",
+      "subStrandCode": "substrand-g5-eng-u7",
+      "subStrand": "Travel, Tourism and National Landmarks",
+      "learningOutcome": "Use prepositions of movement, place, and direction correctly in travel descriptions.",
+      "title": "Kenyan Landmarks, Travel Writing and Prepositions of Movement and Place",
+      "introduction": "Boarding the Madaraka Express train from Nairobi Terminus to Mombasa or sailing across the Likoni channel on a coastal ferry turns geography into an unforgettable journey. When describing routes, maps, and historic landmarks such as Fort Jesus, Mount Kenya, and the Great Rift Valley, clear prepositions tell readers exactly where places sit and how travellers move. In this lesson, you will master prepositions of place, movement, and direction in Kenyan travel descriptions.",
+      "explanation": "Prepositions connect nouns or pronouns to other words in a sentence to show spatial location, direction, or movement. Prepositions of movement show travel from one point to another: 'through' means entering and exiting an enclosed space or passage ('The train sped through Tsavo National Park'); 'across' means moving from one side of a surface, bridge, or water body to the other ('The ferry carried passengers across Kilindini Harbour'); 'along' means following a line or edge ('We strolled along Mama Ngina Waterfront'); 'towards' indicates direction aimed at a destination ('Hikers climbed towards Point Lenana'); 'into' shows movement from outside to inside ('Tourists stepped into Fort Jesus'); and 'onto' shows movement onto a higher surface ('Travellers boarded onto the upper ferry deck'). By contrast, prepositions of place show static position without travel: 'in', 'on', 'at', 'between' (for two landmarks or points), and 'among' (within a group of three or more). Always distinguish 'between' from 'among', and use 'into' rather than 'in' when the verb describes entry.",
+      "workedExamples": [
+        {
+          "problem": "Choose between 'across' and 'through' to complete each sentence: (a) 'The safari van drove ____ the rift valley tunnel.' (b) 'The wooden dhow sailed ____ the bay to Lamu Island.'",
+          "steps": [
+            "Check whether the movement passes inside an enclosed space or over an open surface.",
+            "A tunnel is enclosed, so use 'through': 'The safari van drove through the rift valley tunnel.'",
+            "A bay is an open water surface crossed from one shore to the other, so use 'across': 'The wooden dhow sailed across the bay to Lamu Island.'"
+          ],
+          "answer": "(a) through; (b) across"
+        },
+        {
+          "problem": "Correct the preposition error in this travel diary line: 'The Rift Valley viewpoint sits among Lake Naivasha and Lake Nakuru.'",
+          "steps": [
+            "Count the specific landmarks being referenced: Lake Naivasha and Lake Nakuru (exactly two lakes).",
+            "Remember the rule: use 'between' for two distinct items, and 'among' for three or more items in a group.",
+            "Replace 'among' with 'between': 'The Rift Valley viewpoint sits between Lake Naivasha and Lake Nakuru.'"
+          ],
+          "answer": "The Rift Valley viewpoint sits between Lake Naivasha and Lake Nakuru."
+        }
+      ],
+      "kenyanContext": "Kenya attracts domestic and international visitors to iconic landmarks including Fort Jesus and the Vasco da Gama Pillar on the Swahili coast, Lake Victoria in Kisumu, the Great Rift Valley escarpments, and the snow-capped peaks of Mount Kenya, all connected by the SGR Madaraka Express, highways, and ferries.",
+      "guidedPractice": {
+        "title": "Kenyan Landmark Route-Mapping Activity",
+        "instructions": "Work in pairs with a sketched tourist map showing Nairobi, Tsavo, Mombasa, Fort Jesus, and Kilindini Harbour. Take turns tracing a journey with your finger and speaking aloud three directional sentences using 'through', 'across', 'past', and 'towards'.",
+        "expectedOutcome": "Learners accurately select movement prepositions matching tunnels, open water, landmarks passed, and destinations."
+      },
+      "independentPractice": {
+        "title": "Travel Journal Preposition Paragraph",
+        "instructions": "Write a 5-sentence travelogue describing an excursion to a Kenyan national landmark such as Mount Kenya, Lake Victoria, or Fort Jesus. Underline at least two prepositions of movement ('through', 'across', 'along', 'into') and two prepositions of place ('between', 'among', 'at').",
+        "expectedOutcome": "Learners compose a vivid, grammatically accurate travel passage distinguishing static position from movement."
+      },
+      "keyTakeaways": [
+        "Use prepositions of movement ('through', 'across', 'along', 'towards', 'into', 'onto') with action verbs to show travel paths.",
+        "Use 'through' for enclosed passages or forests/parks and 'across' for crossing surfaces such as roads, bridges, or rivers.",
+        "Use 'between' when referring to two distinct places and 'among' when surrounded by three or more items."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Which preposition best completes the sentence? 'The Madaraka Express passenger train travelled ____ Tsavo National Park on its way to Mombasa.'",
+          "options": [
+            "through",
+            "onto",
+            "between",
+            "underneath"
+          ],
+          "correctAnswer": "through",
+          "explanation": "'Through' describes movement from one side to the other inside an area surrounded by parklands or trees.",
+          "commonMisconception": "Choosing 'onto', which describes moving onto the top surface of an object."
+        },
+        {
+          "id": "exp-g5-eng-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Select the correct preposition of place: 'The Vasco da Gama Pillar stands ____ Malindi town along Kenya's Indian Ocean coast.'",
+          "options": [
+            "into",
+            "in",
+            "towards",
+            "across"
+          ],
+          "correctAnswer": "in",
+          "explanation": "'In' indicates a stationary location inside a town or region, whereas 'into', 'towards', and 'across' show movement.",
+          "commonMisconception": "Using 'into' with a static verb like 'stands' when no entry movement is taking place."
+        },
+        {
+          "id": "exp-g5-eng-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "True or False: The preposition 'between' is used when a landmark sits in the middle of two named places, such as Nakuru and Naivasha.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "'Between' correctly describes a position separating or linking two distinct places, while 'among' is used for three or more.",
+          "commonMisconception": "Thinking 'between' and 'among' can be swapped freely regardless of how many places are named."
+        },
+        {
+          "id": "exp-g5-eng-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Complete the coastal travel sentence with the correct preposition of movement from one shore to the other: 'Tourists rode the Likoni ferry ____ the channel to reach Mombasa Island.'",
+          "correctAnswer": "across",
+          "explanation": "'Across' shows movement from one side of a body of water, road, or bridge to the opposite side.",
+          "commonMisconception": "Using 'along' (following a coastline) instead of 'across' (crossing from one shore to the other)."
+        },
+        {
+          "id": "exp-g5-eng-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Write the single preposition of movement that correctly replaces 'in' when showing entry: 'Grade 5 learners walked ____ the courtyard of Fort Jesus.'",
+          "correctAnswer": "into",
+          "explanation": "'Into' combines motion with entry from outside to inside an enclosed courtyard or building.",
+          "commonMisconception": "Leaving 'in' after a movement verb like 'walked' when crossing a threshold from outside to inside."
+        },
+        {
+          "id": "exp-g5-eng-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Match each Kenyan travel phrase containing 'along', 'past', or 'towards' to the spatial meaning it communicates.",
+          "matchingPairs": [
+            {
+              "left": "walk along the shoreline",
+              "right": "follow the edge of the beach"
+            },
+            {
+              "left": "drive past the monument",
+              "right": "move beyond a landmark without stopping"
+            },
+            {
+              "left": "hike towards Mount Kenya",
+              "right": "travel in the direction of the peak"
+            }
+          ],
+          "correctAnswer": "walk along the shoreline -> follow the edge of the beach; drive past the monument -> move beyond a landmark without stopping; hike towards Mount Kenya -> travel in the direction of the peak",
+          "explanation": "'Along' follows a linear edge, 'past' goes beyond a point, and 'towards' heads in a landmark's direction.",
+          "commonMisconception": "Confusing 'past' (going beyond) with 'towards' (approaching a target)."
+        },
+        {
+          "id": "exp-g5-eng-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Read the sentence: 'The tourist bus climbed ____ the Great Rift Valley escarpment and stopped ____ the scenic viewpoint.' Which pair of prepositions fits best?",
+          "options": [
+            "up ... at",
+            "into ... across",
+            "among ... onto",
+            "under ... through"
+          ],
+          "correctAnswer": "up ... at",
+          "explanation": "'Up' shows upward movement along the steep escarpment, and 'at' pinpoints a specific stopping point such as a viewpoint.",
+          "commonMisconception": "Using 'across' for a vertical climb or 'into' for an open viewpoint."
+        },
+        {
+          "id": "exp-g5-eng-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Which sentence uses BOTH 'among' and 'into' accurately in a travel report about Kisumu?",
+          "options": [
+            "Fishermen paddled between the islands and carried nets in the boat shed.",
+            "Papyrus reeds grew among the fishing boats as visitors stepped into the museum.",
+            "The bus stopped among two hotels before passengers climbed in the ferry.",
+            "Tourists walked into the lake surface among Lake Victoria and Kisumu Pier."
+          ],
+          "correctAnswer": "Papyrus reeds grew among the fishing boats as visitors stepped into the museum.",
+          "explanation": "'Among' is used correctly with a plural group ('the fishing boats'), and 'into' expresses movement from outside to inside ('stepped into the museum').",
+          "commonMisconception": "Using 'among' with only two objects instead of 'between', or using 'in' instead of 'into' for entering a building."
+        },
+        {
+          "id": "exp-g5-eng-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "A tour guide instructs visitors: 'Go ____ the stone archway, walk ____ the paved path beside the ocean wall, and wait ____ the flagpole.' Which ordered set of prepositions completes the directions?",
+          "options": [
+            "across, into, between",
+            "through, along, by",
+            "among, over, onto",
+            "towards, inside, above"
+          ],
+          "correctAnswer": "through, along, by",
+          "explanation": "One passes 'through' an archway, walks 'along' a path beside a wall, and waits 'by' (near) a flagpole.",
+          "commonMisconception": "Using 'across' for passing through an arch or 'onto' for standing beside a flagpole."
+        },
+        {
+          "id": "exp-g5-eng-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U7-LO1",
+          "prompt": "Wanjiru is writing a guide for classmates visiting Mount Kenya National Park: 'Our van drove ____ Nanyuki town, turned ____ the forest gate, and parked ____ the tall cedar trees.' Which sequence of prepositions makes her directions clear and accurate?",
+          "options": [
+            "past, towards, under",
+            "between, across, into",
+            "onto, among, through",
+            "inside, along, over"
+          ],
+          "correctAnswer": "past, towards, under",
+          "explanation": "'Past' means going beyond Nanyuki town, 'towards' shows direction heading to the forest gate, and 'under' locates the parked van beneath the cedar canopy.",
+          "commonMisconception": "Using 'onto' for driving beyond a town or 'over' for parking beneath tall trees."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u8",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u8-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Matter and Energy",
+      "subStrandCode": "substrand-g5-sci-u8",
+      "subStrand": "Heat Energy, Transfer and Temperature",
+      "learningOutcome": "Distinguish between conduction, convection, and radiation with practical everyday examples.",
+      "title": "Heat Energy, Modes of Transfer, Conductors and Temperature",
+      "introduction": "When a sufuria of water boils over a Kenyan ceramic jiko, three different heat processes happen at once: the metal pot handle warms your hand, hot water swirls upward inside the pot, and warm rays glow outward toward your face. Understanding how heat energy moves, how temperature is measured in degrees Celsius, and why materials expand or insulate helps us cook safely and conserve fuel. In this lesson, you will distinguish conduction, convection, and radiation and test thermal conductors and insulators.",
+      "explanation": "Heat is a form of thermal energy that always flows naturally from a hotter object to a cooler one until both reach the same temperature. Temperature measures how hot or cold an object is using a thermometer calibrated in degrees Celsius (°C); pure water freezes at 0 °C and boils at 100 °C at sea level, while healthy human body temperature is about 37 °C. Heat moves through three distinct modes. Conduction transfers heat from particle to particle through direct contact, mainly in solids: metals such as copper and aluminium are good thermal conductors, which is why sufurias are made of aluminium, whereas wood, plastic, air, and dry cloth are thermal insulators used for pot handles and improved jiko linings. Convection transfers heat through the bulk circulation of fluids (liquids and gases) as warmer, less dense fluid rises and cooler, denser fluid sinks, heating a pot of tea or driving coastal sea breezes. Radiation transfers heat across empty space or air via invisible infrared waves without needing any particles or contact—this is how the Sun warms Earth and how warmth reaches your hands near a charcoal jiko. Most solids, liquids, and gases also expand when heated and contract when cooled, which explains why railway tracks and iron-sheet roofs leave small expansion gaps.",
+      "workedExamples": [
+        {
+          "problem": "Explain why a metal spoon left standing in hot uji quickly feels hot at the handle, whereas a wooden mwiko does not.",
+          "steps": [
+            "Identify the heat transfer mode: heat travels along the solid spoon from the hot porridge to the handle by direct particle-to-particle contact (conduction).",
+            "Compare the materials: metal is a good thermal conductor that passes heat rapidly along its length.",
+            "Wood is a thermal insulator that blocks rapid conduction, keeping the mwiko handle cool and safe to hold."
+          ],
+          "answer": "Metal conducts heat rapidly from the hot uji to the handle, whereas wood is a thermal insulator that slows conduction."
+        },
+        {
+          "problem": "A household boils water in an aluminium sufuria resting on a Kenya Ceramic Jiko. Identify where conduction, convection, and radiation each occur.",
+          "steps": [
+            "Conduction: heat passes directly through the solid aluminium base of the sufuria into the water touching the bottom.",
+            "Convection: warmed water at the bottom rises while cooler water at the top sinks, creating circulating currents that heat the entire pot.",
+            "Radiation: glowing charcoal emits heat waves through the air directly toward anyone standing beside the jiko."
+          ],
+          "answer": "Conduction heats the sufuria base; convection circulates the water; radiation warms the surrounding air directly from the glowing embers."
+        }
+      ],
+      "kenyanContext": "Kenyan households and schools rely on energy-saving Kenya Ceramic Jikos lined with insulating clay to trap heat and cut charcoal use, solar water heaters in Nairobi and Nakuru absorb solar radiation, and coastal towns like Mombasa experience daily land and sea breezes driven by convection.",
+      "guidedPractice": {
+        "title": "Spoon & Wax-Drop Conduction Investigation",
+        "instructions": "Under teacher supervision, place three rods of equal length—aluminium, steel, and wood—with a small bead of candle wax stuck at each top tip into a beaker of hot water. Time how quickly each bead melts and record the water temperature with a Celsius thermometer.",
+        "expectedOutcome": "Learners observe that wax on metal rods melts first (conductors) while the wooden rod stays cool (insulator), and read degrees Celsius accurately."
+      },
+      "independentPractice": {
+        "title": "Home Heat Conservation & Expansion Audit",
+        "instructions": "List three kitchen or home items that rely on conductors, three that rely on insulators, and one outdoor structure (such as railway lines or corrugated mabati sheets) that allows for thermal expansion. Write one sentence explaining the heat-transfer mode behind each.",
+        "expectedOutcome": "Learners classify conductors, insulators, and expansion gaps accurately using conduction, convection, and radiation."
+      },
+      "keyTakeaways": [
+        "Conduction transfers heat through solids by contact; convection circulates heat through liquids and gases; radiation travels across space without a medium.",
+        "Metals such as aluminium and copper are thermal conductors, whereas wood, plastic, clay, and trapped air are thermal insulators.",
+        "Temperature is measured in degrees Celsius (°C), and heating causes materials to expand while cooling causes them to contract."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u8-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "Through which heat transfer mode does thermal energy from the Sun travel across empty space to warm Kenya's highlands and coast?",
+          "options": [
+            "Conduction",
+            "Convection",
+            "Radiation",
+            "Evaporation"
+          ],
+          "correctAnswer": "Radiation",
+          "explanation": "Radiation transfers heat as waves across empty space without needing solid, liquid, or gas particles.",
+          "commonMisconception": "Assuming air carries solar heat all the way from the Sun via convection or conduction."
+        },
+        {
+          "id": "exp-g5-sci-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "Which material is the best thermal insulator for making the handle of a frying pan or kettle?",
+          "options": [
+            "Copper",
+            "Aluminium",
+            "Bakelite plastic",
+            "Iron"
+          ],
+          "correctAnswer": "Bakelite plastic",
+          "explanation": "Plastic and wood are thermal insulators that slow heat conduction so hands do not burn, whereas metals conduct heat quickly.",
+          "commonMisconception": "Thinking shiny iron or aluminium handles stay cool because they look smooth."
+        },
+        {
+          "id": "exp-g5-sci-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "True or False: Heat always flows spontaneously from a cooler object to a warmer object until the warmer object freezes.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Thermal energy naturally flows from a warmer object to a cooler object until both reach thermal equilibrium.",
+          "commonMisconception": "Believing 'cold' moves into a warm cup of tea rather than heat moving out of the tea into the cooler air."
+        },
+        {
+          "id": "exp-g5-sci-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "When water in a sufuria is heated from below, warmer water rises and cooler water sinks in circulating loops known as ____ currents.",
+          "correctAnswer": "convection",
+          "explanation": "Convection currents circulate heat throughout liquids and gases because warm fluid expands, becomes less dense, and rises.",
+          "commonMisconception": "Calling fluid circulation 'conduction', which only passes heat from particle to particle without bulk movement."
+        },
+        {
+          "id": "exp-g5-sci-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "Name the temperature unit symbol used on clinical and laboratory thermometers in Kenyan schools (for example, water boils at 100 ____).",
+          "correctAnswer": "°C",
+          "explanation": "Standard school and clinical thermometers in Kenya measure temperature in degrees Celsius (°C).",
+          "commonMisconception": "Confusing temperature units (°C) with angle degrees (°) or volume units."
+        },
+        {
+          "id": "exp-g5-sci-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "Pair each heat-transfer mechanism—Conduction, Convection, and Radiation—with its everyday Kenyan example.",
+          "matchingPairs": [
+            {
+              "left": "Conduction",
+              "right": "Aluminium sufuria bottom warming on hot charcoal"
+            },
+            {
+              "left": "Convection",
+              "right": "Warm sea breeze rising along Mombasa coast"
+            },
+            {
+              "left": "Radiation",
+              "right": "Solar rays heating water in a rooftop panel"
+            }
+          ],
+          "correctAnswer": "Conduction -> Aluminium sufuria bottom warming on hot charcoal; Convection -> Warm sea breeze rising along Mombasa coast; Radiation -> Solar rays heating water in a rooftop panel",
+          "explanation": "Conduction works through solid metal contact, convection circulates warm and cool air masses, and radiation delivers solar waves.",
+          "commonMisconception": "Mixing up sea-breeze air circulation (convection) with direct sunlight warming (radiation)."
+        },
+        {
+          "id": "exp-g5-sci-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "A clinical thermometer reading for a pupil in Nyeri shows 39.2 °C, while normal human body temperature is 37.0 °C. By how many degrees Celsius is the pupil's temperature above normal?",
+          "options": [
+            "1.8 °C",
+            "2.2 °C",
+            "2.8 °C",
+            "3.2 °C"
+          ],
+          "correctAnswer": "2.2 °C",
+          "explanation": "Subtract normal body temperature from the reading: 39.2 °C - 37.0 °C = 2.2 °C.",
+          "commonMisconception": "Borrowing incorrectly when subtracting decimals or confusing 37.0 °C with 36.0 °C."
+        },
+        {
+          "id": "exp-g5-sci-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "Why do engineers leave tiny gaps between steel railway rails along the Rift Valley line?",
+          "options": [
+            "To allow rainwater to pool under the metal sleepers",
+            "To let the steel rails expand safely during hot afternoons without buckling",
+            "To help trains generate more electrical conduction",
+            "To make the rails contract faster at midday"
+          ],
+          "correctAnswer": "To let the steel rails expand safely during hot afternoons without buckling",
+          "explanation": "Metals expand when heated by the afternoon sun; expansion gaps prevent the steel rails from pushing against each other and bending.",
+          "commonMisconception": "Thinking solids expand only when melted or that heat causes steel to shrink."
+        },
+        {
+          "id": "exp-g5-sci-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "At 6:00 a.m., a water tank in Eldoret is at 14 °C. After 5 hours in bright sunshine, the water warms by 19 °C. What is the new temperature of the water?",
+          "options": [
+            "23 °C",
+            "33 °C",
+            "35 °C",
+            "29 °C"
+          ],
+          "correctAnswer": "33 °C",
+          "explanation": "Add the temperature rise to the starting temperature: 14 °C + 19 °C = 33 °C.",
+          "commonMisconception": "Subtracting 14 from 19 (5 °C) instead of adding the temperature increase."
+        },
+        {
+          "id": "exp-g5-sci-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U8-LO1",
+          "prompt": "A household switches from an open three-stone fire to a Kenya Ceramic Jiko lined inside with thick baked clay. Why does the ceramic lining save charcoal?",
+          "options": [
+            "Baked clay is a thermal conductor that radiates all heat into the kitchen floor",
+            "Baked clay acts as a thermal insulator that reduces heat loss sideways and keeps heat directed at the pot",
+            "Baked clay absorbs cold air from outside to freeze the embers",
+            "Baked clay turns convection currents downward into the ash tray"
+          ],
+          "correctAnswer": "Baked clay acts as a thermal insulator that reduces heat loss sideways and keeps heat directed at the pot",
+          "explanation": "Clay insulation traps thermal energy inside the combustion chamber so more heat reaches the cooking pot instead of escaping sideways.",
+          "commonMisconception": "Believing clay is used because it conducts heat away faster than metal."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u7",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u7-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Food, Nutrition & Kitchen Hygiene",
+      "subStrandCode": "substrand-g5-agri-u7",
+      "subStrand": "Balanced Diet and Healthy Eating",
+      "learningOutcome": "Classify foods into energy-giving, body-building, and protective groups.",
+      "title": "Balanced Diet, Functional Food Groups and Deficiency Prevention",
+      "introduction": "A plate of brown ugali, stewed beans, and steamed managu alongside a fresh orange and clean drinking water is more than a delicious Kenyan meal—it is smart daily nutrition. Every bite supplies specific nutrients that fuel schoolwork, build strong muscles, and shield the body from illness. In this lesson, you will classify foods into energy-giving, body-building, and protective groups, appreciate indigenous Kenyan crops, and learn how balanced meals prevent deficiency diseases.",
+      "explanation": "A balanced diet contains all essential nutrients in the right proportions for a person's age and activity level. Nutritionists group everyday foods into three main functional categories. First, energy-giving foods (carbohydrates and healthy fats) supply fuel for play, growth, and study; Kenyan examples include maize, sorghum, millet, arrowroots (nduma), sweet potatoes, cassava, rice, and cooking oils. Second, body-building foods (proteins) repair worn-out tissues and build muscles, blood, and bones; rich sources include beans, green grams (ndengu), groundnuts, eggs, milk, omena, tilapia, and lean meat. Third, protective foods (vitamins and minerals) strengthen immunity, vision, and healing; dark leafy greens such as terere (amaranth) and managu (African nightshade), carrots, oranges, mangoes, and tomatoes belong here. Clean drinking water and dietary fibre (roughage from whole grains, fruits, and vegetables) keep digestion smooth and regulate body temperature. When one nutrient group is missing for a long time, deficiency diseases develop: lack of protein causes kwashiorkor (swollen belly, discoloured thin hair), severe lack of both energy and protein causes marasmus (extreme wasting), lack of vitamin D or calcium causes rickets (soft, bowed legs), lack of iron causes anaemia (tiredness and pale eyelids), and lack of vitamin C causes scurvy (bleeding gums).",
+      "workedExamples": [
+        {
+          "problem": "Classify the ingredients of a traditional meal—wimbi (finger millet) porridge, boiled groundnuts, and ripe pawpaw—into the three functional food groups.",
+          "steps": [
+            "Identify the energy-giving food: wimbi (millet) is rich in carbohydrates that provide steady energy.",
+            "Identify the body-building food: groundnuts supply plant protein for tissue repair and growth.",
+            "Identify the protective food: ripe pawpaw supplies vitamins (A and C) and minerals that boost immunity."
+          ],
+          "answer": "Wimbi = energy-giving; groundnuts = body-building; pawpaw = protective."
+        },
+        {
+          "problem": "A child eats mostly plain white porridge and cassava every day with very few beans, milk, eggs, or fish. Which deficiency disease is most likely, and how can the diet be improved locally?",
+          "steps": [
+            "Identify the missing nutrient group: the meals supply carbohydrates (energy) but lack body-building protein.",
+            "Link severe protein deficiency to its disorder: kwashiorkor.",
+            "Recommend affordable Kenyan protein additions: stir mashed beans, green grams (ndengu), omena, or milk into daily meals along with leafy greens."
+          ],
+          "answer": "Kwashiorkor; improve the diet by adding affordable proteins such as beans, ndengu, omena, eggs, or milk."
+        }
+      ],
+      "kenyanContext": "Kenyan kitchen gardens in rural and peri-urban homes grow resilient indigenous superfoods—managu, terere, sagaa, millet, sorghum, and nduma—which provide higher iron, vitamin, and fibre density than heavily refined snacks while keeping household food budgets affordable.",
+      "guidedPractice": {
+        "title": "Healthy Kenyan Meal-Plate Classification Chart",
+        "instructions": "Work in small groups to draw a large plate divided into three sections: Energy-Giving, Body-Building, and Protective. Place locally available Kenyan foods (such as sorghum, omena, terere, sweet potatoes, ndengu, and mangoes) into the right sections and note where drinking water fits.",
+        "expectedOutcome": "Learners classify at least nine Kenyan foods accurately into the three functional food groups and explain why water and fibre are included."
+      },
+      "independentPractice": {
+        "title": "One-Day School Lunch & Deficiency Audit",
+        "instructions": "Design a balanced lunch menu using at least one indigenous Kenyan crop, one plant or animal protein, and one protective vegetable or fruit. Underneath, match kwashiorkor, anaemia, rickets, and scurvy to the missing nutrient that prevents each.",
+        "expectedOutcome": "Learners design a balanced local meal and accurately link major deficiency disorders to protein, iron, vitamin D/calcium, and vitamin C."
+      },
+      "keyTakeaways": [
+        "Every balanced meal combines energy-giving foods (carbohydrates/fats), body-building foods (proteins), and protective foods (vitamins/minerals), plus fibre and water.",
+        "Indigenous Kenyan foods such as millet, sorghum, nduma, terere, and managu provide rich vitamins, minerals, and steady energy.",
+        "Deficiency conditions—kwashiorkor, marasmus, rickets, anaemia, and scurvy—are prevented by eating varied, nutrient-dense meals."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "Which Kenyan food belongs primarily to the body-building (protein) food group?",
+          "options": [
+            "Arrowroots (nduma)",
+            "Green grams (ndengu)",
+            "Ripe mangoes",
+            "Sorghum porridge"
+          ],
+          "correctAnswer": "Green grams (ndengu)",
+          "explanation": "Legumes like green grams (ndengu) and beans are rich in proteins that build and repair body tissues.",
+          "commonMisconception": "Grouping beans and green grams with energy-giving starchy foods like arrowroots."
+        },
+        {
+          "id": "exp-g5-agri-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "Which indigenous leafy vegetable helps protect the body from illness by supplying essential vitamins and iron?",
+          "options": [
+            "Cooking oil",
+            "White sugar",
+            "Managu (African nightshade)",
+            "Refined maize flour"
+          ],
+          "correctAnswer": "Managu (African nightshade)",
+          "explanation": "Dark green indigenous vegetables like managu and terere are protective foods packed with vitamins and minerals.",
+          "commonMisconception": "Assuming all plant foods have the same nutrients, overlooking how leafy greens differ from refined flours or oils."
+        },
+        {
+          "id": "exp-g5-agri-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "True or False: Dietary fibre and clean drinking water are essential parts of healthy eating because they aid digestion and prevent constipation.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Although fibre and water do not supply calories, water regulates temperature and transports nutrients while fibre keeps the digestive tract moving smoothly.",
+          "commonMisconception": "Thinking water and fibre are unnecessary because they are not listed as carbohydrates or proteins."
+        },
+        {
+          "id": "exp-g5-agri-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "A diet severely lacking in vitamin C (found in oranges, guavas, and tomatoes) can lead to bleeding gums, a deficiency disease called ____.",
+          "correctAnswer": "scurvy",
+          "explanation": "Scurvy is caused by prolonged vitamin C deficiency, leading to swollen, bleeding gums and slow wound healing.",
+          "commonMisconception": "Confusing scurvy (vitamin C deficiency) with rickets (vitamin D/calcium deficiency)."
+        },
+        {
+          "id": "exp-g5-agri-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "Name the mineral whose deficiency in the diet reduces red blood cells and causes anaemia, tiredness, and pale inner eyelids.",
+          "correctAnswer": "Iron",
+          "explanation": "Iron is needed to form haemoglobin in red blood cells; foods like liver, omena, beans, and terere prevent iron-deficiency anaemia.",
+          "commonMisconception": "Naming calcium (needed for strong bones and teeth) instead of iron."
+        },
+        {
+          "id": "exp-g5-agri-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "Link each nutritional deficiency condition—Kwashiorkor, Marasmus, and Rickets—with its primary dietary cause.",
+          "matchingPairs": [
+            {
+              "left": "Kwashiorkor",
+              "right": "Severe lack of protein despite some starchy food"
+            },
+            {
+              "left": "Marasmus",
+              "right": "Severe shortage of both total energy and protein"
+            },
+            {
+              "left": "Rickets",
+              "right": "Lack of vitamin D or calcium weakening bones"
+            }
+          ],
+          "correctAnswer": "Kwashiorkor -> Severe lack of protein despite some starchy food; Marasmus -> Severe shortage of both total energy and protein; Rickets -> Lack of vitamin D or calcium weakening bones",
+          "explanation": "Kwashiorkor stems mainly from protein deficiency, marasmus from overall calorie-protein starvation, and rickets from vitamin D or calcium deficiency.",
+          "commonMisconception": "Swapping kwashiorkor and marasmus when identifying protein-only versus total starvation."
+        },
+        {
+          "id": "exp-g5-agri-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "A pupil's packed lunch contains boiled rice and fried Irish potatoes with soda. Which two food groups are missing from this meal to make it balanced?",
+          "options": [
+            "Carbohydrates and fats",
+            "Body-building proteins and protective vitamins/minerals",
+            "Sugars and cooking oils",
+            "Energy-giving starches and salt"
+          ],
+          "correctAnswer": "Body-building proteins and protective vitamins/minerals",
+          "explanation": "Rice, potatoes, and soda provide only carbohydrates and fats; adding beans or an egg (protein) plus fruit or sukuma wiki (protective) balances the meal.",
+          "commonMisconception": "Thinking eating two different starchy foods (rice and potatoes) creates a balanced meal."
+        },
+        {
+          "id": "exp-g5-agri-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "Why do Kenyan agricultural extension officers encourage families in drier counties like Makueni and Kitui to grow millet and sorghum alongside maize?",
+          "options": [
+            "Millet and sorghum tolerate dry spells better and offer rich fibre, minerals, and steady energy",
+            "Millet and sorghum grow only under deep floodwater",
+            "Millet and sorghum replace all vegetables and drinking water completely",
+            "Millet and sorghum contain zero carbohydrates"
+          ],
+          "correctAnswer": "Millet and sorghum tolerate dry spells better and offer rich fibre, minerals, and steady energy",
+          "explanation": "Indigenous grains like millet and sorghum are drought-tolerant and nutrient-dense, strengthening food security and nutrition.",
+          "commonMisconception": "Viewing traditional grains as inferior to white maize flour despite their superior mineral and fibre content."
+        },
+        {
+          "id": "exp-g5-agri-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "During a school health check, a child shows bowed legs and soft bone growth. Which combination of diet and daily habit best helps prevent this condition?",
+          "options": [
+            "Eating white bread and avoiding all outdoor daylight",
+            "Drinking fortified milk or eating omena together with safe morning sunlight",
+            "Eating only boiled cassava and sweet tea",
+            "Drinking salted water without fruits or milk"
+          ],
+          "correctAnswer": "Drinking fortified milk or eating omena together with safe morning sunlight",
+          "explanation": "Bowed legs indicate rickets, prevented by calcium-rich foods (milk, whole small fish like omena) and vitamin D produced through safe sunlight exposure.",
+          "commonMisconception": "Thinking calcium alone works without vitamin D or avoiding sunlight completely."
+        },
+        {
+          "id": "exp-g5-agri-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U7-LO1",
+          "prompt": "A Grade 5 boarding school kitchen wants to upgrade its Tuesday supper of plain maize and cabbage on a tight budget. Which single low-cost change best completes all three food groups while boosting iron and protein?",
+          "options": [
+            "Add fried potatoes and extra salt to the cabbage",
+            "Cook a mix of beans and omena with steamed terere and serve an orange",
+            "Replace the cabbage with white sugar buns and soda",
+            "Serve double portions of plain ugali without vegetables"
+          ],
+          "correctAnswer": "Cook a mix of beans and omena with steamed terere and serve an orange",
+          "explanation": "Adding beans and omena supplies protein and iron, while steamed terere and an orange provide protective vitamins and minerals to complete the balanced meal.",
+          "commonMisconception": "Adding extra starch or sugar instead of affordable legumes, small fish, and indigenous greens."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u7",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u7-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities",
+      "subStrandCode": "substrand-g5-soc-u7",
+      "subStrand": "Livestock Farming, Fishing and Wildlife in Kenya",
+      "learningOutcome": "Distinguish between pastoralism, commercial ranching, and dairy farming in Kenya.",
+      "title": "Livestock Farming, Fishing and Wildlife Conservation in Kenya",
+      "introduction": "From dairy zero-grazing farms in Kiambu and pastoral herds across Turkana and Kajiado to Nile perch boats on Lake Victoria and elephants roaming Amboseli National Park, Kenya's natural resources support millions of livelihoods. Balancing livestock production, freshwater and marine fisheries, and wildlife tourism requires wise resource stewardship. In this lesson, you will compare Kenya's major livestock systems, explore inland and ocean fishing, and examine wildlife conservation and human-wildlife harmony.",
+      "explanation": "Kenya practises three main livestock farming systems shaped by rainfall and land size. Pastoralism is the traditional seasonal movement of herders with cattle, goats, sheep, and camels in arid and semi-arid lands (such as Turkana, Marsabit, and Samburu) in search of pasture and water. Commercial ranching raises beef cattle on large, fenced, privately or group-owned estates (such as in Laikipia and Taita-Taveta) using rotational grazing, dipping, and veterinary care for beef markets. Dairy farming thrives in cool, wet highland counties (such as Kiambu, Nyeri, Kericho, and Uasin Gishu), where exotic breeds like Friesian, Ayrshire, and Guernsey are kept—often through zero-grazing—to supply milk to local cooperatives and processors. Kenya's fishing industry spans inland freshwater fisheries (Lake Victoria for tilapia and omena, Lake Naivasha, Lake Turkana, and fish-farming aquaculture ponds in Nyeri and Kakamega) as well as marine fishing along the Indian Ocean coast (Mombasa, Malindi, Kilifi, Lamu) for tuna, kingfish, and prawns, forming part of Kenya's Blue Economy. Meanwhile, wildlife conservation protects biodiversity in National Parks managed by the Kenya Wildlife Service (Tsavo East and West, Nairobi, Amboseli), National Reserves co-managed with counties (Maasai Mara, Samburu), and marine sanctuaries (Kisite-Mpunguti, Watamu). Challenges like poaching, overfishing, and human-wildlife conflict are addressed through electric fencing around park borders, community conservancies, ranger patrols, and compensation or eco-tourism revenue sharing.",
+      "workedExamples": [
+        {
+          "problem": "Compare pastoralism in Marsabit with commercial ranching in Laikipia across two key features: land boundaries and livestock movement.",
+          "steps": [
+            "Examine land boundaries: pastoralists graze across shared open rangelands, whereas commercial ranches operate on surveyed, fenced estates.",
+            "Examine movement: pastoralists migrate seasonally in search of rain-fed pasture and waterholes, while commercial ranches manage herds within fixed paddocks using boreholes and veterinary dips."
+          ],
+          "answer": "Pastoralism uses seasonal movement across open rangelands, whereas commercial ranching keeps beef herds in fenced paddocks with planned water and grazing management."
+        },
+        {
+          "problem": "Farmers bordering Tsavo National Park report elephants raiding maize shambas at night. Suggest two sustainable ways to reduce this human-wildlife conflict without harming the elephants.",
+          "steps": [
+            "Identify physical and biological deterrents: erect beehive fences (elephants avoid stinging bees) or well-maintained solar electric fences along park borders.",
+            "Add community benefit sharing: involve local residents in wildlife conservancies and eco-tourism earnings so conservation supports household incomes."
+          ],
+          "answer": "Install beehive or solar electric perimeter fences and share eco-tourism benefits through community conservancies."
+        }
+      ],
+      "kenyanContext": "Kenya's dairy cooperatives in the Central and Rift Valley highlands deliver fresh milk nationwide; Lake Victoria and the Indian Ocean coast drive the Blue Economy; and iconic parks like Maasai Mara, Amboseli, and Nairobi National Park generate eco-tourism jobs while community conservancies in Samburu and Laikipia protect rhinos, lions, and Grevy's zebras.",
+      "guidedPractice": {
+        "title": "Kenya Livestock, Fisheries & Parks Resource Map",
+        "instructions": "Work in pairs with a blank county outline map of Kenya. Colour highland dairy zones, semi-arid pastoralist zones, major inland lakes and the Indian Ocean coast, and label at least two National Parks and one National Reserve.",
+        "expectedOutcome": "Learners locate livestock systems, fisheries, and protected wildlife areas accurately across Kenya's climatic regions."
+      },
+      "independentPractice": {
+        "title": "Resource Stewardship Comparison Table",
+        "instructions": "Create a three-column table comparing Pastoralism, Commercial Ranching, and Dairy Farming by climate, main products, and management practices. Below the table, write two rules that protect Lake Victoria and coastal marine fisheries from overfishing.",
+        "expectedOutcome": "Learners contrast all three livestock systems accurately and propose sustainable fishing practices such as using legal net mesh sizes and protecting breeding grounds."
+      },
+      "keyTakeaways": [
+        "Pastoralism involves seasonal herding in drylands, commercial ranching manages beef herds on fenced estates, and dairy farming focuses on high-yield milk production in cooler highlands.",
+        "Kenya's fisheries combine freshwater lakes and aquaculture ponds with Indian Ocean marine fishing under the Blue Economy.",
+        "National Parks, National Reserves, marine sanctuaries, and community conservancies safeguard wildlife while reducing human-wildlife conflict."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:35:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "Which livestock farming system is most common in cool, wet Kenyan highlands such as Kiambu, Nyeri, and Kericho using Friesian and Ayrshire cattle?",
+          "options": [
+            "Nomadic pastoralism",
+            "Dairy farming",
+            "Marine aquaculture",
+            "Crocodile farming"
+          ],
+          "correctAnswer": "Dairy farming",
+          "explanation": "Cool, high-rainfall counties support lush fodder crops and exotic dairy breeds (Friesian, Ayrshire, Guernsey) raised for milk production.",
+          "commonMisconception": "Confusing highland zero-grazing dairy farming with semi-arid nomadic pastoralism."
+        },
+        {
+          "id": "exp-g5-soc-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "Which Kenyan lake is the country's largest source of inland freshwater fish such as tilapia and omena?",
+          "options": [
+            "Lake Magadi",
+            "Lake Victoria",
+            "Lake Bogoria",
+            "Lake Elementaita"
+          ],
+          "correctAnswer": "Lake Victoria",
+          "explanation": "Lake Victoria is Kenya's leading freshwater fishery, whereas Magadi, Bogoria, and Elementaita are saline Rift Valley lakes.",
+          "commonMisconception": "Assuming Rift Valley soda lakes produce large freshwater harvests like Lake Victoria."
+        },
+        {
+          "id": "exp-g5-soc-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "True or False: In commercial ranching, livestock graze inside fenced paddocks with planned water points and regular veterinary care rather than migrating across open communal lands.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Commercial ranches use enclosed paddocks, rotational grazing, boreholes, and cattle dips to raise healthy beef cattle for market.",
+          "commonMisconception": "Assuming all cattle keeping in semi-arid areas is nomadic pastoralism."
+        },
+        {
+          "id": "exp-g5-soc-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "Raising fish in controlled artificial ponds, cages, or tanks on farms in counties such as Nyeri and Kakamega is known as ____.",
+          "correctAnswer": "aquaculture",
+          "explanation": "Aquaculture (fish farming) raises tilapia or catfish in man-made ponds and cages to boost food supply and reduce pressure on wild lakes.",
+          "commonMisconception": "Calling controlled pond fish farming 'marine trawling'."
+        },
+        {
+          "id": "exp-g5-soc-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "Name the famous Kenyan National Reserve in Narok County renowned globally for the annual wildebeest migration.",
+          "correctAnswer": "Maasai Mara",
+          "explanation": "Maasai Mara National Reserve hosts the spectacular annual wildebeest and zebra migration and supports eco-tourism.",
+          "commonMisconception": "Confusing Maasai Mara National Reserve with Tsavo National Park near the coast."
+        },
+        {
+          "id": "exp-g5-soc-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "Connect each Kenyan livestock or wildlife management practice to its defining description.",
+          "matchingPairs": [
+            {
+              "left": "Pastoralism",
+              "right": "Seasonal movement in drylands seeking pasture and water"
+            },
+            {
+              "left": "Zero-grazing dairy",
+              "right": "Stall-feeding high-yield milk cows with cut fodder"
+            },
+            {
+              "left": "Marine sanctuary",
+              "right": "Protected coral reef zone like Watamu or Kisite-Mpunguti"
+            }
+          ],
+          "correctAnswer": "Pastoralism -> Seasonal movement in drylands seeking pasture and water; Zero-grazing dairy -> Stall-feeding high-yield milk cows with cut fodder; Marine sanctuary -> Protected coral reef zone like Watamu or Kisite-Mpunguti",
+          "explanation": "Pastoralists move seasonally in drylands, zero-grazing farmers bring Napier grass to stalled dairy cows, and marine sanctuaries shield coastal reefs.",
+          "commonMisconception": "Confusing stall-fed zero-grazing with open rangeland grazing."
+        },
+        {
+          "id": "exp-g5-soc-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "Why do Kenya's fisheries officers ban the use of very fine-mesh fishing nets in Lake Victoria?",
+          "options": [
+            "Fine nets dissolve quickly in freshwater",
+            "Fine nets trap juvenile baby fish before they can grow and breed, depleting future fish stocks",
+            "Fine nets scare away flamingos from soda lakes",
+            "Fine nets make fish heavier to transport by bicycle"
+          ],
+          "correctAnswer": "Fine nets trap juvenile baby fish before they can grow and breed, depleting future fish stocks",
+          "explanation": "Allowing young fish to escape through legal mesh sizes lets them mature and reproduce so fish populations stay healthy.",
+          "commonMisconception": "Thinking catching every size of fish at once increases long-term income."
+        },
+        {
+          "id": "exp-g5-soc-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "How does a National Park (such as Amboseli) differ in governance from a National Reserve (such as Samburu) in Kenya?",
+          "options": [
+            "National Parks are managed nationally by the Kenya Wildlife Service with stricter rules against settlement, whereas National Reserves involve county governments and local community coexistence",
+            "National Reserves exist only in the Indian Ocean, while National Parks are only on mountains",
+            "National Parks allow cattle ranching inside every section, whereas National Reserves ban all visitors",
+            "National Reserves have no wild animals and are used solely for wheat farming"
+          ],
+          "correctAnswer": "National Parks are managed nationally by the Kenya Wildlife Service with stricter rules against settlement, whereas National Reserves involve county governments and local community coexistence",
+          "explanation": "KWS manages National Parks under strict wildlife protection, while county governments manage National Reserves in partnership with local communities.",
+          "commonMisconception": "Assuming National Parks and National Reserves have identical management and land-use rules."
+        },
+        {
+          "id": "exp-g5-soc-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "A coastal fishing community in Kilifi notices coral reefs breaking and fish catches shrinking due to anchor damage and plastic waste. Which Blue Economy action best restores their fishery?",
+          "options": [
+            "Dump more plastic nets along the mangrove roots",
+            "Establish a locally managed marine protected zone, use mooring buoys instead of anchors, and clean beaches",
+            "Harvest every reef fish before the next rainy season",
+            "Clear all mangrove forests along the creek"
+          ],
+          "correctAnswer": "Establish a locally managed marine protected zone, use mooring buoys instead of anchors, and clean beaches",
+          "explanation": "Protecting coral reefs and mangroves preserves fish nurseries so marine fish populations recover sustainably.",
+          "commonMisconception": "Clearing coastal mangroves, unaware that mangroves shelter juvenile fish and crabs."
+        },
+        {
+          "id": "exp-g5-soc-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U7-LO1",
+          "prompt": "Maize farmers living next to Tsavo National Park suffer nighttime crop raids by elephants. Which peaceful, sustainable solution protects both farmers' harvests and elephants?",
+          "options": [
+            "Set wire snares along the park boundary",
+            "Install beehive fences and solar electric perimeter fencing while sharing eco-tourism benefits",
+            "Burn all grass inside the national park",
+            "Chase elephants onto busy highways"
+          ],
+          "correctAnswer": "Install beehive fences and solar electric perimeter fencing while sharing eco-tourism benefits",
+          "explanation": "Beehive fences naturally deter elephants (which fear bee stings) while producing honey income, and solar electric fences keep crops safe peacefully.",
+          "commonMisconception": "Using illegal snares or harmful confrontation instead of proven non-lethal deterrents and community conservancy partnerships."
+        }
+      ]
+    }
+  ]
+}

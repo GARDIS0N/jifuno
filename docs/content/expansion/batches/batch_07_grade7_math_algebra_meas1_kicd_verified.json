@@ -1,0 +1,960 @@
+{
+  "batchId": "batch-07-grade7-math-algebra-meas1-kicd-verified",
+  "batchTitle": "Grade 7 Mathematics — Algebra & Measurements I (KICD-Verified Batch 7)",
+  "gradeIds": [
+    "grade-7"
+  ],
+  "verificationStatus": "KICD_VERIFIED",
+  "generatedAt": "2026-11-29T08:35:00Z",
+  "lessons": [
+    {
+      "id": "exp-g7-math-2-2",
+      "inventoryRecordId": "inv-grade-7-math-2_2-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "2.0 Algebra",
+      "subStrandCode": "2.2",
+      "subStrand": "Linear Equations",
+      "learningOutcome": "Form linear equations in one unknown.",
+      "title": "Forming and Solving Linear Equations in One Unknown",
+      "introduction": "A linear equation acts like a balanced beam scale where both sides hold equal value. Forming and solving linear equations in one unknown lets you uncover missing prices, dimensions, and quantities in everyday problems.",
+      "explanation": "A linear equation in one unknown is a mathematical statement containing an equals sign (=) and a single variable raised to the first power, such as 4k + 7 = 31 or 3m - 9 = 27. To form an equation from a word problem, assign a letter to the unknown value, translate each relationship into algebraic terms, and set the expression equal to the known total. Solving the equation means finding the exact value of the variable that keeps both sides balanced. Always apply inverse operations to both sides equally: undo addition with subtraction, undo subtraction with addition, undo multiplication with division, and undo division with multiplication. For two-step equations such as ax + b = c, first isolate the variable term ax by subtracting or adding b on both sides, then divide both sides by the coefficient a. Always substitute your solution back into the original equation to confirm that the left-hand side equals the right-hand side.",
+      "workedExamples": [
+        {
+          "problem": "A school stationery stall sells geometry sets at x shillings each. When Otieno buys 3 geometry sets and a ruler costing KES 50, his total bill is KES 320. Form an equation and find the price of one geometry set.",
+          "steps": [
+            "Represent the unknown price of one geometry set as x shillings, so 3 geometry sets cost 3x shillings.",
+            "Form the linear equation for the total cost: 3x + 50 = 320.",
+            "Subtract 50 from both sides to isolate the term in x: 3x = 320 - 50 = 270.",
+            "Divide both sides by 3: x = 270 ÷ 3 = 90. Check: 3(90) + 50 = 270 + 50 = 320."
+          ],
+          "answer": "KES 90"
+        },
+        {
+          "problem": "Solve the linear equation 5y - 12 = 28 and verify your solution.",
+          "steps": [
+            "Add 12 to both sides to undo the subtraction: 5y - 12 + 12 = 28 + 12, which simplifies to 5y = 40.",
+            "Divide both sides by 5: y = 40 ÷ 5 = 8.",
+            "Verify by substitution: 5(8) - 12 = 40 - 12 = 28, confirming the equation balances."
+          ],
+          "answer": "y = 8"
+        }
+      ],
+      "kenyanContext": "Kenyan market traders using beam balances, matatu SACCOs splitting daily fuel and fare collections, and tailors calculating fabric lengths after trimming collars all rely on balancing linear relationships.",
+      "guidedPractice": {
+        "title": "Beam-Balance Modelling & Equation Cards",
+        "instructions": "Work in pairs with a classroom beam balance or paper balance mat. Model equations like x + 8 = 15 and 2m + 4 = 10 using bottle tops for constants and sealed envelopes for unknowns, removing equal amounts from both sides until the unknown stands alone.",
+        "expectedOutcome": "Learners physically observe why every operation applied to one side of an equation must also be applied to the other side."
+      },
+      "independentPractice": {
+        "title": "Duka Receipt Equation Builder",
+        "instructions": "Write three original shopping scenarios where a customer buys multiple identical items plus one fixed-price item for a known total. Form a linear equation for each scenario, solve for the unit price, and verify by substitution.",
+        "expectedOutcome": "Learners translate word situations into accurate linear equations in one unknown and solve two-step equations without sign errors."
+      },
+      "keyTakeaways": [
+        "An equation contains an equals sign (=) showing that the left-hand expression and right-hand expression have the same value.",
+        "Keep equations balanced by applying the exact same inverse operation to both sides.",
+        "For two-step equations like ax + b = c, undo addition or subtraction before undoing multiplication or division.",
+        "Always check your answer by substituting it back into the original equation."
+      ],
+      "estimatedDurationMinutes": 18,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-2-2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q1",
+          "prompt": "Solve the linear equation x + 14 = 23 to find the value of x.",
+          "options": [
+            "9",
+            "11",
+            "37",
+            "19"
+          ],
+          "correctAnswer": "9",
+          "explanation": "Subtract 14 from both sides of the equation: x = 23 - 14 = 9. Checking: 9 + 14 = 23.",
+          "commonMisconception": "Adding 14 to 23 to get 37 instead of using the inverse operation of subtraction."
+        },
+        {
+          "id": "exp-g7-math-2-2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q2",
+          "prompt": "Six identical packets of maize seeds have a combined mass of 54 kilograms, represented by 6w = 54. What is the mass w of one packet?",
+          "options": [
+            "8",
+            "9",
+            "48",
+            "60"
+          ],
+          "correctAnswer": "9",
+          "explanation": "Divide both sides of 6w = 54 by 6 to isolate w: w = 54 ÷ 6 = 9.",
+          "commonMisconception": "Subtracting 6 from 54 to obtain 48 instead of dividing by the coefficient 6."
+        },
+        {
+          "id": "exp-g7-math-2-2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q3",
+          "prompt": "True or False: The value p = 5 is the correct solution to the linear equation 3p - 4 = 11.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Substituting p = 5 gives 3(5) - 4 = 15 - 4 = 11, which equals the right-hand side.",
+          "commonMisconception": "Treating 3p as 35 when substituting p = 5, or adding 4 to 11 incorrectly."
+        },
+        {
+          "id": "exp-g7-math-2-2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q4",
+          "prompt": "Find the value of k that balances the equation 4k + 7 = 31: k = ________.",
+          "correctAnswer": "6",
+          "explanation": "Subtract 7 from both sides to get 4k = 24, then divide both sides by 4 to obtain k = 6.",
+          "commonMisconception": "Dividing 31 by 4 before subtracting 7, or adding 7 to 31 to get 38."
+        },
+        {
+          "id": "exp-g7-math-2-2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q5",
+          "prompt": "Solve for m in the linear equation 3m - 9 = 27.",
+          "correctAnswer": "12",
+          "explanation": "Add 9 to both sides: 3m = 27 + 9 = 36. Then divide both sides by 3: m = 36 ÷ 3 = 12.",
+          "commonMisconception": "Subtracting 9 from 27 (getting 18 and then m = 6) instead of adding 9 to undo -9."
+        },
+        {
+          "id": "exp-g7-math-2-2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q6",
+          "prompt": "Match each linear equation on the left with its correct solution on the right.",
+          "matchingPairs": [
+            {
+              "left": "x + 8 = 15",
+              "right": "x = 7"
+            },
+            {
+              "left": "5y = 45",
+              "right": "y = 9"
+            },
+            {
+              "left": "2m - 4 = 10",
+              "right": "m = 7"
+            }
+          ],
+          "correctAnswer": "x + 8 = 15 -> x = 7; 5y = 45 -> y = 9; 2m - 4 = 10 -> m = 7",
+          "explanation": "From x + 8 = 15, x = 15 - 8 = 7; from 5y = 45, y = 45 ÷ 5 = 9; and from 2m - 4 = 10, 2m = 14 so m = 7.",
+          "commonMisconception": "Solving 2m - 4 = 10 by subtracting 4 from 10 to get 2m = 6 (m = 3)."
+        },
+        {
+          "id": "exp-g7-math-2-2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q7",
+          "prompt": "Chebet buys 4 litres of fresh milk at the same price per litre and a loaf of bread costing KES 100. If she spends KES 340 altogether, what is the cost of 1 litre of milk?",
+          "options": [
+            "KES 60",
+            "KES 85",
+            "KES 110",
+            "KES 240"
+          ],
+          "correctAnswer": "KES 60",
+          "explanation": "Let the price of 1 litre of milk be p. Then 4p + 100 = 340, so 4p = 240, giving p = 240 ÷ 4 = KES 60.",
+          "commonMisconception": "Dividing the entire KES 340 by 4 (getting KES 85) without subtracting the KES 100 bread cost first."
+        },
+        {
+          "id": "exp-g7-math-2-2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q8",
+          "prompt": "When a mystery number n is doubled and then reduced by 6, the result is 24. Form a linear equation and determine the mystery number.",
+          "options": [
+            "9",
+            "15",
+            "18",
+            "30"
+          ],
+          "correctAnswer": "15",
+          "explanation": "Translating the sentence gives 2n - 6 = 24. Adding 6 to both sides produces 2n = 30, and dividing by 2 gives n = 15.",
+          "commonMisconception": "Writing 2n + 6 = 24 (getting n = 9) or dividing 24 by 2 before adding 6 (getting 18)."
+        },
+        {
+          "id": "exp-g7-math-2-2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q9",
+          "prompt": "A rectangular noticeboard has a width of 5 cm and a total perimeter of 38 cm. Using the perimeter equation 2(l + 5) = 38, find its length l.",
+          "options": [
+            "14 cm",
+            "16 cm",
+            "19 cm",
+            "28 cm"
+          ],
+          "correctAnswer": "14 cm",
+          "explanation": "Expand 2(l + 5) = 38 to 2l + 10 = 38. Subtract 10 to get 2l = 28, then divide by 2 to find l = 14 cm.",
+          "commonMisconception": "Forgetting to multiply the width 5 by 2 (solving 2l + 5 = 38) or failing to divide 28 by 2."
+        },
+        {
+          "id": "exp-g7-math-2-2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.2-LO1",
+          "oracleKey": "exp-g7-math-2-2-q10",
+          "prompt": "Kamau enters a market in Eldoret with a KES 500 note. He purchases 6 kilograms of beans at an equal price per kilogram, pays KES 80 for delivery, and has no change left. What was the price per kilogram of beans?",
+          "options": [
+            "KES 70",
+            "KES 83",
+            "KES 96",
+            "KES 420"
+          ],
+          "correctAnswer": "KES 70",
+          "explanation": "Form the equation 6b + 80 = 500. Subtract 80 from both sides to get 6b = 420, then divide by 6 to obtain b = KES 70.",
+          "commonMisconception": "Reporting the remaining amount KES 420 as the unit price, or adding 80 to 500 before dividing by 6."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-2-3",
+      "inventoryRecordId": "inv-grade-7-math-2_3-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "2.0 Algebra",
+      "subStrandCode": "2.3",
+      "subStrand": "Linear Inequalities",
+      "learningOutcome": "Apply inequality symbols to inequality statements.",
+      "title": "Inequality Symbols, Compound Statements, and Number Lines",
+      "introduction": "Not every real-life rule has an exact target—speed limits, bus capacities, and shopping budgets set boundaries rather than single numbers. Linear inequalities let you express and solve 'at least', 'at most', 'more than', and 'less than' conditions.",
+      "explanation": "An inequality compares two quantities that may not be equal using four core symbols: < (strictly less than), > (strictly greater than), ≤ (less than or equal to, meaning 'at most'), and ≥ (greater than or equal to, meaning 'at least'). When representing simple inequalities on a number line, place an open (unshaded) circle on the boundary number for strict inequalities (< or >) to show the boundary is excluded, and a shaded (filled) circle for inclusive inequalities (≤ or ≥) to show the boundary is included. Draw an arrow pointing right for greater-than values and left for less-than values. A compound inequality combines two conditions into a single chain such as 3 ≤ x < 9, meaning x lies from 3 (included) up to 9 (excluded). Solving linear inequalities with positive coefficients works just like solving equations: apply the same addition, subtraction, or positive division to both sides while preserving the inequality sign.",
+      "workedExamples": [
+        {
+          "problem": "A school bus can carry at most 52 learners. Write an inequality for the number of learners n on the bus and state how it appears on a number line.",
+          "steps": [
+            "Identify the keyword 'at most 52', which means 52 or fewer.",
+            "Choose the inclusive less-than-or-equal-to symbol (≤): n ≤ 52.",
+            "On a number line, place a shaded circle at 52 (since 52 is allowed) with an arrow pointing to the left."
+          ],
+          "answer": "n ≤ 52 (shaded circle at 52, arrow left)"
+        },
+        {
+          "problem": "Solve the linear inequality 4y + 3 > 19 and list the three smallest whole numbers that satisfy it.",
+          "steps": [
+            "Subtract 3 from both sides: 4y > 19 - 3, which gives 4y > 16.",
+            "Divide both sides by 4: y > 4.",
+            "Since the inequality is strictly greater than 4, 4 itself is excluded; the first three whole numbers satisfying y > 4 are 5, 6, and 7."
+          ],
+          "answer": "y > 4; whole numbers: 5, 6, 7"
+        }
+      ],
+      "kenyanContext": "Road speed signs along Kenyan highways ('Maximum Speed 80 km/h'), passenger limits on matatus ('14 Passengers'), and minimum entry heights or budgets at local shops all rely on linear inequalities.",
+      "guidedPractice": {
+        "title": "Inequality Card Sorting & Number-Line Mapping",
+        "instructions": "In small groups, match everyday Kenyan phrases ('at least 18 years old', 'under 5 kg baggage', 'between 4 and 10 inclusive') on flash cards to their matching inequality symbols and sketch each on a floor or desk number line.",
+        "expectedOutcome": "Learners correctly pair verbal boundary words with <, >, ≤, and ≥ and distinguish open circles from shaded circles."
+      },
+      "independentPractice": {
+        "title": "Budget & Compound Inequality Challenge",
+        "instructions": "Given a pocket-money budget of KES 300, form an inequality for buying pencils at KES 35 each, solve for the maximum whole number of pencils, and write two compound inequalities using school timetable hours.",
+        "expectedOutcome": "Learners form and solve one-variable inequalities in context and round down to valid whole-number counts when budgets cannot be exceeded."
+      },
+      "keyTakeaways": [
+        "Use < and > for strict comparisons ('less than', 'more than') and ≤ and ≥ for inclusive limits ('at most', 'at least').",
+        "On a number line, open circles exclude the endpoint (<, >) whereas shaded circles include it (≤, ≥).",
+        "A compound inequality such as a ≤ x < b captures all values simultaneously satisfying x ≥ a and x < b.",
+        "In shopping budget problems, always round down to the nearest whole item so you do not exceed your available money."
+      ],
+      "estimatedDurationMinutes": 18,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-2-3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q1",
+          "prompt": "A highway sign states that the maximum permitted speed is 80 km/h. Which symbol correctly completes the speed limit inequality s ___ 80?",
+          "options": [
+            "<",
+            ">",
+            "≤",
+            "≥"
+          ],
+          "correctAnswer": "≤",
+          "explanation": "A maximum speed of 80 km/h means a vehicle may travel at 80 km/h or slower, which is represented by 'less than or equal to' (≤).",
+          "commonMisconception": "Choosing < (excluding 80 km/h itself) or ≥ (which would mean at least 80 km/h)."
+        },
+        {
+          "id": "exp-g7-math-2-3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q2",
+          "prompt": "Solve the inequality x + 5 > 12.",
+          "options": [
+            "x > 7",
+            "x < 7",
+            "x ≥ 7",
+            "x > 17"
+          ],
+          "correctAnswer": "x > 7",
+          "explanation": "Subtract 5 from both sides while keeping the inequality sign unchanged: x > 12 - 5, so x > 7.",
+          "commonMisconception": "Changing > to ≥ or adding 5 to 12 to obtain x > 17."
+        },
+        {
+          "id": "exp-g7-math-2-3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q3",
+          "prompt": "True or False: On a number line, an open (unshaded) circle at 4 with an arrow pointing right represents the inequality x ≥ 4.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "An open circle means the endpoint 4 is excluded, so it represents x > 4. Representing x ≥ 4 requires a shaded (filled) circle at 4.",
+          "commonMisconception": "Forgetting that an open circle excludes the boundary value while a shaded circle includes it."
+        },
+        {
+          "id": "exp-g7-math-2-3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q4",
+          "prompt": "Solve the linear inequality 3x ≤ 15: ________.",
+          "correctAnswer": "x ≤ 5",
+          "explanation": "Divide both sides of 3x ≤ 15 by the positive number 3 to get x ≤ 5.",
+          "commonMisconception": "Dropping the ≤ sign and writing x = 5, or writing x < 5."
+        },
+        {
+          "id": "exp-g7-math-2-3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q5",
+          "prompt": "Write a single compound inequality showing that a number x is greater than or equal to 3 and strictly less than 9.",
+          "correctAnswer": "3 ≤ x < 9",
+          "explanation": "Combine x ≥ 3 (written from the left as 3 ≤ x) and x < 9 into the compound statement 3 ≤ x < 9.",
+          "commonMisconception": "Using < on both ends (3 < x < 9) or reversing the inequality symbol when placing 3 on the left."
+        },
+        {
+          "id": "exp-g7-math-2-3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q6",
+          "prompt": "Match each number-line feature on the left to its correct inequality meaning on the right.",
+          "matchingPairs": [
+            {
+              "left": "Open circle",
+              "right": "Strictly < or >"
+            },
+            {
+              "left": "Shaded circle",
+              "right": "Includes = (≤ or ≥)"
+            },
+            {
+              "left": "Arrow right",
+              "right": "Greater than"
+            }
+          ],
+          "correctAnswer": "Open circle -> Strictly < or >; Shaded circle -> Includes = (≤ or ≥); Arrow right -> Greater than",
+          "explanation": "An open circle excludes the boundary (< or >), a shaded circle includes it (≤ or ≥), and an arrow pointing right covers values greater than the boundary.",
+          "commonMisconception": "Swapping the meanings of open and shaded circles on a number line."
+        },
+        {
+          "id": "exp-g7-math-2-3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q7",
+          "prompt": "A student has KES 450 to buy exercise notebooks costing KES 70 each. Using the inequality 70n ≤ 450, what is the maximum whole number of notebooks she can buy?",
+          "options": [
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "correctAnswer": "6",
+          "explanation": "Dividing 450 by 70 gives 6.42..., so 6 notebooks cost KES 420 (within budget) whereas 7 notebooks would cost KES 490 (over budget).",
+          "commonMisconception": "Rounding up 6.42 to 7 even though 7 × 70 = KES 490 exceeds the KES 450 limit."
+        },
+        {
+          "id": "exp-g7-math-2-3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q8",
+          "prompt": "Find the solution set of the two-step inequality 2x - 5 ≥ 19.",
+          "options": [
+            "x ≥ 7",
+            "x ≥ 12",
+            "x ≤ 12",
+            "x > 12"
+          ],
+          "correctAnswer": "x ≥ 12",
+          "explanation": "Add 5 to both sides to get 2x ≥ 24, then divide both sides by 2 to obtain x ≥ 12.",
+          "commonMisconception": "Subtracting 5 from 19 instead of adding 5 (getting 2x ≥ 14 and x ≥ 7)."
+        },
+        {
+          "id": "exp-g7-math-2-3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q9",
+          "prompt": "Which list shows every integer x that satisfies the compound inequality 1 < x < 5?",
+          "options": [
+            "1, 2, 3, 4, 5",
+            "2, 3, 4",
+            "1, 2, 3, 4",
+            "2, 3, 4, 5"
+          ],
+          "correctAnswer": "2, 3, 4",
+          "explanation": "Because both symbols are strict (<), neither 1 nor 5 is included; the integers strictly between 1 and 5 are 2, 3, and 4.",
+          "commonMisconception": "Including the boundary integers 1 and 5 as if the inequality were 1 ≤ x ≤ 5."
+        },
+        {
+          "id": "exp-g7-math-2-3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-2.3-LO1",
+          "oracleKey": "exp-g7-math-2-3-q10",
+          "prompt": "At a fruit stall in Mombasa, mangoes cost KES 85 each. Aisha has KES 600 in her purse. What is the greatest number of mangoes she can afford?",
+          "options": [
+            "6 mangoes",
+            "7 mangoes",
+            "8 mangoes",
+            "9 mangoes"
+          ],
+          "correctAnswer": "7 mangoes",
+          "explanation": "Solve 85m ≤ 600: 600 ÷ 85 ≈ 7.05. Buying 7 mangoes costs 7 × 85 = KES 595, leaving KES 5 change, whereas 8 mangoes would cost KES 680.",
+          "commonMisconception": "Rounding up to 8 mangoes or miscalculating 7 × 85 as exceeding KES 600."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-3-1",
+      "inventoryRecordId": "inv-grade-7-math-3_1-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "3.0 Measurements",
+      "subStrandCode": "3.1",
+      "subStrand": "Pythagorean Relationship",
+      "learningOutcome": "Recognise sides of a right-angled triangle.",
+      "title": "Right-Angled Triangles and the Pythagorean Relationship",
+      "introduction": "Builders checking square house corners, electricians leaning ladders safely against walls, and navigators finding direct shortcuts across rectangular fields all depend on one timeless theorem: the Pythagorean relationship.",
+      "explanation": "In any right-angled triangle (a triangle containing one 90° angle), the three sides have special roles. The two shorter sides that meet at the right angle are called the legs (often labelled a and b), while the longest side—always positioned directly opposite the 90° angle—is called the hypotenuse (labelled c). The Pythagorean theorem states that the square of the hypotenuse equals the sum of the squares of the two shorter sides: a² + b² = c². Geometrically, a square drawn along side c has the same area as the two squares drawn along sides a and b combined. To find the hypotenuse c, compute √(a² + b²). To find a missing shorter leg when the hypotenuse c and one leg a are known, rearrange the formula by subtracting: b = √(c² - a²). You can also test whether three side lengths form a right-angled triangle by checking if the square of the longest side equals the sum of the squares of the other two sides.",
+      "workedExamples": [
+        {
+          "problem": "A right-angled triangular roof truss has two shorter sides measuring 9 cm and 12 cm. Find the length of its hypotenuse.",
+          "steps": [
+            "Identify the legs: a = 9 cm and b = 12 cm; the unknown longest side opposite the right angle is c.",
+            "Apply the Pythagorean formula c² = a² + b²: c² = 9² + 12² = 81 + 144 = 225.",
+            "Take the square root of both sides: c = √225 = 15 cm."
+          ],
+          "answer": "15 cm"
+        },
+        {
+          "problem": "A right-angled triangle has a hypotenuse of 17 m and one leg of 8 m. Calculate the length of the other leg.",
+          "steps": [
+            "Identify c = 17 m (hypotenuse) and a = 8 m (known leg).",
+            "Rearrange the Pythagorean relationship to solve for b: b² = c² - a² = 17² - 8² = 289 - 64 = 225.",
+            "Take the square root: b = √225 = 15 m."
+          ],
+          "answer": "15 m"
+        }
+      ],
+      "kenyanContext": "Kenyan masons use the 3-4-5 rope trick when laying out 90° building foundations, while farmers string diagonal wire braces across wooden gates and technicians lean ladders safely against school walls.",
+      "guidedPractice": {
+        "title": "Grid-Square Cutouts & 3-4-5 Rope Corner Check",
+        "instructions": "On centimetre squared paper, draw a 3 cm by 4 cm right-angled triangle, cut out squares of side 3 cm, 4 cm, and 5 cm, and verify by counting unit squares that 9 + 16 = 25. Then test a classroom corner with a 3 m-4 m-5 m knotted string.",
+        "expectedOutcome": "Learners verify visually that the square on the hypotenuse equals the sum of the squares on the two legs and identify the hypotenuse opposite the 90° angle."
+      },
+      "independentPractice": {
+        "title": "Ladder Safety & Shortcut Calculator",
+        "instructions": "Sketch two right-angled triangle scenarios from your school compound (such as a flagpole stay wire and a diagonal shortcut across the football pitch). Label the right angle and hypotenuse, then solve for the missing side in each.",
+        "expectedOutcome": "Learners decide accurately when to add squares (finding the hypotenuse) and when to subtract squares (finding a leg)."
+      },
+      "keyTakeaways": [
+        "The hypotenuse is always the longest side of a right-angled triangle and sits directly opposite the 90° angle.",
+        "The Pythagorean relationship states a² + b² = c², where c is the hypotenuse and a, b are the two shorter legs.",
+        "Add squares to find the hypotenuse (c = √(a² + b²)), and subtract squares to find a shorter leg (b = √(c² - a²)).",
+        "Common Pythagorean triples such as (3, 4, 5), (5, 12, 13), (8, 15, 17), and (7, 24, 25) always form right-angled triangles."
+      ],
+      "estimatedDurationMinutes": 18,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-3-1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q1",
+          "prompt": "In a right-angled triangle, what is the mathematical name given to the longest side, which always lies opposite the 90° angle?",
+          "options": [
+            "Hypotenuse",
+            "Base",
+            "Altitude",
+            "Perimeter"
+          ],
+          "correctAnswer": "Hypotenuse",
+          "explanation": "By definition, the hypotenuse is the longest side of a right-angled triangle and is located directly opposite the right angle.",
+          "commonMisconception": "Assuming whichever side lies horizontally at the bottom is always the hypotenuse."
+        },
+        {
+          "id": "exp-g7-math-3-1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q2",
+          "prompt": "A right-angled set square has two shorter sides measuring 3 cm and 4 cm. What is the length of its hypotenuse?",
+          "options": [
+            "5 cm",
+            "7 cm",
+            "12 cm",
+            "25 cm"
+          ],
+          "correctAnswer": "5 cm",
+          "explanation": "Using c² = 3² + 4² = 9 + 16 = 25, taking the square root gives c = √25 = 5 cm.",
+          "commonMisconception": "Adding 3 + 4 = 7 cm directly, or forgetting to take the square root of 25."
+        },
+        {
+          "id": "exp-g7-math-3-1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q3",
+          "prompt": "True or False: In every right-angled triangle, the area of the square drawn on the hypotenuse equals the sum of the areas of the squares drawn on the two shorter sides.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "That statement is the geometric meaning of the Pythagorean relationship: c² = a² + b².",
+          "commonMisconception": "Thinking the side lengths themselves add up (a + b = c) rather than their squares (a² + b² = c²)."
+        },
+        {
+          "id": "exp-g7-math-3-1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q4",
+          "prompt": "A right-angled triangle has legs of 6 m and 8 m. Calculate the length of the hypotenuse: ________.",
+          "correctAnswer": "10 m",
+          "explanation": "Compute c² = 6² + 8² = 36 + 64 = 100, then take the square root: c = √100 = 10 m.",
+          "commonMisconception": "Omitting the unit 'm' or reporting 100 m without taking the square root."
+        },
+        {
+          "id": "exp-g7-math-3-1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q5",
+          "prompt": "The hypotenuse of a right-angled triangle is 13 cm and one of its shorter sides is 5 cm. Find the length of the remaining shorter side.",
+          "correctAnswer": "12 cm",
+          "explanation": "Subtract the square of the known leg from the square of the hypotenuse: b² = 13² - 5² = 169 - 25 = 144, so b = √144 = 12 cm.",
+          "commonMisconception": "Adding 13² + 5² = 194 instead of subtracting because 13 cm is already the hypotenuse."
+        },
+        {
+          "id": "exp-g7-math-3-1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q6",
+          "prompt": "Match each triple of triangle side lengths on the left to whether it forms a right-angled triangle on the right.",
+          "matchingPairs": [
+            {
+              "left": "3, 4, 5",
+              "right": "Right-angled"
+            },
+            {
+              "left": "5, 12, 13",
+              "right": "Right-angled"
+            },
+            {
+              "left": "4, 5, 6",
+              "right": "Not right-angled"
+            }
+          ],
+          "correctAnswer": "3, 4, 5 -> Right-angled; 5, 12, 13 -> Right-angled; 4, 5, 6 -> Not right-angled",
+          "explanation": "Since 3² + 4² = 5² (25 = 25) and 5² + 12² = 13² (169 = 169), those two are right-angled; for 4, 5, 6, 4² + 5² = 41 ≠ 36.",
+          "commonMisconception": "Assuming any three consecutive whole numbers (like 4, 5, 6) form a right-angled triangle just like 3, 4, 5."
+        },
+        {
+          "id": "exp-g7-math-3-1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q7",
+          "prompt": "A rectangular school assembly hall measures 8 m wide and 15 m long. How long is a straight ribbon stretched diagonally from one corner to the opposite corner?",
+          "options": [
+            "17 m",
+            "23 m",
+            "16 m",
+            "13 m"
+          ],
+          "correctAnswer": "17 m",
+          "explanation": "The diagonal splits the rectangle into two right-angled triangles with legs 8 m and 15 m. Thus d = √(8² + 15²) = √(64 + 225) = √289 = 17 m.",
+          "commonMisconception": "Adding width and length (8 + 15 = 23 m) instead of applying the Pythagorean theorem."
+        },
+        {
+          "id": "exp-g7-math-3-1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q8",
+          "prompt": "A 25 m rescue ladder rests against a vertical building wall with its base placed 7 m away from the foot of the wall on level ground. How high up the wall does the top of the ladder reach?",
+          "options": [
+            "18 m",
+            "24 m",
+            "26 m",
+            "32 m"
+          ],
+          "correctAnswer": "24 m",
+          "explanation": "The ladder (25 m) forms the hypotenuse and the ground distance (7 m) is one leg. Height = √(25² - 7²) = √(625 - 49) = √576 = 24 m.",
+          "commonMisconception": "Subtracting 25 - 7 = 18 m directly without squaring, or adding 25² + 7²."
+        },
+        {
+          "id": "exp-g7-math-3-1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q9",
+          "prompt": "A cyclist rides 9 km due east from a shopping centre and then turns 90° to ride 12 km due north. What is the direct straight-line distance from the shopping centre to her final stop?",
+          "options": [
+            "15 km",
+            "21 km",
+            "18 km",
+            "10.5 km"
+          ],
+          "correctAnswer": "15 km",
+          "explanation": "East and north meet at a right angle, so the direct path is the hypotenuse: √(9² + 12²) = √(81 + 144) = √225 = 15 km.",
+          "commonMisconception": "Summing both legs (9 + 12 = 21 km), which gives total distance travelled rather than straight-line displacement."
+        },
+        {
+          "id": "exp-g7-math-3-1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.1-LO1",
+          "oracleKey": "exp-g7-math-3-1-q10",
+          "prompt": "To steady a vertical flagpole at a school in Nyeri, a technician anchors a 10 m steel guy wire to a peg 6 m from the base of the pole on flat ground. At what height above the ground is the wire attached to the pole?",
+          "options": [
+            "4 m",
+            "8 m",
+            "12 m",
+            "16 m"
+          ],
+          "correctAnswer": "8 m",
+          "explanation": "The 10 m guy wire is the hypotenuse and 6 m is the horizontal leg. Attachment height = √(10² - 6²) = √(100 - 36) = √64 = 8 m.",
+          "commonMisconception": "Subtracting 10 - 6 = 4 m instead of computing √(10² - 6²)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-3-2",
+      "inventoryRecordId": "inv-grade-7-math-3_2-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "3.0 Measurements",
+      "subStrandCode": "3.2",
+      "subStrand": "Length",
+      "learningOutcome": "Convert units of length (cm, dm, m, Dm, Hm).",
+      "title": "Converting Metric Units of Length, Perimeter, and Circumference",
+      "introduction": "Measuring a textbook in centimetres, a classroom in metres, or a rural road in hectometres requires choosing the right metric unit and converting smoothly between them. These skills also power perimeter and circle circumference calculations.",
+      "explanation": "The metric system of length moves in powers of 10 from smallest to largest across these Grade 7 units: centimetres (cm), decimetres (dm), metres (m), decametres (Dm), and hectometres (Hm). Each step to a larger unit is 10 times bigger: 1 dm = 10 cm, 1 m = 10 dm = 100 cm, 1 Dm = 10 m, and 1 Hm = 10 Dm = 100 m. To convert from a larger unit to a smaller unit, multiply by the appropriate power of 10 (for instance, 4.5 Hm × 100 = 450 m); to convert from a smaller unit to a larger unit, divide by the power of 10. Perimeter is the total distance around the boundary of a flat shape—for a rectangle of length l and width w, Perimeter = 2(l + w). For a circle, the perimeter is called the circumference (C), calculated using C = πd or C = 2πr (taking π = 22/7 for multiples of 7). For a semicircle, add both the curved half-circumference (½πd) and the straight closing diameter (d).",
+      "workedExamples": [
+        {
+          "problem": "A school running lane measures 3.6 Hm. Convert this length into metres and into decametres.",
+          "steps": [
+            "Recall that 1 Hm = 100 m and 1 Hm = 10 Dm.",
+            "Convert 3.6 Hm to metres by multiplying by 100: 3.6 × 100 = 360 m.",
+            "Convert 3.6 Hm to decametres by multiplying by 10: 3.6 × 10 = 36 Dm."
+          ],
+          "answer": "360 m (or 36 Dm)"
+        },
+        {
+          "problem": "A circular flowerbed has a radius of 21 cm. Taking π = 22/7, find its circumference.",
+          "steps": [
+            "Write the circumference formula using radius r: C = 2πr.",
+            "Substitute r = 21 cm and π = 22/7: C = 2 × (22/7) × 21.",
+            "Simplify 21 ÷ 7 = 3, then multiply: 2 × 22 × 3 = 132 cm."
+          ],
+          "answer": "132 cm"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers measure shamba boundaries to budget barbed-wire fencing, tailors measure waistbands and circular tablecloths, and surveyors record rural road stretches in hectometres and metres.",
+      "guidedPractice": {
+        "title": "Metric Ladder & Discovering Pi with Circular Lids",
+        "instructions": "Use a string and ruler in pairs to measure the circumference and diameter of three circular objects (such as a tin lid, bucket rim, and plate). Divide circumference by diameter to see how each ratio approaches 22/7 (≈ 3.14), and practise stepping values along a cm-dm-m-Dm-Hm conversion ladder.",
+        "expectedOutcome": "Learners verify the constant ratio C ÷ d ≈ π empirically and convert fluently across cm, dm, m, Dm, and Hm."
+      },
+      "independentPractice": {
+        "title": "Shamba Fencing & Combined Perimeter Audit",
+        "instructions": "Sketch a rectangular vegetable garden 22 m by 14 m with a semicircular flowerbed of diameter 14 m attached along one short side. Convert the perimeter into decimetres and calculate the total wire needed for 2 strands of fencing.",
+        "expectedOutcome": "Learners combine straight and circular arcs without double-counting shared interior edges and convert units consistently."
+      },
+      "keyTakeaways": [
+        "Metric length steps increase by factors of 10: 1 dm = 10 cm, 1 m = 10 dm, 1 Dm = 10 m, and 1 Hm = 100 m.",
+        "Multiply when converting from a larger unit to a smaller unit; divide when converting from a smaller unit to a larger unit.",
+        "Circle circumference equals πd or 2πr, while a semicircle's full perimeter equals ½πd + d.",
+        "When fencing with multiple strands of wire, multiply the single-round perimeter by the number of strands."
+      ],
+      "estimatedDurationMinutes": 18,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:35:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-3-2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q1",
+          "prompt": "Convert 4.5 hectometres (4.5 Hm) into metres.",
+          "options": [
+            "45 m",
+            "450 m",
+            "4,500 m",
+            "0.45 m"
+          ],
+          "correctAnswer": "450 m",
+          "explanation": "Since 1 Hm = 100 m, multiply 4.5 by 100 to obtain 450 m.",
+          "commonMisconception": "Multiplying by 10 (confusing Hm with Dm) or by 1,000 (confusing Hm with km)."
+        },
+        {
+          "id": "exp-g7-math-3-2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q2",
+          "prompt": "A school footpath is 2.4 decametres (2.4 Dm) long. What is its length in metres?",
+          "options": [
+            "24 m",
+            "240 m",
+            "0.24 m",
+            "2,400 m"
+          ],
+          "correctAnswer": "24 m",
+          "explanation": "Because 1 Dm = 10 m, multiply 2.4 by 10 to get 24 m.",
+          "commonMisconception": "Multiplying by 100 (confusing decametres Dm with hectometres Hm) or dividing by 10."
+        },
+        {
+          "id": "exp-g7-math-3-2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q3",
+          "prompt": "True or False: One decimetre (1 dm) is equal to 100 centimetres (100 cm).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "One decimetre equals 10 centimetres (1 dm = 10 cm), whereas 1 metre equals 100 centimetres.",
+          "commonMisconception": "Confusing decimetres (1/10 of a metre = 10 cm) with a full metre (100 cm)."
+        },
+        {
+          "id": "exp-g7-math-3-2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q4",
+          "prompt": "A rectangular vegetable plot measures 18 m long and 11 m wide. Calculate its perimeter: ________.",
+          "correctAnswer": "58 m",
+          "explanation": "Perimeter = 2(18 + 11) = 2(29) = 58 m.",
+          "commonMisconception": "Adding only one length and one width (18 + 11 = 29 m) instead of all four sides."
+        },
+        {
+          "id": "exp-g7-math-3-2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q5",
+          "prompt": "Calculate the circumference of a circular plate whose radius is 14 cm. (Take π = 22/7.)",
+          "correctAnswer": "88 cm",
+          "explanation": "Using C = 2πr: C = 2 × (22/7) × 14 = 2 × 22 × 2 = 88 cm.",
+          "commonMisconception": "Using C = πr instead of 2πr (getting 44 cm) or computing area πr²."
+        },
+        {
+          "id": "exp-g7-math-3-2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q6",
+          "prompt": "Match each metric length unit on the left to its equivalent value on the right.",
+          "matchingPairs": [
+            {
+              "left": "1 Hm",
+              "right": "100 m"
+            },
+            {
+              "left": "1 Dm",
+              "right": "10 m"
+            },
+            {
+              "left": "1 m",
+              "right": "10 dm"
+            }
+          ],
+          "correctAnswer": "1 Hm -> 100 m; 1 Dm -> 10 m; 1 m -> 10 dm",
+          "explanation": "One hectometre equals 100 metres, one decametre equals 10 metres, and one metre equals 10 decimetres.",
+          "commonMisconception": "Confusing decametres (Dm, 10 m) with decimetres (dm, 0.1 m)."
+        },
+        {
+          "id": "exp-g7-math-3-2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q7",
+          "prompt": "A circular water-bucket lid has a diameter of 28 cm. Taking π = 22/7, what is the circumference around its outer rim?",
+          "options": [
+            "44 cm",
+            "88 cm",
+            "176 cm",
+            "616 cm"
+          ],
+          "correctAnswer": "88 cm",
+          "explanation": "Using C = πd: C = (22/7) × 28 = 22 × 4 = 88 cm.",
+          "commonMisconception": "Treating the 28 cm diameter as the radius in 2πr (giving 176 cm) or calculating area (616 cm²)."
+        },
+        {
+          "id": "exp-g7-math-3-2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q8",
+          "prompt": "A farmer in Kitale plans to fence a rectangular shamba measuring 25 m by 15 m using 3 strands of barbed wire all around. How many metres of wire are needed in total?",
+          "options": [
+            "80 m",
+            "120 m",
+            "240 m",
+            "375 m"
+          ],
+          "correctAnswer": "240 m",
+          "explanation": "First find one round of perimeter: 2(25 + 15) = 80 m. Multiply by 3 strands: 3 × 80 = 240 m.",
+          "commonMisconception": "Finding only one strand's perimeter (80 m) or forgetting to double (25 + 15) before multiplying by 3 (getting 120 m)."
+        },
+        {
+          "id": "exp-g7-math-3-2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q9",
+          "prompt": "A metal protractor is shaped as a closed semicircle with a straight diameter of 14 cm. Taking π = 22/7, find the total perimeter of the protractor.",
+          "options": [
+            "22 cm",
+            "36 cm",
+            "44 cm",
+            "58 cm"
+          ],
+          "correctAnswer": "36 cm",
+          "explanation": "The curved arc is half a circumference: ½ × (22/7) × 14 = 22 cm. Adding the straight 14 cm diameter gives 22 + 14 = 36 cm.",
+          "commonMisconception": "Stopping after finding the curved arc (22 cm) and forgetting to include the straight 14 cm diameter edge."
+        },
+        {
+          "id": "exp-g7-math-3-2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-3.2-LO1",
+          "oracleKey": "exp-g7-math-3-2-q10",
+          "prompt": "A school garden measures 30 m long and 20 m wide. If chain-link fencing material costs KES 150 per metre, how much will it cost to fence the garden once around its perimeter?",
+          "options": [
+            "KES 7,500",
+            "KES 12,000",
+            "KES 15,000",
+            "KES 30,000"
+          ],
+          "correctAnswer": "KES 15,000",
+          "explanation": "Perimeter = 2(30 + 20) = 100 m. Multiplying 100 m by KES 150/m gives KES 15,000.",
+          "commonMisconception": "Multiplying 50 m (half the perimeter) by KES 150 to get KES 7,500."
+        }
+      ]
+    }
+  ]
+}

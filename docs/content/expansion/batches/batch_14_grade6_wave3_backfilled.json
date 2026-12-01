@@ -1,0 +1,1144 @@
+{
+  "batchId": "batch-14-grade6-wave3-backfilled",
+  "batchTitle": "Batch 14: Grade 6 Wave 3 Core & Expansion (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T19:25:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u3",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u3",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers, Operations, and Number Theory",
+      "subStrandCode": "substrand-g6-math-u3",
+      "subStrand": "Divisibility Tests, Prime Factorisation, Squares & Square Roots",
+      "learningOutcome": "Apply divisibility tests for 2 to 11, express composite numbers as products of prime factors in index form, and calculate squares and square roots of whole numbers in everyday Kenyan problem-solving contexts.",
+      "title": "Divisibility Tests, Prime Factorisation, Squares & Square Roots",
+      "introduction": "Whether you are grouping seedlings into equal rows, sharing textbooks evenly among streams, or measuring square farm plots, number theory saves you time and prevents counting mistakes. Divisibility tests let you tell at a glance if one number divides another without a remainder, while prime factorisation breaks any composite number down into its prime building blocks. In this lesson, you will master divisibility tests, prime factorisation in index form, squares, and square roots.",
+      "explanation": "Divisibility tests help us check factors rapidly without long division: a number is divisible by 2 if it ends in an even digit (0, 2, 4, 6, 8); by 3 if the sum of its digits is a multiple of 3; by 4 if its last two digits form a multiple of 4; by 5 if it ends in 0 or 5; by 6 if it passes the tests for both 2 and 3; by 8 if its last three digits form a multiple of 8; by 9 if the sum of its digits is a multiple of 9; by 10 if it ends in 0; and by 11 if the difference between the sum of digits in odd positions and even positions is 0 or a multiple of 11. Prime factorisation expresses a composite number as a product of prime numbers using a factor tree or repeated division, and index notation groups repeated prime factors—for example, 36 = 2 × 2 × 3 × 3 = 2² × 3². Squaring a number means multiplying it by itself (n² = n × n), and the square root (√) reverses squaring: by pairing identical prime factors and taking one from each pair, you can find the exact square root of any perfect square.",
+      "workedExamples": [
+        {
+          "problem": "Express 36 as a product of its prime factors in index notation, then use the result to find √36.",
+          "steps": [
+            "Divide 36 repeatedly by the smallest prime number 2: 36 ÷ 2 = 18, and 18 ÷ 2 = 9.",
+            "Divide 9 by the next prime number 3: 9 ÷ 3 = 3, and 3 ÷ 3 = 1.",
+            "Write 36 in index notation: 36 = 2 × 2 × 3 × 3 = 2² × 3².",
+            "Take one factor from each pair to find the square root: √36 = 2 × 3 = 6."
+          ],
+          "answer": "Prime factorisation: 2² × 3²; √36 = 6"
+        },
+        {
+          "problem": "A square vegetable garden in Nakuru has an area of 256 m². Find the side length and the perimeter of the garden.",
+          "steps": [
+            "Prime factorise 256 by dividing by 2 eight times: 256 = 2⁸ = (2 × 2 × 2 × 2) × (2 × 2 × 2 × 2) = 16 × 16.",
+            "Take the square root to get the side length: s = √256 = 16 m.",
+            "Multiply the side length by 4 to find the perimeter of the square: Perimeter = 4 × 16 m = 64 m."
+          ],
+          "answer": "Side length = 16 m; Perimeter = 64 m"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers in Kericho, Kisii, and Nyeri use square numbers and square roots when laying out square tree nurseries or spacing tea and coffee bushes evenly in grids. Similarly, school headteachers apply divisibility tests to arrange chairs in equal rows for assemblies or pack exercise books evenly into cartons without leftovers.",
+      "guidedPractice": {
+        "title": "Factor Tree & Divisibility Detective",
+        "instructions": "Work in pairs. Test the numbers 234, 416, and 792 for divisibility by 2, 3, 6, 8, and 9. Then draw a factor tree for 72 and 225, writing each in index notation and finding √225.",
+        "expectedOutcome": "Learners verify 234 is divisible by 2, 3, 6, and 9; 416 is divisible by 2 and 8; 792 is divisible by 2, 3, 6, 8, and 9; 72 = 2³ × 3²; and √225 = √(3² × 5²) = 15."
+      },
+      "independentPractice": {
+        "title": "Squares, Roots & Prime Factors Challenge",
+        "instructions": "Independently: (a) Express 144 and 324 as products of prime factors in index form, (b) evaluate 14² and 16² - 12², and (c) calculate the side length of a square fishpond whose area is 196 m².",
+        "expectedOutcome": "Learners obtain 144 = 2⁴ × 3², 324 = 2² × 3⁴, 14² = 196, 16² - 12² = 112, and side length = 14 m."
+      },
+      "keyTakeaways": [
+        "A number is divisible by 6 only if it is even (divisible by 2) AND its digit sum is a multiple of 3.",
+        "Prime factorisation writes any composite number uniquely as a product of prime powers using index notation.",
+        "To find the square root of a perfect square using prime factors, group identical factors into pairs and multiply one from each pair."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U3-LO1",
+          "prompt": "Using divisibility tests for 2 and 3, which of the following numbers is divisible by 6?",
+          "options": [
+            "214",
+            "234",
+            "248",
+            "262"
+          ],
+          "correctAnswer": "234",
+          "explanation": "A number is divisible by 6 if it is divisible by both 2 and 3. All four numbers are even, so we check digit sums: 2 + 3 + 4 = 9, which is divisible by 3, making 234 divisible by 6.",
+          "commonMisconception": "Assuming any even number ending in 4 or 6 is automatically divisible by 6 without checking the sum of its digits for 3."
+        },
+        {
+          "id": "exp-g6-math-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U3-LO2",
+          "prompt": "How is the composite number 36 written as a product of its prime factors in index notation?",
+          "options": [
+            "2² × 3²",
+            "2³ × 3",
+            "2 × 3³",
+            "4 × 9"
+          ],
+          "correctAnswer": "2² × 3²",
+          "explanation": "Breaking 36 into prime factors gives 2 × 2 × 3 × 3. Writing repeated prime factors with indices gives 2² × 3² (which equals 4 × 9 = 36).",
+          "commonMisconception": "Leaving composite factors such as 4 × 9 unfactored instead of breaking them down into prime bases."
+        },
+        {
+          "id": "exp-g6-math-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U3-LO1",
+          "prompt": "True or False: The number 5,416 is divisible by 8 because its last three digits (416) are divisible by 8.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Since 1,000 is divisible by 8, only the last three digits determine divisibility by 8. Because 416 ÷ 8 = 52 with no remainder, 5,416 is divisible by 8.",
+          "commonMisconception": "Checking only the last two digits (the test for 4) instead of the last three digits when testing divisibility by 8."
+        },
+        {
+          "id": "exp-g6-math-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U3-LO3",
+          "prompt": "Fill in the blank with the exact whole number: The square of 14 (14²) equals ____.",
+          "correctAnswer": "196",
+          "explanation": "Squaring 14 means multiplying 14 × 14. Computing 14 × 10 = 140 and 14 × 4 = 56 gives 140 + 56 = 196.",
+          "commonMisconception": "Doubling 14 to get 28 (14 × 2) instead of multiplying 14 by itself (14 × 14)."
+        },
+        {
+          "id": "exp-g6-math-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U3-LO3",
+          "prompt": "Factorise 225 into prime factors to determine its square root (√225). Write the whole number answer.",
+          "correctAnswer": "15",
+          "explanation": "225 = 3 × 3 × 5 × 5 = 3² × 5². Taking one prime factor from each pair gives √225 = 3 × 5 = 15.",
+          "commonMisconception": "Dividing 225 by 2 instead of pairing prime factors when finding a square root."
+        },
+        {
+          "id": "exp-g6-math-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U3-LO2",
+          "prompt": "Match each mathematical expression on the left with its correct simplified value or prime factorisation on the right.",
+          "matchingPairs": [
+            {
+              "left": "13²",
+              "right": "169"
+            },
+            {
+              "left": "√144",
+              "right": "12"
+            },
+            {
+              "left": "Prime factors of 18",
+              "right": "2 × 3²"
+            }
+          ],
+          "correctAnswer": "13² -> 169; √144 -> 12; Prime factors of 18 -> 2 × 3²",
+          "explanation": "13 × 13 = 169, 12 × 12 = 144 so √144 = 12, and 18 = 2 × 3 × 3 = 2 × 3².",
+          "commonMisconception": "Confusing 13² (169) with 14² (196) or writing 18 as 2² × 3 instead of 2 × 3²."
+        },
+        {
+          "id": "exp-g6-math-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U3-LO3",
+          "prompt": "A square kitchen garden in Kisii has an area of 169 m². Calculate the length of one side of the garden.",
+          "options": [
+            "13 m",
+            "12 m",
+            "14 m",
+            "16 m"
+          ],
+          "correctAnswer": "13 m",
+          "explanation": "For a square, Area = side × side, so side = √169. Since 13 × 13 = 169, each side measures 13 m.",
+          "commonMisconception": "Dividing the area by 4 (169 ÷ 4) as if area were perimeter."
+        },
+        {
+          "id": "exp-g6-math-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U3-LO3",
+          "prompt": "Compute the value of 16² - 12².",
+          "options": [
+            "112",
+            "108",
+            "124",
+            "16"
+          ],
+          "correctAnswer": "112",
+          "explanation": "First compute each square: 16² = 16 × 16 = 256, and 12² = 12 × 12 = 144. Subtracting gives 256 - 144 = 112.",
+          "commonMisconception": "Subtracting first and then squaring: (16 - 12)² = 4² = 16, which gives the wrong result."
+        },
+        {
+          "id": "exp-g6-math-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U3-LO3",
+          "prompt": "A square poultry enclosure in Eldoret covers an area of 256 m². What total length of wire mesh is needed to fence its perimeter once?",
+          "options": [
+            "64 m",
+            "16 m",
+            "32 m",
+            "128 m"
+          ],
+          "correctAnswer": "64 m",
+          "explanation": "First find one side length: √256 = 16 m. Because a square has 4 equal sides, the perimeter is 4 × 16 m = 64 m.",
+          "commonMisconception": "Stopping after finding the side length (16 m) and forgetting to multiply by 4 for the perimeter."
+        },
+        {
+          "id": "exp-g6-math-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U3-LO3",
+          "prompt": "During a tree-planting day in Nyeri, Grade 6 learners arrange 324 grevillea seedlings in a square grid so the number of rows equals the number of seedlings per row. How many rows do they plant?",
+          "options": [
+            "18 rows",
+            "16 rows",
+            "19 rows",
+            "24 rows"
+          ],
+          "correctAnswer": "18 rows",
+          "explanation": "Prime factorising 324 gives 2² × 3⁴ = 2² × (3²)². Taking the square root gives √324 = 2 × 3² = 2 × 9 = 18 rows.",
+          "commonMisconception": "Estimating √324 as 16 (since 16² = 256) or 24 without checking the units digit (8 × 8 = 64 ends in 4)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u1",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u1",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g6-eng-u1",
+      "subStrand": "Digital Learning, Cyber Ethics & Language Structures",
+      "learningOutcome": "Use digital technology and cyber safety vocabulary accurately, apply the Present Perfect Continuous tense (have/has been + verb-ing) in context, and demonstrate polite, ethical online communication.",
+      "title": "Digital Learning, Cyber Ethics & Present Perfect Continuous Tense",
+      "introduction": "Today, learners across Kenya use tablets, school computer labs, and supervised smartphones to research projects, type stories, and communicate with teachers and relatives. Along with digital skills comes the responsibility to stay safe online and treat others with respect. In this lesson, you will build key vocabulary for digital literacy and cyber ethics, practise polite online etiquette, and master the Present Perfect Continuous tense.",
+      "explanation": "Digital literacy requires knowing terms such as password (a secret code that protects your account), cyberbullying (hurting or harassing someone repeatedly through messages or posts), phishing (tricking people into sharing private details via fake links or emails), privacy settings (controls that decide who can view your information), and digital footprint (the trail of data you leave online). Good cyber ethics means never sharing passwords, asking an adult before clicking unknown links, verifying facts before forwarding messages, and using polite greetings and clear subject lines in emails or calls. In grammar, the Present Perfect Continuous tense describes an action that began in the past and is still continuing now, or has just finished with visible results. It is formed using 'have been + verb-ing' (with I, you, we, they, and plural nouns) or 'has been + verb-ing' (with he, she, it, and singular nouns), often paired with 'since' (a starting point, e.g., since 8:00 a.m.) or 'for' (a duration, e.g., for two hours).",
+      "workedExamples": [
+        {
+          "problem": "Complete the sentences using the Present Perfect Continuous tense and choose 'since' or 'for': (a) Achieng ____ (prepare) a slideshow on cyber safety ____ two hours. (b) The Grade 6 learners ____ (practise) typing ____ Monday morning.",
+          "steps": [
+            "Identify the subject in (a): 'Achieng' is singular, so use 'has been' + 'preparing'.",
+            "'Two hours' is a length of time (duration), so pair it with 'for'.",
+            "Identify the subject in (b): 'The Grade 6 learners' is plural, so use 'have been' + 'practising'.",
+            "'Monday morning' is a specific starting point, so pair it with 'since'."
+          ],
+          "answer": "(a) has been preparing ... for; (b) have been practising ... since"
+        },
+        {
+          "problem": "Brian receives an email claiming he has won a free laptop if he sends his parent's M-Pesa PIN and school ID number. Identify the cyber threat and state the safest ethical response.",
+          "steps": [
+            "Recognise the trick: requesting private PINs or IDs in exchange for an unexpected prize is phishing.",
+            "Do not reply, click any links, or share personal information.",
+            "Report the suspicious email immediately to a parent, guardian, or ICT teacher."
+          ],
+          "answer": "Cyber threat: Phishing. Response: Ignore the link, protect private data, and report the message to a trusted adult."
+        }
+      ],
+      "kenyanContext": "Under Kenya's Digital Literacy Programme, primary schools use tablets in computer labs and learning hubs from Mombasa to Lodwar. Learners who follow the Computer Misuse and Cybercrimes awareness principles protect their school accounts, avoid spreading unverified WhatsApp rumours, and use respectful language during video lessons and email exchanges.",
+      "guidedPractice": {
+        "title": "Cyber Ethics Role-Play & Tense Builder",
+        "instructions": "In pairs, draft a four-line polite email to a teacher asking for notes on digital safety, including a clear subject line and one Present Perfect Continuous sentence using 'since' or 'for'. Then list three rules for creating a strong password.",
+        "expectedOutcome": "Learners produce a courteous email using 'have/has been + verb-ing' correctly and identify strong-password habits (mixing letters, numbers, symbols, and keeping passwords private)."
+      },
+      "independentPractice": {
+        "title": "Online Safety Audit & Grammar Check",
+        "instructions": "Write three original sentences in the Present Perfect Continuous tense describing how you or your classmates have been using digital tools this term. Then explain the difference between a 'digital footprint' and 'phishing' in two clear sentences.",
+        "expectedOutcome": "Learners use 'has/have been + -ing' accurately with 'for'/'since' and clearly distinguish online data trails from fraudulent information-stealing messages."
+      },
+      "keyTakeaways": [
+        "Present Perfect Continuous uses 'has/have been + verb-ing' for actions that started earlier and continue into the present.",
+        "Use 'since' with a specific starting point in time and 'for' with a duration of time.",
+        "Ethical digital citizens protect passwords, verify links before clicking, avoid cyberbullying, and communicate politely."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U1-LO1",
+          "prompt": "Which digital safety term describes the permanent trail of posts, searches, and uploads a person leaves behind on the Internet?",
+          "options": [
+            "Digital footprint",
+            "Hardware cable",
+            "Screen brightness",
+            "Battery saver"
+          ],
+          "correctAnswer": "Digital footprint",
+          "explanation": "A digital footprint is the record of online activity—such as comments, photos, and browsing history—that remains traceable on the Internet.",
+          "commonMisconception": "Thinking deleted browser history completely erases everything ever shared or uploaded online."
+        },
+        {
+          "id": "exp-g6-eng-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U1-LO2",
+          "prompt": "Choose the correct Present Perfect Continuous verb phrase to complete the sentence: 'Wanjiku ____ educational videos on the school tablet since 9:00 a.m.'",
+          "options": [
+            "has been watching",
+            "have been watching",
+            "is been watch",
+            "was watching been"
+          ],
+          "correctAnswer": "has been watching",
+          "explanation": "Because the subject 'Wanjiku' is third-person singular and the action started at 9:00 a.m. and continues, we use 'has been' + the '-ing' form 'watching'.",
+          "commonMisconception": "Using 'have been' with a singular subject or forgetting the '-ing' ending on the main verb."
+        },
+        {
+          "id": "exp-g6-eng-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U1-LO1",
+          "prompt": "True or False: Sharing your email password with a close classmate is safe because you trust them at school.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Passwords should remain strictly private—sharing them risks unauthorised messages being sent in your name or accidental exposure of personal data.",
+          "commonMisconception": "Believing password secrecy only applies to strangers and not to friends or classmates."
+        },
+        {
+          "id": "exp-g6-eng-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U1-LO2",
+          "prompt": "Fill in the blank with 'since' or 'for': The computer lab pupils have been coding their science quiz ____ forty-five minutes.",
+          "correctAnswer": "for",
+          "explanation": "'Forty-five minutes' expresses a duration (length of time), which requires the preposition 'for' in the Present Perfect Continuous tense.",
+          "commonMisconception": "Using 'since' before durations such as 'two hours' or 'forty-five minutes' instead of starting points."
+        },
+        {
+          "id": "exp-g6-eng-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U1-LO1",
+          "prompt": "Write the single cybersecurity word for sending fake messages or links that trick users into revealing private details like passwords or PINs.",
+          "correctAnswer": "phishing",
+          "explanation": "Phishing is an online scam where attackers disguise messages as trusted organisations to steal confidential information.",
+          "commonMisconception": "Confusing phishing (fraudulent messages stealing data) with software updates or normal advertising."
+        },
+        {
+          "id": "exp-g6-eng-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U1-LO1",
+          "prompt": "Match each cyber ethics concept on the left with its accurate description on the right.",
+          "matchingPairs": [
+            {
+              "left": "Cyberbullying",
+              "right": "Sending hurtful or threatening messages online"
+            },
+            {
+              "left": "Netiquette",
+              "right": "Polite and respectful behaviour on the Internet"
+            },
+            {
+              "left": "Strong password",
+              "right": "Secret mix of letters, numbers, and symbols"
+            }
+          ],
+          "correctAnswer": "Cyberbullying -> Sending hurtful or threatening messages online; Netiquette -> Polite and respectful behaviour on the Internet; Strong password -> Secret mix of letters, numbers, and symbols",
+          "explanation": "Cyberbullying harms others digitally, netiquette guides respectful online communication, and strong passwords combine varied characters to protect accounts.",
+          "commonMisconception": "Confusing netiquette (online politeness) with cyberbullying, or thinking a simple birthdate makes a strong password."
+        },
+        {
+          "id": "exp-g6-eng-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U1-LO2",
+          "prompt": "Read the short log: 'Mr. Otieno started teaching online safety at 10:00 a.m. It is now 10:40 a.m., and he is still explaining privacy settings.' Which sentence accurately expresses this in the Present Perfect Continuous tense?",
+          "options": [
+            "Mr. Otieno has been teaching online safety since 10:00 a.m.",
+            "Mr. Otieno has taught online safety tomorrow morning.",
+            "Mr. Otieno have been teaching online safety for 10:00 a.m.",
+            "Mr. Otieno is teaching online safety since forty minutes."
+          ],
+          "correctAnswer": "Mr. Otieno has been teaching online safety since 10:00 a.m.",
+          "explanation": "The action began at a specific starting time (10:00 a.m.) and continues into the present, requiring 'has been teaching ... since 10:00 a.m.'",
+          "commonMisconception": "Using 'for' with a clock time ('10:00 a.m.') or pairing a singular subject with 'have been'."
+        },
+        {
+          "id": "exp-g6-eng-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U1-LO2",
+          "prompt": "Which sentence combines polite email etiquette AND grammatically correct Present Perfect Continuous tense?",
+          "options": [
+            "Dear Madam, our group has been researching cyber ethics since Tuesday; could you kindly review our draft?",
+            "HEY TEACHER! We have been research cyber ethics for Tuesday, check it now.",
+            "Dear Madam, our group have been researching cyber ethics since three days, reply fast.",
+            "Madam, our group has researching cyber ethics since Tuesday so please open this."
+          ],
+          "correctAnswer": "Dear Madam, our group has been researching cyber ethics since Tuesday; could you kindly review our draft?",
+          "explanation": "'Dear Madam' and 'could you kindly' demonstrate respectful netiquette, while 'our group has been researching ... since Tuesday' correctly pairs singular collective noun agreement with 'since' + starting day.",
+          "commonMisconception": "Writing emails in ALL CAPS (which reads like shouting online) or omitting 'been' in the tense structure."
+        },
+        {
+          "id": "exp-g6-eng-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U1-LO1",
+          "prompt": "A pupil notices an unkind meme about a classmate circulating in a school study chat group. Which sequence of actions demonstrates responsible cyber ethics?",
+          "options": [
+            "Do not forward or laugh at the meme, support the classmate kindly, and report the post to a teacher or parent.",
+            "Forward the meme to another group so everyone sees how unfair it is.",
+            "Post an even harsher joke about the sender to teach them a lesson.",
+            "Reply with angry emojis in all caps and save the meme as a profile picture."
+          ],
+          "correctAnswer": "Do not forward or laugh at the meme, support the classmate kindly, and report the post to a teacher or parent.",
+          "explanation": "Stopping the spread of harmful content, standing by the targeted peer, and alerting a trusted adult prevents escalation of cyberbullying.",
+          "commonMisconception": "Assuming that forwarding a hurtful post 'just to show others' or retaliating online is harmless."
+        },
+        {
+          "id": "exp-g6-eng-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U1-LO1",
+          "prompt": "While using a tablet in the Eldoret public library, Zawadi receives a pop-up asking her to enter her full home address and phone number to unlock a game, and notices the previous user forgot to log out of their email. What should Zawadi do first?",
+          "options": [
+            "Close the pop-up without entering personal data, sign out of the stranger's email without reading it, and notify the librarian.",
+            "Read the stranger's inbox to find their phone number and enter her own home address in the game pop-up.",
+            "Click 'Allow' on the pop-up and use the stranger's email account to download the game.",
+            "Leave the stranger's email open and enter a classmate's address into the pop-up."
+          ],
+          "correctAnswer": "Close the pop-up without entering personal data, sign out of the stranger's email without reading it, and notify the librarian.",
+          "explanation": "Ethical digital users respect others' privacy by logging out without snooping, protect their own personal data from suspicious pop-ups, and alert a supervising adult.",
+          "commonMisconception": "Thinking it is acceptable to browse an unlocked account left open on a shared library or school device."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u1",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u1",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g6-kisw-u1",
+      "subStrand": "Usalama Mtandaoni, Mawasiliano ya Kidijitali & Ngeli za A-WA, KI-VI na LI-YA",
+      "learningOutcome": "Kutumia msamiati wa teknohama na usalama mtandaoni kwa usahihi, kuonyesha maadili mema katika mawasiliano ya kidijitali, na kutumia upatanisho sahihi wa ngeli za A-WA, KI-VI na LI-YA katika sentensi.",
+      "title": "Usalama Mtandaoni, Mawasiliano ya Kidijitali & Ngeli za A-WA, KI-VI na LI-YA",
+      "introduction": "Katika enzi ya kisasa, wanafunzi hutumia tarakilishi, vishikwambi na simu za mkononi kutafuta maarifa kwenye tovuti na kuwasiliana kwa barua pepe. Hata hivyo, matumizi ya mtandao yanahitaji tahadhari, heshima na lugha sanifu. Katika somo hili, utajifunza msamiati muhimu wa mawasiliano ya kidijitali, kanuni za usalama mtandaoni, pamoja na upatanisho wa kisarufi katika ngeli tatu kuu za Kiswahili: A-WA, KI-VI na LI-YA.",
+      "explanation": "Katika mawasiliano ya kidijitali, tunatumia maneno sanifu kama vile tovuti (mahali pa taarifa mtandaoni), nywila (neno la siri la kufungulia akaunti), barua pepe (ujumbe unaotumwa kupitia mtandao), kishikwambi (kompyuta ndogo ya kugusa), na uhalifu wa mtandaoni (vitendo vibaya kama unyanyasaji wa mtandaoni au wizi wa taarifa). Ili kuwa salama, tunapaswa kutunza nywila zetu kwa siri, kutowasiliana na wageni wasiojulikana, kutothibitisha viunganishi vya kutiliwa shaka, na kutumia lugha ya adabu tunapoandika ujumbe. Kwa upande wa sarufi, upatanisho wa ngeli hufuata kanuni hizi: Ngeli ya A-WA hubeba viumbe hai (watu, wanyama, ndege, wadudu) na huchukua kiambishi a- katika umoja na wa- katika wingi, mfano 'Mwanafunzi anasoma' -> 'Wanafunzi wanasoma'. Ngeli ya KI-VI hubeba vitu vinavyoanza kwa ki-/ch- (umoja) na vi-/vy- (wingi), ikichukua viambishi ki- na vi-, mfano 'Kishikwambi kimewashwa' -> 'Vishikwambi vimewashwa'. Ngeli ya LI-YA hubeba nomino nyingi zisizoanza kwa ki- wala m- zenye wingi wa ma-, ikichukua viambishi li- (umoja) na ya- (wingi), mfano 'Tangazo limetumwa' -> 'Matangazo yametumwa'.",
+      "workedExamples": [
+        {
+          "problem": "Badilisha sentensi zifuatazo katika wingi kwa kuzingatia upatanisho wa ngeli: (a) Msimamizi wa tovuti alifunga akaunti salama. (b) Chombo cha kidijitali kimehifadhi faili muhimu. (c) Jina la mtumiaji limebadilishwa.",
+          "steps": [
+            "Sentensi (a) iko katika ngeli ya A-WA: 'Msimamizi' inakuwa 'Wasimamizi', na kiambishi cha kitenzi kinabadilika kutoka 'a-' kwenda 'wa-' ('walifunga').",
+            "Sentensi (b) iko katika ngeli ya KI-VI: 'Chombo' inakuwa 'Vyombo', na kiambishi kinabadilika kutoka 'ki-' kwenda 'vi-' ('vimehifadhi').",
+            "Sentensi (c) iko katika ngeli ya LI-YA: 'Jina' inakuwa 'Majina', na kiambishi kinabadilika kutoka 'li-' kwenda 'ya-' ('yamebadilishwa')."
+          ],
+          "answer": "(a) Wasimamizi wa tovuti walifunga akaunti salama. (b) Vyombo vya kidijitali vimehifadhi faili muhimu. (c) Majina ya watumiaji yamebadilishwa."
+        },
+        {
+          "problem": "Neema amepokea ujumbe wa barua pepe kutoka kwa mtu asiyemfahamu ukimtaka atume nywila yake ya shule ili apate zawadi. Tambua hatari iliyopo na hatua tatu za kuchukua.",
+          "steps": [
+            "Tambua kuwa huo ni udanganyifu wa mtandaoni unaolenga kuiba akaunti yake.",
+            "Usijibu ujumbe huo wala kubofya kiunganishi chochote kilichomo.",
+            "Mjulishe mzazi, mlezi au mwalimu wa TEHAMA mara moja."
+          ],
+          "answer": "Hatari: Wizi wa taarifa za siri mtandaoni. Hatua: Usibofye kiunganishi, usitoe nywila, na toa taarifa kwa mtu mzima anayeaminika."
+        }
+      ],
+      "kenyanContext": "Katika shule nyingi za msingi nchini Kenya, wanafunzi hutumia vishikwambi vilivyotolewa katika maabara ya TEHAMA kusoma hadithi na kufanya mazoezi. Walimu huhimiza wanafunzi kutumia Kiswahili sanifu na adabu wanapoandika barua pepe au jumbe za darasani, na kujiepusha na habari za uongo au matusi mtandaoni.",
+      "guidedPractice": {
+        "title": "Warsha ya Usalama Mtandaoni na Ngeli Tatu",
+        "instructions": "Katika vikundi vya wanafunzi wanne, andikeni kanuni tatu za usalama mtandaoni kwa Kiswahili sanifu, kisha mtenge jedwali lenye nomino mbili kwa kila ngeli (A-WA, KI-VI, LI-YA) zinazohusiana na teknolojia (kama vile mwalimu, kifaa, tangazo) katika umoja na wingi.",
+        "expectedOutcome": "Kila kikundi kinawasilisha kanuni sahihi za ulinzi wa nywila na adabu mtandaoni pamoja na sentensi zenye viambishi sahihi vya a-/wa-, ki-/vi- na li-/ya-."
+      },
+      "independentPractice": {
+        "title": "Mazoezi ya Sarufi na Maadili ya Kidijitali",
+        "instructions": "Tunga sentensi sita zinazohusu matumizi ya tarakilishi shuleni: mbili katika ngeli ya A-WA, mbili katika ngeli ya KI-VI, na mbili katika ngeli ya LI-YA (moja ya umoja na moja ya wingi kwa kila ngeli).",
+        "expectedOutcome": "Mwanafunzi anaonyesha umilisi wa upatanisho wa ngeli zote tatu bila kuchanganya viambishi."
+      },
+      "keyTakeaways": [
+        "Tunza nywila yako kwa siri, epuka viunganishi visivyojulikana, na tumia lugha ya heshima unapowasiliana kidijitali.",
+        "Ngeli ya A-WA hutumia viambishi a- (umoja) na wa- (wingi) kwa viumbe hai wote.",
+        "Ngeli ya KI-VI hutumia ki-/vi-, ilhali ngeli ya LI-YA hutumia li-/ya- katika upatanisho wa kisarufi."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U1-LO1",
+          "prompt": "Neno lipi la Kiswahili sanifu hutumiwa kumaanisha neno la siri linalolinda akaunti ya barua pepe au kishikwambi?",
+          "options": [
+            "Nywila",
+            "Tovuti",
+            "Kipanya",
+            "Kibodi"
+          ],
+          "correctAnswer": "Nywila",
+          "explanation": "'Nywila' ni msamiati wa Kiswahili sanifu unaomaanisha neno la siri (password) linalozuia watu wasioruhusiwa kuingia kwenye akaunti.",
+          "commonMisconception": "Kuchanganya 'nywila' (password) na 'tovuti' (website) au vifaa kama 'kibodi'."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U1-LO2",
+          "prompt": "Ni sentensi ipi iliyo na upatanisho sahihi wa ngeli ya KI-VI katika wingi?",
+          "options": [
+            "Vishikwambi vipya vimeunganishwa na mtandao.",
+            "Vishikwambi mapya yameunganishwa na mtandao.",
+            "Vishikwambi kipya kimeunganishwa na mtandao.",
+            "Vishikwambi mipya imeunganishwa na mtandao."
+          ],
+          "correctAnswer": "Vishikwambi vipya vimeunganishwa na mtandao.",
+          "explanation": "Nomino 'vishikwambi' iko katika wingi wa ngeli ya KI-VI, kwa hivyo kivumishi ('vipya') na kitenzi ('vimeunganishwa') huchukua kiambishi 'vi-'.",
+          "commonMisconception": "Kutumia kiambishi 'ki-' cha umoja au 'ya-' cha ngeli ya LI-YA pamoja na nomino za ngeli ya KI-VI."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U1-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Kutuma picha au taarifa ya kumkejeli mwanafunzi mwenzako kwenye kundi la mtandao ni ukiukaji wa maadili ya kidijitali.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Kumkejeli au kumwaibisha mtu mtandaoni ni unyanyasaji wa mtandaoni ambao unakiuka heshima na sheria za usalama.",
+          "commonMisconception": "Kudhani kuwa utani unaoumiza mtandaoni hauna madhara kwa kuwa wahusika hawajakutana ana kwa ana."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U1-LO2",
+          "prompt": "Jaza pengo kwa kiambishi sahihi cha ngeli ya LI-YA katika wingi: Matangazo ya usalama mtandaoni ____mesambazwa kwa wazazi wote.",
+          "correctAnswer": "ya",
+          "explanation": "Nomino 'matangazo' ni wingi wa 'tangazo' (ngeli ya LI-YA), kwa hivyo kitenzi huchukua kiambishi 'ya-' na kuwa 'yamesambazwa'.",
+          "commonMisconception": "Kuweka kiambishi 'li-' cha umoja au 'wa-' badala ya 'ya-' mbele ya nomino inayoanza kwa 'ma-'."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U1-LO1",
+          "prompt": "Andika neno moja la Kiswahili sanifu linalotaja sehemu au ukurasa maalum wa mtandao ambapo shule huweka taarifa na masomo yake.",
+          "correctAnswer": "tovuti",
+          "explanation": "'Tovuti' (website) ni mkusanyiko wa kurasa za kidijitali zinazopatikana mtandaoni kupitia anwani moja.",
+          "commonMisconception": "Kuandika neno la Kiingereza au kuchanganya 'tovuti' na 'barua pepe' (email)."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U1-LO2",
+          "prompt": "Oanisha sentensi ya umoja upande wa kushoto na ngeli yake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Mtaalamu anarekebisha kompyuta",
+              "right": "Ngeli ya A-WA"
+            },
+            {
+              "left": "Kifaa kimehifadhiwa kabatini",
+              "right": "Ngeli ya KI-VI"
+            },
+            {
+              "left": "Jibu limetumwa kwa barua pepe",
+              "right": "Ngeli ya LI-YA"
+            }
+          ],
+          "correctAnswer": "Mtaalamu anarekebisha kompyuta -> Ngeli ya A-WA; Kifaa kimehifadhiwa kabatini -> Ngeli ya KI-VI; Jibu limetumwa kwa barua pepe -> Ngeli ya LI-YA",
+          "explanation": "'Mtaalamu' ni mtu (A-WA), 'kifaa/vifaa' ni kitu chenye ki-/vi- (KI-VI), na 'jibu/majibu' huchukua li-/ya- (LI-YA).",
+          "commonMisconception": "Kuchukulia 'mtaalamu' kuwa katika ngeli ya U-I kwa sababu inaanza kwa 'm-' ingawa inataja binadamu."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U1-LO2",
+          "prompt": "Badilisha sentensi hii katika wingi kwa kuzingatia upatanisho wa ngeli zote zilizomo: 'Mwanafunzi hodari alitumia chombo kipya kusoma tangazo zuri.'",
+          "options": [
+            "Wanafunzi hodari walitumia vyombo vipya kusoma matangazo mazuri.",
+            "Wanafunzi wahodari walitumia vichombo vipya kusoma matangazo zuri.",
+            "Mwanafunzi hodari walitumia vyombo vipya kusoma matangazo mazuri.",
+            "Wanafunzi hodari alitumia vyombo mipya kusoma matangazo mazuri."
+          ],
+          "correctAnswer": "Wanafunzi hodari walitumia vyombo vipya kusoma matangazo mazuri.",
+          "explanation": "'Mwanafunzi' -> 'Wanafunzi' (A-WA, walitumia; 'hodari' haibadiliki), 'chombo kipya' -> 'vyombo vipya' (KI-VI), na 'tangazo zuri' -> 'matangazo mazuri' (LI-YA).",
+          "commonMisconception": "Kuongeza kiambishi 'wa-' kwa kivumishi 'hodari' au kusahau kubadilisha 'chombo' kuwa 'vyombo'."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U1-LO2",
+          "prompt": "Chagua sentensi iliyo sahihi kabisa kisarufi ikichanganya nomino ya ngeli ya A-WA na ya ngeli ya LI-YA katika wingi.",
+          "options": [
+            "Wahariri wa gazeti la shule wamechapisha majina ya washindi mtandaoni.",
+            "Wahariri wa gazeti la shule wamechapisha majina za washindi mtandaoni.",
+            "Mahariri wa gazeti la shule yamechapisha majina ya washindi mtandaoni.",
+            "Wahariri wa gazeti la shule amechapisha jina ya washindi mtandaoni."
+          ],
+          "correctAnswer": "Wahariri wa gazeti la shule wamechapisha majina ya washindi mtandaoni.",
+          "explanation": "'Wahariri' ni ngeli ya A-WA katika wingi hivyo huchukua 'wa-' na 'wamechapisha'; 'majina' ni ngeli ya LI-YA katika wingi hivyo kiunganishi chake ni 'ya' ('majina ya washindi').",
+          "commonMisconception": "Kutumia kiunganishi 'za' badala ya 'ya' baada ya nomino ya wingi yenye 'ma-' katika ngeli ya LI-YA."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U1-LO1",
+          "prompt": "Soma barua pepe fupi ifuatayo: 'Habari mwalimu, natumai u mzima. Naomba unielekeze jinsi ya kulinda akaunti yangu baada ya kusahau kufunga kipindi changu katika maabara. Asante, Kamau.' Ni ubora upi unaojitokeza katika mawasiliano haya?",
+          "options": [
+            "Inatumia salamu za heshima, ombi la upole, maelezo wazi ya tatizo la usalama, na shukrani.",
+            "Inatoa nywila ya siri ya Kamau ili mwalimu aitumie bila ruhusa.",
+            "Inalaumu walimu kwa kutofunga tarakilishi za maabara.",
+            "Inatumia maneno makali na herufi kubwa ili kujibiwa haraka."
+          ],
+          "correctAnswer": "Inatumia salamu za heshima, ombi la upole, maelezo wazi ya tatizo la usalama, na shukrani.",
+          "explanation": "Mawasiliano bora ya kidijitali kwa mwalimu huanza kwa salamu, hueleza shida kwa uwazi na upole ('Naomba...'), na humalizia kwa shukrani.",
+          "commonMisconception": "Kudhani kuwa kuandika ujumbe wa haraka mtandaoni hakuhitaji salamu, adabu au shukrani."
+        },
+        {
+          "id": "exp-g6-kisw-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U1-LO1",
+          "prompt": "Mgeni asiyefahamika anakutumia ujumbe kupitia mchezo wa mtandaoni akikuomba picha ya sare yako ya shule na ramani ya nyumbani kwenu ili akuletee zawadi. Uamuzi upi unaoonyesha weledi wa usalama mtandaoni?",
+          "options": [
+            "Kukataa ombi hilo mara moja, kumzuia mtumiaji huyo, na kuwafahamisha wazazi au mwalimu.",
+            "Kumtumia picha ya shule pekee bila anwani ya nyumbani ili ubaki salama.",
+            "Kumwuliza zawadi yenyewe ni nini kabla ya kuamua kama utatuma picha.",
+            "Kumtumia anwani ya rafiki yako badala ya yako ili kupata zawadi."
+          ],
+          "correctAnswer": "Kukataa ombi hilo mara moja, kumzuia mtumiaji huyo, na kuwafahamisha wazazi au mwalimu.",
+          "explanation": "Taarifa za utambulisho kama sare ya shule, picha au mahali unapoishi zinaweza kukuhatarisha zikitolewa kwa wageni mtandaoni; hatua salama ni kukataa, kuzuia mawasiliano, na kuripoti kwa mlezi.",
+          "commonMisconception": "Kufikiri kuwa kutuma picha ya sare ya shule pekee hakufichui mahali mwanafunzi anapopatikana."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u3",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u3",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Human Body and Health",
+      "subStrandCode": "substrand-g6-sci-u3",
+      "subStrand": "The Human Circulatory System",
+      "learningOutcome": "Describe the structure and functions of the human heart, blood vessels, and blood components, and explain habits that promote cardiovascular health.",
+      "title": "The Human Circulatory System",
+      "introduction": "Place two fingers gently on the inside of your wrist or the side of your neck and feel the steady beat—lub-dub, lub-dub. Even while you sleep, your circulatory system works non-stop to deliver oxygen and digested food to every cell in your body while removing carbon dioxide and wastes. In this lesson, you will examine the heart, blood vessels, components of blood, and ways to keep your circulatory system healthy.",
+      "explanation": "The human circulatory system has three main parts: the heart, blood vessels, and blood. The heart is a muscular organ roughly the size of your fist located slightly to the left of the centre of your chest. It has four chambers: two upper receiving chambers (right atrium and left atrium) and two lower pumping chambers (right ventricle and left ventricle), with valves that prevent blood from flowing backwards. The right side pumps deoxygenated blood to the lungs to pick up oxygen, while the thicker-walled left side pumps oxygenated blood out through the aorta to the rest of the body. Blood travels through three kinds of blood vessels: arteries (thick, muscular walls carrying blood away from the heart under high pressure), veins (thinner walls with one-way valves returning blood toward the heart), and capillaries (microscopic, one-cell-thick vessels where oxygen, nutrients, and wastes are exchanged with body tissues). Blood itself contains four components: plasma (the straw-coloured liquid carrying nutrients, hormones, and wastes), red blood cells (containing haemoglobin to transport oxygen), white blood cells (defending the body against germs), and platelets (cell fragments that help blood clot to seal cuts).",
+      "workedExamples": [
+        {
+          "problem": "Trace the double-circulation path of blood starting from the right ventricle, through the lungs and body, back to the right atrium.",
+          "steps": [
+            "Deoxygenated blood leaves the right ventricle through the pulmonary artery to the lungs.",
+            "In the lungs, blood releases carbon dioxide and picks up oxygen.",
+            "Oxygenated blood returns via the pulmonary vein to the left atrium, passes into the left ventricle, and is pumped through the aorta to body tissues.",
+            "After delivering oxygen in capillaries, deoxygenated blood returns through the vena cava into the right atrium."
+          ],
+          "answer": "Right ventricle -> Lungs -> Left atrium -> Left ventricle -> Body tissues -> Right atrium"
+        },
+        {
+          "problem": "Compare why the left ventricle has a much thicker muscular wall than the right ventricle, and why veins need valves while arteries generally do not.",
+          "steps": [
+            "The right ventricle pumps blood only a short distance to the nearby lungs, requiring lower force.",
+            "The left ventricle must generate high pressure to push blood all the way to the head, arms, and toes.",
+            "Arteries receive high-pressure surges directly from the heart, whereas blood in veins moves at lower pressure and relies on one-way valves to stop backflow."
+          ],
+          "answer": "Thick left ventricular wall powers body-wide high-pressure flow; vein valves prevent low-pressure blood from flowing backwards."
+        }
+      ],
+      "kenyanContext": "High-altitude training towns in Kenya such as Iten and Eldoret are famous worldwide because athletes training in thinner mountain air develop higher red blood cell counts, increasing oxygen delivery to muscles. In Kenyan schools, daily physical education, eating iron-rich local foods such as sukuma wiki, beans, and liver, and avoiding tobacco smoke keep the heart strong and prevent anaemia.",
+      "guidedPractice": {
+        "title": "Pulse Rate Investigation & Blood Component Model",
+        "instructions": "Work with a partner. Measure and record your resting pulse rate at the wrist for 15 seconds and multiply by 4 to get beats per minute. Jog lightly on the spot for one minute and measure again. Discuss why the pulse rate increased, then match each of the four blood components to its job.",
+        "expectedOutcome": "Learners observe an increased pulse rate after exercise because working muscles demand more oxygen and glucose, and accurately link plasma, red blood cells, white blood cells, and platelets to their roles."
+      },
+      "independentPractice": {
+        "title": "Heart Chambers & Vessel Comparison",
+        "instructions": "Draw a neat schematic box diagram of the four heart chambers showing the direction of blood flow with arrows, and write a three-row comparison table contrasting arteries, veins, and capillaries by wall thickness, valves, and direction of flow.",
+        "expectedOutcome": "Learners correctly label the four chambers, show right-side deoxygenated and left-side oxygenated paths, and distinguish the three vessel types accurately."
+      },
+      "keyTakeaways": [
+        "The heart has four chambers (two atria, two ventricles) and valves that keep blood flowing in one direction.",
+        "Arteries carry blood away from the heart under high pressure, veins return blood with valves, and capillaries allow exchange at cells.",
+        "Blood consists of plasma, oxygen-carrying red blood cells, germ-fighting white blood cells, and clotting platelets."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U3-LO1",
+          "prompt": "Which component of human blood contains haemoglobin to transport oxygen from the lungs to body tissues?",
+          "options": [
+            "Red blood cells",
+            "White blood cells",
+            "Platelets",
+            "Blood plasma"
+          ],
+          "correctAnswer": "Red blood cells",
+          "explanation": "Red blood cells contain the iron-rich protein haemoglobin, which binds oxygen in the lungs and releases it to cells throughout the body.",
+          "commonMisconception": "Thinking plasma carries most oxygen rather than red blood cells, or confusing red and white blood cell roles."
+        },
+        {
+          "id": "exp-g6-sci-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U3-LO2",
+          "prompt": "Which type of blood vessel has thick, elastic muscular walls that carry blood away from the heart at high pressure?",
+          "options": [
+            "Artery",
+            "Vein",
+            "Capillary",
+            "Lymph node"
+          ],
+          "correctAnswer": "Artery",
+          "explanation": "Arteries carry blood pumped out of the heart under high pressure, so their walls are thick, strong, and elastic.",
+          "commonMisconception": "Assuming all arteries carry only oxygenated blood—actually, 'away from the heart' defines an artery (the pulmonary artery carries deoxygenated blood)."
+        },
+        {
+          "id": "exp-g6-sci-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U3-LO2",
+          "prompt": "True or False: Valves inside the heart and veins ensure that blood flows in only one direction and does not leak backwards.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Heart valves and venous valves open forward as blood is pushed ahead and snap shut to prevent backflow.",
+          "commonMisconception": "Believing valves pump blood themselves rather than acting as passive one-way gates."
+        },
+        {
+          "id": "exp-g6-sci-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U3-LO1",
+          "prompt": "Fill in the blank: The pale yellow liquid part of blood that carries dissolved nutrients, hormones, and carbon dioxide wastes is called ____.",
+          "correctAnswer": "plasma",
+          "explanation": "Plasma makes up more than half of blood volume and transports dissolved food substances, salts, proteins, and wastes.",
+          "commonMisconception": "Confusing plasma with platelets, which are solid cell fragments involved in clotting."
+        },
+        {
+          "id": "exp-g6-sci-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U3-LO2",
+          "prompt": "Name the largest artery in the human body that carries oxygenated blood directly out of the left ventricle.",
+          "correctAnswer": "Aorta",
+          "explanation": "The aorta leaves the left ventricle and branches out to supply oxygenated blood to the entire body.",
+          "commonMisconception": "Naming the vena cava (which returns deoxygenated blood to the right atrium) instead of the aorta."
+        },
+        {
+          "id": "exp-g6-sci-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U3-LO1",
+          "prompt": "Match each blood component on the left with its primary function on the right.",
+          "matchingPairs": [
+            {
+              "left": "White blood cells",
+              "right": "Destroy disease-causing germs"
+            },
+            {
+              "left": "Platelets",
+              "right": "Help blood clot at a cut"
+            },
+            {
+              "left": "Capillaries",
+              "right": "Allow exchange of gases and nutrients"
+            }
+          ],
+          "correctAnswer": "White blood cells -> Destroy disease-causing germs; Platelets -> Help blood clot at a cut; Capillaries -> Allow exchange of gases and nutrients",
+          "explanation": "White blood cells provide immunity, platelets initiate clotting to stop bleeding, and microscopic capillaries connect arteries and veins for tissue exchange.",
+          "commonMisconception": "Mixing up platelets with white blood cells when describing wound healing."
+        },
+        {
+          "id": "exp-g6-sci-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U3-LO3",
+          "prompt": "A pupil scrapes her knee on the school field in Machakos, and within a few minutes the bleeding slows down and forms a protective scab. Which blood component and nutrient deficiency or excess does this normal response demonstrate working properly?",
+          "options": [
+            "Platelets are working effectively to trigger blood clotting and seal the broken capillaries.",
+            "Red blood cells are multiplying rapidly to turn the skin pink.",
+            "The aorta is pumping slower so blood stays inside the knee.",
+            "Plasma is evaporating to harden the skin surface without platelets."
+          ],
+          "correctAnswer": "Platelets are working effectively to trigger blood clotting and seal the broken capillaries.",
+          "explanation": "When a vessel breaks, platelets gather at the wound and release clotting factors that form a fibrin mesh, stopping blood loss and keeping germs out.",
+          "commonMisconception": "Thinking scabs form simply because blood dries in air rather than through active clotting triggered by platelets."
+        },
+        {
+          "id": "exp-g6-sci-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U3-LO2",
+          "prompt": "During a biology dissection lesson, learners observe that the muscular wall of the left ventricle is roughly three times thicker than the wall of the right ventricle. Which scientific explanation accounts for this structural difference?",
+          "options": [
+            "The left ventricle must pump blood at high pressure throughout the entire body, whereas the right ventricle pumps blood only a short distance to the nearby lungs.",
+            "The left ventricle holds three times as much blood volume as the right ventricle on every beat.",
+            "The right ventricle pumps only plasma, while the left ventricle pumps heavier solid cells.",
+            "The left ventricle receives blood directly from the stomach before sending it to the lungs."
+          ],
+          "correctAnswer": "The left ventricle must pump blood at high pressure throughout the entire body, whereas the right ventricle pumps blood only a short distance to the nearby lungs.",
+          "explanation": "Structure matches function: systemic circulation to the head and limbs requires far more force than pulmonary circulation to the adjacent lungs, though both ventricles pump equal blood volumes per beat.",
+          "commonMisconception": "Believing a thicker wall means the left ventricle holds a larger volume of blood rather than generating greater pressure."
+        },
+        {
+          "id": "exp-g6-sci-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U3-LO3",
+          "prompt": "A Grade 6 runner measures her pulse at 72 beats per minute while seated quietly, then runs 400 metres around the track and immediately records 136 beats per minute. Why did her heart rate nearly double?",
+          "options": [
+            "Active leg muscles respired faster and needed increased blood flow to supply extra oxygen and glucose while removing carbon dioxide.",
+            "Her lungs stopped working during the sprint, forcing the heart to store oxygen inside the veins.",
+            "Running caused her valves to open backwards so the heart had to beat twice for each drop of blood.",
+            "Her white blood cells needed faster transport to cool down her bones."
+          ],
+          "correctAnswer": "Active leg muscles respired faster and needed increased blood flow to supply extra oxygen and glucose while removing carbon dioxide.",
+          "explanation": "Vigorous exercise raises cellular respiration in muscles; the heart beats faster and harder to accelerate oxygen/nutrient delivery and carbon dioxide removal.",
+          "commonMisconception": "Thinking the heart beats faster solely because of body heat rather than muscle demand for oxygen and waste removal."
+        },
+        {
+          "id": "exp-g6-sci-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U3-LO3",
+          "prompt": "A clinic nurse in Kakamega examines a learner who complains of constant tiredness and dizziness during games. A blood test shows a low red blood cell haemoglobin level, though white blood cells and platelets are normal. Which condition and dietary advice best fit this result?",
+          "options": [
+            "Anaemia (reduced oxygen delivery); eat iron-rich foods like sukuma wiki, beans, red meat, or liver alongside vitamin C.",
+            "Excess clotting; stop drinking clean water and avoid all green vegetables.",
+            "Weak veins; stay seated all day without any physical exercise.",
+            "High blood oxygen; breathe less deeply while playing football."
+          ],
+          "correctAnswer": "Anaemia (reduced oxygen delivery); eat iron-rich foods like sukuma wiki, beans, red meat, or liver alongside vitamin C.",
+          "explanation": "Low haemoglobin reduces the blood's oxygen-carrying capacity (anaemia), causing fatigue; iron-rich foods help the bone marrow rebuild haemoglobin.",
+          "commonMisconception": "Confusing anaemia (low haemoglobin/red blood cells) with infection (which raises white blood cells)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u2",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u2",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments of Eastern Africa",
+      "subStrandCode": "substrand-g6-soc-u2",
+      "subStrand": "Physical Features, Relief & Drainage Systems of Eastern Africa",
+      "learningOutcome": "Locate and classify major relief and drainage features of Eastern Africa—including the Great Rift Valley, volcanic, block and fold mountains, lakes, and river basins—and evaluate their socio-economic benefits.",
+      "title": "Physical Features, Relief & Drainage Systems of Eastern Africa",
+      "introduction": "From snow-capped Mount Kilimanjaro and Mount Kenya to the vast basin of Lake Victoria and the dramatic cliffs of the Great Rift Valley, Eastern Africa possesses some of the most remarkable landforms on Earth. These physical features shape where people settle, how farmers grow crops, and where countries generate hydroelectric power. In this lesson, you will explore Eastern Africa's relief and drainage systems and discover how communities depend on them.",
+      "explanation": "Relief refers to the shape and elevation of the land, while drainage refers to water features such as rivers, lakes, and swamps. Eastern Africa's most famous relief feature is the Great Rift Valley, formed by faulting when tensional forces pulled the Earth's crust apart, creating a sunken floor flanked by steep escarpments (such as the Mau and Elgeyo escarpments). Faulting also pushed up horst or block mountains such as the Ruwenzori Mountains on the Uganda-DRC border and the Usambara and Pare mountains in Tanzania. Volcanic activity formed towering volcanic mountains including Mount Kilimanjaro (Africa's highest peak in Tanzania), Mount Kenya, Mount Elgon, and Mount Meru, whose weathered volcanic soils support rich coffee, tea, and banana farming. In parts of northern and western Eastern Africa, folding produced gentle uplands, while broad plateaus cover much of central Kenya and Tanzania. Drainage systems include Rift Valley lakes (usually narrow and deep, many salty like Lakes Turkana, Magadi, and Natron, and freshwater Lake Naivasha and Lake Tanganyika) and downwarped lakes such as Lake Victoria—Africa's largest freshwater lake, formed in a shallow crustal depression. Major river basins include the River Nile (flowing north from Lake Victoria to the Mediterranean Sea), the River Tana (Kenya's longest river, powering hydro stations like Masinga and Kamburu), the Athi-Galana-Sabaki River, and the Pangani and Rufiji rivers in Tanzania.",
+      "workedExamples": [
+        {
+          "problem": "Compare how Lake Victoria and Lake Tanganyika were formed, and explain how their formation affects their shape and depth.",
+          "steps": [
+            "Lake Victoria formed by crustal downwarping (sagging of the land between the eastern and western branches of the Rift Valley), creating a wide, relatively shallow basin.",
+            "Lake Tanganyika formed by faulting inside the deep western branch of the Great Rift Valley.",
+            "As a result, Lake Tanganyika is long, narrow, and extremely deep, whereas Lake Victoria is broad with an irregular shoreline."
+          ],
+          "answer": "Lake Victoria: downwarped, wide, shallow. Lake Tanganyika: faulted Rift Valley lake, long, narrow, very deep."
+        },
+        {
+          "problem": "Explain three major socio-economic benefits of the River Tana basin to Kenya.",
+          "steps": [
+            "Hydroelectric power (HEP): Seven Forks dams (such as Masinga, Kamburu, and Kindaruma) generate electricity for homes and industries.",
+            "Irrigation farming: water supports rice and horticultural schemes such as Mwea (on its tributaries) and Bura/Hola.",
+            "Domestic water supply and fishing: dams and river channels supply towns and support inland fishing."
+          ],
+          "answer": "Generates HEP (Seven Forks dams), supports irrigation agriculture, and provides domestic water and fishing."
+        }
+      ],
+      "kenyanContext": "In Kenya, physical features directly influence livelihoods and national development. The Kenyan Rift Valley hosts geothermal power plants at Olkaria near Lake Naivasha and soda ash mining at Lake Magadi, while volcanic highlands around Mount Kenya and Mount Elgon produce export-quality tea, coffee, and pyrethrum, and attract mountain tourism.",
+      "guidedPractice": {
+        "title": "Eastern Africa Relief & Drainage Classifier",
+        "instructions": "Work in pairs using an atlas map of Eastern Africa. Sort these features into Relief (volcanic mountain, block mountain, rift valley) or Drainage (downwarped lake, rift valley lake, river basin): Mt. Kilimanjaro, Ruwenzori Mountains, Lake Victoria, Lake Turkana, River Tana, and the Mau Escarpment. State one economic use for any three.",
+        "expectedOutcome": "Learners classify each landform accurately by formation process and link features to tourism, geothermal/HEP energy, fishing, or fertile farming."
+      },
+      "independentPractice": {
+        "title": "Drainage Basin & Formation Brief",
+        "instructions": "Write a short paragraph explaining why most Kenyan Rift Valley lakes (like Magadi and Bogoria) are salty while Lake Naivasha and Lake Victoria remain fresh, and list two major rivers flowing into the Indian Ocean.",
+        "expectedOutcome": "Learners note inland drainage without outlets concentrates mineral salts through evaporation, whereas rivers like Tana and Athi-Galana-Sabaki drain into the Indian Ocean."
+      },
+      "keyTakeaways": [
+        "The Great Rift Valley and block mountains (like Ruwenzori) formed through faulting, whereas Mt. Kilimanjaro and Mt. Kenya formed through volcanicity.",
+        "Lake Victoria is a wide downwarped freshwater lake, while Rift Valley lakes (Turkana, Tanganyika, Magadi) occupy faulted trenches.",
+        "Major river basins such as the Nile, Tana, Athi-Galana, and Pangani support hydroelectricity, irrigation, fishing, and transport."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T19:25:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U2-LO1",
+          "prompt": "Which mountain range in Eastern Africa is a classic example of a block (horst) mountain formed by faulting rather than volcanicity?",
+          "options": [
+            "Ruwenzori Mountains",
+            "Mount Kilimanjaro",
+            "Mount Kenya",
+            "Mount Elgon"
+          ],
+          "correctAnswer": "Ruwenzori Mountains",
+          "explanation": "The Ruwenzori Mountains along the Uganda-DRC border were pushed upwards between parallel fault lines as a block (horst) mountain, whereas Kilimanjaro, Kenya, and Elgon are volcanic mountains.",
+          "commonMisconception": "Assuming every tall mountain in Eastern Africa with snow or peaks was formed by volcanic eruptions."
+        },
+        {
+          "id": "exp-g6-soc-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U2-LO2",
+          "prompt": "Which geological process created the broad, shallow basin occupied by Lake Victoria?",
+          "options": [
+            "Downwarping of the Earth's crust",
+            "Deep volcanic crater collapse",
+            "Glacial ice erosion",
+            "Wind deflation in a desert"
+          ],
+          "correctAnswer": "Downwarping of the Earth's crust",
+          "explanation": "Lake Victoria sits in a shallow depression formed when the plateau between the eastern and western arms of the Rift Valley gently sagged (downwarped).",
+          "commonMisconception": "Thinking Lake Victoria is a Rift Valley faulted lake like Lake Tanganyika or Lake Turkana."
+        },
+        {
+          "id": "exp-g6-soc-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U2-LO2",
+          "prompt": "True or False: The River Nile flows northwards out of Lake Victoria across Uganda, South Sudan, and Sudan before emptying into the Mediterranean Sea.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. The White Nile exits Lake Victoria at Jinja in Uganda and flows northwards through South Sudan, Sudan, and Egypt to the Mediterranean Sea.",
+          "commonMisconception": "Believing all rivers flow southwards or empty into the Indian Ocean."
+        },
+        {
+          "id": "exp-g6-soc-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U2-LO2",
+          "prompt": "Fill in the blank: Kenya's longest river, which rises on Mount Kenya and generates hydroelectric power along the Seven Forks dams before reaching the Indian Ocean, is River ____.",
+          "correctAnswer": "Tana",
+          "explanation": "River Tana flows from the Mount Kenya and Aberdare highlands through the Seven Forks hydroelectric dams (including Masinga and Kamburu) into the Indian Ocean near Kipini.",
+          "commonMisconception": "Confusing River Tana with River Athi-Galana-Sabaki or River Nzoia (which drains into Lake Victoria)."
+        },
+        {
+          "id": "exp-g6-soc-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U2-LO1",
+          "prompt": "Name the highest volcanic mountain in Africa, located in northern Tanzania near the Kenyan border.",
+          "correctAnswer": "Mount Kilimanjaro",
+          "explanation": "Mount Kilimanjaro (rising to 5,895 metres) is Africa's highest mountain and the world's tallest free-standing volcanic massif.",
+          "commonMisconception": "Naming Mount Kenya (which is Africa's second-highest peak) instead of Mount Kilimanjaro."
+        },
+        {
+          "id": "exp-g6-soc-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U2-LO2",
+          "prompt": "Match each Eastern African drainage feature on the left with its accurate characteristic or economic role on the right.",
+          "matchingPairs": [
+            {
+              "left": "Lake Magadi",
+              "right": "Salty Rift Valley lake mined for soda ash"
+            },
+            {
+              "left": "Lake Tanganyika",
+              "right": "Long, deep faulted lake in the western Rift"
+            },
+            {
+              "left": "Pangani River",
+              "right": "Drains Kilimanjaro slopes into the Indian Ocean"
+            }
+          ],
+          "correctAnswer": "Lake Magadi -> Salty Rift Valley lake mined for soda ash; Lake Tanganyika -> Long, deep faulted lake in the western Rift; Pangani River -> Drains Kilimanjaro slopes into the Indian Ocean",
+          "explanation": "Lake Magadi yields trona/soda ash, Lake Tanganyika is Africa's deepest faulted Rift lake, and the Pangani River flows from northern Tanzania's highlands to the Indian Ocean.",
+          "commonMisconception": "Thinking Lake Tanganyika is in Kenya or confusing Lake Magadi with freshwater Lake Naivasha."
+        },
+        {
+          "id": "exp-g6-soc-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U2-LO3",
+          "prompt": "Why are dense farming populations concentrated on the lower slopes of Mount Kenya, Mount Elgon, and Mount Meru compared with nearby semi-arid plains?",
+          "options": [
+            "Weathered volcanic lava creates fertile soils, and relief rainfall provides reliable water for crops like tea, coffee, and bananas.",
+            "Snow on the peaks melts directly into saltwater lakes for irrigation.",
+            "Steep volcanic slopes make mechanised railway building much easier than on flat plains.",
+            "Volcanic mountains experience zero rainfall throughout the year."
+          ],
+          "correctAnswer": "Weathered volcanic lava creates fertile soils, and relief rainfall provides reliable water for crops like tea, coffee, and bananas.",
+          "explanation": "Highland relief intercepts moist winds to produce orographic (relief) rain, while volcanic rocks weather into mineral-rich loam soils ideal for intensive agriculture.",
+          "commonMisconception": "Assuming people farm mountain slopes solely because of cooler air without considering volcanic soil fertility and relief rainfall."
+        },
+        {
+          "id": "exp-g6-soc-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U2-LO2",
+          "prompt": "Most lakes on the floor of the eastern Rift Valley—such as Lakes Turkana, Bogoria, and Natron—are saline, whereas Lake Naivasha in the same Rift Valley has fresh water. Which geographic explanation accounts for Lake Naivasha's freshness?",
+          "options": [
+            "Lake Naivasha sits at a higher elevation with underground seepage outlets and steady freshwater river inflows that flush out dissolved salts.",
+            "Lake Naivasha receives direct ocean tides from the Indian Ocean.",
+            "Volcanic eruptions remove all sodium minerals from the lake every decade.",
+            "Residents harvest all salt from Lake Naivasha every morning."
+          ],
+          "correctAnswer": "Lake Naivasha sits at a higher elevation with underground seepage outlets and steady freshwater river inflows that flush out dissolved salts.",
+          "explanation": "Lakes in closed basins with high evaporation and no outlet accumulate salts (like Turkana and Magadi), whereas Lake Naivasha has subterranean outflow and strong inflow from rivers like the Malewa, keeping its water fresh.",
+          "commonMisconception": "Assuming every Rift Valley lake must be salty without considering elevation and underground drainage outlets."
+        },
+        {
+          "id": "exp-g6-soc-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U2-LO3",
+          "prompt": "An energy engineer is surveying Eastern Africa for two renewable projects: one using underground steam from fractured volcanic rock and another using falling river water from highland reservoirs. Which pair of locations best suits these two projects?",
+          "options": [
+            "Geothermal power in the Rift Valley (Olkaria near Naivasha) and hydroelectric power along the River Tana (Seven Forks).",
+            "Geothermal power on Lake Victoria's mudflats and hydroelectric power in the Chalbi Desert.",
+            "Geothermal power in Mombasa harbour and hydroelectric power in Lake Magadi's salt pans.",
+            "Geothermal power on flat coastal beaches and hydroelectric power in seasonal dry luggas."
+          ],
+          "correctAnswer": "Geothermal power in the Rift Valley (Olkaria near Naivasha) and hydroelectric power along the River Tana (Seven Forks).",
+          "explanation": "Active tectonic faulting and volcanism along the Rift Valley heat underground water for geothermal power at Olkaria, while perennial highland runoff along the River Tana powers the Seven Forks HEP stations.",
+          "commonMisconception": "Confusing geothermal energy (from underground volcanic heat) with hydroelectric energy (from dammed river flow)."
+        },
+        {
+          "id": "exp-g6-soc-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U2-LO3",
+          "prompt": "Heavy deforestation on the Mau Escarpment has increased muddy runoff during rainy seasons and lowered dry-season river levels flowing toward Lake Nakuru and western farmlands. Which community conservation strategy directly protects this drainage system?",
+          "options": [
+            "Replanting indigenous trees along water catchment slopes, protecting riverbanks with buffer vegetation, and preventing farming right up to stream edges.",
+            "Draining nearby wetlands completely so rainwater reaches the lake faster.",
+            "Clearing remaining forest cover to build concrete channels down the escarpment.",
+            "Dumping quarry stones across riverbeds to stop water from flowing downhill."
+          ],
+          "correctAnswer": "Replanting indigenous trees along water catchment slopes, protecting riverbanks with buffer vegetation, and preventing farming right up to stream edges.",
+          "explanation": "Catchment forests and riparian buffer strips slow surface runoff, reduce siltation in rivers and lakes, and allow rainwater to soak underground to sustain dry-season springs.",
+          "commonMisconception": "Thinking clearing vegetation or draining swamps improves water flow when it actually increases flooding, soil erosion, and dry-season drought."
+        }
+      ]
+    }
+  ]
+}

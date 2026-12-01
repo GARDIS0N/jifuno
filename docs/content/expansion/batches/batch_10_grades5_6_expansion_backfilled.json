@@ -1,0 +1,1368 @@
+{
+  "batchId": "batch-10-grades5-6-expansion-backfilled",
+  "batchTitle": "Batch 10: Grades 5 & 6 Expansion Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5",
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T08:30:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-kisw-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-kisw-u1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Kusikiliza na Kuzungumza",
+      "subStrandCode": "substrand-g5-kisw-u1",
+      "subStrand": "Maamkizi, Adabu za Kijamii na Ngeli ya U-I",
+      "learningOutcome": "Kutumia maamkizi ya heshima kulingana na wakati na umri, kuonyesha adabu za kijamii mezani na hadharani, na kutumia upatanisho sahihi wa ngeli ya U-I katika sentensi.",
+      "title": "Maamkizi, Adabu za Kijamii na Ngeli ya U-I",
+      "introduction": "Mawasiliano bora katika jamii huanza kwa salamu za heshima na matendo yenye adabu. Tunapokutana na wazazi, walimu, wageni au marafiki nyakati tofauti za siku, tunapaswa kuchagua maamkizi yanayolingana na wakati na umri wao. Katika somo hili, utaimarisha uwezo wako wa kusalimiana kwa adabu, kuonyesha tabia njema mezani na hadharani, na kutumia ngeli ya U-I kwa upatanisho sahihi wa kisarufi.",
+      "explanation": "Katika Kiswahili sanifu, maamkizi hubadilika kulingana na muda wa siku na umri wa unayemwamkia. Asubuhi tunasema 'Sabalkheri' (jibu lake ni 'Akheri'), na jioni tunasema 'Masalkheri' (jibu lake pia ni 'Akheri'). Mdogo anapomwamkia mkubwa wake husema 'Shikamoo' na mkubwa hujibu 'Marahaba', ilhali salamu ya 'Chei chei' hutumiwa kwa upendo na heshima kulingana na muktadha wa kijamii. Zaidi ya maamkizi, adabu za kijamii hujumuisha kunawa mikono kabla ya kula, kutozungumza ukiwa na chakula mdomoni, kuomba kitu kwa kusema 'Naomba...', kushukuru kwa kusema 'Asante', na kuwapisha wazee hadharani. Upande wa sarufi, ngeli ya U-I hubeba majina mengi ya miti, mimea, na vitu vinavyoanza kwa m- au mw- katika umoja na mi- katika wingi, kama vile mti/miti, mkate/mikate, mwavuli/miavuli, na mlango/milango. Viambishi vyake vya upatanisho wa kisarufi ni u- katika umoja na i- katika wingi: kwa mfano, 'Mkate umeokwa' katika umoja huwa 'Mikate imeokwa' katika wingi.",
+      "workedExamples": [
+        {
+          "problem": "Badilisha sentensi ifuatayo katika wingi kwa kuzingatia upatanisho wa ngeli ya U-I: 'Mwavuli mpya uliowekwa karibu na mlango umelowa maji.'",
+          "steps": [
+            "Tambua nomino za ngeli ya U-I: 'mwavuli' inakuwa 'miavuli' na 'mlango' inakuwa 'milango'.",
+            "Badilisha kivumishi cha sifa ili kilingane na wingi: 'mpya' inakuwa 'mipya'.",
+            "Badilisha viambishi awali vya ngeli kutoka u- kwenda i-: 'uliowekwa' inakuwa 'iliyowekwa' na 'umelowa' inakuwa 'imelowa'."
+          ],
+          "answer": "Miavuli mipya iliyowekwa karibu na milango imelowa maji."
+        },
+        {
+          "problem": "Saa kumi na mbili asubuhi, Juma anakutana na mwalimu wake wa zamu langoni pa shule. Chagua salamu mbili zinazofaa za wakati na heshima pamoja na majibu yake.",
+          "steps": [
+            "Kwa kuwa ni asubuhi, Juma anaweza kusalimia 'Sabalkheri, mwalimu!' na mwalimu akajibu 'Akheri!'.",
+            "Kwa kuwa mwalimu ni mkubwa wake kiumri, Juma pia huanza au huongeza 'Shikamoo, mwalimu!' na mwalimu hujibu 'Marahaba!'.",
+            "Hakikisha sauti ni ya upole na macho yanaonyesha heshima."
+          ],
+          "answer": "Shikamoo, mwalimu! (Marahaba!) au Sabalkheri, mwalimu! (Akheri!)"
+        }
+      ],
+      "kenyanContext": "Katika shule na vijiji vya Kenya, salamu kama 'Shikamoo', 'Sabalkheri', na 'Masalkheri' huimarisha heshima baina ya vizazi. Wakati wa sherehe za kijamii au mlo wa pamoja nyumbani, watoto hufunzwa kunawa mikono, kutowakatiza wakubwa wanapozungumza, na kutumia maneno ya upole kama 'tafadhali', 'naomba', na 'samahani'.",
+      "guidedPractice": {
+        "title": "Igizo la Maamkizi na Jedwali la Ngeli ya U-I",
+        "instructions": "Fanyeni kazi kwa vikundi vya wanafunzi watatu. Wawili waigize maamkizi ya asubuhi na jioni wakitumia 'Sabalkheri', 'Masalkheri', na 'Shikamoo', huku wa tatu akiorodhesha sentensi nne zinazotumia nomino za ngeli ya U-I (mkate, mti, mlango, mfuko) katika umoja na wingi.",
+        "expectedOutcome": "Wanafunzi wanatumia majibu sahihi ('Akheri', 'Marahaba') na kubadilisha viambishi kutoka u- hadi i- bila makosa."
+      },
+      "independentPractice": {
+        "title": "Mazoezi ya Adabu na Wingi wa Ngeli ya U-I",
+        "instructions": "Andika sentensi tatu zinazoonyesha adabu za mezani, kisha ubadilishe sentensi hizi katika wingi: (a) Mti huu mrefu umepandwa shuleni. (b) Mkate mtamu umeliwa na mgeni.",
+        "expectedOutcome": "Mwanafunzi anaandika kanuni sahihi za adabu mezani na kupata: 'Miti hii mirefu imepandwa shuleni' na 'Mikate mitamu imeliwa na wageni'."
+      },
+      "keyTakeaways": [
+        "Tumia 'Sabalkheri' asubuhi na 'Masalkheri' jioni; salamu zote mbili hujibiwa kwa neno 'Akheri'.",
+        "Adabu njema mezani na hadharani huonyeshwa kwa heshima, usafi, subira, na matumizi ya maneno ya upole.",
+        "Nomino za ngeli ya U-I huchukua kiambishi u- katika umoja (m-/mw-) na kiambishi i- katika wingi (mi-)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g5-kisw-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-kisw-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U1-LO1",
+          "prompt": "Salamu ya 'Sabalkheri' hutumiwa wakati gani wa siku na hujibiwa kwa neno lipi?",
+          "options": [
+            "Asubuhi; hujibiwa 'Akheri'",
+            "Jioni; hujibiwa 'Marahaba'",
+            "Usiku; hujibiwa 'Kwaheri'",
+            "Mchana; hujibiwa 'Sijambo'"
+          ],
+          "correctAnswer": "Asubuhi; hujibiwa 'Akheri'",
+          "explanation": "'Sabalkheri' ni maamkizi rasmi ya asubuhi yenye maana ya 'asubuhi njema', na hujibiwa kwa neno 'Akheri'.",
+          "commonMisconception": "Kuchanganya 'Sabalkheri' (asubuhi) na 'Masalkheri' (jioni), au kujibu kwa 'Marahaba'."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U1-LO2",
+          "prompt": "Katika ngeli ya U-I, ni jozi ipi iliyo na wingi sahihi na upatanisho wa kitenzi kwa nomino 'mkate'?",
+          "options": [
+            "Mikate imepikwa",
+            "Makate yamepikwa",
+            "Mikate umepikwa",
+            "Mikate zimepikwa"
+          ],
+          "correctAnswer": "Mikate imepikwa",
+          "explanation": "Nomino 'mkate' iko katika ngeli ya U-I; wingi wake ni 'mikate' na kiambishi chake cha kitenzi ni 'i-' ('imepikwa').",
+          "commonMisconception": "Kuweka kiambishi 'u-' cha umoja au 'zi-' kwenye wingi wa nomino zinazoanza kwa 'mi-'."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U1-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Kuzungumza kwa sauti kubwa huku ukiwa na chakula mdomoni ni mfano mzuri wa adabu za mezani.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Si kweli (False). Adabu njema za mezani zinamtaka mtu kutafuna chakula kwanza na kumeza kabla ya kuzungumza.",
+          "commonMisconception": "Kudhani kuwa kuzungumza na wageni wakati wa kula hakuna shida hata mdomo ukiwa umejaa chakula."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U1-LO2",
+          "prompt": "Jaza pengo kwa kiambishi sahihi cha ngeli ya U-I katika wingi: Miavuli ya wageni ____mewekwa karibu na ukumbi wa shule.",
+          "correctAnswer": "i",
+          "explanation": "Wingi wa 'mwavuli' (ngeli ya U-I) ni 'miavuli', kwa hivyo kiambishi awali cha kitenzi ni 'i-' ili kupata 'imewekwa'.",
+          "commonMisconception": "Kutumia kiambishi 'u-' cha umoja au 'ya-' cha ngeli ya LI-YA."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U1-LO1",
+          "prompt": "Andika neno moja la Kiswahili sanifu linalotumiwa kujibu salamu ya jioni 'Masalkheri!'.",
+          "correctAnswer": "Akheri",
+          "explanation": "Salamu zote mbili za wakati—'Sabalkheri' (asubuhi) na 'Masalkheri' (jioni)—hujibiwa kwa neno 'Akheri'.",
+          "commonMisconception": "Kujibu 'Masalkheri' kwa kusema 'Marahaba' au 'Sijambo' badala ya 'Akheri'."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U1-LO2",
+          "prompt": "Oanisha salamu au kirai cha ngeli ya U-I upande wa kushoto na maelezo au wingi wake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Sabalkheri",
+              "right": "Salamu ya asubuhi"
+            },
+            {
+              "left": "Masalkheri",
+              "right": "Salamu ya jioni"
+            },
+            {
+              "left": "Mti mrefu",
+              "right": "Miti mirefu"
+            }
+          ],
+          "correctAnswer": "Sabalkheri -> Salamu ya asubuhi; Masalkheri -> Salamu ya jioni; Mti mrefu -> Miti mirefu",
+          "explanation": "'Sabalkheri' hutumiwa asubuhi, 'Masalkheri' hutumiwa jioni, na wingi wa 'mti mrefu' katika ngeli ya U-I ni 'miti mirefu'.",
+          "commonMisconception": "Kugeuza nyakati za 'Sabalkheri' na 'Masalkheri' au kuandika 'miti mrefu' bila kiambishi cha wingi 'mi-'."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U1-LO2",
+          "prompt": "Badilisha sentensi hii katika wingi kwa kuzingatia kanuni za ngeli ya U-I: 'Mlango mkubwa uliopakwa rangi unapendeza.'",
+          "options": [
+            "Milango mikubwa iliyopakwa rangi inapendeza.",
+            "Milango makubwa iliyopakwa rangi inapendeza.",
+            "Milango mikubwa uliopakwa rangi unapendeza.",
+            "Malango mikubwa yaliyopakwa rangi yanapendeza."
+          ],
+          "correctAnswer": "Milango mikubwa iliyopakwa rangi inapendeza.",
+          "explanation": "Katika wingi wa ngeli ya U-I, 'mlango mkubwa' inakuwa 'milango mikubwa', 'uliopakwa' inakuwa 'iliyopakwa', na 'unapendeza' inakuwa 'inapendeza'.",
+          "commonMisconception": "Kubadilisha nomino pekee ('milango') na kusahau kubadilisha vivumishi na vitenzi ('uliopakwa', 'unapendeza')."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U1-LO2",
+          "prompt": "Chagua sentensi iliyo sahihi kikamilifu katika upatanisho wa nomino, kivumishi, na vitenzi vya ngeli ya U-I katika wingi.",
+          "options": [
+            "Mikoba mipya iliyonunuliwa imewekwa kabatini.",
+            "Mikoba mpya uliyonunuliwa umewekwa kabatini.",
+            "Mikoba mipya yaliyonunuliwa yamewekwa kabatini.",
+            "Mikoba mapya ziliyonunuliwa zimewekwa kabatini."
+          ],
+          "correctAnswer": "Mikoba mipya iliyonunuliwa imewekwa kabatini.",
+          "explanation": "'Mkoba' (umoja) huwa 'mikoba' (wingi). Kivumishi 'mipya' huchukua 'mi-', nacho kitenzi kishirikishi na kitenzi kikuu huchukua kiambishi 'i-' ('iliyonunuliwa imewekwa').",
+          "commonMisconception": "Kutumia 'mpya' bila kiambishi 'mi-' au kuchukulia 'mikoba' kuwa katika ngeli ya I-ZI yenye 'zi-'."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U1-LO1",
+          "prompt": "Wakati wa mlo wa familia, Amani anataka kuchukua bakuli la mboga lililo upande wa pili wa meza bila kuwasumbua wageni. Ni hatua ipi inayoonyesha adabu bora za mezani?",
+          "options": [
+            "Kusubiri nafasi ya mazungumzo, kusema 'Samahani, naomba mnipitishe bakuli la mboga, tafadhali,' kisha kusema 'Asante.'",
+            "Kuinuka haraka na kunyoosha mkono juu ya sahani za wageni ili kulifikia bakuli mwenyewe.",
+            "Kugonga kijiko kwenye sahani yake ili kila mtu anyamaze na kumtazama anapoomba mboga.",
+            "Kuvuta kitambaa cha meza taratibu ili bakuli lisongee karibu naye."
+          ],
+          "correctAnswer": "Kusubiri nafasi ya mazungumzo, kusema 'Samahani, naomba mnipitishe bakuli la mboga, tafadhali,' kisha kusema 'Asante.'",
+          "explanation": "Kunyosha mkono juu ya chakula cha wengine hukosa heshima; kuomba kwa upole kwa maneno ya adabu ('samahani', 'naomba', 'tafadhali', 'asante') huonyesha malezi mema.",
+          "commonMisconception": "Kudhani kuwa kujihudumia mwenyewe kwa kunyoosha mkono juu ya meza ni bora kuliko kuwaomba waliokaribu."
+        },
+        {
+          "id": "exp-g5-kisw-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U1-LO1",
+          "prompt": "Saa kumi na mbili jioni, Halima anakutana na nyanya yake mlangoni akiwa amebeba kikapu kizito cha matunda. Ni mchanganyiko upi wa salamu na adabu za kijamii unaofaa zaidi?",
+          "options": [
+            "'Masalkheri nyanya! Shikamoo! Naomba nikusaidie kubeba kikapu chako hadi ndani.'",
+            "'Sabalkheri nyanya! Hujambo? Keti chini nipite kwanza mlangoni.'",
+            "'Kwaheri nyanya! Chei chei! Acha kikapu nje tutakibeba kesho.'",
+            "'Hujambo nyanya! Weka kikapu chini uje ule chakula haraka.'"
+          ],
+          "correctAnswer": "'Masalkheri nyanya! Shikamoo! Naomba nikusaidie kubeba kikapu chako hadi ndani.'",
+          "explanation": "Saa kumi na mbili jioni inalingana na salamu 'Masalkheri', 'Shikamoo' inaonyesha heshima kwa mzazi/mkubwa, na kuomba kumsaidia mzigo kunaonyesha adabu za kijamii.",
+          "commonMisconception": "Kutumia salamu ya asubuhi ('Sabalkheri') wakati wa jioni au kuzungumza na mkubwa bila heshima."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u2",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u2-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things and Environment",
+      "subStrandCode": "substrand-g5-sci-u2",
+      "subStrand": "Flowering and Non-Flowering Plants",
+      "learningOutcome": "Classify common Kenyan plants into flowering and non-flowering groups.",
+      "title": "Flowering and Non-Flowering Plants in Kenya",
+      "introduction": "Take a walk around any Kenyan school compound, shamba, or highland forest and you will see dozens of different plants—from maize and bean crops to towering cypress trees and shaded ferns along stream banks. Botanists divide green plants into two broad groups based on how they reproduce: flowering plants and non-flowering plants. In this lesson, you will classify Kenyan plants into these two groups and explore how each group survives and reproduces.",
+      "explanation": "Flowering plants produce flowers, which later develop into fruits containing seeds. Common Kenyan flowering plants include maize, beans, sunflowers, mango trees, acacia trees, and sukuma wiki (kale). Inside a complete flower, sepals protect the bud, petals often attract insects with bright colours and scent, the stamen produces pollen, and the pistil receives pollen so fertilization can form seeds. By contrast, non-flowering plants never produce flowers. They reproduce either by tiny dust-like spores—as seen in ferns, mosses, and liverworts—or by producing seeds inside woody cones rather than flowers, as seen in conifers such as pine, cypress, and East African cedar. Whenever you observe plants outdoors, handle specimens carefully: avoid tasting unknown berries, watch out for thorns or stinging hairs, and wash your hands afterwards.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 5 class lists six plants seen around their school in Kericho: sunflower, fern, cypress, bean, moss, and avocado tree. Sort them into flowering and non-flowering plants.",
+          "steps": [
+            "Check which plants form flowers and seeds in fruits or pods: sunflower, bean, and avocado tree all produce flowers.",
+            "Check which plants reproduce without flowers: fern and moss reproduce using spores, while cypress produces cones.",
+            "Group them clearly under the two botanical categories."
+          ],
+          "answer": "Flowering: sunflower, bean, avocado tree | Non-flowering: fern, moss, cypress"
+        },
+        {
+          "problem": "Underneath the broad green leaves (fronds) of a plant growing beside a shaded stream in Nyeri, a learner notices neat rows of tiny brown spots containing powdery grains. Explain what these structures are and classify the plant.",
+          "steps": [
+            "Recognise that the plant lacks flowers and grows in a damp, shaded habitat.",
+            "Identify the powdery grains inside the brown spots (sori) on the underside of fronds as spores.",
+            "Conclude that the plant is a fern, which belongs to the non-flowering plant group."
+          ],
+          "answer": "The brown spots hold spores used for reproduction; the plant is a non-flowering fern."
+        }
+      ],
+      "kenyanContext": "Kenyan agriculture depends heavily on flowering plants such as maize, beans, tea, coffee, mangoes, and sunflowers, whose flowers must be pollinated by insects or wind before producing harvests. Meanwhile, non-flowering conifers like cypress and pine grown in Timboroa and Elburgon supply timber for building, while wild ferns and mosses in Kakamega Forest and the Aberdares hold soil moisture along forest streams.",
+      "guidedPractice": {
+        "title": "School Compound Plant Classification Walk",
+        "instructions": "In pairs, walk safely around a designated section of your school compound, observe six different plants without uprooting them, and record each plant's name, whether it has flowers, cones, or spores, and its correct group.",
+        "expectedOutcome": "Learners accurately separate observed crops, garden flowers, and fruit trees (flowering) from ferns, mosses, or cypress hedges (non-flowering)."
+      },
+      "independentPractice": {
+        "title": "Kenyan Plant Classification Table",
+        "instructions": "Draw a two-column table labelled 'Flowering Plants' and 'Non-Flowering Plants'. Place at least four Kenyan plants in each column and state how each non-flowering example reproduces (spores or cones).",
+        "expectedOutcome": "Learners classify four flowering crops/trees correctly and correctly distinguish spore-bearing plants (ferns, mosses) from cone-bearing conifers (pine, cypress)."
+      },
+      "keyTakeaways": [
+        "Flowering plants reproduce through flowers that form seeds inside fruits or pods (such as maize, beans, and mango trees).",
+        "Non-flowering plants never form flowers; ferns and mosses reproduce with spores, while pine and cypress produce seeds inside cones.",
+        "Both insect-pollinated flowers (bright petals) and wind-pollinated flowers (light pollen, dull petals) belong to the flowering plant group."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "Which group contains ONLY flowering plants commonly grown in Kenya?",
+          "options": [
+            "Maize, beans, and sunflower",
+            "Fern, moss, and pine",
+            "Cypress, maize, and moss",
+            "Bean, fern, and cedar"
+          ],
+          "correctAnswer": "Maize, beans, and sunflower",
+          "explanation": "Maize, beans, and sunflowers all produce flowers before forming seeds or pods, whereas ferns, mosses, pine, cypress, and cedar are non-flowering plants.",
+          "commonMisconception": "Thinking maize is non-flowering because its tassels and silks do not have bright petals."
+        },
+        {
+          "id": "exp-g5-sci-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "Since ferns and mosses never produce flowers or seeds, how do they reproduce?",
+          "options": [
+            "By releasing tiny spores",
+            "By growing woody cones",
+            "By forming colourful fruits",
+            "By using bright petals"
+          ],
+          "correctAnswer": "By releasing tiny spores",
+          "explanation": "Ferns and mosses are spore-bearing non-flowering plants; each tiny spore can grow into a new plant in damp soil.",
+          "commonMisconception": "Assuming all green plants must produce seeds in order to reproduce."
+        },
+        {
+          "id": "exp-g5-sci-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "True or False: Pine and cypress trees are non-flowering plants that carry their seeds inside cones.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Conifers such as pine and cypress do not bear flowers; instead, they produce seeds inside woody cones.",
+          "commonMisconception": "Classifying large woody trees like pine and cypress as flowering plants simply because they produce seeds."
+        },
+        {
+          "id": "exp-g5-sci-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "Fill in the blank: Mosses growing on damp shaded rocks do not form flowers or seeds; instead, they reproduce using tiny structures called ____.",
+          "correctAnswer": "spores",
+          "explanation": "Mosses and ferns reproduce by releasing microscopic spores from spore capsules rather than producing flowers or seeds.",
+          "commonMisconception": "Writing 'pollen' instead of 'spores' for non-flowering spore-producing plants."
+        },
+        {
+          "id": "exp-g5-sci-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U2-LO2",
+          "prompt": "Name the brightly coloured part of a hibiscus or sunflower blossom that attracts bees and butterflies for pollination.",
+          "correctAnswer": "petals",
+          "explanation": "Brightly coloured petals attract insect pollinators such as bees and butterflies toward the flower's nectar and pollen.",
+          "commonMisconception": "Confusing petals (which attract insects) with green sepals (which protect the unopened bud)."
+        },
+        {
+          "id": "exp-g5-sci-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "Match each Kenyan plant on the left with its correct botanical description on the right.",
+          "matchingPairs": [
+            {
+              "left": "Bean plant",
+              "right": "Flowering plant producing seeds in pods"
+            },
+            {
+              "left": "Fern",
+              "right": "Non-flowering plant reproducing by spores"
+            },
+            {
+              "left": "Pine tree",
+              "right": "Non-flowering plant producing cones"
+            }
+          ],
+          "correctAnswer": "Bean plant -> Flowering plant producing seeds in pods; Fern -> Non-flowering plant reproducing by spores; Pine tree -> Non-flowering plant producing cones",
+          "explanation": "Bean plants are flowering legumes, ferns are spore-bearing non-flowering plants, and pines are cone-bearing conifers.",
+          "commonMisconception": "Mixing up spore-bearing ferns with cone-bearing conifers like pine."
+        },
+        {
+          "id": "exp-g5-sci-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "While hiking along a moist stream bank in Kakamega Forest, pupils find a feathery green plant with rows of brown powdery dots underneath its leaves and no flowers or cones. How should they classify it?",
+          "options": [
+            "As a non-flowering fern that reproduces by spores",
+            "As a flowering plant whose petals have already fallen",
+            "As a conifer whose cones grow underground",
+            "As a fungus because it lives in the shade"
+          ],
+          "correctAnswer": "As a non-flowering fern that reproduces by spores",
+          "explanation": "Feathery fronds with brown spore cases underneath are characteristic of ferns, which are non-flowering green plants.",
+          "commonMisconception": "Mistaking brown spore dots on the underside of fern fronds for insect eggs or plant disease."
+        },
+        {
+          "id": "exp-g5-sci-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U2-LO2",
+          "prompt": "A farmer in Uasin Gishu grows maize next to sunflower strips. Both are flowering plants, yet bees visit the sunflowers far more often than the maize tassels. Why?",
+          "options": [
+            "Sunflowers have bright petals and nectar for insects, while maize flowers are small and wind-pollinated.",
+            "Maize is a non-flowering plant that reproduces using woody cones.",
+            "Sunflowers reproduce with spores that stick to bee wings.",
+            "Maize pollen is toxic to all bees and butterflies."
+          ],
+          "correctAnswer": "Sunflowers have bright petals and nectar for insects, while maize flowers are small and wind-pollinated.",
+          "explanation": "Maize is a flowering plant adapted for wind pollination (light pollen, dull tassels), whereas sunflowers have colourful petals and nectar to attract insects.",
+          "commonMisconception": "Assuming maize has no flowers because it does not look like a bright garden flower."
+        },
+        {
+          "id": "exp-g5-sci-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "A pupil sorts a mushroom, a moss, and an avocado tree together under the heading 'Non-Flowering Plants'. Which correction fixes BOTH classification errors?",
+          "options": [
+            "Move avocado tree to Flowering Plants and remove mushroom because it is a fungus, not a plant.",
+            "Move moss to Flowering Plants and keep mushroom in Non-Flowering Plants.",
+            "Keep avocado tree in Non-Flowering Plants and move moss to Fungi.",
+            "Move both mushroom and moss to Flowering Plants because they grow in soil."
+          ],
+          "correctAnswer": "Move avocado tree to Flowering Plants and remove mushroom because it is a fungus, not a plant.",
+          "explanation": "Avocado trees produce flowers before forming fruits, so they are flowering plants; mushrooms lack chlorophyll and belong to fungi rather than plants.",
+          "commonMisconception": "Grouping mushrooms with non-flowering plants simply because they also produce spores and have no flowers."
+        },
+        {
+          "id": "exp-g5-sci-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U2-LO1",
+          "prompt": "During a Grade 5 science walk near a Nandi forest edge, pupils want to study wild flowering herbs and ferns without harming themselves or the habitat. Which practice is best?",
+          "options": [
+            "Sketch and photograph plants in place without tasting berries or uprooting rare herbs, and wash hands afterwards.",
+            "Pull up whole ferns and flowering plants by the roots to press every specimen indoors.",
+            "Taste unfamiliar bright fruits to check whether they come from edible flowering plants.",
+            "Break off cypress branches and step onto mossy rocks to collect larger samples."
+          ],
+          "correctAnswer": "Sketch and photograph plants in place without tasting berries or uprooting rare herbs, and wash hands afterwards.",
+          "explanation": "Observing plants in place protects ecosystems, while avoiding unknown sap or fruits and washing hands keeps learners safe during fieldwork.",
+          "commonMisconception": "Thinking every science investigation requires uprooting whole plants from their natural habitat."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-ca-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-ca-u1-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "CREATIVE_ARTS_AND_SPORTS",
+      "learningArea": "Creative Arts and Sports",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g5-ca-u1",
+      "subStrand": "Drawing, Perspective, Tonal Variation & Still Life Composition",
+      "learningOutcome": "Demonstrate tonal shading techniques (cross-hatching, stippling, smudging) to create form and three-dimensional depth.",
+      "title": "Drawing, Perspective, Tonal Variation & Still Life",
+      "introduction": "When you draw a traditional Kenyan calabash or clay pot on flat paper, how do you make it look round, solid, and realistic instead of flat? Artists use tonal variation (light and shadow), thoughtful still life arrangement, and linear perspective to create the illusion of three-dimensional depth. In this lesson, you will master cross-hatching, stippling, smudging, one-point perspective, and care of drawing tools.",
+      "explanation": "Great drawings combine the elements of art—line, shape, form, texture, value (tone), and space—with principles of design such as balance, proportion, rhythm, and emphasis. Tonal variation shows where light strikes an object (highlight), where light fades (mid-tone), and where light is blocked (core shadow and cast shadow on the surface). Three essential shading techniques are cross-hatching (drawing intersecting parallel lines placed closer together for darker tones), stippling (building light and dark tones using dots placed far apart or densely packed), and smudging (gently blending graphite or charcoal with a paper stump or soft tissue for smooth gradations). When setting up a still life composition of everyday objects—like a gourd, earthenware pot, and tropical fruits—artists overlap objects slightly and maintain accurate proportions so the items sit naturally together. To show deep space in landscapes or buildings, one-point linear perspective uses a horizontal horizon line at eye level and a single vanishing point where receding parallel lines appear to meet. Always sharpen pencils carefully, keep charcoal dry, and protect finished drawings from unwanted smears.",
+      "workedExamples": [
+        {
+          "problem": "A learner arranges a traditional Kenyan clay pot (nyungu) and two ripe mangoes for a still life drawing with morning sunlight coming from a window on the left. Where should the highlight and cast shadow be placed?",
+          "steps": [
+            "Trace the direction of light: rays hit the left side of the clay pot and mangoes directly.",
+            "Leave the bright highlight area on the upper-left curve of each object lightly shaded or white.",
+            "Apply darker cross-hatching or smudging along the right side (core shadow) and draw the cast shadow stretching across the table to the right."
+          ],
+          "answer": "Highlight on the left side facing the window; core shadow and cast shadow on the right side away from the light."
+        },
+        {
+          "problem": "How can an artist draw a straight row of acacia trees beside a rural Kenyan road so the road looks like it stretches far into the distance using one-point perspective?",
+          "steps": [
+            "Draw a straight horizontal line across the upper middle of the paper to mark the horizon line (eye level) and place one vanishing point dot on it.",
+            "Draw the two edges of the road starting wide at the bottom of the page and converging toward the vanishing point.",
+            "Draw trees along the road so each tree becomes shorter and closer to the next as it approaches the vanishing point."
+          ],
+          "answer": "Converge the road edges to a single vanishing point on the horizon line and make distant trees progressively smaller and closer together."
+        }
+      ],
+      "kenyanContext": "Kenyan visual artists, potters, and illustrators draw inspiration from rich local objects: Kikuyu and Luo earthenware pots (nyungu), Maasai beaded calabashes, Kamba woven baskets (kiondo), and coastal mangoes and coconuts. Mastering tonal value and perspective also prepares learners for architectural drawing, book illustration, and poster design.",
+      "guidedPractice": {
+        "title": "Three-Technique Value Scale Strip",
+        "instructions": "Divide a sheet of drawing paper into three strips of five boxes each. Shade the first strip from lightest to darkest using cross-hatching, the second using stippling, and the third using smudging.",
+        "expectedOutcome": "Learners show a clear five-step progression from pale highlight to deep shadow in all three shading techniques without tearing the paper."
+      },
+      "independentPractice": {
+        "title": "Kenyan Still Life & Perspective Sketch",
+        "instructions": "Sketch a still life of a gourd overlapping a mango on a table, choosing one shading technique (cross-hatching, stippling, or smudging) and including a cast shadow grounded on the table.",
+        "expectedOutcome": "Learner produces a balanced, overlapping composition with consistent light direction, clear tonal contrast, and well-cared-for pencil lines."
+      },
+      "keyTakeaways": [
+        "Cross-hatching (intersecting lines), stippling (dots), and smudging (blended graphite or charcoal) turn flat shapes into three-dimensional forms.",
+        "Overlapping objects, consistent proportions, and cast shadows ground a still life composition naturally on its surface.",
+        "In one-point perspective, parallel lines receding away from the viewer converge at a vanishing point on the horizon line."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Creative Arts and Sports (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-ca-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-ca-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-CA-U1-LO1",
+          "prompt": "Which tonal shading technique uses sets of parallel lines crossed by another set of lines at an angle to build darker values?",
+          "options": [
+            "Cross-hatching",
+            "Stippling",
+            "Smudging",
+            "Collage"
+          ],
+          "correctAnswer": "Cross-hatching",
+          "explanation": "Cross-hatching layers parallel strokes at intersecting angles; placing the lines closer together produces deeper shadow tones.",
+          "commonMisconception": "Confusing cross-hatching (intersecting lines) with stippling (tiny dots)."
+        },
+        {
+          "id": "exp-g5-ca-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-CA-U1-LO2",
+          "prompt": "In one-point linear perspective, what do we call the dot on the horizon line where receding parallel lines appear to meet?",
+          "options": [
+            "Vanishing point",
+            "Focal shadow",
+            "Highlight point",
+            "Proportion mark"
+          ],
+          "correctAnswer": "Vanishing point",
+          "explanation": "In one-point perspective, parallel lines moving straight away from the viewer (like road edges or railway tracks) converge at a single vanishing point on the horizon line.",
+          "commonMisconception": "Calling the vanishing point the 'starting point' or placing it randomly off the horizon line."
+        },
+        {
+          "id": "exp-g5-ca-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-CA-U1-LO1",
+          "prompt": "True or False: When shading with stippling, placing dots tightly together creates a lighter tone than spacing dots far apart.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Densely packed dots cover more white paper and create a dark shadow tone, whereas widely spaced dots leave more white paper showing for a light tone.",
+          "commonMisconception": "Thinking more ink or graphite marks produce a lighter area instead of a darker tone."
+        },
+        {
+          "id": "exp-g5-ca-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-CA-U1-LO2",
+          "prompt": "Fill in the blank: In linear perspective drawing, the horizontal line representing the viewer's eye level is called the ____ line.",
+          "correctAnswer": "horizon",
+          "explanation": "The horizon line marks the viewer's eye level across the picture plane and holds the vanishing point in one-point perspective.",
+          "commonMisconception": "Confusing the horizon line with the baseline at the bottom edge of the paper."
+        },
+        {
+          "id": "exp-g5-ca-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-CA-U1-LO1",
+          "prompt": "Name the tonal shading technique where an artist gently rubs graphite or charcoal with a paper stump or tissue to create smooth light-to-dark transitions.",
+          "correctAnswer": "smudging",
+          "explanation": "Smudging (also called blending) softens individual pencil strokes into smooth, even tonal gradations suitable for rounded pottery or fruit.",
+          "commonMisconception": "Pressing hard with a sharp pencil instead of softly blending pigment across the surface."
+        },
+        {
+          "id": "exp-g5-ca-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-CA-U1-LO1",
+          "prompt": "Pair every drawing and shading vocabulary term in the first column with the description that explains how artists apply it.",
+          "matchingPairs": [
+            {
+              "left": "Cross-hatching",
+              "right": "Intersecting lines showing light and shadow"
+            },
+            {
+              "left": "Stippling",
+              "right": "Shading built from patterns of dots"
+            },
+            {
+              "left": "Still life",
+              "right": "Drawing of arranged non-moving objects"
+            }
+          ],
+          "correctAnswer": "Cross-hatching -> Intersecting lines showing light and shadow; Stippling -> Shading built from patterns of dots; Still life -> Drawing of arranged non-moving objects",
+          "explanation": "Cross-hatching uses intersecting lines, stippling uses dots, and a still life depicts arranged inanimate objects such as gourds and fruit.",
+          "commonMisconception": "Confusing a still life (arranged non-moving objects) with a landscape (outdoor scenery)."
+        },
+        {
+          "id": "exp-g5-ca-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-CA-U1-LO1",
+          "prompt": "A pupil sets a Kenyan gourd on a table with bright sunlight entering from a doorway on the left. Where should the darkest core shadow and cast shadow be shaded?",
+          "options": [
+            "Along the right side of the gourd and extending onto the table to the right",
+            "Along the left side directly facing the doorway",
+            "Evenly all around every edge with the same darkness",
+            "Only at the top rim of the gourd"
+          ],
+          "correctAnswer": "Along the right side of the gourd and extending onto the table to the right",
+          "explanation": "Because light comes from the left, the right side of the gourd is turned away from the light (core shadow) and blocks light from reaching the table to its right (cast shadow).",
+          "commonMisconception": "Drawing dark outlines equally around all edges, which flattens the three-dimensional form."
+        },
+        {
+          "id": "exp-g5-ca-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-CA-U1-LO2",
+          "prompt": "In a student's still life drawing of a woven basket, a calabash, and two bananas, the items appear to float separately in mid-air. Which pair of changes best creates depth and unity?",
+          "options": [
+            "Overlap the edges of closer items slightly over those behind them and add cast shadows resting on the table.",
+            "Draw thick black boxes around each object and spread them to the four corners of the page.",
+            "Make the bananas larger than the woven basket and remove all shadows.",
+            "Draw every object with the exact same light tone so none stands out."
+          ],
+          "correctAnswer": "Overlap the edges of closer items slightly over those behind them and add cast shadows resting on the table.",
+          "explanation": "Overlapping shows which object sits in front, while cast shadows visually anchor objects onto the supporting surface.",
+          "commonMisconception": "Spacing still life objects far apart without overlapping because of fear of erasing hidden lines."
+        },
+        {
+          "id": "exp-g5-ca-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-CA-U1-LO2",
+          "prompt": "An artist sketches a straight avenue of wooden electric poles receding toward a vanishing point in one-point perspective. As the poles get closer to the vanishing point, how should their height and spacing change?",
+          "options": [
+            "Both the height of the poles and the spacing between them should become smaller.",
+            "The poles should stay the same height while their spacing grows wider.",
+            "The poles should grow taller as they approach the horizon line.",
+            "Only the bottom of the poles should change while the tops stay level."
+          ],
+          "correctAnswer": "Both the height of the poles and the spacing between them should become smaller.",
+          "explanation": "Objects further from the viewer appear both shorter and closer together along the orthogonal lines converging at the vanishing point.",
+          "commonMisconception": "Drawing receding poles the same height all the way back, which breaks the illusion of depth."
+        },
+        {
+          "id": "exp-g5-ca-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-CA-U1-LO1",
+          "prompt": "After completing a detailed tonal drawing using soft 4B graphite pencils and charcoal sticks, how should a Grade 5 learner care for the tools and protect the finished artwork?",
+          "options": [
+            "Store pencils and charcoal in a dry protective case without dropping them, and place clean tissue over the finished drawing so it does not smear.",
+            "Wash the charcoal sticks in water after use and fold the finished drawing in half inside a pocket.",
+            "Press the pencil points hard against the desk to flatten them and rub the whole page with wet fingers.",
+            "Leave loose charcoal sticks inside a damp school bag with water bottles."
+          ],
+          "correctAnswer": "Store pencils and charcoal in a dry protective case without dropping them, and place clean tissue over the finished drawing so it does not smear.",
+          "explanation": "Graphite and charcoal cores break easily when dropped and dissolve or crumble if damp; covering smudged work with tissue prevents accidental rubbing.",
+          "commonMisconception": "Leaving finished charcoal or soft-graphite drawings uncovered against other pages in an exercise book, causing messy smudges."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-math-u1",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u1",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers, Operations, and Number Theory",
+      "subStrandCode": "substrand-g6-math-u1",
+      "subStrand": "Whole Numbers up to 1,000,000, Rounding & Roman Numerals",
+      "learningOutcome": "Determine place value and total value of digits in whole numbers up to 1,000,000, round numbers to the nearest ten thousand, and read and write Roman numerals up to M (1,000).",
+      "title": "Whole Numbers up to 1,000,000 & Roman Numerals",
+      "introduction": "In Grade 6, you expand your number sense to work confidently with whole numbers up to one million (1,000,000) and explore historical Roman numerals up to M (1,000). Whether reading county census figures, budgeting hundreds of thousands of Kenya Shillings, or interpreting Roman numerals on school clocks and plaques, understanding place value, rounding, and numeral conversion is essential.",
+      "explanation": "In a six-digit number up to 999,999, the place value columns from right to left are Ones (1), Tens (10), Hundreds (100), Thousands (1,000), Ten Thousands (10,000), and Hundred Thousands (100,000), followed by Millions (1,000,000) in the seventh position. A digit's total value equals the digit multiplied by its place value: for instance, 8 in the Hundred Thousands place has a total value of 8 × 100,000 = 800,000. To round a number to the nearest ten thousand, inspect the thousands digit: if it is 5 or more, round the ten thousands digit up by 1 and replace the last four digits with zeros; if it is 4 or less, keep the ten thousands digit and replace the last four digits with zeros. Roman numerals use seven base symbols—I (1), V (5), X (10), L (50), C (100), D (500), and M (1,000). When a smaller numeral sits before a larger one, subtract it (IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900); when it sits after, add it (LX = 60, DCCL = 500 + 200 + 50 = 750).",
+      "workedExamples": [
+        {
+          "problem": "Round 648,720 to the nearest ten thousand.",
+          "steps": [
+            "Locate the ten thousands digit in 648,720, which is 4.",
+            "Look at the digit immediately to its right (the thousands digit), which is 8.",
+            "Since 8 is 5 or greater, round the ten thousands digit up from 4 to 5 and replace the thousands, hundreds, tens, and ones digits with zeros."
+          ],
+          "answer": "650,000"
+        },
+        {
+          "problem": "Convert 94 into Roman numerals, and convert XCVIII into a Hindu-Arabic number.",
+          "steps": [
+            "Break 94 into tens and ones: 90 + 4.",
+            "Write 90 as XC (100 - 10) and 4 as IV (5 - 1), giving XCIV.",
+            "For XCVIII, group XC (90) + V (5) + III (3) = 98."
+          ],
+          "answer": "94 = XCIV | XCVIII = 98"
+        }
+      ],
+      "kenyanContext": "Kenyan county treasuries, national tree-planting tallies, and school capitation budgets regularly manage sums in the hundreds of thousands of Kenya Shillings. Meanwhile, Roman numerals still appear on Kenyan monument dates, clock faces in town halls, book chapters, and school foundation plaques.",
+      "guidedPractice": {
+        "title": "Place Value & Roman Numeral Station Cards",
+        "instructions": "Work with a partner. One learner writes a 6-digit county budget figure and asks for the place value, total value, and nearest ten thousand rounding; the partner converts three numbers under 1,000 (such as 49, 94, and 750) into Roman numerals.",
+        "expectedOutcome": "Learners correctly calculate total values up to hundred thousands, round accurately to the nearest 10,000, and apply subtractive Roman numeral rules (XL, XC, CD)."
+      },
+      "independentPractice": {
+        "title": "Million-Scale Arithmetic & Roman Numeral Challenge",
+        "instructions": "Solve on your own: (a) State the total value of 5 in 512,300; (b) Round 734,890 to the nearest ten thousand; (c) Add 415,250 + 284,750; (d) Write 440 and 750 in Roman numerals.",
+        "expectedOutcome": "Learners obtain 500,000, 730,000, 700,000, CDXL, and DCCL."
+      },
+      "keyTakeaways": [
+        "In a six-digit number, the leftmost digit occupies the Hundred Thousands place (× 100,000), and seven digits reach Millions (1,000,000).",
+        "When rounding to the nearest ten thousand, inspect the thousands digit: 5 or more rounds up, 4 or less rounds down.",
+        "Roman numerals subtract when a smaller symbol precedes a larger one (XL = 40, XC = 90, CD = 400) and add when it follows (DCCL = 750)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U1-LO1",
+          "prompt": "In the six-digit number 763,294, what is the place value of the digit 7?",
+          "options": [
+            "Hundred Thousands",
+            "Ten Thousands",
+            "Millions",
+            "Thousands"
+          ],
+          "correctAnswer": "Hundred Thousands",
+          "explanation": "Counting from right to left in 763,294: 4 is Ones, 9 is Tens, 2 is Hundreds, 3 is Thousands, 6 is Ten Thousands, and 7 is Hundred Thousands.",
+          "commonMisconception": "Confusing a six-digit number's leading column with Millions instead of Hundred Thousands."
+        },
+        {
+          "id": "exp-g6-math-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U1-LO1",
+          "prompt": "What is the total value of the digit 8 in the number 835,420?",
+          "options": [
+            "800,000",
+            "80,000",
+            "8,000",
+            "8,000,000"
+          ],
+          "correctAnswer": "800,000",
+          "explanation": "Because 8 sits in the Hundred Thousands place, its total value is 8 × 100,000 = 800,000.",
+          "commonMisconception": "Multiplying by 10,000 (80,000) or 1,000,000 (8,000,000) instead of 100,000."
+        },
+        {
+          "id": "exp-g6-math-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U1-LO3",
+          "prompt": "True or False: In Roman numerals, the symbol XL stands for 60 because X (10) is placed before L (50).",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Placing a smaller numeral (X = 10) before a larger one (L = 50) means subtraction: 50 - 10 = 40. The Roman numeral for 60 is LX.",
+          "commonMisconception": "Adding X and L even when X appears on the left of L."
+        },
+        {
+          "id": "exp-g6-math-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U1-LO2",
+          "prompt": "Fill in the blank: Rounding 648,720 to the nearest ten thousand gives ____.",
+          "correctAnswer": "650,000",
+          "explanation": "In 648,720, the thousands digit is 8 (which is 5 or more), so round the ten thousands digit 4 up to 5 and replace the last four digits with zeros to get 650,000.",
+          "commonMisconception": "Rounding down to 640,000 or rounding only to the nearest thousand (649,000)."
+        },
+        {
+          "id": "exp-g6-math-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U1-LO3",
+          "prompt": "Write the whole number 94 in Roman numerals.",
+          "correctAnswer": "XCIV",
+          "explanation": "Break 94 into 90 + 4. In Roman numerals, 90 is XC (100 - 10) and 4 is IV (5 - 1), which combines to XCIV.",
+          "commonMisconception": "Writing LXXXXIIII or reversing subtraction symbols to write CXVI."
+        },
+        {
+          "id": "exp-g6-math-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U1-LO3",
+          "prompt": "Match each subtractive Roman numeral on the left with its Hindu-Arabic value on the right.",
+          "matchingPairs": [
+            {
+              "left": "XL",
+              "right": "40"
+            },
+            {
+              "left": "XC",
+              "right": "90"
+            },
+            {
+              "left": "CD",
+              "right": "400"
+            }
+          ],
+          "correctAnswer": "XL -> 40; XC -> 90; CD -> 400",
+          "explanation": "XL = 50 - 10 = 40; XC = 100 - 10 = 90; CD = 500 - 100 = 400.",
+          "commonMisconception": "Adding instead of subtracting when a smaller Roman symbol precedes a larger one."
+        },
+        {
+          "id": "exp-g6-math-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U1-LO1",
+          "prompt": "A county education office in Kisumu distributed 725,400 exercise books in Term 1 and 184,600 exercise books in Term 2. How many exercise books were distributed in total?",
+          "options": [
+            "910,000",
+            "900,000",
+            "810,000",
+            "540,800"
+          ],
+          "correctAnswer": "910,000",
+          "explanation": "Align place values and add 725,400 + 184,600: 400 + 600 = 1,000 (carry 1), 5 + 4 + 1 = 10 thousands (carry 1), 2 + 8 + 1 = 11 ten thousands (carry 1), 7 + 1 + 1 = 9 hundred thousands, giving 910,000.",
+          "commonMisconception": "Dropping one of the carried tens during regrouping across hundreds, thousands, and ten thousands."
+        },
+        {
+          "id": "exp-g6-math-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U1-LO3",
+          "prompt": "A town clock in Nyeri displays the Roman numeral XCVIII on a heritage plaque. Which Hindu-Arabic number does XCVIII represent?",
+          "options": [
+            "98",
+            "108",
+            "88",
+            "93"
+          ],
+          "correctAnswer": "98",
+          "explanation": "XC represents 100 - 10 = 90, and VIII represents 5 + 3 = 8. Together, 90 + 8 = 98.",
+          "commonMisconception": "Reading XCVIII as 100 + 10 + 8 = 118 or mistaking XC for 80."
+        },
+        {
+          "id": "exp-g6-math-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U1-LO1",
+          "prompt": "A farmers' cooperative in Bungoma budgeted KES 950,000 to construct a grain store and spent KES 375,000 on roofing sheets and timber. How much money remained in the budget?",
+          "options": [
+            "KES 575,000",
+            "KES 675,000",
+            "KES 585,000",
+            "KES 625,000"
+          ],
+          "correctAnswer": "KES 575,000",
+          "explanation": "Subtract KES 375,000 from KES 950,000: regroup 1 ten thousand so 10,000 - 5,000 = 5,000; then regroup 1 hundred thousand so 140,000 - 70,000 = 70,000; finally 800,000 - 300,000 = 500,000, leaving KES 575,000.",
+          "commonMisconception": "Forgetting to reduce the 9 hundred thousands to 8 after borrowing to subtract 7 ten thousands, giving KES 675,000."
+        },
+        {
+          "id": "exp-g6-math-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U1-LO3",
+          "prompt": "During a community library drive in Mombasa, 750 storybooks were donated and recorded on a wooden plaque using Roman numerals. Which Roman numeral correctly represents 750?",
+          "options": [
+            "DCCL",
+            "DCL",
+            "DCCXL",
+            "CCL"
+          ],
+          "correctAnswer": "DCCL",
+          "explanation": "Break 750 into 500 + 200 + 50: D = 500, CC = 200, and L = 50, so 750 is written as DCCL.",
+          "commonMisconception": "Using only one C (DCL = 650) or writing XL (40) instead of L (50)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u1",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u1",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments of Eastern Africa",
+      "subStrandCode": "substrand-g6-soc-u1",
+      "subStrand": "Physical Environment, Map Reading & Position of Eastern Africa",
+      "learningOutcome": "Locate Eastern Africa on the world map using latitudes and longitudes, identify its member countries, and use linear scale and topographical symbols to interpret maps.",
+      "title": "Position of Eastern Africa & Topographical Map Reading",
+      "introduction": "In Grade 5 you explored Kenya's position and borders; now in Grade 6 we zoom out to study the entire Eastern Africa region. From the Red Sea shores of Eritrea and Sudan down to the southern highlands of Tanzania, Eastern Africa unites eleven countries with shared trade routes, mountain ranges, and great lakes. In this lesson, you will locate Eastern Africa using latitudes and longitudes, identify its countries, and interpret linear scales and topographical symbols.",
+      "explanation": "Eastern Africa comprises eleven countries: Kenya, Uganda, Tanzania, Rwanda, Burundi, South Sudan, Ethiopia, Somalia, Djibouti, Eritrea, and Sudan. On the globe, lines of latitude run east-west to measure degrees north or south of the Equator (0°), while lines of longitude run north-south to measure degrees east or west of the Prime Meridian (0°). Eastern Africa lies approximately between latitudes 22°N and 12°S—meaning the Equator passes right through it—and between longitudes 22°E and 51°E in the Eastern Hemisphere. Five of its countries (Uganda, Rwanda, Burundi, South Sudan, and Ethiopia) are landlocked, whereas Kenya, Tanzania, and Somalia face the Indian Ocean, and Djibouti, Eritrea, and Sudan border the Red Sea. When reading topographical maps of the region, a linear scale bar lets us convert map centimetres into real ground kilometres, while conventional symbols—such as brown contour lines showing slope steepness, blue lines for rivers, marsh symbols for swamps, and black crossed lines for railways—reveal physical and built features accurately.",
+      "workedExamples": [
+        {
+          "problem": "On an atlas map of Eastern Africa, 1 cm on the linear scale represents 150 km on the ground. If the straight-line distance from Nairobi to Kampala measures 3.4 cm, calculate the actual distance.",
+          "steps": [
+            "Read the linear scale: 1 cm represents 150 km.",
+            "Multiply the measured map distance by the ground equivalent per centimetre: 3.4 × 150 km.",
+            "Split the multiplication: (3 × 150) + (0.4 × 150) = 450 + 60 = 510 km."
+          ],
+          "answer": "510 km"
+        },
+        {
+          "problem": "Sort these four Eastern African countries into 'Coastal' and 'Landlocked': Rwanda, Eritrea, Ethiopia, and Tanzania.",
+          "steps": [
+            "Check each country's borders on the Eastern Africa map.",
+            "Eritrea borders the Red Sea and Tanzania borders the Indian Ocean, so both are coastal.",
+            "Rwanda and Ethiopia have no sea coastline, so both are landlocked."
+          ],
+          "answer": "Coastal: Eritrea, Tanzania | Landlocked: Rwanda, Ethiopia"
+        }
+      ],
+      "kenyanContext": "Because Uganda, Rwanda, Burundi, and South Sudan are landlocked neighbours, Kenya's Port of Mombasa and Tanzania's Port of Dar es Salaam serve as vital trade gateways along the Northern and Central Transport Corridors. Regional cooperation through the East African Community (EAC) connects schools, highways, railways, and shared environmental basins such as Lake Victoria.",
+      "guidedPractice": {
+        "title": "Atlas Coordinate & Country Hunt",
+        "instructions": "In pairs using an Eastern Africa atlas map, trace the 0° Equator line across the region, list all eleven member countries, and circle the five landlocked countries.",
+        "expectedOutcome": "Learners locate all 11 countries between 22°N–12°S and 22°E–51°E and correctly identify Uganda, Rwanda, Burundi, South Sudan, and Ethiopia as landlocked."
+      },
+      "independentPractice": {
+        "title": "Linear Scale & Topographical Symbol Analysis",
+        "instructions": "Draw a 4 cm linear scale where 1 cm = 50 km, measure a 2.5 cm line between two towns to find its ground distance, and sketch standard map symbols for a river, a swamp, a railway line, and steep contour slopes.",
+        "expectedOutcome": "Learners compute 125 km correctly and draw recognizable conventional topographical symbols."
+      },
+      "keyTakeaways": [
+        "Eastern Africa consists of 11 countries located roughly between 22°N–12°S latitude and 22°E–51°E longitude.",
+        "Five Eastern African nations (Uganda, Rwanda, Burundi, South Sudan, Ethiopia) are landlocked, relying on coastal neighbours' ports.",
+        "Linear scales translate map centimetres into real distances, while contour lines and conventional symbols depict physical and human features."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U1-LO1",
+          "prompt": "Which group lists ONLY landlocked countries in Eastern Africa?",
+          "options": [
+            "Uganda, Rwanda, Burundi, and Ethiopia",
+            "Kenya, Uganda, Tanzania, and Somalia",
+            "Sudan, Eritrea, Djibouti, and Rwanda",
+            "Ethiopia, Somalia, South Sudan, and Kenya"
+          ],
+          "correctAnswer": "Uganda, Rwanda, Burundi, and Ethiopia",
+          "explanation": "Uganda, Rwanda, Burundi, Ethiopia, and South Sudan have no direct coastline on the ocean or sea, making them landlocked.",
+          "commonMisconception": "Thinking Ethiopia or Uganda has an ocean coastline because of their large size or Lake Victoria shoreline."
+        },
+        {
+          "id": "exp-g6-soc-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U1-LO2",
+          "prompt": "What name is given to imaginary lines running from the North Pole to the South Pole that measure degrees east or west of the Prime Meridian?",
+          "options": [
+            "Longitudes",
+            "Latitudes",
+            "Contours",
+            "Equators"
+          ],
+          "correctAnswer": "Longitudes",
+          "explanation": "Lines of longitude (meridians) run vertically from North to South and measure angular distance east or west of the Prime Meridian (0°).",
+          "commonMisconception": "Confusing longitudes (north-south lines) with latitudes (east-west parallel lines)."
+        },
+        {
+          "id": "exp-g6-soc-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U1-LO1",
+          "prompt": "True or False: Sudan, Eritrea, and Djibouti all have coastlines along the Red Sea.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Along northern Eastern Africa, Sudan, Eritrea, and Djibouti each border the Red Sea.",
+          "commonMisconception": "Assuming all Eastern African coastal states border the Indian Ocean rather than the Red Sea."
+        },
+        {
+          "id": "exp-g6-soc-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U1-LO1",
+          "prompt": "Fill in the blank: The Eastern African country on the Horn of Africa that borders Kenya to the east and has a long Indian Ocean coastline is ____.",
+          "correctAnswer": "Somalia",
+          "explanation": "Somalia lies on the easternmost Horn of Africa, bordering Kenya to the east and facing the Indian Ocean.",
+          "commonMisconception": "Confusing Somalia with Ethiopia (which is landlocked) or Djibouti (much smaller at the Red Sea entrance)."
+        },
+        {
+          "id": "exp-g6-soc-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U1-LO1",
+          "prompt": "Name the small coastal Eastern African country positioned right at the southern entrance of the Red Sea, bordered by Eritrea, Ethiopia, and Somalia.",
+          "correctAnswer": "Djibouti",
+          "explanation": "Djibouti sits strategically on the Bab-el-Mandeb strait between the Red Sea and the Gulf of Aden, bordered by Eritrea, Ethiopia, and Somalia.",
+          "commonMisconception": "Naming Eritrea or Burundi instead of Djibouti."
+        },
+        {
+          "id": "exp-g6-soc-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U1-LO1",
+          "prompt": "Match each Eastern African country on the left with its geographic position on the right.",
+          "matchingPairs": [
+            {
+              "left": "Kenya",
+              "right": "Borders the Indian Ocean"
+            },
+            {
+              "left": "Rwanda",
+              "right": "Landlocked country in the Great Lakes region"
+            },
+            {
+              "left": "Eritrea",
+              "right": "Borders the Red Sea"
+            }
+          ],
+          "correctAnswer": "Kenya -> Borders the Indian Ocean; Rwanda -> Landlocked country in the Great Lakes region; Eritrea -> Borders the Red Sea",
+          "explanation": "Kenya faces the Indian Ocean, Rwanda is a landlocked Great Lakes country, and Eritrea lies along the Red Sea.",
+          "commonMisconception": "Mixing up Red Sea states (Eritrea, Djibouti, Sudan) with Indian Ocean states (Kenya, Tanzania, Somalia)."
+        },
+        {
+          "id": "exp-g6-soc-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U1-LO2",
+          "prompt": "On a map of Eastern Africa, the linear scale shows that 1 cm represents 150 km on the ground. What is the actual straight-line distance between two cities that are 3.4 cm apart on the map?",
+          "options": [
+            "510 km",
+            "450 km",
+            "490 km",
+            "340 km"
+          ],
+          "correctAnswer": "510 km",
+          "explanation": "Multiply the map distance by the scale factor: 3.4 cm × 150 km/cm = (3 × 150) + (0.4 × 150) = 450 + 60 = 510 km.",
+          "commonMisconception": "Multiplying only the whole number 3 × 150 = 450 km and forgetting the 0.4 cm portion."
+        },
+        {
+          "id": "exp-g6-soc-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U1-LO2",
+          "prompt": "Eastern Africa extends roughly from latitude 22°N to 12°S and from longitude 22°E to 51°E. What do these coordinates reveal about the region's global location?",
+          "options": [
+            "It lies entirely in the Eastern Hemisphere and straddles the Equator across both the Northern and Southern Hemispheres.",
+            "It lies wholly in the Western Hemisphere south of the Tropic of Capricorn.",
+            "It crosses the Prime Meridian (0° longitude) and lies only in the Northern Hemisphere.",
+            "It lies entirely south of the Equator between 12°S and 22°S."
+          ],
+          "correctAnswer": "It lies entirely in the Eastern Hemisphere and straddles the Equator across both the Northern and Southern Hemispheres.",
+          "explanation": "Longitudes 22°E to 51°E place the whole region east of the Prime Meridian (Eastern Hemisphere), while latitudes 22°N to 12°S span across 0° (the Equator).",
+          "commonMisconception": "Thinking 22°N to 12°S means the region lies entirely in one hemisphere rather than crossing the Equator."
+        },
+        {
+          "id": "exp-g6-soc-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U1-LO2",
+          "prompt": "When studying a topographical map of western Kenya, a learner sees tightly packed brown contour lines sloping down toward a flat area marked with blue grass-tuft swamp symbols beside a blue winding line. What terrain is shown?",
+          "options": [
+            "A steep slope descending to a flat, waterlogged marsh next to a river",
+            "A flat sandy desert plateau without any drainage",
+            "A coastal coral reef beneath the Indian Ocean",
+            "A gentle hill rising straight out of a tarmac highway"
+          ],
+          "correctAnswer": "A steep slope descending to a flat, waterlogged marsh next to a river",
+          "explanation": "Closely spaced contour lines indicate steep slopes, blue winding lines represent rivers, and blue tuft symbols represent swamps or marshes.",
+          "commonMisconception": "Thinking closely packed contour lines show flat ground instead of steep slopes."
+        },
+        {
+          "id": "exp-g6-soc-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U1-LO1",
+          "prompt": "A Ugandan tea cooperative wants to export tea by ocean vessel to international buyers. Why must it use transport corridors through a neighbouring country, and which major Indian Ocean port is geographically closest to Kampala?",
+          "options": [
+            "Uganda is landlocked with no sea coast, so it uses road or rail corridors to Mombasa in Kenya, the closest Indian Ocean port.",
+            "Uganda ships directly down the Nile into the Indian Ocean without crossing any neighbour.",
+            "Uganda has its own ocean port at Entebbe on the Atlantic coast.",
+            "Uganda must transport tea northwards through Sudan to the Indian Ocean at Djibouti."
+          ],
+          "correctAnswer": "Uganda is landlocked with no sea coast, so it uses road or rail corridors to Mombasa in Kenya, the closest Indian Ocean port.",
+          "explanation": "Because Uganda is landlocked, it relies on East African Community transit routes to coastal ports, with Kenya's Port of Mombasa being the closest Indian Ocean gateway from Kampala.",
+          "commonMisconception": "Assuming Lake Victoria connects directly to the Indian Ocean for ocean-going ships."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u2",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u2",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things and Environment",
+      "subStrandCode": "substrand-g6-sci-u2",
+      "subStrand": "Reproduction in Plants: Flower Anatomy, Pollination & Seed Dispersal",
+      "learningOutcome": "Describe the parts and functions of a complete flower, compare insect and wind pollination, explain fertilization, and classify agents of fruit and seed dispersal.",
+      "title": "Flower Anatomy, Pollination & Seed Dispersal",
+      "introduction": "Every mango, bean pod, pumpkin, and maize cob on a Kenyan market stall began inside a flower. To produce fruits and seeds that grow into the next generation of plants, flowers rely on intricate reproductive structures, effective pollination by insects or wind, fertilization, and clever seed dispersal strategies. In this lesson, you will investigate complete flower anatomy, trace fertilization, and classify agents of seed dispersal.",
+      "explanation": "A complete flower has four main whorls: green sepals that protect the flower bud, colourful petals that attract pollinators, the male stamen (made of a slender filament topped by a pollen-producing anther), and the female pistil or carpel (made of a sticky stigma that catches pollen, a style tube, and an ovary holding ovules). Pollination is the transfer of pollen grains from the anther to the stigma—either within the same flower or plant (self-pollination) or between two plants of the same species (cross-pollination). Insect-pollinated flowers (such as hibiscus and passion fruit) have bright petals, sweet scent, nectar, and sticky pollen, whereas wind-pollinated flowers (such as maize and grasses) have small dull petals, no nectar, feathery stigmas, and dangling anthers releasing clouds of light pollen. After pollination, a pollen tube grows down the style into the ovary so a male cell fuses with an ovule (fertilization). The fertilized ovule becomes a seed, and the ovary swells into a fruit. Finally, plants disperse seeds away from the parent plant to prevent overcrowding and competition for water, light, and minerals, using wind (winged jacaranda or feathery Nandi flame seeds), water (floating fibrous coconuts), animals (hooked black-jack seeds or fleshy guavas), or explosive pods (dry bean pods splitting open).",
+      "workedExamples": [
+        {
+          "problem": "Examine two flowers from a Meru shamba: Flower A has large bright yellow petals, sweet nectar, and heavy sticky pollen; Flower B has tiny greenish bracts, dangling anthers, and feathery stigmas. Identify the pollination agent for each flower.",
+          "steps": [
+            "Look at Flower A's bright petals, nectar, and sticky pollen: these adaptations attract bees or butterflies and stick to their bodies.",
+            "Look at Flower B's dangling anthers and feathery stigmas: these catch wind currents and trap airborne pollen grains without needing petals or nectar.",
+            "Match each flower to its pollination agent."
+          ],
+          "answer": "Flower A is insect-pollinated | Flower B is wind-pollinated"
+        },
+        {
+          "problem": "Trace what happens inside a bean flower from the moment a bee deposits pollen on the stigma until a bean pod forms.",
+          "steps": [
+            "Pollen grains land on the sticky stigma (pollination) and grow pollen tubes down through the style toward the ovary.",
+            "Inside the ovary, male nuclei from the pollen fuse with the female ovules (fertilization).",
+            "Each fertilized ovule develops into a bean seed while the ovary wall expands and ripens into the bean pod (fruit)."
+          ],
+          "answer": "Pollination -> pollen tube growth -> fertilization of ovules -> ovules become bean seeds and the ovary becomes the pod."
+        }
+      ],
+      "kenyanContext": "Kenyan farmers in Murang'a, Embu, and Kirinyaga depend on honeybees to pollinate avocado, passion fruit, and coffee flowers, while wind pollinates staple maize and sorghum fields across the Rift Valley. Along Mombasa's coast, ocean tides disperse coconuts across sandy beaches, while inland pastures show black-jack seeds clinging to goats' fur and acacia or jacaranda seeds gliding on dry-season breezes.",
+      "guidedPractice": {
+        "title": "Complete Flower Dissection & Part Mapping",
+        "instructions": "In small groups, carefully examine a common large flower (such as hibiscus or morning glory), separate the sepals, petals, stamens, and pistil onto a white sheet, and label the anther, filament, stigma, style, and ovary.",
+        "expectedOutcome": "Learners accurately identify all four floral whorls and state which structures form seeds (ovules) and fruit (ovary)."
+      },
+      "independentPractice": {
+        "title": "Kenyan Seed Dispersal Field Chart",
+        "instructions": "Collect or draw four Kenyan fruits/seeds—jacaranda, coconut, black jack, and French bean pod—and write a chart stating each specimen's dispersal agent and the physical adaptation that makes that dispersal possible.",
+        "expectedOutcome": "Learners correctly link wings to wind (jacaranda), fibrous husk to water (coconut), hooks to animals (black jack), and splitting pod to explosive self-dispersal (bean)."
+      },
+      "keyTakeaways": [
+        "A complete flower contains protective sepals, petals, male stamens (anther and filament), and female pistil (stigma, style, ovary with ovules).",
+        "Insect-pollinated flowers use bright petals, scent, and nectar; wind-pollinated flowers use light pollen, dangling anthers, and feathery stigmas.",
+        "After fertilization, ovules become seeds and the ovary becomes the fruit; dispersal via wind, water, animals, or explosion reduces overcrowding."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u2",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U2-LO1",
+          "prompt": "Which two structures make up the stamen (the male reproductive part) of a complete flower?",
+          "options": [
+            "Anther and filament",
+            "Stigma and style",
+            "Sepal and petal",
+            "Ovary and ovule"
+          ],
+          "correctAnswer": "Anther and filament",
+          "explanation": "The stamen consists of the pollen-producing anther supported by a slender stalk called the filament.",
+          "commonMisconception": "Confusing the stamen (anther and filament) with the female pistil (stigma, style, and ovary)."
+        },
+        {
+          "id": "exp-g6-sci-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U2-LO2",
+          "prompt": "Following fertilization inside a flowering plant, which structure swells and develops into the fruit?",
+          "options": [
+            "The ovary",
+            "The anther",
+            "The petal",
+            "The sepal"
+          ],
+          "correctAnswer": "The ovary",
+          "explanation": "After fertilization, the ovules inside become seeds while the surrounding ovary wall matures into the fruit.",
+          "commonMisconception": "Thinking the ovule becomes the fruit instead of the seed, or that petals turn into the fruit."
+        },
+        {
+          "id": "exp-g6-sci-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U2-LO2",
+          "prompt": "True or False: Self-pollination takes place when pollen grains travel from the anther of one plant to the stigma of a completely different plant of the same species.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Moving pollen between two separate plants is cross-pollination; self-pollination occurs within the same flower or between flowers on the same individual plant.",
+          "commonMisconception": "Reversing the definitions of self-pollination and cross-pollination."
+        },
+        {
+          "id": "exp-g6-sci-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U2-LO1",
+          "prompt": "Fill in the blank: The sticky top tip of the pistil that receives pollen grains during pollination is called the ____.",
+          "correctAnswer": "stigma",
+          "explanation": "The stigma sits atop the style and is sticky or feathery so it can trap incoming pollen grains.",
+          "commonMisconception": "Confusing the stigma (female pollen receiver) with the anther (male pollen producer)."
+        },
+        {
+          "id": "exp-g6-sci-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U2-LO1",
+          "prompt": "Name the swollen base of the pistil that houses the ovules and develops into a fruit after fertilization.",
+          "correctAnswer": "ovary",
+          "explanation": "The ovary lies at the base of the pistil, protects the ovules before fertilization, and develops into the fruit afterwards.",
+          "commonMisconception": "Writing 'style' (the hollow stalk above the ovary) instead of 'ovary'."
+        },
+        {
+          "id": "exp-g6-sci-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U2-LO3",
+          "prompt": "Match each Kenyan plant or fruit on the left with its correct seed dispersal adaptation on the right.",
+          "matchingPairs": [
+            {
+              "left": "Coconut",
+              "right": "Dispersed by water via fibrous husk"
+            },
+            {
+              "left": "Black jack",
+              "right": "Dispersed by animals using tiny hooks"
+            },
+            {
+              "left": "Jacaranda",
+              "right": "Dispersed by wind using winged seeds"
+            }
+          ],
+          "correctAnswer": "Coconut -> Dispersed by water via fibrous husk; Black jack -> Dispersed by animals using tiny hooks; Jacaranda -> Dispersed by wind using winged seeds",
+          "explanation": "Coconuts float on sea currents using air-filled fibrous husks, black-jack seeds cling to fur or clothing with hooks, and winged jacaranda seeds glide on wind.",
+          "commonMisconception": "Assuming coconuts roll by wind because they are round, rather than floating via water."
+        },
+        {
+          "id": "exp-g6-sci-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U2-LO2",
+          "prompt": "A pupil compares a passion fruit flower (large colourful petals, sweet nectar, sticky pollen) with a maize tassel (small dull parts, dangling anthers, light dusty pollen). Which agents pollinate them?",
+          "options": [
+            "Insects pollinate the passion fruit flower, whereas wind pollinates the maize plant.",
+            "Wind pollinates the passion fruit flower, whereas insects pollinate the maize plant.",
+            "Water pollinates both passion fruit and maize flowers.",
+            "Both plants rely only on birds because they grow outdoors."
+          ],
+          "correctAnswer": "Insects pollinate the passion fruit flower, whereas wind pollinates the maize plant.",
+          "explanation": "Colourful petals, nectar, and sticky pollen attract insects (passion fruit), while dangling anthers and abundant light pollen suit wind currents (maize).",
+          "commonMisconception": "Thinking maize pollen is collected by bees as its primary pollination method."
+        },
+        {
+          "id": "exp-g6-sci-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U2-LO3",
+          "prompt": "Why is wide seed dispersal important for the survival of young seedlings beneath a mature acacia or mango tree?",
+          "options": [
+            "It carries seeds away from the parent tree, reducing overcrowding and competition for sunlight, water, and soil minerals.",
+            "It guarantees that all seeds land directly under the parent tree's shade where soil is richest.",
+            "It converts non-flowering spores directly into juicy fruits.",
+            "It prevents pollination from occurring in neighbouring trees."
+          ],
+          "correctAnswer": "It carries seeds away from the parent tree, reducing overcrowding and competition for sunlight, water, and soil minerals.",
+          "explanation": "If all seeds fell directly beneath the parent canopy, seedlings would compete fiercely with each other and the parent tree for light, moisture, and nutrients.",
+          "commonMisconception": "Believing seeds grow best right under the parent tree because they are sheltered by its shade."
+        },
+        {
+          "id": "exp-g6-sci-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U2-LO3",
+          "prompt": "On a hot, dry afternoon in Kiambu, dried French bean pods twist and snap open suddenly, flinging beans more than a metre from the bush. What dispersal mechanism is this and what triggers it?",
+          "options": [
+            "Explosive self-dispersal, triggered as the pod walls dry unevenly in the sun and build tension.",
+            "Wind dispersal, triggered by feathery wings attached to each bean.",
+            "Animal dispersal, triggered by sweet juice inside the dry pod.",
+            "Water dispersal, triggered by floating air pockets in the pod."
+          ],
+          "correctAnswer": "Explosive self-dispersal, triggered as the pod walls dry unevenly in the sun and build tension.",
+          "explanation": "Legume pods such as beans and castor oil dry unequally under sunlight until sudden tension splits the seams and shoots seeds outward.",
+          "commonMisconception": "Classifying exploding pods as wind dispersal simply because the seeds fly through the air briefly."
+        },
+        {
+          "id": "exp-g6-sci-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U2-LO3",
+          "prompt": "During a holiday trip, Amina picks hooked black-jack seeds off her socks in Nakuru, watches a coconut float onto a Kilifi beach, and sees a winged Nandi flame seed spin through the air. Which three dispersal agents do these represent in order?",
+          "options": [
+            "Animals, water, and wind",
+            "Wind, animals, and water",
+            "Explosive mechanism, water, and animals",
+            "Water, wind, and animals"
+          ],
+          "correctAnswer": "Animals, water, and wind",
+          "explanation": "Black-jack hooks cling to animals/humans (animals), fibrous coconuts float on waves (water), and winged Nandi flame seeds glide on air currents (wind).",
+          "commonMisconception": "Reversing the sequence or mistaking winged tree seeds for animal-dispersed seeds."
+        }
+      ]
+    }
+  ]
+}

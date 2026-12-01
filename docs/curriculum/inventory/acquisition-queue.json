@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-11-25T18:40:41.134014+00:00",
+  "generated_at": "2026-11-27T15:47:18.365006+00:00",
   "total_items": 212,
-  "high_priority_count": 64,
+  "high_priority_count": 63,
   "grade_9_missing_or_broken": [
     {
       "id": "acq-grade-9-regular-arab-11",
@@ -1168,12 +1168,12 @@
       "learning_area_code": "MATH",
       "learning_area_name": "Mathematics",
       "track": "REGULAR",
-      "priority": "HIGH",
-      "blocker_status": "BLOCKED_BY_OWNER",
+      "priority": "LOW",
+      "blocker_status": "RESOLVED",
       "portal_url": "https://kicd.ac.ke/cbc-materials/curriculum-designs/junior-school-designs/",
       "document_url": "https://drive.google.com/file/d/12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK/preview",
-      "recommended_action": "Obtain authorized PDF from KICD and drop into docs/curriculum/kicd/grade-7/inbox/ then run scripts/kicd/intake_local_pdfs.py.",
-      "notes": "KICD portal status: BLOCKED_BY_OWNER"
+      "recommended_action": "Verified via KICD Browser Reader extraction (5 strands, 18 sub-strands, 115 outcomes).",
+      "notes": "BROWSER_READER_VERIFIED (Phase H.1)"
     },
     {
       "id": "acq-grade-7-regular-int_sci-4",

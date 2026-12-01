@@ -1,0 +1,1141 @@
+{
+  "batchId": "batch-31-grade3-wave7-backfilled",
+  "batchTitle": "Batch 31: Grade 3 Wave 7 Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-3"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T11:05:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-math-u9",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-math-u9-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "MATHEMATICAL_ACTIVITIES",
+      "learningArea": "Mathematical Activities",
+      "strand": "Measurement",
+      "subStrandCode": "substrand-g3-math-u9",
+      "subStrand": "Capacity (Comparing & The Litre)",
+      "learningOutcome": "Compare the capacity of containers using terms \"holds more than\", \"holds less than\", and \"holds the same as\".",
+      "title": "Comparing Capacity and Measuring in Litres",
+      "introduction": "Capacity tells us how much liquid a container can hold. A bucket holds more water than a cup. Today we compare containers and measure liquids using the standard unit called the litre.",
+      "explanation": "We compare containers by pouring water from one into another. If a basin fills more cups than a jug, the basin holds more than the jug. If two bottles fill the exact same number of cups, they hold the same amount. To measure liquid fairly everywhere, we use the litre. One standard milk packet or water bottle often holds 1 litre. We can add, subtract, and multiply litres to solve water, milk, and juice problems at home and in the market.",
+      "workedExamples": [
+        {
+          "problem": "A blue jerrycan holds 10 litres of water and a green jug holds 4 litres. How much water do they hold altogether?",
+          "steps": [
+            "Identify the two capacities: 10 litres and 4 litres.",
+            "Add both amounts together: 10 + 4 = 14.",
+            "Write the total capacity with the unit litres: 14 litres."
+          ],
+          "answer": "14 litres"
+        },
+        {
+          "problem": "A water tank has 25 litres of clean water. If 9 litres are used for cooking, how many litres remain?",
+          "steps": [
+            "Start with the full amount: 25 litres.",
+            "Subtract the water used: 25 - 9 = 16.",
+            "Write the remaining amount with the unit: 16 litres."
+          ],
+          "answer": "16 litres"
+        }
+      ],
+      "kenyanContext": "In Kenyan homes and dairy kiosks, people use 1-litre bottles, sufuria pots, and 20-litre yellow jerrycans to fetch water and sell fresh milk.",
+      "guidedPractice": {
+        "title": "Pouring and Comparing Classroom Containers",
+        "instructions": "Fill a 1-litre bottle with water and pour it into a small cup until the cup is full. Count how many cups make 1 litre. Next, compare a jug and a basin by counting how many 1-litre bottles fill each one.",
+        "expectedOutcome": "Learners observe that a cup holds less than 1 litre while a basin holds more litres than a jug."
+      },
+      "independentPractice": {
+        "title": "Home Milk and Water Litre Problems",
+        "instructions": "List three containers in your kitchen and write whether each holds more than, less than, or the same as a 1-litre bottle. Then calculate: (1) 6 litres + 8 litres, (2) 18 litres - 7 litres, and (3) 4 bottles of 2 litres each.",
+        "expectedOutcome": "Learners classify kitchen containers accurately and compute 14 litres, 11 litres, and 8 litres."
+      },
+      "keyTakeaways": [
+        "We compare capacity using holds more than, holds less than, and holds the same as.",
+        "The litre is the standard unit for measuring how much liquid a container holds.",
+        "We can add, subtract, and multiply litres to solve everyday liquid problems."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Mathematical Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-math-u9-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-math-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "Which of these is the standard unit used to measure the capacity of milk and water containers?",
+          "options": [
+            "Litre",
+            "Kilogram",
+            "Metre",
+            "Minute"
+          ],
+          "correctAnswer": "Litre",
+          "explanation": "Capacity of liquids like milk and water is measured in litres, while kilograms measure mass and metres measure length.",
+          "commonMisconception": "Confusing units of capacity (litre) with units of mass (kilogram) or length (metre)."
+        },
+        {
+          "id": "exp-g3-math-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "A small bucket holds 5 litres of water and a medium pot holds 7 litres. What is their combined capacity?",
+          "options": [
+            "2 litres",
+            "11 litres",
+            "12 litres",
+            "13 litres"
+          ],
+          "correctAnswer": "12 litres",
+          "explanation": "Add the two capacities together: 5 litres + 7 litres = 12 litres.",
+          "commonMisconception": "Subtracting 5 from 7 instead of adding both amounts together."
+        },
+        {
+          "id": "exp-g3-math-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "True or False: If a 1-litre bottle fills four cups to the brim, then one cup holds less than 1 litre.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Because it takes four cups to make 1 litre, each single cup holds less than 1 litre.",
+          "commonMisconception": "Thinking a container that fills up many times from 1 litre must be larger than 1 litre."
+        },
+        {
+          "id": "exp-g3-math-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "Fill in the blank with litres: A yellow jerrycan holds 20 litres of water. After using 8 litres to wash vegetables, _____ remain.",
+          "correctAnswer": "12 litres",
+          "explanation": "Subtract the water used from the total: 20 litres - 8 litres = 12 litres.",
+          "commonMisconception": "Adding 20 + 8 to get 28 litres or forgetting to include the unit litres."
+        },
+        {
+          "id": "exp-g3-math-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "Kamau fills 3 basins with 4 litres of water each to water tree seedlings. How many litres of water does he use in total? (Write the number and litres)",
+          "correctAnswer": "12 litres",
+          "explanation": "Multiply 3 basins by 4 litres each: 3 × 4 litres = 12 litres.",
+          "commonMisconception": "Adding 3 + 4 = 7 litres instead of multiplying 3 groups of 4 litres."
+        },
+        {
+          "id": "exp-g3-math-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "Pair each liquid container (1 litre bottle, Cup, 20-litre jerrycan) with its matching capacity fact.",
+          "matchingPairs": [
+            {
+              "left": "1 litre bottle",
+              "right": "Standard capacity"
+            },
+            {
+              "left": "Cup",
+              "right": "Smaller than 1 litre"
+            },
+            {
+              "left": "20-litre jerrycan",
+              "right": "Holds twenty 1-litre bottles"
+            }
+          ],
+          "correctAnswer": "1 litre bottle -> Standard capacity; Cup -> Smaller than 1 litre; 20-litre jerrycan -> Holds twenty 1-litre bottles",
+          "explanation": "A 1-litre bottle shows standard capacity, a cup holds less than 1 litre, and a 20-litre jerrycan holds twenty 1-litre bottles.",
+          "commonMisconception": "Confusing a small cup with a standard 1-litre bottle."
+        },
+        {
+          "id": "exp-g3-math-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "A dairy farmer milks 15 litres in the morning and 9 litres in the evening. How many litres of milk does the farmer get that day?",
+          "options": [
+            "6 litres",
+            "23 litres",
+            "24 litres",
+            "25 litres"
+          ],
+          "correctAnswer": "24 litres",
+          "explanation": "Add the morning and evening milk: 15 litres + 9 litres = 24 litres.",
+          "commonMisconception": "Subtracting 9 from 15 or miscounting when adding across ten."
+        },
+        {
+          "id": "exp-g3-math-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "A big drum holds 30 litres of juice and a small tank holds 14 litres. How many more litres does the big drum hold than the small tank?",
+          "options": [
+            "14 litres",
+            "16 litres",
+            "26 litres",
+            "44 litres"
+          ],
+          "correctAnswer": "16 litres",
+          "explanation": "Subtract the smaller capacity from the larger capacity: 30 litres - 14 litres = 16 litres.",
+          "commonMisconception": "Adding 30 + 14 = 44 litres instead of finding the difference."
+        },
+        {
+          "id": "exp-g3-math-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "A school kitchen receives 5 cans of fresh milk. Each can holds 4 litres. How many litres of milk does the kitchen receive?",
+          "options": [
+            "9 litres",
+            "16 litres",
+            "20 litres",
+            "25 litres"
+          ],
+          "correctAnswer": "20 litres",
+          "explanation": "Multiply the 5 cans by 4 litres per can: 5 × 4 litres = 20 litres.",
+          "commonMisconception": "Adding 5 + 4 = 9 litres instead of multiplying."
+        },
+        {
+          "id": "exp-g3-math-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-math-u9-01",
+          "prompt": "A clean water tank starts with 40 litres. Grade 3 learners use 15 litres for handwashing and 10 litres for watering flowers. How many litres are left?",
+          "options": [
+            "15 litres",
+            "25 litres",
+            "30 litres",
+            "35 litres"
+          ],
+          "correctAnswer": "15 litres",
+          "explanation": "First add the water used: 15 + 10 = 25 litres. Then subtract from 40 litres: 40 - 25 = 15 litres.",
+          "commonMisconception": "Subtracting only 15 litres to get 25 litres and forgetting the 10 litres used for flowers."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-eng-u7",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-eng-u7-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENGLISH_LANGUAGE_ACTIVIT",
+      "learningArea": "English Language Activities",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g3-eng-u7",
+      "subStrand": "Adjectives & Prepositions",
+      "learningOutcome": "Use descriptive adjectives of color, size, shape, and sensory quality to paint vivid pictures in oral and written expression.",
+      "title": "Descriptive Adjectives and Prepositions of Place",
+      "introduction": "Good writers use describing words to help readers picture every scene clearly. Adjectives tell us more about nouns, and prepositions tell us where things are. Today we learn adjectives and prepositions of place.",
+      "explanation": "An adjective describes a person, animal, place, or thing. Adjectives can tell color (green leaves), size (tall giraffe), shape (round ball), or feeling (sweet mango). They make our stories colorful and clear. A preposition of place shows the exact position of a noun. Useful prepositions include in, on, under, behind, between, next to, and across. For example, 'The red book is under the wooden desk' uses both adjectives and a preposition.",
+      "workedExamples": [
+        {
+          "problem": "Find the descriptive adjectives in this sentence: 'A huge grey elephant walked past the small wooden hut.'",
+          "steps": [
+            "Find the nouns being described: 'elephant' and 'hut'.",
+            "Check which words tell size, color, or material before each noun.",
+            "List the adjectives: huge, grey, small, and wooden."
+          ],
+          "answer": "huge, grey, small, wooden"
+        },
+        {
+          "problem": "Choose the right preposition for this sentence: 'The pupils hid _____ the tall acacia tree during hide-and-seek.' (behind / on)",
+          "steps": [
+            "Picture where pupils stand so others cannot see them easily.",
+            "'Behind' means at the back of something, while 'on' means on top of it.",
+            "Write the complete sentence: 'The pupils hid behind the tall acacia tree.'"
+          ],
+          "answer": "behind"
+        }
+      ],
+      "kenyanContext": "Kenyan Grade 3 learners use adjectives and prepositions to describe ripe yellow mangoes on market stalls, colourful kiondo baskets under tables, and wildlife in parks.",
+      "guidedPractice": {
+        "title": "Classroom Treasure Hunt Clues",
+        "instructions": "Hide a bright red pencil somewhere in the classroom, such as under a chair or between two books. Give oral clues using one adjective and one preposition so a partner can find it quickly.",
+        "expectedOutcome": "Learners speak clear sentences combining descriptive adjectives with accurate prepositions of place."
+      },
+      "independentPractice": {
+        "title": "My Picture Paragraph",
+        "instructions": "Look around your compound or sitting room and write four short sentences. Underline one adjective (color, size, or shape) and circle one preposition (in, on, under, behind, between, next to) in each sentence.",
+        "expectedOutcome": "Learners write four accurate descriptive sentences and identify every adjective and preposition."
+      },
+      "keyTakeaways": [
+        "Adjectives describe nouns by telling color, size, shape, or quality.",
+        "Prepositions of place (in, on, under, behind, between, next to) show where something is.",
+        "Using adjectives and prepositions together makes speaking and writing vivid and exact."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 English Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-eng-u7-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-eng-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Which word is an adjective of size in this sentence? 'The tiny kitten slept on the soft mat.'",
+          "options": [
+            "tiny",
+            "kitten",
+            "slept",
+            "mat"
+          ],
+          "correctAnswer": "tiny",
+          "explanation": "'Tiny' describes the size of the kitten, so it is an adjective of size.",
+          "commonMisconception": "Picking a noun like 'kitten' or a verb like 'slept' instead of the describing word."
+        },
+        {
+          "id": "exp-g3-eng-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Choose the correct preposition to complete the sentence: 'Mother placed the warm chapatis _____ the clean plate.'",
+          "options": [
+            "on",
+            "between",
+            "across",
+            "behind"
+          ],
+          "correctAnswer": "on",
+          "explanation": "Food sits on top of a flat plate, so 'on' is the correct preposition.",
+          "commonMisconception": "Using 'between' when only one plate is mentioned."
+        },
+        {
+          "id": "exp-g3-eng-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "True or False: In the phrase 'a round wooden clock', both 'round' and 'wooden' are adjectives describing the clock.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. 'Round' describes the clock's shape and 'wooden' describes what it is made of.",
+          "commonMisconception": "Thinking a noun can only have one adjective before it."
+        },
+        {
+          "id": "exp-g3-eng-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Fill in the blank with the best preposition (under / in): 'The frightened cat hid _____ the wooden bed when it thundered.'",
+          "correctAnswer": "under",
+          "explanation": "A cat hides beneath a bed for shelter, so 'under' fits best.",
+          "commonMisconception": "Using 'in' instead of 'under' when talking about the space beneath furniture."
+        },
+        {
+          "id": "exp-g3-eng-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Write the two words in this sentence that show position (preposition) and color (adjective): 'The yellow bird perched between two branches.' (Write color, preposition)",
+          "correctAnswer": "yellow, between",
+          "explanation": "'Yellow' is the color adjective describing the bird, and 'between' is the preposition showing its position.",
+          "commonMisconception": "Listing 'bird' or 'branches' (nouns) instead of the adjective and preposition."
+        },
+        {
+          "id": "exp-g3-eng-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Connect each Grade 3 grammar example (sweet mango, square window, across the bridge) to its matching language category.",
+          "matchingPairs": [
+            {
+              "left": "sweet mango",
+              "right": "Sensory quality adjective"
+            },
+            {
+              "left": "square window",
+              "right": "Shape adjective"
+            },
+            {
+              "left": "across the bridge",
+              "right": "Preposition of place"
+            }
+          ],
+          "correctAnswer": "sweet mango -> Sensory quality adjective; square window -> Shape adjective; across the bridge -> Preposition of place",
+          "explanation": "'Sweet' describes taste (sensory quality), 'square' describes shape, and 'across' is a preposition showing place.",
+          "commonMisconception": "Mixing up shape adjectives with prepositions of place."
+        },
+        {
+          "id": "exp-g3-eng-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Which sentence uses BOTH a shape adjective and the preposition 'between' correctly?",
+          "options": [
+            "The oval mirror hangs between two tall windows.",
+            "The mirror hangs on the wall quietly.",
+            "The blue cup sits under one wide stool.",
+            "The fast boy runs across the green field."
+          ],
+          "correctAnswer": "The oval mirror hangs between two tall windows.",
+          "explanation": "'Oval' is a shape adjective and 'between' shows the mirror is in the middle of two windows.",
+          "commonMisconception": "Choosing a sentence with a color or speed adjective instead of a shape adjective."
+        },
+        {
+          "id": "exp-g3-eng-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Amina sits with Otieno on her left and Wanjiru on her right. Which preposition accurately describes Amina's seat?",
+          "options": [
+            "Amina sits between Otieno and Wanjiru.",
+            "Amina sits under Otieno and Wanjiru.",
+            "Amina sits inside Otieno and Wanjiru.",
+            "Amina sits above Otieno and Wanjiru."
+          ],
+          "correctAnswer": "Amina sits between Otieno and Wanjiru.",
+          "explanation": "When someone is in the middle of two people, we use the preposition 'between'.",
+          "commonMisconception": "Confusing 'between' (in the middle of two) with 'under' or 'above'."
+        },
+        {
+          "id": "exp-g3-eng-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "Read: 'The smooth shiny stone lay next to the clear stream.' How many descriptive adjectives are in this sentence?",
+          "options": [
+            "One",
+            "Two",
+            "Three",
+            "Four"
+          ],
+          "correctAnswer": "Three",
+          "explanation": "The three descriptive adjectives are 'smooth' and 'shiny' (describing stone) plus 'clear' (describing stream).",
+          "commonMisconception": "Missing 'clear' before 'stream' or counting 'next to' as an adjective."
+        },
+        {
+          "id": "exp-g3-eng-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-eng-u7-01",
+          "prompt": "You are helping a friend find a bright green watering can hidden at the back of the school shed. Which sentence gives the clearest instruction?",
+          "options": [
+            "Look for the bright green watering can behind the school shed.",
+            "Look for the can inside the school roof.",
+            "Look for a small water thing near the sky.",
+            "Look for the watering can above the fence."
+          ],
+          "correctAnswer": "Look for the bright green watering can behind the school shed.",
+          "explanation": "It uses clear adjectives ('bright green') and the accurate preposition ('behind') to show the back of the shed.",
+          "commonMisconception": "Using vague words or the wrong preposition like 'above' instead of 'behind'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-kisw-u6",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-kisw-u6-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "KISWAHILI_LANGUAGE_ACTIV",
+      "learningArea": "Kiswahili Language Activities",
+      "strand": "Language Structures and Grammar",
+      "subStrandCode": "substrand-g3-kisw-u6",
+      "subStrand": "Nyakati za Vitendo (-na-, -li-, -ta-)",
+      "learningOutcome": "Kutambua na kutumia kiambishi cha wakati uliopo (-na-) kueleza matendo yanayofanyika sasa hivi kwa ufasaha.",
+      "title": "Nyakati za Vitendo: Uliopo (-na-), Uliopita (-li-), na Ujao (-ta-)",
+      "introduction": "Katika Kiswahili, vitenzi hubadilika ili kuonyesha wakati tendo linapofanyika. Kiambishi kimoja tu huonyesha kama tendo linafanyika sasa, lilifanyika jana, au litafanyika kesho. Leo tutajifunza nyakati tatu muhimu za vitendo.",
+      "explanation": "Tunatumia viambishi vya nyakati katikati ya kiambishi cha nafsi na mzizi wa kitenzi. Kiambishi -na- huonyesha wakati uliopo, yaani tendo linalofanyika sasa hivi, kama 'Mwanafunzi anasoma.' Kiambishi -li- huonyesha wakati uliopita, yaani tendo lililokwisha, kama 'Jana alisoma.' Kiambishi -ta- huonyesha wakati ujao, yaani tendo litakalofanyika baadaye, kama 'Kesho atasoma.' Kujua viambishi hivi hutusaidia kuzungumza na kuandika Kiswahili sahihi.",
+      "workedExamples": [
+        {
+          "problem": "Badilisha sentensi hii kutoka wakati uliopo kwenda wakati uliopita: 'Mtoto anakula ndizi.'",
+          "steps": [
+            "Tambua kitenzi katika sentensi: 'anakula'.",
+            "Ondoa kiambishi cha wakati uliopo (-na-) na uweke cha wakati uliopita (-li-).",
+            "Andika sentensi mpya: 'Mtoto alikula ndizi.'"
+          ],
+          "answer": "Mtoto alikula ndizi."
+        },
+        {
+          "problem": "Kamilisha sentensi kwa wakati ujao ukitumia kitenzi 'panda': 'Kesho sisi _____ miti shuleni.'",
+          "steps": [
+            "Neno 'Kesho' linaonyesha wakati ujao, kwa hivyo tumia kiambishi -ta-.",
+            "Kiambishi cha nafsi kwa 'sisi' ni tu-.",
+            "Unganisha tu- + -ta- + panda kupata 'tutapanda'."
+          ],
+          "answer": "tutapanda"
+        }
+      ],
+      "kenyanContext": "Wanafunzi nchini Kenya hutumia nyakati za vitendo kila siku kusimulia masomo ya darasani, michezo ya jana uwanjani, na safari za kesho.",
+      "guidedPractice": {
+        "title": "Mchezo wa Saa ya Nyakati",
+        "instructions": "Mwalimu anasema kitenzi kimoja kama 'imba' au 'fagia'. Kikundi kimoja kinasema sentensi ya sasa kwa -na-, cha pili kinasema ya jana kwa -li-, na cha tatu kinasema ya kesho kwa -ta-.",
+        "expectedOutcome": "Wanafunzi hutunga sentensi sahihi kama 'Anaimba, aliimba, ataimba' bila kuchanganya viambishi."
+      },
+      "independentPractice": {
+        "title": "Shajara Yangu ya Nyakati Tatu",
+        "instructions": "Andika sentensi tatu fupi katika daftari yako: moja kuhusu unachofanya sasa (-na-), moja kuhusu ulichofanya jana (-li-), na moja kuhusu utakachofanya kesho (-ta-).",
+        "expectedOutcome": "Wanafunzi wanaandika sentensi tatu zenye maana na viambishi sahihi vya nyakati."
+      },
+      "keyTakeaways": [
+        "Kiambishi -na- hutumika kwa wakati uliopo (matendo ya sasa hivi).",
+        "Kiambishi -li- hutumika kwa wakati uliopita (matendo yaliyokwisha).",
+        "Kiambishi -ta- hutumika kwa wakati ujao (matendo yatakayofanyika baadaye)."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Kiswahili Language Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-kisw-u6-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-kisw-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Ni sentensi ipi inayoonyesha tendo linalofanyika sasa hivi (wakati uliopo)?",
+          "options": [
+            "Asha anasoma kitabu.",
+            "Asha alisoma kitabu.",
+            "Asha atasoma kitabu.",
+            "Asha hakusoma kitabu."
+          ],
+          "correctAnswer": "Asha anasoma kitabu.",
+          "explanation": "Kitenzi 'anasoma' kina kiambishi -na- ambacho huonyesha wakati uliopo (sasa hivi).",
+          "commonMisconception": "Kuchanganya kiambishi cha wakati uliopo (-na-) na wakati uliopita (-li-)."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Kiambishi kipi huonyesha kuwa tendo litafanyika kesho au wakati ujao?",
+          "options": [
+            "-ta-",
+            "-na-",
+            "-li-",
+            "-me-"
+          ],
+          "correctAnswer": "-ta-",
+          "explanation": "Kiambishi -ta- huwekwa katika kitenzi kuonyesha wakati ujao, kama katika 'atasafiri'.",
+          "commonMisconception": "Kudhani -li- ndiyo huonyesha wakati ujao badala ya wakati uliopita."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Kweli au Si Kweli: Katika sentensi 'Wanafunzi walicheza mpira jana', kitenzi 'walicheza' kiko katika wakati uliopita.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Kiambishi -li- katika 'walicheza' na neno 'jana' vinaonyesha wakati uliopita.",
+          "commonMisconception": "Kusahau kuwa -li- inawakilisha tendo lililomalizika tayari."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Jaza pengo kwa kitenzi sahihi cha wakati uliopo ukitumia neno 'pika': 'Sasa hivi mama _____ ugali jikoni.'",
+          "correctAnswer": "anapika",
+          "explanation": "Kwa nafsi ya tatu umoja ('mama') na wakati uliopo (-na-), tunapata 'anapika'.",
+          "commonMisconception": "Kuandika 'alipika' au 'atapika' ingawa sentensi inasema 'sasa hivi'."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Badilisha kitenzi 'andika' kiwe katika wakati ujao kwa nafsi ya kwanza umoja ('Mimi').",
+          "correctAnswer": "nitaandika",
+          "explanation": "Kiambishi cha nafsi 'mimi' ni ni-, na cha wakati ujao ni -ta-, hivyo tunapata 'nitaandika'.",
+          "commonMisconception": "Kusahau kuunganisha 'ni-' na '-ta-' au kuandika 'ninaandika'."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Linganisha vitenzi hivi vya Kiswahili (anakimbia, alikimbia, atakimbia) na nyakati zake sahihi.",
+          "matchingPairs": [
+            {
+              "left": "anakimbia",
+              "right": "Wakati uliopo (-na-)"
+            },
+            {
+              "left": "alikimbia",
+              "right": "Wakati uliopita (-li-)"
+            },
+            {
+              "left": "atakimbia",
+              "right": "Wakati ujao (-ta-)"
+            }
+          ],
+          "correctAnswer": "anakimbia -> Wakati uliopo (-na-); alikimbia -> Wakati uliopita (-li-); atakimbia -> Wakati ujao (-ta-)",
+          "explanation": "Kiambishi -na- ni wakati uliopo, -li- ni wakati uliopita, na -ta- ni wakati ujao.",
+          "commonMisconception": "Kuchanganya maana ya -li- na -ta- katika sentensi."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Chagua sentensi iliyoandikwa kwa ufasaha ukilinganisha neno la wakati na kiambishi chake.",
+          "options": [
+            "Kesho tutaimba wimbo wa taifa.",
+            "Jana tutaimba wimbo wa taifa.",
+            "Sasa hivi tuliimba wimbo wa taifa.",
+            "Kesho tuliimba wimbo wa taifa."
+          ],
+          "correctAnswer": "Kesho tutaimba wimbo wa taifa.",
+          "explanation": "Neno 'Kesho' linapatana na wakati ujao (-ta-) katika kitenzi 'tutaimba'.",
+          "commonMisconception": "Kutumia neno 'jana' pamoja na kiambishi cha wakati ujao (-ta-)."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Kwa nini sentensi 'Juma anafagia uwanja jana asubuhi' ina makosa ya kisarufi?",
+          "options": [
+            "Kiambishi -na- cha sasa hakipatani na neno jana la wakati uliopita.",
+            "Neno Juma haliwezi kuanza sentensi ya Kiswahili.",
+            "Kitenzi fagia hakitumiki shuleni.",
+            "Neno uwanja linafaa kuwa vitabu."
+          ],
+          "correctAnswer": "Kiambishi -na- cha sasa hakipatani na neno jana la wakati uliopita.",
+          "explanation": "'Jana' huonyesha wakati uliopita, kwa hivyo sentensi sahihi inapaswa kuwa 'Juma alifagia uwanja jana asubuhi.'",
+          "commonMisconception": "Kutozingatia kuwa kielezi cha wakati (jana/sasa/kesho) lazima kipatane na kiambishi cha kitenzi."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Soma kifungu: 'Babu alilima shamba jana. Leo babu analima bustani. Kesho _____.' Lipi ni kamilisho bora?",
+          "options": [
+            "babu atapanda mahindi",
+            "babu alipanda mahindi",
+            "babu anapanda mahindi",
+            "babu hakupanda mahindi"
+          ],
+          "correctAnswer": "babu atapanda mahindi",
+          "explanation": "Sentensi ya tatu huanza na 'Kesho', kwa hivyo kitenzi lazima kiwe katika wakati ujao kwa kiambishi -ta- ('atapanda').",
+          "commonMisconception": "Kutumia 'alipanda' au 'anapanda' baada ya neno 'Kesho'."
+        },
+        {
+          "id": "exp-g3-kisw-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-kisw-u6-01",
+          "prompt": "Mwalimu amekuuliza uwaeleze wageni kinachoendelea darasani sasa hivi. Utasema sentensi ipi?",
+          "options": [
+            "Wanafunzi wa Gredi ya 3 wanachora picha za wanyama.",
+            "Wanafunzi wa Gredi ya 3 walichora picha za wanyama.",
+            "Wanafunzi wa Gredi ya 3 watachora picha za wanyama.",
+            "Wanafunzi wa Gredi ya 3 hawakuchora picha za wanyama."
+          ],
+          "correctAnswer": "Wanafunzi wa Gredi ya 3 wanachora picha za wanyama.",
+          "explanation": "Kwa kuwa tendo linaendelea sasa hivi, unatumia kiambishi -na- ('wanachora').",
+          "commonMisconception": "Kutumia wakati uliopita (-li-) au ujao (-ta-) kueleza tendo linaloendelea sasa."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-env-u7",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-env-u7-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "ENVIRONMENTAL_ACTIVITIES",
+      "learningArea": "Environmental Activities",
+      "strand": "Social Environment",
+      "subStrandCode": "substrand-g3-env-u7",
+      "subStrand": "Physical Features and Compass Directions",
+      "learningOutcome": "Identify major natural physical features in the county (hills, mountains, valleys, plains, rivers, lakes) and appreciate their environmental and community benefits.",
+      "title": "Physical Features and Compass Directions",
+      "introduction": "Look outside your school window and you may see hills, flat plains, or a flowing river. These natural shapes on the Earth's surface are physical features. Today we explore physical features in our county and the four compass directions.",
+      "explanation": "Natural physical features are landforms and water bodies not made by people. High raised land is a hill, and a much taller landform is a mountain, such as Mount Kenya. A low area between two hills is a valley, while wide flat land is a plain. Rivers and lakes give communities water for drinking, farming, and fishing. To locate places and features on a map or in our county, we use the four main compass points: North, South, East, and West. The sun always rises in the East and sets in the West.",
+      "workedExamples": [
+        {
+          "problem": "If you stand facing the rising sun in the morning, which direction is behind you and which is to your left?",
+          "steps": [
+            "Remember that the sun rises in the East, so you are facing East.",
+            "The direction directly behind East is West.",
+            "When facing East, your left hand points North and your right hand points South."
+          ],
+          "answer": "Behind: West, Left: North"
+        },
+        {
+          "problem": "A village sits on low land between two steep green hills, with a stream flowing through it. Which two physical features are described?",
+          "steps": [
+            "Low land found between two hills is called a valley.",
+            "A flowing water body smaller than a big river is a stream or river.",
+            "Name the features clearly: hills, valley, and river."
+          ],
+          "answer": "hills, valley, and river"
+        }
+      ],
+      "kenyanContext": "Kenya has famous physical features across its counties, including Mount Kenya, the Great Rift Valley, Lake Victoria, River Tana, and the wide Athi-Kapiti plains.",
+      "guidedPractice": {
+        "title": "Schoolyard Compass Walk",
+        "instructions": "Go outside in the morning and point toward the rising sun to mark East. Place four labelled cards on the ground for North, South, East, and West. Name one landmark or physical feature visible in each direction.",
+        "expectedOutcome": "Learners correctly orient all four cardinal compass points and link local features to directions."
+      },
+      "independentPractice": {
+        "title": "County Physical Feature Sketch",
+        "instructions": "Draw a simple map of your local area showing two natural physical features (such as a hill and a river) and add a four-point compass rose (N, S, E, W). Write two ways the community cares for the river or hill.",
+        "expectedOutcome": "Learners draw labelled physical features with an accurate compass rose and list conservation actions."
+      },
+      "keyTakeaways": [
+        "Natural physical features include hills, mountains, valleys, plains, rivers, and lakes.",
+        "Physical features provide water, fertile soil, grazing land, and beautiful scenery.",
+        "The four main compass points are North, South, East, and West, and the sun rises in the East."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Environmental Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-env-u7-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-env-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "Which of these is a natural physical feature found in a county?",
+          "options": [
+            "Mountain",
+            "Classroom desk",
+            "Tarmac road",
+            "School bus"
+          ],
+          "correctAnswer": "Mountain",
+          "explanation": "A mountain is formed naturally on the Earth, whereas desks, tarmac roads, and buses are made by people.",
+          "commonMisconception": "Confusing human-made structures like roads with natural physical features."
+        },
+        {
+          "id": "exp-g3-env-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "Amina stands in the school compound at 7:00 a.m. and points straight at the rising sun. Which cardinal point is she facing?",
+          "options": [
+            "East",
+            "West",
+            "North",
+            "South"
+          ],
+          "correctAnswer": "East",
+          "explanation": "The sun rises in the East and sets in the West.",
+          "commonMisconception": "Mixing up East (sunrise) and West (sunset)."
+        },
+        {
+          "id": "exp-g3-env-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "True or False: A wide area of mostly flat land where crops grow and cattle graze is called a plain.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. A plain is a broad, mostly flat stretch of land suitable for grazing and farming.",
+          "commonMisconception": "Confusing a flat plain with a valley or a steep hill."
+        },
+        {
+          "id": "exp-g3-env-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "Fill in the blank: The low land found between two hills or mountains is called a _____.",
+          "correctAnswer": "valley",
+          "explanation": "A valley is the low-lying area situated between two hills or mountains.",
+          "commonMisconception": "Calling a valley a plateau or a mountain peak."
+        },
+        {
+          "id": "exp-g3-env-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "Name the compass direction directly opposite North on a compass rose.",
+          "correctAnswer": "South",
+          "explanation": "North and South are opposite cardinal directions, just as East and West are opposite.",
+          "commonMisconception": "Naming East or West as the opposite of North."
+        },
+        {
+          "id": "exp-g3-env-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "Match each Kenyan physical feature (River Tana, Lake Victoria, Mount Kenya) with its correct landform or water type.",
+          "matchingPairs": [
+            {
+              "left": "River Tana",
+              "right": "Flowing fresh water body"
+            },
+            {
+              "left": "Lake Victoria",
+              "right": "Large inland water basin"
+            },
+            {
+              "left": "Mount Kenya",
+              "right": "Very high raised landform"
+            }
+          ],
+          "correctAnswer": "River Tana -> Flowing fresh water body; Lake Victoria -> Large inland water basin; Mount Kenya -> Very high raised landform",
+          "explanation": "River Tana is a flowing river, Lake Victoria is a large lake basin, and Mount Kenya is Kenya's highest mountain.",
+          "commonMisconception": "Confusing a flowing river with a still lake."
+        },
+        {
+          "id": "exp-g3-env-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "How does planting trees on nearby hills help protect a community river in the valley below?",
+          "options": [
+            "Tree roots hold soil firmly so rain does not wash mud into the river.",
+            "Trees drink all the river water until the river dries up.",
+            "Trees turn flat plains into high mountains overnight.",
+            "Trees stop fish from swimming in clean water."
+          ],
+          "correctAnswer": "Tree roots hold soil firmly so rain does not wash mud into the river.",
+          "explanation": "Tree roots prevent soil erosion on hill slopes, keeping river water clean and flowing steadily.",
+          "commonMisconception": "Thinking trees on hills harm rivers instead of protecting water catchments."
+        },
+        {
+          "id": "exp-g3-env-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "Wambui walks out of her house at sunrise and sees the red sun straight ahead. Which direction is behind her back?",
+          "options": [
+            "West",
+            "East",
+            "North",
+            "South"
+          ],
+          "correctAnswer": "West",
+          "explanation": "The rising sun is in the East, so facing East puts the opposite direction, West, behind her back.",
+          "commonMisconception": "Saying East is behind her instead of realizing she is facing East."
+        },
+        {
+          "id": "exp-g3-env-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "On a school map, the river lies to the North of the school, and the market lies to the South. If you walk from the market to the river, which direction do you travel?",
+          "options": [
+            "North",
+            "South",
+            "East",
+            "West"
+          ],
+          "correctAnswer": "North",
+          "explanation": "Moving from the South (market) toward the North (river) means travelling North.",
+          "commonMisconception": "Answering South because the journey started in the South."
+        },
+        {
+          "id": "exp-g3-env-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-env-u7-01",
+          "prompt": "During a class walk near a busy road beside a river bridge, how should learners cross the road safely?",
+          "options": [
+            "Stop at the edge, look right, left, and right again, and cross together at a safe spot.",
+            "Run quickly across the road while looking at the river.",
+            "Walk in the middle of the tarmac lane with backs to oncoming cars.",
+            "Push friends onto the road to test if cars stop."
+          ],
+          "correctAnswer": "Stop at the edge, look right, left, and right again, and cross together at a safe spot.",
+          "explanation": "Good pedestrians stop, check both ways carefully (right, left, right), and cross without running or playing.",
+          "commonMisconception": "Thinking it is safe to run across a road without checking both directions."
+        }
+      ]
+    },
+    {
+      "id": "exp-g3-cr-u5",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cr-u5-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CREATIVE_ACTIVITIES",
+      "learningArea": "Creative Activities",
+      "strand": "Music and Movement",
+      "subStrandCode": "substrand-g3-cr-u5",
+      "subStrand": "Singing and Performance",
+      "learningOutcome": "Perform patriotic songs, sacred songs, and traditional Kenyan lullabies with pitch accuracy, clear vocal diction, and upright posture.",
+      "title": "Singing Different Songs and Confident Performance",
+      "introduction": "Singing brings joy to our homes, schools, and community celebrations. Different songs match different moments, from proud national anthems to gentle bedtime lullabies. Today we learn how to sing clearly and perform with confidence.",
+      "explanation": "Before singing, we do simple vocal warm-ups like humming and breathing deeply to protect our voices. Good singers stand or sit with upright posture so air flows freely. Clear diction means pronouncing every word distinctly so listeners understand the message. Singing in tune means matching the right pitch (high and low sounds). Kenyan learners sing patriotic songs to show love for our country, sacred songs during worship, and soft traditional lullabies to soothe babies to sleep.",
+      "workedExamples": [
+        {
+          "problem": "A choir prepares to sing the Kenya National Anthem at Monday assembly. What posture and expression should they use?",
+          "steps": [
+            "Stand upright with feet slightly apart and shoulders relaxed.",
+            "Look forward calmly and pronounce every Kiswahili word clearly.",
+            "Sing together at the same steady tempo and respectful volume."
+          ],
+          "answer": "Upright posture, clear diction, and steady tempo"
+        },
+        {
+          "problem": "An older sister wants to sing a traditional Kenyan lullaby to help her baby brother sleep. How should she adjust her voice?",
+          "steps": [
+            "Choose a soft, gentle volume instead of shouting.",
+            "Sing at a slow, smooth, rocking tempo.",
+            "Keep the melody calm and soothing until the baby rests."
+          ],
+          "answer": "Soft volume and slow, soothing tempo"
+        }
+      ],
+      "kenyanContext": "Across Kenya, children sing the National Anthem during school assemblies, joyful singing games at break time, and gentle community lullabies at home.",
+      "guidedPractice": {
+        "title": "Vocal Warm-Up and Lullaby Circle",
+        "instructions": "Take three slow deep breaths together and hum 'mmmm' softly from low to high pitch. Next, sing one verse of a familiar patriotic song standing tall with clear words, followed by a gentle humming lullaby.",
+        "expectedOutcome": "Learners demonstrate upright posture, smooth breath control, clear diction, and contrasting dynamics."
+      },
+      "independentPractice": {
+        "title": "Song Types and Performance Checklist",
+        "instructions": "Ask an adult at home to teach you one short traditional lullaby or singing game. Practice singing it with clear words and upright posture, then write down three things that make a performance enjoyable to watch.",
+        "expectedOutcome": "Learners perform a learned song clearly and list posture, diction, and pitch accuracy."
+      },
+      "keyTakeaways": [
+        "Vocal warm-ups and upright posture help us breathe well and protect our voices.",
+        "Clear diction and matching pitch help listeners hear and enjoy the song.",
+        "Patriotic songs, sacred songs, and lullabies each use matching volume, speed, and mood."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Creative Activities (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cr-u5-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T11:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cr-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "Which type of song is sung softly to comfort a baby and help them fall asleep?",
+          "options": [
+            "Lullaby",
+            "Patriotic march",
+            "Sports cheer",
+            "Action chant"
+          ],
+          "correctAnswer": "Lullaby",
+          "explanation": "A lullaby is a gentle, slow song sung to soothe babies to sleep.",
+          "commonMisconception": "Confusing a soft lullaby with a loud sports cheer or march."
+        },
+        {
+          "id": "exp-g3-cr-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "What does clear vocal diction mean when singing a song?",
+          "options": [
+            "Pronouncing every word clearly so listeners understand",
+            "Singing as loudly as possible without breathing",
+            "Looking down at your shoes on stage",
+            "Clapping faster than everyone else"
+          ],
+          "correctAnswer": "Pronouncing every word clearly so listeners understand",
+          "explanation": "Diction is how clearly a singer shapes and pronounces words while singing.",
+          "commonMisconception": "Thinking diction means shouting loudly instead of speaking and singing words clearly."
+        },
+        {
+          "id": "exp-g3-cr-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "True or False: Standing upright with relaxed shoulders helps a singer breathe deeply and sing with a steady voice.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Upright posture opens the chest and lungs so breath supports steady singing.",
+          "commonMisconception": "Thinking slouching or bending forward helps a singer project sound better."
+        },
+        {
+          "id": "exp-g3-cr-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "Fill in the blank: Songs such as the Kenya National Anthem that show love and unity for our country are called _____ songs.",
+          "correctAnswer": "patriotic",
+          "explanation": "Patriotic songs express love, pride, and loyalty toward one's country.",
+          "commonMisconception": "Calling national anthems lullabies or play songs."
+        },
+        {
+          "id": "exp-g3-cr-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "Write the musical word that describes how high or low a sung note sounds.",
+          "correctAnswer": "pitch",
+          "explanation": "Pitch tells us whether a musical sound is high or low.",
+          "commonMisconception": "Confusing pitch (high/low) with volume (loud/soft)."
+        },
+        {
+          "id": "exp-g3-cr-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "Pair each vocal habit (Humming warm-up, Upright posture, Soft dynamics) with how it improves singing.",
+          "matchingPairs": [
+            {
+              "left": "Humming warm-up",
+              "right": "Prepares the voice gently"
+            },
+            {
+              "left": "Upright posture",
+              "right": "Supports deep breathing"
+            },
+            {
+              "left": "Soft dynamics",
+              "right": "Fits a calm lullaby"
+            }
+          ],
+          "correctAnswer": "Humming warm-up -> Prepares the voice gently; Upright posture -> Supports deep breathing; Soft dynamics -> Fits a calm lullaby",
+          "explanation": "Warm-ups prepare vocal cords, upright posture aids breathing, and soft dynamics suit a lullaby.",
+          "commonMisconception": "Using loud singing without warming up or standing upright."
+        },
+        {
+          "id": "exp-g3-cr-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "During a group singing game, half the learners rush ahead while others sing slowly. What should the group do to sound united?",
+          "options": [
+            "Listen to one another and follow one steady beat together.",
+            "Sing louder to cover up the slower singers.",
+            "Close their eyes and sing at different speeds.",
+            "Stop pronouncing the words and only shout."
+          ],
+          "correctAnswer": "Listen to one another and follow one steady beat together.",
+          "explanation": "Listening to peers and keeping a steady tempo keeps a choir or singing game together.",
+          "commonMisconception": "Thinking singing louder fixes poor timing in a group."
+        },
+        {
+          "id": "exp-g3-cr-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "Why should a Grade 3 choir do gentle humming and breathing exercises before performing on stage?",
+          "options": [
+            "Warm-ups relax the throat and help singers hit notes smoothly.",
+            "Warm-ups make singers finish the song in half the time.",
+            "Warm-ups replace the need to learn the song lyrics.",
+            "Warm-ups make everyone sing at a different pitch."
+          ],
+          "correctAnswer": "Warm-ups relax the throat and help singers hit notes smoothly.",
+          "explanation": "Vocal warm-ups gently stretch vocal muscles and steady breath control before performance.",
+          "commonMisconception": "Thinking warm-ups are only for running races and not needed for singing."
+        },
+        {
+          "id": "exp-g3-cr-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "An audience at the back of the hall cannot understand the lyrics of a sacred song even though the choir is singing loudly. What skill should the choir improve?",
+          "options": [
+            "Clear vocal diction when shaping words.",
+            "Swinging their arms faster while singing.",
+            "Singing at a much higher volume only.",
+            "Turning sideways away from the audience."
+          ],
+          "correctAnswer": "Clear vocal diction when shaping words.",
+          "explanation": "When listeners hear sound but cannot make out words, singers need clearer consonant and vowel diction.",
+          "commonMisconception": "Assuming shouting louder makes mumbled words easier to understand."
+        },
+        {
+          "id": "exp-g3-cr-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cr-u5-01",
+          "prompt": "Your Grade 3 class is welcoming parents with a Kenyan patriotic song on Parents' Day. Which performance plan shows stage confidence and respect?",
+          "options": [
+            "Stand in neat rows with upright posture, smile warmly, watch the leader, and sing with clear diction.",
+            "Lean against the wall, chew gum, and mumble the chorus quietly.",
+            "Run across the front stage waving while ignoring the song's beat.",
+            "Sing a fast bedtime lullaby loudly while facing the chalkboard."
+          ],
+          "correctAnswer": "Stand in neat rows with upright posture, smile warmly, watch the leader, and sing with clear diction.",
+          "explanation": "Neat alignment, upright posture, eye contact with the leader, and clear diction create a confident, respectful performance.",
+          "commonMisconception": "Thinking stage confidence means moving randomly or ignoring the choir leader."
+        }
+      ]
+    }
+  ]
+}

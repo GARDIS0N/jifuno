@@ -1,0 +1,1133 @@
+{
+  "batchId": "batch-24-grade6-wave5-backfilled",
+  "batchTitle": "Batch 24: Grade 6 Wave 5 Core & Expansion (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T06:50:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u5",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u5",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement, Travel and Financial Literacy",
+      "subStrandCode": "substrand-g6-math-u5",
+      "subStrand": "Length, Perimeter, Parts of Circles & Circumference",
+      "learningOutcome": "Measure and convert metric lengths, compute perimeters of squares and rectangles, identify parts of a circle, and calculate circumference using pi = 22/7 in real Kenyan contexts.",
+      "title": "Length, Perimeter, Parts of Circles & Circumference",
+      "introduction": "Whether a carpenter is cutting timber for a classroom window frame in Nyeri, a farmer is fencing a rectangular shamba in Nakuru, or a groundsman is marking the centre circle of a school football pitch, accurate length measurement is essential. In this lesson, you will calculate perimeters of straight-sided shapes, identify the key parts of a circle, and compute circumference using pi.",
+      "explanation": "Perimeter is the total distance around the outside edge of a closed two-dimensional shape. For a rectangle with length L and width W, the perimeter is P = 2 × (L + W). For a square with side length s, all four sides are equal, so P = 4 × s. A circle is a curved closed shape where every point on the boundary is the same distance from the centre. Its key parts include: the centre (the fixed midpoint), the radius (r, a straight line from the centre to any point on the edge), the diameter (d, a straight line passing through the centre from one side of the circle to the other, so d = 2 × r), a chord (any straight line joining two points on the circle), an arc (a part of the curved boundary), a sector (a slice bounded by two radii and an arc), a semicircle (half a circle), and a quadrant (a quarter of a circle). The circumference (C) is the complete distance around the circle. Across every circle, the ratio of circumference to diameter is the constant pi (π ≈ 22/7 or 3.14). Therefore, C = π × d or C = 2 × π × r. Remember to convert centimetres to metres by dividing by 100 whenever a word problem asks for metres.",
+      "workedExamples": [
+        {
+          "problem": "A circular water tank cover in Kiambu has a radius of 21 cm. Taking π = 22/7, find its diameter and circumference.",
+          "steps": [
+            "Calculate the diameter using d = 2 × r: d = 2 × 21 = 42 cm.",
+            "Apply the circumference formula C = π × d (or C = 2 × π × r): C = (22/7) × 42.",
+            "Simplify before multiplying: 42 ÷ 7 = 6, then 22 × 6 = 132 cm."
+          ],
+          "answer": "Diameter = 42 cm; Circumference = 132 cm"
+        },
+        {
+          "problem": "A rectangular vegetable garden in Bungoma measures 45 m long and 30 m wide. Fencing wire costs KES 200 per metre. Find the perimeter and total cost of fencing the garden once around.",
+          "steps": [
+            "Compute the perimeter using P = 2 × (L + W): P = 2 × (45 + 30) = 2 × 75 = 150 m.",
+            "Multiply the perimeter by the cost per metre: 150 m × KES 200/m = KES 30,000."
+          ],
+          "answer": "Perimeter = 150 m; Total fencing cost = KES 30,000"
+        }
+      ],
+      "kenyanContext": "Kenyan masons, tailors, and farmers rely on perimeter and circular measurements every day—from calculating barbed wire needed to enclose a homestead in Eldoret, to measuring circular water tanks in dry counties, and tracking how far a matatu or bicycle wheel travels per rotation on rural roads.",
+      "guidedPractice": {
+        "title": "Circular Objects & Pitch Perimeter Lab",
+        "instructions": "Work in pairs with a string and ruler to measure the diameter of a circular plate (14 cm) and trace its radius (7 cm). Using π = 22/7, calculate the circumference of a 14 cm diameter circle and compare it with a circle of diameter 42 m.",
+        "expectedOutcome": "Learners verify that d = 2r (14 cm for r = 7 cm) and compute C = 44 cm for d = 14 cm and C = 132 m for d = 42 m."
+      },
+      "independentPractice": {
+        "title": "Wheel Revolutions & Plot Fencing Challenge",
+        "instructions": "Solve independently: (a) A rectangular school plot is 35 m by 22 m; find its perimeter. (b) A square flowerbed has side 28 m; find its perimeter. (c) A bicycle wheel of diameter 70 cm makes 10 full turns; find the distance travelled in metres (π = 22/7).",
+        "expectedOutcome": "Learners accurately obtain 114 m, 112 m, and 22 m (after converting 2,200 cm to 22 m)."
+      },
+      "keyTakeaways": [
+        "Perimeter is the sum of all outer sides: P = 2(L + W) for a rectangle and P = 4s for a square.",
+        "In any circle, diameter is twice the radius (d = 2r) and passes through the centre.",
+        "Circumference is the distance around a circle, calculated as C = πd or C = 2πr (using π = 22/7 when dimensions are multiples of 7)."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u5",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U5-LO1",
+          "prompt": "A circular lid has a radius of 7 cm. What is its diameter?",
+          "options": [
+            "14 cm",
+            "3.5 cm",
+            "21 cm",
+            "44 cm"
+          ],
+          "correctAnswer": "14 cm",
+          "explanation": "The diameter of a circle is twice its radius: d = 2 × 7 cm = 14 cm.",
+          "commonMisconception": "Dividing the radius by 2 instead of multiplying by 2 when finding the diameter."
+        },
+        {
+          "id": "exp-g6-math-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U5-LO2",
+          "prompt": "Find the circumference of a circle whose diameter is 14 cm. (Take π = 22/7)",
+          "options": [
+            "44 cm",
+            "22 cm",
+            "88 cm",
+            "154 cm"
+          ],
+          "correctAnswer": "44 cm",
+          "explanation": "Using C = π × d = (22/7) × 14 = 22 × 2 = 44 cm.",
+          "commonMisconception": "Using C = 2πd instead of C = πd, which wrongly doubles the answer to 88 cm."
+        },
+        {
+          "id": "exp-g6-math-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U5-LO1",
+          "prompt": "True or False: The diameter of a circle is the longest chord and always passes through the centre.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Every chord connects two points on the circle, and the diameter passes directly through the centre, making it the longest possible chord.",
+          "commonMisconception": "Thinking a diameter is not a chord, or confusing a chord with a radius."
+        },
+        {
+          "id": "exp-g6-math-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U5-LO1",
+          "prompt": "A rectangular school garden is 35 m long and 22 m wide. Its perimeter is ____ (include the unit m).",
+          "correctAnswer": "114 m",
+          "explanation": "Perimeter = 2 × (35 + 22) = 2 × 57 = 114 m.",
+          "commonMisconception": "Adding 35 + 22 = 57 m and forgetting to include the other two opposite sides of the rectangle."
+        },
+        {
+          "id": "exp-g6-math-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U5-LO2",
+          "prompt": "Calculate the circumference of a circular drum head with a radius of 21 cm, taking π = 22/7.",
+          "correctAnswer": "132 cm",
+          "explanation": "Diameter = 2 × 21 = 42 cm. Circumference = (22/7) × 42 = 22 × 6 = 132 cm.",
+          "commonMisconception": "Substituting the radius 21 cm directly into π × d without multiplying by 2, yielding 66 cm."
+        },
+        {
+          "id": "exp-g6-math-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U5-LO1",
+          "prompt": "Pair these three circular geometry terms (Radius, Diameter, Circumference) with their accurate geometric descriptions.",
+          "matchingPairs": [
+            {
+              "left": "Radius",
+              "right": "Centre to circumference"
+            },
+            {
+              "left": "Diameter",
+              "right": "Twice the radius"
+            },
+            {
+              "left": "Circumference",
+              "right": "Distance around circle"
+            }
+          ],
+          "correctAnswer": "Radius -> Centre to circumference; Diameter -> Twice the radius; Circumference -> Distance around circle",
+          "explanation": "The radius runs from the centre to the circumference, the diameter is twice the radius across the centre, and the circumference is the full distance around the circle.",
+          "commonMisconception": "Mixing up radius and diameter, or thinking circumference refers to the area inside the circle."
+        },
+        {
+          "id": "exp-g6-math-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U5-LO2",
+          "prompt": "A circular flowerbed in Uhuru Park has a diameter of 42 m. What length of edging stones is needed to go completely around it once? (Take π = 22/7)",
+          "options": [
+            "132 m",
+            "66 m",
+            "264 m",
+            "1,386 m"
+          ],
+          "correctAnswer": "132 m",
+          "explanation": "The edging goes around the circumference: C = π × d = (22/7) × 42 = 22 × 6 = 132 m.",
+          "commonMisconception": "Calculating the area (πr² = 1,386) instead of the circumference around the flowerbed."
+        },
+        {
+          "id": "exp-g6-math-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U5-LO1",
+          "prompt": "A square seedling nursery in Kericho measures 28 m along one side. How much fencing wire is required to enclose all four sides once?",
+          "options": [
+            "112 m",
+            "56 m",
+            "84 m",
+            "784 m"
+          ],
+          "correctAnswer": "112 m",
+          "explanation": "A square has four equal sides, so its perimeter is 4 × 28 m = 112 m.",
+          "commonMisconception": "Multiplying 28 × 28 = 784 (area) instead of 4 × 28 (perimeter)."
+        },
+        {
+          "id": "exp-g6-math-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U5-LO3",
+          "prompt": "A bicycle wheel has a diameter of 70 cm. How many metres does the bicycle travel when the wheel makes 10 complete revolutions? (Take π = 22/7)",
+          "options": [
+            "22 m",
+            "220 m",
+            "2,200 m",
+            "44 m"
+          ],
+          "correctAnswer": "22 m",
+          "explanation": "One revolution equals one circumference: (22/7) × 70 = 220 cm. Ten revolutions = 220 × 10 = 2,200 cm. Converting to metres: 2,200 ÷ 100 = 22 m.",
+          "commonMisconception": "Forgetting to convert 2,200 cm into metres by dividing by 100."
+        },
+        {
+          "id": "exp-g6-math-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U5-LO3",
+          "prompt": "Wanjiku wants to fence her rectangular plot measuring 45 m by 30 m using one strand of wire that costs KES 200 per metre. How much money will she spend on the wire?",
+          "options": [
+            "KES 30,000",
+            "KES 15,000",
+            "KES 60,000",
+            "KES 27,000"
+          ],
+          "correctAnswer": "KES 30,000",
+          "explanation": "Perimeter = 2 × (45 + 30) = 150 m. Total cost = 150 m × KES 200 = KES 30,000.",
+          "commonMisconception": "Multiplying only (45 + 30) = 75 m by KES 200 to get KES 15,000 instead of using the full perimeter."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u4",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u4",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Reading and Comprehension",
+      "subStrandCode": "substrand-g6-eng-u4",
+      "subStrand": "Tourism, Wildlife Conservation, National Parks & Order of Adjectives",
+      "learningOutcome": "Read and comprehend texts on Kenya's national parks and wildlife conservation, use degrees of comparison accurately, and arrange cumulative adjectives in standard grammatical order.",
+      "title": "Tourism, Wildlife Conservation, National Parks & Order of Adjectives",
+      "introduction": "Kenya's national parks and reserves—such as Amboseli, Tsavo, Maasai Mara, and Lake Nakuru—attract visitors from across the globe to witness elephants, lions, rhinos, and flamingoes. When reading travelogues and brochures about these places, writers use vivid adjectives to paint clear pictures. In this lesson, you will explore ecotourism and wildlife stewardship while mastering degrees of comparison and the standard order of cumulative adjectives.",
+      "explanation": "Ecotourism means responsible travel to natural areas that conserves the environment, protects wildlife habitats, and supports local communities. Key conservation terms include habitat (an animal's natural home), poaching (illegal hunting of wild animals), sanctuary (a protected refuge for endangered species), and biodiversity (the variety of living things in an ecosystem). In grammar, adjectives describe nouns and can show degrees of comparison: the positive degree describes one item ('tall giraffe'), the comparative degree compares two items using '-er' or 'more' ('taller than', 'more peaceful than'), and the superlative degree compares three or more using '-est' or 'most' ('the largest park', 'the most famous reserve'). When two or more cumulative adjectives modify the same noun without 'and', English follows a standard order remembered as OSASCOMP: Opinion (breathtaking, magnificent), Size (huge, tiny), Age (ancient, young), Shape (curved, round), Colour (grey, golden), Origin (Kenyan, African), Material (wooden, stone), Purpose (viewing, camping) + Noun. For example: 'a magnificent huge old grey African elephant' or 'a sturdy small brown wooden viewing tower'.",
+      "workedExamples": [
+        {
+          "problem": "Arrange these adjectives in the correct OSASCOMP order before the noun 'birdwatching tower': wooden, tall, Kenyan, sturdy.",
+          "steps": [
+            "Classify each adjective: 'sturdy' = Opinion, 'tall' = Size, 'Kenyan' = Origin, 'wooden' = Material, 'birdwatching' = Purpose.",
+            "Follow OSASCOMP (Opinion -> Size -> Age -> Shape -> Colour -> Origin -> Material -> Purpose).",
+            "Combine them smoothly before the noun: 'a sturdy tall Kenyan wooden birdwatching tower'."
+          ],
+          "answer": "a sturdy tall Kenyan wooden birdwatching tower"
+        },
+        {
+          "problem": "Choose the correct degree of comparison: 'Tsavo National Park is ____ (large) than Nairobi National Park, while the Maasai Mara hosts the ____ (spectacular) wildebeest migration in East Africa.'",
+          "steps": [
+            "The first blank compares two parks ('Tsavo' and 'Nairobi') using 'than', so use the comparative form of the short adjective 'large': 'larger'.",
+            "The second blank compares the migration across all of East Africa using 'the', so use the superlative form of the long adjective 'spectacular': 'most spectacular'."
+          ],
+          "answer": "larger; most spectacular"
+        }
+      ],
+      "kenyanContext": "Kenya Wildlife Service (KWS) rangers and community conservancies around Amboseli, Tsavo, Lake Nakuru, and the Maasai Mara work closely with schools and local guides to stop poaching, reduce human-wildlife conflict, and welcome both local and international ecotourists.",
+      "guidedPractice": {
+        "title": "National Park Brochure & Adjective Ordering Workshop",
+        "instructions": "Read a short paragraph describing elephants in Amboseli beneath Mount Kilimanjaro. Underline every wildlife conservation term, then reorder the jumbled phrase '(grey / huge / majestic / old / African) elephant' into standard OSASCOMP sequence.",
+        "expectedOutcome": "Learners identify conservation terms (sanctuary, habitat, ecotourism) and produce 'a majestic huge old grey African elephant'."
+      },
+      "independentPractice": {
+        "title": "Travelogue Paragraph & Comparison Drill",
+        "instructions": "Write a four-sentence travelogue paragraph about Lake Nakuru or Tsavo National Park that includes: (1) one comparative adjective, (2) one superlative adjective, (3) one noun phrase with at least three adjectives in OSASCOMP order, and (4) two wildlife conservation vocabulary words.",
+        "expectedOutcome": "Learners produce grammatically accurate sentences demonstrating both conservation knowledge and adjective ordering."
+      },
+      "keyTakeaways": [
+        "Ecotourism protects wildlife habitats and brings sustainable income to communities living near national parks.",
+        "Use comparative adjectives (-er / more) to compare two things and superlative adjectives (-est / most) to compare three or more.",
+        "Cumulative adjectives follow the OSASCOMP sequence: Opinion, Size, Age, Shape, Colour, Origin, Material, Purpose."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u4",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U4-LO1",
+          "prompt": "Which word refers to responsible travel to natural areas that conserves wildlife and benefits local communities?",
+          "options": [
+            "Ecotourism",
+            "Poaching",
+            "Deforestation",
+            "Urbanisation"
+          ],
+          "correctAnswer": "Ecotourism",
+          "explanation": "Ecotourism focuses on enjoying nature responsibly while protecting habitats and supporting nearby communities.",
+          "commonMisconception": "Confusing ecotourism with poaching, which is the illegal killing or capture of wild animals."
+        },
+        {
+          "id": "exp-g6-eng-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U4-LO2",
+          "prompt": "Which sentence places the adjectives in the correct standard English order?",
+          "options": [
+            "We photographed a graceful young spotted Kenyan leopard.",
+            "We photographed a Kenyan spotted young graceful leopard.",
+            "We photographed a spotted graceful Kenyan young leopard.",
+            "We photographed a young Kenyan graceful spotted leopard."
+          ],
+          "correctAnswer": "We photographed a graceful young spotted Kenyan leopard.",
+          "explanation": "Following OSASCOMP: 'graceful' (Opinion) comes before 'young' (Age), 'spotted' (Shape/Pattern), and 'Kenyan' (Origin).",
+          "commonMisconception": "Placing the origin adjective ('Kenyan') before opinion or age adjectives."
+        },
+        {
+          "id": "exp-g6-eng-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U4-LO2",
+          "prompt": "True or False: In the standard order of adjectives, an Opinion adjective (such as 'magnificent') comes before a Colour adjective (such as 'golden').",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Opinion is the first category in OSASCOMP, so 'magnificent golden lion' is the natural order.",
+          "commonMisconception": "Thinking colour comes first because it is visually obvious."
+        },
+        {
+          "id": "exp-g6-eng-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U4-LO2",
+          "prompt": "Complete the comparison sentence correctly: 'The African savanna elephant is ____ (heavy) than the black rhinoceros.'",
+          "correctAnswer": "heavier",
+          "explanation": "When comparing two animals using 'than', 'heavy' changes its final '-y' to '-i' and adds '-er' to form 'heavier'.",
+          "commonMisconception": "Writing 'more heavy' or 'heavyer' instead of changing 'y' to 'ier'."
+        },
+        {
+          "id": "exp-g6-eng-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U4-LO2",
+          "prompt": "Write the correct phrase by arranging the adjectives (brown, large, carved, wooden) before the noun 'souvenir'.",
+          "correctAnswer": "large carved brown wooden souvenir",
+          "explanation": "The OSASCOMP order is Size ('large'), Shape/Form ('carved'), Colour ('brown'), and Material ('wooden') before the noun 'souvenir'.",
+          "commonMisconception": "Putting Material ('wooden') before Colour ('brown') or Size ('large')."
+        },
+        {
+          "id": "exp-g6-eng-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U4-LO2",
+          "prompt": "Connect each cumulative adjective category from our wildlife travelogue with an authentic example word describing Kenyan parks.",
+          "matchingPairs": [
+            {
+              "left": "Opinion",
+              "right": "breathtaking"
+            },
+            {
+              "left": "Origin",
+              "right": "Kenyan"
+            },
+            {
+              "left": "Material",
+              "right": "canvas"
+            }
+          ],
+          "correctAnswer": "Opinion -> breathtaking; Origin -> Kenyan; Material -> canvas",
+          "explanation": "'Breathtaking' expresses an opinion, 'Kenyan' tells where something comes from (origin), and 'canvas' names what a safari tent is made of (material).",
+          "commonMisconception": "Confusing origin adjectives (e.g., 'Kenyan') with material adjectives (e.g., 'canvas')."
+        },
+        {
+          "id": "exp-g6-eng-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U4-LO1",
+          "prompt": "A brochure reads: 'Lake Nakuru National Park provides a secure sanctuary where endangered black and white rhinos breed safely away from poachers.' What does the word 'sanctuary' mean in this sentence?",
+          "options": [
+            "A safe, protected area where wildlife is sheltered from harm",
+            "A busy market where animal skins and horns are sold",
+            "A dry desert plain where no water or plants can grow",
+            "A highway built straight across a wildlife migration route"
+          ],
+          "correctAnswer": "A safe, protected area where wildlife is sheltered from harm",
+          "explanation": "The context clues 'secure', 'breed safely', and 'away from poachers' show that a sanctuary is a protected refuge.",
+          "commonMisconception": "Guessing an unfamiliar word means a dangerous place simply because 'poachers' appears in the sentence."
+        },
+        {
+          "id": "exp-g6-eng-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U4-LO2",
+          "prompt": "Which sentence uses BOTH a superlative adjective and correct OSASCOMP adjective order?",
+          "options": [
+            "Amboseli offers the clearest view of huge ancient snow-capped mountains in Kenya.",
+            "Amboseli offers the clearer view of snow-capped huge ancient mountains in Kenya.",
+            "Amboseli offers the most clearest view of ancient huge mountains in Kenya.",
+            "Amboseli offers the clearest view of Kenyan huge old wooden lodges."
+          ],
+          "correctAnswer": "Amboseli offers the clearest view of huge ancient snow-capped mountains in Kenya.",
+          "explanation": "'The clearest' is the correct superlative form, and 'huge' (Size) precedes 'ancient' (Age) and 'snow-capped' (Shape/Appearance).",
+          "commonMisconception": "Using double superlatives like 'most clearest' or putting Origin before Size."
+        },
+        {
+          "id": "exp-g6-eng-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U4-LO2",
+          "prompt": "Edit this flawed brochure line so every adjective follows standard English order: 'Visitors rode in a metal green sturdy Kenyan safari jeep.'",
+          "options": [
+            "Visitors rode in a sturdy green Kenyan metal safari jeep.",
+            "Visitors rode in a Kenyan sturdy green metal safari jeep.",
+            "Visitors rode in a green sturdy metal Kenyan safari jeep.",
+            "Visitors rode in a metal sturdy Kenyan green safari jeep."
+          ],
+          "correctAnswer": "Visitors rode in a sturdy green Kenyan metal safari jeep.",
+          "explanation": "OSASCOMP places 'sturdy' (Opinion) first, then 'green' (Colour), 'Kenyan' (Origin), 'metal' (Material), and 'safari' (Purpose) before 'jeep'.",
+          "commonMisconception": "Keeping 'metal' (Material) near the start or placing 'green' (Colour) before 'sturdy' (Opinion)."
+        },
+        {
+          "id": "exp-g6-eng-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U4-LO1",
+          "prompt": "During a Wildlife Club debate in Tsavo, learners discuss why local residents should protect lions even when livestock is nearby. Which argument best reflects sustainable conservation?",
+          "options": [
+            "Building predator-proof bomas and sharing ecotourism revenue protects both livestock and wildlife.",
+            "Removing all trees from the park boundary ensures lions have nowhere to hide.",
+            "Stopping tourists from visiting national parks completely saves water for farming.",
+            "Allowing hunters to clear predators guarantees higher crop yields every season."
+          ],
+          "correctAnswer": "Building predator-proof bomas and sharing ecotourism revenue protects both livestock and wildlife.",
+          "explanation": "Predator-proof enclosures reduce livestock loss while ecotourism revenue encourages communities to conserve wildlife.",
+          "commonMisconception": "Assuming human-wildlife conflict can only be solved by eliminating wildlife or closing parks."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u4",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u4",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g6-kisw-u4",
+      "subStrand": "Utalii wa Ndani, Wanyamapori & Nyakati na Hali (LI, NA, TA, ME)",
+      "learningOutcome": "Kutumia msamiati wa utalii wa ndani na uhifadhi wa wanyamapori kwa ufasaha, na kutunga sentensi sahihi katika nyakati kuu (LI, NA, TA) na hali timilifu (ME) pamoja na ukanushaji wake.",
+      "title": "Utalii wa Ndani, Wanyamapori & Nyakati na Hali (LI, NA, TA, ME)",
+      "introduction": "Je, umewahi kutembelea mbuga ya wanyama ya Maasai Mara, Amboseli au Tsavo? Wakenya wengi wanapotembelea vivutio vya nchi yao wenyewe hushiriki katika utalii wa ndani. Katika somo hili, tutajifunza msamiati muhimu wa utalii na uhifadhi wa wanyamapori, kisha tutumie viambishi vya nyakati kuu tatu (LI, NA, TA) na hali timilifu (ME) pamoja na ukanushaji wake kwa usahihi.",
+      "explanation": "Utalii wa ndani ni utaratibu wa wananchi kutembelea vivutio vya kiasili, mbuga na hifadhi za taifa ndani ya nchi yao. Msamiati wa mada hii ni pamoja na: hifadhi ya wanyamapori (eneo lililotengwa kulinda wanyama), askari wa wanyamapori (walinzi wa mbuga kama wale wa KWS), majangili (wawindaji haramu wanaotishia ndovu na vifaru), kiongozi wa watalii (mwelekezi wa wageni mbugani), na mapato ya kigeni. Kisarufi, kitenzi cha Kiswahili hubeba kiambishi cha wakati au hali katikati ya kiambishi awali cha nafsi na mzizi wa kitenzi: (1) Wakati uliopita hutumia '-li-' ('Watalii walitembelea Amboseli'), na hukanushwa kwa 'ha-...-ku-' ('Watalii hawakutembelea'). (2) Wakati uliopo hutumia '-na-' ('Swara wanakula nyasi'), na hukanushwa kwa 'ha-...-i' ('Swara hawali nyasi'). (3) Wakati ujao hutumia '-ta-' ('Tutapanda mti mbugani'), na hukanushwa kwa 'ha-...-ta-' ('Hatutapanda' au kwa nafsi ya kwanza umoja 'sitapanda'). (4) Hali timilifu hutumia '-me-' kuonyesha tendo lililokwisha kamilika na matokeo yake bado yapo ('Askari wamekamata majangili'), na hukanushwa kwa '-ja-' ('Askari hawajakamata majangili').",
+      "workedExamples": [
+        {
+          "problem": "Tambua wakati au hali katika sentensi zifuatazo kisha uzikanushe: (a) Wanafunzi waliona simba hifadhini. (b) Kiongozi wa watalii amefika langoni.",
+          "steps": [
+            "Katika (a), kiambishi '-li-' katika 'waliona' kinaonyesha wakati uliopita. Ukanushaji wa '-li-' ni '-ku-' na kiambishi kanushi 'ha-': 'hawakuona'.",
+            "Katika (b), kiambishi '-me-' katika 'amefika' kinaonyesha hali timilifu. Ukanushaji wa '-me-' ni '-ja-': 'hajafika'."
+          ],
+          "answer": "(a) Wakati uliopita (-li-): Wanafunzi hawakuona simba hifadhini. (b) Hali timilifu (-me-): Kiongozi wa watalii hajafika langoni."
+        },
+        {
+          "problem": "Badilisha sentensi hii kutoka wakati uliopo (-na-) kwenda wakati ujao (-ta-) na kisha uikanushe katika wakati huo ujao: 'Wakenya wengi wanalinda maliasili ya nchi.'",
+          "steps": [
+            "Ondoa kiambishi '-na-' na weka '-ta-' kwa wakati ujao: 'Wakenya wengi watalinda maliasili ya nchi.'",
+            "Kanusha wakati ujao kwa kuongeza kiambishi kanushi 'ha-' mbele ya 'wa-' ('hawatalinda'): 'Wakenya wengi hawatalinda maliasili ya nchi.'"
+          ],
+          "answer": "Wakati ujao: Wakenya wengi watalinda maliasili ya nchi. Ukanushaji: Wakenya wengi hawatalinda maliasili ya nchi."
+        }
+      ],
+      "kenyanContext": "Shule nyingi za msingi katika kaunti za Kajiado, Taita Taveta na Narok huandaa safari za mafunzo kwenda Hifadhi za Taifa za Amboseli, Tsavo na Maasai Mara ili wanafunzi wajionee wanyamapori na wafahamu umuhimu wa utalii wa ndani kwa uchumi wa Kenya.",
+      "guidedPractice": {
+        "title": "Kituo cha Habari za Utalii na Nyakati Nne",
+        "instructions": "Katika jozi, someni ripoti fupi ya ziara ya Maasai Mara kisha mbadilishe kitenzi 'kutazama' na kiima 'watalii' katika nyakati zote nne (-li-, -na-, -ta-, -me-) pamoja na ukanushaji wake.",
+        "expectedOutcome": "Wanafunzi wanaunda kwa usahihi: walitazama/hawakutazama, wanatazama/hawatazami, watatazama/hawatatazama, na wametazama/hawajatazama."
+      },
+      "independentPractice": {
+        "title": "Insha Fupi ya Uhifadhi wa Mbuga",
+        "instructions": "Tunga sentensi nne zinazohusu utalii wa ndani katika Hifadhi ya Tsavo: moja ya wakati uliopita (-li-), moja ya wakati uliopo (-na-), moja ya wakati ujao (-ta-), na moja ya hali timilifu (-me-), kisha kanusha kila mojawapo.",
+        "expectedOutcome": "Mwanafunzi anaandika sentensi sahihi za kiakili na kisarufi akiambatanisha msamiati wa utalii na mabadiliko sahihi ya viambishi."
+      },
+      "keyTakeaways": [
+        "Utalii wa ndani huongeza ajira, huimarisha uchumi wa taifa na huhimiza uzalendo wa kulinda wanyamapori.",
+        "Viambishi vya nyakati ni '-li-' (uliopita), '-na-' (uliopo), '-ta-' (ujao), na '-me-' ni cha hali timilifu.",
+        "Ukanushaji hubadilisha viambishi: '-li-' huwa '-ku-', '-na-' huishia kwa '-i', '-ta-' hubaki na 'ha-', na '-me-' huwa '-ja-'."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u4",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U4-LO1",
+          "prompt": "Neno lipi la Kiswahili linataja wawindaji haramu wanaoua wanyamapori kama ndovu na vifaru kwa siri?",
+          "options": [
+            "Majangili",
+            "Waongoza watalii",
+            "Wakufunzi",
+            "Wahisani"
+          ],
+          "correctAnswer": "Majangili",
+          "explanation": "Majangili ni wahalifu wanaowinda na kuua wanyamapori kinyume cha sheria ili kuuza pembe au ngozi.",
+          "commonMisconception": "Kuchanganya neno 'majangili' na 'waongoza watalii' wanaosaidia wageni kutazama wanyama kihalali."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U4-LO2",
+          "prompt": "Sentensi ipi iko katika hali timilifu (-me-)?",
+          "options": [
+            "Askari wa wanyamapori wameweka uzio mpya mbugani.",
+            "Askari wa wanyamapori wanaweka uzio mpya mbugani.",
+            "Askari wa wanyamapori waliweka uzio mpya mbugani.",
+            "Askari wa wanyamapori wataweka uzio mpya mbugani."
+          ],
+          "correctAnswer": "Askari wa wanyamapori wameweka uzio mpya mbugani.",
+          "explanation": "Kiambishi '-me-' katika 'wameweka' kinaonyesha kuwa kitendo kimekamilika hivi karibuni na athari yake inaonekana.",
+          "commonMisconception": "Kuchanganya hali timilifu (-me-) na wakati uliopita (-li-)."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U4-LO2",
+          "prompt": "Kweli au Si kweli: Tunapokanusha sentensi yenye wakati uliopita (-li-), kiambishi '-li-' hubadilika na kuwa '-ku-' pamoja na kiambishi kanushi mwanzoni.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Kwa mfano, 'walisafiri' (wakati uliopita) inapokanushwa huwa 'hawakusafiri'.",
+          "commonMisconception": "Kuacha '-li-' palepale katika ukanushaji kama vile 'hawalisafiri', jambo ambalo si sahihi."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U4-LO2",
+          "prompt": "Kamilisha ukanushaji wa hali timilifu: 'Watalii wamepanda basi la mbugani' -> 'Watalii ____ basi la mbugani.'",
+          "correctAnswer": "hawajapanda",
+          "explanation": "Hali timilifu ('-me-') hukanushwa kwa kutumia kiambishi '-ja-' pamoja na 'ha-' mwanzoni: 'hawajapanda'.",
+          "commonMisconception": "Kukanusha hali timilifu kwa '-ku-' ('hawakupanda'), ambao ni ukanushaji wa wakati uliopita."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U4-LO2",
+          "prompt": "Andika neno moja la kukanusha kitenzi 'wanapiga' katika sentensi: 'Wageni wanapiga picha twiga wa Tsavo.'",
+          "correctAnswer": "hawapigi",
+          "explanation": "Wakati uliopo ('-na-') unapotumika na 'wa-', hukanushwa kwa kuweka 'ha-' mwanzoni, kuondoa '-na-', na kubadilisha irabu ya mwisho '-a' kuwa '-i': 'hawapigi'.",
+          "commonMisconception": "Kuacha irabu '-a' mwishoni ('hawapiga') au kubakiza '-na-' ('hawanapiga')."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U4-LO2",
+          "prompt": "Husianisha kila kiambishi cha wakati au hali (LI, NA, TA, ME) na maana yake katika sentensi za utalii wa ndani.",
+          "matchingPairs": [
+            {
+              "left": "Kiambishi -li-",
+              "right": "Wakati uliopita"
+            },
+            {
+              "left": "Kiambishi -ta-",
+              "right": "Wakati ujao"
+            },
+            {
+              "left": "Kiambishi -me-",
+              "right": "Hali timilifu"
+            }
+          ],
+          "correctAnswer": "Kiambishi -li- -> Wakati uliopita; Kiambishi -ta- -> Wakati ujao; Kiambishi -me- -> Hali timilifu",
+          "explanation": "'-li-' huonyesha jambo lililopita, '-ta-' huonyesha jambo lijalo, na '-me-' huonyesha hali timilifu.",
+          "commonMisconception": "Kutofautisha vibaya wakati uliopita (-li-) na hali timilifu (-me-)."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U4-LO2",
+          "prompt": "Geuza sentensi hii kuwa katika wakati ujao (-ta-): 'Familia yetu ilitembelea Hifadhi ya Amboseli mwezi uliopita.'",
+          "options": [
+            "Familia yetu itatembelea Hifadhi ya Amboseli mwezi ujao.",
+            "Familia yetu inatembelea Hifadhi ya Amboseli mwezi ujao.",
+            "Familia yetu imetembelea Hifadhi ya Amboseli mwezi ujao.",
+            "Familia yetu haitembelei Hifadhi ya Amboseli mwezi ujao."
+          ],
+          "correctAnswer": "Familia yetu itatembelea Hifadhi ya Amboseli mwezi ujao.",
+          "explanation": "'Familia' iko katika ngeli ya I-ZI (umoja 'i-'), hivyo kwa wakati ujao inachukua '-ta-' na kuwa 'itatembelea', na kielezi hubadilika kuwa 'mwezi ujao'.",
+          "commonMisconception": "Kusahau kubadilisha kielezi cha wakati ('mwezi uliopita' -> 'mwezi ujao') au kutumia kiambishi cha ngeli isiyo sahihi."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U4-LO2",
+          "prompt": "Chagua sentensi iliyotumia ukanushaji sahihi wa wakati uliopita (-li-) na hali timilifu (-me-) kwa mfuatano.",
+          "options": [
+            "Jana hatukuona duma, na hadi sasa wageni hawajafika kituoni.",
+            "Jana hatuliona duma, na hadi sasa wageni hawakufika kituoni.",
+            "Jana hatukuona duma, na hadi sasa wageni hawafiki kituoni.",
+            "Jana hatujaona duma, na hadi sasa wageni hawajafika kituoni."
+          ],
+          "correctAnswer": "Jana hatukuona duma, na hadi sasa wageni hawajafika kituoni.",
+          "explanation": "Neno 'Jana' linadai ukanushaji wa wakati uliopita ('hatukuona'), na 'hadi sasa' linadai ukanushaji wa hali timilifu ('hawajafika').",
+          "commonMisconception": "Kutumia '-ja-' kwa wakati uliopita au '-ku-' kwa hali timilifu yenye 'hadi sasa'."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U4-LO1",
+          "prompt": "Soma kifungu hiki: 'Wananchi wa Narok wanapohifadhi misitu iliyo kando ya Mto Mara, maji ya kunywa hayakauki na nyumbu hupata malisho.' Kwa nini utalii wa ndani unategemea uhifadhi huu?",
+          "options": [
+            "Kwa sababu kuhifadhi vyanzo vya maji na malisho hudumisha idadi ya wanyamapori wanaovutia watalii.",
+            "Kwa sababu kukata miti kando ya mto huongeza kasi ya magari ya wageni.",
+            "Kwa sababu nyumbu huishi majini pekee bila kuhitaji nyasi.",
+            "Kwa sababu watalii wa ndani hutembelea tu miji mikubwa isiyo na mito."
+          ],
+          "correctAnswer": "Kwa sababu kuhifadhi vyanzo vya maji na malisho hudumisha idadi ya wanyamapori wanaovutia watalii.",
+          "explanation": "Kifungu kinaonyesha uhusiano wa moja kwa moja kati ya utunzaji wa misitu, upatikanaji wa maji na malisho, na ustawi wa wanyamapori.",
+          "commonMisconception": "Kudhani mazingira ya misitu na mito hayahusiani na uhai wa wanyamapori mbugani."
+        },
+        {
+          "id": "exp-g6-kisw-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U4-LO1",
+          "prompt": "Klabu ya Utalii shuleni imepanga safari ya kwenda Tsavo Mashariki wiki ijayo. Ni kauli ipi ya Kiswahili sanifu inayoeleza mpango huo na faida yake kwa taifa?",
+          "options": [
+            "Tutatembelea Tsavo wiki ijayo ili tuelewe uhifadhi na kuchangia mapato ya utalii wa ndani.",
+            "Tulitembelea Tsavo wiki ijayo ili tupunguze idadi ya watalii wa kigeni nchini.",
+            "Tumetembelea Tsavo wiki ijayo ili tuchukue mawe ya hifadhi kama ukumbusho.",
+            "Tunatembelea Tsavo jana ili tuwafukuze askari wa wanyamapori mbugani."
+          ],
+          "correctAnswer": "Tutatembelea Tsavo wiki ijayo ili tuelewe uhifadhi na kuchangia mapato ya utalii wa ndani.",
+          "explanation": "'Wiki ijayo' inalingana na wakati ujao ('tutatembelea'), na sababu ya safari inaunga mkono uhifadhi na utalii wa ndani.",
+          "commonMisconception": "Kutumia wakati uliopita ('tulitembelea') au hali timilifu ('tumetembelea') pamoja na kielezi cha wakati ujao ('wiki ijayo')."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u5",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u5",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Human Body and Health",
+      "subStrandCode": "substrand-g6-sci-u5",
+      "subStrand": "Nutrition, Deficiency Diseases & Food Hygiene",
+      "learningOutcome": "Explain the nutrients in a balanced diet, identify causes, symptoms, and prevention of common deficiency diseases, and apply food hygiene and preservation practices.",
+      "title": "Nutrition, Deficiency Diseases & Food Hygiene",
+      "introduction": "Food gives our bodies energy to play, materials to grow tall, and protection against illness. However, eating too little of a specific nutrient—or eating contaminated food—can quickly harm our health. In this lesson, you will investigate the causes, symptoms, and prevention of nutritional deficiency diseases and explore safe food hygiene and preservation practices.",
+      "explanation": "A balanced diet provides all seven food components in the right amounts: carbohydrates (energy from ugali, rice, potatoes), proteins (body-building from beans, fish, eggs, omena), fats and oils (stored energy), vitamins (disease protection from fruits and vegetables), minerals (such as iron and iodine), dietary fibre (roughage for smooth digestion), and clean water. When a person lacks a particular nutrient for a long time, they develop a nutritional deficiency disease. Kwashiorkor is caused by severe lack of proteins and shows as a swollen belly, reddish-brown thin hair, swollen feet, and apathy. Marasmus is caused by severe lack of overall food (especially energy/carbohydrates and proteins) and appears as extreme thinness, a wrinkled face like an elderly person, and visible ribs. Rickets results from lack of Vitamin D or calcium, causing soft, bowed legs. Scurvy comes from lack of Vitamin C, leading to bleeding gums and slow-healing wounds. Anaemia arises from iron deficiency, causing pale skin, weakness, and dizziness. Goitre is caused by iodine deficiency and appears as a swelling at the front of the neck. Food hygiene prevents food poisoning and diseases like cholera and typhoid through handwashing, thorough cooking, covering food against flies, and washing fruits. Food preservation extends shelf life by stopping germs from multiplying—using methods such as sun-drying (fish, maize), salting, smoking, boiling/pasteurisation, refrigeration, and canning.",
+      "workedExamples": [
+        {
+          "problem": "Compare Kwashiorkor and Marasmus by stating the main nutritional cause and two distinct physical signs of each condition.",
+          "steps": [
+            "Kwashiorkor is caused specifically by a severe shortage of body-building proteins (even if some starchy food is eaten). Key signs are a swollen abdomen (oedema), swollen feet/cheeks, and thin reddish hair.",
+            "Marasmus is caused by total starvation (lack of carbohydrates/energy, proteins, and fats). Key signs are severe wasting of muscles, very low body weight, visible ribs, and a wrinkled face."
+          ],
+          "answer": "Kwashiorkor: protein deficiency (swollen belly, discoloured hair); Marasmus: overall energy and food deficiency (extreme thinness, visible ribs)."
+        },
+        {
+          "problem": "A family in Kisumu catches fresh tilapia from Lake Victoria and wants to keep it safe to eat for two weeks without electricity. Suggest two suitable preservation methods and explain why each works.",
+          "steps": [
+            "Method 1: Sun-drying and salting—salt draws out moisture and sun-drying removes water, preventing bacteria and fungi from growing.",
+            "Method 2: Smoking over a wood fire—heat kills microbes on the surface while smoke dries the fish and coats it with chemicals that slow spoilage."
+          ],
+          "answer": "Sun-drying/salting and smoking; both remove moisture and stop spoilage germs from multiplying without needing a refrigerator."
+        }
+      ],
+      "kenyanContext": "In Kenyan homes and school feeding programmes, families combine foods like ugali, beans, sukumawiki, omena, and iodised salt to prevent deficiency diseases, while traditional preservation methods such as sun-drying fish (omena) in Nyanza and smoking meat in pastoral regions remain vital where cold storage is scarce.",
+      "guidedPractice": {
+        "title": "Deficiency Clinic & Food Preservation Match",
+        "instructions": "Work in small groups to examine six symptom cards (swollen neck, bleeding gums, bowed legs, pale tired eyes, swollen belly, extreme wasting) and match each to its missing nutrient and affordable local Kenyan food source.",
+        "expectedOutcome": "Learners correctly link Goitre-iodine (iodised salt), Scurvy-Vitamin C (oranges/guavas), Rickets-Vitamin D/calcium (milk/sunlight), Anaemia-iron (spinach/liver), Kwashiorkor-protein (beans/omena), and Marasmus-total food."
+      },
+      "independentPractice": {
+        "title": "Safe Kitchen & Healthy Menu Audit",
+        "instructions": "Design a one-day balanced school lunch using locally grown Kenyan foods that prevents Scurvy, Anaemia, and Kwashiorkor, and list three hygiene rules cooks must follow before serving it.",
+        "expectedOutcome": "Learners justify each nutrient in their menu and state practical hygiene steps (handwashing with soap, covering cooked food, using clean water)."
+      },
+      "keyTakeaways": [
+        "Every deficiency disease is prevented by a balanced diet containing proteins, carbohydrates, vitamins, minerals, fibre, and water.",
+        "Kwashiorkor (lack of protein), Marasmus (total starvation), Scurvy (Vitamin C), Rickets (Vitamin D/calcium), Anaemia (iron), and Goitre (iodine) each have clear warning signs.",
+        "Food hygiene stops contamination by germs, while preservation methods like drying, salting, smoking, and refrigeration deprive microbes of water or warmth."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u5",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U5-LO1",
+          "prompt": "Which deficiency disease is caused by a lack of iodine in the diet and results in a swelling at the front of the neck?",
+          "options": [
+            "Goitre",
+            "Scurvy",
+            "Rickets",
+            "Anaemia"
+          ],
+          "correctAnswer": "Goitre",
+          "explanation": "Iodine is needed by the thyroid gland in the neck; lacking iodine causes the gland to swell, producing goitre.",
+          "commonMisconception": "Confusing goitre with anaemia or thinking goitre is caused by a throat infection."
+        },
+        {
+          "id": "exp-g6-sci-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U5-LO1",
+          "prompt": "A child has bleeding gums and bruises that take a long time to heal. Which vitamin is missing from their meals?",
+          "options": [
+            "Vitamin C",
+            "Vitamin D",
+            "Vitamin K",
+            "Vitamin A"
+          ],
+          "correctAnswer": "Vitamin C",
+          "explanation": "Scurvy develops when a person lacks Vitamin C (found in oranges, lemons, guavas, and fresh tomatoes), causing bleeding gums.",
+          "commonMisconception": "Assuming bleeding gums come from Vitamin D deficiency (which actually causes rickets)."
+        },
+        {
+          "id": "exp-g6-sci-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U5-LO2",
+          "prompt": "True or False: Keeping cooked food tightly covered protects it from houseflies that carry germs causing cholera and typhoid.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Houseflies pick up bacteria from waste and transfer them to uncovered food; covering food blocks contamination.",
+          "commonMisconception": "Thinking flies are harmless as long as they are chased away before eating."
+        },
+        {
+          "id": "exp-g6-sci-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U5-LO1",
+          "prompt": "A deficiency disease caused by a lack of iron in the blood, leaving a person weak and pale, is called ____.",
+          "correctAnswer": "Anaemia",
+          "explanation": "Iron is needed to make red blood cells that carry oxygen; without enough iron, a person develops anaemia.",
+          "commonMisconception": "Writing 'Marasmus' or 'Kwashiorkor' instead of anaemia when iron and tiredness are described."
+        },
+        {
+          "id": "exp-g6-sci-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U5-LO1",
+          "prompt": "Name the nutritional deficiency disease characterised by soft, weak bones and bowed legs due to lack of Vitamin D and calcium.",
+          "correctAnswer": "Rickets",
+          "explanation": "Rickets weakens growing bones because Vitamin D and calcium are needed to harden them.",
+          "commonMisconception": "Confusing rickets with scurvy or blaming bowed legs on walking too early."
+        },
+        {
+          "id": "exp-g6-sci-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U5-LO1",
+          "prompt": "Link each nutritional deficiency disease (Kwashiorkor, Scurvy, Goitre) to the specific missing nutrient in the diet.",
+          "matchingPairs": [
+            {
+              "left": "Kwashiorkor",
+              "right": "Proteins"
+            },
+            {
+              "left": "Scurvy",
+              "right": "Vitamin C"
+            },
+            {
+              "left": "Goitre",
+              "right": "Iodine"
+            }
+          ],
+          "correctAnswer": "Kwashiorkor -> Proteins; Scurvy -> Vitamin C; Goitre -> Iodine",
+          "explanation": "Kwashiorkor results from protein deficiency, scurvy from lack of Vitamin C, and goitre from lack of iodine.",
+          "commonMisconception": "Thinking kwashiorkor is caused by lack of vitamins or that goitre is caused by lack of iron."
+        },
+        {
+          "id": "exp-g6-sci-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U5-LO2",
+          "prompt": "How does sun-drying omena (small fish) in Homa Bay preserve the fish for several weeks without a fridge?",
+          "options": [
+            "It removes moisture so bacteria and mould cannot grow and spoil the fish.",
+            "It adds extra protein and carbohydrates into the fish while in the sun.",
+            "It freezes the fish cells so they stay cold even in hot weather.",
+            "It turns the fish bones into salt that kills all insects in the store."
+          ],
+          "correctAnswer": "It removes moisture so bacteria and mould cannot grow and spoil the fish.",
+          "explanation": "Microorganisms need water to survive and multiply; sun-drying evaporates moisture from the fish.",
+          "commonMisconception": "Believing sunlight permanently sterilises food even if the food remains wet."
+        },
+        {
+          "id": "exp-g6-sci-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U5-LO1",
+          "prompt": "A health worker examines two toddlers: Child A has a swollen belly, swollen feet, and thin brownish hair; Child B is extremely thin with visible ribs and a wrinkled face. Which diagnosis is correct?",
+          "options": [
+            "Child A has Kwashiorkor from lacking protein; Child B has Marasmus from lacking overall energy and food.",
+            "Child A has Marasmus from lacking protein; Child B has Kwashiorkor from lacking iodine.",
+            "Child A has Rickets from lacking Vitamin D; Child B has Anaemia from lacking iron.",
+            "Both children suffer from Scurvy because neither eats citrus fruits."
+          ],
+          "correctAnswer": "Child A has Kwashiorkor from lacking protein; Child B has Marasmus from lacking overall energy and food.",
+          "explanation": "Swelling (oedema) and hair changes point to protein-deficiency Kwashiorkor, whereas severe wasting with visible ribs points to Marasmus.",
+          "commonMisconception": "Mixing up Kwashiorkor and Marasmus because both affect young children in food-insecure households."
+        },
+        {
+          "id": "exp-g6-sci-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U5-LO2",
+          "prompt": "At a school kitchen, cooks wash raw sukumawiki with borehole water, chop it on a board just used for raw chicken, and serve it as an uncooked salad. What hygiene mistake poses the greatest risk?",
+          "options": [
+            "Cross-contamination from using the same unwashed cutting board for raw chicken and uncooked vegetables.",
+            "Using borehole water instead of boiling the sukumawiki for three hours.",
+            "Serving green leafy vegetables with lunch instead of only at breakfast.",
+            "Chopping the sukumawiki leaves too finely before placing them in a bowl."
+          ],
+          "correctAnswer": "Cross-contamination from using the same unwashed cutting board for raw chicken and uncooked vegetables.",
+          "explanation": "Raw poultry carries harmful bacteria that transfer onto raw salad vegetables when they share an unwashed cutting board.",
+          "commonMisconception": "Assuming a wooden or plastic chopping board is safe as long as it looks dry."
+        },
+        {
+          "id": "exp-g6-sci-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U5-LO1",
+          "prompt": "A community clinic in Turkana advises parents of a child diagnosed with both Anaemia and Scurvy. Which affordable local meal plan best helps the child recover from both conditions?",
+          "options": [
+            "Beans and dark green vegetables (terere) for iron, paired with fresh guavas or oranges for Vitamin C.",
+            "Plain white ugali cooked with extra sugar and cooking oil only.",
+            "Boiled cassava served with black tea immediately after every meal.",
+            "Fried potatoes sprinkled with un-iodised rock salt and soda."
+          ],
+          "correctAnswer": "Beans and dark green vegetables (terere) for iron, paired with fresh guavas or oranges for Vitamin C.",
+          "explanation": "Dark green vegetables and beans supply iron to treat anaemia, while guavas or oranges provide Vitamin C to cure scurvy and help the body absorb iron.",
+          "commonMisconception": "Thinking starchy foods alone cure micronutrient deficiencies, or not knowing Vitamin C boosts iron absorption."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u4",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u4",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments of Eastern Africa",
+      "subStrandCode": "substrand-g6-soc-u4",
+      "subStrand": "Vegetation Zones, Forest Conservation & Wildlife Habitats",
+      "learningOutcome": "Locate and describe major vegetation zones of Eastern Africa, explain how arid-zone plants adapt, analyse causes of deforestation, and evaluate forest and wildlife conservation measures.",
+      "title": "Vegetation Zones, Forest Conservation & Wildlife Habitats",
+      "introduction": "Travel from the misty bamboo slopes of Mount Kenya across the wide acacia plains of the Serengeti down to the salty mangrove creeks of Lamu, and you will pass through dramatically different plant communities. Vegetation shapes where wildlife lives, how rivers flow, and how people farm or herd livestock. In this lesson, you will explore Eastern Africa's major vegetation zones, desert plant adaptations, and how communities protect forests and habitats.",
+      "explanation": "Natural vegetation refers to plants growing naturally in an area without being planted by people, shaped mainly by rainfall, altitude, temperature, and soil. Eastern Africa has five major vegetation zones: (1) Tropical rainforests (such as Kakamega Forest and western Uganda's Mabira Forest) grow in hot, high-rainfall areas with tall evergreen trees forming a dense canopy. (2) Savannah grasslands and woodlands cover vast plains in Kenya and Tanzania (like Maasai Mara and Serengeti), featuring tall grasses, scattered flat-topped acacia trees, and baobabs that support grazing wildlife. (3) Semi-desert and desert scrub occur in arid northern Kenya (Chalbi, Turkana) and parts of Somalia; plants here adapt by developing deep taproots to reach underground water, thick waxy stems to store moisture, and tiny leaves or thorns to cut water loss. (4) Montane (mountain) vegetation changes in belts with altitude on high peaks like Mount Kenya, Mount Kilimanjaro, and Mount Elgon—moving from rainforest, to bamboo, to heath and moorland, and finally bare rock and snow. (5) Mangrove swamps grow along muddy, salty tidal creeks on the Indian Ocean coast (Lamu, Kilifi, Tanga), with special stilt/breathing roots that protect shorelines from erosion and shelter young fish. Deforestation—driven by illegal logging, charcoal burning, unplanned settlement, and forest fires—destroys wildlife habitats and dries up water towers. Conservation measures include Kenya Forest Service (KFS) patrols, agroforestry (planting trees alongside crops), community tree nurseries, and the Green Belt Movement founded by Nobel Laureate Prof. Wangari Maathai.",
+      "workedExamples": [
+        {
+          "problem": "Explain two ways desert scrub plants in Turkana survive months without rain, and compare them with mangrove trees in Lamu.",
+          "steps": [
+            "In arid Turkana, acacia and cactus-like plants have thorns or tiny waxy leaves to reduce transpiration (water loss) and deep taproots to reach deep groundwater.",
+            "In coastal Lamu, mangroves live in salty, waterlogged tidal mud, so they grow tangled stilt roots for support and breathing roots (pneumatophores) that rise above the mud for oxygen."
+          ],
+          "answer": "Desert plants conserve scarce freshwater (thorns, deep roots); coastal mangroves survive salty tidal water (stilt and breathing roots)."
+        },
+        {
+          "problem": "A rural community living beside Mau Forest relies heavily on firewood and charcoal. Propose two practical conservation solutions that protect the forest while supporting local livelihoods.",
+          "steps": [
+            "Promote agroforestry on individual farms (planting fast-growing trees like grevillea alongside maize or tea) so families harvest firewood without cutting indigenous forest trees.",
+            "Introduce fuel-efficient cooking stoves (jikos) and Community Forest Association tree-seedling nurseries that generate income."
+          ],
+          "answer": "On-farm agroforestry for sustainable fuelwood and fuel-efficient stoves/community nurseries."
+        }
+      ],
+      "kenyanContext": "Kenya's five major water towers—Mount Kenya, the Aberdare Range, the Mau Complex, Mount Elgon, and Cherangani Hills—are covered in montane forests that feed rivers like the Tana, Ewaso Ng'iro, and Mara, while community tree-planting campaigns inspired by Prof. Wangari Maathai continue restoring degraded forests.",
+      "guidedPractice": {
+        "title": "Eastern Africa Vegetation Transect Mapping",
+        "instructions": "In groups, trace a map route from Mombasa (coastal mangroves) up Mount Kenya (montane belts) and north into Turkana (semi-desert scrub), listing one dominant plant and one wildlife species for each zone.",
+        "expectedOutcome": "Learners accurately sequence mangrove, savannah, montane, and semi-desert zones and explain how rainfall and altitude drive the changes."
+      },
+      "independentPractice": {
+        "title": "Water Tower Conservation Brief",
+        "instructions": "Write a short action brief identifying two human causes of deforestation in Eastern Africa, explaining how deforestation harms wildlife habitats, and recommending two KFS or community conservation actions.",
+        "expectedOutcome": "Learners connect charcoal burning/logging to habitat fragmentation and propose reforestation, agroforestry, or energy-saving stoves."
+      },
+      "keyTakeaways": [
+        "Eastern Africa's natural vegetation—rainforest, savannah, semi-desert scrub, montane forest, and mangrove swamps—depends on rainfall, temperature, and altitude.",
+        "Arid-zone plants survive drought using deep roots, water-storing stems, and thorns instead of broad leaves.",
+        "Stopping deforestation through agroforestry, KFS protection, and community initiatives preserves both water towers and wildlife habitats."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u4",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U4-LO1",
+          "prompt": "Which vegetation zone grows along salty, muddy tidal creeks on the Indian Ocean coast of Kenya and Tanzania?",
+          "options": [
+            "Mangrove swamps",
+            "Montane bamboo",
+            "Desert scrub",
+            "Alpine moorland"
+          ],
+          "correctAnswer": "Mangrove swamps",
+          "explanation": "Mangroves are salt-tolerant trees that thrive along sheltered coastal creeks in places like Lamu, Kilifi, and Tanga.",
+          "commonMisconception": "Confusing coastal mangrove swamps with inland highland bamboo forests."
+        },
+        {
+          "id": "exp-g6-soc-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U4-LO1",
+          "prompt": "Why do acacia and desert scrub plants in northern Kenya often have tiny leaves or sharp thorns?",
+          "options": [
+            "To reduce water loss by transpiration in hot, dry weather",
+            "To attract heavy snowstorms onto the plains",
+            "To help the tree float during coastal high tides",
+            "To absorb extra salt from ocean winds"
+          ],
+          "correctAnswer": "To reduce water loss by transpiration in hot, dry weather",
+          "explanation": "Small leaves and thorns expose very little surface area to the sun, helping desert plants conserve scarce water.",
+          "commonMisconception": "Thinking thorns only protect against goats without serving any water-saving role."
+        },
+        {
+          "id": "exp-g6-soc-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U4-LO1",
+          "prompt": "True or False: On high mountains like Mount Kenya and Mount Kilimanjaro, vegetation changes in distinct belts as altitude increases.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Rising altitude lowers temperature and changes rainfall, producing belts from montane forest to bamboo, moorland, and bare rock.",
+          "commonMisconception": "Assuming the same rainforest trees grow from the base of Mount Kenya all the way to its snowy peaks."
+        },
+        {
+          "id": "exp-g6-soc-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U4-LO2",
+          "prompt": "The farming practice of planting useful trees alongside food crops on the same piece of land is known as ____.",
+          "correctAnswer": "agroforestry",
+          "explanation": "Agroforestry integrates trees with crops or livestock, providing firewood, shade, and soil fertility without clearing natural forests.",
+          "commonMisconception": "Writing 'deforestation' (which means clearing forests) instead of 'agroforestry'."
+        },
+        {
+          "id": "exp-g6-soc-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U4-LO1",
+          "prompt": "Name the only remaining tropical rainforest of its kind in Kenya, famous for tall canopy trees, monkeys, and colourful forest birds in Kakamega County.",
+          "correctAnswer": "Kakamega Forest",
+          "explanation": "Kakamega Forest is Kenya's notable remnant of tropical equatorial rainforest with rich biodiversity.",
+          "commonMisconception": "Confusing Kakamega tropical rainforest with coastal Arabuko-Sokoke Forest or alpine Mount Kenya."
+        },
+        {
+          "id": "exp-g6-soc-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U4-LO1",
+          "prompt": "Associate these three Eastern African vegetation zones (Mangrove swamps, Montane forests, Savannah grasslands) with their defining ecological trait.",
+          "matchingPairs": [
+            {
+              "left": "Mangrove swamps",
+              "right": "Salt-tolerant coastal trees with stilt roots"
+            },
+            {
+              "left": "Montane forests",
+              "right": "Altitude-layered belts on high mountain slopes"
+            },
+            {
+              "left": "Savannah grasslands",
+              "right": "Wide plains with tall grass and scattered acacias"
+            }
+          ],
+          "correctAnswer": "Mangrove swamps -> Salt-tolerant coastal trees with stilt roots; Montane forests -> Altitude-layered belts on high mountain slopes; Savannah grasslands -> Wide plains with tall grass and scattered acacias",
+          "explanation": "Mangroves grow along salty coastlines, montane forests track mountain elevation belts, and savannah combines grasses with scattered acacias.",
+          "commonMisconception": "Mixing up montane highland forests with coastal mangrove swamps."
+        },
+        {
+          "id": "exp-g6-soc-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U4-LO2",
+          "prompt": "A river flowing from the Mau Forest drops to a trickle during the dry season after large areas of hillside trees are cleared for charcoal. Why did clearing trees reduce dry-season river flow?",
+          "options": [
+            "Without tree roots and forest litter to soak up rain, rainwater rushes off quickly as floods instead of recharging groundwater springs.",
+            "Tree trunks directly pump underground ocean water up into highland streams.",
+            "Charcoal smoke freezes all clouds so rain never falls anywhere in Eastern Africa.",
+            "Tree leaves convert river pebbles into clean drinking water during droughts."
+          ],
+          "correctAnswer": "Without tree roots and forest litter to soak up rain, rainwater rushes off quickly as floods instead of recharging groundwater springs.",
+          "explanation": "Intact forest soil acts like a sponge, absorbing rain and releasing it steadily into springs and rivers throughout the dry season.",
+          "commonMisconception": "Thinking trees simply block rivers from flowing rather than helping soil store rainwater."
+        },
+        {
+          "id": "exp-g6-soc-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U4-LO1",
+          "prompt": "Why do savannah grasslands in the Maasai Mara and Serengeti support larger herds of grazing herbivores (zebras, wildebeest, gazelles) than dense tropical rainforests?",
+          "options": [
+            "Open sunlight reaches the ground to grow abundant nutritious grasses, whereas a dense rainforest canopy shades out ground grass.",
+            "Savannah grasslands receive more daily rainfall than any equatorial rainforest.",
+            "Tropical rainforests have zero insects or birds living in their tree canopies.",
+            "Zebras and wildebeest only drink salty water found in savannah rivers."
+          ],
+          "correctAnswer": "Open sunlight reaches the ground to grow abundant nutritious grasses, whereas a dense rainforest canopy shades out ground grass.",
+          "explanation": "Scattered trees allow sunlight to fuel extensive grass growth for grazers, whereas dense rainforest canopies support tree-dwelling animals.",
+          "commonMisconception": "Assuming denser trees automatically provide more food for ground-grazing mammals."
+        },
+        {
+          "id": "exp-g6-soc-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U4-LO2",
+          "prompt": "Coastal fishermen notice fewer fish near Lamu after people clear mangrove trees for poles. How does clearing mangroves harm both fisheries and shorelines?",
+          "options": [
+            "It destroys safe breeding nurseries for young fish and exposes the coast to strong ocean wave erosion.",
+            "It makes Indian Ocean water completely fresh and turns beaches into high mountains.",
+            "It causes desert cacti to overtake coral reefs within two weeks.",
+            "It stops wind from blowing across coastal islands during the monsoon."
+          ],
+          "correctAnswer": "It destroys safe breeding nurseries for young fish and exposes the coast to strong ocean wave erosion.",
+          "explanation": "Mangrove root networks shelter juvenile fish and crabs from predators while buffering coastal soil against storm waves.",
+          "commonMisconception": "Viewing mangrove creeks as useless swamps rather than vital marine nurseries and coastal shields."
+        },
+        {
+          "id": "exp-g6-soc-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U4-LO2",
+          "prompt": "An Environmental Club near Mount Elgon wants to honour Prof. Wangari Maathai's Green Belt Movement legacy by reducing pressure on the natural forest. Which combination of actions is most effective?",
+          "options": [
+            "Starting a community indigenous tree nursery, planting agroforestry woodlots on farms, and adopting fuel-saving jikos.",
+            "Clearing a buffer strip inside the national forest to sell timber for school uniforms.",
+            "Replacing all native highland bamboo with concrete parking bays for lorries.",
+            "Burning dry grassland around the forest weekly so no seedlings can sprout."
+          ],
+          "correctAnswer": "Starting a community indigenous tree nursery, planting agroforestry woodlots on farms, and adopting fuel-saving jikos.",
+          "explanation": "Tree nurseries restore degraded slopes, on-farm woodlots supply sustainable wood, and efficient stoves cut firewood demand.",
+          "commonMisconception": "Thinking forest conservation only means putting up fences without addressing community firewood needs."
+        }
+      ]
+    }
+  ]
+}

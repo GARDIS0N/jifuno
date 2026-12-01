@@ -1,0 +1,1140 @@
+{
+  "batchId": "batch-22-grade4-wave5-backfilled",
+  "batchTitle": "Batch 22: Grade 4 Wave 5 Core Expansion (Backfilled — Awaiting KICD Verification)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T06:50:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-u2",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-math-u2-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g4-math-u2",
+      "subStrand": "Addition of Whole Numbers",
+      "learningOutcome": "Add up to 4-digit and 5-digit whole numbers without regrouping.",
+      "title": "Adding 4-Digit and 5-Digit Whole Numbers",
+      "introduction": "In Grade 4, you add larger whole numbers with four and five digits, from thousands up to ten thousands. Whether you are counting tree seedlings planted during a school drive, combining county library book totals, or adding prices on a market receipt in Kenyan Shillings, careful addition helps you get the exact total every time.",
+      "explanation": "To add 4-digit and 5-digit whole numbers accurately, arrange the numbers vertically so that digits with the same place value stand in the same column: Ones under Ones, Tens under Tens, Hundreds under Hundreds, Thousands under Thousands, and Ten Thousands under Ten Thousands. Always start adding from the Ones column on the right and move column by column to the left. When adding without regrouping, every column sum is 9 or less, so you simply write each digit directly beneath its column. When a column sum is 10 or more, regroup by writing the Ones digit of that sum in the column and carrying the Tens digit over to the next column on the left. Remember that changing the order of the addends (for example, 12,340 + 24,518 = 24,518 + 12,340) gives the same sum, which is a quick way to double-check your answer.",
+      "workedExamples": [
+        {
+          "problem": "Add 14,235 + 23,542 without regrouping.",
+          "steps": [
+            "Line up the digits in columns from Ten Thousands down to Ones.",
+            "Add from right to left: Ones (5 + 2 = 7), Tens (3 + 4 = 7), Hundreds (2 + 5 = 7), Thousands (4 + 3 = 7), and Ten Thousands (1 + 2 = 3).",
+            "Write the final sum with a comma after the thousands digit: 37,777."
+          ],
+          "answer": "37,777"
+        },
+        {
+          "problem": "A school parent association spent KES 2,750 on textbooks and KES 3,450 on science kits. Find the total cost.",
+          "steps": [
+            "Align 2,750 and 3,450 vertically by place value.",
+            "Ones: 0 + 0 = 0. Tens: 5 + 5 = 10 (write 0, carry 1 to Hundreds).",
+            "Hundreds: 7 + 4 + 1 = 12 (write 2, carry 1 to Thousands). Thousands: 2 + 3 + 1 = 6."
+          ],
+          "answer": "KES 6,200"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers, shopkeepers, school committees, and county libraries add four-digit and five-digit figures daily—such as summing sacks of maize harvested in Trans Nzoia, totalling school feeding budgets in Kenyan Shillings, or counting seedlings across community tree nurseries.",
+      "guidedPractice": {
+        "title": "Place-Value Column Addition Relay",
+        "instructions": "Work in pairs with a place-value grid labelled Ten Thousands, Thousands, Hundreds, Tens, and Ones. One partner writes 21,342 + 16,435 and adds without regrouping, while the other partner checks 4,568 + 2,375 with regrouping. Swap books and verify each carried digit.",
+        "expectedOutcome": "Learners correctly align columns, compute 37,777 without regrouping, and compute 6,943 with regrouping."
+      },
+      "independentPractice": {
+        "title": "Market and Library Addition Check",
+        "instructions": "Solve independently in your exercise book: (a) 2,435 + 1,342; (b) 3,890 + 4,210; (c) 3,640 seedlings + 2,890 seedlings; and (d) KES 1,850 + KES 2,450 + KES 1,700.",
+        "expectedOutcome": "Learners accurately obtain 3,777, 8,100, 6,530 seedlings, and KES 6,000."
+      },
+      "keyTakeaways": [
+        "Always line up digits by place value (Ones, Tens, Hundreds, Thousands, Ten Thousands) before adding.",
+        "Add from right to left, carrying any tens digit to the next column on the left whenever a column totals 10 or more.",
+        "Addition is commutative: reversing the order of two numbers gives the same sum and helps check your work."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-math-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "Calculate the sum of 2,435 and 1,342 without regrouping.",
+          "options": [
+            "3,777",
+            "3,767",
+            "3,677",
+            "4,777"
+          ],
+          "correctAnswer": "3,777",
+          "explanation": "Adding column by column from right to left: Ones (5 + 2 = 7), Tens (3 + 4 = 7), Hundreds (4 + 3 = 7), Thousands (2 + 1 = 3), giving 3,777.",
+          "commonMisconception": "Misreading one of the digits in the Tens or Hundreds column and writing 3,767 or 3,677."
+        },
+        {
+          "id": "exp-g4-math-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "Find the sum of 4,568 and 2,375 using regrouping.",
+          "options": [
+            "6,943",
+            "6,843",
+            "6,933",
+            "7,943"
+          ],
+          "correctAnswer": "6,943",
+          "explanation": "Ones: 8 + 5 = 13 (write 3, carry 1). Tens: 6 + 7 + 1 = 14 (write 4, carry 1). Hundreds: 5 + 3 + 1 = 9. Thousands: 4 + 2 = 6. Total = 6,943.",
+          "commonMisconception": "Forgetting to add the carried 1 to the Hundreds column (giving 6,843)."
+        },
+        {
+          "id": "exp-g4-math-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "True or False: Aligning digits by place value gives the exact same sum for 12,340 + 24,518 as for 24,518 + 12,340.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Addition of whole numbers is commutative, so changing the order of the two numbers does not change their sum (36,858).",
+          "commonMisconception": "Thinking that the larger number must always come first in addition, as in subtraction."
+        },
+        {
+          "id": "exp-g4-math-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "Complete the addition equation (include a comma after the thousands digit): 3,890 + 4,210 = ____.",
+          "correctAnswer": "8,100",
+          "explanation": "Ones: 0 + 0 = 0. Tens: 9 + 1 = 10 (write 0, carry 1). Hundreds: 8 + 2 + 1 = 11 (write 1, carry 1). Thousands: 3 + 4 + 1 = 8, giving 8,100.",
+          "commonMisconception": "Forgetting to carry from the Tens column into Hundreds and then into Thousands, arriving at 7,100 or 8,000."
+        },
+        {
+          "id": "exp-g4-math-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "A trader in Eldoret buys beans for KES 2,750 and green grams for KES 3,450. Write the total cost formatted as KES X,XXX.",
+          "correctAnswer": "KES 6,200",
+          "explanation": "Add 2,750 + 3,450: Ones = 0, Tens = 5 + 5 = 10 (carry 1), Hundreds = 7 + 4 + 1 = 12 (carry 1), Thousands = 2 + 3 + 1 = 6, giving KES 6,200.",
+          "commonMisconception": "Forgetting to carry 1 from Tens to Hundreds or writing the amount without the KES prefix."
+        },
+        {
+          "id": "exp-g4-math-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "Connect each four-digit addition expression below to its exact rounded thousand sum.",
+          "matchingPairs": [
+            {
+              "left": "1,200 + 800",
+              "right": "2,000"
+            },
+            {
+              "left": "3,500 + 2,500",
+              "right": "6,000"
+            },
+            {
+              "left": "4,250 + 1,750",
+              "right": "6,000"
+            }
+          ],
+          "correctAnswer": "1,200 + 800 -> 2,000; 3,500 + 2,500 -> 6,000; 4,250 + 1,750 -> 6,000",
+          "explanation": "1,200 + 800 = 2,000; 3,500 + 2,500 = 6,000; and 4,250 + 1,750 = 6,000.",
+          "commonMisconception": "Forgetting to carry the extra 1,000 when the hundreds digits add up to 10 hundreds (such as 500 + 500 or 250 + 750)."
+        },
+        {
+          "id": "exp-g4-math-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "During a tree-planting campaign in Nyeri, learners planted 3,640 cypress seedlings in April and 2,890 grevillea seedlings in May. How many seedlings did they plant altogether?",
+          "options": [
+            "6,530 seedlings",
+            "6,430 seedlings",
+            "5,530 seedlings",
+            "6,540 seedlings"
+          ],
+          "correctAnswer": "6,530 seedlings",
+          "explanation": "3,640 + 2,890: Ones = 0; Tens = 4 + 9 = 13 (write 3, carry 1); Hundreds = 6 + 8 + 1 = 15 (write 5, carry 1); Thousands = 3 + 2 + 1 = 6, giving 6,530 seedlings.",
+          "commonMisconception": "Omitting one of the carried digits and getting 5,530 or 6,430 seedlings."
+        },
+        {
+          "id": "exp-g4-math-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "A Grade 4 class in Kisumu raised KES 1,850 in week one, KES 2,450 in week two, and KES 1,700 in week three for a science corner. How much did the class raise altogether?",
+          "options": [
+            "KES 6,000",
+            "KES 5,900",
+            "KES 6,100",
+            "KES 5,000"
+          ],
+          "correctAnswer": "KES 6,000",
+          "explanation": "First add 1,850 + 2,450 = 4,300. Then add 4,300 + 1,700 = 6,000, so the class raised KES 6,000.",
+          "commonMisconception": "Losing track of the carried thousand when adding three four-digit amounts together."
+        },
+        {
+          "id": "exp-g4-math-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "A county library in Nakuru holds 4,325 English readers and 3,785 Kiswahili storybooks. How many books are in both collections combined?",
+          "options": [
+            "8,110 books",
+            "8,010 books",
+            "7,110 books",
+            "8,100 books"
+          ],
+          "correctAnswer": "8,110 books",
+          "explanation": "Add 4,325 + 3,785: Ones = 5 + 5 = 10 (write 0, carry 1); Tens = 2 + 8 + 1 = 11 (write 1, carry 1); Hundreds = 3 + 7 + 1 = 11 (write 1, carry 1); Thousands = 4 + 3 + 1 = 8, giving 8,110 books.",
+          "commonMisconception": "Failing to carry across three consecutive columns (Ones, Tens, and Hundreds) and getting 7,110 or 8,010."
+        },
+        {
+          "id": "exp-g4-math-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U2-LO1",
+          "prompt": "For a school sports day in Mombasa, the committee budgeted KES 3,950 for trophies, KES 2,650 for drinking water, and KES 1,400 for first-aid supplies. What is the total budget?",
+          "options": [
+            "KES 8,000",
+            "KES 7,900",
+            "KES 7,000",
+            "KES 8,100"
+          ],
+          "correctAnswer": "KES 8,000",
+          "explanation": "Add 3,950 + 2,650 = 6,600, then add 6,600 + 1,400 = 8,000, giving a total budget of KES 8,000.",
+          "commonMisconception": "Adding only the thousands (3,000 + 2,000 + 1,000 = 6,000) and miscalculating the carried hundreds."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u4",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u4-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u4",
+      "subStrand": "Nutrition and Healthy Eating",
+      "learningOutcome": "Identify and categorize food items into countable and uncountable nouns in spoken and written contexts.",
+      "title": "Healthy Foods: Countable and Uncountable Nouns",
+      "introduction": "Eating a balanced diet every day keeps our bodies strong, alert in class, and free from illness. When we talk or write about meals at home and foods sold in Kenyan markets, English divides food names into countable and uncountable nouns. Learning which nouns we can count individually and which ones we measure helps us speak and write clearly about healthy eating.",
+      "explanation": "Countable food nouns name items we can count one by one, such as bananas, mangoes, eggs, carrots, tomatoes, and chapatis. They have both singular and plural forms (one egg, four eggs; a mango, six mangoes) and pair with words like a, an, many, and a few. Uncountable food nouns name liquids, grains, powders, or masses that we do not count individually, such as ugali, porridge, milk, water, rice, sugar, salt, and cooking oil. Uncountable nouns do not normally take a, an, or a plural -s ending, and they pair with quantifiers like much and a little. Both countable and uncountable nouns can use some (in positive statements and polite offers) and any (in questions and negatives). To count uncountable foods, we name their containers or units, such as two glasses of milk, a bowl of porridge, or a kilogram of beans.",
+      "workedExamples": [
+        {
+          "problem": "Sort the following shopping basket items into countable and uncountable food nouns: eggs, milk, mangoes, rice, tomatoes, cooking oil.",
+          "steps": [
+            "Test which items can be counted one by one with numbers and take -s or -es: eggs, mangoes, tomatoes.",
+            "Test which items are liquids or tiny grains measured by volume or weight rather than counted individually: milk, rice, cooking oil.",
+            "Match suitable quantifiers: 'a few eggs/mangoes/tomatoes' and 'a little milk/rice/cooking oil'."
+          ],
+          "answer": "Countable: eggs, mangoes, tomatoes. Uncountable: milk, rice, cooking oil."
+        },
+        {
+          "problem": "Choose the correct quantifier to complete each sentence: (a) Drink ____ water after running. (much / many) (b) Eat ____ oranges for vitamin C. (a few / a little)",
+          "steps": [
+            "Check the noun in (a): 'water' is uncountable, so it pairs with 'much' (or 'a lot of'), not 'many'.",
+            "Check the noun in (b): 'oranges' is a plural countable noun, so it pairs with 'a few', not 'a little'.",
+            "Read both sentences aloud to verify they sound natural and accurate."
+          ],
+          "answer": "(a) much; (b) a few"
+        }
+      ],
+      "kenyanContext": "In Kenyan homes and school feeding programmes, balanced meals combine energy-giving carbohydrates like ugali, rice, or chapati, body-building proteins like beans, eggs, or fish, and protective vitamins from sukuma wiki, mangoes, and pawpaws. Knowing countable and uncountable nouns helps learners write accurate shopping lists for local markets.",
+      "guidedPractice": {
+        "title": "Balanced Plate Sorting Activity",
+        "instructions": "With a partner, draw a two-column table labelled 'Countable Foods' and 'Uncountable Foods'. Place at least four Kenyan foods from your breakfast and lunch into each column, then write one sentence using 'many' or 'a few' and one sentence using 'much' or 'a little'.",
+        "expectedOutcome": "Learners correctly categorize items (e.g., eggs, bananas vs porridge, milk, ugali) and apply matching quantifiers in complete sentences."
+      },
+      "independentPractice": {
+        "title": "Healthy Market Shopping List",
+        "instructions": "Write a short paragraph of four sentences describing a healthy family dinner you would prepare. Include at least two countable food nouns with numbers or 'a few', and two uncountable food nouns with containers or 'a little'.",
+        "expectedOutcome": "Learners produce clear sentences such as 'We bought four carrots, a few tomatoes, a kilo of rice, and a bottle of cooking oil.'"
+      },
+      "keyTakeaways": [
+        "Countable food nouns (eggs, bananas, chapatis) have singular and plural forms and take 'many' or 'a few'.",
+        "Uncountable food nouns (milk, water, ugali, sugar, rice) have no plural '-s' form and take 'much' or 'a little'.",
+        "Use measuring units like 'a glass of water' or 'two packets of milk' to specify amounts for uncountable foods."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "Which of the following healthy food items is a countable noun?",
+          "options": [
+            "banana",
+            "milk",
+            "sugar",
+            "porridge"
+          ],
+          "correctAnswer": "banana",
+          "explanation": "'Banana' is countable because we can count individual bananas (one banana, three bananas). Milk, sugar, and porridge are uncountable.",
+          "commonMisconception": "Thinking that porridge or milk is countable because we drink them from cups or bowls."
+        },
+        {
+          "id": "exp-g4-eng-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "Which food noun in this list is uncountable?",
+          "options": [
+            "ugali",
+            "carrot",
+            "egg",
+            "orange"
+          ],
+          "correctAnswer": "ugali",
+          "explanation": "'Ugali' is a mass food noun without a standard plural '-s' form, whereas carrots, eggs, and oranges are countable.",
+          "commonMisconception": "Treating 'ugali' as countable because it is served as a lump or slice on a plate."
+        },
+        {
+          "id": "exp-g4-eng-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "True or False: Uncountable food nouns such as 'rice' and 'water' do not take an '-s' at the end to form plurals.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Uncountable nouns stay in one form—we say 'some rice' or 'two litres of water', never 'rices' or 'waters'.",
+          "commonMisconception": "Adding '-s' to grains or liquids like 'rices' or 'milks' when referring to a large quantity."
+        },
+        {
+          "id": "exp-g4-eng-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "Fill in the blank using either 'much' or 'many': Do not put too ____ salt in the sukuma wiki stew.",
+          "correctAnswer": "much",
+          "explanation": "'Salt' is an uncountable noun, so we use 'much' rather than 'many'.",
+          "commonMisconception": "Using 'many' with uncountable ingredients like salt or sugar."
+        },
+        {
+          "id": "exp-g4-eng-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "Write 'a few' or 'a little' to complete the healthy snack sentence: 'Please slice ____ mangoes for our fruit salad.'",
+          "correctAnswer": "a few",
+          "explanation": "'Mangoes' is a plural countable noun, so it takes 'a few' rather than 'a little'.",
+          "commonMisconception": "Using 'a little' before plural countable nouns instead of reserving it for uncountable nouns."
+        },
+        {
+          "id": "exp-g4-eng-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "Classify these Kenyan kitchen food items by linking each noun to its grammar rule or unit phrase.",
+          "matchingPairs": [
+            {
+              "left": "Eggs",
+              "right": "Countable noun (takes 'many')"
+            },
+            {
+              "left": "Porridge",
+              "right": "Uncountable noun (takes 'much')"
+            },
+            {
+              "left": "Cooking oil",
+              "right": "Measured in litres or bottles"
+            }
+          ],
+          "correctAnswer": "Eggs -> Countable noun (takes 'many'); Porridge -> Uncountable noun (takes 'much'); Cooking oil -> Measured in litres or bottles",
+          "explanation": "Eggs are countable and pair with 'many', porridge is uncountable and pairs with 'much', and cooking oil is a liquid measured in bottles or litres.",
+          "commonMisconception": "Confusing whether liquids and thick foods like porridge take 'many' or 'much'."
+        },
+        {
+          "id": "exp-g4-eng-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "Which sentence uses 'some' and 'any' accurately when talking about food in the kitchen?",
+          "options": [
+            "We have some fresh carrots, but we do not have any milk left.",
+            "We have any fresh carrots, but we do not have some milk left.",
+            "We have some fresh carrot, but we do not have many milk left.",
+            "We have a few milks, so we do not need any carrot."
+          ],
+          "correctAnswer": "We have some fresh carrots, but we do not have any milk left.",
+          "explanation": "'Some' is used in positive statements ('some fresh carrots'), while 'any' is used in negative statements ('do not have any milk').",
+          "commonMisconception": "Using 'any' in positive sentences or pairing 'many' with the uncountable noun 'milk'."
+        },
+        {
+          "id": "exp-g4-eng-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "Select the sentence that correctly counts an uncountable drink alongside a countable fruit.",
+          "options": [
+            "Mother bought two packets of milk and five ripe pawpaws.",
+            "Mother bought two milks and five ripe pawpaw.",
+            "Mother bought much packets of milk and a little pawpaws.",
+            "Mother bought a milk and five ripe pawpaws."
+          ],
+          "correctAnswer": "Mother bought two packets of milk and five ripe pawpaws.",
+          "explanation": "Using the container 'two packets of milk' makes the uncountable noun measurable, and 'five ripe pawpaws' properly pluralizes the countable fruit.",
+          "commonMisconception": "Writing 'two milks' or 'a milk' instead of naming the container such as packets, glasses, or litres."
+        },
+        {
+          "id": "exp-g4-eng-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "A classmate wrote: 'How many water should we drink after playing netball?' Which revision fixes the grammar error?",
+          "options": [
+            "How much water should we drink after playing netball?",
+            "How many waters should we drink after playing netball?",
+            "How a few water should we drink after playing netball?",
+            "How much waters should we drink after playing netball?"
+          ],
+          "correctAnswer": "How much water should we drink after playing netball?",
+          "explanation": "Because 'water' is uncountable, the question must use 'How much water' without adding '-s' to water.",
+          "commonMisconception": "Replacing 'much' with 'many' or adding '-s' to 'water' in questions about quantity."
+        },
+        {
+          "id": "exp-g4-eng-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U4-LO1",
+          "prompt": "During Health Club, your group plans a balanced lunch for Grade 4 learners. Which menu description uses countable and uncountable nouns accurately?",
+          "options": [
+            "Serve a bowl of brown rice, some steamed beans, a little avocado, and two boiled eggs.",
+            "Serve a bowl of brown rices, many steamed bean, a few avocado, and two boiled egg.",
+            "Serve much brown rice, a few steamed beans, many water, and two boiled eggs.",
+            "Serve a brown rice, a little boiled eggs, and three waters."
+          ],
+          "correctAnswer": "Serve a bowl of brown rice, some steamed beans, a little avocado, and two boiled eggs.",
+          "explanation": "'A bowl of brown rice', 'some steamed beans', 'a little avocado' (mass/uncountable portion), and 'two boiled eggs' (plural countable) all follow correct English noun rules.",
+          "commonMisconception": "Mixing up singular/plural endings on countable items like 'eggs' or applying 'many' to uncountable liquids like 'water'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u3",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u3-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u3",
+      "subStrand": "Shule Yetu",
+      "learningOutcome": "Kutambua na kutumia msamiati sahihi wa sehemu za shule (maabara, maktaba, uwanja wa michezo, afisi ya mwalimu mkuu) na vifaa vya darasani.",
+      "title": "Sehemu za Shule Yetu, Vifaa vya Darasani, na Ngeli",
+      "introduction": "Shule ni mahali muhimu ambapo tunajifunza masomo mbalimbali, tunacheza na wenzetu, na tunajenga tabia njema. Kila sehemu katika shule ina jina na kazi yake maalumu, na ndani ya darasa kuna vifaa vinavyotusaidia kusoma na kuandika. Katika somo hili, tutajifunza msamiati sahihi wa sehemu za shule, majina ya vifaa vya darasani, majukumu ya viongozi wa shule, na kanuni za umoja na wingi.",
+      "explanation": "Shule yetu ina sehemu mbalimbali zinazosaidia shughuli za masomo na uongozi. Maktaba ni chumba ambamo wanafunzi husoma kwa utulivu na kuazima vitabu. Maabara ni chumba maalumu ambapo majaribio ya Sayansi na Teknolojia hufanywa kwa usalama. Uwanja wa michezo ni eneo la nje linalotumika kwa mazoezi ya viungo, riadha, na michezo kama soka na netiboli. Afisi ya mwalimu mkuu ni chumba ambapo mwalimu mkuu hupokea wageni na kusimamia shughuli zote za shule pamoja na naibu wake na walimu wengine. Darasani mwetu mna vifaa kama dawati, kiti, meza, ubao, chaki, rula, kifutio, na kitabu. Tunapobadilisha majina ya vifaa hivi kutoka umoja kwenda wingi, tunazingatia ngeli zake: ngeli ya KI-VI hufanya 'kiti' kuwa 'viti', 'kitabu' kuwa 'vitabu', na 'kifutio' kuwa 'vifutio'; ngeli ya LI-YA hufanya 'dawati' kuwa 'madawati'; na ngeli ya I-ZI huacha 'kalamu', 'rula', 'chaki', na 'meza' zikiwa vilevile katika umoja na wingi.",
+      "workedExamples": [
+        {
+          "problem": "Mwanafunzi wa darasa la nne anataka kuazima hadithi ya Kiswahili kisha afanye jaribio la kuchuja maji machafu. Atakwenda katika sehemu zipi mbili za shule?",
+          "steps": [
+            "Tambua mahali pa kuazima vitabu: maktaba.",
+            "Tambua mahali pa kufanyia majaribio ya sayansi: maabara.",
+            "Tunga sentensi kamili: 'Atakwenda maktabani kuazima kitabu kisha ataingia maabarani kufanya jaribio.'"
+          ],
+          "answer": "Maktaba na maabara."
+        },
+        {
+          "problem": "Andika sentensi ifuatayo katika wingi: 'Kiti hiki kipya kiko karibu na dawati.'",
+          "steps": [
+            "Badilisha 'kiti' (KI-VI) kuwa 'viti', kivumishi 'hiki' kuwa 'hivi', na 'kipya' kuwa 'vipya'.",
+            "Badilisha kitenzi 'kiko' kuwa 'viko'.",
+            "Badilisha 'dawati' (LI-YA) kuwa 'madawati'."
+          ],
+          "answer": "Viti hivi vipya viko karibu na madawati."
+        }
+      ],
+      "kenyanContext": "Katika shule za msingi kote nchini Kenya, wanafunzi, walimu, na viranja hushirikiana kutunza mazingira ya shule kama maktaba, madarasa, na viwanja vya michezo. Kujua majina ya sehemu za shule na kutunza vifaa vya darasani huonyesha uwajibikaji na uzalendo kwa mali ya umma.",
+      "guidedPractice": {
+        "title": "Ziara ya Msamiati Shuleni",
+        "instructions": "Katika vikundi vya wanafunzi watatu, taja sehemu tano za shule yenu na ueleze kazi ya kila moja. Kisha chagueni vifaa vinne vya darasani (kwa mfano kitabu, dawati, kiti, rula) na mwandike umoja na wingi wake katika daftari.",
+        "expectedOutcome": "Wanafunzi wanahusisha kila sehemu ya shule na kazi yake na kuandika umoja na wingi wa vifaa kwa kuzingatia ngeli sahihi."
+      },
+      "independentPractice": {
+        "title": "Insha Fupi Kuhusu Shule Yetu",
+        "instructions": "Andika sentensi tano ukieleza shughuli unazofanya shuleni kila wiki. Hakikisha umetumia maneno 'maktaba', 'maabara', 'uwanja wa michezo', na angalau vifaa viwili vya darasani katika wingi.",
+        "expectedOutcome": "Mwanafunzi anaandika sentensi sahihi za Kiswahili akitumia msamiati wa sehemu za shule na upatanisho sahihi wa ngeli."
+      },
+      "keyTakeaways": [
+        "Maktaba ni chumba cha kusomea na kuazima vitabu, maabara ni chumba cha majaribio ya sayansi, na afisi ya mwalimu mkuu ni chumba cha usimamizi wa shule.",
+        "Katika wingi: kiti -> viti, kitabu -> vitabu (KI-VI); dawati -> madawati (LI-YA); kalamu na meza hazibadiliki (I-ZI).",
+        "Kila mwanafunzi ana jukumu la kutunza vifaa vya darasani na usafi wa sehemu zote za shule."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u3-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Ni sehemu ipi ya shule ambapo wanafunzi huazima na kusoma vitabu kwa utulivu?",
+          "options": [
+            "Maktaba",
+            "Maabara",
+            "Jikoni",
+            "Uwanja wa michezo"
+          ],
+          "correctAnswer": "Maktaba",
+          "explanation": "Maktaba ni chumba maalumu cha kuhifadhi, kusoma, na kuazima vitabu shuleni.",
+          "commonMisconception": "Kuchanganya neno 'maktaba' (library) na 'maabara' (laboratory)."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Chumba maalumu shuleni ambacho hutumika kufanyia majaribio ya Sayansi na Teknolojia huitwa nini?",
+          "options": [
+            "Maabara",
+            "Afisi ya mhasibu",
+            "Maktaba",
+            "Ukumbi wa kulia"
+          ],
+          "correctAnswer": "Maabara",
+          "explanation": "Maabara ni chumba chenye vifaa vya kufanyia uchunguzi na majaribio ya kisayansi.",
+          "commonMisconception": "Kudhani majaribio ya kisayansi hufanywa maktabani au katika ukumbi wa kulia."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Afisi ya mwalimu mkuu ni chumba ambapo mwalimu mkuu hupokea wageni na kusimamia shughuli za shule.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Afisi ya mwalimu mkuu ndipo shughuli za uongozi, kupanga ratiba, na kuwapokea wazazi au wageni hufanyika.",
+          "commonMisconception": "Kuchanganya afisi ya mwalimu mkuu na chumba cha wafanyakazi wa kawaida au darasa."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Jaza pengo kwa wingi wa neno 'dawati' (andika kwa herufi ndogo): Darasani mwetu mna ____ mapya ishirini.",
+          "correctAnswer": "madawati",
+          "explanation": "Nomino 'dawati' iko katika ngeli ya LI-YA, hivyo wingi wake ni 'madawati'.",
+          "commonMisconception": "Kuandika 'vidawati' au 'dawatis' badala ya 'madawati' katika wingi."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Andika wingi wa kifaa cha darasani 'kiti' kwa herufi ndogo.",
+          "correctAnswer": "viti",
+          "explanation": "Neno 'kiti' liko katika ngeli ya KI-VI; kiambishi 'ki-' hubadilika kuwa 'vi-' katika wingi, hivyo linakuwa 'viti'.",
+          "commonMisconception": "Kuandika 'makiti' kwa kufuata muundo wa ngeli ya LI-YA badala ya ngeli ya KI-VI."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Unganisha kila sehemu ya shule iliyotajwa hapa na shughuli kuu inayofanyika humo.",
+          "matchingPairs": [
+            {
+              "left": "Maktaba",
+              "right": "Kusoma na kuazima vitabu"
+            },
+            {
+              "left": "Maabara",
+              "right": "Kufanya majaribio ya sayansi"
+            },
+            {
+              "left": "Uwanja wa michezo",
+              "right": "Kufanya mazoezi na kucheza soka"
+            }
+          ],
+          "correctAnswer": "Maktaba -> Kusoma na kuazima vitabu; Maabara -> Kufanya majaribio ya sayansi; Uwanja wa michezo -> Kufanya mazoezi na kucheza soka",
+          "explanation": "Maktaba hutumika kusoma na kuazima vitabu, maabara hutumika kwa majaribio ya sayansi, na uwanja wa michezo ni kwa mazoezi na soka.",
+          "commonMisconception": "Kuchanganya kazi za maktaba na maabara kwa sababu majina yote mawili huanza na herufi 'ma-'."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Ni sentensi ipi iliyo na upatanisho sahihi wa wingi kwa vifaa vya darasani?",
+          "options": [
+            "Vifutio viwili vimewekwa juu ya meza.",
+            "Vifutio mbili zimewekwa juu ya meza.",
+            "Mafutio mawili yamewekwa juu ya meza.",
+            "Kifutio viwili vimewekwa juu ya meza."
+          ],
+          "correctAnswer": "Vifutio viwili vimewekwa juu ya meza.",
+          "explanation": "'Kifutio' kiko katika ngeli ya KI-VI, kwa hivyo wingi wake ni 'vifutio' na kivumishi na kitenzi huchukua 'vi-' ('viwili', 'vimewekwa').",
+          "commonMisconception": "Kutumia 'mbili zimewekwa' au kiambishi 'ma-' kwa nomino za ngeli ya KI-VI."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Chagua sentensi iliyoundwa kwa sarufi sahihi kuhusu utunzaji wa mali ya shule katika ngeli ya LI-YA.",
+          "options": [
+            "Madawati haya yanapaswa kutunzwa vyema na wanafunzi wote.",
+            "Madawati hizi zinapaswa kutunzwa vyema na wanafunzi wote.",
+            "Madawati hawa wanapaswa kutunzwa vyema na wanafunzi wote.",
+            "Dawati haya zinapaswa kutunzwa vyema na wanafunzi wote."
+          ],
+          "correctAnswer": "Madawati haya yanapaswa kutunzwa vyema na wanafunzi wote.",
+          "explanation": "'Madawati' ni wingi wa ngeli ya LI-YA, hivyo kiashiria sahihi ni 'haya' na kitenzi huchukua 'ya-' ('yanapaswa').",
+          "commonMisconception": "Kutumia 'hizi zinapaswa' (I-ZI) au 'hawa wanapaswa' (A-WA) kwa nomino za ngeli ya LI-YA."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Mwanafunzi mgeni wa darasa la nne anataka kuomba ruhusa ya kuandaa kikao cha michezo na pia kupima urefu wa miche ya mimea ya Sayansi. Atamwona nani na atatumia kifaa kipi mtawalia?",
+          "options": [
+            "Mwalimu mkuu afisini mwake; rula darasani au maabarani.",
+            "Mpishi jikoni; kifutio cha ubao maktabani.",
+            "Kiranja uwanjani; chaki ya rangi afisini.",
+            "Mlinzi langoni; kitabu cha hadithi darasani."
+          ],
+          "correctAnswer": "Mwalimu mkuu afisini mwake; rula darasani au maabarani.",
+          "explanation": "Idhini ya shughuli za shule hutolewa na mwalimu mkuu katika afisi yake, na urefu wa miche hupimwa kwa rula.",
+          "commonMisconception": "Kuchagua vifaa visivyo vya kupimia urefu kama kifutio au chaki, au kwenda kwa mpishi kuomba ruhusa ya shule."
+        },
+        {
+          "id": "exp-g4-kisw-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U3-LO1",
+          "prompt": "Wewe ni kiranja wa darasa la nne na umegundua kuwa wanafunzi wawili wanachora kwenye madawati mapya kwa kalamu na wanaacha chaki zikitapakaa sakafuni. Hatua ipi inaonyesha uongozi bora na utunzaji wa mali ya shule?",
+          "options": [
+            "Kuwaeleza kwa heshima umuhimu wa kutunza madawati safi, kuokota chaki, na kumjulisha mwalimu wa darasa.",
+            "Kuwapuuza kwa sababu madawati hayo ni mali ya shule wala si yako binafsi.",
+            "Kuchora picha kubwa zaidi juu ya michoro yao ili uonekane mchoraji hodari.",
+            "Kuficha viti na vifutio vyote darasani ili wenzako wasisome siku inayofuata."
+          ],
+          "correctAnswer": "Kuwaeleza kwa heshima umuhimu wa kutunza madawati safi, kuokota chaki, na kumjulisha mwalimu wa darasa.",
+          "explanation": "Uongozi bora shuleni unahusisha kushauri kwa heshima, kuhakikisha usafi wa darasa, na kulinda vifaa vya umma kwa manufaa ya wote.",
+          "commonMisconception": "Kufikiri mali ya umma shuleni haitaji uangalizi wa wanafunzi binafsi."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-u2",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-sci-u2-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "subStrandCode": "substrand-g4-sci-u2",
+      "subStrand": "Living Things: Animals",
+      "learningOutcome": "Classify vertebrates into five main groups (mammals, birds, reptiles, amphibians, fish) based on observable characteristics and body coverings.",
+      "title": "Classifying Vertebrates and Staying Safe Around Animals",
+      "introduction": "Kenya is famous around the world for its rich variety of animals, from cattle and goats on family farms to tilapia in Lake Victoria and crowned cranes in wetlands. Scientists group animals based on whether they have a backbone inside their bodies and what covers their skin. In this lesson, you will classify the five groups of vertebrates, compare them with invertebrates, and practise safety around stinging or biting animals.",
+      "explanation": "Animals are broadly divided into vertebrates (animals with a backbone) and invertebrates (animals without a backbone, such as bees, butterflies, spiders, earthworms, and snails). Vertebrates fall into five main groups with clear observable features. Mammals have bodies covered with hair or fur, breathe with lungs, give birth to live young (with very rare exceptions), and feed their young with milk—examples include cows, lions, elephants, and bats. Birds have bodies covered with feathers, possess beaks and wings, breathe with lungs, and lay hard-shelled eggs—examples include chickens, eagles, and weaverbirds. Reptiles have dry, scaly skin, breathe with lungs, and mostly lay leathery eggs on land—examples include chameleons, lizards, snakes, tortoises, and crocodiles. Amphibians have smooth, moist skin without scales, live both in water and on land, and lay jelly-like eggs in water—examples include frogs, toads, and salamanders. Fish live in water, have bodies covered with wet, overlapping scales, move with fins, and breathe through gills—examples include tilapia and Nile perch. When observing animals outdoors, keep a safe distance from stinging insects like bees or wasps and wear closed shoes in tall grass to stay safe from snakes and scorpions.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 4 science walk records four animals near a school pond: a frog, a tilapia, a weaverbird, and a snail. Identify which ones are vertebrates and place each vertebrate in its correct class.",
+          "steps": [
+            "Check for a backbone: the snail has a soft body with no backbone, so it is an invertebrate.",
+            "The frog has moist, smooth skin and lives both on land and in water -> Amphibian.",
+            "The tilapia has wet scales, fins, and gills -> Fish. The weaverbird has feathers and a beak -> Bird."
+          ],
+          "answer": "Vertebrates: frog (amphibian), tilapia (fish), weaverbird (bird). Invertebrate: snail."
+        },
+        {
+          "problem": "Why is a chameleon classified as a reptile whereas a frog is classified as an amphibian?",
+          "steps": [
+            "Examine their skin: a chameleon has dry, scaly skin, while a frog has smooth, moist skin without scales.",
+            "Examine their habitat and eggs: a chameleon lives on land and lays shelled/leathery eggs on land, while a frog needs water to lay jelly-like eggs and keep its skin moist.",
+            "Match each to its vertebrate class based on these features."
+          ],
+          "answer": "The chameleon has dry scaly skin (reptile), whereas the frog has smooth moist skin and breeds in water (amphibian)."
+        }
+      ],
+      "kenyanContext": "Whether herding livestock in Kajiado, fishing for tilapia in Kisumu, visiting Nairobi National Park, or studying insects in a school garden in Kakamega, Kenyan learners encounter all five vertebrate classes and many invertebrates. Careful observation and respect for wildlife habitats keep both people and animals safe.",
+      "guidedPractice": {
+        "title": "School Compound Animal Observation Chart",
+        "instructions": "Work in small groups to list five animals commonly seen around your home or school. Create a four-column table showing Animal Name, Backbone (Yes/No), Body Covering, and Animal Group. Include at least one mammal, one bird, one reptile, and one invertebrate.",
+        "expectedOutcome": "Learners accurately record body coverings (fur, feathers, dry scales, exoskeleton/shell) and assign each animal to the right group."
+      },
+      "independentPractice": {
+        "title": "Vertebrate Detective Cards",
+        "instructions": "Write short clues for three Kenyan vertebrates (for example, Nile crocodile, crested crane, and impala) describing their body covering, how they breathe, and how they reproduce, then swap with a friend to identify the vertebrate group.",
+        "expectedOutcome": "Learners correctly apply observable characteristics to distinguish mammals, birds, reptiles, amphibians, and fish."
+      },
+      "keyTakeaways": [
+        "Vertebrates have a backbone and are grouped into mammals, birds, reptiles, amphibians, and fish; invertebrates lack a backbone.",
+        "Body coverings help classify vertebrates: hair/fur (mammals), feathers (birds), dry scales (reptiles), moist smooth skin (amphibians), and wet scales (fish).",
+        "Always observe stinging or biting animals from a safe distance, wear closed shoes in tall grass, and never disturb nests or hives."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-sci-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "Which group of vertebrates has bodies covered with feathers?",
+          "options": [
+            "Birds",
+            "Mammals",
+            "Reptiles",
+            "Amphibians"
+          ],
+          "correctAnswer": "Birds",
+          "explanation": "Birds are the only vertebrates whose bodies are covered with feathers.",
+          "commonMisconception": "Thinking bats belong to birds because they fly, even though bats have fur instead of feathers."
+        },
+        {
+          "id": "exp-g4-sci-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "A tilapia swimming in Lake Victoria breathes oxygen dissolved in water using which organ?",
+          "options": [
+            "Gills",
+            "Lungs",
+            "Moist skin",
+            "Trachea"
+          ],
+          "correctAnswer": "Gills",
+          "explanation": "Fish such as tilapia use gills to absorb oxygen from water.",
+          "commonMisconception": "Confusing fish gills with the lungs used by mammals, birds, and reptiles."
+        },
+        {
+          "id": "exp-g4-sci-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "True or False: Every animal classified as a vertebrate has an internal backbone.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Having a backbone (vertebral column) is the defining characteristic of all vertebrates.",
+          "commonMisconception": "Assuming snails or crabs are vertebrates because they have hard outer shells."
+        },
+        {
+          "id": "exp-g4-sci-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "Fill in the blank with one plural word in lowercase: Frogs and toads belong to the vertebrate group called ____ because they live both in water and on land.",
+          "correctAnswer": "amphibians",
+          "explanation": "Amphibians live part of their lives in water and part on land, and they have smooth, moist skin without scales.",
+          "commonMisconception": "Grouping frogs with reptiles because both are cold-blooded and lay eggs."
+        },
+        {
+          "id": "exp-g4-sci-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "Name the vertebrate class that includes the chameleon, Nile crocodile, and tortoise (write one plural word in lowercase).",
+          "correctAnswer": "reptiles",
+          "explanation": "Chameleons, crocodiles, and tortoises have dry, scaly skin and breathe with lungs, which places them in the class of reptiles.",
+          "commonMisconception": "Classifying crocodiles as amphibians simply because they spend time in rivers."
+        },
+        {
+          "id": "exp-g4-sci-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "Link each Kenyan wild animal species below to its observable body covering.",
+          "matchingPairs": [
+            {
+              "left": "Impala",
+              "right": "Hair and fur"
+            },
+            {
+              "left": "Crowned crane",
+              "right": "Feathers"
+            },
+            {
+              "left": "Nile crocodile",
+              "right": "Dry scales"
+            }
+          ],
+          "correctAnswer": "Impala -> Hair and fur; Crowned crane -> Feathers; Nile crocodile -> Dry scales",
+          "explanation": "An impala is a mammal (hair/fur), a crowned crane is a bird (feathers), and a Nile crocodile is a reptile (dry scales).",
+          "commonMisconception": "Confusing the dry scales of reptiles with the wet, slimy scales of fish."
+        },
+        {
+          "id": "exp-g4-sci-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "At dusk, Wanjiku spots a bat flying near a mango tree. Why do scientists classify a bat as a mammal instead of a bird?",
+          "options": [
+            "It has fur on its body, gives birth to live young, and feeds them with milk.",
+            "It has feathers on its wings and lays hard-shelled eggs in nests.",
+            "It has dry scaly skin and sleeps during the day.",
+            "It breathes through gills when resting near water."
+          ],
+          "correctAnswer": "It has fur on its body, gives birth to live young, and feeds them with milk.",
+          "explanation": "Bats have hair/fur, give birth to live young, and produce milk for their babies—all key traits of mammals rather than birds.",
+          "commonMisconception": "Classifying any animal with wings that flies as a bird."
+        },
+        {
+          "id": "exp-g4-sci-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "During a nature study, a learner compares a toad and a gecko. Which statement accurately states one difference between them?",
+          "options": [
+            "The toad has moist smooth skin without scales, whereas the gecko has dry scaly skin.",
+            "The toad has feathers on its back, whereas the gecko has wet overlapping scales.",
+            "The toad has no backbone, whereas the gecko is a vertebrate.",
+            "The toad breathes with lungs only, whereas the gecko breathes with gills."
+          ],
+          "correctAnswer": "The toad has moist smooth skin without scales, whereas the gecko has dry scaly skin.",
+          "explanation": "A toad is an amphibian with smooth, moist skin, while a gecko is a reptile covered in dry scales.",
+          "commonMisconception": "Thinking both amphibians and reptiles have dry scaly skin because they look somewhat similar in shape."
+        },
+        {
+          "id": "exp-g4-sci-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "A Grade 4 class recorded five organisms around the school farm: earthworm, goat, mudfish, spider, and weaverbird. Which group lists ONLY the vertebrates?",
+          "options": [
+            "Goat, mudfish, and weaverbird",
+            "Earthworm, spider, and goat",
+            "Mudfish, spider, and weaverbird",
+            "Earthworm, mudfish, and weaverbird"
+          ],
+          "correctAnswer": "Goat, mudfish, and weaverbird",
+          "explanation": "The goat (mammal), mudfish (fish), and weaverbird (bird) have backbones, whereas the earthworm and spider are invertebrates.",
+          "commonMisconception": "Assuming spiders or earthworms have backbones because they move quickly."
+        },
+        {
+          "id": "exp-g4-sci-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U2-LO1",
+          "prompt": "While walking along a bushy path near a beehive during a field trip, a learner notices a bee swarm and tall grass ahead. What is the safest scientific practice to follow?",
+          "options": [
+            "Wear closed shoes, walk quietly past from a safe distance, never poke the hive, and alert the teacher.",
+            "Throw stones at the beehive to see how fast the bees fly away.",
+            "Walk barefoot through the tall grass so snakes cannot hear footsteps.",
+            "Pick up unknown insects with bare hands to check if they have stingers."
+          ],
+          "correctAnswer": "Wear closed shoes, walk quietly past from a safe distance, never poke the hive, and alert the teacher.",
+          "explanation": "Keeping a safe distance from hives, wearing protective footwear, and informing a teacher prevents painful stings and snakebites.",
+          "commonMisconception": "Trying to touch or disturb wild hives and hidden animals out of curiosity."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u4",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u4-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "People, Population and Culture",
+      "subStrandCode": "substrand-g4-soc-u4",
+      "subStrand": "Historic Origins & Communities of Kenya",
+      "learningOutcome": "Group Kenyan communities into the three primary language groups: Bantus, Nilotes, and Cushites.",
+      "title": "Kenyan Communities and Language Groups",
+      "introduction": "Kenya is home to many vibrant communities whose languages, foods, songs, and traditions enrich our country. Historians and linguists group most Kenyan communities into three major language families—Bantus, Nilotes, and Cushites—based on shared root words and historic migration paths. Understanding where our communities came from helps us appreciate our shared heritage and build national unity.",
+      "explanation": "The three primary language groups in Kenya are Bantus, Nilotes, and Cushites. Bantus form the largest language group and migrated mainly from the Congo Basin and Cameroon region into Kenya over centuries; they include Western Bantus (Abaluhya, Abagusii, Abakuria, Abasuba), Central Bantus (Agikuyu, Ameru, Aembu, Akamba, Mbeere), and Coastal Bantus (Mijikenda, Swahili, Taita, Pokomo, Taveta). Nilotes migrated southward from the Nile Valley in South Sudan and are grouped into River-Lake Nilotes (Luo), Highland Nilotes (the Kalenjin communities such as Nandi, Kipsigis, Tugen, Keiyo, Marakwet, Pokot, and Sabaot), and Plain Nilotes (Maasai, Turkana, Samburu, Iteso, and Ilchamus). Cushites migrated from the Horn of Africa (Ethiopia and Somalia) and include communities such as the Somali, Borana, Rendille, Gabra, Orma, Burji, and Dahalo. Communities migrated in search of fertile land for farming, pasture and water for livestock, safety from drought or conflict, and room for growing populations. Today, people from all language groups live, study, and trade together across all 47 counties, celebrating unity in diversity.",
+      "workedExamples": [
+        {
+          "problem": "Sort the following six Kenyan communities into the three main language groups: Akamba, Turkana, Somali, Luo, Mijikenda, Rendille.",
+          "steps": [
+            "Identify the Bantus (Central and Coastal): Akamba and Mijikenda.",
+            "Identify the Nilotes (River-Lake and Plain): Luo and Turkana.",
+            "Identify the Cushites (migrated from the Horn of Africa): Somali and Rendille."
+          ],
+          "answer": "Bantus: Akamba, Mijikenda; Nilotes: Luo, Turkana; Cushites: Somali, Rendille."
+        },
+        {
+          "problem": "State two historic reasons why different communities migrated into present-day Kenya.",
+          "steps": [
+            "Consider farming communities (like Bantus): they moved to find fertile soil and reliable rainfall for crops.",
+            "Consider pastoralist communities (like Plain Nilotes and Cushites): they moved in search of fresh pasture and water for cattle, goats, and camels, or to escape drought and conflicts."
+          ],
+          "answer": "Search for fertile farming land and search for water and pasture for livestock (as well as escaping drought or conflicts)."
+        }
+      ],
+      "kenyanContext": "Across Kenya's 47 counties, towns such as Nairobi, Mombasa, Nakuru, Eldoret, and Kisumu bring together citizens from Bantu, Nilotic, and Cushitic backgrounds. During Madaraka Day, Mashujaa Day, and school cultural festivals, learners share traditional dances, dishes, and greetings from different communities as one united nation.",
+      "guidedPractice": {
+        "title": "Three Language Groups Classroom Map",
+        "instructions": "Work in a group of three. Draw three large circles labelled Bantus, Nilotes, and Cushites. Place at least four Kenyan communities inside each circle, and write one region of origin (Congo Basin, Nile Valley, or Horn of Africa) beside each circle.",
+        "expectedOutcome": "Learners correctly categorize communities into Bantus, Nilotes, and Cushites and link each group to its historic area of origin."
+      },
+      "independentPractice": {
+        "title": "Heritage and Unity Reflection",
+        "instructions": "Write three sentences explaining: (1) which three primary language groups live in Kenya, (2) two reasons why communities migrated in the past, and (3) one way learners show unity in diversity at school.",
+        "expectedOutcome": "Learners demonstrate accurate knowledge of Kenya's language families, migration reasons, and peaceful coexistence."
+      },
+      "keyTakeaways": [
+        "Kenya's three primary language groups are Bantus (from the Congo Basin), Nilotes (from the Nile Valley), and Cushites (from the Horn of Africa).",
+        "Nilotes are divided into River-Lake (Luo), Highland (Kalenjin), and Plain Nilotes (Maasai, Turkana, Samburu, Iteso, Ilchamus).",
+        "Communities migrated for fertile land, pasture and water, population growth, and safety, and today live together in unity across all 47 counties."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "Which of the following is one of the three primary language groups of Kenyan communities?",
+          "options": [
+            "Bantus",
+            "Europeans",
+            "Polynesians",
+            "Australians"
+          ],
+          "correctAnswer": "Bantus",
+          "explanation": "The three primary language groups in Kenya are Bantus, Nilotes, and Cushites.",
+          "commonMisconception": "Confusing global continental names with Kenya's traditional African language families."
+        },
+        {
+          "id": "exp-g4-soc-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "Which Kenyan community belongs to the Cushitic language group?",
+          "options": [
+            "Borana",
+            "Agikuyu",
+            "Luo",
+            "Kipsigis"
+          ],
+          "correctAnswer": "Borana",
+          "explanation": "The Borana (along with Somali, Rendille, Gabra, and Orma) belong to the Cushitic language group.",
+          "commonMisconception": "Grouping all pastoralist communities together as Nilotes instead of distinguishing Cushites like the Borana and Somali."
+        },
+        {
+          "id": "exp-g4-soc-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "True or False: The Luo, Kalenjin, and Maasai communities all belong to the Nilotic language group in Kenya.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Luo are River-Lake Nilotes, Kalenjin are Highland Nilotes, and Maasai are Plain Nilotes.",
+          "commonMisconception": "Thinking that because the three sub-groups live in different parts of Kenya, they belong to different language families."
+        },
+        {
+          "id": "exp-g4-soc-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "Fill in the blank with one capitalized plural word: The Agikuyu, Akamba, Abaluhya, and Mijikenda belong to the ____ language group.",
+          "correctAnswer": "Bantus",
+          "explanation": "The Agikuyu, Akamba, Abaluhya, and Mijikenda all share Bantu root languages and belong to the Bantus.",
+          "commonMisconception": "Writing 'Nilotes' or naming a single county instead of the Bantu language group."
+        },
+        {
+          "id": "exp-g4-soc-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "Write the two-word sub-group name (in Title Case) for the Nilotic communities that include the Maasai, Turkana, and Samburu.",
+          "correctAnswer": "Plain Nilotes",
+          "explanation": "The Maasai, Turkana, Samburu, Iteso, and Ilchamus form the Plain Nilotes sub-group.",
+          "commonMisconception": "Confusing Plain Nilotes with Highland Nilotes (Kalenjin) or River-Lake Nilotes (Luo)."
+        },
+        {
+          "id": "exp-g4-soc-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "Pair these historic Kenyan communities with the primary language family to which each belongs.",
+          "matchingPairs": [
+            {
+              "left": "Abagusii",
+              "right": "Bantus"
+            },
+            {
+              "left": "Kalenjin",
+              "right": "Nilotes"
+            },
+            {
+              "left": "Rendille",
+              "right": "Cushites"
+            }
+          ],
+          "correctAnswer": "Abagusii -> Bantus; Kalenjin -> Nilotes; Rendille -> Cushites",
+          "explanation": "The Abagusii are Western Bantus, the Kalenjin are Highland Nilotes, and the Rendille are Eastern Cushites.",
+          "commonMisconception": "Misplacing Highland Nilotes (Kalenjin) into Bantus or placing Rendille into Nilotes."
+        },
+        {
+          "id": "exp-g4-soc-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "What was a major economic reason why pastoralist Nilotic and Cushitic communities migrated into new areas of Kenya?",
+          "options": [
+            "To search for fresh pasture and water for their livestock during dry seasons",
+            "To build modern paved highways and railway stations",
+            "To avoid growing any crops near lakes and rivers",
+            "To search for deep-sea fishing harbours along the Atlantic Ocean"
+          ],
+          "correctAnswer": "To search for fresh pasture and water for their livestock during dry seasons",
+          "explanation": "Pastoralist communities depended on cattle, goats, sheep, and camels, so they migrated to find reliable grazing land and water.",
+          "commonMisconception": "Thinking early migrations were driven by modern transport infrastructure rather than basic needs like water, pasture, and fertile soil."
+        },
+        {
+          "id": "exp-g4-soc-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "A Grade 4 quiz lists four communities: Ameru, Pokomo, Taita, and Luo. Which community is the odd one out by language group, and why?",
+          "options": [
+            "Luo, because they are River-Lake Nilotes while Ameru, Pokomo, and Taita are Bantus.",
+            "Pokomo, because they are Cushites while the other three are Highland Nilotes.",
+            "Taita, because they are Plain Nilotes while the other three are Bantus.",
+            "Ameru, because they are Cushites while the other three are River-Lake Nilotes."
+          ],
+          "correctAnswer": "Luo, because they are River-Lake Nilotes while Ameru, Pokomo, and Taita are Bantus.",
+          "explanation": "Ameru (Central Bantus), Pokomo, and Taita (Coastal Bantus) belong to the Bantu group, whereas the Luo belong to the Nilotes.",
+          "commonMisconception": "Assuming coastal communities like Pokomo and Taita belong to a different language group from Central Bantus like the Ameru."
+        },
+        {
+          "id": "exp-g4-soc-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "Which pairing accurately links Kenya's three major language groups to their historic regions of origin?",
+          "options": [
+            "Bantus from the Congo Basin; Nilotes from the Nile Valley; Cushites from the Horn of Africa",
+            "Bantus from the Horn of Africa; Nilotes from the Congo Basin; Cushites from Southern Africa",
+            "Bantus from the Nile Valley; Nilotes from West Africa; Cushites from Madagascar",
+            "Bantus from Europe; Nilotes from Asia; Cushites from the Congo Basin"
+          ],
+          "correctAnswer": "Bantus from the Congo Basin; Nilotes from the Nile Valley; Cushites from the Horn of Africa",
+          "explanation": "Historical migration studies trace Bantus from the Congo Basin/Cameroon, Nilotes from the Nile Valley in South Sudan, and Cushites from the Horn of Africa.",
+          "commonMisconception": "Swapping the origin regions of the Bantus (Congo Basin) and the Cushites (Horn of Africa)."
+        },
+        {
+          "id": "exp-g4-soc-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U4-LO1",
+          "prompt": "During Cultural Day at a primary school in Nakuru, learners from Bantu, Nilotic, and Cushitic backgrounds prepare songs and traditional dishes. Which action best promotes national cohesion and unity in diversity?",
+          "options": [
+            "Listening respectfully to every presentation, sampling one another's dishes, and celebrating what all Kenyans share.",
+            "Allowing only the largest community in the class to perform while others stay quiet.",
+            "Mocking unfamiliar traditional clothes and languages during the assembly.",
+            "Refusing to sit with classmates who come from a different county."
+          ],
+          "correctAnswer": "Listening respectfully to every presentation, sampling one another's dishes, and celebrating what all Kenyans share.",
+          "explanation": "Respecting and appreciating every community's culture builds empathy, harmony, and national cohesion across Kenya.",
+          "commonMisconception": "Believing that celebrating one's own culture means excluding or looking down on other Kenyan communities."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1146 @@
+{
+  "batchId": "batch-23-grade5-wave5-backfilled",
+  "batchTitle": "Batch 23: Grade 5 Wave 5 Core & Expansion Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T06:46:42.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u4",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u4-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers and Operations",
+      "subStrandCode": "substrand-g5-math-u4",
+      "subStrand": "Divisibility Tests, Factors, Multiples, GCD & LCM",
+      "learningOutcome": "Apply divisibility tests for 2, 3, 4, 5, 6, 9, and 10 to classify numbers.",
+      "title": "Divisibility Tests, Factors, Multiples, GCD and LCM",
+      "introduction": "When a school headteacher divides learners into equal sports teams, or two county buses leave a terminus at different intervals and later meet again at the same minute, factors and multiples are at work. In this lesson, you will use divisibility tests for 2, 3, 4, 5, 6, 9, and 10 to check numbers quickly, distinguish prime and composite numbers, build factor trees, and calculate the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) to solve everyday Kenyan problems.",
+      "explanation": "Divisibility tests tell us whether one whole number divides another without leaving a remainder. A number is divisible by 2 if its last digit is even (0, 2, 4, 6, or 8); by 5 if it ends in 0 or 5; and by 10 if it ends in 0. A number is divisible by 3 if the sum of its digits is a multiple of 3, and by 9 if the sum of its digits is a multiple of 9. A number is divisible by 4 if the number formed by its last two digits is divisible by 4, and by 6 if it passes both the test for 2 and the test for 3. Whole numbers greater than 1 with exactly two factors (1 and themselves), such as 2, 3, 5, 7, and 11, are prime numbers; numbers with more than two factors are composite numbers. Using a factor tree breaks any composite number into prime factors. To find the Greatest Common Divisor (GCD), also called HCF, list the common factors (or multiply the shared prime factors) of two numbers and pick the largest one—useful when sharing items into the largest possible equal groups. To find the Least Common Multiple (LCM), list multiples of each number (or multiply the highest powers of all prime factors) and identify the smallest nonzero multiple they share—ideal for finding when repeating events coincide.",
+      "workedExamples": [
+        {
+          "problem": "Find the Greatest Common Divisor (GCD) of 24 and 36 to share 24 exercise books and 36 pencils equally among the greatest possible number of learners.",
+          "steps": [
+            "List all factors of 24: 1, 2, 3, 4, 6, 8, 12, 24.",
+            "List all factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.",
+            "Identify the common factors: 1, 2, 3, 4, 6, 12.",
+            "Select the greatest common factor: 12. So 12 learners can each receive 2 books and 3 pencils."
+          ],
+          "answer": "12 learners"
+        },
+        {
+          "problem": "Two matatus depart a stage at 7:00 a.m. Route A departs every 8 minutes and Route B departs every 10 minutes. At what time will both routes next depart together?",
+          "steps": [
+            "List the multiples of 8: 8, 16, 24, 32, 40, 48, ...",
+            "List the multiples of 10: 10, 20, 30, 40, 50, ...",
+            "Find the Least Common Multiple (LCM) of 8 and 10, which is 40 minutes.",
+            "Add 40 minutes to 7:00 a.m. to get 7:40 a.m."
+          ],
+          "answer": "7:40 a.m."
+        }
+      ],
+      "kenyanContext": "Across Kenya, divisibility rules, GCD, and LCM help market traders pack mangoes into equal cartons without leftovers, help church and school bells synchronize schedules, help farmers in Eldoret and Kirinyaga plan irrigation and weeding cycles, and help matatu stages coordinate departure timetables.",
+      "guidedPractice": {
+        "title": "Factor Tree & Divisibility Sorting Lab",
+        "instructions": "Work in pairs with number cards 18, 24, 27, 36, 134, and 145. First apply divisibility tests for 2, 3, 5, and 10 to sort each card. Next draw factor trees for 18 and 24, and circle their shared prime factors to compute GCD(18, 24).",
+        "expectedOutcome": "Learners correctly identify 145 as divisible by 5, 134 and 18/24/36 as divisible by 2, and calculate GCD(18, 24) = 6."
+      },
+      "independentPractice": {
+        "title": "GCD Sharing & LCM Timetable Challenge",
+        "instructions": "Solve independently: (a) Test whether 252 is divisible by 2, 3, 4, 6, and 9; (b) Find LCM(8, 12); (c) Find GCD(27, 36); and (d) Calculate when two bells ringing every 10 minutes and 15 minutes will ring together again.",
+        "expectedOutcome": "Learners verify 252 passes all five tests (digit sum 9, even, last two digits 52 divisible by 4), compute LCM(8, 12) = 24, GCD(27, 36) = 9, and find 30 minutes."
+      },
+      "keyTakeaways": [
+        "Divisibility tests let you check factors of 2, 3, 4, 5, 6, 9, and 10 without long division: check ending digits for 2, 4, 5, 10 and digit sums for 3 and 9.",
+        "The Greatest Common Divisor (GCD) is the largest factor shared by two or more numbers and solves equal-sharing problems.",
+        "The Least Common Multiple (LCM) is the smallest nonzero multiple shared by two or more numbers and solves problems about synchronizing repeating cycles."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:42.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "Which of the following whole numbers is divisible by 5?",
+          "options": [
+            "123",
+            "134",
+            "145",
+            "152"
+          ],
+          "correctAnswer": "145",
+          "explanation": "A whole number is divisible by 5 if its last digit is 0 or 5. Only 145 ends in 5.",
+          "commonMisconception": "Checking the first or middle digit (such as the 5 in 152) instead of checking the ones digit at the end."
+        },
+        {
+          "id": "exp-g5-math-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "What is the Greatest Common Divisor (GCD) of 18 and 24?",
+          "options": [
+            "6",
+            "3",
+            "9",
+            "12"
+          ],
+          "correctAnswer": "6",
+          "explanation": "The factors of 18 are 1, 2, 3, 6, 9, 18, and the factors of 24 are 1, 2, 3, 4, 6, 8, 12, 24. The greatest factor common to both is 6.",
+          "commonMisconception": "Picking a smaller common factor like 3, or choosing 12 which divides 24 but not 18."
+        },
+        {
+          "id": "exp-g5-math-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "True or False: Every whole number that ends in the digit 3, such as 13 and 23, is divisible by 3.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "The divisibility test for 3 checks whether the sum of the digits is a multiple of 3, not the last digit. For 13, 1 + 3 = 4, which is not divisible by 3.",
+          "commonMisconception": "Confusing the divisibility test for 3 with the ending-digit tests used for 2, 5, and 10."
+        },
+        {
+          "id": "exp-g5-math-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "Fill in the blank: The Least Common Multiple (LCM) of 8 and 12 is ____.",
+          "correctAnswer": "24",
+          "explanation": "Multiples of 8 are 8, 16, 24, 32... and multiples of 12 are 12, 24, 36... The smallest shared multiple is 24.",
+          "commonMisconception": "Multiplying 8 × 12 = 96 without noticing the smaller common multiple 24, or confusing GCD (4) with LCM."
+        },
+        {
+          "id": "exp-g5-math-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "Calculate the Greatest Common Divisor (GCD) of 27 and 36.",
+          "correctAnswer": "9",
+          "explanation": "Factors of 27 are 1, 3, 9, 27, and factors of 36 are 1, 2, 3, 4, 6, 9, 12, 18, 36. Their greatest common divisor is 9.",
+          "commonMisconception": "Stopping at 3 instead of continuing to find the largest shared factor, 9."
+        },
+        {
+          "id": "exp-g5-math-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "Pair each divisibility rule (Divisible by 2, Divisible by 3, Divisible by 10) with the exact number-checking condition it uses.",
+          "matchingPairs": [
+            {
+              "left": "Divisible by 2",
+              "right": "Even last digit"
+            },
+            {
+              "left": "Divisible by 3",
+              "right": "Digit sum multiple of 3"
+            },
+            {
+              "left": "Divisible by 10",
+              "right": "Last digit 0"
+            }
+          ],
+          "correctAnswer": "Divisible by 2 -> Even last digit; Divisible by 3 -> Digit sum multiple of 3; Divisible by 10 -> Last digit 0",
+          "explanation": "Numbers divisible by 2 end in an even digit (0, 2, 4, 6, 8); numbers divisible by 3 have digits whose sum is a multiple of 3; numbers divisible by 10 end in 0.",
+          "commonMisconception": "Mixing up the digit-sum test for 3 with last-digit rules for 2 and 10."
+        },
+        {
+          "id": "exp-g5-math-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "At a busy junction in Mombasa, a pedestrian signal beeps every 10 minutes and a ferry warning bell chimes every 15 minutes. If both sound together at noon, after how many minutes will they next sound together?",
+          "options": [
+            "30 minutes",
+            "25 minutes",
+            "15 minutes",
+            "45 minutes"
+          ],
+          "correctAnswer": "30 minutes",
+          "explanation": "Find LCM(10, 15): multiples of 10 are 10, 20, 30... and multiples of 15 are 15, 30, 45... The smallest common multiple is 30 minutes.",
+          "commonMisconception": "Adding 10 + 15 = 25 minutes instead of finding the Least Common Multiple."
+        },
+        {
+          "id": "exp-g5-math-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "A Grade 5 teacher in Kisii has 24 mathematical sets and 36 rulers to share equally among learners in a club so that no item remains and the largest possible number of learners receives items. How many learners will receive them?",
+          "options": [
+            "12 learners",
+            "6 learners",
+            "18 learners",
+            "24 learners"
+          ],
+          "correctAnswer": "12 learners",
+          "explanation": "Sharing two quantities equally among the largest possible group requires the GCD(24, 36). Since 24 = 2 × 12 and 36 = 3 × 12, the GCD is 12 learners.",
+          "commonMisconception": "Choosing a smaller common divisor like 6 learners, or trying to compute the LCM instead of the GCD."
+        },
+        {
+          "id": "exp-g5-math-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "Two irrigation pumps on a Mwea rice farm start operating together at 7:00 a.m. Pump X cycles every 8 minutes and Pump Y cycles every 10 minutes. At what time will both pumps next cycle together?",
+          "options": [
+            "7:40 a.m.",
+            "7:18 a.m.",
+            "7:20 a.m.",
+            "8:20 a.m."
+          ],
+          "correctAnswer": "7:40 a.m.",
+          "explanation": "Find LCM(8, 10): multiples of 8 are 8, 16, 24, 32, 40 and multiples of 10 are 10, 20, 30, 40. Adding 40 minutes to 7:00 a.m. gives 7:40 a.m.",
+          "commonMisconception": "Adding 8 + 10 = 18 minutes (7:18 a.m.) or multiplying 8 × 10 = 80 minutes (8:20 a.m.) instead of finding the LCM."
+        },
+        {
+          "id": "exp-g5-math-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U4-LO1",
+          "prompt": "In a school vegetable garden in Nyeri, Wanjiku waters the sukuma wiki bed every 6 days and applies organic compost tea every 9 days. If she does both tasks today, after how many days will she next perform both tasks on the same day?",
+          "options": [
+            "18 days",
+            "15 days",
+            "12 days",
+            "54 days"
+          ],
+          "correctAnswer": "18 days",
+          "explanation": "Multiples of 6 are 6, 12, 18, 24... and multiples of 9 are 9, 18, 27... The LCM of 6 and 9 is 18 days.",
+          "commonMisconception": "Multiplying 6 × 9 = 54 days or adding 6 + 9 = 15 days instead of taking the Least Common Multiple."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u4",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u4-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g5-eng-u4",
+      "subStrand": "Food, Balanced Diet and Culinary Arts",
+      "learningOutcome": "Use regular and irregular past tense verbs correctly when describing past events and cooking procedures.",
+      "title": "Past Tense Storytelling, Culinary Vocabulary, and Balanced Diets",
+      "introduction": "Sharing recipes and stories about family meals brings people together across every Kenyan home. To describe how a meal was prepared yesterday or during last weekend's harvest celebration, speakers rely on accurate regular and irregular past tense verbs, time conjunctions, and clear culinary words. In this lesson, you will use simple past and past continuous verbs accurately while exploring indigenous Kenyan foods, balanced nutrition, and kitchen hygiene.",
+      "explanation": "When recounting finished cooking steps or past events, use the simple past tense. Regular verbs form the simple past by adding '-ed' or '-d' (for example, 'washed', 'chopped', 'boiled', 'simmered', 'baked'). Irregular verbs change their spelling completely rather than taking '-ed' (such as 'ate', 'drank', 'cut', 'bought', 'made', 'ground', 'kneaded'). Never add '-ed' to an irregular verb (say 'cut', not 'cutted'). When describing an action that was already in progress in the past, use the past continuous tense ('was' or 'were' + verb ending in '-ing'), such as 'Grandmother was stirring the uji'. We connect simultaneous or interrupted past cooking actions with time conjunctions like 'while' and 'when': use 'while' for two ongoing actions ('While Father was roasting maize, Mother was slicing mangoes') and 'when' for a shorter action interrupting an ongoing one ('Amina was washing the sukuma wiki when the timer rang'). Combining precise culinary verbs like 'peel', 'grate', 'steam', and 'sauté' with balanced-diet vocabulary (carbohydrates, proteins, vitamins, minerals) lets you write clear, mouth-watering recipes.",
+      "workedExamples": [
+        {
+          "problem": "Rewrite these recipe notes into correct simple past tense sentences: 'Yesterday, Kamau (buy) fresh arrowroots, (wash) them cleanly, and (boil) them in salted water before he (eat) breakfast.'",
+          "steps": [
+            "Check each verb to see if it is irregular or regular.",
+            "'buy' is irregular -> past tense 'bought'.",
+            "'wash' and 'boil' are regular -> add '-ed' to form 'washed' and 'boiled'.",
+            "'eat' is irregular -> past tense 'ate'.",
+            "Full sentence: 'Yesterday, Kamau bought fresh arrowroots, washed them cleanly, and boiled them in salted water before he ate breakfast.'"
+          ],
+          "answer": "bought, washed, boiled, ate"
+        },
+        {
+          "problem": "Combine these two ideas using 'while' or 'when' and the right past tenses: Ongoing action — 'Zainab / steam / matoke'. Sudden event — 'the power / go / off'.",
+          "steps": [
+            "Put the ongoing background action in the past continuous tense: 'Zainab was steaming matoke'.",
+            "Put the sudden interrupting event in the simple past tense: 'the power went off'.",
+            "Join them with the time conjunction 'when': 'Zainab was steaming matoke when the power went off.'"
+          ],
+          "answer": "Zainab was steaming matoke when the power went off."
+        }
+      ],
+      "kenyanContext": "Kenyan kitchens celebrate nutritious indigenous meals such as githeri, ugali with managu or terere, mukimo, matoke, coastal biryani, and sorghum uji. Reading recipes and describing food hygiene practices—like washing hands before handling ingredients and covering cooked food—connects English grammar directly to healthy daily living.",
+      "guidedPractice": {
+        "title": "Kitchen Chronology & Balanced Plate Swap",
+        "instructions": "Work with a partner. One learner lists four actions used to prepare a balanced Kenyan lunch (including carbohydrates, protein, and vegetables) using regular and irregular past verbs; the partner joins two steps using 'while' or 'when' in past continuous tense.",
+        "expectedOutcome": "Learners correctly form sentences such as 'We cooked brown ugali, fried beans, and steamed terere' and 'While Njeri was chopping onions, Musa washed the tomatoes.'"
+      },
+      "independentPractice": {
+        "title": "My Favourite Family Meal Journal",
+        "instructions": "Write a 6-sentence paragraph describing a nutritious meal your family prepared last weekend. Include at least three irregular past tense verbs (e.g., bought, cut, made, ate), two regular past verbs (e.g., washed, stirred), and one sentence using 'while' or 'when'. Underline each food nutrient group included.",
+        "expectedOutcome": "Learners write a cohesive past-tense recipe narrative showing accurate verb forms, time conjunctions, food hygiene steps, and balanced nutrition."
+      },
+      "keyTakeaways": [
+        "Regular verbs take '-d' or '-ed' in the simple past ('chopped', 'boiled'), whereas irregular verbs use special past forms ('bought', 'cut', 'made', 'ate').",
+        "Use the past continuous ('was/were + -ing') with 'while' or 'when' to show actions in progress or interrupted in the past.",
+        "A balanced Kenyan meal combines energy-giving carbohydrates, body-building proteins, and protective vitamins and minerals prepared hygienically."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:42.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "Which sentence uses the irregular simple past tense verb correctly?",
+          "options": [
+            "Akinyi cut the ripe mangoes into neat slices before serving.",
+            "Akinyi cutted the ripe mangoes into neat slices before serving.",
+            "Akinyi cutting the ripe mangoes into neat slices before serving.",
+            "Akinyi cuts the ripe mangoes yesterday evening."
+          ],
+          "correctAnswer": "Akinyi cut the ripe mangoes into neat slices before serving.",
+          "explanation": "'Cut' is an irregular verb whose past tense form stays 'cut', never 'cutted'.",
+          "commonMisconception": "Adding '-ed' to irregular verbs like 'cut' to produce 'cutted'."
+        },
+        {
+          "id": "exp-g5-eng-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "In a balanced Kenyan meal of ugali, grilled tilapia, and steamed managu, which item mainly provides body-building protein?",
+          "options": [
+            "Grilled tilapia",
+            "White ugali",
+            "Cooking oil",
+            "Table salt"
+          ],
+          "correctAnswer": "Grilled tilapia",
+          "explanation": "Fish such as tilapia (along with beans, eggs, milk, and meat) is rich in protein for body building and tissue repair.",
+          "commonMisconception": "Confusing starchy carbohydrates like ugali with protein foods."
+        },
+        {
+          "id": "exp-g5-eng-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "True or False: In the sentence 'Mother washed the vegetables before chopping them', 'washed' is a regular past tense verb.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The verb 'wash' forms its simple past tense regularly by adding '-ed' to become 'washed'.",
+          "commonMisconception": "Thinking every cooking verb is irregular or mistaking '-ed' endings for present tense."
+        },
+        {
+          "id": "exp-g5-eng-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "Fill in the blank with the correct irregular simple past tense of the verb 'buy': Last Saturday, Father ____ fresh nduma and beans at Karatina Market.",
+          "correctAnswer": "bought",
+          "explanation": "'Buy' is an irregular verb whose simple past form is 'bought'.",
+          "commonMisconception": "Writing 'buyed' by applying the regular '-ed' rule, or confusing 'bought' with 'brought' (from 'bring')."
+        },
+        {
+          "id": "exp-g5-eng-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "Write the correct past continuous verb phrase (two words) using 'stir' to complete: 'Wambua ____ the sorghum porridge when his sister entered the kitchen.'",
+          "correctAnswer": "was stirring",
+          "explanation": "With the singular subject 'Wambua', the past continuous tense is 'was' + 'stirring' (doubling the final 'r' before '-ing').",
+          "commonMisconception": "Writing 'were stirring' for a singular subject or forgetting to double the 'r' in 'stirring'."
+        },
+        {
+          "id": "exp-g5-eng-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "Link each kitchen preparation verb (grind, knead, grate) with the exact cooking action it describes.",
+          "matchingPairs": [
+            {
+              "left": "Grind",
+              "right": "Crush millet or spices into fine powder"
+            },
+            {
+              "left": "Knead",
+              "right": "Press and fold chapati dough until smooth"
+            },
+            {
+              "left": "Grate",
+              "right": "Shred carrots or ginger into small strips"
+            }
+          ],
+          "correctAnswer": "Grind -> Crush millet or spices into fine powder; Knead -> Press and fold chapati dough until smooth; Grate -> Shred carrots or ginger into small strips",
+          "explanation": "'Grind' crushes grains or spices, 'knead' works dough by hand, and 'grate' shreds firm ingredients into fine pieces.",
+          "commonMisconception": "Confusing 'grate' (shredding food) with 'grind' (crushing into powder or paste)."
+        },
+        {
+          "id": "exp-g5-eng-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "Choose the sentence that combines an ongoing cooking action and a simultaneous action correctly using a time conjunction.",
+          "options": [
+            "While Chebet was peeling the potatoes, Kiprop was washing the sukuma wiki.",
+            "While Chebet peeled the potatoes, Kiprop is washing the sukuma wiki.",
+            "When Chebet was peel the potatoes, Kiprop washed the sukuma wiki.",
+            "While Chebet was peeling the potatoes, Kiprop wash the sukuma wiki."
+          ],
+          "correctAnswer": "While Chebet was peeling the potatoes, Kiprop was washing the sukuma wiki.",
+          "explanation": "'While' links two continuous actions happening at the same time in the past, both written in the past continuous tense ('was peeling' and 'was washing').",
+          "commonMisconception": "Mixing past and present tenses inside a single past narrative sentence."
+        },
+        {
+          "id": "exp-g5-eng-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "A Grade 5 recipe book includes the sentence: 'Yesterday, we maked githeri and drunk cold mango juice.' Which revision fixes every verb error accurately?",
+          "options": [
+            "Yesterday, we made githeri and drank cold mango juice.",
+            "Yesterday, we made githeri and drunked cold mango juice.",
+            "Yesterday, we maked githeri and drank cold mango juice.",
+            "Yesterday, we make githeri and drank cold mango juice."
+          ],
+          "correctAnswer": "Yesterday, we made githeri and drank cold mango juice.",
+          "explanation": "The simple past of 'make' is 'made' (not 'maked'), and the simple past of 'drink' is 'drank' ('drunk' is the past participle used with 'have/had').",
+          "commonMisconception": "Using the past participle 'drunk' without a helping verb or regularizing 'make' to 'maked'."
+        },
+        {
+          "id": "exp-g5-eng-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "Baraka wants to write a clear hygiene instruction in a past-tense report about his school's cooking club. Which sentence is grammatically accurate and reflects safe food handling?",
+          "options": [
+            "Before we prepared the fruit salad, everyone washed their hands with soap and clean water.",
+            "Before we prepare the fruit salad yesterday, everyone was washing their hands with dust.",
+            "Before we prepared the fruit salad, everyone washeth their hands without soap.",
+            "Before we had prepare the fruit salad, everyone were washing their hands."
+          ],
+          "correctAnswer": "Before we prepared the fruit salad, everyone washed their hands with soap and clean water.",
+          "explanation": "Both 'prepared' and 'washed' are in consistent simple past tense, and washing hands with soap and clean water before food preparation is proper hygiene.",
+          "commonMisconception": "Using 'were' with the singular indefinite pronoun 'everyone' or shifting tenses mid-sentence."
+        },
+        {
+          "id": "exp-g5-eng-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U4-LO1",
+          "prompt": "During a home science project in Kakamega, your team cooked brown rice, stewed cowpeas, and steamed pumpkin leaves. Which summary best reports both the balanced diet and the past-tense procedure?",
+          "options": [
+            "We boiled brown rice for energy, stewed cowpeas for protein, and steamed pumpkin leaves while keeping all utensils covered.",
+            "We boil brown rice for vitamins, stewed cowpeas for fats, and steam pumpkin leaves yesterday.",
+            "We boiled brown rice for protein, stewed cowpeas for carbohydrates, and left the food uncovered overnight.",
+            "We was boiling brown rice and stews cowpeas while the utensils were dirty."
+          ],
+          "correctAnswer": "We boiled brown rice for energy, stewed cowpeas for protein, and steamed pumpkin leaves while keeping all utensils covered.",
+          "explanation": "This sentence uses parallel simple past verbs ('boiled', 'stewed', 'steamed'), correctly matches brown rice (carbohydrate/energy) and cowpeas (protein), and highlights food hygiene.",
+          "commonMisconception": "Misclassifying grains like rice as proteins or failing to keep past tense verbs consistent across a list."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u5",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u5-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Human Body and Health",
+      "subStrandCode": "substrand-g5-sci-u5",
+      "subStrand": "Human Sense Organs and Sensory Care",
+      "learningOutcome": "Identify the five human sense organs and describe the sensory stimulus each detects.",
+      "title": "The Five Human Sense Organs, Stimuli and Sensory Care",
+      "introduction": "How do you notice the bright colours of a Kenyan flag, hear a teacher's voice, smell chapatis baking, taste sweet passion fruit, or pull your hand away from a hot sufuria? Your five sense organs—eyes, ears, nose, tongue, and skin—constantly detect signals called stimuli from your surroundings and send messages to your brain. In this lesson, you will identify each sense organ, the stimulus it detects, and how to care for your senses and support people with sensory impairments.",
+      "explanation": "Each of the five human sense organs contains specialized sensory receptors tuned to a specific type of stimulus. The eyes detect light (sight), allowing us to judge shape, colour, movement, and distance. The ears detect sound vibrations in the air (hearing) and also help maintain body balance. The nose detects airborne chemical molecules (smell) and warms and filters inhaled air. The tongue has taste buds that detect dissolved chemical substances (taste: sweet, sour, salty, bitter, and savoury/umami). The skin—our largest organ—detects touch, pressure, pain, and temperature (hot and cold). Because sense organs are delicate, daily sensory care is vital: read in good lighting and never stare directly at the sun; avoid inserting sharp objects like sticks or pins into the ears and keep headphone volume moderate to prevent noise-induced hearing damage; clean the nose gently with a soft handkerchief; brush the tongue gently and rinse the mouth; and bathe daily with clean water and mild soap while protecting skin from burns and harsh chemicals. We also show respect and empathy toward classmates with visual or hearing impairments by keeping walkways clear, facing speakers clearly, and valuing assistive tools like Braille, spectacles, and hearing aids.",
+      "workedExamples": [
+        {
+          "problem": "A learner enters a room and immediately notices smoke from a burning charcoal stove, hears a whistling kettle, and feels the warmth of the stove. Identify the three sense organs and the stimulus each detected.",
+          "steps": [
+            "Noticing smoke odour -> Nose detecting airborne chemical particles (smell).",
+            "Hearing the whistling kettle -> Ears detecting sound waves/vibrations (hearing).",
+            "Feeling warmth from the stove -> Skin detecting heat/temperature stimulus (touch/temperature)."
+          ],
+          "answer": "Nose (chemicals/smell), Ears (sound), Skin (temperature/heat)"
+        },
+        {
+          "problem": "Explain why cleaning earwax with a sharp matchstick or hairpin is dangerous, and state a safe alternative.",
+          "steps": [
+            "Identify the delicate part inside the ear: the thin eardrum sits at the end of the ear canal.",
+            "A sharp object can push wax deeper or puncture the eardrum, causing infection and permanent hearing loss.",
+            "Safe care: wipe only the outer ear gently with a clean, damp cloth and seek a clinician if earwax blocks hearing."
+          ],
+          "answer": "Sharp objects can puncture the eardrum and cause hearing loss; clean only the outer ear with a damp cloth."
+        }
+      ],
+      "kenyanContext": "In Kenyan schools and communities, learners apply sensory safety every day—wearing protective goggles during workshop or welding demonstrations, avoiding loud matatu music near the ears, seeking prompt check-ups at county eye and ear clinics, and promoting inclusive classrooms where learners using Braille or Kenya Sign Language thrive alongside peers.",
+      "guidedPractice": {
+        "title": "Mystery Stimulus & Sensory Safety Audit",
+        "instructions": "In groups of four, examine four safe classroom items (a bell, a sliced lemon, warm water in a cup, and a colourful flower). Record which sense organ detects each stimulus, then inspect the classroom for two sensory hazards (such as poor lighting or sharp corners).",
+        "expectedOutcome": "Learners map sound -> ears, sour taste -> tongue, warmth -> skin, and colour/light -> eyes, and suggest practical safety improvements."
+      },
+      "independentPractice": {
+        "title": "Personal Sensory Care Plan",
+        "instructions": "Create a 5-row table listing each of the five sense organs, its exact stimulus, one daily hygiene habit, and one protective rule against injury.",
+        "expectedOutcome": "Learners accurately connect eyes (light), ears (sound), nose (airborne chemicals), tongue (dissolved chemicals), and skin (touch/temperature) with realistic care habits."
+      },
+      "keyTakeaways": [
+        "The five human sense organs detect specific stimuli: eyes (light), ears (sound), nose (airborne chemicals), tongue (dissolved chemicals), and skin (touch, pressure, pain, and temperature).",
+        "Sensory care means using clean cloths, good lighting, moderate sound levels, and never putting sharp objects into eyes or ears.",
+        "Inclusive communities remove physical hazards and communicate respectfully with persons who have visual or hearing impairments."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:42.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "Which sense organ contains receptors that detect light so we can see colours and shapes?",
+          "options": [
+            "Eyes",
+            "Ears",
+            "Tongue",
+            "Nose"
+          ],
+          "correctAnswer": "Eyes",
+          "explanation": "Light enters the eyes and stimulates light receptors on the retina, sending visual signals to the brain.",
+          "commonMisconception": "Thinking the eyes produce light themselves rather than detecting reflected light from objects."
+        },
+        {
+          "id": "exp-g5-sci-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "Which is the largest sense organ of the human body, responsible for detecting touch, pressure, and temperature?",
+          "options": [
+            "Skin",
+            "Tongue",
+            "Nose",
+            "Ears"
+          ],
+          "correctAnswer": "Skin",
+          "explanation": "The skin covers the entire outer body and holds receptors for touch, pressure, pain, heat, and cold.",
+          "commonMisconception": "Assuming only the hands or fingertips have touch receptors instead of the whole skin."
+        },
+        {
+          "id": "exp-g5-sci-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "True or False: Reading in very dim candlelight for long hours helps keep your eyes strong and relaxed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Reading in very dim light strains the eye muscles and causes headaches and eye fatigue; always read in bright, even lighting.",
+          "commonMisconception": "Believing that straining the eyes in weak light exercises them like a muscle."
+        },
+        {
+          "id": "exp-g5-sci-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "Fill in the blank: The human ear detects ____ vibrations travelling through the air.",
+          "correctAnswer": "sound",
+          "explanation": "Sound waves cause the eardrum and tiny ear bones to vibrate, which the inner ear converts into nerve signals.",
+          "commonMisconception": "Writing 'light' or 'smell' instead of 'sound' for the ear's primary stimulus."
+        },
+        {
+          "id": "exp-g5-sci-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "Name the sense organ that uses taste buds to detect dissolved chemicals in food.",
+          "correctAnswer": "Tongue",
+          "explanation": "Taste buds on the tongue detect chemicals dissolved in saliva, allowing us to identify sweet, salty, sour, and bitter flavours.",
+          "commonMisconception": "Saying 'teeth' or 'lips', which assist with chewing and holding food rather than tasting."
+        },
+        {
+          "id": "exp-g5-sci-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "Associate each sensory organ (Nose, Ears, Skin) with the external stimulus it primarily detects.",
+          "matchingPairs": [
+            {
+              "left": "Nose",
+              "right": "Airborne odours and chemicals"
+            },
+            {
+              "left": "Ears",
+              "right": "Sound waves and balance"
+            },
+            {
+              "left": "Skin",
+              "right": "Touch, pain, and temperature"
+            }
+          ],
+          "correctAnswer": "Nose -> Airborne odours and chemicals; Ears -> Sound waves and balance; Skin -> Touch, pain, and temperature",
+          "explanation": "The nose senses airborne chemicals (odours), the ears sense sound waves and balance, and the skin senses touch, pain, and temperature.",
+          "commonMisconception": "Forgetting that the nose detects chemical particles in the air or that the ears also help with balance."
+        },
+        {
+          "id": "exp-g5-sci-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "A learner notices that her eyes water and itch whenever she plays near dusty construction sand. What is the safest first step to care for her eyes?",
+          "options": [
+            "Wash her face and eyes gently with clean water without rubbing them with dirty hands.",
+            "Rub both eyes hard with her knuckles until the dust disappears.",
+            "Blow dry sand into the eyes to push out the larger grains.",
+            "Stare directly into bright midday sunlight to dry the tears."
+          ],
+          "correctAnswer": "Wash her face and eyes gently with clean water without rubbing them with dirty hands.",
+          "explanation": "Rubbing dusty eyes can scratch the delicate cornea and introduce germs; rinsing gently with clean water safely removes dust.",
+          "commonMisconception": "Thinking vigorous eye-rubbing helps clear dust faster when it actually scratches the eye surface."
+        },
+        {
+          "id": "exp-g5-sci-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "Why does food often seem almost tasteless when you have a blocked nose during a cold?",
+          "options": [
+            "Flavour depends on both the tongue tasting dissolved chemicals and the nose smelling food aromas.",
+            "A blocked nose stops the teeth from chewing food into smaller pieces.",
+            "Cold viruses permanently turn off all touch receptors on the skin.",
+            "The eyes cannot see the colour of the food when the nose is blocked."
+          ],
+          "correctAnswer": "Flavour depends on both the tongue tasting dissolved chemicals and the nose smelling food aromas.",
+          "explanation": "When mucus blocks nasal passages, aroma molecules cannot reach smell receptors in the nose, reducing overall flavour perception.",
+          "commonMisconception": "Assuming the tongue alone creates every food flavour without help from the sense of smell."
+        },
+        {
+          "id": "exp-g5-sci-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "Mutiso works beside a loud maize-milling machine every afternoon without protection and listens to loud music through earphones at night. Which long-term health risk is he most likely to face, and how can he prevent it?",
+          "options": [
+            "Noise-induced hearing loss; prevent it by wearing ear defenders at the mill and lowering earphone volume.",
+            "Temporary skin sunburn; prevent it by wearing sunglasses inside the mill.",
+            "Loss of taste buds; prevent it by brushing his tongue three times a day.",
+            "Short-sightedness; prevent it by cleaning his ears with cotton swabs."
+          ],
+          "correctAnswer": "Noise-induced hearing loss; prevent it by wearing ear defenders at the mill and lowering earphone volume.",
+          "explanation": "Repeated exposure to loud noise damages delicate sensory hair cells inside the inner ear; ear protection and moderate volume prevent permanent hearing loss.",
+          "commonMisconception": "Believing the ears get used to loud noise without suffering permanent receptor damage."
+        },
+        {
+          "id": "exp-g5-sci-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U5-LO1",
+          "prompt": "A new classmate who uses a white cane and reads Braille joins Grade 5 in Nakuru. Which classroom action shows genuine empathy and sensory inclusion?",
+          "options": [
+            "Keep bags and chairs neatly tucked away so walkways stay clear, and introduce yourself clearly when speaking.",
+            "Hide the white cane during break time so the learner practises walking without assistance.",
+            "Speak in a very loud shout because someone with visual impairment cannot hear normal speech.",
+            "Rearrange classroom desks every morning without telling the learner."
+          ],
+          "correctAnswer": "Keep bags and chairs neatly tucked away so walkways stay clear, and introduce yourself clearly when speaking.",
+          "explanation": "Obstacle-free walkways prevent tripping hazards, and greeting a person by name supports respectful, independent movement and communication.",
+          "commonMisconception": "Shouting at a person with visual impairment or moving their mobility tools without permission."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u4",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u4-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production & Innovative Gardening",
+      "subStrandCode": "substrand-g5-agri-u4",
+      "subStrand": "Vegetative Crop Propagation and Nursery Care",
+      "learningOutcome": "Distinguish between seed propagation and vegetative propagation and identify common vegetative planting materials.",
+      "title": "Vegetative Crop Propagation and Nursery Bed Management",
+      "introduction": "Not every crop in a Kenyan shamba grows from tiny seeds. Farmers multiply bananas using suckers, plant cassava and sweet potatoes from stem cuttings, grow Irish potatoes from tubers, and raise tender kales or tomatoes in sheltered nursery beds before moving them to the main field. In this lesson, you will compare seed propagation with vegetative propagation, identify vegetative planting materials, and master essential nursery care practices.",
+      "explanation": "Seed propagation grows new plants from fertilized seeds (such as maize, beans, and sukuma wiki), which are easy to store and transport but may vary slightly from parent plants. Vegetative propagation (asexual propagation) grows new plants directly from vegetative parts of a healthy mother plant—stems, roots, buds, or shoots—so the new crop is identical to the parent and often matures faster. Common Kenyan vegetative planting materials include stem cuttings (cassava, sweet potatoes, sugarcane), suckers (bananas, pineapples), splits (pyrethrum), and tubers with 'eyes' or buds (Irish potatoes). Meanwhile, small-seeded crops like kale, cabbages, and tomatoes start in a raised or sunken nursery bed where young seedlings receive attentive care: regular watering with a fine rose can, shading from harsh midday sun, weeding, thinning crowded seedlings, pricking out extras into spacing beds, and hardening off (gradually reducing shade and water before field planting). Finally, transplant healthy seedlings in the late afternoon or on a cool cloudy day with a ball of soil around the roots to minimize transplant shock.",
+      "workedExamples": [
+        {
+          "problem": "A farmer in Kisii wants to expand her banana and sweet potato plots so the new plants keep the exact sweet taste and high yield of the parent plants. Which planting materials should she select?",
+          "steps": [
+            "Recognize that keeping exact parent traits requires vegetative propagation rather than seeds.",
+            "For bananas, select healthy, disease-free sword suckers from vigorous mother stools.",
+            "For sweet potatoes, cut healthy vine stem cuttings with 3 to 4 nodes.",
+            "Plant both in moist, well-prepared soil."
+          ],
+          "answer": "Banana suckers and sweet potato stem/vine cuttings"
+        },
+        {
+          "problem": "Why do agricultural officers advise transplanting sukuma wiki seedlings around 4:30 p.m. instead of 12:30 p.m.?",
+          "steps": [
+            "At 12:30 p.m., sunlight is intense and air temperature is high, causing rapid water loss (transpiration) from leaves.",
+            "Newly transplanted roots are disturbed and cannot absorb water fast enough at midday, causing wilting (transplant shock).",
+            "At 4:30 p.m., temperatures drop and cooler night hours follow, giving roots time to settle and absorb moisture."
+          ],
+          "answer": "Late afternoon reduces heat and water loss so roots establish overnight with minimal transplant shock."
+        }
+      ],
+      "kenyanContext": "From banana plantations in Murang'a and Meru, cassava gardens in Busia, and Irish potato fields in Nyandarua to pyrethrum highlands in Nakuru, Kenyan farmers rely on healthy vegetative materials and well-tended school and community nurseries to achieve reliable harvests and food security.",
+      "guidedPractice": {
+        "title": "Planting Material & Nursery Practice Station",
+        "instructions": "Examine samples or diagrams of a maize seed, a potato tuber with buds, a cassava stem cutting, and a banana sucker. Classify each under 'Seed Propagation' or 'Vegetative Propagation', then demonstrate gentle watering of a seedbed using a perforated watering can.",
+        "expectedOutcome": "Learners classify maize as seed propagation and potato tuber, cassava cutting, and banana sucker as vegetative propagation, and water gently without washing away soil."
+      },
+      "independentPractice": {
+        "title": "Nursery Calendar & Propagation Guide",
+        "instructions": "Write a 4-step nursery management checklist from sowing tomato seeds to transplanting seedlings. Include shading, thinning, hardening off, and late-afternoon transplanting, and explain the purpose of each step in one sentence.",
+        "expectedOutcome": "Learners accurately sequence nursery tasks and explain how hardening off and late-afternoon transplanting prevent seedling death."
+      },
+      "keyTakeaways": [
+        "Seed propagation uses seeds (maize, beans), while vegetative propagation uses plant parts—stem cuttings, suckers, splits, and tubers—to produce crops identical to the parent.",
+        "Key nursery care practices include gentle watering, shading, weeding, thinning, pricking out, and hardening off before field planting.",
+        "Transplanting seedlings in the late afternoon with soil around their roots minimizes wilting and transplant shock."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:42.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "Which planting material is used in vegetative propagation of cassava and sugarcane?",
+          "options": [
+            "Stem cuttings",
+            "Dry grains",
+            "Flower petals",
+            "Ripened pods"
+          ],
+          "correctAnswer": "Stem cuttings",
+          "explanation": "Cassava and sugarcane are propagated by cutting healthy mature stems containing nodes (buds) that sprout new roots and shoots.",
+          "commonMisconception": "Thinking cassava and sugarcane are normally planted from dry cereal-like seeds."
+        },
+        {
+          "id": "exp-g5-agri-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "Which crop is commonly multiplied using healthy suckers taken from the base of the mother plant?",
+          "options": [
+            "Banana",
+            "Maize",
+            "Green grams",
+            "Sorghum"
+          ],
+          "correctAnswer": "Banana",
+          "explanation": "Bananas (as well as pineapples) produce side shoots called suckers that farmers separate and plant to establish new stools.",
+          "commonMisconception": "Confusing banana suckers with grain seeds or underground potato tubers."
+        },
+        {
+          "id": "exp-g5-agri-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "True or False: Plants grown through vegetative propagation produce offspring with traits identical to the healthy parent plant.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Because vegetative propagation uses parts of one parent plant without seed fertilization, the new plants inherit the exact traits of that parent.",
+          "commonMisconception": "Thinking vegetative cuttings produce random new fruit varieties different from the parent."
+        },
+        {
+          "id": "exp-g5-agri-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "Fill in the blank: Removing weak or overcrowded seedlings from a nursery bed so the remaining ones have space, light, and nutrients is called ____.",
+          "correctAnswer": "thinning",
+          "explanation": "Thinning eliminates overcrowded seedlings early so strong, healthy seedlings can grow without competing excessively.",
+          "commonMisconception": "Confusing 'thinning' (removing excess plants to improve spacing) with 'weeding' (removing unwanted wild plants)."
+        },
+        {
+          "id": "exp-g5-agri-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "Name the vegetative planting material (underground swollen stem with 'eyes') used to grow Irish potatoes in Nyandarua.",
+          "correctAnswer": "Tuber",
+          "explanation": "Irish potatoes grow from stem tubers whose buds ('eyes') sprout into new leafy stems and roots.",
+          "commonMisconception": "Calling an Irish potato a 'seed pod' or confusing tubers with banana suckers."
+        },
+        {
+          "id": "exp-g5-agri-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "Connect each nursery bed management task (Shading, Hardening off, Pricking out) to the exact reason farmers carry it out.",
+          "matchingPairs": [
+            {
+              "left": "Shading",
+              "right": "Protects tender seedlings from scorching sun"
+            },
+            {
+              "left": "Hardening off",
+              "right": "Gradually adapts seedlings to open-field conditions"
+            },
+            {
+              "left": "Pricking out",
+              "right": "Moves crowded seedlings into wider spacing"
+            }
+          ],
+          "correctAnswer": "Shading -> Protects tender seedlings from scorching sun; Hardening off -> Gradually adapts seedlings to open-field conditions; Pricking out -> Moves crowded seedlings into wider spacing",
+          "explanation": "Shading shields young seedlings from intense sun and heavy rain, hardening off prepares them for field life, and pricking out gives crowded seedlings room to grow.",
+          "commonMisconception": "Confusing 'pricking out' (transferring crowded seedlings to another bed/pot) with 'thinning' (discarding weak excess seedlings)."
+        },
+        {
+          "id": "exp-g5-agri-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "A Grade 5 agriculture club notices their kale seedlings in the nursery look tall, pale, and overcrowded. Which nursery management action will best solve this problem?",
+          "options": [
+            "Thin out or prick out extra seedlings to improve spacing and sunlight.",
+            "Pour thick clay mud over the tops of all the seedlings.",
+            "Cover the nursery with a heavy black polythene sheet all week.",
+            "Stop watering the nursery permanently before germination finishes."
+          ],
+          "correctAnswer": "Thin out or prick out extra seedlings to improve spacing and sunlight.",
+          "explanation": "Overcrowded seedlings compete for light and stretch into weak, pale stems; thinning or pricking out restores healthy spacing and airflow.",
+          "commonMisconception": "Adding more shade when seedlings are already stretching from crowding and lack of light."
+        },
+        {
+          "id": "exp-g5-agri-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "Why does a farmer gradually remove the nursery shade and reduce watering frequency about one week before transplanting seedlings to the main shamba?",
+          "options": [
+            "To harden off the seedlings so they withstand sunlight, wind, and mild dryness after transplanting.",
+            "To kill half of the healthy seedlings before digging planting holes.",
+            "To turn vegetative stem cuttings back into dry seeds.",
+            "To encourage weeds to grow taller than the vegetable crop."
+          ],
+          "correctAnswer": "To harden off the seedlings so they withstand sunlight, wind, and mild dryness after transplanting.",
+          "explanation": "Hardening off toughens seedling stems and leaves gradually so they do not collapse when moved from the sheltered nursery to the open field.",
+          "commonMisconception": "Removing shade suddenly on transplanting day instead of gradually hardening off over several days."
+        },
+        {
+          "id": "exp-g5-agri-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "A farmer in Busia wants to plant sweet potato vines and pyrethrum splits from a neighbour's farm. Which precaution is most important when selecting vegetative planting materials?",
+          "options": [
+            "Select healthy, vigorous materials free from pests and viral diseases.",
+            "Choose dried-out, insect-bored stems so they weigh less to carry.",
+            "Pick only yellowing leaves without any stem nodes or roots.",
+            "Boil the stem cuttings in hot water before placing them in the soil."
+          ],
+          "correctAnswer": "Select healthy, vigorous materials free from pests and viral diseases.",
+          "explanation": "Vegetative materials carry any pests or diseases present in the mother plant directly to the new crop, so clean, disease-free stock is essential.",
+          "commonMisconception": "Assuming soil will cure diseased cuttings or forgetting that stem cuttings need living nodes to sprout."
+        },
+        {
+          "id": "exp-g5-agri-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U4-LO1",
+          "prompt": "Your school 4K Club has hardened off 60 tomato seedlings and prepared watered holes in the main garden. Which transplanting plan will give the highest seedling survival rate?",
+          "options": [
+            "Lift each seedling gently with a ball of soil around its roots and transplant in the late afternoon, followed by light watering.",
+            "Pull seedlings forcefully by the stem at noon so roots snap clean of soil, then wait three days to water.",
+            "Leave bare-rooted seedlings lying in hot midday sunshine for two hours before planting.",
+            "Bury the entire leafy shoot deep underground so no leaves remain above the soil."
+          ],
+          "correctAnswer": "Lift each seedling gently with a ball of soil around its roots and transplant in the late afternoon, followed by light watering.",
+          "explanation": "Keeping a soil ball protects delicate root hairs, and late-afternoon planting with watering prevents severe wilting (transplant shock).",
+          "commonMisconception": "Pulling seedlings by the stem without soil around the roots or transplanting in hot midday sun."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u4",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u4-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "People, Population and Culture",
+      "subStrandCode": "substrand-g5-soc-u4",
+      "subStrand": "Migration and Settlement of Kenyan Communities",
+      "learningOutcome": "Identify the main language groups in Kenya and trace their origins and migration routes.",
+      "title": "Origins, Migration Routes and Settlement of Kenyan Communities",
+      "introduction": "Kenya's rich cultural diversity grew over centuries as communities travelled across East Africa and settled in fertile highlands, lake basins, coastal plains, and grazing savannahs. Understanding where our ancestors came from, why they moved, and how different groups traded and shared ideas helps us appreciate our shared national heritage. In this lesson, you will identify Kenya's main language groups, trace their origins and migration routes, examine reasons for migration, and explore peaceful inter-community interactions.",
+      "explanation": "Kenya's indigenous communities belong primarily to three major language groups: the Bantu, the Nilotes, and the Cushites. The Bantu—Kenya's largest language group—originated around the Congo Basin / Cameroon-Nigeria borderland and entered Kenya mainly from the west (Western Bantu such as Abaluhya, Abagusii, Abakuria) and through the southern coastal route via Shungwaya (Eastern Bantu such as Agikuyu, Akamba, Ameru, Mijikenda, Taita). The Nilotes originated in the Nile Valley / Bahr el Ghazal region of South Sudan and moved southwards in three sub-groups: River-Lake Nilotes (Luo, settling near Lake Victoria), Plains Nilotes (Maasai, Samburu, Turkana, Iteso, settling in open savannahs for pastoralism), and Highland Nilotes (Kalenjin communities, settling in the Rift Valley highlands). The Cushites originated in the Horn of Africa (Ethiopian/Somali region) and entered northern and eastern Kenya in two branches: Eastern Cushites (Somali, Borana, Gabra, Rendille, Oromo) and Southern Cushites (Dahalo). Communities migrated for practical reasons: prolonged drought and famine, searching for fertile farmland or fresh pasture and water, population pressure, internal disputes, and avoiding livestock diseases or conflicts. Once settled, different language groups interacted positively through barter trade (exchanging grains, iron tools, milk, and livestock), intermarriage, shared farming and herding skills, and cultural festivals—foundations of Kenya's national unity today.",
+      "workedExamples": [
+        {
+          "problem": "Compare why Bantu communities tended to settle in highland and coastal agricultural zones while Plains Nilotes settled in open Rift Valley grasslands.",
+          "steps": [
+            "Identify the main economic activity of early Bantu communities: crop farming (millet, sorghum, yams, bananas) and ironworking.",
+            "Crop farming thrives where rainfall is reliable and soils are fertile (highlands and Lake/Coastal zones).",
+            "Identify the main economic activity of Plains Nilotes (such as Maasai and Turkana): nomadic pastoralism (cattle, sheep, goats).",
+            "Large livestock herds require wide open savannah grasslands and seasonal water points."
+          ],
+          "answer": "Bantu settled in fertile, well-watered zones for farming, while Plains Nilotes settled in open savannahs suited for livestock grazing."
+        },
+        {
+          "problem": "Give two push factors and two pull factors that encouraged historical communities to migrate into Kenya.",
+          "steps": [
+            "Push factors (problems in original homeland): prolonged drought/famine and internal conflicts or overcrowding.",
+            "Pull factors (attractions in new areas): fertile farmland for cultivation and reliable water with fresh pasture for livestock."
+          ],
+          "answer": "Push: drought/famine and internal conflicts; Pull: fertile farmland and fresh pasture/water."
+        }
+      ],
+      "kenyanContext": "Today, Kenyans from Bantu, Nilotic, Cushitic, and other heritage communities live together as neighbours across all 47 counties, sharing vibrant markets, schools, Kiswahili as a uniting national language, and cultural traditions that strengthen national cohesion.",
+      "guidedPractice": {
+        "title": "Kenya Migration Atlas & Language Group Sort",
+        "instructions": "Work in pairs with a blank outline map of East Africa and Kenya. Draw three colour-coded arrows showing the entry directions of the Bantu (west and south-coast), Nilotes (northwest along the Nile corridor), and Cushites (north and northeast), and list two communities under each group.",
+        "expectedOutcome": "Learners accurately trace migration directions into Kenya and classify communities such as Agikuyu/Abaluhya (Bantu), Luo/Maasai/Kalenjin (Nilotes), and Somali/Borana (Cushites)."
+      },
+      "independentPractice": {
+        "title": "Community Interaction & Heritage Brief",
+        "instructions": "Write a short summary naming the three sub-groups of Nilotes with one example each, listing three reasons communities migrated, and describing two peaceful ways neighbouring communities benefited from one another after settling.",
+        "expectedOutcome": "Learners correctly identify River-Lake (Luo), Plains (Maasai/Turkana), and Highland (Kalenjin) Nilotes, explain migration causes, and cite barter trade and intermarriage."
+      },
+      "keyTakeaways": [
+        "Kenya's three main indigenous language groups are the Bantu (from the Congo Basin region), Nilotes (from South Sudan/Nile Valley), and Cushites (from the Horn of Africa).",
+        "Communities migrated due to drought, famine, population pressure, internal conflicts, and the search for fertile farmland or fresh pasture and water.",
+        "Peaceful interactions—such as barter trade, intermarriage, and cultural exchange—built lasting friendships across Kenyan communities."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:46:42.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "Which major language group is the largest by population in Kenya today?",
+          "options": [
+            "Bantu",
+            "Cushites",
+            "Semites",
+            "Khoisan"
+          ],
+          "correctAnswer": "Bantu",
+          "explanation": "The Bantu form the largest language group in Kenya, including communities such as the Agikuyu, Abaluhya, Akamba, Ameru, Abagusii, and Mijikenda.",
+          "commonMisconception": "Thinking Cushites or Nilotes make up the largest population group in Kenya."
+        },
+        {
+          "id": "exp-g5-soc-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "From which region did the Cushitic-speaking communities migrate into northern and eastern Kenya?",
+          "options": [
+            "The Horn of Africa (Ethiopian and Somali region)",
+            "The Congo River Basin in Central Africa",
+            "The Southern tip of Africa",
+            "West African Atlantic islands"
+          ],
+          "correctAnswer": "The Horn of Africa (Ethiopian and Somali region)",
+          "explanation": "Cushitic communities migrated southward and westward from the Horn of Africa into northern and eastern Kenya.",
+          "commonMisconception": "Confusing the Cushitic origin in the Horn of Africa with the Bantu homeland in the Congo Basin."
+        },
+        {
+          "id": "exp-g5-soc-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "True or False: The Luo belong to the River-Lake Nilotes sub-group who settled mainly around the Lake Victoria basin.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The Luo are River-Lake Nilotes who migrated along the Nile corridor into Nyanza near Lake Victoria.",
+          "commonMisconception": "Grouping the Luo with Western Bantu neighbours rather than recognizing them as River-Lake Nilotes."
+        },
+        {
+          "id": "exp-g5-soc-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "Fill in the blank: The Kalenjin communities belong to the ____ Nilotes sub-group.",
+          "correctAnswer": "Highland",
+          "explanation": "The Nilotes in Kenya are divided into River-Lake Nilotes (Luo), Plains Nilotes (Maasai, Turkana, Samburu), and Highland Nilotes (Kalenjin).",
+          "commonMisconception": "Confusing Highland Nilotes (Kalenjin) with Plains Nilotes (Maasai and Samburu)."
+        },
+        {
+          "id": "exp-g5-soc-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "Name the historical dispersal centre near the Kenya-Somalia coast from which many Eastern Bantu communities such as the Mijikenda moved southward.",
+          "correctAnswer": "Shungwaya",
+          "explanation": "Eastern Coastal Bantu groups recall Shungwaya as an important dispersal area before moving southward along the Kenyan coast.",
+          "commonMisconception": "Naming Lake Victoria or the Congo Basin instead of Shungwaya for the coastal Eastern Bantu dispersal."
+        },
+        {
+          "id": "exp-g5-soc-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "Pair each Kenyan language division (Western Bantu, Plains Nilotes, Eastern Cushites) with an example community that belongs to it.",
+          "matchingPairs": [
+            {
+              "left": "Western Bantu",
+              "right": "Abaluhya and Abagusii"
+            },
+            {
+              "left": "Plains Nilotes",
+              "right": "Maasai and Turkana"
+            },
+            {
+              "left": "Eastern Cushites",
+              "right": "Somali and Borana"
+            }
+          ],
+          "correctAnswer": "Western Bantu -> Abaluhya and Abagusii; Plains Nilotes -> Maasai and Turkana; Eastern Cushites -> Somali and Borana",
+          "explanation": "Abaluhya and Abagusii are Western Bantu; Maasai and Turkana are Plains Nilotes; Somali and Borana are Eastern Cushites.",
+          "commonMisconception": "Mixing up neighbouring communities geographically (such as Abagusii and Maasai) as belonging to the same language group."
+        },
+        {
+          "id": "exp-g5-soc-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "If a historical community depended heavily on keeping large herds of cattle and camels, which factor would most strongly attract them to a new settlement area?",
+          "options": [
+            "Open grasslands with reliable water points and few livestock diseases",
+            "Dense, steep equatorial forest with no grazing clearings",
+            "Rocky mountain peaks covered permanently in ice",
+            "Crowded swamps filled with tsetse flies"
+          ],
+          "correctAnswer": "Open grasslands with reliable water points and few livestock diseases",
+          "explanation": "Pastoralist communities sought expansive pastures, clean water, and tsetse-free grazing lands to keep herds healthy.",
+          "commonMisconception": "Overlooking the danger of tsetse flies and dense forest to large cattle and camel herds."
+        },
+        {
+          "id": "exp-g5-soc-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "How did historical barter trade between farming communities (like the Agikuyu or Abaluhya) and pastoralist communities (like the Maasai) benefit both sides?",
+          "options": [
+            "Farmers gained milk, hides, and livestock while herders obtained grains, vegetables, and iron tools.",
+            "Both communities stopped producing food and waited for imports from Europe.",
+            "Communities banned all marriages and refused to speak to neighbours.",
+            "Pastoralists gave up livestock completely and only mined gold."
+          ],
+          "correctAnswer": "Farmers gained milk, hides, and livestock while herders obtained grains, vegetables, and iron tools.",
+          "explanation": "Because each environment produced different goods, barter trade allowed farming and herding communities to complement one another's diets and tools.",
+          "commonMisconception": "Assuming neighbouring Kenyan communities lived in complete isolation rather than trading actively."
+        },
+        {
+          "id": "exp-g5-soc-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "A Grade 5 learner sees a map showing arrows entering Kenya from the northwest (Nile Valley), the west (Lake Basin), and the northeast (Horn of Africa). Which sequence correctly matches those three entry routes to the language groups?",
+          "options": [
+            "Northwest: Nilotes; West: Western Bantu; Northeast: Cushites",
+            "Northwest: Cushites; West: Nilotes; Northeast: Western Bantu",
+            "Northwest: Western Bantu; West: Cushites; Northeast: Highland Nilotes",
+            "Northwest: Eastern Bantu; West: Somali; Northeast: River-Lake Nilotes"
+          ],
+          "correctAnswer": "Northwest: Nilotes; West: Western Bantu; Northeast: Cushites",
+          "explanation": "Nilotes moved southwards from South Sudan through northwest Kenya, Western Bantu entered from the west near Lake Victoria/Mount Elgon, and Cushites entered from the northeast Horn of Africa.",
+          "commonMisconception": "Reversing the northeast Cushitic route with the northwest Nilotic route."
+        },
+        {
+          "id": "exp-g5-soc-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U4-LO1",
+          "prompt": "During a Grade 5 Cultural Day in Eldoret, learners showcase traditional foods, dances, and proverbs from Bantu, Nilotic, and Cushitic communities. Which reflection best explains why studying Kenya's migration history strengthens national unity today?",
+          "options": [
+            "It shows that all Kenyan communities share centuries of migration, trade, intermarriage, and mutual dependence.",
+            "It proves that one language group arrived alone and never interacted with others.",
+            "It encourages learners to restrict trade only to people speaking their mother tongue.",
+            "It teaches that cultural traditions should never be shared with classmates."
+          ],
+          "correctAnswer": "It shows that all Kenyan communities share centuries of migration, trade, intermarriage, and mutual dependence.",
+          "explanation": "Studying migration reveals deep historical ties of exchange, cooperation, and shared citizenship across Kenya's diverse communities.",
+          "commonMisconception": "Treating language-group history as a source of division rather than a story of interconnected coexistence."
+        }
+      ]
+    }
+  ]
+}

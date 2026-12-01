@@ -1,0 +1,1144 @@
+{
+  "batchId": "batch-50-grades3-6-re-agri-wave10-backfilled",
+  "batchTitle": "Wave 10 Batch 50 — Grades 3–6 CRE & Agriculture/Nutrition (Backfilled)",
+  "gradeIds": [
+    "grade-3",
+    "grade-4",
+    "grade-5",
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T16:45:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-cre-u5",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-cre-u5-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "Christian Living and Values",
+      "subStrandCode": "substrand-g3-cre-u5",
+      "subStrand": "Forgiveness, Sharing, and Obedience",
+      "learningOutcome": "Relate the story of Zacchaeus the tax collector (Luke 19:1-10), demonstrating honesty, repentance, restitution, and the transforming love of Jesus.",
+      "title": "Zacchaeus, Forgiveness, Sharing, and Obedience",
+      "introduction": "Jesus welcomes everyone who wants to change and do good. When we obey, forgive, and share, we show God's love at home and at school.",
+      "explanation": "One day, Jesus walked through the town of Jericho. A rich chief tax collector named Zacchaeus wanted to see Him. Zacchaeus had cheated many people out of their money. Because he was short, he could not see over the crowd. So he ran ahead and climbed up a sycamore-fig tree. When Jesus reached that tree, He looked up. He called Zacchaeus by name and asked to visit his home. The crowd grumbled because Zacchaeus was a sinner. Yet Jesus showed him kindness and love. Zacchaeus welcomed Jesus joyfully and repented of his wrong ways. He promised to give half of his wealth to the poor. He also promised to pay back four times anyone he had cheated. Jesus was glad and said salvation had come to that house. This Bible story teaches us honesty, repentance, and making things right. Christian children also obey their parents and teachers cheerfully. We share food and school items with orphans and needy classmates. We forgive others every day just as Jesus forgives us.",
+      "workedExamples": [
+        {
+          "problem": "Brian takes his deskmate's sharpener without asking and feels guilty later. What lesson from Zacchaeus shows him the right step to take?",
+          "steps": [
+            "Admit the mistake honestly instead of hiding the sharpener.",
+            "Say sorry politely to his deskmate and ask for forgiveness.",
+            "Return the sharpener right away to make things right."
+          ],
+          "answer": "Brian should confess, apologize sincerely, and return the sharpener to practice honesty and restitution."
+        },
+        {
+          "problem": "Wanjiku's mother asks her to wash the plastic plates before going out to play in Thika. How can Wanjiku show Christian obedience?",
+          "steps": [
+            "Listen carefully to her mother's instruction without complaining.",
+            "Wash and dry the plates neatly before leaving the kitchen.",
+            "Go out to play after finishing the chore happily."
+          ],
+          "answer": "Wanjiku shows obedience by finishing her chore cheerfully before playing."
+        }
+      ],
+      "kenyanContext": "In Kenyan schools and villages, children learn the spirit of harambee by sharing break-time snacks, pencils, and clean water with classmates who have less. At home in places like Kitale and Mombasa, obeying parents and elders builds peaceful, caring families.",
+      "guidedPractice": {
+        "title": "Zacchaeus Story Strip",
+        "instructions": "Fold a clean sheet of paper into four boxes. Draw Zacchaeus climbing the sycamore tree, Jesus calling him down, Zacchaeus sharing with the poor, and one way you can obey or forgive today.",
+        "expectedOutcome": "Learners retell Luke 19:1-10 accurately and connect repentance and sharing to daily life."
+      },
+      "independentPractice": {
+        "title": "My Honesty and Sharing Promise",
+        "instructions": "Write three short sentences in your exercise book: one way to obey your parents today, one thing you can share with a needy friend, and why forgiveness keeps peace.",
+        "expectedOutcome": "Learners commit to practical acts of obedience, generosity, and forgiveness."
+      },
+      "keyTakeaways": [
+        "Zacchaeus climbed a sycamore-fig tree in Jericho to see Jesus and welcomed Him joyfully.",
+        "True repentance includes saying sorry and paying back or fixing wrong actions, just as Zacchaeus did.",
+        "Christians show God's love daily through obedience to parents and teachers, sharing with the needy, and forgiving others."
+      ],
+      "estimatedDurationMinutes": 25,
+      "difficulty": "FOUNDATION",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Christian Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-cre-u5-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-cre-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "What job did Zacchaeus do in the town of Jericho before he met Jesus?",
+          "options": [
+            "Chief tax collector",
+            "Fisherman on the lake",
+            "Shepherd of goats",
+            "Village carpenter"
+          ],
+          "correctAnswer": "Chief tax collector",
+          "explanation": "Luke 19:2 tells us Zacchaeus was a wealthy chief tax collector in Jericho.",
+          "commonMisconception": "Mixing up Zacchaeus with disciples like Peter who were fishermen."
+        },
+        {
+          "id": "exp-g3-cre-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "Why did Zacchaeus climb a sycamore-fig tree when Jesus passed through Jericho?",
+          "options": [
+            "He was short and could not see Jesus over the crowd",
+            "He wanted to pick ripe figs for lunch",
+            "He was hiding from wild animals on the road",
+            "He wanted to sleep away from noisy people"
+          ],
+          "correctAnswer": "He was short and could not see Jesus over the crowd",
+          "explanation": "Because Zacchaeus was short and a large crowd surrounded Jesus, he climbed the tree to get a clear view.",
+          "commonMisconception": "Thinking Zacchaeus climbed the tree to gather fruit or hide from soldiers."
+        },
+        {
+          "id": "exp-g3-cre-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "True or False: Jesus refused to visit Zacchaeus because the crowd called him a sinner.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Even though the crowd grumbled, Jesus lovingly chose to stay at Zacchaeus' house and welcomed his repentance.",
+          "commonMisconception": "Thinking Jesus only visited people who were already praised by the crowd."
+        },
+        {
+          "id": "exp-g3-cre-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "Zacchaeus promised to give _____ of his possessions to the poor after meeting Jesus.",
+          "correctAnswer": "half",
+          "explanation": "In Luke 19:8, Zacchaeus gladly promised to give half of his goods to poor people as a sign of his changed heart.",
+          "commonMisconception": "Writing 'none' or 'a tiny coin' instead of 'half'."
+        },
+        {
+          "id": "exp-g3-cre-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "How many times did Zacchaeus promise to pay back anyone he had cheated?",
+          "correctAnswer": "Four times",
+          "explanation": "Zacchaeus promised to repay four times the amount to anyone he had cheated, showing genuine restitution.",
+          "commonMisconception": "Saying he only returned the exact amount or kept the stolen money."
+        },
+        {
+          "id": "exp-g3-cre-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "Match each Christian value (Repentance, Sharing, Obedience) to its matching action.",
+          "matchingPairs": [
+            {
+              "left": "Repentance",
+              "right": "Saying sorry and fixing a wrong action"
+            },
+            {
+              "left": "Sharing",
+              "right": "Giving food or pencils to a needy child"
+            },
+            {
+              "left": "Obedience",
+              "right": "Following parents' and teachers' instructions happily"
+            }
+          ],
+          "correctAnswer": "Repentance -> Saying sorry and fixing a wrong action; Sharing -> Giving food or pencils to a needy child; Obedience -> Following parents' and teachers' instructions happily",
+          "explanation": "Each value shows up in real actions: turning away from wrong, helping those in need, and respecting elders.",
+          "commonMisconception": "Confusing repentance (changing behaviour) with simply feeling embarrassed."
+        },
+        {
+          "id": "exp-g3-cre-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "In Kisii, Amina finds KES 50 on the classroom floor after break and sees her classmate Juma looking worried for his lost lunch money. How can Amina practice honesty like the changed Zacchaeus?",
+          "options": [
+            "Ask Juma if he lost money and return the KES 50 to him or the teacher",
+            "Hide the KES 50 inside her shoe and buy sweets after school",
+            "Tell Juma she saw nothing and spend the money on stickers",
+            "Throw the KES 50 out of the window so nobody gets it"
+          ],
+          "correctAnswer": "Ask Juma if he lost money and return the KES 50 to him or the teacher",
+          "explanation": "Returning lost property honestly reflects the transformed heart that Jesus praised in Zacchaeus.",
+          "commonMisconception": "Believing 'finders keepers' is acceptable when another person is looking for what they lost."
+        },
+        {
+          "id": "exp-g3-cre-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "Why did Jesus say, 'Today salvation has come to this house,' after Zacchaeus made his promises?",
+          "options": [
+            "Zacchaeus showed true faith and repentance through honest repayment and generosity",
+            "Zacchaeus cooked an expensive feast for the whole town of Jericho",
+            "Zacchaeus climbed down the tree faster than any other man",
+            "Zacchaeus stopped collecting taxes without telling anyone"
+          ],
+          "correctAnswer": "Zacchaeus showed true faith and repentance through honest repayment and generosity",
+          "explanation": "Zacchaeus' concrete willingness to repay those he cheated and care for the poor proved his heart was truly changed by Jesus.",
+          "commonMisconception": "Thinking salvation came simply from climbing a tree or having money."
+        },
+        {
+          "id": "exp-g3-cre-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "At a school in Machakos, a new pupil who lives with his grandmother at an orphan care home forgets his exercise book and lunch. Which response best shows Christian sharing and obedience?",
+          "options": [
+            "Share part of your lunch with him kindly and lend him spare paper from your book",
+            "Laugh at him with your friends for coming to school unprepared",
+            "Wait until school closes so nobody sees him eating nothing",
+            "Tell the teacher to send him home for the whole week"
+          ],
+          "correctAnswer": "Share part of your lunch with him kindly and lend him spare paper from your book",
+          "explanation": "Jesus calls His followers to notice orphans and needy neighbours and share cheerfully what we have.",
+          "commonMisconception": "Thinking only rich adults can help needy children."
+        },
+        {
+          "id": "exp-g3-cre-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-cre-u5-01",
+          "prompt": "While playing football in Nyeri, Kevin accidentally knocks down Mutua's water bottle and spills it. Kevin immediately says he is sorry and offers to refill the bottle at the clean tap. How should Mutua respond to practice Christian forgiveness?",
+          "options": [
+            "Accept Kevin's apology kindly, forgive him, and let him refill the bottle",
+            "Push Kevin down onto the field so his shirt gets dirty too",
+            "Refuse to speak to Kevin for the rest of the school term",
+            "Break Kevin's ruler in class to pay him back"
+          ],
+          "correctAnswer": "Accept Kevin's apology kindly, forgive him, and let him refill the bottle",
+          "explanation": "Forgiving someone who apologizes and repairs a mistake brings peace and follows Jesus' teaching on mercy.",
+          "commonMisconception": "Thinking forgiving someone means you must still get angry or take small revenge first."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-agri-u9",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-agri-u9-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Food, Nutrition & Kitchen Hygiene",
+      "subStrandCode": "substrand-g4-agri-u9",
+      "subStrand": "Hygienic Food Handling & Simple Cooking Methods",
+      "learningOutcome": "Demonstrate strict kitchen hygiene rules including washing hands with clean running water and soap, washing vegetables before slicing to conserve vitamins, and preventing cross-contamination.",
+      "title": "Hygienic Food Handling, Kitchen Safety, and Simple Cooking Methods",
+      "introduction": "Clean food keeps our families strong and free from stomach illnesses like diarrhoea and typhoid. Learning how to handle food hygienically and cook using gentle methods also preserves the vital vitamins and minerals inside our Kenyan farm produce.",
+      "explanation": "Safe meal preparation begins with strict personal and kitchen hygiene. Before touching any food, cooks must wash their hands thoroughly with soap and clean running water—such as from a tap or a school/home leaky tin (tippy tap)—and always wash again after visiting the latrine, blowing the nose, or handling raw meat. Wearing a clean apron, tying back hair, keeping fingernails short and clean, and wiping preparation tables with clean soapy water prevent germs from entering meals. A crucial kitchen rule is preventing cross-contamination, which happens when germs from raw meat, poultry, or muddy vegetables transfer onto cooked food or ready-to-eat salads. Never use the same unwashed knife or chopping board for raw meat and sliced tomatoes or fruits. When preparing leafy greens like sukuma wiki, managu, or cabbage, always wash the whole leaves under clean running water BEFORE chopping them. Washing vegetables after slicing dissolves and washes away water-soluble vitamins such as Vitamin C and B vitamins. Once food is clean, choosing healthy simple cooking methods keeps nutrients intact: boiling (simmering githeri, eggs, or arrowroots in enough water), steaming (cooking matoke or greens in hot vapour inside a covered sufuria using very little water), and baking or roasting in hot embers (cooking sweet potatoes or green maize without adding excess oil). Finally, follow strict kitchen fire and knife safety rules: never leave a lit jiko or gas stove unattended, turn sufuria handles inward so children do not knock hot food over, use dry pot holders instead of wet cloths, cut away from your fingers on a flat board, and carry knives pointing downward.",
+      "workedExamples": [
+        {
+          "problem": "Akinyi is helping her father prepare supper in Homa Bay: sukuma wiki, raw beef stew, and boiled arrowroots (nduma). She has one chopping board and one knife. What hygienic steps must she follow?",
+          "steps": [
+            "Wash her hands with soap and clean running water and put on a clean apron.",
+            "Wash the whole sukuma wiki leaves first, then slice them on the clean board before cutting any raw meat (or wash the board and knife thoroughly with hot soapy water between foods).",
+            "Cook the sukuma wiki quickly by steaming in a covered sufuria with minimal water to protect Vitamin C."
+          ],
+          "answer": "Wash hands first, wash whole sukuma wiki before slicing, keep raw beef separate from greens using hot soapy washing, and steam the greens briefly."
+        },
+        {
+          "problem": "During a Grade 4 Agriculture practical at school, Kamau wants to lift a hot sufuria of boiled eggs off a charcoal jiko using a wet dishcloth, while the sufuria handle sticks out into the walkway. Identify two safety mistakes and fix them.",
+          "steps": [
+            "Spot Mistake 1: Wet cloth conducts heat rapidly into steam and can scald hands; replace it with dry thick pot holders or dry kitambaa.",
+            "Spot Mistake 2: A handle sticking into the walkway can easily be bumped, spilling boiling water; turn the handle inward.",
+            "Ensure the jiko sits on a stable, flat, well-ventilated surface away from loose clothes."
+          ],
+          "answer": "Use dry pot holders instead of a wet cloth, and turn sufuria handles inward away from the walkway."
+        }
+      ],
+      "kenyanContext": "Across Kenyan homesteads and primary schools, leaky tins (tippy taps) made from clean plastic jerrycans save water while providing clean running water and soap for handwashing before handling githeri, ugali, or sukuma wiki.",
+      "guidedPractice": {
+        "title": "Kitchen Hygiene & Safety Checklist",
+        "instructions": "Work in pairs to design a six-point kitchen poster titled 'Clean Hands, Safe Fire, Whole Vitamins'. Include one rule on handwashing, one on washing vegetables before chopping, two on preventing cross-contamination, and two on knife and jiko safety.",
+        "expectedOutcome": "Learners correctly sequence hygienic food preparation steps and identify practical accident-prevention rules."
+      },
+      "independentPractice": {
+        "title": "Home Vegetable & Safety Observation",
+        "instructions": "Observe how leafy greens are washed and cooked at home this evening (with an adult's supervision). Write four sentences explaining whether the vegetables were washed before slicing and which simple cooking method was used.",
+        "expectedOutcome": "Learners apply nutrient-conservation and hygiene principles to real household cooking."
+      },
+      "keyTakeaways": [
+        "Wash hands with soap and clean running water (such as from a tap or leaky tin) before handling food and after using the toilet.",
+        "Always wash leafy vegetables whole BEFORE slicing them so water-soluble vitamins are not lost, and separate raw meat tools from ready-to-eat foods to avoid cross-contamination.",
+        "Boiling, steaming, and baking in embers conserve nutrients, while turning pot handles inward and cutting safely prevent kitchen burns and cuts."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-agri-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-agri-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "What is the best way to wash your hands before peeling mangoes or slicing vegetables at home?",
+          "options": [
+            "Using soap and clean running water from a tap or leaky tin",
+            "Dipping fingertips briefly into a shared basin of cold water",
+            "Wiping hands dry on a kitchen apron without water",
+            "Rubbing hands with dry soil and shaking them"
+          ],
+          "correctAnswer": "Using soap and clean running water from a tap or leaky tin",
+          "explanation": "Soap breaks down grease and germs, and running water rinses them completely away instead of leaving them in a shared basin.",
+          "commonMisconception": "Thinking dipping everyone's hands in the same basin of still water removes germs."
+        },
+        {
+          "id": "exp-g4-agri-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "When preparing sukuma wiki or cabbage, why should you wash the leaves before slicing them?",
+          "options": [
+            "To prevent water-soluble vitamins from washing out through cut edges",
+            "Because sliced vegetables cannot get wet in water",
+            "To make the knife sharper when cutting",
+            "So the vegetables lose their green colour faster"
+          ],
+          "correctAnswer": "To prevent water-soluble vitamins from washing out through cut edges",
+          "explanation": "Cutting opens plant cells, allowing Vitamin C and B vitamins to leak into the wash water if you wash after slicing.",
+          "commonMisconception": "Thinking washing chopped greens in a bowl makes them cleaner without hurting nutrients."
+        },
+        {
+          "id": "exp-g4-agri-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "True or False: Using the same unwashed knife and board to cut raw chicken and then slice fresh ripe tomatoes can cause cross-contamination.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Harmful bacteria from raw poultry stay on the blade and board and transfer directly onto raw tomatoes that will not be cooked.",
+          "commonMisconception": "Assuming wiping a knife with a dry cloth removes raw-meat bacteria."
+        },
+        {
+          "id": "exp-g4-agri-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "Cooking green bananas (matoke) or leafy greens in hot vapour inside a covered sufuria with very little water is called _____.",
+          "correctAnswer": "steaming",
+          "explanation": "Steaming uses rising water vapour rather than soaking food in lots of water, preserving both flavour and vitamins.",
+          "commonMisconception": "Confusing steaming with deep-frying in hot oil."
+        },
+        {
+          "id": "exp-g4-agri-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "Why should sufuria handles on a jiko or stove always be turned inward away from the kitchen walkway?",
+          "correctAnswer": "To prevent anyone from bumping the handle and spilling hot food",
+          "explanation": "Turning handles inward stops children or passing cooks from accidentally catching the handle and suffering severe scalds.",
+          "commonMisconception": "Leaving handles sticking out because it feels easier to grab quickly."
+        },
+        {
+          "id": "exp-g4-agri-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "Match each simple cooking method (Boiling, Steaming, Baking in embers) to a suitable Kenyan food.",
+          "matchingPairs": [
+            {
+              "left": "Boiling",
+              "right": "Maize and beans for githeri in simmering water"
+            },
+            {
+              "left": "Steaming",
+              "right": "Leafy greens in hot vapour over minimal water"
+            },
+            {
+              "left": "Baking in embers",
+              "right": "Whole sweet potatoes (ngwaci) in hot charcoal ash"
+            }
+          ],
+          "correctAnswer": "Boiling -> Maize and beans for githeri in simmering water; Steaming -> Leafy greens in hot vapour over minimal water; Baking in embers -> Whole sweet potatoes (ngwaci) in hot charcoal ash",
+          "explanation": "Each cooking method suits different foods while keeping cooking healthy and conserving nutrients.",
+          "commonMisconception": "Mixing up steaming (vapour) with dry-heat baking in hot embers."
+        },
+        {
+          "id": "exp-g4-agri-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "In Murang'a, Njoroge sees his younger sister slicing carrots on her lap while holding the knife blade pointing toward her thumb. What safe correction should Njoroge teach her?",
+          "options": [
+            "Place the carrots on a stable chopping board and slice steadily away from her fingers",
+            "Use a sharper knife on her lap so she finishes faster",
+            "Hold the carrot in the air and pull the blade toward her chest",
+            "Cut the carrots without washing them so they stay dry"
+          ],
+          "correctAnswer": "Place the carrots on a stable chopping board and slice steadily away from her fingers",
+          "explanation": "Using a flat chopping board and directing the blade away from the body prevents deep finger and leg cuts.",
+          "commonMisconception": "Thinking cutting food in mid-air or on a lap is safe for quick jobs."
+        },
+        {
+          "id": "exp-g4-agri-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "Why does covering a sufuria with a tight lid while steaming terere or spinach preserve more nutrients than boiling it uncovered in a full pot of water?",
+          "options": [
+            "Steam traps heat so greens cook quickly in minimal water without leaching vitamins into excess cooking water",
+            "Covered sufurias add extra proteins directly into the leaves",
+            "Boiling uncovered destroys all carbohydrates inside leafy greens",
+            "Lids keep water completely cold while the leaves soften"
+          ],
+          "correctAnswer": "Steam traps heat so greens cook quickly in minimal water without leaching vitamins into excess cooking water",
+          "explanation": "Short cooking time in a covered pot with little water limits heat exposure and prevents vitamins from dissolving into discarded broth.",
+          "commonMisconception": "Thinking vegetables must boil in a large pot of water for a long time to become healthy."
+        },
+        {
+          "id": "exp-g4-agri-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "A school kitchen in Kakamega runs low on piped water, and pupils need to prepare fruit salad for lunch. How can they maintain strict hand hygiene and prevent foodborne illness?",
+          "options": [
+            "Set up a clean leaky tin filled with safe water and soap so every pupil washes under running water before touching fruit",
+            "Tell pupils to wipe their hands on clean paper towels without water",
+            "Wash all hands together in one bucket of plain cold water",
+            "Skip handwashing and wash only the outside of the mangoes"
+          ],
+          "correctAnswer": "Set up a clean leaky tin filled with safe water and soap so every pupil washes under running water before touching fruit",
+          "explanation": "A leaky tin uses very little water while still delivering clean running water and soap to rinse germs away.",
+          "commonMisconception": "Believing water shortages excuse skipping running-water handwashing or sharing dirty rinse water."
+        },
+        {
+          "id": "exp-g4-agri-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u9-1",
+          "prompt": "On Saturday in Eldoret, Zawadi is cooking lunch. She sneezes into her hand, trims raw beef on a wooden board, and then starts chopping ripe avocado for kachumbari on the same unwashed board. Which hygiene failures put the family at risk?",
+          "options": [
+            "She did not wash her hands after sneezing, and she caused cross-contamination by using the raw-meat board for raw avocado",
+            "She forgot to peel the raw beef before cutting it into cubes",
+            "She should have boiled the ripe avocado in salty water first",
+            "Wooden boards should never touch vegetables even after thorough soapy washing"
+          ],
+          "correctAnswer": "She did not wash her hands after sneezing, and she caused cross-contamination by using the raw-meat board for raw avocado",
+          "explanation": "Sneezing transfers germs onto hands, and raw meat juices contaminate ready-to-eat avocado unless hands, knife, and board are washed with soap and hot water.",
+          "commonMisconception": "Thinking raw meat bacteria cannot harm you if the meat looks fresh."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u9",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u9-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Food, Nutrition & Kitchen Hygiene",
+      "subStrandCode": "substrand-g5-agri-u9",
+      "subStrand": "Food Preservation Techniques",
+      "learningOutcome": "Explain the biological causes of food spoilage and the principles of food preservation.",
+      "title": "Food Spoilage Causes and Traditional & Modern Preservation",
+      "introduction": "Harvesting plenty of maize, milk, fish, or leafy vegetables does not help a family if half of it rots within days. Understanding why food spoils helps us choose smart traditional and modern preservation methods that keep food safe without harmful chemicals.",
+      "explanation": "Food spoils mainly due to living micro-organisms—bacteria, moulds, and yeasts—as well as natural food enzymes and pests such as maize weevils. Micro-organisms multiply rapidly when they find moisture, warmth, air (oxygen), and nutrients. Bacteria cause meat, milk, and cooked stews to sour and smell foul; fuzzy moulds grow on damp bread, groundnuts, and poorly dried maize (sometimes producing dangerous aflatoxins); yeasts ferment sugary fruits and juices; and natural enzymes soften and brown cut fruits over time. Food preservation works by stopping or slowing down these biological agents through five core principles: removing moisture, lowering temperature, heating or smoking, adding natural preservatives like salt or fermentation acids, and sealing out air and pests. Kenyan communities have mastered sustainable traditional preservation methods for generations. Sun-drying removes moisture from lake omena, cowpea leaves (kunde), managu, and harvested grains spread on clean mats or raised racks. Smoking over gentle hardwood smoke dries fish such as tilapia and mudfish while depositing mild natural smoke compounds that slow bacterial growth. Salting draws moisture out of meat and fish by osmosis so microbes cannot survive. Milk fermentation turns fresh cow's milk into tangy mursik inside a smoked, seasoned gourd (sotet), where helpful lactic acid bacteria create an acidic environment that stops harmful germs. Today, Kenyan farmers also combine traditional wisdom with modern hermetic (airtight) storage such as PICS (Purdue Improved Crop Storage) triple-layer bags and airtight metal silos, or coat dry beans with clean wood ash in sealed containers. Blocking oxygen suffocates storage weevils without spraying toxic chemical pesticides on family food.",
+      "workedExamples": [
+        {
+          "problem": "After heavy rains in Bungoma, a farmer notices white and green fuzzy patches growing on bags of maize stored on a bare damp floor. Identify the biological cause and explain two preservation fixes.",
+          "steps": [
+            "Identify the biological cause: moulds thriving due to moisture absorbed from the damp floor.",
+            "Dry the clean unaffected maize thoroughly in bright sunshine on a clean tarpaulin until kernels snap crisply.",
+            "Store dried grain off the floor on wooden pallets inside hermetic PICS bags or airtight containers to block moisture and oxygen."
+          ],
+          "answer": "Moulds caused the spoilage due to dampness; sun-drying thoroughly and storing off the floor in hermetic PICS bags prevents mould and weevils."
+        },
+        {
+          "problem": "A family in Kisumu buys a basket of fresh omena from Lake Victoria and wants to keep half of it for two months without a refrigerator. Which preservation method works best and why?",
+          "steps": [
+            "Choose sun-drying on a clean raised wire rack or mat (optionally with light salting).",
+            "Explain the principle: sunlight and airflow evaporate moisture from the fish.",
+            "Without water, spoilage bacteria and enzymes cannot multiply, allowing dry storage in an airtight jar."
+          ],
+          "answer": "Sun-drying on a clean raised rack removes moisture so bacteria cannot multiply, keeping omena safe for months."
+        }
+      ],
+      "kenyanContext": "Around Lake Victoria, fisherfolk dry omena and smoke tilapia for inland markets; in Rift Valley homes, fermented mursik stored in gourds preserves surplus milk; and across Trans Nzoia and Eastern Kenya, PICS hermetic bags and wood ash protect maize and beans from weevils safely.",
+      "guidedPractice": {
+        "title": "Preservation Principle Comparison Table",
+        "instructions": "Create a four-column table in your notebook with headers: Food Item, Traditional or Modern Method, Biological Agent Stopped, and How It Works. Complete rows for sun-dried kunde, smoked tilapia, fermented mursik, salted beef, and maize in a PICS bag.",
+        "expectedOutcome": "Learners accurately link Kenyan preservation practices to the specific biological mechanisms (moisture removal, acidity, oxygen exclusion) that stop spoilage."
+      },
+      "independentPractice": {
+        "title": "Household Food Loss Audit",
+        "instructions": "Interview a parent or guardian about two foods your family preserves at home (such as grains, milk, vegetables, or fish). Write a short paragraph describing how they prevent moisture, pests, or germs from spoiling the food.",
+        "expectedOutcome": "Learners connect classroom food preservation science to real post-harvest practices in their home."
+      },
+      "keyTakeaways": [
+        "Food spoilage is driven by bacteria, moulds, yeasts, natural enzymes, and storage pests thriving on moisture, warmth, and oxygen.",
+        "Traditional Kenyan preservation techniques—sun-drying (omena, kunde), smoking fish, salting, and fermenting milk into mursik—remove water or create acidic barriers.",
+        "Hermetic PICS bags, airtight containers, and wood-ash treatment kill maize and bean weevils by cutting off oxygen without toxic chemical residues."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "Which group of biological agents causes fuzzy green or black patches on damp bread and poorly dried maize?",
+          "options": [
+            "Moulds",
+            "Vitamins",
+            "Minerals",
+            "Carbohydrates"
+          ],
+          "correctAnswer": "Moulds",
+          "explanation": "Moulds are microscopic fungi that grow visibly on moist grains, bread, and nuts, spoiling food and sometimes producing harmful toxins.",
+          "commonMisconception": "Thinking fuzzy patches on stored maize are harmless dust rather than living mould fungi."
+        },
+        {
+          "id": "exp-g5-agri-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "Which traditional Kenyan preservation method turns fresh milk into sour mursik inside a prepared gourd?",
+          "options": [
+            "Milk fermentation",
+            "Deep-freezing",
+            "Canning in tin",
+            "Roasting over ash"
+          ],
+          "correctAnswer": "Milk fermentation",
+          "explanation": "Helpful lactic acid bacteria ferment milk sugars into acid, preserving mursik and giving it its rich tangy taste.",
+          "commonMisconception": "Thinking mursik is spoiled milk caused by dirty utensils rather than controlled fermentation."
+        },
+        {
+          "id": "exp-g5-agri-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "True or False: Removing moisture by sun-drying slows down the growth of spoilage bacteria in omena and cowpea leaves.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Bacteria require water to grow and multiply; sun-drying removes moisture so dried fish and vegetables keep safely for months.",
+          "commonMisconception": "Assuming sun-drying kills microbes using light alone without removing water."
+        },
+        {
+          "id": "exp-g5-agri-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "Rubbing plenty of clean _____ onto fresh meat or fish preserves it by drawing moisture out of the flesh and microbes.",
+          "correctAnswer": "salt",
+          "explanation": "Salting pulls water out of food cells and bacterial cells, drying the surface and stopping spoilage.",
+          "commonMisconception": "Writing 'sugar water' or 'cooking oil' as the drying mineral used on fish and meat."
+        },
+        {
+          "id": "exp-g5-agri-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "How do hermetic PICS bags eliminate maize weevils without using toxic chemical pesticides?",
+          "correctAnswer": "They seal out air so weevils run out of oxygen and suffocate",
+          "explanation": "The triple-layer airtight plastic liners prevent fresh oxygen from entering; as insects breathe, oxygen drops and they die naturally.",
+          "commonMisconception": "Believing PICS bags are coated inside with chemical insect poison."
+        },
+        {
+          "id": "exp-g5-agri-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "Match each preservation method (Sun-drying, Smoking, Hermetic PICS bag) to the Kenyan food it preserves.",
+          "matchingPairs": [
+            {
+              "left": "Sun-drying",
+              "right": "Omena and indigenous cowpea leaves (kunde)"
+            },
+            {
+              "left": "Smoking",
+              "right": "Fresh lake tilapia or mudfish over wood smoke"
+            },
+            {
+              "left": "Hermetic PICS bag",
+              "right": "Dry shelled maize and beans kept free from weevils"
+            }
+          ],
+          "correctAnswer": "Sun-drying -> Omena and indigenous cowpea leaves (kunde); Smoking -> Fresh lake tilapia or mudfish over wood smoke; Hermetic PICS bag -> Dry shelled maize and beans kept free from weevils",
+          "explanation": "Different foods suit specific preservation techniques depending on their moisture, texture, and storage needs.",
+          "commonMisconception": "Mixing up smoked fish preservation with hermetic dry-grain storage."
+        },
+        {
+          "id": "exp-g5-agri-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "In Kitui, Muthoni harvests 40 kg of dry beans and wants to protect them from weevils safely without buying synthetic chemical dust. Which two local steps should she combine?",
+          "options": [
+            "Sun-dry the beans fully, mix with clean dry wood ash or pack into an airtight container, and seal tightly",
+            "Sprinkle cold tap water over the beans to cool them inside a nylon sack",
+            "Leave the beans heaped in an open basket on a damp earth floor",
+            "Store the warm newly harvested beans in an unwashed fertiliser bag"
+          ],
+          "correctAnswer": "Sun-dry the beans fully, mix with clean dry wood ash or pack into an airtight container, and seal tightly",
+          "explanation": "Thorough drying prevents mould while wood ash scratches weevil shells and airtight sealing cuts off oxygen safely.",
+          "commonMisconception": "Thinking damp or warm beans can be sealed immediately without mould risk."
+        },
+        {
+          "id": "exp-g5-agri-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "Why should sun-drying of omena or leafy greens take place on clean raised racks rather than directly on bare roadside soil?",
+          "options": [
+            "Raised racks allow airflow underneath for faster drying and keep out soil, dust, chicken droppings, and roaming animals",
+            "Soil absorbs all sunlight so food cannot warm up on the ground",
+            "Raised racks add extra salt automatically to the fish",
+            "Roadside soil kills yeasts before the sun comes out"
+          ],
+          "correctAnswer": "Raised racks allow airflow underneath for faster drying and keep out soil, dust, chicken droppings, and roaming animals",
+          "explanation": "Clean raised racks speed up moisture evaporation from both top and bottom while protecting food from harmful dirt and pathogens.",
+          "commonMisconception": "Thinking drying food on bare ground is harmless because cooking later removes sand and germs."
+        },
+        {
+          "id": "exp-g5-agri-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "During the rainy season in Narok, fresh evening milk often goes bad overnight because the homestead has no electricity for a fridge. How can the family preserve the extra milk safely?",
+          "options": [
+            "Boil the fresh milk first, let it cool, and ferment it into mursik inside a clean smoked gourd",
+            "Pour the warm raw milk into an open bucket near the cowshed",
+            "Add uncooked lake water to dilute the milk before bedtime",
+            "Cover the milk pot with green leaves while keeping it beside a hot fire"
+          ],
+          "correctAnswer": "Boil the fresh milk first, let it cool, and ferment it into mursik inside a clean smoked gourd",
+          "explanation": "Boiling kills existing harmful microbes, and controlled fermentation inside a seasoned gourd produces protective acid without needing electricity.",
+          "commonMisconception": "Thinking keeping unboiled milk warm near a fire stops it from spoiling."
+        },
+        {
+          "id": "exp-g5-agri-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-agri-u9-1",
+          "prompt": "Farmer Otieno in Homa Bay packs slightly damp maize into a PICS hermetic bag and ties it shut immediately after harvest. Two weeks later, the maize smells musty and shows dark mould spots. What went wrong?",
+          "options": [
+            "Hermetic bags do not dry grain; sealing damp maize traps moisture inside where moulds can still begin spoiling the kernels",
+            "PICS bags only work for dried fish and never for maize",
+            "Maize weevils created extra water inside the sealed bag",
+            "The maize was dried too much before being sealed"
+          ],
+          "correctAnswer": "Hermetic bags do not dry grain; sealing damp maize traps moisture inside where moulds can still begin spoiling the kernels",
+          "explanation": "Grain must always be thoroughly sun-dried before entering any hermetic bag or silo, because trapped moisture encourages fungal growth and heat buildup.",
+          "commonMisconception": "Assuming airtight bags dry wet maize automatically after sealing."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-agri-u9",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-agri-u9",
+      "gradeId": "grade-6",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Human Nutrition, Food Safety and Culinary Practices",
+      "subStrandCode": "substrand-g6-agri-u9",
+      "subStrand": "Traditional Kenyan Cooking Methods & Indigenous Dishes",
+      "learningOutcome": "Compare traditional Kenyan cooking methods (boiling, steaming, roasting, stewing, baking) and prepare iconic indigenous Kenyan dishes hygienically while conserving nutrients, flavour, and cultural heritage.",
+      "title": "Traditional Kenyan Cooking Methods and Indigenous Heritage Dishes",
+      "introduction": "Kenya's rich culinary heritage blends clever cooking methods with wholesome local crops, grains, and fish. Mastering how boiling, steaming, roasting, stewing, and baking affect nutrients, texture, and flavour empowers us to prepare healthy, delicious indigenous dishes.",
+      "explanation": "Different cooking techniques transform raw Kenyan ingredients in distinct ways, affecting nutrient retention, texture, and aroma. First, boiling cooks food submerged in bubbling water at 100°C; it softens tough dry legumes and whole maize for githeri or muthokoi (dehusked maize cooked with beans), though pouring away excess boiling water wastes dissolved B and C vitamins—so cook with measured water or use the broth. Second, steaming cooks food gently in rising water vapour inside a covered pot or banana-leaf wrap; it is ideal for matoke (green cooking bananas) and indigenous leafy greens because minimal water touches the food, conserving vibrant colour and delicate vitamins. Third, roasting uses dry direct heat over glowing charcoal embers or in a hot oven to brown and caramelize green maize, sweet potatoes, arrowroots, or nyama choma, creating rich smoky flavour without adding fat. Fourth, stewing simmers ingredients slowly in a covered sufuria with modest flavourful liquid—perfect for tenderizing beef, beans, or carefully washed sun-dried omena cooked with onions and tomatoes. Fifth, baking surrounds food with dry enclosed heat inside an oven or covered traditional baking pot to produce evenly cooked breads, mandazi alternatives, or baked tubers. Across Kenya, iconic indigenous dishes bring these methods together into balanced meals: githeri (boiled maize and beans), mukimo or irio (mashed potatoes, peas or beans, maize, and pumpkin leaves or stinging nettle), muthokoi, matoke, ugali (especially nutrient-dense sorghum or finger-millet wimbi ugali rich in iron and fibre), omena stew, and fermented uji (porridge made from fermented millet or sorghum flour, whose fermentation breaks down anti-nutrients so the body absorbs iron and zinc much better).",
+      "workedExamples": [
+        {
+          "problem": "A Grade 6 cooking group in Nyeri plans to prepare mukimo (irio) with green peas, potatoes, maize, and pumpkin leaves (kahurura). Which cooking steps preserve the maximum vitamins and creamy texture?",
+          "steps": [
+            "Boil the harder pre-cooked maize and peeled potatoes in just enough measured water so no vitamin-rich water needs to be drained away.",
+            "Add the green peas and washed whole-then-chopped pumpkin leaves near the end so they steam briefly over the simmering pot.",
+            "Mash all ingredients together evenly with a clean wooden mwiko while warm for smooth texture and bright green colour."
+          ],
+          "answer": "Boil potatoes and maize in measured water, steam greens briefly on top, and mash cleanly with a mwiko to retain vitamins and colour."
+        },
+        {
+          "problem": "Compare preparing finger-millet (wimbi) uji using fermented flour versus unfermented flour. Why do many Kenyan households ferment uji flour overnight?",
+          "steps": [
+            "Mix millet or sorghum flour with clean water and leave it in a covered clean container overnight so natural lactic acid bacteria ferment it gently.",
+            "Note the nutritional benefit: fermentation reduces phytates (anti-nutrients) in grains, improving iron and zinc absorption and making digestion easier.",
+            "Boil the fermented slurry thoroughly while stirring continuously until thick, glossy, and fully cooked."
+          ],
+          "answer": "Fermenting wimbi flour breaks down anti-nutrients for better mineral absorption, eases digestion, and gives uji a pleasant tangy flavour."
+        }
+      ],
+      "kenyanContext": "From steaming matoke wrapped in banana leaves in Kisii and Embu, to simmering muthokoi in Machakos, roasting maize over jikos in Nairobi, and stirring wimbi ugali or omena stew around Kisumu, indigenous Kenyan dishes celebrate local biodiversity and strong family nutrition.",
+      "guidedPractice": {
+        "title": "Indigenous Dish Culinary Matrix",
+        "instructions": "Working in groups of three, list five indigenous Kenyan dishes (Githeri, Mukimo, Muthokoi, Omena Stew, Fermented Uji). Beside each dish, write its main cooking method, key local ingredients, and one nutrient-conservation tip.",
+        "expectedOutcome": "Learners match indigenous Kenyan dishes to accurate cooking techniques and explain how each step preserves nutrition and flavour."
+      },
+      "independentPractice": {
+        "title": "My Heritage Recipe Card",
+        "instructions": "Choose one traditional Kenyan dish from your community (such as matoke, ugali wa wimbi, or githeri). Write a neat step-by-step recipe card listing hygienic preparation steps, cooking method, and why the dish supports good health.",
+        "expectedOutcome": "Learners document an authentic Kenyan dish with hygienic culinary sequence and nutritional reasoning."
+      },
+      "keyTakeaways": [
+        "Boiling softens dry grains and legumes (githeri, muthokoi), while steaming conserves heat- and water-sensitive vitamins in matoke and greens.",
+        "Stewing tenderizes omena and beans in rich broth, whereas roasting and baking use dry heat to develop aroma without excess oil.",
+        "Indigenous Kenyan dishes like mukimo, wimbi ugali, and fermented uji deliver balanced energy, protein, fibre, and improved mineral absorption."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Agriculture & Nutrition (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-agri-u9",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-agri-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "Which iconic Kenyan dish is traditionally prepared by boiling dehusked maize together with beans?",
+          "options": [
+            "Muthokoi",
+            "Matoke",
+            "Omena",
+            "Mursik"
+          ],
+          "correctAnswer": "Muthokoi",
+          "explanation": "Muthokoi, popular especially in Ukambani, uses maize whose outer hull has been removed before boiling with beans until creamy and tender.",
+          "commonMisconception": "Confusing muthokoi (dehusked maize and beans) with matoke (cooked green bananas)."
+        },
+        {
+          "id": "exp-g6-agri-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "Which cooking method uses dry direct heat over glowing charcoal embers to brown green maize or sweet potatoes?",
+          "options": [
+            "Roasting",
+            "Boiling",
+            "Steaming",
+            "Stewing"
+          ],
+          "correctAnswer": "Roasting",
+          "explanation": "Roasting uses dry radiant heat from embers or an oven to cook and brown foods with a smoky aroma and no extra cooking oil.",
+          "commonMisconception": "Calling dry-heat ember cooking 'steaming' or 'boiling'."
+        },
+        {
+          "id": "exp-g6-agri-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "True or False: Fermenting millet or sorghum flour before cooking uji helps the body absorb minerals like iron better.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Natural fermentation breaks down grain phytates that otherwise block mineral absorption, unlocking more iron and zinc for growth.",
+          "commonMisconception": "Thinking fermentation only changes sour taste without offering any nutritional benefit."
+        },
+        {
+          "id": "exp-g6-agri-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "A nutritious traditional dish made by mashing boiled potatoes, maize, peas or beans, and leafy greens such as pumpkin leaves is called _____.",
+          "correctAnswer": "mukimo",
+          "explanation": "Mukimo (also known as irio) blends energy-rich potatoes and maize with protein-rich legumes and vitamin-packed green leaves.",
+          "commonMisconception": "Confusing mukimo with fermented porridge (uji) or fish stew (omena)."
+        },
+        {
+          "id": "exp-g6-agri-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "Why should sun-dried omena be rinsed cleanly in warm water before stewing with onions and tomatoes?",
+          "correctAnswer": "To remove sand, dust, and bitter surface residue",
+          "explanation": "Washing dried omena in warm water removes grit from drying racks and softens the fish for clean, tasty stewing.",
+          "commonMisconception": "Dropping unwashed dried omena straight into hot oil, leaving sand in the stew."
+        },
+        {
+          "id": "exp-g6-agri-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "Match each cooking method (Boiling, Steaming, Stewing) to its accurate culinary description.",
+          "matchingPairs": [
+            {
+              "left": "Boiling",
+              "right": "Cooking food submerged in bubbling water at 100°C"
+            },
+            {
+              "left": "Steaming",
+              "right": "Cooking food gently in hot water vapour inside a covered pot"
+            },
+            {
+              "left": "Stewing",
+              "right": "Simmering food slowly in a modest, flavourful liquid until tender"
+            }
+          ],
+          "correctAnswer": "Boiling -> Cooking food submerged in bubbling water at 100°C; Steaming -> Cooking food gently in hot water vapour inside a covered pot; Stewing -> Simmering food slowly in a modest, flavourful liquid until tender",
+          "explanation": "Distinguishing boiling, steaming, and slow stewing lets a cook match the method to each Kenyan ingredient.",
+          "commonMisconception": "Assuming boiling and slow stewing use the exact same liquid level and speed."
+        },
+        {
+          "id": "exp-g6-agri-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "In Embu, Muthoni boils dry beans and maize for githeri in a huge pot of water and pours out two litres of dark cooking water down the drain before frying. What nutritional mistake did she make, and how can she fix it?",
+          "options": [
+            "She poured away water-soluble vitamins and minerals; instead, she should cook with measured water or keep the broth for the stew",
+            "She should boil the maize for only five minutes so it stays crunchy",
+            "Pouring away the broth removes harmful carbohydrates from beans",
+            "She should add cold river water after draining to replace lost proteins"
+          ],
+          "correctAnswer": "She poured away water-soluble vitamins and minerals; instead, she should cook with measured water or keep the broth for the stew",
+          "explanation": "Soaking dry beans cleanly first, then cooking with just enough measured water or retaining the broth preserves B vitamins and minerals.",
+          "commonMisconception": "Thinking bean and maize cooking broth contains no nutrients."
+        },
+        {
+          "id": "exp-g6-agri-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "Why does preparing ugali with finger-millet (wimbi) or sorghum flour offer health advantages over relying solely on refined white maize flour?",
+          "options": [
+            "Whole wimbi and sorghum flours retain more dietary fibre, iron, calcium, and B vitamins for strong bones and digestion",
+            "White maize flour contains zero carbohydrates and gives no energy",
+            "Millet ugali cooks in cold water without needing a fire",
+            "Sorghum flour removes the need to eat any vegetables or proteins"
+          ],
+          "correctAnswer": "Whole wimbi and sorghum flours retain more dietary fibre, iron, calcium, and B vitamins for strong bones and digestion",
+          "explanation": "Indigenous grains like finger millet and sorghum are less refined, keeping bran nutrients and minerals intact.",
+          "commonMisconception": "Believing lighter-coloured refined maize flour is always more nutritious than traditional brown millet."
+        },
+        {
+          "id": "exp-g6-agri-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "A home science club in Kisii wants to cook green matoke so the bananas stay tender, brightly coloured, and high in vitamins without turning mushy in excess water. Which traditional technique is best?",
+          "options": [
+            "Wrap peeled matoke neatly in washed banana leaves and steam them in a covered pot over a small amount of simmering water",
+            "Soak the peeled matoke in cold salted water overnight before deep-frying",
+            "Boil the matoke uncovered in a full pot of water for two hours",
+            "Bake dry unpeeled green bananas in direct flames until charred"
+          ],
+          "correctAnswer": "Wrap peeled matoke neatly in washed banana leaves and steam them in a covered pot over a small amount of simmering water",
+          "explanation": "Steaming in clean banana leaves keeps the matoke moist with rising vapour while protecting vitamins and natural aroma.",
+          "commonMisconception": "Thinking matoke must sit submerged in abundant boiling water to cook through."
+        },
+        {
+          "id": "exp-g6-agri-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U9-LO1",
+          "prompt": "During Culture Day at a school in Nakuru, Grade 6 learners must plan one authentic indigenous Kenyan lunch menu that uses at least two different cooking methods and includes all three nutrient groups. Which menu meets every requirement?",
+          "options": [
+            "Slow-stewed omena with tomatoes alongside steamed matoke and lightly steamed managu",
+            "Deep-fried potato chips served with soda and white bread",
+            "Boiled white rice served alone with salted butter",
+            "Roasted green maize served with roasted cassava and sweet tea"
+          ],
+          "correctAnswer": "Slow-stewed omena with tomatoes alongside steamed matoke and lightly steamed managu",
+          "explanation": "This menu pairs stewing and steaming while delivering protein (omena), energy (matoke), and protective vitamins (tomatoes and managu).",
+          "commonMisconception": "Choosing a meal made entirely of starchy energy foods (like maize and cassava) as a balanced indigenous menu."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-cre-u6",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-cre-u6",
+      "gradeId": "grade-6",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "The Life, Ministry, and Teachings of Jesus Christ",
+      "subStrandCode": "substrand-g6-cre-u6",
+      "subStrand": "Parables of Mercy, Forgiveness, Accountability & Kingdom Life",
+      "learningOutcome": "Explain the teachings of Jesus' parables on mercy, limitless forgiveness, accountability, and neighbourly compassion (The Unforgiving Servant, The Prodigal Son, The Rich Fool, and The Good Samaritan), and apply reconciliation in school and family life.",
+      "title": "Parables of Mercy, Forgiveness, Accountability, and Kingdom Life",
+      "introduction": "Jesus often taught deep truths about God's Kingdom using unforgettable everyday stories called parables. Four powerful parables in the Gospels reveal how God expects His followers to practice limitless forgiveness, humble repentance, wise stewardship over wealth, and border-crossing mercy.",
+      "explanation": "In Matthew 18:21–35, Peter asked Jesus whether forgiving a brother seven times was enough. Jesus answered, 'Not seven times, but seventy-seven times' (meaning limitless forgiveness), and told the Parable of the Unforgiving Servant. A servant owed his king ten thousand bags of gold (talents)—an impossible debt—yet when he begged for patience, the king felt pity and cancelled the whole debt. Moments later, that same servant choked a fellow servant who owed him just one hundred silver coins and threw him into prison. Outraged, the king held the merciless servant accountable. Because God forgives our huge debt of sin, we must forgive others from the heart. In Luke 15:11–32, the Parable of the Prodigal Son and the Loving Father shows a younger son who demanded his inheritance early, wasted it in reckless living far away, and ended up starving among pigs. Coming to his senses, he repented humbly and walked home. Before he even arrived, his father ran to embrace him, dressed him in the best robe, ring, and sandals, and celebrated his return. Yet the older brother grew bitter and refused to join the feast, teaching us both God's unconditional grace toward the repentant and the danger of pride and jealousy. In Luke 12:13–21, the Parable of the Rich Fool warns against greed and hoarding: a wealthy farmer harvested bumper crops and decided to tear down his barns, build bigger ones, and relax selfishly, forgetting God and needy neighbours—only to lose his life that very night. True accountability means being 'rich toward God' through generosity. Finally, in Luke 10:25–37, when a Jewish teacher asked, 'Who is my neighbour?' Jesus told the Parable of the Good Samaritan. Though Jews and Samaritans despised each other, the Samaritan crossed ethnic and cultural barriers to rescue, bandage, and pay for a beaten Jewish traveller whom religious leaders had ignored—showing that Kingdom compassion loves across every human divide.",
+      "workedExamples": [
+        {
+          "problem": "In Kisumu, two Grade 6 classmates from different communities argue fiercely during a group project, and one refuses to forgive even after an apology, saying 'You hurt me twice already this term!' Which parable directly addresses this attitude?",
+          "steps": [
+            "Recall Peter's question in Matthew 18:21–35 and Jesus' command to forgive without counting limits.",
+            "Remember the Unforgiving Servant who received massive mercy from the king yet refused tiny mercy to his peer.",
+            "Encourage the learner to release bitterness, accept the sincere apology, and work together peacefully."
+          ],
+          "answer": "The Parable of the Unforgiving Servant teaches limitless forgiveness because we ourselves receive far greater mercy from God."
+        },
+        {
+          "problem": "A family in Kiambu harvests double bags of maize and beans. One relative suggests locking every extra bag away solely for their own luxury while ignoring a hungry widow next door. What warning from Luke 12:13–21 applies?",
+          "steps": [
+            "Connect the situation to the Rich Fool who planned larger barns only for his own selfish comfort.",
+            "Recognize that God holds people accountable as stewards—material wealth cannot secure life or replace love.",
+            "Share a fair portion with the needy neighbour while storing sensibly for the family, becoming 'rich toward God'."
+          ],
+          "answer": "The Parable of the Rich Fool warns against greedy hoarding and calls believers to be rich toward God through generous sharing."
+        }
+      ],
+      "kenyanContext": "In Kenya's diverse schools and neighbourhoods—from Mombasa to Eldoret and Garissa to Kisii—these parables inspire learners to reconcile after misunderstandings, welcome back friends who apologize without holding grudges, share harvest blessings during community need, and build friendships across ethnic and cultural boundaries.",
+      "guidedPractice": {
+        "title": "Four-Parable Kingdom Matrix",
+        "instructions": "Draw a four-row table with columns: Parable & Scripture Reference, Main Warning or Promise, and One Practical Application in a Kenyan School. Complete all four rows for The Unforgiving Servant, The Prodigal Son, The Rich Fool, and The Good Samaritan.",
+        "expectedOutcome": "Learners accurately connect each Gospel parable to its biblical reference and concrete reconciliation or stewardship behaviour."
+      },
+      "independentPractice": {
+        "title": "Peacemaking & Stewardship Reflection",
+        "instructions": "Think of a disagreement you experienced or saw recently at school or home. Write a short paragraph explaining how either the Loving Father's grace or the Unforgiving Servant's lesson could bring healing and accountability to that situation.",
+        "expectedOutcome": "Learners apply Jesus' Kingdom teachings thoughtfully to personal conflict resolution and humility."
+      },
+      "keyTakeaways": [
+        "The Unforgiving Servant (Matthew 18:21–35) teaches limitless forgiveness because God has forgiven our far greater debt.",
+        "The Prodigal Son (Luke 15:11–32) reveals God's eager grace toward the repentant and warns against an older brother's bitter jealousy.",
+        "The Rich Fool (Luke 12:13–21) condemns greedy hoarding, while the Good Samaritan (Luke 10:25–37) commands active mercy across ethnic and cultural barriers."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Christian Religious Education (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-cre-u6",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-cre-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "When Peter asked how many times to forgive a brother in Matthew 18:21–22, what did Jesus answer?",
+          "options": [
+            "Seventy-seven times (limitless forgiveness)",
+            "Only three times in a lifetime",
+            "Up to seven times and then stop",
+            "Never forgive a debt of money"
+          ],
+          "correctAnswer": "Seventy-seven times (limitless forgiveness)",
+          "explanation": "Jesus multiplied Peter's suggestion of seven to show that Christian forgiveness has no fixed numerical limit.",
+          "commonMisconception": "Thinking Jesus meant keeping an exact tally sheet up to 77 and stopping on the 78th mistake."
+        },
+        {
+          "id": "exp-g6-cre-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "In the Parable of the Rich Fool (Luke 12:13–21), what did the wealthy farmer decide to do with his giant harvest?",
+          "options": [
+            "Tear down his barns, build bigger ones, and hoard everything for himself",
+            "Donate half of the harvest to widows and orphans in his village",
+            "Leave the crops rotting unharvested in his fields",
+            "Share the surplus freely with travelling strangers"
+          ],
+          "correctAnswer": "Tear down his barns, build bigger ones, and hoard everything for himself",
+          "explanation": "The farmer focused entirely on hoarding grain for his own ease and ignored both God and needy neighbours.",
+          "commonMisconception": "Thinking the farmer was called foolish simply because he grew a good harvest."
+        },
+        {
+          "id": "exp-g6-cre-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "True or False: In Luke 15:11–32, the Loving Father waited angrily at the gate and forced the Prodigal Son to work as a slave before forgiving him.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "While the repentant son was still far off, the father felt deep compassion, ran to embrace him, and restored him as a beloved child.",
+          "commonMisconception": "Confusing the loving father's joyful welcome with the older brother's bitter resentment."
+        },
+        {
+          "id": "exp-g6-cre-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "After wasting his inheritance in a distant country, the Prodigal Son ended up hungry while feeding _____ in the fields.",
+          "correctAnswer": "pigs",
+          "explanation": "In Luke 15:15–16, the younger son was hired to feed pigs and longed to eat their pods before coming to his senses and repenting.",
+          "commonMisconception": "Thinking he was hired as a royal palace guard or sheep herder."
+        },
+        {
+          "id": "exp-g6-cre-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "Why did the king throw the Unforgiving Servant into prison after previously cancelling his massive debt?",
+          "correctAnswer": "Because he refused to show mercy to a fellow servant who owed him a small debt",
+          "explanation": "Receiving huge forgiveness from the king meant the servant owed mercy to others; his harshness showed an ungrateful, unrepentant heart.",
+          "commonMisconception": "Thinking the king changed his mind randomly rather than responding to the servant's cruelty."
+        },
+        {
+          "id": "exp-g6-cre-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "Match each Gospel parable (The Unforgiving Servant, The Prodigal Son, The Rich Fool) to its central Kingdom lesson.",
+          "matchingPairs": [
+            {
+              "left": "The Unforgiving Servant",
+              "right": "Forgive others freely just as God forgave your huge debt"
+            },
+            {
+              "left": "The Prodigal Son",
+              "right": "God welcomes repentant sinners with unconditional grace"
+            },
+            {
+              "left": "The Rich Fool",
+              "right": "Avoid selfish hoarding and live richly toward God"
+            }
+          ],
+          "correctAnswer": "The Unforgiving Servant -> Forgive others freely just as God forgave your huge debt; The Prodigal Son -> God welcomes repentant sinners with unconditional grace; The Rich Fool -> Avoid selfish hoarding and live richly toward God",
+          "explanation": "Each parable spotlights a core demand of Kingdom life: mercy, repentance, and generous accountability.",
+          "commonMisconception": "Mixing up the warning against greed (Rich Fool) with the teaching on limitless forgiveness (Unforgiving Servant)."
+        },
+        {
+          "id": "exp-g6-cre-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "In Eldoret, Brian's younger brother spoils Brian's science poster, apologizes sincerely, and their parents forgive him and help him make a new start. Brian refuses to eat at the same table out of jealousy. Which character's mistake is Brian repeating?",
+          "options": [
+            "The older brother in the Parable of the Prodigal Son, who let bitterness block rejoicing and reconciliation",
+            "The Good Samaritan who paid an innkeeper to care for a stranger",
+            "The younger son while he was still feeding pigs far from home",
+            "The king who joyfully cancelled ten thousand bags of gold"
+          ],
+          "correctAnswer": "The older brother in the Parable of the Prodigal Son, who let bitterness block rejoicing and reconciliation",
+          "explanation": "The older brother resented his father's grace instead of celebrating his brother's repentance and return.",
+          "commonMisconception": "Overlooking the older brother's warning in Luke 15:25–32 and focusing only on the younger son."
+        },
+        {
+          "id": "exp-g6-cre-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "Why was choosing a Samaritan as the hero of Luke 10:25–37 so challenging to Jesus' Jewish listeners?",
+          "options": [
+            "Jews and Samaritans held deep ethnic and religious hostility, so Jesus proved neighbourly mercy must cross cultural and tribal barriers",
+            "Samaritans were known to be the richest bankers in Jerusalem",
+            "Jewish law commanded people never to bandage wounds on roads",
+            "The beaten traveller belonged to the Samaritan's own household"
+          ],
+          "correctAnswer": "Jews and Samaritans held deep ethnic and religious hostility, so Jesus proved neighbourly mercy must cross cultural and tribal barriers",
+          "explanation": "By making an outsider the model neighbour, Jesus dismantled prejudice and showed God's Kingdom transcends ethnic division.",
+          "commonMisconception": "Thinking 'Samaritan' simply meant a friendly neighbour from the same village."
+        },
+        {
+          "id": "exp-g6-cre-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "After winning a school essay prize of KES 1,000 in Mombasa, Esther wants to honour God rather than act like the Rich Fool. Which balanced plan best reflects Kingdom accountability?",
+          "options": [
+            "Thank God, save wisely for school needs, and quietly share part of the prize to buy stationery for a needy classmate",
+            "Spend every shilling immediately on sweets so nothing is left to save",
+            "Lock all the money away and boast to everyone that she never shares",
+            "Throw the prize envelope away because owning money is sinful"
+          ],
+          "correctAnswer": "Thank God, save wisely for school needs, and quietly share part of the prize to buy stationery for a needy classmate",
+          "explanation": "Accountable stewardship balances prudent planning with generous compassion toward others instead of selfish hoarding.",
+          "commonMisconception": "Thinking Jesus condemned responsible saving rather than greedy self-centeredness."
+        },
+        {
+          "id": "exp-g6-cre-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U6-LO1",
+          "prompt": "At a boarding school in Nakuru, a pupil from another county drops his heavy metal box on the stairs and hurts his wrist while classmates from his dormitory ignore him. Applying both the Good Samaritan and Unforgiving Servant, how should a Grade 6 Christian respond—even if that pupil teased him last week?",
+          "options": [
+            "Forgive last week's teasing from the heart, help lift his box, and accompany him to the school nurse",
+            "Step over the box because they come from different counties",
+            "Remind him of last week's teasing first and leave him on the stairs",
+            "Wait until a prefect arrives so nobody from another tribe gets involved"
+          ],
+          "correctAnswer": "Forgive last week's teasing from the heart, help lift his box, and accompany him to the school nurse",
+          "explanation": "Combining limitless forgiveness with barrier-crossing compassion puts both parables into living practice.",
+          "commonMisconception": "Thinking past hurt or regional differences excuse withholding practical help from someone in pain."
+        }
+      ]
+    }
+  ]
+}

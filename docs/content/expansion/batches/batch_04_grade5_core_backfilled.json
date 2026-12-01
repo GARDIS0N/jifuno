@@ -1,0 +1,1143 @@
+{
+  "batchId": "batch_04_grade5_core_backfilled",
+  "batchTitle": "Batch 4: Grade 5 Core Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T08:00:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u1-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers and Operations",
+      "subStrandCode": "substrand-g5-math-u1",
+      "subStrand": "Whole Numbers: Place Value, Rounding & Roman Numerals",
+      "learningOutcome": "Read, write, and state the place value and total value of digits in numbers up to 1,000,000.",
+      "title": "Whole Numbers & Place Value up to Hundred Thousands",
+      "introduction": "In Grade 5, we work with large whole numbers used in Kenyan budgets, school populations, harvests, and county projects. Knowing how to read, write, round, and compare numbers up to hundred thousands and beyond helps us make accurate calculations in daily life. In this lesson, you will master place value, total value, rounding to the nearest thousand, and adding or subtracting multi-digit numbers.",
+      "explanation": "Every digit in a whole number has both a place value (its position) and a total value (the digit multiplied by its position value). Moving from right to left, the place value columns are Ones (1), Tens (10), Hundreds (100), Thousands (1,000), Ten Thousands (10,000), and Hundred Thousands (100,000). For example, in 468,315, the digit 6 is in the Ten Thousands place, so its total value is 6 × 10,000 = 60,000. We use a comma after every three digits from the right to read numbers clearly. To round a number to the nearest thousand, look at the hundreds digit: if it is 5 or more, round the thousands digit up by 1 and replace the last three digits with zeros; if it is 4 or less, keep the thousands digit and replace the last three digits with zeros.",
+      "workedExamples": [
+        {
+          "problem": "A county water project in Murang'a recorded 468,315 litres of water in its main tank. State the place value and total value of the digit 6.",
+          "steps": [
+            "Write the digits into place value columns from right to left: 5 Ones, 1 Ten, 3 Hundreds, 8 Thousands, 6 Ten Thousands, 4 Hundred Thousands.",
+            "Locate the digit 6: it sits in the Ten Thousands column.",
+            "Multiply the digit by its place value to find the total value: 6 × 10,000 = 60,000."
+          ],
+          "answer": "Place value: Ten Thousands | Total value: 60,000"
+        },
+        {
+          "problem": "A tea factory in Kericho processed 47,820 kilograms of green tea leaves in a week. Round this amount to the nearest thousand.",
+          "steps": [
+            "Identify the thousands digit in 47,820, which is 7.",
+            "Look at the digit immediately to its right (the hundreds digit), which is 8.",
+            "Since 8 is 5 or greater, round up by adding 1 to the thousands digit (7 + 1 = 8) and turning the hundreds, tens, and ones digits into zeros.",
+            "The rounded number is 48,000."
+          ],
+          "answer": "48,000"
+        }
+      ],
+      "kenyanContext": "Across Kenya, large numbers appear in county development budgets, national tree-planting campaigns, and dairy or tea cooperative records. For example, cooperative societies in Kericho and Kiambu track tens of thousands of litres of milk or kilograms of tea, while schools and youth groups pool thousands of Kenya Shillings (KES) for community projects.",
+      "guidedPractice": {
+        "title": "Building a Six-Digit Place Value Chart",
+        "instructions": "With a partner, draw a 6-column place value chart labelled Hundred Thousands, Ten Thousands, Thousands, Hundreds, Tens, and Ones. Place the digits of 358,492 into the chart, underline the digit in the Ten Thousands place, and write its total value.",
+        "expectedOutcome": "Learners correctly identify 5 in the Ten Thousands column and state its total value as 50,000."
+      },
+      "independentPractice": {
+        "title": "County Budget & Rounding Drill",
+        "instructions": "On your own: (a) Write 'two hundred and forty-five thousand' in symbols; (b) State the total value of 7 in 74,310; (c) Round 63,650 to the nearest thousand; (d) Find 25,400 + 13,500.",
+        "expectedOutcome": "Learners accurately write 245,000, 70,000, 64,000, and 38,900."
+      },
+      "keyTakeaways": [
+        "Place value names the position of a digit (such as Ten Thousands), while total value is the digit multiplied by that position (such as 6 × 10,000 = 60,000).",
+        "A comma separates thousands from hundreds so multi-digit numbers up to hundred thousands are easy to read.",
+        "When rounding to the nearest thousand, check the hundreds digit: 5 or more rounds up, and 4 or less rounds down."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "In the number 374,829, what is the place value of the digit 7?",
+          "options": [
+            "Ten Thousands",
+            "Thousands",
+            "Hundred Thousands",
+            "Hundreds"
+          ],
+          "correctAnswer": "Ten Thousands",
+          "explanation": "Counting from right to left in 374,829: 9 is Ones, 2 is Tens, 8 is Hundreds, 4 is Thousands, and 7 is Ten Thousands.",
+          "commonMisconception": "Confusing the second digit from the left with Thousands instead of counting place values from right to left."
+        },
+        {
+          "id": "exp-g5-math-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "What is the total value of the digit 6 in the number 568,412?",
+          "options": [
+            "60,000",
+            "6,000",
+            "600,000",
+            "600"
+          ],
+          "correctAnswer": "60,000",
+          "explanation": "In 568,412, the digit 6 is in the Ten Thousands place, so its total value is 6 × 10,000 = 60,000.",
+          "commonMisconception": "Giving the digit's face value (6) or multiplying by 1,000 (6,000) instead of 10,000."
+        },
+        {
+          "id": "exp-g5-math-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "True or False: In the number 429,518, the total value of the digit 2 is 2,000.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "In 429,518, the digit 2 is in the Ten Thousands place, so its total value is 20,000 rather than 2,000.",
+          "commonMisconception": "Mistaking the Ten Thousands column for the Thousands column when reading six-digit numbers."
+        },
+        {
+          "id": "exp-g5-math-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "Fill in the blank: Rounding 47,820 to the nearest thousand gives ____.",
+          "correctAnswer": "48,000",
+          "explanation": "Look at the hundreds digit in 47,820, which is 8. Because 8 is 5 or more, round the thousands digit 7 up to 8 and replace the last three digits with zeros to get 48,000.",
+          "commonMisconception": "Rounding down to 47,000 or rounding to the nearest ten thousand (50,000) instead of the nearest thousand."
+        },
+        {
+          "id": "exp-g5-math-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "A dairy cooperative in Eldoret collects 34,500 litres of milk in March and 21,400 litres in April. Calculate the total litres collected (write the number with a comma).",
+          "correctAnswer": "55,900",
+          "explanation": "Align by place value and add: 34,500 + 21,400 = 55,900.",
+          "commonMisconception": "Misaligning place value columns or forgetting the hundreds digits when adding large numbers."
+        },
+        {
+          "id": "exp-g5-math-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "Match each value on the left with its correct place value name on the right.",
+          "matchingPairs": [
+            {
+              "left": "50,000",
+              "right": "Ten Thousands"
+            },
+            {
+              "left": "5,000",
+              "right": "Thousands"
+            },
+            {
+              "left": "500",
+              "right": "Hundreds"
+            }
+          ],
+          "correctAnswer": "50,000 -> Ten Thousands; 5,000 -> Thousands; 500 -> Hundreds",
+          "explanation": "50,000 has 5 in the Ten Thousands place, 5,000 has 5 in the Thousands place, and 500 has 5 in the Hundreds place.",
+          "commonMisconception": "Mixing up the number of zeros in Thousands (three zeros) and Ten Thousands (four zeros)."
+        },
+        {
+          "id": "exp-g5-math-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "A primary school in Nakuru had KES 85,000 in its stationery account and spent KES 32,500 on exercise books. How much money remained?",
+          "options": [
+            "KES 52,500",
+            "KES 53,500",
+            "KES 117,500",
+            "KES 42,500"
+          ],
+          "correctAnswer": "KES 52,500",
+          "explanation": "Subtract KES 32,500 from KES 85,000: regroup 1 thousand into 10 hundreds so 1,000 - 500 = 500, then 84,000 - 32,000 = 52,000, giving KES 52,500.",
+          "commonMisconception": "Forgetting to reduce 5 thousands to 4 thousands after regrouping to subtract 500, which yields KES 53,500."
+        },
+        {
+          "id": "exp-g5-math-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "During a national tree-planting drive, a county recorded 'one hundred and twenty-five thousand' seedlings. How is this number written in symbols?",
+          "options": [
+            "125,000",
+            "12,500",
+            "1,250,000",
+            "100,250"
+          ],
+          "correctAnswer": "125,000",
+          "explanation": "'One hundred and twenty-five thousand' means 125 in the thousands period followed by three zeros in the hundreds, tens, and ones places: 125,000.",
+          "commonMisconception": "Writing only two zeros (12,500) or writing 100 followed by 250 (100,250)."
+        },
+        {
+          "id": "exp-g5-math-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "A recycling group in Mombasa collected 68,400 plastic bottles in Term 1 and 19,600 plastic bottles in Term 2. How many bottles did they collect altogether?",
+          "options": [
+            "88,000",
+            "87,000",
+            "78,000",
+            "48,800"
+          ],
+          "correctAnswer": "88,000",
+          "explanation": "Add 68,400 + 19,600: 400 + 600 = 1,000 (carry 1 to thousands), 8 + 9 + 1 = 18 thousands (carry 1 to ten thousands), 6 + 1 + 1 = 8 ten thousands, giving 88,000.",
+          "commonMisconception": "Forgetting to carry the regrouped thousand from 400 + 600 = 1,000, leading to 87,000."
+        },
+        {
+          "id": "exp-g5-math-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U1-LO1",
+          "prompt": "Four farmers' groups in Machakos each contribute KES 14,500 to buy a shared water tank. How much money do they collect in total?",
+          "options": [
+            "KES 58,000",
+            "KES 56,000",
+            "KES 48,000",
+            "KES 18,500"
+          ],
+          "correctAnswer": "KES 58,000",
+          "explanation": "Multiply KES 14,500 × 4: 500 × 4 = 2,000, 4,000 × 4 = 16,000, and 10,000 × 4 = 40,000. Adding 40,000 + 16,000 + 2,000 equals KES 58,000.",
+          "commonMisconception": "Forgetting to carry the 2,000 from 500 × 4, which gives KES 56,000."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u2",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u2-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g5-eng-u2",
+      "subStrand": "Family Celebrations and Cultural Heritage",
+      "learningOutcome": "Identify and use possessive pronouns and possessive adjectives accurately in conversation.",
+      "title": "Possessive Pronouns & Family Heritage",
+      "introduction": "When families gather for weddings, naming ceremonies, or Utamaduni Day celebrations, we talk proudly about our traditions, clothes, songs, and dishes. To avoid repeating long nouns like 'my grandmother's basket' or 'our family's story', English gives us possessive words. In this lesson, you will learn how to tell the difference between possessive pronouns and possessive adjectives and use them correctly in sentences.",
+      "explanation": "Both possessive adjectives and possessive pronouns show ownership or belonging, but they work differently in a sentence. A possessive adjective (my, your, his, her, its, our, their) always comes directly BEFORE a noun to describe who owns it — for example, 'This is our traditional drum.' A possessive pronoun (mine, yours, his, hers, ours, theirs) stands ALONE and replaces the noun so you do not repeat it — for example, 'That traditional drum is ours.' Notice that possessive pronouns NEVER take an apostrophe: write 'hers', 'ours', 'yours', and 'theirs' without any apostrophe.",
+      "workedExamples": [
+        {
+          "problem": "Choose the right word to complete the sentence: 'Amina brought a beaded necklace for Cultural Day. The beaded necklace is ____ (her / hers).'",
+          "steps": [
+            "Look at where the blank appears: it is at the end of the sentence with no noun following it.",
+            "Because it stands alone and replaces 'her necklace', we need a possessive pronoun, not a possessive adjective.",
+            "The possessive pronoun for a female owner is 'hers' (with no apostrophe)."
+          ],
+          "answer": "hers"
+        },
+        {
+          "problem": "Identify the possessive adjective and the possessive pronoun in this sentence: 'Our grandfather carved this wooden stool, so the stool is ours.'",
+          "steps": [
+            "Look before the noun 'grandfather': the word 'Our' describes whose grandfather, so 'Our' is a possessive adjective.",
+            "Look at the end of the sentence: 'ours' stands alone without a noun after it and means 'our stool'.",
+            "Therefore, 'ours' is the possessive pronoun."
+          ],
+          "answer": "Possessive adjective: Our | Possessive pronoun: ours"
+        }
+      ],
+      "kenyanContext": "Across Kenya's diverse communities, families celebrate rich cultural heritage during Utamaduni Day, family reunions, and harvest feasts—sharing foods such as ugali, pilau, irio, or matoke, and wearing kitenge, shuka, or kanzu attire. Using accurate possessive pronouns helps learners share proud stories about their family heirlooms, dances, and recipes respectfully.",
+      "guidedPractice": {
+        "title": "Cultural Item Ownership Dialogue",
+        "instructions": "Work in pairs using items in your classroom or pictures of cultural objects (a kiondo, a calabash, a drum). One partner says a sentence with a possessive adjective ('This is my kiondo'), and the other responds using a possessive pronoun ('Yes, that kiondo is yours').",
+        "expectedOutcome": "Learners accurately pair 'my/mine', 'your/yours', 'her/hers', 'our/ours', and 'their/theirs' in spoken sentences."
+      },
+      "independentPractice": {
+        "title": "Heritage Story Rewrite",
+        "instructions": "Rewrite these three sentences using a possessive pronoun to replace the underlined repeated noun: (1) That colourful kitenge belongs to me — it is my kitenge. (2) These drums belong to our choir — they are our drums. (3) The recipe book belongs to Aunt Halima — it is her recipe book.",
+        "expectedOutcome": "Learners correctly write sentences ending with 'mine', 'ours', and 'hers' without apostrophes."
+      },
+      "keyTakeaways": [
+        "A possessive adjective (my, your, his, her, its, our, their) always stands before a noun.",
+        "A possessive pronoun (mine, yours, his, hers, ours, theirs) stands alone and replaces a noun.",
+        "Never put an apostrophe in possessive pronouns such as 'hers', 'ours', 'yours', or 'theirs'."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Which word is a possessive pronoun that can stand alone without a noun after it?",
+          "options": [
+            "theirs",
+            "their",
+            "our",
+            "my"
+          ],
+          "correctAnswer": "theirs",
+          "explanation": "'Theirs' is a possessive pronoun used without a following noun (e.g., 'That dance group is theirs'), whereas 'their', 'our', and 'my' are possessive adjectives.",
+          "commonMisconception": "Confusing possessive adjectives like 'their' or 'our' with stand-alone possessive pronouns."
+        },
+        {
+          "id": "exp-g5-eng-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Complete the sentence: 'My grandparents woven this kiondo for my sister, so it is ____.'",
+          "options": [
+            "hers",
+            "her",
+            "her's",
+            "she"
+          ],
+          "correctAnswer": "hers",
+          "explanation": "At the end of the sentence without a noun after it, the correct possessive pronoun is 'hers', spelled without an apostrophe.",
+          "commonMisconception": "Adding an apostrophe ('her's') because nouns use 's to show ownership."
+        },
+        {
+          "id": "exp-g5-eng-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "True or False: In the sentence 'We celebrated Utamaduni Day at our school,' the word 'our' is a possessive adjective.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The word 'our' comes directly before the noun 'school' to show who the school belongs to, which makes it a possessive adjective.",
+          "commonMisconception": "Thinking every ownership word is a possessive pronoun even when it modifies a noun right after it."
+        },
+        {
+          "id": "exp-g5-eng-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Fill in the blank with the correct possessive pronoun: 'This traditional recipe book belongs to you and your brother. The book is ____.'",
+          "correctAnswer": "yours",
+          "explanation": "Because the word stands alone after 'is' and shows ownership by 'you', the correct possessive pronoun is 'yours'.",
+          "commonMisconception": "Writing 'your' (which needs a noun after it) or adding an apostrophe ('your's')."
+        },
+        {
+          "id": "exp-g5-eng-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Write the single possessive pronoun that replaces 'my family's and my' in: 'This heritage song belongs to us; it is ____.'",
+          "correctAnswer": "ours",
+          "explanation": "'Ours' replaces 'our heritage song' and stands alone after 'is' to show belonging to 'us'.",
+          "commonMisconception": "Writing 'our' instead of 'ours', or spelling it with an apostrophe ('our's')."
+        },
+        {
+          "id": "exp-g5-eng-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Match each possessive adjective on the left with its corresponding possessive pronoun on the right.",
+          "matchingPairs": [
+            {
+              "left": "my",
+              "right": "mine"
+            },
+            {
+              "left": "our",
+              "right": "ours"
+            },
+            {
+              "left": "their",
+              "right": "theirs"
+            }
+          ],
+          "correctAnswer": "my -> mine; our -> ours; their -> theirs",
+          "explanation": "'My' pairs with 'mine', 'our' pairs with 'ours', and 'their' pairs with 'theirs' when standing alone without a noun.",
+          "commonMisconception": "Adding '-s' to 'my' to form 'mys' instead of using 'mine'."
+        },
+        {
+          "id": "exp-g5-eng-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Which sentence uses BOTH a possessive adjective and a possessive pronoun correctly?",
+          "options": [
+            "My uncle plays the nyatiti, and that carved instrument is his.",
+            "Mine uncle plays the nyatiti, and that carved instrument is him.",
+            "My uncle plays the nyatiti, and that carved instrument is he's.",
+            "Me uncle plays the nyatiti, and that carved instrument is his."
+          ],
+          "correctAnswer": "My uncle plays the nyatiti, and that carved instrument is his.",
+          "explanation": "'My' comes before the noun 'uncle' (possessive adjective) and 'his' stands alone at the end (possessive pronoun).",
+          "commonMisconception": "Using 'mine' before a noun or writing 'he's' instead of 'his'."
+        },
+        {
+          "id": "exp-g5-eng-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Read the sentence: 'The elders shared their proverbs, while we shared ____.' Which word best completes the comparison without repeating 'proverbs'?",
+          "options": [
+            "ours",
+            "our",
+            "us",
+            "our's"
+          ],
+          "correctAnswer": "ours",
+          "explanation": "'Ours' replaces 'our proverbs' cleanly, matching the parallel idea of 'their proverbs' without repeating the noun.",
+          "commonMisconception": "Choosing 'our' even though no noun follows it, or using the object pronoun 'us'."
+        },
+        {
+          "id": "exp-g5-eng-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "Find and fix the error in this sentence: 'This colourful shuka belongs to Kamau and Wanjiku, so the bright fabric is there's.'",
+          "options": [
+            "Change there's to theirs",
+            "Change there's to their",
+            "Change there's to them",
+            "Change there's to theirs'"
+          ],
+          "correctAnswer": "Change there's to theirs",
+          "explanation": "'There's' means 'there is'. The possessive pronoun for Kamau and Wanjiku is 'theirs', spelled without any apostrophe.",
+          "commonMisconception": "Confusing the homophones 'there's', 'their', and 'theirs', or adding a plural apostrophe ('theirs'')."
+        },
+        {
+          "id": "exp-g5-eng-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U2-LO1",
+          "prompt": "During a Grade 5 Cultural Heritage exhibition in Kisii, Fatuma asks Otieno whether the soapstone carving on the table belongs to his family. Which reply by Otieno is grammatically accurate?",
+          "options": [
+            "No, that carving is not ours; I think it is hers.",
+            "No, that carving is not our; I think it is her.",
+            "No, that carving is not our's; I think it is her's.",
+            "No, that carving is not us; I think it is she."
+          ],
+          "correctAnswer": "No, that carving is not ours; I think it is hers.",
+          "explanation": "Both 'ours' and 'hers' stand alone without following nouns and contain no apostrophes, making the reply completely accurate.",
+          "commonMisconception": "Using possessive adjectives ('our', 'her') at the end of clauses or inserting apostrophes before the final 's'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u1-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things and Environment",
+      "subStrandCode": "substrand-g5-sci-u1",
+      "subStrand": "Fungi and Bacteria",
+      "learningOutcome": "Identify the common types and physical characteristics of fungi in the local environment.",
+      "title": "Fungi and Bacteria",
+      "introduction": "Not all living things are big like elephants or mango trees. Around our homes, kitchens, and school gardens live tiny organisms such as fungi and bacteria. Some fungi and bacteria help us make delicious foods and fertile compost, while others spoil food or make us sick. In this lesson, you will explore the characteristics of fungi and bacteria, see how they are useful or harmful, and learn how to handle them safely.",
+      "explanation": "Fungi are living organisms that do NOT have chlorophyll, so they cannot make their own food through photosynthesis like green plants. Instead, fungi absorb nutrients from dead or living organic matter. Common examples of fungi include mushrooms (umbrella-shaped fruiting bodies growing on damp soil or rotting logs), moulds (fuzzy thread-like growths on damp bread, oranges, or ugali), and yeast (single-celled microscopic fungi used to make bread and mandazi rise). Bacteria are microscopic single-celled organisms found almost everywhere — in soil, water, air, and even inside our gut. Useful bacteria help ferment milk into yoghurt and mursik and decompose dead leaves into compost, while harmful bacteria cause diseases such as cholera and typhoid. Because some wild mushrooms and food moulds produce dangerous toxins, never eat unknown wild mushrooms or mouldy food.",
+      "workedExamples": [
+        {
+          "problem": "A pupil notices fuzzy green patches growing on a slice of moist bread left in a warm cupboard for four days. Identify the organism and explain why it grew there.",
+          "steps": [
+            "Observe the organism: fuzzy, thread-like patches on stale food are bread mould, which is a type of fungus.",
+            "Check the conditions: the bread was moist, warm, and provided food (starch) for the fungus.",
+            "Conclude why it is harmful: bread mould spoils food and can produce toxins, so the bread must not be eaten."
+          ],
+          "answer": "Bread mould (a fungus) grew because of moisture, warmth, and food nutrients; the bread should be discarded safely."
+        },
+        {
+          "problem": "Compare how yeast and certain bacteria are useful in Kenyan kitchens.",
+          "steps": [
+            "Identify yeast: a microscopic fungus that feeds on sugar in dough and releases carbon dioxide gas, making mandazi and bread dough rise and become soft.",
+            "Identify useful dairy bacteria: harmless bacteria added to warm milk ferment lactose sugar into lactic acid, turning milk into thick yoghurt or traditional mursik.",
+            "Note the benefit: both microorganisms improve food texture, taste, and preservation when handled hygienically."
+          ],
+          "answer": "Yeast (a fungus) makes dough rise, while useful bacteria ferment milk into yoghurt or mursik."
+        }
+      ],
+      "kenyanContext": "In many Kenyan homes and bakeries, yeast is mixed with wheat flour to prepare soft mandazi and loaves of bread, while pastoral and farming communities use beneficial bacteria in gourds to ferment milk into traditional mursik. Meanwhile, button mushrooms are cultivated on farms in Kiambu and Nakuru as a nutritious crop, whereas wild mushrooms growing in forests or pastures must never be eaten unless confirmed safe by an expert.",
+      "guidedPractice": {
+        "title": "Observing Safe Mushroom & Yeast Specimens",
+        "instructions": "Under teacher supervision, observe a store-bought button mushroom using a hand lens to sketch its cap, gills, and stalk, and watch yeast mixed with warm water and a spoonful of sugar in a clear cup.",
+        "expectedOutcome": "Learners identify the parts of a mushroom, note that fungi lack green chlorophyll, and observe gas bubbles produced by active yeast."
+      },
+      "independentPractice": {
+        "title": "Sorting Useful vs. Harmful Microorganisms",
+        "instructions": "Draw a two-column table titled 'Useful' and 'Harmful'. Place these six items in the correct column and write one reason for each: yeast in dough, cholera bacteria, bread mould, yoghurt-fermenting bacteria, cultivated button mushrooms, and poisonous wild toadstools.",
+        "expectedOutcome": "Learners correctly classify yeast, yoghurt bacteria, and cultivated mushrooms as useful, and cholera bacteria, bread mould, and poisonous toadstools as harmful."
+      },
+      "keyTakeaways": [
+        "Fungi (mushrooms, moulds, and yeast) lack chlorophyll and absorb nutrients from other organic matter instead of making food by photosynthesis.",
+        "Bacteria are microscopic single-celled organisms; some are helpful (making yoghurt/mursik and compost), while others cause illnesses like typhoid and cholera.",
+        "Practice hygiene and safety: never eat mouldy food or unknown wild mushrooms, and always wash hands with soap after touching soil or decaying matter."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "Which of the following groups consists ONLY of fungi?",
+          "options": [
+            "Mushrooms, yeast, and bread mould",
+            "Mushrooms, ferns, and moss",
+            "Yeast, bacteria, and maize",
+            "Mould, algae, and beans"
+          ],
+          "correctAnswer": "Mushrooms, yeast, and bread mould",
+          "explanation": "Mushrooms, yeast, and bread mould are all types of fungi. Ferns, moss, maize, and beans are green plants, while bacteria are a separate group of microorganisms.",
+          "commonMisconception": "Thinking mushrooms are plants because they grow out of soil or logs."
+        },
+        {
+          "id": "exp-g5-sci-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "Why can fungi NOT make their own food using sunlight like green plants do?",
+          "options": [
+            "They do not contain green chlorophyll",
+            "They grow only inside dark refrigerators",
+            "They do not need any nutrients to survive",
+            "They have leaves that are too small"
+          ],
+          "correctAnswer": "They do not contain green chlorophyll",
+          "explanation": "Fungi lack chlorophyll, the green pigment plants use to trap sunlight for photosynthesis, so fungi must absorb food from organic matter.",
+          "commonMisconception": "Believing mushrooms are simply non-flowering plants that use roots to make food."
+        },
+        {
+          "id": "exp-g5-sci-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "True or False: All bacteria found in nature are harmful and cause diseases in humans.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Many bacteria are helpful: they ferment milk into yoghurt and mursik, break down dead leaves into compost, and aid digestion in our bodies.",
+          "commonMisconception": "Assuming every microorganism is a dangerous germ that causes sickness."
+        },
+        {
+          "id": "exp-g5-sci-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "Fill in the blank: Bakers mix a microscopic fungus called ____ with flour, sugar, and warm water to make bread dough rise.",
+          "correctAnswer": "yeast",
+          "explanation": "Yeast is a single-celled fungus that feeds on sugar and releases carbon dioxide bubbles, causing dough to expand and become fluffy.",
+          "commonMisconception": "Confusing yeast (a living fungus) with baking powder or bread mould."
+        },
+        {
+          "id": "exp-g5-sci-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "Name the traditional fermented milk drink commonly made in Kenyan households with the help of useful bacteria (one word).",
+          "correctAnswer": "mursik",
+          "explanation": "Beneficial bacteria ferment warm milk inside a cleaned gourd to produce mursik (as well as commercial yoghurt).",
+          "commonMisconception": "Thinking milk spoils into mursik because of fungi rather than fermentation by lactic acid bacteria."
+        },
+        {
+          "id": "exp-g5-sci-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "Match each organism on the left with its correct role or effect on the right.",
+          "matchingPairs": [
+            {
+              "left": "Yeast",
+              "right": "Makes bread and mandazi dough rise"
+            },
+            {
+              "left": "Bread mould",
+              "right": "Spoils damp bread and leftover food"
+            },
+            {
+              "left": "Decomposer bacteria",
+              "right": "Turns dead plant matter into compost"
+            }
+          ],
+          "correctAnswer": "Yeast -> Makes bread and mandazi dough rise; Bread mould -> Spoils damp bread and leftover food; Decomposer bacteria -> Turns dead plant matter into compost",
+          "explanation": "Yeast is useful in baking, bread mould causes food spoilage, and decomposer bacteria recycle nutrients in compost heaps.",
+          "commonMisconception": "Mixing up yeast and mould because both belong to the fungus group."
+        },
+        {
+          "id": "exp-g5-sci-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "A family wants to keep cooked ugali fresh for longer without mould growing on it. Which storage method best slows down mould growth?",
+          "options": [
+            "Covering it cleanly and storing it in a cool, dry place or refrigerator",
+            "Sealing it while hot inside a damp plastic bag in a warm cupboard",
+            "Sprinkling water on top and leaving it near a sunny window",
+            "Placing it uncovered beside a compost pit outside"
+          ],
+          "correctAnswer": "Covering it cleanly and storing it in a cool, dry place or refrigerator",
+          "explanation": "Moulds need warmth and moisture to grow quickly. Keeping food cool, clean, and dry slows down fungal spore growth.",
+          "commonMisconception": "Thinking sealing warm, steamy food in a plastic bag stops mould, when trapped moisture actually speeds it up."
+        },
+        {
+          "id": "exp-g5-sci-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "After heavy rains, brightly coloured wild mushrooms sprout on a rotting tree stump near a school playground. What is the safest scientific action for Grade 5 learners?",
+          "options": [
+            "Observe them without picking or eating them, and wash hands if accidentally touched",
+            "Pick and roast them for lunch because all mushrooms are nutritious",
+            "Cut off only the colourful cap and eat the white stalk",
+            "Crush them with bare hands and rub them on skin"
+          ],
+          "correctAnswer": "Observe them without picking or eating them, and wash hands if accidentally touched",
+          "explanation": "Many wild mushrooms are poisonous and look very similar to edible ones. Only trained experts or certified farm produce can confirm a mushroom is safe to eat.",
+          "commonMisconception": "Believing cooking or removing the cap makes poisonous wild mushrooms safe to eat."
+        },
+        {
+          "id": "exp-g5-sci-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "A pupil cuts away the green mouldy spot from an orange and plans to eat the rest of the fruit. Why does a science teacher advise against eating it?",
+          "options": [
+            "Fungal threads and invisible toxins spread deeper into soft fruit beyond the visible patch",
+            "Cutting the orange turns the juice into harmful bacteria immediately",
+            "The visible green spot is only harmless plant chlorophyll",
+            "Mould grows only on the outer peel and never touches the inside"
+          ],
+          "correctAnswer": "Fungal threads and invisible toxins spread deeper into soft fruit beyond the visible patch",
+          "explanation": "What you see on the surface is only part of the mould; microscopic fungal threads (hyphae) and toxins spread inside soft, moist foods.",
+          "commonMisconception": "Assuming food is safe as long as you scrape off the visible fuzzy patch on the surface."
+        },
+        {
+          "id": "exp-g5-sci-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U1-LO1",
+          "prompt": "A school garden club piles vegetable peelings and dry maize stalks into a damp compost pit. After six weeks, the pile turns into dark, rich soil. Which organisms mainly caused this breakdown?",
+          "options": [
+            "Useful decomposer bacteria and fungi",
+            "Photosynthesizing green plants",
+            "Disease-causing viruses from rainwater",
+            "Earthworms only, without any microorganisms"
+          ],
+          "correctAnswer": "Useful decomposer bacteria and fungi",
+          "explanation": "Decomposer bacteria and fungi break down dead plant matter and recycle nutrients into rich compost manure for the school garden.",
+          "commonMisconception": "Thinking dead leaves rot on their own without living microorganisms doing the decomposition."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u1-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments",
+      "subStrandCode": "substrand-g5-soc-u1",
+      "subStrand": "Maps, Map Reading, Position & Size of Kenya",
+      "learningOutcome": "Use an 8-point compass to determine direction and locate features on topographical maps.",
+      "title": "8-Point Compass & Position of Kenya",
+      "introduction": "Whether you are reading a road map to visit Mombasa, locating Mount Kenya on an atlas, or finding your school's direction from the nearest town, map-reading skills guide you accurately. In Grade 4 you learned the four cardinal points, and in Grade 5 we add four intermediate points to form an 8-point compass. You will also learn how Kenya is positioned on the globe and which countries neighbour Kenya.",
+      "explanation": "An 8-point compass consists of four cardinal points — North (N), East (E), South (S), and West (W) — and four intercardinal (intermediate) points halfway between them: North-East (NE), South-East (SE), South-West (SW), and North-West (NW). When reading a map, always look at the North arrow first so you orient your directions correctly, and use the key (legend), title, frame, and scale to interpret symbols and distances. On the map of Africa, Kenya lies in Eastern Africa, crossed almost through the middle by the Equator (0° latitude). Kenya covers an approximate area of 582,646 square kilometres and borders five countries: Ethiopia to the north, Somalia to the east, Tanzania to the south, Uganda to the west, and South Sudan to the north-west, with the Indian Ocean to the south-east.",
+      "workedExamples": [
+        {
+          "problem": "If you stand in Nairobi and travel toward Garissa and Somalia to the east, or toward Lake Victoria and Uganda to the west, what direction is Ethiopia from Nairobi?",
+          "steps": [
+            "Check the North arrow on the map of Kenya.",
+            "Locate Nairobi near central-southern Kenya and Ethiopia along Kenya's northern border.",
+            "Moving straight upward toward the top of a standard map follows the North arrow.",
+            "Therefore, Ethiopia lies to the North (N) of Kenya."
+          ],
+          "answer": "North (N)"
+        },
+        {
+          "problem": "On a school map, the library is directly between North and East from the assembly ground. Which 8-point compass direction is the library from the assembly ground?",
+          "steps": [
+            "Identify the two cardinal directions on either side: North (N) and East (E).",
+            "Recall that the intermediate compass point halfway between North and East is named North-East (NE).",
+            "Always name North or South first in intercardinal directions."
+          ],
+          "answer": "North-East (NE)"
+        }
+      ],
+      "kenyanContext": "Kenyan pilots, tour guides in Maasai Mara and Tsavo, rangers at Kenya Wildlife Service parks, and coastal sailors along the Indian Ocean rely on compass directions and topographical maps every day. Understanding Kenya's neighbours (Uganda, Tanzania, South Sudan, Ethiopia, and Somalia) and the Equator passing near Nanyuki, Maseno, and Timboroa connects classroom geography directly to real Kenyan places.",
+      "guidedPractice": {
+        "title": "8-Point Compass Floor Navigation",
+        "instructions": "In groups, draw a large 8-point compass rose on manila paper, place it on the classroom floor facing real North, and take turns standing in the centre to point toward South-East, North-West, and South-West.",
+        "expectedOutcome": "Learners accurately name and point to all 8 compass directions in clockwise order (N, NE, E, SE, S, SW, W, NW)."
+      },
+      "independentPractice": {
+        "title": "Kenya's Neighbours Compass Map",
+        "instructions": "Using an atlas map of East Africa, draw a sketch outline of Kenya, mark the Equator line, and label Kenya's five neighbouring countries plus the Indian Ocean using the 8-point compass.",
+        "expectedOutcome": "Learners correctly label Ethiopia (N), Somalia (E), Indian Ocean (SE), Tanzania (S), Uganda (W), and South Sudan (NW)."
+      },
+      "keyTakeaways": [
+        "The 8-point compass has 4 cardinal points (N, E, S, W) and 4 intercardinal points (NE, SE, SW, NW).",
+        "Always orient a map using its North arrow and read its title, frame, scale, and key (legend).",
+        "Kenya is crossed by the Equator, borders the Indian Ocean to the south-east, and shares land borders with Ethiopia, Somalia, Tanzania, Uganda, and South Sudan."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "Which compass direction lies halfway between South and West on an 8-point compass?",
+          "options": [
+            "South-West",
+            "North-West",
+            "South-East",
+            "West-South"
+          ],
+          "correctAnswer": "South-West",
+          "explanation": "The intercardinal point halfway between South (S) and West (W) is called South-West (SW). North or South is always written first.",
+          "commonMisconception": "Writing 'West-South' instead of placing North or South first in an intermediate direction."
+        },
+        {
+          "id": "exp-g5-soc-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "Which major imaginary line of latitude passes right through Kenya near Nanyuki and Maseno?",
+          "options": [
+            "The Equator",
+            "The Tropic of Capricorn",
+            "The Prime Meridian",
+            "The Arctic Circle"
+          ],
+          "correctAnswer": "The Equator",
+          "explanation": "The Equator (0° latitude) crosses Kenya almost centrally, passing near towns such as Nanyuki, Timboroa, and Maseno.",
+          "commonMisconception": "Confusing the Equator (0° latitude) with the Prime Meridian (0° longitude)."
+        },
+        {
+          "id": "exp-g5-soc-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "True or False: The key (or legend) on a map explains what the different symbols and colours on the map represent.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "A map key (legend) lists every symbol, line, and colour used on the map—such as roads, rivers, schools, and boundaries—and states its meaning.",
+          "commonMisconception": "Confusing the map key (which explains symbols) with the map scale (which measures ground distance)."
+        },
+        {
+          "id": "exp-g5-soc-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "Fill in the blank: The country that borders Kenya directly to the west is ____.",
+          "correctAnswer": "Uganda",
+          "explanation": "Uganda lies directly to the west of Kenya, sharing Lake Victoria and Mount Elgon along the western border.",
+          "commonMisconception": "Confusing Uganda (west) with Tanzania (south) or Ethiopia (north)."
+        },
+        {
+          "id": "exp-g5-soc-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "Name the ocean that lies to the south-east of Kenya.",
+          "correctAnswer": "Indian Ocean",
+          "explanation": "Kenya's coastline along Mombasa, Kilifi, Kwale, and Lamu faces the Indian Ocean to the south-east.",
+          "commonMisconception": "Naming the Atlantic Ocean or Lake Victoria instead of the Indian Ocean."
+        },
+        {
+          "id": "exp-g5-soc-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "Match each country bordering Kenya on the left with its compass direction from Kenya on the right.",
+          "matchingPairs": [
+            {
+              "left": "Ethiopia",
+              "right": "North"
+            },
+            {
+              "left": "Tanzania",
+              "right": "South"
+            },
+            {
+              "left": "Somalia",
+              "right": "East"
+            }
+          ],
+          "correctAnswer": "Ethiopia -> North; Tanzania -> South; Somalia -> East",
+          "explanation": "Ethiopia lies to the north of Kenya, Tanzania lies to the south, and Somalia lies to the east.",
+          "commonMisconception": "Swapping Ethiopia (north) and South Sudan (north-west), or confusing Somalia (east) with Tanzania (south)."
+        },
+        {
+          "id": "exp-g5-soc-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "A pupil is facing North-East (NE) in the school field and turns 180 degrees to face the exact opposite direction. Which direction is the pupil facing now?",
+          "options": [
+            "South-West",
+            "North-West",
+            "South-East",
+            "South"
+          ],
+          "correctAnswer": "South-West",
+          "explanation": "The opposite of North is South and the opposite of East is West, so turning 180° from North-East points directly to South-West (SW).",
+          "commonMisconception": "Turning only 90° to South-East or reversing only one part of the direction to get North-West."
+        },
+        {
+          "id": "exp-g5-soc-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "Which country borders Kenya to the North-West (NW), lying between Uganda and Ethiopia?",
+          "options": [
+            "South Sudan",
+            "Tanzania",
+            "Somalia",
+            "Rwanda"
+          ],
+          "correctAnswer": "South Sudan",
+          "explanation": "South Sudan borders Kenya at its north-western corner (near Turkana County), positioned between Uganda to the west and Ethiopia to the north.",
+          "commonMisconception": "Thinking Rwanda or the Democratic Republic of the Congo shares a border with Kenya."
+        },
+        {
+          "id": "exp-g5-soc-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "On a topographical map of a Kenyan town, the hospital is east of the market, and the school is north of the hospital. In what direction is the school from the market?",
+          "options": [
+            "North-East",
+            "North-West",
+            "South-East",
+            "South-West"
+          ],
+          "correctAnswer": "North-East",
+          "explanation": "Starting at the market, you move East to the hospital and then North to the school. Moving both North and East places the school North-East (NE) of the market.",
+          "commonMisconception": "Reading the direction backward (from school to market, which would be South-West) instead of from the market to the school."
+        },
+        {
+          "id": "exp-g5-soc-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U1-LO1",
+          "prompt": "A Grade 5 class receives a tourist map of Lake Naivasha that has a title, a frame, and colourful symbols, but the North arrow and key are missing. Why will learners struggle to use this map properly?",
+          "options": [
+            "They cannot orient compass directions or identify what the map symbols mean",
+            "They cannot tell the name of the area shown on the map",
+            "The map cannot show any water bodies without a compass",
+            "Maps never need a key when colours are already printed"
+          ],
+          "correctAnswer": "They cannot orient compass directions or identify what the map symbols mean",
+          "explanation": "Without a North arrow, map users cannot determine compass directions; without a key (legend), they cannot decode what each symbol or colour represents.",
+          "commonMisconception": "Assuming the top of any printed paper is automatically North or guessing symbol meanings without checking a legend."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u1",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u1-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Conserving Agricultural Environment",
+      "subStrandCode": "substrand-g5-agri-u1",
+      "subStrand": "Soil Recovery and Erosion Control",
+      "learningOutcome": "Identify and describe the four main types of soil erosion occurring in the local environment.",
+      "title": "Soil Recovery & Erosion Control",
+      "introduction": "Healthy topsoil is the foundation of Kenyan farming—it holds the water, air, and nutrients that crops like maize, beans, and sukuma wiki need to grow. However, heavy rains and strong winds can wash or blow away this precious topsoil through a process called soil erosion. In this lesson, you will learn the four main types of soil erosion, how eroded soil can be recovered, and practical ways farmers protect their land.",
+      "explanation": "Soil erosion is the washing or blowing away of fertile topsoil by agents such as running water and wind. Water erosion happens in four main stages: (1) Splash erosion occurs when heavy raindrops hit bare soil and scatter tiny soil particles into the air; (2) Sheet erosion occurs when thin, even layers of topsoil are washed uniformly off sloping bare land; (3) Rill erosion forms small, shallow finger-like channels where runoff water gathers; and (4) Gully erosion happens when rills deepen and widen into large V-shaped or U-shaped ditches that damage farmland. Causes include deforestation, overgrazing, and ploughing straight up and down steep slopes. Fortunately, farmers can recover eroded soil collected at deposition sites (such as along fences or road trenches) and return it to garden beds. They also control erosion using mulching, cover crops, contour farming (ploughing across slopes), vetiver grass strips, terraces, and stone or brushwood check dams across gullies.",
+      "workedExamples": [
+        {
+          "problem": "After a heavy rainstorm in Murang'a, a farmer notices small narrow water channels running down a freshly dug sloping shamba. Identify the type of erosion and suggest one control method.",
+          "steps": [
+            "Examine the shape of the erosion: small, shallow channels cut by flowing runoff are called rills, so this is rill erosion.",
+            "Identify why it happened: bare soil on a slope allowed rainwater to gather and carve channels.",
+            "Select a control method: ploughing across the slope (contour farming) and planting grass strips slows runoff so rills cannot form."
+          ],
+          "answer": "Rill erosion; controlled by contour farming or planting grass strips across the slope."
+        },
+        {
+          "problem": "A school garden has lost topsoil during rains, and rich dark soil has piled up in a flat trench beside the compound fence. How can Grade 5 learners carry out soil recovery?",
+          "steps": [
+            "Inspect the soil deposited in the flat trench to make sure it is free from plastic waste or sharp objects.",
+            "Scoop the deposited topsoil into buckets or wheelbarrows (soil recovery).",
+            "Carry the recovered soil back to the garden seedbeds, mix in compost manure, and cover the beds with dry grass mulch so it is not washed away again."
+          ],
+          "answer": "Collect the deposited topsoil from the trench, return it to the garden beds, and protect it with mulch."
+        }
+      ],
+      "kenyanContext": "Across hilly Kenyan counties such as Kisii, Taita Taveta, Murang'a, and Elgeyo Marakwet, farmers protect their sloped shambas using bench terraces (fanya juu), napier and vetiver grass strips, and mulching in coffee and banana plantations. In arid and semi-arid areas like Kitui and Kajiado, communities also build gabions and check dams across seasonal gullies to trap fertile silt and slow flash floods.",
+      "guidedPractice": {
+        "title": "Splash Erosion & Mulch Demonstration",
+        "instructions": "Take two small trays of loose garden soil outside. Leave Tray A bare and cover Tray B with dry grass mulch. Pour equal amounts of water from a watering can held at waist height onto both trays and observe what happens to the soil.",
+        "expectedOutcome": "Learners observe soil particles splashing out of bare Tray A while the mulch in Tray B cushions raindrops and keeps the soil in place."
+      },
+      "independentPractice": {
+        "title": "School Compound Erosion Walk & Recovery Plan",
+        "instructions": "Walk around the school compound with your notebook and look for signs of splash, sheet, rill, or gully erosion (for example, exposed tree roots or small channels near roof gutters). Record one place where soil is being washed away and propose a practical conservation measure.",
+        "expectedOutcome": "Learners correctly identify at least one erosion type and recommend an appropriate control method such as planting grass, mulching, or building a small check dam."
+      },
+      "keyTakeaways": [
+        "The four main types of water erosion are splash, sheet, rill, and gully erosion, growing progressively more severe.",
+        "Topsoil washed to deposition sites (like ditches or fence lines) can be collected and returned to crop beds through soil recovery.",
+        "Mulching, cover crops, contour farming, grass strips, and check dams slow down runoff and protect fertile topsoil."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "Which type of soil erosion happens when falling raindrops strike bare soil and scatter tiny soil particles into the air?",
+          "options": [
+            "Splash erosion",
+            "Gully erosion",
+            "Sheet erosion",
+            "Rill erosion"
+          ],
+          "correctAnswer": "Splash erosion",
+          "explanation": "Splash erosion is the first stage of water erosion, caused by the direct impact of raindrops hitting unprotected bare soil.",
+          "commonMisconception": "Confusing splash erosion (raindrop impact) with sheet erosion (thin runoff across a slope)."
+        },
+        {
+          "id": "exp-g5-agri-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "What is the most severe type of water erosion that carves deep, wide ditches across farmland?",
+          "options": [
+            "Gully erosion",
+            "Splash erosion",
+            "Sheet erosion",
+            "Rill erosion"
+          ],
+          "correctAnswer": "Gully erosion",
+          "explanation": "When smaller rills join and deepen over time, they form deep, wide channels called gullies that cannot be crossed by farm tools.",
+          "commonMisconception": "Mixing up shallow rills with deep gullies."
+        },
+        {
+          "id": "exp-g5-agri-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "True or False: Overgrazing by livestock and cutting down all trees on a hillside increase the risk of soil erosion.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Overgrazing and deforestation strip away vegetation cover and roots that shield soil from raindrop impact and bind soil particles together.",
+          "commonMisconception": "Thinking soil erosion only depends on rainfall and is unaffected by vegetation or farming practices."
+        },
+        {
+          "id": "exp-g5-agri-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "Fill in the blank: Spreading dry grass or crop leaves over bare soil around plants to protect it from raindrop impact is called ____.",
+          "correctAnswer": "mulching",
+          "explanation": "Mulching covers bare soil with organic material like dry grass or maize stalks, reducing splash erosion and keeping moisture in the soil.",
+          "commonMisconception": "Confusing mulching (covering the soil surface) with terracing (building stepped ridges on slopes)."
+        },
+        {
+          "id": "exp-g5-agri-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "Name the type of soil erosion where a thin, uniform layer of topsoil is washed evenly off a bare slope (two words, ending with 'erosion').",
+          "correctAnswer": "sheet erosion",
+          "explanation": "Sheet erosion removes a thin, fairly uniform layer of topsoil over a wide area without leaving obvious deep channels at first.",
+          "commonMisconception": "Calling uniform surface washing 'rill erosion' even when no distinct channels are visible."
+        },
+        {
+          "id": "exp-g5-agri-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "Match each soil conservation measure on the left with how it protects farmland on the right.",
+          "matchingPairs": [
+            {
+              "left": "Contour farming",
+              "right": "Ploughing across a slope to slow water runoff"
+            },
+            {
+              "left": "Check dams",
+              "right": "Stone or brushwood barriers built across gullies to trap soil"
+            },
+            {
+              "left": "Vetiver grass strips",
+              "right": "Dense grass rows whose deep roots hold soil on slopes"
+            }
+          ],
+          "correctAnswer": "Contour farming -> Ploughing across a slope to slow water runoff; Check dams -> Stone or brushwood barriers built across gullies to trap soil; Vetiver grass strips -> Dense grass rows whose deep roots hold soil on slopes",
+          "explanation": "Contour ploughing slows overland water flow, check dams trap soil inside gullies, and vetiver grass strips anchor soil with deep fibrous roots.",
+          "commonMisconception": "Thinking ploughing straight up and down a slope is contour farming, when it actually speeds up gully formation."
+        },
+        {
+          "id": "exp-g5-agri-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "A farmer in Kisii notices dark fertile soil washed down from the hillside collecting in a flat roadside trench after rain. What is the best soil recovery action?",
+          "options": [
+            "Scoop the deposited topsoil back onto the garden beds and cover it with mulch",
+            "Burn the collected soil in the trench to kill weeds",
+            "Leave the trench soil where it is and plough deeper down the hill",
+            "Wash the remaining soil off the hillside using a hosepipe"
+          ],
+          "correctAnswer": "Scoop the deposited topsoil back onto the garden beds and cover it with mulch",
+          "explanation": "Soil recovery means collecting eroded topsoil from deposition sites and returning it to planting beds, then protecting it with mulch or cover crops.",
+          "commonMisconception": "Thinking eroded soil at the bottom of a hill is permanently useless or cannot be moved back to crops."
+        },
+        {
+          "id": "exp-g5-agri-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "Why does planting beans or sweet potatoes as cover crops between maize rows help reduce soil erosion?",
+          "options": [
+            "Their spreading leaves cushion raindrops while their roots hold topsoil together",
+            "They drink up all rainwater so no water ever reaches the soil",
+            "They make the slope steeper so water runs off faster",
+            "They replace topsoil with solid rock"
+          ],
+          "correctAnswer": "Their spreading leaves cushion raindrops while their roots hold topsoil together",
+          "explanation": "Cover crops shield bare ground from splash erosion with their leaves and bind soil particles with their root networks.",
+          "commonMisconception": "Believing cover crops compete harmfully with soil conservation instead of actively protecting the soil surface."
+        },
+        {
+          "id": "exp-g5-agri-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "During a dry season in Kitui, a farmer clears every weed and crop stalk from a flat field and leaves the soil completely loose and powdery before strong winds arrive. Which erosion problem is most likely to occur?",
+          "options": [
+            "Wind erosion blowing away the exposed dry topsoil",
+            "Gully erosion caused by underground tree roots",
+            "Splash erosion caused by dry afternoon sunlight",
+            "Sheet erosion caused by planting vetiver grass"
+          ],
+          "correctAnswer": "Wind erosion blowing away the exposed dry topsoil",
+          "explanation": "Dry, loose, bare soil without crop residue or windbreaks is easily lifted and carried away by strong winds.",
+          "commonMisconception": "Thinking soil erosion is caused only by heavy rain and cannot happen during dry windy weather."
+        },
+        {
+          "id": "exp-g5-agri-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U1-LO1",
+          "prompt": "A Grade 5 Agriculture club finds a 40-centimetre-deep gully forming near the edge of the school farm where roof runoff flows. Which combined plan will best heal and stop the gully?",
+          "options": [
+            "Build small stone check dams across the gully, plant grass along its sides, and redirect roof water safely",
+            "Plough straight down inside the gully and remove all nearby grass",
+            "Leave the gully open and pour loose sand inside without barriers",
+            "Cut down trees above the gully so sunlight dries the ditch"
+          ],
+          "correctAnswer": "Build small stone check dams across the gully, plant grass along its sides, and redirect roof water safely",
+          "explanation": "Check dams slow rushing water and trap silt to rebuild the gully floor, grass roots stabilize the banks, and redirecting roof runoff removes the source of damage.",
+          "commonMisconception": "Pouring loose soil or sand into an active gully without check dams, which simply gets washed away in the next rain."
+        }
+      ]
+    }
+  ]
+}

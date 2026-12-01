@@ -50,6 +50,8 @@ export interface ContentReviewQualityChecks {
   math_verified?: boolean | null;
   math_status?: string;
   recomputed_answer?: string;
+  math_oracles_checked?: number;
+  math_oracles_passed?: number;
   distractor_ok?: boolean | null;
   distractor_note?: string;
   fkgl?: number | null;
@@ -77,12 +79,50 @@ export interface WorkedExamplePayload {
   answer: string;
 }
 
+export interface OutcomeMappingPayload {
+  outcomeCode: string;
+  summary: string;
+  printedPages?: number[];
+  viewerPages?: number[];
+}
+
+export interface InteractiveActivityPayload {
+  type: string;
+  instructions: string;
+  mobileFriendlyTip?: string;
+}
+
+export interface LessonPracticeQuestionPayload {
+  id: string;
+  type: string;
+  prompt: string;
+  options: string[];
+  difficulty: string;
+  correctAnswer: string;
+  explanation: string;
+}
+
 export interface ContentPayload {
-  // Lesson fields
+  // Lesson fields (legacy + Phase H Grade 7 KICD schema + Waves 1-9 Expansion schema)
   title?: string;
+  introduction?: string;
+  learningObjective?: string;
+  learningObjectives?: string[];
   learning_objectives?: string[];
+  prerequisites?: string[];
+  kenyanContext?: string;
+  outcomeMappings?: OutcomeMappingPayload[];
   explanation?: string;
   worked_example?: WorkedExamplePayload;
+  workedExamples?: WorkedExamplePayload[];
+  keyTakeaways?: string[];
+  estimatedDurationMinutes?: number;
+  interactiveActivities?: InteractiveActivityPayload[];
+  practiceQuestions?: LessonPracticeQuestionPayload[];
+  // Historical expansion provenance metadata
+  wave?: number;
+  batchId?: string;
+  verificationStatus?: string;
   // Question fields
   prompt?: string;
   options?: Record<string, string>;
@@ -161,5 +201,7 @@ export interface ContentReviewOverview {
     learningAreas: string[];
     strands: string[];
     subStrands: string[];
+    waves?: number[];
+    batchIds?: string[];
   };
 }

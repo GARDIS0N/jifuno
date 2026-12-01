@@ -1,0 +1,1147 @@
+{
+  "batchId": "batch-42-grade4-core-wave9-backfilled",
+  "batchTitle": "Wave 9 Batch 42 — Grade 4 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T12:05:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-u6",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-math-u6-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-g4-math-u6",
+      "subStrand": "Fractions: Proper, Equivalent & Comparing",
+      "learningOutcome": "Identify and define numerator, denominator, proper fractions, and improper fractions.",
+      "title": "Understanding Proper, Equivalent, and Compared Fractions",
+      "introduction": "Fractions help us describe equal parts of a whole object, group, or amount. Whether you are slicing a fresh chapati into four equal pieces for lunch, sharing sugarcane segments with friends at break time, or dividing a family shamba plot in Murang'a into sections for maize and beans, fractions show exactly how much of the whole each share represents.",
+      "explanation": "Every fraction has two numbers separated by a fraction bar. The bottom number is the denominator, which tells how many equal parts make one whole. The top number is the numerator, which tells how many of those equal parts are shaded, taken, or counted. In a proper fraction such as 3/4 or 2/5, the numerator is smaller than the denominator, so its value is less than 1 whole. In an improper fraction such as 7/4, the numerator is equal to or greater than the denominator. Equivalent fractions are fractions with different numerators and denominators that represent the exact same amount of the whole, such as 1/2 and 2/4 or 3/4 and 6/8. To build an equivalent fraction, multiply both the numerator and the denominator by the same non-zero whole number. To simplify a fraction to its lowest terms, divide both the numerator and the denominator by their greatest common factor—for example, dividing 4 and 6 in 4/6 by 2 gives 2/3. When comparing two fractions with the same denominator, like 5/6 and 3/6, the fraction with the larger numerator is greater. When the denominators are different, like 3/5 and 4/10, convert them into equivalent fractions with a common denominator first (3/5 = 6/10, which is greater than 4/10).",
+      "workedExamples": [
+        {
+          "problem": "Find an equivalent fraction for 3/4 by multiplying both the numerator and denominator by 2, and simplify 4/6 to its lowest terms.",
+          "steps": [
+            "For 3/4: multiply the numerator 3 by 2 to get 6, and multiply the denominator 4 by 2 to get 8.",
+            "So 3/4 = 6/8; both cover the exact same portion of a whole bar.",
+            "For 4/6: list factors common to 4 and 6. Both divide evenly by 2.",
+            "Divide 4 ÷ 2 = 2 and 6 ÷ 2 = 3, giving 2/3 in lowest terms."
+          ],
+          "answer": "6/8 and 2/3"
+        },
+        {
+          "problem": "A farmer in Bungoma plants beans on 3/4 of a shamba plot and vegetables on 5/8 of an identical plot. Which crop covers the larger share?",
+          "steps": [
+            "Rewrite 3/4 with a denominator of 8 so both fractions share the same denominator.",
+            "Multiply top and bottom of 3/4 by 2: (3 × 2)/(4 × 2) = 6/8.",
+            "Now compare 6/8 and 5/8: since 6 parts out of 8 is more than 5 parts out of 8, 6/8 > 5/8.",
+            "Therefore, 3/4 is greater than 5/8."
+          ],
+          "answer": "3/4"
+        }
+      ],
+      "kenyanContext": "Across Kenya, families and farmers use fractions daily: dividing an 8-slice loaf or chapati in Kisumu, measuring 3/4 kg of sugar at a duka in Nakuru, or comparing 3/4 of a kitchen garden in Nyeri planted with sukuma wiki against 5/8 planted with spinach.",
+      "guidedPractice": {
+        "title": "Paper-Strip Fraction Folding Lab",
+        "instructions": "Take three identical paper strips in pairs. Fold the first strip into 2 equal halves and shade 1/2; fold the second into 4 equal quarters and shade 2/4; fold the third into 8 equal eighths and shade 4/8. Line the strips up side by side and explain why 1/2, 2/4, and 4/8 are equivalent.",
+        "expectedOutcome": "Learners visually verify that 1/2 = 2/4 = 4/8 and clearly distinguish numerator from denominator."
+      },
+      "independentPractice": {
+        "title": "Shamba & Kitchen Fraction Tasks",
+        "instructions": "In your exercise book: (a) draw a circle split into 4 equal parts and shade 3/4; (b) write two equivalent fractions for 1/3 and 2/5; (c) simplify 4/6 to lowest terms; and (d) compare 3/5 and 4/10 using a common denominator.",
+        "expectedOutcome": "Learners accurately represent 3/4, find 2/6 and 4/10, simplify 4/6 to 2/3, and show that 3/5 > 4/10."
+      },
+      "keyTakeaways": [
+        "The denominator shows the total equal parts in one whole, while the numerator counts the parts chosen or shaded.",
+        "A proper fraction always has a numerator smaller than its denominator and is less than one whole.",
+        "Multiplying or dividing both the numerator and denominator by the same non-zero number creates equivalent fractions that help us simplify and compare amounts."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-math-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "A circular mandazi plate is divided into 4 equal parts, and 3 of those parts are shaded on a diagram. Which fraction shows the shaded portion?",
+          "options": [
+            "3/4",
+            "4/3",
+            "1/4",
+            "3/7"
+          ],
+          "correctAnswer": "3/4",
+          "explanation": "There are 4 equal parts in the whole (denominator = 4) and 3 shaded parts (numerator = 3), giving 3/4.",
+          "commonMisconception": "Swapping the numerator and denominator to write 4/3 or using the unshaded part."
+        },
+        {
+          "id": "exp-g4-math-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "Which fraction below represents the exact same amount of a whole bar as 1/2?",
+          "options": [
+            "2/4",
+            "1/4",
+            "3/4",
+            "2/3"
+          ],
+          "correctAnswer": "2/4",
+          "explanation": "Multiplying both the numerator and denominator of 1/2 by 2 gives 2/4, so 2/4 is equivalent to 1/2.",
+          "commonMisconception": "Adding 1 to both top and bottom to get 2/3 instead of multiplying both by the same factor."
+        },
+        {
+          "id": "exp-g4-math-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "True or False: Every proper fraction has a numerator that is smaller than its denominator.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. By definition, a proper fraction (such as 3/4 or 2/5) has a numerator smaller than its denominator and is less than 1 whole.",
+          "commonMisconception": "Confusing proper fractions with improper fractions where the numerator is equal to or larger than the denominator."
+        },
+        {
+          "id": "exp-g4-math-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "Multiply both the numerator and denominator of 3/4 by 2 to form an equivalent fraction: ____.",
+          "correctAnswer": "6/8",
+          "explanation": "3 × 2 = 6 and 4 × 2 = 8, so 3/4 = 6/8.",
+          "commonMisconception": "Multiplying only the numerator (giving 6/4) or only the denominator (giving 3/8)."
+        },
+        {
+          "id": "exp-g4-math-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "Between 5/6 and 3/6 of a ribbon roll used for a school banner in Thika, which fraction is greater?",
+          "correctAnswer": "5/6",
+          "explanation": "Since both fractions have the same denominator (6), the fraction with the larger numerator is greater: 5/6 > 3/6.",
+          "commonMisconception": "Thinking 3/6 is larger or adding the numerators together."
+        },
+        {
+          "id": "exp-g4-math-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "Match each starting fraction on the left with its equivalent fraction on the right.",
+          "matchingPairs": [
+            {
+              "left": "1/2",
+              "right": "4/8"
+            },
+            {
+              "left": "1/3",
+              "right": "2/6"
+            },
+            {
+              "left": "2/5",
+              "right": "4/10"
+            }
+          ],
+          "correctAnswer": "1/2 -> 4/8; 1/3 -> 2/6; 2/5 -> 4/10",
+          "explanation": "1/2 × 4/4 = 4/8, 1/3 × 2/2 = 2/6, and 2/5 × 2/2 = 4/10.",
+          "commonMisconception": "Matching fractions just because their numerators look similar without checking the multiplier."
+        },
+        {
+          "id": "exp-g4-math-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "Wanjiku folds a rectangular strip into 6 equal boxes and colours 4 of them, forming 4/6. What is 4/6 simplified to its lowest terms?",
+          "options": [
+            "2/3",
+            "1/3",
+            "3/4",
+            "2/6"
+          ],
+          "correctAnswer": "2/3",
+          "explanation": "Divide both 4 and 6 by their common factor 2: 4 ÷ 2 = 2 and 6 ÷ 2 = 3, giving 2/3.",
+          "commonMisconception": "Dividing only the numerator by 2 to get 2/6 instead of dividing both top and bottom."
+        },
+        {
+          "id": "exp-g4-math-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "Otieno reads 3/5 of his storybook in Kisumu, while Akinyi reads 4/10 of the same book. Who read the larger fraction? (Select the larger fraction.)",
+          "options": [
+            "3/5",
+            "4/10",
+            "2/5",
+            "1/10"
+          ],
+          "correctAnswer": "3/5",
+          "explanation": "Convert 3/5 to tenths: 3/5 = 6/10. Since 6/10 > 4/10, 3/5 is the larger fraction.",
+          "commonMisconception": "Assuming 4/10 is bigger simply because 4 and 10 are larger whole numbers than 3 and 5."
+        },
+        {
+          "id": "exp-g4-math-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "A large chapati at home in Eldoret is cut into 8 equal slices, and 3/8 of the chapati is eaten for breakfast. What fraction of the chapati remains?",
+          "options": [
+            "5/8",
+            "3/8",
+            "4/8",
+            "5/5"
+          ],
+          "correctAnswer": "5/8",
+          "explanation": "One whole chapati equals 8/8. Subtracting the 3/8 eaten leaves 8/8 - 3/8 = 5/8.",
+          "commonMisconception": "Subtracting denominators as well as numerators or answering with the fraction that was eaten."
+        },
+        {
+          "id": "exp-g4-math-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-U6-LO1",
+          "prompt": "On two equal-sized shamba plots in Meru, Mutua weeds 3/4 of Plot A while Halima weeds 5/8 of Plot B. Which fraction represents the greater weeded area?",
+          "options": [
+            "3/4",
+            "5/8",
+            "1/4",
+            "3/8"
+          ],
+          "correctAnswer": "3/4",
+          "explanation": "Rewrite 3/4 with denominator 8: (3 × 2)/(4 × 2) = 6/8. Since 6/8 > 5/8, 3/4 is greater.",
+          "commonMisconception": "Comparing only the numerators (5 > 3) without first rewriting 3/4 as 6/8."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u8",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u8-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u8",
+      "subStrand": "The Environment and Cleanliness",
+      "learningOutcome": "Construct and punctuate present continuous tense sentences (is/are/am + verb-ing) describing current environmental conservation actions.",
+      "title": "Clean Communities and the Present Continuous Tense",
+      "introduction": "Keeping our classrooms, school compounds, and neighbourhoods clean protects everyone from disease and keeps Kenya's towns and villages beautiful. When we describe what learners and community members are doing right now to care for the environment—and when we write clear rules for keeping spaces tidy—we rely on accurate English verb tenses and imperative sentences.",
+      "explanation": "The present continuous tense describes an action that is happening right now at the moment of speaking. We form it using the helping verb 'am', 'is', or 'are' followed by the main verb ending in '-ing'. Use 'am' with 'I' (I am sweeping the veranda), use 'is' with singular nouns or 'he', 'she', and 'it' (Amina is planting an acacia seedling), and use 'are' with plural nouns or 'you', 'we', and 'they' (The Grade 4 learners are collecting plastic bottles). Remember spelling rules when adding '-ing': drop a silent final 'e' (reuse -> reusing, recycle -> recycling), and double a final consonant after a short vowel in short verbs (dig -> digging, mop -> mopping). Alongside the present continuous tense, imperative sentences give clear instructions or environmental rules by starting directly with the base verb, such as 'Put litter in the dustbin!' or 'Turn off the tap after washing your hands.' Every complete sentence begins with a capital letter and ends with a full stop or exclamation mark.",
+      "workedExamples": [
+        {
+          "problem": "Complete the sentence using the present continuous tense of the verb in brackets: 'Kiprop and Njeri ______ (plant) indigenous tree seedlings around the school fence.'",
+          "steps": [
+            "Identify the subject: 'Kiprop and Njeri' refers to two people, so it is plural.",
+            "Choose the matching helping verb for a plural subject: 'are'.",
+            "Add '-ing' to the base verb 'plant' to form 'planting'.",
+            "Combine them: 'Kiprop and Njeri are planting indigenous tree seedlings around the school fence.'"
+          ],
+          "answer": "are planting"
+        },
+        {
+          "problem": "Change this statement into a clear imperative sentence for a school cleanliness poster: 'You should not throw plastic wrappers on the playing field.'",
+          "steps": [
+            "Remove 'You should' so the rule starts directly as a command or instruction.",
+            "Use 'Do not' before the base verb 'throw'.",
+            "Capitalize the first word and end with a full stop or exclamation mark."
+          ],
+          "answer": "Do not throw plastic wrappers on the playing field."
+        }
+      ],
+      "kenyanContext": "On monthly clean-up days in Nairobi's Karura Forest, Kisumu's lakeside parks, and school compounds from Mombasa to Eldoret, Grade 4 environmental clubs sweep pathways, sort recyclable plastics, dig compost pits, and plant indigenous trees while putting up posters that remind everyone to keep Kenya clean and green.",
+      "guidedPractice": {
+        "title": "School Compound Action Walk",
+        "instructions": "Walk around your classroom or schoolyard with a partner and observe four real-time actions. Write four present continuous sentences describing what people are doing (using 'am', 'is', and 'are') plus two polite imperative rules for keeping the compound litter-free.",
+        "expectedOutcome": "Learners correctly match 'am/is/are' with subjects, spell '-ing' verbs accurately, and write clear imperative rules."
+      },
+      "independentPractice": {
+        "title": "Clean-Up Poster and Grammar Practice",
+        "instructions": "Write a short five-sentence paragraph about a Saturday community clean-up in your town. Include at least three present continuous sentences (e.g., 'Volunteers are clearing...', 'My sister is sorting...') and two imperative rules for a poster.",
+        "expectedOutcome": "Learners produce properly punctuated present continuous and imperative sentences on environmental conservation."
+      },
+      "keyTakeaways": [
+        "Form the present continuous tense with 'am' (I), 'is' (singular subjects), or 'are' (plural subjects and 'you') plus a verb ending in '-ing'.",
+        "Drop silent '-e' (recycle -> recycling) and double short-vowel final consonants (dig -> digging) before adding '-ing'.",
+        "Imperative sentences start with the base verb (or 'Do not' + base verb) to give direct environmental cleanliness instructions."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u8-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Choose the correct present continuous verb form to complete the sentence: 'Wambui ______ the classroom floor with a broom right now.'",
+          "options": [
+            "is sweeping",
+            "are sweeping",
+            "am sweeping",
+            "sweeping"
+          ],
+          "correctAnswer": "is sweeping",
+          "explanation": "'Wambui' is a singular subject, so it takes the helping verb 'is' followed by 'sweeping'.",
+          "commonMisconception": "Omitting the helping verb 'is' or choosing 'are' for a single person."
+        },
+        {
+          "id": "exp-g4-eng-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Select the correctly spelled '-ing' form of the verb 'dig' when used in: 'The scouts are ______ a compost pit behind the school garden.'",
+          "options": [
+            "digging",
+            "diging",
+            "digeing",
+            "digs"
+          ],
+          "correctAnswer": "digging",
+          "explanation": "In a short one-syllable verb ending in a single vowel + consonant ('dig'), double the final 'g' before adding '-ing' to make 'digging'.",
+          "commonMisconception": "Adding '-ing' directly without doubling the final consonant ('diging')."
+        },
+        {
+          "id": "exp-g4-eng-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "True or False: The sentence 'We are planting mangoes trees today' uses the correct helping verb 'are' with the plural subject 'We'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Plural pronouns such as 'we' and 'they' always pair with 'are' in the present continuous tense.",
+          "commonMisconception": "Thinking 'we' pairs with 'is' or 'am' in present continuous sentences."
+        },
+        {
+          "id": "exp-g4-eng-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Fill in the blank with the present continuous form of 'recycle': 'Our environmental club members ______ plastic bottles to make tree-nursery pots.'",
+          "correctAnswer": "are recycling",
+          "explanation": "'Members' is plural, so use 'are', and drop the silent 'e' from 'recycle' before adding '-ing' to get 'are recycling'.",
+          "commonMisconception": "Keeping the silent 'e' ('recycleing') or using 'is' with a plural noun."
+        },
+        {
+          "id": "exp-g4-eng-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Rewrite this sentence using the subject 'I' and the present continuous tense: 'I wash my hands with soap before lunch.' (Write only the verb phrase that replaces 'wash'.)",
+          "correctAnswer": "am washing",
+          "explanation": "With the pronoun 'I', the present continuous tense uses 'am' + verb-ing, giving 'am washing'.",
+          "commonMisconception": "Writing 'is washing' or 'washing' without the helping verb 'am'."
+        },
+        {
+          "id": "exp-g4-eng-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Match each sentence starter on the left with the correct present continuous verb phrase on the right.",
+          "matchingPairs": [
+            {
+              "left": "I",
+              "right": "am sorting paper waste"
+            },
+            {
+              "left": "Fatuma",
+              "right": "is watering the seedlings"
+            },
+            {
+              "left": "The prefects",
+              "right": "are emptying the dustbin"
+            }
+          ],
+          "correctAnswer": "I -> am sorting paper waste; Fatuma -> is watering the seedlings; The prefects -> are emptying the dustbin",
+          "explanation": "'I' takes 'am', singular 'Fatuma' takes 'is', and plural 'The prefects' takes 'are'.",
+          "commonMisconception": "Mismatching singular and plural subjects with the wrong form of 'be'."
+        },
+        {
+          "id": "exp-g4-eng-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Which sentence below is a properly written and punctuated imperative rule for a school hygiene poster in Kisumu?",
+          "options": [
+            "Keep the school compound clean and throw litter in the bin.",
+            "keeping the school compound clean and throwing litter in the bin",
+            "The learners are keeping the compound clean right now.",
+            "Are you keeping the school compound clean today?"
+          ],
+          "correctAnswer": "Keep the school compound clean and throw litter in the bin.",
+          "explanation": "An imperative sentence begins with a capitalized base verb ('Keep') and ends with a full stop or exclamation mark.",
+          "commonMisconception": "Confusing a question or a present continuous statement with an imperative instruction."
+        },
+        {
+          "id": "exp-g4-eng-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Read this draft line from a learner's notebook: 'The Nairobi River clean-up volunteers is clearing choked drains and picking up polythene bags.' Which correction makes the sentence grammatically accurate?",
+          "options": [
+            "Change 'is clearing' to 'are clearing'",
+            "Change 'clearing' to 'clears'",
+            "Change 'picking' to 'picked'",
+            "Remove 'and' between the two verbs"
+          ],
+          "correctAnswer": "Change 'is clearing' to 'are clearing'",
+          "explanation": "The subject 'volunteers' is plural, so it must take 'are clearing' (and 'are' also governs 'picking up').",
+          "commonMisconception": "Mistaking 'Nairobi River' or 'clean-up' as the subject instead of the plural noun 'volunteers'."
+        },
+        {
+          "id": "exp-g4-eng-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "Choose the sentence that combines correct subject-verb agreement, '-ing' spelling, and end punctuation.",
+          "options": [
+            "Asha and Baraka are mopping the wet corridor right now.",
+            "Asha and Baraka is moping the wet corridor right now.",
+            "Asha and Baraka are moping the wet corridor right now",
+            "Asha and Baraka am mopping the wet corridor right now."
+          ],
+          "correctAnswer": "Asha and Baraka are mopping the wet corridor right now.",
+          "explanation": "Two people ('Asha and Baraka') form a plural subject requiring 'are'; 'mop' doubles the 'p' to become 'mopping'; and the sentence ends with a full stop.",
+          "commonMisconception": "Forgetting to double the 'p' in 'mop' (writing 'moping', which means sulking) or omitting the final full stop."
+        },
+        {
+          "id": "exp-g4-eng-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U8-LO1",
+          "prompt": "During World Environment Day in Nakuru, your class teacher asks you to describe what your group is doing at that moment. Which sentence best fits the task?",
+          "options": [
+            "We are reusing clean tins to plant colourful flowers along the pathway.",
+            "We reused clean tins to plant colourful flowers yesterday.",
+            "We are reuseing clean tins to plant colourful flowers along the pathway.",
+            "Reuse clean tins to plant colourful flowers along the pathway!"
+          ],
+          "correctAnswer": "We are reusing clean tins to plant colourful flowers along the pathway.",
+          "explanation": "'We are reusing...' uses the present continuous tense for an ongoing action and correctly drops the silent 'e' in 'reuse'.",
+          "commonMisconception": "Using past tense ('reused') for a present action or keeping the silent 'e' before '-ing'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u7",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u7-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u7",
+      "subStrand": "Wanyamapori na Utalii",
+      "learningOutcome": "Kutambua na kutumia msamiati wa wanyamapori (simba, tembo/ndovu, vifaru, chui, nyati, twiga, pundamilia, fisi) na hifadhi za kitaifa za Kenya.",
+      "title": "Msamiati wa Wanyamapori, Utalii na Vivumishi vya Sifa",
+      "introduction": "Kenya imejaliwa na wanyamapori wengi wanaovutia watalii kutoka kote ulimwenguni. Kutoka kwa mbuga za wanyama kama Maasai Mara, Amboseli, Tsavo, na Ziwa Nakuru, wanyama hawa huleta mapato makubwa na ajira kwa Wakenya. Katika somo hili, tutajifunza msamiati wa wanyamapori, umuhimu wa utalii, na jinsi ya kutumia vivumishi vya sifa kwa upatanisho sahihi wa kisarufi.",
+      "explanation": "Wanyamapori ni wanyama wanaoishi porini au katika hifadhi za kitaifa bila kufugwa nyumbani. Miongoni mwa wanyama maarufu wanaoitwa 'Big Five' nchini Kenya ni simba, tembo (au ndovu), kifaru, chui, na nyati. Wanyama wengine wanaovutia watalii ni twiga mwenye shingo ndefu, pundamilia mwenye mistari myeusi na myeupe, fisi, na korongo wa Ziwa Nakuru. Shirika la Huduma kwa Wanyamapori Kenya (KWS) hulinda hifadhi hizi dhidi ya ujangili (uwindaji haramu) ili vizazi vijavyo viweze kuwaona. Utalii huleta fedha za kigeni, hujenga barabara na hoteli, na hutoa ajira kwa waongozaji watalii. Tunapowaeleza wanyamapori kwa Kiswahili, tunatumia vivumishi vya sifa vinavyofuata upatanisho wa ngeli ya A-WA. Kwa umoja na wingi katika ngeli ya A-WA, vivumishi vingi hupata kiambishi 'm-' kwa umoja na 'wa-' kwa wingi—kwa mfano: 'simba mkali' (umoja) na 'simba wakali' (wingi), 'twiga mrefu' na 'twiga warefu', au 'tembo mkubwa' na 'tembo wakubwa'. Baadhi ya vivumishi vinavyoanza kwa irabu au sifa maalum kama '-zuri' pia huchukua 'm-' na 'wa-' (mnyama mzuri / wanyama wazuri).",
+      "workedExamples": [
+        {
+          "problem": "Badilisha kifungu hiki kutoka umoja kwenda wingi kwa kuzingatia upatanisho wa kivumishi katika ngeli ya A-WA: 'Twiga mrefu anakula majani mabichi.'",
+          "steps": [
+            "Nomino 'twiga' katika ngeli ya A-WA haibadiliki umbo kati ya umoja na wingi, lakini kivumishi 'mrefu' hubadilika kuwa 'warefu'.",
+            "Kiambishi cha kitenzi 'a-' (umoja) hubadilika kuwa 'wa-' (wingi), hivyo 'anakula' huwa 'wanakula'.",
+            "Kwa hivyo sentensi ya wingi ni: 'Twiga warefu wanakula majani mabichi.'"
+          ],
+          "answer": "Twiga warefu wanakula majani mabichi."
+        },
+        {
+          "problem": "Eleza kwa ufupi tofauti kati ya 'mhifadhi wa wanyamapori' na 'jangili', na taja faida moja ya utalii nchini Kenya.",
+          "steps": [
+            "Mhifadhi wa wanyamapori ni afisa au mtu anayelinda na kutunza wanyama na mazingira yao katika mbuga.",
+            "Jangili ni mtu anayewinda au kuua wanyamapori kinyume cha sheria (kwa mfano ili kuchukua pembe za kifaru au ndovu).",
+            "Faida kuu ya utalii ni kuleta fedha za kigeni na ajira kwa wananchi."
+          ],
+          "answer": "Mhifadhi hulinda wanyama ilhali jangili huwinda kinyume cha sheria; utalii huleta ajira na fedha za kigeni."
+        }
+      ],
+      "kenyanContext": "Katika mbuga ya Kitaifa ya Nairobi iliyo karibu na jiji kuu, Hifadhi ya Maasai Mara kaunti ya Narok, Hifadhi ya Ziwa Nakuru inayojulikana kwa vifaru na heroe (flamingo), na Hifadhi ya Tsavo, walinzi wa KWS wanafanya kazi kila siku kuhakikisha utalii endelevu unawanufaisha wananchi wa Kenya.",
+      "guidedPractice": {
+        "title": "Kadi za Wanyamapori na Vivumishi",
+        "instructions": "Katika jozi, taja majina matano ya wanyamapori wa Kenya na uyaundie sifa katika umoja na wingi (mfano: 'chui mwerevu / chui werevu', 'kifaru mkubwa / vifaru wakubwa'). Halafu taja mbuga mbili za kitaifa zinazopatikana Kenya.",
+        "expectedOutcome": "Wanafunzi hutamka msamiati sahihi wa wanyamapori na kupatanisha vivumishi vya ngeli ya A-WA katika umoja na wingi."
+      },
+      "independentPractice": {
+        "title": "Insha Fupi Kuhusu Ziara ya Mbugani",
+        "instructions": "Andika sentensi tano ukieleza ziara ya kufikirika katika Hifadhi ya Kitaifa ya Amboseli au Maasai Mara. Tumia majina manne ya wanyamapori, neno 'utalii' au 'mhifadhi', na angalau vivumishi vitatu vya sifa vilivyopatanishwa vizuri.",
+        "expectedOutcome": "Wanafunzi huandika sentensi fasaha zinazotumia msamiati wa utalii na vivumishi vya sifa."
+      },
+      "keyTakeaways": [
+        "Wanyamapori wa Kenya kama simba, tembo, kifaru, chui, nyati, twiga, na pundamilia ni rasilimali muhimu inayovutia utalii.",
+        "Ujangili ni tishio kwa wanyamapori, hivyo KWS na jamii zina jukumu la kuwahifadhi wanyama na makazi yao.",
+        "Vivumishi vya sifa vinavyoeleza wanyama katika ngeli ya A-WA hutumia 'm-' kwa umoja na 'wa-' kwa wingi (k.m. simba mkali / simba wakali)."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u7-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u7-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Ni mnyama yupi wa porini anayejulikana kwa kuwa na shingo ndefu sana na kula majani ya juu mitini?",
+          "options": [
+            "Twiga",
+            "Kifaru",
+            "Nyati",
+            "Fisi"
+          ],
+          "correctAnswer": "Twiga",
+          "explanation": "Twiga ndiye mnyama mrefu zaidi porini anayekula majani juu ya miti kama migunga.",
+          "commonMisconception": "Kumchanganya twiga na pundamilia au tembo."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Mnyama mkubwa wa porini mwenye pembe ndefu nyeupe za pembeni na mkonga mrefu wa kunywea maji ni yupi?",
+          "options": [
+            "Tembo",
+            "Chui",
+            "Simba",
+            "Pundamilia"
+          ],
+          "correctAnswer": "Tembo",
+          "explanation": "Tembo (au ndovu) ana mkonga mrefu na pembe kubwa mbili.",
+          "commonMisconception": "Kuchanganya kifaru (mwenye pembe puani) na tembo (mwenye mkonga)."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Utalii katika hifadhi kama Maasai Mara na Tsavo husaidia kuleta fedha za kigeni na ajira kwa Wakenya.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Watalii hulipa ada za kuingia mbugani, malazi, na usafiri, jambo linalokuza uchumi wa Kenya.",
+          "commonMisconception": "Kudhani kuwa mbuga za wanyama hazina manufaa ya kiuchumi kwa jamii."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Kamilisha sentensi hii kwa kivumishi sahihi cha sifa katika wingi: 'Vifaru ______ (kubwa) wameonekana wakinywa maji katika Hifadhi ya Ziwa Nakuru.'",
+          "correctAnswer": "wakubwa",
+          "explanation": "Nomino 'vifaru' ipo katika wingi wa ngeli ya A-WA (wanyama), kwa hivyo kivumishi '-kubwa' huchukua kiambishi 'wa-' na kuwa 'wakubwa'.",
+          "commonMisconception": "Kuandika 'vikubwa' kwa kufuata umbo la 'vi-' badala ya ngeli ya viumbe hai (A-WA)."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Kitendo haramu cha kuua wanyamapori mbugani ili kuuza pembe au ngozi zao huitwa nini kwa neno moja la Kiswahili?",
+          "correctAnswer": "Ujangili",
+          "explanation": "Ujangili ni uwindaji haramu wa wanyamapori unaohatarisha uhifadhi na utalii.",
+          "commonMisconception": "Kuchanganya neno 'ujangili' na 'utalii' au 'ufugaji'."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Oanisha kila mnyamapori upande wa kushoto na sifa yake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Pundamilia",
+              "right": "Ana mistari myeusi na myeupe"
+            },
+            {
+              "left": "Chui",
+              "right": "Ana madoa na hukwea miti kwa kasi"
+            },
+            {
+              "left": "Kifaru",
+              "right": "Ana pembe moja au mbili juu ya pua"
+            }
+          ],
+          "correctAnswer": "Pundamilia -> Ana mistari myeusi na myeupe; Chui -> Ana madoa na hukwea miti kwa kasi; Kifaru -> Ana pembe moja au mbili juu ya pua",
+          "explanation": "Pundamilia ana mistari, chui ana madoa, na kifaru ana pembe puani.",
+          "commonMisconception": "Kuchanganya mistari ya pundamilia na madoa ya chui."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Chagua sentensi iliyo sahihi kisarufi unapoeleza simba wengi mbugani:",
+          "options": [
+            "Simba wakali wamelala chini ya mti mkubwa.",
+            "Simba mkali wamelala chini ya mti mkubwa.",
+            "Simba makali wamelala chini ya mti mkubwa.",
+            "Simba kikali wamelala chini ya mti mkubwa."
+          ],
+          "correctAnswer": "Simba wakali wamelala chini ya mti mkubwa.",
+          "explanation": "Katika wingi wa ngeli ya A-WA, kivumishi '-kali' huwa 'wakali' na kitenzi huchukua 'wa-' ('wamelala').",
+          "commonMisconception": "Kutumia kivumishi cha umoja ('mkali') pamoja na kitenzi cha wingi ('wamelala')."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Mwanafunzi aliandika: 'Kiboko mmoja mkubwa wanaogelea katika Mto Mara.' Kosa la kisarufi lililopo katika sentensi hii ni lipi?",
+          "options": [
+            "Kiboko mmoja ni umoja, hivyo kitenzi kipaswe kuwa 'anaogelea' badala ya 'wanaogelea'",
+            "Neno 'mkubwa' linapaswa kubadilishwa kuwa 'wakubwa'",
+            "Neno 'kiboko' halipaswi kuwa katika ngeli ya A-WA",
+            "Mto Mara haupaswi kutajwa na wanyama wa majini"
+          ],
+          "correctAnswer": "Kiboko mmoja ni umoja, hivyo kitenzi kipaswe kuwa 'anaogelea' badala ya 'wanaogelea'",
+          "explanation": "'Kiboko mmoja mkubwa' yupo katika umoja, kwa hivyo kiambishi nafsi katika kitenzi ni 'a-' ('anaogelea').",
+          "commonMisconception": "Kutumia kiambishi cha wingi 'wa-' kwa mnyama mmoja."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Geuza sentensi hii katika wingi: 'Mwongoza watalii hodari amempiga picha nyati mweusi.'",
+          "options": [
+            "Waongoza watalii hodari wamewapiga picha nyati weusi.",
+            "Waongoza watalii wahodari wamepiga picha nyati mweusi.",
+            "Mwongoza watalii hodari wamewapiga picha nyati weusi.",
+            "Waongoza watalii hodari amewapiga picha nyati weusi."
+          ],
+          "correctAnswer": "Waongoza watalii hodari wamewapiga picha nyati weusi.",
+          "explanation": "'Mwongoza watalii' -> 'Waongoza watalii'; 'hodari' haibadiliki; 'amempiga' -> 'wamewapiga'; 'nyati mweusi' -> 'nyati weusi'.",
+          "commonMisconception": "Kusahau kubadilisha kiambishi cha kitenzi ('wamewa-') au kivumishi 'mweusi' kuwa 'weusi'."
+        },
+        {
+          "id": "exp-g4-kisw-u7-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U7-LO1",
+          "prompt": "Wakati wa safari ya masomo katika Hifadhi ya Kitaifa ya Nairobi, wanafunzi wanaona watalii wakipanga kutupa chupa za plastiki nje ya gari la safari. Ni ushauri upi bora zaidi wa kizalendo na wa kuhifadhi mazingira?",
+          "options": [
+            "Kuwaomba kwa heshima waweke chupa hizo ndani ya mfuko wa taka garini ili kulinda wanyamapori na mazingira",
+            "Kuwakemea vikali na kutupa chupa hizo kwenye kichaka ili zisionekane",
+            "Kuacha chupa zote porini kwa sababu walinzi wa mbuga watalipwa kuzikusanya",
+            "Kuwazuia watalii wote wasitembelee mbuga yoyote nchini Kenya"
+          ],
+          "correctAnswer": "Kuwaomba kwa heshima waweke chupa hizo ndani ya mfuko wa taka garini ili kulinda wanyamapori na mazingira",
+          "explanation": "Plastiki huhatarisha wanyamapori wakimeza na huharibu uzuri wa mbuga; kuwaelimisha wageni kwa adabu kunadumisha uhifadhi na ukarimu.",
+          "commonMisconception": "Kudhani kuwa taka za plastiki hutoweka zenyewe porini bila kudhuru wanyama."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-u6",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-sci-u6-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "subStrandCode": "substrand-g4-sci-u6",
+      "subStrand": "Environment & Health: Water & Conservation",
+      "learningOutcome": "Identify natural and artificial sources of water in Kenya (rain, rivers, boreholes, dams, lakes) and explore domestic, agricultural, and industrial uses.",
+      "title": "Water Sources, Uses, Conservation, and Simple Filtration",
+      "introduction": "Water is essential for every living thing on Earth—without clean water, people, crops, and livestock cannot survive. In Kenya, communities draw water from natural sources such as rain, rivers, and lakes, as well as human-made sources such as boreholes and dams. Learning how we use, conserve, and purify water keeps our families healthy and protects our environment during both rainy and dry seasons.",
+      "explanation": "Water sources fall into two main groups: natural sources (rain, rivers like the Tana and Athi, natural springs, and lakes like Lake Victoria and Lake Naivasha) and artificial or human-made sources (boreholes, wells, water pans, and dams such as Masinga Dam). People use water in three major ways: domestic uses (drinking, cooking, bathing, and washing clothes), agricultural uses (watering crops and giving water to cows, goats, and poultry), and industrial uses (cooling factory machines, cleaning food-processing equipment, and generating hydroelectricity). Because clean water can become scarce, water conservation is vital: we harvest rainwater from roofs into tanks, repair leaking taps promptly, reuse rinse water to water kitchen gardens, and use drip irrigation instead of flooding fields. Dirty river or pond water often carries suspended mud particles and invisible germs. A simple homemade filter made from layers of pebbles, coarse sand, fine sand, and crushed charcoal inside a clean inverted bottle traps solid dirt particles and reduces bad odours. However, filtration only removes visible dirt—not harmful microbes—so filtered water must still be boiled or treated with chlorine before drinking.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 4 class builds a simple water filter using a cut plastic bottle, cotton wool/cloth at the neck, crushed charcoal, fine sand, coarse sand, and small pebbles. Explain why the layers are arranged from finest at the bottom to coarsest at the top.",
+          "steps": [
+            "Dirty water is poured in at the top onto the small pebbles first.",
+            "The pebbles trap large leaves and twigs so they do not clog the finer layers below.",
+            "Coarse sand and fine sand trap smaller mud and silt particles step by step.",
+            "Crushed charcoal near the bottom absorbs dissolved odours and colour before clear water drips out through the cloth."
+          ],
+          "answer": "Large dirt is trapped at the top by pebbles, smaller silt by sand, and odours by charcoal, yielding clear water."
+        },
+        {
+          "problem": "After filtering muddy water from a seasonal stream in Kitui, the water looks clear. Is it now safe to drink immediately? Explain why or why not.",
+          "steps": [
+            "Check what a sand-charcoal filter removes: it traps solid soil particles and some odours.",
+            "Consider microscopic germs (bacteria and parasites) that cause waterborne diseases like cholera and typhoid.",
+            "Microscopic germs are tiny enough to pass right through sand and charcoal.",
+            "Therefore, the filtered water must still be boiled or disinfected with safe water-treatment drops before drinking."
+          ],
+          "answer": "No; microscopic germs pass through the filter, so the water must be boiled or treated before drinking."
+        }
+      ],
+      "kenyanContext": "Across Kenya, schools harvest rainwater from corrugated iron roofs into large plastic tanks, farmers in Machakos and Kajiado use drip irrigation and sand dams to save scarce water, and communities along the Tana River and Lake Victoria protect riverbanks from pollution so everyone has safer water.",
+      "guidedPractice": {
+        "title": "Layered Sand-Charcoal Filter Investigation",
+        "instructions": "Working in small groups under teacher supervision, build a model filter in a clear plastic bottle with cloth at the mouth, followed upwards by crushed charcoal, fine sand, coarse sand, and pebbles. Pour a cup of muddy water through it and record how the water's clarity changes.",
+        "expectedOutcome": "Learners observe solid particles being trapped by the layers and explain why boiling is still needed before drinking."
+      },
+      "independentPractice": {
+        "title": "Home Water Audit & Conservation Plan",
+        "instructions": "List two natural and two artificial water sources near your county, give one domestic, one agricultural, and one industrial use of water, and write three practical ways your family can conserve water this week.",
+        "expectedOutcome": "Learners classify water sources accurately and propose realistic water-saving habits."
+      },
+      "keyTakeaways": [
+        "Natural water sources include rain, rivers, lakes, and springs; artificial sources include boreholes, wells, and dams.",
+        "Water supports domestic life, agriculture (crops and livestock), and industries (manufacturing and power).",
+        "Conserve water by harvesting rain, fixing leaks, and reusing greywater; always boil or treat filtered water because filtration alone does not kill germs."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-sci-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "Communities around Mount Kenya and Nyandarua draw water directly from rivers, springs, and rainfall without digging wells. Which option names a natural water source?",
+          "options": [
+            "River Tana",
+            "A drilled borehole",
+            "A concrete water tank",
+            "A school tap"
+          ],
+          "correctAnswer": "River Tana",
+          "explanation": "Rivers, rain, springs, and natural lakes occur naturally without being built by people.",
+          "commonMisconception": "Thinking a borehole or piped tap is a natural source rather than a human-built source or delivery point."
+        },
+        {
+          "id": "exp-g4-sci-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "Using water to irrigate sukuma wiki seedlings and water dairy cows on a farm in Kiambu is an example of which use of water?",
+          "options": [
+            "Agricultural use",
+            "Domestic use",
+            "Industrial use",
+            "Recreational use"
+          ],
+          "correctAnswer": "Agricultural use",
+          "explanation": "Watering crops and giving water to farm animals are agricultural uses of water.",
+          "commonMisconception": "Confusing farm crop irrigation with domestic household chores."
+        },
+        {
+          "id": "exp-g4-sci-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "True or False: Collecting rainwater from a school roof into a storage tank is an effective way to conserve water for the dry season.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Rainwater harvesting captures clean runoff that would otherwise flow away unused.",
+          "commonMisconception": "Assuming rainwater is wasted or unsuitable for storage in covered tanks."
+        },
+        {
+          "id": "exp-g4-sci-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "In a simple homemade water filter, crushed ______ is placed near the bottom layer to help remove bad smells and colour from the water.",
+          "correctAnswer": "charcoal",
+          "explanation": "Crushed charcoal absorbs impurities that cause unpleasant odours and discolouration.",
+          "commonMisconception": "Writing 'soil' or 'mud', which would make the water dirtier."
+        },
+        {
+          "id": "exp-g4-sci-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "After muddy river water passes through a sand-and-charcoal filter and looks clear, what simple heat method should a family use before drinking it?",
+          "correctAnswer": "Boiling",
+          "explanation": "Boiling kills microscopic disease-causing germs that pass through sand and charcoal layers.",
+          "commonMisconception": "Believing clear-looking filtered water is automatically free of germs."
+        },
+        {
+          "id": "exp-g4-sci-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "Match each water-use category on the left with the matching example on the right.",
+          "matchingPairs": [
+            {
+              "left": "Domestic use",
+              "right": "Cooking food and washing clothes at home"
+            },
+            {
+              "left": "Agricultural use",
+              "right": "Watering tomatoes and cattle on a shamba"
+            },
+            {
+              "left": "Industrial use",
+              "right": "Cooling factory machines and processing tea"
+            }
+          ],
+          "correctAnswer": "Domestic use -> Cooking food and washing clothes at home; Agricultural use -> Watering tomatoes and cattle on a shamba; Industrial use -> Cooling factory machines and processing tea",
+          "explanation": "Domestic covers household tasks, agricultural covers farming, and industrial covers factories and manufacturing.",
+          "commonMisconception": "Mixing up agricultural farming tasks with industrial factory processes."
+        },
+        {
+          "id": "exp-g4-sci-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "Your school's outdoor tap has been dripping steadily all morning because the washer is worn out. What is the best conservation action to take?",
+          "options": [
+            "Report the leaking tap to the teacher so it is repaired immediately and place a bucket underneath meanwhile",
+            "Leave the tap dripping because a few drops do not matter over a whole week",
+            "Open the tap wider so the water flows faster into the drain",
+            "Stop learners from washing their hands after visiting the toilet"
+          ],
+          "correctAnswer": "Report the leaking tap to the teacher so it is repaired immediately and place a bucket underneath meanwhile",
+          "explanation": "Repairing leaks stops ongoing water waste while catching the drips in a bucket reuses water safely for cleaning or plants.",
+          "commonMisconception": "Underestimating how many litres a slow drip wastes over days, or compromising handwashing hygiene."
+        },
+        {
+          "id": "exp-g4-sci-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "Why does a homemade sand-charcoal filter place coarse pebbles at the top and fine sand closer to the bottom?",
+          "options": [
+            "Pebbles trap large debris first so smaller mud particles do not clog the fine sand too quickly",
+            "Pebbles melt in water and turn into clean drinking minerals",
+            "Fine sand floats above pebbles when muddy water is poured in",
+            "Pebbles kill all invisible bacteria before the water reaches the sand"
+          ],
+          "correctAnswer": "Pebbles trap large debris first so smaller mud particles do not clog the fine sand too quickly",
+          "explanation": "Graduated layers filter from largest to smallest particles so the filter flows steadily without clogging.",
+          "commonMisconception": "Thinking pebbles kill bacteria or that the order of layers makes no difference."
+        },
+        {
+          "id": "exp-g4-sci-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "A small family in Makueni saves 20 litres of clean rinse water after washing clothes (without bleach) and wants to conserve water. What is the smartest reuse for this water?",
+          "options": [
+            "Using it to water young fruit trees or wash the dusty veranda",
+            "Pouring it straight back into the clean drinking-water jerrycan",
+            "Throwing it onto the murram road outside the gate",
+            "Using it to cook ugali for supper"
+          ],
+          "correctAnswer": "Using it to water young fruit trees or wash the dusty veranda",
+          "explanation": "Safe reuse of soapy/rinse greywater for trees or cleaning floors cuts fresh water demand without risking health.",
+          "commonMisconception": "Thinking greywater can be used for cooking/drinking or should simply be poured away."
+        },
+        {
+          "id": "exp-g4-sci-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-U6-LO1",
+          "prompt": "During a dry spell in Kajiado, two farmers grow tomatoes. Farmer A floods the whole soil surface with buckets at noon, while Farmer B uses small perforated bottles (drip irrigation) beside each stem early in the morning. Why does Farmer B's method conserve far more water?",
+          "options": [
+            "Water goes straight to the plant roots with very little lost to midday evaporation",
+            "Midday sunlight turns bucket water directly into tomato juice",
+            "Perforated bottles create brand-new rainwater underground",
+            "Morning air prevents plant roots from absorbing any moisture"
+          ],
+          "correctAnswer": "Water goes straight to the plant roots with very little lost to midday evaporation",
+          "explanation": "Drip irrigation early in the morning delivers water directly to roots when cooler air minimizes evaporation.",
+          "commonMisconception": "Assuming watering at midday with lots of splash water helps plants grow better than targeted root watering."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u8",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u8-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Resources and Economic Activities",
+      "subStrandCode": "substrand-g4-soc-u8",
+      "subStrand": "Transport & Communication in Kenya",
+      "learningOutcome": "Identify the four principal transport systems in Kenya and practice pedestrian road safety protocols.",
+      "title": "Transport Networks, Road Safety, and Communication in Kenya",
+      "introduction": "Every day across Kenya, people travel to school, farmers carry produce to markets, and families stay connected across counties. Reliable transport moves people and goods by road, rail, water, and air, while communication shares ideas and urgent news from one person to another. Understanding how these systems work—and how to stay safe on busy roads—helps build a connected, prosperous nation.",
+      "explanation": "Kenya uses four principal modes of transport. Road transport is the most widespread, using cars, matatus, buses, lorries, bicycles, and motorcycles along tarmac and murram highways such as the Nairobi–Mombasa highway. Railway transport carries heavy cargo and passengers on trains, including the Standard Gauge Railway (SGR / Madaraka Express) linking Mombasa and Nairobi to Naivasha. Water transport moves passengers and goods across oceans and lakes, such as the Likoni Ferry in Mombasa, ships at Mombasa's Kilindini Port, and boats or dhows on Lake Victoria around Kisumu. Air transport is the fastest way to travel long distances, operating from airports like Jomo Kenyatta International Airport (JKIA) in Nairobi, Moi International Airport in Mombasa, and Kisumu International Airport. Because road traffic can be dangerous, pedestrians must always walk on pavements or facing oncoming vehicles, obey traffic lights (red means stop, amber means get ready, green means go), cross at zebra crossings or footbridges, and look right, left, and right again before stepping onto the road. Alongside transport, communication has evolved from traditional methods—such as beating drums, blowing horns, lighting smoke signals, and sending messengers—to modern tools like radio, television, newspapers, mobile smartphones, and the internet, which connect Kenyan businesses, schools, and families instantaneously.",
+      "workedExamples": [
+        {
+          "problem": "A horticulture farmer in Nyeri wants to export fresh roses to Europe within one day, while a trader in Mombasa wants to send 20 tonnes of cement to Nairobi affordably. Which mode of transport suits each person best?",
+          "steps": [
+            "Fresh flowers spoil quickly and must travel internationally across thousands of kilometres: air transport (cargo planes from JKIA) is fastest.",
+            "Twenty tonnes of cement is very heavy bulk cargo moving between Mombasa and Nairobi: railway transport (SGR freight train) or heavy road lorry is cost-effective, with railway ideal for bulk haulage.",
+            "Match each need to the strengths of the transport mode."
+          ],
+          "answer": "Air transport for fresh roses to Europe; railway (SGR) for heavy cement from Mombasa to Nairobi."
+        },
+        {
+          "problem": "Describe the four-step safety routine a Grade 4 learner should follow before crossing a busy tarmac road at a zebra crossing.",
+          "steps": [
+            "Stop safely at the edge of the pavement or kerb at the zebra crossing.",
+            "Look right, look left, and look right again while listening for approaching vehicles.",
+            "Wait until vehicles on both sides have come to a complete stop.",
+            "Walk briskly—never run or play—straight across the white stripes while staying alert."
+          ],
+          "answer": "Stop at the kerb, look right-left-right, wait for vehicles to stop, and walk briskly across."
+        }
+      ],
+      "kenyanContext": "From commuters boarding the Madaraka Express at Nairobi Terminus and families crossing the Likoni Channel in Mombasa, to farmers in Eldoret checking maize prices via community radio and mobile phones, transport and digital communication unite all 47 counties of Kenya.",
+      "guidedPractice": {
+        "title": "County Transport & Safety Role-Play",
+        "instructions": "In groups of four, assign one transport mode (road, railway, water, or air) to each member and name one real Kenyan example (like SGR, Likoni Ferry, or JKIA). Then act out a safe zebra-crossing drill using red, amber, and green signal cards.",
+        "expectedOutcome": "Learners correctly match Kenyan examples to all four transport modes and demonstrate the look-right-left-right crossing rule."
+      },
+      "independentPractice": {
+        "title": "Communication Timeline & Road Sign Sketch",
+        "instructions": "Draw a two-column chart in your book comparing three traditional forms of communication (drums, horns, smoke signals) with three modern forms (radio, mobile phone, internet). Below the chart, sketch a zebra crossing sign and explain its meaning.",
+        "expectedOutcome": "Learners contrast traditional and modern communication and explain pedestrian crossing safety clearly."
+      },
+      "keyTakeaways": [
+        "Kenya's four main transport systems are road, railway (such as the SGR Madaraka Express), water (such as Likoni Ferry and Lake Victoria boats), and air (such as JKIA).",
+        "Pedestrians stay safe by using pavements and footbridges, obeying traffic lights, and looking right, left, and right again at zebra crossings.",
+        "Communication evolved from drums, horns, and smoke signals to radio, newspapers, mobile phones, and the internet, boosting trade and learning."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u8-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:05:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u8-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "Which of the following is the fastest mode of transport for travelling from Nairobi to London or transporting fresh flowers overseas?",
+          "options": [
+            "Air transport",
+            "Water transport",
+            "Railway transport",
+            "Road transport"
+          ],
+          "correctAnswer": "Air transport",
+          "explanation": "Aeroplanes cover huge distances in hours, making air transport the fastest mode for long journeys and perishable exports.",
+          "commonMisconception": "Confusing fast trains or highways with intercontinental speed."
+        },
+        {
+          "id": "exp-g4-soc-u8-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "The Madaraka Express passenger train linking Mombasa and Nairobi belongs to which transport system in Kenya?",
+          "options": [
+            "Railway transport",
+            "Water transport",
+            "Road transport",
+            "Air transport"
+          ],
+          "correctAnswer": "Railway transport",
+          "explanation": "The Standard Gauge Railway (SGR) Madaraka Express runs on steel railway tracks.",
+          "commonMisconception": "Assuming express buses on the highway are part of the railway system."
+        },
+        {
+          "id": "exp-g4-soc-u8-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "True or False: On Kenyan roads, a red traffic light orders vehicles to stop while green permits safe movement.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Standard traffic lights use red for stop, amber for get ready to stop, and green for go.",
+          "commonMisconception": "Confusing the meaning of red and green signals at busy road junctions."
+        },
+        {
+          "id": "exp-g4-soc-u8-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "Black-and-white stripes painted across a busy street where pedestrians have priority to cross safely are called a ______ crossing.",
+          "correctAnswer": "zebra",
+          "explanation": "A zebra crossing marks the safe place where drivers must slow down and stop for pedestrians.",
+          "commonMisconception": "Calling the white pedestrian stripes a 'roundabout' or 'flyover'."
+        },
+        {
+          "id": "exp-g4-soc-u8-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "Name the famous Kenyan water-transport service that carries passengers and vehicles across the channel on Mombasa Island's southern side.",
+          "correctAnswer": "Likoni Ferry",
+          "explanation": "The Likoni Ferry carries pedestrians, cars, and buses daily across the Kilindini channel in Mombasa.",
+          "commonMisconception": "Confusing the Likoni Ferry with Lake Victoria fishing canoes or the SGR train."
+        },
+        {
+          "id": "exp-g4-soc-u8-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "Match each communication tool on the left with its correct category on the right.",
+          "matchingPairs": [
+            {
+              "left": "Beating drums and blowing horns",
+              "right": "Traditional communication"
+            },
+            {
+              "left": "Community FM radio",
+              "right": "Modern mass broadcast communication"
+            },
+            {
+              "left": "Smartphone messaging via internet",
+              "right": "Modern digital communication"
+            }
+          ],
+          "correctAnswer": "Beating drums and blowing horns -> Traditional communication; Community FM radio -> Modern mass broadcast communication; Smartphone messaging via internet -> Modern digital communication",
+          "explanation": "Drums and horns were used before electronic media; FM radio broadcasts widely; smartphones use modern digital networks.",
+          "commonMisconception": "Classifying radio or smartphones as traditional communication tools."
+        },
+        {
+          "id": "exp-g4-soc-u8-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "At a busy junction in Nairobi, the traffic light shows a bright amber (yellow) signal just after green. What should drivers and pedestrians understand by amber?",
+          "options": [
+            "Get ready to stop because the light is about to turn red",
+            "Drive as fast as possible before the cars on the side enter",
+            "Walk into the middle of the intersection without checking traffic",
+            "Switch off vehicle headlights immediately"
+          ],
+          "correctAnswer": "Get ready to stop because the light is about to turn red",
+          "explanation": "In traffic signals, red means stop, amber warns road users to prepare to stop/clear safely, and green means go.",
+          "commonMisconception": "Treating amber as a signal to speed up through a junction."
+        },
+        {
+          "id": "exp-g4-soc-u8-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "Why do communities in remote areas of Kenya often prefer community radio alongside mobile phones for sharing important county health or weather alerts?",
+          "options": [
+            "Radio reaches thousands of homes across large distances at the same time in local languages",
+            "Radio signals work only when people stand next to a railway track",
+            "Radio carries heavy bags of maize from farms to town markets",
+            "Radio can only be heard by people inside an airport terminal"
+          ],
+          "correctAnswer": "Radio reaches thousands of homes across large distances at the same time in local languages",
+          "explanation": "Broadcast radio transmits voice alerts instantly to wide rural and urban audiences even without individual internet bundles.",
+          "commonMisconception": "Confusing communication networks (sending information) with transport networks (carrying physical goods)."
+        },
+        {
+          "id": "exp-g4-soc-u8-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "A Grade 4 learner wants to cross Mombasa Road in Nairobi where there is an overhead pedestrian footbridge right above the busy highway. Why should the learner climb the footbridge instead of dashing across the tarmac lanes?",
+          "options": [
+            "The footbridge keeps pedestrians completely separated from fast-moving highway vehicles",
+            "The highway tarmac is reserved exclusively for aeroplanes and ferries",
+            "Walking on a footbridge shortens the road distance between Nairobi and Kisumu",
+            "Cars are not allowed to drive underneath any footbridge"
+          ],
+          "correctAnswer": "The footbridge keeps pedestrians completely separated from fast-moving highway vehicles",
+          "explanation": "Footbridges eliminate direct contact with high-speed traffic, preventing serious pedestrian accidents.",
+          "commonMisconception": "Skipping a footbridge to save a few seconds while risking fast-moving highway traffic."
+        },
+        {
+          "id": "exp-g4-soc-u8-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U8-LO1",
+          "prompt": "A tea factory in Kericho improves the murram feeder roads leading to its buying centres and sets up a mobile SMS alert system for farmers. How do these two improvements together boost the local economy?",
+          "options": [
+            "Farmers receive harvest schedules quickly by SMS and deliver fresh tea leaves rapidly without spoiling on damaged roads",
+            "Farmers stop growing tea and use SMS messages instead of fertilisers",
+            "SMS messages physically transport tea baskets from the farm to the factory",
+            "Improved roads eliminate the need for any communication between farmers and buyers"
+          ],
+          "correctAnswer": "Farmers receive harvest schedules quickly by SMS and deliver fresh tea leaves rapidly without spoiling on damaged roads",
+          "explanation": "Better communication coordinates timely picking while good roads cut transport delays and post-harvest losses.",
+          "commonMisconception": "Viewing transport and communication as unrelated rather than complementary drivers of trade."
+        }
+      ]
+    }
+  ]
+}

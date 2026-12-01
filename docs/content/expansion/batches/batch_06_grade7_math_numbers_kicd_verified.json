@@ -1,0 +1,957 @@
+{
+  "batchId": "batch-06-grade7-math-numbers-kicd-verified",
+  "batchTitle": "Grade 7 Mathematics — Numbers Sub-Strands 1.2–1.5 (KICD-Verified)",
+  "gradeIds": [
+    "grade-7"
+  ],
+  "verificationStatus": "KICD_VERIFIED",
+  "generatedAt": "2026-11-29T08:30:00Z",
+  "lessons": [
+    {
+      "id": "exp-g7-math-1-2",
+      "inventoryRecordId": "inv-grade-7-math-1_2-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "1.0 Numbers",
+      "subStrandCode": "1.2",
+      "subStrand": "Factors",
+      "learningOutcome": "Test divisibility of numbers by 2, 3, 4, 5, 6, 8, 9, 10, and 11 across contexts.",
+      "title": "Divisibility Tests, Prime Factorization, GCD, and LCM",
+      "introduction": "Factors help us share items equally, schedule recurring community events, and pack produce without leftovers. By mastering divisibility rules, prime factor trees, Greatest Common Divisor (GCD), and Least Common Multiple (LCM), you can solve everyday grouping and timing problems quickly without long trial-and-error division.",
+      "explanation": "A number is divisible by another when division leaves zero remainder. Quick divisibility tests let us check large numbers rapidly: a number is divisible by 2 if it ends in an even digit; by 3 or 9 if the sum of its digits is divisible by 3 or 9; by 4 if its last two digits form a number divisible by 4; by 8 if its last three digits are divisible by 8; by 5 if it ends in 0 or 5; by 10 if it ends in 0; by 6 if it is divisible by both 2 and 3; and by 11 if the alternating sum of its digits is 0 or a multiple of 11. Every composite number can be written uniquely as a product of prime factors using a factor tree or repeated division, often expressed in index form such as 2³ × 3 × 5 = 120. To find the Greatest Common Divisor (GCD) of two numbers, multiply the common prime factors using the lowest power of each. To find the Least Common Multiple (LCM), multiply all prime factors present using the highest power of each. GCD solves largest equal-group packing problems, whereas LCM solves problems about when repeating events coincide.",
+      "workedExamples": [
+        {
+          "problem": "Express 120 as a product of its prime factors in index form and test whether 132 is divisible by 12.",
+          "steps": [
+            "Divide 120 repeatedly by the smallest prime numbers: 120 ÷ 2 = 60, 60 ÷ 2 = 30, 30 ÷ 2 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1.",
+            "Group repeated prime factors in index notation: 120 = 2 × 2 × 2 × 3 × 5 = 2³ × 3 × 5.",
+            "To test if 132 is divisible by 12, check divisibility by 3 and 4: digit sum 1 + 3 + 2 = 6 (divisible by 3), and last two digits 32 ÷ 4 = 8 (divisible by 4), so 132 is divisible by 12."
+          ],
+          "answer": "120 = 2³ × 3 × 5; yes, 132 is divisible by 12."
+        },
+        {
+          "problem": "Find the GCD and LCM of 36 and 48 using prime factorization.",
+          "steps": [
+            "Write each number as a product of prime factors: 36 = 2² × 3² and 48 = 2⁴ × 3¹.",
+            "For the GCD, take the lowest power of each common prime factor: 2² × 3¹ = 4 × 3 = 12.",
+            "For the LCM, take the highest power of every prime factor appearing in either number: 2⁴ × 3² = 16 × 9 = 144."
+          ],
+          "answer": "GCD = 12; LCM = 144"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers and market traders use GCD when sorting mangoes or sacks of grain into identical largest-size crates with zero leftovers, while bus termini along Thika Road or Mombasa Road rely on LCM to coordinate departure intervals.",
+      "guidedPractice": {
+        "title": "Factor Trees & Divisibility Card Sort",
+        "instructions": "Work in pairs with numbered cards (72, 108, 120, 132, 275, 495). Test each number for divisibility by 2, 3, 4, 5, 6, 9, 10, and 11, then draw factor trees for 72 and 108 to compute their GCD and LCM.",
+        "expectedOutcome": "Learners justify each divisibility verdict using digit rules and correctly compute GCD(72, 108) = 36 and LCM(72, 108) = 216."
+      },
+      "independentPractice": {
+        "title": "Crate Packing & Bell Schedule Design",
+        "instructions": "Invent one packing problem requiring GCD (using two quantities of farm produce) and one scheduling problem requiring LCM (using two school bells or water pumps), solve both via prime factorization, and verify your answers.",
+        "expectedOutcome": "Learners distinguish when to apply GCD versus LCM in real-life word problems and express prime factorizations accurately in index form."
+      },
+      "keyTakeaways": [
+        "Divisibility rules (for 2, 3, 4, 5, 6, 8, 9, 10, and 11) test factors quickly without performing full long division.",
+        "Prime factorization breaks any composite number into a unique product of prime numbers written cleanly in index form.",
+        "The GCD uses the lowest powers of shared prime factors and answers 'largest equal group or container' problems.",
+        "The LCM uses the highest powers of all prime factors and answers 'when repeating cycles align again' problems."
+      ],
+      "estimatedDurationMinutes": 22,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-1-2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q1",
+          "prompt": "A stationery supplier packs exercise books into bundles of 12, requiring a total divisible by both 3 and 4. Which of the following stock counts—124, 132, 142, or 154—can be packed with zero remainder?",
+          "options": [
+            "124",
+            "132",
+            "142",
+            "154"
+          ],
+          "correctAnswer": "132",
+          "explanation": "For 132, the digit sum 1 + 3 + 2 = 6 is divisible by 3, and the last two digits 32 are divisible by 4, so 132 is divisible by both 3 and 4.",
+          "commonMisconception": "Checking only the last two digits for 4 (picking 124) while forgetting to verify that the digit sum is a multiple of 3."
+        },
+        {
+          "id": "exp-g7-math-1-2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q2",
+          "prompt": "When 120 is decomposed completely into prime factors using a factor tree, how is it written in index form?",
+          "options": [
+            "2² × 3 × 5",
+            "2³ × 3 × 5",
+            "2³ × 3² × 5",
+            "2 × 3² × 5"
+          ],
+          "correctAnswer": "2³ × 3 × 5",
+          "explanation": "Dividing 120 by primes gives 120 = 2 × 2 × 2 × 3 × 5, which condenses to 2³ × 3 × 5 (8 × 3 × 5 = 120).",
+          "commonMisconception": "Stopping at 2² × 3 × 5 (which equals 60) after missing one division by 2."
+        },
+        {
+          "id": "exp-g7-math-1-2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q3",
+          "prompt": "True or False: Every whole number that passes the divisibility tests for both 2 and 3 is guaranteed to be divisible by 6.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Because 2 and 3 share no common factor greater than 1, any number divisible by both 2 and 3 must be divisible by their product, 6.",
+          "commonMisconception": "Thinking a number only needs to end in 6 or have a digit sum of 6 to be divisible by 6."
+        },
+        {
+          "id": "exp-g7-math-1-2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q4",
+          "prompt": "A carpenter cuts two timber planks measuring 36 cm and 48 cm into equal longest pieces without waste; the Greatest Common Divisor (GCD) of 36 and 48 gives a piece length of ________ cm.",
+          "correctAnswer": "12",
+          "explanation": "Prime factorizing gives 36 = 2² × 3² and 48 = 2⁴ × 3¹. Taking the lowest powers of common prime factors yields 2² × 3 = 12.",
+          "commonMisconception": "Listing 6 or 4 as the GCD because they are common divisors, rather than choosing the greatest common divisor."
+        },
+        {
+          "id": "exp-g7-math-1-2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q5",
+          "prompt": "Two health outreach vans visit a rural clinic every 15 days and every 20 days respectively. Compute the Least Common Multiple (LCM) of 15 and 20 (enter the whole number only).",
+          "correctAnswer": "60",
+          "explanation": "Since 15 = 3 × 5 and 20 = 2² × 5, the LCM takes the highest power of every prime factor: 2² × 3 × 5 = 60.",
+          "commonMisconception": "Multiplying 15 × 20 = 300 without dividing by their common factor 5, or finding the GCD (5) instead of the LCM."
+        },
+        {
+          "id": "exp-g7-math-1-2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q6",
+          "prompt": "Connect each divisibility rule label on the left with the digit condition that proves it on the right.",
+          "matchingPairs": [
+            {
+              "left": "Divisible by 5",
+              "right": "Ends in 0 or 5"
+            },
+            {
+              "left": "Divisible by 9",
+              "right": "Digit sum multiple of 9"
+            },
+            {
+              "left": "Divisible by 10",
+              "right": "Ends in 0"
+            }
+          ],
+          "correctAnswer": "Divisible by 5 -> Ends in 0 or 5; Divisible by 9 -> Digit sum multiple of 9; Divisible by 10 -> Ends in 0",
+          "explanation": "Numbers ending in 0 or 5 are multiples of 5, numbers ending specifically in 0 are multiples of 10, and numbers whose digits sum to a multiple of 9 are divisible by 9.",
+          "commonMisconception": "Assuming any number ending in 9 is divisible by 9 instead of adding all its digits."
+        },
+        {
+          "id": "exp-g7-math-1-2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q7",
+          "prompt": "At a Kisumu transit stage, one shuttle departs every 12 minutes and another departs every 18 minutes. If both depart together now, after how many minutes will they next depart at the same moment?",
+          "options": [
+            "24 minutes",
+            "30 minutes",
+            "36 minutes",
+            "72 minutes"
+          ],
+          "correctAnswer": "36 minutes",
+          "explanation": "Using prime factors, 12 = 2² × 3 and 18 = 2 × 3², so LCM(12, 18) = 2² × 3² = 36 minutes.",
+          "commonMisconception": "Adding 12 + 18 = 30 minutes or multiplying 12 × 6 instead of computing the lowest common multiple."
+        },
+        {
+          "id": "exp-g7-math-1-2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q8",
+          "prompt": "A school matron has 54 blue pens and 72 black pens to pack into identical reward kits so each kit gets the same number of blue pens and black pens with none left over. What is the maximum number of identical kits she can prepare?",
+          "options": [
+            "9",
+            "12",
+            "18",
+            "27"
+          ],
+          "correctAnswer": "18",
+          "explanation": "Prime factorizing 54 = 2 × 3³ and 72 = 2³ × 3² gives GCD(54, 72) = 2 × 3² = 18 identical kits (each with 3 blue pens and 4 black pens).",
+          "commonMisconception": "Stopping at a smaller common factor such as 9 instead of finding the greatest common divisor 18."
+        },
+        {
+          "id": "exp-g7-math-1-2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q9",
+          "prompt": "Two solar irrigation valves in Machakos start watering simultaneously at 8:00 a.m. The first valve cycles every 16 minutes and the second cycles every 24 minutes. At what time will both valves next start together?",
+          "options": [
+            "8:32 a.m.",
+            "8:40 a.m.",
+            "8:48 a.m.",
+            "9:04 a.m."
+          ],
+          "correctAnswer": "8:48 a.m.",
+          "explanation": "Since 16 = 2⁴ and 24 = 2³ × 3, LCM(16, 24) = 2⁴ × 3 = 48 minutes. Adding 48 minutes to 8:00 a.m. gives 8:48 a.m.",
+          "commonMisconception": "Adding the two cycle lengths (16 + 24 = 40 minutes) instead of finding their LCM of 48 minutes."
+        },
+        {
+          "id": "exp-g7-math-1-2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.2-LO1",
+          "oracleKey": "exp-g7-math-1-2-q10",
+          "prompt": "A grain merchant packs 54 kg of beans and 72 kg of maize separately into equal-mass packets using the largest possible whole-kilogram packet size with zero remainder. How many packets does she fill in total?",
+          "options": [
+            "5 packets",
+            "7 packets",
+            "9 packets",
+            "18 packets"
+          ],
+          "correctAnswer": "7 packets",
+          "explanation": "The largest equal packet mass is GCD(54, 72) = 18 kg. Beans fill 54 ÷ 18 = 3 packets and maize fills 72 ÷ 18 = 4 packets, giving 3 + 4 = 7 packets in total.",
+          "commonMisconception": "Reporting the packet mass (18) instead of dividing both totals by 18 and adding 3 + 4 to count the packets."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-1-3",
+      "inventoryRecordId": "inv-grade-7-math-1_3-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "1.0 Numbers",
+      "subStrandCode": "1.3",
+      "subStrand": "Fractions",
+      "learningOutcome": "Compare fractions in varied contexts.",
+      "title": "Comparing Fractions, Four Operations, and Reciprocals",
+      "introduction": "Fractions allow us to measure parts of a farm plot, share harvests, and follow recipes accurately. In Grade 7, you go beyond comparing fractions to performing all four operations with proper, improper, and mixed fractions and using reciprocals to divide with confidence.",
+      "explanation": "To compare, add, or subtract fractions with different denominators, rewrite them as equivalent fractions sharing a Least Common Denominator (LCD). Once denominators match, compare, add, or subtract only the numerators while keeping the denominator unchanged, then simplify to lowest terms. When multiplying fractions, convert any mixed number into an improper fraction first, multiply numerators together and denominators together (cancelling common factors diagonally to keep numbers small). Every non-zero fraction has a reciprocal—or multiplicative inverse—obtained by swapping its numerator and denominator; for example, the reciprocal of 3/4 is 4/3, and for a mixed number like 2 1/2 = 5/2, its reciprocal is 2/5. Dividing by a fraction is equivalent to multiplying by its reciprocal, which explains why dividing a whole number by a proper fraction yields a larger quotient.",
+      "workedExamples": [
+        {
+          "problem": "Compare 3/4 and 5/6, then compute 1/3 + 1/4.",
+          "steps": [
+            "Find a common denominator for 4 and 6: LCD = 12.",
+            "Rewrite each fraction: 3/4 = 9/12 and 5/6 = 10/12. Since 10/12 > 9/12, 5/6 is larger.",
+            "For 1/3 + 1/4, use LCD = 12: 1/3 = 4/12 and 1/4 = 3/12, so 4/12 + 3/12 = 7/12."
+          ],
+          "answer": "5/6 is larger than 3/4; 1/3 + 1/4 = 7/12"
+        },
+        {
+          "problem": "Evaluate 9 ÷ 3/4 and state the reciprocal of 2 1/2.",
+          "steps": [
+            "To divide 9 by 3/4, multiply 9 by the reciprocal of 3/4, which is 4/3: 9 × (4/3) = 36/3 = 12.",
+            "To find the reciprocal of 2 1/2, first convert the mixed number to an improper fraction: 2 1/2 = 5/2.",
+            "Swap numerator and denominator of 5/2 to obtain its reciprocal: 2/5."
+          ],
+          "answer": "9 ÷ 3/4 = 12; reciprocal of 2 1/2 is 2/5"
+        }
+      ],
+      "kenyanContext": "Farmers in Rift Valley and Central Kenya partition shambas into fractional plots for maize, beans, and vegetables, while honey sellers and tailors measure litres of honey or metres of kitenge cloth in fractional units.",
+      "guidedPractice": {
+        "title": "Fraction Flip-Cards & Strip Models",
+        "instructions": "Work with a partner using paper fraction strips and flip-cards. Order 2/3, 3/4, 5/6, and 7/12 from smallest to largest, then flip reciprocal cards for 3/4, 2 1/2, and 5 and check that each pair multiplies to 1.",
+        "expectedOutcome": "Learners justify fraction ordering via common denominators and verify that a number multiplied by its reciprocal always equals 1."
+      },
+      "independentPractice": {
+        "title": "Shamba Allocation & Bottle Filling Challenge",
+        "instructions": "Sketch a rectangular garden split into 1/2 for kale, 1/4 for spinach, and the remaining fraction for tomatoes. Calculate the remaining fraction, then solve how many 3/4-litre bottles can be filled from 12 litres of juice.",
+        "expectedOutcome": "Learners independently combine fraction subtraction and division by a fraction in multi-step real-life scenarios."
+      },
+      "keyTakeaways": [
+        "Always convert unlike fractions to a common denominator before comparing, adding, or subtracting.",
+        "Convert mixed numbers to improper fractions before multiplying or finding reciprocals.",
+        "The reciprocal of a/b is b/a, and any number multiplied by its reciprocal equals 1.",
+        "To divide by a fraction, multiply by its reciprocal—dividing by a proper fraction makes the result larger."
+      ],
+      "estimatedDurationMinutes": 22,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-1-3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q1",
+          "prompt": "Four learners planted vegetables on different fractions of identical school garden beds: 2/3, 3/4, 5/6, and 7/12. Which fraction covers the largest area?",
+          "options": [
+            "2/3",
+            "3/4",
+            "5/6",
+            "7/12"
+          ],
+          "correctAnswer": "5/6",
+          "explanation": "Rewriting with common denominator 12 gives 2/3 = 8/12, 3/4 = 9/12, 5/6 = 10/12, and 7/12 = 7/12. The largest numerator is 10, so 5/6 is greatest.",
+          "commonMisconception": "Picking 7/12 simply because both 7 and 12 are larger whole digits than 5 and 6."
+        },
+        {
+          "id": "exp-g7-math-1-3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q2",
+          "prompt": "During a community clean-up, learners swept 1/3 of a walkway before break and 1/4 of it after break. What fraction of the walkway did they sweep altogether?",
+          "options": [
+            "2/7",
+            "5/12",
+            "7/12",
+            "3/7"
+          ],
+          "correctAnswer": "7/12",
+          "explanation": "Using the common denominator 12, 1/3 + 1/4 = 4/12 + 3/12 = 7/12.",
+          "commonMisconception": "Adding numerators and denominators directly (1+1)/(3+4) to get 2/7."
+        },
+        {
+          "id": "exp-g7-math-1-3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q3",
+          "prompt": "True or False: Dividing a whole number by a proper fraction such as 3/4 always produces an answer smaller than the original whole number.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Dividing by a proper fraction less than 1 counts how many smaller fractional parts fit inside the whole, so the quotient is larger than the starting whole number.",
+          "commonMisconception": "Assuming division always makes numbers smaller, which only holds when dividing by numbers greater than 1."
+        },
+        {
+          "id": "exp-g7-math-1-3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q4",
+          "prompt": "A milk dispenser started the day 7/8 full, and customers bought 1/4 of a tank; the fraction of the tank still remaining is ________.",
+          "correctAnswer": "5/8",
+          "explanation": "Convert 1/4 to eighths: 1/4 = 2/8. Subtracting 7/8 - 2/8 leaves 5/8.",
+          "commonMisconception": "Subtracting numerators and denominators directly (7-1)/(8-4) = 6/4 instead of finding a common denominator."
+        },
+        {
+          "id": "exp-g7-math-1-3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q5",
+          "prompt": "A tailor cuts 2/3 of a 3/5-metre ribbon to trim a collar. Compute (3/5) × (2/3) and state your simplified answer as a fraction.",
+          "correctAnswer": "2/5",
+          "explanation": "Multiply (3/5) × (2/3) = 6/15, then divide numerator and denominator by 3 (or cancel the 3s first) to simplify to 2/5.",
+          "commonMisconception": "Leaving the product unsimplified as 6/15 or cross-multiplying instead of multiplying straight across."
+        },
+        {
+          "id": "exp-g7-math-1-3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q6",
+          "prompt": "Pair each fraction, mixed number, or whole number on the left with its multiplicative inverse (reciprocal) on the right.",
+          "matchingPairs": [
+            {
+              "left": "Reciprocal of 3/4",
+              "right": "4/3"
+            },
+            {
+              "left": "Reciprocal of 2 1/2",
+              "right": "2/5"
+            },
+            {
+              "left": "Reciprocal of 5",
+              "right": "1/5"
+            }
+          ],
+          "correctAnswer": "Reciprocal of 3/4 -> 4/3; Reciprocal of 2 1/2 -> 2/5; Reciprocal of 5 -> 1/5",
+          "explanation": "Invert 3/4 to 4/3; rewrite 2 1/2 as 5/2 and invert to 2/5; write 5 as 5/1 and invert to 1/5.",
+          "commonMisconception": "Inverting only the fractional part of 2 1/2 to get 2 2/1 instead of converting to 5/2 first."
+        },
+        {
+          "id": "exp-g7-math-1-3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q7",
+          "prompt": "A Baringo beekeeper pours 9 litres of fresh honey into bottles that each hold 3/4 litre. How many bottles can she fill completely?",
+          "options": [
+            "7 bottles",
+            "9 bottles",
+            "12 bottles",
+            "15 bottles"
+          ],
+          "correctAnswer": "12 bottles",
+          "explanation": "Divide 9 by 3/4 by multiplying by the reciprocal 4/3: 9 × (4/3) = 36/3 = 12 bottles.",
+          "commonMisconception": "Multiplying 9 × 3/4 = 6.75 instead of dividing 9 by 3/4."
+        },
+        {
+          "id": "exp-g7-math-1-3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q8",
+          "prompt": "In a school tree-planting drive, 1/2 of the seedlings were grevillea, 1/4 were acacia, and the remainder were indigenous fruit trees. What fraction of the total seedlings were indigenous fruit trees?",
+          "options": [
+            "1/8",
+            "1/4",
+            "1/3",
+            "3/4"
+          ],
+          "correctAnswer": "1/4",
+          "explanation": "First add the known fractions: 1/2 + 1/4 = 2/4 + 1/4 = 3/4. Subtract from 1 whole: 1 - 3/4 = 1/4.",
+          "commonMisconception": "Stopping after adding 1/2 + 1/4 = 3/4 without subtracting from 1 to find the remaining fraction."
+        },
+        {
+          "id": "exp-g7-math-1-3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q9",
+          "prompt": "A cycling club maps out a 24 km awareness ride in Eldoret. Before stopping for lunch, the cyclists cover 3/4 of the route. How many kilometres have they ridden?",
+          "options": [
+            "12 km",
+            "16 km",
+            "18 km",
+            "20 km"
+          ],
+          "correctAnswer": "18 km",
+          "explanation": "Calculate (3/4) × 24 = (3 × 24) ÷ 4 = 72 ÷ 4 = 18 km.",
+          "commonMisconception": "Dividing 24 by 3 to get 8 km or finding 1/4 (6 km) instead of multiplying by 3/4."
+        },
+        {
+          "id": "exp-g7-math-1-3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.3-LO1",
+          "oracleKey": "exp-g7-math-1-3-q10",
+          "prompt": "Wanjiku earns KES 2,500 from selling poultry eggs and spends 2/5 of that amount to buy revision textbooks. How much money does she spend on textbooks?",
+          "options": [
+            "KES 500",
+            "KES 1000",
+            "KES 1250",
+            "KES 1500"
+          ],
+          "correctAnswer": "KES 1000",
+          "explanation": "Find 1/5 of 2,500 first: 2,500 ÷ 5 = 500. Then multiply by 2: 2 × 500 = KES 1000.",
+          "commonMisconception": "Reporting the remainder (3/5 = KES 1500) or forgetting to multiply 500 by the numerator 2."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-1-4",
+      "inventoryRecordId": "inv-grade-7-math-1_4-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "1.0 Numbers",
+      "subStrandCode": "1.4",
+      "subStrand": "Decimals",
+      "learningOutcome": "Identify place value and total value of digits in decimals in real-life contexts.",
+      "title": "Decimal Place Value, Total Value, and Four Operations",
+      "introduction": "Decimals power precision in everyday Kenya—from Kenya Shillings and cents on M-Pesa receipts to fuel pump readings, digital weighing scales, and athletics track times. Mastering decimal place value helps you add, subtract, multiply, and divide decimal quantities without losing track of the decimal point.",
+      "explanation": "To the right of the decimal point, place values decrease by factors of 10: the first digit after the point is Tenths (0.1), the second is Hundredths (0.01), the third is Thousandths (0.001), and the fourth is Ten Thousandths (0.0001). A digit's total value equals the digit multiplied by its decimal place value; for instance, in 3.465, the 6 sits in the Hundredths place, giving a total value of 6 × 0.01 = 0.06. When adding or subtracting decimals, always line up the decimal points vertically and annex trailing zeros where needed. When multiplying decimals, multiply as whole numbers first, then place the decimal point so the product has the same total number of decimal places as both factors combined. When dividing by a decimal divisor, multiply both the dividend and divisor by the same power of 10 (10, 100, or 1,000) to make the divisor a whole number before dividing.",
+      "workedExamples": [
+        {
+          "problem": "In the mass reading 4.268 kg, state the place value of 8 and the total value of 6.",
+          "steps": [
+            "Read positions right of the decimal point: 2 is Tenths, 6 is Hundredths, and 8 is Thousandths.",
+            "Multiply the digit 6 by its place value (0.01) to find its total value: 6 × 0.01 = 0.06."
+          ],
+          "answer": "Place value of 8: Thousandths; Total value of 6: 0.06"
+        },
+        {
+          "problem": "Evaluate 2.4 × 0.5 and 7.2 ÷ 0.18.",
+          "steps": [
+            "For 2.4 × 0.5, multiply whole numbers 24 × 5 = 120. Since 2.4 and 0.5 have 1 + 1 = 2 decimal places combined, shift the point two places left to get 1.20 = 1.2.",
+            "For 7.2 ÷ 0.18, multiply both numbers by 100 to clear decimals from the divisor: 720 ÷ 18.",
+            "Divide 720 by 18: 72 ÷ 18 = 4, so 720 ÷ 18 = 40."
+          ],
+          "answer": "2.4 × 0.5 = 1.2; 7.2 ÷ 0.18 = 40"
+        }
+      ],
+      "kenyanContext": "Supermarket till receipts, fuel station dispensers measuring litres to two decimal places, digital maize-flour scales at posho mills, and M-Pesa transaction fees all depend on accurate decimal arithmetic.",
+      "guidedPractice": {
+        "title": "Decimal Place-Value Mat & Division Scaling",
+        "instructions": "Use a decimal place-value mat (Ones | . | Tenths | Hundredths | Thousandths) to represent 4.268 and 15.6. Pair up to rewrite division expressions such as 7.2 ÷ 0.18 and 3.6 ÷ 0.09 as whole-number divisors before solving.",
+        "expectedOutcome": "Learners correctly align decimal points during addition/subtraction and scale both dividend and divisor equally before decimal division."
+      },
+      "independentPractice": {
+        "title": "Market Receipt & Fuel Budget Audit",
+        "instructions": "Collect or create four grocery items priced in shillings and cents (e.g., KES 12.50 each) and three produce weights in kilograms (e.g., 3.45 kg and 2.8 kg). Compute total mass, total cost, and remaining stock after a sale.",
+        "expectedOutcome": "Learners execute multi-digit decimal multiplication, addition, and subtraction accurately in financial and measurement contexts."
+      },
+      "keyTakeaways": [
+        "Positions right of the decimal point run Tenths (1/10), Hundredths (1/100), Thousandths (1/1,000), and so on.",
+        "Align decimal points vertically before adding or subtracting, padding shorter decimals with trailing zeros.",
+        "In decimal multiplication, the product's decimal places equal the sum of the decimal places in the two factors.",
+        "To divide by a decimal, multiply both dividend and divisor by 10, 100, or 1,000 until the divisor is a whole number."
+      ],
+      "estimatedDurationMinutes": 20,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-1-4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q1",
+          "prompt": "A digital laboratory balance records a sample mass of 4.268 kg. Which place value position does the digit 8 occupy?",
+          "options": [
+            "Tenths",
+            "Hundredths",
+            "Thousandths",
+            "Ten Thousandths"
+          ],
+          "correctAnswer": "Thousandths",
+          "explanation": "Counting right from the decimal point, 2 is in Tenths, 6 is in Hundredths, and 8 is in Thousandths.",
+          "commonMisconception": "Treating the first digit after the decimal point as Ones or counting 8 as Hundredths."
+        },
+        {
+          "id": "exp-g7-math-1-4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q2",
+          "prompt": "In the volume measurement 3.465 litres, what is the total value of the digit 6?",
+          "options": [
+            "0.6",
+            "0.06",
+            "0.006",
+            "6"
+          ],
+          "correctAnswer": "0.06",
+          "explanation": "The digit 6 stands in the Hundredths place (second position right of the decimal point), so its total value is 6 × 0.01 = 0.06.",
+          "commonMisconception": "Confusing Hundredths (0.06) with Tenths (0.6) or Thousands (6,000)."
+        },
+        {
+          "id": "exp-g7-math-1-4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q3",
+          "prompt": "True or False: Multiplying a decimal number by 0.1 shifts every digit one place to the right, making the value ten times smaller.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Because 0.1 = 1/10, multiplying by 0.1 divides the number by 10 and shifts each digit one place value to the right.",
+          "commonMisconception": "Believing multiplication always makes numbers larger, even when multiplying by a decimal less than 1."
+        },
+        {
+          "id": "exp-g7-math-1-4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q4",
+          "prompt": "At a vegetable stall, Achieng buys 3.45 kg of tomatoes and 2.8 kg of onions; the total mass of her purchase is ________ kg.",
+          "correctAnswer": "6.25",
+          "explanation": "Write 2.8 as 2.80 and align the decimal points: 3.45 + 2.80 = 6.25.",
+          "commonMisconception": "Aligning 2.8 on the rightmost digit instead of the decimal point and incorrectly obtaining 3.73."
+        },
+        {
+          "id": "exp-g7-math-1-4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q5",
+          "prompt": "Compute 2.4 × 0.5 and write your answer as a decimal without unnecessary trailing zeros.",
+          "correctAnswer": "1.2",
+          "explanation": "Multiply 24 × 5 = 120, then place the decimal point two places from the right (one from each factor) to get 1.20, which simplifies to 1.2.",
+          "commonMisconception": "Placing only one decimal place to get 12 or thinking 2.4 × 0.5 equals 0.12."
+        },
+        {
+          "id": "exp-g7-math-1-4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q6",
+          "prompt": "Connect each terminating decimal on the left with its equivalent simplified fraction on the right.",
+          "matchingPairs": [
+            {
+              "left": "0.5",
+              "right": "1/2"
+            },
+            {
+              "left": "0.25",
+              "right": "1/4"
+            },
+            {
+              "left": "0.75",
+              "right": "3/4"
+            }
+          ],
+          "correctAnswer": "0.5 -> 1/2; 0.25 -> 1/4; 0.75 -> 3/4",
+          "explanation": "0.5 = 5/10 = 1/2, 0.25 = 25/100 = 1/4, and 0.75 = 75/100 = 3/4.",
+          "commonMisconception": "Writing 0.25 as 1/25 instead of 25/100 = 1/4."
+        },
+        {
+          "id": "exp-g7-math-1-4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q7",
+          "prompt": "A tailor cuts a 7.2-metre roll of elastic ribbon into equal pieces measuring 0.18 m each for school uniforms. How many pieces does she get from the roll?",
+          "options": [
+            "4 pieces",
+            "36 pieces",
+            "40 pieces",
+            "400 pieces"
+          ],
+          "correctAnswer": "40 pieces",
+          "explanation": "Multiply both 7.2 and 0.18 by 100 to clear the divisor's decimals: 720 ÷ 18 = 40 pieces.",
+          "commonMisconception": "Shifting the decimal point in 0.18 two places to get 18 but shifting 7.2 only one place to get 72 ÷ 18 = 4."
+        },
+        {
+          "id": "exp-g7-math-1-4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q8",
+          "prompt": "At a Kisumu stationery shop, each mathematical set ruler costs KES 12.50. How much will 4 rulers cost in shillings and cents?",
+          "options": [
+            "KES 48.00",
+            "KES 50.00",
+            "KES 50.50",
+            "KES 52.00"
+          ],
+          "correctAnswer": "KES 50.00",
+          "explanation": "Multiply 12.50 × 4: 4 × 12 = 48 and 4 × 0.50 = 2.00, giving KES 50.00.",
+          "commonMisconception": "Forgetting to carry the 2.00 from 4 × 0.50 and writing KES 48.50 or KES 48.00."
+        },
+        {
+          "id": "exp-g7-math-1-4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q9",
+          "prompt": "A sack initially holds 15.6 kg of beans. After a shopkeeper weighs out 4.85 kg for a customer, how many kilograms of beans remain in the sack?",
+          "options": [
+            "10.75 kg",
+            "10.85 kg",
+            "11.25 kg",
+            "11.75 kg"
+          ],
+          "correctAnswer": "10.75 kg",
+          "explanation": "Rewrite 15.6 as 15.60 and subtract 4.85 with borrowing: 15.60 - 4.85 = 10.75 kg.",
+          "commonMisconception": "Subtracting 6 - 85 without adding the zero placeholder in 15.60, or forgetting to reduce 5 after borrowing."
+        },
+        {
+          "id": "exp-g7-math-1-4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.4-LO1",
+          "oracleKey": "exp-g7-math-1-4-q10",
+          "prompt": "A solar drip-pump fills a nursery tank at a steady rate of 4.5 litres per minute. How many litres of water does it deliver in 3.2 minutes?",
+          "options": [
+            "12.4 litres",
+            "13.5 litres",
+            "14.4 litres",
+            "14.8 litres"
+          ],
+          "correctAnswer": "14.4 litres",
+          "explanation": "Multiply 45 × 32 = 1,440, then count two decimal places (one in 4.5 and one in 3.2) to obtain 14.40 = 14.4 litres.",
+          "commonMisconception": "Multiplying only the whole parts and decimal parts separately (4 × 3 + 0.5 × 0.2 = 12.1) instead of full decimal multiplication."
+        }
+      ]
+    },
+    {
+      "id": "exp-g7-math-1-5",
+      "inventoryRecordId": "inv-grade-7-math-1_5-lo1",
+      "gradeId": "grade-7",
+      "learningAreaCode": "MATH",
+      "learningArea": "Mathematics",
+      "strand": "1.0 Numbers",
+      "subStrandCode": "1.5",
+      "subStrand": "Squares and Square Roots",
+      "learningOutcome": "Determine squares of whole numbers, fractions, and decimals by multiplication.",
+      "title": "Squares and Square Roots of Whole Numbers, Fractions, and Decimals",
+      "introduction": "Whenever you find the area of a square classroom floor or calculate the side length of a square farm plot from its area, you are using squares and square roots. In Grade 7, you compute squares by multiplication and find exact square roots of perfect squares across whole numbers, fractions, and decimals.",
+      "explanation": "The square of a number n, written n², is the product of the number multiplied by itself (n × n). For a fraction a/b, square both the numerator and denominator: (a/b)² = a²/b², so (2/3)² = 4/9. For a decimal such as 0.8, multiply 0.8 × 0.8 = 0.64, remembering that the square has twice as many decimal places as the original decimal. The square root of a number, written √n, is the reverse operation: it asks which non-negative number multiplied by itself gives n. For perfect squares, we can find √n using prime factorization by pairing identical prime factors and taking one factor from each pair—for example, 196 = 2² × 7², so √196 = 2 × 7 = 14. For fractions and decimals, take the square root of numerator and denominator separately (√(16/49) = 4/7) or rewrite the decimal as a fraction over 100 or 10,000 first (√2.25 = √(225/100) = 15/10 = 1.5).",
+      "workedExamples": [
+        {
+          "problem": "Evaluate (2/3)² and (0.8)².",
+          "steps": [
+            "For (2/3)², multiply (2/3) × (2/3) = (2 × 2) / (3 × 3) = 4/9.",
+            "For (0.8)², multiply 8 × 8 = 64, then place 1 + 1 = 2 decimal places from the right to obtain 0.64."
+          ],
+          "answer": "(2/3)² = 4/9; (0.8)² = 0.64"
+        },
+        {
+          "problem": "Find √196 by prime factorization and find √2.25.",
+          "steps": [
+            "Factorize 196 into primes: 196 = 2 × 2 × 7 × 7 = 2² × 7².",
+            "Pick one prime from each pair to compute √196 = 2 × 7 = 14.",
+            "For √2.25, rewrite 2.25 as 225/100. Since √225 = 15 and √100 = 10, √2.25 = 15/10 = 1.5."
+          ],
+          "answer": "√196 = 14; √2.25 = 1.5"
+        }
+      ],
+      "kenyanContext": "Masons tiling square verandas, technicians sizing square solar panels on rural clinic roofs, and farmers fencing square kitchen gardens all rely on squares (side → area) and square roots (area → side length).",
+      "guidedPractice": {
+        "title": "Grid Squares & Prime-Pair Factor Cards",
+        "instructions": "Shade 11 × 11 and 9 × 9 squares on grid paper to compare their areas, then use prime factor trees for 144, 196, and 256 to pair prime factors and determine each square root without a calculator.",
+        "expectedOutcome": "Learners connect geometric square area to n² and accurately extract square roots by pairing prime factors."
+      },
+      "independentPractice": {
+        "title": "Square Plot Fencing & Solar Panel Sizing",
+        "instructions": "Given three square objects—a 144 m² playground, a 2.25 m² solar panel, and a 16/49 m² noticeboard—compute the side length and perimeter of each, then check your answers by squaring.",
+        "expectedOutcome": "Learners fluently transition between area (square) and side length (square root) for whole numbers, decimals, and fractions."
+      },
+      "keyTakeaways": [
+        "Squaring a number multiplies it by itself (n² = n × n), NOT by 2.",
+        "When squaring a decimal, double the number of decimal places (e.g., 0.8² = 0.64, not 6.4 or 0.064).",
+        "Prime factorization finds square roots by pairing identical prime factors and taking one from each pair.",
+        "To take the square root of a decimal, convert it to a fraction over 100 or 10,000 first, then take roots of numerator and denominator."
+      ],
+      "estimatedDurationMinutes": 20,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "KICD_VERIFIED",
+        "sourceTitle": "Junior School Curriculum Design — Mathematics Grade 7 (Mathematics Grade 7 - July 2024 - Revised.pdf)",
+        "sourceUrlOrDocId": "KICD-GDRIVE:12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T08:30:00Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g7-math-1-5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q1",
+          "prompt": "A square noticeboard in a Grade 7 classroom measures 15 units along each edge. What is the value of 15²?",
+          "options": [
+            "30",
+            "125",
+            "225",
+            "255"
+          ],
+          "correctAnswer": "225",
+          "explanation": "Squaring 15 means multiplying 15 × 15, which equals 225.",
+          "commonMisconception": "Multiplying 15 by 2 to get 30 instead of multiplying 15 by itself."
+        },
+        {
+          "id": "exp-g7-math-1-5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q2",
+          "prompt": "Using prime factorization, determine the square root of 196 (√196).",
+          "options": [
+            "12",
+            "13",
+            "14",
+            "16"
+          ],
+          "correctAnswer": "14",
+          "explanation": "Since 196 = 2² × 7², taking one factor from each pair gives √196 = 2 × 7 = 14 (and 14 × 14 = 196).",
+          "commonMisconception": "Confusing 14² = 196 with 16² = 256 or 13² = 169."
+        },
+        {
+          "id": "exp-g7-math-1-5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q3",
+          "prompt": "True or False: The square of 0.3 equals 0.9 because 3 × 3 = 9.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Multiplying 0.3 × 0.3 requires two decimal places in the product, giving 0.09 rather than 0.9.",
+          "commonMisconception": "Keeping only one decimal place when squaring a tenths decimal like 0.3."
+        },
+        {
+          "id": "exp-g7-math-1-5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q4",
+          "prompt": "Taking the square root of the fraction 16/49 yields the simplified fraction ________.",
+          "correctAnswer": "4/7",
+          "explanation": "Take the square root of both parts separately: √16 = 4 and √49 = 7, giving 4/7.",
+          "commonMisconception": "Halving the numerator and denominator to write 8/24.5 instead of taking square roots."
+        },
+        {
+          "id": "exp-g7-math-1-5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q5",
+          "prompt": "Calculate (0.8)² by decimal multiplication and write your exact decimal answer.",
+          "correctAnswer": "0.64",
+          "explanation": "Multiply 0.8 × 0.8: 8 × 8 = 64, with two decimal places total, giving 0.64.",
+          "commonMisconception": "Writing 6.4 or 1.6 (multiplying 0.8 × 2) instead of 0.8 × 0.8 = 0.64."
+        },
+        {
+          "id": "exp-g7-math-1-5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q6",
+          "prompt": "Link each square or square root expression on the left with its evaluated result on the right.",
+          "matchingPairs": [
+            {
+              "left": "12²",
+              "right": "144"
+            },
+            {
+              "left": "√256",
+              "right": "16"
+            },
+            {
+              "left": "(2/3)²",
+              "right": "4/9"
+            }
+          ],
+          "correctAnswer": "12² -> 144; √256 -> 16; (2/3)² -> 4/9",
+          "explanation": "12 × 12 = 144, 16 × 16 = 256 so √256 = 16, and (2/3) × (2/3) = 4/9.",
+          "commonMisconception": "Squaring only the numerator of (2/3)² to get 4/3 instead of squaring both 2 and 3."
+        },
+        {
+          "id": "exp-g7-math-1-5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q7",
+          "prompt": "A community sports club marks out a square practice pitch with an area of 144 m². What is the length of each side of the pitch?",
+          "options": [
+            "11 m",
+            "12 m",
+            "14 m",
+            "36 m"
+          ],
+          "correctAnswer": "12 m",
+          "explanation": "Since area of a square = side², the side length is √144 = 12 m.",
+          "commonMisconception": "Dividing the area 144 by 4 (getting 36 m) as if 144 m² were the perimeter instead of the area."
+        },
+        {
+          "id": "exp-g7-math-1-5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q8",
+          "prompt": "A square solar panel on a dispensary roof has a total surface area of 2.25 m². What is the side length of this solar panel?",
+          "options": [
+            "0.15 m",
+            "1.25 m",
+            "1.5 m",
+            "2.5 m"
+          ],
+          "correctAnswer": "1.5 m",
+          "explanation": "Convert 2.25 to 225/100; then √(225/100) = 15/10 = 1.5 m (checking: 1.5 × 1.5 = 2.25).",
+          "commonMisconception": "Placing the decimal point incorrectly to get 0.15 m or assuming √2.25 is 1.25 m."
+        },
+        {
+          "id": "exp-g7-math-1-5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q9",
+          "prompt": "A square kitchen garden covers an area of 81 m². If a farmer runs one strand of fencing wire around all four sides, how many metres of wire are needed?",
+          "options": [
+            "9 m",
+            "18 m",
+            "36 m",
+            "81 m"
+          ],
+          "correctAnswer": "36 m",
+          "explanation": "First find the side length: √81 = 9 m. Then multiply by 4 sides to find the perimeter: 4 × 9 = 36 m.",
+          "commonMisconception": "Stopping after finding the side length 9 m instead of computing the perimeter 4 × 9 = 36 m."
+        },
+        {
+          "id": "exp-g7-math-1-5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G7-MATH-1.5-LO1",
+          "oracleKey": "exp-g7-math-1-5-q10",
+          "prompt": "A mason lays square floor patterns using identical square tiles. An outer square design has 11 tiles along each side, while an inner square design has 9 tiles along each side. How many more tiles are in the 11-by-11 square than in the 9-by-9 square?",
+          "options": [
+            "20 tiles",
+            "32 tiles",
+            "40 tiles",
+            "44 tiles"
+          ],
+          "correctAnswer": "40 tiles",
+          "explanation": "The 11-by-11 square uses 11² = 121 tiles, and the 9-by-9 square uses 9² = 81 tiles. The difference is 121 - 81 = 40 tiles.",
+          "commonMisconception": "Subtracting the side lengths first and squaring (11 - 9)² = 4, or computing 4 × (11 - 9) instead of 11² - 9²."
+        }
+      ]
+    }
+  ]
+}

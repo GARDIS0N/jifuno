@@ -1,0 +1,1136 @@
+{
+  "batchId": "batch-49-grade6-core-wave10-backfilled",
+  "batchTitle": "Wave 10 Batch 49 — Grade 6 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T16:45:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g6-math-u10",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-math-u10",
+      "gradeId": "grade-6",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Geometry, Coordinates and Solid Figures",
+      "subStrandCode": "substrand-g6-math-u10",
+      "subStrand": "Angles, Parallel Lines, Transversals & Polygons",
+      "learningOutcome": "Classify acute, right, obtuse, complementary, and supplementary angles, determine alternate, corresponding, and co-interior angles formed when a transversal cuts parallel lines, and calculate interior and exterior angle sums of triangles, quadrilaterals, pentagons, and regular polygons.",
+      "title": "Angles, Parallel Lines, Transversals & Polygons",
+      "introduction": "When engineers lay two parallel railway tracks for the Madaraka Express SGR and build a road crossing diagonally across them, or when carpenters join roof trusses on a classroom block in Kisumu, geometric angles determine whether structures fit accurately. Polygons such as triangles, quadrilaterals, pentagons, and hexagons also appear in road signs, tiled floors, and bee honeycombs. In this lesson, you will classify angles, solve angle relationships on parallel lines cut by a transversal, and calculate polygon angles.",
+      "explanation": "Angles measure turn in degrees (°). An acute angle measures less than 90°, a right angle measures exactly 90°, an obtuse angle measures between 90° and 180°, and a straight angle measures 180°. Two angles are complementary if their sum is 90°, and supplementary if their sum is 180° (for example, adjacent angles on a straight line). When a straight line called a transversal crosses two parallel lines, it creates predictable angle pairs: corresponding angles (matching positions) are equal; alternate interior angles (on opposite sides of the transversal between the parallel lines, forming a Z-shape) are equal; and co-interior (allied) angles (on the same side of the transversal between the parallel lines, forming a C-shape) are supplementary, meaning they add up to 180°. For polygons, the three interior angles of any triangle always sum to 180°, and the four interior angles of any quadrilateral sum to 360°. In general, any polygon with n sides can be divided into (n - 2) triangles, so the sum of its interior angles is (n - 2) × 180°. For a pentagon (5 sides), the interior angle sum is (5 - 2) × 180° = 540°. In a regular polygon, all sides and all interior angles are equal, so each interior angle equals [(n - 2) × 180°] ÷ n; for a regular hexagon (6 sides), the sum is 720° and each interior angle is 720° ÷ 6 = 120°.",
+      "workedExamples": [
+        {
+          "problem": "A transversal crosses two parallel lines. One interior angle is 65°. Find (a) its alternate interior angle, and (b) its co-interior angle on the same side of the transversal.",
+          "steps": [
+            "Recall that alternate interior angles between parallel lines are equal, so the alternate interior angle is 65°.",
+            "Recall that co-interior (allied) angles between parallel lines sum to 180°.",
+            "Subtract from 180°: 180° - 65° = 115°."
+          ],
+          "answer": "Alternate interior angle = 65°; Co-interior angle = 115°"
+        },
+        {
+          "problem": "Find the sum of the interior angles of a pentagon and the size of each interior angle of a regular hexagon.",
+          "steps": [
+            "Use the polygon interior angle sum formula (n - 2) × 180°.",
+            "For a pentagon (n = 5): (5 - 2) × 180° = 3 × 180° = 540°.",
+            "For a regular hexagon (n = 6): sum = (6 - 2) × 180° = 720°, so each angle = 720° ÷ 6 = 120°."
+          ],
+          "answer": "Pentagon sum = 540°; Regular hexagon interior angle = 120°"
+        }
+      ],
+      "kenyanContext": "Kenyan road engineers and railway planners apply transversal and parallel-line geometry where highways cross the parallel SGR rails at Athi River or Voi, while artisans design hexagonal paving blocks and octagonal signs across county towns.",
+      "guidedPractice": {
+        "title": "Transversal & Polygon Angle Investigation",
+        "instructions": "In pairs, draw two parallel lines cut by a diagonal transversal using a ruler. Label one acute angle 65° and deduce all seven remaining angles, then verify the interior angle sum of a pentagon by splitting it from one vertex into three triangles.",
+        "expectedOutcome": "Learners verify that alternate and corresponding angles equal 65°, co-interior angles equal 115°, and three triangles in a pentagon yield 3 × 180° = 540°."
+      },
+      "independentPractice": {
+        "title": "Angle Deduction & Regular Polygon Drill",
+        "instructions": "Solve independently: (a) Find the third angle of a triangle with angles 50° and 60°. (b) Find the fourth angle of a quadrilateral with angles 90°, 90°, and 110°. (c) Calculate one interior angle of a regular hexagon.",
+        "expectedOutcome": "Learners correctly compute 70° for the triangle, 70° for the quadrilateral, and 120° for the regular hexagon."
+      },
+      "keyTakeaways": [
+        "Angles on a straight line are supplementary (sum to 180°); triangles sum to 180° and quadrilaterals sum to 360°.",
+        "When a transversal cuts parallel lines, alternate interior and corresponding angles are equal, while co-interior angles sum to 180°.",
+        "The interior angle sum of an n-sided polygon is (n - 2) × 180°, and each interior angle of a regular n-gon is [(n - 2) × 180°] ÷ n."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Mathematics (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-math-u10",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-math-u10-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U10-LO1",
+          "prompt": "A carpenter checks that the corner of a classroom window frame in Eldoret forms a right angle. What is the exact size of a right angle?",
+          "options": [
+            "90°",
+            "45°",
+            "180°",
+            "60°"
+          ],
+          "correctAnswer": "90°",
+          "explanation": "A right angle is formed by two perpendicular lines meeting at a quarter-turn, which measures exactly 90°.",
+          "commonMisconception": "Confusing a right angle (90°) with a straight angle (180°) or half a right angle (45°)."
+        },
+        {
+          "id": "exp-g6-math-u10-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U10-LO1",
+          "prompt": "Two adjacent angles lie along a straight garden path. If one angle measures 65°, what is the size of its supplementary angle?",
+          "options": [
+            "115°",
+            "25°",
+            "125°",
+            "105°"
+          ],
+          "correctAnswer": "115°",
+          "explanation": "Supplementary angles on a straight line add up to 180°, so 180° - 65° = 115°.",
+          "commonMisconception": "Subtracting from 90° (complementary) to get 25° instead of subtracting from 180°."
+        },
+        {
+          "id": "exp-g6-math-u10-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-MATH-U10-LO2",
+          "prompt": "True or False: The three interior angles of any triangle always add up to 180°.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Whether a triangle is equilateral, isosceles, or scalene, its three interior angles always sum to 180°.",
+          "commonMisconception": "Thinking obtuse or large triangles have a larger interior angle sum than acute triangles."
+        },
+        {
+          "id": "exp-g6-math-u10-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U10-LO2",
+          "prompt": "A triangular roof truss has two interior angles measuring 50° and 60°. The third interior angle of the triangle is ____ (include the ° symbol).",
+          "correctAnswer": "70°",
+          "explanation": "The interior angles of a triangle sum to 180°. Adding the known angles gives 50° + 60° = 110°, so the third angle is 180° - 110° = 70°.",
+          "commonMisconception": "Subtracting from 360° instead of 180°, or forgetting to add both given angles first."
+        },
+        {
+          "id": "exp-g6-math-u10-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U10-LO2",
+          "prompt": "A four-sided shamba plot (quadrilateral) has three corner angles measuring 90°, 90°, and 110°. Calculate the fourth corner angle (write your answer with the ° symbol).",
+          "correctAnswer": "70°",
+          "explanation": "The four interior angles of a quadrilateral sum to 360°. First sum the three known angles: 90° + 90° + 110° = 290°. Then subtract: 360° - 290° = 70°.",
+          "commonMisconception": "Using 180° (triangle sum) instead of 360° (quadrilateral sum)."
+        },
+        {
+          "id": "exp-g6-math-u10-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U10-LO1",
+          "prompt": "Match each angle type (Acute angle, Right angle, and Obtuse angle) to its correct degree range.",
+          "matchingPairs": [
+            {
+              "left": "Acute angle",
+              "right": "Less than 90°"
+            },
+            {
+              "left": "Right angle",
+              "right": "Exactly 90°"
+            },
+            {
+              "left": "Obtuse angle",
+              "right": "Between 90° and 180°"
+            }
+          ],
+          "correctAnswer": "Acute angle -> Less than 90°; Right angle -> Exactly 90°; Obtuse angle -> Between 90° and 180°",
+          "explanation": "An acute angle is smaller than 90°, a right angle equals exactly 90°, and an obtuse angle lies strictly between 90° and 180°.",
+          "commonMisconception": "Swapping acute and obtuse angles or thinking an obtuse angle can exceed 180°."
+        },
+        {
+          "id": "exp-g6-math-u10-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-MATH-U10-LO3",
+          "prompt": "What is the total sum of all five interior angles of a pentagon?",
+          "options": [
+            "540°",
+            "360°",
+            "720°",
+            "180°"
+          ],
+          "correctAnswer": "540°",
+          "explanation": "A pentagon has n = 5 sides. Using (n - 2) × 180°, we get (5 - 2) × 180° = 3 × 180° = 540°.",
+          "commonMisconception": "Multiplying 5 × 180° = 900° instead of (5 - 2) × 180°, or giving 360° (exterior sum)."
+        },
+        {
+          "id": "exp-g6-math-u10-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U10-LO4",
+          "prompt": "Two parallel fence wires are crossed by a diagonal wooden brace acting as a transversal. One interior angle between a wire and the brace measures 65°. What is the size of its alternate interior angle?",
+          "options": [
+            "65°",
+            "115°",
+            "25°",
+            "130°"
+          ],
+          "correctAnswer": "65°",
+          "explanation": "Alternate interior angles formed on opposite sides of a transversal between two parallel lines are equal, so the alternate interior angle is also 65°.",
+          "commonMisconception": "Subtracting 65° from 180° to give 115°, which gives the co-interior angle instead of the alternate interior angle."
+        },
+        {
+          "id": "exp-g6-math-u10-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U10-LO3",
+          "prompt": "A paving stone used on a Nairobi walkway is shaped like a regular hexagon (6 equal sides and 6 equal angles). Calculate the size of each interior angle of the regular hexagon.",
+          "options": [
+            "120°",
+            "108°",
+            "135°",
+            "720°"
+          ],
+          "correctAnswer": "120°",
+          "explanation": "The interior angle sum of a hexagon is (6 - 2) × 180° = 720°. Dividing equally among 6 angles gives 720° ÷ 6 = 120°.",
+          "commonMisconception": "Reporting the total sum (720°) or confusing a hexagon with a regular pentagon (108°)."
+        },
+        {
+          "id": "exp-g6-math-u10-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-MATH-U10-LO4",
+          "prompt": "Near Voi, a straight county road crosses two parallel Standard Gauge Railway (SGR) tracks as a transversal. One interior angle between the road and the first track is 125°. What is the size of the co-interior angle on the same side of the road at the second track?",
+          "options": [
+            "55°",
+            "125°",
+            "65°",
+            "45°"
+          ],
+          "correctAnswer": "55°",
+          "explanation": "Co-interior (allied) angles on the same side of a transversal between two parallel lines add up to 180°. Therefore, 180° - 125° = 55°.",
+          "commonMisconception": "Assuming co-interior angles are equal (125°) like alternate or corresponding angles, or subtracting inaccurately to get 65°."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-eng-u9",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-eng-u9",
+      "gradeId": "grade-6",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Listening and Speaking",
+      "subStrandCode": "substrand-g6-eng-u9",
+      "subStrand": "Sports, Talent Development, National Heroes & Adverbs",
+      "learningOutcome": "Listen to and analyse live sports commentary and narratives about Kenyan national heroes such as Eliud Kipchoge and Faith Kipyegon, interpret common athletic idioms, and classify and use adverbs of manner, degree, frequency, time, and place along with their comparative forms accurately.",
+      "title": "Sports, Talent Development, National Heroes & Adverbs",
+      "introduction": "Every time Faith Kipyegon surges down the home straight or Eliud Kipchoge glides steadily along a marathon course, Kenyan radio and television commentators bring the moment alive with vivid language. Beyond athletics, grassroots sports academies in Iten, Eldoret, and Nairobi nurture young football, rugby, and Safari Rally talent, while Mashujaa Day honours heroes whose discipline inspires the nation. In this lesson, you will explore sports commentary, athletic idioms, and the full range of adverbs.",
+      "explanation": "Listening attentively to sports commentary requires noting key action verbs, tone, descriptive details, and idioms. Idioms are expressions whose meaning differs from the literal words: for example, 'throw in the towel' means to give up, 'on the home stretch' means nearing the finish line or completion, and 'keep your eye on the ball' means to stay focused. Commentators also rely heavily on adverbs—words that modify verbs, adjectives, or other adverbs—to explain how, how much, how often, when, or where an action takes place. There are five main types of adverbs: (1) Adverbs of Manner tell us how an action happens and often end in -ly (e.g., swiftly, gracefully, steadily), though some irregular forms do not take -ly (fast, well, hard). (2) Adverbs of Degree show intensity or extent (e.g., extremely, quite, almost, very). (3) Adverbs of Frequency show how often something occurs (e.g., always, rarely, daily, often). (4) Adverbs of Time tell us when an event occurs (e.g., yesterday, soon, immediately). (5) Adverbs of Place tell us where an action happens (e.g., here, outside, everywhere, abroad). When comparing actions, adverbs form comparatives and superlatives: short flat adverbs take -er/-est (fast -> faster -> fastest), most -ly adverbs take more/most (gracefully -> more gracefully -> most gracefully), and irregular adverbs change form completely (well -> better -> best; badly -> worse -> worst).",
+      "workedExamples": [
+        {
+          "problem": "Identify and classify the adverbs in this sports commentary sentence: 'Faith Kipyegon sprinted extraordinarily fast yesterday and always finishes strongly inside the stadium.'",
+          "steps": [
+            "'extraordinarily' modifies 'fast' and shows intensity -> Adverb of Degree.",
+            "'fast' and 'strongly' tell how she sprinted and finished -> Adverbs of Manner.",
+            "'yesterday' tells when -> Adverb of Time; 'always' tells how often -> Adverb of Frequency; 'inside' tells where -> Adverb of Place."
+          ],
+          "answer": "extraordinarily (degree), fast (manner), yesterday (time), always (frequency), strongly (manner), inside (place)"
+        },
+        {
+          "problem": "Complete the sentence with the correct comparative form of the adverb in brackets: 'During the final lap in Eldoret, Chebet ran ____ (well) than any rival, while her teammate paced ____ (steadily) than before.'",
+          "steps": [
+            "'well' is an irregular adverb whose comparative form is 'better' (never 'weller' or 'more well').",
+            "'steadily' is a multi-syllable -ly adverb, so its comparative form uses 'more': 'more steadily'."
+          ],
+          "answer": "better; more steadily"
+        }
+      ],
+      "kenyanContext": "Kenya's world-renowned champions such as Eliud Kipchoge and Faith Kipyegon, the annual Safari Rally in Naivasha, and Mashujaa Day celebrations on 20 October showcase how discipline, grassroots talent academies, and vivid Kiswahili-English commentary unite the nation.",
+      "guidedPractice": {
+        "title": "Live Commentary & Adverb Classification Lab",
+        "instructions": "In pairs, read aloud a 30-second mock commentary of a school 800-metre relay race. Underline five adverbs used in your script and sort them into Manner, Degree, Frequency, Time, and Place.",
+        "expectedOutcome": "Learners deliver expressive commentary and classify all five adverb categories accurately."
+      },
+      "independentPractice": {
+        "title": "Hero Profile & Comparative Adverbs",
+        "instructions": "Write three sentences praising a Kenyan Mashujaa or athlete (such as Eliud Kipchoge or Wangari Maathai), using one athletic idiom ('on the home stretch') and two comparative adverbs ('better', 'more swiftly').",
+        "expectedOutcome": "Learners integrate the idiom meaningfully and form regular and irregular comparative adverbs without errors."
+      },
+      "keyTakeaways": [
+        "Sports commentary uses vivid verbs, adverbs, and athletic idioms (such as 'on the home stretch' or 'throw in the towel') to convey pace and emotion.",
+        "Adverbs are grouped into five classes: Manner (how), Degree (how much), Frequency (how often), Time (when), and Place (where).",
+        "Form comparative adverbs with -er for short irregular/flat adverbs (faster), 'more' for -ly adverbs (more swiftly), and irregular forms (well -> better -> best)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 English Language (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-eng-u9",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-eng-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U9-LO2",
+          "prompt": "In the sentence 'Eliud Kipchoge trained diligently at Kaptagat every morning,' which word is an adverb of manner?",
+          "options": [
+            "diligently",
+            "trained",
+            "morning",
+            "Kaptagat"
+          ],
+          "correctAnswer": "diligently",
+          "explanation": "'Diligently' describes how Eliud Kipchoge trained, making it an adverb of manner.",
+          "commonMisconception": "Mistaking the verb 'trained' or the proper noun 'Kaptagat' for an adverb."
+        },
+        {
+          "id": "exp-g6-eng-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U9-LO1",
+          "prompt": "During a live track race broadcast, the commentator shouts, 'Faith Kipyegon is on the home stretch now!' What does the athletic idiom 'on the home stretch' mean?",
+          "options": [
+            "She is in the final part of the race and close to finishing.",
+            "She has decided to drop out before reaching the halfway mark.",
+            "She is warming up in the dressing room before the event begins.",
+            "She is stretching her muscles at home after the tournament."
+          ],
+          "correctAnswer": "She is in the final part of the race and close to finishing.",
+          "explanation": "In racing and everyday English, 'on the home stretch' means reaching the last stage of a race or task.",
+          "commonMisconception": "Interpreting the words 'home' and 'stretch' literally as exercising at one's house."
+        },
+        {
+          "id": "exp-g6-eng-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-ENG-U9-LO2",
+          "prompt": "True or False: In the sentence 'The Safari Rally drivers were extremely careful on the muddy Naivasha stage,' the word 'extremely' is an adverb of degree.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. 'Extremely' modifies the adjective 'careful' and tells us to what extent or intensity they were careful.",
+          "commonMisconception": "Thinking adverbs only modify verbs and never modify adjectives like 'careful'."
+        },
+        {
+          "id": "exp-g6-eng-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U9-LO2",
+          "prompt": "Complete the sentence with the correct comparative form of the irregular adverb 'well': Our school relay team performed ____ in the county finals than they did in the sub-county heats.",
+          "correctAnswer": "better",
+          "explanation": "The irregular adverb 'well' forms its comparative as 'better' and its superlative as 'best'.",
+          "commonMisconception": "Writing 'gooder', 'weller', or 'more well' instead of the irregular comparative 'better'."
+        },
+        {
+          "id": "exp-g6-eng-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U9-LO2",
+          "prompt": "Identify the adverb of frequency in this sentence: 'Young athletes at the Iten academy seldom miss their early-morning endurance runs.'",
+          "correctAnswer": "seldom",
+          "explanation": "'Seldom' explains how often the athletes miss their runs, which makes it an adverb of frequency.",
+          "commonMisconception": "Choosing 'early-morning' (an adjective modifying runs) instead of 'seldom'."
+        },
+        {
+          "id": "exp-g6-eng-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U9-LO2",
+          "prompt": "Match each adverb (rarely, outside, and tomorrow) to its correct grammatical category.",
+          "matchingPairs": [
+            {
+              "left": "rarely",
+              "right": "Adverb of frequency"
+            },
+            {
+              "left": "outside",
+              "right": "Adverb of place"
+            },
+            {
+              "left": "tomorrow",
+              "right": "Adverb of time"
+            }
+          ],
+          "correctAnswer": "rarely -> Adverb of frequency; outside -> Adverb of place; tomorrow -> Adverb of time",
+          "explanation": "'Rarely' indicates how often (frequency), 'outside' indicates where (place), and 'tomorrow' indicates when (time).",
+          "commonMisconception": "Confusing adverbs of frequency ('rarely') with adverbs of time ('tomorrow')."
+        },
+        {
+          "id": "exp-g6-eng-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-ENG-U9-LO2",
+          "prompt": "Which sentence uses the comparative form of an adverb correctly?",
+          "options": [
+            "Amina cleared the hurdles more gracefully than her opponent.",
+            "Amina cleared the hurdles gracefullier than her opponent.",
+            "Amina cleared the hurdles most gracefully than her opponent.",
+            "Amina cleared the hurdles gracefully than her opponent."
+          ],
+          "correctAnswer": "Amina cleared the hurdles more gracefully than her opponent.",
+          "explanation": "Multi-syllable adverbs ending in -ly form the comparative using 'more' before the adverb ('more gracefully than').",
+          "commonMisconception": "Attaching '-ier' to an -ly adverb or using the superlative 'most' with 'than'."
+        },
+        {
+          "id": "exp-g6-eng-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U9-LO1",
+          "prompt": "A coach tells a tired football squad trailing 2-0 at halftime, 'Do not throw in the towel yet; keep your eye on the ball!' What leadership message is the coach communicating?",
+          "options": [
+            "Do not give up hope and remain completely focused on the game's goal.",
+            "Leave the pitch immediately and hand clean towels to the match referee.",
+            "Stop defending the goalpost and look away whenever the ball approaches.",
+            "Argue with the linesman so the match is postponed to next week."
+          ],
+          "correctAnswer": "Do not give up hope and remain completely focused on the game's goal.",
+          "explanation": "'Throw in the towel' means to surrender (from boxing), while 'keep your eye on the ball' means to maintain concentration and effort.",
+          "commonMisconception": "Taking boxing or ball-sport idioms literally instead of understanding their figurative encouragement."
+        },
+        {
+          "id": "exp-g6-eng-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U9-LO2",
+          "prompt": "Read the commentary line: 'Yesterday, our striker almost scored here, yet the crowd cheered quite loudly anyway.' Which option correctly identifies the adverb of degree and the adverb of place?",
+          "options": [
+            "Degree: almost (and quite); Place: here",
+            "Degree: yesterday; Place: loudly",
+            "Degree: loudly; Place: yesterday",
+            "Degree: here; Place: almost"
+          ],
+          "correctAnswer": "Degree: almost (and quite); Place: here",
+          "explanation": "'Almost' (modifying scored) and 'quite' (modifying loudly) express degree, while 'here' expresses place; 'yesterday' is time and 'loudly' is manner.",
+          "commonMisconception": "Misclassifying the time adverb 'yesterday' or manner adverb 'loudly' as adverbs of degree or place."
+        },
+        {
+          "id": "exp-g6-eng-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-ENG-U9-LO1",
+          "prompt": "During a Mashujaa Day school assembly, Grade 6 learners listen to an audio tribute about Kenyan heroes like Dedan Kimathi, Wangari Maathai, and Eliud Kipchoge. Which sentence best combines accurate adverbial grammar with active listening reflection?",
+          "options": [
+            "Our national heroes worked remarkably hard and spoke fearlessly so future generations could thrive peacefully.",
+            "Our national heroes worked remarkable hard and spoke fearless so future generations could thrive peace.",
+            "Our national heroes worked more harder and spoke fearlesslier so future generations thrived yesterday.",
+            "Our national heroes worked hardly never and spoke quiet inside everywhere."
+          ],
+          "correctAnswer": "Our national heroes worked remarkably hard and spoke fearlessly so future generations could thrive peacefully.",
+          "explanation": "'Remarkably' (adverb of degree modifying the flat adverb 'hard'), 'fearlessly' (manner), and 'peacefully' (manner) are grammatically accurate and capture the heroes' legacy.",
+          "commonMisconception": "Using adjectives ('remarkable', 'fearless') instead of adverbs, or double comparatives like 'more harder'."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-kisw-u9",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-kisw-u9",
+      "gradeId": "grade-6",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Kusikiliza na Kuzungumza",
+      "subStrandCode": "substrand-g6-kisw-u9",
+      "subStrand": "Michezo, Talanta za Kitaifa, Ushujaa & Vielezi na Vihusishi",
+      "learningOutcome": "Kusikiliza na kuchanganua matangazo ya michezo na masimulizi ya mashujaa wa kitaifa kama Eliud Kipchoge na Faith Kipyegon, kufasiri misemo ya michezo, na kutambua na kutumia kwa usahihi vielezi (vya namna, mahali, wakati, idadi) pamoja na vihusishi.",
+      "title": "Michezo, Talanta za Kitaifa, Ushujaa & Vielezi na Vihusishi",
+      "introduction": "Kenya inasifika kote ulimwenguni kwa mabingwa wa riadha kama Eliud Kipchoge na Faith Kipyegon, mbio za magari za Safari Rally mjini Naivasha, na mashindano ya shule yanayokuza vipaji vya vijana. Tunaposikiliza mtangazaji wa redio akishabikia mbio au tukimuenzi shujaa siku ya Mashujaa, tunasikia misemo ya kusisimua, vielezi vinavyoeleza namna tendo linavyofanyika, na vihusishi vinavyoonyesha uhusiano wa maneno. Katika somo hili, tutajifunza michezo, ushujaa wa kitaifa, vielezi, na vihusishi.",
+      "explanation": "Katika kusikiliza na kuzungumza, lugha ya matangazo ya michezo hutumia sauti yenye msisimko, maelezo ya haraka, na misemo ya kimichezo kama 'kukaza buti' (kujitahidi kwa bidii), 'kuweka rekodi mpya' (kufikia kilele kipya), au 'kushinda kwa kishindo' (kushinda kwa tofauti kubwa). Ili kueleza matendo hayo kwa ufasaha, Kiswahili hutumia Vielezi—maneno yanayotoa maelezo zaidi kuhusu kitenzi, kivumishi au kielezi kingine. Kuna aina nne kuu za vielezi: (1) Vielezi vya namna au jinsi, vinavyoonyesha tendo lilivyofanyika (kwa mfano: alikimbia kwa kasi, haraka, vizuri, taratibu). (2) Vielezi vya mahali, vinavyoonyesha mahali pa tendo (kwa mfano: uwanjani, Iten, nje, karibu na lango). (3) Vielezi vya wakati, vinavyoonyesha muda wa tendo (kwa mfano: jana, asubuhi, sasa, Siku ya Mashujaa). (4) Vielezi vya idadi au kiasi, vinavyoonyesha mara ngapi au kwa kiasi gani tendo limefanyika (kwa mfano: mara tatu, sana, kidogo, kila siku). Vilevile, Vihusishi ni maneno au vifungu vinavyoonyesha uhusiano wa nomino au kiwakilishi na sehemu nyingine ya sentensi—kama uhusiano wa mahali, wakati, kifaa au sababu (kwa mfano: juu ya, chini ya, mbele ya, karibu na, pamoja na, kwa sababu ya, kabla ya).",
+      "workedExamples": [
+        {
+          "problem": "Tambua vielezi katika sentensi hii na ueleze aina ya kila kielezi: 'Faith Kipyegon alikimbia kwa kasi uwanjani jana na akashinda medali mara tatu.'",
+          "steps": [
+            "'kwa kasi' kinaeleza jinsi alivyokimbia -> Kielezi cha namna.",
+            "'uwanjani' kinaeleza mahali alipokimbia -> Kielezi cha mahali.",
+            "'jana' kinaeleza muda -> Kielezi cha wakati, na 'mara tatu' kinaeleza idadi ya ushindi -> Kielezi cha idadi."
+          ],
+          "answer": "kwa kasi (namna), uwanjani (mahali), jana (wakati), mara tatu (idadi)"
+        },
+        {
+          "problem": "Chagua kihusishi sahihi kukamilisha sentensi: 'Waendeshaji wa Safari Rally walipita ____ daraja la mto Malewa kabla ya kufika kituoni.'",
+          "steps": [
+            "Sentensi inahitaji uhusiano wa mahali kati ya waendeshaji na daraja ('juu ya' au 'chini ya').",
+            "Kwa kuwa magari hupita juu ya daraja kuvuka mto, kihusishi sahihi ni 'juu ya'."
+          ],
+          "answer": "juu ya"
+        }
+      ],
+      "kenyanContext": "Nchini Kenya, maadhimisho ya Siku ya Mashujaa tarehe 20 Oktoba huwakumbuka wapigania uhuru kama Mekatilili wa Menza na Dedan Kimathi pamoja na mashujaa wa michezo kama Eliud Kipchoge na Faith Kipyegon, huku watangazaji wa Kiswahili wakitumia vielezi na vihusishi vya ufasaha.",
+      "guidedPractice": {
+        "title": "Warsha ya Utangazaji wa Riadha na Sarufi",
+        "instructions": "Katika jozi, tungeni sentensi nne za utangazaji wa mbio za mita 1,500 shuleni zikiwa na kielezi kimoja cha namna, kimoja cha wakati, kimoja cha idadi, na kihusishi kimoja cha mahali.",
+        "expectedOutcome": "Wanafunzi wanabuni tangazo hai na kubainisha kwa usahihi vielezi na vihusishi walivyotumia."
+      },
+      "independentPractice": {
+        "title": "Insha Fupi Kuhusu Mashujaa wa Michezo",
+        "instructions": "Andika aya fupi yenye sentensi tatu kuhusu umuhimu wa kukuza talanta za michezo shuleni, ukipigia mstari vielezi viwili na vihusishi viwili.",
+        "expectedOutcome": "Mwanafunzi anaandika sentensi fasaha zinazochanganya maudhui ya talanta na matumizi sahihi ya vielezi na vihusishi."
+      },
+      "keyTakeaways": [
+        "Michezo na akademia za vipaji hukuza nidhamu, uzalendo na umoja wa kitaifa kama tunavyoona kwa mabingwa wa Kenya na Siku ya Mashujaa.",
+        "Vielezi hueleza namna (kwa kasi), mahali (uwanjani), wakati (jana), na idadi au kiasi (mara mbili, sana).",
+        "Vihusishi (kama juu ya, karibu na, kabla ya, pamoja na) huunganisha nomino kuonyesha uhusiano wa mahali, muda au hali."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-kisw-u9",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-kisw-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U9-LO2",
+          "prompt": "Katika sentensi 'Wachezaji wa kandanda walifika uwanjani mapema,' neno 'mapema' ni kielezi cha aina gani?",
+          "options": [
+            "Kielezi cha wakati",
+            "Kielezi cha mahali",
+            "Kielezi cha namna",
+            "Kielezi cha idadi"
+          ],
+          "correctAnswer": "Kielezi cha wakati",
+          "explanation": "'Mapema' kinaeleza muda ambao wachezaji walifika, hivyo ni kielezi cha wakati.",
+          "commonMisconception": "Kuchanganya kielezi cha wakati ('mapema') na kielezi cha mahali ('uwanjani')."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U9-LO1",
+          "prompt": "Katika matangazo ya michezo, msemo 'kukaza buti' unamaanisha nini?",
+          "options": [
+            "Kujitahidi kwa bidii kubwa ili kufanikiwa",
+            "Kuvua viatu vya michezo kabla ya mechi kuanza",
+            "Kuacha mazoezi kwa sababu ya mvua uwanjani",
+            "Kukataa kucheza na wachezaji wa timu nyingine"
+          ],
+          "correctAnswer": "Kujitahidi kwa bidii kubwa ili kufanikiwa",
+          "explanation": "Msemo wa Kiswahili 'kukaza buti' unamaanisha kuongeza juhudi na bidii katika jambo au shindano.",
+          "commonMisconception": "Kufasiri msemo 'kukaza buti' kijuujuu kama kufunga kamba za viatu pekee."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-KISW-U9-LO2",
+          "prompt": "Kweli au Si kweli: Katika sentensi 'Kombe la ushindi liliwekwa juu ya meza kuu,' maneno 'juu ya' ni kihusishi kinachoonyesha mahali.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). 'Juu ya' ni kihusishi kinachoonyesha uhusiano wa mahali kati ya kombe na meza kuu.",
+          "commonMisconception": "Kudhani 'juu ya' ni kitenzi au kiunganishi badala ya kihusishi cha mahali."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U9-LO2",
+          "prompt": "Kamilisha sentensi kwa kihusishi sahihi cha wakati kati ya 'kabla ya' na 'chini ya': Wanariadha hufanya mazoezi mepesi ya kunyoosha misuli ____ kuanza mbio ndefu.",
+          "correctAnswer": "kabla ya",
+          "explanation": "Mazoezi mepesi ya kupasha mwili moto hufanyika mapema kabla ya kuanza mbio, hivyo kihusishi cha wakati ni 'kabla ya'.",
+          "commonMisconception": "Kutumia kihusishi cha mahali ('chini ya') katika muktadha unaohitaji mpangilio wa wakati."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U9-LO2",
+          "prompt": "Taja kielezi cha namna kinachopatikana katika sentensi hii: 'Kipa wa timu ya taifa alidaka mpira kwa ustadi na kuokoa bao.'",
+          "correctAnswer": "kwa ustadi",
+          "explanation": "'Kwa ustadi' kinaeleza jinsi au namna kipa alivyodaka mpira, hivyo ndicho kielezi cha namna.",
+          "commonMisconception": "Kutaja nomino 'mpira' au kitenzi 'alidaka' badala ya kifungu cha kielezi 'kwa ustadi'."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U9-LO2",
+          "prompt": "Husianisha kila neno (haraka, mara mbili, na karibu na) na kategoria yake sahihi ya kisarufi.",
+          "matchingPairs": [
+            {
+              "left": "haraka",
+              "right": "Kielezi cha namna"
+            },
+            {
+              "left": "mara mbili",
+              "right": "Kielezi cha idadi"
+            },
+            {
+              "left": "karibu na",
+              "right": "Kihusishi"
+            }
+          ],
+          "correctAnswer": "haraka -> Kielezi cha namna; mara mbili -> Kielezi cha idadi; karibu na -> Kihusishi",
+          "explanation": "'Haraka' huonyesha jinsi tendo linavyotendeka (namna), 'mara mbili' huonyesha idadi, na 'karibu na' ni kihusishi kinachohusisha nomino na mahali.",
+          "commonMisconception": "Kuchanganya 'karibu na' (kihusishi) na kielezi cha namna."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-KISW-U9-LO2",
+          "prompt": "Chagua sentensi iliyo na kielezi cha idadi na kielezi cha mahali kwa pamoja.",
+          "options": [
+            "Eliud Kipchoge alifanya mazoezi Eldoret mara sita kwa wiki.",
+            "Eliud Kipchoge alikimbia kwa upole sana asubuhi.",
+            "Faith Kipyegon aliongea na wanafunzi jana.",
+            "Wachezaji walivaa jezi mpya za kijani."
+          ],
+          "correctAnswer": "Eliud Kipchoge alifanya mazoezi Eldoret mara sita kwa wiki.",
+          "explanation": "'Eldoret' inaonyesha mahali (kielezi cha mahali) na 'mara sita' inaonyesha idadi ya marudio (kielezi cha idadi).",
+          "commonMisconception": "Kuchagua sentensi yenye kielezi cha namna na wakati bila kielezi cha mahali wala idadi."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U9-LO1",
+          "prompt": "Kwa nini shule na serikali za kaunti nchini Kenya huanzisha akademia za kukuza talanta za michezo na sanaa kwa watoto wa rika la msingi?",
+          "options": [
+            "Ili kugundua na kulea vipaji mapema, kujenga nidhamu na afya, na kufungua fursa za ajira na heshima ya taifa.",
+            "Ili wanafunzi waache masomo yote ya darasani na kucheza bila kufuata kanuni.",
+            "Ili kuzuia watoto wa vijijini kushiriki katika mashindano ya kaunti na kitaifa.",
+            "Ili kila mwanafunzi acheze mchezo mmoja tu bila kuheshimu vipaji vingine."
+          ],
+          "correctAnswer": "Ili kugundua na kulea vipaji mapema, kujenga nidhamu na afya, na kufungua fursa za ajira na heshima ya taifa.",
+          "explanation": "Kukuza talanta mapema huimarisha afya, nidhamu, ushirikiano na uwezo wa vijana kuiwakilisha Kenya kitaifa na kimataifa.",
+          "commonMisconception": "Kudhani ukuzaji wa vipaji unapingana na elimu ya darasani badala ya kukamilishana katika mtaala wa umilisi."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U9-LO2",
+          "prompt": "Soma tangazo hili: 'Mshambuliaji wetu amepiga mpira kwa nguvu kupitia katikati ya mabeki na kufunga bao mbele ya lango.' Ni chaguo lipi linaorodhesha kwa usahihi kielezi cha namna na kihusishi cha mahali vilivyotumika?",
+          "options": [
+            "Kielezi cha namna: kwa nguvu; Kihusishi: mbele ya",
+            "Kielezi cha namna: lango; Kihusishi: amepiga",
+            "Kielezi cha namna: mbele ya; Kihusishi: kwa nguvu",
+            "Kielezi cha namna: mabeki; Kihusishi: wetu"
+          ],
+          "correctAnswer": "Kielezi cha namna: kwa nguvu; Kihusishi: mbele ya",
+          "explanation": "'Kwa nguvu' kinaeleza namna mpira ulivyopigwa, ilhali 'mbele ya' ni kihusishi kinachohusisha tendo la kufunga bao na mahali pa lango.",
+          "commonMisconception": "Kugeuza majukumu ya 'kwa nguvu' (kielezi cha namna) na 'mbele ya' (kihusishi)."
+        },
+        {
+          "id": "exp-g6-kisw-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-KISW-U9-LO1",
+          "prompt": "Katika kilele cha Siku ya Mashujaa mjini Nyeri, mwanafunzi wa Gredi ya 6 anaandika ripoti fupi ya redio kuhusu mashujaa wa riadha na wa uhuru. Ni sentensi ipi iliyoandikwa kwa ufasaha na ikatumia ipasavyo kielezi cha wakati, kielezi cha namna, na kihusishi?",
+          "options": [
+            "Leo asubuhi, wanafunzi waliimba wimbo wa taifa kwa heshima mbele ya mnara wa mashujaa.",
+            "Mashujaa walikimbia meza haraka na kiti kwa sababu uwanja.",
+            "Jana kesho, bendera iliwekwa kwa chini kabisa juu ndani.",
+            "Wanafunzi wote walisoma kwa kelele polepole bila ya kihusishi."
+          ],
+          "correctAnswer": "Leo asubuhi, wanafunzi waliimba wimbo wa taifa kwa heshima mbele ya mnara wa mashujaa.",
+          "explanation": "'Leo asubuhi' ni kielezi cha wakati, 'kwa heshima' ni kielezi cha namna, na 'mbele ya' ni kihusishi kinachoonyesha mahali penye mnara wa mashujaa.",
+          "commonMisconception": "Kutumia vielezi vinavyopingana kimantiki ('jana kesho', 'kwa kelele polepole') au vihusishi visivyo na nomino."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-sci-u10",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-sci-u10",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Digital Technology and Mechanics",
+      "subStrandCode": "substrand-g6-sci-u10",
+      "subStrand": "Force, Friction and Simple Machines",
+      "learningOutcome": "Investigate gravitational, magnetic, and frictional forces in everyday life, evaluate practical methods to increase or reduce friction, and explain how simple machines (levers, inclined planes, pulleys, and wheel and axle) make work easier.",
+      "title": "Force, Friction and Simple Machines",
+      "introduction": "Whether a ripe mango drops from a tree onto the ground in Meru, a wheelbarrow helps a mason carry bricks at a construction site, or a pulley lifts a bucket of water from a village well, forces and simple machines are at work everywhere around us. Understanding how forces act and how machines redirect or reduce effort helps us design safer tools and work efficiently. In this lesson, you will investigate gravity, magnetism, friction, and simple machines.",
+      "explanation": "A force is a push or a pull that can start, stop, speed up, slow down, or change the direction or shape of an object, and it is measured in Newtons (N). Three important forces in Grade 6 science are: (1) Gravitational force (gravity), the invisible pull of the Earth that gives objects weight and causes dropped items to fall downward; (2) Magnetic force, the non-contact attraction or repulsion exerted by a magnet on magnetic materials like iron, steel, nickel, and cobalt; and (3) Frictional force (friction), a contact force that opposes motion whenever two surfaces rub against each other. Friction can be helpful—shoe soles, tyre treads, and brake pads rely on friction to prevent slipping and stop vehicles safely—or harmful, because it wears out moving engine parts and wastes energy as heat. We increase friction using rough treads, gravel on muddy paths, or rubber grips, and we reduce friction using lubricants (oil or grease), ball bearings, rollers, polishing, or streamlined shapes. Simple machines are mechanical devices with few or no moving parts that make work easier by changing the size or direction of an applied effort force: (a) A lever uses a rigid bar turning around a fixed pivot called the fulcrum to move a load with effort (e.g., a wheelbarrow, crowbar, seesaw, or bottle opener); (b) An inclined plane (ramp) is a slanted surface used to roll or push heavy drums onto a lorry with less effort over a longer distance; (c) A pulley consists of a grooved wheel and a rope, allowing a person to pull downward to lift a load upward (such as raising the Kenyan national flag on a flagpole or drawing water from a well); and (d) A wheel and axle consists of a larger wheel attached to a smaller shaft (e.g., a bicycle pedal crank, doorknob, or windlass).",
+      "workedExamples": [
+        {
+          "problem": "A carpenter in Kisii notices that the hinges on a classroom door squeak and stick, while the rubber soles of her boots have worn smooth. Should she increase or reduce friction in each case, and how?",
+          "steps": [
+            "For the squeaking door hinges, friction is harmful and causes wear, so she should reduce friction by applying oil or grease (lubrication).",
+            "For the smooth boot soles, friction is needed for safe grip on wet floors, so she should increase friction by replacing or resoling the boots with deep-treaded rubber."
+          ],
+          "answer": "Reduce friction on hinges using oil/grease; increase friction on boots using deep treads."
+        },
+        {
+          "problem": "Why does loading a 50 kg sack of maize onto a pickup truck using a 3-metre wooden ramp require less effort than lifting the sack straight up?",
+          "steps": [
+            "The wooden ramp acts as an inclined plane, a simple machine.",
+            "Although the total work against gravity remains similar, spreading the lift over a longer slanted distance reduces the effort force needed at any moment."
+          ],
+          "answer": "An inclined plane spreads the lift over a longer distance, reducing the effort force required."
+        }
+      ],
+      "kenyanContext": "In Kenyan communities, masons use wheelbarrows (levers) and pulley hoists on building sites, drivers depend on deep tyre treads on wet Rift Valley highways, mechanics lubricate bicycle and boda-boda chains with oil to cut friction, and loaders use wooden inclined planes at market lorries.",
+      "guidedPractice": {
+        "title": "Surface Friction & Simple Machine Audit",
+        "instructions": "In groups, pull a wooden block with a spring balance across (1) rough sandpaper, (2) a smooth desk, and (3) cylindrical pencils acting as rollers. Record the force needed on each surface and match four school tools (flagpole top, ramp, wheelbarrow, doorknob) to their simple machine class.",
+        "expectedOutcome": "Learners observe the highest friction on sandpaper, the lowest friction on rollers, and classify flagpole (pulley), ramp (inclined plane), wheelbarrow (lever), and doorknob (wheel and axle)."
+      },
+      "independentPractice": {
+        "title": "Force & Machine Problem Sheet",
+        "instructions": "Name the force responsible for (a) rainwater flowing downhill, (b) picking up spilled iron pins without touching them, and (c) heating up your palms when rubbed together. Then explain one reason ball bearings are placed inside bicycle wheel hubs.",
+        "expectedOutcome": "Learners identify gravity, magnetic force, and friction, and explain that ball bearings replace sliding with rolling to reduce friction."
+      },
+      "keyTakeaways": [
+        "Gravity pulls objects toward the Earth, magnetic force acts on magnetic metals like iron and steel, and friction opposes sliding motion between surfaces.",
+        "Friction is increased with rough treads and rubber grips for safety, and reduced with oil, grease, ball bearings, or smooth surfaces to prevent wear.",
+        "Simple machines—levers, inclined planes, pulleys, and wheel and axle—make work easier by changing force size or direction."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Science & Technology (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-sci-u10",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-sci-u10-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U10-LO1",
+          "prompt": "When a ripe mango breaks off a branch and falls straight to the ground, which force pulls it downward toward the Earth?",
+          "options": [
+            "Gravitational force",
+            "Magnetic force",
+            "Frictional force",
+            "Electrostatic force"
+          ],
+          "correctAnswer": "Gravitational force",
+          "explanation": "Gravitational force (gravity) is the Earth's downward pull on all objects with mass, causing unsupported objects to fall.",
+          "commonMisconception": "Confusing gravity with magnetic attraction, even though mangoes are non-magnetic."
+        },
+        {
+          "id": "exp-g6-sci-u10-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U10-LO3",
+          "prompt": "Which simple machine is built into the top of a school flagpole so that pulling downward on a rope raises the Kenyan flag upward?",
+          "options": [
+            "Pulley",
+            "Inclined plane",
+            "Wedge",
+            "Screw"
+          ],
+          "correctAnswer": "Pulley",
+          "explanation": "A fixed pulley uses a grooved wheel and rope to change the direction of the effort force, letting you pull down to lift a load up.",
+          "commonMisconception": "Confusing a flagpole pulley with a lever or an inclined plane."
+        },
+        {
+          "id": "exp-g6-sci-u10-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SCI-U10-LO2",
+          "prompt": "True or False: Friction is always harmful and should be removed from car brakes and shoe soles.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Helpful friction between shoe soles and the ground lets us walk without slipping, and brake pads need friction to stop vehicles safely.",
+          "commonMisconception": "Assuming friction only causes wear and heat while overlooking its essential role in grip and braking."
+        },
+        {
+          "id": "exp-g6-sci-u10-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U10-LO3",
+          "prompt": "In a lever such as a crowbar or seesaw, the fixed point around which the rigid bar turns is called the ____.",
+          "correctAnswer": "fulcrum",
+          "explanation": "Every lever has three parts: the effort, the load, and the fulcrum (pivot) about which the beam turns.",
+          "commonMisconception": "Confusing the fulcrum (pivot point) with the load being lifted."
+        },
+        {
+          "id": "exp-g6-sci-u10-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U10-LO2",
+          "prompt": "Name one common substance applied to bicycle chains or door hinges to reduce friction and prevent parts from wearing out.",
+          "correctAnswer": "Oil",
+          "explanation": "Lubricants such as oil or grease form a thin slippery film between rubbing metal parts, reducing friction and wear.",
+          "commonMisconception": "Adding sand or gravel, which increases friction rather than lubricating moving metal parts."
+        },
+        {
+          "id": "exp-g6-sci-u10-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U10-LO3",
+          "prompt": "Match each everyday tool (Wheelbarrow, Sloping loading ramp, and Doorknob) to the simple machine it represents.",
+          "matchingPairs": [
+            {
+              "left": "Wheelbarrow",
+              "right": "Lever"
+            },
+            {
+              "left": "Sloping loading ramp",
+              "right": "Inclined plane"
+            },
+            {
+              "left": "Doorknob",
+              "right": "Wheel and axle"
+            }
+          ],
+          "correctAnswer": "Wheelbarrow -> Lever; Sloping loading ramp -> Inclined plane; Doorknob -> Wheel and axle",
+          "explanation": "A wheelbarrow acts as a lever pivoting at its front wheel axle, a ramp is an inclined plane, and a doorknob turns a smaller axle with a wider wheel.",
+          "commonMisconception": "Thinking a wheelbarrow is only a wheel and axle rather than primarily a lever with the load between fulcrum and effort."
+        },
+        {
+          "id": "exp-g6-sci-u10-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SCI-U10-LO1",
+          "prompt": "A Grade 6 learner accidentally drops steel sewing needles, plastic bottle caps, and copper coins into dry sand. Which tool uses a non-contact force to separate only the steel needles quickly?",
+          "options": [
+            "A bar magnet",
+            "A wooden ruler",
+            "A magnifying lens",
+            "A spring balance"
+          ],
+          "correctAnswer": "A bar magnet",
+          "explanation": "Magnetic force acts at a distance on magnetic materials like steel and iron, leaving non-magnetic sand, plastic, and copper behind.",
+          "commonMisconception": "Thinking all metals—including copper coins—are attracted by a magnet."
+        },
+        {
+          "id": "exp-g6-sci-u10-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U10-LO2",
+          "prompt": "Why do mechanics place small steel ball bearings inside the wheel hubs of bicycles and carts?",
+          "options": [
+            "They convert sliding friction into much smaller rolling friction so the wheel spins smoothly with less wear.",
+            "They increase the mass of the bicycle so gravity pulls it faster uphill.",
+            "They lock the axle tightly so the wheel stops spinning immediately.",
+            "They generate magnetic force to push the bicycle forward without pedalling."
+          ],
+          "correctAnswer": "They convert sliding friction into much smaller rolling friction so the wheel spins smoothly with less wear.",
+          "explanation": "Rolling surfaces experience far less friction than flat sliding surfaces, so ball bearings reduce energy loss and heat buildup.",
+          "commonMisconception": "Thinking ball bearings increase friction or act as weights rather than reducing rotational friction."
+        },
+        {
+          "id": "exp-g6-sci-u10-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U10-LO3",
+          "prompt": "Two workers need to load heavy 90 kg sacks of beans onto a lorry bed 1.2 m above the ground. Worker A tries to lift a sack straight up, while Worker B rolls a sack along a 4 m wooden plank resting on the lorry bed. Why does Worker B succeed with much less effort?",
+          "options": [
+            "The 4 m plank works as an inclined plane, trading a longer pushing distance for a smaller required effort force.",
+            "The plank cancels Earth's gravity completely so the beans become weightless.",
+            "Sliding wood on metal eliminates all friction and creates extra upward energy.",
+            "The plank turns the sack into a magnet pulled upward by the lorry roof."
+          ],
+          "correctAnswer": "The 4 m plank works as an inclined plane, trading a longer pushing distance for a smaller required effort force.",
+          "explanation": "An inclined plane reduces the force required to raise a heavy load by increasing the distance over which the force is applied.",
+          "commonMisconception": "Believing a simple machine destroys gravity or reduces the total work rather than reducing effort over a longer distance."
+        },
+        {
+          "id": "exp-g6-sci-u10-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SCI-U10-LO2",
+          "prompt": "After heavy rain in Kericho, a school bus with worn-out smooth tyres struggles to climb a muddy murram slope, spinning its wheels in place. Which action addresses the physics problem directly and safely?",
+          "options": [
+            "Increase friction between the tyres and road by fitting tyres with deep treads and placing dry gravel or murram traction pads under the wheels.",
+            "Pour engine oil onto the muddy slope so the tyres slide even more easily.",
+            "Polish the rubber tyres until they are completely glossy and flat.",
+            "Inflate the tyres with water to eliminate gravitational force on the bus."
+          ],
+          "correctAnswer": "Increase friction between the tyres and road by fitting tyres with deep treads and placing dry gravel or murram traction pads under the wheels.",
+          "explanation": "Deep treads channel mud away and rough gravel raises surface friction so the tyres grip the road instead of spinning.",
+          "commonMisconception": "Confusing reducing friction (lubricating engine parts) with what tyres need on slippery roads (increasing traction friction)."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-soc-u9",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-soc-u9",
+      "gradeId": "grade-6",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Governance, Citizenship and Regional Cooperation",
+      "subStrandCode": "substrand-g6-soc-u9",
+      "subStrand": "Traditional Leadership, Early Contacts & The Struggle for Independence",
+      "learningOutcome": "Describe pre-colonial traditional governance systems in Kenya, trace early Indian Ocean contacts with Arab traders, Portuguese explorers, and Christian missionaries, evaluate indigenous resistance led by Mekatilili wa Menza, Koitalel arap Samoei, Waiyaki wa Hinga, and Kabaka Mwanga, and explain the political and armed struggle leading to Kenya's independence on 12 December 1963.",
+      "title": "Traditional Leadership, Early Contacts & The Struggle for Independence",
+      "introduction": "Long before colonial borders were drawn, Kenyan communities governed themselves through respected councils of elders, prophets, and kings, while coastal towns traded actively across the Indian Ocean. When British colonial rule imposed forced labour, hut taxes, and land seizures, heroic leaders resisted bravely, paving the way for political movements and the liberation struggle that won Kenya's independence on 12 December 1963. In this lesson, you will journey from traditional governance and early coastal contacts to the birth of independent Kenya.",
+      "explanation": "Before colonial rule, African communities practiced organized traditional governance. For example, the Ameru governed through the Njuri Ncheke council of elders, the Abawanga were ruled by a hereditary king (Nabongo, notably Nabongo Mumia), and Nandi society respected the spiritual and military guidance of the Orkoiyot. Along the East African coast, early Indian Ocean contacts began centuries ago when Arab and Persian traders arrived via seasonal monsoon winds, trading ivory, gold, and mangrove poles for cloth and porcelain, and giving rise to Swahili coastal city-states such as Mombasa, Lamu, and Malindi. Later, Portuguese explorers led by Vasco da Gama reached Malindi in 1498 and built Fort Jesus in Mombasa in 1593 to control Indian Ocean trade. In the 19th century, Christian missionaries such as Johann Ludwig Krapf and Johannes Rebmann established mission stations at Rabai, introduced formal schools and translated scriptures, and campaigned against the slave trade. When British colonial administrators later alienated fertile land and imposed taxes, Kenyan heroes led determined resistance: Mekatilili wa Menza mobilized the Agiriama against forced labour and hut tax; Koitalel arap Samoei led the Nandi in a prolonged ten-year resistance (1895–1905) against the Uganda Railway and British invasion; Waiyaki wa Hinga defended Agikuyu autonomy in Dagoretti; and Kabaka Mwanga resisted British control in Buganda. In the 20th century, resistance shifted into organized nationalism through early associations such as the East African Association (EAA) and the Kenya African Union (KAU), alongside the Mau Mau liberation movement led in the forests by Dedan Kimathi and other fighters. In 1952, colonial authorities arrested the Kapenguria Six—Jomo Kenyatta, Bildad Kaggia, Kung'u Karumba, Fred Kubai, Paul Ngei, and Achieng' Oneko—during the State of Emergency. Sustained political pressure, constitutional conferences, and sacrifice culminated in internal self-government (Madaraka, 1 June 1963) and full independence (Jamhuri) on 12 December 1963.",
+      "workedExamples": [
+        {
+          "problem": "Compare two forms of anti-colonial struggle in Kenya: early primary resistance (1890s–1910s) and the 1950s liberation movement.",
+          "steps": [
+            "Early primary resistance was community-led against initial British intrusion, such as Koitalel arap Samoei among the Nandi and Mekatilili wa Menza among the Agiriama.",
+            "By the 1940s–1950s, national political parties (KAU) and the Mau Mau armed struggle under leaders like Dedan Kimathi united demands for land, freedom, and nationwide self-rule."
+          ],
+          "answer": "Early resistance defended local sovereignty; later nationalism united political organizing and the Mau Mau struggle for nationwide independence."
+        },
+        {
+          "problem": "Identify three key milestones on Kenya's path to freedom: Fort Jesus (1593), Kapenguria Six (1952), and 12 December 1963.",
+          "steps": [
+            "1593: Portuguese built Fort Jesus in Mombasa during early Indian Ocean rivalry.",
+            "1952: Arrest of the Kapenguria Six marked intensified colonial suppression during the State of Emergency.",
+            "12 December 1963: Kenya achieved full independence and raised the national flag."
+          ],
+          "answer": "1593 = Portuguese Fort Jesus; 1952 = Kapenguria Six arrest; 12 December 1963 = Kenya's Independence"
+        }
+      ],
+      "kenyanContext": "Kenyan learners visit historic sites like Fort Jesus in Mombasa, Rabai Museum in Kilifi, Kapenguria Museum in West Pokot, and freedom monuments in Nyeri and Nairobi, while commemorating Madaraka Day (1 June), Mashujaa Day (20 October), and Jamhuri Day (12 December).",
+      "guidedPractice": {
+        "title": "Heroic Resistance & Independence Timeline",
+        "instructions": "In pairs, arrange these events in chronological order and note one impact of each: arrival of Arab monsoon traders, building of Fort Jesus (1593), Mekatilili wa Menza's resistance (1913–1914), arrest of the Kapenguria Six (1952), and Kenya's independence (12 December 1963).",
+        "expectedOutcome": "Learners sequence all five events correctly and explain how early contacts, resistance, and nationalism led to independence."
+      },
+      "independentPractice": {
+        "title": "National Heroes Tribute Profile",
+        "instructions": "Write a brief profile of two Kenyan freedom heroes—one from early resistance (e.g., Mekatilili wa Menza or Koitalel arap Samoei) and one from the 1950s struggle (e.g., Dedan Kimathi)—stating the grievance they fought against.",
+        "expectedOutcome": "Learners accurately connect each hero to land alienation, forced labour/taxation, or colonial oppression."
+      },
+      "keyTakeaways": [
+        "Pre-colonial Kenyan societies practiced structured governance through elders (Njuri Ncheke), kings (Nabongo), and spiritual leaders (Orkoiyot), while Indian Ocean contacts brought Arab traders, Portuguese rule, and Christian missionaries.",
+        "Mekatilili wa Menza, Koitalel arap Samoei, Waiyaki wa Hinga, and Kabaka Mwanga demonstrated courageous early resistance to British colonial control.",
+        "Political associations (EAA, KAU), the Mau Mau struggle led by Dedan Kimathi, and the sacrifice of the Kapenguria Six led to Kenya's independence on 12 December 1963."
+      ],
+      "estimatedDurationMinutes": 45,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Social Studies (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-soc-u9",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T16:45:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-soc-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U9-LO3",
+          "prompt": "Which heroic Agiriama woman mobilized her community at the Kenyan coast against British forced labour, hut tax, and destruction of sacred Kaya forests?",
+          "options": [
+            "Mekatilili wa Menza",
+            "Wangu wa Makeri",
+            "Grace Ogot",
+            "Field Marshal Muthoni"
+          ],
+          "correctAnswer": "Mekatilili wa Menza",
+          "explanation": "Mekatilili wa Menza led the Agiriama resistance (1913–1914) in Kilifi against British taxation, forced labour, and cultural interference.",
+          "commonMisconception": "Confusing early coastal resistance leader Mekatilili wa Menza with 1950s Mau Mau fighters like Field Marshal Muthoni."
+        },
+        {
+          "id": "exp-g6-soc-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U9-LO2",
+          "prompt": "Why did the Portuguese build Fort Jesus in Mombasa in 1593?",
+          "options": [
+            "To protect their military control and monopoly over Indian Ocean coastal trade",
+            "To serve as the headquarters of the East African Community",
+            "To house the Kapenguria Six during the 1952 State of Emergency",
+            "To store railway sleepers for the Standard Gauge Railway"
+          ],
+          "correctAnswer": "To protect their military control and monopoly over Indian Ocean coastal trade",
+          "explanation": "Fort Jesus was constructed by the Portuguese in 1593 to guard Mombasa harbour and defend their trade route to India against Arab and Ottoman rivals.",
+          "commonMisconception": "Confusing 16th-century Portuguese Fort Jesus with 20th-century British colonial or modern regional structures."
+        },
+        {
+          "id": "exp-g6-soc-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-SOC-U9-LO4",
+          "prompt": "True or False: Kenya achieved full independence from British colonial rule on 12 December 1963.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. Kenya gained internal self-government on 1 June 1963 (Madaraka Day) and full independence on 12 December 1963 (Jamhuri Day).",
+          "commonMisconception": "Confusing 1 June 1963 (Madaraka Day) or 12 December 1964 (Republic status) with Kenya's Independence Day."
+        },
+        {
+          "id": "exp-g6-soc-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U9-LO1",
+          "prompt": "Among the traditional pre-colonial communities of Kenya, the supreme council of elders that governs cultural and judicial matters among the Ameru is known as ____.",
+          "correctAnswer": "Njuri Ncheke",
+          "explanation": "The Njuri Ncheke is the revered traditional council of elders of the Ameru community that resolves disputes, sets laws, and conserves sacred groves.",
+          "commonMisconception": "Confusing Njuri Ncheke (Ameru council of elders) with Nabongo (Abawanga king) or Orkoiyot (Nandi leader)."
+        },
+        {
+          "id": "exp-g6-soc-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U9-LO3",
+          "prompt": "Name the Nandi Orkoiyot who led a ten-year resistance against British colonial invasion and the building of the Uganda Railway until his assassination in 1905.",
+          "correctAnswer": "Koitalel arap Samoei",
+          "explanation": "Koitalel arap Samoei united the Nandi against British forces from 1895 to 1905 before he was treacherously killed during a truce meeting.",
+          "commonMisconception": "Confusing Koitalel arap Samoei (Nandi leader) with Waiyaki wa Hinga (Agikuyu leader)."
+        },
+        {
+          "id": "exp-g6-soc-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U9-LO2",
+          "prompt": "Match each historical group or leader (Arab traders, Krapf and Rebmann, and Kapenguria Six) to their key historical role in Kenya.",
+          "matchingPairs": [
+            {
+              "left": "Arab traders",
+              "right": "Monsoon Indian Ocean trade and growth of Swahili coast towns"
+            },
+            {
+              "left": "Krapf and Rebmann",
+              "right": "Early Christian mission station at Rabai and Bible translation"
+            },
+            {
+              "left": "Kapenguria Six",
+              "right": "Nationalist leaders arrested and tried in 1952"
+            }
+          ],
+          "correctAnswer": "Arab traders -> Monsoon Indian Ocean trade and growth of Swahili coast towns; Krapf and Rebmann -> Early Christian mission station at Rabai and Bible translation; Kapenguria Six -> Nationalist leaders arrested and tried in 1952",
+          "explanation": "Arab traders came on monsoon winds to trade along the coast, Krapf and Rebmann pioneered the Rabai mission, and the Kapenguria Six were imprisoned in 1952 during the liberation struggle.",
+          "commonMisconception": "Mixing up early 19th-century missionaries like Krapf and Rebmann with 16th-century Portuguese explorers."
+        },
+        {
+          "id": "exp-g6-soc-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-SOC-U9-LO4",
+          "prompt": "Which statement accurately lists members of the Kapenguria Six arrested by the colonial government in October 1952?",
+          "options": [
+            "Jomo Kenyatta, Bildad Kaggia, Kung'u Karumba, Fred Kubai, Paul Ngei, and Achieng' Oneko",
+            "Koitalel arap Samoei, Mekatilili wa Menza, Nabongo Mumia, and Kabaka Mwanga",
+            "Vasco da Gama, Johann Krapf, Johannes Rebmann, and Lord Delamere",
+            "Eliud Kipchoge, Faith Kipyegon, Wangari Maathai, and Dedan Kimathi"
+          ],
+          "correctAnswer": "Jomo Kenyatta, Bildad Kaggia, Kung'u Karumba, Fred Kubai, Paul Ngei, and Achieng' Oneko",
+          "explanation": "The Kapenguria Six—Kenyatta, Kaggia, Karumba, Kubai, Ngei, and Oneko—were arrested in Operation Jock Scott in October 1952 and tried at Kapenguria.",
+          "commonMisconception": "Including earlier primary resistance heroes or forest commander Dedan Kimathi among the Kapenguria Six."
+        },
+        {
+          "id": "exp-g6-soc-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U9-LO3",
+          "prompt": "Although early Kenyan resistance movements led by Koitalel arap Samoei, Waiyaki wa Hinga, and Mekatilili wa Menza were eventually suppressed by superior colonial weapons, why do historians view them as vital to Kenya's freedom?",
+          "options": [
+            "They defended Kenyan dignity, exposed colonial injustice, and inspired later generations of nationalists to organize and reclaim sovereignty.",
+            "They convinced British settlers to hand back all highland farms in 1905 without any further struggle.",
+            "They led directly to the construction of Fort Jesus in Mombasa by Portuguese sailors.",
+            "They eliminated the need for political associations like the East African Association (EAA) and KAU."
+          ],
+          "correctAnswer": "They defended Kenyan dignity, exposed colonial injustice, and inspired later generations of nationalists to organize and reclaim sovereignty.",
+          "explanation": "Early primary resistance showed Africans never consented to foreign rule and planted the patriotic example that later political parties and the Mau Mau built upon.",
+          "commonMisconception": "Assuming early resistance had no lasting value simply because British maxim guns prevailed militarily at the time."
+        },
+        {
+          "id": "exp-g6-soc-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U9-LO4",
+          "prompt": "Arrange these milestones in Kenya's anti-colonial struggle in accurate chronological order from earliest to latest: (1) Formation of the East African Association (EAA), (2) Mau Mau State of Emergency & arrest of the Kapenguria Six, (3) Achievement of Independence (Jamhuri), (4) Agiriama resistance led by Mekatilili wa Menza.",
+          "options": [
+            "4 -> 1 -> 2 -> 3",
+            "1 -> 4 -> 2 -> 3",
+            "4 -> 2 -> 1 -> 3",
+            "2 -> 4 -> 1 -> 3"
+          ],
+          "correctAnswer": "4 -> 1 -> 2 -> 3",
+          "explanation": "Mekatilili wa Menza resisted in 1913–1914 (4), the EAA formed in 1921 (1), the State of Emergency and Kapenguria arrests took place in 1952 (2), and Independence arrived on 12 December 1963 (3).",
+          "commonMisconception": "Placing early 1920s political associations before 1910s primary resistance, or reversing the 1952 emergency and 1963 independence."
+        },
+        {
+          "id": "exp-g6-soc-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-SOC-U9-LO4",
+          "prompt": "During a Grade 6 Mashujaa Day exhibition in Nyeri, learners display a portrait of Field Marshal Dedan Kimathi alongside copies of the kipande identity pass and KAU petitions. How should the learner guide explain the connection between these items?",
+          "options": [
+            "Harsh colonial laws like the kipande system and land loss pushed Kenyans to combine peaceful KAU petitions with Dedan Kimathi's Mau Mau forest struggle to win freedom.",
+            "Dedan Kimathi introduced the kipande system to encourage Arab traders to settle in Nyeri.",
+            "KAU petitions asked the British government to delay Kenya's independence until after 1990.",
+            "The kipande pass was a coastal passport issued at Fort Jesus by Vasco da Gama."
+          ],
+          "correctAnswer": "Harsh colonial laws like the kipande system and land loss pushed Kenyans to combine peaceful KAU petitions with Dedan Kimathi's Mau Mau forest struggle to win freedom.",
+          "explanation": "Restrictive colonial policies such as the kipande pass, land alienation, and denial of political rights fueled both constitutional KAU advocacy and the Mau Mau armed liberation led by Dedan Kimathi.",
+          "commonMisconception": "Viewing the kipande pass as a benefit to African workers rather than a colonial labour-control grievance."
+        }
+      ]
+    }
+  ]
+}

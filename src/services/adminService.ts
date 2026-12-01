@@ -1678,12 +1678,65 @@ export class AdminService {
     }
   }
 
+  public async bulkRejectContentReviewItems(
+    itemIds: string[],
+    confirmBulkRejection: boolean,
+    reason: string
+  ): Promise<{ rejectedIds: string[]; blocked: Array<{ id: string; reason: string }>; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/content-review/bulk-reject', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ itemIds, confirmBulkRejection, reason })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { rejectedIds: [], blocked: [], error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { rejectedIds: [], blocked: [], error: { isAccessDenied: false, message: json.error || 'Bulk rejection failed.' } };
+      }
+      return { rejectedIds: json.rejectedIds || [], blocked: json.blocked || [] };
+    } catch (err: any) {
+      return { rejectedIds: [], blocked: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getContentReviewAuditLogs(limit = 100): Promise<{
+    logs: ContentReviewAuditEntry[];
+    error?: AdminServiceError;
+  }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/content-review/audit-logs?limit=${encodeURIComponent(String(limit))}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { logs: [], error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { logs: [], error: { isAccessDenied: false, message: json.error || 'Failed to load audit logs.' } };
+      }
+      return { logs: json.logs || [] };
+    } catch (err: any) {
+      return { logs: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
   public rejectContentReviewItem(id: string, reason: string) {
     return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/reject`, { reason });
   }
 
   public requestContentRevision(id: string, feedback: string) {
     return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/request-revision`, { feedback });
+  }
+
+  public requestContentCorrection(id: string, feedback: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/request-correction`, { feedback });
+  }
+
+  public resubmitContentReviewItem(id: string, content?: Partial<ContentPayload>, note?: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/resubmit`, { content, note });
   }
 
   public publishContentReviewItem(id: string) {

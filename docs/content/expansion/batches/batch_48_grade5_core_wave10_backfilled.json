@@ -1,0 +1,1139 @@
+{
+  "batchId": "batch-48-grade5-core-wave10-backfilled",
+  "batchTitle": "Wave 10 Batch 48 — Grade 5 Core Subjects (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T12:00:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u9",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u9-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Measurement and Financial Literacy",
+      "subStrandCode": "substrand-g5-math-u9",
+      "subStrand": "Time, Travel, and Financial Literacy",
+      "learningOutcome": "Convert between 12-hour and 24-hour clock systems, calculate elapsed travel time, speed, and distance, and prepare simple budgets in Kenyan Shillings (KES).",
+      "title": "12-Hour & 24-Hour Clocks, Travel Speed and Simple Budgets",
+      "introduction": "When passengers board the Madaraka Express SGR train in Nairobi at 08:00, check matatu departure boards for Nakuru, or plan weekly household shopping in Kenyan Shillings (KES), they rely on time and money skills every day. Reading both 12-hour and 24-hour clocks prevents missed journeys, speed formulas tell us how long a trip takes, and a simple budget ensures our income covers essential needs with room for savings.",
+      "explanation": "Time can be written in the 12-hour clock (using a.m. for morning hours from midnight to just before noon, and p.m. for afternoon and evening hours from noon to just before midnight) or the 24-hour clock (four digits from 00:00 to 23:59, common on SGR train tickets and airport screens). To convert afternoon times (1:00 p.m. to 11:59 p.m.) to 24-hour format, add 12 to the hours—for example, 2:00 p.m. becomes 14:00, and 6:00 p.m. becomes 18:00. One hour equals 60 minutes, so converting hours to minutes means multiplying by 60. Elapsed travel time is found by counting forward from the departure time to the arrival time, or adding the journey duration to the start time. Speed measures how fast something travels: Speed = Distance ÷ Time, and Distance = Speed × Time. In financial literacy, a budget is a written plan comparing expected income with planned expenses so a family or pupil does not overspend. Subtracting total spending from available money gives the change or savings left over.",
+      "workedExamples": [
+        {
+          "problem": "A Nakuru-bound shuttle leaves Nairobi at 8:15 a.m. and takes 3 hours 30 minutes. What time does it arrive in 12-hour format?",
+          "steps": [
+            "Add the hours first: 8:15 a.m. + 3 hours = 11:15 a.m.",
+            "Add the remaining 30 minutes: 11:15 a.m. + 30 minutes = 11:45 a.m."
+          ],
+          "answer": "11:45 a.m."
+        },
+        {
+          "problem": "Wanjiru receives KES 1,500 pocket and chore money for the month. She buys 4 notebooks at KES 180 each and 3 pens at KES 160 each. How much money does she save?",
+          "steps": [
+            "Find the cost of 4 notebooks: 4 × KES 180 = KES 720.",
+            "Find the cost of 3 pens: 3 × KES 160 = KES 480.",
+            "Add total spending: KES 720 + KES 480 = KES 1,200.",
+            "Subtract from KES 1,500: KES 1,500 - KES 1,200 = KES 300 saved."
+          ],
+          "answer": "KES 300"
+        }
+      ],
+      "kenyanContext": "Across Kenya, Kenya Railways Madaraka Express timetables, Jomo Kenyatta International Airport flight displays, and county bus parks use 24-hour clock schedules, while families and jua kali artisans track weekly income, shop change, and SACCO savings in Kenyan Shillings (KES).",
+      "guidedPractice": {
+        "title": "SGR Timetable & Market Budget Station",
+        "instructions": "In pairs, inspect a sample Nairobi-Mombasa travel schedule written in 24-hour time (08:00, 14:30, 22:00) and convert each departure to 12-hour a.m./p.m. time. Then list three school items with unit prices in KES and calculate the total bill and change from a KES 1,000 note.",
+        "expectedOutcome": "Learners convert accurately between 12-hour and 24-hour clocks and compute multi-item bills and change in KES."
+      },
+      "independentPractice": {
+        "title": "Travel Speed & Savings Check",
+        "instructions": "Complete individually: (a) Convert 2 hours 30 minutes to minutes; (b) Find the average speed of a bus covering 240 km in 4 hours; (c) Calculate the distance covered in 3 hours at 65 km/h; and (d) Find the change from KES 500 after spending KES 345.",
+        "expectedOutcome": "Learners compute 150 minutes, 60 km/h, 195 km, and KES 155 independently with proper units."
+      },
+      "keyTakeaways": [
+        "1 hour = 60 minutes; to convert p.m. hours (1:00 p.m. to 11:59 p.m.) to the 24-hour clock, add 12 to the hour.",
+        "Speed = Distance ÷ Time and Distance = Speed × Time; always pair speed with units such as km/h.",
+        "A budget plans income and spending ahead of time so essential needs are met and leftover money can be saved."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "A science documentary about Lake Victoria lasts 2 hours 30 minutes. How many minutes is that altogether?",
+          "options": [
+            "120 minutes",
+            "150 minutes",
+            "180 minutes",
+            "230 minutes"
+          ],
+          "correctAnswer": "150 minutes",
+          "explanation": "Since 1 hour = 60 minutes, 2 hours = 120 minutes. Adding 30 minutes gives 120 + 30 = 150 minutes.",
+          "commonMisconception": "Treating 2 hours 30 minutes as 230 minutes by assuming 100 minutes make an hour."
+        },
+        {
+          "id": "exp-g5-math-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "An express coach from Kisumu departs at 2:00 p.m. How is this departure time shown on a 24-hour clock?",
+          "options": [
+            "02:00",
+            "12:00",
+            "14:00",
+            "20:00"
+          ],
+          "correctAnswer": "14:00",
+          "explanation": "For afternoon times after 12:59 p.m., add 12 to the hour: 2 + 12 = 14, giving 14:00.",
+          "commonMisconception": "Writing 02:00 (which is 2:00 a.m. in the middle of the night) instead of adding 12."
+        },
+        {
+          "id": "exp-g5-math-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "True or False: Making a simple budget helps a family or learner plan income and control spending.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "A budget compares money coming in with planned expenses so essential items are prioritised and overspending is avoided.",
+          "commonMisconception": "Thinking a budget stops people from buying anything rather than helping them spend wisely."
+        },
+        {
+          "id": "exp-g5-math-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "A cargo lorry travels 240 km from Nairobi to Nanyuki in 4 hours. Its average speed is ____.",
+          "correctAnswer": "60 km/h",
+          "explanation": "Speed = Distance ÷ Time = 240 km ÷ 4 hours = 60 km/h.",
+          "commonMisconception": "Multiplying 240 by 4 instead of dividing distance by time, or forgetting the unit 'km/h'."
+        },
+        {
+          "id": "exp-g5-math-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "Otieno hands a shopkeeper in Eldoret a KES 500 note to pay for groceries worth KES 345. How much change should he receive (write as KES ...)?",
+          "correctAnswer": "KES 155",
+          "explanation": "Subtract the cost from the note tendered: KES 500 - KES 345 = KES 155.",
+          "commonMisconception": "Forgetting to regroup across zeros in 500 - 345 and getting KES 255 or KES 165."
+        },
+        {
+          "id": "exp-g5-math-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "Match each time expression (1 hour, 09:00, 18:00) to its equivalent value.",
+          "matchingPairs": [
+            {
+              "left": "1 hour",
+              "right": "60 minutes"
+            },
+            {
+              "left": "09:00",
+              "right": "9:00 a.m."
+            },
+            {
+              "left": "18:00",
+              "right": "6:00 p.m."
+            }
+          ],
+          "correctAnswer": "1 hour -> 60 minutes; 09:00 -> 9:00 a.m.; 18:00 -> 6:00 p.m.",
+          "explanation": "One hour equals 60 minutes, 09:00 is 9:00 a.m. in the morning, and 18:00 (18 - 12 = 6) is 6:00 p.m. in the evening.",
+          "commonMisconception": "Reading 18:00 as 8:00 p.m. instead of subtracting 12 to get 6:00 p.m."
+        },
+        {
+          "id": "exp-g5-math-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "A passenger matatu leaves Nairobi at 8:15 a.m. for a journey lasting 3 hours 30 minutes. At what time does the matatu reach its destination?",
+          "options": [
+            "11:15 a.m.",
+            "11:30 a.m.",
+            "11:45 a.m.",
+            "12:45 p.m."
+          ],
+          "correctAnswer": "11:45 a.m.",
+          "explanation": "Adding 3 hours to 8:15 a.m. gives 11:15 a.m., and adding 30 minutes gives 11:45 a.m.",
+          "commonMisconception": "Adding only the 3 hours or miscalculating 15 + 30 minutes."
+        },
+        {
+          "id": "exp-g5-math-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "A Grade 5 craft club buys 4 geometry sets at KES 85 each and 2 packets of coloured pencils at KES 120 each. What is the total cost of all the items?",
+          "options": [
+            "KES 460",
+            "KES 540",
+            "KES 580",
+            "KES 620"
+          ],
+          "correctAnswer": "KES 580",
+          "explanation": "4 × KES 85 = KES 340, and 2 × KES 120 = KES 240. Total cost = KES 340 + KES 240 = KES 580.",
+          "commonMisconception": "Adding 85 + 120 once instead of multiplying each price by its quantity first."
+        },
+        {
+          "id": "exp-g5-math-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "A delivery van leaves Nakuru travelling along the highway at a steady speed of 65 km/h for 3 hours. How far does the van travel?",
+          "options": [
+            "180 km",
+            "195 km",
+            "205 km",
+            "215 km"
+          ],
+          "correctAnswer": "195 km",
+          "explanation": "Distance = Speed × Time = 65 km/h × 3 hours = 195 km.",
+          "commonMisconception": "Forgetting to carry the ten when multiplying 65 × 3 (getting 185 instead of 195)."
+        },
+        {
+          "id": "exp-g5-math-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U9-LO1",
+          "prompt": "Amina budgets KES 1,500 earned from selling kale seedlings. She spends money on 4 bags of manure at KES 180 each and 3 packets of seeds at KES 160 each, then deposits the rest into her junior savings box. How much money does she save?",
+          "options": [
+            "KES 240",
+            "KES 300",
+            "KES 360",
+            "KES 420"
+          ],
+          "correctAnswer": "KES 300",
+          "explanation": "Manure costs 4 × KES 180 = KES 720, and seeds cost 3 × KES 160 = KES 480. Total spent = KES 720 + KES 480 = KES 1,200. Savings = KES 1,500 - KES 1,200 = KES 300.",
+          "commonMisconception": "Subtracting only one item group or miscalculating 4 × 180 + 3 × 160."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u9",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u9-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g5-eng-u9",
+      "subStrand": "Talents, Occupations and Entrepreneurship",
+      "learningOutcome": "Use 'will/shall' and 'be going to' accurately to talk about future career plans and intentions, construct question tags, and describe occupations and entrepreneurship.",
+      "title": "Future Intentions (Will/Going To), Question Tags & Careers",
+      "introduction": "Every learner has special talents—drawing portraits, repairing bicycles, coding simple games, baking mandazi, or caring for crops and animals. Turning a talent into an occupation or a small business requires clear planning and confident communication. In this lesson, you will learn how to talk about future career plans using 'will/shall' and 'be going to', confirm ideas politely with question tags, and build rich vocabulary about Kenyan occupations and entrepreneurship.",
+      "explanation": "English uses two main structures for the future. First, 'will' (and traditional 'shall' with 'I' and 'we' in formal offers or suggestions) expresses spontaneous decisions made at the moment of speaking, promises, or general predictions: 'I left my ruler at home—I will borrow one from Juma,' or 'Shall we display our carvings at the school fair?' Always follow 'will' or 'shall' with the base verb without '-s' or '-ed'. Second, 'am/is/are + going to + base verb' expresses a plan or intention already decided before speaking, or a prediction backed by present evidence: 'Wambui is going to study agronomy after primary school,' or 'Look at the dark clouds over Kericho—it is going to rain.' Question tags are short questions added to the end of a statement to check information or invite agreement. The golden rule is opposite polarity: a positive statement takes a negative tag ('Chebet is a talented tailor, isn't she?'), while a negative statement takes a positive tag ('They won't waste their savings, will they?'). When a positive sentence has no auxiliary verb in the present simple, use 'don't' or 'doesn't' ('He repairs solar lamps, doesn't he?'). Notice the special tag for 'I am': 'I am ready to present my business plan, aren't I?'",
+      "workedExamples": [
+        {
+          "problem": "Choose between 'will' and 'is going to' for each sentence: (a) 'Achieng has already bought flour and yeast because she ____ bake cakes for the market tomorrow.' (b) 'The phone is ringing—I ____ answer it right now.'",
+          "steps": [
+            "In (a), buying ingredients proves Achieng decided her plan beforehand, so use 'is going to'.",
+            "In (b), deciding to pick up a ringing phone happens immediately at the moment of speaking, so use 'will'."
+          ],
+          "answer": "(a) is going to; (b) will"
+        },
+        {
+          "problem": "Add the correct question tag to: (a) 'Kenyan jua kali artisans make sturdy metal boxes, ____?' and (b) 'You haven't spent all your profit, ____?'",
+          "steps": [
+            "In (a), the main clause is positive plural present simple ('make'), so use the negative auxiliary 'don't' + 'they': 'don't they?'",
+            "In (b), the main clause is negative ('haven't spent'), so use the positive auxiliary 'have' + 'you': 'have you?'"
+          ],
+          "answer": "(a) don't they?; (b) have you?"
+        }
+      ],
+      "kenyanContext": "Across Kenya, talented young people grow into agronomists in Eldoret, aeronautical engineers at Wilson Airport, software developers in Nairobi's tech hubs, coastal boat builders in Lamu, and honest jua kali entrepreneurs running carpentry, tailoring, and agribusiness enterprises.",
+      "guidedPractice": {
+        "title": "Career Day Interview & Tag-Check",
+        "instructions": "Work in pairs. Each learner chooses an occupation (for example, journalist, veterinarian, software developer, or carpenter) and states one planned goal using 'am going to' and one polite check using a question tag. Your partner replies with a spontaneous offer using 'will' or 'shall'.",
+        "expectedOutcome": "Learners distinguish prior plans ('going to') from instant offers ('will/shall') and form matching question tags."
+      },
+      "independentPractice": {
+        "title": "Young Entrepreneur Plan & Dialogue",
+        "instructions": "Write a 4-sentence paragraph about a small school-break enterprise (such as growing tree seedlings or making bead bracelets). Include one sentence with 'am going to', one sentence with 'will', and two dialogue lines ending in accurate question tags.",
+        "expectedOutcome": "Learners apply future tense structures, entrepreneurship terms (capital, profit, thrift), and question tags accurately."
+      },
+      "keyTakeaways": [
+        "Use 'be going to + base verb' for plans decided earlier or predictions with present clues; use 'will/shall + base verb' for spontaneous decisions, offers, and promises.",
+        "Question tags flip positive statements to negative tags and negative statements to positive tags, matching the subject pronoun and auxiliary verb.",
+        "Successful entrepreneurship pairs personal talents and occupations with thrift, honest pricing, and careful record-keeping."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "Which sentence correctly uses 'going to' to express a career plan that Kiptoo decided last term?",
+          "options": [
+            "Kiptoo is going to train as an agronomist when he grows up.",
+            "Kiptoo going to trains as an agronomist when he grows up.",
+            "Kiptoo is go to train as an agronomist when he grows up.",
+            "Kiptoo will going to train as an agronomist when he grows up."
+          ],
+          "correctAnswer": "Kiptoo is going to train as an agronomist when he grows up.",
+          "explanation": "The pattern is subject + am/is/are + going to + base verb ('is going to train').",
+          "commonMisconception": "Omitting the auxiliary 'is' or adding '-s' to the base verb after 'to'."
+        },
+        {
+          "id": "exp-g5-eng-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "An occupation that involves writing and reporting news stories for newspapers, radio, or television is called ____.",
+          "options": [
+            "journalism",
+            "plumbing",
+            "masonry",
+            "forestry"
+          ],
+          "correctAnswer": "journalism",
+          "explanation": "Journalists gather, verify, and report news stories through print, radio, TV, or digital media.",
+          "commonMisconception": "Confusing journalism (news reporting) with masonry (building with stone/bricks) or plumbing."
+        },
+        {
+          "id": "exp-g5-eng-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "True or False: In standard English, a positive statement such as 'She designs mobile apps' takes a negative question tag ('doesn't she?').",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Question tags follow opposite polarity: positive statements use negative tags ('doesn't she?'), while negative statements take positive tags.",
+          "commonMisconception": "Using a positive tag ('does she?') after a positive statement when checking facts."
+        },
+        {
+          "id": "exp-g5-eng-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "Complete the formal suggestion using a single modal verb: '____ we invite the local veterinary officer to speak during Career Day?'",
+          "correctAnswer": "Shall",
+          "explanation": "With 'I' and 'we', 'Shall' is the standard polite modal used to make offers or suggestions in questions.",
+          "commonMisconception": "Using 'Are' or 'Do' before 'we invite' without changing the verb structure."
+        },
+        {
+          "id": "exp-g5-eng-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "Write the exact two-word question tag that completes this sentence: 'You will save part of your pocket money, ____?'",
+          "correctAnswer": "won't you",
+          "explanation": "The statement uses the positive modal 'will' with subject 'you', so the negative question tag is 'won't you' (will not -> won't).",
+          "commonMisconception": "Writing 'willn't you' or 'don't you' instead of the contracted form 'won't you'."
+        },
+        {
+          "id": "exp-g5-eng-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "Match each Kenyan occupation (Agronomist, Software developer, Aviation pilot) with its main work.",
+          "matchingPairs": [
+            {
+              "left": "Agronomist",
+              "right": "Studies soil and crops to boost farm harvests"
+            },
+            {
+              "left": "Software developer",
+              "right": "Writes code to build digital apps and tools"
+            },
+            {
+              "left": "Aviation pilot",
+              "right": "Operates aircraft safely between airports"
+            }
+          ],
+          "correctAnswer": "Agronomist -> Studies soil and crops to boost farm harvests; Software developer -> Writes code to build digital apps and tools; Aviation pilot -> Operates aircraft safely between airports",
+          "explanation": "Agronomists specialise in crop and soil science, software developers build programs, and aviation pilots fly aeroplanes.",
+          "commonMisconception": "Confusing an agronomist (crop scientist) with an astronomer (space scientist)."
+        },
+        {
+          "id": "exp-g5-eng-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "Mwangi notices his classmate dropped a stack of heavy exercise books in the hallway and offers help immediately. Which reply uses the most natural future form?",
+          "options": [
+            "Hold on, I will help you pick those books up!",
+            "Hold on, I am going to picked those books up!",
+            "Hold on, I did help you pick those books up!",
+            "Hold on, I will helping you pick those books up!"
+          ],
+          "correctAnswer": "Hold on, I will help you pick those books up!",
+          "explanation": "Spontaneous offers made at the moment of speaking use 'will + base verb' ('will help').",
+          "commonMisconception": "Adding '-ed' or '-ing' to the main verb directly after 'will' or 'going to'."
+        },
+        {
+          "id": "exp-g5-eng-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "Which sentence has a correctly formed question tag for the first-person statement 'I am responsible for keeping the craft stall tidy'?",
+          "options": [
+            "I am responsible for keeping the craft stall tidy, aren't I?",
+            "I am responsible for keeping the craft stall tidy, amn't I?",
+            "I am responsible for keeping the craft stall tidy, isn't I?",
+            "I am responsible for keeping the craft stall tidy, don't I?"
+          ],
+          "correctAnswer": "I am responsible for keeping the craft stall tidy, aren't I?",
+          "explanation": "In standard English, positive 'I am ...' takes the irregular negative question tag 'aren't I?' rather than 'amn't I?'.",
+          "commonMisconception": "Creating the non-standard contraction 'amn't I' or mismatching with 'isn't I'."
+        },
+        {
+          "id": "exp-g5-eng-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "Correct the grammar and tense error in this note from a young carpenter in Kisii: 'Next Saturday I going to builds three bookshelves, willn't you buy one?'",
+          "options": [
+            "Next Saturday I am going to build three bookshelves; won't you buy one?",
+            "Next Saturday I am going to building three bookshelves; don't you buy one?",
+            "Next Saturday I will going to build three bookshelves; will you buy one?",
+            "Next Saturday I going to build three bookshelves; aren't you buy one?"
+          ],
+          "correctAnswer": "Next Saturday I am going to build three bookshelves; won't you buy one?",
+          "explanation": "'I am going to build' supplies the missing 'am' and uses the base verb 'build', while 'won't you' is the standard contraction of 'will not you'.",
+          "commonMisconception": "Dropping 'am' before 'going to' or keeping '-s' on 'builds' after 'to'."
+        },
+        {
+          "id": "exp-g5-eng-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U9-LO1",
+          "prompt": "At a primary school Entrepreneurship Club meeting in Machakos, Halima explains her planned woven-basket project and checks whether her partner agrees. Which statement is both grammatically accurate and shows entrepreneurial integrity?",
+          "options": [
+            "We are going to label every basket with an honest price and save half our profit, aren't we?",
+            "We going to label every basket unfairly and keep no records, will we?",
+            "We is going to hides the damaged baskets from buyers, aren't we?",
+            "We will to double the price secretly after customers pay, didn't we?"
+          ],
+          "correctAnswer": "We are going to label every basket with an honest price and save half our profit, aren't we?",
+          "explanation": "'We are going to label ...' correctly expresses a planned venture, 'aren't we?' matches 'We are', and honest pricing plus saving profit reflects entrepreneurship and thrift.",
+          "commonMisconception": "Using 'is' with plural 'we' or forgetting that integrity in trade builds lasting customer trust."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-kisw-u3",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-kisw-u3",
+      "gradeId": "grade-5",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g5-kisw-u3",
+      "subStrand": "Shule Yetu, Masomo na Teknolojia ya Kidijitali (Ngeli ya I-ZI)",
+      "learningOutcome": "Kutambua msamiati wa vifaa vya kidijitali shuleni na maadili mtandaoni, kubainisha nomino za ngeli ya I-ZI na kutumia upatanisho wake wa kisarufi wa I- (umoja) na ZI- (wingi) kwa usahihi.",
+      "title": "Teknolojia ya Kidijitali Shuleni, Maadili Mtandaoni na Ngeli ya I-ZI",
+      "introduction": "Katika shule nyingi za Kenya leo, wanafunzi hutumia tarakilishi, vishikwambi, projekta na mtandao kujifunza masomo mbalimbali. Ili kutumia vifaa hivi kwa manufaa na usalama, tunahitaji kujua msamiati wake sahihi na kufuata maadili mema mtandaoni. Aidha, tutachunguza nomino za ngeli ya I-ZI kama 'simu', 'kalamu', 'nyumba' na 'barua', ambazo hazibadiliki kiumbo kati ya umoja na wingi lakini hutofautishwa kwa viambishi vyake vya I- na ZI-.",
+      "explanation": "Teknolojia ya kidijitali shuleni hujumuisha vifaa kama tarakilishi (kompyuta), kishikwambi (tableti), projekta (kionyesha picha ukutani), printa (chapishaji), panya ya tarakilishi, kiwambo (skrini) na mtandao (intaneti). Usalama na maadili mtandaoni hutuhitaji kuficha nywila (nenosiri), kuepuka kufungua viungo tusivyoviamini, kutowatusi wenzetu mtandaoni (ukwepaji wa unyanyasaji wa kimtandao) na kuomba ruhusa ya mwalimu au mzazi kabla ya kupakua faili. Kisarufi, nomino nyingi za ngeli ya I-ZI zinafanana katika umoja na wingi—kwa mfano: kalamu/kalamu, simu/simu, meza/meza, nyumba/nyumba, barua/barua, taa/taa na tarakilishi/tarakilishi. Tunatofautisha umoja na wingi kupitia upatanisho wa kisarufi: katika umoja tunatumia kiambishi 'i-' (mfano: 'Simu hii mpya inafanya kazi vizuri' au 'Kalamu ile imevunjika'), ilhali katika wingi tunatumia kiambishi 'zi-' (mfano: 'Simu hizi mpya zinafanya kazi vizuri' au 'Kalamu zile zimevunjika'). Viashiria vya ngeli ya I-ZI ni 'hii / hiyo / ile' katika umoja na 'hizi / hizo / zile' katika wingi. Vivumishi vya idadi au sifa huchukua 'n-' au 'm-' au hubaki bila kiambishi kulingana na sheria za kifonolojia (mfano: nyumba nzuri, kalamu mbili, meza tatu).",
+      "workedExamples": [
+        {
+          "problem": "Badilisha sentensi hii kutoka umoja kwenda wingi katika ngeli ya I-ZI: 'Tarakilishi hii mpya imewashwa mapema asubuhi.'",
+          "steps": [
+            "Tambua nomino ya ngeli ya I-ZI: 'tarakilishi' (umoja na wingi zinabaki 'tarakilishi').",
+            "Badilisha kiashiria cha umoja 'hii' kiwe cha wingi 'hizi'.",
+            "Badilisha kiambishi cha umoja 'i-' kwenye kitenzi 'imewashwa' kiwe cha wingi 'zi-' -> 'zimewashwa'."
+          ],
+          "answer": "Tarakilishi hizi mpya zimewashwa mapema asubuhi."
+        },
+        {
+          "problem": "Kamilisha sentensi kwa kutumia kihusishi na upatanisho sahihi wa I-ZI: 'Barua ____ zote kutoka kwa wazazi ____mesomwa ukumbini.' (zile / ile; zi- / i-)",
+          "steps": [
+            "Neno 'zote' linaonyesha wingi, hivyo barua ziko katika wingi wa ngeli ya I-ZI.",
+            "Tumia kiashiria cha mbali cha wingi 'zile' na kiambishi kipatanishi 'zi-' -> 'zimesomwa'."
+          ],
+          "answer": "zile; zimesomwa"
+        }
+      ],
+      "kenyanContext": "Kupitia Mpango wa Elimu ya Kidijitali nchini Kenya, wanafunzi wa shule za msingi kutoka Mombasa hadi Kisumu hutumia vishikwambi kufanya majaribio, hutuma barua pepe kwa uangalifu, na huzingatia maadili ya usalama mtandaoni chini ya mwongozo wa walimu.",
+      "guidedPractice": {
+        "title": "Mabadilishano ya Umoja na Wingi wa I-ZI",
+        "instructions": "Katika vikundi vya wanne, mwanafunzi mmoja ataje sentensi ya umoja kuhusu kifaa cha shuleni cha ngeli ya I-ZI ('kalamu', 'meza', 'simu', 'tarakilishi'), na wenzake waibadilishe kwenda wingi kwa kutumia viambishi 'hizi/zile' na 'zi-'.",
+        "expectedOutcome": "Wanafunzi wanabadilisha sentensi za I-ZI baina ya umoja (i-) na wingi (zi-) kwa ufasaha."
+      },
+      "independentPractice": {
+        "title": "Kanuni za Usalama Mtandaoni na Tungo za I-ZI",
+        "instructions": "Andika kanuni tatu za maadili mema mtandaoni unapotumia kishikwambi cha shule, kisha tunga sentensi mbili za umoja na sentensi mbili za wingi ukitumia nomino 'barua' na 'taa'.",
+        "expectedOutcome": "Mwanafunzi anaonyesha uelewa wa usalama mtandaoni na kutumia upatanisho wa I-ZI bila makosa."
+      },
+      "keyTakeaways": [
+        "Msamiati wa teknolojia shuleni unajumuisha tarakilishi (kompyuta), kishikwambi (tableti), projekta, printa na mtandao.",
+        "Maadili mtandaoni yanatutaka tusishiriki nywila na wenzetu, tutumie lugha ya heshima na tuombe ruhusa kabla ya kupakua taarifa.",
+        "Katika ngeli ya I-ZI, nomino hubaki vilevile katika umoja na wingi, lakini viambishi na viashiria hubadilika kutoka 'i- / hii / ile' (umoja) kwenda 'zi- / hizi / zile' (wingi)."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Kiswahili (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g5-kisw-u3",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-kisw-u3-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Ni kipi kati ya hivi vifaa vya kidijitali kinachotumika shuleni kuonyesha picha au maelezo makubwa ukutani ili darasa zima lione?",
+          "options": [
+            "Projekta",
+            "Jembe",
+            "Sufuria",
+            "Ufagio"
+          ],
+          "correctAnswer": "Projekta",
+          "explanation": "Projekta ni kifaa cha kidijitali kinachomulika picha, video au maandishi ukutani kwa ajili ya wanafunzi wote darasani.",
+          "commonMisconception": "Kuchanganya projekta na vifaa vya kawaida visivyo vya kidijitali."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Ni sentensi ipi iliyo katika wingi wa ngeli ya I-ZI kwa usahihi?",
+          "options": [
+            "Kalamu zile zimepotea darasani.",
+            "Kalamu ile imepotea darasani.",
+            "Makalamu yale yamepotea darasani.",
+            "Vikalamu vile vimepotea darasani."
+          ],
+          "correctAnswer": "Kalamu zile zimepotea darasani.",
+          "explanation": "Nomino 'kalamu' iko katika ngeli ya I-ZI, hivyo wingi wake hubaki 'kalamu' na kuchukua kiashiria 'zile' na kiambishi 'zi-' ('zimepotea').",
+          "commonMisconception": "Kuongeza kiambishi 'ma-' ('makalamu') au 'vi-' ('vikalamu') kuunda wingi usio sahihi."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Kweli au Si kweli: Maadili mema mtandaoni yanatutaka tulinde nywila (nenosiri) zetu kwa siri na tusiwaandikie wenzetu matusi mtandaoni.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Kweli (True). Kuficha nywila na kuwasiliana kwa heshima hulinda usalama wa akaunti na utu wa wengine mtandaoni.",
+          "commonMisconception": "Kudhani matusi au maneno mabaya mtandaoni hayana athari kama yale ya uso kwa uso."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Kamilisha sentensi hii kwa kiashiria cha karibu cha wingi katika ngeli ya I-ZI: 'Simu ____ mpya zinatumika kufanya utafiti wa masomo.'",
+          "correctAnswer": "hizi",
+          "explanation": "Neno 'zinatumika' linaonyesha wingi wa ngeli ya I-ZI, kwa hiyo kiashiria cha karibu ni 'hizi'.",
+          "commonMisconception": "Kuandika 'hii' (umoja) au 'haya' (ngeli ya YA-YA) badala ya 'hizi'."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Andika neno moja la Kiswahili sanifu linalomaanisha kompyuta (anza kwa herufi ndogo).",
+          "correctAnswer": "tarakilishi",
+          "explanation": "Katika Kiswahili sanifu, kompyuta huitwa 'tarakilishi' (na tableti huitwa 'kishikwambi').",
+          "commonMisconception": "Kuchanganya 'tarakilishi' (kompyuta) na 'kishikwambi' (tableti)."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Oanisha kila kifaa cha kidijitali (Kishikwambi, Printa, Mtandao) na kazi yake kuu shuleni.",
+          "matchingPairs": [
+            {
+              "left": "Kishikwambi",
+              "right": "Kompyuta ndogo ya kugusa skrini kwa mkono"
+            },
+            {
+              "left": "Printa",
+              "right": "Kifaa cha kuchapisha maandishi kwenye karatasi"
+            },
+            {
+              "left": "Mtandao",
+              "right": "Mfumo unaounganisha tarakilishi kupata habari"
+            }
+          ],
+          "correctAnswer": "Kishikwambi -> Kompyuta ndogo ya kugusa skrini kwa mkono; Printa -> Kifaa cha kuchapisha maandishi kwenye karatasi; Mtandao -> Mfumo unaounganisha tarakilishi kupata habari",
+          "explanation": "Kishikwambi ni tableti ya kugusa skrini, printa huchapisha karatasi, na mtandao huunganisha vifaa kwa mawasiliano na utafiti.",
+          "commonMisconception": "Kuchanganya kazi ya printa (kuchapisha karatasi) na projekta (kumulika ukutani)."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Mwanafunzi alitunga sentensi isiyo sahihi: 'Meza tatu za darasa imevunjika mguu mmoja.' Ni marekebisho yapi yanayofaa kisarufi katika ngeli ya I-ZI?",
+          "options": [
+            "Meza tatu za darasa zimevunjika miguu.",
+            "Meza tatu za darasa yamevunjika miguu.",
+            "Meza tatu za darasa limevunjika miguu.",
+            "Mameza matatu za darasa zimevunjika miguu."
+          ],
+          "correctAnswer": "Meza tatu za darasa zimevunjika miguu.",
+          "explanation": "'Meza tatu' ziko katika wingi wa ngeli ya I-ZI, hivyo kitenzi lazima kianze na kiambishi 'zi-' ('zimevunjika').",
+          "commonMisconception": "Kutumia kiambishi cha umoja 'i-' ('imevunjika') pamoja na nomino yenye idadi ya wingi ('tatu')."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Amani anapata ujumbe kutoka kwa mtu asiyemfahamu mtandaoni ukimtaka atume picha yake na nambari ya simu ya mzazi ili ashinde zawadi. Kwa nini hatua bora ni kupuuza ujumbe huo na kumjulisha mwalimu au mzazi?",
+          "options": [
+            "Ili kulinda taarifa zake binafsi dhidi ya walaghai na hatari za mtandaoni",
+            "Ili betri ya kishikwambi isimalizike haraka darasani",
+            "Ili aweze kufuta masomo yote ya Sayansi na Teknolojia",
+            "Ili apewe kalamu nyingi mpya kutoka kwa mgeni huyo"
+          ],
+          "correctAnswer": "Ili kulinda taarifa zake binafsi dhidi ya walaghai na hatari za mtandaoni",
+          "explanation": "Ofa za bure mtandaoni zinazoomba picha au nambari za siri mara nyingi ni ulaghai; usalama mtandaoni hutuhitaji tusitoe taarifa binafsi kwa wageni.",
+          "commonMisconception": "Kuamini kila ahadi ya zawadi inayotumwa mtandaoni na watu wasiojulikana."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Geuza sentensi hii kutoka wingi kwenda umoja kwa usahihi: 'Taa zile kali zinawaka vizuri katika maabara ya tarakilishi.'",
+          "options": [
+            "Taa ile kali inawaka vizuri katika maabara ya tarakilishi.",
+            "Taa hizi kali zinawaka vizuri katika maabara ya tarakilishi.",
+            "Taa lile kali linawaka vizuri katika maabara ya tarakilishi.",
+            "Kitaa kile kikali kinawaka vizuri katika maabara ya tarakilishi."
+          ],
+          "correctAnswer": "Taa ile kali inawaka vizuri katika maabara ya tarakilishi.",
+          "explanation": "Katika umoja wa ngeli ya I-ZI, 'taa' hubaki 'taa', kiashiria cha mbali 'zile' huwa 'ile', na kitenzi 'zinawaka' huwa 'inawaka'.",
+          "commonMisconception": "Kubadilisha nomino ya I-ZI kuwa ya LI-YA ('lile') au KI-VI ('kitaa') wakati wa kuiweka katika umoja."
+        },
+        {
+          "id": "exp-g5-kisw-u3-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-KISW-U3-LO1",
+          "prompt": "Klabu ya Teknolojia katika shule ya Nakuru inatayarisha tangazo la maabara ya shule. Ni tangazo lipi linalozingatia usalama mtandaoni na kutumia ngeli ya I-ZI kwa ufasaha?",
+          "options": [
+            "Tarakilishi hizi zinatumika kwa utafiti wa masomo; linda nywila yako na uheshimu wenzako mtandaoni.",
+            "Tarakilishi haya yanatumika kwa utafiti wa masomo; andika nywila yako ubaoni kila siku.",
+            "Matarakilishi zile zinatumika kwa michezo pekee; fungua viungo vyote vya wageni.",
+            "Tarakilishi hii zinatumika bila ruhusa; tuma nambari za simu za wazazi waziwazi."
+          ],
+          "correctAnswer": "Tarakilishi hizi zinatumika kwa utafiti wa masomo; linda nywila yako na uheshimu wenzako mtandaoni.",
+          "explanation": "'Tarakilishi hizi zinatumika' inafuata upatanisho sahihi wa wingi wa I-ZI, huku kulinda nywila na kuheshimu wenzako vikiakisi maadili bora mtandaoni.",
+          "commonMisconception": "Kuchanganya upatanisho wa ngeli ('hii zinatumika' au 'haya yanatumika') na kukiuka usiri wa nywila."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u10",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u10-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Digital Technology and Mechanics",
+      "subStrandCode": "substrand-g5-sci-u10",
+      "subStrand": "Levers, Pulleys and Friction",
+      "learningOutcome": "Identify the fulcrum, load, and effort on levers, classify first, second, and third class levers, explain fixed and movable pulleys, and demonstrate ways to control friction.",
+      "title": "Simple Machines: Levers, Pulleys & Controlling Friction",
+      "introduction": "From a carpenter in Kariobangi pulling out a stubborn nail with a claw hammer, a construction worker hoisting buckets of mortar up a building with a pulley, to treads on a matatu tyre gripping wet tarmac in Nyeri, simple machines and friction shape our daily work. In this lesson, you will locate the fulcrum, load, and effort on levers, compare fixed and movable pulleys, and learn when to reduce or increase friction safely.",
+      "explanation": "A simple machine makes work easier by changing the size or direction of a force. A lever is a rigid bar turning around a fixed pivot point called the fulcrum (F). The object moved is the load (L), and the force you apply is the effort (E). We classify levers into three classes by whichever part sits in the middle (remember FLE 1-2-3): In a First-Class Lever, the Fulcrum is in the middle between load and effort—examples include a seesaw, a crowbar lifting a stone, and a pair of scissors. In a Second-Class Lever, the Load sits in the middle between the fulcrum and effort—examples include a wheelbarrow, a nutcracker, and a bottle opener. In a Third-Class Lever, the Effort is applied in the middle between the fulcrum and load—examples include a spade, a broom, a fishing rod, and kitchen tongs. A pulley is a grooved wheel carrying a rope. A fixed pulley is anchored in one spot (such as at the top of a school flagpole); it changes the direction of force so pulling down lifts the flag up. A movable pulley moves along with the load and reduces the effort needed to lift heavy water buckets or building blocks. Friction is a contact force that opposes motion when two surfaces rub together. Friction is useful when shoe soles or bicycle brakes grip the road to stop safely, yet unwanted friction wastes energy, heats moving axles, and wears out gears. We reduce friction with grease, oil lubricants, or smooth ball bearings, and increase friction using rough treads or rubber grips.",
+      "workedExamples": [
+        {
+          "problem": "When a farmer pushes a wheelbarrow loaded with sukuma wiki across a shamba in Kiambu, where are the fulcrum, load, and effort located, and what class of lever is it?",
+          "steps": [
+            "Identify the pivot point: the front wheel axle acts as the fulcrum (F).",
+            "Identify the weight carried: the sukuma wiki in the basin in the middle is the load (L).",
+            "Identify where force is applied: the farmer lifts the handles at the back (effort, E).",
+            "Since the Load is in the middle (F - L - E), a wheelbarrow is a second-class lever."
+          ],
+          "answer": "Fulcrum at the front wheel, load in the basin, effort at the handles — Second-class lever."
+        },
+        {
+          "problem": "A bicycle chain squeaks loudly and feels stiff while riding uphill. Should the rider apply oil or sand to the chain, and why?",
+          "steps": [
+            "The stiffness and squeaking come from excessive friction between metal chain links.",
+            "Applying bicycle oil (lubricant) creates a thin slippery film that reduces friction and prevents rust and wear.",
+            "Sand would increase friction and grind away the metal."
+          ],
+          "answer": "Apply oil (lubrication) to reduce friction between the moving metal links."
+        }
+      ],
+      "kenyanContext": "Kenyan farmers and artisans use wheelbarrows, jembes, spades, and crowbars daily; pupils raise the Kenyan National Flag on school assembly mornings using a fixed pulley; masons hoist stones using pulley blocks on construction sites; and mechanics apply grease to matatu axles while ensuring tyre treads stay deep for rainy-season grip.",
+      "guidedPractice": {
+        "title": "Classroom Lever & Friction Audit",
+        "instructions": "Examine four everyday tools (scissors, bottle opener, broom, and a school flagpole pulley). In groups, label F (fulcrum), L (load), and E (effort) on each lever to classify it, then rub dry palms together versus oiled palms to feel how lubricants cut friction.",
+        "expectedOutcome": "Learners classify levers using F-L-E positions and connect lubrication to reduced friction and heat."
+      },
+      "independentPractice": {
+        "title": "Machines & Friction Control Worksheet",
+        "instructions": "Draw and label a seesaw (first-class), wheelbarrow (second-class), and broom (third-class). Then list two real-life examples where friction should be increased (e.g., shoe soles) and two where friction should be reduced (e.g., door hinges).",
+        "expectedOutcome": "Learners distinguish all three lever classes, explain pulley direction advantage, and propose practical ways to control friction."
+      },
+      "keyTakeaways": [
+        "Use F-L-E (1-2-3) to classify levers by the middle part: First-class = Fulcrum in middle (scissors, seesaw); Second-class = Load in middle (wheelbarrow); Third-class = Effort in middle (spade, broom).",
+        "A fixed pulley changes the direction of effort (pull down to lift up), whereas a movable pulley moves with the load and decreases the effort force needed.",
+        "Friction opposes motion: oil, grease, and ball bearings reduce harmful wear and heat, while treads and rough soles increase helpful grip."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u10-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u10-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "What do we call the fixed turning point or pivot around which a lever rotates?",
+          "options": [
+            "Effort",
+            "Fulcrum",
+            "Load",
+            "Friction"
+          ],
+          "correctAnswer": "Fulcrum",
+          "explanation": "The fulcrum is the fixed support or pivot point on which a lever turns when effort moves a load.",
+          "commonMisconception": "Confusing the fulcrum (pivot) with the effort (push/pull force applied by the user)."
+        },
+        {
+          "id": "exp-g5-sci-u10-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "Which everyday tool is an example of a second-class lever because the load sits in the middle between the fulcrum and the effort?",
+          "options": [
+            "Seesaw",
+            "Wheelbarrow",
+            "Fishing rod",
+            "Pair of scissors"
+          ],
+          "correctAnswer": "Wheelbarrow",
+          "explanation": "In a wheelbarrow, the wheel axle is the fulcrum at the front, the load is in the tray in the middle, and effort lifts the handles.",
+          "commonMisconception": "Thinking a seesaw or scissors (first-class levers with the fulcrum in the middle) are second-class levers."
+        },
+        {
+          "id": "exp-g5-sci-u10-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "True or False: A fixed pulley at the top of a school flagpole makes hoisting the flag easier mainly by changing the direction of the pull downward.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "A single fixed pulley lets learners pull downward using body weight instead of climbing up or pulling upward against gravity.",
+          "commonMisconception": "Thinking a fixed pulley halves the weight of the flag rather than redirecting the force."
+        },
+        {
+          "id": "exp-g5-sci-u10-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "The contact force that opposes motion whenever two surfaces rub against each other is called ____.",
+          "correctAnswer": "friction",
+          "explanation": "Friction resists sliding between touching surfaces, producing grip as well as heat and wear.",
+          "commonMisconception": "Confusing friction (contact resistance) with gravity (downward pull of Earth)."
+        },
+        {
+          "id": "exp-g5-sci-u10-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "In a third-class lever such as a broom or a pair of tongs, which part of the lever is located in the middle? (Write one word: Fulcrum, Load, or Effort)",
+          "correctAnswer": "Effort",
+          "explanation": "By the FLE 1-2-3 rule, third-class levers have the Effort applied in the middle between the fulcrum and the load.",
+          "commonMisconception": "Thinking the load is in the middle because the broom sweeps dirt at the bottom end."
+        },
+        {
+          "id": "exp-g5-sci-u10-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "Match each lever class (First-class lever, Second-class lever, Third-class lever) with a matching everyday tool.",
+          "matchingPairs": [
+            {
+              "left": "First-class lever",
+              "right": "Pair of scissors"
+            },
+            {
+              "left": "Second-class lever",
+              "right": "Bottle opener"
+            },
+            {
+              "left": "Third-class lever",
+              "right": "Spade used for digging"
+            }
+          ],
+          "correctAnswer": "First-class lever -> Pair of scissors; Second-class lever -> Bottle opener; Third-class lever -> Spade used for digging",
+          "explanation": "Scissors have the screw fulcrum in the middle (1st), a bottle opener puts the cap load in the middle (2nd), and a spade takes hand effort in the middle (3rd).",
+          "commonMisconception": "Swapping bottle openers and spades when identifying which part sits between the other two."
+        },
+        {
+          "id": "exp-g5-sci-u10-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "A builder in Thika needs to lift heavy 40 kg cement buckets to a first-floor scaffold using less pulling force than a single fixed pulley requires. Which pulley setup should the builder add?",
+          "options": [
+            "A movable pulley attached to the bucket so two rope segments share the load",
+            "Remove the rope completely and push the cement uphill without grooves",
+            "Paint the fixed pulley wheel bright blue to make the rope lighter",
+            "Rub sand onto the pulley axle so the rope sticks tightly"
+          ],
+          "correctAnswer": "A movable pulley attached to the bucket so two rope segments share the load",
+          "explanation": "A movable pulley travels with the load and divides the weight across two supporting strands, reducing the effort required.",
+          "commonMisconception": "Assuming adding sand or paint reduces the mechanical force needed to hoist a load."
+        },
+        {
+          "id": "exp-g5-sci-u10-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "Why do traffic police in Kenya inspect matatu and bus tyres to ensure deep rubber tread grooves are still visible rather than worn smooth?",
+          "options": [
+            "Tread grooves channel rainwater away and maintain strong friction so the vehicle does not skid when braking",
+            "Smooth tyres create too much extra friction and stop the bus from rolling",
+            "Deep grooves act like movable pulleys to double engine speed",
+            "Treads eliminate all contact between the rubber and the tarmac road"
+          ],
+          "correctAnswer": "Tread grooves channel rainwater away and maintain strong friction so the vehicle does not skid when braking",
+          "explanation": "Tyre treads increase safe grip on wet roads by pushing water out from under the rubber, ensuring brakes can stop the vehicle without skidding.",
+          "commonMisconception": "Thinking smooth tyres grip wet tarmac better than grooved tyres."
+        },
+        {
+          "id": "exp-g5-sci-u10-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "A school gate hinge squeaks loudly, feels hot after swinging, and is wearing away metal flakes. Which action solves the problem safely?",
+          "options": [
+            "Apply grease or machine oil to the hinge pin to lubricate the rubbing metal surfaces",
+            "Pour fine river sand into the hinge pin to roughen the metal",
+            "Hammer the hinge tighter so no air enters between the plates",
+            "Wrap rough sandpaper around the hinge joint before closing the gate"
+          ],
+          "correctAnswer": "Apply grease or machine oil to the hinge pin to lubricate the rubbing metal surfaces",
+          "explanation": "Lubricants such as grease and oil separate rubbing metal surfaces with a smooth film, cutting unwanted friction, heat, noise, and wear.",
+          "commonMisconception": "Adding grit or tightening joints when friction needs to be reduced."
+        },
+        {
+          "id": "exp-g5-sci-u10-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U10-LO1",
+          "prompt": "While moving rocks at a community water pan in Kitui, learners use a long iron crowbar resting over a small wooden block near the rock. How is the crowbar working as a simple machine?",
+          "options": [
+            "As a first-class lever with the wooden block as the fulcrum near the rock load, reducing the effort needed",
+            "As a third-class lever because the wooden block sits at the far end behind the learners",
+            "As a movable pulley because the iron bar slides through a grooved wheel",
+            "As a friction increaser that glues the rock to the soil"
+          ],
+          "correctAnswer": "As a first-class lever with the wooden block as the fulcrum near the rock load, reducing the effort needed",
+          "explanation": "Placing the fulcrum (wooden block) between the rock (load) and the learners' hands (effort) creates a first-class lever; putting the fulcrum close to the rock gives a longer effort arm so less force lifts the heavy load.",
+          "commonMisconception": "Placing the fulcrum close to the hands instead of close to the rock, or misidentifying a crowbar as third-class."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u9",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u9-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Governance, Citizenship and Democracy",
+      "subStrandCode": "substrand-g5-soc-u9",
+      "subStrand": "Citizenship, Human Rights and National Unity",
+      "learningOutcome": "Explain ways of becoming a Kenyan citizen, describe citizens' rights and responsibilities under the Constitution of Kenya 2010, protect children's rights, and interpret national symbols and factors promoting national unity.",
+      "title": "Kenyan Citizenship, Human Rights, Child Protection & National Unity",
+      "introduction": "Whether in a primary school in Garissa, Kisumu, Mombasa, or Nyeri, Kenyans share one Constitution, one flag, and one national anthem. Understanding how a person becomes a Kenyan citizen, what freedoms the Constitution of Kenya 2010 protects in the Bill of Rights, and how our duties keep our communities peaceful helps every learner grow into a responsible, caring citizen who champions national unity.",
+      "explanation": "Under Chapter Three of the Constitution of Kenya 2010, there are two ways of becoming a Kenyan citizen: Citizenship by birth (when at least one parent is a Kenyan citizen at the time of a child's birth, whether born in Kenya or abroad, or for a child under eight found in Kenya whose parents are unknown) and Citizenship by registration (granted to a qualifying foreign national who has lived lawfully in Kenya for at least seven years, or been married to a Kenyan citizen for at least seven years, or an adopted child). Chapter Four—the Bill of Rights—guarantees fundamental human rights such as the right to life, equality and freedom from discrimination, education, clean water and healthcare, expression, and assembly. Article 53 specifically protects children's rights: every child has a right to a name and nationality, free and compulsory basic education, basic nutrition, shelter, healthcare, and protection from abuse, neglect, harmful cultural practices, and child labour. Rights go hand in hand with responsibilities: citizens obey laws, pay taxes honestly, vote wisely when eligible, conserve the environment, and respect others' rights. Kenya's four official national symbols—the National Flag (black for the people, red for blood shed for freedom, green for natural wealth, white for peace, plus the Maasai shield and spears), the National Anthem, the Coat of Arms, and the Public Seal—inspire patriotism. National unity is strengthened by a common national language (Kiswahili and English), one Constitution, equal development across counties, and national sports and holidays, while tribalism, nepotism, and corruption weaken unity.",
+      "workedExamples": [
+        {
+          "problem": "Compare how Amina (born in Kisumu to Kenyan parents) and Dr. Mensah (a Ghanaian doctor who has worked lawfully in Mombasa for 8 years and applies for Kenyan nationality) acquire Kenyan citizenship.",
+          "steps": [
+            "Check Amina's case: she has Kenyan parents at birth, so she holds Kenyan citizenship by birth.",
+            "Check Dr. Mensah's case: he is a foreign national meeting the 7-year lawful residence requirement, so he acquires citizenship by registration."
+          ],
+          "answer": "Amina = citizenship by birth; Dr. Mensah = citizenship by registration."
+        },
+        {
+          "problem": "Explain the meaning of the four colours on the Kenyan National Flag.",
+          "steps": [
+            "Black represents the people of Kenya.",
+            "Red represents the blood shed during the struggle for independence.",
+            "Green represents Kenya's fertile land and rich natural resources.",
+            "White stripes represent peace and unity."
+          ],
+          "answer": "Black = people; Red = blood shed for freedom; Green = natural wealth/land; White = peace."
+        }
+      ],
+      "kenyanContext": "Every Monday and Friday, Kenyan schools hoist the National Flag and sing the National Anthem in Kiswahili and English; the Constitution of Kenya 2010 protects children's rights through the Children's Department and toll-free Childline 116; and national events like Madaraka Day, Mashujaa Day, and Jamhuri Day unite citizens across all 47 counties.",
+      "guidedPractice": {
+        "title": "Bill of Rights & Responsibilities T-Chart",
+        "instructions": "In small groups, read four cards describing everyday situations (going to school, paying county market fees, keeping riverbanks clean, and reporting child labour). Sort them into 'Rights Guaranteed by the Constitution' and 'Citizen Responsibilities', and link one national symbol to unity.",
+        "expectedOutcome": "Learners match constitutional rights with civic duties and explain how national symbols foster patriotism."
+      },
+      "independentPractice": {
+        "title": "Child Protection & Unity Action Note",
+        "instructions": "Write down the two ways of acquiring Kenyan citizenship, list three children's rights under Article 53 of the Constitution of Kenya 2010, and propose two practical actions learners can take in school to reject tribalism and promote national unity.",
+        "expectedOutcome": "Learners state citizenship pathways, children's rights, and concrete anti-discrimination actions accurately."
+      },
+      "keyTakeaways": [
+        "Under the Constitution of Kenya 2010, Kenyan citizenship is acquired either by birth or by registration.",
+        "The Bill of Rights (including Article 53 on children's rights) guarantees education, health, safety from abuse, and equality, paired with duties like obeying laws, paying taxes, and caring for the environment.",
+        "Kenya's national symbols (Flag, Anthem, Coat of Arms, Public Seal), common languages, and fair treatment build national unity, while tribalism and corruption divide citizens."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u9-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T12:00:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u9-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "According to the Constitution of Kenya 2010, what are the two legal ways of becoming a Kenyan citizen?",
+          "options": [
+            "By birth and by registration",
+            "By owning land and by buying a passport",
+            "By learning Kiswahili and by voting",
+            "By visiting Nairobi and by paying school fees"
+          ],
+          "correctAnswer": "By birth and by registration",
+          "explanation": "Chapter Three of the Constitution of Kenya 2010 establishes two paths to citizenship: by birth and by registration.",
+          "commonMisconception": "Thinking owning property or speaking Kiswahili automatically grants Kenyan citizenship."
+        },
+        {
+          "id": "exp-g5-soc-u9-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "Which chapter of the Constitution of Kenya 2010 sets out citizens' fundamental human rights and freedoms, including children's rights?",
+          "options": [
+            "The Bill of Rights",
+            "The Highway Code",
+            "The School Timetable",
+            "The Rainfall Chart"
+          ],
+          "correctAnswer": "The Bill of Rights",
+          "explanation": "Chapter Four of the Constitution of Kenya 2010 is the Bill of Rights, protecting human rights for all persons and specific rights of children.",
+          "commonMisconception": "Confusing the constitutional Bill of Rights with traffic or school rules."
+        },
+        {
+          "id": "exp-g5-soc-u9-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "True or False: Obeying national laws, protecting the environment, and paying honest taxes are important responsibilities of a Kenyan citizen.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Good citizenship balances constitutional rights with civic responsibilities that fund schools, hospitals, roads, and safe communities.",
+          "commonMisconception": "Thinking citizens only enjoy rights without having civic duties toward their country."
+        },
+        {
+          "id": "exp-g5-soc-u9-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "On the Kenyan National Flag, the ____ colour represents Kenya's fertile land and rich natural resources.",
+          "correctAnswer": "green",
+          "explanation": "Green stands for Kenya's agriculture, forests, and natural wealth, while black stands for the people, red for blood shed for freedom, and white for peace.",
+          "commonMisconception": "Confusing green (natural wealth) with white (peace) or black (the people)."
+        },
+        {
+          "id": "exp-g5-soc-u9-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "Name the Kenyan national symbol bearing two lions holding spears and the motto 'Harambee' used on official government emblems.",
+          "correctAnswer": "Coat of Arms",
+          "explanation": "The Kenya Coat of Arms features two lions supporting a traditional shield and spears above Mount Kenya and agricultural crops, with the motto 'Harambee'.",
+          "commonMisconception": "Naming the National Flag instead of the Coat of Arms."
+        },
+        {
+          "id": "exp-g5-soc-u9-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "Match each aspect of Kenyan civic life (National Anthem, Child protection, Tribalism) with its correct role.",
+          "matchingPairs": [
+            {
+              "left": "National Anthem",
+              "right": "A prayer-like song uniting Kenyans in patriotism"
+            },
+            {
+              "left": "Child protection",
+              "right": "Shielding children from abuse, neglect, and child labour"
+            },
+            {
+              "left": "Tribalism",
+              "right": "Unfair discrimination that weakens national unity"
+            }
+          ],
+          "correctAnswer": "National Anthem -> A prayer-like song uniting Kenyans in patriotism; Child protection -> Shielding children from abuse, neglect, and child labour; Tribalism -> Unfair discrimination that weakens national unity",
+          "explanation": "The National Anthem builds patriotism, child protection upholds Article 53 rights, and tribalism harms cohesion across communities.",
+          "commonMisconception": "Overlooking how ethnic favouritism undermines national unity and fairness."
+        },
+        {
+          "id": "exp-g5-soc-u9-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "Baraka notices a 10-year-old neighbour is kept out of school every day to carry heavy sacks at a quarry for low pay. Which constitutional right is being violated, and who should be alerted?",
+          "options": [
+            "The right to free basic education and protection from child labour; report to a trusted teacher, chief, or Childline 116",
+            "The right to drive heavy lorries; ask the neighbour to work faster",
+            "No right is violated because children should earn pocket money instead of attending Grade 5",
+            "The right to skip taxes; hide the child's name from school records"
+          ],
+          "correctAnswer": "The right to free basic education and protection from child labour; report to a trusted teacher, chief, or Childline 116",
+          "explanation": "Under Article 53 of the Constitution of Kenya 2010, every child has the right to free and compulsory basic education and protection from exploitative labour; reporting to authorities or Childline 116 protects the child.",
+          "commonMisconception": "Assuming child labour is acceptable if a child's family agrees to the work."
+        },
+        {
+          "id": "exp-g5-soc-u9-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "Why does using Kiswahili as a national language and celebrating national holidays like Madaraka Day help strengthen national unity across Kenya's 47 counties?",
+          "options": [
+            "They give citizens from every region a shared way to communicate and remember common national struggles and pride",
+            "They stop counties from growing local crops or singing folk songs",
+            "They require everyone in Kenya to live inside one single town",
+            "They replace the Bill of Rights with sports competitions"
+          ],
+          "correctAnswer": "They give citizens from every region a shared way to communicate and remember common national struggles and pride",
+          "explanation": "A shared language breaks communication barriers between communities, while national holidays celebrate shared history and democratic self-rule for all Kenyans.",
+          "commonMisconception": "Thinking national unity erases local cultural heritage rather than bringing diverse communities together respectfully."
+        },
+        {
+          "id": "exp-g5-soc-u9-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "During a Grade 5 football trial, two learners suggest picking players only from one ethnic community rather than choosing the most skilled teammates from the whole class. How should the team captain respond to uphold national unity?",
+          "options": [
+            "Reject ethnic bias and select players fairly based on talent, teamwork, and discipline",
+            "Agree quietly so friends from one village play every match",
+            "Cancel all school sports forever so nobody disagrees",
+            "Ask each player to pay a bribe to join the starting team"
+          ],
+          "correctAnswer": "Reject ethnic bias and select players fairly based on talent, teamwork, and discipline",
+          "explanation": "Selecting teammates on merit and fairness rejects tribalism and models the equality guaranteed in Kenya's Bill of Rights.",
+          "commonMisconception": "Treating ethnic favouritism as harmless in school clubs or leadership choices."
+        },
+        {
+          "id": "exp-g5-soc-u9-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U9-LO1",
+          "prompt": "Wanjala's community in Bungoma is holding a clean-up and tree-planting day while welcoming a newly arrived Kenyan family who recently completed citizenship by registration. Which set of actions shows model citizenship?",
+          "options": [
+            "Warmly welcome the new neighbours without discrimination, plant seedlings together, and obey local public health rules",
+            "Tell the new family they have fewer rights than citizens by birth and refuse to share public water taps",
+            "Burn plastic rubbish near the primary school gate and ignore the community clean-up",
+            "Charge the new neighbours an illegal fee before letting their children register for school"
+          ],
+          "correctAnswer": "Warmly welcome the new neighbours without discrimination, plant seedlings together, and obey local public health rules",
+          "explanation": "Kenyan citizens by registration enjoy equal constitutional protections, and caring for the environment while respecting laws and neighbours builds peaceful national cohesion.",
+          "commonMisconception": "Believing citizens by registration have second-class rights compared to citizens by birth."
+        }
+      ]
+    }
+  ]
+}

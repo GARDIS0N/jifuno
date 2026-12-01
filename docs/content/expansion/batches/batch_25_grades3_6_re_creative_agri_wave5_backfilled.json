@@ -1,0 +1,1144 @@
+{
+  "batchId": "batch-25-grades3-6-re-creative-agri-wave5-backfilled",
+  "batchTitle": "Batch 25: Grades 3–6 Religious Education, Creative Arts & Agriculture Wave 5 (Backfilled)",
+  "gradeIds": [
+    "grade-3",
+    "grade-4",
+    "grade-5",
+    "grade-6"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-30T06:50:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g3-hre-u2",
+      "inventoryRecordId": "inv-grade-3-substrand-g3-hre-u2-lo1",
+      "gradeId": "grade-3",
+      "learningAreaCode": "HINDU_RELIGIOUS_EDUCATIO",
+      "learningArea": "Hindu Religious Education",
+      "strand": "Sacred Scriptures and Symbols",
+      "subStrandCode": "substrand-g3-hre-u2",
+      "subStrand": "Sacred Scriptures and Symbols",
+      "learningOutcome": "Name and describe major Hindu holy scriptures: Vedas, Ramayana, and Bhagavad Gita.",
+      "title": "Hindu Holy Scriptures and Sacred Symbols",
+      "introduction": "Hinduism teaches good values through holy books and sacred symbols. These scriptures guide people to live peacefully and speak the truth. Symbols also remind believers of God during daily prayer.",
+      "explanation": "The Vedas are the oldest Hindu holy books. They contain sacred hymns, prayers, and songs of praise. There are four Vedas: Rigveda, Samaveda, Yajurveda, and Atharvaveda. The Ramayana is another beloved scripture. It tells the story of Lord Rama, Sita, Lakshmana, and Hanuman. The Ramayana teaches courage, honesty, and loyalty to family. The Bhagavad Gita is a sacred song of wisdom. In it, Lord Krishna teaches Arjuna to do his duty without fear. Hindus also respect special sacred symbols. Aum is the most sacred sound and symbol in Hinduism. It stands for the Supreme God and peace. The Swastika is an ancient symbol of good luck, harmony, and wellbeing. The Diya is a small clay lamp lit with oil and a cotton wick. Its warm flame stands for knowledge driving away the darkness of ignorance. Believers handle holy books with clean hands and place them respectfully on a clean cloth or stand.",
+      "workedExamples": [
+        {
+          "problem": "Asha sees a small clay lamp burning at her grandmother's prayer corner during Diwali. What is this symbol called and what does it represent?",
+          "steps": [
+            "Look at the clay lamp holding oil and a glowing cotton wick.",
+            "Remember that this lamp is called a Diya.",
+            "Its light represents wisdom, goodness, and hope chasing away darkness."
+          ],
+          "answer": "It is a Diya, and its flame stands for knowledge and goodness driving away darkness."
+        },
+        {
+          "problem": "Rohan wants to read a Hindu scripture that teaches about doing one's duty through a talk between Lord Krishna and Arjuna. Which scripture should he choose?",
+          "steps": [
+            "Recall the three main scriptures: the Vedas, the Ramayana, and the Bhagavad Gita.",
+            "The Vedas contain ancient hymns, and the Ramayana tells the life story of Lord Rama.",
+            "The Bhagavad Gita records Lord Krishna guiding Arjuna on duty and courage."
+          ],
+          "answer": "He should choose the Bhagavad Gita."
+        }
+      ],
+      "kenyanContext": "In Kenyan cities such as Nairobi, Kisumu, and Mombasa, Hindu families gather at Mandirs to chant Aum, read verses from the Ramayana and Bhagavad Gita, and light rows of Diyas during Diwali celebrations.",
+      "guidedPractice": {
+        "title": "Scripture and Symbol Matching Chart",
+        "instructions": "Write the names Vedas, Ramayana, and Bhagavad Gita on three cards. Next to each card, write one key fact you learned. Draw and label the Aum symbol and a glowing Diya at the bottom.",
+        "expectedOutcome": "Learners correctly describe all three scriptures and draw the Aum and Diya symbols neatly."
+      },
+      "independentPractice": {
+        "title": "Values from Sacred Stories",
+        "instructions": "Choose one value taught in the Ramayana or Bhagavad Gita, such as honesty, duty, or kindness. Write three short sentences showing how you can practice that value at school and at home.",
+        "expectedOutcome": "Learners connect Hindu scripture teachings to respectful everyday behavior."
+      },
+      "keyTakeaways": [
+        "The Vedas are the oldest Hindu holy books filled with sacred hymns and prayers.",
+        "The Ramayana teaches honesty and loyalty through Lord Rama's story, while the Bhagavad Gita shares Lord Krishna's wisdom on duty.",
+        "Sacred symbols like Aum, Swastika, and the Diya stand for peace, good fortune, and inner light."
+      ],
+      "estimatedDurationMinutes": 30,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-3 Hindu Religious Education (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g3-hre-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g3-hre-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "Which group of books are the oldest Hindu holy scriptures containing sacred hymns?",
+          "options": [
+            "The Vedas",
+            "The Psalms",
+            "The Proverbs",
+            "The Folktales"
+          ],
+          "correctAnswer": "The Vedas",
+          "explanation": "The Vedas—Rigveda, Samaveda, Yajurveda, and Atharvaveda—are the oldest sacred books in Hinduism.",
+          "commonMisconception": "Confusing the Vedas with general storybooks rather than the oldest Hindu scriptures."
+        },
+        {
+          "id": "exp-g3-hre-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "Which Hindu sacred symbol is a small clay oil lamp lit during prayers and festivals?",
+          "options": [
+            "Diya",
+            "Conch",
+            "Lotus",
+            "Drum"
+          ],
+          "correctAnswer": "Diya",
+          "explanation": "A Diya is a traditional clay lamp filled with oil and a cotton wick whose flame symbolizes wisdom and goodness.",
+          "commonMisconception": "Mistaking a musical conch or lotus flower for a burning clay lamp."
+        },
+        {
+          "id": "exp-g3-hre-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "True or False: In Hinduism, the Swastika is a sacred symbol of peace, harmony, and good fortune.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "For thousands of years in Hindu tradition, the Swastika has stood for auspiciousness, wellbeing, and good fortune.",
+          "commonMisconception": "Not knowing that in Hindu worship the Swastika is a peaceful symbol of wellbeing."
+        },
+        {
+          "id": "exp-g3-hre-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "The sacred sound and symbol chanted at the start and end of Hindu prayers is _____.",
+          "correctAnswer": "Aum",
+          "explanation": "Aum (Om) is the most sacred sound and visual symbol in Hinduism, representing the Supreme God and peace.",
+          "commonMisconception": "Writing Diya instead of Aum when asked for the chanted sacred sound."
+        },
+        {
+          "id": "exp-g3-hre-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "Name the Hindu holy book in which Lord Krishna teaches Arjuna to do his duty bravely.",
+          "correctAnswer": "Bhagavad Gita",
+          "explanation": "The Bhagavad Gita records Lord Krishna's guidance to Arjuna about duty, truth, and selfless action.",
+          "commonMisconception": "Naming the Ramayana instead of the Bhagavad Gita for Lord Krishna's teaching to Arjuna."
+        },
+        {
+          "id": "exp-g3-hre-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "Pair each Hindu holy book listed on the left with its central feature on the right.",
+          "matchingPairs": [
+            {
+              "left": "Vedas",
+              "right": "Oldest scriptures of hymns and prayers"
+            },
+            {
+              "left": "Ramayana",
+              "right": "Story of Lord Rama, Sita, and Hanuman"
+            },
+            {
+              "left": "Bhagavad Gita",
+              "right": "Teachings of Lord Krishna to Arjuna"
+            }
+          ],
+          "correctAnswer": "Vedas -> Oldest scriptures of hymns and prayers; Ramayana -> Story of Lord Rama, Sita, and Hanuman; Bhagavad Gita -> Teachings of Lord Krishna to Arjuna",
+          "explanation": "The Vedas hold ancient hymns, the Ramayana narrates Lord Rama's life, and the Bhagavad Gita presents Krishna's wisdom.",
+          "commonMisconception": "Swapping the story of Lord Rama in the Ramayana with Lord Krishna's dialogue in the Bhagavad Gita."
+        },
+        {
+          "id": "exp-g3-hre-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "Priya just finished playing outside in the mud and wants to open a copy of the Ramayana at home. What should she do first?",
+          "options": [
+            "Wash her hands cleanly and place the book on a clean cloth or stand",
+            "Put the holy book directly on the dusty floor to read",
+            "Read the book while eating sticky snacks over the pages",
+            "Fold the pages backward so the spine breaks"
+          ],
+          "correctAnswer": "Wash her hands cleanly and place the book on a clean cloth or stand",
+          "explanation": "Holy scriptures are treated with deep respect by washing hands first and keeping them off the bare floor.",
+          "commonMisconception": "Treating sacred books carelessly like scrap paper instead of handling them cleanly and respectfully."
+        },
+        {
+          "id": "exp-g3-hre-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "Why do Hindu families light many Diyas inside and outside their homes during Diwali?",
+          "options": [
+            "To show light and knowledge defeating darkness and ignorance",
+            "To replace all electric street lights in town forever",
+            "To keep books hidden away inside dark cupboards",
+            "To show that only daytime prayers are allowed"
+          ],
+          "correctAnswer": "To show light and knowledge defeating darkness and ignorance",
+          "explanation": "The glowing flame of a Diya symbolizes wisdom, truth, and goodness overcoming darkness and wrong choices.",
+          "commonMisconception": "Thinking Diyas are lit only as ordinary room torches rather than carrying a spiritual meaning."
+        },
+        {
+          "id": "exp-g3-hre-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "A Grade 3 learner finds a lost pencil on the classroom floor. Remembering the honesty taught in the Ramayana, what is the best action to take?",
+          "options": [
+            "Hand the pencil to the teacher so its rightful owner gets it back",
+            "Hide the pencil inside a schoolbag and deny seeing it",
+            "Break the pencil in half and throw it out the window",
+            "Trade the pencil for a friend's snack at break time"
+          ],
+          "correctAnswer": "Hand the pencil to the teacher so its rightful owner gets it back",
+          "explanation": "The Ramayana teaches truthfulness and honesty, which means returning lost property to its owner.",
+          "commonMisconception": "Thinking scripture lessons only apply inside a temple and not in daily school life."
+        },
+        {
+          "id": "exp-g3-hre-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g3-hre-u2-1",
+          "prompt": "During a visit to a Mandir in Mombasa, Kavita hears people chant Aum before starting prayers and sees a copy of the Bhagavad Gita on a raised stand. What do these two things show?",
+          "options": [
+            "Reverence for God through sacred sound and respect for holy scripture",
+            "That the Mandir is preparing for a noisy sports race",
+            "That holy books are not meant to be read during worship",
+            "That symbols are used only for decorating outdoor fences"
+          ],
+          "correctAnswer": "Reverence for God through sacred sound and respect for holy scripture",
+          "explanation": "Chanting Aum focuses the mind on God in peace, and placing the Bhagavad Gita on a raised stand honors sacred wisdom.",
+          "commonMisconception": "Believing sacred chants and book stands have no religious meaning in worship."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-agri-u4",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-agri-u4-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production & Gardening",
+      "subStrandCode": "substrand-g4-agri-u4",
+      "subStrand": "Crop Care & Vegetable Production",
+      "learningOutcome": "Demonstrate the proper procedure for transplanting hardened seedlings into prepared garden beds (late afternoon, root soil ball, watering before and after).",
+      "title": "Transplanting Seedlings and Caring for Vegetables",
+      "introduction": "Young vegetable seedlings begin life in a sheltered nursery bed before moving to the open garden. Knowing how to transplant seedlings gently and care for growing crops ensures healthy leafy vegetables for Kenyan families.",
+      "explanation": "Before moving seedlings from a nursery to the main seedbed, farmers harden them off for about a week by gradually reducing shade and watering less so they tolerate direct sunshine. Transplanting is best done late in the afternoon (around 4:00 p.m. to 5:30 p.m.) or on a cool cloudy day to prevent wilting under hot midday sun. First, prepare the main garden bed by digging, loosening the soil, and mixing in well-rotted manure, then dig planting holes at the correct spacing (for example, 30 cm to 45 cm apart for sukuma wiki so leaves do not overcrowd). Water both the nursery bed and the prepared holes lightly before lifting the plants. Using a trowel, lift each healthy seedling carefully with an intact ball of moist soil around its roots so the delicate roots do not snap or dry out. Place the seedling upright in the hole at the same depth it grew in the nursery, firm the soil gently around the base, and water immediately after planting. Once established, vegetables need regular care: watering early morning or late evening, weeding to remove competing plants, mulching with dry grass to conserve soil moisture, earthing up soil around stems for support, and scouting leaves naturally for pests such as aphids or caterpillars before harvesting fresh outer leaves of sukuma wiki, spinach, terere, or managu.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 4 Agriculture club wants to transplant 24 hardened sukuma wiki seedlings from their school nursery bed. Describe the exact timing and root-handling steps they should follow.",
+          "steps": [
+            "Wait until late afternoon when the sun is cool, and water both the nursery bed and the prepared garden holes beforehand.",
+            "Use a garden trowel to lift each seedling gently with a ball of moist soil still holding its roots.",
+            "Place each seedling upright in its spaced hole, press the soil lightly around the stem, and water gently right after transplanting."
+          ],
+          "answer": "Transplant in late afternoon, water before and after, and lift each seedling with a moist soil ball around the roots."
+        },
+        {
+          "problem": "Two weeks after transplanting terere and spinach, the learners notice weeds growing between rows and the soil drying fast in the midday heat. Which two crop care practices should they apply?",
+          "steps": [
+            "Pull out the weeds carefully by hand or shallow weeding so they do not steal water, light, and nutrients.",
+            "Spread a neat layer of dry grass mulch between the vegetable rows without burying the stems.",
+            "Check that moisture stays cool under the mulch and water at the base of the plants when needed."
+          ],
+          "answer": "Carry out weeding to stop competition for nutrients and apply dry grass mulching to keep soil moist."
+        }
+      ],
+      "kenyanContext": "Across Kenyan school gardens and smallholder shambas in Kiambu, Kisii, and Machakos, learners grow nutritious leafy vegetables like sukuma wiki, spinach, terere, and managu, using dry maize stalks or grass for mulching and picking pests by hand or using wood ash.",
+      "guidedPractice": {
+        "title": "Simulated Seedling Transplanting Drill",
+        "instructions": "In groups of four, mark out a 1 m by 2 m garden bed, dig holes spaced 30 cm apart, water the holes, demonstrate lifting a hardened seedling with its root soil ball using a trowel, firm the soil, water again, and place light dry grass mulch around it.",
+        "expectedOutcome": "Learners follow the complete pre-watering, soil-ball lifting, spacing, firming, and post-watering sequence correctly."
+      },
+      "independentPractice": {
+        "title": "Seven-Day Vegetable Care Log",
+        "instructions": "Adopt two vegetable plants in the school or home garden. Record daily observations for seven days covering morning/evening watering, weed removal, mulching, natural pest scouting, and leaf growth.",
+        "expectedOutcome": "Learners maintain a structured observation log demonstrating consistent crop care practices."
+      },
+      "keyTakeaways": [
+        "Transplant hardened seedlings in the late afternoon or on a cloudy day to reduce heat stress and wilting.",
+        "Water both the nursery and planting holes before lifting, keep a moist soil ball around the roots, and water again immediately after planting.",
+        "Ongoing crop care—proper spacing, weeding, mulching, earthing up, and natural pest scouting—produces healthy sukuma wiki, spinach, terere, and managu."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-agri-u4-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-agri-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "What is the best time of day to transplant hardened vegetable seedlings into the main garden bed?",
+          "options": [
+            "Late afternoon when the sun is cool",
+            "High noon when the sun is hottest",
+            "Midday right before a heavy hailstorm",
+            "Early noon without any soil moisture"
+          ],
+          "correctAnswer": "Late afternoon when the sun is cool",
+          "explanation": "Transplanting in the late afternoon gives seedlings cool night hours to settle their roots without scorching sun stress.",
+          "commonMisconception": "Thinking bright midday sun helps newly moved seedlings grow faster instead of wilting."
+        },
+        {
+          "id": "exp-g4-agri-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "Which crop care practice involves spreading dry grass or leaves on the soil surface around vegetables to conserve moisture?",
+          "options": [
+            "Mulching",
+            "Thinning",
+            "Pruning",
+            "Winnowing"
+          ],
+          "correctAnswer": "Mulching",
+          "explanation": "Mulching covers bare soil with organic material like dry grass, slowing evaporation and suppressing weeds.",
+          "commonMisconception": "Confusing mulching (covering soil) with thinning (removing crowded seedlings)."
+        },
+        {
+          "id": "exp-g4-agri-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "True or False: You should water the nursery bed before lifting seedlings and also water the seedlings immediately after planting them in the main bed.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Pre-watering softens the soil so the root ball stays intact, while post-watering settles soil around the roots and prevents wilting.",
+          "commonMisconception": "Thinking watering only after transplanting is enough and lifting seedlings from dry soil."
+        },
+        {
+          "id": "exp-g4-agri-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "When lifting a seedling with a trowel, keep a moist _____ of soil around its roots so they do not break or dry out.",
+          "correctAnswer": "ball",
+          "explanation": "Lifting an intact soil ball around the roots protects tiny root hairs from damage and transplant shock.",
+          "commonMisconception": "Shaking all soil off the roots before planting, which damages delicate root hairs."
+        },
+        {
+          "id": "exp-g4-agri-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "Name the crop care practice where soil is heaped gently around the base of a growing plant stem to support it.",
+          "correctAnswer": "Earthing up",
+          "explanation": "Earthing up pulls loose soil around the base of stems so plants stand upright and grow stronger roots.",
+          "commonMisconception": "Confusing earthing up around stems with weeding between crop rows."
+        },
+        {
+          "id": "exp-g4-agri-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "Connect each vegetable gardening step shown on the left to its key benefit on the right.",
+          "matchingPairs": [
+            {
+              "left": "Correct plant spacing",
+              "right": "Allows sunlight, air, and enough room for leaves to grow"
+            },
+            {
+              "left": "Regular weeding",
+              "right": "Stops unwanted plants from stealing water and nutrients"
+            },
+            {
+              "left": "Natural pest scouting",
+              "right": "Finds insects like aphids early so they are removed safely"
+            }
+          ],
+          "correctAnswer": "Correct plant spacing -> Allows sunlight, air, and enough room for leaves to grow; Regular weeding -> Stops unwanted plants from stealing water and nutrients; Natural pest scouting -> Finds insects like aphids early so they are removed safely",
+          "explanation": "Proper spacing prevents crowding, weeding removes resource competition, and pest scouting protects leaves before heavy damage occurs.",
+          "commonMisconception": "Mixing up spacing benefits with weed control or pest monitoring."
+        },
+        {
+          "id": "exp-g4-agri-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "Wanjiku pulled her sukuma wiki seedlings straight out by the stems with bare roots at 1:00 p.m. By 3:00 p.m., almost all of them wilted. Which two mistakes caused this?",
+          "options": [
+            "Transplanting in hot midday sun and damaging the roots without a soil ball",
+            "Using a clean trowel and planting inside moist garden soil",
+            "Watering the holes beforehand and spacing plants 35 cm apart",
+            "Hardening off the seedlings for one week before moving them"
+          ],
+          "correctAnswer": "Transplanting in hot midday sun and damaging the roots without a soil ball",
+          "explanation": "Midday heat increases rapid water loss while bare, torn roots cannot absorb water fast enough, causing severe wilting.",
+          "commonMisconception": "Assuming wilting happens because the seedlings were spaced too far apart."
+        },
+        {
+          "id": "exp-g4-agri-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "Why should a Grade 4 farmer check the undersides of managu and spinach leaves during morning garden walks?",
+          "options": [
+            "Many aphids and caterpillars hide under leaves where early hand-picking stops damage",
+            "Leaves grow only on the underside when watered in the evening",
+            "Checking under leaves makes the soil warmer without needing mulch",
+            "Insects never feed on green vegetables unless they are picked at night"
+          ],
+          "correctAnswer": "Many aphids and caterpillars hide under leaves where early hand-picking stops damage",
+          "explanation": "Natural pest scouting includes inspecting under leaves where pests shelter and lay eggs so learners can remove them early without harsh chemicals.",
+          "commonMisconception": "Looking only at the top surface of leaves and missing hidden pests underneath."
+        },
+        {
+          "id": "exp-g4-agri-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "A vegetable bed is 120 cm long. If Otieno plants sukuma wiki seedlings along one row spaced 30 cm apart starting at 15 cm from one end and stopping at 105 cm, how many seedlings fit in that row?",
+          "options": [
+            "4 seedlings",
+            "3 seedlings",
+            "5 seedlings",
+            "6 seedlings"
+          ],
+          "correctAnswer": "4 seedlings",
+          "explanation": "Planting positions at 15 cm, 45 cm, 75 cm, and 105 cm are each 30 cm apart, fitting 4 healthy seedlings with room at both bed edges.",
+          "commonMisconception": "Dividing 120 by 30 without checking actual planting positions from 15 cm to 105 cm."
+        },
+        {
+          "id": "exp-g4-agri-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g4-agri-u4-1",
+          "prompt": "In Kitale, Grade 4 learners want to harvest sukuma wiki and terere repeatedly over several weeks instead of only once. How should they harvest?",
+          "options": [
+            "Pick the mature outer leaves gently so the inner growing shoot keeps producing new leaves",
+            "Uproot the entire vegetable plant from the soil on the very first harvest",
+            "Cut the stem right down to bare roots so no leaves remain",
+            "Wait until every leaf turns yellow and dry before touching the plant"
+          ],
+          "correctAnswer": "Pick the mature outer leaves gently so the inner growing shoot keeps producing new leaves",
+          "explanation": "Harvesting mature outer leaves preserves the central growing tip, allowing continuous vegetable production for weeks.",
+          "commonMisconception": "Pulling up the whole plant at first harvest and losing weeks of fresh greens."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-ca-u2",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-ca-u2-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "CREATIVE_ARTS_AND_SPORTS",
+      "learningArea": "Creative Arts and Sports",
+      "strand": "Art and Craft",
+      "subStrandCode": "substrand-g5-ca-u2",
+      "subStrand": "Painting, Color Harmony, Collage & Montage",
+      "learningOutcome": "Classify colors and demonstrate mixing tints and shades to paint expressive Kenyan landscapes.",
+      "title": "Painting, Color Harmony, Collage, and Montage",
+      "introduction": "Color, texture, and composition help artists capture the beauty of Kenya's hills, lakes, and communities. By understanding color wheels, tints, shades, collage, and montage, you can create expressive artwork from paint and everyday local materials.",
+      "explanation": "Colors are organized on a color wheel into three main groups. Primary colors—red, yellow, and blue—cannot be mixed from other colors. Secondary colors—orange, green, and violet (purple)—are made by mixing two primary colors in equal parts. Tertiary colors—such as red-orange, yellow-green, and blue-violet—come from mixing a primary color with a neighboring secondary color. Colors also carry temperature: warm colors (red, orange, yellow) remind us of sunshine and fire and seem to come forward, while cool colors (blue, green, violet) recall sky, water, and distant hills and seem to recede. To show three-dimensional depth and light in a painting, artists adjust value: a tint is made by adding white to a pure hue to lighten it (like pale blue morning sky), while a shade is made by adding black to darken a hue (like deep green forest shadows). Beyond painting, Grade 5 artists create collage by gluing varied textured local materials—such as banana fibres, clean river sand, crushed eggshells, seeds, and dried grass—onto a sturdy backing board. In contrast, a montage cuts and arranges overlapping photographs or magazine images into one unified composition to tell a story or share a message about environmental conservation or national unity.",
+      "workedExamples": [
+        {
+          "problem": "Amani wants to paint Mount Kenya with bright sunlit snow near the peak and deep dark shadows in the forest foothills using blue and green paint. How should she mix her colors?",
+          "steps": [
+            "Start with blue for the distant sky and green for the forest slopes (cool colors that create depth).",
+            "Mix white into blue and green on a palette to create lighter tints for sunlit slopes and pale morning clouds.",
+            "Mix a tiny amount of black into green to create darker shades for the deep valley shadows."
+          ],
+          "answer": "Add white to make light tints for sunlit areas, and add a little black to make dark shades for deep shadows."
+        },
+        {
+          "problem": "Brian needs to build a tactile artwork of a traditional Kenyan homestead using banana fibres, sand, and crushed eggshells, while Faith is arranging cut-out newspaper photos of tree planting into a poster. Which technique is each learner using?",
+          "steps": [
+            "Check the materials Brian uses: real textured objects (banana fibres, sand, eggshells) glued onto a surface.",
+            "Check the materials Faith uses: cut-out photographic images combined into a single message composition.",
+            "Match textured mixed materials to collage and combined photographs to montage."
+          ],
+          "answer": "Brian is creating a mixed-media collage, and Faith is creating a thematic photo montage."
+        }
+      ],
+      "kenyanContext": "Kenyan visual artists in Nairobi, Nakuru, and Kisumu paint rift valley escarpments using warm ochre tints and cool violet shades, and craft vibrant banana-fibre collages and conservation montages exhibited at Kenya Schools and Colleges Drama and Art Festivals.",
+      "guidedPractice": {
+        "title": "Tint-and-Shade Value Strip and Warm/Cool Study",
+        "instructions": "Draw five connected boxes on paper. Paint the center box with pure blue. In the two boxes to the left, mix gradual amounts of white to create two tints. In the two boxes to the right, mix small amounts of black to create two shades. Label warm and cool colors beside your strip.",
+        "expectedOutcome": "Learners produce a smooth value progression from light tint through pure hue to dark shade without muddy over-mixing."
+      },
+      "independentPractice": {
+        "title": "Kenyan Landscape Painting or Conservation Montage",
+        "instructions": "Choose either: (A) paint a Kenyan landscape showing distant cool hills (tints) and rich foreground trees (shades), or (B) design a neat photo montage advocating tree planting and clean rivers using cut-out magazine pictures arranged with overlap and balance.",
+        "expectedOutcome": "Learners apply color harmony, value contrast, or composition principles in an expressive finished piece."
+      },
+      "keyTakeaways": [
+        "Colors classify into primary (red, yellow, blue), secondary (orange, green, violet), and tertiary hues, grouped into warm and cool palettes.",
+        "Mixing white with a hue creates a lighter tint, while mixing black creates a darker shade that adds depth to landscapes.",
+        "Collage builds surface texture using glued found materials like banana fibres and sand, whereas montage combines cut-out photos to convey a unified theme."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Creative Arts and Sports (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-ca-u2-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-ca-u2-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "Which three colors are the primary colors on the color wheel?",
+          "options": [
+            "Red, yellow, and blue",
+            "Green, orange, and violet",
+            "Black, white, and grey",
+            "Pink, brown, and turquoise"
+          ],
+          "correctAnswer": "Red, yellow, and blue",
+          "explanation": "Red, yellow, and blue are primary colors because they cannot be formed by mixing any other paint hues.",
+          "commonMisconception": "Listing green or orange as primary colors when they are actually secondary mixtures."
+        },
+        {
+          "id": "exp-g5-ca-u2-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "What is produced when white paint is mixed into a pure color such as blue?",
+          "options": [
+            "A tint",
+            "A shade",
+            "A primary hue",
+            "A cool contrast"
+          ],
+          "correctAnswer": "A tint",
+          "explanation": "Adding white lightens a pure hue to produce a tint, such as sky blue or pink.",
+          "commonMisconception": "Confusing a light tint (hue + white) with a dark shade (hue + black)."
+        },
+        {
+          "id": "exp-g5-ca-u2-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "True or False: Blue, green, and violet are classified as cool colors on the color wheel.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Blue, green, and violet form the cool side of the color wheel, evoking water, sky, and calm shade.",
+          "commonMisconception": "Thinking green is a warm color because sunlight shines on leaves."
+        },
+        {
+          "id": "exp-g5-ca-u2-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "Mixing a primary color with an adjacent secondary color on the color wheel produces a _____ color such as blue-green.",
+          "correctAnswer": "tertiary",
+          "explanation": "Tertiary colors (like yellow-orange or blue-green) lie between primary and secondary hues on the color wheel.",
+          "commonMisconception": "Writing secondary instead of tertiary for intermediate two-word color names."
+        },
+        {
+          "id": "exp-g5-ca-u2-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "Name the art technique in which cut-out photographs are overlapped and glued together to communicate one clear theme.",
+          "correctAnswer": "Montage",
+          "explanation": "A montage joins cut-out photographs or printed pictures into a unified composition around a single message or story.",
+          "commonMisconception": "Confusing photographic montage with textured mixed-material collage."
+        },
+        {
+          "id": "exp-g5-ca-u2-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "Associate each visual art term on the left with its correct mixing rule or material on the right.",
+          "matchingPairs": [
+            {
+              "left": "Tint",
+              "right": "Pure color lightened by adding white paint"
+            },
+            {
+              "left": "Shade",
+              "right": "Pure color darkened by adding black paint"
+            },
+            {
+              "left": "Collage",
+              "right": "Textured materials like banana fibres, sand, and eggshells glued on board"
+            }
+          ],
+          "correctAnswer": "Tint -> Pure color lightened by adding white paint; Shade -> Pure color darkened by adding black paint; Collage -> Textured materials like banana fibres, sand, and eggshells glued on board",
+          "explanation": "Tints add white, shades add black, and collage combines tactile found materials on a backing surface.",
+          "commonMisconception": "Reversing white and black when defining tints and shades."
+        },
+        {
+          "id": "exp-g5-ca-u2-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "Kamau wants to paint a bright orange sunset over Lake Turkana, but his paint box only has red, yellow, and blue. What should he mix?",
+          "options": [
+            "Equal amounts of red and yellow",
+            "Equal amounts of blue and yellow",
+            "Red, blue, and black mixed together",
+            "Blue mixed with a large spoon of black"
+          ],
+          "correctAnswer": "Equal amounts of red and yellow",
+          "explanation": "Orange is a secondary color formed by mixing the two warm primary colors, red and yellow.",
+          "commonMisconception": "Mixing blue and yellow, which creates green rather than orange."
+        },
+        {
+          "id": "exp-g5-ca-u2-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "When painting distant Aberdare hills behind a bright sunlit savannah, why do landscape artists use light cool tints for the far hills?",
+          "options": [
+            "Cool light tints appear to recede into the distance and create three-dimensional depth",
+            "Cool colors make distant mountains look closer than foreground grass",
+            "Adding white paint prevents distant hills from drying on paper",
+            "Distant hills can only be drawn after gluing sand onto the sky"
+          ],
+          "correctAnswer": "Cool light tints appear to recede into the distance and create three-dimensional depth",
+          "explanation": "Atmospheric perspective makes distant objects look cooler and lighter (tints), helping the eye sense depth between background and foreground.",
+          "commonMisconception": "Painting distant hills in dark, heavy warm colors that jump forward and flatten the landscape."
+        },
+        {
+          "id": "exp-g5-ca-u2-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "Mercy is preparing a banana-fibre and river-sand collage on thin notebook paper, and the paper keeps curling and tearing. How should she fix the craft problem?",
+          "options": [
+            "Mount the collage on stiff cardboard or manila board using strong craft glue",
+            "Pour more water over the thin paper to flatten the sand",
+            "Replace all glued fibres with loose dry dust without adhesive",
+            "Fold the wet paper tightly in half before the glue dries"
+          ],
+          "correctAnswer": "Mount the collage on stiff cardboard or manila board using strong craft glue",
+          "explanation": "Textured collage materials add weight and moisture, so a sturdy cardboard backing prevents warping and tearing.",
+          "commonMisconception": "Using flimsy writing paper for heavy sand, seeds, and fibre collages."
+        },
+        {
+          "id": "exp-g5-ca-u2-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "lo-g5-ca-u2-1",
+          "prompt": "A Grade 5 Art club in Nakuru is creating a photo montage for Madaraka Day showing national unity and environmental conservation. Which design plan best meets the task?",
+          "options": [
+            "Arrange overlapping magazine photos of Kenyan forests, clean lakes, and citizens planting trees into one balanced poster",
+            "Glue dried gravel and crushed eggshells randomly without any recognizable images",
+            "Paint a single black square in the middle of a blank white sheet",
+            "Paste identical copies of one blank receipt across the page with wide gaps"
+          ],
+          "correctAnswer": "Arrange overlapping magazine photos of Kenyan forests, clean lakes, and citizens planting trees into one balanced poster",
+          "explanation": "A strong thematic montage cuts and overlaps relevant photographic images harmoniously so the viewer immediately grasps the conservation and unity message.",
+          "commonMisconception": "Confusing a photo montage with an abstract gravel collage or uncoordinated scattered clippings."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-agri-u4",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-agri-u4",
+      "gradeId": "grade-6",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Crop Production and Organic Practices",
+      "subStrandCode": "substrand-g6-agri-u4",
+      "subStrand": "Indigenous African Leafy Vegetables & Organic Crop Protection",
+      "learningOutcome": "Establish and manage indigenous African leafy vegetables (Managu, Terere, Kunde, Saga, Mitoo) using nursery care, transplanting, and eco-friendly organic pest management.",
+      "title": "Indigenous African Leafy Vegetables and Organic Crop Protection",
+      "introduction": "Traditional Kenyan leafy vegetables are nutritional powerhouses packed with iron, calcium, and vitamins. Growing them with organic pest protection keeps our soil healthy, protects pollinators, and puts safe food on the family table.",
+      "explanation": "Kenya is rich in Indigenous African Leafy Vegetables (ALVs) such as Managu (African nightshade), Terere (amaranth), Kunde (cowpea leaves), Saga or Sagaa (spider plant), and Mitoo (slender leaf). Unlike many exotic crops, ALVs adapt well to local rainfall patterns, mature quickly, and provide dense micronutrients. Establishment depends on the crop: small-seeded vegetables like Managu and Saga can be started in a fine-tilth nursery bed, shaded, watered gently, hardened off, and transplanted at 4–6 true leaves, whereas Terere, Kunde, and Mitoo are commonly sown directly into shallow drills in well-manured seedbeds and thinned to proper spacing. Because leafy vegetables are eaten fresh, farmers prioritize eco-friendly biological and organic pest protection instead of toxic synthetic sprays. Effective organic controls include neem extract sprays (which disrupt insect feeding without harming humans), clean wood ash dusted around stems and leaves (to deter aphids, cutworms, and soft-bodied pests), and companion planting—for instance, planting strong-scented onions, garlic, or Mexican marigolds alongside ALVs to confuse or repel aphids while attracting helpful predators such as ladybird beetles.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 6 kitchen garden in Kakamega has aphids clustering on young Managu shoots, and the learners refuse to use chemical pesticides. Design a two-step organic crop protection plan.",
+          "steps": [
+            "Prepare a mild organic neem leaf solution (or sprinkle fine dry wood ash lightly on affected shoots early in the morning).",
+            "Plant aromatic companion crops like spring onions or Mexican marigolds along the bed borders to repel future aphids and invite ladybird beetles.",
+            "Scout the bed every two days and wash leaves cleanly with water before cooking."
+          ],
+          "answer": "Apply neem extract or light wood ash on aphids, and establish onion or marigold companion plants to attract beneficial insects."
+        },
+        {
+          "problem": "Njeri bought seeds of Managu and Kunde for her school plot. Which crop can she raise in a nursery before transplanting, and which one should she sow directly in rows?",
+          "steps": [
+            "Recall that Managu has very tiny seeds and benefits from nursery care before transplanting at 4–6 true leaves.",
+            "Recall that Kunde (cowpea) has larger seeds that establish best when sown directly into shallow furrows in the main bed.",
+            "Match Managu to nursery-plus-transplanting and Kunde to direct sowing."
+          ],
+          "answer": "Raise Managu in a nursery bed before transplanting, and sow Kunde directly into the prepared garden bed."
+        }
+      ],
+      "kenyanContext": "In Western Kenya, Rift Valley, and Central counties, families and school 4K Clubs cultivate Managu, Saga, Mitoo, Terere, and Kunde using compost manure, wood ash from cooking stoves, and marigold companion borders to supply clean organic greens.",
+      "guidedPractice": {
+        "title": "ALV Identification and Organic Defense Plan",
+        "instructions": "Examine fresh samples or pictures of Managu, Terere, Kunde, Saga, and Mitoo. Create a two-column table listing each vegetable's establishment method (nursery transplant or direct sowing) and one organic pest control method (neem, wood ash, or companion planting).",
+        "expectedOutcome": "Learners accurately classify Kenyan ALVs and match appropriate organic crop protection strategies."
+      },
+      "independentPractice": {
+        "title": "Organic Companion Bed Layout",
+        "instructions": "Sketch a 2 m by 3 m school garden bed showing rows of two indigenous leafy vegetables bordered by two companion plants. Annotate where compost, mulch, and wood ash or neem spray will be applied.",
+        "expectedOutcome": "Learners design a practical organic ALV bed incorporating spacing and biological pest management."
+      },
+      "keyTakeaways": [
+        "Indigenous African leafy vegetables—Managu, Terere, Kunde, Saga, and Mitoo—are hardy, fast-maturing, and rich in iron and vitamins.",
+        "Proper seedbed preparation, nursery care or direct sowing, thinning, and transplanting ensure strong root systems and high leaf yields.",
+        "Neem sprays, wood ash, and companion planting with onions or marigolds control pests safely while protecting soil life and human health."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Agriculture & Nutrition (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-agri-u4",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-agri-u4-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "Which of the following is an indigenous Kenyan leafy vegetable commonly known as African nightshade?",
+          "options": [
+            "Managu",
+            "Cabbage",
+            "Cauliflower",
+            "Iceberg lettuce"
+          ],
+          "correctAnswer": "Managu",
+          "explanation": "Managu (Solanum scabrum / Solanum villosum) is the widely grown Kenyan name for African nightshade.",
+          "commonMisconception": "Confusing exotic brassicas like cabbage with indigenous Kenyan leafy vegetables."
+        },
+        {
+          "id": "exp-g6-agri-u4-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "Which natural substance obtained from a local Kenyan tree disrupts feeding pests safely on leafy vegetables?",
+          "options": [
+            "Neem extract",
+            "Diesel fuel",
+            "Table salt brine",
+            "Engine grease"
+          ],
+          "correctAnswer": "Neem extract",
+          "explanation": "Neem (Mwarubaini) extract acts as a natural antifeedant and repellent against aphids and caterpillars without poisoning consumers.",
+          "commonMisconception": "Thinking harsh petroleum oils or salt water are safe organic sprays for edible leaves."
+        },
+        {
+          "id": "exp-g6-agri-u4-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "True or False: Companion planting places helpful scented plants such as onions or marigolds near leafy vegetables to repel pests naturally.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Companion planting uses strong-scented herbs and flowers to mask crop odors, repel pests, and attract beneficial predators like ladybirds.",
+          "commonMisconception": "Believing all non-crop plants next to vegetables act strictly as harmful weeds."
+        },
+        {
+          "id": "exp-g6-agri-u4-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "Clean, cool _____ ash from a wood fire can be lightly dusted around vegetable stems and leaves to deter soft-bodied pests.",
+          "correctAnswer": "wood",
+          "explanation": "Fine wood ash dries out soft-bodied insects like aphids and slugs and deters crawling cutworms.",
+          "commonMisconception": "Using plastic or charcoal-briquette ash containing toxic chemicals instead of clean wood ash."
+        },
+        {
+          "id": "exp-g6-agri-u4-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "Give the common Kenyan name for the indigenous leafy vegetable amaranth, which grows fast and produces nutrient-rich green or reddish leaves.",
+          "correctAnswer": "Terere",
+          "explanation": "Terere is the popular Kenyan name for edible amaranth, rich in iron, calcium, and vitamins A and C.",
+          "commonMisconception": "Confusing Terere (amaranth) with Kunde (cowpea) or Mitoo (slender leaf)."
+        },
+        {
+          "id": "exp-g6-agri-u4-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "Link each organic crop protection tool on the left with how it defends indigenous vegetables on the right.",
+          "matchingPairs": [
+            {
+              "left": "Neem spray",
+              "right": "Stops chewing and sucking insects from feeding on leaves"
+            },
+            {
+              "left": "Wood ash",
+              "right": "Deters crawling stem pests and soft-bodied insects around seedlings"
+            },
+            {
+              "left": "Mexican marigold border",
+              "right": "Repels aphids with strong scent and attracts helpful ladybirds"
+            }
+          ],
+          "correctAnswer": "Neem spray -> Stops chewing and sucking insects from feeding on leaves; Wood ash -> Deters crawling stem pests and soft-bodied insects around seedlings; Mexican marigold border -> Repels aphids with strong scent and attracts helpful ladybirds",
+          "explanation": "Each organic defense works safely through natural plant chemistry, physical deterrence, or ecological predator support.",
+          "commonMisconception": "Confusing liquid neem extract with dry wood ash or aromatic companion borders."
+        },
+        {
+          "id": "exp-g6-agri-u4-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "A farmer in Kisii sowed Terere seeds thickly in narrow drills. Three weeks later, the seedlings are tall, thin, and pale yellow because they are crowded. What corrective practice is needed?",
+          "options": [
+            "Thin out the extra crowded seedlings so remaining plants have space, light, and nutrients",
+            "Pour fresh hot ash thickly over all the leaves until they are buried",
+            "Stop watering completely for two weeks to shrink the stems",
+            "Cover the whole bed with a dark black plastic sheet at noon"
+          ],
+          "correctAnswer": "Thin out the extra crowded seedlings so remaining plants have space, light, and nutrients",
+          "explanation": "Thinning removes weak, overcrowded plants, allowing the remaining Terere seedlings to develop thick stems and broad healthy leaves.",
+          "commonMisconception": "Leaving densely crowded direct-sown rows unthinned and expecting larger leaves."
+        },
+        {
+          "id": "exp-g6-agri-u4-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "Why do agricultural officers advise Kenyan school gardens to use organic pest protection rather than harsh synthetic chemicals on Managu and Saga?",
+          "options": [
+            "Leafy vegetables are harvested often, so organic methods avoid chemical residues and protect bees and soil organisms",
+            "Organic sprays make vegetables grow without needing any water or sunlight",
+            "Synthetic chemicals only kill weeds and never affect insects on leafy crops",
+            "Indigenous vegetables cannot absorb compost manure unless sprayed with chemicals"
+          ],
+          "correctAnswer": "Leafy vegetables are harvested often, so organic methods avoid chemical residues and protect bees and soil organisms",
+          "explanation": "Because leaves are picked frequently and eaten directly, avoiding synthetic pesticides prevents toxic residue while keeping pollinators and earthworms safe.",
+          "commonMisconception": "Assuming washing alone removes every systemic chemical or that pesticides do not harm helpful insects."
+        },
+        {
+          "id": "exp-g6-agri-u4-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "A learner wants to prepare 4 litres of mild neem leaf spray using a ratio of 50 grams of crushed neem leaves per 1 litre of water. How many grams of neem leaves are needed?",
+          "options": [
+            "200 grams",
+            "100 grams",
+            "250 grams",
+            "500 grams"
+          ],
+          "correctAnswer": "200 grams",
+          "explanation": "Multiplying 50 grams per litre by 4 litres gives 200 grams of crushed neem leaves.",
+          "commonMisconception": "Multiplying by 2 instead of 4 litres or confusing grams with millilitres."
+        },
+        {
+          "id": "exp-g6-agri-u4-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-AGRI-U4-LO1",
+          "prompt": "In Bungoma, a family noticed fewer ladybird beetles and frogs in their garden after using strong synthetic sprays, while pests kept returning to their Kunde and Mitoo. What long-term organic shift should they make?",
+          "options": [
+            "Switch to companion planting, neem extract, wood ash, and compost to rebuild natural predators and soil health",
+            "Double the synthetic spray dose every morning even when no pests appear",
+            "Remove all flowering borders so helpful insects never visit the farm",
+            "Clear all indigenous vegetables and leave the soil bare and dry"
+          ],
+          "correctAnswer": "Switch to companion planting, neem extract, wood ash, and compost to rebuild natural predators and soil health",
+          "explanation": "Organic crop protection restores beneficial insects like ladybirds that naturally keep aphid populations balanced over time.",
+          "commonMisconception": "Thinking stronger chemical doses fix pest rebounds when chemicals actually wipe out natural pest predators."
+        }
+      ]
+    },
+    {
+      "id": "exp-g6-cre-u1",
+      "inventoryRecordId": "inv-grade-6-substrand-g6-cre-u1",
+      "gradeId": "grade-6",
+      "learningAreaCode": "CHRISTIAN_RELIGIOUS_EDUC",
+      "learningArea": "Christian Religious Education",
+      "strand": "Creation and Environmental Stewardship",
+      "subStrandCode": "substrand-g6-cre-u1",
+      "subStrand": "Human Responsibility in God’s Creation & Ecosystem Care",
+      "learningOutcome": "Explain human responsibility in caring for God’s creation based on Genesis 1 and 2 and apply practical Christian environmental actions to protect Kenyan ecosystems.",
+      "title": "Human Responsibility in God’s Creation and Ecosystem Care",
+      "introduction": "In the beginning, God created a rich and balanced world and declared it very good. Christians believe God placed human beings in the Garden of Eden not to destroy nature, but to care for it as faithful stewards.",
+      "explanation": "The biblical foundation for environmental care appears in Genesis 1 and Genesis 2. In Genesis 1:26–28, God gives human beings dominion—which in Christian teaching means loving leadership and wise stewardship—over fish, birds, livestock, and all the earth. In Genesis 2:15, the Lord God placed Adam in the Garden of Eden to cultivate it and guard it ('to work it and take care of it'). Stewardship means managing something valuable that belongs to God, knowing we are accountable for how we treat soil, water, forests, and wildlife. Today, Kenya faces urgent ecological challenges that call Christians to action: deforestation of vital water towers such as the Mau Forest, Mount Kenya, and the Aberdares; plastic and industrial pollution in rivers and lakes such as the Nairobi River and Lake Victoria; soil erosion on bare hillsides; and erratic rainfall from climate change. Practical Christian stewardship means protecting creation through concrete actions: planting and nurturing indigenous trees, reducing and recycling waste, joining community river clean-up drives, conserving water and soil on farms, and speaking up against illegal logging and dumping.",
+      "workedExamples": [
+        {
+          "problem": "A factory dumps waste into a stream near a town while residents cut down trees on the riverbank. Using Genesis 2:15, explain why Christians should oppose both actions.",
+          "steps": [
+            "Recall Genesis 2:15, where God commanded humans to cultivate and guard creation.",
+            "Recognize that polluting water and cutting riverbank trees destroys fish habitats and causes soil erosion.",
+            "Conclude that true dominion means protecting God's earth for current and future generations, not exploiting it."
+          ],
+          "answer": "Genesis 2:15 calls humans to guard and care for creation; polluting rivers and clearing riverbanks violates God's stewardship command."
+        },
+        {
+          "problem": "A Grade 6 CRE club wants to respond to deforestation in Kenya's water towers like the Mau Forest and Mount Kenya. Suggest three practical stewardship actions they can start at school.",
+          "steps": [
+            "Start a tree nursery of indigenous seedlings and organize a school tree-planting day.",
+            "Place labeled recycling and compost bins around the compound to stop plastic litter and enrich garden soil.",
+            "Lead an awareness assembly encouraging families to plant trees and protect nearby streams."
+          ],
+          "answer": "Plant indigenous trees, sort waste for recycling and composting, and advocate for forest and river conservation."
+        }
+      ],
+      "kenyanContext": "Kenyan churches, Christian youth groups, and school CRE clubs regularly partner with communities to restore water towers in the Mau Forest, Mount Kenya, and Aberdare ranges, and organize clean-up drives along Nairobi River and the shores of Lake Victoria.",
+      "guidedPractice": {
+        "title": "Genesis Stewardship vs. Kenyan Ecological Challenges",
+        "instructions": "Read Genesis 1:26–28 and Genesis 2:15 in class. Create a chart listing three Kenyan environmental issues (water-tower deforestation, river pollution, soil erosion) and write one practical Christian stewardship action beside each issue.",
+        "expectedOutcome": "Learners accurately connect biblical stewardship principles to real Kenyan ecological conservation actions."
+      },
+      "independentPractice": {
+        "title": "Creation Care Pledge and Action Report",
+        "instructions": "Write a four-point Creation Care Pledge describing how you will save water, reduce plastic waste, plant or protect a tree, and encourage classmates to care for God's creation over the next month.",
+        "expectedOutcome": "Learners commit to specific, measurable environmental stewardship practices rooted in Christian values."
+      },
+      "keyTakeaways": [
+        "Genesis 1 and 2 teach that humans are God's stewards—appointed to cultivate, guard, and protect creation rather than exploit it.",
+        "Kenya's water towers (Mau Forest, Mount Kenya, Aberdares), rivers, and lakes (Nairobi River, Lake Victoria) need active protection from deforestation, erosion, and pollution.",
+        "Christians live out stewardship through tree planting, waste recycling, clean-up drives, and conservation advocacy."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-6 Christian Religious Education (Outcomes Missing)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#substrand-g6-cre-u1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-30T06:50:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g6-cre-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "According to Genesis 2:15, why did God place human beings in the Garden of Eden?",
+          "options": [
+            "To work it and take care of it as faithful stewards",
+            "To cut down every tree and leave the land bare",
+            "To avoid touching any plants, rivers, or animals",
+            "To sell the garden soil to neighbouring nations"
+          ],
+          "correctAnswer": "To work it and take care of it as faithful stewards",
+          "explanation": "Genesis 2:15 teaches that humans are entrusted with cultivating and guarding creation responsibly.",
+          "commonMisconception": "Misinterpreting dominion as careless ownership rather than responsible caretaking."
+        },
+        {
+          "id": "exp-g6-cre-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "Which group lists three major Kenyan water towers that need forest protection?",
+          "options": [
+            "Mau Forest, Mount Kenya, and the Aberdares",
+            "Lake Turkana, Indian Ocean, and Mombasa Port",
+            "Jomo Kenyatta Airport, Uhuru Park, and Rift Bridge",
+            "Thika Road, Standard Gauge Railway, and Lamu Port"
+          ],
+          "correctAnswer": "Mau Forest, Mount Kenya, and the Aberdares",
+          "explanation": "Mau Forest, Mount Kenya, and the Aberdares are critical highland forests that supply rivers across Kenya.",
+          "commonMisconception": "Confusing urban landmarks or coastal ports with Kenya's forested mountain water towers."
+        },
+        {
+          "id": "exp-g6-cre-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "True or False: In Christian teaching, being a steward of creation means caring for what belongs to God rather than exploiting it.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Psalm 24:1 and Genesis 1–2 remind believers that the earth belongs to God and humans are accountable caretakers.",
+          "commonMisconception": "Thinking human authority over creation permits pollution and reckless deforestation."
+        },
+        {
+          "id": "exp-g6-cre-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "Clearing trees without replanting them on hillsides removes root cover and speeds up soil _____ during heavy rains.",
+          "correctAnswer": "erosion",
+          "explanation": "Tree roots hold soil particles in place; without trees, rainwater washes topsoil into rivers and causes soil erosion.",
+          "commonMisconception": "Writing evaporation or photosynthesis instead of erosion when topsoil is washed away."
+        },
+        {
+          "id": "exp-g6-cre-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "Name one major Kenyan water body mentioned in environmental stewardship efforts that suffers from plastic and industrial pollution.",
+          "correctAnswer": "Lake Victoria",
+          "explanation": "Both Lake Victoria and Nairobi River face serious pollution from plastics, untreated sewage, and industrial waste, requiring Christian clean-up and advocacy.",
+          "commonMisconception": "Naming a dry mountain peak instead of a polluted Kenyan river or lake."
+        },
+        {
+          "id": "exp-g6-cre-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "Align each ecological problem in Kenya on the left with a practical Christian stewardship response on the right.",
+          "matchingPairs": [
+            {
+              "left": "Deforestation of water towers",
+              "right": "Raising indigenous tree nurseries and planting trees"
+            },
+            {
+              "left": "Plastic litter in rivers",
+              "right": "Organizing waste sorting, recycling, and river clean-ups"
+            },
+            {
+              "left": "Lack of community awareness",
+              "right": "Leading conservation advocacy in school and church"
+            }
+          ],
+          "correctAnswer": "Deforestation of water towers -> Raising indigenous tree nurseries and planting trees; Plastic litter in rivers -> Organizing waste sorting, recycling, and river clean-ups; Lack of community awareness -> Leading conservation advocacy in school and church",
+          "explanation": "Effective stewardship matches the environmental problem with direct restorative action and public education.",
+          "commonMisconception": "Matching river plastic cleanup to forest tree planting or advocacy."
+        },
+        {
+          "id": "exp-g6-cre-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "Heavy rains are washing gullies across a bare school slope in Nyeri. Which Christian stewardship project will best protect the soil and honor creation?",
+          "options": [
+            "Planting grass strips, digging terraces, and establishing trees along the slope",
+            "Burning all dry vegetation on the hillside before the next rainy season",
+            "Dumping broken plastic bottles into the gully and covering them with ash",
+            "Clearing the few remaining bushes so rainwater runs downhill faster"
+          ],
+          "correctAnswer": "Planting grass strips, digging terraces, and establishing trees along the slope",
+          "explanation": "Vegetative cover and terraces slow runoff, trap topsoil, and restore the land as instructed by biblical stewardship.",
+          "commonMisconception": "Burning grass cover or filling gullies with plastic waste instead of stabilizing soil naturally."
+        },
+        {
+          "id": "exp-g6-cre-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "How does protecting the Mau Forest and Aberdare ranges demonstrate love for our neighbours in Kenya?",
+          "options": [
+            "Healthy forests feed rivers that supply clean drinking water, farming irrigation, and hydroelectric power to millions",
+            "Protecting forests stops rain from ever falling on nearby farms",
+            "Keeping forests intact means cities no longer need water pipes or wells",
+            "Only animals living inside forests depend on clean rivers and rainfall"
+          ],
+          "correctAnswer": "Healthy forests feed rivers that supply clean drinking water, farming irrigation, and hydroelectric power to millions",
+          "explanation": "Caring for water towers preserves freshwater, food production, and livelihoods for downstream communities, fulfilling Jesus' call to love our neighbours.",
+          "commonMisconception": "Viewing forest conservation as caring only for wild trees with no link to human wellbeing."
+        },
+        {
+          "id": "exp-g6-cre-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "A youth fellowship collects 180 kg of waste along a Nairobi River bank: 75 kg is plastic bottles sent for recycling, 45 kg is organic matter composted, and the rest is safely disposed of at a designated site. How many kilograms go to safe disposal?",
+          "options": [
+            "60 kg",
+            "50 kg",
+            "70 kg",
+            "120 kg"
+          ],
+          "correctAnswer": "60 kg",
+          "explanation": "Recycled plastic plus composted organic waste equals 75 + 45 = 120 kg; subtracting 120 kg from 180 kg leaves 60 kg for safe disposal.",
+          "commonMisconception": "Adding 75 and 45 without subtracting from the 180 kg total."
+        },
+        {
+          "id": "exp-g6-cre-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G6-CRE-U1-LO1",
+          "prompt": "During a drought in Turkana, a church youth group sees neighbours cutting down the last acacia trees for quick charcoal cash while boreholes dry up. Guided by Genesis 1–2, what should the youth group promote?",
+          "options": [
+            "Alternative clean cooking methods, tree protection, water harvesting, and respectful conservation dialogue",
+            "Cutting down all remaining trees quickly before anyone else claims them",
+            "Ignoring the community's struggle because drought has nothing to do with faith",
+            "Dumping household plastic waste into dry riverbeds to block wind"
+          ],
+          "correctAnswer": "Alternative clean cooking methods, tree protection, water harvesting, and respectful conservation dialogue",
+          "explanation": "Faithful Christian stewardship combines care for vulnerable people with practical ecological solutions that protect remaining trees and scarce water.",
+          "commonMisconception": "Thinking Christian stewardship means condemning poor neighbours without offering sustainable alternatives."
+        }
+      ]
+    }
+  ]
+}

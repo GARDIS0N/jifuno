@@ -1,0 +1,1143 @@
+{
+  "batchId": "batch-28-grade5-wave6-backfilled",
+  "batchTitle": "Batch 28: Grade 5 Wave 6 Core & Expansion Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-5"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-12-01T10:55:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g5-math-u5",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-math-u5-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers and Operations",
+      "subStrandCode": "substrand-g5-math-u5",
+      "subStrand": "Fractions: Operations and Problem Solving",
+      "learningOutcome": "Convert between improper fractions and mixed numbers, and simplify fractions to their simplest form.",
+      "title": "Fractions: Operations, Conversions and Real-World Problem Solving",
+      "introduction": "When a dairy cooperative in Kiambu measures morning milk yields or a family in Bungoma divides a rectangular shamba into equal planting plots, fractions help describe parts of a whole accurately. In this lesson, you will convert between improper fractions and mixed numbers, simplify fractions to lowest terms, add and subtract fractions with like and unlike denominators, multiply fractions, and solve everyday Kenyan fraction problems.",
+      "explanation": "A proper fraction has a numerator smaller than its denominator (such as 3/8), whereas an improper fraction has a numerator greater than or equal to its denominator (such as 7/4). To convert an improper fraction to a mixed number, divide the numerator by the denominator: the quotient becomes the whole number and the remainder stays over the original denominator (7/4 = 1 3/4). To convert a mixed number back to an improper fraction, multiply the whole number by the denominator, add the numerator, and keep the denominator (2 1/3 = 7/3). A fraction is in simplest form when the Greatest Common Divisor (GCD) of its numerator and denominator is 1; divide both by their GCD to simplify (e.g., 6/8 = 3/4). When adding or subtracting fractions with the same denominator, add or subtract only the numerators and keep the denominator (3/8 + 2/8 = 5/8). When denominators differ, first find equivalent fractions using the Least Common Multiple (LCM) of the denominators—for instance, 1/2 + 1/3 = 3/6 + 2/6 = 5/6. To multiply two fractions, multiply the numerators together and the denominators together, then simplify (2/3 × 3/4 = 6/12 = 1/2). To find a fraction of a whole quantity, multiply the fraction by the whole number.",
+      "workedExamples": [
+        {
+          "problem": "Add 1/2 + 1/3 and give your answer in simplest form.",
+          "steps": [
+            "Identify the denominators: 2 and 3. Their Least Common Multiple (LCM) is 6.",
+            "Convert each fraction to an equivalent fraction with denominator 6: 1/2 = 3/6 and 1/3 = 2/6.",
+            "Add the numerators while keeping the common denominator: 3/6 + 2/6 = 5/6.",
+            "Check if 5/6 can be simplified: GCD(5, 6) = 1, so 5/6 is already in simplest form."
+          ],
+          "answer": "5/6"
+        },
+        {
+          "problem": "A school tank in Machakos holds 18 litres of clean drinking water. If learners use 2/3 of the water during break time, how many litres do they use?",
+          "steps": [
+            "Write the calculation as a fraction of a whole quantity: (2/3) × 18.",
+            "Divide 18 by the denominator 3 to find 1/3 of the tank: 18 ÷ 3 = 6 litres.",
+            "Multiply by the numerator 2: 2 × 6 = 12 litres."
+          ],
+          "answer": "12 litres"
+        }
+      ],
+      "kenyanContext": "Across Kenya, farmers partition shambas into quarters and thirds for maize, beans, and Napier grass; dairy farmers in Nyandarua and Eldoret record milk cans in halves and quarters; and bakers in Kisumu and Mombasa scale mandazi and chapati recipes using fractional cup and kilogram measures.",
+      "guidedPractice": {
+        "title": "Fraction Strip Equivalence & Operations Workshop",
+        "instructions": "Work in pairs with paper fraction strips representing halves, thirds, quarters, sixths, and eighths. Model 3/8 + 2/8 and 3/4 - 1/2 by aligning equal-length strips, then convert 9/4 into a mixed number and verify by shading two whole strips and one quarter strip.",
+        "expectedOutcome": "Learners physically confirm 3/8 + 2/8 = 5/8, 3/4 - 1/2 = 1/4, and 9/4 = 2 1/4."
+      },
+      "independentPractice": {
+        "title": "Shamba Partition & Market Budget Practice",
+        "instructions": "Solve independently: (a) Simplify 12/16; (b) Compute 3/5 × 1/2; (c) Find what fraction of a shamba remains unplanted if 1/2 has maize and 1/3 has beans; and (d) Calculate 3/4 of KES 1,600 spent on farm seeds.",
+        "expectedOutcome": "Learners obtain 3/4, 3/10, 1/6, and KES 1200 with clear equivalent-fraction steps."
+      },
+      "keyTakeaways": [
+        "Use equivalent fractions with a common denominator (via the LCM) before adding or subtracting unlike fractions.",
+        "Multiply fractions by multiplying numerators together and denominators together, then divide by the GCD to simplify.",
+        "Convert between improper fractions and mixed numbers using division with remainder, and keep the denominator unchanged."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-math-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-math-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "What is the sum of 3/8 + 2/8?",
+          "options": [
+            "5/8",
+            "5/16",
+            "1/8",
+            "6/8"
+          ],
+          "correctAnswer": "5/8",
+          "explanation": "Since the denominators are both 8, add the numerators (3 + 2 = 5) and keep the denominator 8 to get 5/8.",
+          "commonMisconception": "Adding both numerators and denominators together to get 5/16."
+        },
+        {
+          "id": "exp-g5-math-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "Calculate 1/2 + 1/3 in simplest form.",
+          "options": [
+            "5/6",
+            "2/5",
+            "2/6",
+            "3/5"
+          ],
+          "correctAnswer": "5/6",
+          "explanation": "Convert both fractions to denominator 6 (LCM of 2 and 3): 1/2 = 3/6 and 1/3 = 2/6. Adding gives 3/6 + 2/6 = 5/6.",
+          "commonMisconception": "Adding numerators and denominators straight across (1+1)/(2+3) = 2/5."
+        },
+        {
+          "id": "exp-g5-math-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "True or False: An improper fraction such as 7/4 has a numerator greater than or equal to its denominator and can be written as the mixed number 1 3/4.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "In 7/4, the numerator 7 is greater than the denominator 4. Dividing 7 by 4 gives 1 whole with remainder 3, which equals 1 3/4.",
+          "commonMisconception": "Thinking an improper fraction must have a numerator smaller than the denominator."
+        },
+        {
+          "id": "exp-g5-math-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "Fill in the blank: 3/4 - 1/2 = ____.",
+          "correctAnswer": "1/4",
+          "explanation": "Rewrite 1/2 as 2/4 so both fractions share denominator 4. Then 3/4 - 2/4 = 1/4.",
+          "commonMisconception": "Subtracting numerators and denominators directly (3-1)/(4-2) = 2/2 = 1."
+        },
+        {
+          "id": "exp-g5-math-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "Multiply 3/5 × 1/2 and write the answer as a simplified fraction.",
+          "correctAnswer": "3/10",
+          "explanation": "Multiply the numerators (3 × 1 = 3) and multiply the denominators (5 × 2 = 10). Since GCD(3, 10) = 1, 3/10 is in simplest form.",
+          "commonMisconception": "Finding a common denominator before multiplying, or adding 5 + 2 instead of multiplying 5 × 2."
+        },
+        {
+          "id": "exp-g5-math-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "Connect each fraction calculation (1/2 + 1/4, 5/6 - 1/3, and 2/3 × 3/4) to its simplified fraction answer.",
+          "matchingPairs": [
+            {
+              "left": "1/2 + 1/4",
+              "right": "3/4"
+            },
+            {
+              "left": "5/6 - 1/3",
+              "right": "1/2"
+            },
+            {
+              "left": "2/3 × 3/4",
+              "right": "1/2"
+            }
+          ],
+          "correctAnswer": "1/2 + 1/4 -> 3/4; 5/6 - 1/3 -> 1/2; 2/3 × 3/4 -> 1/2",
+          "explanation": "1/2 + 1/4 = 2/4 + 1/4 = 3/4; 5/6 - 1/3 = 5/6 - 2/6 = 3/6 = 1/2; and 2/3 × 3/4 = 6/12 = 1/2.",
+          "commonMisconception": "Forgetting to simplify 3/6 or 6/12 down to 1/2."
+        },
+        {
+          "id": "exp-g5-math-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "A Grade 5 class in Nakuru has 40 learners. On Friday, 3/5 of the learners walked to school. How many learners walked to school?",
+          "options": [
+            "24 learners",
+            "16 learners",
+            "15 learners",
+            "25 learners"
+          ],
+          "correctAnswer": "24 learners",
+          "explanation": "Compute (3/5) × 40: first divide 40 ÷ 5 = 8 learners per fifth, then multiply 8 × 3 = 24 learners.",
+          "commonMisconception": "Dividing 40 by 3 instead of dividing by the denominator 5 and multiplying by 3."
+        },
+        {
+          "id": "exp-g5-math-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "A farmer in Embu plants maize on 1/2 of his plot and climbing beans on 1/3 of the same plot. What fraction of the plot remains unplanted?",
+          "options": [
+            "1/6",
+            "5/6",
+            "1/5",
+            "2/5"
+          ],
+          "correctAnswer": "1/6",
+          "explanation": "First add the planted portions: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Subtract from 1 whole plot (6/6): 6/6 - 5/6 = 1/6.",
+          "commonMisconception": "Stopping after finding the total planted fraction (5/6) instead of subtracting from 1 whole."
+        },
+        {
+          "id": "exp-g5-math-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "A dairy cooperative tank in Eldoret holds 18 litres of fresh milk. If 2/3 of the milk is packed into school milk packets, how many litres of milk are packed?",
+          "options": [
+            "12 litres",
+            "6 litres",
+            "9 litres",
+            "15 litres"
+          ],
+          "correctAnswer": "12 litres",
+          "explanation": "Calculate (2/3) × 18: 18 ÷ 3 = 6 litres, and 6 × 2 = 12 litres.",
+          "commonMisconception": "Reporting the remaining 1/3 (6 litres) instead of the 2/3 that was packed."
+        },
+        {
+          "id": "exp-g5-math-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-MATH-U5-LO1",
+          "prompt": "Wambui brings KES 1,600 to a community agrovet shop in Nyeri and spends 3/4 of it on certified bean seeds. How much money does she spend on the seeds?",
+          "options": [
+            "KES 1200",
+            "KES 400",
+            "KES 800",
+            "KES 1400"
+          ],
+          "correctAnswer": "KES 1200",
+          "explanation": "Find (3/4) × 1600: one quarter is 1600 ÷ 4 = 400, so three quarters is 3 × 400 = KES 1200.",
+          "commonMisconception": "Calculating the unspent quarter (KES 400) instead of the three quarters spent."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-eng-u5",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-eng-u5-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Reading and Comprehension",
+      "subStrandCode": "substrand-g5-eng-u5",
+      "subStrand": "Kenyan Wildlife and Marine Conservation",
+      "learningOutcome": "Use comparative and superlative degrees of adjectives accurately to describe animals and geographical features.",
+      "title": "Kenyan Wildlife, Marine Reserves and Degrees of Adjectives",
+      "introduction": "Kenya is renowned globally for its savannah parks such as Maasai Mara, Amboseli, and Tsavo, as well as vibrant Indian Ocean marine reserves like Watamu and Kisite-Mpunguti. When readers and wildlife writers compare elephants with giraffes, or contrast calm lagoons with deep ocean channels, they rely on comparative and superlative adjectives. In this lesson, you will read informational conservation passages and master regular and irregular degrees of adjectives.",
+      "explanation": "Adjectives describe nouns and change form across three degrees of comparison. The positive degree describes one item ('The savannah is vast'). The comparative degree compares two items, usually adding '-er' for short adjectives ('taller', 'faster') or placing 'more' before longer adjectives of two or more syllables ('more colourful', 'more endangered'), often followed by 'than'. The superlative degree compares three or more items, using '-est' ('tallest', 'fastest') or 'most' ('most famous', 'most fragile'), usually preceded by 'the'. Short adjectives ending in a consonant + 'y' change 'y' to 'i' before adding '-er' or '-est' ('heavy' -> 'heavier' -> 'heaviest'), while consonant-vowel-consonant words double the final consonant ('big' -> 'bigger' -> 'biggest'). Some common adjectives are irregular and do not follow '-er/-est' rules: 'good' -> 'better' -> 'best', 'bad' -> 'worse' -> 'worst', and 'far' -> 'farther/further' -> 'farthest/furthest'. Never combine 'more' with '-er' ('more taller' is incorrect) or 'most' with '-est'. Reading conservation passages closely also builds key environmental vocabulary such as 'habitat', 'poaching', 'coral reef', 'sanctuary', and 'biodiversity'.",
+      "workedExamples": [
+        {
+          "problem": "Complete the comparison: 'The reticulated giraffe is (tall) than the plains zebra, making it the (tall) land mammal in Samburu National Reserve.'",
+          "steps": [
+            "In the first blank, two animals (giraffe and zebra) are compared using 'than', so use the comparative degree of 'tall': 'taller'.",
+            "In the second blank, the giraffe is compared to all land mammals in the reserve (three or more) after 'the', so use the superlative degree: 'tallest'.",
+            "Full sentence: 'The reticulated giraffe is taller than the plains zebra, making it the tallest land mammal in Samburu National Reserve.'"
+          ],
+          "answer": "taller; tallest"
+        },
+        {
+          "problem": "Correct the grammatical error in this conservation report sentence: 'Plastic pollution is more worse for sea turtles in Watamu than loud boat engines.'",
+          "steps": [
+            "Identify the adjective: 'bad' has an irregular comparative form 'worse'.",
+            "Notice the double comparative error: 'more' should never be placed before 'worse'.",
+            "Replace 'more worse' with 'worse': 'Plastic pollution is worse for sea turtles in Watamu than loud boat engines.'"
+          ],
+          "answer": "Plastic pollution is worse for sea turtles in Watamu than loud boat engines."
+        }
+      ],
+      "kenyanContext": "From Kenya Wildlife Service (KWS) rangers guarding black rhinos in Ol Pejeta and Tsavo to local fisherfolk protecting sea turtle nesting beaches at Watamu and Diani along the Indian Ocean coast, accurate English descriptive reporting helps communities share conservation successes and inspire young environmental stewards.",
+      "guidedPractice": {
+        "title": "Savannah & Reef Comparison Chart",
+        "instructions": "Work in pairs to inspect cards featuring Kenyan wildlife and habitats (cheetah, African elephant, whale shark, Mount Kenya, Watamu coral reef). Sort six adjectives ('fast', 'heavy', 'colourful', 'good', 'fragile', 'deep') into Positive, Comparative, and Superlative columns, then read one comparative sentence aloud.",
+        "expectedOutcome": "Learners accurately produce forms such as 'heavier/heaviest', 'more colourful/most colourful', and 'better/best' without double comparatives."
+      },
+      "independentPractice": {
+        "title": "Marine & Wildlife Sanctuary Fact Sheet",
+        "instructions": "Write a 5-sentence conservation paragraph comparing two Kenyan parks or marine reserves (for example, Maasai Mara and Kisite-Mpunguti). Include one regular '-er' comparative, one 'more + adjective' comparative, one '-est' superlative, one irregular adjective ('better' or 'best'), and two conservation terms ('habitat', 'coral reef', or 'endangered').",
+        "expectedOutcome": "Learners compose accurate comparative and superlative sentences grounded in Kenyan wildlife and marine conservation facts."
+      },
+      "keyTakeaways": [
+        "Use the comparative degree ('-er' or 'more') to compare two nouns, and the superlative degree ('-est' or 'most') to compare three or more nouns.",
+        "Memorize irregular adjectives ('good/better/best', 'bad/worse/worst', 'far/farther/farthest') and never double-mark with 'more' or 'most'.",
+        "Protecting habitats such as coral reefs, mangroves, and savannah grasslands preserves Kenya's biodiversity for future generations."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-eng-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-eng-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Choose the correct comparative adjective to complete the sentence: 'A cheetah running across the Maasai Mara plains is ____ than a lion.'",
+          "options": [
+            "faster",
+            "fastest",
+            "more fast",
+            "most faster"
+          ],
+          "correctAnswer": "faster",
+          "explanation": "'Fast' is a one-syllable adjective comparing two animals with 'than', so its comparative form is 'faster'.",
+          "commonMisconception": "Using 'more fast' or the superlative 'fastest' when comparing only two animals."
+        },
+        {
+          "id": "exp-g5-eng-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Which sentence uses the superlative degree of an adjective correctly?",
+          "options": [
+            "The African elephant is the largest land animal in Amboseli National Park.",
+            "The African elephant is the larger land animal in Amboseli National Park.",
+            "The African elephant is the most largest land animal in Amboseli National Park.",
+            "The African elephant is large than all other animals in Amboseli National Park."
+          ],
+          "correctAnswer": "The African elephant is the largest land animal in Amboseli National Park.",
+          "explanation": "Comparing one animal against all land animals in the park takes the superlative 'the largest', without adding 'most'.",
+          "commonMisconception": "Double-marking a superlative as 'most largest' or using the comparative 'larger' for a group of three or more."
+        },
+        {
+          "id": "exp-g5-eng-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "True or False: In the sentence 'Healthy coral reefs provide the best shelter for young reef fish', 'best' is the irregular superlative form of 'good'.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "The adjective 'good' is irregular: positive 'good', comparative 'better', and superlative 'best'.",
+          "commonMisconception": "Expecting 'good' to form 'gooder' and 'goodest' like regular adjectives."
+        },
+        {
+          "id": "exp-g5-eng-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Fill in the blank with the correct comparative form of 'heavy': 'An adult hippopotamus in Lake Naivasha is much ____ than a warthog.'",
+          "correctAnswer": "heavier",
+          "explanation": "Adjectives ending in consonant + 'y' ('heavy') drop the 'y' and add '-ier' to form the comparative 'heavier'.",
+          "commonMisconception": "Writing 'heavyer' without changing 'y' to 'i', or writing 'more heavy'."
+        },
+        {
+          "id": "exp-g5-eng-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "What conservation term refers to a protected area of land or ocean—such as Watamu or Kisite-Mpunguti—where wild animals or marine organisms are kept safe from harm?",
+          "correctAnswer": "sanctuary",
+          "explanation": "A wildlife or marine sanctuary (or reserve) is a legally protected area dedicated to safeguarding habitats and species.",
+          "commonMisconception": "Confusing 'sanctuary' (a place of protection) with 'poaching' (illegal hunting)."
+        },
+        {
+          "id": "exp-g5-eng-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Link each conservation adjective (Good, Colourful, Big) with its exact superlative degree form used when describing three or more marine species.",
+          "matchingPairs": [
+            {
+              "left": "Good",
+              "right": "Best"
+            },
+            {
+              "left": "Colourful",
+              "right": "Most colourful"
+            },
+            {
+              "left": "Big",
+              "right": "Biggest"
+            }
+          ],
+          "correctAnswer": "Good -> Best; Colourful -> Most colourful; Big -> Biggest",
+          "explanation": "'Good' takes the irregular superlative 'best'; multi-syllable 'colourful' takes 'most colourful'; and CVC 'big' doubles the 'g' to form 'biggest'.",
+          "commonMisconception": "Forgetting to double the final 'g' in 'biggest' or using '-est' on long adjectives like 'colourful'."
+        },
+        {
+          "id": "exp-g5-eng-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Read the report excerpt: 'In Watamu Marine Reserve, volunteers clean plastic waste from beaches every Saturday so green sea turtles can nest safely. Because clean sand warms eggs evenly, protected beaches hatch many more healthy hatchlings than polluted shores.' Which grammatical form is 'healthier' if comparing protected beaches directly to polluted ones?",
+          "options": [
+            "Comparative adjective",
+            "Superlative adjective",
+            "Positive adjective",
+            "Irregular adverb"
+          ],
+          "correctAnswer": "Comparative adjective",
+          "explanation": "When comparing two sets of beaches (protected vs. polluted), the '-ier' form 'healthier' functions as a comparative adjective.",
+          "commonMisconception": "Confusing comparative '-er/-ier' forms with superlative '-est/-iest' forms."
+        },
+        {
+          "id": "exp-g5-eng-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Which sentence accurately revises the faulty draft 'Mount Kenya is more colder and higher than Amboseli plains, and Tsavo is the most largest park in Kenya'?",
+          "options": [
+            "Mount Kenya is colder and higher than the Amboseli plains, and Tsavo is the largest park in Kenya.",
+            "Mount Kenya is more cold and more high than the Amboseli plains, and Tsavo is the larger park in Kenya.",
+            "Mount Kenya is coldest and highest than the Amboseli plains, and Tsavo is the most large park in Kenya.",
+            "Mount Kenya is cold and higher than the Amboseli plains, and Tsavo is largest than other parks in Kenya."
+          ],
+          "correctAnswer": "Mount Kenya is colder and higher than the Amboseli plains, and Tsavo is the largest park in Kenya.",
+          "explanation": "Remove the redundant 'more' before 'colder' and remove 'most' before 'largest' so each degree is cleanly formed once.",
+          "commonMisconception": "Keeping 'more' or 'most' alongside '-er' or '-est' suffixes."
+        },
+        {
+          "id": "exp-g5-eng-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Read the passage: 'Conservationists in Laikipia noticed that black rhinos are rarer today than fifty years ago because of habitat loss and poaching. Through strict patrols and community education, rhino populations are now recovering steadily.' Based on the passage, what is the main reason black rhinos became rarer?",
+          "options": [
+            "Habitat loss and illegal poaching reduced their numbers.",
+            "Rhinos migrated permanently to Indian Ocean marine reserves.",
+            "Community education programs frightened the rhinos away.",
+            "Strict ranger patrols prevented rhinos from finding grass."
+          ],
+          "correctAnswer": "Habitat loss and illegal poaching reduced their numbers.",
+          "explanation": "The passage directly states that black rhinos became rarer because of habitat loss and poaching, while patrols and education helped them recover.",
+          "commonMisconception": "Misreading the positive solution (patrols and education) as the cause of the population decline."
+        },
+        {
+          "id": "exp-g5-eng-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-ENG-U5-LO1",
+          "prompt": "Your Grade 5 Wildlife Club is writing a brochure comparing Kisite-Mpunguti Marine Park, Tsavo East, and Nairobi National Park. Which sentence uses an irregular comparative and a multi-syllable superlative correctly?",
+          "options": [
+            "Nairobi National Park offers a better view of wildlife near the city than distant parks, while Kisite-Mpunguti protects some of the most vibrant coral reefs along the coast.",
+            "Nairobi National Park offers a gooder view of wildlife near the city than distant parks, while Kisite-Mpunguti protects the vibrantest coral reefs along the coast.",
+            "Nairobi National Park offers a best view of wildlife near the city than distant parks, while Kisite-Mpunguti protects the more vibrant coral reefs of all.",
+            "Nairobi National Park offers a more better view of wildlife near the city than distant parks, while Kisite-Mpunguti protects the most vibrantest reefs."
+          ],
+          "correctAnswer": "Nairobi National Park offers a better view of wildlife near the city than distant parks, while Kisite-Mpunguti protects some of the most vibrant coral reefs along the coast.",
+          "explanation": "'Better' correctly compares Nairobi National Park with distant parks, and 'most vibrant' correctly forms the superlative of the two-syllable adjective 'vibrant'.",
+          "commonMisconception": "Writing 'gooder', 'more better', or 'vibrantest' instead of standard irregular and 'most' forms."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-sci-u6",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-sci-u6-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Matter and Energy",
+      "subStrandCode": "substrand-g5-sci-u6",
+      "subStrand": "Mixtures and Separation Techniques",
+      "learningOutcome": "Distinguish between pure substances and mixtures, classifying mixtures by their physical states.",
+      "title": "Mixtures, Pure Substances and Practical Separation Techniques",
+      "introduction": "Every time someone winnows harvested sorghum in Kisumu, sieves maize flour in a kitchen, or collects crystal salt from evaporated ocean water at Malindi, science is at work. Most materials around us are not single pure substances—they are mixtures of two or more substances combined physically. In this lesson, you will distinguish pure substances from mixtures, classify homogeneous and heterogeneous mixtures, and select the right physical method to separate them.",
+      "explanation": "A pure substance consists of only one type of matter throughout, such as distilled water or pure table salt, whereas a mixture contains two or more substances physically combined without forming a new chemical substance. Mixtures are classified by their appearance and physical states. In a heterogeneous mixture, the components remain visibly distinct (such as dry maize mixed with beans, or sand stirred into water). In a homogeneous mixture (a solution), one substance dissolves evenly into another so the parts cannot be seen separately (such as sugar or salt dissolved completely in clean water). Mixtures can be solid-solid, solid-liquid, or liquid-liquid. Because components in a mixture keep their own physical properties—such as particle size, density, solubility, magnetism, and boiling point—we can separate them physically: hand-picking removes large visible pieces like stones from beans; winnowing uses wind to blow light chaff away from heavier grains; sieving passes fine flour through a mesh while trapping coarse bran; magnetic separation pulls magnetic metals like iron filings out of sand; decantation pours clear liquid off settled sediment; filtration traps insoluble solids like mud on filter paper while allowing clear liquid (filtrate) to pass; and evaporation heats a solution so water turns to vapour and leaves dissolved salt crystals behind.",
+      "workedExamples": [
+        {
+          "problem": "A learner accidentally drops iron nails into a bucket of dry builder's sand and also pours muddy river water into a beaker. Choose the best separation technique for each mixture.",
+          "steps": [
+            "Examine the first mixture: iron nails + dry sand (solid-solid). Iron is magnetic while sand is non-magnetic.",
+            "Pass a bar magnet through the dry sand to attract and lift out all iron nails (magnetic separation).",
+            "Examine the second mixture: mud + water (insoluble solid-liquid). Mud particles are suspended in water.",
+            "Pour the muddy water through filter paper in a funnel: the mud stays on the filter paper as residue, and clear water passes through as filtrate (filtration)."
+          ],
+          "answer": "Magnetic separation for iron nails in sand; filtration for mud in water."
+        },
+        {
+          "problem": "How would you recover dry salt crystals from salty water (a homogeneous solid-liquid solution)?",
+          "steps": [
+            "Recognize that salt is dissolved completely in water, so it passes straight through filter paper.",
+            "Pour the salt solution into an evaporating dish and heat gently (or leave in bright sunlight).",
+            "As the water evaporates into water vapour, solid white salt crystals remain behind in the dish (evaporation)."
+          ],
+          "answer": "Evaporation"
+        }
+      ],
+      "kenyanContext": "Kenyan farmers and households apply separation science daily: winnowing threshed millet and sorghum in the breeze, hand-picking pebbles from dried beans before cooking githeri, filtering cloudy borehole water through clean cloth or ceramic filters, and harvesting sea salt through solar evaporation pans in Gongoni and Malindi.",
+      "guidedPractice": {
+        "title": "Classroom Separation Station Investigation",
+        "instructions": "Work in small groups at four stations: (1) beans mixed with small pebbles, (2) flour mixed with coarse maize husks, (3) sand mixed with iron paperclips, and (4) chalk dust stirred in water. Choose the proper tool (hands, sieve, magnet, or filter funnel) at each station and record which physical property made separation possible.",
+        "expectedOutcome": "Learners correctly match hand-picking (size/appearance), sieving (particle size), magnet (magnetism), and filtration (insolubility)."
+      },
+      "independentPractice": {
+        "title": "Salt-and-Sand Recovery Design",
+        "instructions": "Imagine a mixture contains both dry sand and table salt in one cup. Write a 3-step sequence combining dissolving, filtration, and evaporation to obtain pure sand and dry salt separately.",
+        "expectedOutcome": "Learners propose: (1) add water and stir so salt dissolves while sand stays solid, (2) filter to collect sand as residue, and (3) evaporate the salty filtrate to recover salt crystals."
+      },
+      "keyTakeaways": [
+        "Pure substances contain only one kind of matter, whereas mixtures combine two or more substances physically and can be separated physically.",
+        "Heterogeneous mixtures show visible separate parts (sand in water), while homogeneous mixtures (salt solution) look uniform throughout.",
+        "Choose separation methods—hand-picking, winnowing, sieving, magnetism, decantation, filtration, or evaporation—based on particle size, magnetism, solubility, or boiling point."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-sci-u6-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-sci-u6-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "Which of the following is an example of a homogeneous mixture (uniform throughout)?",
+          "options": [
+            "Table salt completely dissolved in clean water",
+            "Dry maize grains mixed with red kidney beans",
+            "Coarse river sand stirred into water",
+            "Iron filings mixed with sawdust"
+          ],
+          "correctAnswer": "Table salt completely dissolved in clean water",
+          "explanation": "When salt dissolves completely in water, the particles spread evenly so the mixture looks uniform throughout—a homogeneous solution.",
+          "commonMisconception": "Thinking any liquid mixture like sand and water is homogeneous even when solid particles remain visible."
+        },
+        {
+          "id": "exp-g5-sci-u6-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "Which separation technique is best for removing light dry husks (chaff) from heavier threshed sorghum grains on a breezy day?",
+          "options": [
+            "Winnowing",
+            "Evaporation",
+            "Magnetic separation",
+            "Decantation"
+          ],
+          "correctAnswer": "Winnowing",
+          "explanation": "Winnowing drops the grain mixture through moving air so the light chaff blows aside while the heavier grains fall straight down.",
+          "commonMisconception": "Confusing winnowing (using air current and weight difference) with sieving (using mesh holes and size difference)."
+        },
+        {
+          "id": "exp-g5-sci-u6-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "True or False: Filtration can easily separate dissolved sugar from tea because sugar is invisible in the cup.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Dissolved sugar particles are tiny enough to pass right through filter paper pores along with the liquid; evaporation is needed to recover dissolved solids.",
+          "commonMisconception": "Assuming filter paper traps dissolved solutes just as it traps insoluble mud or tea leaves."
+        },
+        {
+          "id": "exp-g5-sci-u6-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "Fill in the blank: During filtration of muddy water, the clean liquid that passes through the filter paper into the beaker is called the ____.",
+          "correctAnswer": "filtrate",
+          "explanation": "In filtration, the solid trapped on the filter paper is the residue, while the clear liquid passing through is the filtrate.",
+          "commonMisconception": "Mixing up 'filtrate' (the liquid that passes through) with 'residue' (the solid left behind on the filter paper)."
+        },
+        {
+          "id": "exp-g5-sci-u6-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "Name the separation method used along Kenya's Malindi and Gongoni coast to obtain solid sea salt crystals from shallow seawater ponds.",
+          "correctAnswer": "Evaporation",
+          "explanation": "Solar heat causes liquid water in the shallow pans to evaporate into vapour, leaving solid sea salt crystals behind.",
+          "commonMisconception": "Naming decantation or sieving, neither of which separates a dissolved solid from water."
+        },
+        {
+          "id": "exp-g5-sci-u6-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "Associate each separation method (Sieving, Magnetic separation, Evaporation) with the exact mixture type it separates in Kenyan households or salt works.",
+          "matchingPairs": [
+            {
+              "left": "Sieving",
+              "right": "Fine flour and coarse bran"
+            },
+            {
+              "left": "Magnetic separation",
+              "right": "Iron filings and dry sand"
+            },
+            {
+              "left": "Evaporation",
+              "right": "Dissolved salt and water"
+            }
+          ],
+          "correctAnswer": "Sieving -> Fine flour and coarse bran; Magnetic separation -> Iron filings and dry sand; Evaporation -> Dissolved salt and water",
+          "explanation": "Sieving separates solids by particle size, magnets attract magnetic metals like iron, and evaporation recovers dissolved salts from water.",
+          "commonMisconception": "Thinking sieving can separate dissolved salt from water or magnets can attract sand."
+        },
+        {
+          "id": "exp-g5-sci-u6-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "A Grade 5 learner in Eldoret pours cooking oil into a glass of water and lets it stand for two minutes. The oil floats as a distinct top layer above the water. Which type of mixture is this and what method separates the top oil layer gently?",
+          "options": [
+            "Heterogeneous liquid-liquid mixture separated by decantation",
+            "Homogeneous liquid-liquid mixture separated by winnowing",
+            "Homogeneous solid-liquid mixture separated by sieving",
+            "Pure substance that cannot be separated physically"
+          ],
+          "correctAnswer": "Heterogeneous liquid-liquid mixture separated by decantation",
+          "explanation": "Oil and water do not mix, forming two visible liquid layers (heterogeneous liquid-liquid). Carefully pouring off the top oil layer is decantation.",
+          "commonMisconception": "Thinking all mixtures of two liquids are homogeneous solutions."
+        },
+        {
+          "id": "exp-g5-sci-u6-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "A tailor drops steel pins into a sack of dry beans, and some dusty soil is also mixed in. What is the cleanest order of steps to recover clean beans without steel pins or fine dust?",
+          "options": [
+            "Use a magnet to remove the steel pins first, then sieve out the fine dust",
+            "Dissolve the beans in water first, then evaporate the water",
+            "Heat the beans over a stove so the steel pins evaporate",
+            "Pour water on the mixture and decant the steel pins"
+          ],
+          "correctAnswer": "Use a magnet to remove the steel pins first, then sieve out the fine dust",
+          "explanation": "A magnet safely pulls out all steel pins by magnetism, and a sieve with holes smaller than beans lets fine dust drop through while keeping the beans.",
+          "commonMisconception": "Trying to dissolve or boil solid food mixtures when dry physical methods (magnetism and sieving) work cleanly."
+        },
+        {
+          "id": "exp-g5-sci-u6-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "During a science fair in Meru, Achieng is given a mixture of fine sand and table salt in one beaker and asked to collect BOTH dry sand and dry salt separately. Which three-step plan succeeds?",
+          "options": [
+            "Add water to dissolve the salt, filter out the sand residue, then evaporate the salty filtrate",
+            "Sieve the mixture first, then use a magnet to pull out the salt crystals",
+            "Winnow the mixture outside so the salt blows away from the sand",
+            "Filter the dry sand and salt directly through paper without adding water"
+          ],
+          "correctAnswer": "Add water to dissolve the salt, filter out the sand residue, then evaporate the salty filtrate",
+          "explanation": "Salt dissolves in water while sand does not; filtration traps the sand on the paper, and evaporation removes the water to leave dry salt.",
+          "commonMisconception": "Trying to filter or sieve dry sand and salt directly when their crystal sizes are too similar."
+        },
+        {
+          "id": "exp-g5-sci-u6-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SCI-U6-LO1",
+          "prompt": "After heavy rains in Kisii, a household's rainwater tank contains suspended clay particles that settle slowly if left undisturbed, leaving very fine cloudiness. If the family wants crystal-clear water to boil for drinking, why is filtration better than simple decantation?",
+          "options": [
+            "Filtration traps even fine suspended particles in filter pores, whereas decantation can disturb settled mud and leave fine cloudiness",
+            "Filtration kills all bacteria chemically without needing to boil the water afterwards",
+            "Decantation turns clear water into salt water if poured slowly",
+            "Filtration evaporates all the water and leaves the clean water in the funnel"
+          ],
+          "correctAnswer": "Filtration traps even fine suspended particles in filter pores, whereas decantation can disturb settled mud and leave fine cloudiness",
+          "explanation": "Decantation leaves behind fine suspended particles or stirs up sediment, whereas filtration strains out smaller insoluble particles; boiling is still needed for microbes.",
+          "commonMisconception": "Believing filtration kills germs or turns water pure chemically without boiling or disinfection."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-agri-u5",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-agri-u5-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "AGRICULTURE_NUTRITION",
+      "learningArea": "Agriculture & Nutrition",
+      "strand": "Domestic Animal Production & Welfare",
+      "subStrandCode": "substrand-g5-agri-u5",
+      "subStrand": "Rearing Small Domestic Animals",
+      "learningOutcome": "Identify types of small domestic animals reared in Kenya and describe their housing requirements.",
+      "title": "Rearing Small Domestic Animals: Housing, Feeding and Welfare",
+      "introduction": "Across Kenyan homesteads and school 4-K clubs, families rear small domestic animals such as rabbits, indigenous chickens, ducks, and guinea pigs for nutritious protein, manure, and household income. Because they need little space and eat affordable farm greens and grains, small animals are ideal for young farmers—provided they receive clean housing, balanced feeds, and gentle care. In this lesson, you will explore suitable housing, nutrition, and humane welfare practices for small domestic animals.",
+      "explanation": "Common small domestic animals reared in Kenya include rabbits (such as New Zealand White and California White), poultry (indigenous chickens, layers, ducks, and turkeys), and guinea pigs. Proper housing keeps animals healthy, productive, and safe from predators like mongooses, hawks, stray dogs, and rats. A good rabbit hutch is raised off the ground on sturdy legs to prevent dampness and predators, built with wire mesh on the front and floor for ventilation and easy droppings cleanup, and covered with a leak-proof sloping roof. A chicken coop provides dry wood-shaving litter, laying nests, elevated perches, good airflow without cold drafts, and strong wire netting. Guinea pigs thrive in dry, enclosed hutches lined with clean straw away from damp floors. Every small animal needs clean drinking water daily and a balanced diet: rabbits eat wilted sukuma wiki, sweet potato vines, hay, and pellets (never wet freshly cut grass, which causes bloating); poultry eat grains, mash, kitchen greens, and grit for digestion; guinea pigs require fresh vitamin-C-rich vegetables and hay. Humane handling means lifting rabbits gently by supporting their hindquarters—never by the ears—cleaning shelters regularly to prevent parasites, and calling an animal health officer promptly if an animal appears sick.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 5 4-K club in Murang'a wants to build a rabbit hutch on school grounds. List three essential structural features the hutch must have and explain why each matters.",
+          "steps": [
+            "Raised legs (about 60–90 cm above ground): protects rabbits from damp soil, rats, and stray dogs.",
+            "Leak-proof sloping roof and shaded walls: keeps rain out and shields rabbits from harsh afternoon sun and cold wind.",
+            "Well-ventilated wire-mesh front and cleanable slatted/wire floor: allows fresh air circulation and lets droppings fall clear so diseases do not spread."
+          ],
+          "answer": "Raised predator-safe legs, leak-proof sloping roof, and ventilated cleanable flooring."
+        },
+        {
+          "problem": "Why should fresh green kale or grass be wilted in the shade for a few hours before feeding it to rabbits?",
+          "steps": [
+            "Freshly cut dewy greens hold high moisture and ferment rapidly in a rabbit's stomach.",
+            "Wilting reduces excess surface water and prevents painful gas buildup (bloat) and diarrhoea.",
+            "Paired with dry hay and clean water, wilted greens keep the rabbit's digestive system healthy."
+          ],
+          "answer": "Wilting removes excess moisture to prevent stomach bloat and diarrhoea in rabbits."
+        }
+      ],
+      "kenyanContext": "In counties such as Kiambu, Kakamega, Kilifi, and Uasin Gishu, smallholder families and school 4-K clubs rear indigenous kienyeji chickens and rabbits in compact backyard units, recycling animal droppings into rich organic compost for sukuma wiki and tomato kitchen gardens.",
+      "guidedPractice": {
+        "title": "Small Animal Shelter & Feed Inspection",
+        "instructions": "Work in pairs to sketch a raised rabbit hutch or deep-litter chicken coop suitable for your local Kenyan climate. Label five essential features: roof overhang, ventilation mesh, predator-proof latch, dry bedding/litter, and clean water drinker.",
+        "expectedOutcome": "Learners produce a clearly labelled housing diagram showing weather protection, hygiene, ventilation, and predator security."
+      },
+      "independentPractice": {
+        "title": "Weekly Care & Welfare Checklist",
+        "instructions": "Create a 4-point care plan for either a rabbit or an indigenous chicken covering: (1) daily feeding and clean water, (2) shelter cleaning routine, (3) correct humane handling method, and (4) one warning sign of illness to report.",
+        "expectedOutcome": "Learners write practical daily husbandry steps emphasizing clean water, wilted greens/grains, gentle support handling, and disease prevention."
+      },
+      "keyTakeaways": [
+        "Rabbits, poultry, and guinea pigs thrive in Kenya when given dry, well-ventilated, predator-proof housing raised or fenced against dampness and pests.",
+        "Balanced feeding—including dry hay and wilted greens for rabbits, grains and mash for chickens, and clean water daily—prevents digestive illnesses.",
+        "Humane handling, regular shelter cleaning, and prompt veterinary care reflect responsible animal welfare and raise healthy food."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Agriculture & Nutrition (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-agri-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-agri-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "Why is a rabbit hutch built on raised legs above the ground?",
+          "options": [
+            "To protect rabbits from dampness, parasites, and ground predators like rats and dogs",
+            "To make it easier for rabbits to jump onto the roof",
+            "To keep rainwater inside the sleeping box",
+            "To stop fresh air from entering the hutch"
+          ],
+          "correctAnswer": "To protect rabbits from dampness, parasites, and ground predators like rats and dogs",
+          "explanation": "Raising a hutch keeps the floor dry, allows droppings to fall clear, and blocks ground predators such as rats, snakes, and dogs.",
+          "commonMisconception": "Thinking animals prefer sleeping directly on damp bare soil."
+        },
+        {
+          "id": "exp-g5-agri-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "Which of these sets contains small domestic animals commonly reared in Kenyan homesteads and school 4-K clubs?",
+          "options": [
+            "Rabbits, indigenous chickens, and guinea pigs",
+            "Lions, cheetahs, and giraffes",
+            "Dairy cows, camels, and buffaloes",
+            "Sharks, whales, and dolphins"
+          ],
+          "correctAnswer": "Rabbits, indigenous chickens, and guinea pigs",
+          "explanation": "Rabbits, chickens, ducks, and guinea pigs are small domestic animals suited to backyard and school-club rearing.",
+          "commonMisconception": "Confusing large livestock (cattle, camels) or wild animals with small domestic animals."
+        },
+        {
+          "id": "exp-g5-agri-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "True or False: Lifting a rabbit by its long ears is a safe and humane way to move it from one hutch to another.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Lifting a rabbit by its ears causes severe pain and injury. Always support the chest with one hand and the hindquarters with the other.",
+          "commonMisconception": "Believing a rabbit's long ears are strong handles for lifting its body weight."
+        },
+        {
+          "id": "exp-g5-agri-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "Fill in the blank: Before feeding freshly harvested sweet potato vines or kale to rabbits, farmers ____ the greens in the shade for a few hours to prevent stomach bloat.",
+          "correctAnswer": "wilt",
+          "explanation": "Wilting reduces excess moisture in fresh greens, preventing dangerous gas buildup (bloat) and diarrhoea in rabbits.",
+          "commonMisconception": "Feeding wet, freshly cut dewy grass immediately to caged rabbits."
+        },
+        {
+          "id": "exp-g5-agri-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "What is the name of the enclosed, predator-safe shelter built specifically for keeping rabbits?",
+          "correctAnswer": "Hutch",
+          "explanation": "A rabbit shelter is called a hutch, while a chicken shelter is called a coop or poultry house.",
+          "commonMisconception": "Calling a rabbit shelter a kraal or cattle boma."
+        },
+        {
+          "id": "exp-g5-agri-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "Connect each small domestic animal (Rabbit, Indigenous Chicken, Guinea Pig) to its essential housing and welfare feature on a Kenyan farm.",
+          "matchingPairs": [
+            {
+              "left": "Rabbit",
+              "right": "Raised ventilated hutch and wilted greens"
+            },
+            {
+              "left": "Indigenous Chicken",
+              "right": "Dry litter coop with perches and nesting boxes"
+            },
+            {
+              "left": "Guinea Pig",
+              "right": "Dry enclosed pen with vitamin-C greens and hay"
+            }
+          ],
+          "correctAnswer": "Rabbit -> Raised ventilated hutch and wilted greens; Indigenous Chicken -> Dry litter coop with perches and nesting boxes; Guinea Pig -> Dry enclosed pen with vitamin-C greens and hay",
+          "explanation": "Rabbits need raised hutches and wilted greens; chickens need dry litter, perches, and nesting boxes; and guinea pigs need dry pens plus vitamin-C-rich vegetables.",
+          "commonMisconception": "Putting chickens in cramped wire rabbit floors without perches or nesting boxes."
+        },
+        {
+          "id": "exp-g5-agri-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "Kamau notices that the wood-shaving litter inside his chicken coop in Thika has become wet and smelly after rain blew through an open side. What should he do right away to protect his hens?",
+          "options": [
+            "Replace the wet litter with dry shavings, fix the roof or side screen against rain, and check ventilation",
+            "Spray perfume over the wet litter and lock the hens inside",
+            "Stop giving the hens drinking water for three days",
+            "Move the hens onto bare wet mud outside"
+          ],
+          "correctAnswer": "Replace the wet litter with dry shavings, fix the roof or side screen against rain, and check ventilation",
+          "explanation": "Wet litter breeds parasites and causes respiratory illness from ammonia fumes; replacing it with dry litter and stopping rain entry protects flock health.",
+          "commonMisconception": "Leaving damp bedding in place instead of removing it and fixing the moisture source."
+        },
+        {
+          "id": "exp-g5-agri-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "Why do poultry farmers place fine clean grit (small pebbles) alongside grains and mash for indigenous chickens?",
+          "options": [
+            "Chickens have no teeth, so grit stays in the gizzard to grind hard grains for digestion",
+            "Grit replaces clean drinking water during the dry season",
+            "Grit turns into protein inside the chicken's feathers",
+            "Grit prevents hawks from seeing the chickens"
+          ],
+          "correctAnswer": "Chickens have no teeth, so grit stays in the gizzard to grind hard grains for digestion",
+          "explanation": "Birds lack teeth; swallowed grit collects in the muscular gizzard where it crushes whole grains so nutrients can be absorbed.",
+          "commonMisconception": "Thinking grit is a vitamin supplement or water substitute rather than a mechanical grinding aid."
+        },
+        {
+          "id": "exp-g5-agri-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "A Grade 5 learner in Kisumu places a rabbit hutch directly under a leaky gutter facing strong afternoon sun with no shade. After two weeks, the rabbits appear sluggish and stressed. Which combination of fixes solves both problems?",
+          "options": [
+            "Relocate the hutch to a dry shaded spot with a sloped watertight roof and clear side airflow",
+            "Seal all wire mesh openings tightly with plastic sheets to block light",
+            "Remove the water drinker so the rabbits do not spill water",
+            "Feed extra wet cabbage leaves at midday"
+          ],
+          "correctAnswer": "Relocate the hutch to a dry shaded spot with a sloped watertight roof and clear side airflow",
+          "explanation": "Rabbits suffer quickly from heat stress and dampness; moving the hutch into dry shade with a watertight roof and airflow restores comfort and health.",
+          "commonMisconception": "Sealing ventilation openings, which traps heat and ammonia fumes inside the hutch."
+        },
+        {
+          "id": "exp-g5-agri-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-AGRI-U5-LO1",
+          "prompt": "In a school 4-K club in Bungoma, one indigenous hen develops ruffled feathers, watery droppings, and refuses to eat while the other nine hens look active. What is the most responsible welfare step for the club to take first?",
+          "options": [
+            "Isolate the sick hen in a clean separate pen, inspect hygiene and water, and consult an animal health officer",
+            "Sell the sick hen quickly at the local market before anyone notices",
+            "Leave the sick hen inside the crowded coop so it feels comforted",
+            "Give the sick hen leftover salty kitchen soup"
+          ],
+          "correctAnswer": "Isolate the sick hen in a clean separate pen, inspect hygiene and water, and consult an animal health officer",
+          "explanation": "Isolating a sick animal prevents contagious disease from spreading to the healthy flock while allowing safe treatment by an animal health officer.",
+          "commonMisconception": "Keeping sick animals mixed with healthy ones or selling sick stock, which spreads poultry diseases across farms."
+        }
+      ]
+    },
+    {
+      "id": "exp-g5-soc-u5",
+      "inventoryRecordId": "inv-grade-5-substrand-g5-soc-u5-lo1",
+      "gradeId": "grade-5",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "People, Population and Culture",
+      "subStrandCode": "substrand-g5-soc-u5",
+      "subStrand": "Culture, Social Organization and Traditional Governance",
+      "learningOutcome": "Describe the methods and importance of African traditional education in character building and skill acquisition.",
+      "title": "African Traditional Education, Social Organization and Governance in Kenya",
+      "introduction": "Long before formal classrooms existed in Kenya, communities educated their children to become respectful, skilled, and responsible citizens through African traditional education. Families, clans, age-sets, councils of elders, and wise leaders worked together to preserve culture, resolve disputes peacefully, and defend community heritage. In this lesson, you will explore traditional education methods, Kenyan social structures, councils of elders, and celebrated historical leaders.",
+      "explanation": "African traditional education taught practical skills, moral values, and community responsibility throughout life. Elders, parents, and skilled craftspeople passed down wisdom using oral traditions (storytelling, proverbs, riddles, and songs), hands-on apprenticeships (blacksmithing, pottery, basketry, farming, herding, and herbal medicine), observation and imitation, and rites of passage that marked entry into new community duties. Socially, Kenyan communities organized around the family, the extended clan (sharing common ancestry and mutual support), and age-groups or age-sets (peers initiated together who defended, farmed, and supported one another for life). Traditional governance relied on respected councils of elders—such as the Njuri Ncheke among the Ameru, Kiama among the Agikuyu, and Kambi among the Mijikenda—which settled disputes fairly, protected sacred forests and customs, and guided community decisions through consensus. Kenya also honours courageous historical leaders who defended their peoples and heritage: Koitalel Arap Samoei (Nandi Orkoiyot who resisted colonial rule for a decade), Mekatilili wa Menza (Giriama leader who rallied her community against unfair taxes and forced labour), Nabongo Mumia (Wanga ruler who fostered trade and diplomacy), Masaku (Kamba leader and prophet), and Waiyaki wa Hinga (Kikuyu leader who defended land rights).",
+      "workedExamples": [
+        {
+          "problem": "Compare two methods of African traditional education—oral storytelling/proverbs and apprenticeship—and state what each taught young learners.",
+          "steps": [
+            "Oral storytelling and proverbs: Elders narrated evening stories, riddles, and proverbs to teach honesty, respect, courage, and community history.",
+            "Apprenticeship: Youth worked closely beside master artisans (such as potters, ironworkers, beekeepers, or herbalists) to learn practical livelihoods through hands-on practice.",
+            "Together, both methods built moral character alongside self-reliant economic skills."
+          ],
+          "answer": "Storytelling/proverbs built moral character and history; apprenticeships built practical livelihood skills."
+        },
+        {
+          "problem": "Explain the main civic role played by traditional councils of elders such as Njuri Ncheke, Kiama, and Kambi.",
+          "steps": [
+            "They heard community disagreements over land, grazing, or family matters and promoted reconciliation.",
+            "They upheld customary laws, protected shared environments like Kaya forests, and advised younger age-sets.",
+            "Decisions were reached through careful discussion and consensus rather than one person ruling alone."
+          ],
+          "answer": "Resolving disputes peacefully, enforcing customary laws, and guiding community affairs by consensus."
+        }
+      ],
+      "kenyanContext": "Today, Kenya's national ethos of Harambee, community peace committees, and UNESCO-recognized cultural heritage sites such as the sacred Mijikenda Kaya forests reflect enduring values of mutual support, environmental stewardship, and elder-guided dialogue rooted in traditional governance.",
+      "guidedPractice": {
+        "title": "Heritage & Governance Jigsaw Discussion",
+        "instructions": "Work in pairs to match three Kenyan traditional education methods (proverbs, apprenticeship, rites of passage) with real skills or values taught, then discuss one responsibility shared by an age-set or council of elders such as Njuri Ncheke.",
+        "expectedOutcome": "Learners clearly link proverbs to moral wisdom, apprenticeships to crafts/farming, rites of passage to civic maturity, and elder councils to peaceful dispute resolution."
+      },
+      "independentPractice": {
+        "title": "Kenyan Historical Leader Profile Card",
+        "instructions": "Choose one prominent Kenyan leader (Koitalel Arap Samoei, Mekatilili wa Menza, Nabongo Mumia, Masaku, or Waiyaki wa Hinga). Write 4 sentences stating the community they served, the leadership quality they demonstrated, and one lesson modern Grade 5 learners can apply today.",
+        "expectedOutcome": "Learners write an accurate historical summary highlighting courage, diplomacy, or community defence."
+      },
+      "keyTakeaways": [
+        "African traditional education combined oral traditions (stories, proverbs) and hands-on apprenticeships to build character and lifelong practical skills.",
+        "Families, clans, age-sets, and councils of elders such as Njuri Ncheke, Kiama, and Kambi maintained unity, justice, and environmental care.",
+        "Historical leaders like Koitalel Arap Samoei, Mekatilili wa Menza, Nabongo Mumia, Masaku, and Waiyaki wa Hinga exemplify courage and service in Kenyan heritage."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-5 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g5-soc-u5-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-12-01T10:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g5-soc-u5-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Which of the following was a primary method used in African traditional education to teach practical skills like pottery, ironworking, and herbal medicine?",
+          "options": [
+            "Apprenticeship alongside skilled elders",
+            "Reading printed textbooks in brick classrooms",
+            "Taking online multiple-choice tests",
+            "Watching television documentaries"
+          ],
+          "correctAnswer": "Apprenticeship alongside skilled elders",
+          "explanation": "In African traditional education, learners acquired practical trades by working directly under experienced elders and craftspeople through apprenticeship.",
+          "commonMisconception": "Assuming education only happens inside formal classrooms with printed books."
+        },
+        {
+          "id": "exp-g5-soc-u5-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Which traditional council of elders is associated with the Ameru community in Kenya?",
+          "options": [
+            "Njuri Ncheke",
+            "Kambi",
+            "Nabongo",
+            "Orkoiyot"
+          ],
+          "correctAnswer": "Njuri Ncheke",
+          "explanation": "The Njuri Ncheke is the supreme council of elders among the Ameru, known for settling disputes and protecting community customs and forests.",
+          "commonMisconception": "Mixing up Njuri Ncheke (Ameru) with Kambi (Mijikenda) or Kiama (Agikuyu)."
+        },
+        {
+          "id": "exp-g5-soc-u5-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "True or False: Proverbs, riddles, and evening storytelling in African traditional education helped build good moral character and listening skills.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Oral traditions—including stories, riddles, songs, and proverbs—taught honesty, respect, cooperation, and critical thinking.",
+          "commonMisconception": "Thinking storytelling was only for entertainment without moral or civic lessons."
+        },
+        {
+          "id": "exp-g5-soc-u5-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Fill in the blank: Among the Mijikenda communities at the Kenyan coast, the traditional council of elders that managed Kaya affairs and resolved disputes was called the ____.",
+          "correctAnswer": "Kambi",
+          "explanation": "The Kambi served as the council of elders among the Mijikenda, preserving Kaya sacred forests and administering justice.",
+          "commonMisconception": "Confusing Kambi (Mijikenda) with Kiama (Agikuyu)."
+        },
+        {
+          "id": "exp-g5-soc-u5-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Name the basic social unit made up of parents and children that forms the foundation of a clan.",
+          "correctAnswer": "Family",
+          "explanation": "The family is the smallest foundational social unit; related families sharing a common ancestor form a clan.",
+          "commonMisconception": "Naming 'age-set' or 'nation' as the smallest unit instead of the family."
+        },
+        {
+          "id": "exp-g5-soc-u5-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Relate each traditional Kenyan governance council or leader (Njuri Ncheke, Mekatilili wa Menza, Nabongo Mumia) to the community or role they served.",
+          "matchingPairs": [
+            {
+              "left": "Njuri Ncheke",
+              "right": "Ameru council of elders"
+            },
+            {
+              "left": "Mekatilili wa Menza",
+              "right": "Giriama resistance leader"
+            },
+            {
+              "left": "Nabongo Mumia",
+              "right": "Wanga kingdom ruler"
+            }
+          ],
+          "correctAnswer": "Njuri Ncheke -> Ameru council of elders; Mekatilili wa Menza -> Giriama resistance leader; Nabongo Mumia -> Wanga kingdom ruler",
+          "explanation": "Njuri Ncheke guided the Ameru, Mekatilili wa Menza led Giriama resistance against colonial injustices, and Nabongo Mumia ruled the Wanga kingdom.",
+          "commonMisconception": "Swapping coastal leader Mekatilili wa Menza with western Kenya ruler Nabongo Mumia."
+        },
+        {
+          "id": "exp-g5-soc-u5-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "How did an age-set system strengthen cooperation inside many traditional Kenyan communities?",
+          "options": [
+            "Peers initiated together formed lifelong bonds to help one another with farming, building, and community defence",
+            "Age-sets prevented people of different ages from speaking to elders",
+            "Age-sets required families to live completely alone without neighbours",
+            "Age-sets replaced the need for any family structure"
+          ],
+          "correctAnswer": "Peers initiated together formed lifelong bonds to help one another with farming, building, and community defence",
+          "explanation": "Members of an age-set shared clear duties across each stage of life, fostering solidarity, teamwork, and mutual support.",
+          "commonMisconception": "Thinking age-sets created division rather than organized teamwork and mutual duty."
+        },
+        {
+          "id": "exp-g5-soc-u5-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Why was African traditional education described as 'lifelong and practical' compared with learning solely from written notes?",
+          "options": [
+            "Skills, values, and civic duties were learned continuously at every stage of life through real community work and mentorship",
+            "Children finished all learning by age six and stopped listening to elders",
+            "Only blacksmiths received any form of moral instruction",
+            "Learners were prohibited from practicing skills until they became elders"
+          ],
+          "correctAnswer": "Skills, values, and civic duties were learned continuously at every stage of life through real community work and mentorship",
+          "explanation": "From childhood stories to youth apprenticeships and elder leadership, every age stage brought new practical skills and community responsibilities.",
+          "commonMisconception": "Thinking traditional education lacked structure simply because it did not use printed exams."
+        },
+        {
+          "id": "exp-g5-soc-u5-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Both Koitalel Arap Samoei and Mekatilili wa Menza are celebrated in Kenyan history. What key leadership quality did both demonstrate?",
+          "options": [
+            "Courageous defence of their communities' dignity, land, and freedom against unfair colonial policies",
+            "Promoting trade only with overseas merchants while ignoring local elders",
+            "Abolishing all traditional customs and councils of elders",
+            "Moving their entire communities out of Kenya"
+          ],
+          "correctAnswer": "Courageous defence of their communities' dignity, land, and freedom against unfair colonial policies",
+          "explanation": "Koitalel Arap Samoei led Nandi resistance and Mekatilili wa Menza mobilized the Giriama against forced labour and unfair taxation.",
+          "commonMisconception": "Confusing early resistance leaders with colonial administrators."
+        },
+        {
+          "id": "exp-g5-soc-u5-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G5-SOC-U5-LO1",
+          "prompt": "Two neighbouring school clubs in Meru disagree over who should water the shared tree nursery first during break time. If they apply the conflict-resolution approach of traditional elder councils like Njuri Ncheke or Kiama, what should they do?",
+          "options": [
+            "Meet calmly with respected peers or teachers to listen to both sides and agree on a fair shared rota",
+            "Stop watering the trees until one club gives up",
+            "Hide the watering cans so neither club can use them",
+            "Ask only one side to speak and punish the other without listening"
+          ],
+          "correctAnswer": "Meet calmly with respected peers or teachers to listen to both sides and agree on a fair shared rota",
+          "explanation": "Traditional councils listened patiently to both parties and sought fair consensus that restored harmony and protected shared community resources.",
+          "commonMisconception": "Thinking traditional governance relied on punishment without dialogue or reconciliation."
+        }
+      ]
+    }
+  ]
+}

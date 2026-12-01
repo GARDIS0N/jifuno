@@ -1,0 +1,1147 @@
+{
+  "batchId": "batch_03_grade4_core_backfilled",
+  "batchTitle": "Batch 3: Grade 4 Core Learning Areas (Backfilled)",
+  "gradeIds": [
+    "grade-4"
+  ],
+  "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+  "generatedAt": "2026-11-29T07:55:00.000Z",
+  "lessons": [
+    {
+      "id": "exp-g4-math-mult",
+      "inventoryRecordId": "inv-grade-4-substrand-multiplication-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "MATHEMATICS",
+      "learningArea": "Mathematics",
+      "strand": "Numbers & Operations",
+      "subStrandCode": "substrand-multiplication",
+      "subStrand": "Multiplication & Rows",
+      "learningOutcome": "Multiply 2-digit numbers by 1-digit numbers without regrouping using Kenyan agricultural arrays.",
+      "title": "Multiplying 2-Digit Numbers by 1-Digit Numbers Using Farm Rows",
+      "introduction": "In Kenyan farms and school gardens, crops like maize, kale, and tea bushes are planted in neat equal rows. Multiplication helps us find the total number of plants or items quickly without counting one by one. In this lesson, you will learn how to multiply 2-digit numbers by 1-digit numbers without regrouping using place value and arrays.",
+      "explanation": "Multiplication is a fast way of adding equal groups. When multiplying a 2-digit number by a 1-digit number without regrouping, we split the 2-digit number into tens and ones. First, multiply the ones digit by the 1-digit multiplier and write the product in the ones place. Next, multiply the tens digit by the same 1-digit multiplier and write the product in the tens place. Because there is no regrouping, each digit product stays below 10. You can also arrange objects in rectangular rows (arrays) to see why multiplying tens and ones gives the same total as repeated addition.",
+      "workedExamples": [
+        {
+          "problem": "A farmer in Kiambu plants 23 sukuma wiki seedlings in each row. If there are 3 equal rows, how many seedlings are there altogether?",
+          "steps": [
+            "Write the multiplication vertically by place value: 23 × 3 (2 tens and 3 ones multiplied by 3).",
+            "Multiply the ones first: 3 ones × 3 = 9 ones. Write 9 in the ones place.",
+            "Multiply the tens next: 2 tens × 3 = 6 tens (60). Write 6 in the tens place.",
+            "Combine tens and ones: 60 + 9 = 69 seedlings."
+          ],
+          "answer": "69 seedlings"
+        },
+        {
+          "problem": "A school carpenter in Eldoret arranges 41 chairs in each of 2 rows for a parent meeting. Find the total number of chairs.",
+          "steps": [
+            "Break 41 into 4 tens and 1 one.",
+            "Multiply the ones digit: 1 × 2 = 2.",
+            "Multiply the tens digit: 4 × 2 = 8 (which means 80).",
+            "Put the digits together to get 82 chairs."
+          ],
+          "answer": "82 chairs"
+        }
+      ],
+      "kenyanContext": "Across Kenya, smallholder farmers in counties like Trans Nzoia, Nyeri, and Kisii plant maize, cabbages, and coffee trees in orderly rows so they can weed easily and count their harvest accurately. Market traders in Wakulima and Kongowea markets also pack mangoes and eggs in equal trays of 12, 24, or 30 to calculate prices quickly.",
+      "guidedPractice": {
+        "title": "Counting Maize Rows Together",
+        "instructions": "Work with a desk partner using bottle tops or maize seeds. Build 3 rows with 12 seeds in each row. Count the tens and ones separately, then write the vertical multiplication 12 × 3 in your exercise book.",
+        "expectedOutcome": "Learners correctly model 3 rows of 12 (3 tens + 6 ones) and compute 12 × 3 = 36."
+      },
+      "independentPractice": {
+        "title": "Market Tray Multiplication",
+        "instructions": "Solve these four problems on your own by multiplying ones first, then tens: (a) 13 × 3, (b) 22 × 4, (c) 34 × 2, and (d) 43 × 2.",
+        "expectedOutcome": "Learners accurately calculate 39, 88, 68, and 86 without regrouping errors."
+      },
+      "keyTakeaways": [
+        "Multiplication counts equal rows or groups much faster than repeated addition.",
+        "Always multiply the ones digit first, then multiply the tens digit.",
+        "Without regrouping, both the ones product and tens product are single digits under 10."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Mathematics (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-mult-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-math-mult-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "Multiply 23 by 3 using place value (ones first, then tens). What is the product?",
+          "options": [
+            "69",
+            "26",
+            "63",
+            "96"
+          ],
+          "correctAnswer": "69",
+          "explanation": "Multiply the ones: 3 × 3 = 9. Multiply the tens: 2 × 3 = 6. Putting tens and ones together gives 69.",
+          "commonMisconception": "Adding 23 + 3 = 26 or reversing the digits to write 96 instead of keeping 6 in the tens place."
+        },
+        {
+          "id": "exp-g4-math-mult-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "A fruit vendor in Nyeri packs 42 ripe mangoes into each crate. How many mangoes are in 2 identical crates (42 × 2)?",
+          "options": [
+            "84",
+            "44",
+            "64",
+            "82"
+          ],
+          "correctAnswer": "84",
+          "explanation": "Multiply 2 ones × 2 = 4 ones, then 4 tens × 2 = 8 tens. The total product is 84.",
+          "commonMisconception": "Multiplying only the tens digit (4 × 2 = 8) and forgetting to multiply the ones digit (leaving 82)."
+        },
+        {
+          "id": "exp-g4-math-mult-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "True or False: Finding 21 × 4 gives the same total as adding 21 + 21 + 21 + 21.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Multiplication represents repeated addition of equal groups. Four groups of 21 equal 21 + 21 + 21 + 21 = 84, which matches 21 × 4 = 84.",
+          "commonMisconception": "Thinking multiplication and repeated addition produce different totals when groups are equal."
+        },
+        {
+          "id": "exp-g4-math-mult-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "Fill in the blank with the exact number: 31 × 3 = ____.",
+          "correctAnswer": "93",
+          "explanation": "First multiply 1 × 3 = 3 in the ones column. Next multiply 3 × 3 = 9 in the tens column, giving 93.",
+          "commonMisconception": "Writing 33 or 39 by multiplying only one digit or adding 3 + 1 instead of multiplying."
+        },
+        {
+          "id": "exp-g4-math-mult-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "A Grade 4 class plants 4 rows of avocado trees in the school compound, with 12 trees in each row. How many trees did they plant in total? (Include the unit 'trees'.)",
+          "correctAnswer": "48 trees",
+          "explanation": "Multiply 12 × 4: 2 ones × 4 = 8 ones, and 1 ten × 4 = 4 tens. The total is 48 trees.",
+          "commonMisconception": "Adding 12 + 4 = 16 trees instead of multiplying 4 equal rows of 12."
+        },
+        {
+          "id": "exp-g4-math-mult-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "Pair each two-digit agricultural array calculation (21 × 4, 32 × 3, 11 × 5) with its exact total.",
+          "matchingPairs": [
+            {
+              "left": "21 × 4",
+              "right": "84"
+            },
+            {
+              "left": "32 × 3",
+              "right": "96"
+            },
+            {
+              "left": "11 × 5",
+              "right": "55"
+            }
+          ],
+          "correctAnswer": "21 × 4 -> 84; 32 × 3 -> 96; 11 × 5 -> 55",
+          "explanation": "21 × 4 = 84, 32 × 3 = 96, and 11 × 5 = 55 by multiplying ones and tens separately.",
+          "commonMisconception": "Confusing 32 × 3 (96) with 32 + 3 (35) or misaligning tens and ones."
+        },
+        {
+          "id": "exp-g4-math-mult-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "Wanjiku buys 2 bunches of ripe bananas at a Nyeri market. Each bunch costs KES 24. How much money does she pay altogether?",
+          "options": [
+            "KES 48",
+            "KES 26",
+            "KES 42",
+            "KES 84"
+          ],
+          "correctAnswer": "KES 48",
+          "explanation": "Multiply KES 24 × 2: 4 × 2 = 8 ones and 2 × 2 = 4 tens, so Wanjiku pays KES 48.",
+          "commonMisconception": "Adding 24 + 2 = 26 or reversing the digits to write KES 84."
+        },
+        {
+          "id": "exp-g4-math-mult-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "A classroom has 2 equal columns of desks, with 14 desks in each column. Which calculation and total correctly represent the desks in the room?",
+          "options": [
+            "28 desks",
+            "16 desks",
+            "24 desks",
+            "42 desks"
+          ],
+          "correctAnswer": "28 desks",
+          "explanation": "2 columns of 14 desks equal 14 × 2. Multiplying 4 × 2 = 8 and 1 × 2 = 2 tens gives 28 desks.",
+          "commonMisconception": "Adding 14 + 2 = 16 or forgetting to double the ones digit (getting 24)."
+        },
+        {
+          "id": "exp-g4-math-mult-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "A tree nursery in Kakamega arranges 4 beds of 22 grevillea seedlings each, plus 10 extra seedlings in pots beside the gate. How many seedlings are there altogether?",
+          "options": [
+            "98 seedlings",
+            "88 seedlings",
+            "36 seedlings",
+            "78 seedlings"
+          ],
+          "correctAnswer": "98 seedlings",
+          "explanation": "First multiply the 4 equal beds: 22 × 4 = 88 seedlings. Then add the 10 extra potted seedlings: 88 + 10 = 98 seedlings.",
+          "commonMisconception": "Stopping after 22 × 4 = 88 and forgetting to add the 10 extra seedlings."
+        },
+        {
+          "id": "exp-g4-math-mult-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-MATH-MULT-LO1",
+          "prompt": "Three Grade 4 friends contribute KES 30 each to buy chalk and manila paper for a class project. How much money do they collect in total?",
+          "options": [
+            "KES 90",
+            "KES 33",
+            "KES 60",
+            "KES 93"
+          ],
+          "correctAnswer": "KES 90",
+          "explanation": "Three friends contributing KES 30 each means 30 × 3. Multiply 0 ones × 3 = 0, and 3 tens × 3 = 9 tens, giving KES 90.",
+          "commonMisconception": "Multiplying 0 × 3 incorrectly as 3 to get KES 93, or adding 30 + 3 = KES 33."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-eng-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-eng-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "ENGLISH_LANGUAGE",
+      "learningArea": "English Language",
+      "strand": "Language Structures and Functions",
+      "subStrandCode": "substrand-g4-eng-u1",
+      "subStrand": "You and Your School",
+      "learningOutcome": "Identify and differentiate between common nouns and proper nouns, applying capital letters correctly.",
+      "title": "Common and Proper Nouns in Our School Community",
+      "introduction": "Every day at school, we talk about people, places, and objects around us such as desks, teachers, classrooms, and towns. These naming words are called nouns. Understanding the difference between common nouns and proper nouns helps you write clear, accurate sentences and use capital letters properly.",
+      "explanation": "A noun is a word that names a person, place, animal, or thing. A common noun names any general person, place, or thing, and it begins with a lowercase letter unless it starts a sentence (examples: teacher, pupil, river, school, book). A proper noun names a specific, unique person, place, day, month, or institution, and it ALWAYS begins with a capital letter no matter where it appears in a sentence (examples: Madam Wambui, Tana River, Nakuru, Monday, Jamhuri Primary School). Checking whether a word names a general category or one exact named thing helps you choose the right capitalization.",
+      "workedExamples": [
+        {
+          "problem": "Sort the nouns in this sentence into common nouns and proper nouns: 'Brian carried his dictionary to Kisumu Primary School on Tuesday.'",
+          "steps": [
+            "Find all naming words (nouns): Brian, dictionary, Kisumu Primary School, Tuesday.",
+            "Check which nouns name general things: 'dictionary' is any dictionary, so it is a common noun.",
+            "Check which nouns name specific people, places, or days: 'Brian' (specific boy), 'Kisumu Primary School' (specific school), and 'Tuesday' (specific day) are proper nouns.",
+            "Confirm that all proper nouns start with capital letters."
+          ],
+          "answer": "Common noun: dictionary | Proper nouns: Brian, Kisumu Primary School, Tuesday"
+        },
+        {
+          "problem": "Correct the capitalization in the sentence: 'our headteacher, mr. otieno, visited mombasa in august.'",
+          "steps": [
+            "Capitalize the first word of the sentence: 'Our'.",
+            "Identify common nouns that stay lowercase: 'headteacher'.",
+            "Identify proper nouns that must be capitalized: 'Mr. Otieno' (specific person), 'Mombasa' (specific city), and 'August' (specific month).",
+            "Rewrite the full sentence accurately."
+          ],
+          "answer": "Our headteacher, Mr. Otieno, visited Mombasa in August."
+        }
+      ],
+      "kenyanContext": "In Kenyan schools, learners greet teachers like Teacher Faith or Mwalimu Kamau, read stories about Mount Kenya and Lake Victoria, and celebrate national holidays such as Mashujaa Day. Knowing which names are proper nouns ensures pupils capitalize Kenyan counties, rivers, schools, and classmates' names correctly in compositions.",
+      "guidedPractice": {
+        "title": "Classroom Noun Hunt",
+        "instructions": "Look around your classroom and write down 4 common nouns (such as blackboard, chair, ruler, window) and 4 proper nouns from your school community (such as your school name, your teacher's name, your county, and today's day of the week).",
+        "expectedOutcome": "Learners write 4 lowercase common nouns and 4 accurately capitalized proper nouns."
+      },
+      "independentPractice": {
+        "title": "Editing a School Diary Entry",
+        "instructions": "Rewrite this short paragraph with correct capital letters: 'last friday, amina and kelvin walked to nyandarua library with their teacher. they borrowed a science textbook about mount kenya.'",
+        "expectedOutcome": "Learners capitalize Last, Friday, Amina, Kelvin, Nyandarua Library, They, and Mount Kenya while keeping teacher and science textbook lowercase."
+      },
+      "keyTakeaways": [
+        "Common nouns name general people, places, or things and start with lowercase letters inside a sentence.",
+        "Proper nouns name specific people, places, schools, days, and months, and always begin with a capital letter.",
+        "Days of the week, months of the year, and Kenyan county or river names are all proper nouns."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 English Language (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-eng-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-eng-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Which word in the list below is a common noun?",
+          "options": [
+            "library",
+            "Nairobi",
+            "Wednesday",
+            "Akinyi"
+          ],
+          "correctAnswer": "library",
+          "explanation": "'Library' names any general place with books, so it is a common noun. Nairobi, Wednesday, and Akinyi are proper nouns.",
+          "commonMisconception": "Thinking any noun about a place is a proper noun, even when it is not a specific named building."
+        },
+        {
+          "id": "exp-g4-eng-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Identify the proper noun in the sentence: 'The pupils cleaned their classroom before visiting Eldoret.'",
+          "options": [
+            "Eldoret",
+            "pupils",
+            "classroom",
+            "visited"
+          ],
+          "correctAnswer": "Eldoret",
+          "explanation": "'Eldoret' is the specific name of a town in Kenya, making it a proper noun that begins with a capital letter.",
+          "commonMisconception": "Choosing 'pupils' or 'classroom' because they are important nouns in the sentence."
+        },
+        {
+          "id": "exp-g4-eng-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "True or False: Days of the week like Monday and months like April are proper nouns and must begin with a capital letter.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "Specific days of the week and months of the year are proper nouns, so they always start with a capital letter.",
+          "commonMisconception": "Writing days and months in lowercase inside a sentence because they are not names of people or towns."
+        },
+        {
+          "id": "exp-g4-eng-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Rewrite the misspelled proper noun with correct capitalization to complete the sentence: 'Our school choir will sing at ____ on Saturday.' (word: kisii)",
+          "correctAnswer": "Kisii",
+          "explanation": "'Kisii' is the specific name of a Kenyan town and county, so it is a proper noun and must start with a capital K.",
+          "commonMisconception": "Leaving town names in lowercase when they appear in the middle of a sentence."
+        },
+        {
+          "id": "exp-g4-eng-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Look at the words 'river' and 'Tana River'. Which one is the proper noun?",
+          "correctAnswer": "Tana River",
+          "explanation": "'River' refers to any river in general (common noun), whereas 'Tana River' names one exact river in Kenya (proper noun).",
+          "commonMisconception": "Treating 'river' and 'Tana River' as the same type of noun instead of noticing specific naming."
+        },
+        {
+          "id": "exp-g4-eng-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Match each common noun on the left with its matching proper noun example on the right.",
+          "matchingPairs": [
+            {
+              "left": "country",
+              "right": "Kenya"
+            },
+            {
+              "left": "mountain",
+              "right": "Mount Elgon"
+            },
+            {
+              "left": "month",
+              "right": "December"
+            }
+          ],
+          "correctAnswer": "country -> Kenya; mountain -> Mount Elgon; month -> December",
+          "explanation": "Kenya is a specific country, Mount Elgon is a specific mountain, and December is a specific month.",
+          "commonMisconception": "Mixing up general category words with specific capitalized examples."
+        },
+        {
+          "id": "exp-g4-eng-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Which sentence uses capital letters correctly for both common and proper nouns?",
+          "options": [
+            "Mercy gave her textbook to Teacher Mutua on Thursday.",
+            "mercy gave her textbook to Teacher Mutua last Thursday.",
+            "Mercy gave her Textbook to Teacher Mutua yesterday.",
+            "Mercy gave her textbook to teacher mutua in march."
+          ],
+          "correctAnswer": "Mercy gave her textbook to Teacher Mutua on Thursday.",
+          "explanation": "Mercy, Teacher Mutua (title with specific name), and Thursday are proper nouns and capitalized, while 'textbook' is a common noun and stays lowercase.",
+          "commonMisconception": "Capitalizing common nouns like 'Textbook' because they seem important, or forgetting to capitalize 'Mutua'."
+        },
+        {
+          "id": "exp-g4-eng-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "In the sentence 'The school bus crossed River Nzoia near Kakamega,' why is 'school' written with a lowercase 's' while 'Kakamega' has a capital 'K'?",
+          "options": [
+            "'school' is a common noun naming any school, while 'Kakamega' is a proper noun naming a specific place.",
+            "'school' is a verb describing movement, while 'Kakamega' is a common noun.",
+            "Only words at the end of a sentence need capital letters in English.",
+            "'school' is shorter than 'Kakamega', so short words stay lowercase."
+          ],
+          "correctAnswer": "'school' is a common noun naming any school, while 'Kakamega' is a proper noun naming a specific place.",
+          "explanation": "'School' here does not give a unique school's official name, so it is a common noun. 'Kakamega' is the official name of a specific town/county, so it is a proper noun.",
+          "commonMisconception": "Believing word length or sentence position decides whether a noun is capitalized."
+        },
+        {
+          "id": "exp-g4-eng-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Read the draft sentence: 'we celebrated madaraka day at uhuru gardens with our headteacher.' How many words in this sentence MUST be capitalized when corrected?",
+          "options": [
+            "5 words",
+            "3 words",
+            "2 words",
+            "6 words"
+          ],
+          "correctAnswer": "5 words",
+          "explanation": "The 5 words that must be capitalized are 'We' (sentence start), 'Madaraka' and 'Day' (specific holiday name), and 'Uhuru' and 'Gardens' (specific park name). 'headteacher' stays lowercase.",
+          "commonMisconception": "Capitalizing 'headteacher' as a proper noun or forgetting to capitalize both words of 'Madaraka Day' and 'Uhuru Gardens'."
+        },
+        {
+          "id": "exp-g4-eng-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-ENG-U1-LO1",
+          "prompt": "Juma is writing an invitation letter for his school's Sports Day. Which sentence should he choose so every proper noun is capitalized properly without over-capitalizing common nouns?",
+          "options": [
+            "Please join Bidii Primary School at our field in Machakos on Friday.",
+            "Please join Bidii Primary School at our Field in Machakos tomorrow.",
+            "Please join bidii primary school at our field in Machakos next week.",
+            "Please join Bidii Primary School at our field in machakos this friday."
+          ],
+          "correctAnswer": "Please join Bidii Primary School at our field in Machakos on Friday.",
+          "explanation": "'Bidii Primary School', 'Machakos', and 'Friday' are proper nouns and all parts are capitalized, while 'field' is a common noun and remains lowercase.",
+          "commonMisconception": "Capitalizing common nouns like 'Field' or failing to capitalize 'Primary School' in an official school name."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-kisw-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-kisw-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "KISWAHILI",
+      "learningArea": "Kiswahili",
+      "strand": "Sarufi na Matumizi ya Lugha",
+      "subStrandCode": "substrand-g4-kisw-u1",
+      "subStrand": "Usafi wa Mwili na Mavazi",
+      "learningOutcome": "Kutambua na kutumia msamiati wa vifaa vya usafi wa mwili na mavazi (mswaki, sabuni, taulo, kitana, pasi) katika sentensi sahihi.",
+      "title": "Msamiati wa Vifaa vya Usafi wa Mwili na Mavazi",
+      "introduction": "Usafi wa mwili na mavazi ni muhimu sana kwa afya bora na heshima shuleni na nyumbani. Katika somo hili, utajifunza majina ya vifaa mbalimbali vya usafi kama mswaki, sabuni, taulo, kitana na pasi, pamoja na jinsi ya kuvitumia kwa usahihi katika sentensi za Kiswahili sanifu.",
+      "explanation": "Kila kifaa cha usafi kina kazi yake maalum katika maisha yetu ya kila siku. Mswaki hutumiwa kusugulia meno pamoja na dawa ya meno ili kuzuia meno kuoza. Sabuni hutumiwa kuogea na kufulia nguo ili kuondoa uchafu na harufu mbaya. Baada ya kuoga, tunatumia taulo kujikausha mwili. Kitana hutumiwa kuchania nywele ili zikae nadhifu, na pasi hutumiwa kunyooshea nguo zilizokunjamana baada ya kukauka. Tunapounda sentensi, ni lazima tuhakikishe tunatumia majina haya pamoja na vitenzi vinavyofaa kama kusugua, kuoga, kufua, kujipangusa, kuchana na kunyoosha.",
+      "workedExamples": [
+        {
+          "problem": "Kamilisha sentensi ifuatayo kwa kutumia msamiati unaofaa: 'Kila asubuhi, Neema hutumia ____ na dawa kusugua meno yake.'",
+          "steps": [
+            "Soma sentensi nzima na uangalie kitendo kinachotajwa: 'kusugua meno'.",
+            "Fikiria kifaa kinachotumiwa kusugulia meno: mswaki.",
+            "Ingiza neno 'mswaki' na usome tena sentensi ili kuhakikisha ina maana kamili."
+          ],
+          "answer": "mswaki"
+        },
+        {
+          "problem": "Eleza tofauti ya matumizi kati ya sabuni na pasi katika sentensi mbili sahihi.",
+          "steps": [
+            "Tambua kazi ya sabuni: kuoga mwili au kufua nguo.",
+            "Tunga sentensi ya kwanza: 'Mama anatumia sabuni kufulia sare zangu za shule.'",
+            "Tambua kazi ya pasi: kunyoosha nguo.",
+            "Tunga sentensi ya pili: 'Kaka anatumia pasi kunyoosha shati lake jeupe.'"
+          ],
+          "answer": "Sabuni hutumika kuosha/kufua (Mama anatumia sabuni kufulia sare zangu za shule), nayo pasi hutumika kunyoosha nguo (Kaka anatumia pasi kunyoosha shati lake jeupe)."
+        }
+      ],
+      "kenyanContext": "Katika shule nyingi za msingi nchini Kenya, walimu hukagua usafi wa wanafunzi kila Jumatatu wakati wa gwaride. Wanafunzi huhimizwa kupiga mswaki asubuhi, kuoga kwa sabuni, kuchana nywele kwa kitana, na kuvaa sare safi zilizopigwa pasi ili kuonyesha nidhamu na kuepuka magonjwa.",
+      "guidedPractice": {
+        "title": "Orodha ya Vifaa vya Asubuhi",
+        "instructions": "Shirikiana na mwenzako darasani mtaje vifaa vitano mnavyotumia mkiwa mnatayarisha miili na nguo zenu kabla ya kwenda shuleni. Andikeni sentensi moja kwa kila kifaa.",
+        "expectedOutcome": "Wanafunzi wanaandika sentensi tano zenye maana wakitumia maneno mswaki, sabuni, taulo, kitana na pasi."
+      },
+      "independentPractice": {
+        "title": "Kurekebisha Sentensi za Usafi",
+        "instructions": "Tunga sentensi nne peke yako ukieleza jinsi unavyotunza usafi wa mwili na mavazi nyumbani siku ya Jumamosi kwa kutumia angalau maneno manne ya msamiati wa somo hili.",
+        "expectedOutcome": "Mwanafunzi anatunga sentensi nne sahihi kisarufi zinazoonyesha matumizi halisi ya vifaa vya usafi."
+      },
+      "keyTakeaways": [
+        "Mswaki husafisha meno, sabuni huondoa uchafu mwilini na nguoni, na taulo hukausha mwili.",
+        "Kitana huchana nywele nazo nguo hunyooshwa kwa kutumia pasi.",
+        "Usafi wa mwili na mavazi huzuia magonjwa na kumfanya mwanafunzi kuwa nadhifu shuleni."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Kiswahili (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-kisw-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-kisw-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Ni kifaa gani hutumiwa kusugulia meno kila asubuhi na jioni?",
+          "options": [
+            "Mswaki",
+            "Kitana",
+            "Pasi",
+            "Taulo"
+          ],
+          "correctAnswer": "Mswaki",
+          "explanation": "Mswaki ni kifaa maalum chenye nyuzi za kusafishia meno na kinywa.",
+          "commonMisconception": "Kuchanganya mswaki na kitana kwa sababu vyote vina umbo la mshikio mrefu."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Baada ya kuoga, Juma anapaswa kutumia nini ili kujikausha mwili wake?",
+          "options": [
+            "Taulo",
+            "Sabuni",
+            "Pasi",
+            "Mswaki"
+          ],
+          "correctAnswer": "Taulo",
+          "explanation": "Taulo ni kitambaa laini kinachofyonza maji na kukausha mwili baada ya kuoga.",
+          "commonMisconception": "Kudhani sabuni hutumika kukausha mwili badala ya kuondoa uchafu wakati wa kuoga."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Kitana hutumiwa kunyooshea sare za shule zilizokunjamana.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "Si kweli (False). Kitana hutumiwa kuchania nywele, ilhali pasi ndiyo hutumiwa kunyooshea nguo.",
+          "commonMisconception": "Kuchanganya matumizi ya kitana (kuchana nywele) na pasi (kunyoosha nguo)."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Jaza pengo kwa neno sahihi la Kiswahili: Baba anatumia ____ kuosha mikono yake kabla ya kula chakula.",
+          "correctAnswer": "sabuni",
+          "explanation": "Sabuni hutumika pamoja na maji safi kuosha mikono ili kuondoa uchafu na vijidudu.",
+          "commonMisconception": "Kuandika 'taulo' katika pengo la kuosha mikono badala ya kukausha mikono."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Andika jina la kifaa kimoja cha Kiswahili ambacho hutumiwa kunyoosha nguo baada ya kuzifua na kuzianika zikauke.",
+          "correctAnswer": "pasi",
+          "explanation": "Pasi hutumiwa kunyoosha nguo ili zisiwe na mikunjo na zionekane nadhifu.",
+          "commonMisconception": "Kutumia neno la Kiingereza 'iron' badala ya msamiati wa Kiswahili 'pasi'."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Oanisha kifaa cha usafi kilicho upande wa kushoto na matumizi yake sahihi upande wa kulia.",
+          "matchingPairs": [
+            {
+              "left": "Sabuni",
+              "right": "Kuoga na kufulia nguo"
+            },
+            {
+              "left": "Kitana",
+              "right": "Kuchania nywele"
+            },
+            {
+              "left": "Pasi",
+              "right": "Kunyooshea nguo"
+            }
+          ],
+          "correctAnswer": "Sabuni -> Kuoga na kufulia nguo; Kitana -> Kuchania nywele; Pasi -> Kunyooshea nguo",
+          "explanation": "Kila kifaa kina kazi yake: sabuni huondoa uchafu, kitana hupanga nywele, na pasi hunyoosha mavazi.",
+          "commonMisconception": "Kuoanisha kifaa na kitendo kisicho chake kutokana na kutokumbuka msamiati wa vitenzi."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Chagua sentensi iliyo sahihi kisarufi na kimaana kuhusu utunzaji wa nywele na mavazi.",
+          "options": [
+            "Amina anatumia kitana kuchana nywele zake kabla ya kwenda shuleni.",
+            "Amina anatumia sabuni kunyoosha nywele zake kabla ya kwenda shuleni.",
+            "Amina anatumia pasi kusugua meno yake kabla ya kwenda shuleni.",
+            "Amina anatumia mswaki kufulia sare yake kabla ya kwenda shuleni."
+          ],
+          "correctAnswer": "Amina anatumia kitana kuchana nywele zake kabla ya kwenda shuleni.",
+          "explanation": "Kitana ndicho kifaa sahihi cha kuchana nywele, na sentensi hii ina mpangilio mzuri wa Kiswahili.",
+          "commonMisconception": "Kutofuata uhusiano wa kifaa na kitenzi sahihi katika sentensi."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Kwa nini ni muhimu kutumia taulo safi ya mtu binafsi badala ya kuchangia taulo moja nyumbani?",
+          "options": [
+            "Ili kuzuia kuambukizana magonjwa ya ngozi na kudumisha usafi wa kibinafsi.",
+            "Ili kufanya pasi iweze kupata moto haraka wakati wa kunyoosha nguo.",
+            "Ili sabuni isimalizike mapema bafuni wakati wa kuoga.",
+            "Ili nywele zikue ndefu bila kuhitaji kitana asubuhi."
+          ],
+          "correctAnswer": "Ili kuzuia kuambukizana magonjwa ya ngozi na kudumisha usafi wa kibinafsi.",
+          "explanation": "Taulo hushika unyevu na seli za ngozi; kila mtu kutumia taulo yake safi huzuia maambukizi ya ngozi kama mapunye.",
+          "commonMisconception": "Kudhani vifaa vya usafi wa mwili kama taulo au mswaki vinaweza kushirikishwa bila madhara ya kiafya."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Soma kifungu kifupi: 'Jumamosi asubuhi, Musa alifua shati lake kwa ____, akalianika juani, kisha akalinyoosha kwa ____.' Ni jozi ipi ya maneno inakamilisha pengo hizo kwa mtiririko sahihi?",
+          "options": [
+            "sabuni; pasi",
+            "pasi; sabuni",
+            "taulo; kitana",
+            "mswaki; taulo"
+          ],
+          "correctAnswer": "sabuni; pasi",
+          "explanation": "Kwanza unafua shati kwa sabuni, kisha baada ya kukauka unalinyoosha kwa pasi.",
+          "commonMisconception": "Kuchagua mpangilio wa 'pasi; sabuni' bila kuzingatia mtiririko halisi wa kufua kwanza kisha kunyoosha."
+        },
+        {
+          "id": "exp-g4-kisw-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-KISW-U1-LO1",
+          "prompt": "Wanjala ameamka asubuhi akapiga mswaki na kuoga, lakini shati lake la shule limekunjamana sana na nywele zake hazijapangwa. Ni vifaa vipi viwili anavyohitaji sasa ili awe nadhifu kabla ya kuondoka?",
+          "options": [
+            "Pasi na kitana",
+            "Sabuni na taulo",
+            "Mswaki na sabuni",
+            "Taulo na mswaki"
+          ],
+          "correctAnswer": "Pasi na kitana",
+          "explanation": "Kwa kuwa tayari ameoga na kupiga mswaki, anahitaji pasi kunyoosha shati lililokunjamana na kitana kuchana nywele zake.",
+          "commonMisconception": "Kuchagua sabuni na taulo tena badala ya kutambua vifaa vinavyoshughulikia shati lililokunjamana na nywele."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-sci-germ",
+      "inventoryRecordId": "inv-grade-4-substrand-germination-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SCIENCE_TECHNOLOGY",
+      "learningArea": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "subStrandCode": "substrand-germination",
+      "subStrand": "Plant Germination & Conditions",
+      "learningOutcome": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "title": "Seed Germination and the Conditions Seeds Need to Sprout",
+      "introduction": "Have you ever wondered how a dry bean or maize grain turns into a green seedling after the long rains begin? That amazing change is called germination. In this lesson, you will investigate the conditions seeds need to sprout and observe how bean and maize seedlings grow.",
+      "explanation": "Germination is the process by which a dormant seed absorbs water, swells, and begins to grow into a young plant called a seedling. For germination to succeed, three essential conditions must be present: water (moisture), air (oxygen), and warmth (suitable temperature). Water softens the seed coat and activates stored food inside the seed. Oxygen from air helps the baby plant release energy to grow. Warmth speeds up the life processes inside the seed. Once the radicle (first root) pushes down and the plumule (first shoot) grows up into the light, fertile soil supplies minerals and holds the seedling upright.",
+      "workedExamples": [
+        {
+          "problem": "A Grade 4 pupil places dry bean seeds on dry cotton wool inside a classroom jar and waits one week. Why do the seeds fail to germinate?",
+          "steps": [
+            "Check the three key conditions for germination: water, air (oxygen), and warmth.",
+            "In the classroom jar, there is air and warmth, but the cotton wool is completely dry.",
+            "Without water, the seed coat cannot soften and the stored food cannot dissolve for the embryo to grow."
+          ],
+          "answer": "They lack water (moisture), which is required to soften the seed coat and start germination."
+        },
+        {
+          "problem": "Why do boiled maize seeds fail to germinate even when planted in moist, warm, well-aerated soil?",
+          "steps": [
+            "Boiling exposes the seed to extreme heat.",
+            "High heat kills the living embryo inside the seed.",
+            "Even with water, air, and warmth, a dead seed cannot germinate."
+          ],
+          "answer": "Boiling kills the living embryo inside the seed, so it can no longer grow."
+        }
+      ],
+      "kenyanContext": "Across Kenya's farming regions such as Rift Valley, Central, and Western counties, farmers prepare their shambas just before the March–May long rains or October–December short rains. They loosen the soil so air and rainwater can reach planted maize and bean seeds easily, and avoid waterlogging which blocks oxygen and causes seeds to rot.",
+      "guidedPractice": {
+        "title": "Four-Jar Bean Germination Investigation",
+        "instructions": "Set up four labelled tins with cotton wool and 5 bean seeds each: Tin A (moist, warm, open air), Tin B (dry, warm, open air), Tin C (moist, placed in a cold fridge), and Tin D (completely covered with cooled boiled water and a drop of oil). Observe and record changes after 5 days.",
+        "expectedOutcome": "Learners observe germination only in Tin A and conclude that water, warmth, and air are all necessary."
+      },
+      "independentPractice": {
+        "title": "Drawing a Sprouting Bean Seed",
+        "instructions": "Draw and label a germinating bean seed in your Science notebook showing the seed coat, cotyledon (food store), radicle (first root), and plumule (first shoot), and write one sentence explaining what each condition does.",
+        "expectedOutcome": "Learners accurately label the seed parts and describe the roles of water, air, and warmth."
+      },
+      "keyTakeaways": [
+        "Germination is the growth of a seed into a young plant (seedling).",
+        "Seeds need water, air (oxygen), and warmth to germinate.",
+        "During germination, the radicle (root) grows downward first, followed by the plumule (shoot) upward."
+      ],
+      "estimatedDurationMinutes": 40,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Science & Technology (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-germ-01",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-sci-germ-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "Which three conditions are essential for a healthy bean seed to germinate?",
+          "options": [
+            "Water, air, and warmth",
+            "Sunlight, fertilizer, and wind",
+            "Sand, darkness, and ice",
+            "Saltwater, plastic, and smoke"
+          ],
+          "correctAnswer": "Water, air, and warmth",
+          "explanation": "A healthy seed needs moisture (water), oxygen (air), and a suitable temperature (warmth) to begin germinating.",
+          "commonMisconception": "Thinking seeds need sunlight or fertilizer before the first green leaves even appear."
+        },
+        {
+          "id": "exp-g4-sci-germ-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "Which part of a germinating maize seed emerges first to anchor the seedling and absorb water?",
+          "options": [
+            "Radicle (first root)",
+            "Flower",
+            "Fruit pod",
+            "Pollen grain"
+          ],
+          "correctAnswer": "Radicle (first root)",
+          "explanation": "The radicle grows downward first into the soil to anchor the seedling and take in water.",
+          "commonMisconception": "Assuming leaves or flowers grow out of the seed before the root."
+        },
+        {
+          "id": "exp-g4-sci-germ-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "True or False: Dry bean seeds kept in a sealed tin without any water can still germinate if the room is warm.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "False",
+          "explanation": "False. Without water, the seed coat remains hard and stored food cannot be used, so the seed stays dormant.",
+          "commonMisconception": "Believing warmth alone can wake up a dry seed."
+        },
+        {
+          "id": "exp-g4-sci-germ-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "Complete the science term: The process by which a seed swells and grows into a young seedling is called ____.",
+          "correctAnswer": "germination",
+          "explanation": "Germination is the biological process where a seed begins growing into a seedling under water, air, and warmth.",
+          "commonMisconception": "Confusing germination with pollination or harvesting."
+        },
+        {
+          "id": "exp-g4-sci-germ-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "Name the part of a germinating bean seed that stores food for the baby plant before its green leaves open.",
+          "correctAnswer": "cotyledon",
+          "explanation": "The cotyledon (seed leaf) stores nutrients that feed the embryo until the green leaves can make food in sunlight.",
+          "commonMisconception": "Thinking the seed coat feeds the seedling instead of the cotyledon."
+        },
+        {
+          "id": "exp-g4-sci-germ-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "Match each germination requirement on the left with its specific role on the right.",
+          "matchingPairs": [
+            {
+              "left": "Water",
+              "right": "Softens the seed coat and dissolves stored food"
+            },
+            {
+              "left": "Air (oxygen)",
+              "right": "Helps the embryo release energy for growth"
+            },
+            {
+              "left": "Warmth",
+              "right": "Provides suitable temperature for life processes"
+            }
+          ],
+          "correctAnswer": "Water -> Softens the seed coat and dissolves stored food; Air (oxygen) -> Helps the embryo release energy for growth; Warmth -> Provides suitable temperature for life processes",
+          "explanation": "Water softens the coat, oxygen supports respiration for energy, and warmth allows enzymes inside the seed to work.",
+          "commonMisconception": "Thinking water only cools the seed down rather than activating food inside."
+        },
+        {
+          "id": "exp-g4-sci-germ-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "Mwangi placed wet cotton wool and bean seeds inside an airtight freezer kept below 0°C. After a week, none sprouted. Which condition was missing?",
+          "options": [
+            "Warmth",
+            "Water",
+            "Seed coat",
+            "Soil colour"
+          ],
+          "correctAnswer": "Warmth",
+          "explanation": "Freezer temperatures are too cold for germination processes to run; the seeds lacked warmth.",
+          "commonMisconception": "Blaming lack of water even though the cotton wool was wet."
+        },
+        {
+          "id": "exp-g4-sci-germ-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "Why do Kenyan farmers dig and loosen hard clay soil in their shambas before planting maize seeds?",
+          "options": [
+            "To allow air and rainwater to enter the soil easily around the seeds",
+            "To make sure sunlight reaches deep underground to touch every seed",
+            "To freeze the soil so insects cannot eat the maize",
+            "To prevent any moisture from touching the seed coat"
+          ],
+          "correctAnswer": "To allow air and rainwater to enter the soil easily around the seeds",
+          "explanation": "Loosened soil creates air spaces for oxygen and lets rainwater soak in rather than running off, giving seeds both air and water.",
+          "commonMisconception": "Thinking farmers dig soil mainly to shine sunlight directly onto buried seeds."
+        },
+        {
+          "id": "exp-g4-sci-germ-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "In a class experiment, Jar 1 has soaked bean seeds on damp tissue in a warm cupboard. Jar 2 has soaked bean seeds completely submerged under cooled boiled water topped with cooking oil. Which jar will germinate and why?",
+          "options": [
+            "Jar 1 will germinate because it has water, warmth, and air, while the oil layer blocks air in Jar 2.",
+            "Jar 2 will germinate faster because seeds need to be underwater to breathe.",
+            "Both jars will germinate equally because both have plenty of water.",
+            "Neither jar will germinate because Jar 1 is inside a dark cupboard."
+          ],
+          "correctAnswer": "Jar 1 will germinate because it has water, warmth, and air, while the oil layer blocks air in Jar 2.",
+          "explanation": "Jar 1 has moisture, warmth, and oxygen from the air. Boiling drove oxygen out of Jar 2's water and the oil blocks new air from entering.",
+          "commonMisconception": "Thinking seeds require light inside a cupboard to start germinating, or that submerged seeds get enough air."
+        },
+        {
+          "id": "exp-g4-sci-germ-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SCI-GERM-LO1",
+          "prompt": "During heavy rains in Kisumu, part of a farmer's low-lying field stayed flooded with standing water for 10 days after planting beans. Most seeds in the flooded corner rotted instead of sprouting. What best explains this outcome?",
+          "options": [
+            "Standing water filled all soil spaces and cut off the air (oxygen) the seeds needed to germinate.",
+            "Rainwater made the soil too bright for the bean roots to grow.",
+            "The bean seeds lacked water during the 10 days of flooding.",
+            "Warmth from the sun turned the bean seeds into stones."
+          ],
+          "correctAnswer": "Standing water filled all soil spaces and cut off the air (oxygen) the seeds needed to germinate.",
+          "explanation": "Waterlogged soil pushes out air pockets; without oxygen, germinating seeds suffocate and rot.",
+          "commonMisconception": "Assuming more water is always better for germinating seeds."
+        }
+      ]
+    },
+    {
+      "id": "exp-g4-soc-u1",
+      "inventoryRecordId": "inv-grade-4-substrand-g4-soc-u1-lo1",
+      "gradeId": "grade-4",
+      "learningAreaCode": "SOCIAL_STUDIES",
+      "learningArea": "Social Studies",
+      "strand": "Natural and Built Environments",
+      "subStrandCode": "substrand-g4-soc-u1",
+      "subStrand": "Cardinal Points & Maps of the County",
+      "learningOutcome": "Identify the 4 cardinal compass directions (North, South, East, West) and 4 intermediate points (NE, SE, SW, NW) using sun position and magnetic compasses.",
+      "title": "Compass Directions and Reading Maps of Our County",
+      "introduction": "Whether you are finding your way from your school gate to the county library or reading a map of Kenya's 47 counties, directions help us know exactly where places are located. In this lesson, you will learn the four cardinal points, the four intermediate points, how to tell direction using the sun and a compass, and the key parts of a map.",
+      "explanation": "A compass rose shows direction using four main cardinal points: North (N), South (S), East (E), and West (W). Between these four main directions lie four intermediate (intercardinal) points: North-East (NE) between North and East, South-East (SE) between South and East, South-West (SW) between South and West, and North-West (NW) between North and West. You can tell direction outdoors using the sun: the sun rises in the East and sets in the West. If you stand facing East in the morning, West is behind you, North is to your left, and South is to your right. A magnetic compass needle always points North. On a county map, always look for the five essential map elements: Title, Frame, Compass Rose, Key (Legend), and Scale.",
+      "workedExamples": [
+        {
+          "problem": "Amina faces the rising sun in the morning at her school parade ground in Meru. Which direction is behind her, to her left, and to her right?",
+          "steps": [
+            "The sun rises in the East, so Amina is facing East.",
+            "The opposite direction behind her is West.",
+            "When facing East, North is on your left hand.",
+            "South is on your right hand."
+          ],
+          "answer": "Behind her: West; To her left: North; To her right: South"
+        },
+        {
+          "problem": "On a county map, the hospital is halfway between South and West from the chief's camp. What intermediate direction is the hospital from the chief's camp?",
+          "steps": [
+            "Identify the two cardinal points involved: South and West.",
+            "Combine North/South first, then East/West to name the intermediate point.",
+            "Halfway between South and West is South-West (SW)."
+          ],
+          "answer": "South-West (SW)"
+        }
+      ],
+      "kenyanContext": "In Kenya, maps help us locate county headquarters, national parks, and neighboring counties—for instance, Mombasa lies in the South-East along the Indian Ocean, while Turkana is in the North-West. Pupils in county schools also draw sketch maps of their school and surrounding markets using a compass rose and map key.",
+      "guidedPractice": {
+        "title": "School Compound Compass Walk",
+        "instructions": "Go outside with your teacher in the morning. Point toward the rising sun (East), then stretch your arms out to point North (left), South (right), and turn to check West (behind). Next, point toward North-East and South-West.",
+        "expectedOutcome": "Learners correctly orient their bodies to all 4 cardinal points and 4 intermediate points using the sun."
+      },
+      "independentPractice": {
+        "title": "Drawing a County Sketch Map",
+        "instructions": "Draw a simple sketch map of your school and nearby road or river. Include all five map elements: a clear Title, a neat Frame, a Compass Rose showing N/S/E/W, a Key for symbols, and a Scale.",
+        "expectedOutcome": "Learners produce a clear sketch map containing all 5 standard map elements."
+      },
+      "keyTakeaways": [
+        "The four cardinal points are North, South, East, and West; the four intermediate points are NE, SE, SW, and NW.",
+        "The sun rises in the East and sets in the West, while a magnetic compass needle points North.",
+        "Every proper county map includes a Title, Frame, Compass Rose, Key (Legend), and Scale."
+      ],
+      "estimatedDurationMinutes": 35,
+      "difficulty": "CORE",
+      "provenance": {
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "sourceTitle": "Jifuno Legacy Backfill — GRADE-4 Social Studies (Awaiting KICD PDF Citation)",
+        "sourceUrlOrDocId": "REPO:data/cbe_database.json#lo-g4-soc-u1-1",
+        "licence": "JIFUNO-ORIGINAL",
+        "authorType": "curated_expansion_pipeline",
+        "generatedAt": "2026-11-29T07:55:00.000Z"
+      },
+      "practiceQuestions": [
+        {
+          "id": "exp-g4-soc-u1-q1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "Which four directions are the main cardinal points of a compass?",
+          "options": [
+            "North, South, East, West",
+            "Up, Down, Left, Right",
+            "North-East, North-West, Up, Down",
+            "East, Centre, Front, Back"
+          ],
+          "correctAnswer": "North, South, East, West",
+          "explanation": "North, South, East, and West are the four primary cardinal points on a compass.",
+          "commonMisconception": "Confusing body directions (left, right) with geographical cardinal compass points."
+        },
+        {
+          "id": "exp-g4-soc-u1-q2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "In which cardinal direction does the sun appear to rise every morning?",
+          "options": [
+            "East",
+            "West",
+            "North",
+            "South"
+          ],
+          "correctAnswer": "East",
+          "explanation": "Because the Earth rotates eastward, the sun appears to rise in the East each morning and set in the West.",
+          "commonMisconception": "Confusing sunrise (East) with sunset (West)."
+        },
+        {
+          "id": "exp-g4-soc-u1-q3",
+          "type": "TRUE_FALSE",
+          "difficulty": "FOUNDATION",
+          "marks": 1,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "True or False: The needle of a magnetic compass always points toward the North.",
+          "options": [
+            "True",
+            "False"
+          ],
+          "correctAnswer": "True",
+          "explanation": "True. The magnetized needle aligns with Earth's magnetic field and points North.",
+          "commonMisconception": "Thinking a compass needle always points toward the sun or toward East."
+        },
+        {
+          "id": "exp-g4-soc-u1-q4",
+          "type": "FILL_BLANK",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "Fill in the blank: The intermediate compass direction located halfway between North and East is called ____.",
+          "correctAnswer": "North-East",
+          "explanation": "Intermediate points combine North or South first with East or West, so halfway between North and East is North-East.",
+          "commonMisconception": "Writing 'East-North' instead of putting North or South first."
+        },
+        {
+          "id": "exp-g4-soc-u1-q5",
+          "type": "SHORT_ANSWER",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "Which element of a map explains the meaning of symbols, colours, and lines drawn on a county map?",
+          "correctAnswer": "Key",
+          "explanation": "The Key (or Legend) tells the map reader what each symbol, colour, or line represents (such as roads, rivers, or schools).",
+          "commonMisconception": "Confusing the map Key (symbols) with the map Scale (distance) or Title (map topic)."
+        },
+        {
+          "id": "exp-g4-soc-u1-q6",
+          "type": "MATCHING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "Match each intermediate compass abbreviation on the left with the two cardinal directions it lies between on the right.",
+          "matchingPairs": [
+            {
+              "left": "NE",
+              "right": "Between North and East"
+            },
+            {
+              "left": "SE",
+              "right": "Between South and East"
+            },
+            {
+              "left": "SW",
+              "right": "Between South and West"
+            }
+          ],
+          "correctAnswer": "NE -> Between North and East; SE -> Between South and East; SW -> Between South and West",
+          "explanation": "NE stands for North-East, SE for South-East, and SW for South-West.",
+          "commonMisconception": "Mixing up SE and SW when reading opposite sides of South."
+        },
+        {
+          "id": "exp-g4-soc-u1-q7",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CORE",
+          "marks": 2,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "Kamau stands facing North during a Geography lesson. If he turns 90 degrees to his right, which direction is he now facing?",
+          "options": [
+            "East",
+            "West",
+            "South",
+            "North-West"
+          ],
+          "correctAnswer": "East",
+          "explanation": "Moving clockwise from North by 90 degrees (to the right) brings you to East.",
+          "commonMisconception": "Turning left (counter-clockwise) to West instead of right to East."
+        },
+        {
+          "id": "exp-g4-soc-u1-q8",
+          "type": "APPLICATION_REASONING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "Fatuma is walking home at 6:00 p.m. and sees the setting sun directly in front of her. Which direction lies to her right hand?",
+          "options": [
+            "North",
+            "South",
+            "East",
+            "West"
+          ],
+          "correctAnswer": "North",
+          "explanation": "The sun sets in the West, so Fatuma is facing West. When facing West, East is behind you, South is to your left, and North is to your right.",
+          "commonMisconception": "Assuming North is always to the left regardless of which way a person is facing."
+        },
+        {
+          "id": "exp-g4-soc-u1-q9",
+          "type": "PROBLEM_SOLVING",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "On a sketch map of Nakuru County, the main bus stage is located halfway between North and West from the county library. Which direction must a pupil walk from the library to reach the bus stage?",
+          "options": [
+            "North-West (NW)",
+            "North-East (NE)",
+            "South-West (SW)",
+            "South-East (SE)"
+          ],
+          "correctAnswer": "North-West (NW)",
+          "explanation": "Halfway between North and West is the intermediate point North-West (NW).",
+          "commonMisconception": "Confusing North-West with North-East on the left versus right side of North."
+        },
+        {
+          "id": "exp-g4-soc-u1-q10",
+          "type": "SCENARIO",
+          "difficulty": "CHALLENGE",
+          "marks": 3,
+          "outcomeCode": "G4-SOC-U1-LO1",
+          "prompt": "Otieno drew a map of his county showing towns, rivers, and roads inside a border, with a Title at the top and a Compass Rose in the corner, but his classmate cannot tell what the blue triangles mean or how far apart two towns are. Which two map elements did Otieno forget?",
+          "options": [
+            "Key and Scale",
+            "Title and Frame",
+            "Compass Rose and Frame",
+            "North and South"
+          ],
+          "correctAnswer": "Key and Scale",
+          "explanation": "The Key explains what symbols like blue triangles represent, and the Scale shows how map distances correspond to real ground distances.",
+          "commonMisconception": "Thinking the Compass Rose shows distances or symbol meanings instead of directions."
+        }
+      ]
+    }
+  ]
+}
