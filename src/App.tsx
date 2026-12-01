@@ -401,7 +401,8 @@ export function App() {
   useEffect(() => {
     applyGradeTheme(selectedGradeId);
   }, [selectedGradeId]);
-  const [loading, setLoading] = useState(false);
+  // Starts true so no screen flashes before initApp has decided where to send the visitor
+  const [loading, setLoading] = useState(true);
 
   // Sound mute state
   const [isMuted, setIsMuted] = useState(false);
@@ -668,12 +669,13 @@ export function App() {
       if (isOtpResetInProgress()) {
         await cancelPasswordReset();
       }
-      const [gRes, session] = await Promise.all([
-        cbeApi.getGrades(),
-        isSupabaseConfigured() ? getSession() : Promise.resolve(null)
-      ]);
+      // Refresh grades in the background. DEFAULT_GRADES is already on screen, so a slow
+      // or sleeping server must never hold up startup.
+      void cbeApi.getGrades().then(gRes => {
+        if (gRes.grades?.length) setGrades(gRes.grades);
+      });
 
-      setGrades(gRes.grades);
+      const session = isSupabaseConfigured() ? await getSession() : null;
 
       // Password Recovery Session Guard (must run BEFORE role overrides or normal session redirect)
       if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
