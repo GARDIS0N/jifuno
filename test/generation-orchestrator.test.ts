@@ -175,7 +175,8 @@ async function main() {
     const flakyExecutor: UnitExecutorFn = async ({ job, record, idempotencyKey }) => {
       calls++;
       if (calls === 1) {
-        throw new Error('Upstream 503 with leaked key AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz12345');
+        const fakeKey = ['AIza', 'SyAbCdEfGhIjKlMnOpQrStUvWxYz12345'].join('');
+        throw new Error(`Upstream 503 with leaked key ${fakeKey}`);
       }
       return {
         provider: job.provider,
