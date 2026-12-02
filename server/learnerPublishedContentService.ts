@@ -333,6 +333,47 @@ export function normalizeNumericFriendly(val: unknown): string {
     .replace(/\b\d{1,3}(?: \d{3})+\b/g, (m) => m.replace(/ /g, ''));
 }
 
+function extractNumericWithDecorativeUnit(norm: string): { num: number; unit: string } | null {
+  // 1. Bare number (e.g. "48", "1500", "10.75")
+  const bare = norm.match(/^([+-]?\d+(?:\.\d+)?)$/);
+  if (bare) {
+    return { num: Number(bare[1]), unit: '' };
+  }
+  // 2. Leading Kenyan currency prefix + number (e.g. "kes 48", "ksh. 1500", "sh 48")
+  const curPrefix = norm.match(/^(?:kes|ksh\.?|kshs\.?|sh\.?|shs\.?)\s*([+-]?\d+(?:\.\d+)?)$/);
+  if (curPrefix) {
+    return { num: Number(curPrefix[1]), unit: 'CURRENCY' };
+  }
+  // 3. Number + trailing decorative unit/noun (e.g. "48 trees", "48 shillings", "28 desks", "12 mangoes")
+  const trailing = norm.match(/^([+-]?\d+(?:\.\d+)?)\s*([a-z°%²³]+(?:\s+[a-z]+)?)$/);
+  if (trailing) {
+    const rawUnit = trailing[2].trim();
+    const canonicalUnit = /^(?:kes|ksh\.?|kshs\.?|sh\.?|shs\.?|shillings?|kenya shillings?)$/.test(rawUnit)
+      ? 'CURRENCY'
+      : rawUnit;
+    return { num: Number(trailing[1]), unit: canonicalUnit };
+  }
+  return null;
+}
+
+export function isShortAnswerUnitTolerantMatch(submitted: unknown, canonicalCorrect: string): boolean {
+  const subNorm = normalizeNumericFriendly(submitted);
+  const canNorm = normalizeNumericFriendly(canonicalCorrect);
+  if (subNorm === canNorm) return true;
+
+  const subParsed = extractNumericWithDecorativeUnit(subNorm);
+  const canParsed = extractNumericWithDecorativeUnit(canNorm);
+  if (!subParsed || !canParsed) return false;
+  if (!Number.isFinite(subParsed.num) || !Number.isFinite(canParsed.num)) return false;
+  if (subParsed.num !== canParsed.num) return false;
+
+  // Accept if both units match (e.g. "KES 48" vs "Ksh 48"), OR if one side has no unit (decorative unit omitted/added)
+  if (subParsed.unit === canParsed.unit) return true;
+  if (subParsed.unit === '' || canParsed.unit === '') return true;
+  // Reject conflicting explicit units (e.g. "48 cm" vs "48 m", "48 apples" vs "48 trees")
+  return false;
+}
+
 function isMatchingAnswerCorrect(submitted: unknown, canonicalCorrect: string): boolean {
   const expectedPairs = parseMatchingPairsFromAnswer(canonicalCorrect);
   if (expectedPairs.length === 0) {
@@ -408,6 +449,15 @@ function isEmbeddedQuestionAnswerCorrect(
   }
   const canonical = normalizeNumericFriendly(pq.correctAnswer);
   if (normalizeNumericFriendly(selectedAnswer) === canonical) return true;
+
+  const isFreeText =
+    pq.type === 'SHORT_ANSWER' ||
+    pq.type === 'FILL_BLANK' ||
+    !Array.isArray(pq.options) ||
+    pq.options.length === 0;
+  if (isFreeText && isShortAnswerUnitTolerantMatch(selectedAnswer, pq.correctAnswer)) {
+    return true;
+  }
 
   // Support option index IDs like "opt-0" from embedded published-questions API
   if (typeof selectedAnswer === 'string' && Array.isArray(pq.options) && pq.options.length > 0) {

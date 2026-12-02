@@ -72,13 +72,15 @@ export interface Grade7MathHubProps {
   language?: 'en' | 'sw';
   isGuestMode?: boolean;
   onStudentUpdated?: (student: StudentProfile) => void;
+  onRequestSignUp?: () => void;
 }
 
 export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
   student,
   language = 'en',
   isGuestMode = false,
-  onStudentUpdated
+  onStudentUpdated,
+  onRequestSignUp
 }) => {
   const [lessons, setLessons] = useState<Grade7PublishedLesson[]>([]);
   const [progressMap, setProgressMap] = useState<Record<string, Grade7LessonProgress>>({});
@@ -94,9 +96,11 @@ export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
   const [matchingSelection, setMatchingSelection] = useState<Record<string, string>>({});
   const [checkingAnswer, setCheckingAnswer] = useState(false);
   const [currentFeedback, setCurrentFeedback] = useState<AnswerCheckResult | null>(null);
+  const [checkedResults, setCheckedResults] = useState<Record<string, AnswerCheckResult>>({});
   const [submittedAnswers, setSubmittedAnswers] = useState<Array<{ questionId: string; selectedAnswer: any }>>([]);
   const [completing, setCompleting] = useState(false);
   const [completionSummary, setCompletionSummary] = useState<CompletionSummary | null>(null);
+  const [isLocalGuestCompletion, setIsLocalGuestCompletion] = useState(false);
   const [playerError, setPlayerError] = useState<string | null>(null);
 
   const targetGradeId = student.gradeId || 'grade-7';
@@ -165,9 +169,12 @@ export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
     setPlayerStep('LEARN');
     setQuestionIndex(0);
     setSelectedOption(null);
+    setMatchingSelection({});
     setCurrentFeedback(null);
+    setCheckedResults({});
     setSubmittedAnswers([]);
     setCompletionSummary(null);
+    setIsLocalGuestCompletion(false);
     setPlayerError(null);
   };
 
@@ -185,8 +192,11 @@ export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
     }
     setQuestionIndex(0);
     setSelectedOption(null);
+    setMatchingSelection({});
     setCurrentFeedback(null);
+    setCheckedResults({});
     setSubmittedAnswers([]);
+    setIsLocalGuestCompletion(false);
     setPlayerError(null);
     setPlayerStep('PRACTICE');
   };
@@ -213,6 +223,7 @@ export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
     try {
       const result = await cbeApi.checkPublishedLessonAnswer(activeLesson.id, currentQ.id, answerPayload);
       setCurrentFeedback(result);
+      setCheckedResults(prev => ({ ...prev, [currentQ.id]: result }));
       setSubmittedAnswers(prev => [
         ...prev.filter(a => a.questionId !== currentQ.id),
         { questionId: currentQ.id, selectedAnswer: answerPayload }
@@ -226,13 +237,81 @@ export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
     }
   };
 
+  const buildLocalGuestSummary = (lesson: Grade7PublishedLesson): CompletionSummary => {
+    const questionResults: AnswerCheckResult[] = lesson.practiceQuestions.map(q => {
+      const existing = checkedResults[q.id];
+      if (existing) return existing;
+      return {
+        questionId: q.id,
+        isCorrect: false,
+        correctAnswer: '',
+        explanation: 'Sign up to save and review full lesson history.',
+        difficulty: q.difficulty || 'CORE'
+      };
+    });
+    const totalQuestions = questionResults.length;
+    const correctCount = questionResults.filter(r => r.isCorrect).length;
+    const scorePercentage =
+      totalQuestions === 0 ? 100 : Math.round((correctCount / totalQuestions) * 100);
+    const stars = scorePercentage >= 90 ? 3 : scorePercentage >= 60 ? 2 : scorePercentage > 0 ? 1 : 0;
+    const xpEarned = 10 + correctCount * 10;
+    return {
+      lessonId: lesson.id,
+      correctCount,
+      totalQuestions,
+      scorePercentage,
+      stars,
+      xpEarned,
+      questionResults
+    };
+  };
+
+  const applyLocalCompletion = (lesson: Grade7PublishedLesson) => {
+    const summary = buildLocalGuestSummary(lesson);
+    const now = new Date().toISOString();
+    setCompletionSummary(summary);
+    setIsLocalGuestCompletion(true);
+    setProgressMap(prev => ({
+      ...prev,
+      [lesson.id]: {
+        learnerId: student.id || 'guest',
+        lessonId: lesson.id,
+        gradeId: lesson.gradeId,
+        completed: true,
+        scorePercentage: summary.scorePercentage,
+        stars: summary.stars,
+        attemptsCount: (prev[lesson.id]?.attemptsCount || 0) + 1,
+        completedAt: now,
+        lastAttemptedAt: now
+      }
+    }));
+    setPlayerStep('COMPLETE');
+    sound.playCorrect();
+  };
+
   const handleFinishLesson = async (finalAnswers: Array<{ questionId: string; selectedAnswer: string }>) => {
     if (!activeLesson) return;
     setCompleting(true);
     setPlayerError(null);
+
+    const isDemoOrLocalLearner =
+      isGuestMode ||
+      !student.id ||
+      student.id.startsWith('demo-') ||
+      student.id.startsWith('guest-') ||
+      student.id.startsWith('local-') ||
+      student.id.startsWith('student-');
+
+    if (isDemoOrLocalLearner) {
+      applyLocalCompletion(activeLesson);
+      setCompleting(false);
+      return;
+    }
+
     try {
       const res = await cbeApi.completePublishedLesson(activeLesson.id, finalAnswers);
       setCompletionSummary(res.summary);
+      setIsLocalGuestCompletion(false);
       setProgressMap(prev => ({ ...prev, [activeLesson.id]: res.progress }));
       setPlayerStep('COMPLETE');
       sound.playCorrect();
@@ -248,7 +327,12 @@ export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
         });
       }
     } catch (err: any) {
-      setPlayerError(err?.message || 'Could not save your lesson completion. Please try again.');
+      const msg = String(err?.message || '');
+      if (/401|auth|unauthorized|sign in|login/i.test(msg)) {
+        applyLocalCompletion(activeLesson);
+      } else {
+        setPlayerError(msg || 'Could not save your lesson completion. Please try again.');
+      }
     } finally {
       setCompleting(false);
     }
@@ -578,13 +662,44 @@ export const Grade7MathHub: React.FC<Grade7MathHubProps> = ({
               ))}
             </div>
 
+            {isLocalGuestCompletion && (
+              <div
+                data-testid="guest-signup-cta"
+                className="max-w-xl mx-auto rounded-2xl border-2 border-primary/30 bg-primary/5 p-4 text-left space-y-2"
+              >
+                <div className="font-black text-sm text-foreground">
+                  {language === 'sw'
+                    ? 'Hifadhi matokeo yako kwa kufungua akaunti!'
+                    : 'Save your progress by signing up!'}
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {language === 'sw'
+                    ? 'Umekamilisha somo hili kama mgeni. Fungua akaunti ya bure ili kuhifadhi nyota zako, XP, na maendeleo ya masomo.'
+                    : 'You finished this lesson in guest mode. Create a free account to save your stars, XP, and progress across devices.'}
+                </p>
+                {onRequestSignUp && (
+                  <button
+                    type="button"
+                    data-testid="guest-signup-btn"
+                    onClick={() => {
+                      sound.playClick();
+                      onRequestSignUp();
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-primary text-white font-black text-xs cursor-pointer min-h-[40px]"
+                  >
+                    {language === 'sw' ? 'Jisajili Kuhifadhi Maendeleo' : 'Sign Up to Save Progress'}
+                  </button>
+                )}
+              </div>
+            )}
+
             <div className="pt-2">
               <button
                 type="button"
                 onClick={closeLesson}
                 className="px-6 py-3 rounded-2xl bg-cta text-on-cta font-black text-sm cursor-pointer min-h-[48px]"
               >
-                Back to Grade 7 Mathematics
+                Back to {gradeLabel} {activeLesson.learningArea}
               </button>
             </div>
           </div>

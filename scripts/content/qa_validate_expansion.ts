@@ -809,6 +809,48 @@ export interface BatchQualityGateResult {
   failures: string[];
 }
 
+export interface AnswerLengthGroupResult {
+  group: string;
+  textFourOptTotal: number;
+  numericFourOptSkipped: number;
+  longestCorrectCount: number;
+  longestCorrectPct: number | null;
+  shortestCorrectCount: number;
+  shortestCorrectPct: number | null;
+  lengthTieLongestCount: number;
+  lengthTieShortestCount: number;
+  lengthTieAnyCount: number;
+  lengthTieAnyPct: number | null;
+  passed: boolean;
+  failures: string[];
+}
+
+export interface CorpusAnswerLengthGate {
+  passed: boolean;
+  overall: AnswerLengthGroupResult;
+  byGrade: AnswerLengthGroupResult[];
+  bySubject: AnswerLengthGroupResult[];
+}
+
+export function isNumericOrMathOption(opt: string): boolean {
+  const s = opt.trim();
+  if (!s) return false;
+  // Pure Roman numerals (e.g. XCIV, DCCL)
+  if (/^[IVXLCDM]+$/.test(s)) return true;
+  // Strip leading currency (KES / Ksh) and/or a single trailing measurement/countable unit
+  const stripped = s
+    .replace(/^(?:KES|Ksh\.?|Kshs\.?|Sh\.?)\s+/i, '')
+    .replace(/\s+(?:cm²|cm³|m²|m³|km\/h|m\/s|a\.m\.|p\.m\.|°C|ha|km|cm|mm|dm|m|kg|g|ml|l|K|litres?|hours?|minutes?|seconds?|days?|weeks?|months?|years?|trees?|mangoes?|oranges?|bananas?|eggs?|desks?|books?|seedlings?|learners?|packets?|bottles?|pieces?|tiles?|jerrycans?|crates?|slices?|shillings?|notes?|coins?|pupils?|bags?|sacks?|metres?|kilometres?|centimetres?|grams?|kilograms?)$/i, '')
+    .trim();
+  // Pure number, decimal, thousands-grouped number, fraction, percentage, degree, time, or short math expression containing digits
+  if (/\d/.test(stripped) && /^[+-]?[\d,.\s/×÷+\-^²³√°%≤≥<>:=()a-zA-Z]{1,18}$/.test(stripped)) {
+    // Reject prose phrases that just happen to contain a digit (e.g. "Step 1: Add the ones")
+    const wordTokens = stripped.match(/[A-Za-z]{3,}/g) || [];
+    if (wordTokens.length === 0) return true;
+  }
+  return false;
+}
+
 export interface BatchQaSummary {
   generatedAt: string;
   verdict: 'PASS' | 'FAIL';
@@ -820,6 +862,7 @@ export interface BatchQaSummary {
   questionsPassed: number;
   mathOraclesChecked: number;
   mathOraclesPassed: number;
+  corpusAnswerLengthGate: CorpusAnswerLengthGate;
   batchResults: BatchQualityGateResult[];
   lessonResults: LessonQaResult[];
 }
@@ -897,6 +940,36 @@ export function validateExpansionBatches(
   let totalQuestionsPassed = 0;
   let totalMathChecked = 0;
   let totalMathPassed = 0;
+
+  type LengthAcc = {
+    textFourOptTotal: number;
+    numericFourOptSkipped: number;
+    longestCorrectCount: number;
+    shortestCorrectCount: number;
+    lengthTieLongestCount: number;
+    lengthTieShortestCount: number;
+    lengthTieAnyCount: number;
+  };
+  const emptyAcc = (): LengthAcc => ({
+    textFourOptTotal: 0,
+    numericFourOptSkipped: 0,
+    longestCorrectCount: 0,
+    shortestCorrectCount: 0,
+    lengthTieLongestCount: 0,
+    lengthTieShortestCount: 0,
+    lengthTieAnyCount: 0
+  });
+  const overallLengthAcc = emptyAcc();
+  const byGradeLengthAcc = new Map<string, LengthAcc>();
+  const bySubjectLengthAcc = new Map<string, LengthAcc>();
+  const getOrInit = (map: Map<string, LengthAcc>, key: string): LengthAcc => {
+    let acc = map.get(key);
+    if (!acc) {
+      acc = emptyAcc();
+      map.set(key, acc);
+    }
+    return acc;
+  };
 
   for (const batch of batches) {
     let tfTotal = 0;
@@ -1085,24 +1158,40 @@ export function validateExpansionBatches(
           const correctIdx = q.options.findIndex((o) => o === q.correctAnswer);
           if (correctIdx >= 0 && correctIdx <= 3) {
             positionCounts[correctIdx]++;
-            const correctLen = q.correctAnswer.trim().length;
-            const otherLens = q.options
-              .filter((_, idx) => idx !== correctIdx)
-              .map((o) => o.trim().length);
-            const maxOtherLen = Math.max(...otherLens);
-            const minOtherLen = Math.min(...otherLens);
-            if (correctLen > maxOtherLen) {
-              longestCorrectCount++;
-            } else if (correctLen === maxOtherLen) {
-              lengthTieLongestCount++;
-            }
-            if (correctLen < minOtherLen) {
-              shortestCorrectCount++;
-            } else if (correctLen === minOtherLen) {
-              lengthTieShortestCount++;
-            }
-            if (otherLens.some((l) => l === correctLen)) {
-              lengthTieAnyCount++;
+            const numericQuestion = q.options.every((o) => isNumericOrMathOption(o));
+            const gradeAcc = getOrInit(byGradeLengthAcc, lesson.gradeId);
+            const subjAcc = getOrInit(bySubjectLengthAcc, lesson.learningArea);
+            if (numericQuestion) {
+              overallLengthAcc.numericFourOptSkipped++;
+              gradeAcc.numericFourOptSkipped++;
+              subjAcc.numericFourOptSkipped++;
+            } else {
+              const correctLen = q.correctAnswer.trim().length;
+              const otherLens = q.options
+                .filter((_, idx) => idx !== correctIdx)
+                .map((o) => o.trim().length);
+              const maxOtherLen = Math.max(...otherLens);
+              const minOtherLen = Math.min(...otherLens);
+              const isLong = correctLen > maxOtherLen;
+              const isTieLong = correctLen === maxOtherLen;
+              const isShort = correctLen < minOtherLen;
+              const isTieShort = correctLen === minOtherLen;
+              const isTieAny = otherLens.some((l) => l === correctLen);
+
+              if (isLong) longestCorrectCount++;
+              else if (isTieLong) lengthTieLongestCount++;
+              if (isShort) shortestCorrectCount++;
+              else if (isTieShort) lengthTieShortestCount++;
+              if (isTieAny) lengthTieAnyCount++;
+
+              for (const acc of [overallLengthAcc, gradeAcc, subjAcc]) {
+                acc.textFourOptTotal++;
+                if (isLong) acc.longestCorrectCount++;
+                else if (isTieLong) acc.lengthTieLongestCount++;
+                if (isShort) acc.shortestCorrectCount++;
+                else if (isTieShort) acc.lengthTieShortestCount++;
+                if (isTieAny) acc.lengthTieAnyCount++;
+              }
             }
           }
         }
@@ -1150,26 +1239,8 @@ export function validateExpansionBatches(
 
     const longestCorrectPct =
       fourOptTotal > 0 ? Math.round((longestCorrectCount / fourOptTotal) * 1000) / 10 : null;
-    if (
-      fourOptTotal > 0 &&
-      (longestCorrectCount / fourOptTotal < 0.15 || longestCorrectCount / fourOptTotal > 0.35)
-    ) {
-      batchFailures.push(
-        `LONGEST_OPTION_BIAS: Correct option is uniquely longest in ${longestCorrectCount}/${fourOptTotal} (${longestCorrectPct}%) of 4-option questions (outside allowed 15%-35% range)`
-      );
-    }
-
     const shortestCorrectPct =
       fourOptTotal > 0 ? Math.round((shortestCorrectCount / fourOptTotal) * 1000) / 10 : null;
-    if (
-      fourOptTotal > 0 &&
-      (shortestCorrectCount / fourOptTotal < 0.15 || shortestCorrectCount / fourOptTotal > 0.35)
-    ) {
-      batchFailures.push(
-        `SHORTEST_OPTION_BIAS: Correct option is uniquely shortest in ${shortestCorrectCount}/${fourOptTotal} (${shortestCorrectPct}%) of 4-option questions (outside allowed 15%-35% range)`
-      );
-    }
-
     const lengthTieAnyPct =
       fourOptTotal > 0 ? Math.round((lengthTieAnyCount / fourOptTotal) * 1000) / 10 : null;
 
@@ -1215,6 +1286,58 @@ export function validateExpansionBatches(
     });
   }
 
+  const finalizeLengthGroup = (group: string, acc: LengthAcc): AnswerLengthGroupResult => {
+    const n = acc.textFourOptTotal;
+    const longestCorrectPct = n > 0 ? Math.round((acc.longestCorrectCount / n) * 1000) / 10 : null;
+    const shortestCorrectPct = n > 0 ? Math.round((acc.shortestCorrectCount / n) * 1000) / 10 : null;
+    const lengthTieAnyPct = n > 0 ? Math.round((acc.lengthTieAnyCount / n) * 1000) / 10 : null;
+    const failures: string[] = [];
+    if (n > 0) {
+      if (acc.longestCorrectCount / n < 0.15 || acc.longestCorrectCount / n > 0.35) {
+        failures.push(
+          `LONGEST_OPTION_BIAS: ${acc.longestCorrectCount}/${n} (${longestCorrectPct}%) outside 15%-35%`
+        );
+      }
+      if (acc.shortestCorrectCount / n < 0.15 || acc.shortestCorrectCount / n > 0.35) {
+        failures.push(
+          `SHORTEST_OPTION_BIAS: ${acc.shortestCorrectCount}/${n} (${shortestCorrectPct}%) outside 15%-35%`
+        );
+      }
+    }
+    return {
+      group,
+      textFourOptTotal: n,
+      numericFourOptSkipped: acc.numericFourOptSkipped,
+      longestCorrectCount: acc.longestCorrectCount,
+      longestCorrectPct,
+      shortestCorrectCount: acc.shortestCorrectCount,
+      shortestCorrectPct,
+      lengthTieLongestCount: acc.lengthTieLongestCount,
+      lengthTieShortestCount: acc.lengthTieShortestCount,
+      lengthTieAnyCount: acc.lengthTieAnyCount,
+      lengthTieAnyPct,
+      passed: failures.length === 0,
+      failures
+    };
+  };
+
+  const overallLength = finalizeLengthGroup('ALL_CORPUS', overallLengthAcc);
+  const byGradeLength = Array.from(byGradeLengthAcc.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([g, acc]) => finalizeLengthGroup(g, acc));
+  const bySubjectLength = Array.from(bySubjectLengthAcc.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([s, acc]) => finalizeLengthGroup(s, acc));
+  const corpusAnswerLengthGate: CorpusAnswerLengthGate = {
+    passed:
+      overallLength.passed &&
+      byGradeLength.every((r) => r.passed) &&
+      bySubjectLength.every((r) => r.passed),
+    overall: overallLength,
+    byGrade: byGradeLength,
+    bySubject: bySubjectLength
+  };
+
   const lessonsPassed = lessonResults.filter((r) => r.passed).length;
   const batchesPassed = batchResults.filter((r) => r.passed).length;
   return {
@@ -1222,7 +1345,8 @@ export function validateExpansionBatches(
     verdict:
       lessonsPassed === lessonResults.length &&
       totalQuestionsPassed === totalQuestions &&
-      batchesPassed === batchResults.length
+      batchesPassed === batchResults.length &&
+      corpusAnswerLengthGate.passed
         ? 'PASS'
         : 'FAIL',
     totalBatches: batches.length,
@@ -1233,6 +1357,7 @@ export function validateExpansionBatches(
     questionsPassed: totalQuestionsPassed,
     mathOraclesChecked: totalMathChecked,
     mathOraclesPassed: totalMathPassed,
+    corpusAnswerLengthGate,
     batchResults,
     lessonResults
   };

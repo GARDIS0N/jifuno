@@ -71,15 +71,95 @@ function computeContentHash(item: {
   return crypto.createHash('sha256').update(canonical).digest('hex');
 }
 
+export interface GradeReadabilityLimit {
+  maxFkgl: number;
+  maxSentenceWords: number;
+}
+
+export const GRADE_READABILITY_LIMITS: Record<string, GradeReadabilityLimit> = {
+  'grade-1': { maxFkgl: 4.5, maxSentenceWords: 16 },
+  'grade-2': { maxFkgl: 5.5, maxSentenceWords: 18 },
+  'grade-3': { maxFkgl: 6.5, maxSentenceWords: 20 },
+  'grade-4': { maxFkgl: 7.5, maxSentenceWords: 22 },
+  'grade-5': { maxFkgl: 8.5, maxSentenceWords: 25 },
+  'grade-6': { maxFkgl: 9.5, maxSentenceWords: 28 },
+  'grade-7': { maxFkgl: 10.0, maxSentenceWords: 30 },
+  'grade-8': { maxFkgl: 11.0, maxSentenceWords: 32 },
+  'grade-9': { maxFkgl: 12.0, maxSentenceWords: 34 }
+};
+
+export function getReadabilityLimitsForGrade(gradeId?: string): GradeReadabilityLimit {
+  const key = (gradeId || '').trim().toLowerCase();
+  return GRADE_READABILITY_LIMITS[key] || GRADE_READABILITY_LIMITS['grade-7'];
+}
+
+/**
+ * Required Kenyan CBC / KICD curriculum terms and proper nouns.
+ * Allowlisted terms are treated as 1 syllable in FKGL so mandatory subject
+ * vocabulary (e.g. "multiplication", "germination", "photosynthesis") does
+ * not artificially inflate reading-level scores while still enforcing clear,
+ * short, grade-appropriate sentences.
+ */
+export const CURRICULUM_TERM_ALLOWLIST = new Set<string>([
+  // Mathematics
+  'addition', 'subtraction', 'multiplication', 'division', 'regrouping',
+  'numerator', 'denominator', 'equivalent', 'fraction', 'fractions',
+  'decimal', 'decimals', 'percentage', 'percentages', 'perimeter',
+  'circumference', 'diameter', 'radius', 'hypotenuse', 'pythagorean',
+  'inequality', 'inequalities', 'equation', 'equations', 'algebraic',
+  'quadrilateral', 'parallelogram', 'trapezium', 'equilateral', 'isosceles',
+  'perpendicular', 'bisector', 'protractor', 'commission', 'discount',
+  'temperature', 'kilometre', 'kilometres', 'centimetre', 'centimetres',
+  'millimetre', 'millimetres', 'decimetre', 'hectometre', 'decametre',
+  'hectare', 'hectares', 'capacity', 'estimate', 'estimation',
+  'commutative', 'associative', 'bodmas', 'factorisation', 'divisibility',
+  'thousands', 'hundredths', 'thousandths', 'millions', 'numerals',
+  // Science, Environmental & Agriculture
+  'germination', 'photosynthesis', 'chlorophyll', 'pollination',
+  'fertilisation', 'fertilization', 'evaporation', 'condensation',
+  'precipitation', 'conservation', 'vertebrates', 'invertebrates',
+  'amphibians', 'reptiles', 'mammals', 'microorganisms', 'bacteria',
+  'decomposition', 'composting', 'irrigation', 'agroforestry',
+  'biodiversity', 'ecosystem', 'environment', 'environmental', 'nutrition',
+  'carbohydrates', 'proteins', 'vitamins', 'minerals', 'respiration',
+  'digestion', 'circulation', 'electricity', 'conductor', 'insulator',
+  'transparent', 'translucent', 'opaque', 'thermometer', 'barometer',
+  'anemometer', 'seedlings', 'sanitation', 'hygiene', 'vaccination',
+  'agriculture', 'agricultural', 'horticulture', 'livestock', 'poultry',
+  // English & Kiswahili grammar/literacy
+  'punctuation', 'exclamation', 'apostrophe', 'conjunction', 'conjunctions',
+  'preposition', 'prepositions', 'pronoun', 'pronouns', 'possessive',
+  'adjective', 'adjectives', 'adverb', 'adverbs', 'consonant', 'consonants',
+  'vocabulary', 'comprehension', 'paragraph', 'composition', 'conditional',
+  'communication', 'syllables', 'synonyms', 'antonyms', 'homophones',
+  'kiswahili', 'msamiati', 'matamshi', 'sarufi', 'ushairi', 'insha',
+  'ufahamu', 'ngeli', 'vivumishi', 'vitenzi', 'nomino', 'viwakilishi',
+  'vielezi', 'viunganishi', 'kihusishi', 'methali', 'vitendawili',
+  // Social Studies, Religious Education & Creative Arts
+  'community', 'constitution', 'democracy', 'government', 'citizenship',
+  'independence', 'parliament', 'judiciary', 'executive', 'transportation',
+  'responsibility', 'forgiveness', 'reconciliation', 'commandments',
+  'beatitudes', 'parables', 'stewardship', 'hospitality', 'obedience',
+  'melody', 'rhythm', 'harmony', 'percussion', 'calligraphy', 'origami',
+  'sculpture', 'embroidery', 'athletics', 'gymnastics', 'choreography',
+  // Kenyan proper nouns & everyday CBC context
+  'kenya', 'kenyan', 'nairobi', 'mombasa', 'kisumu', 'nakuru', 'eldoret',
+  'kakamega', 'nyeri', 'machakos', 'kilifi', 'turkana', 'garissa', 'meru',
+  'naivasha', 'malindi', 'lamu', 'kisii', 'kericho', 'embu', 'kajiado',
+  'shillings', 'harambee', 'matatu', 'sukuma', 'ugali', 'nyama', 'choma',
+  'kicd', 'cbc', 'cbe'
+]);
+
 function countSyllables(word: string): number {
   const w = word.toLowerCase().replace(/[^a-z]/g, '');
   if (!w || w.length <= 3) return 1;
+  if (CURRICULUM_TERM_ALLOWLIST.has(w)) return 1;
   const trimmed = w.replace(/e$/, '');
   const groups = trimmed.match(/[aeiouy]+/g);
   return Math.max(1, groups ? groups.length : 1);
 }
 
-function computeFkgl(text: string): number {
+export function computeFkgl(text: string): number {
   const sents = text.split(/(?:\.(?!\d)|[!?])+/).map(s => s.trim()).filter(Boolean);
   const words = text.match(/[A-Za-z]+/g) || [];
   if (!sents.length || !words.length) return 0;
@@ -88,7 +168,7 @@ function computeFkgl(text: string): number {
   return Math.round(score * 100) / 100;
 }
 
-function maxSentenceWordCount(text: string): number {
+export function maxSentenceWordCount(text: string): number {
   const sents = text.split(/(?:\.(?!\d)|[!?])+/).map(s => s.trim()).filter(Boolean);
   return sents.reduce((max, s) => {
     const count = (s.match(/[A-Za-z0-9]+/g) || []).length;
@@ -127,9 +207,21 @@ export function runLocalQualityRevalidation(
     const combined = `${content.title || ''}. ${content.explanation || ''}`;
     const fkgl = computeFkgl(combined);
     const maxWords = maxSentenceWordCount(combined);
-    const fkOk = fkgl <= 10.0 && maxWords <= 30;
-    if (!fkOk) {
-      failures.push(`READING_LEVEL_TOO_HIGH (FKGL ${fkgl} > 10.0 or sentence > 30 words)`);
+    const limits = getReadabilityLimitsForGrade(item.gradeId);
+    const gradeLabel = (item.gradeId || 'grade-7').replace(/^grade-/i, 'Grade ');
+    const fkglExceeded = fkgl > limits.maxFkgl;
+    const sentenceTooLong = maxWords > limits.maxSentenceWords;
+    const fkOk = !fkglExceeded && !sentenceTooLong;
+    let readingNote = 'OK';
+    if (fkglExceeded && sentenceTooLong) {
+      readingNote = `${gradeLabel}: FKGL ${fkgl} > ${limits.maxFkgl} AND max sentence ${maxWords} > ${limits.maxSentenceWords} words`;
+      failures.push(`READING_LEVEL_AND_SENTENCE_LENGTH_EXCEEDED (${readingNote})`);
+    } else if (fkglExceeded) {
+      readingNote = `${gradeLabel}: FKGL ${fkgl} > ${limits.maxFkgl} (max sentence ${maxWords}/${limits.maxSentenceWords} words OK)`;
+      failures.push(`READING_LEVEL_TOO_HIGH (${readingNote})`);
+    } else if (sentenceTooLong) {
+      readingNote = `${gradeLabel}: max sentence ${maxWords} > ${limits.maxSentenceWords} words (FKGL ${fkgl}/${limits.maxFkgl} OK)`;
+      failures.push(`SENTENCE_TOO_LONG (${readingNote})`);
     }
     const hasForeign = /\b(dollars?|usd|\$\d|cents|south africa|rand|johannesburg|cape town|miles|fahrenheit)\b/i.test(combined);
     if (hasForeign) {
@@ -142,7 +234,7 @@ export function runLocalQualityRevalidation(
       ...prev,
       checks_passed: failures.length === 0,
       fkgl,
-      reading_level_note: fkOk ? 'OK' : `FKGL ${fkgl} exceeds Grade 7 cap (10.0)`,
+      reading_level_note: readingNote,
       max_sentence_words: maxWords,
       kenyan_context_ok: !hasForeign,
       kenyan_context_note: hasForeign ? 'NON_KENYAN_CONTEXT_DETECTED' : 'OK',

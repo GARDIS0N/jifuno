@@ -267,6 +267,7 @@ export const StudentDashboard: React.FC<Props> = ({
                   language={language}
                   isGuestMode={isGuestMode}
                   onStudentUpdated={onStudentUpdated}
+                  onRequestSignUp={onOpenAuthModal || onOpenLogin}
                 />
                 <GradeLearningAreasHub
                   gradeId={student.gradeId}
