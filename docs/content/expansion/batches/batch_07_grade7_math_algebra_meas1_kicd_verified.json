@@ -180,9 +180,9 @@
           "oracleKey": "exp-g7-math-2-2-q7",
           "prompt": "Chebet buys 4 litres of fresh milk at the same price per litre and a loaf of bread costing KES 100. If she spends KES 340 altogether, what is the cost of 1 litre of milk?",
           "options": [
-            "KES 60",
             "KES 85",
             "KES 110",
+            "KES 60",
             "KES 240"
           ],
           "correctAnswer": "KES 60",
@@ -199,9 +199,9 @@
           "prompt": "When a mystery number n is doubled and then reduced by 6, the result is 24. Form a linear equation and determine the mystery number.",
           "options": [
             "9",
-            "15",
             "18",
-            "30"
+            "30",
+            "15"
           ],
           "correctAnswer": "15",
           "explanation": "Translating the sentence gives 2n - 6 = 24. Adding 6 to both sides produces 2n = 30, and dividing by 2 gives n = 15.",
@@ -216,8 +216,8 @@
           "oracleKey": "exp-g7-math-2-2-q9",
           "prompt": "A rectangular noticeboard has a width of 5 cm and a total perimeter of 38 cm. Using the perimeter equation 2(l + 5) = 38, find its length l.",
           "options": [
-            "14 cm",
             "16 cm",
+            "14 cm",
             "19 cm",
             "28 cm"
           ],
@@ -234,9 +234,9 @@
           "oracleKey": "exp-g7-math-2-2-q10",
           "prompt": "Kamau enters a market in Eldoret with a KES 500 note. He purchases 6 kilograms of beans at an equal price per kilogram, pays KES 80 for delivery, and has no change left. What was the price per kilogram of beans?",
           "options": [
-            "KES 70",
             "KES 83",
             "KES 96",
+            "KES 70",
             "KES 420"
           ],
           "correctAnswer": "KES 70",
@@ -317,8 +317,8 @@
           "options": [
             "<",
             ">",
-            "≤",
-            "≥"
+            "≥",
+            "≤"
           ],
           "correctAnswer": "≤",
           "explanation": "A maximum speed of 80 km/h means a vehicle may travel at 80 km/h or slower, which is represented by 'less than or equal to' (≤).",
@@ -418,8 +418,8 @@
           "prompt": "A student has KES 450 to buy exercise notebooks costing KES 70 each. Using the inequality 70n ≤ 450, what is the maximum whole number of notebooks she can buy?",
           "options": [
             "5",
-            "6",
             "7",
+            "6",
             "8"
           ],
           "correctAnswer": "6",
@@ -436,9 +436,9 @@
           "prompt": "Find the solution set of the two-step inequality 2x - 5 ≥ 19.",
           "options": [
             "x ≥ 7",
-            "x ≥ 12",
             "x ≤ 12",
-            "x > 12"
+            "x > 12",
+            "x ≥ 12"
           ],
           "correctAnswer": "x ≥ 12",
           "explanation": "Add 5 to both sides to get 2x ≥ 24, then divide both sides by 2 to obtain x ≥ 12.",
@@ -453,8 +453,8 @@
           "oracleKey": "exp-g7-math-2-3-q9",
           "prompt": "Which list shows every integer x that satisfies the compound inequality 1 < x < 5?",
           "options": [
-            "1, 2, 3, 4, 5",
             "2, 3, 4",
+            "1, 2, 3, 4, 5",
             "1, 2, 3, 4",
             "2, 3, 4, 5"
           ],
@@ -552,9 +552,9 @@
           "oracleKey": "exp-g7-math-3-1-q1",
           "prompt": "In a right-angled triangle, what is the mathematical name given to the longest side, which always lies opposite the 90° angle?",
           "options": [
-            "Hypotenuse",
             "Base",
             "Altitude",
+            "Hypotenuse",
             "Perimeter"
           ],
           "correctAnswer": "Hypotenuse",
@@ -570,10 +570,10 @@
           "oracleKey": "exp-g7-math-3-1-q2",
           "prompt": "A right-angled set square has two shorter sides measuring 3 cm and 4 cm. What is the length of its hypotenuse?",
           "options": [
-            "5 cm",
             "7 cm",
             "12 cm",
-            "25 cm"
+            "25 cm",
+            "5 cm"
           ],
           "correctAnswer": "5 cm",
           "explanation": "Using c² = 3² + 4² = 9 + 16 = 25, taking the square root gives c = √25 = 5 cm.",
@@ -690,10 +690,10 @@
           "oracleKey": "exp-g7-math-3-1-q9",
           "prompt": "A cyclist rides 9 km due east from a shopping centre and then turns 90° to ride 12 km due north. What is the direct straight-line distance from the shopping centre to her final stop?",
           "options": [
-            "15 km",
             "21 km",
             "18 km",
-            "10.5 km"
+            "10.5 km",
+            "15 km"
           ],
           "correctAnswer": "15 km",
           "explanation": "East and north meet at a right angle, so the direct path is the hypotenuse: √(9² + 12²) = √(81 + 144) = √225 = 15 km.",
@@ -708,8 +708,8 @@
           "oracleKey": "exp-g7-math-3-1-q10",
           "prompt": "To steady a vertical flagpole at a school in Nyeri, a technician anchors a 10 m steel guy wire to a peg 6 m from the base of the pole on flat ground. At what height above the ground is the wire attached to the pole?",
           "options": [
-            "4 m",
             "8 m",
+            "4 m",
             "12 m",
             "16 m"
           ],
@@ -807,9 +807,9 @@
           "oracleKey": "exp-g7-math-3-2-q2",
           "prompt": "A school footpath is 2.4 decametres (2.4 Dm) long. What is its length in metres?",
           "options": [
-            "24 m",
             "240 m",
             "0.24 m",
+            "24 m",
             "2,400 m"
           ],
           "correctAnswer": "24 m",
@@ -891,8 +891,8 @@
           "oracleKey": "exp-g7-math-3-2-q7",
           "prompt": "A circular water-bucket lid has a diameter of 28 cm. Taking π = 22/7, what is the circumference around its outer rim?",
           "options": [
-            "44 cm",
             "88 cm",
+            "44 cm",
             "176 cm",
             "616 cm"
           ],
@@ -910,8 +910,8 @@
           "prompt": "A farmer in Kitale plans to fence a rectangular shamba measuring 25 m by 15 m using 3 strands of barbed wire all around. How many metres of wire are needed in total?",
           "options": [
             "80 m",
-            "120 m",
             "240 m",
+            "120 m",
             "375 m"
           ],
           "correctAnswer": "240 m",
@@ -928,8 +928,8 @@
           "prompt": "A metal protractor is shaped as a closed semicircle with a straight diameter of 14 cm. Taking π = 22/7, find the total perimeter of the protractor.",
           "options": [
             "22 cm",
-            "36 cm",
             "44 cm",
+            "36 cm",
             "58 cm"
           ],
           "correctAnswer": "36 cm",
@@ -947,8 +947,8 @@
           "options": [
             "KES 7,500",
             "KES 12,000",
-            "KES 15,000",
-            "KES 30,000"
+            "KES 30,000",
+            "KES 15,000"
           ],
           "correctAnswer": "KES 15,000",
           "explanation": "Perimeter = 2(30 + 20) = 100 m. Multiplying 100 m by KES 150/m gives KES 15,000.",

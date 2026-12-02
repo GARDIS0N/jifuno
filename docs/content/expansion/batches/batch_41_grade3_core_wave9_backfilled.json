@@ -318,10 +318,10 @@
           "outcomeCode": "lo-g3-eng-u9-01",
           "prompt": "Which punctuation mark should end the asking sentence: 'Where did Otieno put the ball'",
           "options": [
-            "Question mark (?)",
             "Comma (,)",
             "Full stop (.)",
-            "Colon (:)"
+            "Exclamation mark (!)",
+            "Question mark (?)"
           ],
           "correctAnswer": "Question mark (?)",
           "explanation": "'Where did Otieno put the ball?' asks a question, so it must end with a question mark.",
@@ -333,13 +333,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-eng-u9-01",
-          "prompt": "True or False: The pronoun 'I' is always written as a capital letter even when it appears in the middle of a sentence.",
+          "prompt": "True or False: The pronoun 'I' is written as a small letter when it appears in the middle of a sentence.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Whenever you write the word 'I' to mean yourself, it is always capitalized.",
+          "correctAnswer": "False",
+          "explanation": "False. The word 'I' is always written as a capital letter wherever it appears.",
           "commonMisconception": "Writing a small letter 'i' when it is not the first word of the sentence."
         },
         {
@@ -397,8 +397,8 @@
           "outcomeCode": "lo-g3-eng-u9-01",
           "prompt": "Which sentence uses commas correctly in a list of items?",
           "options": [
-            "Fatuma packed pens, books, and rulers.",
             "Fatuma, packed pens books and rulers.",
+            "Fatuma packed pens, books, and rulers.",
             "Fatuma packed, pens books and, rulers.",
             "Fatuma packed pens books and rulers,"
           ],
@@ -414,12 +414,12 @@
           "outcomeCode": "lo-g3-eng-u9-01",
           "prompt": "Why does the sentence 'kenya is in east africa' need capital letters for Kenya and East Africa?",
           "options": [
-            "They are proper nouns naming a country and a region.",
+            "They are proper nouns for a country and a region.",
             "Every noun in a short sentence must be capitalized.",
             "Only words at the end of a sentence need capitals.",
             "Short words with five letters always use capitals."
           ],
-          "correctAnswer": "They are proper nouns naming a country and a region.",
+          "correctAnswer": "They are proper nouns for a country and a region.",
           "explanation": "Specific names of countries, towns, and regions are proper nouns, so Kenya and East Africa must start with capital letters.",
           "commonMisconception": "Thinking only names of people are proper nouns."
         },
@@ -431,10 +431,10 @@
           "outcomeCode": "lo-g3-eng-u9-01",
           "prompt": "Choose the sentence that has ZERO capitalization or punctuation errors:",
           "options": [
-            "On Tuesday, Wanjiku and I walked to Kisumu Market.",
             "on tuesday, Wanjiku and i walked to the market",
             "Did Wanjiku and Otieno walk to kisumu on Tuesday.",
-            "Last tuesday, Wanjiku and I bought fruit in kisumu?"
+            "Last tuesday, Wanjiku and I bought fruit in kisumu?",
+            "On Tuesday, Wanjiku and I walked to Kisumu Market."
           ],
           "correctAnswer": "On Tuesday, Wanjiku and I walked to Kisumu Market.",
           "explanation": "It starts with a capital O, capitalizes Tuesday, Wanjiku, I, and Kisumu Market, and ends with a full stop.",
@@ -448,9 +448,9 @@
           "outcomeCode": "lo-g3-eng-u9-01",
           "prompt": "Kamau wants to write a thank-you note to his teacher in December asking if she liked his drawing. Which sentence is written correctly?",
           "options": [
-            "Dear Teacher, did you like the picture I drew in December?",
             "dear Teacher, did you enjoy the picture i made in december.",
             "Dear Teacher, have you seen the drawing i finished in december?",
+            "Dear Teacher, did you like the picture I drew in December?",
             "Dear Teacher, did you like the colorful card I painted in December."
           ],
           "correctAnswer": "Dear Teacher, did you like the picture I drew in December?",
@@ -527,10 +527,10 @@
           "outcomeCode": "lo-g3-kisw-u8-01",
           "prompt": "Chagua kinyume sahihi cha kitenzi 'simama':",
           "options": [
-            "keti",
             "kimbia",
             "ruka",
-            "imba"
+            "imba",
+            "keti"
           ],
           "correctAnswer": "keti",
           "explanation": "Kusimama ni kuwa wima kwa miguu, na kinyume chake ni kuketi chini.",
@@ -623,8 +623,8 @@
           "outcomeCode": "lo-g3-kisw-u8-01",
           "prompt": "Katika mstari wa gwaride, Otieno amesimama mbele ya Kamau. Kamau amesimama wapi ukilinganisha na Otieno?",
           "options": [
-            "nyuma ya Otieno",
             "juu ya Otieno",
+            "nyuma ya Otieno",
             "ndani ya Otieno",
             "chini ya Otieno"
           ],
@@ -640,12 +640,12 @@
           "outcomeCode": "lo-g3-kisw-u8-01",
           "prompt": "Kwa nini tunasema sentensi 'Mti mrefu uko chini ya ndege wanaoruka angani' ni sahihi?",
           "options": [
-            "Anga iko juu kuliko kilele cha mti, kwa hivyo mti uko chini ya ndege.",
             "Ndege hawawezi kuruka juu ya miti mirefu.",
             "Kihusishi 'chini ya' humaanisha kitu kimepanda juu sana.",
-            "Neno 'mrefu' lina maana sawa na 'fupi' katika Kiswahili."
+            "Neno 'mrefu' lina maana sawa na 'fupi' katika Kiswahili.",
+            "Anga iko juu ya kilele, hivyo mti uko chini ya ndege."
           ],
-          "correctAnswer": "Anga iko juu kuliko kilele cha mti, kwa hivyo mti uko chini ya ndege.",
+          "correctAnswer": "Anga iko juu ya kilele, hivyo mti uko chini ya ndege.",
           "explanation": "Ndege wako juu angani, hivyo mti ulio ardhini uko chini yao.",
           "commonMisconception": "Kudhani kitu kirefu hakiwezi kuwa chini ya kitu kingine kilicho angani."
         },
@@ -674,9 +674,9 @@
           "outcomeCode": "lo-g3-kisw-u8-01",
           "prompt": "Fatuma anatafuta kiatu chake kilichofichwa karibu na kitanda upande wa ukuta wa kushoto. Atamwambiaje mama yake mahali kiatu kilipo?",
           "options": [
-            "Mama, kiatu changu kiko kando ya kitanda.",
             "Mama, kiatu changu kiko juu ya dari.",
             "Mama, kiatu changu kiko ndani ya sufuria.",
+            "Mama, kiatu changu kiko kando ya kitanda.",
             "Mama, kiatu changu kiko juu ya mti."
           ],
           "correctAnswer": "Mama, kiatu changu kiko kando ya kitanda.",
@@ -770,10 +770,10 @@
           "outcomeCode": "lo-g3-env-u9-01",
           "prompt": "Which transport vehicles commonly carry people and farm goods along Kenyan roads?",
           "options": [
-            "Matatus and boda bodas",
             "Fishing canoes only",
             "Wheelbarrows on highways",
-            "Tractor ploughs only"
+            "Tractor ploughs only",
+            "Matatus and boda bodas"
           ],
           "correctAnswer": "Matatus and boda bodas",
           "explanation": "Matatus (public minibuses) and boda bodas (motorcycle taxis) are common road transport services in Kenya.",
@@ -785,13 +785,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u9-01",
-          "prompt": "True or False: Keeping dairy cows for fresh milk is an important economic activity in many Kenyan communities.",
+          "prompt": "True or False: Only growing food crops counts as farming, while keeping dairy cows does not earn income.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Dairy farmers care for cows and sell fresh milk to families and shops for income.",
+          "correctAnswer": "False",
+          "explanation": "False. Keeping dairy cows for milk is an important farming activity that earns income.",
           "commonMisconception": "Thinking only growing crops counts as farming."
         },
         {
@@ -849,12 +849,12 @@
           "outcomeCode": "lo-g3-env-u9-01",
           "prompt": "Fatuma lives in Kisumu near Lake Victoria where many families earn money from water resources. Which job is most common there?",
           "options": [
-            "Fishing and selling fish",
             "Skiing on mountain snow",
+            "Fishing in the lake",
             "Mining deep ocean oil",
             "Building airplanes"
           ],
-          "correctAnswer": "Fishing and selling fish",
+          "correctAnswer": "Fishing in the lake",
           "explanation": "Communities near Lake Victoria rely heavily on fishing tilapia and omena for food and income.",
           "commonMisconception": "Forgetting that local geography shapes the economic activities in a community."
         },
@@ -866,12 +866,12 @@
           "outcomeCode": "lo-g3-env-u9-01",
           "prompt": "Why do people in a community depend on each other's different economic activities?",
           "options": [
-            "No single family makes every item they need, so trading helps everyone.",
             "Everyone in a town must do the exact same job every day.",
             "Farmers do not need transport to reach town markets.",
+            "Families trade because none can make every item alone.",
             "Craftspeople never buy food from market stalls."
           ],
-          "correctAnswer": "No single family makes every item they need, so trading helps everyone.",
+          "correctAnswer": "Families trade because none can make every item alone.",
           "explanation": "Farmers grow food, drivers carry it to markets, and craftspeople make tools, so everyone benefits by trading.",
           "commonMisconception": "Thinking one worker or family produces everything they use without needing others."
         },
@@ -883,12 +883,12 @@
           "outcomeCode": "lo-g3-env-u9-01",
           "prompt": "Kipchoge gets KES 200 for helping tidy his aunt's garden. He buys a warm sweater he needs for KES 150 and keeps KES 50 safely. What good habit is he showing?",
           "options": [
-            "Prioritizing needs and saving money",
+            "Putting needs first and saving",
             "Spending all his money on wants",
             "Wasting money on broken toys",
             "Refusing to work in the community"
           ],
-          "correctAnswer": "Prioritizing needs and saving money",
+          "correctAnswer": "Putting needs first and saving",
           "explanation": "He bought a warm sweater (a need) first and saved KES 50 for future use.",
           "commonMisconception": "Thinking saving only happens when someone has thousands of shillings."
         },
@@ -900,12 +900,12 @@
           "outcomeCode": "lo-g3-env-u9-01",
           "prompt": "At an open-air market in Nakuru, you see a trader selling fresh carrots at a fair price and keeping the stall clean. How should customers treat this trader?",
           "options": [
-            "Speak politely, pay the exact money, and respect their honest work.",
             "Pick up the carrots and run away without paying.",
             "Throw rubbish around the clean market stall.",
-            "Laugh at the trader for selling vegetables."
+            "Laugh at the trader for selling vegetables.",
+            "Be polite, pay fairly, and respect their work."
           ],
-          "correctAnswer": "Speak politely, pay the exact money, and respect their honest work.",
+          "correctAnswer": "Be polite, pay fairly, and respect their work.",
           "explanation": "Every honest job deserves respect, fair payment, and clean surroundings.",
           "commonMisconception": "Looking down on manual or market jobs instead of appreciating the dignity of labor."
         }
@@ -979,8 +979,8 @@
           "outcomeCode": "lo-g3-cr-u7-01",
           "prompt": "Which of the following is a locomotor movement that travels across the school field?",
           "options": [
-            "Skipping",
             "Standing still",
+            "Skipping",
             "Sitting on a mat",
             "Twisting in one spot"
           ],
@@ -1011,13 +1011,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-cr-u7-01",
-          "prompt": "True or False: Keeping your eyes ahead and leaving space around yourself helps prevent collisions during games.",
+          "prompt": "True or False: Looking down at your feet while running fast helps you avoid bumping into classmates.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Watching open space around you lets you turn or stop safely before bumping into a friend.",
+          "correctAnswer": "False",
+          "explanation": "False. Looking ahead and leaving space around you helps prevent collisions during games.",
           "commonMisconception": "Looking down at your feet while running fast in a crowded game."
         },
         {
@@ -1075,9 +1075,9 @@
           "outcomeCode": "lo-g3-cr-u7-01",
           "prompt": "Wanjiku puts her hands and feet on the grass with her tummy facing upward and walks sideways like a sea creature. Which animal walk is she doing?",
           "options": [
-            "Crab walk",
             "Frog jump",
             "Horse gallop",
+            "Crab walk",
             "Stork balance"
           ],
           "correctAnswer": "Crab walk",
@@ -1092,12 +1092,12 @@
           "outcomeCode": "lo-g3-cr-u7-01",
           "prompt": "Why does a coach ask pupils to stretch gently after a fast game of running and dodging?",
           "options": [
-            "Gentle stretching cools down muscles and keeps joints flexible.",
             "Stretching makes pupils run even faster in the classroom.",
             "Stretching replaces drinking clean water after play.",
-            "Gentle stretching stops the heart from beating."
+            "Gentle stretching stops the heart from beating.",
+            "It cools muscles down and keeps joints flexible."
           ],
-          "correctAnswer": "Gentle stretching cools down muscles and keeps joints flexible.",
+          "correctAnswer": "It cools muscles down and keeps joints flexible.",
           "explanation": "Non-locomotor stretching after vigorous play helps muscles relax safely and improves flexibility.",
           "commonMisconception": "Thinking stretching is only for before a game and never needed after running."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "lo-g3-cr-u7-01",
           "prompt": "Your class is galloping in a circle on a wet morning field in Eldoret, and two pupils nearly bump into each other. What is the safest way to fix the activity?",
           "options": [
-            "Spread out wider, travel in one direction, and watch the open space ahead.",
             "Tell everyone to close their eyes and gallop faster.",
+            "Spread out, move one way, and watch the space ahead.",
             "Push nearby classmates out of the circle.",
             "Run across the middle of the circle without looking."
           ],
-          "correctAnswer": "Spread out wider, travel in one direction, and watch the open space ahead.",
+          "correctAnswer": "Spread out, move one way, and watch the space ahead.",
           "explanation": "Creating personal space, moving in the same flow, and looking ahead prevent collisions and slips.",
           "commonMisconception": "Speeding up or crowding closer together when space gets tight."
         }

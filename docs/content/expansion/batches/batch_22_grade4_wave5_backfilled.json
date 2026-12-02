@@ -75,9 +75,9 @@
           "outcomeCode": "G4-MATH-U2-LO1",
           "prompt": "Calculate the sum of 2,435 and 1,342 without regrouping.",
           "options": [
-            "3,777",
-            "3,767",
             "3,677",
+            "3,767",
+            "3,777",
             "4,777"
           ],
           "correctAnswer": "3,777",
@@ -171,10 +171,10 @@
           "outcomeCode": "G4-MATH-U2-LO1",
           "prompt": "During a tree-planting campaign in Nyeri, learners planted 3,640 cypress seedlings in April and 2,890 grevillea seedlings in May. How many seedlings did they plant altogether?",
           "options": [
-            "6,530 seedlings",
+            "6,540 seedlings",
             "6,430 seedlings",
             "5,530 seedlings",
-            "6,540 seedlings"
+            "6,530 seedlings"
           ],
           "correctAnswer": "6,530 seedlings",
           "explanation": "3,640 + 2,890: Ones = 0; Tens = 4 + 9 = 13 (write 3, carry 1); Hundreds = 6 + 8 + 1 = 15 (write 5, carry 1); Thousands = 3 + 2 + 1 = 6, giving 6,530 seedlings.",
@@ -188,8 +188,8 @@
           "outcomeCode": "G4-MATH-U2-LO1",
           "prompt": "A Grade 4 class in Kisumu raised KES 1,850 in week one, KES 2,450 in week two, and KES 1,700 in week three for a science corner. How much did the class raise altogether?",
           "options": [
-            "KES 6,000",
             "KES 5,900",
+            "KES 6,000",
             "KES 6,100",
             "KES 5,000"
           ],
@@ -205,9 +205,9 @@
           "outcomeCode": "G4-MATH-U2-LO1",
           "prompt": "A county library in Nakuru holds 4,325 English readers and 3,785 Kiswahili storybooks. How many books are in both collections combined?",
           "options": [
-            "8,110 books",
-            "8,010 books",
             "7,110 books",
+            "8,010 books",
+            "8,110 books",
             "8,100 books"
           ],
           "correctAnswer": "8,110 books",
@@ -301,8 +301,8 @@
           "outcomeCode": "G4-ENG-U4-LO1",
           "prompt": "Which of the following healthy food items is a countable noun?",
           "options": [
-            "banana",
             "milk",
+            "banana",
             "sugar",
             "porridge"
           ],
@@ -318,10 +318,10 @@
           "outcomeCode": "G4-ENG-U4-LO1",
           "prompt": "Which food noun in this list is uncountable?",
           "options": [
-            "ugali",
+            "orange",
             "carrot",
             "egg",
-            "orange"
+            "ugali"
           ],
           "correctAnswer": "ugali",
           "explanation": "'Ugali' is a mass food noun without a standard plural '-s' form, whereas carrots, eggs, and oranges are countable.",
@@ -333,13 +333,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-ENG-U4-LO1",
-          "prompt": "True or False: Uncountable food nouns such as 'rice' and 'water' do not take an '-s' at the end to form plurals.",
+          "prompt": "True or False: Uncountable food nouns such as 'rice' and 'water' take an '-s' at the end to form plurals like 'rices' and 'waters'.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Uncountable nouns stay in one form—we say 'some rice' or 'two litres of water', never 'rices' or 'waters'.",
+          "correctAnswer": "False",
+          "explanation": "False. Uncountable nouns stay in one form—we say 'some rice' or 'two litres of water', never 'rices' or 'waters'.",
           "commonMisconception": "Adding '-s' to grains or liquids like 'rices' or 'milks' when referring to a large quantity."
         },
         {
@@ -414,9 +414,9 @@
           "outcomeCode": "G4-ENG-U4-LO1",
           "prompt": "Select the sentence that correctly counts an uncountable drink alongside a countable fruit.",
           "options": [
-            "Mother bought two packets of milk and five ripe pawpaws.",
-            "Mother bought two milks and five ripe pawpaw.",
             "Mother bought much packets of milk and a little pawpaws.",
+            "Mother bought two milks and five ripe pawpaw.",
+            "Mother bought two packets of milk and five ripe pawpaws.",
             "Mother bought a milk and five ripe pawpaws."
           ],
           "correctAnswer": "Mother bought two packets of milk and five ripe pawpaws.",
@@ -431,8 +431,8 @@
           "outcomeCode": "G4-ENG-U4-LO1",
           "prompt": "A classmate wrote: 'How many water should we drink after playing netball?' Which revision fixes the grammar error?",
           "options": [
-            "How much water should we drink after playing netball?",
             "How many waters should we drink after playing netball?",
+            "How much water should we drink after playing netball?",
             "How a few water should we drink after playing netball?",
             "How much waters should we drink after playing netball?"
           ],
@@ -448,10 +448,10 @@
           "outcomeCode": "G4-ENG-U4-LO1",
           "prompt": "During Health Club, your group plans a balanced lunch for Grade 4 learners. Which menu description uses countable and uncountable nouns accurately?",
           "options": [
-            "Serve a bowl of brown rice, some steamed beans, a little avocado, and two boiled eggs.",
+            "Serve a brown rice, a little boiled eggs, and three waters.",
             "Serve a bowl of brown rices, many steamed bean, a few avocado, and two boiled egg.",
             "Serve much brown rice, a few steamed beans, many water, and two boiled eggs.",
-            "Serve a brown rice, a little boiled eggs, and three waters."
+            "Serve a bowl of brown rice, some steamed beans, a little avocado, and two boiled eggs."
           ],
           "correctAnswer": "Serve a bowl of brown rice, some steamed beans, a little avocado, and two boiled eggs.",
           "explanation": "'A bowl of brown rice', 'some steamed beans', 'a little avocado' (mass/uncountable portion), and 'two boiled eggs' (plural countable) all follow correct English noun rules.",
@@ -527,10 +527,10 @@
           "outcomeCode": "G4-KISW-U3-LO1",
           "prompt": "Ni sehemu ipi ya shule ambapo wanafunzi huazima na kusoma vitabu kwa utulivu?",
           "options": [
-            "Maktaba",
+            "Uwanja wa michezo",
             "Maabara",
             "Jikoni",
-            "Uwanja wa michezo"
+            "Maktaba"
           ],
           "correctAnswer": "Maktaba",
           "explanation": "Maktaba ni chumba maalumu cha kuhifadhi, kusoma, na kuazima vitabu shuleni.",
@@ -544,8 +544,8 @@
           "outcomeCode": "G4-KISW-U3-LO1",
           "prompt": "Chumba maalumu shuleni ambacho hutumika kufanyia majaribio ya Sayansi na Teknolojia huitwa nini?",
           "options": [
-            "Maabara",
             "Afisi ya mhasibu",
+            "Maabara",
             "Maktaba",
             "Ukumbi wa kulia"
           ],
@@ -623,9 +623,9 @@
           "outcomeCode": "G4-KISW-U3-LO1",
           "prompt": "Ni sentensi ipi iliyo na upatanisho sahihi wa wingi kwa vifaa vya darasani?",
           "options": [
-            "Vifutio viwili vimewekwa juu ya meza.",
-            "Vifutio mbili zimewekwa juu ya meza.",
             "Mafutio mawili yamewekwa juu ya meza.",
+            "Vifutio mbili zimewekwa juu ya meza.",
+            "Vifutio viwili vimewekwa juu ya meza.",
             "Kifutio viwili vimewekwa juu ya meza."
           ],
           "correctAnswer": "Vifutio viwili vimewekwa juu ya meza.",
@@ -657,10 +657,10 @@
           "outcomeCode": "G4-KISW-U3-LO1",
           "prompt": "Mwanafunzi mgeni wa darasa la nne anataka kuomba ruhusa ya kuandaa kikao cha michezo na pia kupima urefu wa miche ya mimea ya Sayansi. Atamwona nani na atatumia kifaa kipi mtawalia?",
           "options": [
+            "Mwalimu wa zamu uwanjani; kipimajoto darasani au maabarani.",
             "Mwalimu mkuu afisini mwake; rula darasani au maabarani.",
-            "Mpishi jikoni; kifutio cha ubao maktabani.",
-            "Kiranja uwanjani; chaki ya rangi afisini.",
-            "Mlinzi langoni; kitabu cha hadithi darasani."
+            "Karani wa shule langoni; mzani wa kupimia uzito maktabani.",
+            "Kiranja wa darasa maktabani; bikari ya kupimia ujazo afisini."
           ],
           "correctAnswer": "Mwalimu mkuu afisini mwake; rula darasani au maabarani.",
           "explanation": "Idhini ya shughuli za shule hutolewa na mwalimu mkuu katika afisi yake, na urefu wa miche hupimwa kwa rula.",
@@ -674,12 +674,12 @@
           "outcomeCode": "G4-KISW-U3-LO1",
           "prompt": "Wewe ni kiranja wa darasa la nne na umegundua kuwa wanafunzi wawili wanachora kwenye madawati mapya kwa kalamu na wanaacha chaki zikitapakaa sakafuni. Hatua ipi inaonyesha uongozi bora na utunzaji wa mali ya shule?",
           "options": [
-            "Kuwaeleza kwa heshima umuhimu wa kutunza madawati safi, kuokota chaki, na kumjulisha mwalimu wa darasa.",
-            "Kuwapuuza kwa sababu madawati hayo ni mali ya shule wala si yako binafsi.",
-            "Kuchora picha kubwa zaidi juu ya michoro yao ili uonekane mchoraji hodari.",
-            "Kuficha viti na vifutio vyote darasani ili wenzako wasisome siku inayofuata."
+            "Kuwaeleza umuhimu wa kutunza madawati safi, kuokota chaki, na kumjulisha mwalimu.",
+            "Kuwapuuza tu kwa sababu madawati ni mali ya serikali wala si mali yako binafsi.",
+            "Kufuta michoro kwa maji mengi pekee bila kuwaeleza wenzako wajibu wa kutunza mali.",
+            "Kuchukua kalamu zao kwa nguvu na kuwaadhibu mwenyewe darasani bila kumwambia mwalimu."
           ],
-          "correctAnswer": "Kuwaeleza kwa heshima umuhimu wa kutunza madawati safi, kuokota chaki, na kumjulisha mwalimu wa darasa.",
+          "correctAnswer": "Kuwaeleza umuhimu wa kutunza madawati safi, kuokota chaki, na kumjulisha mwalimu.",
           "explanation": "Uongozi bora shuleni unahusisha kushauri kwa heshima, kuhakikisha usafi wa darasa, na kulinda vifaa vya umma kwa manufaa ya wote.",
           "commonMisconception": "Kufikiri mali ya umma shuleni haitaji uangalizi wa wanafunzi binafsi."
         }
@@ -770,9 +770,9 @@
           "outcomeCode": "G4-SCI-U2-LO1",
           "prompt": "A tilapia swimming in Lake Victoria breathes oxygen dissolved in water using which organ?",
           "options": [
-            "Gills",
-            "Lungs",
             "Moist skin",
+            "Lungs",
+            "Gills",
             "Trachea"
           ],
           "correctAnswer": "Gills",
@@ -785,13 +785,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SCI-U2-LO1",
-          "prompt": "True or False: Every animal classified as a vertebrate has an internal backbone.",
+          "prompt": "True or False: Snails and crabs are classified as vertebrates because they have hard outer shells.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Having a backbone (vertebral column) is the defining characteristic of all vertebrates.",
+          "correctAnswer": "False",
+          "explanation": "False. Vertebrates must have an internal backbone; snails and crabs have no backbone, so they are invertebrates.",
           "commonMisconception": "Assuming snails or crabs are vertebrates because they have hard outer shells."
         },
         {
@@ -849,10 +849,10 @@
           "outcomeCode": "G4-SCI-U2-LO1",
           "prompt": "At dusk, Wanjiku spots a bat flying near a mango tree. Why do scientists classify a bat as a mammal instead of a bird?",
           "options": [
+            "It flies using wide wings at night and roosts upside down in trees like nocturnal birds.",
             "It has fur on its body, gives birth to live young, and feeds them with milk.",
-            "It has feathers on its wings and lays hard-shelled eggs in nests.",
-            "It has dry scaly skin and sleeps during the day.",
-            "It breathes through gills when resting near water."
+            "It has feathers on its wings and lays small white eggs inside dark caves or tree hollows.",
+            "It has dry scaly skin and sleeps during the day like nocturnal reptiles."
           ],
           "correctAnswer": "It has fur on its body, gives birth to live young, and feeds them with milk.",
           "explanation": "Bats have hair/fur, give birth to live young, and produce milk for their babies—all key traits of mammals rather than birds.",
@@ -866,10 +866,10 @@
           "outcomeCode": "G4-SCI-U2-LO1",
           "prompt": "During a nature study, a learner compares a toad and a gecko. Which statement accurately states one difference between them?",
           "options": [
-            "The toad has moist smooth skin without scales, whereas the gecko has dry scaly skin.",
+            "The toad breathes with lungs only, whereas the gecko breathes with gills.",
             "The toad has feathers on its back, whereas the gecko has wet overlapping scales.",
             "The toad has no backbone, whereas the gecko is a vertebrate.",
-            "The toad breathes with lungs only, whereas the gecko breathes with gills."
+            "The toad has moist smooth skin without scales, whereas the gecko has dry scaly skin."
           ],
           "correctAnswer": "The toad has moist smooth skin without scales, whereas the gecko has dry scaly skin.",
           "explanation": "A toad is an amphibian with smooth, moist skin, while a gecko is a reptile covered in dry scales.",
@@ -900,12 +900,12 @@
           "outcomeCode": "G4-SCI-U2-LO1",
           "prompt": "While walking along a bushy path near a beehive during a field trip, a learner notices a bee swarm and tall grass ahead. What is the safest scientific practice to follow?",
           "options": [
-            "Wear closed shoes, walk quietly past from a safe distance, never poke the hive, and alert the teacher.",
-            "Throw stones at the beehive to see how fast the bees fly away.",
-            "Walk barefoot through the tall grass so snakes cannot hear footsteps.",
-            "Pick up unknown insects with bare hands to check if they have stingers."
+            "Walk barefoot through tall grass so your footsteps do not shake the ground.",
+            "Wave your hands quickly near the hive to chase the bees away before crossing.",
+            "Wear closed shoes, walk quietly at a safe distance, and alert the teacher.",
+            "Run fast past the beehive while shouting loudly so the bees fly higher up."
           ],
-          "correctAnswer": "Wear closed shoes, walk quietly past from a safe distance, never poke the hive, and alert the teacher.",
+          "correctAnswer": "Wear closed shoes, walk quietly at a safe distance, and alert the teacher.",
           "explanation": "Keeping a safe distance from hives, wearing protective footwear, and informing a teacher prevents painful stings and snakebites.",
           "commonMisconception": "Trying to touch or disturb wild hives and hidden animals out of curiosity."
         }
@@ -978,8 +978,8 @@
           "outcomeCode": "G4-SOC-U4-LO1",
           "prompt": "Which of the following is one of the three primary language groups of Kenyan communities?",
           "options": [
-            "Bantus",
             "Europeans",
+            "Bantus",
             "Polynesians",
             "Australians"
           ],
@@ -1010,13 +1010,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SOC-U4-LO1",
-          "prompt": "True or False: The Luo, Kalenjin, and Maasai communities all belong to the Nilotic language group in Kenya.",
+          "prompt": "True or False: Because the Luo, Kalenjin, and Maasai live in different parts of Kenya, they belong to three completely different language families.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Luo are River-Lake Nilotes, Kalenjin are Highland Nilotes, and Maasai are Plain Nilotes.",
+          "correctAnswer": "False",
+          "explanation": "False. All three communities belong to the Nilotic language group: Luo are River-Lake Nilotes, Kalenjin are Highland Nilotes, and Maasai are Plain Nilotes.",
           "commonMisconception": "Thinking that because the three sub-groups live in different parts of Kenya, they belong to different language families."
         },
         {
@@ -1074,10 +1074,10 @@
           "outcomeCode": "G4-SOC-U4-LO1",
           "prompt": "What was a major economic reason why pastoralist Nilotic and Cushitic communities migrated into new areas of Kenya?",
           "options": [
-            "To search for fresh pasture and water for their livestock during dry seasons",
-            "To build modern paved highways and railway stations",
-            "To avoid growing any crops near lakes and rivers",
-            "To search for deep-sea fishing harbours along the Atlantic Ocean"
+            "To escape cool highland rainfall and settle in hot dry sandy deserts",
+            "To find deep coastal harbours for trading livestock across the Indian Ocean",
+            "To establish permanent brick towns and tarmac roads in fertile highland valleys",
+            "To search for fresh pasture and water for their livestock during dry seasons"
           ],
           "correctAnswer": "To search for fresh pasture and water for their livestock during dry seasons",
           "explanation": "Pastoralist communities depended on cattle, goats, sheep, and camels, so they migrated to find reliable grazing land and water.",
@@ -1091,9 +1091,9 @@
           "outcomeCode": "G4-SOC-U4-LO1",
           "prompt": "A Grade 4 quiz lists four communities: Ameru, Pokomo, Taita, and Luo. Which community is the odd one out by language group, and why?",
           "options": [
-            "Luo, because they are River-Lake Nilotes while Ameru, Pokomo, and Taita are Bantus.",
-            "Pokomo, because they are Cushites while the other three are Highland Nilotes.",
             "Taita, because they are Plain Nilotes while the other three are Bantus.",
+            "Pokomo, because they are Cushites while the other three are Highland Nilotes.",
+            "Luo, because they are River-Lake Nilotes while Ameru, Pokomo, and Taita are Bantus.",
             "Ameru, because they are Cushites while the other three are River-Lake Nilotes."
           ],
           "correctAnswer": "Luo, because they are River-Lake Nilotes while Ameru, Pokomo, and Taita are Bantus.",
@@ -1108,8 +1108,8 @@
           "outcomeCode": "G4-SOC-U4-LO1",
           "prompt": "Which pairing accurately links Kenya's three major language groups to their historic regions of origin?",
           "options": [
-            "Bantus from the Congo Basin; Nilotes from the Nile Valley; Cushites from the Horn of Africa",
             "Bantus from the Horn of Africa; Nilotes from the Congo Basin; Cushites from Southern Africa",
+            "Bantus from the Congo Basin; Nilotes from the Nile Valley; Cushites from the Horn of Africa",
             "Bantus from the Nile Valley; Nilotes from West Africa; Cushites from Madagascar",
             "Bantus from Europe; Nilotes from Asia; Cushites from the Congo Basin"
           ],
@@ -1125,12 +1125,12 @@
           "outcomeCode": "G4-SOC-U4-LO1",
           "prompt": "During Cultural Day at a primary school in Nakuru, learners from Bantu, Nilotic, and Cushitic backgrounds prepare songs and traditional dishes. Which action best promotes national cohesion and unity in diversity?",
           "options": [
-            "Listening respectfully to every presentation, sampling one another's dishes, and celebrating what all Kenyans share.",
-            "Allowing only the largest community in the class to perform while others stay quiet.",
-            "Mocking unfamiliar traditional clothes and languages during the assembly.",
-            "Refusing to sit with classmates who come from a different county."
+            "Asking learners to wear only school uniform instead of sharing cultural heritage.",
+            "Allowing only the largest community in the class to perform during Cultural Day.",
+            "Grouping learners strictly by home county so each group performs completely alone.",
+            "Listening respectfully to every presentation and celebrating what Kenyans share."
           ],
-          "correctAnswer": "Listening respectfully to every presentation, sampling one another's dishes, and celebrating what all Kenyans share.",
+          "correctAnswer": "Listening respectfully to every presentation and celebrating what Kenyans share.",
           "explanation": "Respecting and appreciating every community's culture builds empathy, harmony, and national cohesion across Kenya.",
           "commonMisconception": "Believing that celebrating one's own culture means excluding or looking down on other Kenyan communities."
         }

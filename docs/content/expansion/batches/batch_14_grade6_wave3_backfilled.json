@@ -93,9 +93,9 @@
           "outcomeCode": "G6-MATH-U3-LO2",
           "prompt": "How is the composite number 36 written as a product of its prime factors in index notation?",
           "options": [
-            "2² × 3²",
             "2³ × 3",
             "2 × 3³",
+            "2² × 3²",
             "4 × 9"
           ],
           "correctAnswer": "2² × 3²",
@@ -172,10 +172,10 @@
           "outcomeCode": "G6-MATH-U3-LO3",
           "prompt": "A square kitchen garden in Kisii has an area of 169 m². Calculate the length of one side of the garden.",
           "options": [
-            "13 m",
             "12 m",
             "14 m",
-            "16 m"
+            "16 m",
+            "13 m"
           ],
           "correctAnswer": "13 m",
           "explanation": "For a square, Area = side × side, so side = √169. Since 13 × 13 = 169, each side measures 13 m.",
@@ -206,9 +206,9 @@
           "outcomeCode": "G6-MATH-U3-LO3",
           "prompt": "A square poultry enclosure in Eldoret covers an area of 256 m². What total length of wire mesh is needed to fence its perimeter once?",
           "options": [
-            "64 m",
             "16 m",
             "32 m",
+            "64 m",
             "128 m"
           ],
           "correctAnswer": "64 m",
@@ -223,8 +223,8 @@
           "outcomeCode": "G6-MATH-U3-LO3",
           "prompt": "During a tree-planting day in Nyeri, Grade 6 learners arrange 324 grevillea seedlings in a square grid so the number of rows equals the number of seedlings per row. How many rows do they plant?",
           "options": [
-            "18 rows",
             "16 rows",
+            "18 rows",
             "19 rows",
             "24 rows"
           ],
@@ -303,10 +303,10 @@
           "outcomeCode": "G6-ENG-U1-LO1",
           "prompt": "Which digital safety term describes the permanent trail of posts, searches, and uploads a person leaves behind on the Internet?",
           "options": [
-            "Digital footprint",
             "Hardware cable",
             "Screen brightness",
-            "Battery saver"
+            "Battery saver",
+            "Digital footprint"
           ],
           "correctAnswer": "Digital footprint",
           "explanation": "A digital footprint is the record of online activity—such as comments, photos, and browsing history—that remains traceable on the Internet.",
@@ -399,12 +399,12 @@
           "outcomeCode": "G6-ENG-U1-LO2",
           "prompt": "Read the short log: 'Mr. Otieno started teaching online safety at 10:00 a.m. It is now 10:40 a.m., and he is still explaining privacy settings.' Which sentence accurately expresses this in the Present Perfect Continuous tense?",
           "options": [
-            "Mr. Otieno has been teaching online safety since 10:00 a.m.",
             "Mr. Otieno has taught online safety tomorrow morning.",
+            "He has been teaching online safety since 10:00 a.m.",
             "Mr. Otieno have been teaching online safety for 10:00 a.m.",
             "Mr. Otieno is teaching online safety since forty minutes."
           ],
-          "correctAnswer": "Mr. Otieno has been teaching online safety since 10:00 a.m.",
+          "correctAnswer": "He has been teaching online safety since 10:00 a.m.",
           "explanation": "The action began at a specific starting time (10:00 a.m.) and continues into the present, requiring 'has been teaching ... since 10:00 a.m.'",
           "commonMisconception": "Using 'for' with a clock time ('10:00 a.m.') or pairing a singular subject with 'have been'."
         },
@@ -416,12 +416,12 @@
           "outcomeCode": "G6-ENG-U1-LO2",
           "prompt": "Which sentence combines polite email etiquette AND grammatically correct Present Perfect Continuous tense?",
           "options": [
-            "Dear Madam, our group has been researching cyber ethics since Tuesday; could you kindly review our draft?",
             "HEY TEACHER! We have been research cyber ethics for Tuesday, check it now.",
             "Dear Madam, our group have been researching cyber ethics since three days, reply fast.",
+            "Dear Madam, our group has been researching cyber ethics since Tuesday; please check it.",
             "Madam, our group has researching cyber ethics since Tuesday so please open this."
           ],
-          "correctAnswer": "Dear Madam, our group has been researching cyber ethics since Tuesday; could you kindly review our draft?",
+          "correctAnswer": "Dear Madam, our group has been researching cyber ethics since Tuesday; please check it.",
           "explanation": "'Dear Madam' and 'could you kindly' demonstrate respectful netiquette, while 'our group has been researching ... since Tuesday' correctly pairs singular collective noun agreement with 'since' + starting day.",
           "commonMisconception": "Writing emails in ALL CAPS (which reads like shouting online) or omitting 'been' in the tense structure."
         },
@@ -433,12 +433,12 @@
           "outcomeCode": "G6-ENG-U1-LO1",
           "prompt": "A pupil notices an unkind meme about a classmate circulating in a school study chat group. Which sequence of actions demonstrates responsible cyber ethics?",
           "options": [
-            "Do not forward or laugh at the meme, support the classmate kindly, and report the post to a teacher or parent.",
+            "Refuse to forward it, support the peer kindly, and report it to a teacher",
             "Forward the meme to another group so everyone sees how unfair it is.",
             "Post an even harsher joke about the sender to teach them a lesson.",
             "Reply with angry emojis in all caps and save the meme as a profile picture."
           ],
-          "correctAnswer": "Do not forward or laugh at the meme, support the classmate kindly, and report the post to a teacher or parent.",
+          "correctAnswer": "Refuse to forward it, support the peer kindly, and report it to a teacher",
           "explanation": "Stopping the spread of harmful content, standing by the targeted peer, and alerting a trusted adult prevents escalation of cyberbullying.",
           "commonMisconception": "Assuming that forwarding a hurtful post 'just to show others' or retaliating online is harmless."
         },
@@ -450,12 +450,12 @@
           "outcomeCode": "G6-ENG-U1-LO1",
           "prompt": "While using a tablet in the Eldoret public library, Zawadi receives a pop-up asking her to enter her full home address and phone number to unlock a game, and notices the previous user forgot to log out of their email. What should Zawadi do first?",
           "options": [
-            "Close the pop-up without entering personal data, sign out of the stranger's email without reading it, and notify the librarian.",
             "Read the stranger's inbox to find their phone number and enter her own home address in the game pop-up.",
             "Click 'Allow' on the pop-up and use the stranger's email account to download the game.",
-            "Leave the stranger's email open and enter a classmate's address into the pop-up."
+            "Leave the stranger's email open and enter a classmate's address into the pop-up.",
+            "Close the pop-up, log out of the stranger's email unread, and tell the librarian"
           ],
-          "correctAnswer": "Close the pop-up without entering personal data, sign out of the stranger's email without reading it, and notify the librarian.",
+          "correctAnswer": "Close the pop-up, log out of the stranger's email unread, and tell the librarian",
           "explanation": "Ethical digital users respect others' privacy by logging out without snooping, protect their own personal data from suspicious pop-ups, and alert a supervising adult.",
           "commonMisconception": "Thinking it is acceptable to browse an unlocked account left open on a shared library or school device."
         }
@@ -529,9 +529,9 @@
           "outcomeCode": "G6-KISW-U1-LO1",
           "prompt": "Neno lipi la Kiswahili sanifu hutumiwa kumaanisha neno la siri linalolinda akaunti ya barua pepe au kishikwambi?",
           "options": [
-            "Nywila",
             "Tovuti",
             "Kipanya",
+            "Nywila",
             "Kibodi"
           ],
           "correctAnswer": "Nywila",
@@ -546,10 +546,10 @@
           "outcomeCode": "G6-KISW-U1-LO2",
           "prompt": "Ni sentensi ipi iliyo na upatanisho sahihi wa ngeli ya KI-VI katika wingi?",
           "options": [
-            "Vishikwambi vipya vimeunganishwa na mtandao.",
             "Vishikwambi mapya yameunganishwa na mtandao.",
             "Vishikwambi kipya kimeunganishwa na mtandao.",
-            "Vishikwambi mipya imeunganishwa na mtandao."
+            "Vishikwambi mipya imeunganishwa na mtandao.",
+            "Vishikwambi vipya vimeunganishwa na mtandao."
           ],
           "correctAnswer": "Vishikwambi vipya vimeunganishwa na mtandao.",
           "explanation": "Nomino 'vishikwambi' iko katika wingi wa ngeli ya KI-VI, kwa hivyo kivumishi ('vipya') na kitenzi ('vimeunganishwa') huchukua kiambishi 'vi-'.",
@@ -625,8 +625,8 @@
           "outcomeCode": "G6-KISW-U1-LO2",
           "prompt": "Badilisha sentensi hii katika wingi kwa kuzingatia upatanisho wa ngeli zote zilizomo: 'Mwanafunzi hodari alitumia chombo kipya kusoma tangazo zuri.'",
           "options": [
-            "Wanafunzi hodari walitumia vyombo vipya kusoma matangazo mazuri.",
             "Wanafunzi wahodari walitumia vichombo vipya kusoma matangazo zuri.",
+            "Wanafunzi hodari walitumia vyombo vipya kusoma matangazo mazuri.",
             "Mwanafunzi hodari walitumia vyombo vipya kusoma matangazo mazuri.",
             "Wanafunzi hodari alitumia vyombo mipya kusoma matangazo mazuri."
           ],
@@ -659,12 +659,12 @@
           "outcomeCode": "G6-KISW-U1-LO1",
           "prompt": "Soma barua pepe fupi ifuatayo: 'Habari mwalimu, natumai u mzima. Naomba unielekeze jinsi ya kulinda akaunti yangu baada ya kusahau kufunga kipindi changu katika maabara. Asante, Kamau.' Ni ubora upi unaojitokeza katika mawasiliano haya?",
           "options": [
-            "Inatumia salamu za heshima, ombi la upole, maelezo wazi ya tatizo la usalama, na shukrani.",
-            "Inatoa nywila ya siri ya Kamau ili mwalimu aitumie bila ruhusa.",
+            "Inatoa nywila ya siri ya Kamau ili mwalimu aitumie bila ruhusa yake.",
             "Inalaumu walimu kwa kutofunga tarakilishi za maabara.",
-            "Inatumia maneno makali na herufi kubwa ili kujibiwa haraka."
+            "Inatumia maneno makali na herufi kubwa ili kujibiwa haraka.",
+            "Ina salamu za heshima, ombi la upole, maelezo wazi, na shukrani."
           ],
-          "correctAnswer": "Inatumia salamu za heshima, ombi la upole, maelezo wazi ya tatizo la usalama, na shukrani.",
+          "correctAnswer": "Ina salamu za heshima, ombi la upole, maelezo wazi, na shukrani.",
           "explanation": "Mawasiliano bora ya kidijitali kwa mwalimu huanza kwa salamu, hueleza shida kwa uwazi na upole ('Naomba...'), na humalizia kwa shukrani.",
           "commonMisconception": "Kudhani kuwa kuandika ujumbe wa haraka mtandaoni hakuhitaji salamu, adabu au shukrani."
         },
@@ -676,12 +676,12 @@
           "outcomeCode": "G6-KISW-U1-LO1",
           "prompt": "Mgeni asiyefahamika anakutumia ujumbe kupitia mchezo wa mtandaoni akikuomba picha ya sare yako ya shule na ramani ya nyumbani kwenu ili akuletee zawadi. Uamuzi upi unaoonyesha weledi wa usalama mtandaoni?",
           "options": [
-            "Kukataa ombi hilo mara moja, kumzuia mtumiaji huyo, na kuwafahamisha wazazi au mwalimu.",
             "Kumtumia picha ya shule pekee bila anwani ya nyumbani ili ubaki salama.",
             "Kumwuliza zawadi yenyewe ni nini kabla ya kuamua kama utatuma picha.",
+            "Kukataa ombi hilo, kumzuia mgeni huyo, na kumjulisha mzazi au mwalimu.",
             "Kumtumia anwani ya rafiki yako badala ya yako ili kupata zawadi."
           ],
-          "correctAnswer": "Kukataa ombi hilo mara moja, kumzuia mtumiaji huyo, na kuwafahamisha wazazi au mwalimu.",
+          "correctAnswer": "Kukataa ombi hilo, kumzuia mgeni huyo, na kumjulisha mzazi au mwalimu.",
           "explanation": "Taarifa za utambulisho kama sare ya shule, picha au mahali unapoishi zinaweza kukuhatarisha zikitolewa kwa wageni mtandaoni; hatua salama ni kukataa, kuzuia mawasiliano, na kuripoti kwa mlezi.",
           "commonMisconception": "Kufikiri kuwa kutuma picha ya sare ya shule pekee hakufichui mahali mwanafunzi anapopatikana."
         }
@@ -773,8 +773,8 @@
           "outcomeCode": "G6-SCI-U3-LO2",
           "prompt": "Which type of blood vessel has thick, elastic muscular walls that carry blood away from the heart at high pressure?",
           "options": [
-            "Artery",
             "Vein",
+            "Artery",
             "Capillary",
             "Lymph node"
           ],
@@ -788,14 +788,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SCI-U3-LO2",
-          "prompt": "True or False: Valves inside the heart and veins ensure that blood flows in only one direction and does not leak backwards.",
+          "prompt": "True or False: Veins carry blood away from the heart under very high pressure using thick muscular walls.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Heart valves and venous valves open forward as blood is pushed ahead and snap shut to prevent backflow.",
-          "commonMisconception": "Believing valves pump blood themselves rather than acting as passive one-way gates."
+          "correctAnswer": "False",
+          "explanation": "False. Arteries have thick muscular walls to carry high-pressure blood away from the heart, whereas veins have thinner walls and valves to return low-pressure blood to the heart.",
+          "commonMisconception": "Swapping the roles and wall structures of arteries and veins in the circulatory system."
         },
         {
           "id": "exp-g6-sci-u3-q4",
@@ -852,12 +852,12 @@
           "outcomeCode": "G6-SCI-U3-LO3",
           "prompt": "A pupil scrapes her knee on the school field in Machakos, and within a few minutes the bleeding slows down and forms a protective scab. Which blood component and nutrient deficiency or excess does this normal response demonstrate working properly?",
           "options": [
-            "Platelets are working effectively to trigger blood clotting and seal the broken capillaries.",
             "Red blood cells are multiplying rapidly to turn the skin pink.",
             "The aorta is pumping slower so blood stays inside the knee.",
-            "Plasma is evaporating to harden the skin surface without platelets."
+            "Plasma is evaporating to harden the skin surface without platelets.",
+            "Platelets trigger blood clotting to seal broken capillaries."
           ],
-          "correctAnswer": "Platelets are working effectively to trigger blood clotting and seal the broken capillaries.",
+          "correctAnswer": "Platelets trigger blood clotting to seal broken capillaries.",
           "explanation": "When a vessel breaks, platelets gather at the wound and release clotting factors that form a fibrin mesh, stopping blood loss and keeping germs out.",
           "commonMisconception": "Thinking scabs form simply because blood dries in air rather than through active clotting triggered by platelets."
         },
@@ -869,12 +869,12 @@
           "outcomeCode": "G6-SCI-U3-LO2",
           "prompt": "During a biology dissection lesson, learners observe that the muscular wall of the left ventricle is roughly three times thicker than the wall of the right ventricle. Which scientific explanation accounts for this structural difference?",
           "options": [
-            "The left ventricle must pump blood at high pressure throughout the entire body, whereas the right ventricle pumps blood only a short distance to the nearby lungs.",
             "The left ventricle holds three times as much blood volume as the right ventricle on every beat.",
             "The right ventricle pumps only plasma, while the left ventricle pumps heavier solid cells.",
+            "It pumps blood at high pressure to the whole body, not just the nearby lungs.",
             "The left ventricle receives blood directly from the stomach before sending it to the lungs."
           ],
-          "correctAnswer": "The left ventricle must pump blood at high pressure throughout the entire body, whereas the right ventricle pumps blood only a short distance to the nearby lungs.",
+          "correctAnswer": "It pumps blood at high pressure to the whole body, not just the nearby lungs.",
           "explanation": "Structure matches function: systemic circulation to the head and limbs requires far more force than pulmonary circulation to the adjacent lungs, though both ventricles pump equal blood volumes per beat.",
           "commonMisconception": "Believing a thicker wall means the left ventricle holds a larger volume of blood rather than generating greater pressure."
         },
@@ -886,12 +886,12 @@
           "outcomeCode": "G6-SCI-U3-LO3",
           "prompt": "A Grade 6 runner measures her pulse at 72 beats per minute while seated quietly, then runs 400 metres around the track and immediately records 136 beats per minute. Why did her heart rate nearly double?",
           "options": [
-            "Active leg muscles respired faster and needed increased blood flow to supply extra oxygen and glucose while removing carbon dioxide.",
             "Her lungs stopped working during the sprint, forcing the heart to store oxygen inside the veins.",
+            "Active leg muscles needed faster blood flow for extra oxygen and waste removal.",
             "Running caused her valves to open backwards so the heart had to beat twice for each drop of blood.",
             "Her white blood cells needed faster transport to cool down her bones."
           ],
-          "correctAnswer": "Active leg muscles respired faster and needed increased blood flow to supply extra oxygen and glucose while removing carbon dioxide.",
+          "correctAnswer": "Active leg muscles needed faster blood flow for extra oxygen and waste removal.",
           "explanation": "Vigorous exercise raises cellular respiration in muscles; the heart beats faster and harder to accelerate oxygen/nutrient delivery and carbon dioxide removal.",
           "commonMisconception": "Thinking the heart beats faster solely because of body heat rather than muscle demand for oxygen and waste removal."
         },
@@ -903,12 +903,12 @@
           "outcomeCode": "G6-SCI-U3-LO3",
           "prompt": "A clinic nurse in Kakamega examines a learner who complains of constant tiredness and dizziness during games. A blood test shows a low red blood cell haemoglobin level, though white blood cells and platelets are normal. Which condition and dietary advice best fit this result?",
           "options": [
-            "Anaemia (reduced oxygen delivery); eat iron-rich foods like sukuma wiki, beans, red meat, or liver alongside vitamin C.",
+            "Anaemia; eat iron-rich sukuma wiki, beans, or liver with vitamin C.",
             "Excess clotting; stop drinking clean water and avoid all green vegetables.",
             "Weak veins; stay seated all day without any physical exercise.",
             "High blood oxygen; breathe less deeply while playing football."
           ],
-          "correctAnswer": "Anaemia (reduced oxygen delivery); eat iron-rich foods like sukuma wiki, beans, red meat, or liver alongside vitamin C.",
+          "correctAnswer": "Anaemia; eat iron-rich sukuma wiki, beans, or liver with vitamin C.",
           "explanation": "Low haemoglobin reduces the blood's oxygen-carrying capacity (anaemia), causing fatigue; iron-rich foods help the bone marrow rebuild haemoglobin.",
           "commonMisconception": "Confusing anaemia (low haemoglobin/red blood cells) with infection (which raises white blood cells)."
         }
@@ -982,13 +982,13 @@
           "outcomeCode": "G6-SOC-U2-LO1",
           "prompt": "Which mountain range in Eastern Africa is a classic example of a block (horst) mountain formed by faulting rather than volcanicity?",
           "options": [
-            "Ruwenzori Mountains",
             "Mount Kilimanjaro",
             "Mount Kenya",
+            "Ruwenzori Range",
             "Mount Elgon"
           ],
-          "correctAnswer": "Ruwenzori Mountains",
-          "explanation": "The Ruwenzori Mountains along the Uganda-DRC border were pushed upwards between parallel fault lines as a block (horst) mountain, whereas Kilimanjaro, Kenya, and Elgon are volcanic mountains.",
+          "correctAnswer": "Ruwenzori Range",
+          "explanation": "The Ruwenzori Range (Ruwenzori Mountains) along the Uganda-DRC border was pushed upwards between parallel fault lines as a block (horst) mountain, whereas Kilimanjaro, Kenya, and Elgon are volcanic mountains.",
           "commonMisconception": "Assuming every tall mountain in Eastern Africa with snow or peaks was formed by volcanic eruptions."
         },
         {
@@ -999,12 +999,12 @@
           "outcomeCode": "G6-SOC-U2-LO2",
           "prompt": "Which geological process created the broad, shallow basin occupied by Lake Victoria?",
           "options": [
-            "Downwarping of the Earth's crust",
+            "Crustal downwarping (sagging)",
             "Deep volcanic crater collapse",
             "Glacial ice erosion",
             "Wind deflation in a desert"
           ],
-          "correctAnswer": "Downwarping of the Earth's crust",
+          "correctAnswer": "Crustal downwarping (sagging)",
           "explanation": "Lake Victoria sits in a shallow depression formed when the plateau between the eastern and western arms of the Rift Valley gently sagged (downwarped).",
           "commonMisconception": "Thinking Lake Victoria is a Rift Valley faulted lake like Lake Tanganyika or Lake Turkana."
         },
@@ -1014,14 +1014,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SOC-U2-LO2",
-          "prompt": "True or False: The River Nile flows northwards out of Lake Victoria across Uganda, South Sudan, and Sudan before emptying into the Mediterranean Sea.",
+          "prompt": "True or False: The River Nile flows southwards out of Lake Victoria across Tanzania and Mozambique into the Indian Ocean.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. The White Nile exits Lake Victoria at Jinja in Uganda and flows northwards through South Sudan, Sudan, and Egypt to the Mediterranean Sea.",
-          "commonMisconception": "Believing all rivers flow southwards or empty into the Indian Ocean."
+          "correctAnswer": "False",
+          "explanation": "False. The River Nile flows northwards out of Lake Victoria at Jinja in Uganda across South Sudan, Sudan, and Egypt before emptying into the Mediterranean Sea.",
+          "commonMisconception": "Assuming all major Eastern African rivers flow southward or eastward into the Indian Ocean."
         },
         {
           "id": "exp-g6-soc-u2-q4",
@@ -1078,12 +1078,12 @@
           "outcomeCode": "G6-SOC-U2-LO3",
           "prompt": "Why are dense farming populations concentrated on the lower slopes of Mount Kenya, Mount Elgon, and Mount Meru compared with nearby semi-arid plains?",
           "options": [
-            "Weathered volcanic lava creates fertile soils, and relief rainfall provides reliable water for crops like tea, coffee, and bananas.",
             "Snow on the peaks melts directly into saltwater lakes for irrigation.",
             "Steep volcanic slopes make mechanised railway building much easier than on flat plains.",
-            "Volcanic mountains experience zero rainfall throughout the year."
+            "Volcanic mountains experience zero rainfall throughout the year.",
+            "Volcanic soils are fertile and relief rainfall supports crops well."
           ],
-          "correctAnswer": "Weathered volcanic lava creates fertile soils, and relief rainfall provides reliable water for crops like tea, coffee, and bananas.",
+          "correctAnswer": "Volcanic soils are fertile and relief rainfall supports crops well.",
           "explanation": "Highland relief intercepts moist winds to produce orographic (relief) rain, while volcanic rocks weather into mineral-rich loam soils ideal for intensive agriculture.",
           "commonMisconception": "Assuming people farm mountain slopes solely because of cooler air without considering volcanic soil fertility and relief rainfall."
         },
@@ -1095,12 +1095,12 @@
           "outcomeCode": "G6-SOC-U2-LO2",
           "prompt": "Most lakes on the floor of the eastern Rift Valley—such as Lakes Turkana, Bogoria, and Natron—are saline, whereas Lake Naivasha in the same Rift Valley has fresh water. Which geographic explanation accounts for Lake Naivasha's freshness?",
           "options": [
-            "Lake Naivasha sits at a higher elevation with underground seepage outlets and steady freshwater river inflows that flush out dissolved salts.",
             "Lake Naivasha receives direct ocean tides from the Indian Ocean.",
+            "Fresh river inflows and underground seepage outlets flush out salts.",
             "Volcanic eruptions remove all sodium minerals from the lake every decade.",
             "Residents harvest all salt from Lake Naivasha every morning."
           ],
-          "correctAnswer": "Lake Naivasha sits at a higher elevation with underground seepage outlets and steady freshwater river inflows that flush out dissolved salts.",
+          "correctAnswer": "Fresh river inflows and underground seepage outlets flush out salts.",
           "explanation": "Lakes in closed basins with high evaporation and no outlet accumulate salts (like Turkana and Magadi), whereas Lake Naivasha has subterranean outflow and strong inflow from rivers like the Malewa, keeping its water fresh.",
           "commonMisconception": "Assuming every Rift Valley lake must be salty without considering elevation and underground drainage outlets."
         },
@@ -1112,12 +1112,12 @@
           "outcomeCode": "G6-SOC-U2-LO3",
           "prompt": "An energy engineer is surveying Eastern Africa for two renewable projects: one using underground steam from fractured volcanic rock and another using falling river water from highland reservoirs. Which pair of locations best suits these two projects?",
           "options": [
-            "Geothermal power in the Rift Valley (Olkaria near Naivasha) and hydroelectric power along the River Tana (Seven Forks).",
+            "Geothermal power at Olkaria and hydroelectric power along River Tana.",
             "Geothermal power on Lake Victoria's mudflats and hydroelectric power in the Chalbi Desert.",
             "Geothermal power in Mombasa harbour and hydroelectric power in Lake Magadi's salt pans.",
             "Geothermal power on flat coastal beaches and hydroelectric power in seasonal dry luggas."
           ],
-          "correctAnswer": "Geothermal power in the Rift Valley (Olkaria near Naivasha) and hydroelectric power along the River Tana (Seven Forks).",
+          "correctAnswer": "Geothermal power at Olkaria and hydroelectric power along River Tana.",
           "explanation": "Active tectonic faulting and volcanism along the Rift Valley heat underground water for geothermal power at Olkaria, while perennial highland runoff along the River Tana powers the Seven Forks HEP stations.",
           "commonMisconception": "Confusing geothermal energy (from underground volcanic heat) with hydroelectric energy (from dammed river flow)."
         },
@@ -1129,12 +1129,12 @@
           "outcomeCode": "G6-SOC-U2-LO3",
           "prompt": "Heavy deforestation on the Mau Escarpment has increased muddy runoff during rainy seasons and lowered dry-season river levels flowing toward Lake Nakuru and western farmlands. Which community conservation strategy directly protects this drainage system?",
           "options": [
-            "Replanting indigenous trees along water catchment slopes, protecting riverbanks with buffer vegetation, and preventing farming right up to stream edges.",
             "Draining nearby wetlands completely so rainwater reaches the lake faster.",
+            "Planting indigenous trees on catchment slopes and keeping riverbank buffers.",
             "Clearing remaining forest cover to build concrete channels down the escarpment.",
             "Dumping quarry stones across riverbeds to stop water from flowing downhill."
           ],
-          "correctAnswer": "Replanting indigenous trees along water catchment slopes, protecting riverbanks with buffer vegetation, and preventing farming right up to stream edges.",
+          "correctAnswer": "Planting indigenous trees on catchment slopes and keeping riverbank buffers.",
           "explanation": "Catchment forests and riparian buffer strips slow surface runoff, reduce siltation in rivers and lakes, and allow rainwater to soak underground to sustain dry-season springs.",
           "commonMisconception": "Thinking clearing vegetation or draining swamps improves water flow when it actually increases flooding, soil erosion, and dry-season drought."
         }

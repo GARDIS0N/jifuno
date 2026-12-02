@@ -95,8 +95,8 @@
           "outcomeCode": "lo-g3-cre-u2-01",
           "prompt": "Which part of the Holy Bible contains 27 books about Jesus Christ and His followers?",
           "options": [
-            "New Testament",
             "Old Testament",
+            "New Testament",
             "Book of Samuel",
             "Table of Songs"
           ],
@@ -174,12 +174,12 @@
           "outcomeCode": "lo-g3-cre-u2-01",
           "prompt": "Amani finds his little brother drawing scribbles inside their family Bible with a blue pen. What is the best reverent action for Amani?",
           "options": [
-            "Gently take the pen away, give his brother plain drawing paper, and place the Bible safely on a high shelf",
-            "Shout angrily and tear out the scribbled page immediately",
+            "Shout angrily at his brother and tear out the scribbled Bible page quickly.",
             "Throw the Bible under the bed where nobody can see it",
+            "Take the pen away gently, give plain paper, and put the Bible on a shelf.",
             "Draw more pictures on the next page so it looks colourful"
           ],
-          "correctAnswer": "Gently take the pen away, give his brother plain drawing paper, and place the Bible safely on a high shelf",
+          "correctAnswer": "Take the pen away gently, give plain paper, and put the Bible on a shelf.",
           "explanation": "Caring for the Bible means keeping its pages clean and intact while guiding younger children kindly.",
           "commonMisconception": "Tearing pages or hiding the Bible rather than protecting it peacefully."
         },
@@ -191,12 +191,12 @@
           "outcomeCode": "lo-g3-cre-u2-01",
           "prompt": "Why does showing physical care for the Holy Bible, such as keeping it off the dusty floor, matter for Christians?",
           "options": [
-            "It shows honour and respect for God, whose Word is written inside the Bible",
-            "It makes the cardboard cover heavier to carry in a school bag",
+            "It makes the paper cover heavier inside a school bag.",
             "It turns the paper pages into solid gold overnight",
-            "It stops anyone else from ever reading the verses"
+            "It stops anyone else from ever reading the verses",
+            "It shows honour and respect for God's Word."
           ],
-          "correctAnswer": "It shows honour and respect for God, whose Word is written inside the Bible",
+          "correctAnswer": "It shows honour and respect for God's Word.",
           "explanation": "Reverent handling reflects love and respect for God and helps the sacred book last for daily reading.",
           "commonMisconception": "Thinking Bible care is only about keeping a neat desk rather than honouring God's Word."
         },
@@ -208,12 +208,12 @@
           "outcomeCode": "lo-g3-cre-u2-01",
           "prompt": "Neema feels afraid before speaking her memory verse in front of the whole school assembly. How can David's story encourage her?",
           "options": [
-            "She can pray and trust God to give her courage, just as God helped young David face Goliath",
-            "She can refuse to go to school until the end of the term",
+            "She can pray and trust God to give her courage like David.",
+            "She can stay home and skip the school assembly all term long.",
             "She can shout loudly at her classmates so nobody claps",
             "She can pretend to lose her Bible under the desk"
           ],
-          "correctAnswer": "She can pray and trust God to give her courage, just as God helped young David face Goliath",
+          "correctAnswer": "She can pray and trust God to give her courage like David.",
           "explanation": "David's victory teaches children that trusting God brings real courage even when a task feels scary.",
           "commonMisconception": "Believing Bible stories are only ancient tales with no help for children's fears today."
         },
@@ -225,8 +225,8 @@
           "outcomeCode": "lo-g3-cre-u2-01",
           "prompt": "During a CRE lesson in Nakuru, the teacher asks learners to find the story of Jesus calming the storm and the story of young Samuel. Which two divisions should they open?",
           "options": [
-            "The New Testament for Jesus calming the storm, and the Old Testament for young Samuel",
             "The Old Testament for Jesus calming the storm, and the New Testament for young Samuel",
+            "The New Testament for Jesus calming the storm, and the Old Testament for young Samuel",
             "Only the Old Testament for both stories",
             "Only the New Testament for both stories"
           ],
@@ -304,9 +304,9 @@
           "outcomeCode": "lo-g4-agri-u6-1",
           "prompt": "Which group of domestic animals consists of birds kept for eggs and meat?",
           "options": [
-            "Poultry such as chickens, ducks, and turkeys",
             "Large pack animals such as donkeys and camels",
             "Burrowing mammals such as rabbits",
+            "Poultry such as chickens, ducks, and turkeys",
             "Wool-producing ruminants such as sheep"
           ],
           "correctAnswer": "Poultry such as chickens, ducks, and turkeys",
@@ -321,10 +321,10 @@
           "outcomeCode": "lo-g4-agri-u6-1",
           "prompt": "Besides milk, meat, and eggs, what valuable soil-enriching product do almost all domestic farm animals provide for crops?",
           "options": [
-            "Farmyard manure",
             "Plastic mulch",
             "Coarse quarry gravel",
-            "Synthetic pesticide"
+            "Synthetic pesticide",
+            "Farmyard manure"
           ],
           "correctAnswer": "Farmyard manure",
           "explanation": "Animal droppings mixed with bedding decompose into organic farmyard manure that boosts crop growth.",
@@ -400,12 +400,12 @@
           "outcomeCode": "lo-g4-agri-u6-1",
           "prompt": "Kibet needs to lead a dairy cow into the milking shed, so he walks silently right behind the cow's tail and slaps its back legs with a stick. Why is this unsafe?",
           "options": [
-            "Cows have a blind spot directly behind them and may kick out in fear when startled or struck",
-            "Walking behind a cow makes its milk turn immediately sour",
+            "Cows have a blind spot behind them and may kick when startled.",
+            "Walking behind a dairy cow makes its fresh milk turn sour at once.",
             "Cows fall asleep instantly whenever someone taps their legs",
             "Dairy cows only recognize people wearing bright purple boots"
           ],
-          "correctAnswer": "Cows have a blind spot directly behind them and may kick out in fear when startled or struck",
+          "correctAnswer": "Cows have a blind spot behind them and may kick when startled.",
           "explanation": "Approaching calmly from the side where the cow can see and hear you prevents panic and dangerous kicks.",
           "commonMisconception": "Believing livestock should be frightened or struck with sticks to make them move faster."
         },
@@ -417,12 +417,12 @@
           "outcomeCode": "lo-g4-agri-u6-1",
           "prompt": "Why do many Kenyan families with only a small quarter-acre plot prefer rearing rabbits and dairy goats instead of large beef cattle herds?",
           "options": [
-            "Rabbits and dairy goats need much less space and feed while still yielding steady protein, milk, and manure",
-            "Rabbits and dairy goats never drink clean water or eat vegetation",
+            "Rabbits and dairy goats do not need clean drinking water or daily green feed.",
+            "They need less space and feed while still giving meat, milk, and manure.",
             "Beef cattle cannot survive anywhere inside Kenya",
             "Goats and rabbits produce wool carpets every single week"
           ],
-          "correctAnswer": "Rabbits and dairy goats need much less space and feed while still yielding steady protein, milk, and manure",
+          "correctAnswer": "They need less space and feed while still giving meat, milk, and manure.",
           "explanation": "Matching animal size to available land and forage ensures healthy livestock without overgrazing small homesteads.",
           "commonMisconception": "Thinking larger livestock are always better regardless of land size and feed availability."
         },
@@ -434,12 +434,12 @@
           "outcomeCode": "lo-g4-agri-u6-1",
           "prompt": "Moraa notices a neighbour's donkey limping with sore skin under a rough, unpadded rope carrying six heavy sacks of charcoal. What humane advice addresses the root cause?",
           "options": [
-            "Reduce the load to a safe weight, use a soft padded saddle blanket, and rest the donkey to heal",
-            "Beat the donkey harder so it ignores the sore back and walks faster",
+            "Beat the donkey harder so it ignores its sore back and walks fast.",
             "Add two extra sacks on the neck to balance the charcoal",
+            "Lighten the load, add a padded blanket, and let the donkey rest.",
             "Stop giving the donkey drinking water during midday heat"
           ],
-          "correctAnswer": "Reduce the load to a safe weight, use a soft padded saddle blanket, and rest the donkey to heal",
+          "correctAnswer": "Lighten the load, add a padded blanket, and let the donkey rest.",
           "explanation": "Fair weight limits, soft harness padding, and rest protect draught animals from painful sores and exhaustion.",
           "commonMisconception": "Treating working donkeys like machines that can carry unlimited loads without padding or rest."
         },
@@ -451,12 +451,12 @@
           "outcomeCode": "lo-g4-agri-u6-1",
           "prompt": "A Grade 4 Agriculture club in Eldoret plans to raise an animal project that gives quick income, needs little land, and turns kitchen greens and weeds into meat and garden manure. Which choice fits best?",
           "options": [
-            "Rearing rabbits in clean raised hutches with gentle two-handed handling",
-            "Buying three adult camels to graze on the school netball court",
+            "Buying three large camels to graze on the school netball court",
             "Catching wild hares from a forest reserve without shelter",
-            "Keeping donkeys inside the classroom overnight"
+            "Keeping donkeys inside the classroom overnight",
+            "Rearing rabbits in clean hutches with gentle handling"
           ],
-          "correctAnswer": "Rearing rabbits in clean raised hutches with gentle two-handed handling",
+          "correctAnswer": "Rearing rabbits in clean hutches with gentle handling",
           "explanation": "Rabbits thrive in compact school hutches, multiply quickly, utilize safe greens, and enrich school gardens with manure.",
           "commonMisconception": "Choosing large desert or wild animals instead of well-suited school small stock."
         }
@@ -547,12 +547,12 @@
           "outcomeCode": "lo-g5-ca-u4-1",
           "prompt": "In Maasai and Samburu traditional beadwork, what do green beads symbolize?",
           "options": [
-            "Fertile land, grass, and pasture",
-            "Thunderstorms and lightning",
+            "Dark storm clouds and lightning",
+            "Fertile pasture and green land",
             "Dry desert sand",
             "Angry arguments"
           ],
-          "correctAnswer": "Fertile land, grass, and pasture",
+          "correctAnswer": "Fertile pasture and green land",
           "explanation": "Green represents healthy vegetation and grazing pasture that sustain livestock and families.",
           "commonMisconception": "Confusing green (pasture/land) with blue (sky/rain) or white (peace/milk)."
         },
@@ -562,14 +562,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g5-ca-u4-1",
-          "prompt": "True or False: In leather craft, thonging joins two cut leather pieces together by lacing narrow leather strips through holes punched with an awl.",
+          "prompt": "True or False: In Kenyan leather craft, thonging joins hide pieces by melting plastic strips onto the edges with fire.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "An awl pierces neat spacing holes along leather edges so leather thongs can bind seams tightly.",
-          "commonMisconception": "Thinking thonging means melting plastic onto leather with fire."
+          "correctAnswer": "False",
+          "explanation": "False. Thonging joins cut leather pieces by lacing narrow leather strips neatly through holes punched with a pointed awl.",
+          "commonMisconception": "Thinking thonging uses melted plastic instead of laced leather strips through awl-punched holes."
         },
         {
           "id": "exp-g5-ca-u4-q4",
@@ -626,12 +626,12 @@
           "outcomeCode": "lo-g5-ca-u4-1",
           "prompt": "Mutua boiled white sisal cords in crushed marigold petals, but when he rinsed the yarn in cold water, almost all the yellow colour washed straight out. What improvement helps fix natural plant dye onto sisal?",
           "options": [
-            "Simmer the fibres with a natural mordant such as salt or wood ash and dry in the shade",
-            "Soak the sisal in diesel fuel for two days",
+            "Soak the white sisal yarn in cold river water for three days.",
             "Freeze the wet sisal inside ice cubes before scraping the leaves",
+            "Simmer fibres with salt or wood ash and dry in the shade.",
             "Skip scraping the green pulp off the raw sisal leaf"
           ],
-          "correctAnswer": "Simmer the fibres with a natural mordant such as salt or wood ash and dry in the shade",
+          "correctAnswer": "Simmer fibres with salt or wood ash and dry in the shade.",
           "explanation": "Mordants like common salt or wood ash help plant pigments bond chemically to sisal fibres, while shade-drying prevents sun fading.",
           "commonMisconception": "Believing natural dyes hold strongly without proper fibre cleaning, simmering, or a mordant."
         },
@@ -643,12 +643,12 @@
           "outcomeCode": "lo-g5-ca-u4-1",
           "prompt": "Why is preserving indigenous kiondo weaving and beadwork knowledge important for Kenyan youth beyond passing art lessons?",
           "options": [
-            "It safeguards cultural heritage, uses sustainable renewable local fibres, and creates dignified income through craft enterprises",
             "It replaces all modern farming and school textbooks completely",
             "It ensures every citizen stops using bicycles and buses",
-            "It forces weavers to import expensive plastic beads from factories only"
+            "It forces every weaver to import expensive plastic beads from overseas.",
+            "It preserves culture, uses local fibres, and earns craft income."
           ],
-          "correctAnswer": "It safeguards cultural heritage, uses sustainable renewable local fibres, and creates dignified income through craft enterprises",
+          "correctAnswer": "It preserves culture, uses local fibres, and earns craft income.",
           "explanation": "Traditional crafts link cultural storytelling and eco-friendly materials with real cooperative entrepreneurship.",
           "commonMisconception": "Viewing indigenous crafts as outdated hobbies with no modern economic or environmental value."
         },
@@ -660,12 +660,12 @@
           "outcomeCode": "lo-g5-ca-u4-1",
           "prompt": "Wanjiru is joining two leather panels for a kiondo strap, but when she pulls the leather thong tight, the holes rip toward the edge. How should she fix her awl-punching technique?",
           "options": [
-            "Punch holes farther inward from the cut edge at even spacing so leather around each hole resists pulling tension",
-            "Cut giant triangular notches right on the outer edge of the hide",
+            "Punch awl holes farther inward from the edge at even spacing.",
+            "Cut large triangular notches right along the outer edge of the hide.",
             "Wet the leather in boiling water until it dissolves",
             "Pull the leather thong twice as hard with pliers"
           ],
-          "correctAnswer": "Punch holes farther inward from the cut edge at even spacing so leather around each hole resists pulling tension",
+          "correctAnswer": "Punch awl holes farther inward from the edge at even spacing.",
           "explanation": "Leaving an adequate seam allowance between awl holes and the hide edge keeps thonging strong under load.",
           "commonMisconception": "Punching awl holes too close to the leather edge, causing tears under tension."
         },
@@ -677,12 +677,12 @@
           "outcomeCode": "lo-g5-ca-u4-1",
           "prompt": "During Cultural Heritage Day in Kajiado, Grade 5 learners create a beaded collar featuring red, white, and blue bands finished with a tooled leather clasp. Which statement accurately describes their craft choices?",
           "options": [
-            "The colours honour bravery (red), peace (white), and rain/sky (blue), while the clasp uses patterned leather craft",
             "The colours represent plastic waste, rust, and night-time traffic",
-            "A tooled leather clasp is woven by coiling wet sisal grass",
+            "Red honours bravery, white peace, blue rain, with a tooled leather clasp.",
+            "A tooled leather clasp is made by coiling wet sisal grass around glass beads.",
             "Blue beads stand for fire and danger in pastoral culture"
           ],
-          "correctAnswer": "The colours honour bravery (red), peace (white), and rain/sky (blue), while the clasp uses patterned leather craft",
+          "correctAnswer": "Red honours bravery, white peace, blue rain, with a tooled leather clasp.",
           "explanation": "Combining symbolic Maasai bead colours with stamped leatherwork showcases authentic Kenyan ornamental craft.",
           "commonMisconception": "Misreading traditional colour meanings or confusing leather tooling with grass basketry."
         }
@@ -756,12 +756,12 @@
           "outcomeCode": "G6-AGRI-U6-LO1",
           "prompt": "Why are rabbit hutches built on legs 75–90 cm above the ground with slatted or wire-mesh floors?",
           "options": [
-            "To let urine and droppings fall away while blocking ground dampness and predators",
             "To train rabbits to climb vertical ladders into trees",
             "To make sure rainwater collects inside the sleeping box",
-            "To stop fresh air from circulating underneath the hutch"
+            "To drain droppings and block ground dampness and predators",
+            "To stop fresh air from circulating beneath the wooden hutch"
           ],
-          "correctAnswer": "To let urine and droppings fall away while blocking ground dampness and predators",
+          "correctAnswer": "To drain droppings and block ground dampness and predators",
           "explanation": "Elevated mesh or slatted floors keep rabbits dry and clean, lowering skin and respiratory infections while deterring rats and stray dogs.",
           "commonMisconception": "Thinking raised hutches are only for making it easier for people to reach inside."
         },
@@ -773,12 +773,12 @@
           "outcomeCode": "G6-AGRI-U6-LO1",
           "prompt": "Why do poultry keepers place clean small pebbles around the rim of a chick drinker during brooding?",
           "options": [
-            "To prevent tiny day-old chicks from stepping inside, soaking their feathers, and drowning",
             "To turn drinking water into solid mineral feed",
             "To keep adult turkeys from drinking at night",
-            "To cool the water down with ice stones"
+            "To help tiny day-old chicks sharpen their soft beaks",
+            "To stop tiny chicks from stepping in and drowning"
           ],
-          "correctAnswer": "To prevent tiny day-old chicks from stepping inside, soaking their feathers, and drowning",
+          "correctAnswer": "To stop tiny chicks from stepping in and drowning",
           "explanation": "Pebbles let chicks sip safely between stones without falling in and getting chilled.",
           "commonMisconception": "Assuming chicks need pebbles in water to sharpen their beaks."
         },
@@ -852,12 +852,12 @@
           "outcomeCode": "G6-AGRI-U6-LO1",
           "prompt": "During brooding, a learner opens the curtain and sees all 40 chicks pressed tightly against the outer cardboard wall, panting with open beaks as far from the heater as possible. What is happening?",
           "options": [
-            "The brooder is dangerously overheated; raise the heat source and improve gentle top ventilation",
-            "The chicks are freezing cold and need two extra charcoal jikos inside",
+            "The brooder is too hot; raise the heater and add airflow.",
+            "The chicks are freezing cold and need two extra charcoal jikos.",
             "The chicks are trying to push the cardboard wall down for fun",
             "The drinking water has too much calcium grit"
           ],
-          "correctAnswer": "The brooder is dangerously overheated; raise the heat source and improve gentle top ventilation",
+          "correctAnswer": "The brooder is too hot; raise the heater and add airflow.",
           "explanation": "Chicks scattering to the outer edges while panting signals excessive heat; raising the lamp restores comfort.",
           "commonMisconception": "Misreading chicks crowding at the far perimeter as coldness instead of overheating."
         },
@@ -869,12 +869,12 @@
           "outcomeCode": "G6-AGRI-U6-LO1",
           "prompt": "Why should a poultry farmer isolate two coughing, droopy hens into a separate sick bay immediately rather than treating them inside the main coop?",
           "options": [
-            "Contagious viruses like Newcastle disease spread rapidly through shared water and air, so early isolation protects the healthy flock",
-            "Healthy hens always steal medicine pellets from sick birds",
+            "Healthy hens always steal bitter medicine pellets from sick birds.",
+            "Isolating sick birds stops contagious diseases from spreading.",
             "Isolating sick birds makes the remaining hens lay double-yolk eggs overnight",
             "Sick birds prefer dark mud puddles outside the fence"
           ],
-          "correctAnswer": "Contagious viruses like Newcastle disease spread rapidly through shared water and air, so early isolation protects the healthy flock",
+          "correctAnswer": "Isolating sick birds stops contagious diseases from spreading.",
           "explanation": "Quarantining sick stock early breaks the chain of infection before an entire flock is lost.",
           "commonMisconception": "Waiting until many birds fall ill before separating symptomatic poultry."
         },
@@ -886,12 +886,12 @@
           "outcomeCode": "G6-AGRI-U6-LO1",
           "prompt": "In Kakamega, a family notices three laying hens killed overnight inside their timber coop, with small burrows dug under the wooden wall. Which two structural upgrades fix both vulnerabilities?",
           "options": [
-            "Sink heavy wire mesh 30 cm underground around the coop perimeter and install strong latch locks on all doors",
             "Remove the coop roof completely so owls can guard the hens",
             "Feed the hens whole maize late at midnight",
-            "Paint the wooden door bright yellow without fixing the floor"
+            "Bury wire mesh 30 cm deep around the coop and fit door latches.",
+            "Paint the wooden coop door bright yellow without fixing the earth floor."
           ],
-          "correctAnswer": "Sink heavy wire mesh 30 cm underground around the coop perimeter and install strong latch locks on all doors",
+          "correctAnswer": "Bury wire mesh 30 cm deep around the coop and fit door latches.",
           "explanation": "Buried wire aprons stop digging predators like mongooses and rats, while secure latches block climbing or pushing predators.",
           "commonMisconception": "Only locking the door while leaving soft earthen coop borders unguarded against burrowing predators."
         },
@@ -903,12 +903,12 @@
           "outcomeCode": "G6-AGRI-U6-LO1",
           "prompt": "A Grade 6 class starts a mixed small-stock project with ducks and guinea pigs. A learner suggests sharing one wet pond enclosure for both species and feeding unwashed, damp kitchen scraps. Why must the class reject this plan?",
           "options": [
-            "Guinea pigs require dry elevated hutches and clean wilted forage to avoid dampness and bloat, unlike ducks that enjoy shallow bathing water",
-            "Ducks cannot drink clean water unless it is mixed with rabbit pellets",
+            "Ducks cannot drink clean water unless it is mixed with rabbit pellets.",
             "Guinea pigs lay eggs inside duck ponds during rainy months",
-            "Kitchen scraps always turn into toxic rocks inside wooden hutches"
+            "Kitchen scraps always turn into toxic rocks inside wooden hutches",
+            "Guinea pigs need dry hutches and wilted greens, unlike ducks."
           ],
-          "correctAnswer": "Guinea pigs require dry elevated hutches and clean wilted forage to avoid dampness and bloat, unlike ducks that enjoy shallow bathing water",
+          "correctAnswer": "Guinea pigs need dry hutches and wilted greens, unlike ducks.",
           "explanation": "Good small-stock management matches housing and feeding to each species' biological needs—dry hutches and wilted greens for guinea pigs, separate clean splash water for ducks.",
           "commonMisconception": "Housing waterfowl and dry-land small mammals in identical wet conditions."
         }
@@ -999,8 +999,8 @@
           "outcomeCode": "G6-CRE-U3-LO1",
           "prompt": "Which Bible verse describes God's Word as 'a lamp for my feet, a light on my path'?",
           "options": [
-            "Psalm 119:105",
             "Genesis 1:1",
+            "Psalm 119:105",
             "Exodus 20:1",
             "Matthew 28:20"
           ],
@@ -1014,14 +1014,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-CRE-U3-LO1",
-          "prompt": "True or False: Most of the Old Testament was originally written in Hebrew, with a few sections written in Aramaic.",
+          "prompt": "True or False: Most of the Old Testament was originally written in Greek, while the New Testament was written in Hebrew.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Ancient Israelite prophets and scribes recorded Old Testament scriptures primarily in Hebrew alongside short Aramaic passages.",
-          "commonMisconception": "Believing the Old Testament was originally written in Kiswahili or Greek."
+          "correctAnswer": "False",
+          "explanation": "False. Most of the Old Testament was originally written in Hebrew (with small Aramaic parts), whereas the New Testament was written in Koine Greek.",
+          "commonMisconception": "Swapping the original languages of the Old Testament (Hebrew/Aramaic) and New Testament (Greek)."
         },
         {
           "id": "exp-g6-cre-u3-q4",
@@ -1078,12 +1078,12 @@
           "outcomeCode": "G6-CRE-U3-LO1",
           "prompt": "A grandmother in Lodwar understands Turkana fluently, cannot read English, and wants to hear the Gospel clearly at home. How does the work of Kenyan Bible translators solve her barrier?",
           "options": [
-            "Mother-tongue print and audio Bibles let her hear God's Word directly in her own heart language",
-            "Translators ask her to learn ancient Greek grammar before reading",
+            "Translators require elders to learn ancient Greek grammar before reading.",
             "Churches lock English Bibles inside glass display cases",
+            "Mother-tongue print and audio Bibles let her understand God's Word.",
             "Translators remove half the chapters so the book fits in a pocket"
           ],
-          "correctAnswer": "Mother-tongue print and audio Bibles let her hear God's Word directly in her own heart language",
+          "correctAnswer": "Mother-tongue print and audio Bibles let her understand God's Word.",
           "explanation": "Translating scripture into indigenous Kenyan languages removes language barriers so elders and children alike understand God's message.",
           "commonMisconception": "Assuming English is the only accurate language for reading scripture."
         },
@@ -1095,12 +1095,12 @@
           "outcomeCode": "G6-CRE-U3-LO1",
           "prompt": "Why does 2 Timothy 3:16-17 list both 'teaching' and 'correcting' as purposes of the Bible for daily Christian living?",
           "options": [
-            "Scripture both shows us what is right to believe and warns us gently to turn away when our actions go wrong",
-            "The Bible is meant only for memorizing verse numbers without changing behaviour",
+            "The Bible is meant only for memorizing verse numbers without changing habits.",
             "Correction means arguing loudly with neighbours whenever they disagree",
-            "Teaching applies only to pastors and never to upper primary learners"
+            "Teaching applies only to pastors and never to upper primary learners",
+            "It teaches what is right and corrects us when we go wrong."
           ],
-          "correctAnswer": "Scripture both shows us what is right to believe and warns us gently to turn away when our actions go wrong",
+          "correctAnswer": "It teaches what is right and corrects us when we go wrong.",
           "explanation": "God's Word actively shapes conscience, helping learners celebrate good habits and correct mistakes humbly.",
           "commonMisconception": "Thinking Bible study is only academic memory work rather than personal moral transformation."
         },
@@ -1112,12 +1112,12 @@
           "outcomeCode": "G6-CRE-U3-LO1",
           "prompt": "Two Grade 6 classmates in Kisii fall out after a rumour spreads about a missing geometry set, and neither wants to speak first. How can they apply biblical guidance to resolve the conflict?",
           "options": [
-            "Meet calmly with a trusted teacher or mediator, speak truth respectfully, forgive, and restore friendship",
-            "Spread worse rumours on class WhatsApp groups to get even",
+            "Meet calmly with a mediator, speak truth, forgive, and reconcile.",
+            "Spread worse rumours in class groups until someone apologizes first.",
             "Hide each other's exercise books until end-of-term exams",
             "Refuse ever to sit in the same classroom again"
           ],
-          "correctAnswer": "Meet calmly with a trusted teacher or mediator, speak truth respectfully, forgive, and restore friendship",
+          "correctAnswer": "Meet calmly with a mediator, speak truth, forgive, and reconcile.",
           "explanation": "Biblical wisdom promotes honesty, gentle dialogue, and forgiveness to heal broken relationships peacefully.",
           "commonMisconception": "Equating silence, revenge, or gossip with peaceful conflict resolution."
         },
@@ -1129,12 +1129,12 @@
           "outcomeCode": "G6-CRE-U3-LO1",
           "prompt": "On the walk home in Thika, older boys offer Otieno a stolen smartphone to sell for quick pocket money and mock him when he hesitates. Which response demonstrates authentic spiritual reverence for the Bible?",
           "options": [
-            "Refuse the stolen phone firmly because God's Word guides his moral choices even when mocked by peers",
-            "Keep his Bible neatly wrapped in plastic at home while selling the stolen phone secretly",
+            "Keep his Bible neatly wrapped at home while selling the phone quietly.",
+            "Refuse the stolen phone because God's Word guides his choices.",
             "Take the phone and promise to read two psalms afterward to cancel the theft",
             "Throw away his Bible because peer pressure feels too strong"
           ],
-          "correctAnswer": "Refuse the stolen phone firmly because God's Word guides his moral choices even when mocked by peers",
+          "correctAnswer": "Refuse the stolen phone because God's Word guides his choices.",
           "explanation": "True reverence pairs respectful care for the physical Bible with courageous obedience to its moral guidance under peer pressure.",
           "commonMisconception": "Thinking physical care for a Bible replaces obeying its ethical commands in real-life temptations."
         }

@@ -94,8 +94,8 @@
           "outcomeCode": "G4-MATH-MULT-LO1",
           "prompt": "A fruit vendor in Nyeri packs 42 ripe mangoes into each crate. How many mangoes are in 2 identical crates (42 × 2)?",
           "options": [
-            "84",
             "44",
+            "84",
             "64",
             "82"
           ],
@@ -173,9 +173,9 @@
           "outcomeCode": "G4-MATH-MULT-LO1",
           "prompt": "Wanjiku buys 2 bunches of ripe bananas at a Nyeri market. Each bunch costs KES 24. How much money does she pay altogether?",
           "options": [
-            "KES 48",
             "KES 26",
             "KES 42",
+            "KES 48",
             "KES 84"
           ],
           "correctAnswer": "KES 48",
@@ -190,10 +190,10 @@
           "outcomeCode": "G4-MATH-MULT-LO1",
           "prompt": "A classroom has 2 equal columns of desks, with 14 desks in each column. Which calculation and total correctly represent the desks in the room?",
           "options": [
-            "28 desks",
             "16 desks",
             "24 desks",
-            "42 desks"
+            "42 desks",
+            "28 desks"
           ],
           "correctAnswer": "28 desks",
           "explanation": "2 columns of 14 desks equal 14 × 2. Multiplying 4 × 2 = 8 and 1 × 2 = 2 tens gives 28 desks.",
@@ -207,8 +207,8 @@
           "outcomeCode": "G4-MATH-MULT-LO1",
           "prompt": "A tree nursery in Kakamega arranges 4 beds of 22 grevillea seedlings each, plus 10 extra seedlings in pots beside the gate. How many seedlings are there altogether?",
           "options": [
-            "98 seedlings",
             "88 seedlings",
+            "98 seedlings",
             "36 seedlings",
             "78 seedlings"
           ],
@@ -224,9 +224,9 @@
           "outcomeCode": "G4-MATH-MULT-LO1",
           "prompt": "Three Grade 4 friends contribute KES 30 each to buy chalk and manila paper for a class project. How much money do they collect in total?",
           "options": [
-            "KES 90",
             "KES 33",
             "KES 60",
+            "KES 90",
             "KES 93"
           ],
           "correctAnswer": "KES 90",
@@ -305,10 +305,10 @@
           "outcomeCode": "G4-ENG-U1-LO1",
           "prompt": "Which word in the list below is a common noun?",
           "options": [
-            "library",
             "Nairobi",
             "Wednesday",
-            "Akinyi"
+            "Akinyi",
+            "library"
           ],
           "correctAnswer": "library",
           "explanation": "'Library' names any general place with books, so it is a common noun. Nairobi, Wednesday, and Akinyi are proper nouns.",
@@ -401,9 +401,9 @@
           "outcomeCode": "G4-ENG-U1-LO1",
           "prompt": "Which sentence uses capital letters correctly for both common and proper nouns?",
           "options": [
-            "Mercy gave her textbook to Teacher Mutua on Thursday.",
             "mercy gave her textbook to Teacher Mutua last Thursday.",
             "Mercy gave her Textbook to Teacher Mutua yesterday.",
+            "Mercy gave her textbook to Teacher Mutua on Thursday.",
             "Mercy gave her textbook to teacher mutua in march."
           ],
           "correctAnswer": "Mercy gave her textbook to Teacher Mutua on Thursday.",
@@ -418,10 +418,10 @@
           "outcomeCode": "G4-ENG-U1-LO1",
           "prompt": "In the sentence 'The school bus crossed River Nzoia near Kakamega,' why is 'school' written with a lowercase 's' while 'Kakamega' has a capital 'K'?",
           "options": [
-            "'school' is a common noun naming any school, while 'Kakamega' is a proper noun naming a specific place.",
             "'school' is a verb describing movement, while 'Kakamega' is a common noun.",
             "Only words at the end of a sentence need capital letters in English.",
-            "'school' is shorter than 'Kakamega', so short words stay lowercase."
+            "'school' is shorter than 'Kakamega', so short words stay lowercase.",
+            "'school' is a common noun naming any school, while 'Kakamega' is a proper noun naming a specific place."
           ],
           "correctAnswer": "'school' is a common noun naming any school, while 'Kakamega' is a proper noun naming a specific place.",
           "explanation": "'School' here does not give a unique school's official name, so it is a common noun. 'Kakamega' is the official name of a specific town/county, so it is a proper noun.",
@@ -452,8 +452,8 @@
           "outcomeCode": "G4-ENG-U1-LO1",
           "prompt": "Juma is writing an invitation letter for his school's Sports Day. Which sentence should he choose so every proper noun is capitalized properly without over-capitalizing common nouns?",
           "options": [
-            "Please join Bidii Primary School at our field in Machakos on Friday.",
             "Please join Bidii Primary School at our Field in Machakos tomorrow.",
+            "Please join Bidii Primary School at our field in Machakos on Friday.",
             "Please join bidii primary school at our field in Machakos next week.",
             "Please join Bidii Primary School at our field in machakos this friday."
           ],
@@ -532,9 +532,9 @@
           "outcomeCode": "G4-KISW-U1-LO1",
           "prompt": "Ni kifaa gani hutumiwa kusugulia meno kila asubuhi na jioni?",
           "options": [
-            "Mswaki",
             "Kitana",
             "Pasi",
+            "Mswaki",
             "Taulo"
           ],
           "correctAnswer": "Mswaki",
@@ -549,10 +549,10 @@
           "outcomeCode": "G4-KISW-U1-LO1",
           "prompt": "Baada ya kuoga, Juma anapaswa kutumia nini ili kujikausha mwili wake?",
           "options": [
-            "Taulo",
             "Sabuni",
             "Pasi",
-            "Mswaki"
+            "Mswaki",
+            "Taulo"
           ],
           "correctAnswer": "Taulo",
           "explanation": "Taulo ni kitambaa laini kinachofyonza maji na kukausha mwili baada ya kuoga.",
@@ -645,8 +645,8 @@
           "outcomeCode": "G4-KISW-U1-LO1",
           "prompt": "Kwa nini ni muhimu kutumia taulo safi ya mtu binafsi badala ya kuchangia taulo moja nyumbani?",
           "options": [
-            "Ili kuzuia kuambukizana magonjwa ya ngozi na kudumisha usafi wa kibinafsi.",
             "Ili kufanya pasi iweze kupata moto haraka wakati wa kunyoosha nguo.",
+            "Ili kuzuia kuambukizana magonjwa ya ngozi na kudumisha usafi wa kibinafsi.",
             "Ili sabuni isimalizike mapema bafuni wakati wa kuoga.",
             "Ili nywele zikue ndefu bila kuhitaji kitana asubuhi."
           ],
@@ -662,10 +662,10 @@
           "outcomeCode": "G4-KISW-U1-LO1",
           "prompt": "Soma kifungu kifupi: 'Jumamosi asubuhi, Musa alifua shati lake kwa ____, akalianika juani, kisha akalinyoosha kwa ____.' Ni jozi ipi ya maneno inakamilisha pengo hizo kwa mtiririko sahihi?",
           "options": [
-            "sabuni; pasi",
             "pasi; sabuni",
             "taulo; kitana",
-            "mswaki; taulo"
+            "mswaki; taulo",
+            "sabuni; pasi"
           ],
           "correctAnswer": "sabuni; pasi",
           "explanation": "Kwanza unafua shati kwa sabuni, kisha baada ya kukauka unalinyoosha kwa pasi.",
@@ -758,8 +758,8 @@
           "outcomeCode": "G4-SCI-GERM-LO1",
           "prompt": "Which three conditions are essential for a healthy bean seed to germinate?",
           "options": [
-            "Water, air, and warmth",
             "Sunlight, fertilizer, and wind",
+            "Water, air, and warmth",
             "Sand, darkness, and ice",
             "Saltwater, plastic, and smoke"
           ],
@@ -775,9 +775,9 @@
           "outcomeCode": "G4-SCI-GERM-LO1",
           "prompt": "Which part of a germinating maize seed emerges first to anchor the seedling and absorb water?",
           "options": [
-            "Radicle (first root)",
             "Flower",
             "Fruit pod",
+            "Radicle (first root)",
             "Pollen grain"
           ],
           "correctAnswer": "Radicle (first root)",
@@ -871,8 +871,8 @@
           "outcomeCode": "G4-SCI-GERM-LO1",
           "prompt": "Why do Kenyan farmers dig and loosen hard clay soil in their shambas before planting maize seeds?",
           "options": [
-            "To allow air and rainwater to enter the soil easily around the seeds",
             "To make sure sunlight reaches deep underground to touch every seed",
+            "To allow air and rainwater to enter the soil easily around the seeds",
             "To freeze the soil so insects cannot eat the maize",
             "To prevent any moisture from touching the seed coat"
           ],
@@ -888,9 +888,9 @@
           "outcomeCode": "G4-SCI-GERM-LO1",
           "prompt": "In a class experiment, Jar 1 has soaked bean seeds on damp tissue in a warm cupboard. Jar 2 has soaked bean seeds completely submerged under cooled boiled water topped with cooking oil. Which jar will germinate and why?",
           "options": [
-            "Jar 1 will germinate because it has water, warmth, and air, while the oil layer blocks air in Jar 2.",
             "Jar 2 will germinate faster because seeds need to be underwater to breathe.",
             "Both jars will germinate equally because both have plenty of water.",
+            "Jar 1 will germinate because it has water, warmth, and air, while the oil layer blocks air in Jar 2.",
             "Neither jar will germinate because Jar 1 is inside a dark cupboard."
           ],
           "correctAnswer": "Jar 1 will germinate because it has water, warmth, and air, while the oil layer blocks air in Jar 2.",
@@ -905,10 +905,10 @@
           "outcomeCode": "G4-SCI-GERM-LO1",
           "prompt": "During heavy rains in Kisumu, part of a farmer's low-lying field stayed flooded with standing water for 10 days after planting beans. Most seeds in the flooded corner rotted instead of sprouting. What best explains this outcome?",
           "options": [
-            "Standing water filled all soil spaces and cut off the air (oxygen) the seeds needed to germinate.",
             "Rainwater made the soil too bright for the bean roots to grow.",
             "The bean seeds lacked water during the 10 days of flooding.",
-            "Warmth from the sun turned the bean seeds into stones."
+            "Warmth from the sun turned the bean seeds into stones.",
+            "Standing water filled all soil spaces and cut off the air (oxygen) the seeds needed to germinate."
           ],
           "correctAnswer": "Standing water filled all soil spaces and cut off the air (oxygen) the seeds needed to germinate.",
           "explanation": "Waterlogged soil pushes out air pockets; without oxygen, germinating seeds suffocate and rot.",
@@ -985,8 +985,8 @@
           "outcomeCode": "G4-SOC-U1-LO1",
           "prompt": "Which four directions are the main cardinal points of a compass?",
           "options": [
-            "North, South, East, West",
             "Up, Down, Left, Right",
+            "North, South, East, West",
             "North-East, North-West, Up, Down",
             "East, Centre, Front, Back"
           ],
@@ -1002,9 +1002,9 @@
           "outcomeCode": "G4-SOC-U1-LO1",
           "prompt": "In which cardinal direction does the sun appear to rise every morning?",
           "options": [
-            "East",
             "West",
             "North",
+            "East",
             "South"
           ],
           "correctAnswer": "East",
@@ -1081,10 +1081,10 @@
           "outcomeCode": "G4-SOC-U1-LO1",
           "prompt": "Kamau stands facing North during a Geography lesson. If he turns 90 degrees to his right, which direction is he now facing?",
           "options": [
-            "East",
             "West",
             "South",
-            "North-West"
+            "North-West",
+            "East"
           ],
           "correctAnswer": "East",
           "explanation": "Moving clockwise from North by 90 degrees (to the right) brings you to East.",
@@ -1132,8 +1132,8 @@
           "outcomeCode": "G4-SOC-U1-LO1",
           "prompt": "Otieno drew a map of his county showing towns, rivers, and roads inside a border, with a Title at the top and a Compass Rose in the corner, but his classmate cannot tell what the blue triangles mean or how far apart two towns are. Which two map elements did Otieno forget?",
           "options": [
-            "Key and Scale",
             "Title and Frame",
+            "Key and Scale",
             "Compass Rose and Frame",
             "North and South"
           ],

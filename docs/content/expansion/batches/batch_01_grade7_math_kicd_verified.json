@@ -77,8 +77,8 @@
           "oracleKey": "exp-g7-math-1-1-q1",
           "prompt": "In the number 572,849,130, which place value position does the digit 7 occupy?",
           "options": [
-            "Millions",
             "Ten Millions",
+            "Millions",
             "Hundred Millions",
             "Hundred Thousands"
           ],
@@ -179,9 +179,9 @@
           "oracleKey": "exp-g7-math-1-1-q7",
           "prompt": "A national grain reserve held maize valued at KES 612,400,000 at the start of the season. After distributing stock worth KES 485,150,000 to county depots, what value of maize remained?",
           "options": [
-            "KES 127,250,000",
             "KES 137,250,000",
             "KES 127,350,000",
+            "KES 127,250,000",
             "KES 227,250,000"
           ],
           "correctAnswer": "KES 127,250,000",
@@ -198,9 +198,9 @@
           "prompt": "Consider the number 49,392,105. How many times greater is the total value of the digit 9 in the millions place than the total value of the digit 9 in the ten thousands place?",
           "options": [
             "10",
-            "100",
             "1,000",
-            "10,000"
+            "10,000",
+            "100"
           ],
           "correctAnswer": "100",
           "explanation": "The 9 in the millions place has a total value of 9,000,000, while the 9 in the ten thousands place has a total value of 90,000. Dividing 9,000,000 by 90,000 gives 100 (two place-value jumps).",
@@ -215,8 +215,8 @@
           "oracleKey": "exp-g7-math-1-1-q9",
           "prompt": "When rounded to the nearest hundred million, a country's annual export earnings equal 400,000,000. What is the largest possible whole-number value those earnings could be before rounding?",
           "options": [
-            "449,999,999",
             "450,000,000",
+            "449,999,999",
             "499,999,999",
             "449,000,000"
           ],
@@ -314,10 +314,10 @@
           "oracleKey": "exp-g7-math-2-1-q1",
           "prompt": "Amina buys 3 exercise books costing x shillings each and a mathematical set for 40 shillings. Which algebraic expression represents her total expenditure?",
           "options": [
-            "3x + 40",
             "40x + 3",
             "3(x + 40)",
-            "43x"
+            "43x",
+            "3x + 40"
           ],
           "correctAnswer": "3x + 40",
           "explanation": "Three books at x shillings each cost 3x shillings, plus the fixed 40 shillings for the set gives 3x + 40.",
@@ -417,8 +417,8 @@
           "prompt": "A school kiosk models daily snack sales using the expression 5a + 3b, where a is the price of a loaf of bread and b is the price of a bottle of juice. Find the total cost when a = KES 80 and b = KES 50.",
           "options": [
             "KES 490",
-            "KES 550",
             "KES 640",
+            "KES 550",
             "KES 400"
           ],
           "correctAnswer": "KES 550",
@@ -434,10 +434,10 @@
           "oracleKey": "exp-g7-math-2-1-q8",
           "prompt": "Wanjiku simplifies 2(y + 3) + 3y - 4 step by step. What is the correct simplified expression?",
           "options": [
-            "5y + 2",
             "5y - 1",
             "5y + 10",
-            "6y + 2"
+            "6y + 2",
+            "5y + 2"
           ],
           "correctAnswer": "5y + 2",
           "explanation": "First expand 2(y + 3) to 2y + 6. Then combine like terms in 2y + 6 + 3y - 4: (2y + 3y) + (6 - 4) = 5y + 2.",
@@ -471,8 +471,8 @@
           "prompt": "A boda boda rider in Kisumu charges a fixed flag-fall fee of KES 150 plus KES 60 per kilometre travelled, represented by 60d + 150. How much does a passenger pay for a 4 km journey?",
           "options": [
             "KES 240",
-            "KES 350",
             "KES 390",
+            "KES 350",
             "KES 660"
           ],
           "correctAnswer": "KES 390",
@@ -551,8 +551,8 @@
           "prompt": "A trader in Nakuru buys a crate of tomatoes for KES 1,200 and sells all the tomatoes for KES 1,500. How much profit does the trader make?",
           "options": [
             "KES 200",
-            "KES 300",
             "KES 400",
+            "KES 300",
             "KES 2,700"
           ],
           "correctAnswer": "KES 300",
@@ -569,9 +569,9 @@
           "prompt": "A shopkeeper earns a profit of KES 300 on a pair of school shoes whose buying price was KES 1,200. What is the percentage profit?",
           "options": [
             "20%",
-            "25%",
             "30%",
-            "40%"
+            "40%",
+            "25%"
           ],
           "correctAnswer": "25%",
           "explanation": "Percentage Profit = (Profit / Buying Price) × 100% = (300 / 1,200) × 100% = 0.25 × 100% = 25%.",
@@ -652,9 +652,9 @@
           "oracleKey": "exp-g7-math-3-7-q7",
           "prompt": "A bookshop owner purchases a set of science encyclopedias for KES 2,400 and wishes to sell it at a 25% profit. At what price should the set be sold?",
           "options": [
+            "KES 3,000",
             "KES 2,650",
             "KES 2,800",
-            "KES 3,000",
             "KES 3,200"
           ],
           "correctAnswer": "KES 3,000",
@@ -671,8 +671,8 @@
           "prompt": "Prepare a household bill for Kamau's Saturday shopping: 5 loaves of bread at KES 65 each, 2 packets of milk at KES 180 each, and 1 tin of cooking fat at KES 210. What is the total bill?",
           "options": [
             "KES 795",
-            "KES 855",
             "KES 895",
+            "KES 855",
             "KES 945"
           ],
           "correctAnswer": "KES 895",
@@ -689,9 +689,9 @@
           "prompt": "A vendor buys a 2-kg tin of cooking oil for KES 450, but because the tin gets dented, she sells it for KES 360. Calculate her percentage loss.",
           "options": [
             "15%",
-            "20%",
             "25%",
-            "90%"
+            "90%",
+            "20%"
           ],
           "correctAnswer": "20%",
           "explanation": "The loss is KES 450 − KES 360 = KES 90. Percentage Loss = (90 / 450) × 100% = 20%.",
@@ -706,9 +706,9 @@
           "oracleKey": "exp-g7-math-3-7-q10",
           "prompt": "A dairy cooperative buys a milk churn for KES 12,000 and sells it to a member at an 8% profit. How much does the member pay for the milk churn?",
           "options": [
+            "KES 12,960",
             "KES 12,080",
             "KES 12,800",
-            "KES 12,960",
             "KES 13,040"
           ],
           "correctAnswer": "KES 12,960",
@@ -805,8 +805,8 @@
           "prompt": "Four angles meet at a single point. Three of them measure 95°, 115°, and 80°. Calculate the size of the fourth angle.",
           "options": [
             "60°",
-            "70°",
             "80°",
+            "70°",
             "90°"
           ],
           "correctAnswer": "70°",
@@ -888,8 +888,8 @@
           "oracleKey": "exp-g7-math-4-1-q7",
           "prompt": "A regular octagon is cut out of card for a classroom geometry display. What is the size of each exterior angle of the regular octagon?",
           "options": [
-            "36°",
             "45°",
+            "36°",
             "60°",
             "135°"
           ],
@@ -944,8 +944,8 @@
           "options": [
             "72°",
             "98°",
-            "108°",
-            "118°"
+            "118°",
+            "108°"
           ],
           "correctAnswer": "108°",
           "explanation": "Adjacent (co-interior) angles between parallel sides of a parallelogram are supplementary (sum to 180°), so the adjacent angle is 180° − 72° = 108°.",
@@ -1023,9 +1023,9 @@
           "prompt": "When representing collected data on a circular pie chart, what is the sum of all the central sector angles?",
           "options": [
             "90°",
+            "360°",
             "180°",
-            "270°",
-            "360°"
+            "270°"
           ],
           "correctAnswer": "360°",
           "explanation": "A pie chart is a full circle around a central point, so all sector angles together total 360°.",
@@ -1126,8 +1126,8 @@
           "options": [
             "16",
             "17",
-            "18",
-            "19"
+            "19",
+            "18"
           ],
           "correctAnswer": "18",
           "explanation": "Add the counts: 14 + 16 + 18 + 20 + 22 = 90. Divide by 5 members: 90 ÷ 5 = 18.",
@@ -1142,8 +1142,8 @@
           "oracleKey": "exp-g7-math-5-1-q8",
           "prompt": "A teacher tallies the scores of 36 learners on a mathematics quiz and finds that 9 learners earned an Exceeding Expectations grade. What sector angle should represent this group on a pie chart?",
           "options": [
-            "72°",
             "90°",
+            "72°",
             "108°",
             "120°"
           ],
@@ -1160,9 +1160,9 @@
           "oracleKey": "exp-g7-math-5-1-q9",
           "prompt": "Six learners recorded an average score of 15 marks out of 25 on a mental math drill. Five of the scores were 12, 14, 16, 15, and 13. What was the sixth learner's score?",
           "options": [
+            "20",
             "15",
             "18",
-            "20",
             "22"
           ],
           "correctAnswer": "20",
@@ -1179,8 +1179,8 @@
           "prompt": "A Grade 7 class tracks waste sorting in the school compound over a week and counts 60 total items, of which 24 are plastic bottles. What percentage of the collected items are plastic bottles?",
           "options": [
             "24%",
-            "36%",
             "40%",
+            "36%",
             "45%"
           ],
           "correctAnswer": "40%",

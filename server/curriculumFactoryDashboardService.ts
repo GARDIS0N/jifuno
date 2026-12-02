@@ -73,6 +73,12 @@ export interface ExplorerGradeNode {
         isSupplementary: boolean;
         sourceTitle: string;
         sourceUrlOrDocId: string;
+        sourcePageNumber?: string | null;
+        sourceVersion?: string;
+        acquisitionMethod?: string;
+        suggestedLearningExperiences: string[];
+        keyInquiryQuestions: string[];
+        assessmentGuidance?: string | null;
         outcomes: Array<{ id: string; text: string | null; verificationStatus: string }>;
         lessons: Array<{ id: string; title: string; status: string; checksPassed: boolean }>;
         questions: Array<{ id: string; prompt: string; difficulty: string; status: string; checksPassed: boolean }>;
@@ -110,6 +116,17 @@ export class CurriculumFactoryDashboardService {
     const queue = this.inventoryService.getAcquisitionQueue({ gradeId: filters?.gradeId });
     const items = this.reviewService.listItems({ gradeId: filters?.gradeId });
     const jobs = this.orchestratorService.listJobs();
+    return this.buildDashboardFromData(inv.records, queue.total_items, items, jobs);
+  }
+
+  public buildDashboardFromData(
+    records: CurriculumInventoryRecord[],
+    missingCurriculumDocuments: number,
+    items: ContentReviewItem[],
+    jobs: ReturnType<GenerationOrchestratorService['listJobs']> = this.orchestratorService.listJobs()
+  ): FactoryDashboardPayload {
+    const inv = { records };
+    const queue = { total_items: missingCurriculumDocuments };
 
     // Group inventory by (grade_id, learning_area_code)
     const groupMap = new Map<string, CurriculumInventoryRecord[]>();
@@ -307,8 +324,30 @@ export class CurriculumFactoryDashboardService {
         const matchingItems = items.filter(
           i =>
             i.gradeId === r.grade_id &&
-            (i.topicId === ssCode || i.subStrand.toLowerCase() === ssTitle.toLowerCase())
+            (i.topicId === ssCode ||
+              i.subStrand.toLowerCase() === ssTitle.toLowerCase() ||
+              i.id.includes(`-${ssCode.replace('.', '-')}-`))
         );
+        const standaloneQuestions = matchingItems
+          .filter(i => i.itemType === 'QUESTION')
+          .map(q => ({
+            id: q.id,
+            prompt: q.content.prompt || q.id,
+            difficulty: q.difficulty,
+            status: q.status,
+            checksPassed: q.qualityChecks.checks_passed
+          }));
+        const embeddedLessonQuestions = matchingItems
+          .filter(i => i.itemType === 'LESSON')
+          .flatMap(l =>
+            (l.content.practiceQuestions || []).map(pq => ({
+              id: pq.id,
+              prompt: pq.prompt,
+              difficulty: pq.difficulty,
+              status: l.status,
+              checksPassed: l.qualityChecks.checks_passed
+            }))
+          );
         ssNode = {
           code: ssCode,
           title: ssTitle,
@@ -316,6 +355,12 @@ export class CurriculumFactoryDashboardService {
           isSupplementary: r.verification_status === 'OER_SCOPE_ONLY',
           sourceTitle: r.source_title,
           sourceUrlOrDocId: r.source_url_or_doc_id,
+          sourcePageNumber: r.source_page_number,
+          sourceVersion: r.source_version,
+          acquisitionMethod: r.acquisition_method,
+          suggestedLearningExperiences: r.suggested_learning_experiences || [],
+          keyInquiryQuestions: r.key_inquiry_questions || [],
+          assessmentGuidance: r.assessment_guidance,
           outcomes: [],
           lessons: matchingItems
             .filter(i => i.itemType === 'LESSON')
@@ -325,15 +370,7 @@ export class CurriculumFactoryDashboardService {
               status: l.status,
               checksPassed: l.qualityChecks.checks_passed
             })),
-          questions: matchingItems
-            .filter(i => i.itemType === 'QUESTION')
-            .map(q => ({
-              id: q.id,
-              prompt: q.content.prompt || q.id,
-              difficulty: q.difficulty,
-              status: q.status,
-              checksPassed: q.qualityChecks.checks_passed
-            }))
+          questions: [...standaloneQuestions, ...embeddedLessonQuestions]
         };
         stNode.subStrands.push(ssNode);
       }

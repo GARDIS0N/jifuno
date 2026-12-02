@@ -76,8 +76,8 @@
           "outcomeCode": "G5-MATH-U1-LO1",
           "prompt": "In the number 374,829, what is the place value of the digit 7?",
           "options": [
-            "Ten Thousands",
             "Thousands",
+            "Ten Thousands",
             "Hundred Thousands",
             "Hundreds"
           ],
@@ -93,10 +93,10 @@
           "outcomeCode": "G5-MATH-U1-LO1",
           "prompt": "What is the total value of the digit 6 in the number 568,412?",
           "options": [
-            "60,000",
             "6,000",
             "600,000",
-            "600"
+            "600",
+            "60,000"
           ],
           "correctAnswer": "60,000",
           "explanation": "In 568,412, the digit 6 is in the Ten Thousands place, so its total value is 6 × 10,000 = 60,000.",
@@ -189,9 +189,9 @@
           "outcomeCode": "G5-MATH-U1-LO1",
           "prompt": "During a national tree-planting drive, a county recorded 'one hundred and twenty-five thousand' seedlings. How is this number written in symbols?",
           "options": [
-            "125,000",
             "12,500",
             "1,250,000",
+            "125,000",
             "100,250"
           ],
           "correctAnswer": "125,000",
@@ -206,9 +206,9 @@
           "outcomeCode": "G5-MATH-U1-LO1",
           "prompt": "A recycling group in Mombasa collected 68,400 plastic bottles in Term 1 and 19,600 plastic bottles in Term 2. How many bottles did they collect altogether?",
           "options": [
-            "88,000",
             "87,000",
             "78,000",
+            "88,000",
             "48,800"
           ],
           "correctAnswer": "88,000",
@@ -302,10 +302,10 @@
           "outcomeCode": "G5-ENG-U2-LO1",
           "prompt": "Which word is a possessive pronoun that can stand alone without a noun after it?",
           "options": [
-            "theirs",
             "their",
             "our",
-            "my"
+            "my",
+            "theirs"
           ],
           "correctAnswer": "theirs",
           "explanation": "'Theirs' is a possessive pronoun used without a following noun (e.g., 'That dance group is theirs'), whereas 'their', 'our', and 'my' are possessive adjectives.",
@@ -319,8 +319,8 @@
           "outcomeCode": "G5-ENG-U2-LO1",
           "prompt": "Complete the sentence: 'My grandparents woven this kiondo for my sister, so it is ____.'",
           "options": [
-            "hers",
             "her",
+            "hers",
             "her's",
             "she"
           ],
@@ -415,9 +415,9 @@
           "outcomeCode": "G5-ENG-U2-LO1",
           "prompt": "Read the sentence: 'The elders shared their proverbs, while we shared ____.' Which word best completes the comparison without repeating 'proverbs'?",
           "options": [
-            "ours",
             "our",
             "us",
+            "ours",
             "our's"
           ],
           "correctAnswer": "ours",
@@ -432,8 +432,8 @@
           "outcomeCode": "G5-ENG-U2-LO1",
           "prompt": "Find and fix the error in this sentence: 'This colourful shuka belongs to Kamau and Wanjiku, so the bright fabric is there's.'",
           "options": [
-            "Change there's to theirs",
             "Change there's to their",
+            "Change there's to theirs",
             "Change there's to them",
             "Change there's to theirs'"
           ],
@@ -449,10 +449,10 @@
           "outcomeCode": "G5-ENG-U2-LO1",
           "prompt": "During a Grade 5 Cultural Heritage exhibition in Kisii, Fatuma asks Otieno whether the soapstone carving on the table belongs to his family. Which reply by Otieno is grammatically accurate?",
           "options": [
-            "No, that carving is not ours; I think it is hers.",
             "No, that carving is not our; I think it is her.",
             "No, that carving is not our's; I think it is her's.",
-            "No, that carving is not us; I think it is she."
+            "No, that carving is not us; I think it is she.",
+            "No, that carving is not ours; I think it is hers."
           ],
           "correctAnswer": "No, that carving is not ours; I think it is hers.",
           "explanation": "Both 'ours' and 'hers' stand alone without following nouns and contain no apostrophes, making the reply completely accurate.",
@@ -528,10 +528,10 @@
           "outcomeCode": "G5-SCI-U1-LO1",
           "prompt": "Which of the following groups consists ONLY of fungi?",
           "options": [
-            "Mushrooms, yeast, and bread mould",
-            "Mushrooms, ferns, and moss",
+            "Mushrooms, liverworts, and green moss",
             "Yeast, bacteria, and maize",
-            "Mould, algae, and beans"
+            "Mould, algae, and beans",
+            "Mushrooms, yeast, and bread mould"
           ],
           "correctAnswer": "Mushrooms, yeast, and bread mould",
           "explanation": "Mushrooms, yeast, and bread mould are all types of fungi. Ferns, moss, maize, and beans are green plants, while bacteria are a separate group of microorganisms.",
@@ -545,9 +545,9 @@
           "outcomeCode": "G5-SCI-U1-LO1",
           "prompt": "Why can fungi NOT make their own food using sunlight like green plants do?",
           "options": [
-            "They do not contain green chlorophyll",
             "They grow only inside dark refrigerators",
             "They do not need any nutrients to survive",
+            "They do not contain green chlorophyll",
             "They have leaves that are too small"
           ],
           "correctAnswer": "They do not contain green chlorophyll",
@@ -624,12 +624,12 @@
           "outcomeCode": "G5-SCI-U1-LO1",
           "prompt": "A family wants to keep cooked ugali fresh for longer without mould growing on it. Which storage method best slows down mould growth?",
           "options": [
-            "Covering it cleanly and storing it in a cool, dry place or refrigerator",
-            "Sealing it while hot inside a damp plastic bag in a warm cupboard",
+            "Keeping it covered in a cool, dry place or refrigerator",
+            "Sealing it while still hot inside a damp plastic bag in a warm cupboard",
             "Sprinkling water on top and leaving it near a sunny window",
             "Placing it uncovered beside a compost pit outside"
           ],
-          "correctAnswer": "Covering it cleanly and storing it in a cool, dry place or refrigerator",
+          "correctAnswer": "Keeping it covered in a cool, dry place or refrigerator",
           "explanation": "Moulds need warmth and moisture to grow quickly. Keeping food cool, clean, and dry slows down fungal spore growth.",
           "commonMisconception": "Thinking sealing warm, steamy food in a plastic bag stops mould, when trapped moisture actually speeds it up."
         },
@@ -641,12 +641,12 @@
           "outcomeCode": "G5-SCI-U1-LO1",
           "prompt": "After heavy rains, brightly coloured wild mushrooms sprout on a rotting tree stump near a school playground. What is the safest scientific action for Grade 5 learners?",
           "options": [
-            "Observe them without picking or eating them, and wash hands if accidentally touched",
-            "Pick and roast them for lunch because all mushrooms are nutritious",
+            "Pick and boil them thoroughly for lunch because cooking kills mushroom poison",
+            "Observe them without touching or eating, and wash hands if touched",
             "Cut off only the colourful cap and eat the white stalk",
             "Crush them with bare hands and rub them on skin"
           ],
-          "correctAnswer": "Observe them without picking or eating them, and wash hands if accidentally touched",
+          "correctAnswer": "Observe them without touching or eating, and wash hands if touched",
           "explanation": "Many wild mushrooms are poisonous and look very similar to edible ones. Only trained experts or certified farm produce can confirm a mushroom is safe to eat.",
           "commonMisconception": "Believing cooking or removing the cap makes poisonous wild mushrooms safe to eat."
         },
@@ -658,12 +658,12 @@
           "outcomeCode": "G5-SCI-U1-LO1",
           "prompt": "A pupil cuts away the green mouldy spot from an orange and plans to eat the rest of the fruit. Why does a science teacher advise against eating it?",
           "options": [
-            "Fungal threads and invisible toxins spread deeper into soft fruit beyond the visible patch",
             "Cutting the orange turns the juice into harmful bacteria immediately",
+            "Invisible fungal threads and toxins spread deep inside the soft fruit",
             "The visible green spot is only harmless plant chlorophyll",
-            "Mould grows only on the outer peel and never touches the inside"
+            "Mould grows only on the outer skin and never enters the juicy part inside"
           ],
-          "correctAnswer": "Fungal threads and invisible toxins spread deeper into soft fruit beyond the visible patch",
+          "correctAnswer": "Invisible fungal threads and toxins spread deep inside the soft fruit",
           "explanation": "What you see on the surface is only part of the mould; microscopic fungal threads (hyphae) and toxins spread inside soft, moist foods.",
           "commonMisconception": "Assuming food is safe as long as you scrape off the visible fuzzy patch on the surface."
         },
@@ -675,10 +675,10 @@
           "outcomeCode": "G5-SCI-U1-LO1",
           "prompt": "A school garden club piles vegetable peelings and dry maize stalks into a damp compost pit. After six weeks, the pile turns into dark, rich soil. Which organisms mainly caused this breakdown?",
           "options": [
-            "Useful decomposer bacteria and fungi",
             "Photosynthesizing green plants",
             "Disease-causing viruses from rainwater",
-            "Earthworms only, without any microorganisms"
+            "Earthworms only, without any microorganisms",
+            "Useful decomposer bacteria and fungi"
           ],
           "correctAnswer": "Useful decomposer bacteria and fungi",
           "explanation": "Decomposer bacteria and fungi break down dead plant matter and recycle nutrients into rich compost manure for the school garden.",
@@ -772,9 +772,9 @@
           "outcomeCode": "G5-SOC-U1-LO1",
           "prompt": "Which major imaginary line of latitude passes right through Kenya near Nanyuki and Maseno?",
           "options": [
-            "The Equator",
             "The Tropic of Capricorn",
             "The Prime Meridian",
+            "The Equator",
             "The Arctic Circle"
           ],
           "correctAnswer": "The Equator",
@@ -851,9 +851,9 @@
           "outcomeCode": "G5-SOC-U1-LO1",
           "prompt": "A pupil is facing North-East (NE) in the school field and turns 180 degrees to face the exact opposite direction. Which direction is the pupil facing now?",
           "options": [
-            "South-West",
             "North-West",
             "South-East",
+            "South-West",
             "South"
           ],
           "correctAnswer": "South-West",
@@ -885,10 +885,10 @@
           "outcomeCode": "G5-SOC-U1-LO1",
           "prompt": "On a topographical map of a Kenyan town, the hospital is east of the market, and the school is north of the hospital. In what direction is the school from the market?",
           "options": [
-            "North-East",
             "North-West",
             "South-East",
-            "South-West"
+            "South-West",
+            "North-East"
           ],
           "correctAnswer": "North-East",
           "explanation": "Starting at the market, you move East to the hospital and then North to the school. Moving both North and East places the school North-East (NE) of the market.",
@@ -902,12 +902,12 @@
           "outcomeCode": "G5-SOC-U1-LO1",
           "prompt": "A Grade 5 class receives a tourist map of Lake Naivasha that has a title, a frame, and colourful symbols, but the North arrow and key are missing. Why will learners struggle to use this map properly?",
           "options": [
-            "They cannot orient compass directions or identify what the map symbols mean",
             "They cannot tell the name of the area shown on the map",
-            "The map cannot show any water bodies without a compass",
+            "They cannot tell compass directions or decode map symbols",
+            "The map cannot show Lake Naivasha's shoreline without a printed compass",
             "Maps never need a key when colours are already printed"
           ],
-          "correctAnswer": "They cannot orient compass directions or identify what the map symbols mean",
+          "correctAnswer": "They cannot tell compass directions or decode map symbols",
           "explanation": "Without a North arrow, map users cannot determine compass directions; without a key (legend), they cannot decode what each symbol or colour represents.",
           "commonMisconception": "Assuming the top of any printed paper is automatically North or guessing symbol meanings without checking a legend."
         }
@@ -998,9 +998,9 @@
           "outcomeCode": "G5-AGRI-U1-LO1",
           "prompt": "What is the most severe type of water erosion that carves deep, wide ditches across farmland?",
           "options": [
-            "Gully erosion",
             "Splash erosion",
             "Sheet erosion",
+            "Gully erosion",
             "Rill erosion"
           ],
           "correctAnswer": "Gully erosion",
@@ -1077,12 +1077,12 @@
           "outcomeCode": "G5-AGRI-U1-LO1",
           "prompt": "A farmer in Kisii notices dark fertile soil washed down from the hillside collecting in a flat roadside trench after rain. What is the best soil recovery action?",
           "options": [
-            "Scoop the deposited topsoil back onto the garden beds and cover it with mulch",
             "Burn the collected soil in the trench to kill weeds",
-            "Leave the trench soil where it is and plough deeper down the hill",
+            "Return the trapped topsoil to the garden beds and mulch it",
+            "Leave the fertile trench soil there and plough deeper straight down the hill",
             "Wash the remaining soil off the hillside using a hosepipe"
           ],
-          "correctAnswer": "Scoop the deposited topsoil back onto the garden beds and cover it with mulch",
+          "correctAnswer": "Return the trapped topsoil to the garden beds and mulch it",
           "explanation": "Soil recovery means collecting eroded topsoil from deposition sites and returning it to planting beds, then protecting it with mulch or cover crops.",
           "commonMisconception": "Thinking eroded soil at the bottom of a hill is permanently useless or cannot be moved back to crops."
         },
@@ -1094,12 +1094,12 @@
           "outcomeCode": "G5-AGRI-U1-LO1",
           "prompt": "Why does planting beans or sweet potatoes as cover crops between maize rows help reduce soil erosion?",
           "options": [
-            "Their spreading leaves cushion raindrops while their roots hold topsoil together",
-            "They drink up all rainwater so no water ever reaches the soil",
+            "They absorb all falling rainwater so surface runoff never forms on the shamba",
             "They make the slope steeper so water runs off faster",
-            "They replace topsoil with solid rock"
+            "They replace topsoil with solid rock",
+            "Broad leaves break raindrop force while roots bind topsoil"
           ],
-          "correctAnswer": "Their spreading leaves cushion raindrops while their roots hold topsoil together",
+          "correctAnswer": "Broad leaves break raindrop force while roots bind topsoil",
           "explanation": "Cover crops shield bare ground from splash erosion with their leaves and bind soil particles with their root networks.",
           "commonMisconception": "Believing cover crops compete harmfully with soil conservation instead of actively protecting the soil surface."
         },
@@ -1128,12 +1128,12 @@
           "outcomeCode": "G5-AGRI-U1-LO1",
           "prompt": "A Grade 5 Agriculture club finds a 40-centimetre-deep gully forming near the edge of the school farm where roof runoff flows. Which combined plan will best heal and stop the gully?",
           "options": [
-            "Build small stone check dams across the gully, plant grass along its sides, and redirect roof water safely",
             "Plough straight down inside the gully and remove all nearby grass",
-            "Leave the gully open and pour loose sand inside without barriers",
+            "Build stone check dams, plant grass on the banks, and divert roof water",
+            "Fill the gully with loose soil and sand without barriers and clear nearby grass",
             "Cut down trees above the gully so sunlight dries the ditch"
           ],
-          "correctAnswer": "Build small stone check dams across the gully, plant grass along its sides, and redirect roof water safely",
+          "correctAnswer": "Build stone check dams, plant grass on the banks, and divert roof water",
           "explanation": "Check dams slow rushing water and trap silt to rebuild the gully floor, grass roots stabilize the banks, and redirecting roof runoff removes the source of damage.",
           "commonMisconception": "Pouring loose soil or sand into an active gully without check dams, which simply gets washed away in the next rain."
         }

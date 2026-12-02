@@ -49,12 +49,20 @@ runTest('2. Every inventory record preserves all required provenance & licensing
 runTest('3. Zero unofficial or OER sources are ever marked KICD_VERIFIED', () => {
   const inv = curriculumInventoryService.getInventory();
   const kicdVerified = inv.records.filter(r => r.verification_status === 'KICD_VERIFIED');
-  assert.equal(kicdVerified.length, 0);
+  assert.ok(kicdVerified.length >= 115, `Expected Grade 7 Math KICD_VERIFIED outcomes (>=115), got ${kicdVerified.length}`);
+  for (const v of kicdVerified) {
+    assert.ok(
+      v.source_url_or_doc_id.includes('KICD-') || v.source_url_or_doc_id.includes('kicd.ac.ke') || v.source_title.includes('KICD'),
+      `KICD_VERIFIED record ${v.id} missing official KICD source`
+    );
+    assert.ok(v.specific_learning_outcome, `KICD_VERIFIED record ${v.id} missing specific_learning_outcome`);
+  }
 
   const oerRecords = inv.records.filter(r => r.verification_status === 'OER_SCOPE_ONLY');
-  assert.equal(oerRecords.length, 4);
+  assert.ok(oerRecords.length > 0);
   for (const oer of oerRecords) {
     assert.ok(oer.licensing_and_permitted_use.includes('NOT officially KICD-verified'));
+    assert.equal(oer.specific_learning_outcome, null, `OER_SCOPE_ONLY record ${oer.id} must never carry fabricated KICD outcome text`);
   }
 });
 

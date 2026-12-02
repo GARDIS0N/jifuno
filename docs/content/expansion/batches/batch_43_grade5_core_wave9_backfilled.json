@@ -75,8 +75,8 @@
           "outcomeCode": "G5-MATH-U8-LO1",
           "prompt": "A school canteen in Kisumu buys 1 litre of cooking oil. How many millilitres are in 1 litre?",
           "options": [
-            "100 ml",
             "1,000 ml",
+            "100 ml",
             "10,000 ml",
             "500 ml"
           ],
@@ -190,8 +190,8 @@
           "options": [
             "8 bottles",
             "10 bottles",
-            "12 bottles",
-            "15 bottles"
+            "15 bottles",
+            "12 bottles"
           ],
           "correctAnswer": "12 bottles",
           "explanation": "Convert 3 litres to millilitres: 3 × 1,000 = 3,000 ml. Divide 3,000 ml by 250 ml per bottle to get 12 bottles.",
@@ -205,8 +205,8 @@
           "outcomeCode": "G5-MATH-U8-LO1",
           "prompt": "At a posho mill in Bungoma, Amina buys 1.5 kg of maize and 1.25 kg of beans. What is the combined mass of her grains in kilograms?",
           "options": [
-            "2.25 kg",
             "2.75 kg",
+            "2.25 kg",
             "2.85 kg",
             "3.25 kg"
           ],
@@ -223,8 +223,8 @@
           "prompt": "A Grade 5 classroom storage box in Thika has internal dimensions 15 cm long, 8 cm wide, and 5 cm deep. What is the interior volume of the storage box?",
           "options": [
             "120 cm³",
-            "400 cm³",
             "600 cm³",
+            "400 cm³",
             "750 cm³"
           ],
           "correctAnswer": "600 cm³",
@@ -302,8 +302,8 @@
           "prompt": "Choose the correct adverb of manner to complete the sentence: 'The Grade 5 scouts watered the young acacia seedlings ____ so the soil would not wash away.'",
           "options": [
             "gentle",
-            "gently",
             "gentleness",
+            "gently",
             "gentlest"
           ],
           "correctAnswer": "gently",
@@ -319,9 +319,9 @@
           "prompt": "Which word in the sentence is an adverb of frequency? 'Learners in Kisumu always carry reusable cloth bags to the market.'",
           "options": [
             "reusable",
-            "always",
             "cloth",
-            "market"
+            "market",
+            "always"
           ],
           "correctAnswer": "always",
           "explanation": "'Always' tells how often the learners carry reusable bags, making it an adverb of frequency.",
@@ -397,8 +397,8 @@
           "outcomeCode": "G5-ENG-U8-LO1",
           "prompt": "Which sentence places the adverb of frequency 'rarely' in the grammatically correct position?",
           "options": [
-            "Rarely rivers stay clean when factories dump waste.",
             "Our town's river is rarely polluted now that recycling bins are used.",
+            "Rarely rivers stay clean when factories dump waste.",
             "Our town's river polluted is rarely now that recycling bins are used.",
             "Our town's river is polluted rarely bins are used."
           ],
@@ -414,12 +414,12 @@
           "outcomeCode": "G5-ENG-U8-LO1",
           "prompt": "Why is the phrase 'geothermal steam power' considered renewable energy at Olkaria in Kenya's Rift Valley?",
           "options": [
-            "Natural heat deep underground continuously warms water into steam without burning coal or diesel",
-            "Workers dump plastic bottles into volcanic craters to boil river water",
+            "Workers burn charcoal underground to boil lake water into steam",
+            "Underground heat turns water into steam without burning fuel",
             "Geothermal wells run only once a year during heavy coastal monsoons",
             "Steam turbines consume crude oil faster than petrol engines"
           ],
-          "correctAnswer": "Natural heat deep underground continuously warms water into steam without burning coal or diesel",
+          "correctAnswer": "Underground heat turns water into steam without burning fuel",
           "explanation": "Geothermal energy taps Earth's continuous internal heat, generating clean electricity with far lower greenhouse gas emissions than fossil fuels.",
           "commonMisconception": "Confusing geothermal underground heat with fossil-fuel burning power plants."
         },
@@ -431,10 +431,10 @@
           "outcomeCode": "G5-ENG-U8-LO1",
           "prompt": "Spot and fix the two adverb errors in this draft: 'Prof. Wangari Maathai worked tireless and spoke hopeful about planting trees.'",
           "options": [
-            "Prof. Wangari Maathai worked tirelessly and spoke hopefully about planting trees.",
             "Prof. Wangari Maathai worked tireless and spoke hopefully about planting trees.",
             "Prof. Wangari Maathai worked tirelessly and spoke hopeful about planting trees.",
-            "Prof. Wangari Maathai worked tiredly and spoke hope about planting trees."
+            "Prof. Wangari Maathai worked tirelessly and spoke hopefully about planting trees.",
+            "Prof. Wangari Maathai worked very tireless and spoke very hopeful about planting trees."
           ],
           "correctAnswer": "Prof. Wangari Maathai worked tirelessly and spoke hopefully about planting trees.",
           "explanation": "Both 'worked' and 'spoke' are action verbs requiring adverbs of manner: 'tirelessly' and 'hopefully'.",
@@ -448,10 +448,10 @@
           "outcomeCode": "G5-ENG-U8-LO1",
           "prompt": "Your school in Nyeri is preparing a poster for World Environment Day about preventing plastic pollution in streams. Which slogan uses both an adverb of manner and an adverb of frequency correctly?",
           "options": [
-            "Always dispose of plastic waste safely so Kenya's rivers flow cleanly!",
+            "Always dispose of plastic waste safely so all Kenya's rivers flow clean!",
             "Dispose always of plastic waste safe so Kenya's rivers flow clean!",
-            "Safe dispose plastic waste never so Kenya's rivers flow dirtily!",
-            "Always plastic waste safely so rivers flow good!"
+            "Always plastic waste safely so rivers flow good!",
+            "Always dispose of plastic waste safely so Kenya's rivers flow cleanly!"
           ],
           "correctAnswer": "Always dispose of plastic waste safely so Kenya's rivers flow cleanly!",
           "explanation": "'Always' (frequency) sits before the imperative verb 'dispose', and 'safely' and 'cleanly' (manner) accurately describe how actions happen.",
@@ -526,10 +526,10 @@
           "outcomeCode": "G5-KISW-U2-LO1",
           "prompt": "Ni kundi lipi la vyakula linajenga mwili na kurekebisha seli zilizoharibika mwilini?",
           "options": [
-            "Vyakula vya wanga kama ugali na wali",
             "Vyakula vya protini kama maharagwe, omena na maziwa",
-            "Sukari nyeupe na peremende pekee",
-            "Chumvi nyingi na mafuta ya kukaangia"
+            "Vyakula vya wanga vinavyotia nguvu kama ugali na wali",
+            "Vyakula vya vitamini na madini kama mboga na matunda",
+            "Vyakula vyenye sukari na mafuta mengi kama keki na soda"
           ],
           "correctAnswer": "Vyakula vya protini kama maharagwe, omena na maziwa",
           "explanation": "Protini inayopatikana katika maharagwe, ndengu, omena, mayai na maziwa hujenga misuli na kukarabati tishu za mwili.",
@@ -558,13 +558,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-KISW-U2-LO1",
-          "prompt": "Kweli au Si kweli: Kinyume cha kihusishi 'ndani ya' katika kueleza mahali ni 'nje ya'.",
+          "prompt": "Kweli au Si kweli: Kinyume cha kihusishi 'ndani ya' katika kueleza mahali ni 'juu ya'.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Kweli (True). 'Ndani ya' huonyesha kitu kimefungwa au kuingizwa ndani ya chombo au chumba, ilhali 'nje ya' huonyesha kipo upande wa nje.",
+          "correctAnswer": "False",
+          "explanation": "Si kweli (False). Kinyume cha 'ndani ya' ni 'nje ya', ilhali 'juu ya' ni kinyume cha 'chini ya'.",
           "commonMisconception": "Kuchanganya 'nje ya' na 'juu ya' kama kinyume cha 'ndani ya'."
         },
         {
@@ -623,8 +623,8 @@
           "prompt": "Mwanafunzi anapochemsha maji ya kunywa nyumbani ili kuepuka magonjwa, ni sentensi ipi kati ya hizi nne inayotumia upatanisho sahihi wa nomino 'maji'?",
           "options": [
             "Maji safi zinachemshwa katika sufuria kubwa.",
-            "Maji safi yanachemshwa katika sufuria kubwa.",
             "Maji safi linachemshwa katika sufuria kubwa.",
+            "Maji safi yanachemshwa katika sufuria kubwa.",
             "Maji safi kinachemshwa katika sufuria kubwa."
           ],
           "correctAnswer": "Maji safi yanachemshwa katika sufuria kubwa.",
@@ -639,12 +639,12 @@
           "outcomeCode": "G5-KISW-U2-LO1",
           "prompt": "Kwa nini ni muhimu kufyeka nyasi ndefu na kuziba madimbwi ya maji yaliyosimama karibu na nyumba?",
           "options": [
-            "Ili kuzuia mbu wanaoeneza malaria wasizaliane katika mazingira yetu",
             "Ili udongo wote usombwe na upepo mkali wa kiangazi",
-            "Ili vyura wahamie ndani ya vyumba vya kulala",
-            "Ili kupunguza kiwango cha hewa safi ya oksijeni hewani"
+            "Ili kuondoa harufu ya udongo baada ya mvua ya masika",
+            "Ili kupunguza kiwango cha hewa safi ya oksijeni hewani",
+            "Ili kuzuia mbu wa malaria wasizaliane karibu nasi"
           ],
-          "correctAnswer": "Ili kuzuia mbu wanaoeneza malaria wasizaliane katika mazingira yetu",
+          "correctAnswer": "Ili kuzuia mbu wa malaria wasizaliane karibu nasi",
           "explanation": "Maji yaliyosimama na vichaka virefu ni mazalia ya mbu wa malaria; usafi wa mazingira huvunja mzunguko huo na kulinda afya ya jamii.",
           "commonMisconception": "Kudhani malaria husababishwa na mvua tu bila kujua nafasi ya maji yaliyosimama katika kuzalisha mbu."
         },
@@ -673,12 +673,12 @@
           "outcomeCode": "G5-KISW-U2-LO1",
           "prompt": "Kamati ya afya ya shule huko Eldoret inatayarisha chakula cha mchana chenye usawa na kuweka tangazo la usafi. Ni chaguo lipi linalokamilisha lishe bora na kutumia ngeli ya YA-YA kwa usahihi?",
           "options": [
-            "Kula ugali na maharagwe pamoja na mboga za managu na chungwa, na kuhakikisha maji haya safi yanachemshwa kabla ya kunywa.",
             "Kula ugali na viazi pekee bila mboga, na kunywa maji zile za mfereji moja kwa moja.",
+            "Kula ugali, maharagwe, managu na chungwa, na kuchemsha maji haya safi.",
             "Kunywa soda tamu na keki kila siku, na kutupa makaratasi chini ya darasa.",
             "Kupika wali mtupu bila chumvi wala protini, na kuacha maziwa ile wazi nje ya jiko."
           ],
-          "correctAnswer": "Kula ugali na maharagwe pamoja na mboga za managu na chungwa, na kuhakikisha maji haya safi yanachemshwa kabla ya kunywa.",
+          "correctAnswer": "Kula ugali, maharagwe, managu na chungwa, na kuchemsha maji haya safi.",
           "explanation": "Ugali (nguvu), maharagwe (kujenga mwili), na managu na chungwa (kulinda mwili) huunda lishe bora, huku 'maji haya safi yanachemshwa' ikizingatia sarufi sahihi ya YA-YA.",
           "commonMisconception": "Kuchagua vyakula vya wanga pekee au kutumia viambishi visivyo vya YA-YA kama 'zile' au 'ile'."
         }
@@ -752,8 +752,8 @@
           "prompt": "Which alignment button places a document heading evenly in the middle between the left and right page margins?",
           "options": [
             "Align Left",
-            "Center",
             "Align Right",
+            "Center",
             "Bullet List"
           ],
           "correctAnswer": "Center",
@@ -768,10 +768,10 @@
           "outcomeCode": "G5-SCI-U9-LO1",
           "prompt": "Which feature in a word processor organises information neatly into horizontal rows and vertical columns?",
           "options": [
-            "A table",
             "Font colour",
             "Spell check",
-            "Page orientation"
+            "Page orientation",
+            "A table"
           ],
           "correctAnswer": "A table",
           "explanation": "A table arranges related facts or numbers into structured rows and columns for easy reading.",
@@ -783,13 +783,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-SCI-U9-LO1",
-          "prompt": "True or False: Sitting upright with feet flat on the floor and the screen at eye level helps prevent neck and back strain while typing.",
+          "prompt": "True or False: Hunching forward over a low laptop with the screen tilted far below eye level helps prevent neck and back strain while typing.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Good typing ergonomics keeps the spine neutral, shoulders relaxed, wrists straight, and eyes level with the top of the screen.",
+          "correctAnswer": "False",
+          "explanation": "False. Hunching over a low screen strains the neck and back; good typing ergonomics requires sitting upright with feet flat and the screen at eye level.",
           "commonMisconception": "Thinking hunching close over a laptop keyboard has no effect on muscles or eyes."
         },
         {
@@ -847,12 +847,12 @@
           "outcomeCode": "G5-SCI-U9-LO1",
           "prompt": "Wanjiku saves all 25 of her school files on the Desktop named 'doc1', 'doc2', 'new', and 'test'. Why is this a problem, and what is the best fix?",
           "options": [
-            "Generic names make files hard to find; rename them descriptively and group them inside subject folders",
-            "Desktop files delete automatically every Monday morning unless named 'doc1'",
-            "Word processors refuse to print files stored inside folders",
-            "Renaming files with numbers makes the computer run faster"
+            "Files are hard to find; rename them clearly inside subject folders",
+            "Files with descriptive names take up double the storage space on Desktop",
+            "Putting files into subject folders stops the word processor from opening them",
+            "Renaming files with sequential numbers makes the computer search faster"
           ],
-          "correctAnswer": "Generic names make files hard to find; rename them descriptively and group them inside subject folders",
+          "correctAnswer": "Files are hard to find; rename them clearly inside subject folders",
           "explanation": "Clear file names and subject folders (like 'Science/Heat_Report') save time and prevent accidentally overwriting documents.",
           "commonMisconception": "Assuming the computer knows what is inside 'doc1' without descriptive naming."
         },
@@ -864,12 +864,12 @@
           "outcomeCode": "G5-SCI-U9-LO1",
           "prompt": "Why does good cybersecurity ethics advise learners never to share their school portal password even with a close friend?",
           "options": [
-            "Anyone with your password can read private data, alter or delete your saved work, or impersonate you online",
-            "Sharing a password wears out the keyboard keys faster",
-            "Two people typing the same password doubles the electricity bill",
-            "Passwords expire immediately if spoken aloud near a monitor"
+            "Sharing a password only matters when logging in from home rather than school",
+            "Others could read, alter, or delete your work or impersonate you",
+            "Close friends cannot view your saved school documents using your password",
+            "Two learners using one password doubles the school internet charges"
           ],
-          "correctAnswer": "Anyone with your password can read private data, alter or delete your saved work, or impersonate you online",
+          "correctAnswer": "Others could read, alter, or delete your work or impersonate you",
           "explanation": "Passwords guard personal identity and saved files; keeping them private protects both your work and your online safety.",
           "commonMisconception": "Thinking trusting a friend means password security risks do not apply."
         },
@@ -881,12 +881,12 @@
           "outcomeCode": "G5-SCI-U9-LO1",
           "prompt": "Kamau copied an entire paragraph about Mount Kenya from a website and pasted it into his Science report without naming the author or rewriting it in his own words. What digital ethics rule did he break, and how should he fix it?",
           "options": [
-            "Plagiarism; rewrite the ideas in his own words and cite the source website honestly",
-            "Hardware misuse; unplug the mouse and restart the monitor",
-            "Font violation; change the paragraph colour from black to bright yellow",
-            "Alignment error; right-align the copied text without editing"
+            "Copyright compliance; copy exact sentences as long as it is for Science homework",
+            "Formatting error; change the copied text to italic font so it looks original",
+            "Plagiarism; paraphrase the ideas and cite the source website",
+            "Alignment error; centre-align the pasted paragraph without changing words"
           ],
-          "correctAnswer": "Plagiarism; rewrite the ideas in his own words and cite the source website honestly",
+          "correctAnswer": "Plagiarism; paraphrase the ideas and cite the source website",
           "explanation": "Presenting someone else's writing as your own is plagiarism; ethical digital citizens paraphrase in their own words and credit sources.",
           "commonMisconception": "Thinking any text found publicly on the internet can be copied into schoolwork without credit."
         },
@@ -898,12 +898,12 @@
           "outcomeCode": "G5-SCI-U9-LO1",
           "prompt": "In a Garissa primary school computer lab, power sometimes flickers briefly. Which workflow best protects a learner's half-finished Geography essay and keeps the document neatly formatted?",
           "options": [
-            "Format headings clearly, press Ctrl+S every few minutes inside a named folder, and sit upright with wrists level",
-            "Type the entire 2-page essay without saving once until the bell rings",
+            "Wait until the entire 2-page essay is typed before saving once at the end",
             "Save the blank page only at the start and leave the screen tilted downward",
-            "Use bright neon yellow text on a white page and turn off the monitor while typing"
+            "Use bright neon yellow text on a white page and turn off the monitor while typing",
+            "Use clear headings, press Ctrl+S often in a named folder, and sit upright"
           ],
-          "correctAnswer": "Format headings clearly, press Ctrl+S every few minutes inside a named folder, and sit upright with wrists level",
+          "correctAnswer": "Use clear headings, press Ctrl+S often in a named folder, and sit upright",
           "explanation": "Frequent saving (Ctrl+S) into an organised folder prevents data loss during power flickers, while clean formatting and ergonomic posture ensure quality and comfort.",
           "commonMisconception": "Waiting until an assignment is completely finished before saving it for the first time."
         }
@@ -976,8 +976,8 @@
           "outcomeCode": "G5-SOC-U8-LO1",
           "prompt": "Which mineral is mined by dredging at Lake Magadi in Kajiado County and used to manufacture glass and soap?",
           "options": [
-            "Gold",
             "Soda ash",
+            "Gold",
             "Coal",
             "Diamonds"
           ],
@@ -994,8 +994,8 @@
           "prompt": "Which of the following is one of Kenya's major agricultural exports shipped to international markets?",
           "options": [
             "Crude petroleum",
-            "Heavy industrial tractors",
             "Tea",
+            "Heavy industrial tractors",
             "Smartphone microchips"
           ],
           "correctAnswer": "Tea",
@@ -1072,12 +1072,12 @@
           "outcomeCode": "G5-SOC-U8-LO1",
           "prompt": "How does membership in the East African Community (EAC) benefit Kenyan manufacturers and farmers?",
           "options": [
-            "It reduces border taxes and widens the regional market across neighbouring countries",
             "It bans Kenyan trucks from crossing into Uganda and Tanzania",
-            "It forces Kenya to stop growing tea and coffee",
-            "It closes Mombasa Port to all regional cargo"
+            "It forces Kenya to stop growing export crops like tea and coffee",
+            "It lowers border tariffs and widens the regional market",
+            "It stops Mombasa Port from handling cargo for neighbouring states"
           ],
-          "correctAnswer": "It reduces border taxes and widens the regional market across neighbouring countries",
+          "correctAnswer": "It lowers border tariffs and widens the regional market",
           "explanation": "The EAC lowers customs tariffs and eases cross-border trade, letting Kenyan businesses sell goods more easily to millions of regional consumers.",
           "commonMisconception": "Thinking regional trade blocs block exports instead of opening larger shared markets."
         },
@@ -1089,12 +1089,12 @@
           "outcomeCode": "G5-SOC-U8-LO1",
           "prompt": "Why does Kenya import heavy factory machinery and refined fuels even though it exports high-value tea and fresh flowers?",
           "options": [
-            "No country produces every item efficiently; international trade lets Kenya earn foreign currency from agricultural strengths to buy specialized machines",
-            "Tea and flowers cannot be sold inside Kenya at all",
-            "Import ships refuse to travel empty across the Indian Ocean",
-            "Machines grow naturally only in cold climates"
+            "Tea and flowers cannot legally be sold inside Kenyan county markets",
+            "Foreign factories refuse to sell machinery unless Kenya buys crude oil too",
+            "Importing machines is cheaper only when a country stops all agricultural exports",
+            "Kenya sells farm exports for foreign currency to buy specialized machinery"
           ],
-          "correctAnswer": "No country produces every item efficiently; international trade lets Kenya earn foreign currency from agricultural strengths to buy specialized machines",
+          "correctAnswer": "Kenya sells farm exports for foreign currency to buy specialized machinery",
           "explanation": "Countries specialize in goods suited to their climate and resources, then trade to obtain technology, fuel, and equipment they do not produce locally.",
           "commonMisconception": "Viewing imports as unnecessary rather than part of mutually beneficial specialization."
         },
@@ -1106,12 +1106,12 @@
           "outcomeCode": "G5-SOC-U8-LO1",
           "prompt": "An open-cast quarry outside Athi River has finished extracting limestone, leaving deep, bare pits that fill with stagnant rainwater. What is the best environmental rehabilitation plan?",
           "options": [
-            "Backfill and level the pits with topsoil, plant indigenous trees and grass, and turn safe basins into managed ponds",
+            "Refill with topsoil, plant indigenous trees, and manage safe water basins",
             "Dump uncollected plastic garbage into the deep pits and leave them unfenced",
-            "Blast deeper holes so groundwater drains away permanently",
+            "Drain all rainwater out and seal the open quarry floor with thick concrete",
             "Cover the entire quarry with thick asphalt and ban all plants"
           ],
-          "correctAnswer": "Backfill and level the pits with topsoil, plant indigenous trees and grass, and turn safe basins into managed ponds",
+          "correctAnswer": "Refill with topsoil, plant indigenous trees, and manage safe water basins",
           "explanation": "Land rehabilitation restores soil stability, prevents accidents and mosquito breeding, and returns mined land to productive forest or recreation—as seen at Bamburi Haller Park.",
           "commonMisconception": "Assuming abandoned quarries can never support trees, wildlife, or safe community use again."
         },
@@ -1123,12 +1123,12 @@
           "outcomeCode": "G5-SOC-U8-LO1",
           "prompt": "A community near Kakamega Forest needs firewood and timber for desks, while Kenya Forest Service rangers warn against cutting indigenous hardwood trees. Which balanced solution protects the natural forest while meeting local needs?",
           "options": [
-            "Establish fast-growing plantation woodlots on nearby farms and use energy-saving jikos while guarding the indigenous forest",
-            "Clear half of Kakamega Forest every five years without replanting seedlings",
+            "Rotate clearing sections of the indigenous forest every five years without replanting",
+            "Plant farm woodlots and use energy-saving jikos while protecting the forest",
             "Burn the undergrowth so hardwood seedlings cannot sprout",
-            "Import all classroom desks from overseas and stop all tree planting"
+            "Import all school desks from overseas and ban farmers from planting trees on farms"
           ],
-          "correctAnswer": "Establish fast-growing plantation woodlots on nearby farms and use energy-saving jikos while guarding the indigenous forest",
+          "correctAnswer": "Plant farm woodlots and use energy-saving jikos while protecting the forest",
           "explanation": "Farm agroforestry and plantation woodlots supply sustainable firewood and timber while efficient stoves cut wood demand, leaving ancient indigenous biodiversity intact.",
           "commonMisconception": "Believing communities must choose either zero wood use or destroying indigenous forests."
         }

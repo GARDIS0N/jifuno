@@ -18,6 +18,7 @@ import {
   PostgresContentReviewRepository,
   PostgresLearnerPublishedRepository
 } from '../../server/postgresGovernanceRepository.js';
+import { runLocalQualityRevalidation } from '../../server/contentReviewService.js';
 import { ContentReviewItem } from '../../src/types/contentReview.js';
 import { ExpansionBatch, ExpansionLesson } from './expansion_types.js';
 import { validateExpansionBatches } from './qa_validate_expansion.js';
@@ -66,7 +67,7 @@ export function mapExpansionLessonToReviewItem(
   const mathChecked = meta?.mathOraclesChecked ?? 0;
   const mathPassed = meta?.mathOraclesPassed ?? 0;
 
-  return {
+  const baseItem: ContentReviewItem = {
     id: lesson.id,
     itemType: 'LESSON',
     gradeId: lesson.gradeId,
@@ -146,6 +147,10 @@ export function mapExpansionLessonToReviewItem(
     createdAt: now,
     updatedAt: now
   };
+
+  // Run the strict unrelaxed readability & local quality gate and store its true result
+  baseItem.qualityChecks = runLocalQualityRevalidation(baseItem, baseItem.content);
+  return baseItem;
 }
 
 export async function runExpansionIngestion(options: { execute: boolean; batchesDir?: string }) {

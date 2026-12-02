@@ -173,9 +173,9 @@
           "outcomeCode": "lo-g3-math-u3-01",
           "prompt": "A primary school library in Nakuru had 648 storybooks. Pupils borrowed 215 storybooks for the weekend. How many books remained in the library?",
           "options": [
-            "433 books",
             "423 books",
             "443 books",
+            "433 books",
             "863 books"
           ],
           "correctAnswer": "433 books",
@@ -191,9 +191,9 @@
           "prompt": "Kamau wants to check if 452 + 523 = 975 is right using subtraction. What is 975 - 452?",
           "options": [
             "513",
-            "523",
             "533",
-            "423"
+            "423",
+            "523"
           ],
           "correctAnswer": "523",
           "explanation": "Ones: 5 - 2 = 3. Tens: 7 - 5 = 2. Hundreds: 9 - 4 = 5. So 975 - 452 = 523, proving the addition is right.",
@@ -207,8 +207,8 @@
           "outcomeCode": "lo-g3-math-u3-01",
           "prompt": "Otieno had KES 495. He paid KES 160 for a matatu ride and KES 120 for lunch. How much money does he have left?",
           "options": [
-            "KES 215",
             "KES 335",
+            "KES 215",
             "KES 225",
             "KES 175"
           ],
@@ -225,8 +225,8 @@
           "prompt": "During a tree-planting day in Nyeri, Grade 3 learners brought 897 tree seedlings. By lunchtime, they had planted 543 seedlings. How many seedlings were left to plant in the afternoon?",
           "options": [
             "344 seedlings",
-            "354 seedlings",
             "364 seedlings",
+            "354 seedlings",
             "454 seedlings"
           ],
           "correctAnswer": "354 seedlings",
@@ -306,8 +306,8 @@
           "options": [
             "9",
             "15",
-            "20",
-            "25"
+            "25",
+            "20"
           ],
           "correctAnswer": "20",
           "explanation": "4 × 5 means 4 groups of 5: 5 + 5 + 5 + 5 = 20.",
@@ -321,9 +321,9 @@
           "outcomeCode": "lo-g3-math-u4-01",
           "prompt": "Find the product of 6 × 3.",
           "options": [
+            "18",
             "9",
             "12",
-            "18",
             "21"
           ],
           "correctAnswer": "18",
@@ -419,8 +419,8 @@
           "options": [
             "12 seedlings",
             "24 seedlings",
-            "32 seedlings",
-            "36 seedlings"
+            "36 seedlings",
+            "32 seedlings"
           ],
           "correctAnswer": "32 seedlings",
           "explanation": "4 rows of 8 means 4 × 8 = 8 + 8 + 8 + 8 = 32 seedlings.",
@@ -434,8 +434,8 @@
           "outcomeCode": "lo-g3-math-u4-01",
           "prompt": "A farmer in Eldoret has 3 small baskets with 5 eggs each, plus 4 extra eggs in a bowl. How many eggs does she have altogether?",
           "options": [
-            "15 eggs",
             "19 eggs",
+            "15 eggs",
             "12 eggs",
             "20 eggs"
           ],
@@ -452,8 +452,8 @@
           "prompt": "Halima saves KES 5 in her tin every day from Monday to Saturday (6 days). How much money does she save in total?",
           "options": [
             "KES 11",
-            "KES 25",
             "KES 30",
+            "KES 25",
             "KES 35"
           ],
           "correctAnswer": "KES 30",
@@ -531,9 +531,9 @@
           "outcomeCode": "lo-g3-eng-u1-01",
           "prompt": "Which word begins with the consonant blend 'cl'?",
           "options": [
-            "clap",
             "flag",
             "plate",
+            "clap",
             "slide"
           ],
           "correctAnswer": "clap",
@@ -549,9 +549,9 @@
           "prompt": "What polite expression should you say when a friend lends you a ruler?",
           "options": [
             "Excuse me",
-            "Thank you",
             "I am sorry",
-            "Go away"
+            "Go away",
+            "Thank you"
           ],
           "correctAnswer": "Thank you",
           "explanation": "We say 'Thank you' to show gratitude when someone gives or lends us something.",
@@ -662,9 +662,9 @@
           "prompt": "Read the clues: It starts with 'sl'. Children play on it at the park. It ends with 'de'. What is the word?",
           "options": [
             "sleep",
-            "slide",
             "slow",
-            "slice"
+            "slice",
+            "slide"
           ],
           "correctAnswer": "slide",
           "explanation": "'Slide' starts with 'sl', ends with 'de', and is something children play on.",
@@ -678,9 +678,9 @@
           "outcomeCode": "lo-g3-eng-u1-01",
           "prompt": "Mutua needs to walk past Teacher Wambui in a narrow corridor while carrying a blue globe. What is the best thing for Mutua to say?",
           "options": [
+            "Excuse me, Teacher, may I pass please?",
             "Move out of my way now!",
             "Thank you for standing there.",
-            "Excuse me, Teacher, may I pass please?",
             "I am sorry you are in the corridor."
           ],
           "correctAnswer": "Excuse me, Teacher, may I pass please?",
@@ -853,8 +853,8 @@
           "outcomeCode": "lo-g3-kisw-u1-01",
           "prompt": "Ni sentensi ipi inayoonyesha mazungumzo yenye adabu kati ya mtoto na babu yake?",
           "options": [
-            "Wewe babu, nipatie kiti changu sasa!",
             "Shikamoo babu! Habari za jioni?",
+            "Wewe babu, nipatie kiti changu sasa!",
             "Hujambo babu? Kwaheri ya kuonana.",
             "Babu, nenda ulete chai jikoni."
           ],
@@ -888,8 +888,8 @@
           "prompt": "Mpangilie Mwangi maneno ya adabu kwa mfuatano sahihi anapochelewa kufika darasani na mwalimu yupo ubaoni:",
           "options": [
             "Asante mwalimu -> Hujambo -> Kwaheri",
-            "Hodii/Samahani mwalimu -> Shikamoo -> Tafadhali naomba ruhusa niingie",
             "Kwaheri mwalimu -> Marahaba -> Sijambo",
+            "Hodii/Samahani mwalimu -> Shikamoo -> Tafadhali naomba ruhusa niingie",
             "Nipe kiti changu -> Samahani -> Asante"
           ],
           "correctAnswer": "Hodii/Samahani mwalimu -> Shikamoo -> Tafadhali naomba ruhusa niingie",
@@ -906,8 +906,8 @@
           "options": [
             "Niwie radhi sana.",
             "Shikamoo, kwaheri.",
-            "Asante sana!",
-            "Hujambo, samahani."
+            "Hujambo, samahani.",
+            "Asante sana!"
           ],
           "correctAnswer": "Asante sana!",
           "explanation": "Tunapopewa kitu au kukaribishwa vyema, jibu la adabu ni 'Asante sana!'.",
@@ -981,8 +981,8 @@
           "outcomeCode": "lo-g3-env-u2-01",
           "prompt": "Which of the following is a natural source of water?",
           "options": [
-            "Rain",
             "Borehole",
+            "Rain",
             "Tap",
             "Water tank"
           ],
@@ -1000,8 +1000,8 @@
           "options": [
             "River",
             "Lake",
-            "Spring",
-            "Well"
+            "Well",
+            "Spring"
           ],
           "correctAnswer": "Well",
           "explanation": "A well is an artificial water source dug by people to reach underground water.",
@@ -1077,10 +1077,10 @@
           "outcomeCode": "lo-g3-env-u2-01",
           "prompt": "Fatuma collected muddy water from a shallow stream in Kitui. What are the two best steps in order to make it safe to drink?",
           "options": [
-            "Filter out the mud, then boil the water",
             "Pour it into a bucket, then drink it cold",
             "Add sugar to it, then cool it down",
-            "Boil it in mud, then throw the water away"
+            "Boil it in mud, then throw the water away",
+            "Filter out the mud, then boil the water"
           ],
           "correctAnswer": "Filter out the mud, then boil the water",
           "explanation": "First filter out the soil and leaves, then boil the clear water to kill germs before cooling and drinking.",
@@ -1128,8 +1128,8 @@
           "outcomeCode": "lo-g3-env-u2-01",
           "prompt": "During the rainy season in Kisii, rainwater pours off the iron-sheet roof of Grade 3 classroom onto the mud. What is the best conservation action for the school?",
           "options": [
-            "Fix gutters to collect the rainwater into a clean storage tank",
             "Keep all classroom taps open so water washes the mud away",
+            "Fix gutters to collect the rainwater into a clean storage tank",
             "Wait until the dry season to dig a shallow puddle",
             "Use drinking water from the tank to wash the school gate"
           ],

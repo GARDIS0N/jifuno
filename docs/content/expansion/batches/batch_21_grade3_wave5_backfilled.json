@@ -75,9 +75,9 @@
           "outcomeCode": "lo-g3-math-u7-01",
           "prompt": "Which of these is a standard unit used by everyone to measure length accurately?",
           "options": [
-            "Metre",
-            "Hand span",
             "Foot step",
+            "Hand span",
+            "Metre",
             "Thumb width"
           ],
           "correctAnswer": "Metre",
@@ -92,9 +92,9 @@
           "outcomeCode": "lo-g3-math-u7-01",
           "prompt": "A garden path is 12 m long in the front yard and 8 m long behind the house. What is the total length of the path?",
           "options": [
-            "4 m",
-            "18 m",
             "20 m",
+            "18 m",
+            "4 m",
             "22 m"
           ],
           "correctAnswer": "20 m",
@@ -173,8 +173,8 @@
           "options": [
             "20 m",
             "34 m",
-            "40 m",
-            "84 m"
+            "84 m",
+            "40 m"
           ],
           "correctAnswer": "40 m",
           "explanation": "A rectangle has two lengths of 14 m and two widths of 6 m. Total distance = 14 + 14 + 6 + 6 = 40 m.",
@@ -222,9 +222,9 @@
           "outcomeCode": "lo-g3-math-u7-01",
           "prompt": "Amina walks 18 m from her desk to the gate, 15 m to the water tap, and 12 m to the garden. What total distance does she walk?",
           "options": [
-            "33 m",
-            "42 m",
             "45 m",
+            "42 m",
+            "33 m",
             "55 m"
           ],
           "correctAnswer": "45 m",
@@ -302,8 +302,8 @@
           "prompt": "What is the correct plural form of the noun 'child'?",
           "options": [
             "childs",
-            "childes",
             "children",
+            "childes",
             "childrens"
           ],
           "correctAnswer": "children",
@@ -320,8 +320,8 @@
           "options": [
             "She",
             "He",
-            "We",
-            "It"
+            "It",
+            "We"
           ],
           "correctAnswer": "We",
           "explanation": "When talking about another person and yourself together ('Mwangi and I'), use the pronoun 'We'.",
@@ -333,13 +333,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-eng-u5-01",
-          "prompt": "True or False: The plural of the word 'tooth' is 'teeth'.",
+          "prompt": "True or False: The plural of the word 'tooth' is 'tooths'.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. 'Tooth' is an irregular noun whose vowel changes to 'ee' in the plural 'teeth'.",
+          "correctAnswer": "False",
+          "explanation": "False. 'Tooth' is an irregular noun, so its plural changes to 'teeth', not 'tooths'.",
           "commonMisconception": "Thinking the plural of tooth should be 'tooths'."
         },
         {
@@ -414,9 +414,9 @@
           "outcomeCode": "lo-g3-eng-u5-01",
           "prompt": "Read: 'Grace and Faith packed Grace and Faith's lunches, and Grace and Faith walked to school.' Which pronouns best replace the repeated names?",
           "options": [
-            "their, they",
-            "her, she",
             "our, we",
+            "her, she",
+            "their, they",
             "his, he"
           ],
           "correctAnswer": "their, they",
@@ -431,8 +431,8 @@
           "outcomeCode": "lo-g3-eng-u5-01",
           "prompt": "Which sentence has BOTH an irregular plural noun AND a personal pronoun used correctly?",
           "options": [
-            "The women carried baskets as they walked home.",
             "The womans carried baskets as them walked home.",
+            "The women carried baskets as they walked home.",
             "The woman carried basket as her walked home.",
             "The mices ran fast when it saw the cat."
           ],
@@ -448,10 +448,10 @@
           "outcomeCode": "lo-g3-eng-u5-01",
           "prompt": "Your friend wrote: 'Five sheeps ate dry grass near our classroom.' How should you help your friend fix the noun mistake?",
           "options": [
-            "Change 'sheeps' to 'sheep' because the plural stays the same",
+            "Change 'our' to 'us' so the sentence talks about the class",
             "Change 'sheeps' to 'sheepes' by adding -es at the end",
             "Change 'grass' to 'grasses' and keep 'sheeps' as it is",
-            "Change 'our' to 'us' so the sentence talks about the class"
+            "Change 'sheeps' to 'sheep' because the plural stays the same"
           ],
           "correctAnswer": "Change 'sheeps' to 'sheep' because the plural stays the same",
           "explanation": "'Sheep' is a special irregular noun whose singular and plural forms are both 'sheep'.",
@@ -527,10 +527,10 @@
           "outcomeCode": "lo-g3-kisw-u4-01",
           "prompt": "Soma kifungu: 'Asubuhi mapema, Babu Juma alienda shambani kuvuna mahindi mabichi.' Nani alienda shambani?",
           "options": [
-            "Babu Juma",
+            "Daktari Ali",
             "Mwalimu Sara",
             "Kaka Otieno",
-            "Daktari Ali"
+            "Babu Juma"
           ],
           "correctAnswer": "Babu Juma",
           "explanation": "Kifungu kinataja wazi kuwa Babu Juma ndiye aliyeenda shambani asubuhi mapema.",
@@ -623,9 +623,9 @@
           "outcomeCode": "lo-g3-kisw-u4-01",
           "prompt": "Soma kifungu: 'Kila Ijumaa, wanafunzi wa Gredi ya Tatu hufanya usafi wa darasa. Wengine hufagia sakafu na wengine hupanga vitabu kabatini.' Wazo kuu la kifungu hiki ni lipi?",
           "options": [
-            "Wanafunzi hushirikiana kusafisha na kupanga darasa lao",
-            "Wanafunzi husafiri kwa treni kwenda Mombasa Ijumaa",
             "Wanafunzi hununua vitabu vipya sokoni kila asubuhi",
+            "Wanafunzi husafiri kwa treni kwenda Mombasa Ijumaa",
+            "Wanafunzi hushirikiana kusafisha na kupanga darasa lao",
             "Wanafunzi hucheza mpira wa miguu uwanjani pekee"
           ],
           "correctAnswer": "Wanafunzi hushirikiana kusafisha na kupanga darasa lao",
@@ -657,8 +657,8 @@
           "outcomeCode": "lo-g3-kisw-u4-01",
           "prompt": "Soma matukio haya: (1) Mama alipika uji mtamu. (2) Watoto waliwasha moto jikoni. (3) Familia ilikunywa uji pamoja. Mpangilio upi wa matukio una mtiririko sahihi?",
           "options": [
-            "2, 1, 3",
             "1, 2, 3",
+            "2, 1, 3",
             "3, 2, 1",
             "1, 3, 2"
           ],
@@ -753,9 +753,9 @@
           "outcomeCode": "lo-g3-env-u5-01",
           "prompt": "Which of the following is a domestic animal kept on Kenyan farms for milk and manure?",
           "options": [
-            "Lion",
-            "Giraffe",
             "Cow",
+            "Giraffe",
+            "Lion",
             "Hyena"
           ],
           "correctAnswer": "Cow",
@@ -771,8 +771,8 @@
           "prompt": "What is the proper shelter built to keep chickens safe from rain and predators at night?",
           "options": [
             "Kennel",
-            "Poultry coop",
             "Fish pond",
+            "Poultry coop",
             "Bird nest in a forest"
           ],
           "correctAnswer": "Poultry coop",
@@ -785,13 +785,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u5-01",
-          "prompt": "True or False: Wild animals find their own food in forests, rivers, or parks instead of being fed at home.",
+          "prompt": "True or False: Wild animals depend on farmers to bring them hay and water every day.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Wild animals live in natural habitats and find their own food without human care.",
+          "correctAnswer": "False",
+          "explanation": "False. Wild animals live in natural habitats like forests and parks and find their own food without human care.",
           "commonMisconception": "Thinking wild animals depend on farmers to bring them hay and water every day."
         },
         {
@@ -849,8 +849,8 @@
           "outcomeCode": "lo-g3-env-u5-01",
           "prompt": "The goats in Uncle Peter's boma look weak and thirsty on a hot afternoon. What should he check and provide first?",
           "options": [
-            "Clean drinking water and fresh pasture or hay",
             "A heavy saddle to carry bags of maize to town",
+            "Clean drinking water and fresh pasture or hay",
             "Loud music beside the gate to keep them awake",
             "Cold mud on their feeding trough without any grass"
           ],
@@ -866,10 +866,10 @@
           "outcomeCode": "lo-g3-env-u5-01",
           "prompt": "Why should farmers clean the cowshed regularly and spread animal manure onto their garden crops?",
           "options": [
-            "A clean shed stops diseases, and manure helps crops grow healthy",
+            "Cleaning the cowshed turns cattle into wild forest animals",
             "Manure attracts dangerous wild lions to guard the vegetable garden",
             "Cows sleep better only when the garden soil stays dry and empty",
-            "Cleaning the cowshed turns cattle into wild forest animals"
+            "A clean shed stops diseases, and manure helps crops grow healthy"
           ],
           "correctAnswer": "A clean shed stops diseases, and manure helps crops grow healthy",
           "explanation": "Removing waste keeps cows healthy and turns useful animal manure into rich natural fertilizer for plants.",
@@ -900,9 +900,9 @@
           "outcomeCode": "lo-g3-env-u5-01",
           "prompt": "Wanjiru notices her family's donkey has a sore back from carrying sacks without padding. What responsible care should the family take?",
           "options": [
-            "Rest the donkey, treat the sore, and use a soft padded blanket",
-            "Load even heavier sacks so the donkey finishes the trip faster",
             "Keep the donkey tied in the hot sun without water all day",
+            "Load even heavier sacks so the donkey finishes the trip faster",
+            "Rest the donkey, treat the sore, and use a soft padded blanket",
             "Beat the donkey with a stick whenever it slows down on hills"
           ],
           "correctAnswer": "Rest the donkey, treat the sore, and use a soft padded blanket",
@@ -979,8 +979,8 @@
           "outcomeCode": "lo-g3-cr-u3-01",
           "prompt": "Which natural plant material is commonly used in Kenya to weave traditional kiondo baskets?",
           "options": [
-            "Sisal strands",
             "Iron nails",
+            "Sisal strands",
             "Glass bottles",
             "Wet clay"
           ],
@@ -1011,13 +1011,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-cr-u3-01",
-          "prompt": "True or False: Local materials like dry banana fibres, reeds, and paper strips can all be used to practise weaving.",
+          "prompt": "True or False: Weaving can only be done using factory-made plastic threads from a shop.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Flexible strips from banana fibres, reeds, palm leaves, and paper all work well for plain weaving.",
+          "correctAnswer": "False",
+          "explanation": "False. Flexible local materials such as dry banana fibres, reeds, palm leaves, and paper strips all work well for plain weaving.",
           "commonMisconception": "Believing weaving can only be done with factory-made plastic threads."
         },
         {
@@ -1075,10 +1075,10 @@
           "outcomeCode": "lo-g3-cr-u3-01",
           "prompt": "If Row 1 of your paper mat starts 'Over, Under, Over, Under', how should Row 2 start so the weave stays tight?",
           "options": [
-            "Under, Over, Under, Over",
+            "Under, Under, Under, Under",
             "Over, Under, Over, Under",
             "Over, Over, Over, Over",
-            "Under, Under, Under, Under"
+            "Under, Over, Under, Over"
           ],
           "correctAnswer": "Under, Over, Under, Over",
           "explanation": "Each new row reverses the row before it so the strips lock together and do not slide apart.",
@@ -1092,9 +1092,9 @@
           "outcomeCode": "lo-g3-cr-u3-01",
           "prompt": "Why do weavers gently push each finished row up against the row above it while making a mat?",
           "options": [
-            "To remove empty gaps and make the mat strong and neat",
-            "To tear the warp strips so the mat becomes much shorter",
             "To change the colour of the banana fibres to bright blue",
+            "To tear the warp strips so the mat becomes much shorter",
+            "To remove empty gaps and make the mat strong and neat",
             "To make the loose ends fall out along the side edges"
           ],
           "correctAnswer": "To remove empty gaps and make the mat strong and neat",
@@ -1109,8 +1109,8 @@
           "outcomeCode": "lo-g3-cr-u3-01",
           "prompt": "Atieno's woven banana-fibre mat keeps unravelling at the edges after she finishes. What finishing step did she forget?",
           "options": [
-            "Tucking or gluing the loose strip ends securely on the back",
             "Soaking the finished mat in muddy water overnight",
+            "Tucking or gluing the loose strip ends securely on the back",
             "Cutting all the middle warp strips with sharp scissors",
             "Painting the top of the mat with thick cooking oil"
           ],
@@ -1126,10 +1126,10 @@
           "outcomeCode": "lo-g3-cr-u3-01",
           "prompt": "Brian wants to weave a small mat using dry banana fibres, but the strips snap whenever he bends them. How can he solve this?",
           "options": [
-            "Dampen the dry fibres slightly with clean water so they soften",
+            "Throw away all the fibres and weave with dry sand instead",
             "Bake the dry fibres over a hot fire before starting to weave",
             "Use heavy rocks to crush the fibres into tiny dusty pieces",
-            "Throw away all the fibres and weave with dry sand instead"
+            "Dampen the dry fibres slightly with clean water so they soften"
           ],
           "correctAnswer": "Dampen the dry fibres slightly with clean water so they soften",
           "explanation": "Lightly dampening dry plant fibres makes them pliable so they bend smoothly during weaving without snapping.",

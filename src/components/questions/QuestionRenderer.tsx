@@ -96,6 +96,29 @@ export const QuestionRenderer: React.FC<Props> = ({
             disabled={disabled}
           />
         );
+      case 'SHORT_ANSWER':
+      case 'PROBLEM_SOLVING':
+      case 'APPLICATION_REASONING':
+        if (Array.isArray(question.options) && question.options.length > 0) {
+          return (
+            <MultipleChoiceQuestion
+              question={question}
+              selectedAnswer={selectedAnswer}
+              onSelectAnswer={onSelectAnswer}
+              disabled={disabled}
+              showResult={showResult}
+              attemptId={attemptId}
+            />
+          );
+        }
+        return (
+          <FillBlankQuestion
+            question={question}
+            selectedAnswer={selectedAnswer}
+            onSelectAnswer={onSelectAnswer}
+            disabled={disabled}
+          />
+        );
       case 'SCENARIO':
         return (
           <ScenarioQuestion

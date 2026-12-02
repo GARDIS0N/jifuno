@@ -92,8 +92,8 @@
           "outcomeCode": "G6-MATH-U9-LO1",
           "prompt": "A hardware vendor in Nyeri bought a jembe for KES 900 but later sold it during a clearance sale for KES 780. Calculate the vendor's loss.",
           "options": [
-            "KES 120",
             "KES 220",
+            "KES 120",
             "KES 180",
             "KES 80"
           ],
@@ -171,9 +171,9 @@
           "outcomeCode": "G6-MATH-U9-LO1",
           "prompt": "A stationery dealer bought a box of geometry sets for KES 400 and sold it for KES 500. What percentage profit did the dealer earn?",
           "options": [
-            "25%",
             "20%",
             "15%",
+            "25%",
             "100%"
           ],
           "correctAnswer": "25%",
@@ -188,10 +188,10 @@
           "outcomeCode": "G6-MATH-U9-LO2",
           "prompt": "Achieng saved KES 3,000 in a youth cooperative account that pays 6% simple interest per annum. What total amount will she have in her account after 2 years?",
           "options": [
-            "KES 3,360",
             "KES 3,180",
             "KES 3,600",
-            "KES 360"
+            "KES 360",
+            "KES 3,360"
           ],
           "correctAnswer": "KES 3,360",
           "explanation": "Interest = (3,000 × 6 × 2) ÷ 100 = KES 360. Total Amount = Principal + Interest = 3,000 + 360 = KES 3,360.",
@@ -222,8 +222,8 @@
           "outcomeCode": "G6-MATH-U9-LO3",
           "prompt": "Kamau goes to a bookshop in Machakos with a KES 2,000 note. He buys 4 notebooks at KES 125 each, 2 geometry sets at KES 275 each, and 1 school bag at KES 400. How much change should the cashier give him?",
           "options": [
-            "KES 550",
             "KES 1,450",
+            "KES 550",
             "KES 650",
             "KES 450"
           ],
@@ -301,9 +301,9 @@
           "outcomeCode": "G6-ENG-U8-LO1",
           "prompt": "Which article of the Constitution of Kenya 2010 specifically guarantees every child's rights, including free and compulsory basic education and protection from exploitative labour?",
           "options": [
-            "Article 53",
             "Article 10",
             "Article 260",
+            "Article 53",
             "Article 95"
           ],
           "correctAnswer": "Article 53",
@@ -318,10 +318,10 @@
           "outcomeCode": "G6-ENG-U8-LO2",
           "prompt": "Which sentence punctuates Direct Speech correctly?",
           "options": [
-            "The chief said, \"All children must attend school regularly.\"",
             "The chief said \"All children must attend school regularly\".",
             "The chief said, All children must attend school regularly.",
-            "\"The chief said,\" All children must attend school regularly."
+            "\"The chief said,\" All children must attend school regularly.",
+            "The chief said, \"All children must attend school regularly.\""
           ],
           "correctAnswer": "The chief said, \"All children must attend school regularly.\"",
           "explanation": "Direct speech places a comma after the reporting verb, encloses only the spoken words in quotation marks, capitalizes the first quoted word, and puts the final period inside the closing quotation mark.",
@@ -333,13 +333,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-ENG-U8-LO1",
-          "prompt": "True or False: Under Chapter Six of the Constitution of Kenya 2010, public officers must practise honesty, accountability, and selfless service without misusing public office.",
+          "prompt": "True or False: Under Chapter Six of the Constitution of Kenya 2010, integrity and accountability rules apply only to members of Parliament and not to other public officers.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Chapter Six (Leadership and Integrity) obliges state and public officers to demonstrate integrity, transparency, and respect for citizens.",
+          "correctAnswer": "False",
+          "explanation": "False. Chapter Six (Leadership and Integrity) binds all state and public officers across national and county governments to practise honesty, accountability, and selfless service.",
           "commonMisconception": "Assuming Chapter Six applies only to members of Parliament rather than all public officers."
         },
         {
@@ -398,7 +398,7 @@
           "prompt": "Choose the accurate Indirect Speech version of: The MCA said, \"We are building a new health clinic here.\"",
           "options": [
             "The MCA said that they were building a new health clinic there.",
-            "The MCA said that we are building a new health clinic here.",
+            "The MCA said that they have been building a new health clinic there.",
             "The MCA said that they are building a new health clinic there.",
             "The MCA said that he was built a new health clinic here."
           ],
@@ -414,12 +414,12 @@
           "outcomeCode": "G6-ENG-U8-LO1",
           "prompt": "How does devolution under the Constitution of Kenya 2010 strengthen democratic governance in rural counties such as Turkana or Kwale?",
           "options": [
-            "It brings decision-making, public participation, and county funding closer to local residents so services match community priorities.",
             "It abolishes all county assemblies so every local decision waits for approval from overseas.",
+            "It brings public participation and county funds closer to local residents.",
             "It removes citizens' right to attend public budget meetings or question county spending.",
             "It transfers primary education and local health clinics exclusively to private foreign clubs."
           ],
-          "correctAnswer": "It brings decision-making, public participation, and county funding closer to local residents so services match community priorities.",
+          "correctAnswer": "It brings public participation and county funds closer to local residents.",
           "explanation": "Devolution establishes 47 county governments with elected leaders and public participation forums so citizens can directly shape local health, ECDE, water, and agriculture services.",
           "commonMisconception": "Thinking devolution removes accountability or separates counties from the national Constitution."
         },
@@ -431,9 +431,9 @@
           "outcomeCode": "G6-ENG-U8-LO3",
           "prompt": "Select the grammatically accurate Indirect Speech transformation of: \"Did you register every newborn's name yesterday?\" the nurse asked the parent.",
           "options": [
-            "The nurse asked the parent whether they had registered every newborn's name the previous day.",
+            "The nurse asked the parent whether they had been registering every newborn's name yesterday.",
             "The nurse asked the parent that did you register every newborn's name yesterday.",
-            "The nurse asked the parent whether they register every newborn's name the next day.",
+            "The nurse asked the parent whether they had registered every newborn's name the previous day.",
             "The nurse told the parent had they registered every newborn's name yesterday."
           ],
           "correctAnswer": "The nurse asked the parent whether they had registered every newborn's name the previous day.",
@@ -448,10 +448,10 @@
           "outcomeCode": "G6-ENG-U8-LO3",
           "prompt": "During a Grade 6 Child Rights Club meeting, Baraka says: \"Child labour denies learners their right to education, and I will report any abuse today.\" Which minute entry correctly reports Baraka's statement?",
           "options": [
-            "Baraka stated that child labour denied learners their right to education and that he would report any abuse that day.",
+            "Baraka stated that child labour had denied learners their right to education and that he will report any abuse tomorrow.",
             "Baraka stated that child labour denies learners his right to education and that I will report any abuse today.",
-            "Baraka asked whether child labour denied learners their right to education and he reports any abuse tomorrow.",
-            "Baraka stated, \"that child labour denied learners their right to education and he would report any abuse that day.\""
+            "Baraka stated, \"that child labour denied learners their right to education and he would report any abuse that day.\"",
+            "Baraka stated that child labour denied learners their right to education and that he would report any abuse that day."
           ],
           "correctAnswer": "Baraka stated that child labour denied learners their right to education and that he would report any abuse that day.",
           "explanation": "The minute entry removes quotation marks, shifts 'denies' to 'denied', 'I' to 'he', 'will report' to 'would report', and 'today' to 'that day'.",
@@ -543,8 +543,8 @@
           "outcomeCode": "G6-KISW-U8-LO2",
           "prompt": "Ni alama zipi za uakifishaji zinazotumiwa kufungia maneno halisi ya msemaji katika Kauli Halisi?",
           "options": [
-            "Alama za mtajo (\"...\")",
             "Alama ya mshangao pekee (!)",
+            "Alama za mtajo (\"...\")",
             "Mabano ya mraba ([...])",
             "Kistari kirefu (—)"
           ],
@@ -622,9 +622,9 @@
           "outcomeCode": "G6-KISW-U8-LO2",
           "prompt": "Chagua sentensi yenye Kauli Taarifa iliyo sahihi kwa kauli halisi: Mwalimu alisema, \"Sisi tunathamini haki za mtoto hapa shuleni.\"",
           "options": [
-            "Mwalimu alisema kuwa wao wanathamini haki za mtoto hapo shuleni.",
             "Mwalimu alisema kuwa sisi tunathamini haki za mtoto hapa shuleni.",
             "Mwalimu alisema, \"kuwa wao wanathamini haki za mtoto hapo shuleni.\"",
+            "Mwalimu alisema kuwa wao wanathamini haki za mtoto hapo shuleni.",
             "Mwalimu alisema kuwa mimi anathamini haki za mtoto pale shuleni."
           ],
           "correctAnswer": "Mwalimu alisema kuwa wao wanathamini haki za mtoto hapo shuleni.",
@@ -639,12 +639,12 @@
           "outcomeCode": "G6-KISW-U8-LO1",
           "prompt": "Kwa nini Katiba ya Kenya 2010 ilianzisha mfumo wa ugatuzi wenye serikali 47 za kaunti?",
           "options": [
-            "Ili kusogeza huduma za umma, maendeleo na ushirikishwaji wa wananchi karibu na jamii za mashinani kwa usawa.",
             "Ili kuzuia wananchi wa kaunti kushiriki katika kupanga bajeti za maeneo yao.",
             "Ili kuondoa haki za watoto kupata huduma za afya katika hospitali za kaunti.",
-            "Ili kila kaunti ijitegemee bila kufuata Katiba ya Jamhuri ya Kenya."
+            "Ili kila kaunti ijitegemee bila kufuata Katiba ya Jamhuri ya Kenya.",
+            "Kusogeza huduma za umma na maendeleo karibu na wananchi mashinani."
           ],
-          "correctAnswer": "Ili kusogeza huduma za umma, maendeleo na ushirikishwaji wa wananchi karibu na jamii za mashinani kwa usawa.",
+          "correctAnswer": "Kusogeza huduma za umma na maendeleo karibu na wananchi mashinani.",
           "explanation": "Ugatuzi unalenga kugawa rasilimali na maamuzi kwa haki ili wananchi wa kaunti zote washiriki katika maendeleo yao.",
           "commonMisconception": "Kudhani ugatuzi unamaanisha kaunti hazifuati tena Katiba ya taifa."
         },
@@ -673,8 +673,8 @@
           "outcomeCode": "G6-KISW-U8-LO2",
           "prompt": "Katika kikao cha klabu ya Haki za Watoto mjini Mombasa, Neema anasema: \"Wazazi wangu wataninunulia sare mpya kesho ili niende shuleni.\" Ni lipi ripoti sahihi ya muhtasari kwa Kauli Taarifa?",
           "options": [
-            "Neema alisema kuwa wazazi wake wangemnunulia sare mpya siku iliyofuata ili aende shuleni.",
             "Neema alisema kuwa wazazi wangu wataninunulia sare mpya kesho ili niende shuleni.",
+            "Neema alisema kuwa wazazi wake wangemnunulia sare mpya siku iliyofuata ili aende shuleni.",
             "Neema alisema kuwa wazazi wake walimnunulia sare mpya siku iliyotangulia ili niende shuleni.",
             "Neema alitangaza, \"wazazi wake wangemnunulia sare mpya siku iliyofuata ili aende shuleni.\""
           ],
@@ -751,9 +751,9 @@
           "outcomeCode": "G6-SCI-U9-LO1",
           "prompt": "In a spreadsheet worksheet, what symbol must every formula or function begin with so the software calculates a result?",
           "options": [
-            "=",
             "#",
             "@",
+            "=",
             "$"
           ],
           "correctAnswer": "=",
@@ -768,10 +768,10 @@
           "outcomeCode": "G6-SCI-U9-LO3",
           "prompt": "Which of these passwords offers the strongest protection for a learner's school email account?",
           "options": [
-            "T@n@R1v3r#26",
-            "12345678",
+            "1234567890123",
             "password",
-            "grade6a"
+            "grade6a",
+            "T@n@R1v3r#26"
           ],
           "correctAnswer": "T@n@R1v3r#26",
           "explanation": "A strong password is long and combines uppercase letters, lowercase letters, digits, and special symbols, making it hard to guess.",
@@ -783,13 +783,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SCI-U9-LO2",
-          "prompt": "True or False: In coding, debugging is the process of finding and fixing errors in a program or algorithm so that it runs as intended.",
+          "prompt": "True or False: In coding, debugging means deleting your entire program whenever an error appears instead of fixing the faulty lines.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Debugging systematically inspects code logic, sequences, or values to eliminate errors ('bugs') and achieve the expected output.",
+          "correctAnswer": "False",
+          "explanation": "False. Debugging systematically inspects code logic, sequences, or values to locate and repair errors ('bugs') so the program runs as intended.",
           "commonMisconception": "Thinking debugging means deleting the entire project rather than locating and repairing the faulty instruction."
         },
         {
@@ -864,12 +864,12 @@
           "outcomeCode": "G6-SCI-U9-LO2",
           "prompt": "Mutua programmed a Scratch robot sprite to draw a regular triangle, using a 'repeat 3' loop containing 'move 80 steps' and 'turn 90 degrees'. Why did the robot fail to close the triangle?",
           "options": [
-            "The exterior turn angle for a regular triangle must be 120 degrees (360° ÷ 3), not 90 degrees.",
             "The sprite needs a repeat 5 loop instead of repeat 3 to draw three sides.",
+            "The exterior turn angle must be 120° (360° ÷ 3), not 90°.",
             "Move blocks cannot be placed inside repeat loops in block-based coding.",
             "A triangle requires turning 180 degrees at every corner."
           ],
-          "correctAnswer": "The exterior turn angle for a regular triangle must be 120 degrees (360° ÷ 3), not 90 degrees.",
+          "correctAnswer": "The exterior turn angle must be 120° (360° ÷ 3), not 90°.",
           "explanation": "To complete a closed 360° polygon in 3 equal steps, each exterior turn must be 360° ÷ 3 = 120°; turning 90° creates three corners of a square instead.",
           "commonMisconception": "Using 90° (square turn) or the interior angle 60° instead of the 120° exterior turn angle."
         },
@@ -881,9 +881,9 @@
           "outcomeCode": "G6-SCI-U9-LO1",
           "prompt": "A school garden team recorded maize harvest weights (kg) across three plots: B2=40, B3=50, and B4=30. They want cell B5 to show the total harvest and cell B6 to show the average per plot. Which pair of formulas works even if cell B3 is later updated to 65?",
           "options": [
-            "B5: =SUM(B2:B4) and B6: =AVERAGE(B2:B4)",
-            "B5: =40+50+30 and B6: =120/3",
+            "B5: =SUM(B2,B3,B4) and B6: =(40+50+30)/3",
             "B5: =SUM(B2:B4) and B6: =40",
+            "B5: =SUM(B2:B4) and B6: =AVERAGE(B2:B4)",
             "B5: SUM(B2:B4) and B6: AVERAGE(B2:B4)"
           ],
           "correctAnswer": "B5: =SUM(B2:B4) and B6: =AVERAGE(B2:B4)",
@@ -898,12 +898,12 @@
           "outcomeCode": "G6-SCI-U9-LO3",
           "prompt": "While using a tablet in the school ICT club, Otieno receives a message from an unknown account asking for his home address, parents' phone numbers, and school uniform photo in exchange for free game coins. What is the safest cyber-hygiene response?",
           "options": [
-            "Refuse to share any personal information, block the sender, take a screenshot as evidence, and immediately inform a teacher or parent.",
             "Reply with only his school name and phone number to test whether the prize is real.",
             "Share his friend's address instead of his own so he can still claim the game coins.",
-            "Forward the suspicious link to every classmate in the club chat group."
+            "Forward the suspicious link to every classmate in the club chat group.",
+            "Refuse to share details, block the sender, take evidence, and tell an adult."
           ],
-          "correctAnswer": "Refuse to share any personal information, block the sender, take a screenshot as evidence, and immediately inform a teacher or parent.",
+          "correctAnswer": "Refuse to share details, block the sender, take evidence, and tell an adult.",
           "explanation": "Protecting personal identifying information (PII), blocking unknown solicitations, preserving evidence, and alerting a trusted adult prevents online grooming, phishing, and cyberbullying.",
           "commonMisconception": "Believing 'free prize' offers online or replying to strangers with partial personal details is harmless."
         }
@@ -978,7 +978,7 @@
           "prompt": "Which mineral is mined at Lake Magadi in Kajiado County and exported for making glass and detergents?",
           "options": [
             "Soda ash",
-            "Diamond",
+            "Limestone",
             "Coal",
             "Bauxite"
           ],
@@ -994,8 +994,8 @@
           "outcomeCode": "G6-SOC-U8-LO3",
           "prompt": "In which Eastern African city is the headquarters of the East African Community (EAC) located?",
           "options": [
-            "Arusha",
             "Mombasa",
+            "Arusha",
             "Kampala",
             "Kigali"
           ],
@@ -1073,12 +1073,12 @@
           "outcomeCode": "G6-SOC-U8-LO2",
           "prompt": "Fishers in Homa Bay notice that adult tilapia catches have dropped sharply because some boats are using very small-mesh nets that trap young fish. Which measure best restores sustainable fishing?",
           "options": [
-            "Enforcing legal net-mesh sizes and seasonal breeding closures so juvenile fish grow to maturity.",
             "Switching to poison fishing near river mouths to collect fish faster.",
             "Draining shallow papyrus breeding swamps along the lake shore.",
+            "Enforcing legal net-mesh sizes and seasonal breeding closures.",
             "Removing all cold-storage facilities at the landing beaches."
           ],
-          "correctAnswer": "Enforcing legal net-mesh sizes and seasonal breeding closures so juvenile fish grow to maturity.",
+          "correctAnswer": "Enforcing legal net-mesh sizes and seasonal breeding closures.",
           "explanation": "Regulating mesh sizes and protecting breeding seasons allows juvenile fish to survive, reproduce, and replenish Lake Victoria stocks.",
           "commonMisconception": "Thinking finer nets increase long-term harvests rather than depleting immature breeding stock."
         },
@@ -1090,12 +1090,12 @@
           "outcomeCode": "G6-SOC-U8-LO3",
           "prompt": "Why does the East African Community (EAC) Customs Union remove internal tariffs on goods produced within partner states?",
           "options": [
-            "It makes locally manufactured and agricultural goods cheaper across borders, expanding markets and boosting regional employment.",
             "It bans EAC countries from building cross-border roads or railways such as the Northern Corridor.",
             "It forces every partner state to import staple foods from outside Africa instead of trading with neighbours.",
-            "It prevents Kenyan cement or tea factories from selling to Uganda and Tanzania."
+            "It prevents Kenyan cement or tea factories from selling to Uganda and Tanzania.",
+            "It makes regional goods cheaper across borders, expanding markets and jobs."
           ],
-          "correctAnswer": "It makes locally manufactured and agricultural goods cheaper across borders, expanding markets and boosting regional employment.",
+          "correctAnswer": "It makes regional goods cheaper across borders, expanding markets and jobs.",
           "explanation": "Eliminating customs duties between EAC members lowers consumer prices, encourages regional factories and farms to scale up, and deepens economic integration.",
           "commonMisconception": "Thinking a Customs Union raises taxes between member countries rather than removing internal tariffs."
         },
@@ -1107,12 +1107,12 @@
           "outcomeCode": "G6-SOC-U8-LO3",
           "prompt": "A Ugandan tea exporter wants to ship processed tea from Kampala to Europe while avoiding border bottlenecks and long road delays. Which Eastern African transport sequence offers the most direct route to deep-sea shipping?",
           "options": [
-            "Northern Corridor through Malaba or Busia to the SGR container depot and out via the Port of Mombasa.",
-            "Southward across Lake Tanganyika to Namibia on unpaved feeder tracks.",
-            "Up the Kerio Valley escarpment into the Chalbi Desert.",
+            "Northern Corridor via Malaba or Busia to the SGR and Port of Mombasa.",
+            "Central Corridor southward through Lake Victoria by ferry to Dar es Salaam.",
+            "LAPSSET Corridor north through Turkana and Lamu on coastal barges.",
             "Across Mount Kenya forest trails to Lake Magadi."
           ],
-          "correctAnswer": "Northern Corridor through Malaba or Busia to the SGR container depot and out via the Port of Mombasa.",
+          "correctAnswer": "Northern Corridor via Malaba or Busia to the SGR and Port of Mombasa.",
           "explanation": "Uganda's exports travel along the Northern Corridor via Malaba/Busia to Kenya's SGR railhead and onwards to the deep-water Port of Mombasa.",
           "commonMisconception": "Confusing Lake Magadi or desert basins with international deep-sea export corridors."
         },
@@ -1124,12 +1124,12 @@
           "outcomeCode": "G6-SOC-U8-LO1",
           "prompt": "A county environment committee near the Mau Forest sees illegal charcoal burning shrinking forest cover and reducing river flow downstream to farms and towns. Which integrated plan best balances community livelihoods with forest conservation?",
           "options": [
-            "Promote agroforestry woodlots on private farms, enforce forest-guard patrols, and support alternative clean cooking fuels.",
             "Clear the remaining indigenous cedar trees so everyone can farm steep riverbanks.",
+            "Promote farm woodlots, enforce forest patrols, and adopt clean cooking fuels.",
             "Encourage unregulated timber logging and stop all tree-nursery replanting.",
             "Close every road in the county and ban farmers from planting Grevillea trees on their own shambas."
           ],
-          "correctAnswer": "Promote agroforestry woodlots on private farms, enforce forest-guard patrols, and support alternative clean cooking fuels.",
+          "correctAnswer": "Promote farm woodlots, enforce forest patrols, and adopt clean cooking fuels.",
           "explanation": "Agroforestry supplies household poles and fuelwood on farms while protecting indigenous catchment trees that regulate rivers.",
           "commonMisconception": "Assuming forest conservation requires banning on-farm tree planting or ignoring community fuel needs."
         }

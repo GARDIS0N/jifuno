@@ -77,8 +77,8 @@
           "outcomeCode": "G4-MATH-U4-LO1",
           "prompt": "Multiply 12 by 11.",
           "options": [
-            "132",
             "122",
+            "132",
             "142",
             "121"
           ],
@@ -94,10 +94,10 @@
           "outcomeCode": "G4-MATH-U4-LO1",
           "prompt": "Calculate the product of 24 × 12.",
           "options": [
-            "288",
             "268",
             "284",
-            "248"
+            "248",
+            "288"
           ],
           "correctAnswer": "288",
           "explanation": "Multiply 24 × 2 = 48 and 24 × 10 = 240. Adding 240 + 48 gives 288.",
@@ -190,9 +190,9 @@
           "outcomeCode": "G4-MATH-U4-LO1",
           "prompt": "A Grade 4 classroom library in Nakuru has 18 shelves, and each shelf holds 15 storybooks. How many storybooks are in the library altogether?",
           "options": [
-            "270 books",
             "260 books",
             "280 books",
+            "270 books",
             "255 books"
           ],
           "correctAnswer": "270 books",
@@ -207,8 +207,8 @@
           "outcomeCode": "G4-MATH-U4-LO1",
           "prompt": "For a school prize-giving ceremony in Eldoret, prefects arrange 22 rows of chairs with 16 chairs in every row. How many chairs are arranged in total?",
           "options": [
-            "352 chairs",
             "342 chairs",
+            "352 chairs",
             "362 chairs",
             "332 chairs"
           ],
@@ -303,10 +303,10 @@
           "outcomeCode": "G4-ENG-U6-LO1",
           "prompt": "Choose the correct past simple verb to complete the sentence: Yesterday evening, Muthoni ____ a short message to her grandmother on the family laptop.",
           "options": [
-            "typed",
             "typeed",
             "typing",
-            "types"
+            "types",
+            "typed"
           ],
           "correctAnswer": "typed",
           "explanation": "'Type' is a regular verb that already ends in '-e', so we add only '-d' to form 'typed'.",
@@ -320,9 +320,9 @@
           "outcomeCode": "G4-ENG-U6-LO1",
           "prompt": "Which irregular past simple verb completes the sentence: Last Monday, our headteacher ____ an announcement to all parents.",
           "options": [
-            "sent",
             "sended",
             "sending",
+            "sent",
             "send"
           ],
           "correctAnswer": "sent",
@@ -399,12 +399,12 @@
           "outcomeCode": "G4-ENG-U6-LO1",
           "prompt": "Read the short note: 'Yesterday afternoon, Otieno switched on the classroom television, watched a science programme, and kept his notes neatly in a folder.' Which statement is true according to the note?",
           "options": [
-            "Otieno watched a science programme on television and saved his notes neatly.",
+            "Otieno watched a science show on TV and saved his notes neatly.",
             "Otieno forgot to switch on the classroom television yesterday afternoon.",
             "Otieno threw away his science notes after watching a football match.",
             "Otieno bought a brand-new radio at the market yesterday morning."
           ],
-          "correctAnswer": "Otieno watched a science programme on television and saved his notes neatly.",
+          "correctAnswer": "Otieno watched a science show on TV and saved his notes neatly.",
           "explanation": "The note states that Otieno switched on the television, watched a science programme, and kept his notes neatly.",
           "commonMisconception": "Choosing details not mentioned in the note rather than reading the past-tense actions carefully."
         },
@@ -416,8 +416,8 @@
           "outcomeCode": "G4-ENG-U6-LO1",
           "prompt": "Which question uses the past simple tense with complete grammatical accuracy?",
           "options": [
-            "Did Achieng call her uncle and switch off the computer after class?",
             "Did Achieng called her uncle and switched off the computer after class?",
+            "Did Achieng call her uncle and switch off the computer after class?",
             "Did Achieng calling her uncle and switch off the computer after class?",
             "Was Achieng call her uncle and switched off the computer after class?"
           ],
@@ -433,9 +433,9 @@
           "outcomeCode": "G4-ENG-U6-LO1",
           "prompt": "Choose the sentence that corrects BOTH past-tense errors in: 'Last night, Kamau buyed airtime and writed a polite SMS to his aunt.'",
           "options": [
-            "Last night, Kamau bought airtime and wrote a polite SMS to his aunt.",
             "Last night, Kamau bought airtime and writed a polite SMS to his aunt.",
             "Last night, Kamau buyed airtime and wrote a polite SMS to his aunt.",
+            "Last night, Kamau bought airtime and wrote a polite SMS to his aunt.",
             "Last night, Kamau buys airtime and written a polite SMS to his aunt."
           ],
           "correctAnswer": "Last night, Kamau bought airtime and wrote a polite SMS to his aunt.",
@@ -450,12 +450,12 @@
           "outcomeCode": "G4-ENG-U6-LO1",
           "prompt": "While using your parent's smartphone to research a Grade 4 project, a pop-up message appears saying you won a free phone and asks you to tap a link and enter a PIN. What is the safest response?",
           "options": [
-            "Close the pop-up without tapping the link and report it to your parent immediately.",
             "Tap the link quickly and enter your parent's mobile PIN to claim the prize.",
             "Forward the pop-up link to ten classmates so they can try winning too.",
-            "Reply with your full name, school name, and home estate."
+            "Reply with your full name, school name, and home estate.",
+            "Close the pop-up without tapping and tell your parent right away."
           ],
-          "correctAnswer": "Close the pop-up without tapping the link and report it to your parent immediately.",
+          "correctAnswer": "Close the pop-up without tapping and tell your parent right away.",
           "explanation": "Unknown prize pop-ups asking for PINs are scams; closing them and telling a trusted adult protects the device and account.",
           "commonMisconception": "Believing unsolicited online prize messages or sharing PIN numbers on unknown web links."
         }
@@ -529,9 +529,9 @@
           "outcomeCode": "G4-KISW-U5-LO1",
           "prompt": "Ni vyakula vipi kati ya hivi vifuatavyo vinavyoupa mwili protini nyingi ili kujenga misuli na tishu?",
           "options": [
-            "Maharagwe, samaki, na mayai",
             "Sukari, asali, na soda",
             "Maji ya kunywa na chumvi",
+            "Maharagwe, samaki, na mayai",
             "Ugali mtupu na viazi vitamu"
           ],
           "correctAnswer": "Maharagwe, samaki, na mayai",
@@ -548,7 +548,7 @@
           "options": [
             "Zahanati",
             "Maktaba",
-            "Gereji",
+            "Hospitali",
             "Sokoni"
           ],
           "correctAnswer": "Zahanati",
@@ -625,8 +625,8 @@
           "outcomeCode": "G4-KISW-U5-LO1",
           "prompt": "Chagua ukanusho sahihi wa sentensi hii katika wakati uliopita: 'Juma alikunywa maji yasiyochemshwa.'",
           "options": [
-            "Juma hakunywa maji yasiyochemshwa.",
             "Juma hanywi maji yasiyochemshwa.",
+            "Juma hakunywa maji yasiyochemshwa.",
             "Juma hatakunywa maji yasiyochemshwa.",
             "Juma hakukunywa maji yasiyochemshwa."
           ],
@@ -642,10 +642,10 @@
           "outcomeCode": "G4-KISW-U5-LO1",
           "prompt": "Ni sentensi ipi iliyoandikwa katika wakati ujao kwa usahihi na inahimiza usafi wa lishe?",
           "options": [
-            "Wanafunzi wataosha matunda kwa maji safi kabla ya kuyala.",
             "Wanafunzi waliosha matunda kwa maji safi kabla ya kuyala.",
             "Wanafunzi wanaosha matunda kwa maji safi kabla ya kuyala.",
-            "Wanafunzi hawakuosha matunda kwa maji safi kabla ya kuyala."
+            "Wanafunzi hawakuosha matunda kwa maji safi kabla ya kuyala.",
+            "Wanafunzi wataosha matunda kwa maji safi kabla ya kuyala."
           ],
           "correctAnswer": "Wanafunzi wataosha matunda kwa maji safi kabla ya kuyala.",
           "explanation": "Kiambishi '-ta-' katika 'wataosha' kinaonyesha tendo litakalofanyika wakati ujao, na kuosha matunda kunalinda afya.",
@@ -676,12 +676,12 @@
           "outcomeCode": "G4-KISW-U5-LO1",
           "prompt": "Mdogo wako anahisi maumivu ya tumbo baada ya kunywa maji ya mtoni yasiyochemshwa na kukosa kunawa mikono. Hatua ipi inaonyesha uwajibikaji bora wa kiafya?",
           "options": [
-            "Mwambie mzazi au mlezi ampeleke zahanatini akachunguzwe na daktari, na mhakikishe mnachemsha maji ya kunywa kila siku.",
             "Mpe peremende nyingi na soda baridi ili asahau maumivu ya tumbo bila kwenda zahanatini.",
             "Mwambie aendelee kunywa maji hayo hayo ya mtoni ili tumbo lizoee uchafu.",
+            "Mwambie mzazi ampeleke zahanatini na mchemshe maji ya kunywa.",
             "Mfiche chumbani siku tatu bila kumweleza mtu yeyote mzima."
           ],
-          "correctAnswer": "Mwambie mzazi au mlezi ampeleke zahanatini akachunguzwe na daktari, na mhakikishe mnachemsha maji ya kunywa kila siku.",
+          "correctAnswer": "Mwambie mzazi ampeleke zahanatini na mchemshe maji ya kunywa.",
           "explanation": "Kupata matibabu mapema kutoka kwa daktari au muuguzi zahanatini na kutumia maji safi yaliyochemshwa huzuia magonjwa ya kuambukiza.",
           "commonMisconception": "Kupuuza dalili za ugonjwa au kutumia sukari badala ya kutafuta huduma za afya zahanatini."
         }
@@ -755,10 +755,10 @@
           "outcomeCode": "G4-SCI-U4-LO1",
           "prompt": "In which part of the human digestive system does digestion begin as teeth chew food and saliva moistens it?",
           "options": [
-            "Mouth",
             "Stomach",
             "Large intestine",
-            "Rectum"
+            "Rectum",
+            "Mouth"
           ],
           "correctAnswer": "Mouth",
           "explanation": "Digestion starts in the mouth, where teeth break food mechanically and saliva begins softening and digesting starch.",
@@ -772,9 +772,9 @@
           "outcomeCode": "G4-SCI-U4-LO1",
           "prompt": "Which muscular tube carries swallowed food directly from the mouth down to the stomach?",
           "options": [
-            "Gullet (oesophagus)",
             "Small intestine",
-            "Anus",
+            "Gullet (oesophagus)",
+            "Large intestine (colon)",
             "Windpipe (trachea)"
           ],
           "correctAnswer": "Gullet (oesophagus)",
@@ -787,13 +787,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SCI-U4-LO1",
-          "prompt": "True or False: Most digested nutrients pass from the digestive tract into the bloodstream through the walls of the small intestine.",
+          "prompt": "True or False: Most digested nutrients enter the bloodstream through the walls of the large intestine.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. The small intestine completes digestion and absorbs dissolved nutrients into the blood.",
+          "correctAnswer": "False",
+          "explanation": "False. The small intestine completes digestion and absorbs most dissolved nutrients into the blood, while the large intestine absorbs water.",
           "commonMisconception": "Assuming nutrients are absorbed into the blood from the stomach or large intestine."
         },
         {
@@ -851,10 +851,10 @@
           "outcomeCode": "G4-SCI-U4-LO1",
           "prompt": "Which sequence shows the correct order of organs as food travels through the digestive system?",
           "options": [
-            "Mouth -> Gullet -> Stomach -> Small intestine -> Large intestine -> Rectum -> Anus",
             "Mouth -> Stomach -> Gullet -> Large intestine -> Small intestine -> Rectum -> Anus",
             "Mouth -> Gullet -> Small intestine -> Stomach -> Large intestine -> Anus -> Rectum",
-            "Gullet -> Mouth -> Stomach -> Small intestine -> Rectum -> Large intestine -> Anus"
+            "Gullet -> Mouth -> Stomach -> Small intestine -> Rectum -> Large intestine -> Anus",
+            "Mouth -> Gullet -> Stomach -> Small intestine -> Large intestine -> Rectum -> Anus"
           ],
           "correctAnswer": "Mouth -> Gullet -> Stomach -> Small intestine -> Large intestine -> Rectum -> Anus",
           "explanation": "Food enters at the mouth, passes down the gullet into the stomach, moves through the small and large intestines, is held in the rectum, and exits via the anus.",
@@ -868,12 +868,12 @@
           "outcomeCode": "G4-SCI-U4-LO1",
           "prompt": "Why does chewing food thoroughly in the mouth help the rest of the digestive system work better?",
           "options": [
-            "It breaks food into tiny pieces with more surface area and mixes it with saliva, making it easier to swallow and digest.",
             "It turns all food directly into solid waste so the stomach does not need to work.",
+            "It breaks food into small pieces and mixes it with saliva.",
             "It prevents any water from entering the large intestine later.",
             "It pushes food into the windpipe faster during lunchtime."
           ],
-          "correctAnswer": "It breaks food into tiny pieces with more surface area and mixes it with saliva, making it easier to swallow and digest.",
+          "correctAnswer": "It breaks food into small pieces and mixes it with saliva.",
           "explanation": "Thorough chewing increases surface area for digestive juices in the mouth, stomach, and small intestine and prevents choking.",
           "commonMisconception": "Believing swallowing big unchewed bites is harmless or saves digestive work."
         },
@@ -885,12 +885,12 @@
           "outcomeCode": "G4-SCI-U4-LO1",
           "prompt": "For three days, Kevin ate only white bread and fried chips with very little water, and now he has painful constipation. What change will best restore healthy digestion?",
           "options": [
-            "Drink more clean water and add roughage-rich foods such as sukuma wiki, beans, and ripe pawpaw.",
+            "Drink more clean water and eat sukuma wiki, beans, and pawpaw.",
             "Stop drinking all water completely so the large intestine dries out faster.",
             "Eat only sweets and biscuits while skipping every vegetable meal.",
             "Swallow food quickly without chewing so it reaches the rectum sooner."
           ],
-          "correctAnswer": "Drink more clean water and add roughage-rich foods such as sukuma wiki, beans, and ripe pawpaw.",
+          "correctAnswer": "Drink more clean water and eat sukuma wiki, beans, and pawpaw.",
           "explanation": "Water and dietary fibre (roughage) keep stools soft and help the large intestine move waste smoothly.",
           "commonMisconception": "Thinking reducing water or eating refined snacks relieves constipation."
         },
@@ -902,12 +902,12 @@
           "outcomeCode": "G4-SCI-U4-LO1",
           "prompt": "At break time in school, your friend drops a peeled mango onto dusty soil and wants to eat it right away without washing hands or rinsing the fruit. What should you advise?",
           "options": [
-            "Wash the mango with clean running water and wash hands with soap first so harmful germs do not enter the mouth and upset the stomach.",
             "Eat the mango immediately because stomach acid always destroys every single germ instantly.",
             "Wipe the soil onto a school uniform and swallow it fast without chewing.",
+            "Wash the mango with clean water and wash hands with soap first.",
             "Share the dirty mango with everyone because roughage cleans away mud automatically."
           ],
-          "correctAnswer": "Wash the mango with clean running water and wash hands with soap first so harmful germs do not enter the mouth and upset the stomach.",
+          "correctAnswer": "Wash the mango with clean water and wash hands with soap first.",
           "explanation": "Clean hands and washed fruits prevent harmful bacteria and parasites from entering the digestive system and causing diarrhoea or stomach pain.",
           "commonMisconception": "Assuming wiping food with cloth removes invisible germs or relying solely on stomach acid for protection."
         }
@@ -981,12 +981,12 @@
           "outcomeCode": "G4-SOC-U6-LO1",
           "prompt": "What is the main purpose of subsistence crop farming in Kenyan counties?",
           "options": [
-            "Growing food crops mainly to feed the farmer's own household",
+            "Growing food crops mainly to feed the farmer's family",
             "Growing flowers only for export by aeroplane to Europe",
             "Keeping wild lions inside fenced national parks",
             "Importing canned food from other countries for supermarkets"
           ],
-          "correctAnswer": "Growing food crops mainly to feed the farmer's own household",
+          "correctAnswer": "Growing food crops mainly to feed the farmer's family",
           "explanation": "Subsistence farming focuses on producing enough staple food (such as maize, beans, and vegetables) for the family's daily meals.",
           "commonMisconception": "Confusing subsistence farming (home consumption) with large-scale commercial export farming."
         },
@@ -998,10 +998,10 @@
           "outcomeCode": "G4-SOC-U6-LO1",
           "prompt": "Which major Kenyan cash crop thrives in cool, wet highland counties such as Kericho, Bomet, and Nandi?",
           "options": [
-            "Tea",
             "Mangroves",
             "Sisal",
-            "Dates"
+            "Dates",
+            "Tea"
           ],
           "correctAnswer": "Tea",
           "explanation": "Tea requires cool temperatures and heavy, well-distributed rainfall found in Kenya's highland counties like Kericho and Nandi.",
@@ -1013,13 +1013,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SOC-U6-LO1",
-          "prompt": "True or False: Camels are well suited to livestock farming in arid and semi-arid Kenyan counties such as Turkana, Garissa, and Wajir.",
+          "prompt": "True or False: Dairy cows need lush green pasture, so camels are poorly suited to arid counties such as Turkana, Garissa, and Wajir.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Camels tolerate dry heat, walk long distances for pasture, and survive with little water, making them vital in northern Kenya.",
+          "correctAnswer": "False",
+          "explanation": "False. Camels tolerate dry heat, walk long distances for pasture, and survive with little water, making them vital in northern Kenya.",
           "commonMisconception": "Thinking dairy cows or camels thrive equally in every climate without adaptation."
         },
         {
@@ -1077,8 +1077,8 @@
           "outcomeCode": "G4-SOC-U6-LO1",
           "prompt": "Mzee Kiprop harvests 50 bags of pyrethrum flowers in Nakuru to sell to a processing factory, while Mama Akinyi harvests 3 bags of maize and beans in Siaya solely to feed her family. Which statement accurately describes their farming?",
           "options": [
-            "Mzee Kiprop practices cash crop farming, whereas Mama Akinyi practices subsistence farming.",
             "Both farmers practice subsistence farming because they live in rural counties.",
+            "Mzee Kiprop practices cash crop farming, whereas Mama Akinyi practices subsistence farming.",
             "Mzee Kiprop practices subsistence farming, whereas Mama Akinyi practices cash crop farming.",
             "Neither farmer contributes to food or economic activity in Kenya."
           ],
@@ -1094,12 +1094,12 @@
           "outcomeCode": "G4-SOC-U6-LO1",
           "prompt": "Farmers in a dry county lose half their harvest during dry seasons. Which pair of actions offers the most effective long-term solution?",
           "options": [
-            "Adopt drip irrigation from harvested rainwater and plant drought-tolerant crops such as sorghum and millet.",
             "Wait silently for heavier rains next year without changing seeds or saving water.",
             "Cut down all trees around the farms to make more space for dry dust.",
+            "Use harvested rainwater drip irrigation and plant sorghum or millet.",
             "Stop growing any food crops and burn leftover crop stalks every season."
           ],
-          "correctAnswer": "Adopt drip irrigation from harvested rainwater and plant drought-tolerant crops such as sorghum and millet.",
+          "correctAnswer": "Use harvested rainwater drip irrigation and plant sorghum or millet.",
           "explanation": "Water harvesting, drip irrigation, and drought-tolerant crops help farms stay productive even when rainfall is low.",
           "commonMisconception": "Clearing trees (which worsens soil erosion and heat) or taking no action against recurring drought."
         },
@@ -1111,12 +1111,12 @@
           "outcomeCode": "G4-SOC-U6-LO1",
           "prompt": "How does a strong agriculture sector benefit a Kenyan county beyond simply feeding families?",
           "options": [
-            "It creates jobs for farm workers and transporters, supplies raw materials to factories, and earns county revenue.",
+            "It creates farm jobs, supplies factory raw materials, and earns revenue.",
             "It forces all schools and hospitals in the county to close during planting season.",
             "It removes the need for roads, markets, and clean water storage in towns.",
             "It prevents citizens from trading goods with neighbouring counties."
           ],
-          "correctAnswer": "It creates jobs for farm workers and transporters, supplies raw materials to factories, and earns county revenue.",
+          "correctAnswer": "It creates farm jobs, supplies factory raw materials, and earns revenue.",
           "explanation": "Agriculture drives employment, agro-processing industries (like tea, dairy, and sugar mills), and local county tax and market income.",
           "commonMisconception": "Thinking farming only feeds households and has no link to jobs, factories, or county revenue."
         },
@@ -1128,12 +1128,12 @@
           "outcomeCode": "G4-SOC-U6-LO1",
           "prompt": "In your county, farmers complain that insect pests destroy stored maize and tomatoes rot before reaching town markets because rural roads are muddy. What balanced advice should your 4-K Club share?",
           "options": [
-            "Dry maize properly into airtight storage bags, rotate crops to control pests, and encourage the county government to improve rural feeder roads.",
             "Sell rotten tomatoes to school kitchens anyway so farmers do not lose money.",
+            "Store dry maize in airtight bags, rotate crops, and seek better roads.",
             "Pour large amounts of unsafe chemical sprays directly onto harvested food ready for eating.",
             "Stop transporting farm produce to markets and throw surplus harvests into rivers."
           ],
-          "correctAnswer": "Dry maize properly into airtight storage bags, rotate crops to control pests, and encourage the county government to improve rural feeder roads.",
+          "correctAnswer": "Store dry maize in airtight bags, rotate crops, and seek better roads.",
           "explanation": "Proper drying, hermetic storage bags, crop rotation, and better rural feeder roads reduce post-harvest loss safely and sustainably.",
           "commonMisconception": "Misusing unsafe pesticides on harvested food or ignoring transport and storage solutions."
         }

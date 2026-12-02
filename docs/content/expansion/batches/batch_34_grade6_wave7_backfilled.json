@@ -91,8 +91,8 @@
           "outcomeCode": "G6-MATH-U7-LO2",
           "prompt": "A packet of dry beans weighs 3.5 kg. Express this mass in grams.",
           "options": [
-            "3,500 g",
             "350 g",
+            "3,500 g",
             "35,000 g",
             "305 g"
           ],
@@ -170,9 +170,9 @@
           "outcomeCode": "G6-MATH-U7-LO1",
           "prompt": "A rectangular laundry soap bar in Kisumu measures 10 cm long, 5 cm wide, and 4 cm thick. What is the volume of the soap bar?",
           "options": [
-            "200 cm³",
             "19 cm³",
             "100 cm³",
+            "200 cm³",
             "400 cm³"
           ],
           "correctAnswer": "200 cm³",
@@ -187,10 +187,10 @@
           "outcomeCode": "G6-MATH-U7-LO3",
           "prompt": "A shopkeeper in Kericho buys 2.5 kg of loose tea leaves and repacks all of it into smaller 250 g packets for retail sale. How many packets does she obtain?",
           "options": [
-            "10 packets",
             "100 packets",
             "25 packets",
-            "4 packets"
+            "4 packets",
+            "10 packets"
           ],
           "correctAnswer": "10 packets",
           "explanation": "First convert 2.5 kg to grams: 2.5 × 1,000 = 2,500 g. Then divide by packet size: 2,500 ÷ 250 = 10 packets.",
@@ -221,8 +221,8 @@
           "outcomeCode": "G6-MATH-U7-LO3",
           "prompt": "During a Grade 6 science and maths investigation, a solid stone block has a mass of 1,800 g and a volume of 900 cm³. What is the density of the stone?",
           "options": [
-            "2 g/cm³",
             "0.5 g/cm³",
+            "2 g/cm³",
             "900 g/cm³",
             "2,700 g/cm³"
           ],
@@ -298,12 +298,12 @@
           "outcomeCode": "G6-ENG-U6-LO1",
           "prompt": "According to the Highway Code, what must a pedestrian do immediately before stepping onto a zebra crossing?",
           "options": [
-            "Stop at the kerb, look right, left, and right again, and wait until approaching vehicles halt completely.",
-            "Run across quickly while waving at drivers without checking the opposite lane.",
-            "Put on headphones so traffic noise does not distract them while crossing.",
+            "Wave your hand and cross immediately because zebra stripes force every vehicle to stop for you.",
+            "Put on headphones so traffic noise does not distract you while crossing the busy road.",
+            "Stop at the kerb, look right, left, right, and wait until vehicles halt completely.",
             "Step straight onto the road because cars are expected to swerve around pedestrians."
           ],
-          "correctAnswer": "Stop at the kerb, look right, left, and right again, and wait until approaching vehicles halt completely.",
+          "correctAnswer": "Stop at the kerb, look right, left, right, and wait until vehicles halt completely.",
           "explanation": "Even at a zebra crossing, pedestrians must stop at the kerb, check traffic in both directions (right, left, right on left-hand-drive roads), and confirm vehicles have stopped before crossing.",
           "commonMisconception": "Assuming a zebra crossing guarantees drivers will always stop without checking oncoming vehicles first."
         },
@@ -315,10 +315,10 @@
           "outcomeCode": "G6-ENG-U6-LO2",
           "prompt": "Choose the correct preposition of movement: 'The Madaraka Express train glided smoothly ____ the long concrete tunnel beneath the hill.'",
           "options": [
-            "through",
             "across",
             "onto",
-            "between"
+            "between",
+            "through"
           ],
           "correctAnswer": "through",
           "explanation": "'Through' describes movement into one end of an enclosed space (such as a tunnel) and out the other side.",
@@ -330,14 +330,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-ENG-U6-LO1",
-          "prompt": "True or False: When walking beside a rural road that has no pavement or footpath, pedestrians should walk on the right-hand side facing oncoming traffic.",
+          "prompt": "True or False: When walking beside a rural road that has no pavement or footpath, pedestrians should walk on the left-hand side with their backs to oncoming traffic.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Walking facing oncoming traffic lets pedestrians see approaching vehicles early and step safely onto the verge if needed.",
-          "commonMisconception": "Walking with your back to approaching vehicles in the same direction as the traffic lane."
+          "correctAnswer": "False",
+          "explanation": "False. Where there is no footpath, pedestrians should walk facing oncoming traffic so they can see approaching vehicles early and step safely onto the verge.",
+          "commonMisconception": "Walking in the same direction as traffic with your back to approaching vehicles."
         },
         {
           "id": "exp-g6-eng-u6-q4",
@@ -411,12 +411,12 @@
           "outcomeCode": "G6-ENG-U6-LO1",
           "prompt": "During a class debate on transport infrastructure in Kenya, which statement gives the strongest balanced argument comparing SGR rail freight with road haulage?",
           "options": [
-            "Heavy SGR freight trains move bulk containers safely off congested highways, whereas road trucks remain essential for flexible last-mile delivery to rural markets.",
-            "Road haulage should be banned completely because SGR tracks already reach every village shop and farm gate.",
+            "Road haulage should be banned completely because SGR railway tracks already reach every village shop and farm gate.",
+            "SGR trains move bulk cargo safely off highways, while trucks handle flexible last-mile delivery.",
             "SGR trains travel much slower than pedestrians and cannot carry heavy cargo between Mombasa and Nairobi.",
-            "Heavy trucks never cause traffic delays or road damage, so building railways brings zero transport benefits."
+            "Heavy cargo trucks never cause highway delays or road damage, so rail freight brings no safety benefit at all."
           ],
-          "correctAnswer": "Heavy SGR freight trains move bulk containers safely off congested highways, whereas road trucks remain essential for flexible last-mile delivery to rural markets.",
+          "correctAnswer": "SGR trains move bulk cargo safely off highways, while trucks handle flexible last-mile delivery.",
           "explanation": "Effective debate reasoning recognises the complementary strengths of both systems: SGR for high-capacity, safer trunk haulage and trucks for flexible local distribution.",
           "commonMisconception": "Assuming one transport mode must be 100% superior in every situation instead of weighing trunk capacity against last-mile flexibility."
         },
@@ -428,9 +428,9 @@
           "outcomeCode": "G6-ENG-U6-LO2",
           "prompt": "Edit this flawed direction from a tour guide's note: 'Walk across the pavement beside Moi Avenue, climb through the footbridge, and get in the yellow bus at the terminal.'",
           "options": [
-            "Walk along the pavement beside Moi Avenue, climb over the footbridge, and get on the yellow bus at the terminal.",
             "Walk into the pavement beside Moi Avenue, climb across the footbridge, and get into the yellow bus at the terminal.",
             "Walk through the pavement beside Moi Avenue, climb along the footbridge, and get out of the yellow bus at the terminal.",
+            "Walk along the pavement beside Moi Avenue, climb over the footbridge, and get on the yellow bus at the terminal.",
             "Walk over the pavement beside Moi Avenue, climb into the footbridge, and get off the yellow bus at the terminal."
           ],
           "correctAnswer": "Walk along the pavement beside Moi Avenue, climb over the footbridge, and get on the yellow bus at the terminal.",
@@ -445,12 +445,12 @@
           "outcomeCode": "G6-ENG-U6-LO1",
           "prompt": "A Grade 6 pupil is returning home at dusk in heavy rain when a matatu slows down slightly in the middle of a busy roundabout instead of pulling over at the designated bus stage. What is the safest decision?",
           "options": [
-            "Stay seated with the seatbelt fastened and politely ask the conductor to let passengers get off only when the matatu pulls over safely at the designated stage.",
-            "Jump out quickly while the vehicle is still rolling so you do not miss your turning.",
+            "Jump out quickly while the matatu is slowing down in the roundabout so you do not miss your turning home.",
             "Open the door inside the roundabout and run blindly across the wet traffic lanes.",
-            "Unbuckle your seatbelt early and stand on the step while the driver accelerates through the junction."
+            "Unbuckle your seatbelt early and stand on the step while the driver accelerates through the junction.",
+            "Stay buckled in your seat and wait until the matatu pulls over safely at the designated bus stage."
           ],
-          "correctAnswer": "Stay seated with the seatbelt fastened and politely ask the conductor to let passengers get off only when the matatu pulls over safely at the designated stage.",
+          "correctAnswer": "Stay buckled in your seat and wait until the matatu pulls over safely at the designated bus stage.",
           "explanation": "Alighting in moving traffic or inside a roundabout on a wet evening creates extreme collision risk; passengers must wait until the vehicle pulls over completely at a safe stage.",
           "commonMisconception": "Thinking it is safe to alight from a slowing vehicle anywhere before it stops at a designated stage."
         }
@@ -523,12 +523,12 @@
           "outcomeCode": "G6-KISW-U6-LO1",
           "prompt": "Taa ya trafiki inapowaka rangi nyekundu makutano ya barabara, dereva anapaswa kufanya nini?",
           "options": [
-            "Kusimama kabisa nyuma ya mstari mweupe hadi taa ya kijani iwake",
-            "Kuongeza mwendo kasi ili apite kabla ya magari mengine kuingia",
+            "Kusimama kabisa nyuma ya mstari hadi taa ya kijani iwake",
+            "Kuongeza mwendo kasi ili kuvuka haraka kabla ya magari mengine kuingia",
             "Kupiga honi mfululizo na kuvuka haraka bila kusubiri",
             "Kugeuza gari upande wa watembea kwa miguu na kuendelea"
           ],
-          "correctAnswer": "Kusimama kabisa nyuma ya mstari mweupe hadi taa ya kijani iwake",
+          "correctAnswer": "Kusimama kabisa nyuma ya mstari hadi taa ya kijani iwake",
           "explanation": "Katika mfumo wa taa za trafiki, rangi nyekundu ni amri ya kusimama kabisa ili kuzuia migongano makutanoni.",
           "commonMisconception": "Kudhani taa nyekundu inamaanisha kupunguza mwendo tu badala ya kusimama kabisa."
         },
@@ -540,8 +540,8 @@
           "outcomeCode": "G6-KISW-U6-LO2",
           "prompt": "Katika sentensi 'Treni ya Madaraka Express husafirisha abiria wengi kila siku', kitenzi 'husafirisha' kiko katika kauli gani?",
           "options": [
-            "Kauli ya kutendesha",
             "Kauli ya kutendwa",
+            "Kauli ya kutendesha",
             "Kauli ya kutendana",
             "Kauli ya kutendeka"
           ],
@@ -619,12 +619,12 @@
           "outcomeCode": "G6-KISW-U6-LO1",
           "prompt": "Kwa nini serikali na wasafiri nchini Kenya wanathamini usafiri wa treni ya SGR (Madaraka Express) kati ya Mombasa na Nairobi?",
           "options": [
-            "Huwasafirisha abiria na mizigo kwa haraka na kwa wakati huku ikipunguza msongamano wa malori na ajali barabarani.",
             "Huruka angani juu ya bahari na halihitaji vituo vya abiria wala tiketi.",
             "Husimama kila mita mia moja ili kuchukua abiria katikati ya mbuga za wanyama.",
-            "Hutumia barabara kuu za matatu hivyo huongeza msongamano mjini Nairobi."
+            "Husafirisha abiria na mizigo kwa haraka na hupunguza msongamano wa malori barabarani.",
+            "Hutumia barabara kuu za matatu hivyo huongeza msongamano wa magari katika miji yote mikubwa."
           ],
-          "correctAnswer": "Huwasafirisha abiria na mizigo kwa haraka na kwa wakati huku ikipunguza msongamano wa malori na ajali barabarani.",
+          "correctAnswer": "Husafirisha abiria na mizigo kwa haraka na hupunguza msongamano wa malori barabarani.",
           "explanation": "Reli ya SGR hupunguza mzigo wa malori kwenye barabara kuu, hufika kwa muda uliopangwa, na hutoa usafiri salama kwa idadi kubwa ya abiria.",
           "commonMisconception": "Kudhani treni hutumia barabara za kawaida za magari au husimama kiholela njiani."
         },
@@ -636,10 +636,10 @@
           "outcomeCode": "G6-KISW-U6-LO2",
           "prompt": "Chagua sentensi iliyotumia vitenzi viwili katika kauli ya kutendeka na kauli ya kutendana kwa usahihi wa kisarufi.",
           "options": [
-            "Barabara hii inapitika kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimiana.",
             "Barabara hii inapitwa kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimisha.",
             "Barabara hii inapitia kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimiwa.",
-            "Barabara hii inapitisha kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimika."
+            "Barabara hii inapitisha kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimika.",
+            "Barabara hii inapitika kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimiana."
           ],
           "correctAnswer": "Barabara hii inapitika kwa usalama tangu madereva na watembea kwa miguu walipoanza kuheshimiana.",
           "explanation": "'Inapitika' (-ika) iko katika kauli ya kutendeka (hali ya barabara kuweza kupitwa), na 'kuheshimiana' (-ana) iko katika kauli ya kutendana.",
@@ -670,12 +670,12 @@
           "outcomeCode": "G6-KISW-U6-LO1",
           "prompt": "Jioni yenye ukungu na mvua nyepesi, Achieng anapanda bodaboda kurudi nyumbani na pia anatarajia kuvuka barabara kuu baadaye. Ni mchanganyiko upi wa hatua unaolinda maisha yake ipasavyo?",
           "options": [
-            "Kuvaa kofia ngumu (helmet) na jaketi yenye mng'ao wakati wa kupanda bodaboda, kisha kutumia kivukio cha punda milia huku akitazama pande zote bila kutumia simu.",
-            "Kupanda bodaboda bila kofia ngumu kwa sababu safari ni fupi, na kuvuka barabara haraka huku akisikiliza muziki kwa masikioni.",
+            "Kupanda bodaboda bila kofia ngumu kwa safari fupi, kisha kuvuka barabara haraka huku ukisikiliza muziki.",
+            "Kuvaa kofia ngumu na jaketi ya mng'ao kwenye bodaboda, na kuvuka kwenye punda milia bila simu.",
             "Kukaa watu watatu kwenye bodaboda moja ili wafike mapema kabla ya giza kuingia.",
             "Kuvuka barabara katikati ya magari yaliyoegeshwa bila kuangalia taa za trafiki."
           ],
-          "correctAnswer": "Kuvaa kofia ngumu (helmet) na jaketi yenye mng'ao wakati wa kupanda bodaboda, kisha kutumia kivukio cha punda milia huku akitazama pande zote bila kutumia simu.",
+          "correctAnswer": "Kuvaa kofia ngumu na jaketi ya mng'ao kwenye bodaboda, na kuvuka kwenye punda milia bila simu.",
           "explanation": "Kofia ngumu hulinda kichwa, jaketi yenye mng'ao huongeza uonekanaji katika ukungu, na umakini kwenye kivukio bila simu huzuia ajali.",
           "commonMisconception": "Kupuuza kofia ngumu kwenye safari fupi au kuvuka barabara ukitumia simu."
         }
@@ -748,9 +748,9 @@
           "outcomeCode": "G6-SCI-U7-LO2",
           "prompt": "Which term describes a material such as frosted bathroom glass or oiled paper that lets some light pass through, but blurs objects behind it?",
           "options": [
-            "Translucent",
             "Transparent",
             "Opaque",
+            "Translucent",
             "Reflective"
           ],
           "correctAnswer": "Translucent",
@@ -765,10 +765,10 @@
           "outcomeCode": "G6-SCI-U7-LO3",
           "prompt": "How is every sound initially produced?",
           "options": [
-            "By the rapid vibration of an object",
             "By light bending through clear water",
             "By heat escaping into outer space",
-            "By shadows forming on a concrete wall"
+            "By shadows forming on a concrete wall",
+            "By the rapid vibration of an object"
           ],
           "correctAnswer": "By the rapid vibration of an object",
           "explanation": "Whether beating a drum, plucking a string, or speaking, back-and-forth vibrations push surrounding particles to create sound waves.",
@@ -844,12 +844,12 @@
           "outcomeCode": "G6-SCI-U7-LO3",
           "prompt": "Why can a person placing an ear safely near a metal fence rail hear a distant tap along the metal sooner than another person listening only through the air?",
           "options": [
-            "Particles in a solid metal rail are packed tightly together, so sound vibrations travel faster through solids than through air.",
-            "Metal rails produce light beams that carry sound waves through a vacuum.",
+            "Tightly packed particles in solid metal carry sound vibrations faster than air.",
+            "Metal rails generate electric currents that carry sound waves faster than open air can.",
             "Sound travels fastest in gases and stops completely inside solid metals.",
             "Air absorbs 100% of vibrations within one metre of any tap."
           ],
-          "correctAnswer": "Particles in a solid metal rail are packed tightly together, so sound vibrations travel faster through solids than through air.",
+          "correctAnswer": "Tightly packed particles in solid metal carry sound vibrations faster than air.",
           "explanation": "Sound speed increases when particles are closer together: fastest in solids, medium in liquids, and slowest in gases like air.",
           "commonMisconception": "Believing sound moves fastest through air because we usually hear through air."
         },
@@ -861,12 +861,12 @@
           "outcomeCode": "G6-SCI-U7-LO1",
           "prompt": "After an afternoon rain shower in Kericho, sunlight shines onto mist droplets suspended in the sky and forms a bright rainbow. Which optical processes explain the rainbow?",
           "options": [
-            "Each water droplet acts like a tiny prism that refracts, internally reflects, and disperses white sunlight into seven spectrum colours.",
-            "Raindrops block sunlight completely like opaque stones, casting colourful shadows on the clouds.",
+            "Raindrops block sunlight like opaque stones and cast coloured shadows onto storm clouds.",
+            "Water droplets refract, reflect, and disperse sunlight into seven spectrum colours.",
             "Dark storm clouds emit green and red sound waves that turn into light rays.",
             "Air freezes into flat silver mirrors that reflect only blue light downwards."
           ],
-          "correctAnswer": "Each water droplet acts like a tiny prism that refracts, internally reflects, and disperses white sunlight into seven spectrum colours.",
+          "correctAnswer": "Water droplets refract, reflect, and disperse sunlight into seven spectrum colours.",
           "explanation": "White sunlight is composed of seven colours; raindrops refract and disperse these colours at slightly different angles to reveal a rainbow.",
           "commonMisconception": "Thinking clouds paint colours onto sunlight rather than raindrops splitting existing colours inside white light."
         },
@@ -878,9 +878,9 @@
           "outcomeCode": "G6-SCI-U7-LO3",
           "prompt": "A pupil builds a homemade tin-can guitar with two nylon strings: String X is short and pulled very tight, whereas String Y is long and left loose. When both are plucked with equal force, how do their sounds compare?",
           "options": [
-            "String X vibrates faster and produces a higher-pitched sound than String Y.",
             "String Y vibrates faster and produces a higher-pitched sound than String X.",
             "Both strings produce the exact same pitch because they are attached to the same tin can.",
+            "String X vibrates faster and produces a higher-pitched sound than String Y.",
             "String X produces zero sound because tight strings cannot vibrate at all."
           ],
           "correctAnswer": "String X vibrates faster and produces a higher-pitched sound than String Y.",
@@ -895,12 +895,12 @@
           "outcomeCode": "G6-SCI-U7-LO4",
           "prompt": "A newly built county hall near a busy highway suffers from loud road noise outside and confusing echoes inside whenever speakers use the microphone. Which combination of measures solves BOTH problems effectively?",
           "options": [
-            "Plant dense tree belts outside as a sound buffer, hang heavy fabric curtains and install acoustic ceiling tiles inside to absorb echoes, and provide earmuffs for workers operating loud equipment.",
-            "Cover every inside wall with smooth polished metal sheets and remove all carpets so sound bounces faster.",
+            "Cover every inside wall with smooth polished tiles and remove carpets so sound waves bounce around the hall.",
             "Turn the microphone amplifiers up to maximum volume so the echoes are drowned out by louder noise.",
-            "Replace wooden doors with thin gaps and ask all listeners to wear sunglasses."
+            "Replace wooden doors with thin gaps and ask all listeners to wear sunglasses.",
+            "Plant trees outside as a buffer, hang heavy curtains inside to absorb echoes, and use earmuffs."
           ],
-          "correctAnswer": "Plant dense tree belts outside as a sound buffer, hang heavy fabric curtains and install acoustic ceiling tiles inside to absorb echoes, and provide earmuffs for workers operating loud equipment.",
+          "correctAnswer": "Plant trees outside as a buffer, hang heavy curtains inside to absorb echoes, and use earmuffs.",
           "explanation": "Soft porous materials (curtains, acoustic tiles) absorb indoor sound waves to eliminate echoes, while vegetation buffers and ear protectors safeguard hearing from noise pollution.",
           "commonMisconception": "Installing smooth hard surfaces or raising speaker volume to cure echoes—both actually worsen reverberation and hearing risk."
         }
@@ -989,12 +989,12 @@
           "outcomeCode": "G6-SOC-U6-LO1",
           "prompt": "What was the main social role of age sets (age groups) in traditional Kenyan communities?",
           "options": [
-            "Uniting peers of the same generation for mutual support, shared work, and community defence",
-            "Separating parents completely from their own children permanently",
+            "Grouping blood relatives from one ancestor to share inherited family land",
+            "Uniting same-generation peers for mutual support, herding, and defence",
             "Replacing all extended families with solitary living",
             "Collecting digital taxes for foreign shipping companies"
           ],
-          "correctAnswer": "Uniting peers of the same generation for mutual support, shared work, and community defence",
+          "correctAnswer": "Uniting same-generation peers for mutual support, herding, and defence",
           "explanation": "Age sets bonded peers initiated together, creating lifelong camaraderie and organised teams for herding, defence, and civic projects.",
           "commonMisconception": "Thinking an age set was a blood clan rather than a generation-based peer group."
         },
@@ -1004,14 +1004,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SOC-U6-LO2",
-          "prompt": "True or False: Traditional indigenous education taught young people practical livelihoods, moral values, and community history through apprenticeship, proverbs, and storytelling.",
+          "prompt": "True or False: Traditional indigenous African education only began when formal classrooms and printed textbooks were introduced.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Even without formal written textbooks, indigenous education trained youth effectively in trades, ethics, and civic responsibility.",
-          "commonMisconception": "Believing education in Africa only began when written school classrooms were introduced."
+          "correctAnswer": "False",
+          "explanation": "False. Before written classrooms, indigenous education trained youth effectively in practical trades, moral values, and civic history through apprenticeship, proverbs, and storytelling.",
+          "commonMisconception": "Believing education in Africa started only with formal written classrooms."
         },
         {
           "id": "exp-g6-soc-u6-q4",
@@ -1068,12 +1068,12 @@
           "outcomeCode": "G6-SOC-U6-LO2",
           "prompt": "How did traditional apprenticeship under skilled blacksmiths, potters, and weavers strengthen community self-reliance?",
           "options": [
-            "Youths learned hands-on toolmaking, food storage pottery, and weaving by practising beside masters, ensuring communities produced essential goods locally.",
-            "Apprentices were forbidden from ever touching clay, iron, or sisal fibres.",
+            "Apprentices only listened to evening stories and were forbidden from touching clay or iron.",
             "Every young person had to abandon practical work and wait for imported goods.",
+            "Youths learned practical trades beside master artisans so communities made goods locally.",
             "Elders kept all craft skills completely secret until they passed away."
           ],
-          "correctAnswer": "Youths learned hands-on toolmaking, food storage pottery, and weaving by practising beside masters, ensuring communities produced essential goods locally.",
+          "correctAnswer": "Youths learned practical trades beside master artisans so communities made goods locally.",
           "explanation": "Apprenticeship passed vital technical skills across generations, equipping communities with hoes, cooking pots, baskets, and respected livelihoods.",
           "commonMisconception": "Assuming indigenous learning consisted solely of listening to stories without hands-on vocational training."
         },
@@ -1085,12 +1085,12 @@
           "outcomeCode": "G6-SOC-U6-LO2",
           "prompt": "Why were harvest thanksgiving ceremonies and rites of passage central to traditional Kenyan community life?",
           "options": [
-            "They expressed collective gratitude for good yields, reinforced moral responsibilities as youths entered new life stages, and strengthened unity across clans.",
-            "They existed only to waste stored grain and discourage neighbours from helping one another.",
+            "They existed solely as entertainment and required neighbours to spend all stored grain.",
             "They forced elders and youth never to speak or sing together in public.",
-            "They replaced all farming work with permanent holidays throughout the year."
+            "They replaced all farming work with permanent holidays throughout the year.",
+            "They showed gratitude for harvests, taught youth moral duties, and united clans."
           ],
-          "correctAnswer": "They expressed collective gratitude for good yields, reinforced moral responsibilities as youths entered new life stages, and strengthened unity across clans.",
+          "correctAnswer": "They showed gratitude for harvests, taught youth moral duties, and united clans.",
           "explanation": "Ceremonies marked key life transitions, celebrated shared agricultural effort, and bound communities together through song, dance, and shared meals.",
           "commonMisconception": "Viewing indigenous ceremonies merely as entertainment rather than structured social and moral institutions."
         },
@@ -1102,12 +1102,12 @@
           "outcomeCode": "G6-SOC-U6-LO3",
           "prompt": "A county youth forum wants to honour local cultural heritage while protecting modern human rights. Which approach demonstrates the wisest cultural stewardship?",
           "options": [
-            "Preserving positive traditions such as harambee mutual aid, peaceful elder mediation, folk music, and indigenous conservation while replacing harmful practices that violate children's rights.",
+            "Keep positive traditions like harambee and elder mediation while ending practices that harm children.",
             "Rejecting all Kenyan languages, folk songs, and traditional dishes because they are old.",
-            "Keeping harmful practices unchanged even when they endanger children's health or schooling.",
+            "Keep every traditional practice unchanged even when it prevents children from attending primary school.",
             "Destroying historic Kaya forests and local museums to erase community memory."
           ],
-          "correctAnswer": "Preserving positive traditions such as harambee mutual aid, peaceful elder mediation, folk music, and indigenous conservation while replacing harmful practices that violate children's rights.",
+          "correctAnswer": "Keep positive traditions like harambee and elder mediation while ending practices that harm children.",
           "explanation": "Balanced cultural preservation celebrates identity, solidarity, and environmental wisdom while upholding constitutional rights and child welfare.",
           "commonMisconception": "Thinking cultural preservation means either keeping every harmful custom blindly or abandoning all heritage."
         },
@@ -1119,12 +1119,12 @@
           "outcomeCode": "G6-SOC-U6-LO3",
           "prompt": "A Grade 6 Social Studies club in Kisumu notices that elders' oral stories, traditional proverbs, and beadwork patterns are being forgotten by younger pupils. What practical project best preserves this heritage for the school?",
           "options": [
-            "Invite respected elders to demonstrate crafts and share proverbs, record a school heritage booklet and artefact display, and perform traditional music at the Kenya Music Festival.",
-            "Lock away any traditional artefacts in an unmarked storeroom where learners can never see or study them.",
+            "Lock all traditional artefacts inside an unmarked storeroom so pupils never touch or study older items.",
+            "Invite elders to demonstrate crafts, record local proverbs, and perform folk music at school festivals.",
             "Tell pupils that learning proverbs and folk songs has no value in modern Kenya.",
             "Invent fictional stories instead of listening to community elders."
           ],
-          "correctAnswer": "Invite respected elders to demonstrate crafts and share proverbs, record a school heritage booklet and artefact display, and perform traditional music at the Kenya Music Festival.",
+          "correctAnswer": "Invite elders to demonstrate crafts, record local proverbs, and perform folk music at school festivals.",
           "explanation": "Intergenerational dialogue, documented school exhibitions, and live cultural performances keep positive heritage vibrant and accessible.",
           "commonMisconception": "Thinking cultural preservation only happens inside distant national buildings rather than active school and community projects."
         }

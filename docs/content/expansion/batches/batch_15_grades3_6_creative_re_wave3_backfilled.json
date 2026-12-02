@@ -78,14 +78,14 @@
           "outcomeCode": "lo-g3-ire-u1-01",
           "prompt": "Which Surah is known as 'The Opening' and is recited in every Rak'ah of Swalah?",
           "options": [
-            "Surah Al-Fatihah",
             "Surah Al-Falaq",
+            "Surah Al-Fatihah",
             "Surah Al-Ikhlas",
-            "Surah An-Nas"
+            "Surah Al-Kawthar"
           ],
           "correctAnswer": "Surah Al-Fatihah",
           "explanation": "Surah Al-Fatihah means The Opening and is the first chapter of the Holy Qur'an, recited in every Rak'ah of prayer.",
-          "commonMisconception": "Confusing Surah Al-Fatihah with Surah An-Nas, which is the last Surah of the Qur'an."
+          "commonMisconception": "Confusing Surah Al-Fatihah with shorter Surahs such as Surah Al-Kawthar."
         },
         {
           "id": "exp-g3-ire-u1-q2",
@@ -95,9 +95,9 @@
           "outcomeCode": "lo-g3-ire-u1-01",
           "prompt": "Which two Surahs together are called the Mu'awwidhatayn?",
           "options": [
-            "Surah Al-Falaq and Surah An-Nas",
             "Surah Al-Fatihah and Surah Al-Ikhlas",
             "Surah Al-Fatihah and Surah Al-Falaq",
+            "Surah Al-Falaq and Surah An-Nas",
             "Surah Al-Ikhlas and Surah An-Nas"
           ],
           "correctAnswer": "Surah Al-Falaq and Surah An-Nas",
@@ -110,14 +110,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-ire-u1-01",
-          "prompt": "True or False: Performing Wudhu before touching the Arabic Mushaf shows proper respect for the Holy Qur'an.",
+          "prompt": "True or False: Keeping the Holy Qur'an on a dusty floor shows proper respect during an IRE lesson.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Muslims perform Wudhu to be physically and spiritually clean before holding and reciting from the Mushaf.",
-          "commonMisconception": "Assuming cleanliness is only required for Swalah and not when handling the Mushaf."
+          "correctAnswer": "False",
+          "explanation": "False. Muslims show Adab and respect for the Holy Qur'an by placing the Mushaf on a clean desk or raised stand, never on the floor.",
+          "commonMisconception": "Thinking it is fine to rest the Mushaf on the floor briefly while sitting down."
         },
         {
           "id": "exp-g3-ire-u1-q4",
@@ -174,12 +174,12 @@
           "outcomeCode": "lo-g3-ire-u1-01",
           "prompt": "Zainab sees her classmate placing a copy of the Holy Qur'an on the dusty floor while tying her shoelaces. What polite advice should Zainab give?",
           "options": [
-            "Lift the Mushaf onto a clean desk or raised stand to show respect",
             "Cover the Mushaf with dusty shoes so nobody steps on it",
             "Leave the Mushaf on the floor until the lesson finishes",
-            "Fold the pages backward so it sits flat on the ground"
+            "Fold the pages backward so it sits flat on the ground",
+            "Put the Mushaf on a clean desk to show respect"
           ],
-          "correctAnswer": "Lift the Mushaf onto a clean desk or raised stand to show respect",
+          "correctAnswer": "Put the Mushaf on a clean desk to show respect",
           "explanation": "Proper etiquette requires keeping the Holy Qur'an on a clean, elevated place and never on the floor.",
           "commonMisconception": "Thinking it is acceptable to rest the Mushaf on the floor briefly during a break."
         },
@@ -191,12 +191,12 @@
           "outcomeCode": "lo-g3-ire-u1-01",
           "prompt": "Why is it important to learn proper Makharij when reciting Surah Al-Fatihah and short Surahs?",
           "options": [
-            "Changing a letter's sound can change the Arabic word's meaning",
+            "Wrong letter sounds can change a word's meaning",
             "Fast recitation without pronouncing letters earns extra marks",
             "Makharij allows learners to skip verses during Swalah",
             "Arabic letters all sound identical when whispered softly"
           ],
-          "correctAnswer": "Changing a letter's sound can change the Arabic word's meaning",
+          "correctAnswer": "Wrong letter sounds can change a word's meaning",
           "explanation": "In Arabic, mixing up similar sounds like 'sin' and 'sad' or 'ha' and 'kha' can alter a word's meaning, so clear Makharij protects the exact message.",
           "commonMisconception": "Believing speed matters more than accurate Arabic pronunciation."
         },
@@ -208,9 +208,9 @@
           "outcomeCode": "lo-g3-ire-u1-01",
           "prompt": "Before going to sleep, Omar feels afraid of the dark and wants to ask Allah for protection using the Sunnah practice. Which group of Surahs should he recite?",
           "options": [
+            "Only the opening two lines of Surah Al-Fatihah alone",
+            "Any short poem written inside a Kiswahili notebook",
             "Surah Al-Ikhlas, Surah Al-Falaq, and Surah An-Nas",
-            "Only the first two words of Surah Al-Fatihah",
-            "Any poem written in his Kiswahili exercise book",
             "Skip recitation and talk loudly until midnight"
           ],
           "correctAnswer": "Surah Al-Ikhlas, Surah Al-Falaq, and Surah An-Nas",
@@ -225,12 +225,12 @@
           "outcomeCode": "lo-g3-ire-u1-01",
           "prompt": "During an IRE lesson in Malindi, the teacher plays an audio recitation of Surah An-Nas so the class can practise Makharij. What behaviour best shows Qur'anic Adab?",
           "options": [
-            "Sit attentively, listen quietly, and follow each verse carefully",
             "Chat with a friend while snacking on mandazi at the desk",
+            "Sit calmly, listen quietly, and follow each verse",
             "Tap pencils loudly on the desk to make a beat over the audio",
             "Flip through comic books while the recitation is playing"
           ],
-          "correctAnswer": "Sit attentively, listen quietly, and follow each verse carefully",
+          "correctAnswer": "Sit calmly, listen quietly, and follow each verse",
           "explanation": "The Qur'an teaches believers to listen silently and attentively whenever Allah's words are recited.",
           "commonMisconception": "Treating Qur'an audio recitation like background music while talking or eating."
         }
@@ -303,12 +303,12 @@
           "outcomeCode": "AGRI.4.2.1",
           "prompt": "Why do crops need water to get minerals from the soil?",
           "options": [
-            "Water dissolves soil nutrients so plant roots can absorb them",
-            "Water turns soil pebbles into plastic mulch",
-            "Water stops seeds from ever germinating",
-            "Water replaces sunlight during photosynthesis"
+            "Water turns small soil stones into plastic garden mulch",
+            "Water keeps dry seeds from germinating inside the soil",
+            "Water replaces bright sunlight during plant food making",
+            "Water dissolves nutrients so roots absorb them"
           ],
-          "correctAnswer": "Water dissolves soil nutrients so plant roots can absorb them",
+          "correctAnswer": "Water dissolves nutrients so roots absorb them",
           "explanation": "Plant roots cannot absorb dry minerals; water dissolves nutrients into a solution that enters through root hairs.",
           "commonMisconception": "Thinking plant roots chew solid soil particles instead of absorbing dissolved nutrients."
         },
@@ -399,12 +399,12 @@
           "outcomeCode": "AGRI.4.2.2",
           "prompt": "Mwangi set up a plastic bottle dripper, but all the water gushed out in 20 seconds and washed soil away. What should he fix?",
           "options": [
-            "Use a bottle with much smaller pinholes or tighten the cap to slow the drip",
             "Cut the entire bottom off the bottle so water pours faster",
+            "Make smaller pinholes and tighten the cap to slow the drip",
             "Place the bottle on top of the plant leaves instead of the soil",
             "Empty hot boiling water into the bottle every afternoon"
           ],
-          "correctAnswer": "Use a bottle with much smaller pinholes or tighten the cap to slow the drip",
+          "correctAnswer": "Make smaller pinholes and tighten the cap to slow the drip",
           "explanation": "Large holes release water too quickly; tiny pinholes and a partly tightened cap control air pressure so water drips slowly.",
           "commonMisconception": "Making large holes in drip bottles thinking plants need a sudden flood of water."
         },
@@ -416,12 +416,12 @@
           "outcomeCode": "AGRI.4.2.1",
           "prompt": "Why does a shaded canopy built over a vegetable nursery bed help conserve water during January in Kitui?",
           "options": [
-            "It lowers leaf and soil temperature so less moisture evaporates",
             "It prevents rain from ever reaching the soil during wet months",
             "It turns dry sand directly into underground river water",
+            "It cools leaves and soil so less water evaporates",
             "It stops plant roots from absorbing dissolved nutrients"
           ],
-          "correctAnswer": "It lowers leaf and soil temperature so less moisture evaporates",
+          "correctAnswer": "It cools leaves and soil so less water evaporates",
           "explanation": "Partial shade protects young seedlings from intense sun and wind, slowing transpiration from leaves and evaporation from soil.",
           "commonMisconception": "Thinking shade canopies generate water rather than reducing heat-driven water loss."
         },
@@ -433,12 +433,12 @@
           "outcomeCode": "AGRI.4.2.3",
           "prompt": "A school in Kajiado only gets 10 litres of water per day for its 20 tomato plants during the dry season. Which watering plan keeps the tomatoes alive longest?",
           "options": [
-            "Pour water into buried bottle drippers at dawn and mulch around every stem",
+            "Use buried bottle drippers at dawn with grass mulch",
             "Spray all 10 litres into the air with a hose at 1:00 p.m.",
             "Flood the footpath between the tomato beds once a week at noon",
             "Leave the soil bare and pour all 10 litres on just one tomato plant"
           ],
-          "correctAnswer": "Pour water into buried bottle drippers at dawn and mulch around every stem",
+          "correctAnswer": "Use buried bottle drippers at dawn with grass mulch",
           "explanation": "Combining dawn watering, root-zone bottle drippers, and mulching directs every drop to tomato roots with minimal evaporation.",
           "commonMisconception": "Pouring scarce water across pathways or spraying leaves at midday."
         },
@@ -450,12 +450,12 @@
           "outcomeCode": "AGRI.4.2.3",
           "prompt": "Heavy April rains fall on your school's mabati classroom roof, while the 4K Club garden dries out every August. What long-term water conservation system should the club propose?",
           "options": [
-            "Install roof gutters leading into a covered storage tank for dry-season drip watering",
             "Dig channels to drain all roof water out onto the tarmac road",
             "Remove all dry grass mulch from the garden beds before August",
-            "Wait until August and hope sudden thunderstorms fill open buckets"
+            "Wait until August and hope sudden thunderstorms fill open buckets",
+            "Fit roof gutters and a covered tank for dry-season drip use"
           ],
-          "correctAnswer": "Install roof gutters leading into a covered storage tank for dry-season drip watering",
+          "correctAnswer": "Fit roof gutters and a covered tank for dry-season drip use",
           "explanation": "Rooftop rainwater harvesting captures clean April rain in covered tanks so learners can irrigate gardens during dry August months.",
           "commonMisconception": "Letting seasonal roof runoff go to waste instead of storing it for dry months."
         }
@@ -529,9 +529,9 @@
           "outcomeCode": "G5-CRE-U1-LO1",
           "prompt": "According to Genesis 1:26–27, how did God make human beings special compared to other creatures?",
           "options": [
-            "God created humans in His own image and likeness",
             "God made humans out of dry tree bark and stones",
             "God gave humans permission to pollute rivers and forests",
+            "God created humans in His own image and likeness",
             "God told humans never to plant crops or tend gardens"
           ],
           "correctAnswer": "God created humans in His own image and likeness",
@@ -546,10 +546,10 @@
           "outcomeCode": "G5-CRE-U1-LO2",
           "prompt": "Which major Kenyan forest is one of the country's critical water catchment towers needing urgent conservation?",
           "options": [
-            "Mau Forest Complex",
             "Lake Magadi Salt Flats",
             "Mombasa Kilindini Harbour",
-            "Nairobi Industrial Area"
+            "Nairobi Industrial Area",
+            "Mau Forest Complex"
           ],
           "correctAnswer": "Mau Forest Complex",
           "explanation": "The Mau Forest Complex, along with Mount Kenya, Aberdares, Mount Elgon, and Cherangany Hills, feeds major Kenyan rivers.",
@@ -625,12 +625,12 @@
           "outcomeCode": "G5-CRE-U1-LO2",
           "prompt": "Grade 5 learners notice rainwater cutting deep gullies across their bare school playground. Which Christian stewardship action solves the problem best?",
           "options": [
-            "Plant grass strips and trees along the slope to hold the soil together",
             "Throw empty plastic wrappers into the gullies to hide them",
+            "Plant grass strips and trees to bind the sloping soil",
             "Cut down the remaining shade trees around the compound",
             "Ignore the gullies until the classroom foundation washes away"
           ],
-          "correctAnswer": "Plant grass strips and trees along the slope to hold the soil together",
+          "correctAnswer": "Plant grass strips and trees to bind the sloping soil",
           "explanation": "Plant roots bind soil particles and slow rainwater runoff, healing erosion in harmony with God's creation.",
           "commonMisconception": "Dumping trash into erosion gullies, which pollutes groundwater without stopping runoff."
         },
@@ -642,12 +642,12 @@
           "outcomeCode": "G5-CRE-U1-LO3",
           "prompt": "Why does showing compassion to domestic cows, goats, and wild birds reflect Christian stewardship?",
           "options": [
-            "God created and cares for all living creatures and expects humans to protect them",
+            "God made all creatures and calls humans to care for them",
             "Animals can vote in national elections if fed well",
             "Domestic livestock survive easily without water, food, or shelter",
             "Wildlife should be chased away from every river and forest in Kenya"
           ],
-          "correctAnswer": "God created and cares for all living creatures and expects humans to protect them",
+          "correctAnswer": "God made all creatures and calls humans to care for them",
           "explanation": "Scripture affirms that God cares for animals (Psalm 104, Matthew 6:26) and calls righteous stewards to treat creatures kindly.",
           "commonMisconception": "Thinking compassion only applies to human beings and not to animals entrusted to our care."
         },
@@ -659,12 +659,12 @@
           "outcomeCode": "G5-CRE-U1-LO2",
           "prompt": "A community near Mount Kenya Forest wants both cooking fuel and healthy rivers for their farms. Which long-term plan upholds stewardship of the water tower?",
           "options": [
-            "Plant fast-growing woodlots on private farms and use energy-saving jikos while protecting natural forest",
             "Clear-cut the entire Mount Kenya indigenous forest in one season",
             "Drain the mountain streams into charcoal kilns",
-            "Burn all grass cover on the slopes before the rainy season"
+            "Burn all grass cover on the slopes before the rainy season",
+            "Grow farm woodlots and use efficient jikos to spare forests"
           ],
-          "correctAnswer": "Plant fast-growing woodlots on private farms and use energy-saving jikos while protecting natural forest",
+          "correctAnswer": "Grow farm woodlots and use efficient jikos to spare forests",
           "explanation": "Agroforestry woodlots and efficient jikos meet household fuel needs while preserving the indigenous water catchment forest.",
           "commonMisconception": "Thinking communities must destroy natural water towers to get firewood."
         },
@@ -676,12 +676,12 @@
           "outcomeCode": "G5-CRE-U1-LO3",
           "prompt": "Your church Sunday School and school CRE club team up for World Environment Day in Nakuru. Which project best combines faith, stewardship, and lasting community impact?",
           "options": [
-            "Adopt and water 100 indigenous trees at school while organizing a plastic-free compound campaign",
             "Buy balloons and release them into the sky where birds can swallow the scraps",
             "Print 500 flyers and scatter them across the town market",
+            "Plant and care for school trees while cutting plastic litter",
             "Clear all flowering shrubs that attract bees around the playground"
           ],
-          "correctAnswer": "Adopt and water 100 indigenous trees at school while organizing a plastic-free compound campaign",
+          "correctAnswer": "Plant and care for school trees while cutting plastic litter",
           "explanation": "Nurturing trees to maturity and eliminating plastic litter actively restore creation and protect local birds, pollinators, and water.",
           "commonMisconception": "Releasing balloons or creating paper litter during an environmental celebration."
         }
@@ -772,8 +772,8 @@
           "outcomeCode": "G6-AGRI-U1-LO2",
           "prompt": "Which pair of grasses is widely used in Kenya for vegetative grass strips on sloping farms?",
           "options": [
-            "Napier grass and vetiver grass",
             "Water hyacinth and cactus",
+            "Napier grass and vetiver grass",
             "Pine needles and eucalyptus bark",
             "Dry banana peels and plastic twine"
           ],
@@ -787,14 +787,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-AGRI-U1-LO2",
-          "prompt": "True or False: Trash lines trap eroded soil during rains and later decompose to enrich the soil with organic matter.",
+          "prompt": "True or False: Contour trash lines should be laid straight up and down a steep slope so rainwater rushes off the farm quickly.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Because trash lines are built from crop residues and weeds, they act as physical sediment traps first and compost into humus later.",
-          "commonMisconception": "Thinking crop residues should always be burned on the farm rather than laid into contour trash lines."
+          "correctAnswer": "False",
+          "explanation": "False. Trash lines must be laid across the slope along the contour to slow surface runoff, trap fertile topsoil, and later decompose into organic matter.",
+          "commonMisconception": "Thinking vertical ridges running downhill drain rainwater safely rather than causing gully erosion."
         },
         {
           "id": "exp-g6-agri-u1-q4",
@@ -851,12 +851,12 @@
           "outcomeCode": "G6-AGRI-U1-LO2",
           "prompt": "Wanjala built contour trash lines on his Kisii farm, but heavy rain pushed gaps right through a thin section. What should he do to fix it?",
           "options": [
-            "Add thicker compacted crop stover along the contour and anchor it with wooden pegs or stones",
             "Remove all remaining trash lines and plough straight downhill",
             "Set fire to the wet trash lines during the storm",
-            "Turn the trash line vertically so water races through faster"
+            "Turn the trash line vertically so water races through faster",
+            "Pack thicker stover along the contour and peg it down"
           ],
-          "correctAnswer": "Add thicker compacted crop stover along the contour and anchor it with wooden pegs or stones",
+          "correctAnswer": "Pack thicker stover along the contour and peg it down",
           "explanation": "Reinforcing thin spots with dense stover and pegs prevents runoff from breaching the contour barrier.",
           "commonMisconception": "Abandoning trash lines after one storm breach instead of reinforcing and pegging them."
         },
@@ -868,12 +868,12 @@
           "outcomeCode": "G6-AGRI-U1-LO3",
           "prompt": "Why does planting vetiver grass strips along contours stop gully erosion better than planting single rows of tall maize alone?",
           "options": [
-            "Vetiver forms a dense, stiff hedge with deep roots up to 3 metres that filter silt and resist fast water",
             "Vetiver leaves grow wider than banana leaves to catch raindrops in the air",
             "Maize plants grow roots deep into solid bedrock within two days",
+            "Vetiver grows a dense hedge with deep roots that filter silt",
             "Vetiver kills all nearby soil earthworms and bacteria"
           ],
-          "correctAnswer": "Vetiver forms a dense, stiff hedge with deep roots up to 3 metres that filter silt and resist fast water",
+          "correctAnswer": "Vetiver grows a dense hedge with deep roots that filter silt",
           "explanation": "Vetiver grass creates a tough living wall at ground level backed by deep, fibrous roots, whereas spaced maize stalks leave bare soil gaps.",
           "commonMisconception": "Assuming tall crops protect soil better than dense, fibrous-rooted perennial grasses."
         },
@@ -885,12 +885,12 @@
           "outcomeCode": "G6-AGRI-U1-LO3",
           "prompt": "A farmer in West Pokot has rocky sloping land, very little grass seed, and severe runoff during April storms. Which combination of barriers can he establish immediately using materials on site?",
           "options": [
-            "Stack loose field stones into contour stone bunds and lay cleared weeds into trash lines behind them",
             "Wait three years to import concrete blocks from Mombasa",
+            "Build contour stone bunds and lay weeds behind them",
             "Plough the rocky slope deeper straight up and down hill",
             "Burn all weeds and roll all stones down into the valley stream"
           ],
-          "correctAnswer": "Stack loose field stones into contour stone bunds and lay cleared weeds into trash lines behind them",
+          "correctAnswer": "Build contour stone bunds and lay weeds behind them",
           "explanation": "Clearing stones into contour stone bunds clears the seedbed and slows runoff immediately, while trash lines trap finer soil.",
           "commonMisconception": "Thinking stone clearing has no conservation use instead of building contour bunds."
         },
@@ -902,12 +902,12 @@
           "outcomeCode": "G6-AGRI-U1-LO3",
           "prompt": "Your Grade 6 Agriculture group is advising two neighbouring hillside farms in Taita Taveta. Farm A planted pure cabbages in vertical rows; Farm B used alternating cabbage and sweet potato strips separated by Napier grass contours. After heavy rain, which outcome will you observe and why?",
           "options": [
-            "Farm B keeps its fertile topsoil because sweet potato vines and Napier contours slow runoff and trap silt",
+            "Farm B keeps topsoil because vines and Napier slow runoff",
             "Farm A saves more soil because vertical rows act as speedways for clean rain",
             "Both farms lose identical amounts of topsoil regardless of contour barriers",
             "Farm B loses more soil because Napier roots push topsoil downhill"
           ],
-          "correctAnswer": "Farm B keeps its fertile topsoil because sweet potato vines and Napier contours slow runoff and trap silt",
+          "correctAnswer": "Farm B keeps topsoil because vines and Napier slow runoff",
           "explanation": "Farm B combines strip cropping (sweet potato cover) with vegetative Napier barriers along contours, cutting runoff speed and preserving topsoil.",
           "commonMisconception": "Thinking straight downhill rows drain rain harmlessly instead of accelerating rill and gully erosion."
         }
@@ -981,9 +981,9 @@
           "outcomeCode": "G6-CA-U1-LO1",
           "prompt": "In linear perspective drawing, what does the horizon line represent?",
           "options": [
-            "The viewer's eye level across the drawing",
             "The darkest shadow beneath a clay pot",
             "The thickness of the pencil lead used for shading",
+            "The viewer's eye level across the drawing",
             "The border frame around a sketchbook page"
           ],
           "correctAnswer": "The viewer's eye level across the drawing",
@@ -1001,7 +1001,7 @@
             "Cross-hatching",
             "Stippling",
             "Mosaic",
-            "Collage"
+            "Finger-smudging"
           ],
           "correctAnswer": "Cross-hatching",
           "explanation": "Cross-hatching overlays two or more sets of parallel lines at different angles; closer spacing produces darker tones.",
@@ -1077,12 +1077,12 @@
           "outcomeCode": "G6-CA-U1-LO1",
           "prompt": "Kamau drew a rectangular box in two-point perspective, but the back faces look wider than the front corner instead of receding into distance. What mistake did he make?",
           "options": [
-            "His side lines spread outward away from the vanishing points instead of converging toward VP1 and VP2",
             "He kept the vertical corner lines straight up and down",
             "He drew the horizon line lightly with an HB pencil",
-            "He placed both vanishing points on the horizon line"
+            "He placed both vanishing points on the horizon line",
+            "Side edges diverged instead of meeting at VP1 and VP2"
           ],
-          "correctAnswer": "His side lines spread outward away from the vanishing points instead of converging toward VP1 and VP2",
+          "correctAnswer": "Side edges diverged instead of meeting at VP1 and VP2",
           "explanation": "In true perspective, receding edges must narrow inward toward the vanishing points; diverging lines look distorted and backwards.",
           "commonMisconception": "Making far edges wider than near edges because the drawer forgets lines must converge toward VP1 and VP2."
         },
@@ -1094,12 +1094,12 @@
           "outcomeCode": "G6-CA-U1-LO2",
           "prompt": "Why do artists follow the curved surface of a mango or clay pot when drawing cross-hatching strokes instead of using stiff flat vertical grids everywhere?",
           "options": [
-            "Curved contour strokes describe the round 3D volume of the object as well as its shadow",
             "Curved strokes erase pencil mistakes automatically without a rubber",
+            "Curved strokes show both 3D roundness and shadow tone",
             "Straight lines can never overlap on drawing paper",
             "Cross-hatching is only allowed on flat square boxes"
           ],
-          "correctAnswer": "Curved contour strokes describe the round 3D volume of the object as well as its shadow",
+          "correctAnswer": "Curved strokes show both 3D roundness and shadow tone",
           "explanation": "Cross-contour hatching wraps around the form, reinforcing roundness and depth alongside tonal contrast.",
           "commonMisconception": "Shading round fruits with stiff flat strokes that make them look like cardboard cutouts."
         },
@@ -1111,12 +1111,12 @@
           "outcomeCode": "G6-CA-U1-LO2",
           "prompt": "Njeri drew a still life with a jug, a pineapple, and a spoon. Her shading looks flat grey everywhere because she smudged the entire drawing equally. How can she give it strong 3D form?",
           "options": [
-            "Pick one clear light direction, leave crisp bright highlights, and deepen core and cast shadows with dense cross-hatching",
+            "Keep bright highlights and deepen shadows from one light angle",
             "Smudge black charcoal over every white space including the highlights",
             "Draw thick black marker outlines around every object and erase all shading",
             "Place cast shadows on the same side as the window light"
           ],
-          "correctAnswer": "Pick one clear light direction, leave crisp bright highlights, and deepen core and cast shadows with dense cross-hatching",
+          "correctAnswer": "Keep bright highlights and deepen shadows from one light angle",
           "explanation": "Strong 3D form depends on a full tonal range—bright highlights, mid-tones, dark core shadows, and cast shadows opposite the light source.",
           "commonMisconception": "Over-smudging the whole page to uniform mid-grey, which removes highlights and shadow contrast."
         },
@@ -1128,12 +1128,12 @@
           "outcomeCode": "G6-CA-U1-LO1",
           "prompt": "Your Grade 6 class is sketching the school's rectangular library block from one front corner, with a mango tree further back behind it. Which composition plan applies perspective and proportion accurately?",
           "options": [
-            "Project the library's two visible walls to VP1 and VP2 on the eye-level horizon line, keep vertical corners upright, and draw the distant tree smaller and slightly higher",
             "Draw both walls completely flat facing forward with no vanishing points and make the distant tree larger than the library",
+            "Aim walls to VP1 and VP2 on the horizon, keep verticals upright, and draw the far tree smaller",
             "Tilt every vertical wall corner toward the left vanishing point",
             "Place VP1 at the top of the page and VP2 at the bottom margin"
           ],
-          "correctAnswer": "Project the library's two visible walls to VP1 and VP2 on the eye-level horizon line, keep vertical corners upright, and draw the distant tree smaller and slightly higher",
+          "correctAnswer": "Aim walls to VP1 and VP2 on the horizon, keep verticals upright, and draw the far tree smaller",
           "explanation": "Two-point perspective keeps vertical edges upright while walls converge to VP1 and VP2, and distant trees appear smaller due to foreshortening and scale.",
           "commonMisconception": "Drawing distant background trees larger than foreground buildings or placing vanishing points off the horizon line."
         }

@@ -77,8 +77,8 @@
           "oracleKey": "exp-g7-math-1-2-q1",
           "prompt": "A stationery supplier packs exercise books into bundles of 12, requiring a total divisible by both 3 and 4. Which of the following stock counts—124, 132, 142, or 154—can be packed with zero remainder?",
           "options": [
-            "124",
             "132",
+            "124",
             "142",
             "154"
           ],
@@ -199,8 +199,8 @@
           "options": [
             "9",
             "12",
-            "18",
-            "27"
+            "27",
+            "18"
           ],
           "correctAnswer": "18",
           "explanation": "Prime factorizing 54 = 2 × 3³ and 72 = 2³ × 3² gives GCD(54, 72) = 2 × 3² = 18 identical kits (each with 3 blue pens and 4 black pens).",
@@ -216,8 +216,8 @@
           "prompt": "Two solar irrigation valves in Machakos start watering simultaneously at 8:00 a.m. The first valve cycles every 16 minutes and the second cycles every 24 minutes. At what time will both valves next start together?",
           "options": [
             "8:32 a.m.",
-            "8:40 a.m.",
             "8:48 a.m.",
+            "8:40 a.m.",
             "9:04 a.m."
           ],
           "correctAnswer": "8:48 a.m.",
@@ -234,8 +234,8 @@
           "prompt": "A grain merchant packs 54 kg of beans and 72 kg of maize separately into equal-mass packets using the largest possible whole-kilogram packet size with zero remainder. How many packets does she fill in total?",
           "options": [
             "5 packets",
-            "7 packets",
             "9 packets",
+            "7 packets",
             "18 packets"
           ],
           "correctAnswer": "7 packets",
@@ -316,8 +316,8 @@
           "options": [
             "2/3",
             "3/4",
-            "5/6",
-            "7/12"
+            "7/12",
+            "5/6"
           ],
           "correctAnswer": "5/6",
           "explanation": "Rewriting with common denominator 12 gives 2/3 = 8/12, 3/4 = 9/12, 5/6 = 10/12, and 7/12 = 7/12. The largest numerator is 10, so 5/6 is greatest.",
@@ -332,9 +332,9 @@
           "oracleKey": "exp-g7-math-1-3-q2",
           "prompt": "During a community clean-up, learners swept 1/3 of a walkway before break and 1/4 of it after break. What fraction of the walkway did they sweep altogether?",
           "options": [
+            "7/12",
             "2/7",
             "5/12",
-            "7/12",
             "3/7"
           ],
           "correctAnswer": "7/12",
@@ -435,9 +435,9 @@
           "prompt": "In a school tree-planting drive, 1/2 of the seedlings were grevillea, 1/4 were acacia, and the remainder were indigenous fruit trees. What fraction of the total seedlings were indigenous fruit trees?",
           "options": [
             "1/8",
-            "1/4",
             "1/3",
-            "3/4"
+            "3/4",
+            "1/4"
           ],
           "correctAnswer": "1/4",
           "explanation": "First add the known fractions: 1/2 + 1/4 = 2/4 + 1/4 = 3/4. Subtract from 1 whole: 1 - 3/4 = 1/4.",
@@ -452,9 +452,9 @@
           "oracleKey": "exp-g7-math-1-3-q9",
           "prompt": "A cycling club maps out a 24 km awareness ride in Eldoret. Before stopping for lunch, the cyclists cover 3/4 of the route. How many kilometres have they ridden?",
           "options": [
+            "18 km",
             "12 km",
             "16 km",
-            "18 km",
             "20 km"
           ],
           "correctAnswer": "18 km",
@@ -569,9 +569,9 @@
           "prompt": "In the volume measurement 3.465 litres, what is the total value of the digit 6?",
           "options": [
             "0.6",
-            "0.06",
             "0.006",
-            "6"
+            "6",
+            "0.06"
           ],
           "correctAnswer": "0.06",
           "explanation": "The digit 6 stands in the Hundredths place (second position right of the decimal point), so its total value is 6 × 0.01 = 0.06.",
@@ -652,9 +652,9 @@
           "oracleKey": "exp-g7-math-1-4-q7",
           "prompt": "A tailor cuts a 7.2-metre roll of elastic ribbon into equal pieces measuring 0.18 m each for school uniforms. How many pieces does she get from the roll?",
           "options": [
+            "40 pieces",
             "4 pieces",
             "36 pieces",
-            "40 pieces",
             "400 pieces"
           ],
           "correctAnswer": "40 pieces",
@@ -688,10 +688,10 @@
           "oracleKey": "exp-g7-math-1-4-q9",
           "prompt": "A sack initially holds 15.6 kg of beans. After a shopkeeper weighs out 4.85 kg for a customer, how many kilograms of beans remain in the sack?",
           "options": [
-            "10.75 kg",
             "10.85 kg",
             "11.25 kg",
-            "11.75 kg"
+            "11.75 kg",
+            "10.75 kg"
           ],
           "correctAnswer": "10.75 kg",
           "explanation": "Rewrite 15.6 as 15.60 and subtract 4.85 with borrowing: 15.60 - 4.85 = 10.75 kg.",
@@ -706,9 +706,9 @@
           "oracleKey": "exp-g7-math-1-4-q10",
           "prompt": "A solar drip-pump fills a nursery tank at a steady rate of 4.5 litres per minute. How many litres of water does it deliver in 3.2 minutes?",
           "options": [
+            "14.4 litres",
             "12.4 litres",
             "13.5 litres",
-            "14.4 litres",
             "14.8 litres"
           ],
           "correctAnswer": "14.4 litres",
@@ -787,8 +787,8 @@
           "prompt": "A square noticeboard in a Grade 7 classroom measures 15 units along each edge. What is the value of 15²?",
           "options": [
             "30",
-            "125",
             "225",
+            "125",
             "255"
           ],
           "correctAnswer": "225",
@@ -888,8 +888,8 @@
           "oracleKey": "exp-g7-math-1-5-q7",
           "prompt": "A community sports club marks out a square practice pitch with an area of 144 m². What is the length of each side of the pitch?",
           "options": [
-            "11 m",
             "12 m",
+            "11 m",
             "14 m",
             "36 m"
           ],
@@ -907,8 +907,8 @@
           "prompt": "A square solar panel on a dispensary roof has a total surface area of 2.25 m². What is the side length of this solar panel?",
           "options": [
             "0.15 m",
-            "1.25 m",
             "1.5 m",
+            "1.25 m",
             "2.5 m"
           ],
           "correctAnswer": "1.5 m",
@@ -944,8 +944,8 @@
           "options": [
             "20 tiles",
             "32 tiles",
-            "40 tiles",
-            "44 tiles"
+            "44 tiles",
+            "40 tiles"
           ],
           "correctAnswer": "40 tiles",
           "explanation": "The 11-by-11 square uses 11² = 121 tiles, and the 9-by-9 square uses 9² = 81 tiles. The difference is 121 - 81 = 40 tiles.",

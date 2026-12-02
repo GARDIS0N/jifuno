@@ -12,6 +12,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ExpansionBatch, ExpansionLesson, ExpansionQuestion } from './expansion_types.js';
+import {
+  evaluatePublishedLessonAnswer,
+  parseMatchingPairsFromAnswer,
+  toLearnerLesson
+} from '../../server/learnerPublishedContentService.js';
+import { ContentReviewItem } from '../../src/types/contentReview.js';
+
+const SUPPORTED_APP_QUESTION_TYPES = new Set<string>([
+  'MULTIPLE_CHOICE',
+  'TRUE_FALSE',
+  'MATCHING',
+  'ORDERING',
+  'FILL_BLANK',
+  'SHORT_ANSWER',
+  'PROBLEM_SOLVING',
+  'APPLICATION_REASONING',
+  'SCENARIO',
+  'NUMBER_ENTRY',
+  'IMAGE_LABEL',
+  'LISTEN_CHOOSE',
+  'READING_COMPREHENSION',
+  'WORD_BUILDER',
+  'KENYAN_MONEY'
+]);
 
 export const MATH_RECOMPUTATION_ORACLES: Record<string, () => string> = {
   // Grade 7 Math (KICD_VERIFIED)
@@ -267,7 +291,7 @@ export const MATH_RECOMPUTATION_ORACLES: Record<string, () => string> = {
   // 3.6 Temperature
   'exp-g7-math-3-6-q1': () => `${25 + 273} K`, // 298 K
   'exp-g7-math-3-6-q2': () => `${300 - 273} °C`, // 27 °C
-  'exp-g7-math-3-6-q3': () => 'True',
+  'exp-g7-math-3-6-q3': () => 'False',
   'exp-g7-math-3-6-q4': () => `${100 + 273} K`, // 373 K
   'exp-g7-math-3-6-q5': () => `${32 - 14} °C`, // 18 °C
   'exp-g7-math-3-6-q6': () => '0 °C -> 273 K; 37 °C -> 310 K; 100 °C -> 373 K',
@@ -763,17 +787,95 @@ export interface LessonQaResult {
   failures: string[];
 }
 
+export interface BatchQualityGateResult {
+  batchId: string;
+  passed: boolean;
+  tfTotal: number;
+  tfTrueCount: number;
+  tfTruePct: number | null;
+  fourOptTotal: number;
+  longestCorrectCount: number;
+  longestCorrectPct: number | null;
+  shortestCorrectCount: number;
+  shortestCorrectPct: number | null;
+  lengthTieLongestCount: number;
+  lengthTieShortestCount: number;
+  lengthTieAnyCount: number;
+  lengthTieAnyPct: number | null;
+  positionCounts: [number, number, number, number];
+  maxPositionLabel: string | null;
+  maxPositionPct: number | null;
+  unrenderableOrUngradableCount: number;
+  failures: string[];
+}
+
 export interface BatchQaSummary {
   generatedAt: string;
   verdict: 'PASS' | 'FAIL';
   totalBatches: number;
+  batchesPassed: number;
   totalLessons: number;
   lessonsPassed: number;
   totalQuestions: number;
   questionsPassed: number;
   mathOraclesChecked: number;
   mathOraclesPassed: number;
+  batchResults: BatchQualityGateResult[];
   lessonResults: LessonQaResult[];
+}
+
+function buildSyntheticPublishedItem(lesson: ExpansionLesson): ContentReviewItem {
+  const now = new Date().toISOString();
+  return {
+    id: lesson.id,
+    itemType: 'LESSON',
+    gradeId: lesson.gradeId,
+    learningArea: lesson.learningArea,
+    strand: lesson.strand,
+    subStrand: lesson.subStrand,
+    topicId: lesson.subStrandCode,
+    topicTitle: lesson.title,
+    scopeStatus: lesson.provenance.verificationStatus === 'KICD_VERIFIED' ? 'CROSS_REFERENCED_SCOPE' : 'UNVERIFIED',
+    scopeSourceUrls: [lesson.provenance.sourceUrlOrDocId],
+    difficulty: lesson.difficulty,
+    status: 'PUBLISHED',
+    currentVersion: 1,
+    publishedVersion: 1,
+    publishedVersionId: `${lesson.id}-v1-qa`,
+    publishedContentHash: 'qa-check',
+    content: {
+      title: lesson.title,
+      introduction: lesson.introduction,
+      learningObjectives: [lesson.learningOutcome],
+      learning_objectives: [lesson.learningOutcome],
+      explanation: lesson.explanation,
+      workedExamples: lesson.workedExamples,
+      practiceQuestions: lesson.practiceQuestions
+    },
+    qualityChecks: {
+      checks_passed: true,
+      duplicate_ok: true,
+      similarity_ok: true,
+      similarity_score: 0,
+      similarity_sources_compared: [],
+      similarity_note: 'QA check',
+      kenyan_context_ok: true,
+      scope_status: lesson.provenance.verificationStatus === 'KICD_VERIFIED' ? 'CROSS_REFERENCED_SCOPE' : 'UNVERIFIED',
+      failure_reasons: []
+    },
+    provenance: {
+      source_ids: [lesson.inventoryRecordId],
+      scope_use_only: lesson.provenance.verificationStatus !== 'KICD_VERIFIED',
+      licence: 'JIFUNO-ORIGINAL',
+      author_type: 'ai_generated',
+      generation_date: lesson.provenance.generatedAt,
+      model: 'qa-check',
+      reviewer: 'qa-check-admin',
+      status: 'PUBLISHED'
+    },
+    createdAt: now,
+    updatedAt: now
+  };
 }
 
 export function validateExpansionBatches(
@@ -789,6 +891,7 @@ export function validateExpansionBatches(
   const seenQuestionIds = new Set<string>();
   const allPrompts: Array<{ id: string; prompt: string }> = [];
   const lessonResults: LessonQaResult[] = [];
+  const batchResults: BatchQualityGateResult[] = [];
 
   let totalQuestions = 0;
   let totalQuestionsPassed = 0;
@@ -796,8 +899,23 @@ export function validateExpansionBatches(
   let totalMathPassed = 0;
 
   for (const batch of batches) {
+    let tfTotal = 0;
+    let tfTrueCount = 0;
+    let fourOptTotal = 0;
+    let longestCorrectCount = 0;
+    let shortestCorrectCount = 0;
+    let lengthTieLongestCount = 0;
+    let lengthTieShortestCount = 0;
+    let lengthTieAnyCount = 0;
+    const positionCounts: [number, number, number, number] = [0, 0, 0, 0];
+    let unrenderableOrUngradableCount = 0;
+    const batchFailures: string[] = [];
+
     for (const lesson of batch.lessons) {
       const failures: string[] = [];
+      const syntheticPublished = buildSyntheticPublishedItem(lesson);
+      const learnerDto = toLearnerLesson(syntheticPublished);
+      const learnerQById = new Map(learnerDto.practiceQuestions.map((lq) => [lq.id, lq]));
 
       // 1. Unique Lesson ID
       if (seenLessonIds.has(lesson.id)) failures.push(`Duplicate lesson ID: ${lesson.id}`);
@@ -917,6 +1035,78 @@ export function validateExpansionBatches(
           }
         }
 
+        // App renderability & server-authoritative gradability check
+        let appCheckFailed = false;
+        if (!SUPPORTED_APP_QUESTION_TYPES.has(q.type)) {
+          qErrors.push(`${q.id}: APP_UNRENDERABLE unsupported question type "${q.type}"`);
+          appCheckFailed = true;
+        } else {
+          const lq = learnerQById.get(q.id);
+          if (!lq) {
+            qErrors.push(`${q.id}: APP_UNRENDERABLE missing from toLearnerLesson() practiceQuestions`);
+            appCheckFailed = true;
+          } else if (q.type === 'MATCHING') {
+            const parsed = parseMatchingPairsFromAnswer(q.correctAnswer);
+            if (lq.inputMode !== 'MATCHING' || !lq.matchingItems || parsed.length < 2) {
+              qErrors.push(`${q.id}: APP_UNRENDERABLE MATCHING question cannot parse >= 2 matchingPairs`);
+              appCheckFailed = true;
+            } else {
+              const structuredAns = parsed.map((p) => ({ leftId: p.leftId, rightId: p.rightId }));
+              const goodEval = evaluatePublishedLessonAnswer(syntheticPublished, q.id, structuredAns);
+              const badEval = evaluatePublishedLessonAnswer(syntheticPublished, q.id, [{ leftId: 'left-1', rightId: 'wrong' }]);
+              if (!goodEval?.isCorrect || badEval?.isCorrect !== false) {
+                qErrors.push(`${q.id}: APP_UNGRADABLE MATCHING failed structured grading check`);
+                appCheckFailed = true;
+              }
+            }
+          } else {
+            if (lq.inputMode === 'OPTIONS' && (!lq.options || lq.options.length < 2)) {
+              qErrors.push(`${q.id}: APP_UNRENDERABLE OPTIONS question has < 2 options`);
+              appCheckFailed = true;
+            } else {
+              const goodEval = evaluatePublishedLessonAnswer(syntheticPublished, q.id, q.correctAnswer);
+              const badEval = evaluatePublishedLessonAnswer(syntheticPublished, q.id, '__IMPOSSIBLE_WRONG_ANSWER__');
+              if (!goodEval?.isCorrect || badEval?.isCorrect !== false) {
+                qErrors.push(`${q.id}: APP_UNGRADABLE failed canonical/wrong grading check`);
+                appCheckFailed = true;
+              }
+            }
+          }
+        }
+        if (appCheckFailed) unrenderableOrUngradableCount++;
+
+        // Track batch-level psychometric bias metrics
+        if (q.type === 'TRUE_FALSE') {
+          tfTotal++;
+          if (q.correctAnswer.trim().toLowerCase() === 'true') tfTrueCount++;
+        }
+        if (Array.isArray(q.options) && q.options.length === 4) {
+          fourOptTotal++;
+          const correctIdx = q.options.findIndex((o) => o === q.correctAnswer);
+          if (correctIdx >= 0 && correctIdx <= 3) {
+            positionCounts[correctIdx]++;
+            const correctLen = q.correctAnswer.trim().length;
+            const otherLens = q.options
+              .filter((_, idx) => idx !== correctIdx)
+              .map((o) => o.trim().length);
+            const maxOtherLen = Math.max(...otherLens);
+            const minOtherLen = Math.min(...otherLens);
+            if (correctLen > maxOtherLen) {
+              longestCorrectCount++;
+            } else if (correctLen === maxOtherLen) {
+              lengthTieLongestCount++;
+            }
+            if (correctLen < minOtherLen) {
+              shortestCorrectCount++;
+            } else if (correctLen === minOtherLen) {
+              lengthTieShortestCount++;
+            }
+            if (otherLens.some((l) => l === correctLen)) {
+              lengthTieAnyCount++;
+            }
+          }
+        }
+
         // Duplicate / near-duplicate prompt detection
         for (const prev of allPrompts) {
           if (prev.prompt.toLowerCase() === q.prompt.toLowerCase()) {
@@ -949,19 +1139,101 @@ export function validateExpansionBatches(
         failures
       });
     }
+
+    // Batch-level psychometric & app-compatibility gates
+    const tfTruePct = tfTotal > 0 ? Math.round((tfTrueCount / tfTotal) * 1000) / 10 : null;
+    if (tfTotal > 0 && (tfTrueCount / tfTotal < 0.4 || tfTrueCount / tfTotal > 0.6)) {
+      batchFailures.push(
+        `TF_BIAS: True answers = ${tfTrueCount}/${tfTotal} (${tfTruePct}%) outside allowed 40%-60% range`
+      );
+    }
+
+    const longestCorrectPct =
+      fourOptTotal > 0 ? Math.round((longestCorrectCount / fourOptTotal) * 1000) / 10 : null;
+    if (
+      fourOptTotal > 0 &&
+      (longestCorrectCount / fourOptTotal < 0.15 || longestCorrectCount / fourOptTotal > 0.35)
+    ) {
+      batchFailures.push(
+        `LONGEST_OPTION_BIAS: Correct option is uniquely longest in ${longestCorrectCount}/${fourOptTotal} (${longestCorrectPct}%) of 4-option questions (outside allowed 15%-35% range)`
+      );
+    }
+
+    const shortestCorrectPct =
+      fourOptTotal > 0 ? Math.round((shortestCorrectCount / fourOptTotal) * 1000) / 10 : null;
+    if (
+      fourOptTotal > 0 &&
+      (shortestCorrectCount / fourOptTotal < 0.15 || shortestCorrectCount / fourOptTotal > 0.35)
+    ) {
+      batchFailures.push(
+        `SHORTEST_OPTION_BIAS: Correct option is uniquely shortest in ${shortestCorrectCount}/${fourOptTotal} (${shortestCorrectPct}%) of 4-option questions (outside allowed 15%-35% range)`
+      );
+    }
+
+    const lengthTieAnyPct =
+      fourOptTotal > 0 ? Math.round((lengthTieAnyCount / fourOptTotal) * 1000) / 10 : null;
+
+    const posLabels = ['A', 'B', 'C', 'D'];
+    let maxPosIdx = 0;
+    for (let i = 1; i < 4; i++) {
+      if (positionCounts[i] > positionCounts[maxPosIdx]) maxPosIdx = i;
+    }
+    const maxPosCount = positionCounts[maxPosIdx];
+    const maxPositionPct = fourOptTotal > 0 ? Math.round((maxPosCount / fourOptTotal) * 1000) / 10 : null;
+    if (fourOptTotal > 0 && maxPosCount / fourOptTotal > 0.35) {
+      batchFailures.push(
+        `POSITION_BIAS: Position ${posLabels[maxPosIdx]} holds ${maxPosCount}/${fourOptTotal} (${maxPositionPct}%) of 4-option correct answers (> 35%)`
+      );
+    }
+
+    if (unrenderableOrUngradableCount > 0) {
+      batchFailures.push(
+        `APP_RENDER_GRADE_FAIL: ${unrenderableOrUngradableCount} question(s) cannot be rendered and graded by the app`
+      );
+    }
+
+    batchResults.push({
+      batchId: batch.batchId,
+      passed: batchFailures.length === 0,
+      tfTotal,
+      tfTrueCount,
+      tfTruePct,
+      fourOptTotal,
+      longestCorrectCount,
+      longestCorrectPct,
+      shortestCorrectCount,
+      shortestCorrectPct,
+      lengthTieLongestCount,
+      lengthTieShortestCount,
+      lengthTieAnyCount,
+      lengthTieAnyPct,
+      positionCounts,
+      maxPositionLabel: fourOptTotal > 0 ? posLabels[maxPosIdx] : null,
+      maxPositionPct,
+      unrenderableOrUngradableCount,
+      failures: batchFailures
+    });
   }
 
   const lessonsPassed = lessonResults.filter((r) => r.passed).length;
+  const batchesPassed = batchResults.filter((r) => r.passed).length;
   return {
     generatedAt: new Date().toISOString(),
-    verdict: lessonsPassed === lessonResults.length && totalQuestionsPassed === totalQuestions ? 'PASS' : 'FAIL',
+    verdict:
+      lessonsPassed === lessonResults.length &&
+      totalQuestionsPassed === totalQuestions &&
+      batchesPassed === batchResults.length
+        ? 'PASS'
+        : 'FAIL',
     totalBatches: batches.length,
+    batchesPassed,
     totalLessons: lessonResults.length,
     lessonsPassed,
     totalQuestions,
     questionsPassed: totalQuestionsPassed,
     mathOraclesChecked: totalMathChecked,
     mathOraclesPassed: totalMathPassed,
+    batchResults,
     lessonResults
   };
 }

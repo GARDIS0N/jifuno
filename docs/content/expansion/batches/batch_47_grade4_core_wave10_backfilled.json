@@ -93,8 +93,8 @@
           "outcomeCode": "G4-MATH-U7-LO1",
           "prompt": "A rain gauge at a school in Machakos records 0.7 cm of rain. Which fraction represents the decimal 0.7?",
           "options": [
-            "7/10",
             "7/100",
+            "7/10",
             "1/7",
             "10/7"
           ],
@@ -172,9 +172,9 @@
           "outcomeCode": "G4-MATH-U7-LO1",
           "prompt": "Wanjiku eats 0.4 of a large chapati at break time and 0.3 of the same chapati after lunch. What decimal part of the chapati did she eat altogether?",
           "options": [
-            "0.7",
-            "0.1",
             "7.0",
+            "0.1",
+            "0.7",
             "0.07"
           ],
           "correctAnswer": "0.7",
@@ -189,10 +189,10 @@
           "outcomeCode": "G4-MATH-U7-LO1",
           "prompt": "A farmer in Nyeri weeds 0.6 of his vegetable bed before noon, where 1.0 represents the whole bed. What decimal part of the bed still needs weeding?",
           "options": [
-            "0.4",
+            "0.04",
             "0.6",
             "1.6",
-            "0.04"
+            "0.4"
           ],
           "correctAnswer": "0.4",
           "explanation": "One whole equals 10 tenths (1.0). Subtracting 0.6 from 1.0 leaves 4 tenths, or 0.4.",
@@ -206,8 +206,8 @@
           "outcomeCode": "G4-MATH-U7-LO1",
           "prompt": "Mutua ties a 2.3 m rope to a 1.4 m rope to stretch across a school garden plot in Machakos. What is the total length of the joined rope?",
           "options": [
-            "3.7 m",
             "0.9 m",
+            "3.7 m",
             "3.07 m",
             "4.7 m"
           ],
@@ -223,9 +223,9 @@
           "outcomeCode": "G4-MATH-U7-LO1",
           "prompt": "A dairy kiosk in Eldoret starts the morning with 5.8 litres of fresh milk in a steel can and sells 2.3 litres to customers. How many litres of milk remain in the can?",
           "options": [
-            "3.5 litres",
-            "8.1 litres",
             "3.4 litres",
+            "8.1 litres",
+            "3.5 litres",
             "2.5 litres"
           ],
           "correctAnswer": "3.5 litres",
@@ -301,10 +301,10 @@
           "outcomeCode": "G4-ENG-U9-LO1",
           "prompt": "Choose the correct adverb of manner to complete the sentence: 'The tailor in Machakos stitches every school uniform ____.'",
           "options": [
-            "neatly",
+            "neatness",
             "neat",
             "neater",
-            "neatness"
+            "neatly"
           ],
           "correctAnswer": "neatly",
           "explanation": "'Neatly' is an adverb of manner formed by adding '-ly' to the adjective 'neat' to describe how the tailor stitches.",
@@ -333,14 +333,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-ENG-U9-LO1",
-          "prompt": "True or False: The word 'well' is the correct irregular adverb of manner used to say how someone performs an action that is good.",
+          "prompt": "True or False: In standard English, the word 'goodly' is the correct adverb of manner used to say how someone performs an action well.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. 'Good' is an adjective, whereas 'well' is its irregular adverb of manner (e.g., 'She draws well').",
-          "commonMisconception": "Thinking 'good' or 'goodly' should be used as the adverb instead of 'well'."
+          "correctAnswer": "False",
+          "explanation": "False. 'Good' is an adjective, and its irregular adverb of manner is 'well' (e.g., 'She draws well'), not 'goodly'.",
+          "commonMisconception": "Adding '-ly' to 'good' or using 'good' as an adverb instead of 'well'."
         },
         {
           "id": "exp-g4-eng-u9-q4",
@@ -397,9 +397,9 @@
           "outcomeCode": "G4-ENG-U9-LO1",
           "prompt": "Which sentence correctly uses an irregular adverb of manner to describe an athlete's talent in Eldoret?",
           "options": [
-            "Chebet runs fast during morning practice.",
-            "Chebet runs fastly during morning practice.",
             "Chebet runs goodly during morning practice.",
+            "Chebet runs fastly during morning practice.",
+            "Chebet runs fast during morning practice.",
             "Chebet runs hardly during morning practice."
           ],
           "correctAnswer": "Chebet runs fast during morning practice.",
@@ -414,12 +414,12 @@
           "outcomeCode": "G4-ENG-U9-LO1",
           "prompt": "Read the sentence: 'The mason works hardly to finish the classroom wall before the rains.' Why is 'hardly' wrong here, and which word should replace it?",
           "options": [
-            "Replace 'hardly' with 'hard' because 'hard' is the adverb meaning with great effort.",
-            "Replace 'hardly' with 'harder' because comparative adverbs always replace '-ly'.",
-            "Replace 'hardly' with 'good' because 'good' describes every strong worker.",
-            "Keep 'hardly' because all adverbs of manner must end in '-ly'."
+            "Keep 'hardly' as written because every adverb of manner must end in '-ly'.",
+            "Replace 'hardly' with 'harder' because comparative forms replace '-ly'.",
+            "Replace 'hardly' with 'good' because 'good' describes every strong mason.",
+            "Replace 'hardly' with 'hard' because 'hard' means with great effort."
           ],
-          "correctAnswer": "Replace 'hardly' with 'hard' because 'hard' is the adverb meaning with great effort.",
+          "correctAnswer": "Replace 'hardly' with 'hard' because 'hard' means with great effort.",
           "explanation": "The adverb of manner for working with effort is 'hard' ('works hard'). 'Hardly' means 'scarcely' or 'almost not at all', which gives the opposite meaning.",
           "commonMisconception": "Assuming 'hardly' is the adverb form of 'hard' when describing effort."
         },
@@ -448,8 +448,8 @@
           "outcomeCode": "G4-ENG-U9-LO1",
           "prompt": "During Career Day at Kakamega Primary School, Wamboi demonstrates her talent in traditional beadwork. Which caption best describes her skill using adverbs of manner?",
           "options": [
-            "Wamboi threads the colourful beads skillfully and designs every bracelet well.",
             "Wamboi threads the colourful beads skillful and designs every bracelet good.",
+            "Wamboi threads the colourful beads skillfully and designs every bracelet well.",
             "Wamboi threads the colourful beads skillfully and designs every bracelet goodly.",
             "Wamboi threads the colourful beads skill and designs every bracelet fastly."
           ],
@@ -526,10 +526,10 @@
           "outcomeCode": "G4-KISW-U8-LO1",
           "prompt": "Mahali maalum shuleni au nyumbani ambapo mbegu za miti huoteshwa na kutunzwa kabla ya kuhamishiwa shambani huitwaje?",
           "options": [
-            "Kitalu cha miti",
+            "Mmomonyoko wa udongo",
             "Pipa la taka",
             "Chanzo cha maji",
-            "Mmomonyoko wa udongo"
+            "Kitalu cha miti"
           ],
           "correctAnswer": "Kitalu cha miti",
           "explanation": "Kitalu cha miti ni sehemu ya kuoteshea mbegu za miti ili kupata miche yenye afya.",
@@ -622,10 +622,10 @@
           "outcomeCode": "G4-KISW-U8-LO1",
           "prompt": "Badilisha sentensi hii kutoka kauli ya kutenda kwenda kauli ya kutendwa: 'Wanafunzi wa Gredi ya 4 wanapanda miche ya miembe.'",
           "options": [
+            "Miche ya miembe inapanda wanafunzi wa Gredi ya 4 shuleni.",
             "Miche ya miembe inapandwa na wanafunzi wa Gredi ya 4.",
-            "Miche ya miembe inapanda wanafunzi wa Gredi ya 4.",
-            "Wanafunzi wa Gredi ya 4 wanapandwa miche ya miembe.",
-            "Miche ya miembe ilipandisha wanafunzi wa Gredi ya 4."
+            "Wanafunzi wa Gredi ya 4 wanapandwa miche mingi ya miembe.",
+            "Miche ya miembe ilipandisha wanafunzi wa Gredi ya 4 jana."
           ],
           "correctAnswer": "Miche ya miembe inapandwa na wanafunzi wa Gredi ya 4.",
           "explanation": "Katika kauli ya kutendwa, yambwa ('Miche ya miembe') huwa kiima na kitenzi 'wanapanda' hubadilika kuwa 'inapandwa' pamoja na kihusishi 'na'.",
@@ -639,12 +639,12 @@
           "outcomeCode": "G4-KISW-U8-LO1",
           "prompt": "Wakazi wa kijiji fulani karibu na Msitu wa Kakamega walikata miti yote iliyokuwa kando ya mto. Ni athari gani mbili kuu zinazoweza kutokea haraka?",
           "options": [
-            "Mmomonyoko wa udongo na kukauka au kuchafuliwa kwa vyanzo vya maji",
-            "Kuongezeka kwa mbolea ya asili na kujaa kwa pipa la taka",
             "Kustawi kwa kitalu cha miti na kuongezeka kwa samaki mtoni",
-            "Kupungua kwa joto na kuongezeka kwa mvua ya baraka"
+            "Kuongezeka kwa mbolea ya asili na kujaa kwa pipa la taka",
+            "Mmomonyoko wa udongo na kukauka kwa vyanzo vya maji",
+            "Kupungua kwa joto kali na kuongezeka kwa mvua ya masika"
           ],
-          "correctAnswer": "Mmomonyoko wa udongo na kukauka au kuchafuliwa kwa vyanzo vya maji",
+          "correctAnswer": "Mmomonyoko wa udongo na kukauka kwa vyanzo vya maji",
           "explanation": "Bila miti kando ya mto, udongo hubebwa na maji ya mvua kuingia mtoni (mmomonyoko), na kivuli cha miti kikiondoka vyanzo vya maji hukauka au huchafuliwa.",
           "commonMisconception": "Kudhani ukataji miti huongeza rutuba au hulinda vyanzo vya maji."
         },
@@ -657,9 +657,9 @@
           "prompt": "Chagua sentensi iliyo sahihi kisarufi ambayo inatumia msamiati wa mazingira na kitenzi katika kauli ya kutendwa.",
           "options": [
             "Mazingira ya chemchemi yalisafishwa na wakazi kisha miche ikamwagiliwa maji.",
-            "Mazingira ya chemchemi yalisafisha na wakazi kisha miche ikamwagilia maji.",
-            "Wakazi walisafishwa mazingira ya chemchemi kisha miche ikapanda maji.",
-            "Pipa la taka lilimwagiliwa mbolea ili kuzuia vyanzo vya maji."
+            "Mazingira ya chemchemi yalisafisha wakazi kisha miche ikamwagilia maji safi.",
+            "Wakazi walisafishwa mazingira ya chemchemi kisha miche ikapandwa kwenye maji.",
+            "Pipa la taka lilimwagiliwa mbolea safi ili kuzuia vyanzo vyote vya maji safi."
           ],
           "correctAnswer": "Mazingira ya chemchemi yalisafishwa na wakazi kisha miche ikamwagiliwa maji.",
           "explanation": "Vitenzi 'yalisafishwa' na 'ikamwagiliwa' viko katika kauli sahihi ya kutendwa na maana ya sentensi inahusu utunzaji wa mazingira.",
@@ -673,12 +673,12 @@
           "outcomeCode": "G4-KISW-U8-LO1",
           "prompt": "Klabu ya mazingira ya shule yako imepewa ekari ndogo yenye udongo mkavu karibu na mteremko. Ni hatua ipi bora ya kwanza hadi ya mwisho ili kufanikisha upandaji miti?",
           "options": [
-            "Kuandaa kitalu cha miti na mbolea, kulea miche, kisha kuipanda mteremkoni kuzuia mmomonyoko wa udongo.",
-            "Kutupa taka zote kutoka pipa la taka juu ya mteremko kisha kungoja miti iote yenyewe.",
-            "Kung'oa nyasi zote zilizopo mteremkoni ili ardhi ibaki wazi bila mimea yoyote.",
-            "Kumwaga maji machafu kwenye vyanzo vya maji ili kuongeza unyevu kwenye kitalu."
+            "Kung'oa nyasi zote zilizopo mteremkoni ili ardhi ibaki wazi bila mimea.",
+            "Kutupa taka zote kutoka pipa la taka juu ya mteremko kisha kungoja miti iote.",
+            "Kuandaa kitalu na mbolea, kulea miche, kisha kuipanda mteremkoni",
+            "Kumwaga maji machafu kwenye vyanzo vya maji ili kuongeza unyevu ardhini."
           ],
-          "correctAnswer": "Kuandaa kitalu cha miti na mbolea, kulea miche, kisha kuipanda mteremkoni kuzuia mmomonyoko wa udongo.",
+          "correctAnswer": "Kuandaa kitalu na mbolea, kulea miche, kisha kuipanda mteremkoni",
           "explanation": "Mchakato sahihi ni kuanza na kitalu na mbolea kupata miche yenye nguvu, kisha kuipanda kwenye mteremko ili mizizi izuie mmomonyoko wa udongo.",
           "commonMisconception": "Kuondoa nyasi zote mteremkoni (jambo linalozidisha mmomonyoko) au kutumia maji machafu."
         }
@@ -753,8 +753,8 @@
           "outcomeCode": "G4-SCI-U7-LO1",
           "prompt": "Which portable touchscreen device is commonly issued to primary school learners in Kenya under the Digital Literacy Programme (DLP)?",
           "options": [
-            "Tablet",
             "Desktop system unit",
+            "Tablet",
             "Laser printer",
             "Projector screen"
           ],
@@ -770,10 +770,10 @@
           "outcomeCode": "G4-SCI-U7-LO1",
           "prompt": "Which of the following is an OUTPUT device that shows pictures, videos, and typed words from a desktop computer?",
           "options": [
-            "Monitor",
+            "Microphone",
             "Keyboard",
             "Mouse",
-            "Microphone"
+            "Monitor"
           ],
           "correctAnswer": "Monitor",
           "explanation": "A monitor displays visual information from the computer, whereas keyboards, mice, and microphones are input devices.",
@@ -785,14 +785,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SCI-U7-LO1",
-          "prompt": "True or False: A laptop is easier to carry from room to room than a desktop computer because its screen, keyboard, and battery are built into one folding unit.",
+          "prompt": "True or False: A desktop computer is easier to carry between classrooms than a laptop because its monitor, system unit, and keyboard run on an internal battery.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Laptops combine the display, keyboard, touchpad, processor, and rechargeable battery into one portable device, while desktop computers have separate parts plugged into mains power.",
-          "commonMisconception": "Assuming desktop computers run on built-in batteries like laptops and tablets."
+          "correctAnswer": "False",
+          "explanation": "False. Desktop computers have separate parts plugged into mains power, whereas laptops fold into one portable unit with a built-in battery.",
+          "commonMisconception": "Assuming desktop computers run on built-in rechargeable batteries like laptops."
         },
         {
           "id": "exp-g4-sci-u7-q4",
@@ -849,9 +849,9 @@
           "outcomeCode": "G4-SCI-U7-LO1",
           "prompt": "A Grade 4 learner in Kisumu types a poem on a computer, listens to a recorded voice note, and saves the poem to open next week. Which three component categories did she use in order?",
           "options": [
-            "Input, Output, Storage",
-            "Output, Storage, Input",
             "Storage, Input, Output",
+            "Output, Storage, Input",
+            "Input, Output, Storage",
             "Processing, Output, Input"
           ],
           "correctAnswer": "Input, Output, Storage",
@@ -866,12 +866,12 @@
           "outcomeCode": "G4-SCI-U7-LO1",
           "prompt": "Why should learners always click 'Shut Down' on a desktop computer rather than switching off the wall socket immediately while programs are open?",
           "options": [
-            "Proper shut down lets the computer save open files safely and protects software and hardware from damage.",
-            "Wall sockets only work once a week if switched off before clicking Shut Down.",
-            "Clicking Shut Down cleans dust off the keyboard and monitor screen automatically.",
-            "Switching off the wall socket erases the physical keyboard letters."
+            "It saves open files safely and protects software and hardware.",
+            "Wall sockets only work once a week if switched off before Shut Down.",
+            "Clicking Shut Down cleans dust off the keyboard and screen automatically.",
+            "Switching off the wall socket erases the printed letters on the keyboard."
           ],
-          "correctAnswer": "Proper shut down lets the computer save open files safely and protects software and hardware from damage.",
+          "correctAnswer": "It saves open files safely and protects software and hardware.",
           "explanation": "Sudden power cuts while the computer is processing can lose unsaved work and corrupt files or hardware components.",
           "commonMisconception": "Believing pulling the plug is just as safe as using the Shut Down command."
         },
@@ -883,12 +883,12 @@
           "outcomeCode": "G4-SCI-U7-LO1",
           "prompt": "Your teacher needs to record a science experiment outdoors in the school garden and later transfer the photos to a laptop without internet. Which pair of devices is best suited for this task?",
           "options": [
-            "A digital camera and a memory card (or USB cable)",
-            "A desktop monitor and a printer",
-            "A keyboard and a speaker",
-            "A mouse and a wall socket"
+            "An optical mouse and a wall power socket",
+            "A desktop monitor and a colour printer",
+            "A mechanical keyboard and a loudspeaker",
+            "A digital camera and a USB cable"
           ],
-          "correctAnswer": "A digital camera and a memory card (or USB cable)",
+          "correctAnswer": "A digital camera and a USB cable",
           "explanation": "A digital camera captures the outdoor photos, and a memory card or USB cable transfers the stored image files directly to a laptop offline.",
           "commonMisconception": "Selecting output-only devices like a monitor or printer to capture and transfer digital photos."
         },
@@ -900,12 +900,12 @@
           "outcomeCode": "G4-SCI-U7-LO1",
           "prompt": "During an ICT lesson in Kakamega, you notice water spilled near a power extension cable, dust covering a desktop monitor, and a classmate carrying two tablets in one hand. Which action solves ALL three hazards?",
           "options": [
-            "Alert the teacher to wipe the water away from power cables, cover or gently dust the monitor when off, and carry one tablet at a time with both hands.",
-            "Switch on the extension cable to dry the water quickly and stack both tablets together.",
-            "Pour more water on the monitor screen to wash off the dust while the computer is running.",
-            "Unplug the cables with wet hands and place the tablets on the wet floor."
+            "Switch on the extension cable to dry the floor quickly, wipe the running screen, and stack both tablets.",
+            "Alert the teacher to wipe the spill, dust the off monitor, and carry one tablet with two hands.",
+            "Pour clean water on the monitor screen to rinse dust away while running, and hold two tablets in one hand.",
+            "Unplug the wet extension cables with bare wet hands and place both school tablets directly on the damp floor."
           ],
-          "correctAnswer": "Alert the teacher to wipe the water away from power cables, cover or gently dust the monitor when off, and carry one tablet at a time with both hands.",
+          "correctAnswer": "Alert the teacher to wipe the spill, dust the off monitor, and carry one tablet with two hands.",
           "explanation": "Never touch water near electricity; keep digital devices dry, dust-free using safe dry cloths when powered off, and carry one tablet securely with two hands.",
           "commonMisconception": "Touching wet electrical cables or cleaning powered-on screens with water."
         }
@@ -978,8 +978,8 @@
           "outcomeCode": "G4-SOC-U9-LO1",
           "prompt": "Who is the chief executive head elected by voters to lead a County Government in Kenya?",
           "options": [
-            "County Governor",
             "Speaker of the County Assembly",
+            "County Governor",
             "County Commissioner",
             "Assistant Chief"
           ],
@@ -995,10 +995,10 @@
           "outcomeCode": "G4-SOC-U9-LO1",
           "prompt": "Which leader chairs meetings and maintains order during debates inside the County Assembly?",
           "options": [
-            "Speaker",
+            "CEC Member",
             "Deputy Governor",
             "Chief",
-            "CEC Member"
+            "Speaker"
           ],
           "correctAnswer": "Speaker",
           "explanation": "The Speaker of the County Assembly presides over assembly sittings and ensures rules of debate are followed.",
@@ -1010,14 +1010,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SOC-U9-LO1",
-          "prompt": "True or False: Under the Constitution of Kenya 2010, every County Government has two arms—the County Executive and the County Assembly.",
+          "prompt": "True or False: Under the Constitution of Kenya 2010, every County Government has only one arm led solely by the Governor with no separate assembly.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Devolved county governance has an Executive arm (headed by the Governor) and a Legislative arm (the County Assembly led by the Speaker and MCAs).",
-          "commonMisconception": "Thinking a County Government has only one office or no separate assembly."
+          "correctAnswer": "False",
+          "explanation": "False. Every County Government has two arms: the County Executive (headed by the Governor) and the County Assembly (Speaker and MCAs).",
+          "commonMisconception": "Thinking a County Government has only the Governor's office without an elected County Assembly."
         },
         {
           "id": "exp-g4-soc-u9-q4",
@@ -1074,12 +1074,12 @@
           "outcomeCode": "G4-SOC-U9-LO1",
           "prompt": "Residents of a ward in Kakamega notice that garbage is piling up near the local county market. Which two County Government offices are most directly responsible for addressing and overseeing this local service?",
           "options": [
-            "The ward MCA and the County Executive (Governor and Environment CEC member)",
-            "The County Commissioner and the Assistant Chief",
-            "The Speaker of the National Assembly and the Inspector General of Police",
-            "The Huduma Centre clerk and the school headteacher"
+            "The ward MCA and the County Environment CEC member",
+            "The County Commissioner and the local Assistant Chief",
+            "The National Assembly Speaker and the Police Inspector General",
+            "The Huduma Centre clerk and the primary school headteacher"
           ],
-          "correctAnswer": "The ward MCA and the County Executive (Governor and Environment CEC member)",
+          "correctAnswer": "The ward MCA and the County Environment CEC member",
           "explanation": "Market sanitation and refuse collection are County Government services: the ward MCA raises residents' concerns while the County Executive manages waste collection.",
           "commonMisconception": "Assuming National Government administrative officers like Chiefs or Huduma Centres run county market services."
         },
@@ -1091,12 +1091,12 @@
           "outcomeCode": "G4-SOC-U9-LO1",
           "prompt": "Why does Kenya's Constitution separate the County Assembly (MCAs and Speaker) from the County Executive (Governor and CEC members)?",
           "options": [
-            "So the County Assembly can make county laws, approve budgets, and check how the County Executive spends public money.",
-            "So the Governor can appoint all MCAs without holding any ward elections.",
-            "So that counties no longer have to follow the Constitution of Kenya 2010.",
-            "So that Chiefs and County Commissioners can chair County Assembly sittings."
+            "So that county governments no longer have to follow Kenya's 2010 Constitution.",
+            "So the Governor can appoint every ward MCA without holding county elections.",
+            "So the County Assembly makes county laws, approves budgets, and checks spending.",
+            "So that National Chiefs and Commissioners can chair County Assembly sittings."
           ],
-          "correctAnswer": "So the County Assembly can make county laws, approve budgets, and check how the County Executive spends public money.",
+          "correctAnswer": "So the County Assembly makes county laws, approves budgets, and checks spending.",
           "explanation": "Separating the two arms provides checks and balances: the Executive runs services while the Assembly passes laws, approves budgets, and exercises oversight.",
           "commonMisconception": "Thinking the Governor controls the County Assembly or appoints elected MCAs."
         },
@@ -1125,12 +1125,12 @@
           "outcomeCode": "G4-SOC-U9-LO1",
           "prompt": "Machakos County invites residents to a public participation baraza before passing its annual county budget. How does attending this meeting reflect good citizenship and democratic county governance?",
           "options": [
-            "Citizens share priority community needs—such as water boreholes or ECDE classrooms—so MCAs and the County Executive allocate funds fairly and transparently.",
-            "Citizens go there only to apply for passports and national identity cards from the Huduma Centre.",
-            "The baraza allows the Speaker to replace the elected Governor without an election.",
-            "Public participation replaces the need for the County Assembly to vote on the budget."
+            "Citizens attend barazas mainly to apply for passports and ID cards from the Huduma Centre.",
+            "Citizens share priority needs so MCAs and the Executive allocate county funds fairly.",
+            "The public baraza allows the Assembly Speaker to replace an elected Governor without voting.",
+            "Public participation replaces the legal duty of the County Assembly to debate and pass budgets."
           ],
-          "correctAnswer": "Citizens share priority community needs—such as water boreholes or ECDE classrooms—so MCAs and the County Executive allocate funds fairly and transparently.",
+          "correctAnswer": "Citizens share priority needs so MCAs and the Executive allocate county funds fairly.",
           "explanation": "Public participation ensures county leaders listen to local needs, strengthening accountability and service delivery.",
           "commonMisconception": "Confusing county budget barazas with Huduma Centre civil registration or thinking barazas replace County Assembly oversight."
         }

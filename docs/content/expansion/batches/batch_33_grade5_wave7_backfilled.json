@@ -76,8 +76,8 @@
           "outcomeCode": "G5-MATH-U6-LO1",
           "prompt": "In the decimal number 14.386, what is the place value of the digit 3?",
           "options": [
-            "Tenths",
             "Hundredths",
+            "Tenths",
             "Thousandths",
             "Tens"
           ],
@@ -93,10 +93,10 @@
           "outcomeCode": "G5-MATH-U6-LO1",
           "prompt": "Calculate the sum: 4.35 + 2.45.",
           "options": [
-            "6.8",
             "6.7",
             "6.85",
-            "7.8"
+            "7.8",
+            "6.8"
           ],
           "correctAnswer": "6.8",
           "explanation": "Aligning the decimal points gives 4.35 + 2.45 = 6.80, which simplifies to 6.8.",
@@ -189,9 +189,9 @@
           "outcomeCode": "G5-MATH-U6-LO1",
           "prompt": "A Grade 5 environmental club in Kericho plants 200 seedlings on their school compound. If 30% of the seedlings are cypress trees, how many cypress trees did they plant?",
           "options": [
-            "60 trees",
             "30 trees",
             "140 trees",
+            "60 trees",
             "600 trees"
           ],
           "correctAnswer": "60 trees",
@@ -206,8 +206,8 @@
           "outcomeCode": "G5-MATH-U6-LO1",
           "prompt": "A sack in a Bungoma kitchen store originally contains 15.4 kg of beans. After a family cooks 6.85 kg during the month, how many kilograms of beans remain?",
           "options": [
-            "8.55 kg",
             "9.45 kg",
+            "8.55 kg",
             "8.65 kg",
             "9.55 kg"
           ],
@@ -302,10 +302,10 @@
           "outcomeCode": "G5-ENG-U6-LO1",
           "prompt": "Which conjunction best completes the sentence to show reason? 'The school solar panel generates clean electricity ____ the roof receives strong sunlight.'",
           "options": [
-            "because",
             "therefore",
             "although",
-            "unless"
+            "unless",
+            "because"
           ],
           "correctAnswer": "because",
           "explanation": "'Because' introduces the reason (strong sunlight on the roof) that explains why the solar panel generates electricity.",
@@ -319,9 +319,9 @@
           "outcomeCode": "G5-ENG-U6-LO1",
           "prompt": "Choose the best conjunction of result to complete the sentence: 'Otieno forgot to plug in the laptop charger, ____ the battery ran empty during the coding lesson.'",
           "options": [
-            "so",
             "since",
             "although",
+            "so",
             "unless"
           ],
           "correctAnswer": "so",
@@ -415,8 +415,8 @@
           "outcomeCode": "G5-ENG-U6-LO1",
           "prompt": "Read the note: 'A digital thermometer will not turn on ____ you insert fresh batteries.' Which conditional conjunction completes the rule accurately?",
           "options": [
-            "unless",
             "therefore",
+            "unless",
             "because",
             "although"
           ],
@@ -432,9 +432,9 @@
           "outcomeCode": "G5-ENG-U6-LO1",
           "prompt": "Identify the sentence that uses a conjunction of reason AND correct punctuation.",
           "options": [
-            "As the coding club tested the solar irrigation pump carefully, the sensor triggered on time.",
             "As the coding club tested the solar irrigation pump carefully so the sensor triggered on time.",
             "The coding club tested the solar irrigation pump carefully because, the sensor triggered on time.",
+            "As the coding club tested the solar irrigation pump carefully, the sensor triggered on time.",
             "Therefore the coding club tested the solar irrigation pump carefully, the sensor triggered on time."
           ],
           "correctAnswer": "As the coding club tested the solar irrigation pump carefully, the sensor triggered on time.",
@@ -449,10 +449,10 @@
           "outcomeCode": "G5-ENG-U6-LO1",
           "prompt": "During a Grade 5 science fair in Kisumu, Mwende explains how her water-filter alert works: 'The green LED lights up when clean water fills the bottle; ____, the buzzer stays silent until the filter gets blocked.' Which word best completes her explanation of the second result?",
           "options": [
-            "therefore",
             "because",
-            "unless",
-            "since"
+            "meanwhile",
+            "since",
+            "therefore"
           ],
           "correctAnswer": "therefore",
           "explanation": "The buzzer remaining silent is a consequence of clean water filling the bottle normally, so 'therefore' connects the two clauses smoothly.",
@@ -528,9 +528,9 @@
           "outcomeCode": "G5-SCI-U7-LO1",
           "prompt": "Which of the following is a natural source of light energy?",
           "options": [
-            "The Sun",
             "An LED torch",
             "The Moon",
+            "The Sun",
             "A plane mirror"
           ],
           "correctAnswer": "The Sun",
@@ -546,7 +546,7 @@
           "prompt": "Which material is classified as translucent because it lets only some scattered light pass through?",
           "options": [
             "Frosted bathroom glass",
-            "Clear window glass",
+            "Polished bathroom mirror",
             "Corrugated iron sheet",
             "Wooden classroom door"
           ],
@@ -624,8 +624,8 @@
           "outcomeCode": "G5-SCI-U7-LO1",
           "prompt": "During a shadow experiment, Atieno holds a wooden puppet 15 cm from a wall and shines a torch from 60 cm away. What happens to the puppet's shadow on the wall if she moves the puppet closer to the torch?",
           "options": [
-            "The shadow becomes larger",
             "The shadow becomes smaller",
+            "The shadow becomes larger",
             "The shadow disappears completely",
             "The shadow turns into a rainbow"
           ],
@@ -641,12 +641,12 @@
           "outcomeCode": "G5-SCI-U7-LO1",
           "prompt": "Why do drivers see a clear reflected image of traffic behind them in a clean side mirror, whereas a rough mud-walled house does not show an image?",
           "options": [
-            "A smooth mirror causes regular reflection in parallel directions, while a rough wall scatters light in many directions",
             "A mirror absorbs all light rays, while mud walls emit their own light",
             "Light travels in curved loops off a mirror but in straight lines off mud",
-            "Mud walls are transparent and let every light ray pass straight through"
+            "Mud walls are transparent and let every light ray pass straight through",
+            "A smooth mirror reflects light evenly; a rough wall scatters rays."
           ],
-          "correctAnswer": "A smooth mirror causes regular reflection in parallel directions, while a rough wall scatters light in many directions",
+          "correctAnswer": "A smooth mirror reflects light evenly; a rough wall scatters rays.",
           "explanation": "Smooth shiny surfaces produce regular (specular) reflection that preserves images, whereas rough surfaces scatter light randomly (diffuse reflection).",
           "commonMisconception": "Thinking rough surfaces do not reflect any light at all, when they actually reflect light diffusely."
         },
@@ -675,12 +675,12 @@
           "outcomeCode": "G5-SCI-U7-LO1",
           "prompt": "At 12:30 p.m. on a sunny day in Machakos, a school flagpole casts a very short shadow directly around its base, whereas at 4:30 p.m. it casts a long shadow eastward. What explains this change?",
           "options": [
-            "The angle of the Sun changes across the sky, altering the straight-line path of rays blocked by the pole",
             "The flagpole shrinks at noon and stretches taller in the late afternoon",
             "The flagpole turns translucent at midday so sunlight passes through it",
+            "The Sun's angle changes across the sky, altering shadow length.",
             "Light rays bend sideways in the afternoon heat"
           ],
-          "correctAnswer": "The angle of the Sun changes across the sky, altering the straight-line path of rays blocked by the pole",
+          "correctAnswer": "The Sun's angle changes across the sky, altering shadow length.",
           "explanation": "At midday the Sun is high overhead so straight rays strike near the pole's base, producing a short shadow; late in the afternoon low-angle rays create a long shadow.",
           "commonMisconception": "Believing shadows change length because the object's size or light's speed changes during the day."
         }
@@ -754,12 +754,12 @@
           "outcomeCode": "G5-AGRI-U6-LO1",
           "prompt": "Which observable sign suggests that a chicken in a school coop may be unwell?",
           "options": [
-            "Ruffled feathers, drooping wings, and huddling alone in a corner",
             "Bright open eyes and active scratching in dry litter",
             "Eating grain eagerly and drinking clean water",
-            "Smooth, glossy feathers and steady movement"
+            "Smooth, glossy feathers and steady movement",
+            "Ruffled feathers, drooping wings, and sitting alone"
           ],
-          "correctAnswer": "Ruffled feathers, drooping wings, and huddling alone in a corner",
+          "correctAnswer": "Ruffled feathers, drooping wings, and sitting alone",
           "explanation": "Huddling quietly with ruffled feathers and drooping wings are classic early symptoms of ill health in poultry.",
           "commonMisconception": "Assuming a quiet bird sitting still in a corner is simply resting rather than showing signs of illness."
         },
@@ -771,10 +771,10 @@
           "outcomeCode": "G5-AGRI-U6-LO1",
           "prompt": "Which of the following is an internal parasite (endoparasite) of poultry and rabbits?",
           "options": [
-            "Roundworm",
             "Flea",
+            "Roundworm",
             "Mite",
-            "Louse"
+            "Feather mite"
           ],
           "correctAnswer": "Roundworm",
           "explanation": "Roundworms live inside the animal's digestive system, whereas fleas, mites, and lice live on the outer skin, fur, or feathers.",
@@ -850,12 +850,12 @@
           "outcomeCode": "G5-AGRI-U6-LO1",
           "prompt": "A Grade 5 4-K club notices damp, smelly sawdust on the floor of their brooder and several chicks developing watery diarrhoea. Which corrective action addresses the root hygiene problem first?",
           "options": [
-            "Remove the damp litter, disinfect the floor, replace with dry bedding, and wash drinkers",
             "Throw more grain on top of the wet sawdust to cover the smell",
             "Close every ventilation window tightly so no fresh air enters",
-            "Move healthy chicks from another coop into the damp brooder"
+            "Move healthy chicks from another coop into the damp brooder",
+            "Remove wet litter, disinfect the floor, and add dry bedding."
           ],
-          "correctAnswer": "Remove the damp litter, disinfect the floor, replace with dry bedding, and wash drinkers",
+          "correctAnswer": "Remove wet litter, disinfect the floor, and add dry bedding.",
           "explanation": "Wet, contaminated bedding harbours coccidia and bacteria; removing it, disinfecting, and keeping drinkers clean restores a healthy environment.",
           "commonMisconception": "Adding fresh bedding on top of wet litter without cleaning out the contaminated base."
         },
@@ -867,12 +867,12 @@
           "outcomeCode": "G5-AGRI-U6-LO1",
           "prompt": "Why is throwing a dead chicken into a nearby bush or seasonal stream dangerous for the whole community?",
           "options": [
-            "Scavengers and flowing water spread infectious germs to neighbouring farms and water supplies",
             "The feathers block sunlight from reaching nearby crops",
+            "Scavengers and water spread germs to nearby farms and streams.",
             "Dead birds turn into internal parasites that fly into rabbit hutches",
             "Burying or burning takes longer than throwing carcasses into bushes"
           ],
-          "correctAnswer": "Scavengers and flowing water spread infectious germs to neighbouring farms and water supplies",
+          "correctAnswer": "Scavengers and water spread germs to nearby farms and streams.",
           "explanation": "Improper carcass disposal lets dogs, wild birds, and rainwater carry pathogens across farms; deep burial or incineration keeps the area safe.",
           "commonMisconception": "Believing a single dead bird left outside the fence no longer poses a risk to the flock."
         },
@@ -884,12 +884,12 @@
           "outcomeCode": "G5-AGRI-U6-LO1",
           "prompt": "A rabbit farmer in Meru notices one rabbit losing weight rapidly despite eating well, while its belly looks swollen. A vet recommends deworming and raising the water bowl off the floor. Why?",
           "options": [
-            "Internal worms steal digested nutrients and spread through droppings contaminating floor-level water",
+            "Worms steal nutrients and spread in dirty floor water.",
             "Raising the water bowl makes the rabbit grow longer ears",
             "Internal worms jump from the ceiling into the water bowl",
             "Deworming removes external fleas from the rabbit's fur"
           ],
-          "correctAnswer": "Internal worms steal digested nutrients and spread through droppings contaminating floor-level water",
+          "correctAnswer": "Worms steal nutrients and spread in dirty floor water.",
           "explanation": "Worms absorb nutrients in the gut and shed eggs in droppings; elevating waterers prevents faecal contamination and reinfection.",
           "commonMisconception": "Thinking weight loss despite good appetite must only be caused by too little feed rather than internal parasites."
         },
@@ -901,12 +901,12 @@
           "outcomeCode": "G5-AGRI-U6-LO1",
           "prompt": "Wambua visits a neighbour's poultry farm where birds are coughing, then returns straight to his own chicken house wearing the same muddy gumboots. Two days later, his hens begin coughing too. Which biosecurity breakdown caused this?",
           "options": [
-            "Failure to disinfect or change footwear before entering his own poultry pen",
             "Giving the hens clean borehole water instead of rainwater",
             "Providing a dry sand-and-ash dust bath inside the coop",
+            "Not disinfecting or changing muddy gumboots between coops",
             "Collecting eggs twice a day instead of once a week"
           ],
-          "correctAnswer": "Failure to disinfect or change footwear before entering his own poultry pen",
+          "correctAnswer": "Not disinfecting or changing muddy gumboots between coops",
           "explanation": "Mud and manure on boots carry respiratory viruses and bacteria between farms; footbaths with disinfectant and dedicated boots block transmission.",
           "commonMisconception": "Assuming infectious poultry diseases only spread through direct bird-to-bird contact and not on boots or clothing."
         }
@@ -997,12 +997,12 @@
           "outcomeCode": "G5-SOC-U6-LO1",
           "prompt": "What is the main difference between subsistence farming and commercial cash-crop farming?",
           "options": [
-            "Subsistence farming grows food mainly for family use, while commercial farming grows crops mainly for sale",
             "Subsistence farming uses aeroplanes, while commercial farming uses only hand hoes",
             "Subsistence farming takes place only under irrigation, while commercial farming never uses water",
-            "Commercial farming grows only maize, while subsistence farming grows only tea"
+            "Commercial farming grows only maize, while subsistence farming grows only tea",
+            "Subsistence grows food for home use; commercial grows crops for sale."
           ],
-          "correctAnswer": "Subsistence farming grows food mainly for family use, while commercial farming grows crops mainly for sale",
+          "correctAnswer": "Subsistence grows food for home use; commercial grows crops for sale.",
           "explanation": "Subsistence crops feed the household directly, whereas cash crops such as tea, coffee, and cut flowers are sold for income.",
           "commonMisconception": "Assuming cash crops cannot be grown by smallholder family farmers."
         },
@@ -1076,12 +1076,12 @@
           "outcomeCode": "G5-SOC-U6-LO1",
           "prompt": "Farmers in a semi-arid part of Baringo County experience failed maize harvests whenever seasonal rains arrive late. Which farming strategy best stabilizes their harvest?",
           "options": [
-            "Channel river water through an irrigation scheme like Perkerra and plant drought-tolerant varieties",
             "Switch to planting high-altitude tea bushes on dry sandy soil",
+            "Use Perkerra-style irrigation and drought-tolerant crops.",
             "Stop weeding the fields so dust covers the maize roots",
             "Wait until floods cover the entire county before sowing"
           ],
-          "correctAnswer": "Channel river water through an irrigation scheme like Perkerra and plant drought-tolerant varieties",
+          "correctAnswer": "Use Perkerra-style irrigation and drought-tolerant crops.",
           "explanation": "Controlled irrigation and drought-tolerant crops overcome erratic rainfall in semi-arid areas like Perkerra in Baringo.",
           "commonMisconception": "Recommending highland crops like tea for semi-arid lowlands."
         },
@@ -1093,12 +1093,12 @@
           "outcomeCode": "G5-SOC-U6-LO1",
           "prompt": "Why do smallholder coffee and tea farmers in Kenya form cooperative societies and SACCOs instead of selling individually at farm gates?",
           "options": [
-            "Cooperatives pool harvests, process crops for better quality, bargain for fairer prices, and offer affordable farm credit",
             "Cooperatives replace all soil nutrients so farmers never need compost or manure",
             "Cooperatives prevent rainfall from reaching the bushes during harvest",
+            "They pool harvests, bargain for fair prices, and give farm credit.",
             "Cooperatives force farmers to stop growing food crops for their families"
           ],
-          "correctAnswer": "Cooperatives pool harvests, process crops for better quality, bargain for fairer prices, and offer affordable farm credit",
+          "correctAnswer": "They pool harvests, bargain for fair prices, and give farm credit.",
           "explanation": "Agricultural cooperatives strengthen farmers' bargaining power, fund shared processing factories, and provide input loans.",
           "commonMisconception": "Thinking cooperatives only collect membership fees without improving processing, credit, or market prices."
         },
@@ -1110,12 +1110,12 @@
           "outcomeCode": "G5-SOC-U6-LO1",
           "prompt": "During a bumper tomato harvest in Kirinyaga, prices drop sharply and ripe tomatoes rot before reaching distant towns. Which value-addition solution directly solves this problem?",
           "options": [
-            "Process surplus tomatoes into tomato paste or solar-dried tomatoes for longer storage and higher profit",
+            "Make tomato paste or solar-dried tomatoes for longer storage.",
             "Leave the ripe tomatoes unpicked on the vines until the next rainy season",
             "Dump surplus tomatoes into nearby irrigation canals to clear the market",
             "Plant even more tomatoes on every acre without any storage plan"
           ],
-          "correctAnswer": "Process surplus tomatoes into tomato paste or solar-dried tomatoes for longer storage and higher profit",
+          "correctAnswer": "Make tomato paste or solar-dried tomatoes for longer storage.",
           "explanation": "Value addition extends shelf life, cuts post-harvest losses, and fetches better prices than raw perishable produce during gluts.",
           "commonMisconception": "Believing farmers can only sell crops fresh and raw immediately after harvest."
         },
@@ -1127,8 +1127,8 @@
           "outcomeCode": "G5-SOC-U6-LO1",
           "prompt": "An investor plans to build a modern flower-export greenhouse farm near a reliable freshwater lake with cool nights, sunny days, and fast highway access to Jomo Kenyatta International Airport. Which Kenyan location best fits this scenario?",
           "options": [
-            "Naivasha in Nakuru County",
             "Wajir town in Wajir County",
+            "Naivasha in Nakuru County",
             "Lodwar in Turkana County",
             "Lamu Island in Lamu County"
           ],

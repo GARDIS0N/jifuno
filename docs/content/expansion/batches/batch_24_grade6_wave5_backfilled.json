@@ -74,9 +74,9 @@
           "outcomeCode": "G6-MATH-U5-LO1",
           "prompt": "A circular lid has a radius of 7 cm. What is its diameter?",
           "options": [
-            "14 cm",
-            "3.5 cm",
             "21 cm",
+            "3.5 cm",
+            "14 cm",
             "44 cm"
           ],
           "correctAnswer": "14 cm",
@@ -170,10 +170,10 @@
           "outcomeCode": "G6-MATH-U5-LO2",
           "prompt": "A circular flowerbed in Uhuru Park has a diameter of 42 m. What length of edging stones is needed to go completely around it once? (Take π = 22/7)",
           "options": [
-            "132 m",
+            "1,386 m",
             "66 m",
             "264 m",
-            "1,386 m"
+            "132 m"
           ],
           "correctAnswer": "132 m",
           "explanation": "The edging goes around the circumference: C = π × d = (22/7) × 42 = 22 × 6 = 132 m.",
@@ -187,8 +187,8 @@
           "outcomeCode": "G6-MATH-U5-LO1",
           "prompt": "A square seedling nursery in Kericho measures 28 m along one side. How much fencing wire is required to enclose all four sides once?",
           "options": [
-            "112 m",
             "56 m",
+            "112 m",
             "84 m",
             "784 m"
           ],
@@ -204,9 +204,9 @@
           "outcomeCode": "G6-MATH-U5-LO3",
           "prompt": "A bicycle wheel has a diameter of 70 cm. How many metres does the bicycle travel when the wheel makes 10 complete revolutions? (Take π = 22/7)",
           "options": [
-            "22 m",
-            "220 m",
             "2,200 m",
+            "220 m",
+            "22 m",
             "44 m"
           ],
           "correctAnswer": "22 m",
@@ -299,8 +299,8 @@
           "outcomeCode": "G6-ENG-U4-LO1",
           "prompt": "Which word refers to responsible travel to natural areas that conserves wildlife and benefits local communities?",
           "options": [
-            "Ecotourism",
             "Poaching",
+            "Ecotourism",
             "Deforestation",
             "Urbanisation"
           ],
@@ -316,10 +316,10 @@
           "outcomeCode": "G6-ENG-U4-LO2",
           "prompt": "Which sentence places the adjectives in the correct standard English order?",
           "options": [
-            "We photographed a graceful young spotted Kenyan leopard.",
+            "We photographed a young Kenyan graceful spotted leopard.",
             "We photographed a Kenyan spotted young graceful leopard.",
             "We photographed a spotted graceful Kenyan young leopard.",
-            "We photographed a young Kenyan graceful spotted leopard."
+            "We photographed a graceful young spotted Kenyan leopard."
           ],
           "correctAnswer": "We photographed a graceful young spotted Kenyan leopard.",
           "explanation": "Following OSASCOMP: 'graceful' (Opinion) comes before 'young' (Age), 'spotted' (Shape/Pattern), and 'Kenyan' (Origin).",
@@ -331,13 +331,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-ENG-U4-LO2",
-          "prompt": "True or False: In the standard order of adjectives, an Opinion adjective (such as 'magnificent') comes before a Colour adjective (such as 'golden').",
+          "prompt": "True or False: In the standard OSASCOMP order of adjectives, a Colour adjective (such as 'golden') comes before an Opinion adjective (such as 'magnificent').",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Opinion is the first category in OSASCOMP, so 'magnificent golden lion' is the natural order.",
+          "correctAnswer": "False",
+          "explanation": "False. Opinion is the first category in OSASCOMP, so Opinion comes before Colour—for example, 'magnificent golden lion'.",
           "commonMisconception": "Thinking colour comes first because it is visually obvious."
         },
         {
@@ -412,9 +412,9 @@
           "outcomeCode": "G6-ENG-U4-LO2",
           "prompt": "Which sentence uses BOTH a superlative adjective and correct OSASCOMP adjective order?",
           "options": [
-            "Amboseli offers the clearest view of huge ancient snow-capped mountains in Kenya.",
-            "Amboseli offers the clearer view of snow-capped huge ancient mountains in Kenya.",
             "Amboseli offers the most clearest view of ancient huge mountains in Kenya.",
+            "Amboseli offers the clearer view of snow-capped huge ancient mountains in Kenya.",
+            "Amboseli offers the clearest view of huge ancient snow-capped mountains in Kenya.",
             "Amboseli offers the clearest view of Kenyan huge old wooden lodges."
           ],
           "correctAnswer": "Amboseli offers the clearest view of huge ancient snow-capped mountains in Kenya.",
@@ -429,8 +429,8 @@
           "outcomeCode": "G6-ENG-U4-LO2",
           "prompt": "Edit this flawed brochure line so every adjective follows standard English order: 'Visitors rode in a metal green sturdy Kenyan safari jeep.'",
           "options": [
-            "Visitors rode in a sturdy green Kenyan metal safari jeep.",
             "Visitors rode in a Kenyan sturdy green metal safari jeep.",
+            "Visitors rode in a sturdy green Kenyan metal safari jeep.",
             "Visitors rode in a green sturdy metal Kenyan safari jeep.",
             "Visitors rode in a metal sturdy Kenyan green safari jeep."
           ],
@@ -446,10 +446,10 @@
           "outcomeCode": "G6-ENG-U4-LO1",
           "prompt": "During a Wildlife Club debate in Tsavo, learners discuss why local residents should protect lions even when livestock is nearby. Which argument best reflects sustainable conservation?",
           "options": [
-            "Building predator-proof bomas and sharing ecotourism revenue protects both livestock and wildlife.",
+            "Allowing hunters to clear predators guarantees higher crop yields every season.",
             "Removing all trees from the park boundary ensures lions have nowhere to hide.",
             "Stopping tourists from visiting national parks completely saves water for farming.",
-            "Allowing hunters to clear predators guarantees higher crop yields every season."
+            "Building predator-proof bomas and sharing ecotourism revenue protects both livestock and wildlife."
           ],
           "correctAnswer": "Building predator-proof bomas and sharing ecotourism revenue protects both livestock and wildlife.",
           "explanation": "Predator-proof enclosures reduce livestock loss while ecotourism revenue encourages communities to conserve wildlife.",
@@ -523,10 +523,10 @@
           "outcomeCode": "G6-KISW-U4-LO1",
           "prompt": "Neno lipi la Kiswahili linataja wawindaji haramu wanaoua wanyamapori kama ndovu na vifaru kwa siri?",
           "options": [
-            "Majangili",
+            "Wahisani",
             "Waongoza watalii",
             "Wakufunzi",
-            "Wahisani"
+            "Majangili"
           ],
           "correctAnswer": "Majangili",
           "explanation": "Majangili ni wahalifu wanaowinda na kuua wanyamapori kinyume cha sheria ili kuuza pembe au ngozi.",
@@ -540,8 +540,8 @@
           "outcomeCode": "G6-KISW-U4-LO2",
           "prompt": "Sentensi ipi iko katika hali timilifu (-me-)?",
           "options": [
-            "Askari wa wanyamapori wameweka uzio mpya mbugani.",
             "Askari wa wanyamapori wanaweka uzio mpya mbugani.",
+            "Askari wa wanyamapori wameweka uzio mpya mbugani.",
             "Askari wa wanyamapori waliweka uzio mpya mbugani.",
             "Askari wa wanyamapori wataweka uzio mpya mbugani."
           ],
@@ -619,9 +619,9 @@
           "outcomeCode": "G6-KISW-U4-LO2",
           "prompt": "Geuza sentensi hii kuwa katika wakati ujao (-ta-): 'Familia yetu ilitembelea Hifadhi ya Amboseli mwezi uliopita.'",
           "options": [
-            "Familia yetu itatembelea Hifadhi ya Amboseli mwezi ujao.",
-            "Familia yetu inatembelea Hifadhi ya Amboseli mwezi ujao.",
             "Familia yetu imetembelea Hifadhi ya Amboseli mwezi ujao.",
+            "Familia yetu inatembelea Hifadhi ya Amboseli mwezi ujao.",
+            "Familia yetu itatembelea Hifadhi ya Amboseli mwezi ujao.",
             "Familia yetu haitembelei Hifadhi ya Amboseli mwezi ujao."
           ],
           "correctAnswer": "Familia yetu itatembelea Hifadhi ya Amboseli mwezi ujao.",
@@ -653,12 +653,12 @@
           "outcomeCode": "G6-KISW-U4-LO1",
           "prompt": "Soma kifungu hiki: 'Wananchi wa Narok wanapohifadhi misitu iliyo kando ya Mto Mara, maji ya kunywa hayakauki na nyumbu hupata malisho.' Kwa nini utalii wa ndani unategemea uhifadhi huu?",
           "options": [
-            "Kwa sababu kuhifadhi vyanzo vya maji na malisho hudumisha idadi ya wanyamapori wanaovutia watalii.",
-            "Kwa sababu kukata miti kando ya mto huongeza kasi ya magari ya wageni.",
-            "Kwa sababu nyumbu huishi majini pekee bila kuhitaji nyasi.",
-            "Kwa sababu watalii wa ndani hutembelea tu miji mikubwa isiyo na mito."
+            "Kukata miti kando ya mto huongeza barabara za magari ya watalii mbugani.",
+            "Uhifadhi wa maji na malisho hudumisha wanyamapori wanaovutia watalii.",
+            "Watalii wa ndani hutembelea tu miji mikubwa isiyo na mito wala misitu.",
+            "Nyumbu huishi majini mwaka mzima bila kuhitaji nyasi za mbuga za wazi."
           ],
-          "correctAnswer": "Kwa sababu kuhifadhi vyanzo vya maji na malisho hudumisha idadi ya wanyamapori wanaovutia watalii.",
+          "correctAnswer": "Uhifadhi wa maji na malisho hudumisha wanyamapori wanaovutia watalii.",
           "explanation": "Kifungu kinaonyesha uhusiano wa moja kwa moja kati ya utunzaji wa misitu, upatikanaji wa maji na malisho, na ustawi wa wanyamapori.",
           "commonMisconception": "Kudhani mazingira ya misitu na mito hayahusiani na uhai wa wanyamapori mbugani."
         },
@@ -670,12 +670,12 @@
           "outcomeCode": "G6-KISW-U4-LO1",
           "prompt": "Klabu ya Utalii shuleni imepanga safari ya kwenda Tsavo Mashariki wiki ijayo. Ni kauli ipi ya Kiswahili sanifu inayoeleza mpango huo na faida yake kwa taifa?",
           "options": [
-            "Tutatembelea Tsavo wiki ijayo ili tuelewe uhifadhi na kuchangia mapato ya utalii wa ndani.",
-            "Tulitembelea Tsavo wiki ijayo ili tupunguze idadi ya watalii wa kigeni nchini.",
-            "Tumetembelea Tsavo wiki ijayo ili tuchukue mawe ya hifadhi kama ukumbusho.",
-            "Tunatembelea Tsavo jana ili tuwafukuze askari wa wanyamapori mbugani."
+            "Tutatembelea Tsavo wiki ijayo ili tuelewe uhifadhi na utalii wa ndani.",
+            "Tulitembelea Tsavo wiki ijayo ili tupunguze idadi ya watalii wa kigeni.",
+            "Tumetembelea Tsavo wiki ijayo ili tukusanye mawe ya hifadhi kama zawadi.",
+            "Tunatembelea Tsavo jana asubuhi ili tushiriki shughuli za ulinzi mbugani."
           ],
-          "correctAnswer": "Tutatembelea Tsavo wiki ijayo ili tuelewe uhifadhi na kuchangia mapato ya utalii wa ndani.",
+          "correctAnswer": "Tutatembelea Tsavo wiki ijayo ili tuelewe uhifadhi na utalii wa ndani.",
           "explanation": "'Wiki ijayo' inalingana na wakati ujao ('tutatembelea'), na sababu ya safari inaunga mkono uhifadhi na utalii wa ndani.",
           "commonMisconception": "Kutumia wakati uliopita ('tulitembelea') au hali timilifu ('tumetembelea') pamoja na kielezi cha wakati ujao ('wiki ijayo')."
         }
@@ -764,9 +764,9 @@
           "outcomeCode": "G6-SCI-U5-LO1",
           "prompt": "A child has bleeding gums and bruises that take a long time to heal. Which vitamin is missing from their meals?",
           "options": [
-            "Vitamin C",
-            "Vitamin D",
             "Vitamin K",
+            "Vitamin D",
+            "Vitamin C",
             "Vitamin A"
           ],
           "correctAnswer": "Vitamin C",
@@ -779,13 +779,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SCI-U5-LO2",
-          "prompt": "True or False: Keeping cooked food tightly covered protects it from houseflies that carry germs causing cholera and typhoid.",
+          "prompt": "True or False: Houseflies are harmless as long as you wave them away right before eating uncovered cooked food.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Houseflies pick up bacteria from waste and transfer them to uncovered food; covering food blocks contamination.",
+          "correctAnswer": "False",
+          "explanation": "False. Houseflies transfer disease-causing germs onto uncovered food as soon as they land, which can cause cholera and typhoid.",
           "commonMisconception": "Thinking flies are harmless as long as they are chased away before eating."
         },
         {
@@ -843,8 +843,8 @@
           "outcomeCode": "G6-SCI-U5-LO2",
           "prompt": "How does sun-drying omena (small fish) in Homa Bay preserve the fish for several weeks without a fridge?",
           "options": [
-            "It removes moisture so bacteria and mould cannot grow and spoil the fish.",
             "It adds extra protein and carbohydrates into the fish while in the sun.",
+            "It removes moisture so bacteria and mould cannot grow and spoil the fish.",
             "It freezes the fish cells so they stay cold even in hot weather.",
             "It turns the fish bones into salt that kills all insects in the store."
           ],
@@ -860,12 +860,12 @@
           "outcomeCode": "G6-SCI-U5-LO1",
           "prompt": "A health worker examines two toddlers: Child A has a swollen belly, swollen feet, and thin brownish hair; Child B is extremely thin with visible ribs and a wrinkled face. Which diagnosis is correct?",
           "options": [
-            "Child A has Kwashiorkor from lacking protein; Child B has Marasmus from lacking overall energy and food.",
-            "Child A has Marasmus from lacking protein; Child B has Kwashiorkor from lacking iodine.",
-            "Child A has Rickets from lacking Vitamin D; Child B has Anaemia from lacking iron.",
-            "Both children suffer from Scurvy because neither eats citrus fruits."
+            "Both children have Scurvy caused by eating too few citrus fruits and greens.",
+            "Child A has Marasmus (lack of protein); Child B has Kwashiorkor (low iron).",
+            "Child A has Rickets (lack of Vitamin D); Child B has Anaemia (lack of iron).",
+            "Child A has Kwashiorkor (low protein); Child B has Marasmus (low energy)."
           ],
-          "correctAnswer": "Child A has Kwashiorkor from lacking protein; Child B has Marasmus from lacking overall energy and food.",
+          "correctAnswer": "Child A has Kwashiorkor (low protein); Child B has Marasmus (low energy).",
           "explanation": "Swelling (oedema) and hair changes point to protein-deficiency Kwashiorkor, whereas severe wasting with visible ribs points to Marasmus.",
           "commonMisconception": "Mixing up Kwashiorkor and Marasmus because both affect young children in food-insecure households."
         },
@@ -877,12 +877,12 @@
           "outcomeCode": "G6-SCI-U5-LO2",
           "prompt": "At a school kitchen, cooks wash raw sukumawiki with borehole water, chop it on a board just used for raw chicken, and serve it as an uncooked salad. What hygiene mistake poses the greatest risk?",
           "options": [
-            "Cross-contamination from using the same unwashed cutting board for raw chicken and uncooked vegetables.",
-            "Using borehole water instead of boiling the sukumawiki for three hours.",
-            "Serving green leafy vegetables with lunch instead of only at breakfast.",
-            "Chopping the sukumawiki leaves too finely before placing them in a bowl."
+            "Cross-contamination from using the raw chicken board for raw vegetables.",
+            "Using clean borehole water instead of boiling the sukumawiki for two hours.",
+            "Serving fresh green vegetables at lunch rather than during morning breakfast.",
+            "Chopping the sukumawiki leaves too finely before placing them into a clean bowl."
           ],
-          "correctAnswer": "Cross-contamination from using the same unwashed cutting board for raw chicken and uncooked vegetables.",
+          "correctAnswer": "Cross-contamination from using the raw chicken board for raw vegetables.",
           "explanation": "Raw poultry carries harmful bacteria that transfer onto raw salad vegetables when they share an unwashed cutting board.",
           "commonMisconception": "Assuming a wooden or plastic chopping board is safe as long as it looks dry."
         },
@@ -894,12 +894,12 @@
           "outcomeCode": "G6-SCI-U5-LO1",
           "prompt": "A community clinic in Turkana advises parents of a child diagnosed with both Anaemia and Scurvy. Which affordable local meal plan best helps the child recover from both conditions?",
           "options": [
-            "Beans and dark green vegetables (terere) for iron, paired with fresh guavas or oranges for Vitamin C.",
-            "Plain white ugali cooked with extra sugar and cooking oil only.",
-            "Boiled cassava served with black tea immediately after every meal.",
-            "Fried potatoes sprinkled with un-iodised rock salt and soda."
+            "Boiled cassava served with strong black tea immediately after every daily meal.",
+            "Plain white ugali cooked with extra sugar and vegetable oil for quick energy.",
+            "Beans and terere for iron, paired with fresh guavas or oranges for Vitamin C.",
+            "Fried Irish potatoes sprinkled with un-iodised rock salt and baking soda daily."
           ],
-          "correctAnswer": "Beans and dark green vegetables (terere) for iron, paired with fresh guavas or oranges for Vitamin C.",
+          "correctAnswer": "Beans and terere for iron, paired with fresh guavas or oranges for Vitamin C.",
           "explanation": "Dark green vegetables and beans supply iron to treat anaemia, while guavas or oranges provide Vitamin C to cure scurvy and help the body absorb iron.",
           "commonMisconception": "Thinking starchy foods alone cure micronutrient deficiencies, or not knowing Vitamin C boosts iron absorption."
         }
@@ -971,8 +971,8 @@
           "outcomeCode": "G6-SOC-U4-LO1",
           "prompt": "Which vegetation zone grows along salty, muddy tidal creeks on the Indian Ocean coast of Kenya and Tanzania?",
           "options": [
-            "Mangrove swamps",
             "Montane bamboo",
+            "Mangrove swamps",
             "Desert scrub",
             "Alpine moorland"
           ],
@@ -989,9 +989,9 @@
           "prompt": "Why do acacia and desert scrub plants in northern Kenya often have tiny leaves or sharp thorns?",
           "options": [
             "To reduce water loss by transpiration in hot, dry weather",
-            "To attract heavy snowstorms onto the plains",
-            "To help the tree float during coastal high tides",
-            "To absorb extra salt from ocean winds"
+            "To protect leaves from heavy frost and winter snowstorms",
+            "To help desert trees float during seasonal coastal flooding",
+            "To absorb extra salt directly from dry inland desert winds"
           ],
           "correctAnswer": "To reduce water loss by transpiration in hot, dry weather",
           "explanation": "Small leaves and thorns expose very little surface area to the sun, helping desert plants conserve scarce water.",
@@ -1003,13 +1003,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SOC-U4-LO1",
-          "prompt": "True or False: On high mountains like Mount Kenya and Mount Kilimanjaro, vegetation changes in distinct belts as altitude increases.",
+          "prompt": "True or False: The exact same rainforest trees grow unchanged from the base of Mount Kenya all the way up to its snowy peaks.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Rising altitude lowers temperature and changes rainfall, producing belts from montane forest to bamboo, moorland, and bare rock.",
+          "correctAnswer": "False",
+          "explanation": "False. On high mountains like Mount Kenya, rising altitude lowers temperature and changes rainfall, forming distinct belts from montane forest to bamboo, moorland, and bare rock.",
           "commonMisconception": "Assuming the same rainforest trees grow from the base of Mount Kenya all the way to its snowy peaks."
         },
         {
@@ -1067,12 +1067,12 @@
           "outcomeCode": "G6-SOC-U4-LO2",
           "prompt": "A river flowing from the Mau Forest drops to a trickle during the dry season after large areas of hillside trees are cleared for charcoal. Why did clearing trees reduce dry-season river flow?",
           "options": [
-            "Without tree roots and forest litter to soak up rain, rainwater rushes off quickly as floods instead of recharging groundwater springs.",
-            "Tree trunks directly pump underground ocean water up into highland streams.",
-            "Charcoal smoke freezes all clouds so rain never falls anywhere in Eastern Africa.",
-            "Tree leaves convert river pebbles into clean drinking water during droughts."
+            "Tree roots block river channels in wet seasons so water cannot flow toward the valley.",
+            "Tree trunks actively pump underground seawater upward into Kenyan highland streams daily.",
+            "Charcoal smoke cools rain clouds permanently so rain stops falling across East Africa.",
+            "Without forest roots and litter, rain rushes off as floods instead of feeding springs."
           ],
-          "correctAnswer": "Without tree roots and forest litter to soak up rain, rainwater rushes off quickly as floods instead of recharging groundwater springs.",
+          "correctAnswer": "Without forest roots and litter, rain rushes off as floods instead of feeding springs.",
           "explanation": "Intact forest soil acts like a sponge, absorbing rain and releasing it steadily into springs and rivers throughout the dry season.",
           "commonMisconception": "Thinking trees simply block rivers from flowing rather than helping soil store rainwater."
         },
@@ -1084,12 +1084,12 @@
           "outcomeCode": "G6-SOC-U4-LO1",
           "prompt": "Why do savannah grasslands in the Maasai Mara and Serengeti support larger herds of grazing herbivores (zebras, wildebeest, gazelles) than dense tropical rainforests?",
           "options": [
-            "Open sunlight reaches the ground to grow abundant nutritious grasses, whereas a dense rainforest canopy shades out ground grass.",
-            "Savannah grasslands receive more daily rainfall than any equatorial rainforest.",
-            "Tropical rainforests have zero insects or birds living in their tree canopies.",
-            "Zebras and wildebeest only drink salty water found in savannah rivers."
+            "Tropical rainforests lack mineral soil, so grass seeds never germinate anywhere there.",
+            "Savannah grasslands receive far more daily rainfall than equatorial rainforest zones.",
+            "Sunlight reaches the ground to grow grasses, whereas dense forests shade them out.",
+            "Grazing zebras and wildebeest require salty river water found only in open savannahs."
           ],
-          "correctAnswer": "Open sunlight reaches the ground to grow abundant nutritious grasses, whereas a dense rainforest canopy shades out ground grass.",
+          "correctAnswer": "Sunlight reaches the ground to grow grasses, whereas dense forests shade them out.",
           "explanation": "Scattered trees allow sunlight to fuel extensive grass growth for grazers, whereas dense rainforest canopies support tree-dwelling animals.",
           "commonMisconception": "Assuming denser trees automatically provide more food for ground-grazing mammals."
         },
@@ -1101,12 +1101,12 @@
           "outcomeCode": "G6-SOC-U4-LO2",
           "prompt": "Coastal fishermen notice fewer fish near Lamu after people clear mangrove trees for poles. How does clearing mangroves harm both fisheries and shorelines?",
           "options": [
-            "It destroys safe breeding nurseries for young fish and exposes the coast to strong ocean wave erosion.",
-            "It makes Indian Ocean water completely fresh and turns beaches into high mountains.",
-            "It causes desert cacti to overtake coral reefs within two weeks.",
-            "It stops wind from blowing across coastal islands during the monsoon."
+            "It turns salty Indian Ocean water completely fresh along the Lamu coastline.",
+            "It destroys young fish breeding nurseries and exposes shores to erosion.",
+            "It forces large deep-sea fish to swim onto dry sandy beaches at low tide.",
+            "It stops monsoon winds from blowing across Kenya coastal islands all year."
           ],
-          "correctAnswer": "It destroys safe breeding nurseries for young fish and exposes the coast to strong ocean wave erosion.",
+          "correctAnswer": "It destroys young fish breeding nurseries and exposes shores to erosion.",
           "explanation": "Mangrove root networks shelter juvenile fish and crabs from predators while buffering coastal soil against storm waves.",
           "commonMisconception": "Viewing mangrove creeks as useless swamps rather than vital marine nurseries and coastal shields."
         },
@@ -1118,12 +1118,12 @@
           "outcomeCode": "G6-SOC-U4-LO2",
           "prompt": "An Environmental Club near Mount Elgon wants to honour Prof. Wangari Maathai's Green Belt Movement legacy by reducing pressure on the natural forest. Which combination of actions is most effective?",
           "options": [
-            "Starting a community indigenous tree nursery, planting agroforestry woodlots on farms, and adopting fuel-saving jikos.",
-            "Clearing a buffer strip inside the national forest to sell timber for school uniforms.",
-            "Replacing all native highland bamboo with concrete parking bays for lorries.",
-            "Burning dry grassland around the forest weekly so no seedlings can sprout."
+            "Burning dry grass around the forest border weekly so wild animals stay far away.",
+            "Clearing a wide buffer inside the natural forest to sell timber for school funds.",
+            "Replacing native highland bamboo with fast-growing exotic eucalyptus near streams.",
+            "Starting an indigenous tree nursery, farm woodlots, and fuel-saving jikos."
           ],
-          "correctAnswer": "Starting a community indigenous tree nursery, planting agroforestry woodlots on farms, and adopting fuel-saving jikos.",
+          "correctAnswer": "Starting an indigenous tree nursery, farm woodlots, and fuel-saving jikos.",
           "explanation": "Tree nurseries restore degraded slopes, on-farm woodlots supply sustainable wood, and efficient stoves cut firewood demand.",
           "commonMisconception": "Thinking forest conservation only means putting up fences without addressing community firewood needs."
         }

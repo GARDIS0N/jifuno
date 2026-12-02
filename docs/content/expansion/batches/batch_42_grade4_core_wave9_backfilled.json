@@ -94,8 +94,8 @@
           "outcomeCode": "G4-MATH-U6-LO1",
           "prompt": "Which fraction below represents the exact same amount of a whole bar as 1/2?",
           "options": [
-            "2/4",
             "1/4",
+            "2/4",
             "3/4",
             "2/3"
           ],
@@ -173,9 +173,9 @@
           "outcomeCode": "G4-MATH-U6-LO1",
           "prompt": "Wanjiku folds a rectangular strip into 6 equal boxes and colours 4 of them, forming 4/6. What is 4/6 simplified to its lowest terms?",
           "options": [
-            "2/3",
             "1/3",
             "3/4",
+            "2/3",
             "2/6"
           ],
           "correctAnswer": "2/3",
@@ -190,10 +190,10 @@
           "outcomeCode": "G4-MATH-U6-LO1",
           "prompt": "Otieno reads 3/5 of his storybook in Kisumu, while Akinyi reads 4/10 of the same book. Who read the larger fraction? (Select the larger fraction.)",
           "options": [
-            "3/5",
             "4/10",
             "2/5",
-            "1/10"
+            "1/10",
+            "3/5"
           ],
           "correctAnswer": "3/5",
           "explanation": "Convert 3/5 to tenths: 3/5 = 6/10. Since 6/10 > 4/10, 3/5 is the larger fraction.",
@@ -224,8 +224,8 @@
           "outcomeCode": "G4-MATH-U6-LO1",
           "prompt": "On two equal-sized shamba plots in Meru, Mutua weeds 3/4 of Plot A while Halima weeds 5/8 of Plot B. Which fraction represents the greater weeded area?",
           "options": [
-            "3/4",
             "5/8",
+            "3/4",
             "1/4",
             "3/8"
           ],
@@ -304,9 +304,9 @@
           "outcomeCode": "G4-ENG-U8-LO1",
           "prompt": "Choose the correct present continuous verb form to complete the sentence: 'Wambui ______ the classroom floor with a broom right now.'",
           "options": [
-            "is sweeping",
             "are sweeping",
             "am sweeping",
+            "is sweeping",
             "sweeping"
           ],
           "correctAnswer": "is sweeping",
@@ -321,10 +321,10 @@
           "outcomeCode": "G4-ENG-U8-LO1",
           "prompt": "Select the correctly spelled '-ing' form of the verb 'dig' when used in: 'The scouts are ______ a compost pit behind the school garden.'",
           "options": [
-            "digging",
             "diging",
             "digeing",
-            "digs"
+            "digs",
+            "digging"
           ],
           "correctAnswer": "digging",
           "explanation": "In a short one-syllable verb ending in a single vowel + consonant ('dig'), double the final 'g' before adding '-ing' to make 'digging'.",
@@ -336,14 +336,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-ENG-U8-LO1",
-          "prompt": "True or False: The sentence 'We are planting mangoes trees today' uses the correct helping verb 'are' with the plural subject 'We'.",
+          "prompt": "True or False: The sentence 'We is planting mango trees today' uses the correct helping verb 'is' with the plural subject 'We'.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Plural pronouns such as 'we' and 'they' always pair with 'are' in the present continuous tense.",
-          "commonMisconception": "Thinking 'we' pairs with 'is' or 'am' in present continuous sentences."
+          "correctAnswer": "False",
+          "explanation": "False. Plural pronouns such as 'we' and 'they' always pair with 'are' ('We are planting mango trees today'), not 'is'.",
+          "commonMisconception": "Using the singular helping verb 'is' with plural subjects like 'we' or 'they'."
         },
         {
           "id": "exp-g4-eng-u8-q4",
@@ -417,10 +417,10 @@
           "outcomeCode": "G4-ENG-U8-LO1",
           "prompt": "Read this draft line from a learner's notebook: 'The Nairobi River clean-up volunteers is clearing choked drains and picking up polythene bags.' Which correction makes the sentence grammatically accurate?",
           "options": [
+            "Change 'clearing' to 'clears' after 'is'",
             "Change 'is clearing' to 'are clearing'",
-            "Change 'clearing' to 'clears'",
-            "Change 'picking' to 'picked'",
-            "Remove 'and' between the two verbs"
+            "Remove 'is' and write 'volunteers clearing'",
+            "Change 'picking' to 'pick' after 'and'"
           ],
           "correctAnswer": "Change 'is clearing' to 'are clearing'",
           "explanation": "The subject 'volunteers' is plural, so it must take 'are clearing' (and 'are' also governs 'picking up').",
@@ -434,10 +434,10 @@
           "outcomeCode": "G4-ENG-U8-LO1",
           "prompt": "Choose the sentence that combines correct subject-verb agreement, '-ing' spelling, and end punctuation.",
           "options": [
-            "Asha and Baraka are mopping the wet corridor right now.",
-            "Asha and Baraka is moping the wet corridor right now.",
+            "Asha and Baraka were mopping the wet corridor right now.",
             "Asha and Baraka are moping the wet corridor right now",
-            "Asha and Baraka am mopping the wet corridor right now."
+            "Asha and Baraka are mopping the wet corridor right now.",
+            "Asha and Baraka is mopping the wet corridor right now."
           ],
           "correctAnswer": "Asha and Baraka are mopping the wet corridor right now.",
           "explanation": "Two people ('Asha and Baraka') form a plural subject requiring 'are'; 'mop' doubles the 'p' to become 'mopping'; and the sentence ends with a full stop.",
@@ -451,10 +451,10 @@
           "outcomeCode": "G4-ENG-U8-LO1",
           "prompt": "During World Environment Day in Nakuru, your class teacher asks you to describe what your group is doing at that moment. Which sentence best fits the task?",
           "options": [
-            "We are reusing clean tins to plant colourful flowers along the pathway.",
             "We reused clean tins to plant colourful flowers yesterday.",
             "We are reuseing clean tins to plant colourful flowers along the pathway.",
-            "Reuse clean tins to plant colourful flowers along the pathway!"
+            "Reuse clean tins to plant colourful flowers along the pathway!",
+            "We are reusing clean tins to plant colourful flowers along the pathway."
           ],
           "correctAnswer": "We are reusing clean tins to plant colourful flowers along the pathway.",
           "explanation": "'We are reusing...' uses the present continuous tense for an ongoing action and correctly drops the silent 'e' in 'reuse'.",
@@ -547,8 +547,8 @@
           "outcomeCode": "G4-KISW-U7-LO1",
           "prompt": "Mnyama mkubwa wa porini mwenye pembe ndefu nyeupe za pembeni na mkonga mrefu wa kunywea maji ni yupi?",
           "options": [
-            "Tembo",
             "Chui",
+            "Tembo",
             "Simba",
             "Pundamilia"
           ],
@@ -626,9 +626,9 @@
           "outcomeCode": "G4-KISW-U7-LO1",
           "prompt": "Chagua sentensi iliyo sahihi kisarufi unapoeleza simba wengi mbugani:",
           "options": [
-            "Simba wakali wamelala chini ya mti mkubwa.",
             "Simba mkali wamelala chini ya mti mkubwa.",
             "Simba makali wamelala chini ya mti mkubwa.",
+            "Simba wakali wamelala chini ya mti mkubwa.",
             "Simba kikali wamelala chini ya mti mkubwa."
           ],
           "correctAnswer": "Simba wakali wamelala chini ya mti mkubwa.",
@@ -643,12 +643,12 @@
           "outcomeCode": "G4-KISW-U7-LO1",
           "prompt": "Mwanafunzi aliandika: 'Kiboko mmoja mkubwa wanaogelea katika Mto Mara.' Kosa la kisarufi lililopo katika sentensi hii ni lipi?",
           "options": [
-            "Kiboko mmoja ni umoja, hivyo kitenzi kipaswe kuwa 'anaogelea' badala ya 'wanaogelea'",
-            "Neno 'mkubwa' linapaswa kubadilishwa kuwa 'wakubwa'",
-            "Neno 'kiboko' halipaswi kuwa katika ngeli ya A-WA",
-            "Mto Mara haupaswi kutajwa na wanyama wa majini"
+            "Neno 'mkubwa' libadilishwe kuwa 'wakubwa' ili lilingane na 'wanaogelea'",
+            "Nomino 'kiboko' haipo katika ngeli ya A-WA inapokuwa katika umoja",
+            "Kitenzi 'wanaogelea' ni sahihi kwa sababu kiboko ni mnyama mkubwa wa majini",
+            "Kiboko mmoja ni umoja; kitenzi kiwe 'anaogelea' badala ya 'wanaogelea'"
           ],
-          "correctAnswer": "Kiboko mmoja ni umoja, hivyo kitenzi kipaswe kuwa 'anaogelea' badala ya 'wanaogelea'",
+          "correctAnswer": "Kiboko mmoja ni umoja; kitenzi kiwe 'anaogelea' badala ya 'wanaogelea'",
           "explanation": "'Kiboko mmoja mkubwa' yupo katika umoja, kwa hivyo kiambishi nafsi katika kitenzi ni 'a-' ('anaogelea').",
           "commonMisconception": "Kutumia kiambishi cha wingi 'wa-' kwa mnyama mmoja."
         },
@@ -677,12 +677,12 @@
           "outcomeCode": "G4-KISW-U7-LO1",
           "prompt": "Wakati wa safari ya masomo katika Hifadhi ya Kitaifa ya Nairobi, wanafunzi wanaona watalii wakipanga kutupa chupa za plastiki nje ya gari la safari. Ni ushauri upi bora zaidi wa kizalendo na wa kuhifadhi mazingira?",
           "options": [
-            "Kuwaomba kwa heshima waweke chupa hizo ndani ya mfuko wa taka garini ili kulinda wanyamapori na mazingira",
             "Kuwakemea vikali na kutupa chupa hizo kwenye kichaka ili zisionekane",
+            "Kuwaomba kwa heshima waweke chupa hizo kwenye mfuko wa taka garini",
             "Kuacha chupa zote porini kwa sababu walinzi wa mbuga watalipwa kuzikusanya",
             "Kuwazuia watalii wote wasitembelee mbuga yoyote nchini Kenya"
           ],
-          "correctAnswer": "Kuwaomba kwa heshima waweke chupa hizo ndani ya mfuko wa taka garini ili kulinda wanyamapori na mazingira",
+          "correctAnswer": "Kuwaomba kwa heshima waweke chupa hizo kwenye mfuko wa taka garini",
           "explanation": "Plastiki huhatarisha wanyamapori wakimeza na huharibu uzuri wa mbuga; kuwaelimisha wageni kwa adabu kunadumisha uhifadhi na ukarimu.",
           "commonMisconception": "Kudhani kuwa taka za plastiki hutoweka zenyewe porini bila kudhuru wanyama."
         }
@@ -758,9 +758,9 @@
           "outcomeCode": "G4-SCI-U6-LO1",
           "prompt": "Communities around Mount Kenya and Nyandarua draw water directly from rivers, springs, and rainfall without digging wells. Which option names a natural water source?",
           "options": [
-            "River Tana",
             "A drilled borehole",
             "A concrete water tank",
+            "River Tana",
             "A school tap"
           ],
           "correctAnswer": "River Tana",
@@ -775,10 +775,10 @@
           "outcomeCode": "G4-SCI-U6-LO1",
           "prompt": "Using water to irrigate sukuma wiki seedlings and water dairy cows on a farm in Kiambu is an example of which use of water?",
           "options": [
-            "Agricultural use",
             "Domestic use",
             "Industrial use",
-            "Recreational use"
+            "Recreational use",
+            "Agricultural use"
           ],
           "correctAnswer": "Agricultural use",
           "explanation": "Watering crops and giving water to farm animals are agricultural uses of water.",
@@ -790,14 +790,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SCI-U6-LO1",
-          "prompt": "True or False: Collecting rainwater from a school roof into a storage tank is an effective way to conserve water for the dry season.",
+          "prompt": "True or False: Pouring soapy bleach water from washing clothes into a clean drinking-water tank is a safe way to conserve drinking water.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Rainwater harvesting captures clean runoff that would otherwise flow away unused.",
-          "commonMisconception": "Assuming rainwater is wasted or unsuitable for storage in covered tanks."
+          "correctAnswer": "False",
+          "explanation": "False. Soapy or bleach-contaminated water is unsafe to drink and must never enter a drinking-water tank; harvest clean rainwater instead.",
+          "commonMisconception": "Assuming any collected household water can be stored in a drinking-water tank."
         },
         {
           "id": "exp-g4-sci-u6-q4",
@@ -854,12 +854,12 @@
           "outcomeCode": "G4-SCI-U6-LO1",
           "prompt": "Your school's outdoor tap has been dripping steadily all morning because the washer is worn out. What is the best conservation action to take?",
           "options": [
-            "Report the leaking tap to the teacher so it is repaired immediately and place a bucket underneath meanwhile",
+            "Place a bucket under the tap and report it for immediate repair",
             "Leave the tap dripping because a few drops do not matter over a whole week",
-            "Open the tap wider so the water flows faster into the drain",
-            "Stop learners from washing their hands after visiting the toilet"
+            "Avoid reporting the tap so learners are not blamed for breaking the washer",
+            "Close the school toilet washing area until next term opens"
           ],
-          "correctAnswer": "Report the leaking tap to the teacher so it is repaired immediately and place a bucket underneath meanwhile",
+          "correctAnswer": "Place a bucket under the tap and report it for immediate repair",
           "explanation": "Repairing leaks stops ongoing water waste while catching the drips in a bucket reuses water safely for cleaning or plants.",
           "commonMisconception": "Underestimating how many litres a slow drip wastes over days, or compromising handwashing hygiene."
         },
@@ -871,12 +871,12 @@
           "outcomeCode": "G4-SCI-U6-LO1",
           "prompt": "Why does a homemade sand-charcoal filter place coarse pebbles at the top and fine sand closer to the bottom?",
           "options": [
-            "Pebbles trap large debris first so smaller mud particles do not clog the fine sand too quickly",
-            "Pebbles melt in water and turn into clean drinking minerals",
-            "Fine sand floats above pebbles when muddy water is poured in",
+            "Pebbles dissolve harmful germs before water reaches the sand layer",
+            "Pebbles trap large debris first so fine sand does not clog quickly",
+            "Fine sand would float above pebbles if placed at the top of the bottle",
             "Pebbles kill all invisible bacteria before the water reaches the sand"
           ],
-          "correctAnswer": "Pebbles trap large debris first so smaller mud particles do not clog the fine sand too quickly",
+          "correctAnswer": "Pebbles trap large debris first so fine sand does not clog quickly",
           "explanation": "Graduated layers filter from largest to smallest particles so the filter flows steadily without clogging.",
           "commonMisconception": "Thinking pebbles kill bacteria or that the order of layers makes no difference."
         },
@@ -888,9 +888,9 @@
           "outcomeCode": "G4-SCI-U6-LO1",
           "prompt": "A small family in Makueni saves 20 litres of clean rinse water after washing clothes (without bleach) and wants to conserve water. What is the smartest reuse for this water?",
           "options": [
-            "Using it to water young fruit trees or wash the dusty veranda",
             "Pouring it straight back into the clean drinking-water jerrycan",
             "Throwing it onto the murram road outside the gate",
+            "Using it to water young fruit trees or wash the dusty veranda",
             "Using it to cook ugali for supper"
           ],
           "correctAnswer": "Using it to water young fruit trees or wash the dusty veranda",
@@ -905,12 +905,12 @@
           "outcomeCode": "G4-SCI-U6-LO1",
           "prompt": "During a dry spell in Kajiado, two farmers grow tomatoes. Farmer A floods the whole soil surface with buckets at noon, while Farmer B uses small perforated bottles (drip irrigation) beside each stem early in the morning. Why does Farmer B's method conserve far more water?",
           "options": [
-            "Water goes straight to the plant roots with very little lost to midday evaporation",
-            "Midday sunlight turns bucket water directly into tomato juice",
-            "Perforated bottles create brand-new rainwater underground",
-            "Morning air prevents plant roots from absorbing any moisture"
+            "Bucket flooding at noon forces tomato roots to grow deeper into cool soil",
+            "Perforated bottles draw extra underground moisture up into the soil",
+            "Morning air prevents plant roots from absorbing any moisture",
+            "Water drips straight to the roots with minimal evaporation loss"
           ],
-          "correctAnswer": "Water goes straight to the plant roots with very little lost to midday evaporation",
+          "correctAnswer": "Water drips straight to the roots with minimal evaporation loss",
           "explanation": "Drip irrigation early in the morning delivers water directly to roots when cooler air minimizes evaporation.",
           "commonMisconception": "Assuming watering at midday with lots of splash water helps plants grow better than targeted root watering."
         }
@@ -1002,8 +1002,8 @@
           "outcomeCode": "G4-SOC-U8-LO1",
           "prompt": "The Madaraka Express passenger train linking Mombasa and Nairobi belongs to which transport system in Kenya?",
           "options": [
-            "Railway transport",
             "Water transport",
+            "Railway transport",
             "Road transport",
             "Air transport"
           ],
@@ -1081,9 +1081,9 @@
           "outcomeCode": "G4-SOC-U8-LO1",
           "prompt": "At a busy junction in Nairobi, the traffic light shows a bright amber (yellow) signal just after green. What should drivers and pedestrians understand by amber?",
           "options": [
-            "Get ready to stop because the light is about to turn red",
             "Drive as fast as possible before the cars on the side enter",
             "Walk into the middle of the intersection without checking traffic",
+            "Get ready to stop because the light is about to turn red",
             "Switch off vehicle headlights immediately"
           ],
           "correctAnswer": "Get ready to stop because the light is about to turn red",
@@ -1098,12 +1098,12 @@
           "outcomeCode": "G4-SOC-U8-LO1",
           "prompt": "Why do communities in remote areas of Kenya often prefer community radio alongside mobile phones for sharing important county health or weather alerts?",
           "options": [
-            "Radio reaches thousands of homes across large distances at the same time in local languages",
-            "Radio signals work only when people stand next to a railway track",
-            "Radio carries heavy bags of maize from farms to town markets",
-            "Radio can only be heard by people inside an airport terminal"
+            "Radio broadcasts reach listeners only within walking distance of town",
+            "Mobile phones cannot receive county alerts anywhere outside Nairobi",
+            "Newspapers reach remote rural villages faster than live radio alerts",
+            "Radio broadcasts to many distant homes at once in local languages"
           ],
-          "correctAnswer": "Radio reaches thousands of homes across large distances at the same time in local languages",
+          "correctAnswer": "Radio broadcasts to many distant homes at once in local languages",
           "explanation": "Broadcast radio transmits voice alerts instantly to wide rural and urban audiences even without individual internet bundles.",
           "commonMisconception": "Confusing communication networks (sending information) with transport networks (carrying physical goods)."
         },
@@ -1115,12 +1115,12 @@
           "outcomeCode": "G4-SOC-U8-LO1",
           "prompt": "A Grade 4 learner wants to cross Mombasa Road in Nairobi where there is an overhead pedestrian footbridge right above the busy highway. Why should the learner climb the footbridge instead of dashing across the tarmac lanes?",
           "options": [
-            "The footbridge keeps pedestrians completely separated from fast-moving highway vehicles",
-            "The highway tarmac is reserved exclusively for aeroplanes and ferries",
-            "Walking on a footbridge shortens the road distance between Nairobi and Kisumu",
-            "Cars are not allowed to drive underneath any footbridge"
+            "It separates pedestrians safely from fast highway traffic",
+            "Crossing on the tarmac is faster because highway vehicles must stop anywhere",
+            "Footbridges are built mainly to give drivers shade along highways",
+            "Pedestrians have right of way anywhere across an express highway"
           ],
-          "correctAnswer": "The footbridge keeps pedestrians completely separated from fast-moving highway vehicles",
+          "correctAnswer": "It separates pedestrians safely from fast highway traffic",
           "explanation": "Footbridges eliminate direct contact with high-speed traffic, preventing serious pedestrian accidents.",
           "commonMisconception": "Skipping a footbridge to save a few seconds while risking fast-moving highway traffic."
         },
@@ -1132,12 +1132,12 @@
           "outcomeCode": "G4-SOC-U8-LO1",
           "prompt": "A tea factory in Kericho improves the murram feeder roads leading to its buying centres and sets up a mobile SMS alert system for farmers. How do these two improvements together boost the local economy?",
           "options": [
-            "Farmers receive harvest schedules quickly by SMS and deliver fresh tea leaves rapidly without spoiling on damaged roads",
-            "Farmers stop growing tea and use SMS messages instead of fertilisers",
-            "SMS messages physically transport tea baskets from the farm to the factory",
+            "Good feeder roads let farmers skip weighing tea at buying centres",
+            "SMS shares harvest schedules fast, and good roads prevent spoilage",
+            "SMS alerts allow farmers to store plucked green tea leaves for weeks",
             "Improved roads eliminate the need for any communication between farmers and buyers"
           ],
-          "correctAnswer": "Farmers receive harvest schedules quickly by SMS and deliver fresh tea leaves rapidly without spoiling on damaged roads",
+          "correctAnswer": "SMS shares harvest schedules fast, and good roads prevent spoilage",
           "explanation": "Better communication coordinates timely picking while good roads cut transport delays and post-harvest losses.",
           "commonMisconception": "Viewing transport and communication as unrelated rather than complementary drivers of trade."
         }

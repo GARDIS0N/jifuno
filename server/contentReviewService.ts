@@ -80,7 +80,7 @@ function countSyllables(word: string): number {
 }
 
 function computeFkgl(text: string): number {
-  const sents = text.split(/(?:\.(?!\d)|[!?]|\n)+/).map(s => s.trim()).filter(Boolean);
+  const sents = text.split(/(?:\.(?!\d)|[!?])+/).map(s => s.trim()).filter(Boolean);
   const words = text.match(/[A-Za-z]+/g) || [];
   if (!sents.length || !words.length) return 0;
   const syllables = words.reduce((acc, w) => acc + countSyllables(w), 0);
@@ -89,7 +89,7 @@ function computeFkgl(text: string): number {
 }
 
 function maxSentenceWordCount(text: string): number {
-  const sents = text.split(/(?:\.(?!\d)|[!?]|\n)+/).map(s => s.trim()).filter(Boolean);
+  const sents = text.split(/(?:\.(?!\d)|[!?])+/).map(s => s.trim()).filter(Boolean);
   return sents.reduce((max, s) => {
     const count = (s.match(/[A-Za-z0-9]+/g) || []).length;
     return Math.max(max, count);
@@ -127,9 +127,9 @@ export function runLocalQualityRevalidation(
     const combined = `${content.title || ''}. ${content.explanation || ''}`;
     const fkgl = computeFkgl(combined);
     const maxWords = maxSentenceWordCount(combined);
-    const fkOk = fkgl <= 12.5 && maxWords <= 65;
+    const fkOk = fkgl <= 10.0 && maxWords <= 30;
     if (!fkOk) {
-      failures.push(`READING_LEVEL_TOO_HIGH (FKGL ${fkgl} > 12.5 or sentence > 65 words)`);
+      failures.push(`READING_LEVEL_TOO_HIGH (FKGL ${fkgl} > 10.0 or sentence > 30 words)`);
     }
     const hasForeign = /\b(dollars?|usd|\$\d|cents|south africa|rand|johannesburg|cape town|miles|fahrenheit)\b/i.test(combined);
     if (hasForeign) {

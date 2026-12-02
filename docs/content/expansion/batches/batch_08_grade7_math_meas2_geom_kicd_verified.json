@@ -75,9 +75,9 @@
           "oracleKey": "exp-g7-math-3-3-q1",
           "prompt": "A smallholding in Kiambu has an area of 3 hectares. What is this area expressed in square metres?",
           "options": [
+            "30,000 m²",
             "300 m²",
             "3,000 m²",
-            "30,000 m²",
             "300,000 m²"
           ],
           "correctAnswer": "30,000 m²",
@@ -94,8 +94,8 @@
           "prompt": "A triangular road-safety sign has a base of 14 cm and a perpendicular height of 9 cm. What is its area?",
           "options": [
             "23 cm²",
-            "46 cm²",
             "63 cm²",
+            "46 cm²",
             "126 cm²"
           ],
           "correctAnswer": "63 cm²",
@@ -196,9 +196,9 @@
           "prompt": "A rectangular courtyard measures 14 m by 10 m. Inside it, an 8 m by 5 m rectangular section is reserved for a sandpit, and the remaining space is paved with cabro blocks. What area is paved?",
           "options": [
             "40 m²",
-            "100 m²",
             "140 m²",
-            "180 m²"
+            "180 m²",
+            "100 m²"
           ],
           "correctAnswer": "100 m²",
           "explanation": "Total courtyard area = 14 × 10 = 140 m². Sandpit area = 8 × 5 = 40 m². Paved area = 140 − 40 = 100 m².",
@@ -328,9 +328,9 @@
           "oracleKey": "exp-g7-math-3-4-q2",
           "prompt": "A cuboid soap box measures 8 cm long, 5 cm wide, and 4 cm high. What is its volume?",
           "options": [
+            "160 cm³",
             "17 cm³",
             "80 cm³",
-            "160 cm³",
             "320 cm³"
           ],
           "correctAnswer": "160 cm³",
@@ -432,8 +432,8 @@
           "options": [
             "5 cm",
             "9 cm",
-            "10 cm",
-            "45 cm"
+            "45 cm",
+            "10 cm"
           ],
           "correctAnswer": "10 cm",
           "explanation": "Height = Volume ÷ (length × width) = 450 ÷ (9 × 5) = 450 ÷ 45 = 10 cm.",
@@ -448,9 +448,9 @@
           "oracleKey": "exp-g7-math-3-4-q9",
           "prompt": "A farmer's storage tank has an internal volume of 3.5 m³. How many litres of water can this tank store?",
           "options": [
+            "3,500 litres",
             "35 litres",
             "350 litres",
-            "3,500 litres",
             "35,000 litres"
           ],
           "correctAnswer": "3,500 litres",
@@ -467,8 +467,8 @@
           "prompt": "A community water kiosk stores rainwater in a rectangular tank measuring 3 m long, 2 m wide, and 1.5 m high. When full, how many 20-litre jerrycans can be filled completely from the tank?",
           "options": [
             "45 jerrycans",
-            "180 jerrycans",
             "450 jerrycans",
+            "180 jerrycans",
             "900 jerrycans"
           ],
           "correctAnswer": "450 jerrycans",
@@ -546,8 +546,8 @@
           "prompt": "A science documentary lasts 3 hours and 25 minutes. How many minutes long is the documentary in total?",
           "options": [
             "185 minutes",
-            "205 minutes",
             "225 minutes",
+            "205 minutes",
             "325 minutes"
           ],
           "correctAnswer": "205 minutes",
@@ -565,8 +565,8 @@
           "options": [
             "40 km/h",
             "50 km/h",
-            "60 km/h",
-            "80 km/h"
+            "80 km/h",
+            "60 km/h"
           ],
           "correctAnswer": "60 km/h",
           "explanation": "Speed = Distance ÷ Time = 240 km ÷ 4 hours = 60 km/h.",
@@ -647,9 +647,9 @@
           "oracleKey": "exp-g7-math-3-5-q7",
           "prompt": "A parcel van drives at an average speed of 80 km/h for 3.5 hours without stopping. What total distance does it cover?",
           "options": [
+            "280 km",
             "240 km",
             "260 km",
-            "280 km",
             "320 km"
           ],
           "correctAnswer": "280 km",
@@ -666,8 +666,8 @@
           "prompt": "A delivery truck must travel 315 km to Mombasa at a steady speed of 70 km/h. How many hours will the trip take?",
           "options": [
             "4 hours",
-            "4.25 hours",
             "4.5 hours",
+            "4.25 hours",
             "5 hours"
           ],
           "correctAnswer": "4.5 hours",
@@ -684,9 +684,9 @@
           "prompt": "A passenger train departs from the station at 8:15 a.m. and travels for 3 hours and 30 minutes. At what time does the train reach its destination?",
           "options": [
             "11:35 a.m.",
-            "11:45 a.m.",
             "12:15 p.m.",
-            "12:45 p.m."
+            "12:45 p.m.",
+            "11:45 a.m."
           ],
           "correctAnswer": "11:45 a.m.",
           "explanation": "Adding 3 hours to 8:15 a.m. gives 11:15 a.m., and adding 30 minutes gives 11:45 a.m.",
@@ -701,8 +701,8 @@
           "oracleKey": "exp-g7-math-3-5-q10",
           "prompt": "On a two-part road trip, a motorist drives 120 km in 2 hours along a steep climb and then 180 km in 3 hours on a flat highway. What is the motorist's average speed for the entire journey?",
           "options": [
-            "50 km/h",
             "60 km/h",
+            "50 km/h",
             "65 km/h",
             "75 km/h"
           ],
@@ -781,8 +781,8 @@
           "prompt": "Room temperature in a Nairobi classroom is measured at 25 °C. What is this temperature in Kelvin?",
           "options": [
             "248 K",
-            "273 K",
             "298 K",
+            "273 K",
             "308 K"
           ],
           "correctAnswer": "298 K",
@@ -799,8 +799,8 @@
           "prompt": "A science laboratory sensor records an air temperature of 300 K. Express this reading in degrees Celsius (°C).",
           "options": [
             "17 °C",
-            "27 °C",
             "37 °C",
+            "27 °C",
             "573 °C"
           ],
           "correctAnswer": "27 °C",
@@ -814,13 +814,13 @@
           "marks": 1,
           "outcomeCode": "G7-MATH-3.6-LO1",
           "oracleKey": "exp-g7-math-3-6-q3",
-          "prompt": "True or False: To convert a temperature from degrees Celsius (°C) to Kelvin (K), you add 273 to the Celsius value.",
+          "prompt": "True or False: To convert a temperature from degrees Celsius (°C) to Kelvin (K), you subtract 273 from the Celsius value.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "The Kelvin scale begins at 273 K for 0 °C, so K = °C + 273.",
+          "correctAnswer": "False",
+          "explanation": "False. Kelvin temperatures are higher by 273, so K = °C + 273 (you add 273, not subtract 273).",
           "commonMisconception": "Thinking you should subtract 273 when moving from Celsius to Kelvin."
         },
         {
@@ -882,9 +882,9 @@
           "oracleKey": "exp-g7-math-3-6-q7",
           "prompt": "At 6:00 a.m. in Eldoret, the thermometer reads 19 °C. By noon, the temperature has risen by 9 °C. What is the noon temperature?",
           "options": [
+            "28 °C",
             "10 °C",
             "26 °C",
-            "28 °C",
             "29 °C"
           ],
           "correctAnswer": "28 °C",
@@ -937,9 +937,9 @@
           "prompt": "A digital weather station in Lodwar logs a peak afternoon reading of 308 K. Convert this reading to degrees Celsius for the local radio bulletin.",
           "options": [
             "25 °C",
-            "35 °C",
             "45 °C",
-            "581 °C"
+            "581 °C",
+            "35 °C"
           ],
           "correctAnswer": "35 °C",
           "explanation": "°C = K − 273 = 308 − 273 = 35 °C.",
@@ -1121,8 +1121,8 @@
           "options": [
             "30°",
             "90°",
-            "120°",
-            "240°"
+            "240°",
+            "120°"
           ],
           "correctAnswer": "120°",
           "explanation": "Angles on a straight line sum to 180°, so the remaining angle is 180° − 60° = 120°.",
@@ -1137,8 +1137,8 @@
           "oracleKey": "exp-g7-math-4-2-q8",
           "prompt": "To construct an acute angle without a protractor, Amina draws a 60° angle and adds an adjacent 15° angle made by bisecting a 30° sector. What total angle does Amina construct?",
           "options": [
-            "65°",
             "75°",
+            "65°",
             "85°",
             "90°"
           ],
@@ -1155,9 +1155,9 @@
           "oracleKey": "exp-g7-math-4-2-q9",
           "prompt": "Using compasses and a ruler, Brian constructs a 90° perpendicular angle and then adds an adjacent 45° angle (by bisecting the neighbouring 90° quadrant). What obtuse angle does he form?",
           "options": [
+            "135°",
             "105°",
             "120°",
-            "135°",
             "150°"
           ],
           "correctAnswer": "135°",
@@ -1174,8 +1174,8 @@
           "prompt": "A carpenter draws a 12 cm line segment AB on a timber board and constructs its perpendicular bisector using a pair of compasses. How far is the bisector's intersection point from endpoint A?",
           "options": [
             "3 cm",
-            "4 cm",
             "6 cm",
+            "4 cm",
             "12 cm"
           ],
           "correctAnswer": "6 cm",

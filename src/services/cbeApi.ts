@@ -1189,6 +1189,116 @@ class CbeApiService {
       body: JSON.stringify({ referralCode })
     });
   }
+
+  // --- Phase H.4: Published Governance Lessons (Grade 7+ Learner Delivery) ---
+  public async getPublishedLessons(gradeId: string, learningArea?: string): Promise<{
+    lessons: Array<{
+      id: string;
+      gradeId: string;
+      learningArea: string;
+      strand: string;
+      subStrandId: string;
+      subStrand: string;
+      title: string;
+      difficulty: string;
+      learningObjectives: string[];
+      outcomeMappings: Array<{ outcomeCode: string; summary: string }>;
+      prerequisites: string[];
+      kenyanContext?: string;
+      explanation: string;
+      workedExamples: Array<{ problem: string; steps: string[]; answer: string }>;
+      interactiveActivities: Array<{ type: string; instructions: string; mobileFriendlyTip?: string }>;
+      practiceQuestions: Array<{
+        id: string;
+        type: string;
+        prompt: string;
+        options: string[];
+        difficulty: string;
+      }>;
+      publishedVersionId: string;
+      publishedVersion: number;
+      publishedAt: string;
+      governanceOrigin: string;
+    }>;
+  }> {
+    const qs = new URLSearchParams();
+    if (gradeId) qs.set('gradeId', gradeId);
+    if (learningArea) qs.set('learningArea', learningArea);
+    return this.request(`/api/curriculum/lessons?${qs.toString()}`);
+  }
+
+  public async getPublishedLessonProgress(gradeId?: string): Promise<{
+    learnerId: string;
+    progress: Array<{
+      learnerId: string;
+      lessonId: string;
+      gradeId: string;
+      completed: boolean;
+      scorePercentage: number;
+      stars: number;
+      attemptsCount: number;
+      completedAt: string | null;
+      lastAttemptedAt: string;
+    }>;
+  }> {
+    const qs = gradeId ? `?gradeId=${encodeURIComponent(gradeId)}` : '';
+    return this.request(`/api/curriculum/published-progress${qs}`);
+  }
+
+  public async checkPublishedLessonAnswer(
+    lessonId: string,
+    questionId: string,
+    selectedAnswer: unknown
+  ): Promise<{
+    questionId: string;
+    isCorrect: boolean;
+    correctAnswer: string;
+    explanation: string;
+    difficulty: string;
+  }> {
+    return this.request(`/api/curriculum/published-lesson/${encodeURIComponent(lessonId)}/check-answer`, {
+      method: 'POST',
+      body: JSON.stringify({ questionId, selectedAnswer })
+    });
+  }
+
+  public async completePublishedLesson(
+    lessonId: string,
+    answers: Array<{ questionId: string; selectedAnswer: unknown }>
+  ): Promise<{
+    success: boolean;
+    progress: {
+      learnerId: string;
+      lessonId: string;
+      gradeId: string;
+      completed: boolean;
+      scorePercentage: number;
+      stars: number;
+      attemptsCount: number;
+      completedAt: string | null;
+      lastAttemptedAt: string;
+    };
+    summary: {
+      lessonId: string;
+      correctCount: number;
+      totalQuestions: number;
+      scorePercentage: number;
+      stars: number;
+      xpEarned: number;
+      questionResults: Array<{
+        questionId: string;
+        isCorrect: boolean;
+        correctAnswer: string;
+        explanation: string;
+        difficulty: string;
+      }>;
+    };
+  }> {
+    return this.request(`/api/curriculum/published-lesson/${encodeURIComponent(lessonId)}/complete`, {
+      method: 'POST',
+      body: JSON.stringify({ answers })
+    });
+  }
 }
 
 export const cbeApi = new CbeApiService();

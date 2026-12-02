@@ -99,9 +99,9 @@ async function main() {
     const svc = new CurriculumFactoryDashboardService(curriculumInventoryService, review, orch);
 
     const dash = svc.getDashboard();
-    // Currently 0 KICD_VERIFIED outcomes -> verified completion MUST be 0%, even though 40 OER items exist!
-    assert.equal(dash.overview.verifiedCurriculumOutcomes, 0);
-    assert.equal(dash.overview.overallVerifiedCompletionPct, 0);
+    // Only Grade 7 Mathematics is KICD_VERIFIED (115 outcomes); all unverified areas must stay 0%!
+    assert.equal(dash.overview.verifiedCurriculumOutcomes, 115);
+    assert.ok(dash.overview.overallVerifiedCompletionPct > 0 && dash.overview.overallVerifiedCompletionPct < 20);
     assert.ok(dash.unverifiedAreasCount > 0);
     for (const row of dash.completenessByGradeArea) {
       if (row.verificationStatus !== 'KICD_VERIFIED') {
@@ -117,11 +117,14 @@ async function main() {
     assert.equal(g7.explorer.length, 1);
     assert.equal(g7.explorer[0].gradeId, 'grade-7');
     assert.ok(g7.completenessByGradeArea.every(r => r.gradeId === 'grade-7'));
-    // Grade 7 Math OER scope sub-strands carry isSupplementary = true
+    // Grade 7 Math is KICD_VERIFIED (5 strands, 18 sub-strands); other Grade 7 LAs are OER_SCOPE_ONLY (isSupplementary=true)
     const g7Math = g7.explorer[0].learningAreas.find(la => la.code === 'MATH');
     assert.ok(g7Math);
-    const hasOerSub = g7Math.strands.some(s => s.subStrands.some(ss => ss.verificationStatus === 'OER_SCOPE_ONLY' && ss.isSupplementary));
-    assert.equal(hasOerSub, true);
+    assert.equal(g7Math.strands.length, 5);
+    assert.equal(g7Math.verificationStatus, 'KICD_VERIFIED');
+    const g7Sci = g7.explorer[0].learningAreas.find(la => la.code === 'INT_SCI');
+    assert.ok(g7Sci);
+    assert.ok(g7Sci.strands.some(s => s.subStrands.some(ss => ss.verificationStatus === 'OER_SCOPE_ONLY' && ss.isSupplementary)));
   });
 
   await runTest('4. Role permissions: learner/anon blocked (403); read_only_admin allowed GET (200)', async () => {
@@ -174,7 +177,7 @@ async function main() {
     assert.ok(adminDash.includes('CurriculumFactoryDashboard'));
 
     const reviewPanel = fs.readFileSync(path.resolve(process.cwd(), 'src/components/admin/ContentReviewPanel.tsx'), 'utf-8');
-    assert.ok(reviewPanel.includes('Confirm Bulk Approval'));
+    assert.ok(reviewPanel.includes('Confirm Controlled Bulk Approval'));
     assert.ok(reviewPanel.includes('bulkApproveContentReviewItems'));
     assert.ok(reviewPanel.includes('10. All Approval Statuses'));
 

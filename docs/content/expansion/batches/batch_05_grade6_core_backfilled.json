@@ -94,8 +94,8 @@
           "outcomeCode": "G6-MATH-U2-LO1",
           "prompt": "What is the value of (12 + 4) × 5?",
           "options": [
-            "80",
             "32",
+            "80",
             "64",
             "21"
           ],
@@ -173,9 +173,9 @@
           "outcomeCode": "G6-MATH-U2-LO2",
           "prompt": "Amina goes to a Kisumu bookshop with a KES 500 note. She buys 4 exercise books at KES 45 each and 2 geometry sets at KES 60 each. How much change does she receive?",
           "options": [
-            "KES 200",
             "KES 300",
             "KES 395",
+            "KES 200",
             "KES 180"
           ],
           "correctAnswer": "KES 200",
@@ -190,10 +190,10 @@
           "outcomeCode": "G6-MATH-U2-LO2",
           "prompt": "A Grade 6 learner solves 72 ÷ (4 + 5) + 11. Which answer correctly follows the order of operations?",
           "options": [
-            "19",
             "34",
             "29",
-            "17"
+            "17",
+            "19"
           ],
           "correctAnswer": "19",
           "explanation": "Brackets first: 4 + 5 = 9. Divide next: 72 ÷ 9 = 8. Add last: 8 + 11 = 19.",
@@ -207,8 +207,8 @@
           "outcomeCode": "G6-MATH-U2-LO2",
           "prompt": "During the rainy season in Eldoret, a school collects 24 litres of water per hour from the hall roof and 16 litres per hour from the library roof. How many litres are collected in total over 6 hours, represented by (24 + 16) × 6?",
           "options": [
-            "240 litres",
             "120 litres",
+            "240 litres",
             "160 litres",
             "46 litres"
           ],
@@ -224,9 +224,9 @@
           "outcomeCode": "G6-MATH-U2-LO2",
           "prompt": "Five Grade 6 scouts each contribute KES 120 for bus fare and KES 80 for lunch for a tree-planting trip. After receiving a KES 150 group discount on the trip bill, how much do they spend in total, given by (120 + 80) × 5 - 150?",
           "options": [
-            "KES 850",
             "KES 370",
             "KES 1,000",
+            "KES 850",
             "KES 250"
           ],
           "correctAnswer": "KES 850",
@@ -303,10 +303,10 @@
           "outcomeCode": "G6-ENG-U2-LO1",
           "prompt": "Which word formed with the prefix 're-' means planting trees again in an area where forests were cleared?",
           "options": [
-            "Reforestation",
             "Deforestation",
             "Erosion",
-            "Evaporation"
+            "Evaporation",
+            "Reforestation"
           ],
           "correctAnswer": "Reforestation",
           "explanation": "The prefix 're-' means 'again', so reforestation means restoring or planting forest trees again.",
@@ -335,13 +335,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-ENG-U2-LO2",
-          "prompt": "True or False: In a Conditional Type 2 sentence, we use 'If + past simple' in the condition clause and 'would + base verb' in the main clause.",
+          "prompt": "True or False: In a Conditional Type 2 sentence, we use 'If + present simple' in the condition clause and 'will + base verb' in the main clause.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Conditional Type 2 expresses hypothetical situations using past simple in the if-clause and 'would + base verb' in the result clause.",
+          "correctAnswer": "False",
+          "explanation": "False. 'If + present simple ... will + base verb' is Conditional Type 1 (real future). Conditional Type 2 (imaginary or unlikely situations) uses 'If + past simple' and 'would + base verb'.",
           "commonMisconception": "Thinking Type 2 uses the future tense 'will' in the if-clause."
         },
         {
@@ -399,12 +399,12 @@
           "outcomeCode": "G6-ENG-U2-LO2",
           "prompt": "Read the passage excerpt: 'Wangari Maathai encouraged rural women to plant seedlings because tree roots bind topsoil together and slow rainwater.' According to the excerpt, why do trees reduce soil erosion?",
           "options": [
-            "Their roots hold the soil in place and slow down flowing rainwater.",
-            "Their leaves absorb all sunlight so grass cannot grow underneath.",
-            "They prevent rain clouds from forming over farmlands.",
-            "They turn clay soil into dry sand during storms."
+            "Tree canopies block every drop of rain from reaching the ground below.",
+            "Fallen tree leaves harden topsoil into solid rock that water cannot move.",
+            "Tree roots bind topsoil together and slow flowing rainwater.",
+            "Deep tree roots pull rainwater uphill away from sloping farm plots."
           ],
-          "correctAnswer": "Their roots hold the soil in place and slow down flowing rainwater.",
+          "correctAnswer": "Tree roots bind topsoil together and slow flowing rainwater.",
           "explanation": "The passage directly states that tree roots bind topsoil together and slow rainwater, which prevents soil from being washed away.",
           "commonMisconception": "Choosing a detail not supported by the passage instead of using textual evidence."
         },
@@ -416,10 +416,10 @@
           "outcomeCode": "G6-ENG-U2-LO2",
           "prompt": "Which sentence below is grammatically correct and properly punctuated as a Conditional Type 2 sentence?",
           "options": [
-            "If we lost the Mau Forest, many Kenyan rivers would dry up.",
             "If we will lose the Mau Forest, many Kenyan rivers would dry up.",
             "If we lose the Mau Forest, many Kenyan rivers would dry up.",
-            "If we lost the Mau Forest many Kenyan rivers will dry up."
+            "If we lost the Mau Forest many Kenyan rivers will dry up.",
+            "If we lost the Mau Forest, many Kenyan rivers would dry up."
           ],
           "correctAnswer": "If we lost the Mau Forest, many Kenyan rivers would dry up.",
           "explanation": "Type 2 requires past simple ('lost') in the if-clause, a comma after the leading if-clause, and 'would + base verb' ('would dry') in the main clause.",
@@ -433,12 +433,12 @@
           "outcomeCode": "G6-ENG-U2-LO1",
           "prompt": "Read the notice: 'Due to prolonged drought, the county forestry office urges residents to adopt agroforestry—growing crops alongside useful trees.' What does the word 'agroforestry' mean in this notice?",
           "options": [
-            "Integrating trees and agricultural crops on the same piece of land",
-            "Replacing all farm crops with concrete buildings",
-            "Burning tree stumps before planting maize seeds",
-            "Importing timber exclusively from neighbouring countries"
+            "Growing useful trees alongside farm crops on the same land",
+            "Clearing natural forest reserves to create large maize plantations",
+            "Planting only timber trees while leaving food crops for another county",
+            "Rotating tree nurseries with livestock grazing in separate seasons"
           ],
-          "correctAnswer": "Integrating trees and agricultural crops on the same piece of land",
+          "correctAnswer": "Growing useful trees alongside farm crops on the same land",
           "explanation": "The dash introduces a context clue defining agroforestry as 'growing crops alongside useful trees'.",
           "commonMisconception": "Guessing from 'forest' alone that farmers must abandon crop farming completely."
         },
@@ -450,8 +450,8 @@
           "outcomeCode": "G6-ENG-U2-LO2",
           "prompt": "Your school is preparing a realistic action plan for next month's rainy season. Which Type 1 conditional pledge best fits a real, achievable plan?",
           "options": [
-            "If every Grade 6 learner brings one indigenous seedling next Friday, we will plant a 45-tree windbreak.",
             "If every Grade 6 learner brought one indigenous seedling next Friday, we will plant a 45-tree windbreak.",
+            "If every Grade 6 learner brings one indigenous seedling next Friday, we will plant a 45-tree windbreak.",
             "If every Grade 6 learner will bring one indigenous seedling next Friday, we plant a 45-tree windbreak.",
             "If every Grade 6 learner brings one indigenous seedling next Friday, we would planted a 45-tree windbreak."
           ],
@@ -529,9 +529,9 @@
           "outcomeCode": "G6-KISW-U2-LO1",
           "prompt": "Ni sentensi ipi iliyoandikwa kwa upatanisho sahihi wa ngeli ya U-I katika wingi?",
           "options": [
-            "Misitu ya Mau imelindwa na wananchi.",
             "Misitu ya Mau umelindwa na wananchi.",
             "Misitu ya Mau yamelindwa na wananchi.",
+            "Misitu ya Mau imelindwa na wananchi.",
             "Misitu ya Mau zimelindwa na wananchi."
           ],
           "correctAnswer": "Misitu ya Mau imelindwa na wananchi.",
@@ -546,10 +546,10 @@
           "outcomeCode": "G6-KISW-U2-LO1",
           "prompt": "Nomino 'mazingira' na 'maji' hupatikana katika ngeli gani ya Kiswahili?",
           "options": [
-            "Ngeli ya YA-YA",
             "Ngeli ya U-I",
             "Ngeli ya I-ZI",
-            "Ngeli ya A-WA"
+            "Ngeli ya A-WA",
+            "Ngeli ya YA-YA"
           ],
           "correctAnswer": "Ngeli ya YA-YA",
           "explanation": "Nomino kama 'maji', 'mazingira', na 'mafuta' hazibadiliki kati ya umoja na wingi na huchukua kiambishi 'ya-' katika ngeli ya YA-YA.",
@@ -626,9 +626,9 @@
           "prompt": "Soma kifungu kifuatacho: 'Chemchemi zote katika bonde la Mau zikilindwa, mito ya mkoa wetu itaendelea kuwa na maji safi.' Ni sentensi ipi inayoakisi maana ya kifungu hiki kwa usahihi?",
           "options": [
             "Kulinda chemchemi za Mau kutahakikisha mito inabaki na maji safi.",
-            "Mito itakauka hata kama chemchemi zote za Mau zitalindwa.",
-            "Maji safi hayategemei kabisa hali ya chemchemi za misituni.",
-            "Bonde la Mau lina chemchemi moja tu isiyohitaji ulinzi."
+            "Mito ya mkoa wetu itapata maji safi tu ikiwa mvua itanyesha kila siku.",
+            "Kuchimba visima kando ya bonde la Mau ndiko kunakolinda maji ya mito.",
+            "Chemchemi za bonde la Mau hukauka mara tu miti ya kiasili inapopandwa."
           ],
           "correctAnswer": "Kulinda chemchemi za Mau kutahakikisha mito inabaki na maji safi.",
           "explanation": "Kifungu kinaonyesha uhusiano wa moja kwa moja wa sababu na matokeo kati ya kulinda chemchemi na kudumisha maji safi mitoni.",
@@ -642,8 +642,8 @@
           "outcomeCode": "G6-KISW-U2-LO1",
           "prompt": "Ni sentensi ipi iliyo sahihi kisarufi katika ngeli ya I-ZI ikiwa katika wingi?",
           "options": [
-            "Mbegu za mti wa mkuyu zimeota baada ya mvua kunyesha.",
             "Mbegu za mti wa mkuyu imeota baada ya mvua kunyesha.",
+            "Mbegu za mti wa mkuyu zimeota baada ya mvua kunyesha.",
             "Mbegu ya mti wa mkuyu zimeota baada ya mvua kunyesha.",
             "Mbegu za mti wa mkuyu yameota baada ya mvua kunyesha."
           ],
@@ -659,12 +659,12 @@
           "outcomeCode": "G6-KISW-U2-LO2",
           "prompt": "Soma taarifa hii: 'Kwa miaka mingi, ukataji wa miti ya kiasili ulisababisha mto kupungua, lakini baada ya jamii kuanzisha kitalu cha miche na kupanda miti kando ya kingo, kiwango cha maji kimeanza kuongezeka.' Ni uamuzi upi wa kisayansi na kimazingira unaothibitishwa na taarifa hii?",
           "options": [
-            "Upandaji wa miti kando ya kingo za mto husaidia kurejesha na kuongeza maji.",
-            "Kukata miti ya kiasili huongeza kiwango cha maji katika mito.",
-            "Vitalu vya miche hukausha mito haraka kuliko ukataji wa miti.",
-            "Jamii haiwezi kubadilisha hali ya mto hata ikipanda miti."
+            "Kukata miti ya kiasili huongeza nafasi ya maji kutiririka kwa kasi mtoni.",
+            "Kuanzisha vitalu vya miche hupunguza kiwango cha maji wakati wa kiangazi.",
+            "Kiwango cha maji mtoni hubadilika kwa sababu ya joto pekee, si miti.",
+            "Kupanda miti kando ya kingo za mto hurejesha na kuongeza maji."
           ],
-          "correctAnswer": "Upandaji wa miti kando ya kingo za mto husaidia kurejesha na kuongeza maji.",
+          "correctAnswer": "Kupanda miti kando ya kingo za mto hurejesha na kuongeza maji.",
           "explanation": "Taarifa inaonyesha kuwa baada ya kupanda miti kutoka kwenye kitalu, maji mtoni yalianza kuongezeka tena.",
           "commonMisconception": "Kuchanganya athari za ukataji miti na matokeo ya juhudi za upandaji miti."
         },
@@ -755,12 +755,12 @@
           "outcomeCode": "G6-SCI-U1-LO1",
           "prompt": "What main anatomical structure separates all vertebrates from invertebrates?",
           "options": [
-            "Presence of an internal backbone (vertebral column)",
-            "Ability to fly or swim in water",
-            "Having six jointed legs and antennae",
-            "Living exclusively on dry land"
+            "A hard outer shell or jointed exoskeleton",
+            "An internal backbone (vertebral column)",
+            "Warm-blooded body temperature regulation",
+            "Lungs that breathe oxygen directly from air"
           ],
-          "correctAnswer": "Presence of an internal backbone (vertebral column)",
+          "correctAnswer": "An internal backbone (vertebral column)",
           "explanation": "Vertebrates possess a backbone made of vertebrae, whereas invertebrates lack a backbone.",
           "commonMisconception": "Thinking hard outer shells (like a crab's or snail's shell) count as a backbone."
         },
@@ -772,9 +772,9 @@
           "outcomeCode": "G6-SCI-U1-LO1",
           "prompt": "Which group of vertebrates is cold-blooded, has moist smooth skin without scales, and lives both in water and on land?",
           "options": [
-            "Amphibians",
             "Reptiles",
             "Mammals",
+            "Amphibians",
             "Birds"
           ],
           "correctAnswer": "Amphibians",
@@ -851,12 +851,12 @@
           "outcomeCode": "G6-SCI-U1-LO2",
           "prompt": "While inspecting a bean farm in Bungoma, a pupil finds an organism with a soft, segmented body, no legs, and no shell, burrowing through damp soil. How should the pupil classify it and what is its benefit to the farm?",
           "options": [
-            "An earthworm (worm invertebrate) that aerates the soil and mixes organic matter",
-            "An insect larva that eats every bean root in the field",
-            "An amphibian that lays eggs in dry dust",
-            "A reptile that cools the soil with dry scales"
+            "An earthworm (invertebrate) that aerates soil and mixes organic matter",
+            "A millipede larva (arthropod) that chews tender bean roots underground",
+            "A burrowing amphibian (vertebrate) that stores rainwater around seedlings",
+            "A soil caterpillar (insect) that breaks down dry leaves into mineral salts"
           ],
-          "correctAnswer": "An earthworm (worm invertebrate) that aerates the soil and mixes organic matter",
+          "correctAnswer": "An earthworm (invertebrate) that aerates soil and mixes organic matter",
           "explanation": "A soft segmented body without legs belongs to worms (annelids), and earthworms improve drainage, aeration, and fertility in farm soil.",
           "commonMisconception": "Assuming every organism found in soil is a harmful pest."
         },
@@ -868,12 +868,12 @@
           "outcomeCode": "G6-SCI-U1-LO1",
           "prompt": "A Grade 6 class observes a leopard tortoise and a marsh frog. Both are cold-blooded and lay eggs, yet they belong to different vertebrate classes. Which pair of observations correctly justifies placing them in different classes?",
           "options": [
-            "The tortoise has dry scaly skin and lays leathery eggs on land, whereas the frog has moist smooth skin and lays jelly-like eggs in water.",
-            "The tortoise breathes with gills, whereas the frog has feathers and wings.",
-            "The tortoise feeds milk to its young, whereas the frog gives birth to live young.",
-            "The tortoise lacks a backbone, whereas the frog has an internal spine."
+            "Tortoises breathe through lungs only during dry seasons, whereas frogs breathe only through gills throughout adulthood.",
+            "Tortoises have dry scaly skin and lay leathery eggs on land; frogs have moist skin and lay jelly-like eggs in water.",
+            "Tortoises are warm-blooded reptiles with hard shells, whereas frogs are cold-blooded amphibians without an internal backbone.",
+            "Tortoises keep their body temperature constant in sunlight, whereas frogs lay hard-shelled eggs inside riverbanks."
           ],
-          "correctAnswer": "The tortoise has dry scaly skin and lays leathery eggs on land, whereas the frog has moist smooth skin and lays jelly-like eggs in water.",
+          "correctAnswer": "Tortoises have dry scaly skin and lay leathery eggs on land; frogs have moist skin and lay jelly-like eggs in water.",
           "explanation": "Reptiles (tortoises) have dry, scaly skin and land eggs, while amphibians (frogs) have moist, smooth skin and aquatic jelly-coated eggs.",
           "commonMisconception": "Thinking cold-blooded animals all belong to one single class."
         },
@@ -885,10 +885,10 @@
           "outcomeCode": "G6-SCI-U1-LO2",
           "prompt": "A farmer in Kiambu sprays broad-spectrum pesticide heavily across flowering avocado trees during midday. Two weeks later, many flowers fall off without forming fruit, even though no disease is present. Which invertebrate group was most likely harmed?",
           "options": [
+            "Soil-dwelling earthworms under the trees",
+            "Leaf-eating caterpillars on the branches",
             "Pollinating insects such as honeybees",
-            "Marine crustaceans such as lobsters",
-            "Freshwater fish such as tilapia",
-            "Shelled molluscs such as pond snails"
+            "Web-spinning spiders hunting near flowers"
           ],
           "correctAnswer": "Pollinating insects such as honeybees",
           "explanation": "Avocado flowers depend on insect pollinators like honeybees; midday pesticide spraying kills foraging bees and prevents pollination.",
@@ -902,12 +902,12 @@
           "outcomeCode": "G6-SCI-U1-LO1",
           "prompt": "At a coastal marine park in Malindi, a ranger shows learners a small crab, a sea turtle, and a humpback whale seen offshore. How should the learners classify these three animals?",
           "options": [
-            "Crab: crustacean (invertebrate); Sea turtle: reptile (vertebrate); Humpback whale: mammal (vertebrate)",
-            "Crab: mollusc (vertebrate); Sea turtle: amphibian (vertebrate); Humpback whale: fish (vertebrate)",
-            "Crab: arachnid (invertebrate); Sea turtle: fish (vertebrate); Humpback whale: reptile (vertebrate)",
-            "Crab: crustacean (vertebrate); Sea turtle: reptile (invertebrate); Humpback whale: fish (vertebrate)"
+            "Crab: mollusc (invertebrate); Sea turtle: amphibian (vertebrate); Whale: cartilaginous fish (vertebrate)",
+            "Crab: arachnid (invertebrate); Sea turtle: reptile (vertebrate); Whale: cold-blooded fish (vertebrate)",
+            "Crab: crustacean (vertebrate); Sea turtle: amphibian (vertebrate); Whale: marine mammal (vertebrate)",
+            "Crab: crustacean (invertebrate); Sea turtle: reptile (vertebrate); Whale: mammal (vertebrate)"
           ],
-          "correctAnswer": "Crab: crustacean (invertebrate); Sea turtle: reptile (vertebrate); Humpback whale: mammal (vertebrate)",
+          "correctAnswer": "Crab: crustacean (invertebrate); Sea turtle: reptile (vertebrate); Whale: mammal (vertebrate)",
           "explanation": "A crab has an exoskeleton and no backbone (crustacean invertebrate); a sea turtle has dry scales and a backbone (reptile vertebrate); a whale breathes air, is warm-blooded, and nurses young (mammal vertebrate).",
           "commonMisconception": "Grouping all ocean-dwelling animals together as fish or invertebrates."
         }
@@ -981,8 +981,8 @@
           "outcomeCode": "G6-AGRI-U2-LO1",
           "prompt": "Which material is best suited for organic mulching around vegetable crops to conserve soil moisture?",
           "options": [
-            "Dry grass and chopped maize stalks",
             "Broken glass and plastic bottle caps",
+            "Dry grass and chopped maize stalks",
             "Large concrete blocks placed on seedlings",
             "Freshly poured cooking oil"
           ],
@@ -998,10 +998,10 @@
           "outcomeCode": "G6-AGRI-U2-LO1",
           "prompt": "What is the main purpose of gutters and downpipes attached to a classroom iron-sheet roof?",
           "options": [
+            "To slow down heavy wind blowing across iron-sheet roofs",
+            "To drain excess rainwater away from foundations onto roads",
             "To harvest rainwater and channel it into a storage tank",
-            "To heat up the roof sheets during the dry season",
-            "To wash topsoil directly into nearby streams",
-            "To block sunlight from reaching school crops"
+            "To cool corrugated iron sheets during sunny afternoon hours"
           ],
           "correctAnswer": "To harvest rainwater and channel it into a storage tank",
           "explanation": "Roof catchment uses gutters and downpipes to collect clean rainwater from roofs and store it in tanks for later use.",
@@ -1077,12 +1077,12 @@
           "outcomeCode": "G6-AGRI-U2-LO2",
           "prompt": "Two neighbouring plots in Makueni are planted with kale using the same amount of irrigation water. Plot A is bare soil, while Plot B is covered with a 5 cm layer of dry grass mulch. After five hot, sunny days, why does Plot B remain healthier?",
           "options": [
-            "The mulch shades the soil, keeping it cooler and slowing water evaporation.",
-            "The dry grass absorbs water away from the kale roots.",
-            "Bare soil in Plot A traps too much moisture and rots the roots.",
-            "Mulch attracts hot wind to dry out weeds faster."
+            "Dry grass mulch produces its own underground water during hot afternoons.",
+            "Bare soil in Plot A traps excess moisture that suffocates the kale roots.",
+            "Mulch blocks oxygen from entering the topsoil so weeds cannot sprout.",
+            "Mulch shades the soil, keeping it cooler and slowing evaporation."
           ],
-          "correctAnswer": "The mulch shades the soil, keeping it cooler and slowing water evaporation.",
+          "correctAnswer": "Mulch shades the soil, keeping it cooler and slowing evaporation.",
           "explanation": "Organic mulch acts as a protective blanket against direct sunlight and wind, dramatically slowing water loss from the soil.",
           "commonMisconception": "Worrying that dry grass mulch will steal water from crops instead of protecting existing moisture."
         },
@@ -1094,12 +1094,12 @@
           "outcomeCode": "G6-AGRI-U2-LO2",
           "prompt": "A Grade 6 agriculture club wants to dig a retention ditch on a sloping school farm in Nyeri. Which orientation and maintenance practice will make the ditch work safely without causing gully erosion?",
           "options": [
-            "Dig it across the slope along the contour and plant grass along its lower embankment to hold the soil.",
-            "Dig it straight down the steepest slope so rainwater rushes to the bottom quickly.",
-            "Leave the soil dug from the trench loose on the uphill side with no vegetation.",
-            "Fill the trench completely with smooth plastic sheets so no water enters the soil."
+            "Dig across the slope along the contour and plant grass on the lower bank.",
+            "Dig straight down the steepest slope so storm runoff drains off the shamba fast.",
+            "Pile loose excavated soil on the upper side of the ditch without any cover crop.",
+            "Line the entire ditch bottom with smooth polythene so rainwater cannot soak in."
           ],
-          "correctAnswer": "Dig it across the slope along the contour and plant grass along its lower embankment to hold the soil.",
+          "correctAnswer": "Dig across the slope along the contour and plant grass on the lower bank.",
           "explanation": "Digging across the slope slows runoff safely, and grass roots on the lower ridge stabilize the soil embankment against washing away.",
           "commonMisconception": "Digging trenches downhill, which concentrates water speed and carves deep gullies."
         },
@@ -1111,12 +1111,12 @@
           "outcomeCode": "G6-AGRI-U2-LO1",
           "prompt": "A farmer has an old iron-sheet cowshed roof that collects plenty of rain, but her water tank always clogs with leaves and bird droppings at the start of the rainy season. What practical improvement should she add to the roof-catchment system?",
           "options": [
-            "Install a mesh leaf screen and a first-flush diverter pipe before water enters the tank.",
-            "Remove all gutters so rain splashes directly onto bare soil.",
-            "Paint the inside of the storage tank with mud to filter leaves.",
-            "Disconnect the tank until the dry season begins."
+            "Add a mesh leaf screen and a first-flush diverter before the tank inlet.",
+            "Lower the gutter slope so leaves settle along the eaves before reaching pipes.",
+            "Place a layer of fine clay soil inside the tank bottom to trap falling debris.",
+            "Keep the storage tank outlet tap open during the first week of heavy rains."
           ],
-          "correctAnswer": "Install a mesh leaf screen and a first-flush diverter pipe before water enters the tank.",
+          "correctAnswer": "Add a mesh leaf screen and a first-flush diverter before the tank inlet.",
           "explanation": "A mesh screen blocks leaves while a first-flush diverter washes away the initial dirty roof runoff before clean water enters the tank.",
           "commonMisconception": "Abandoning roof catchment altogether instead of adding simple filtration at the gutter inlet."
         },
@@ -1128,12 +1128,12 @@
           "outcomeCode": "G6-AGRI-U2-LO2",
           "prompt": "A youth group in Turkana plans to start a small spinach and cowpea project where rainfall is scarce and soils dry quickly. Which combination of practices gives their crops the highest chance of surviving dry spells?",
           "options": [
-            "Planting inside sunken beds covered with organic mulch and watering from a roof-catchment tank",
-            "Planting on tall raised ridges left bare under midday sun without any storage tank",
-            "Leaving the topsoil uncovered and watering lightly at noon on windy days",
-            "Digging vertical trenches straight downhill to drain all rain off the plot"
+            "Tall raised beds with bare topsoil watered lightly at midday every day",
+            "Sunken beds with organic mulch watered from a roof-catchment tank",
+            "Flat uncovered seedbeds watered heavily once every two weeks from a well",
+            "Downhill drainage trenches dug between rows to channel storm runoff away"
           ],
-          "correctAnswer": "Planting inside sunken beds covered with organic mulch and watering from a roof-catchment tank",
+          "correctAnswer": "Sunken beds with organic mulch watered from a roof-catchment tank",
           "explanation": "Sunken beds capture any rainfall, organic mulch minimizes evaporation, and a roof-catchment tank provides supplementary water during dry intervals.",
           "commonMisconception": "Using raised beds or bare ridges in arid zones where holding every drop of water is critical."
         }

@@ -75,8 +75,8 @@
           "outcomeCode": "G4-MATH-U1-LO1",
           "prompt": "In the four-digit number 6,482, what is the place value of the digit 6?",
           "options": [
-            "Thousands",
             "Hundreds",
+            "Thousands",
             "Tens",
             "Ones"
           ],
@@ -92,10 +92,10 @@
           "outcomeCode": "G4-MATH-U1-LO1",
           "prompt": "What is the total value of the digit 7 in the number 7,529?",
           "options": [
-            "7,000",
             "700",
             "70",
-            "7"
+            "7",
+            "7,000"
           ],
           "correctAnswer": "7,000",
           "explanation": "The digit 7 is in the Thousands column, so its total value is 7 × 1,000 = 7,000.",
@@ -188,9 +188,9 @@
           "outcomeCode": "G4-MATH-U1-LO1",
           "prompt": "Which of the following correctly writes the number 'six thousand and forty-two' in symbols?",
           "options": [
-            "6,042",
             "6,420",
             "6,402",
+            "6,042",
             "642"
           ],
           "correctAnswer": "6,042",
@@ -205,9 +205,9 @@
           "outcomeCode": "G4-MATH-U1-LO1",
           "prompt": "A school library in Kisumu had 2,850 storybooks and received a donation of 3,150 additional books. How many books are in the library altogether?",
           "options": [
-            "6,000 books",
             "5,900 books",
             "5,000 books",
+            "6,000 books",
             "6,100 books"
           ],
           "correctAnswer": "6,000 books",
@@ -301,10 +301,10 @@
           "outcomeCode": "G4-ENG-U3-LO1",
           "prompt": "Which polite expression should you say when you accidentally step on a classmate's foot in the assembly line?",
           "options": [
-            "I am sorry",
             "You are welcome",
             "Thank you",
-            "Good afternoon"
+            "Good afternoon",
+            "I am sorry"
           ],
           "correctAnswer": "I am sorry",
           "explanation": "Saying 'I am sorry' shows that you regret an accidental mistake and care about the other person's feelings.",
@@ -318,10 +318,10 @@
           "outcomeCode": "G4-ENG-U3-LO1",
           "prompt": "When your friend says 'Thank you for lending me your ruler', what is the most polite reply?",
           "options": [
+            "Thank you too, friend",
             "You are welcome",
-            "Excuse me",
-            "I am sorry",
-            "Give it back"
+            "Excuse me, please",
+            "I am very sorry"
           ],
           "correctAnswer": "You are welcome",
           "explanation": "'You are welcome' is the standard courteous response when someone thanks you.",
@@ -398,9 +398,9 @@
           "prompt": "Baraka wants to borrow his elder sister's dictionary while she is reading. Which sentence shows the best manners?",
           "options": [
             "Excuse me, may I borrow your dictionary, please?",
-            "Give me your dictionary right now.",
-            "I want the dictionary, thanks.",
-            "Move your book so I can take the dictionary."
+            "Give me your dictionary right now, I need it.",
+            "I am taking your dictionary for a minute, thanks.",
+            "Move your book aside so I can take the dictionary."
           ],
           "correctAnswer": "Excuse me, may I borrow your dictionary, please?",
           "explanation": "Starting with 'Excuse me' acknowledges her reading, and 'may I borrow..., please?' makes a respectful request.",
@@ -414,12 +414,12 @@
           "outcomeCode": "G4-ENG-U3-LO1",
           "prompt": "You answer the home telephone and an unfamiliar caller asks to speak to your father, who is outside in the garden. What is the most appropriate telephone etiquette response?",
           "options": [
-            "Good afternoon. Please hold on for a moment while I call him, or may I take a message?",
-            "He is not here, bye!",
-            "Who are you and why are you calling this number?",
-            "Put the phone down and shout across the compound."
+            "He is outside in the garden right now, so call back later, bye!",
+            "Who is speaking and why are you calling our home number today?",
+            "Good afternoon. May I call him or take a message?",
+            "Please stay on the line while I shout loudly across the compound."
           ],
-          "correctAnswer": "Good afternoon. Please hold on for a moment while I call him, or may I take a message?",
+          "correctAnswer": "Good afternoon. May I call him or take a message?",
           "explanation": "Polite telephone etiquette involves greeting warmly, using 'Please', and offering either to fetch the person or take a clear message.",
           "commonMisconception": "Questioning callers rudely or hanging up abruptly without greeting or offering help."
         },
@@ -431,12 +431,12 @@
           "outcomeCode": "G4-ENG-U3-LO1",
           "prompt": "Two visitors arrive at your school gate looking lost while you are walking to the library. How should you show good manners?",
           "options": [
-            "Greet them politely, say 'Good morning, how may I help you?', and guide them to the school office.",
-            "Walk past quickly without looking at them so you are not late.",
-            "Point silently in the general direction of the staffroom without speaking.",
-            "Tell them loudly that visitors are not allowed near the library."
+            "Walk past quickly without speaking so you are not late for class.",
+            "Point silently toward the staffroom without greeting them first.",
+            "Tell them firmly that visitors are never allowed near the library.",
+            "Greet them politely and guide them to the school office."
           ],
-          "correctAnswer": "Greet them politely, say 'Good morning, how may I help you?', and guide them to the school office.",
+          "correctAnswer": "Greet them politely and guide them to the school office.",
           "explanation": "Welcoming visitors with a respectful greeting and offering clear assistance shows courtesy and school pride.",
           "commonMisconception": "Ignoring guests or giving silent hand gestures instead of speaking politely."
         },
@@ -448,12 +448,12 @@
           "outcomeCode": "G4-ENG-U3-LO1",
           "prompt": "During a Grade 4 group discussion, Muthoni disagrees with Otieno's idea for their science poster. Which response shows respectful disagreement and good etiquette?",
           "options": [
-            "Excuse me, Otieno, I see your point, but could we also try drawing a label for the roots?",
-            "That idea makes no sense at all, let us do mine instead.",
-            "Be quiet, Otieno, nobody wants to hear your plan.",
-            "I refuse to work in this group if we use Otieno's drawing."
+            "That idea makes no sense at all, so let us use mine instead.",
+            "I see your point, Otieno, but could we also label the roots?",
+            "Be quiet, Otieno, because nobody wants to hear your drawing plan.",
+            "I will leave this group if we use any part of Otieno's drawing."
           ],
-          "correctAnswer": "Excuse me, Otieno, I see your point, but could we also try drawing a label for the roots?",
+          "correctAnswer": "I see your point, Otieno, but could we also label the roots?",
           "explanation": "Good manners in group work mean listening respectfully, acknowledging others' ideas, and using polite modal suggestions like 'could we'.",
           "commonMisconception": "Thinking that disagreeing means speaking harshly or interrupting a classmate."
         }
@@ -527,8 +527,8 @@
           "outcomeCode": "G4-KISW-U2-LO1",
           "prompt": "Kwa Kiswahili sanifu, kaka wa mama yako huitwa nani?",
           "options": [
-            "Mjomba",
             "Ami",
+            "Mjomba",
             "Shangazi",
             "Mpwa"
           ],
@@ -546,7 +546,7 @@
           "options": [
             "Shangazi",
             "Halati",
-            "Wifi",
+            "Mama mdogo",
             "Nyanya"
           ],
           "correctAnswer": "Shangazi",
@@ -623,9 +623,9 @@
           "outcomeCode": "G4-KISW-U2-LO1",
           "prompt": "Mama ya Zawadi ana dada anayeitwa Pendo na mtoto wa Pendo anaitwa Baraka. Baraka ni nani kwa Zawadi?",
           "options": [
-            "Binamu yake",
             "Mpwa wake",
             "Shemeji yake",
+            "Binamu yake",
             "Mjomba wake"
           ],
           "correctAnswer": "Binamu yake",
@@ -640,10 +640,10 @@
           "outcomeCode": "G4-KISW-U2-LO1",
           "prompt": "Ni sentensi ipi iliyoandikwa kwa kisarufi sahihi ukitumia msamiati wa familia na kivumishi kiashiria cha mbali?",
           "options": [
-            "Nyanya yule anapanda mboga shambani.",
             "Nyanya ile anapanda mboga shambani.",
             "Nyanya wale anapanda mboga shambani.",
-            "Nyanya hizi wanapanda mboga shambani."
+            "Nyanya hizi wanapanda mboga shambani.",
+            "Nyanya yule anapanda mboga shambani."
           ],
           "correctAnswer": "Nyanya yule anapanda mboga shambani.",
           "explanation": "'Nyanya' ni nomino ya ngeli ya A-WA katika umoja, hivyo kiashiria cha mbali ni 'yule' na kitenzi huchukua 'a-' (anapanda).",
@@ -657,9 +657,9 @@
           "outcomeCode": "G4-KISW-U2-LO1",
           "prompt": "Asha ameolewa na Musa. Musa ana dada anayeitwa Fatuma na kaka anayeitwa Ali. Kwa Asha, Fatuma na Ali ni akina nani mtawalia?",
           "options": [
-            "Wifi na shemeji",
             "Shangazi na ami",
             "Halati na mjomba",
+            "Wifi na shemeji",
             "Mpwa na binamu"
           ],
           "correctAnswer": "Wifi na shemeji",
@@ -674,12 +674,12 @@
           "outcomeCode": "G4-KISW-U2-LO1",
           "prompt": "Wakati wa likizo, familia yenu imewaalika wazee nyumbani: babu, nyanya, na ami. Ni njia ipi bora ya kuonyesha heshima ya kifamilia unapowakaribisha?",
           "options": [
-            "Kuwaamkia kwa heshima ('Shikamoo'), kuwapokea mizigo yao, na kuwapa viti waketi.",
             "Kuendelea kutazama runinga bila kuzungumza nao hadi wazazi waje.",
-            "Kuwaita kwa majina yao ya kwanza bila salamu yoyote.",
-            "Kuwatuma jikoni wajihudumie wenyewe chakula."
+            "Kuwaamkia 'Shikamoo', kupokea mizigo, na kuwapa viti.",
+            "Kuwaita kwa majina yao ya kwanza bila kuwapa salamu yoyote.",
+            "Kuwatuma jikoni wajihudumie wenyewe chakula cha mchana."
           ],
-          "correctAnswer": "Kuwaamkia kwa heshima ('Shikamoo'), kuwapokea mizigo yao, na kuwapa viti waketi.",
+          "correctAnswer": "Kuwaamkia 'Shikamoo', kupokea mizigo, na kuwapa viti.",
           "explanation": "Kuwasalimia wazee kwa adabu ('Shikamoo'), kuwasaidia mizigo, na kuwapa mahali pa kuketi huonyesha maadili mema na heshima katika familia.",
           "commonMisconception": "Kudhani wageni wa familia hawahitaji kupokelewa kwa heshima na huduma ya haraka."
         }
@@ -754,7 +754,7 @@
           "prompt": "Which group below contains flowering plants only?",
           "options": [
             "Maize, beans, and hibiscus",
-            "Fern, moss, and pine",
+            "Fern, cypress, and mushroom",
             "Mushroom, fern, and maize",
             "Moss, cypress, and mould"
           ],
@@ -770,10 +770,10 @@
           "outcomeCode": "G4-SCI-U1-LO1",
           "prompt": "Which of the following is a non-flowering plant that grows in damp, shady places and reproduces using spores?",
           "options": [
-            "Fern",
             "Bean plant",
             "Mango tree",
-            "Sunflower"
+            "Sunflower",
+            "Fern"
           ],
           "correctAnswer": "Fern",
           "explanation": "Ferns do not produce flowers; they have small spore cases on the underside of their leaves.",
@@ -849,12 +849,12 @@
           "outcomeCode": "G4-SCI-U1-LO1",
           "prompt": "Kamau finds brown dots arranged neatly underneath a fern leaf near a river. What are these structures and what is their function?",
           "options": [
-            "They are spore cases that help the non-flowering fern reproduce.",
-            "They are tiny flowers waiting to turn into mangoes.",
-            "They are insect eggs that destroy every plant in the forest.",
-            "They are roots growing upside down on the leaf."
+            "They are spore cases that help the fern reproduce.",
+            "They are tiny flower buds waiting to turn into green pods.",
+            "They are insect eggs that destroy every leaf in the forest.",
+            "They are small roots growing upside down under the leaf."
           ],
-          "correctAnswer": "They are spore cases that help the non-flowering fern reproduce.",
+          "correctAnswer": "They are spore cases that help the fern reproduce.",
           "explanation": "Ferns reproduce by producing spores in small brown cases (sori) on the underside of their fronds.",
           "commonMisconception": "Mistaking fern spore cases for plant disease or insect pests."
         },
@@ -866,12 +866,12 @@
           "outcomeCode": "G4-SCI-U1-LO1",
           "prompt": "Why can mould grow easily inside a dark cupboard on damp ugali, whereas a bean seedling grows weak and dies in the same dark cupboard?",
           "options": [
-            "Mould is a fungus that absorbs food from the ugali without sunlight, while a bean plant needs sunlight to make its own food.",
-            "Bean seedlings dislike warm places, whereas mould only grows in freezing temperatures.",
-            "Mould has bigger roots than bean plants to reach water through cupboard doors.",
-            "Bean plants are fungi while mould is a flowering plant."
+            "Bean seedlings dislike warm cupboards, whereas mould needs freezing cold.",
+            "Mould uses deeper roots than bean plants to draw food through wood.",
+            "Mould absorbs food from ugali, while bean plants need sunlight.",
+            "Bean plants are non-green fungi while mould is a flowering plant."
           ],
-          "correctAnswer": "Mould is a fungus that absorbs food from the ugali without sunlight, while a bean plant needs sunlight to make its own food.",
+          "correctAnswer": "Mould absorbs food from ugali, while bean plants need sunlight.",
           "explanation": "Green plants need light for photosynthesis, whereas fungi do not use sunlight and instead feed directly on organic matter like ugali.",
           "commonMisconception": "Thinking fungi need sunlight to grow just like green plants."
         },
@@ -883,12 +883,12 @@
           "outcomeCode": "G4-SCI-U1-LO1",
           "prompt": "During a nature study in Karura Forest, a Grade 4 pupil picks up an unfamiliar bright mushroom with bare hands and asks if she can taste a tiny piece. What should the group advise?",
           "options": [
-            "Do not taste it, put it down safely, and wash your hands thoroughly with soap and water because some wild mushrooms are poisonous.",
-            "Taste a small bit first because all white or bright mushrooms are safe vegetables.",
-            "Put it inside your lunchbox to compare with your sandwich at break time.",
-            "Rub it on your arms to check if it changes colour."
+            "Taste a tiny piece first because bright mushrooms are safe vegetables.",
+            "Do not taste it, put it down, and wash your hands with soap.",
+            "Keep it inside your lunchbox to compare with your food at break time.",
+            "Rub a little juice on your arm to test if it changes skin colour."
           ],
-          "correctAnswer": "Do not taste it, put it down safely, and wash your hands thoroughly with soap and water because some wild mushrooms are poisonous.",
+          "correctAnswer": "Do not taste it, put it down, and wash your hands with soap.",
           "explanation": "Many wild fungi are toxic; learners must never taste unfamiliar mushrooms or plants and should wash their hands after handling specimens.",
           "commonMisconception": "Assuming wild mushrooms look safe or that tasting a tiny piece cannot cause harm."
         },
@@ -900,12 +900,12 @@
           "outcomeCode": "G4-SCI-U1-LO1",
           "prompt": "A farmer clears a damp, shaded riverbank where ferns and mosses grow, then replaces them with a fence of cypress trees and rows of beans. Which pair correctly compares the new plants?",
           "options": [
-            "Cypress is a non-flowering plant with cones, while beans are flowering plants with pods and seeds.",
-            "Both cypress and beans are flowering plants because both grow tall in soil.",
-            "Cypress is a fungus, while beans are non-flowering plants.",
-            "Both cypress and beans reproduce using spores under their leaves."
+            "Both cypress and beans are flowering plants because both grow tall.",
+            "Cypress is a fungus, while beans are non-flowering fern plants.",
+            "Both cypress and beans reproduce using brown spores under leaves.",
+            "Cypress has cones; beans have flowers, pods, and seeds."
           ],
-          "correctAnswer": "Cypress is a non-flowering plant with cones, while beans are flowering plants with pods and seeds.",
+          "correctAnswer": "Cypress has cones; beans have flowers, pods, and seeds.",
           "explanation": "Cypress trees are conifers (non-flowering plants with cones), whereas bean plants produce flowers that form seed pods.",
           "commonMisconception": "Classifying large trees like pine and cypress as flowering plants simply because they produce seeds."
         }
@@ -979,10 +979,10 @@
           "outcomeCode": "G4-SOC-U3-LO1",
           "prompt": "Which weather instrument is used to measure the amount of rainfall at a school weather station?",
           "options": [
-            "Rain gauge",
             "Thermometer",
             "Wind vane",
-            "Windsock"
+            "Windsock",
+            "Rain gauge"
           ],
           "correctAnswer": "Rain gauge",
           "explanation": "A rain gauge collects falling rain through a funnel into a measuring cylinder marked in millimetres.",
@@ -996,9 +996,9 @@
           "outcomeCode": "G4-SOC-U3-LO1",
           "prompt": "Which of the following lists contains ONLY elements of weather?",
           "options": [
-            "Rainfall, temperature, wind, and sunshine",
             "Hills, rivers, valleys, and plains",
-            "Thermometer, rain gauge, and windsock",
+            "Rainfall, temperature, wind, and sunshine",
+            "Rain gauge, thermometer, windsock, and vane",
             "Roads, bridges, schools, and hospitals"
           ],
           "correctAnswer": "Rainfall, temperature, wind, and sunshine",
@@ -1075,12 +1075,12 @@
           "outcomeCode": "G4-SOC-U3-LO1",
           "prompt": "While checking the school weather station, a learner sees the windsock flying almost horizontally toward the West. What does this tell the learner?",
           "options": [
-            "A strong wind is blowing from the East toward the West.",
-            "No wind is blowing at all in the compound.",
-            "Heavy rain has filled the windsock with water.",
-            "The air temperature has dropped below freezing."
+            "A strong wind is blowing from East to West.",
+            "There is calm air with no wind blowing in the compound.",
+            "Heavy rain has filled the cloth windsock with rainwater.",
+            "The air temperature has dropped below freezing point."
           ],
-          "correctAnswer": "A strong wind is blowing from the East toward the West.",
+          "correctAnswer": "A strong wind is blowing from East to West.",
           "explanation": "When a windsock stands out almost horizontally, the wind is strong, and its open tail points in the direction the wind is blowing toward (West, coming from East).",
           "commonMisconception": "Thinking a drooping windsock means strong wind or forgetting that winds are named from where they blow."
         },
@@ -1092,12 +1092,12 @@
           "outcomeCode": "G4-SOC-U3-LO1",
           "prompt": "Why do schools sink the lower part of a rain gauge slightly into the ground and keep its top about 30 cm above grass level?",
           "options": [
-            "To stop wind from knocking it over, reduce evaporation, and prevent rainwater splashing off the ground into the funnel.",
-            "So animals can easily drink the collected water before the teacher reads it.",
-            "To hide the rain gauge from direct sunlight just like a thermometer.",
-            "So that soil washes into the cylinder to mark the water level."
+            "So livestock can drink the collected water before the teacher reads it.",
+            "To hide the rain gauge from direct sunlight inside a wooden box.",
+            "To keep it steady, reduce evaporation, and stop ground splash.",
+            "So that mud washes into the cylinder to mark the rainfall level."
           ],
-          "correctAnswer": "To stop wind from knocking it over, reduce evaporation, and prevent rainwater splashing off the ground into the funnel.",
+          "correctAnswer": "To keep it steady, reduce evaporation, and stop ground splash.",
           "explanation": "Sinking the base steadies the gauge and keeps it cool, while raising the rim 30 cm above ground prevents ground splash from distorting the reading.",
           "commonMisconception": "Thinking a rain gauge should sit flat on bare concrete or high on a classroom roof."
         },
@@ -1109,12 +1109,12 @@
           "outcomeCode": "G4-SOC-U3-LO1",
           "prompt": "A farmer in Murang'a County wants to plant maize and beans just before the main long rains begin. Which months should the farmer prepare the land and plant?",
           "options": [
-            "Before March, ready for the March to May long rains",
-            "In June, during the cold dry season",
-            "In January, during the driest hot months",
-            "In August, after harvesting winter wheat"
+            "Before March, for the March to May long rains",
+            "In June, during the cool dry season after harvests",
+            "In January, during the hottest dry weeks of the year",
+            "In August, right after harvesting highland wheat crops"
           ],
-          "correctAnswer": "Before March, ready for the March to May long rains",
+          "correctAnswer": "Before March, for the March to May long rains",
           "explanation": "In most parts of Kenya, the long rains (Masika) fall from March to May, while the short rains (Vuli) occur from October to December.",
           "commonMisconception": "Confusing Kenya's March–May long rains with the dry June–August cool season."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "G4-SOC-U3-LO1",
           "prompt": "In a hot, humid coastal town like Kilifi compared with a cool, rainy highland county like Nyandarua, how do weather and climate typically influence daily life and housing?",
           "options": [
-            "Coastal homes are built airy with light walls and shading for heat, whereas highland homes use warm walls and steep roofs to shed heavy rain and keep out cold.",
-            "Coastal residents wear heavy woollen sweaters every afternoon, while highland residents build open grass shelters without walls.",
-            "Neither climate affects clothing, housing design, or the crops farmers choose to plant.",
-            "Highland counties never receive rainfall, so houses are built with flat mud roofs only."
+            "Coastal people wear heavy wool sweaters, while highland homes have open grass walls.",
+            "Coastal homes are airy for heat; highland homes use steep roofs and warm walls.",
+            "Climate has no effect on housing style, clothing choices, or the crops farmers plant.",
+            "Highland counties receive almost no rain, so houses are built with flat mud roofs."
           ],
-          "correctAnswer": "Coastal homes are built airy with light walls and shading for heat, whereas highland homes use warm walls and steep roofs to shed heavy rain and keep out cold.",
+          "correctAnswer": "Coastal homes are airy for heat; highland homes use steep roofs and warm walls.",
           "explanation": "People adapt their shelter, clothing, and crops to local county climate—using ventilation in hot regions and insulation plus pitched roofs in cool, rainy highlands.",
           "commonMisconception": "Assuming the same house design and clothing suit every Kenyan county regardless of altitude and rainfall."
         }

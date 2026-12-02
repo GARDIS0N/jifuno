@@ -173,10 +173,10 @@
           "outcomeCode": "G5-MATH-U4-LO1",
           "prompt": "At a busy junction in Mombasa, a pedestrian signal beeps every 10 minutes and a ferry warning bell chimes every 15 minutes. If both sound together at noon, after how many minutes will they next sound together?",
           "options": [
-            "30 minutes",
+            "45 minutes",
             "25 minutes",
             "15 minutes",
-            "45 minutes"
+            "30 minutes"
           ],
           "correctAnswer": "30 minutes",
           "explanation": "Find LCM(10, 15): multiples of 10 are 10, 20, 30... and multiples of 15 are 15, 30, 45... The smallest common multiple is 30 minutes.",
@@ -190,8 +190,8 @@
           "outcomeCode": "G5-MATH-U4-LO1",
           "prompt": "A Grade 5 teacher in Kisii has 24 mathematical sets and 36 rulers to share equally among learners in a club so that no item remains and the largest possible number of learners receives items. How many learners will receive them?",
           "options": [
-            "12 learners",
             "6 learners",
+            "12 learners",
             "18 learners",
             "24 learners"
           ],
@@ -207,9 +207,9 @@
           "outcomeCode": "G5-MATH-U4-LO1",
           "prompt": "Two irrigation pumps on a Mwea rice farm start operating together at 7:00 a.m. Pump X cycles every 8 minutes and Pump Y cycles every 10 minutes. At what time will both pumps next cycle together?",
           "options": [
-            "7:40 a.m.",
-            "7:18 a.m.",
             "7:20 a.m.",
+            "7:18 a.m.",
+            "7:40 a.m.",
             "8:20 a.m."
           ],
           "correctAnswer": "7:40 a.m.",
@@ -305,8 +305,8 @@
           "outcomeCode": "G5-ENG-U4-LO1",
           "prompt": "Which sentence uses the irregular simple past tense verb correctly?",
           "options": [
-            "Akinyi cut the ripe mangoes into neat slices before serving.",
             "Akinyi cutted the ripe mangoes into neat slices before serving.",
+            "Akinyi cut the ripe mangoes into neat slices before serving.",
             "Akinyi cutting the ripe mangoes into neat slices before serving.",
             "Akinyi cuts the ripe mangoes yesterday evening."
           ],
@@ -322,10 +322,10 @@
           "outcomeCode": "G5-ENG-U4-LO1",
           "prompt": "In a balanced Kenyan meal of ugali, grilled tilapia, and steamed managu, which item mainly provides body-building protein?",
           "options": [
-            "Grilled tilapia",
-            "White ugali",
-            "Cooking oil",
-            "Table salt"
+            "Iodised table salt",
+            "Boiled white ugali",
+            "Sunflower cooking oil",
+            "Grilled tilapia"
           ],
           "correctAnswer": "Grilled tilapia",
           "explanation": "Fish such as tilapia (along with beans, eggs, milk, and meat) is rich in protein for body building and tissue repair.",
@@ -402,9 +402,9 @@
           "prompt": "Choose the sentence that combines an ongoing cooking action and a simultaneous action correctly using a time conjunction.",
           "options": [
             "While Chebet was peeling the potatoes, Kiprop was washing the sukuma wiki.",
-            "While Chebet peeled the potatoes, Kiprop is washing the sukuma wiki.",
-            "When Chebet was peel the potatoes, Kiprop washed the sukuma wiki.",
-            "While Chebet was peeling the potatoes, Kiprop wash the sukuma wiki."
+            "While Chebet peeled the potatoes, Kiprop is washing the sukuma wiki in the sink.",
+            "When Chebet was peel the potatoes, Kiprop washed the sukuma wiki in the kitchen.",
+            "While Chebet was peeling the potatoes, Kiprop wash the sukuma wiki very fast."
           ],
           "correctAnswer": "While Chebet was peeling the potatoes, Kiprop was washing the sukuma wiki.",
           "explanation": "'While' links two continuous actions happening at the same time in the past, both written in the past continuous tense ('was peeling' and 'was washing').",
@@ -418,9 +418,9 @@
           "outcomeCode": "G5-ENG-U4-LO1",
           "prompt": "A Grade 5 recipe book includes the sentence: 'Yesterday, we maked githeri and drunk cold mango juice.' Which revision fixes every verb error accurately?",
           "options": [
-            "Yesterday, we made githeri and drank cold mango juice.",
-            "Yesterday, we made githeri and drunked cold mango juice.",
             "Yesterday, we maked githeri and drank cold mango juice.",
+            "Yesterday, we made githeri and drunked cold mango juice.",
+            "Yesterday, we made githeri and drank cold mango juice.",
             "Yesterday, we make githeri and drank cold mango juice."
           ],
           "correctAnswer": "Yesterday, we made githeri and drank cold mango juice.",
@@ -435,8 +435,8 @@
           "outcomeCode": "G5-ENG-U4-LO1",
           "prompt": "Baraka wants to write a clear hygiene instruction in a past-tense report about his school's cooking club. Which sentence is grammatically accurate and reflects safe food handling?",
           "options": [
-            "Before we prepared the fruit salad, everyone washed their hands with soap and clean water.",
             "Before we prepare the fruit salad yesterday, everyone was washing their hands with dust.",
+            "Before we prepared the fruit salad, everyone washed their hands with soap and clean water.",
             "Before we prepared the fruit salad, everyone washeth their hands without soap.",
             "Before we had prepare the fruit salad, everyone were washing their hands."
           ],
@@ -452,12 +452,12 @@
           "outcomeCode": "G5-ENG-U4-LO1",
           "prompt": "During a home science project in Kakamega, your team cooked brown rice, stewed cowpeas, and steamed pumpkin leaves. Which summary best reports both the balanced diet and the past-tense procedure?",
           "options": [
-            "We boiled brown rice for energy, stewed cowpeas for protein, and steamed pumpkin leaves while keeping all utensils covered.",
-            "We boil brown rice for vitamins, stewed cowpeas for fats, and steam pumpkin leaves yesterday.",
-            "We boiled brown rice for protein, stewed cowpeas for carbohydrates, and left the food uncovered overnight.",
-            "We was boiling brown rice and stews cowpeas while the utensils were dirty."
+            "We was boiling brown rice for energy while Kiprop were washing the dirty kitchen utensils.",
+            "We boil brown rice for vitamins, stewed cowpeas for fats, and steam pumpkin leaves today.",
+            "We boiled brown rice for protein, stewed cowpeas for starch, and left the pots uncovered.",
+            "We boiled brown rice for energy, stewed cowpeas for protein, and covered all utensils."
           ],
-          "correctAnswer": "We boiled brown rice for energy, stewed cowpeas for protein, and steamed pumpkin leaves while keeping all utensils covered.",
+          "correctAnswer": "We boiled brown rice for energy, stewed cowpeas for protein, and covered all utensils.",
           "explanation": "This sentence uses parallel simple past verbs ('boiled', 'stewed', 'steamed'), correctly matches brown rice (carbohydrate/energy) and cowpeas (protein), and highlights food hygiene.",
           "commonMisconception": "Misclassifying grains like rice as proteins or failing to keep past tense verbs consistent across a list."
         }
@@ -531,10 +531,10 @@
           "outcomeCode": "G5-SCI-U5-LO1",
           "prompt": "Which sense organ contains receptors that detect light so we can see colours and shapes?",
           "options": [
-            "Eyes",
+            "Nose",
             "Ears",
             "Tongue",
-            "Nose"
+            "Eyes"
           ],
           "correctAnswer": "Eyes",
           "explanation": "Light enters the eyes and stimulates light receptors on the retina, sending visual signals to the brain.",
@@ -548,8 +548,8 @@
           "outcomeCode": "G5-SCI-U5-LO1",
           "prompt": "Which is the largest sense organ of the human body, responsible for detecting touch, pressure, and temperature?",
           "options": [
-            "Skin",
             "Tongue",
+            "Skin",
             "Nose",
             "Ears"
           ],
@@ -627,12 +627,12 @@
           "outcomeCode": "G5-SCI-U5-LO1",
           "prompt": "A learner notices that her eyes water and itch whenever she plays near dusty construction sand. What is the safest first step to care for her eyes?",
           "options": [
-            "Wash her face and eyes gently with clean water without rubbing them with dirty hands.",
-            "Rub both eyes hard with her knuckles until the dust disappears.",
-            "Blow dry sand into the eyes to push out the larger grains.",
-            "Stare directly into bright midday sunlight to dry the tears."
+            "Keep her eyes tightly shut for an hour without washing off the dust.",
+            "Rub both eyes firmly with her knuckles to push the sand grains out.",
+            "Rinse her eyes gently with clean water without rubbing them.",
+            "Use a dry handkerchief corner to wipe directly across the eyeball."
           ],
-          "correctAnswer": "Wash her face and eyes gently with clean water without rubbing them with dirty hands.",
+          "correctAnswer": "Rinse her eyes gently with clean water without rubbing them.",
           "explanation": "Rubbing dusty eyes can scratch the delicate cornea and introduce germs; rinsing gently with clean water safely removes dust.",
           "commonMisconception": "Thinking vigorous eye-rubbing helps clear dust faster when it actually scratches the eye surface."
         },
@@ -644,12 +644,12 @@
           "outcomeCode": "G5-SCI-U5-LO1",
           "prompt": "Why does food often seem almost tasteless when you have a blocked nose during a cold?",
           "options": [
-            "Flavour depends on both the tongue tasting dissolved chemicals and the nose smelling food aromas.",
-            "A blocked nose stops the teeth from chewing food into smaller pieces.",
-            "Cold viruses permanently turn off all touch receptors on the skin.",
-            "The eyes cannot see the colour of the food when the nose is blocked."
+            "Flavour relies on both the tongue tasting and the nose smelling aromas.",
+            "A blocked nose stops saliva from wetting food inside the mouth during meals.",
+            "Cold mucus covers all the taste buds on the tongue and blocks sweet tastes.",
+            "Air cannot enter the stomach to help the tongue sense warm food flavours."
           ],
-          "correctAnswer": "Flavour depends on both the tongue tasting dissolved chemicals and the nose smelling food aromas.",
+          "correctAnswer": "Flavour relies on both the tongue tasting and the nose smelling aromas.",
           "explanation": "When mucus blocks nasal passages, aroma molecules cannot reach smell receptors in the nose, reducing overall flavour perception.",
           "commonMisconception": "Assuming the tongue alone creates every food flavour without help from the sense of smell."
         },
@@ -661,12 +661,12 @@
           "outcomeCode": "G5-SCI-U5-LO1",
           "prompt": "Mutiso works beside a loud maize-milling machine every afternoon without protection and listens to loud music through earphones at night. Which long-term health risk is he most likely to face, and how can he prevent it?",
           "options": [
-            "Noise-induced hearing loss; prevent it by wearing ear defenders at the mill and lowering earphone volume.",
-            "Temporary skin sunburn; prevent it by wearing sunglasses inside the mill.",
-            "Loss of taste buds; prevent it by brushing his tongue three times a day.",
-            "Short-sightedness; prevent it by cleaning his ears with cotton swabs."
+            "Gradual earwax blockage; prevent it by cleaning deep inside with cotton swabs.",
+            "Noise-induced hearing loss; prevent it with ear defenders and lower volume.",
+            "Temporary earache only; prevent it by switching from earphones to loud speakers.",
+            "Weak eye muscles; prevent it by wearing protective goggles near noisy machines."
           ],
-          "correctAnswer": "Noise-induced hearing loss; prevent it by wearing ear defenders at the mill and lowering earphone volume.",
+          "correctAnswer": "Noise-induced hearing loss; prevent it with ear defenders and lower volume.",
           "explanation": "Repeated exposure to loud noise damages delicate sensory hair cells inside the inner ear; ear protection and moderate volume prevent permanent hearing loss.",
           "commonMisconception": "Believing the ears get used to loud noise without suffering permanent receptor damage."
         },
@@ -678,12 +678,12 @@
           "outcomeCode": "G5-SCI-U5-LO1",
           "prompt": "A new classmate who uses a white cane and reads Braille joins Grade 5 in Nakuru. Which classroom action shows genuine empathy and sensory inclusion?",
           "options": [
-            "Keep bags and chairs neatly tucked away so walkways stay clear, and introduce yourself clearly when speaking.",
-            "Hide the white cane during break time so the learner practises walking without assistance.",
-            "Speak in a very loud shout because someone with visual impairment cannot hear normal speech.",
-            "Rearrange classroom desks every morning without telling the learner."
+            "Keep walkways clear of bags and introduce yourself clearly when speaking.",
+            "Speak very loudly because someone with visual impairment cannot hear normal speech.",
+            "Hold their arm suddenly from behind without speaking so you can guide them quickly.",
+            "Rearrange classroom desks every morning to help them test different walking paths."
           ],
-          "correctAnswer": "Keep bags and chairs neatly tucked away so walkways stay clear, and introduce yourself clearly when speaking.",
+          "correctAnswer": "Keep walkways clear of bags and introduce yourself clearly when speaking.",
           "explanation": "Obstacle-free walkways prevent tripping hazards, and greeting a person by name supports respectful, independent movement and communication.",
           "commonMisconception": "Shouting at a person with visual impairment or moving their mobility tools without permission."
         }
@@ -775,9 +775,9 @@
           "outcomeCode": "G5-AGRI-U4-LO1",
           "prompt": "Which crop is commonly multiplied using healthy suckers taken from the base of the mother plant?",
           "options": [
-            "Banana",
-            "Maize",
             "Green grams",
+            "Maize",
+            "Banana",
             "Sorghum"
           ],
           "correctAnswer": "Banana",
@@ -854,8 +854,8 @@
           "outcomeCode": "G5-AGRI-U4-LO1",
           "prompt": "A Grade 5 agriculture club notices their kale seedlings in the nursery look tall, pale, and overcrowded. Which nursery management action will best solve this problem?",
           "options": [
-            "Thin out or prick out extra seedlings to improve spacing and sunlight.",
             "Pour thick clay mud over the tops of all the seedlings.",
+            "Thin out or prick out extra seedlings to improve spacing and sunlight.",
             "Cover the nursery with a heavy black polythene sheet all week.",
             "Stop watering the nursery permanently before germination finishes."
           ],
@@ -871,12 +871,12 @@
           "outcomeCode": "G5-AGRI-U4-LO1",
           "prompt": "Why does a farmer gradually remove the nursery shade and reduce watering frequency about one week before transplanting seedlings to the main shamba?",
           "options": [
-            "To harden off the seedlings so they withstand sunlight, wind, and mild dryness after transplanting.",
-            "To kill half of the healthy seedlings before digging planting holes.",
-            "To turn vegetative stem cuttings back into dry seeds.",
-            "To encourage weeds to grow taller than the vegetable crop."
+            "To slow down leaf growth permanently so seedlings need less fertiliser.",
+            "To dry out the soil completely so pests cannot climb onto the seedlings.",
+            "To stop the roots from growing deeper before digging planting holes.",
+            "To harden off seedlings so they withstand sun and wind in the shamba."
           ],
-          "correctAnswer": "To harden off the seedlings so they withstand sunlight, wind, and mild dryness after transplanting.",
+          "correctAnswer": "To harden off seedlings so they withstand sun and wind in the shamba.",
           "explanation": "Hardening off toughens seedling stems and leaves gradually so they do not collapse when moved from the sheltered nursery to the open field.",
           "commonMisconception": "Removing shade suddenly on transplanting day instead of gradually hardening off over several days."
         },
@@ -905,12 +905,12 @@
           "outcomeCode": "G5-AGRI-U4-LO1",
           "prompt": "Your school 4K Club has hardened off 60 tomato seedlings and prepared watered holes in the main garden. Which transplanting plan will give the highest seedling survival rate?",
           "options": [
-            "Lift each seedling gently with a ball of soil around its roots and transplant in the late afternoon, followed by light watering.",
-            "Pull seedlings forcefully by the stem at noon so roots snap clean of soil, then wait three days to water.",
-            "Leave bare-rooted seedlings lying in hot midday sunshine for two hours before planting.",
-            "Bury the entire leafy shoot deep underground so no leaves remain above the soil."
+            "Transplant bare-rooted seedlings in bright midday sun so they warm up quickly.",
+            "Pull seedlings gently by the stem at noon without soil, then wait two days to water.",
+            "Lift each seedling with a soil ball, transplant in late afternoon, and water.",
+            "Bury the entire stem and lower leaves deep underground so wind cannot bend them."
           ],
-          "correctAnswer": "Lift each seedling gently with a ball of soil around its roots and transplant in the late afternoon, followed by light watering.",
+          "correctAnswer": "Lift each seedling with a soil ball, transplant in late afternoon, and water.",
           "explanation": "Keeping a soil ball protects delicate root hairs, and late-afternoon planting with watering prevents severe wilting (transplant shock).",
           "commonMisconception": "Pulling seedlings by the stem without soil around the roots or transplanting in hot midday sun."
         }
@@ -984,8 +984,8 @@
           "outcomeCode": "G5-SOC-U4-LO1",
           "prompt": "Which major language group is the largest by population in Kenya today?",
           "options": [
-            "Bantu",
             "Cushites",
+            "Bantu",
             "Semites",
             "Khoisan"
           ],
@@ -1002,9 +1002,9 @@
           "prompt": "From which region did the Cushitic-speaking communities migrate into northern and eastern Kenya?",
           "options": [
             "The Horn of Africa (Ethiopian and Somali region)",
-            "The Congo River Basin in Central Africa",
-            "The Southern tip of Africa",
-            "West African Atlantic islands"
+            "The Congo River Basin in Central and Western Africa",
+            "The Southern African plateau near the Limpopo River",
+            "The West African forest belt along the Niger River"
           ],
           "correctAnswer": "The Horn of Africa (Ethiopian and Somali region)",
           "explanation": "Cushitic communities migrated southward and westward from the Horn of Africa into northern and eastern Kenya.",
@@ -1080,10 +1080,10 @@
           "outcomeCode": "G5-SOC-U4-LO1",
           "prompt": "If a historical community depended heavily on keeping large herds of cattle and camels, which factor would most strongly attract them to a new settlement area?",
           "options": [
-            "Open grasslands with reliable water points and few livestock diseases",
+            "Crowded swamps filled with tsetse flies",
             "Dense, steep equatorial forest with no grazing clearings",
             "Rocky mountain peaks covered permanently in ice",
-            "Crowded swamps filled with tsetse flies"
+            "Open grasslands with reliable water points and few livestock diseases"
           ],
           "correctAnswer": "Open grasslands with reliable water points and few livestock diseases",
           "explanation": "Pastoralist communities sought expansive pastures, clean water, and tsetse-free grazing lands to keep herds healthy.",
@@ -1097,12 +1097,12 @@
           "outcomeCode": "G5-SOC-U4-LO1",
           "prompt": "How did historical barter trade between farming communities (like the Agikuyu or Abaluhya) and pastoralist communities (like the Maasai) benefit both sides?",
           "options": [
-            "Farmers gained milk, hides, and livestock while herders obtained grains, vegetables, and iron tools.",
-            "Both communities stopped producing food and waited for imports from Europe.",
-            "Communities banned all marriages and refused to speak to neighbours.",
-            "Pastoralists gave up livestock completely and only mined gold."
+            "Pastoralists traded cattle for salt only because they grew all their own grains.",
+            "Both communities stopped producing food and relied only on coastal Arab traders.",
+            "Farmers got milk and livestock while herders got grains and iron tools.",
+            "Farming groups exchanged iron spears exclusively for gold and ivory ornaments."
           ],
-          "correctAnswer": "Farmers gained milk, hides, and livestock while herders obtained grains, vegetables, and iron tools.",
+          "correctAnswer": "Farmers got milk and livestock while herders got grains and iron tools.",
           "explanation": "Because each environment produced different goods, barter trade allowed farming and herding communities to complement one another's diets and tools.",
           "commonMisconception": "Assuming neighbouring Kenyan communities lived in complete isolation rather than trading actively."
         },
@@ -1114,8 +1114,8 @@
           "outcomeCode": "G5-SOC-U4-LO1",
           "prompt": "A Grade 5 learner sees a map showing arrows entering Kenya from the northwest (Nile Valley), the west (Lake Basin), and the northeast (Horn of Africa). Which sequence correctly matches those three entry routes to the language groups?",
           "options": [
-            "Northwest: Nilotes; West: Western Bantu; Northeast: Cushites",
             "Northwest: Cushites; West: Nilotes; Northeast: Western Bantu",
+            "Northwest: Nilotes; West: Western Bantu; Northeast: Cushites",
             "Northwest: Western Bantu; West: Cushites; Northeast: Highland Nilotes",
             "Northwest: Eastern Bantu; West: Somali; Northeast: River-Lake Nilotes"
           ],
@@ -1131,12 +1131,12 @@
           "outcomeCode": "G5-SOC-U4-LO1",
           "prompt": "During a Grade 5 Cultural Day in Eldoret, learners showcase traditional foods, dances, and proverbs from Bantu, Nilotic, and Cushitic communities. Which reflection best explains why studying Kenya's migration history strengthens national unity today?",
           "options": [
-            "It shows that all Kenyan communities share centuries of migration, trade, intermarriage, and mutual dependence.",
-            "It proves that one language group arrived alone and never interacted with others.",
-            "It encourages learners to restrict trade only to people speaking their mother tongue.",
-            "It teaches that cultural traditions should never be shared with classmates."
+            "It explains why traditional foods and proverbs should stay inside one region.",
+            "It proves each Kenyan language group settled alone without meeting neighbours.",
+            "It shows communities should trade mainly with people speaking the same language.",
+            "It shows Kenyan communities share centuries of migration, trade, and ties."
           ],
-          "correctAnswer": "It shows that all Kenyan communities share centuries of migration, trade, intermarriage, and mutual dependence.",
+          "correctAnswer": "It shows Kenyan communities share centuries of migration, trade, and ties.",
           "explanation": "Studying migration reveals deep historical ties of exchange, cooperation, and shared citizenship across Kenya's diverse communities.",
           "commonMisconception": "Treating language-group history as a source of division rather than a story of interconnected coexistence."
         }

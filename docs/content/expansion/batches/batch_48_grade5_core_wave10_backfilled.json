@@ -75,8 +75,8 @@
           "outcomeCode": "G5-MATH-U9-LO1",
           "prompt": "A science documentary about Lake Victoria lasts 2 hours 30 minutes. How many minutes is that altogether?",
           "options": [
-            "120 minutes",
             "150 minutes",
+            "120 minutes",
             "180 minutes",
             "230 minutes"
           ],
@@ -93,8 +93,8 @@
           "prompt": "An express coach from Kisumu departs at 2:00 p.m. How is this departure time shown on a 24-hour clock?",
           "options": [
             "02:00",
-            "12:00",
             "14:00",
+            "12:00",
             "20:00"
           ],
           "correctAnswer": "14:00",
@@ -190,8 +190,8 @@
           "options": [
             "KES 460",
             "KES 540",
-            "KES 580",
-            "KES 620"
+            "KES 620",
+            "KES 580"
           ],
           "correctAnswer": "KES 580",
           "explanation": "4 × KES 85 = KES 340, and 2 × KES 120 = KES 240. Total cost = KES 340 + KES 240 = KES 580.",
@@ -223,8 +223,8 @@
           "prompt": "Amina budgets KES 1,500 earned from selling kale seedlings. She spends money on 4 bags of manure at KES 180 each and 3 packets of seeds at KES 160 each, then deposits the rest into her junior savings box. How much money does she save?",
           "options": [
             "KES 240",
-            "KES 300",
             "KES 360",
+            "KES 300",
             "KES 420"
           ],
           "correctAnswer": "KES 300",
@@ -299,10 +299,10 @@
           "outcomeCode": "G5-ENG-U9-LO1",
           "prompt": "Which sentence correctly uses 'going to' to express a career plan that Kiptoo decided last term?",
           "options": [
-            "Kiptoo is going to train as an agronomist when he grows up.",
+            "Kiptoo will going to train as an agronomist when he grows up.",
             "Kiptoo going to trains as an agronomist when he grows up.",
             "Kiptoo is go to train as an agronomist when he grows up.",
-            "Kiptoo will going to train as an agronomist when he grows up."
+            "Kiptoo is going to train as an agronomist when he grows up."
           ],
           "correctAnswer": "Kiptoo is going to train as an agronomist when he grows up.",
           "explanation": "The pattern is subject + am/is/are + going to + base verb ('is going to train').",
@@ -331,14 +331,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-ENG-U9-LO1",
-          "prompt": "True or False: In standard English, a positive statement such as 'She designs mobile apps' takes a negative question tag ('doesn't she?').",
+          "prompt": "True or False: In standard English, a positive statement such as 'She designs mobile apps' takes a positive question tag ('does she?').",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Question tags follow opposite polarity: positive statements use negative tags ('doesn't she?'), while negative statements take positive tags.",
-          "commonMisconception": "Using a positive tag ('does she?') after a positive statement when checking facts."
+          "correctAnswer": "False",
+          "explanation": "False. Standard question tags follow opposite polarity: a positive statement ('She designs mobile apps') takes a negative tag ('doesn't she?').",
+          "commonMisconception": "Matching a positive statement with a positive question tag instead of using opposite polarity."
         },
         {
           "id": "exp-g5-eng-u9-q4",
@@ -395,9 +395,9 @@
           "outcomeCode": "G5-ENG-U9-LO1",
           "prompt": "Mwangi notices his classmate dropped a stack of heavy exercise books in the hallway and offers help immediately. Which reply uses the most natural future form?",
           "options": [
-            "Hold on, I will help you pick those books up!",
-            "Hold on, I am going to picked those books up!",
             "Hold on, I did help you pick those books up!",
+            "Hold on, I am going to picked those books up!",
+            "Hold on, I will help you pick those books up!",
             "Hold on, I will helping you pick those books up!"
           ],
           "correctAnswer": "Hold on, I will help you pick those books up!",
@@ -412,10 +412,10 @@
           "outcomeCode": "G5-ENG-U9-LO1",
           "prompt": "Which sentence has a correctly formed question tag for the first-person statement 'I am responsible for keeping the craft stall tidy'?",
           "options": [
-            "I am responsible for keeping the craft stall tidy, aren't I?",
+            "I am responsible for keeping the craft stall tidy, doesn't I?",
             "I am responsible for keeping the craft stall tidy, amn't I?",
             "I am responsible for keeping the craft stall tidy, isn't I?",
-            "I am responsible for keeping the craft stall tidy, don't I?"
+            "I am responsible for keeping the craft stall tidy, aren't I?"
           ],
           "correctAnswer": "I am responsible for keeping the craft stall tidy, aren't I?",
           "explanation": "In standard English, positive 'I am ...' takes the irregular negative question tag 'aren't I?' rather than 'amn't I?'.",
@@ -446,12 +446,12 @@
           "outcomeCode": "G5-ENG-U9-LO1",
           "prompt": "At a primary school Entrepreneurship Club meeting in Machakos, Halima explains her planned woven-basket project and checks whether her partner agrees. Which statement is both grammatically accurate and shows entrepreneurial integrity?",
           "options": [
-            "We are going to label every basket with an honest price and save half our profit, aren't we?",
-            "We going to label every basket unfairly and keep no records, will we?",
+            "We are going to label every basket unfairly and keep no records, aren't it?",
+            "We will label each basket honestly and save half our profit, won't we?",
             "We is going to hides the damaged baskets from buyers, aren't we?",
             "We will to double the price secretly after customers pay, didn't we?"
           ],
-          "correctAnswer": "We are going to label every basket with an honest price and save half our profit, aren't we?",
+          "correctAnswer": "We will label each basket honestly and save half our profit, won't we?",
           "explanation": "'We are going to label ...' correctly expresses a planned venture, 'aren't we?' matches 'We are', and honest pricing plus saving profit reflects entrepreneurship and thrift.",
           "commonMisconception": "Using 'is' with plural 'we' or forgetting that integrity in trade builds lasting customer trust."
         }
@@ -524,10 +524,10 @@
           "outcomeCode": "G5-KISW-U3-LO1",
           "prompt": "Ni kipi kati ya hivi vifaa vya kidijitali kinachotumika shuleni kuonyesha picha au maelezo makubwa ukutani ili darasa zima lione?",
           "options": [
-            "Projekta",
+            "Ufagio",
             "Jembe",
             "Sufuria",
-            "Ufagio"
+            "Projekta"
           ],
           "correctAnswer": "Projekta",
           "explanation": "Projekta ni kifaa cha kidijitali kinachomulika picha, video au maandishi ukutani kwa ajili ya wanafunzi wote darasani.",
@@ -620,8 +620,8 @@
           "outcomeCode": "G5-KISW-U3-LO1",
           "prompt": "Mwanafunzi alitunga sentensi isiyo sahihi: 'Meza tatu za darasa imevunjika mguu mmoja.' Ni marekebisho yapi yanayofaa kisarufi katika ngeli ya I-ZI?",
           "options": [
-            "Meza tatu za darasa zimevunjika miguu.",
             "Meza tatu za darasa yamevunjika miguu.",
+            "Meza tatu za darasa zimevunjika miguu.",
             "Meza tatu za darasa limevunjika miguu.",
             "Mameza matatu za darasa zimevunjika miguu."
           ],
@@ -637,12 +637,12 @@
           "outcomeCode": "G5-KISW-U3-LO1",
           "prompt": "Amani anapata ujumbe kutoka kwa mtu asiyemfahamu mtandaoni ukimtaka atume picha yake na nambari ya simu ya mzazi ili ashinde zawadi. Kwa nini hatua bora ni kupuuza ujumbe huo na kumjulisha mwalimu au mzazi?",
           "options": [
-            "Ili kulinda taarifa zake binafsi dhidi ya walaghai na hatari za mtandaoni",
-            "Ili betri ya kishikwambi isimalizike haraka darasani",
-            "Ili aweze kufuta masomo yote ya Sayansi na Teknolojia",
-            "Ili apewe kalamu nyingi mpya kutoka kwa mgeni huyo"
+            "Ili aweze kufuta masomo yote ya Sayansi na Teknolojia shuleni",
+            "Ili betri ya kishikwambi cha shule isimalizike haraka darasani",
+            "Ili kulinda taarifa zake binafsi dhidi ya walaghai mtandaoni",
+            "Ili apewe kalamu nyingi mpya kutoka kwa mgeni huyo asiyejulikana"
           ],
-          "correctAnswer": "Ili kulinda taarifa zake binafsi dhidi ya walaghai na hatari za mtandaoni",
+          "correctAnswer": "Ili kulinda taarifa zake binafsi dhidi ya walaghai mtandaoni",
           "explanation": "Ofa za bure mtandaoni zinazoomba picha au nambari za siri mara nyingi ni ulaghai; usalama mtandaoni hutuhitaji tusitoe taarifa binafsi kwa wageni.",
           "commonMisconception": "Kuamini kila ahadi ya zawadi inayotumwa mtandaoni na watu wasiojulikana."
         },
@@ -671,12 +671,12 @@
           "outcomeCode": "G5-KISW-U3-LO1",
           "prompt": "Klabu ya Teknolojia katika shule ya Nakuru inatayarisha tangazo la maabara ya shule. Ni tangazo lipi linalozingatia usalama mtandaoni na kutumia ngeli ya I-ZI kwa ufasaha?",
           "options": [
-            "Tarakilishi hizi zinatumika kwa utafiti wa masomo; linda nywila yako na uheshimu wenzako mtandaoni.",
-            "Tarakilishi haya yanatumika kwa utafiti wa masomo; andika nywila yako ubaoni kila siku.",
-            "Matarakilishi zile zinatumika kwa michezo pekee; fungua viungo vyote vya wageni.",
-            "Tarakilishi hii zinatumika bila ruhusa; tuma nambari za simu za wazazi waziwazi."
+            "Matarakilishi zile zinatumika kwa michezo pekee; fungua viungo vya wageni.",
+            "Tarakilishi haya yanatumika kwa utafiti; andika nywila yako ubaoni kila siku.",
+            "Tarakilishi hizi zinatumika kwa utafiti; linda nywila yako mtandaoni.",
+            "Tarakilishi hii zinatumika bila ruhusa; tuma nambari za simu waziwazi."
           ],
-          "correctAnswer": "Tarakilishi hizi zinatumika kwa utafiti wa masomo; linda nywila yako na uheshimu wenzako mtandaoni.",
+          "correctAnswer": "Tarakilishi hizi zinatumika kwa utafiti; linda nywila yako mtandaoni.",
           "explanation": "'Tarakilishi hizi zinatumika' inafuata upatanisho sahihi wa wingi wa I-ZI, huku kulinda nywila na kuheshimu wenzako vikiakisi maadili bora mtandaoni.",
           "commonMisconception": "Kuchanganya upatanisho wa ngeli ('hii zinatumika' au 'haya yanatumika') na kukiuka usiri wa nywila."
         }
@@ -769,9 +769,9 @@
           "prompt": "Which everyday tool is an example of a second-class lever because the load sits in the middle between the fulcrum and the effort?",
           "options": [
             "Seesaw",
-            "Wheelbarrow",
+            "Pair of scissors",
             "Fishing rod",
-            "Pair of scissors"
+            "Wheelbarrow"
           ],
           "correctAnswer": "Wheelbarrow",
           "explanation": "In a wheelbarrow, the wheel axle is the fulcrum at the front, the load is in the tray in the middle, and effort lifts the handles.",
@@ -783,14 +783,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-SCI-U10-LO1",
-          "prompt": "True or False: A fixed pulley at the top of a school flagpole makes hoisting the flag easier mainly by changing the direction of the pull downward.",
+          "prompt": "True or False: A single fixed pulley at the top of a school flagpole reduces the pulling force needed to half the flag's weight.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "A single fixed pulley lets learners pull downward using body weight instead of climbing up or pulling upward against gravity.",
-          "commonMisconception": "Thinking a fixed pulley halves the weight of the flag rather than redirecting the force."
+          "correctAnswer": "False",
+          "explanation": "False. A single fixed pulley does not reduce the required effort force; it makes hoisting easier mainly by changing the pull direction downward.",
+          "commonMisconception": "Thinking every pulley reduces effort force rather than recognising a single fixed pulley only redirects the pull."
         },
         {
           "id": "exp-g5-sci-u10-q4",
@@ -847,12 +847,12 @@
           "outcomeCode": "G5-SCI-U10-LO1",
           "prompt": "A builder in Thika needs to lift heavy 40 kg cement buckets to a first-floor scaffold using less pulling force than a single fixed pulley requires. Which pulley setup should the builder add?",
           "options": [
-            "A movable pulley attached to the bucket so two rope segments share the load",
+            "Paint the fixed pulley wheel bright blue to make the heavy load lighter",
             "Remove the rope completely and push the cement uphill without grooves",
-            "Paint the fixed pulley wheel bright blue to make the rope lighter",
-            "Rub sand onto the pulley axle so the rope sticks tightly"
+            "A movable pulley on the bucket so two rope parts share the load",
+            "Rub dry river sand onto the pulley axle so the rope sticks tightly"
           ],
-          "correctAnswer": "A movable pulley attached to the bucket so two rope segments share the load",
+          "correctAnswer": "A movable pulley on the bucket so two rope parts share the load",
           "explanation": "A movable pulley travels with the load and divides the weight across two supporting strands, reducing the effort required.",
           "commonMisconception": "Assuming adding sand or paint reduces the mechanical force needed to hoist a load."
         },
@@ -864,12 +864,12 @@
           "outcomeCode": "G5-SCI-U10-LO1",
           "prompt": "Why do traffic police in Kenya inspect matatu and bus tyres to ensure deep rubber tread grooves are still visible rather than worn smooth?",
           "options": [
-            "Tread grooves channel rainwater away and maintain strong friction so the vehicle does not skid when braking",
-            "Smooth tyres create too much extra friction and stop the bus from rolling",
-            "Deep grooves act like movable pulleys to double engine speed",
-            "Treads eliminate all contact between the rubber and the tarmac road"
+            "Deep treads drain rainwater and maintain strong grip so tyres do not skid.",
+            "Smooth worn tyres create too much extra friction and stop the bus rolling.",
+            "Deep grooves act like movable pulleys to double the bus engine speed uphill.",
+            "Tread grooves remove all contact between rubber tyres and the wet tarmac."
           ],
-          "correctAnswer": "Tread grooves channel rainwater away and maintain strong friction so the vehicle does not skid when braking",
+          "correctAnswer": "Deep treads drain rainwater and maintain strong grip so tyres do not skid.",
           "explanation": "Tyre treads increase safe grip on wet roads by pushing water out from under the rubber, ensuring brakes can stop the vehicle without skidding.",
           "commonMisconception": "Thinking smooth tyres grip wet tarmac better than grooved tyres."
         },
@@ -881,12 +881,12 @@
           "outcomeCode": "G5-SCI-U10-LO1",
           "prompt": "A school gate hinge squeaks loudly, feels hot after swinging, and is wearing away metal flakes. Which action solves the problem safely?",
           "options": [
-            "Apply grease or machine oil to the hinge pin to lubricate the rubbing metal surfaces",
+            "Wrap rough sandpaper around the hinge joint before closing the gate",
             "Pour fine river sand into the hinge pin to roughen the metal",
             "Hammer the hinge tighter so no air enters between the plates",
-            "Wrap rough sandpaper around the hinge joint before closing the gate"
+            "Apply grease or oil to the hinge pin to lubricate the metal"
           ],
-          "correctAnswer": "Apply grease or machine oil to the hinge pin to lubricate the rubbing metal surfaces",
+          "correctAnswer": "Apply grease or oil to the hinge pin to lubricate the metal",
           "explanation": "Lubricants such as grease and oil separate rubbing metal surfaces with a smooth film, cutting unwanted friction, heat, noise, and wear.",
           "commonMisconception": "Adding grit or tightening joints when friction needs to be reduced."
         },
@@ -898,12 +898,12 @@
           "outcomeCode": "G5-SCI-U10-LO1",
           "prompt": "While moving rocks at a community water pan in Kitui, learners use a long iron crowbar resting over a small wooden block near the rock. How is the crowbar working as a simple machine?",
           "options": [
-            "As a first-class lever with the wooden block as the fulcrum near the rock load, reducing the effort needed",
             "As a third-class lever because the wooden block sits at the far end behind the learners",
-            "As a movable pulley because the iron bar slides through a grooved wheel",
-            "As a friction increaser that glues the rock to the soil"
+            "As a first-class lever with the block as fulcrum near the rock load",
+            "As a movable pulley because the iron bar slides smoothly through a grooved wheel",
+            "As a friction increaser that presses and glues the heavy rock into the soil"
           ],
-          "correctAnswer": "As a first-class lever with the wooden block as the fulcrum near the rock load, reducing the effort needed",
+          "correctAnswer": "As a first-class lever with the block as fulcrum near the rock load",
           "explanation": "Placing the fulcrum (wooden block) between the rock (load) and the learners' hands (effort) creates a first-class lever; putting the fulcrum close to the rock gives a longer effort arm so less force lifts the heavy load.",
           "commonMisconception": "Placing the fulcrum close to the hands instead of close to the rock, or misidentifying a crowbar as third-class."
         }
@@ -977,8 +977,8 @@
           "outcomeCode": "G5-SOC-U9-LO1",
           "prompt": "According to the Constitution of Kenya 2010, what are the two legal ways of becoming a Kenyan citizen?",
           "options": [
-            "By birth and by registration",
             "By owning land and by buying a passport",
+            "By birth and by registration",
             "By learning Kiswahili and by voting",
             "By visiting Nairobi and by paying school fees"
           ],
@@ -994,10 +994,10 @@
           "outcomeCode": "G5-SOC-U9-LO1",
           "prompt": "Which chapter of the Constitution of Kenya 2010 sets out citizens' fundamental human rights and freedoms, including children's rights?",
           "options": [
-            "The Bill of Rights",
+            "The Rainfall Chart",
             "The Highway Code",
             "The School Timetable",
-            "The Rainfall Chart"
+            "The Bill of Rights"
           ],
           "correctAnswer": "The Bill of Rights",
           "explanation": "Chapter Four of the Constitution of Kenya 2010 is the Bill of Rights, protecting human rights for all persons and specific rights of children.",
@@ -1009,14 +1009,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-SOC-U9-LO1",
-          "prompt": "True or False: Obeying national laws, protecting the environment, and paying honest taxes are important responsibilities of a Kenyan citizen.",
+          "prompt": "True or False: Enjoying constitutional rights means Kenyan citizens have no civic duty to obey laws, protect the environment, or pay honest taxes.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Good citizenship balances constitutional rights with civic responsibilities that fund schools, hospitals, roads, and safe communities.",
-          "commonMisconception": "Thinking citizens only enjoy rights without having civic duties toward their country."
+          "correctAnswer": "False",
+          "explanation": "False. Good citizenship balances constitutional rights with civic responsibilities such as obeying laws, conserving the environment, and paying taxes.",
+          "commonMisconception": "Thinking citizens enjoy rights without having civic duties toward their community and country."
         },
         {
           "id": "exp-g5-soc-u9-q4",
@@ -1073,12 +1073,12 @@
           "outcomeCode": "G5-SOC-U9-LO1",
           "prompt": "Baraka notices a 10-year-old neighbour is kept out of school every day to carry heavy sacks at a quarry for low pay. Which constitutional right is being violated, and who should be alerted?",
           "options": [
-            "The right to free basic education and protection from child labour; report to a trusted teacher, chief, or Childline 116",
-            "The right to drive heavy lorries; ask the neighbour to work faster",
+            "Right to education and protection from child labour; report to a teacher or Childline 116",
+            "Right to drive heavy quarry lorries; advise the 10-year-old neighbour to work much faster",
             "No right is violated because children should earn pocket money instead of attending Grade 5",
-            "The right to skip taxes; hide the child's name from school records"
+            "Right to skip paying taxes; hide the neighbour's name from official school attendance records"
           ],
-          "correctAnswer": "The right to free basic education and protection from child labour; report to a trusted teacher, chief, or Childline 116",
+          "correctAnswer": "Right to education and protection from child labour; report to a teacher or Childline 116",
           "explanation": "Under Article 53 of the Constitution of Kenya 2010, every child has the right to free and compulsory basic education and protection from exploitative labour; reporting to authorities or Childline 116 protects the child.",
           "commonMisconception": "Assuming child labour is acceptable if a child's family agrees to the work."
         },
@@ -1090,12 +1090,12 @@
           "outcomeCode": "G5-SOC-U9-LO1",
           "prompt": "Why does using Kiswahili as a national language and celebrating national holidays like Madaraka Day help strengthen national unity across Kenya's 47 counties?",
           "options": [
-            "They give citizens from every region a shared way to communicate and remember common national struggles and pride",
+            "They require every Kenyan citizen to live inside one single town",
             "They stop counties from growing local crops or singing folk songs",
-            "They require everyone in Kenya to live inside one single town",
-            "They replace the Bill of Rights with sports competitions"
+            "They give citizens a shared language and common national memories",
+            "They replace the Kenyan Bill of Rights with annual sports events"
           ],
-          "correctAnswer": "They give citizens from every region a shared way to communicate and remember common national struggles and pride",
+          "correctAnswer": "They give citizens a shared language and common national memories",
           "explanation": "A shared language breaks communication barriers between communities, while national holidays celebrate shared history and democratic self-rule for all Kenyans.",
           "commonMisconception": "Thinking national unity erases local cultural heritage rather than bringing diverse communities together respectfully."
         },
@@ -1107,12 +1107,12 @@
           "outcomeCode": "G5-SOC-U9-LO1",
           "prompt": "During a Grade 5 football trial, two learners suggest picking players only from one ethnic community rather than choosing the most skilled teammates from the whole class. How should the team captain respond to uphold national unity?",
           "options": [
-            "Reject ethnic bias and select players fairly based on talent, teamwork, and discipline",
-            "Agree quietly so friends from one village play every match",
-            "Cancel all school sports forever so nobody disagrees",
-            "Ask each player to pay a bribe to join the starting team"
+            "Reject ethnic bias and pick players fairly by skill and teamwork",
+            "Agree quietly so close friends from one village play every match",
+            "Cancel all school football matches forever so nobody feels left out",
+            "Ask each player to pay a small bribe before joining the team"
           ],
-          "correctAnswer": "Reject ethnic bias and select players fairly based on talent, teamwork, and discipline",
+          "correctAnswer": "Reject ethnic bias and pick players fairly by skill and teamwork",
           "explanation": "Selecting teammates on merit and fairness rejects tribalism and models the equality guaranteed in Kenya's Bill of Rights.",
           "commonMisconception": "Treating ethnic favouritism as harmless in school clubs or leadership choices."
         },
@@ -1124,12 +1124,12 @@
           "outcomeCode": "G5-SOC-U9-LO1",
           "prompt": "Wanjala's community in Bungoma is holding a clean-up and tree-planting day while welcoming a newly arrived Kenyan family who recently completed citizenship by registration. Which set of actions shows model citizenship?",
           "options": [
-            "Warmly welcome the new neighbours without discrimination, plant seedlings together, and obey local public health rules",
             "Tell the new family they have fewer rights than citizens by birth and refuse to share public water taps",
-            "Burn plastic rubbish near the primary school gate and ignore the community clean-up",
+            "Welcome the new family without bias, plant seedlings together, and obey local rules",
+            "Burn plastic rubbish near the primary school gate and ignore the community clean-up day",
             "Charge the new neighbours an illegal fee before letting their children register for school"
           ],
-          "correctAnswer": "Warmly welcome the new neighbours without discrimination, plant seedlings together, and obey local public health rules",
+          "correctAnswer": "Welcome the new family without bias, plant seedlings together, and obey local rules",
           "explanation": "Kenyan citizens by registration enjoy equal constitutional protections, and caring for the environment while respecting laws and neighbours builds peaceful national cohesion.",
           "commonMisconception": "Believing citizens by registration have second-class rights compared to citizens by birth."
         }

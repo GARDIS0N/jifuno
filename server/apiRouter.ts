@@ -61,7 +61,17 @@ import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isP
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 import { createContentReviewRouter } from './contentReviewRouter.js';
 import { createGenerationOrchestratorRouter } from './generationOrchestratorRouter.js';
-import { learnerPublishedContentService } from './learnerPublishedContentService.js';
+import {
+  evaluatePublishedLessonAnswer,
+  gradePublishedLessonSubmission,
+  isStrictlyLearnerPublishable,
+  learnerPublishedContentService,
+  toLearnerEmbeddedQuestions,
+  toLearnerLesson,
+  toLearnerQuestion
+} from './learnerPublishedContentService.js';
+import { publishedLessonProgressService } from './publishedLessonProgressService.js';
+import { getGovernancePostgresRepositories } from './governancePersistenceBridge.js';
 
 // Internal errors are logged for operators and never echoed to callers. A raw message can carry
 // database, provider or file-system details that ordinary users should not see.
@@ -432,26 +442,206 @@ function setNoStoreGovernanceHeaders(res: Response): void {
   res.setHeader('X-Jifuno-Content-Epoch', String(learnerPublishedContentService.getPublicationEpoch()));
 }
 
-apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
+apiRouter.get('/curriculum/lessons', async (req: Request, res: Response) => {
   setNoStoreGovernanceHeaders(res);
   const subStrandId = req.query.subStrandId as string | undefined;
   const gradeId = req.query.gradeId as string | undefined;
+  const learningArea = req.query.learningArea as string | undefined;
+  const isJuniorSchoolGrade = Boolean(gradeId && /^grade-(7|8|9)$/i.test(gradeId.trim()));
+
+  const pgBundle = getGovernancePostgresRepositories(process.env);
+  if (pgBundle.mode === 'POSTGRES' && pgBundle.learnerPublished) {
+    try {
+      const pgPublished = (await pgBundle.learnerPublished.listPublishedItems('LESSON', gradeId))
+        .filter(isStrictlyLearnerPublishable)
+        .filter(item => (!learningArea ? true : item.learningArea.toLowerCase() === learningArea.toLowerCase()))
+        .filter(item => (!subStrandId ? true : item.topicId === subStrandId || item.subStrand === subStrandId))
+        .map(toLearnerLesson);
+      const legacyLessons = isJuniorSchoolGrade
+        ? []
+        : cbeDb
+            .getLessons(subStrandId)
+            .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
+      return res.json({ lessons: [...legacyLessons, ...pgPublished] });
+    } catch (err) {
+      console.error('[curriculum/lessons] Postgres published read failed:', err);
+      return res.status(503).json({ error: 'Published curriculum store unavailable.' });
+    }
+  }
+
   // Legacy Grades 3-6 lessons are explicitly tagged as grandfathered; any ID managed by governance
   // must pass the strict PUBLISHED gate (prevents spoofing a legacy ID to bypass unpublish).
-  const legacyLessons = cbeDb
-    .getLessons(subStrandId)
-    .filter(l => !learnerPublishedContentService.isGovernanceManagedId(l.id))
-    .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
+  const legacyLessons = isJuniorSchoolGrade
+    ? []
+    : cbeDb
+        .getLessons(subStrandId)
+        .filter(l => !learnerPublishedContentService.isGovernanceManagedId(l.id))
+        .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
   const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
     gradeId,
+    learningArea,
     subStrandId
   });
-  res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
+  return res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
 });
 
-apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
+// Helper: resolves a raw PUBLISHED ContentReviewItem strictly through the PUBLISHED gate
+async function resolvePublishedGovernanceLesson(id: string) {
+  const pgBundle = getGovernancePostgresRepositories(process.env);
+  if (pgBundle.mode === 'POSTGRES' && pgBundle.contentReview) {
+    const pgItem = await pgBundle.contentReview.getItemById(id);
+    if (!pgItem || pgItem.itemType !== 'LESSON' || !isStrictlyLearnerPublishable(pgItem)) {
+      return null;
+    }
+    return pgItem;
+  }
+  const memItem = learnerPublishedContentService.getPublishedRawItemById(id);
+  if (!memItem || memItem.itemType !== 'LESSON') return null;
+  return memItem;
+}
+
+// Helper: resolves authenticated learner identity & prevents cross-learner read/write
+function resolveAuthorizedLearnerId(
+  req: Request,
+  res: Response,
+  requestedLearnerId?: string
+): string | null {
+  let verifiedUser = req.user || null;
+  if (!verifiedUser && isDemoAuthEnabled()) {
+    const headerUserId = req.headers['x-user-id'] || req.headers['x-learner-id'];
+    if (typeof headerUserId === 'string' && headerUserId.trim()) {
+      verifiedUser = cbeDb.findUserById(headerUserId.trim()) || null;
+    }
+  }
+  if (!verifiedUser) {
+    res.status(401).json({ error: 'Authentication required to access learner progress.' });
+    return null;
+  }
+  const ownLearnerId = verifiedUser.studentProfileId || verifiedUser.id;
+  if (
+    requestedLearnerId &&
+    requestedLearnerId.trim() &&
+    requestedLearnerId.trim() !== ownLearnerId &&
+    requestedLearnerId.trim() !== verifiedUser.id &&
+    verifiedUser.role !== 'ADMIN'
+  ) {
+    res.status(403).json({ error: 'Access denied: cannot read or modify another learner\'s progress.' });
+    return null;
+  }
+  return ownLearnerId;
+}
+
+// Server-authoritative answer check for PUBLISHED governance lessons (ignores any client-supplied answer keys)
+apiRouter.post('/curriculum/published-lesson/:id/check-answer', answerCheckLimiter, async (req: Request, res: Response) => {
   setNoStoreGovernanceHeaders(res);
   const id = paramStr(req.params.id);
+  const { questionId, selectedAnswer } = req.body || {};
+  if (!questionId || typeof questionId !== 'string' || selectedAnswer === undefined) {
+    return res.status(400).json({ error: 'questionId and selectedAnswer are required.' });
+  }
+  try {
+    const rawItem = await resolvePublishedGovernanceLesson(id);
+    if (!rawItem) {
+      return res.status(404).json({ error: 'Published lesson not found.' });
+    }
+    const evaluation = evaluatePublishedLessonAnswer(rawItem, questionId, selectedAnswer);
+    if (!evaluation) {
+      return res.status(404).json({ error: 'Question not found in published lesson.' });
+    }
+    return res.json(evaluation);
+  } catch (err) {
+    console.error('[curriculum/published-lesson/check-answer] error:', err);
+    return res.status(503).json({ error: 'Answer validation temporarily unavailable.' });
+  }
+});
+
+// Server-authoritative completion & learner-isolated progress persistence for PUBLISHED lessons
+apiRouter.post('/curriculum/published-lesson/:id/complete', answerCheckLimiter, async (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const id = paramStr(req.params.id);
+  const { answers, learnerId: requestedLearnerId } = req.body || {};
+  const learnerId = resolveAuthorizedLearnerId(req, res, typeof requestedLearnerId === 'string' ? requestedLearnerId : undefined);
+  if (!learnerId) return;
+
+  if (!Array.isArray(answers)) {
+    return res.status(400).json({ error: 'answers array is required.' });
+  }
+
+  try {
+    const rawItem = await resolvePublishedGovernanceLesson(id);
+    if (!rawItem) {
+      return res.status(404).json({ error: 'Published lesson not found.' });
+    }
+    const summary = gradePublishedLessonSubmission(rawItem, answers);
+    if (!summary) {
+      return res.status(404).json({ error: 'Published lesson not found.' });
+    }
+
+    const pgBundle = getGovernancePostgresRepositories(process.env);
+    const progress = await publishedLessonProgressService.recordCompletion(
+      {
+        learnerId,
+        lessonId: rawItem.id,
+        gradeId: rawItem.gradeId,
+        scorePercentage: summary.scorePercentage,
+        stars: summary.stars
+      },
+      pgBundle.mode === 'POSTGRES' ? pgBundle.client : null
+    );
+
+    return res.json({
+      success: true,
+      progress,
+      summary
+    });
+  } catch (err) {
+    console.error('[curriculum/published-lesson/complete] error:', err);
+    return res.status(503).json({ error: 'Could not save lesson progress.' });
+  }
+});
+
+// Learner-isolated progress listing for PUBLISHED lessons
+apiRouter.get('/curriculum/published-progress', async (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const gradeId = req.query.gradeId as string | undefined;
+  const requestedLearnerId = req.query.learnerId as string | undefined;
+  const learnerId = resolveAuthorizedLearnerId(req, res, requestedLearnerId);
+  if (!learnerId) return;
+
+  try {
+    const pgBundle = getGovernancePostgresRepositories(process.env);
+    const progress = await publishedLessonProgressService.listLearnerProgress(
+      learnerId,
+      gradeId,
+      pgBundle.mode === 'POSTGRES' ? pgBundle.client : null
+    );
+    return res.json({ learnerId, progress });
+  } catch (err) {
+    console.error('[curriculum/published-progress] error:', err);
+    return res.status(503).json({ error: 'Could not load learner progress.' });
+  }
+});
+
+apiRouter.get('/curriculum/lesson/:id', async (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const id = paramStr(req.params.id);
+
+  const pgBundle = getGovernancePostgresRepositories(process.env);
+  if (pgBundle.mode === 'POSTGRES' && pgBundle.contentReview) {
+    try {
+      const pgItem = await pgBundle.contentReview.getItemById(id);
+      if (pgItem) {
+        if (pgItem.itemType === 'LESSON' && isStrictlyLearnerPublishable(pgItem)) {
+          return res.json({ lesson: toLearnerLesson(pgItem) });
+        }
+        return res.status(404).json({ error: 'Lesson not found' });
+      }
+    } catch (err) {
+      console.error('[curriculum/lesson/:id] Postgres published read failed:', err);
+      return res.status(503).json({ error: 'Published curriculum store unavailable.' });
+    }
+  }
+
   // If an ID is managed by the governance system, enforce PUBLISHED-only strictly (never fall back to legacy).
   if (learnerPublishedContentService.isGovernanceManagedId(id)) {
     const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
@@ -468,22 +658,73 @@ apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
 });
 
 // Strictly PUBLISHED-only learner practice questions (answer keys stripped; ignores client status/preview params)
-apiRouter.get('/curriculum/published-questions', (req: Request, res: Response) => {
+apiRouter.get('/curriculum/published-questions', async (req: Request, res: Response) => {
   setNoStoreGovernanceHeaders(res);
   const gradeId = req.query.gradeId as string | undefined;
   const learningArea = req.query.learningArea as string | undefined;
   const subStrandId = req.query.subStrandId as string | undefined;
+
+  const pgBundle = getGovernancePostgresRepositories(process.env);
+  if (pgBundle.mode === 'POSTGRES' && pgBundle.learnerPublished) {
+    try {
+      const [standaloneItems, publishedLessons] = await Promise.all([
+        pgBundle.learnerPublished.listPublishedItems('QUESTION', gradeId),
+        pgBundle.learnerPublished.listPublishedItems('LESSON', gradeId)
+      ]);
+      const matchFilters = (item: { learningArea: string; topicId: string; subStrand: string }) =>
+        (!learningArea || item.learningArea.toLowerCase() === learningArea.toLowerCase()) &&
+        (!subStrandId || item.topicId === subStrandId || item.subStrand === subStrandId);
+
+      const pgStandalone = standaloneItems
+        .filter(isStrictlyLearnerPublishable)
+        .filter(matchFilters)
+        .map(toLearnerQuestion);
+      const pgEmbedded = publishedLessons
+        .filter(isStrictlyLearnerPublishable)
+        .filter(matchFilters)
+        .flatMap(toLearnerEmbeddedQuestions);
+
+      return res.json({ questions: [...pgStandalone, ...pgEmbedded] });
+    } catch (err) {
+      console.error('[curriculum/published-questions] Postgres published read failed:', err);
+      return res.status(503).json({ error: 'Published curriculum store unavailable.' });
+    }
+  }
+
   const questions = learnerPublishedContentService.listPublishedQuestions({
     gradeId,
     learningArea,
     subStrandId
   });
-  res.json({ questions });
+  return res.json({ questions });
 });
 
-apiRouter.get('/curriculum/published-question/:id', (req: Request, res: Response) => {
+apiRouter.get('/curriculum/published-question/:id', async (req: Request, res: Response) => {
   setNoStoreGovernanceHeaders(res);
-  const q = learnerPublishedContentService.getPublishedQuestionById(paramStr(req.params.id));
+  const id = paramStr(req.params.id);
+
+  const pgBundle = getGovernancePostgresRepositories(process.env);
+  if (pgBundle.mode === 'POSTGRES' && pgBundle.contentReview) {
+    try {
+      const pgItem = await pgBundle.contentReview.getItemById(id);
+      if (pgItem && pgItem.itemType === 'QUESTION' && isStrictlyLearnerPublishable(pgItem)) {
+        return res.json({ question: toLearnerQuestion(pgItem) });
+      }
+      if (pgBundle.learnerPublished) {
+        const publishedLessons = await pgBundle.learnerPublished.listPublishedItems('LESSON');
+        for (const lesson of publishedLessons.filter(isStrictlyLearnerPublishable)) {
+          const found = toLearnerEmbeddedQuestions(lesson).find(q => q.id === id);
+          if (found) return res.json({ question: found });
+        }
+      }
+      return res.status(404).json({ error: 'Published question not found' });
+    } catch (err) {
+      console.error('[curriculum/published-question/:id] Postgres published read failed:', err);
+      return res.status(503).json({ error: 'Published curriculum store unavailable.' });
+    }
+  }
+
+  const q = learnerPublishedContentService.getPublishedQuestionById(id);
   if (!q) return res.status(404).json({ error: 'Published question not found' });
   return res.json({ question: q });
 });

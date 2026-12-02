@@ -93,9 +93,9 @@
           "prompt": "Work out: 24 ÷ 6",
           "options": [
             "3",
-            "4",
             "6",
-            "18"
+            "18",
+            "4"
           ],
           "correctAnswer": "4",
           "explanation": "6 goes into 24 exactly 4 times because 6 × 4 = 24.",
@@ -171,8 +171,8 @@
           "outcomeCode": "lo-g3-math-u5-01",
           "prompt": "Mr. Ochieng has 28 pencils in a box. He gives 4 pencils to each learner until the box is empty. How many learners receive pencils?",
           "options": [
-            "6 learners",
             "7 learners",
+            "6 learners",
             "8 learners",
             "24 learners"
           ],
@@ -189,8 +189,8 @@
           "prompt": "If 7 × 6 = 42, which number correctly completes the related division fact 42 ÷ 7 = ___?",
           "options": [
             "5",
-            "6",
             "7",
+            "6",
             "35"
           ],
           "correctAnswer": "6",
@@ -206,8 +206,8 @@
           "prompt": "A shopkeeper in Kisumu packs 36 sodas into crates. Each crate holds 6 sodas. How many crates does the shopkeeper fill?",
           "options": [
             "5 crates",
-            "6 crates",
             "7 crates",
+            "6 crates",
             "30 crates"
           ],
           "correctAnswer": "6 crates",
@@ -222,8 +222,8 @@
           "outcomeCode": "lo-g3-math-u5-01",
           "prompt": "Your Grade 3 reading corner gets 45 new storybooks. You place them equally on 5 wooden shelves. How many storybooks go on each shelf?",
           "options": [
-            "8 books",
             "9 books",
+            "8 books",
             "10 books",
             "40 books"
           ],
@@ -302,9 +302,9 @@
           "prompt": "Which word begins with the consonant digraph 'sh'?",
           "options": [
             "chair",
-            "sheep",
             "wheel",
-            "thumb"
+            "thumb",
+            "sheep"
           ],
           "correctAnswer": "sheep",
           "explanation": "The word 'sheep' starts with the 'sh' digraph sound /sh/.",
@@ -318,8 +318,8 @@
           "outcomeCode": "lo-g3-eng-u3-01",
           "prompt": "Which word contains the diphthong 'oi'?",
           "options": [
-            "soil",
             "toy",
+            "soil",
             "joy",
             "play"
           ],
@@ -333,14 +333,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-eng-u3-01",
-          "prompt": "True or False: In the word 'wheel', the two letters 'wh' work together as a consonant digraph.",
+          "prompt": "True or False: In the word 'boil', the two letters 'oi' work together as a consonant digraph.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Yes, 'wh' is a consonant digraph found at the start of words like wheel, white, and whale.",
-          "commonMisconception": "Thinking only vowels can pair together to make one sound."
+          "correctAnswer": "False",
+          "explanation": "False. 'oi' is a vowel team (diphthong), whereas 'wh', 'sh', and 'ch' are consonant digraphs.",
+          "commonMisconception": "Confusing vowel pairs like 'oi' with consonant digraphs like 'wh', 'sh', or 'ch'."
         },
         {
           "id": "exp-g3-eng-u3-q4",
@@ -414,12 +414,12 @@
           "outcomeCode": "lo-g3-eng-u3-01",
           "prompt": "Why is the word 'enjoy' spelled with 'oy' while 'boil' is spelled with 'oi'?",
           "options": [
-            "Because 'oy' usually comes at the end of a word or syllable, and 'oi' comes in the middle",
-            "Because 'oy' is always silent and 'oi' is always loud",
+            "'oi' and 'oy' can be swapped anywhere in a word without changing rules",
             "Because 'boil' is a consonant digraph and 'enjoy' is a verb",
+            "'oy' usually ends a word or syllable, while 'oi' comes inside",
             "Because English words never put 'oi' next to the letter 'b'"
           ],
-          "correctAnswer": "Because 'oy' usually comes at the end of a word or syllable, and 'oi' comes in the middle",
+          "correctAnswer": "'oy' usually ends a word or syllable, while 'oi' comes inside",
           "explanation": "In English spelling, 'oi' normally appears inside a syllable (boil, coin) while 'oy' appears at the end (enjoy, boy).",
           "commonMisconception": "Thinking 'oi' and 'oy' can be swapped anywhere in a word."
         },
@@ -431,8 +431,8 @@
           "outcomeCode": "lo-g3-eng-u3-01",
           "prompt": "Which sentence has every digraph, diphthong, and sight word spelled correctly?",
           "options": [
-            "The boy pushed the heavy wheel because his friend asked.",
             "The boi pushed the heavy weel becoz his frend asked.",
+            "The boy pushed the heavy wheel because his friend asked.",
             "The boy pusht the heavy wheel becaus his friend asked.",
             "The boiy pushed the heavy whil because his friend asked."
           ],
@@ -448,10 +448,10 @@
           "outcomeCode": "lo-g3-eng-u3-01",
           "prompt": "You are making a class phonics poster for a fish market in Mombasa. Which set of words correctly includes 'sh', 'ch', 'oi', and 'oy' words?",
           "options": [
-            "fresh fish, choice, oyster, shell",
             "fres fis, choys, oister, sel",
             "frech fich, choise, oystir, shel",
-            "flesh chish, coice, oister, sell"
+            "flesh chish, coice, oister, sell",
+            "fresh fish, choice, oyster, shell"
           ],
           "correctAnswer": "fresh fish, choice, oyster, shell",
           "explanation": "'Fresh fish' and 'shell' use 'sh', 'choice' uses 'ch' and 'oi', and 'oyster' uses 'oy'.",
@@ -528,9 +528,9 @@
           "prompt": "Ni neno lipi lililo na sauti mseto /ng'/?",
           "options": [
             "ngoma",
-            "ng'ombe",
             "nyumba",
-            "dhahabu"
+            "dhahabu",
+            "ng'ombe"
           ],
           "correctAnswer": "ng'ombe",
           "explanation": "Neno 'ng'ombe' lina sauti ya puani /ng'/ yenye alama ya ritifaa (').",
@@ -545,8 +545,8 @@
           "prompt": "Chagua neno linaloanza kwa sauti mseto /dh/.",
           "options": [
             "thelathini",
-            "dhahabu",
             "chungwa",
+            "dhahabu",
             "ghali"
           ],
           "correctAnswer": "dhahabu",
@@ -640,12 +640,12 @@
           "outcomeCode": "lo-g3-kisw-u2-01",
           "prompt": "Soma mistari hii miwili ya shairi: 'Twende shule asubuhi, tukasome kwa furaha / Tuwe watoto wema, tuepuke zote raha.' Kwa nini maneno 'furaha' na 'raha' yanapendeza mwishoni?",
           "options": [
-            "Yana vina vinavyofanana (-ha) na kuleta mahadhi mazuri",
             "Yote yana sauti mseto /ng'/ mwanzoni",
+            "Yana vina vinavyofanana (-ha) mwishoni",
             "Ni majina ya wanyama wa porini wa Kenya",
             "Ni vitendawili visivyokuwa na majibu"
           ],
-          "correctAnswer": "Yana vina vinavyofanana (-ha) na kuleta mahadhi mazuri",
+          "correctAnswer": "Yana vina vinavyofanana (-ha) mwishoni",
           "explanation": "Sauti za mwisho zinazofanana (-ha) huitwa vina na hufanya shairi liimbike vizuri.",
           "commonMisconception": "Kudhani shairi halihitaji mpangilio wa sauti za mwisho."
         },
@@ -657,8 +657,8 @@
           "outcomeCode": "lo-g3-kisw-u2-01",
           "prompt": "Ni orodha ipi iliyo na maneno matatu tu yenye sauti mseto sahihi za Kiswahili?",
           "options": [
-            "ng'ambo, dharau, ghorofa",
             "ngambo, zarau, gorofa",
+            "ng'ambo, dharau, ghorofa",
             "chali, nyama, n'gombe",
             "thamani, dahabu, chukula"
           ],
@@ -674,10 +674,10 @@
           "outcomeCode": "lo-g3-kisw-u2-01",
           "prompt": "Kwenye tamasha la muziki na ushairi la shule yako mjini Nakuru, unatakiwa kutoa kitendawili kimoja kuhusu chakula cha shambani. Utachagua kipi?",
           "options": [
-            "Mtoto wangu amevaa nguo nyingi — Mahindi",
             "Nyumba yangu ni ya chuma — Baiskeli",
             "Ndege wangu huruka juu — Ndege ya abiria",
-            "Mto wangu hauna maji — Barabara"
+            "Mto wangu hauna maji — Barabara",
+            "Mtoto wangu amevaa nguo nyingi — Mahindi"
           ],
           "correctAnswer": "Mtoto wangu amevaa nguo nyingi — Mahindi",
           "explanation": "Mahindi ni chakula cha shambani chenye maganda mengi yanayofanana na nguo nyingi.",
@@ -753,8 +753,8 @@
           "outcomeCode": "lo-g3-env-u3-01",
           "prompt": "Which type of soil has the largest particles and feels rough between your fingers?",
           "options": [
-            "Clay soil",
             "Sand soil",
+            "Clay soil",
             "Loam soil",
             "Black cotton soil"
           ],
@@ -770,9 +770,9 @@
           "outcomeCode": "lo-g3-env-u3-01",
           "prompt": "Which soil is best for growing vegetables like sukuma wiki and spinach?",
           "options": [
-            "Loam soil",
             "Pure river sand",
             "Dry gravel",
+            "Loam soil",
             "Pure sticky clay"
           ],
           "correctAnswer": "Loam soil",
@@ -849,9 +849,9 @@
           "outcomeCode": "lo-g3-env-u3-01",
           "prompt": "Kamau poured water into three bottles cut into funnels. Bottle A drained almost all the water in 10 seconds. Bottle B held water on top and only a few drops fell. Which soils were in A and B?",
           "options": [
-            "A had sand and B had clay",
             "A had clay and B had sand",
             "A had loam and B had sand",
+            "A had sand and B had clay",
             "Both A and B had pure clay"
           ],
           "correctAnswer": "A had sand and B had clay",
@@ -866,12 +866,12 @@
           "outcomeCode": "lo-g3-env-u3-01",
           "prompt": "Why do bean seeds often rot if planted in a flat garden of pure clay during heavy rains?",
           "options": [
-            "Clay holds too much water, leaving little air for the seeds and roots",
+            "Clay holds too much water and leaves too little air",
             "Clay has giant particles that wash all the seeds down into rocks",
             "Clay dries up within five seconds after every rain shower",
             "Clay has no weight to cover seeds under the ground"
           ],
-          "correctAnswer": "Clay holds too much water, leaving little air for the seeds and roots",
+          "correctAnswer": "Clay holds too much water and leaves too little air",
           "explanation": "Clay holds water tightly and blocks air spaces, causing waterlogging that rots seeds.",
           "commonMisconception": "Believing more water in soil is always better for every seed."
         },
@@ -883,12 +883,12 @@
           "outcomeCode": "lo-g3-env-u3-01",
           "prompt": "Wanjiru wants to make a model of Mount Kenya for her school project. She tries wet sand, but the mountain keeps collapsing. What should she use instead?",
           "options": [
-            "Moist clay soil because its fine particles stick together and dry hard",
             "Dry gravel because big stones stick together without water",
             "Pure beach sand mixed with extra water",
-            "Dry leaves mixed with loose sand"
+            "Dry leaves mixed with loose sand",
+            "Moist clay soil because its fine particles stick together"
           ],
-          "correctAnswer": "Moist clay soil because its fine particles stick together and dry hard",
+          "correctAnswer": "Moist clay soil because its fine particles stick together",
           "explanation": "Moist clay is plastic and sticky, so it holds tall shapes without collapsing.",
           "commonMisconception": "Adding more water to sand hoping it will behave like clay."
         },
@@ -900,12 +900,12 @@
           "outcomeCode": "lo-g3-env-u3-01",
           "prompt": "Your school Environmental Club in Machakos wants to start a tree nursery and build a neat concrete border around it. Which two soils should the club gather?",
           "options": [
-            "Loam soil for the tree seedlings and sand to mix with cement for the border",
             "Clay soil for cement mortar and pure sand for the seedling bags",
+            "Loam soil for tree seedlings and sand to mix with cement",
             "Only pure clay for both the concrete border and seedling bags",
             "Gravel for growing seedlings and loam for mixing cement"
           ],
-          "correctAnswer": "Loam soil for the tree seedlings and sand to mix with cement for the border",
+          "correctAnswer": "Loam soil for tree seedlings and sand to mix with cement",
           "explanation": "Tree seedlings thrive in fertile loam soil, while clean sand mixes with cement to build borders.",
           "commonMisconception": "Using humus-rich loam to mix cement instead of sand."
         }
@@ -1075,12 +1075,12 @@
           "outcomeCode": "lo-g3-cre-u1-01",
           "prompt": "Kiprop is tempted to put a small stick inside his ear to scratch an itch. Why should he NOT do this?",
           "options": [
-            "It can damage his eardrum and harm his God-given sense of hearing",
-            "It will turn his ears into a nose",
+            "Sticks clean wax out safely when pushed deep inside the ear",
+            "It can hurt his eardrum and harm his hearing",
             "Because ears are only used for tasting food",
             "Because sticks only clean eyes, not ears"
           ],
-          "correctAnswer": "It can damage his eardrum and harm his God-given sense of hearing",
+          "correctAnswer": "It can hurt his eardrum and harm his hearing",
           "explanation": "Putting sharp objects or sticks in the ear can injure the eardrum. Use a soft damp cloth on the outside only.",
           "commonMisconception": "Thinking poking inside the ear with sticks or pins is a safe way to clean it."
         },
@@ -1092,12 +1092,12 @@
           "outcomeCode": "lo-g3-cre-u1-01",
           "prompt": "How does caring for trees, rivers, and animals around our school relate to thanking God for our bodies?",
           "options": [
-            "God made both our bodies and nature, and clean air, water, and food keep us healthy",
-            "Because trees and rivers do not need any care from human beings",
+            "Trees and rivers look after themselves without needing any care from us",
             "Only pastors should care for nature while children stay indoors",
-            "Throwing rubbish in rivers makes our five senses stronger"
+            "Throwing rubbish in rivers makes our five senses stronger",
+            "God made both, and clean nature gives us safe air, water, and food"
           ],
-          "correctAnswer": "God made both our bodies and nature, and clean air, water, and food keep us healthy",
+          "correctAnswer": "God made both, and clean nature gives us safe air, water, and food",
           "explanation": "God placed people to care for creation; clean rivers and trees give us safe water, fresh air, and food for our bodies.",
           "commonMisconception": "Separating care for our own bodies from care for God's creation around us."
         },
@@ -1109,12 +1109,12 @@
           "outcomeCode": "lo-g3-cre-u1-01",
           "prompt": "Mwende's classmate has weak eyesight and wears glasses. How should Mwende treat her classmate as someone made in God's image?",
           "options": [
-            "Show kindness, respect her, and invite her to sit near the chalkboard",
-            "Laugh at her glasses during break time",
+            "Be kind, respect her, and let her sit near the board",
+            "Tease her about wearing glasses during break time on the field",
             "Hide her glasses so she cannot read",
             "Refuse to share storybooks with her"
           ],
-          "correctAnswer": "Show kindness, respect her, and invite her to sit near the chalkboard",
+          "correctAnswer": "Be kind, respect her, and let her sit near the board",
           "explanation": "Every person is made in God's image and deserves love, respect, and helpfulness.",
           "commonMisconception": "Teasing others for wearing glasses or having different abilities."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "lo-g3-cre-u1-01",
           "prompt": "After playing football on a dusty field in Eldoret, your Grade 3 team is ready for lunch. What is the best way to honour God by caring for your body?",
           "options": [
-            "Wash your hands with soap and clean water before eating your healthy lunch",
-            "Eat straight away with muddy hands so you save time",
+            "Eat right away if your hands only have dry dust and look clean",
+            "Wash your hands with soap and clean water before eating",
             "Skip drinking water for the whole day",
             "Rub dusty hands near your eyes before washing"
           ],
-          "correctAnswer": "Wash your hands with soap and clean water before eating your healthy lunch",
+          "correctAnswer": "Wash your hands with soap and clean water before eating",
           "explanation": "Washing hands with soap and clean water keeps germs away and protects the wonderful body God gave you.",
           "commonMisconception": "Thinking dirty hands do not matter if food looks clean."
         }

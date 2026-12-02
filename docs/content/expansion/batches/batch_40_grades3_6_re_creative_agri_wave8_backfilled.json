@@ -79,9 +79,9 @@
           "prompt": "In which town was Baby Jesus born when Mary and Joseph travelled for the census?",
           "options": [
             "Bethlehem",
-            "Jericho",
+            "Jerusalem",
             "Nazareth",
-            "Egypt"
+            "Capernaum"
           ],
           "correctAnswer": "Bethlehem",
           "explanation": "Mary and Joseph travelled to Bethlehem, where Baby Jesus was born and laid in a manger.",
@@ -95,8 +95,8 @@
           "outcomeCode": "lo-g3-cre-u3-01",
           "prompt": "Who came first to see Baby Jesus after an angel told them the good news in the fields?",
           "options": [
-            "Shepherds",
             "Roman soldiers",
+            "Shepherds",
             "Fishermen",
             "Carpenters"
           ],
@@ -174,12 +174,12 @@
           "outcomeCode": "lo-g3-cre-u3-01",
           "prompt": "During Christmas in Eldoret, Kamau has two pencils and notices his deskmate has none. How can Kamau show the true spirit of Christmas?",
           "options": [
-            "Share his extra pencil cheerfully with his deskmate",
-            "Hide both pencils inside his bag until January",
+            "Hide both pencils inside his bag until next January",
             "Demand money before lending the second pencil",
+            "Share his extra pencil kindly with his deskmate",
             "Laugh at his deskmate for forgetting stationery"
           ],
-          "correctAnswer": "Share his extra pencil cheerfully with his deskmate",
+          "correctAnswer": "Share his extra pencil kindly with his deskmate",
           "explanation": "Christmas celebrates God's gift of Jesus by inspiring us to give joyfully and help others.",
           "commonMisconception": "Thinking Christmas is only about receiving new clothes for oneself rather than sharing."
         },
@@ -191,12 +191,12 @@
           "outcomeCode": "lo-g3-cre-u3-01",
           "prompt": "Why does the Bible record that Jesus was placed in a humble manger rather than a rich king's palace?",
           "options": [
-            "It shows Jesus came with humility to welcome poor and rich people alike",
             "It means shepherds could not walk through town gates",
             "It proves Bethlehem had no houses at all",
-            "It shows Mary and Joseph forgot how to knock on doors"
+            "It shows Mary and Joseph forgot how to knock on doors",
+            "Jesus came humbly to welcome all people"
           ],
-          "correctAnswer": "It shows Jesus came with humility to welcome poor and rich people alike",
+          "correctAnswer": "Jesus came humbly to welcome all people",
           "explanation": "Jesus' humble birth in a stable shows that God's love welcomes everyone, from ordinary shepherds to visiting Wise Men.",
           "commonMisconception": "Thinking the manger meant Jesus was unimportant rather than showing humility."
         },
@@ -208,8 +208,8 @@
           "outcomeCode": "lo-g3-cre-u3-01",
           "prompt": "At Jesus' baptism, the Spirit came like a dove and God spoke from heaven. What lesson does Jesus' baptism teach Grade 3 learners today?",
           "options": [
-            "Obeying God humbly pleases our Heavenly Father",
             "We should only pray when standing inside a river",
+            "Obeying God humbly pleases our Heavenly Father",
             "John the Baptist was older so Jesus had to fear him",
             "Doves are the only birds allowed near churches"
           ],
@@ -225,12 +225,12 @@
           "outcomeCode": "lo-g3-cre-u3-01",
           "prompt": "In Sunday school, Amina learns how Peter, Andrew, James, and John left their fishing nets immediately when Jesus called them. When her mother asks her to help clear plates before playing, how can Amina follow their example?",
           "options": [
-            "Respond right away with a willing smile and help her mother first",
             "Pretend not to hear and run outside to play football",
             "Complain loudly until her older sister does the chores",
+            "Obey right away and help her mother first",
             "Wait two hours before picking up one spoon"
           ],
-          "correctAnswer": "Respond right away with a willing smile and help her mother first",
+          "correctAnswer": "Obey right away and help her mother first",
           "explanation": "Just as the first four disciples answered Jesus' call promptly, children follow Jesus by obeying parents and teachers cheerfully.",
           "commonMisconception": "Thinking following Jesus only happens in church on Sunday rather than in daily obedience at home."
         }
@@ -304,10 +304,10 @@
           "outcomeCode": "lo-g4-agri-u7-1",
           "prompt": "Which animal feed is grass that has been cut and sun-dried so livestock can eat roughage during the dry season?",
           "options": [
-            "Hay",
             "Mineral lick",
             "Layers mash",
-            "Clean water"
+            "Clean water",
+            "Hay"
           ],
           "correctAnswer": "Hay",
           "explanation": "Hay is dried pasture grass conserved during rainy months to provide steady fibre when fresh pasture is scarce.",
@@ -321,12 +321,12 @@
           "outcomeCode": "lo-g4-agri-u7-1",
           "prompt": "Why do farmers place a mineral lick block inside a dairy cow or goat shed?",
           "options": [
-            "To supply vital salts, calcium, and phosphorus for strong bones and good appetite",
+            "To supply salts and minerals for strong bones",
             "To replace all green pasture and drinking water completely",
             "To chase away wild birds from the iron-sheet roof",
             "To colour the cow's coat darker brown"
           ],
-          "correctAnswer": "To supply vital salts, calcium, and phosphorus for strong bones and good appetite",
+          "correctAnswer": "To supply salts and minerals for strong bones",
           "explanation": "Mineral licks provide trace elements and salts that support bone strength, milk formation, and healthy digestion.",
           "commonMisconception": "Believing a mineral lick alone feeds an animal without forage or water."
         },
@@ -336,13 +336,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g4-agri-u7-1",
-          "prompt": "True or False: Domestic animals need clean drinking water every day to digest their feed and cool their bodies.",
+          "prompt": "True or False: Goats and rabbits never need fresh drinking water as long as they eat dry hay or grass.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Clean water is essential daily for digestion, blood circulation, milk production, and temperature regulation.",
+          "correctAnswer": "False",
+          "explanation": "False. All domestic animals need clean drinking water every day for digestion, blood circulation, and body temperature regulation.",
           "commonMisconception": "Assuming goats or rabbits get enough moisture from dry grass without fresh water."
         },
         {
@@ -400,12 +400,12 @@
           "outcomeCode": "lo-g4-agri-u7-1",
           "prompt": "Wambui's hens in Nakuru stop laying eggs after stray dogs and mongooses dig under the old timber coop at night. Which housing fix solves this problem best?",
           "options": [
-            "Raise the coop on sturdy posts with strong wire mesh walls and a locked door",
             "Leave the coop door open all night so hens can run into the maize field",
             "Feed the hens extra dry stones instead of layers mash",
+            "Raise the coop on posts with wire mesh and a locked door",
             "Turn off ventilation completely by sealing every window with mud"
           ],
-          "correctAnswer": "Raise the coop on sturdy posts with strong wire mesh walls and a locked door",
+          "correctAnswer": "Raise the coop on posts with wire mesh and a locked door",
           "explanation": "A raised coop with tight wire mesh and secure latches keeps burrowing predators out while allowing fresh air to circulate.",
           "commonMisconception": "Blocking all airflow to protect hens, which traps ammonia fumes and causes breathing diseases."
         },
@@ -417,12 +417,12 @@
           "outcomeCode": "lo-g4-agri-u7-1",
           "prompt": "Why is feeding a dairy goat only dry maize stalks without concentrates, green forage, or clean water harmful even when its stomach looks full?",
           "options": [
-            "A full stomach of low-protein stalks lacks balanced protein, vitamins, minerals, and water needed for milk and health",
             "Maize stalks automatically turn into mineral licks inside the stomach",
             "Goats can manufacture water inside their horns when chewing dry stalks",
-            "Dry stalks contain too much calcium and make goats grow feathers"
+            "Dry stalks contain too much calcium and make goats grow feathers",
+            "Dry stalks lack protein, vitamins, and water needed for milk"
           ],
-          "correctAnswer": "A full stomach of low-protein stalks lacks balanced protein, vitamins, minerals, and water needed for milk and health",
+          "correctAnswer": "Dry stalks lack protein, vitamins, and water needed for milk",
           "explanation": "Bulk roughage alone cannot supply essential proteins, vitamins, and minerals; a balanced diet combines forage, concentrates, minerals, and water.",
           "commonMisconception": "Equating a full belly of low-grade roughage with complete, balanced nutrition."
         },
@@ -434,12 +434,12 @@
           "outcomeCode": "lo-g4-agri-u7-1",
           "prompt": "During rainy weather in Kisii, rainwater leaks onto a calf pen floor, leaving muddy manure around the hooves. What two actions prevent foot rot and parasite build-up?",
           "options": [
-            "Repair the roof leak, scrape out wet manure, spread dry bedding, and improve floor drainage",
+            "Fix the roof leak, clear wet manure, and add dry bedding",
             "Pour cold water over the calf's back every morning to wash away mud",
             "Keep the calf tied outside in heavy rain without shelter",
             "Cover the wet mud with plastic bags so water stays trapped underneath"
           ],
-          "correctAnswer": "Repair the roof leak, scrape out wet manure, spread dry bedding, and improve floor drainage",
+          "correctAnswer": "Fix the roof leak, clear wet manure, and add dry bedding",
           "explanation": "Dry, drained, and regularly cleaned floors prevent hoof infections (foot rot) and stop flies and parasites from breeding.",
           "commonMisconception": "Covering wet manure instead of removing moisture and fixing roof leaks."
         },
@@ -451,12 +451,12 @@
           "outcomeCode": "lo-g4-agri-u7-1",
           "prompt": "On Tuesday morning, Kiprop checks the school poultry house and sees one hen huddled alone in a corner with ruffled feathers, watery droppings, and untouched mash. What is the safest immediate action?",
           "options": [
-            "Separate the sick hen in an isolation coop, inform the teacher for veterinary care, and clean the main waterers",
             "Mix extra salt into the water so the sick hen drinks faster",
+            "Isolate the sick hen, alert the teacher, and clean waterers",
             "Leave the sick hen huddled with healthy layers for a whole week to see if it recovers",
             "Sell the sick hen immediately at the roadside market"
           ],
-          "correctAnswer": "Separate the sick hen in an isolation coop, inform the teacher for veterinary care, and clean the main waterers",
+          "correctAnswer": "Isolate the sick hen, alert the teacher, and clean waterers",
           "explanation": "Isolating a bird showing illness symptoms stops contagious diseases from spreading across the entire flock while awaiting veterinary diagnosis.",
           "commonMisconception": "Leaving an unwell bird inside the shared flock or selling a sick animal."
         }
@@ -530,10 +530,10 @@
           "outcomeCode": "lo-g5-ca-u5-1",
           "prompt": "In simple time, how many crotchet beats does a minim ('taa-aa') receive?",
           "options": [
-            "2 beats",
             "4 beats",
             "1 beat",
-            "Half a beat"
+            "Half a beat",
+            "2 beats"
           ],
           "correctAnswer": "2 beats",
           "explanation": "A minim has an open note head with a stem and lasts for 2 crotchet beats ('taa-aa').",
@@ -562,14 +562,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g5-ca-u5-1",
-          "prompt": "True or False: A standard musical stave consists of five horizontal lines and four spaces between them.",
+          "prompt": "True or False: A standard musical stave consists of six horizontal lines and five spaces between them.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Staff notation writes pitches on five parallel horizontal lines and the four spaces between them.",
-          "commonMisconception": "Thinking a musical stave has six or four lines instead of five."
+          "correctAnswer": "False",
+          "explanation": "False. Standard staff notation uses five parallel horizontal lines and four spaces between them to write pitches.",
+          "commonMisconception": "Thinking a musical stave has six lines instead of five."
         },
         {
           "id": "exp-g5-ca-u5-q4",
@@ -626,12 +626,12 @@
           "outcomeCode": "lo-g5-ca-u5-1",
           "prompt": "Baraka is writing a bar of rhythm in 2/4 time. He has already drawn one crotchet (1 beat) and one quaver (1/2 beat). What symbol completes the bar?",
           "options": [
-            "One quaver or one quaver rest (1/2 beat)",
             "One minim (2 beats)",
+            "One quaver (1/2 beat)",
             "One semibreve (4 beats)",
             "Two extra crotchets (2 beats)"
           ],
-          "correctAnswer": "One quaver or one quaver rest (1/2 beat)",
+          "correctAnswer": "One quaver (1/2 beat)",
           "explanation": "A 2/4 bar holds 2 beats total; 1 + 1/2 = 1 1/2 beats, so 1/2 beat (one quaver or quaver rest) is needed.",
           "commonMisconception": "Adding a full crotchet (1 beat), which makes 2 1/2 beats and breaks the 2/4 bar."
         },
@@ -643,12 +643,12 @@
           "outcomeCode": "lo-g5-ca-u5-1",
           "prompt": "Why are silent musical rests just as important as sounded notes when a choir performs a Kenyan folk song?",
           "options": [
-            "Rests mark exact silent beats for synchronized breathing, dramatic contrast, and keeping everyone together in time",
             "Rests tell singers to leave the stage before the chorus finishes",
             "Rests erase the key signature from the treble stave",
+            "Rests mark silent beats for breathing and keeping time",
             "Rests allow drummers to stop counting the time signature"
           ],
-          "correctAnswer": "Rests mark exact silent beats for synchronized breathing, dramatic contrast, and keeping everyone together in time",
+          "correctAnswer": "Rests mark silent beats for breathing and keeping time",
           "explanation": "Counting rests carefully keeps the whole choir unified during call-and-response pauses and shapes expressive phrasing.",
           "commonMisconception": "Treating rests as moments to guess or ignore the steady beat."
         },
@@ -660,12 +660,12 @@
           "outcomeCode": "lo-g5-ca-u5-1",
           "prompt": "During a Music Festival rehearsal in Kisumu, the soprano and alto sections sing a traditional Luo work song together, but the loud alto part completely drowns out the melody. How should the choir fix this?",
           "options": [
-            "Balance dynamics by asking altos to sing slightly softer and listen across to the soprano melody",
+            "Ask altos to sing softer and balance with the melody",
             "Ask the soprano section to stop singing and clap only",
             "Speed up the tempo twice as fast so nobody hears the imbalance",
             "Slouch forward in chairs while singing the chorus"
           ],
-          "correctAnswer": "Balance dynamics by asking altos to sing slightly softer and listen across to the soprano melody",
+          "correctAnswer": "Ask altos to sing softer and balance with the melody",
           "explanation": "Two-part choral harmony sounds rich when both parts control their volume (dynamics) and listen to keep the main melody clear.",
           "commonMisconception": "Thinking good choral singing means singing as loudly as possible regardless of balance."
         },
@@ -677,12 +677,12 @@
           "outcomeCode": "lo-g5-ca-u5-1",
           "prompt": "A Grade 5 group in Mombasa wants to perform a lively Giriama harvest celebration song with a soloist and chorus. Which combination of performance techniques will earn top marks for authenticity and musicianship?",
           "options": [
-            "Upright posture, steady pulse, crisp diction in the local language, expressive dynamics, and respectful traditional movement",
             "Singing while looking down at the floor with muffled words and flat monotone volume",
+            "Good posture, steady pulse, clear diction, and expressive dynamics",
             "Changing the traditional song into a rushed chant without breathing pauses",
             "Ignoring the soloist's cue so every singer starts on a different beat"
           ],
-          "correctAnswer": "Upright posture, steady pulse, crisp diction in the local language, expressive dynamics, and respectful traditional movement",
+          "correctAnswer": "Good posture, steady pulse, clear diction, and expressive dynamics",
           "explanation": "Authentic folk song performance blends technical vocal discipline (posture, breath, diction, dynamics) with cultural accuracy and rhythmic unity.",
           "commonMisconception": "Assuming traditional folk songs need no vocal technique, breath support, or rhythmic precision."
         }
@@ -756,9 +756,9 @@
           "outcomeCode": "G6-AGRI-U7-LO1",
           "prompt": "Which of the following is an external parasite (ectoparasite) that attaches to cattle ears and transmits diseases such as East Coast Fever?",
           "options": [
-            "Tick",
             "Liver fluke",
             "Roundworm",
+            "Tick",
             "Tapeworm"
           ],
           "correctAnswer": "Tick",
@@ -773,10 +773,10 @@
           "outcomeCode": "G6-AGRI-U7-LO1",
           "prompt": "Which internal parasite depends on freshwater snails in marshy pastures and damages the liver of sheep and cattle?",
           "options": [
-            "Liver fluke",
             "Poultry flea",
             "Mange mite",
-            "Louse"
+            "Louse",
+            "Liver fluke"
           ],
           "correctAnswer": "Liver fluke",
           "explanation": "Liver flukes pass part of their life cycle inside mud snails near stagnant water before infecting grazing animals.",
@@ -852,12 +852,12 @@
           "outcomeCode": "G6-AGRI-U7-LO1",
           "prompt": "A pastoralist in Narok grazes 40 sheep in the exact same small paddock every single week without resting the grass, and worm infections keep returning even after deworming. Which grazing change breaks the worm cycle?",
           "options": [
-            "Divide the pasture into paddocks and rotate sheep regularly so worm larvae die off on rested grass",
+            "Rotate sheep across rested paddocks so worm larvae die off",
             "Keep the sheep locked inside the same muddy paddock day and night",
             "Stop giving the sheep clean drinking water for three days",
             "Spray the grass with salty cooking oil"
           ],
-          "correctAnswer": "Divide the pasture into paddocks and rotate sheep regularly so worm larvae die off on rested grass",
+          "correctAnswer": "Rotate sheep across rested paddocks so worm larvae die off",
           "explanation": "Rotational grazing moves animals to clean paddocks while sunlight and time reduce infective worm larvae on rested pastures.",
           "commonMisconception": "Relying on medicine alone while leaving animals on heavily contaminated pasture."
         },
@@ -869,12 +869,12 @@
           "outcomeCode": "G6-AGRI-U7-LO1",
           "prompt": "Why does draining stagnant puddles around water troughs protect sheep and cattle from liver flukes even without touching the animals themselves?",
           "options": [
-            "It removes the damp habitat of freshwater snails that carry liver fluke larvae before livestock swallow them on grass",
             "It forces ticks to jump into the water trough and drown",
+            "It removes damp habitats of snails that host fluke larvae",
             "It turns dry grass into concentrated dairy meal overnight",
             "It prevents sheep from needing mineral licks during the wet season"
           ],
-          "correctAnswer": "It removes the damp habitat of freshwater snails that carry liver fluke larvae before livestock swallow them on grass",
+          "correctAnswer": "It removes damp habitats of snails that host fluke larvae",
           "explanation": "Liver flukes cannot complete their life cycle without intermediate freshwater snail hosts; eliminating stagnant pools breaks transmission.",
           "commonMisconception": "Thinking liver flukes spread directly from cow to cow in dry air without snail hosts."
         },
@@ -886,12 +886,12 @@
           "outcomeCode": "G6-AGRI-U7-LO1",
           "prompt": "In Murang'a, a farmer buys three new goats from an open market and plans to put them straight into his clean dairy goat shed that same evening. What biosecurity error could harm his existing herd, and how should he prevent it?",
           "options": [
-            "New goats may carry hidden ticks, mange, or worms; isolate, inspect, spray, and deworm them in quarantine first",
             "New goats will eat too slowly unless mixed immediately with older bucks",
             "Washing the goats' hooves with muddy water before entry prevents all parasites",
+            "New goats may carry parasites; quarantine, spray, and deworm first",
             "Putting new goats straight into the shed scares away existing fleas"
           ],
-          "correctAnswer": "New goats may carry hidden ticks, mange, or worms; isolate, inspect, spray, and deworm them in quarantine first",
+          "correctAnswer": "New goats may carry parasites; quarantine, spray, and deworm first",
           "explanation": "Quarantining and treating newly bought stock for 2–3 weeks stops external and internal parasites from invading a healthy herd.",
           "commonMisconception": "Assuming animals that look lively on market day are completely free of parasites."
         },
@@ -903,12 +903,12 @@
           "outcomeCode": "G6-AGRI-U7-LO1",
           "prompt": "During a dry spell in Machakos, Muthoni notices her dairy cow losing weight rapidly, rubbing its neck raw against fence posts, and showing thick scabs plus clusters of blue ticks near its udder. Which combined action plan restores herd health safely?",
           "options": [
-            "Call an animal health assistant to treat mange and dip/spray with the right acaricide strength, clear nearby bushes, and inspect the rest of the herd",
             "Rub motor oil over the cow's skin and skip calling any veterinary officer",
             "Give the cow double doses of poultry coccidia medicine in its hay",
-            "Tie the cow in a dark corner and stop brushing or checking its udder"
+            "Tie the cow in a dark corner and stop brushing or checking its udder",
+            "Get vet help for mange, spray with acaricide, and clear bushes"
           ],
-          "correctAnswer": "Call an animal health assistant to treat mange and dip/spray with the right acaricide strength, clear nearby bushes, and inspect the rest of the herd",
+          "correctAnswer": "Get vet help for mange, spray with acaricide, and clear bushes",
           "explanation": "Safe veterinary acaricides, proper diagnosis of mange vs. ticks, bush clearing, and herd-wide checks protect both animal skin and milk safety.",
           "commonMisconception": "Using unsafe household oils or random poultry drugs instead of approved veterinary treatments."
         }
@@ -983,7 +983,7 @@
           "prompt": "Which female prophetess and judge held court under a palm tree and showed military and moral courage in Judges 4–5?",
           "options": [
             "Deborah",
-            "Miriam",
+            "Zipporah",
             "Esther",
             "Hannah"
           ],
@@ -999,12 +999,12 @@
           "outcomeCode": "G6-CRE-U4-LO1",
           "prompt": "In 1 Kings 3, what did young King Solomon ask God to give him so he could govern Israel well?",
           "options": [
-            "A wise and discerning heart to judge fairly",
             "Gold mines and towering palaces",
+            "Wisdom to judge fairly",
             "Speed to win chariot races",
             "Longer life than his enemies"
           ],
-          "correctAnswer": "A wise and discerning heart to judge fairly",
+          "correctAnswer": "Wisdom to judge fairly",
           "explanation": "Solomon put the welfare of his people first by asking God for wisdom to tell right from wrong.",
           "commonMisconception": "Thinking Solomon asked God primarily for riches and military power."
         },
@@ -1014,13 +1014,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-CRE-U4-LO1",
-          "prompt": "True or False: God reduced Gideon's army to 300 men so Israel would know victory came from God's power rather than their own numbers.",
+          "prompt": "True or False: God told Gideon to recruit the largest possible army of 32,000 soldiers so Israel could win through numbers alone.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "In Judges 7, God pared Gideon's army down to 300 faithful men so Israel could trust Him completely instead of boasting.",
+          "correctAnswer": "False",
+          "explanation": "False. In Judges 7, God reduced Gideon's army from 32,000 down to 300 men so Israel would know victory came from God's power.",
           "commonMisconception": "Assuming Gideon won only because he gathered the largest army in the region."
         },
         {
@@ -1078,12 +1078,12 @@
           "outcomeCode": "G6-CRE-U4-LO1",
           "prompt": "Brian is chosen to lead a four-pupil Science project in Kisumu, but he feels too shy to speak up when teammates argue. What lesson from Gideon's life helps Brian move forward?",
           "options": [
-            "Acknowledge his doubts honestly, ask God for courage, and take one faithful step at a time with his team",
             "Quit the group immediately and tell the teacher everyone else failed",
             "Wait until the last morning and copy another group's poster",
+            "Admit doubts, pray for courage, and lead step by step",
             "Shout insults so teammates feel too scared to talk"
           ],
-          "correctAnswer": "Acknowledge his doubts honestly, ask God for courage, and take one faithful step at a time with his team",
+          "correctAnswer": "Admit doubts, pray for courage, and lead step by step",
           "explanation": "Gideon started timid and doubtful, yet trusting God turned his weakness into calm, steady leadership.",
           "commonMisconception": "Believing true leaders never feel nervous at the start of a hard task."
         },
@@ -1095,12 +1095,12 @@
           "outcomeCode": "G6-CRE-U4-LO1",
           "prompt": "Why does David's decision to spare King Saul's life in the cave matter just as much to servant leadership as his victory over Goliath?",
           "options": [
-            "It proves real strength includes self-control, respect for authority, and forgiving enemies instead of taking revenge",
             "It shows David had forgotten where he kept his sling and smooth stones",
             "It means leaders should never defend innocent neighbours from harm",
-            "It proves Saul was actually stronger than Goliath"
+            "It proves Saul was actually stronger than Goliath",
+            "True strength shows self-control, respect, and forgiveness"
           ],
-          "correctAnswer": "It proves real strength includes self-control, respect for authority, and forgiving enemies instead of taking revenge",
+          "correctAnswer": "True strength shows self-control, respect, and forgiveness",
           "explanation": "Servant leaders combine outward bravery with inward mercy, refusing to abuse power for personal vengeance.",
           "commonMisconception": "Equating leadership courage only with fighting battles rather than showing restraint and forgiveness."
         },
@@ -1112,12 +1112,12 @@
           "outcomeCode": "G6-CRE-U4-LO1",
           "prompt": "During Saturday compound cleaning at home, a senior prefect orders younger siblings to fetch all the water while she sits scrolling on a tablet. Why does this fail the biblical model of Moses and Deborah?",
           "options": [
-            "Biblical servant leaders work humbly alongside others, guide with fairness, and share responsibilities rather than bossing people around",
+            "Servant leaders work humbly with others and share tasks",
             "Moses and Deborah never spoke to anyone younger than themselves",
             "Prefects are supposed to fetch water only on Sundays",
             "Servant leadership means letting younger children do nothing at all"
           ],
-          "correctAnswer": "Biblical servant leaders work humbly alongside others, guide with fairness, and share responsibilities rather than bossing people around",
+          "correctAnswer": "Servant leaders work humbly with others and share tasks",
           "explanation": "Moses served tirelessly for his people and Deborah stood actively with Barak; servant leadership leads by humble example.",
           "commonMisconception": "Confusing leadership rank with privilege to avoid hard work."
         },
@@ -1129,12 +1129,12 @@
           "outcomeCode": "G6-CRE-U4-LO1",
           "prompt": "As Grade 6 dining-hall prefect in Kakamega, Otieno catches his close friend sneaking double portions while younger pupils wait hungry at the back of the line. Which action demonstrates Solomon's wisdom and Deborah's justice?",
           "options": [
-            "Gently ask his friend to return the extra food, ensure younger pupils are served fairly, and model honesty without favouritism",
             "Wink at his friend and eat an extra plate together behind the kitchen",
+            "Ask his friend to return extra food and serve fairly",
             "Blame the youngest pupils at the back for walking too slowly",
             "Resign on the spot so he never has to make an uncomfortable choice"
           ],
-          "correctAnswer": "Gently ask his friend to return the extra food, ensure younger pupils are served fairly, and model honesty without favouritism",
+          "correctAnswer": "Ask his friend to return extra food and serve fairly",
           "explanation": "Just leadership protects the vulnerable and treats friends and strangers equally by clear moral standards.",
           "commonMisconception": "Thinking loyalty to a friend justifies unfairness toward everyone else."
         }

@@ -1,13 +1,1016 @@
 {
-  "generatedAt": "2026-12-01T16:56:05.023Z",
+  "generatedAt": "2026-12-02T02:08:57.353Z",
   "verdict": "PASS",
   "totalBatches": 50,
+  "batchesPassed": 50,
   "totalLessons": 250,
   "lessonsPassed": 250,
   "totalQuestions": 2500,
   "questionsPassed": 2500,
   "mathOraclesChecked": 570,
   "mathOraclesPassed": 570,
+  "batchResults": [
+    {
+      "batchId": "batch-01-grade7-math-kicd-verified",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-02-grade3-core-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 5,
+      "longestCorrectPct": 16.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch_03_grade4_core_backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 6,
+      "longestCorrectPct": 20,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch_04_grade5_core_backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 4,
+      "longestCorrectPct": 13.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch_05_grade6_core_backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-06-grade7-math-numbers-kicd-verified",
+      "passed": true,
+      "tfTotal": 4,
+      "tfTrueCount": 2,
+      "tfTruePct": 50,
+      "fourOptTotal": 24,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 25,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-07-grade7-math-algebra-meas1-kicd-verified",
+      "passed": true,
+      "tfTotal": 4,
+      "tfTrueCount": 2,
+      "tfTruePct": 50,
+      "fourOptTotal": 24,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 4.2,
+      "positionCounts": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 25,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-08-grade7-math-meas2-geom-kicd-verified",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-09-grades3-4-expansion-backfilled",
+      "passed": true,
+      "tfTotal": 6,
+      "tfTrueCount": 3,
+      "tfTruePct": 50,
+      "fourOptTotal": 36,
+      "longestCorrectCount": 5,
+      "longestCorrectPct": 13.9,
+      "positionCounts": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 25,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-10-grades5-6-expansion-backfilled",
+      "passed": true,
+      "tfTotal": 6,
+      "tfTrueCount": 3,
+      "tfTruePct": 50,
+      "fourOptTotal": 36,
+      "longestCorrectCount": 6,
+      "longestCorrectPct": 16.7,
+      "positionCounts": [
+        9,
+        9,
+        9,
+        9
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 25,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-11-grade3-wave3-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-12-grade4-wave3-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-13-grade5-wave3-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-14-grade6-wave3-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-15-grades3-6-creative-re-wave3-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-16-grade3-wave4-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-17-grade4-wave4-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-18-grade5-wave4-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-19-grade6-wave4-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-20-grades3-6-re-creative-agri-wave4-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-21-grade3-wave5-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 7,
+      "longestCorrectPct": 23.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-22-grade4-wave5-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 3,
+      "longestCorrectPct": 10,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-23-grade5-wave5-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 4,
+      "longestCorrectPct": 13.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-24-grade6-wave5-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 4,
+      "longestCorrectPct": 13.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-25-grades3-6-re-creative-agri-wave5-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 3,
+      "longestCorrectPct": 10,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-26-grade3-wave6-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-27-grade4-wave6-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-28-grade5-wave6-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-29-grade6-wave6-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-30-grades3-6-re-creative-agri-wave6-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-31-grade3-wave7-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-32-grade4-wave7-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-33-grade5-wave7-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-34-grade6-wave7-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 4,
+      "longestCorrectPct": 13.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-35-grades3-6-re-creative-agri-wave7-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-36-grade3-wave8-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 5,
+      "longestCorrectPct": 16.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-37-grade4-wave8-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-38-grade5-wave8-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 3,
+      "longestCorrectPct": 10,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-39-grade6-wave8-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-40-grades3-6-re-creative-agri-wave8-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-41-grade3-core-wave9-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-42-grade4-core-wave9-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-43-grade5-core-wave9-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-44-grade6-core-wave9-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-45-grades3-6-re-creative-agri-wave9-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 0,
+      "longestCorrectPct": 0,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-46-grade3-core-wave10-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-47-grade4-core-wave10-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-48-grade5-core-wave10-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 2,
+      "longestCorrectPct": 6.7,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-49-grade6-core-wave10-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 2,
+      "tfTruePct": 40,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 1,
+      "longestCorrectPct": 3.3,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    },
+    {
+      "batchId": "batch-50-grades3-6-re-agri-wave10-backfilled",
+      "passed": true,
+      "tfTotal": 5,
+      "tfTrueCount": 3,
+      "tfTruePct": 60,
+      "fourOptTotal": 30,
+      "longestCorrectCount": 3,
+      "longestCorrectPct": 10,
+      "positionCounts": [
+        8,
+        8,
+        7,
+        7
+      ],
+      "maxPositionLabel": "A",
+      "maxPositionPct": 26.7,
+      "unrenderableOrUngradableCount": 0,
+      "failures": []
+    }
+  ],
   "lessonResults": [
     {
       "lessonId": "exp-g7-math-1-1",

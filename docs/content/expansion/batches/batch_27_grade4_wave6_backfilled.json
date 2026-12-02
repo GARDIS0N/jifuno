@@ -92,8 +92,8 @@
           "outcomeCode": "G4-MATH-U3-LO1",
           "prompt": "Work out 7,420 - 3,185 using regrouping.",
           "options": [
-            "4,235",
             "4,335",
+            "4,235",
             "4,245",
             "4,365"
           ],
@@ -171,9 +171,9 @@
           "outcomeCode": "G4-MATH-U3-LO1",
           "prompt": "A primary school in Meru delivered 6,350 bricks for a new library and used 2,875 bricks in the first week. How many bricks are left?",
           "options": [
-            "3,475 bricks",
-            "3,575 bricks",
             "4,475 bricks",
+            "3,575 bricks",
+            "3,475 bricks",
             "3,485 bricks"
           ],
           "correctAnswer": "3,475 bricks",
@@ -188,10 +188,10 @@
           "outcomeCode": "G4-MATH-U3-LO1",
           "prompt": "A Grade 4 parents' committee in Kisii began the term with KES 9,200. They spent KES 3,650 on desks and KES 1,550 on chalkboards. How much money remained?",
           "options": [
-            "KES 4,000",
+            "KES 5,000",
             "KES 4,100",
             "KES 3,900",
-            "KES 5,000"
+            "KES 4,000"
           ],
           "correctAnswer": "KES 4,000",
           "explanation": "First subtract 9,200 - 3,650 = 5,550 (or add the expenses: 3,650 + 1,550 = 5,200). Then 9,200 - 5,200 = 4,000, leaving KES 4,000.",
@@ -222,8 +222,8 @@
           "outcomeCode": "G4-MATH-U3-LO1",
           "prompt": "During a community clean-up in Eldoret, a youth group started with KES 10,000 in donations. They paid KES 4,250 for gloves and rakes and KES 2,750 for litter bins. How much balance is left for tree seedlings?",
           "options": [
-            "KES 3,000",
             "KES 3,500",
+            "KES 3,000",
             "KES 2,900",
             "KES 4,000"
           ],
@@ -301,9 +301,9 @@
           "outcomeCode": "G4-ENG-U5-LO1",
           "prompt": "Choose the correct comparative adjective to complete the sentence: A giraffe is ____ than an impala.",
           "options": [
-            "taller",
-            "tallest",
             "more tall",
+            "tallest",
+            "taller",
             "most tallest"
           ],
           "correctAnswer": "taller",
@@ -318,10 +318,10 @@
           "outcomeCode": "G4-ENG-U5-LO1",
           "prompt": "Which sentence uses the correct superlative form of 'big'?",
           "options": [
-            "The African elephant is the biggest land animal in Amboseli.",
+            "The African elephant is the most biggest land animal in Amboseli.",
             "The African elephant is the bigest land animal in Amboseli.",
             "The African elephant is the bigger land animal in Amboseli.",
-            "The African elephant is the most biggest land animal in Amboseli."
+            "The African elephant is the biggest land animal in Amboseli."
           ],
           "correctAnswer": "The African elephant is the biggest land animal in Amboseli.",
           "explanation": "'Big' ends in consonant-vowel-consonant, so we double the 'g' before '-est' to spell 'biggest'.",
@@ -397,12 +397,12 @@
           "outcomeCode": "G4-ENG-U5-LO1",
           "prompt": "Read the short passage: 'Nairobi National Park lies just outside Kenya's capital city. Rangers patrol its open plains daily so that black rhinos, lions, and ostriches stay safe from poachers.' Why do rangers patrol the park daily?",
           "options": [
-            "To keep wild animals such as black rhinos and lions safe from poachers",
-            "To move all wild animals out of Kenya's capital city",
-            "To teach ostriches how to fly across the plains",
-            "To close the park permanently to visitors and learners"
+            "To protect black rhinos and lions from poachers",
+            "To move all black rhinos and ostriches out of Nairobi",
+            "To teach young ostriches how to fly over the plains",
+            "To close the national park permanently to school groups"
           ],
-          "correctAnswer": "To keep wild animals such as black rhinos and lions safe from poachers",
+          "correctAnswer": "To protect black rhinos and lions from poachers",
           "explanation": "The passage directly states that rangers patrol daily so that black rhinos, lions, and ostriches stay safe from poachers.",
           "commonMisconception": "Choosing an answer that contradicts the passage instead of reading the stated conservation purpose."
         },
@@ -414,8 +414,8 @@
           "outcomeCode": "G4-ENG-U5-LO1",
           "prompt": "Which sentence compares three endangered species using completely correct grammar?",
           "options": [
-            "Among the black rhino, pangolin, and hirola, poaching poses the worst threat to their survival.",
             "Among the black rhino, pangolin, and hirola, poaching poses the baddest threat to their survival.",
+            "Among the black rhino, pangolin, and hirola, poaching poses the worst threat to their survival.",
             "Among the black rhino, pangolin, and hirola, poaching poses the more worse threat to their survival.",
             "Among the black rhino, pangolin, and hirola, poaching poses a worse threatest to their survival."
           ],
@@ -431,9 +431,9 @@
           "outcomeCode": "G4-ENG-U5-LO1",
           "prompt": "Identify the sentence that corrects BOTH errors in: 'A lion is more stronger than a jackal, and a cheetah is the most fastest cat.'",
           "options": [
-            "A lion is stronger than a jackal, and a cheetah is the fastest cat.",
-            "A lion is more strong than a jackal, and a cheetah is the fastest cat.",
             "A lion is strongest than a jackal, and a cheetah is the most fast cat.",
+            "A lion is more strong than a jackal, and a cheetah is the fastest cat.",
+            "A lion is stronger than a jackal, and a cheetah is the fastest cat.",
             "A lion is stronger then a jackal, and a cheetah is the fastest cat."
           ],
           "correctAnswer": "A lion is stronger than a jackal, and a cheetah is the fastest cat.",
@@ -448,12 +448,12 @@
           "outcomeCode": "G4-ENG-U5-LO1",
           "prompt": "During a Grade 4 Wildlife Club trip to Tsavo East National Park, you see plastic wrappers blown near a watering hole where zebras drink. Which action and statement show the best conservation mindset?",
           "options": [
-            "Pick up the litter safely into a bin and note that clean habitats are much healthier for wild animals than polluted ones.",
+            "Chase the zebras closer to the road because lions are the more dangerous animals in the park.",
             "Leave the wrappers on the ground because wild animals enjoy playing with colourful plastic.",
             "Throw more stones into the waterhole so the zebras run faster for a photograph.",
-            "Chase the zebras closer to the road because lions are the more dangerous animals in the park."
+            "Put the litter into a bin because clean habitats are healthier for wild animals."
           ],
-          "correctAnswer": "Pick up the litter safely into a bin and note that clean habitats are much healthier for wild animals than polluted ones.",
+          "correctAnswer": "Put the litter into a bin because clean habitats are healthier for wild animals.",
           "explanation": "Removing litter protects wildlife from eating plastic, and 'healthier ... than' uses the comparative form of 'healthy' accurately.",
           "commonMisconception": "Disturbing wild animals or ignoring plastic waste inside a national park."
         }
@@ -527,8 +527,8 @@
           "outcomeCode": "G4-KISW-U4-LO1",
           "prompt": "Ni vazi lipi la kitamaduni ambalo mara nyingi huwa na rangi nzuri na maandishi ya methali au ujumbe wa busara?",
           "options": [
-            "Kanga (leso)",
             "Shati la mikono mirefu",
+            "Kanga (leso)",
             "Tai ya shule",
             "Sweta ya sufi"
           ],
@@ -544,9 +544,9 @@
           "outcomeCode": "G4-KISW-U4-LO1",
           "prompt": "Chakula cha asili kinachotengenezwa kwa kuponda viazi pamoja na mahindi mabichi na mboga za majani huitwa nini?",
           "options": [
-            "Mukimo",
-            "Mursik",
             "Kikoi",
+            "Mursik",
+            "Mukimo",
             "Matoke"
           ],
           "correctAnswer": "Mukimo",
@@ -623,10 +623,10 @@
           "outcomeCode": "G4-KISW-U4-LO1",
           "prompt": "Ni sentensi ipi iliyo na upatanisho sahihi wa kisarufi katika ngeli ya KI-VI?",
           "options": [
-            "Kitenge kizuri kimeshonwa na fundi hodari.",
+            "Vitenge kizuri kimeshonwa na fundi hodari.",
             "Kitenge mzuri ameshonwa na fundi hodari.",
             "Kitenge nzuri zimeshonwa na fundi hodari.",
-            "Vitenge kizuri kimeshonwa na fundi hodari."
+            "Kitenge kizuri kimeshonwa na fundi hodari."
           ],
           "correctAnswer": "Kitenge kizuri kimeshonwa na fundi hodari.",
           "explanation": "'Kitenge' kiko katika umoja wa ngeli ya KI-VI, hivyo kivumishi ('kizuri') na kitenzi ('kimeshonwa') huchukua kiambishi 'ki-'.",
@@ -657,8 +657,8 @@
           "outcomeCode": "G4-KISW-U4-LO1",
           "prompt": "Amina anajiandaa kuhudhuria harusi ya kitamaduni Lamu na pia kuwasilisha mlo wa kijadi wenye mboga za majani na nafaka. Atachagua vazi lipi la staha na mlo upi wa asili?",
           "options": [
-            "Kanga na hijabu; mlo wa ugali wa mtama na mrenda.",
             "Sare ya michezo; mlo wa vibanzi na soda tamu.",
+            "Kanga na hijabu; mlo wa ugali wa mtama na mrenda.",
             "Shati la shule na tai; mlo wa biskuti na peremende.",
             "Sweta nzito ya msimu wa baridi; mlo wa pipi pekee."
           ],
@@ -674,12 +674,12 @@
           "outcomeCode": "G4-KISW-U4-LO1",
           "prompt": "Katika mjadala wa darasa, baadhi ya wenzako wanasema vyakula vya asili kama kande na ugali wa wimbi ni vya zamani na hawavipendi. Utawashauri vipi kwa heshima?",
           "options": [
-            "Waeleze kuwa vyakula vya asili vina virutubisho vingi vinavyojenga afya na kutunza utamaduni wetu wa Kenya.",
+            "Wacheke mbele ya darasa kwa kutojua majina ya vyakula vya asili vya Kenya.",
             "Waambie waache kula chakula chochote shuleni hadi waletewe keki kila siku.",
-            "Wacheke mbele ya darasa kwa kutokujua majina ya vyakula vya kijadi.",
+            "Waeleze kwa upole kuwa vyakula vya asili hujenga afya na kulinda utamaduni.",
             "Ukubaliane nao na uwahimize kutupa vyakula vyote vya asili vinavyopikwa nyumbani."
           ],
-          "correctAnswer": "Waeleze kuwa vyakula vya asili vina virutubisho vingi vinavyojenga afya na kutunza utamaduni wetu wa Kenya.",
+          "correctAnswer": "Waeleze kwa upole kuwa vyakula vya asili hujenga afya na kulinda utamaduni.",
           "explanation": "Kuelimisha wenzako kwa heshima kuhusu faida za lishe za vyakula vya asili kunakuza uzalendo na afya njema.",
           "commonMisconception": "Kudharau vyakula vya asili au kuwajibu wenzako kwa kejeli badala ya hoja zenye manufaa."
         }
@@ -753,10 +753,10 @@
           "outcomeCode": "G4-SCI-U3-LO1",
           "prompt": "Which type of human tooth is chisel-shaped and located at the front of the mouth for cutting and biting food?",
           "options": [
-            "Incisor",
+            "Molar",
             "Canine",
             "Premolar",
-            "Molar"
+            "Incisor"
           ],
           "correctAnswer": "Incisor",
           "explanation": "Incisors are the flat, chisel-shaped front teeth designed to slice and bite off pieces of food.",
@@ -785,14 +785,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SCI-U3-LO1",
-          "prompt": "True or False: Canines are sharp, pointed teeth that help tear tough food such as meat.",
+          "prompt": "True or False: Canines are flat back teeth used mainly for grinding hard maize and beans.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Canines sit beside the incisors and have pointed tips suited for gripping and tearing food.",
-          "commonMisconception": "Thinking canines are flat back teeth used only for grinding grains."
+          "correctAnswer": "False",
+          "explanation": "False. Canines are sharp, pointed teeth used for tearing food such as meat, while molars and premolars are flat back teeth for grinding.",
+          "commonMisconception": "Confusing pointed canines with flat molars and premolars at the back of the mouth."
         },
         {
           "id": "exp-g4-sci-u3-q4",
@@ -849,8 +849,8 @@
           "outcomeCode": "G4-SCI-U3-LO1",
           "prompt": "If a healthy adult has 8 incisors, 4 canines, and 8 premolars, how many molars complete the full set of 32 permanent teeth?",
           "options": [
-            "12 molars",
             "8 molars",
+            "12 molars",
             "10 molars",
             "16 molars"
           ],
@@ -866,12 +866,12 @@
           "outcomeCode": "G4-SCI-U3-LO1",
           "prompt": "Why does eating sticky sweets right before bed without brushing increase the risk of tooth decay?",
           "options": [
-            "Mouth bacteria feed on the leftover sugar overnight and produce acid that weakens tooth enamel.",
-            "Sugar freezes the gums overnight and stops permanent teeth from ever growing.",
             "Sweets turn incisors into pointed canines while you sleep.",
+            "Sugar freezes the gums overnight and stops permanent teeth from ever growing.",
+            "Mouth bacteria feed on sugar overnight and make acid that weakens enamel.",
             "Toothpaste only works if you eat sweets immediately after brushing."
           ],
-          "correctAnswer": "Mouth bacteria feed on the leftover sugar overnight and produce acid that weakens tooth enamel.",
+          "correctAnswer": "Mouth bacteria feed on sugar overnight and make acid that weakens enamel.",
           "explanation": "During sleep, saliva flow slows down; bacteria in plaque ferment leftover sugar into acid that dissolves enamel and forms cavities.",
           "commonMisconception": "Thinking sugar physically scratches teeth rather than feeding plaque bacteria that release acid."
         },
@@ -883,12 +883,12 @@
           "outcomeCode": "G4-SCI-U3-LO1",
           "prompt": "A Grade 4 learner has no toothbrush during a camping trip in Samburu. Which traditional dental tool can safely clean teeth when prepared cleanly, and how should it be used?",
           "options": [
-            "A clean chewing stick (mswaki) from a safe tree, chewed lightly at one end into soft bristles and brushed gently along teeth and gums.",
-            "A sharp metal nail used to scrape between teeth after supper.",
-            "Dry sand rubbed forcefully across the enamel every hour.",
-            "A sugary soda swished around the mouth before sleeping."
+            "A bottle of sweet soda swished around the mouth to wash away leftover food",
+            "A sharp metal toothpick or nail used to scrape firmly between teeth after meals",
+            "Fine dry river sand rubbed hard across the tooth enamel every morning and night",
+            "A clean mswaki chewing stick, chewed into soft bristles and brushed gently"
           ],
-          "correctAnswer": "A clean chewing stick (mswaki) from a safe tree, chewed lightly at one end into soft bristles and brushed gently along teeth and gums.",
+          "correctAnswer": "A clean mswaki chewing stick, chewed into soft bristles and brushed gently",
           "explanation": "A clean traditional mswaki forms natural soft fibres that safely sweep away plaque without scratching tooth enamel.",
           "commonMisconception": "Using hard or abrasive objects like metal or sand that permanently damage enamel and injure gums."
         },
@@ -900,12 +900,12 @@
           "outcomeCode": "G4-SCI-U3-LO1",
           "prompt": "Your younger sister in Grade 1 is crying because one of her front milk teeth is wiggling and she thinks she will never chew again. Which explanation is scientifically accurate and reassuring?",
           "options": [
-            "Explain gently that shedding 20 milk teeth is normal and a stronger permanent incisor will soon grow in its place, while keeping the area clean.",
+            "Reassure her that shedding milk teeth is normal and a permanent tooth will grow.",
             "Pull the tooth out forcefully with pliers even if it hurts and bleeds heavily.",
             "Tell her that humans only grow one set of teeth and a missing tooth never grows back.",
             "Give her sticky toffees to chew on that side so the gums harden."
           ],
-          "correctAnswer": "Explain gently that shedding 20 milk teeth is normal and a stronger permanent incisor will soon grow in its place, while keeping the area clean.",
+          "correctAnswer": "Reassure her that shedding milk teeth is normal and a permanent tooth will grow.",
           "explanation": "Milk teeth naturally loosen and fall out around ages 6–12 as permanent adult teeth push upward beneath them.",
           "commonMisconception": "Confusing childhood shedding of milk teeth with losing permanent adult teeth, which do not regrow."
         }
@@ -979,8 +979,8 @@
           "outcomeCode": "G4-SOC-U5-LO1",
           "prompt": "Which of the following is a traditional Kenyan domestic artifact used for cooking or storing water and milk?",
           "options": [
-            "Clay pot and hollowed gourd",
             "Isukuti drum and horn trumpet",
+            "Clay pot and hollowed gourd",
             "Spear and buffalo-hide shield",
             "Plastic soda bottle and steel spoon"
           ],
@@ -1011,14 +1011,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SOC-U5-LO1",
-          "prompt": "True or False: Traditional songs, dances, indigenous foods, and vernacular house styles are all important components of a community's culture.",
+          "prompt": "True or False: Culture consists only of traditional songs and dances, and does not include foods, clothing, or house styles.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Culture encompasses both tangible expressions (foods, attire, architecture, artifacts) and intangible heritage (music, dance, language, stories).",
-          "commonMisconception": "Thinking culture refers only to dancing and ignores foods, architecture, and daily tools."
+          "correctAnswer": "False",
+          "explanation": "False. Culture includes both intangible heritage (songs, dances, languages, proverbs) and tangible heritage (indigenous foods, attire, artifacts, and traditional house styles).",
+          "commonMisconception": "Thinking culture refers only to music and dancing while ignoring foods, dress, tools, and architecture."
         },
         {
           "id": "exp-g4-soc-u5-q4",
@@ -1075,12 +1075,12 @@
           "outcomeCode": "G4-SOC-U5-LO1",
           "prompt": "A Grade 4 class visits Lamu Old Town and sees thick coral-stone houses with carved wooden doors, while on a trip to Kajiado they see low oval homes built from poles, grass, and earth. What best explains this difference?",
           "options": [
-            "Communities designed traditional homes using locally available materials suited to their climate and way of life.",
-            "Coastal communities were forbidden by law from using mud or grass anywhere in Kenya.",
             "Inland pastoralists only built houses as temporary museums for tourists.",
+            "Coastal communities were forbidden by law from using mud or grass anywhere in Kenya.",
+            "Communities built homes using local materials suited to their climate and life.",
             "Builders in Lamu imported snow blocks instead of using coral stone."
           ],
-          "correctAnswer": "Communities designed traditional homes using locally available materials suited to their climate and way of life.",
+          "correctAnswer": "Communities built homes using local materials suited to their climate and life.",
           "explanation": "Vernacular architecture adapts to local resources (coral stone along the coast, poles and earth inland) and daily lifestyles such as trade or pastoralism.",
           "commonMisconception": "Assuming one community's architecture is inferior rather than adapted to local climate and materials."
         },
@@ -1092,12 +1092,12 @@
           "outcomeCode": "G4-SOC-U5-LO1",
           "prompt": "Why do the National Museums of Kenya conserve both physical artifacts (like clay pots and beadwork) and intangible traditions (like folk songs and oral proverbs)?",
           "options": [
-            "Together they preserve the full history, values, and creativity of Kenyan communities for future generations.",
+            "So learners stop studying modern science and technology in school.",
             "Because oral proverbs cannot be spoken unless they are locked inside glass cases.",
             "To sell all historic community treasures to private overseas collectors.",
-            "So learners stop studying modern science and technology in school."
+            "Together they preserve the full history and values of Kenyan communities."
           ],
-          "correctAnswer": "Together they preserve the full history, values, and creativity of Kenyan communities for future generations.",
+          "correctAnswer": "Together they preserve the full history and values of Kenyan communities.",
           "explanation": "Physical objects show craftsmanship and daily tools, while songs, dances, and proverbs carry community wisdom and language across generations.",
           "commonMisconception": "Believing heritage preservation only means collecting old objects without keeping living stories and songs alive."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "G4-SOC-U5-LO1",
           "prompt": "Your grandmother has an old carved gourd (calabash) and knows many folk songs in her mother tongue, but no one in your family has recorded them yet. What is the best way for a Grade 4 learner to help preserve this heritage?",
           "options": [
-            "Ask her permission to record the songs and stories in a notebook or audio clip, and care for the gourd safely as a family treasure.",
             "Throw the old gourd into a rubbish pit because modern plastic jugs are newer.",
+            "Ask to record her songs and stories, and keep the carved gourd safely.",
             "Tell your grandmother to forget her folk songs so everyone speaks only one language.",
             "Paint over the traditional carvings on the gourd with bright neon spray paint."
           ],
-          "correctAnswer": "Ask her permission to record the songs and stories in a notebook or audio clip, and care for the gourd safely as a family treasure.",
+          "correctAnswer": "Ask to record her songs and stories, and keep the carved gourd safely.",
           "explanation": "Documenting elders' songs and stories while caring respectfully for family artifacts keeps both tangible and intangible heritage alive.",
           "commonMisconception": "Discarding or altering historic family artifacts because they look old."
         }

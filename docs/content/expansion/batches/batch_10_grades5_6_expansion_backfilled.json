@@ -76,8 +76,8 @@
           "outcomeCode": "G5-KISW-U1-LO1",
           "prompt": "Salamu ya 'Sabalkheri' hutumiwa wakati gani wa siku na hujibiwa kwa neno lipi?",
           "options": [
-            "Asubuhi; hujibiwa 'Akheri'",
             "Jioni; hujibiwa 'Marahaba'",
+            "Asubuhi; hujibiwa 'Akheri'",
             "Usiku; hujibiwa 'Kwaheri'",
             "Mchana; hujibiwa 'Sijambo'"
           ],
@@ -93,10 +93,10 @@
           "outcomeCode": "G5-KISW-U1-LO2",
           "prompt": "Katika ngeli ya U-I, ni jozi ipi iliyo na wingi sahihi na upatanisho wa kitenzi kwa nomino 'mkate'?",
           "options": [
-            "Mikate imepikwa",
             "Makate yamepikwa",
             "Mikate umepikwa",
-            "Mikate zimepikwa"
+            "Mikate zimepikwa",
+            "Mikate imepikwa"
           ],
           "correctAnswer": "Mikate imepikwa",
           "explanation": "Nomino 'mkate' iko katika ngeli ya U-I; wingi wake ni 'mikate' na kiambishi chake cha kitenzi ni 'i-' ('imepikwa').",
@@ -189,9 +189,9 @@
           "outcomeCode": "G5-KISW-U1-LO2",
           "prompt": "Chagua sentensi iliyo sahihi kikamilifu katika upatanisho wa nomino, kivumishi, na vitenzi vya ngeli ya U-I katika wingi.",
           "options": [
-            "Mikoba mipya iliyonunuliwa imewekwa kabatini.",
             "Mikoba mpya uliyonunuliwa umewekwa kabatini.",
             "Mikoba mipya yaliyonunuliwa yamewekwa kabatini.",
+            "Mikoba mipya iliyonunuliwa imewekwa kabatini.",
             "Mikoba mapya ziliyonunuliwa zimewekwa kabatini."
           ],
           "correctAnswer": "Mikoba mipya iliyonunuliwa imewekwa kabatini.",
@@ -206,12 +206,12 @@
           "outcomeCode": "G5-KISW-U1-LO1",
           "prompt": "Wakati wa mlo wa familia, Amani anataka kuchukua bakuli la mboga lililo upande wa pili wa meza bila kuwasumbua wageni. Ni hatua ipi inayoonyesha adabu bora za mezani?",
           "options": [
-            "Kusubiri nafasi ya mazungumzo, kusema 'Samahani, naomba mnipitishe bakuli la mboga, tafadhali,' kisha kusema 'Asante.'",
             "Kuinuka haraka na kunyoosha mkono juu ya sahani za wageni ili kulifikia bakuli mwenyewe.",
             "Kugonga kijiko kwenye sahani yake ili kila mtu anyamaze na kumtazama anapoomba mboga.",
+            "Kuomba kwa upole: 'Samahani, naomba mnipitishe mboga, tafadhali,' kisha kusema 'Asante.'",
             "Kuvuta kitambaa cha meza taratibu ili bakuli lisongee karibu naye."
           ],
-          "correctAnswer": "Kusubiri nafasi ya mazungumzo, kusema 'Samahani, naomba mnipitishe bakuli la mboga, tafadhali,' kisha kusema 'Asante.'",
+          "correctAnswer": "Kuomba kwa upole: 'Samahani, naomba mnipitishe mboga, tafadhali,' kisha kusema 'Asante.'",
           "explanation": "Kunyosha mkono juu ya chakula cha wengine hukosa heshima; kuomba kwa upole kwa maneno ya adabu ('samahani', 'naomba', 'tafadhali', 'asante') huonyesha malezi mema.",
           "commonMisconception": "Kudhani kuwa kujihudumia mwenyewe kwa kunyoosha mkono juu ya meza ni bora kuliko kuwaomba waliokaribu."
         },
@@ -223,12 +223,12 @@
           "outcomeCode": "G5-KISW-U1-LO1",
           "prompt": "Saa kumi na mbili jioni, Halima anakutana na nyanya yake mlangoni akiwa amebeba kikapu kizito cha matunda. Ni mchanganyiko upi wa salamu na adabu za kijamii unaofaa zaidi?",
           "options": [
-            "'Masalkheri nyanya! Shikamoo! Naomba nikusaidie kubeba kikapu chako hadi ndani.'",
-            "'Sabalkheri nyanya! Hujambo? Keti chini nipite kwanza mlangoni.'",
+            "'Shikamoo nyanya! Masalkheri! Naomba nikusaidie kubeba kikapu chako.'",
+            "'Sabalkheri nyanya! Hujambo? Keti chini kwanza nipite mlangoni kabla yako.'",
             "'Kwaheri nyanya! Chei chei! Acha kikapu nje tutakibeba kesho.'",
             "'Hujambo nyanya! Weka kikapu chini uje ule chakula haraka.'"
           ],
-          "correctAnswer": "'Masalkheri nyanya! Shikamoo! Naomba nikusaidie kubeba kikapu chako hadi ndani.'",
+          "correctAnswer": "'Shikamoo nyanya! Masalkheri! Naomba nikusaidie kubeba kikapu chako.'",
           "explanation": "Saa kumi na mbili jioni inalingana na salamu 'Masalkheri', 'Shikamoo' inaonyesha heshima kwa mzazi/mkubwa, na kuomba kumsaidia mzigo kunaonyesha adabu za kijamii.",
           "commonMisconception": "Kutumia salamu ya asubuhi ('Sabalkheri') wakati wa jioni au kuzungumza na mkubwa bila heshima."
         }
@@ -302,10 +302,10 @@
           "outcomeCode": "G5-SCI-U2-LO1",
           "prompt": "Which group contains ONLY flowering plants commonly grown in Kenya?",
           "options": [
-            "Maize, beans, and sunflower",
             "Fern, moss, and pine",
             "Cypress, maize, and moss",
-            "Bean, fern, and cedar"
+            "Bean, fern, and cedar",
+            "Maize, beans, and sunflower"
           ],
           "correctAnswer": "Maize, beans, and sunflower",
           "explanation": "Maize, beans, and sunflowers all produce flowers before forming seeds or pods, whereas ferns, mosses, pine, cypress, and cedar are non-flowering plants.",
@@ -319,8 +319,8 @@
           "outcomeCode": "G5-SCI-U2-LO1",
           "prompt": "Since ferns and mosses never produce flowers or seeds, how do they reproduce?",
           "options": [
-            "By releasing tiny spores",
             "By growing woody cones",
+            "By releasing tiny spores",
             "By forming colourful fruits",
             "By using bright petals"
           ],
@@ -415,12 +415,12 @@
           "outcomeCode": "G5-SCI-U2-LO2",
           "prompt": "A farmer in Uasin Gishu grows maize next to sunflower strips. Both are flowering plants, yet bees visit the sunflowers far more often than the maize tassels. Why?",
           "options": [
-            "Sunflowers have bright petals and nectar for insects, while maize flowers are small and wind-pollinated.",
-            "Maize is a non-flowering plant that reproduces using woody cones.",
+            "Maize is a non-flowering plant that reproduces using dry cones instead of flowers.",
             "Sunflowers reproduce with spores that stick to bee wings.",
+            "Sunflowers have bright petals and nectar, while maize is wind-pollinated.",
             "Maize pollen is toxic to all bees and butterflies."
           ],
-          "correctAnswer": "Sunflowers have bright petals and nectar for insects, while maize flowers are small and wind-pollinated.",
+          "correctAnswer": "Sunflowers have bright petals and nectar, while maize is wind-pollinated.",
           "explanation": "Maize is a flowering plant adapted for wind pollination (light pollen, dull tassels), whereas sunflowers have colourful petals and nectar to attract insects.",
           "commonMisconception": "Assuming maize has no flowers because it does not look like a bright garden flower."
         },
@@ -432,12 +432,12 @@
           "outcomeCode": "G5-SCI-U2-LO1",
           "prompt": "A pupil sorts a mushroom, a moss, and an avocado tree together under the heading 'Non-Flowering Plants'. Which correction fixes BOTH classification errors?",
           "options": [
-            "Move avocado tree to Flowering Plants and remove mushroom because it is a fungus, not a plant.",
             "Move moss to Flowering Plants and keep mushroom in Non-Flowering Plants.",
+            "Move avocado to Flowering Plants and remove mushroom as a fungus.",
             "Keep avocado tree in Non-Flowering Plants and move moss to Fungi.",
             "Move both mushroom and moss to Flowering Plants because they grow in soil."
           ],
-          "correctAnswer": "Move avocado tree to Flowering Plants and remove mushroom because it is a fungus, not a plant.",
+          "correctAnswer": "Move avocado to Flowering Plants and remove mushroom as a fungus.",
           "explanation": "Avocado trees produce flowers before forming fruits, so they are flowering plants; mushrooms lack chlorophyll and belong to fungi rather than plants.",
           "commonMisconception": "Grouping mushrooms with non-flowering plants simply because they also produce spores and have no flowers."
         },
@@ -449,12 +449,12 @@
           "outcomeCode": "G5-SCI-U2-LO1",
           "prompt": "During a Grade 5 science walk near a Nandi forest edge, pupils want to study wild flowering herbs and ferns without harming themselves or the habitat. Which practice is best?",
           "options": [
-            "Sketch and photograph plants in place without tasting berries or uprooting rare herbs, and wash hands afterwards.",
             "Pull up whole ferns and flowering plants by the roots to press every specimen indoors.",
             "Taste unfamiliar bright fruits to check whether they come from edible flowering plants.",
-            "Break off cypress branches and step onto mossy rocks to collect larger samples."
+            "Break off cypress branches and step onto mossy rocks to collect larger samples.",
+            "Sketch plants in place without tasting berries or uprooting herbs, and wash hands."
           ],
-          "correctAnswer": "Sketch and photograph plants in place without tasting berries or uprooting rare herbs, and wash hands afterwards.",
+          "correctAnswer": "Sketch plants in place without tasting berries or uprooting herbs, and wash hands.",
           "explanation": "Observing plants in place protects ecosystems, while avoiding unknown sap or fruits and washing hands keeps learners safe during fieldwork.",
           "commonMisconception": "Thinking every science investigation requires uprooting whole plants from their natural habitat."
         }
@@ -528,10 +528,10 @@
           "outcomeCode": "G5-CA-U1-LO1",
           "prompt": "Which tonal shading technique uses sets of parallel lines crossed by another set of lines at an angle to build darker values?",
           "options": [
-            "Cross-hatching",
             "Stippling",
             "Smudging",
-            "Collage"
+            "Collage",
+            "Cross-hatching"
           ],
           "correctAnswer": "Cross-hatching",
           "explanation": "Cross-hatching layers parallel strokes at intersecting angles; placing the lines closer together produces deeper shadow tones.",
@@ -545,9 +545,9 @@
           "outcomeCode": "G5-CA-U1-LO2",
           "prompt": "In one-point linear perspective, what do we call the dot on the horizon line where receding parallel lines appear to meet?",
           "options": [
-            "Vanishing point",
             "Focal shadow",
             "Highlight point",
+            "Vanishing point",
             "Proportion mark"
           ],
           "correctAnswer": "Vanishing point",
@@ -560,14 +560,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-CA-U1-LO1",
-          "prompt": "True or False: When shading with stippling, placing dots tightly together creates a lighter tone than spacing dots far apart.",
+          "prompt": "True or False: When shading with stippling, placing dots tightly together creates a darker tone than spacing dots far apart.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "False",
-          "explanation": "False. Densely packed dots cover more white paper and create a dark shadow tone, whereas widely spaced dots leave more white paper showing for a light tone.",
-          "commonMisconception": "Thinking more ink or graphite marks produce a lighter area instead of a darker tone."
+          "correctAnswer": "True",
+          "explanation": "True. Densely packed dots cover more white paper and create a dark shadow tone, whereas widely spaced dots leave more white paper showing for a light tone.",
+          "commonMisconception": "Thinking more ink or graphite dots make an area look brighter instead of darker."
         },
         {
           "id": "exp-g5-ca-u1-q4",
@@ -624,12 +624,12 @@
           "outcomeCode": "G5-CA-U1-LO1",
           "prompt": "A pupil sets a Kenyan gourd on a table with bright sunlight entering from a doorway on the left. Where should the darkest core shadow and cast shadow be shaded?",
           "options": [
-            "Along the right side of the gourd and extending onto the table to the right",
+            "On the gourd's right side and onto the table to the right",
             "Along the left side directly facing the doorway",
-            "Evenly all around every edge with the same darkness",
+            "Evenly along every outer outline with the same dark pencil pressure",
             "Only at the top rim of the gourd"
           ],
-          "correctAnswer": "Along the right side of the gourd and extending onto the table to the right",
+          "correctAnswer": "On the gourd's right side and onto the table to the right",
           "explanation": "Because light comes from the left, the right side of the gourd is turned away from the light (core shadow) and blocks light from reaching the table to its right (cast shadow).",
           "commonMisconception": "Drawing dark outlines equally around all edges, which flattens the three-dimensional form."
         },
@@ -641,12 +641,12 @@
           "outcomeCode": "G5-CA-U1-LO2",
           "prompt": "In a student's still life drawing of a woven basket, a calabash, and two bananas, the items appear to float separately in mid-air. Which pair of changes best creates depth and unity?",
           "options": [
-            "Overlap the edges of closer items slightly over those behind them and add cast shadows resting on the table.",
             "Draw thick black boxes around each object and spread them to the four corners of the page.",
+            "Overlap closer items over back ones and add cast shadows on the table.",
             "Make the bananas larger than the woven basket and remove all shadows.",
             "Draw every object with the exact same light tone so none stands out."
           ],
-          "correctAnswer": "Overlap the edges of closer items slightly over those behind them and add cast shadows resting on the table.",
+          "correctAnswer": "Overlap closer items over back ones and add cast shadows on the table.",
           "explanation": "Overlapping shows which object sits in front, while cast shadows visually anchor objects onto the supporting surface.",
           "commonMisconception": "Spacing still life objects far apart without overlapping because of fear of erasing hidden lines."
         },
@@ -658,12 +658,12 @@
           "outcomeCode": "G5-CA-U1-LO2",
           "prompt": "An artist sketches a straight avenue of wooden electric poles receding toward a vanishing point in one-point perspective. As the poles get closer to the vanishing point, how should their height and spacing change?",
           "options": [
-            "Both the height of the poles and the spacing between them should become smaller.",
             "The poles should stay the same height while their spacing grows wider.",
+            "Both the pole height and spacing between poles grow smaller.",
             "The poles should grow taller as they approach the horizon line.",
             "Only the bottom of the poles should change while the tops stay level."
           ],
-          "correctAnswer": "Both the height of the poles and the spacing between them should become smaller.",
+          "correctAnswer": "Both the pole height and spacing between poles grow smaller.",
           "explanation": "Objects further from the viewer appear both shorter and closer together along the orthogonal lines converging at the vanishing point.",
           "commonMisconception": "Drawing receding poles the same height all the way back, which breaks the illusion of depth."
         },
@@ -675,12 +675,12 @@
           "outcomeCode": "G5-CA-U1-LO1",
           "prompt": "After completing a detailed tonal drawing using soft 4B graphite pencils and charcoal sticks, how should a Grade 5 learner care for the tools and protect the finished artwork?",
           "options": [
-            "Store pencils and charcoal in a dry protective case without dropping them, and place clean tissue over the finished drawing so it does not smear.",
             "Wash the charcoal sticks in water after use and fold the finished drawing in half inside a pocket.",
             "Press the pencil points hard against the desk to flatten them and rub the whole page with wet fingers.",
-            "Leave loose charcoal sticks inside a damp school bag with water bottles."
+            "Leave loose charcoal sticks inside a damp school bag with water bottles.",
+            "Keep pencils and charcoal in a dry case and lay clean tissue over the drawing."
           ],
-          "correctAnswer": "Store pencils and charcoal in a dry protective case without dropping them, and place clean tissue over the finished drawing so it does not smear.",
+          "correctAnswer": "Keep pencils and charcoal in a dry case and lay clean tissue over the drawing.",
           "explanation": "Graphite and charcoal cores break easily when dropped and dissolve or crumble if damp; covering smudged work with tissue prevents accidental rubbing.",
           "commonMisconception": "Leaving finished charcoal or soft-graphite drawings uncovered against other pages in an exercise book, causing messy smudges."
         }
@@ -771,9 +771,9 @@
           "outcomeCode": "G6-MATH-U1-LO1",
           "prompt": "What is the total value of the digit 8 in the number 835,420?",
           "options": [
-            "800,000",
             "80,000",
             "8,000",
+            "800,000",
             "8,000,000"
           ],
           "correctAnswer": "800,000",
@@ -850,9 +850,9 @@
           "outcomeCode": "G6-MATH-U1-LO1",
           "prompt": "A county education office in Kisumu distributed 725,400 exercise books in Term 1 and 184,600 exercise books in Term 2. How many exercise books were distributed in total?",
           "options": [
-            "910,000",
             "900,000",
             "810,000",
+            "910,000",
             "540,800"
           ],
           "correctAnswer": "910,000",
@@ -884,10 +884,10 @@
           "outcomeCode": "G6-MATH-U1-LO1",
           "prompt": "A farmers' cooperative in Bungoma budgeted KES 950,000 to construct a grain store and spent KES 375,000 on roofing sheets and timber. How much money remained in the budget?",
           "options": [
-            "KES 575,000",
             "KES 675,000",
             "KES 585,000",
-            "KES 625,000"
+            "KES 625,000",
+            "KES 575,000"
           ],
           "correctAnswer": "KES 575,000",
           "explanation": "Subtract KES 375,000 from KES 950,000: regroup 1 ten thousand so 10,000 - 5,000 = 5,000; then regroup 1 hundred thousand so 140,000 - 70,000 = 70,000; finally 800,000 - 300,000 = 500,000, leaving KES 575,000.",
@@ -901,8 +901,8 @@
           "outcomeCode": "G6-MATH-U1-LO3",
           "prompt": "During a community library drive in Mombasa, 750 storybooks were donated and recorded on a wooden plaque using Roman numerals. Which Roman numeral correctly represents 750?",
           "options": [
-            "DCCL",
             "DCL",
+            "DCCL",
             "DCCXL",
             "CCL"
           ],
@@ -997,9 +997,9 @@
           "outcomeCode": "G6-SOC-U1-LO2",
           "prompt": "What name is given to imaginary lines running from the North Pole to the South Pole that measure degrees east or west of the Prime Meridian?",
           "options": [
-            "Longitudes",
             "Latitudes",
             "Contours",
+            "Longitudes",
             "Equators"
           ],
           "correctAnswer": "Longitudes",
@@ -1076,8 +1076,8 @@
           "outcomeCode": "G6-SOC-U1-LO2",
           "prompt": "On a map of Eastern Africa, the linear scale shows that 1 cm represents 150 km on the ground. What is the actual straight-line distance between two cities that are 3.4 cm apart on the map?",
           "options": [
-            "510 km",
             "450 km",
+            "510 km",
             "490 km",
             "340 km"
           ],
@@ -1093,12 +1093,12 @@
           "outcomeCode": "G6-SOC-U1-LO2",
           "prompt": "Eastern Africa extends roughly from latitude 22°N to 12°S and from longitude 22°E to 51°E. What do these coordinates reveal about the region's global location?",
           "options": [
-            "It lies entirely in the Eastern Hemisphere and straddles the Equator across both the Northern and Southern Hemispheres.",
             "It lies wholly in the Western Hemisphere south of the Tropic of Capricorn.",
             "It crosses the Prime Meridian (0° longitude) and lies only in the Northern Hemisphere.",
-            "It lies entirely south of the Equator between 12°S and 22°S."
+            "It lies entirely south of the Equator between 12°S and 22°S.",
+            "It lies in the Eastern Hemisphere and spans both Northern and Southern Hemispheres."
           ],
-          "correctAnswer": "It lies entirely in the Eastern Hemisphere and straddles the Equator across both the Northern and Southern Hemispheres.",
+          "correctAnswer": "It lies in the Eastern Hemisphere and spans both Northern and Southern Hemispheres.",
           "explanation": "Longitudes 22°E to 51°E place the whole region east of the Prime Meridian (Eastern Hemisphere), while latitudes 22°N to 12°S span across 0° (the Equator).",
           "commonMisconception": "Thinking 22°N to 12°S means the region lies entirely in one hemisphere rather than crossing the Equator."
         },
@@ -1110,12 +1110,12 @@
           "outcomeCode": "G6-SOC-U1-LO2",
           "prompt": "When studying a topographical map of western Kenya, a learner sees tightly packed brown contour lines sloping down toward a flat area marked with blue grass-tuft swamp symbols beside a blue winding line. What terrain is shown?",
           "options": [
-            "A steep slope descending to a flat, waterlogged marsh next to a river",
             "A flat sandy desert plateau without any drainage",
             "A coastal coral reef beneath the Indian Ocean",
-            "A gentle hill rising straight out of a tarmac highway"
+            "A gentle hill rising straight out of a tarmac highway",
+            "A steep slope leading to a flat swamp beside a river"
           ],
-          "correctAnswer": "A steep slope descending to a flat, waterlogged marsh next to a river",
+          "correctAnswer": "A steep slope leading to a flat swamp beside a river",
           "explanation": "Closely spaced contour lines indicate steep slopes, blue winding lines represent rivers, and blue tuft symbols represent swamps or marshes.",
           "commonMisconception": "Thinking closely packed contour lines show flat ground instead of steep slopes."
         },
@@ -1127,12 +1127,12 @@
           "outcomeCode": "G6-SOC-U1-LO1",
           "prompt": "A Ugandan tea cooperative wants to export tea by ocean vessel to international buyers. Why must it use transport corridors through a neighbouring country, and which major Indian Ocean port is geographically closest to Kampala?",
           "options": [
-            "Uganda is landlocked with no sea coast, so it uses road or rail corridors to Mombasa in Kenya, the closest Indian Ocean port.",
             "Uganda ships directly down the Nile into the Indian Ocean without crossing any neighbour.",
             "Uganda has its own ocean port at Entebbe on the Atlantic coast.",
+            "Uganda is landlocked, so it ships via corridors to Mombasa, the nearest ocean port.",
             "Uganda must transport tea northwards through Sudan to the Indian Ocean at Djibouti."
           ],
-          "correctAnswer": "Uganda is landlocked with no sea coast, so it uses road or rail corridors to Mombasa in Kenya, the closest Indian Ocean port.",
+          "correctAnswer": "Uganda is landlocked, so it ships via corridors to Mombasa, the nearest ocean port.",
           "explanation": "Because Uganda is landlocked, it relies on East African Community transit routes to coastal ports, with Kenya's Port of Mombasa being the closest Indian Ocean gateway from Kampala.",
           "commonMisconception": "Assuming Lake Victoria connects directly to the Indian Ocean for ocean-going ships."
         }
@@ -1223,8 +1223,8 @@
           "outcomeCode": "G6-SCI-U2-LO2",
           "prompt": "Following fertilization inside a flowering plant, which structure swells and develops into the fruit?",
           "options": [
-            "The ovary",
             "The anther",
+            "The ovary",
             "The petal",
             "The sepal"
           ],
@@ -1302,8 +1302,8 @@
           "outcomeCode": "G6-SCI-U2-LO2",
           "prompt": "A pupil compares a passion fruit flower (large colourful petals, sweet nectar, sticky pollen) with a maize tassel (small dull parts, dangling anthers, light dusty pollen). Which agents pollinate them?",
           "options": [
-            "Insects pollinate the passion fruit flower, whereas wind pollinates the maize plant.",
             "Wind pollinates the passion fruit flower, whereas insects pollinate the maize plant.",
+            "Insects pollinate the passion fruit flower, whereas wind pollinates the maize plant.",
             "Water pollinates both passion fruit and maize flowers.",
             "Both plants rely only on birds because they grow outdoors."
           ],
@@ -1319,12 +1319,12 @@
           "outcomeCode": "G6-SCI-U2-LO3",
           "prompt": "Why is wide seed dispersal important for the survival of young seedlings beneath a mature acacia or mango tree?",
           "options": [
-            "It carries seeds away from the parent tree, reducing overcrowding and competition for sunlight, water, and soil minerals.",
             "It guarantees that all seeds land directly under the parent tree's shade where soil is richest.",
             "It converts non-flowering spores directly into juicy fruits.",
-            "It prevents pollination from occurring in neighbouring trees."
+            "It prevents pollination from occurring in neighbouring trees.",
+            "It moves seeds away from the parent tree, reducing crowding and competition."
           ],
-          "correctAnswer": "It carries seeds away from the parent tree, reducing overcrowding and competition for sunlight, water, and soil minerals.",
+          "correctAnswer": "It moves seeds away from the parent tree, reducing crowding and competition.",
           "explanation": "If all seeds fell directly beneath the parent canopy, seedlings would compete fiercely with each other and the parent tree for light, moisture, and nutrients.",
           "commonMisconception": "Believing seeds grow best right under the parent tree because they are sheltered by its shade."
         },
@@ -1336,12 +1336,12 @@
           "outcomeCode": "G6-SCI-U2-LO3",
           "prompt": "On a hot, dry afternoon in Kiambu, dried French bean pods twist and snap open suddenly, flinging beans more than a metre from the bush. What dispersal mechanism is this and what triggers it?",
           "options": [
-            "Explosive self-dispersal, triggered as the pod walls dry unevenly in the sun and build tension.",
+            "Explosive self-dispersal as dry pod walls build tension in the sun.",
             "Wind dispersal, triggered by feathery wings attached to each bean.",
             "Animal dispersal, triggered by sweet juice inside the dry pod.",
             "Water dispersal, triggered by floating air pockets in the pod."
           ],
-          "correctAnswer": "Explosive self-dispersal, triggered as the pod walls dry unevenly in the sun and build tension.",
+          "correctAnswer": "Explosive self-dispersal as dry pod walls build tension in the sun.",
           "explanation": "Legume pods such as beans and castor oil dry unequally under sunlight until sudden tension splits the seams and shoots seeds outward.",
           "commonMisconception": "Classifying exploding pods as wind dispersal simply because the seeds fly through the air briefly."
         },
@@ -1353,9 +1353,9 @@
           "outcomeCode": "G6-SCI-U2-LO3",
           "prompt": "During a holiday trip, Amina picks hooked black-jack seeds off her socks in Nakuru, watches a coconut float onto a Kilifi beach, and sees a winged Nandi flame seed spin through the air. Which three dispersal agents do these represent in order?",
           "options": [
-            "Animals, water, and wind",
             "Wind, animals, and water",
             "Explosive mechanism, water, and animals",
+            "Animals, water, and wind",
             "Water, wind, and animals"
           ],
           "correctAnswer": "Animals, water, and wind",

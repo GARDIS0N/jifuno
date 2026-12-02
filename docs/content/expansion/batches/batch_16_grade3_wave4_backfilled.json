@@ -75,8 +75,8 @@
           "outcomeCode": "lo-g3-math-u6-01",
           "prompt": "A chapati is cut into 2 equal parts. Otieno eats 1 part. What fraction of the chapati did he eat?",
           "options": [
-            "1/2",
             "1/4",
+            "1/2",
             "1/8",
             "2/1"
           ],
@@ -188,9 +188,9 @@
           "outcomeCode": "lo-g3-math-u6-01",
           "prompt": "Three identical chapatis are cut into equal parts. Ali takes 1/2 of the first chapati, Grace takes 1/4 of the second, and Tom takes 1/8 of the third. Who gets the largest piece?",
           "options": [
-            "1/2",
             "1/4",
             "1/8",
+            "1/2",
             "1/16"
           ],
           "correctAnswer": "1/2",
@@ -206,8 +206,8 @@
           "prompt": "Mama Zawadi cooks 12 chapatis for her family. Her children eat 1/4 of the chapatis at lunch. How many chapatis did the children eat?",
           "options": [
             "2 chapatis",
-            "3 chapatis",
             "4 chapatis",
+            "3 chapatis",
             "8 chapatis"
           ],
           "correctAnswer": "3 chapatis",
@@ -222,8 +222,8 @@
           "outcomeCode": "lo-g3-math-u6-01",
           "prompt": "At a Grade 3 class picnic, the teacher brings 32 watermelon slices. One table of learners receives 1/8 of all the slices. How many slices does that table receive?",
           "options": [
-            "3 slices",
             "4 slices",
+            "3 slices",
             "8 slices",
             "24 slices"
           ],
@@ -301,10 +301,10 @@
           "outcomeCode": "lo-g3-eng-u4-01",
           "prompt": "Read: 'Amina wakes up early to feed the brown hens before walking to school.' When does Amina feed the hens?",
           "options": [
-            "Early in the morning",
-            "Late at night",
-            "During lunch break",
-            "After school ends"
+            "At night before bed",
+            "Right after lunch break",
+            "After afternoon classes",
+            "Early in the morning"
           ],
           "correctAnswer": "Early in the morning",
           "explanation": "The sentence states that Amina wakes up early before walking to school, which is in the morning.",
@@ -319,9 +319,9 @@
           "prompt": "Which punctuation mark at the end of a sentence tells a reader to make their voice sound like they are asking something?",
           "options": [
             "Full stop (.)",
-            "Comma (,)",
             "Question mark (?)",
-            "Apostrophe (')"
+            "Comma (,)",
+            "Exclamation mark (!)"
           ],
           "correctAnswer": "Question mark (?)",
           "explanation": "A question mark (?) shows a question, so the reader raises or changes their tone to ask it.",
@@ -414,12 +414,12 @@
           "outcomeCode": "lo-g3-eng-u4-01",
           "prompt": "Read: 'Solar lamps use sunlight to charge during the day. At night, learners in rural homes read safely without smoke from kerosene lamps.' What is the main idea of this passage?",
           "options": [
-            "Solar lamps help learners read cleanly at night",
-            "Kerosene lamps are bright in the afternoon",
-            "Learners should only study outside in the sun",
-            "Rural homes do not need any light at night"
+            "Kerosene lamps give cleaner light at night",
+            "Solar lamps only charge during the cold night",
+            "Solar lamps give clean light for night study",
+            "Learners should only study outdoors in sunlight"
           ],
-          "correctAnswer": "Solar lamps help learners read cleanly at night",
+          "correctAnswer": "Solar lamps give clean light for night study",
           "explanation": "Both sentences explain how solar lamps charge from sunlight and give learners safe, smoke-free light to read at night.",
           "commonMisconception": "Focusing on kerosene instead of the main benefit of solar lamps."
         },
@@ -431,10 +431,10 @@
           "outcomeCode": "lo-g3-eng-u4-01",
           "prompt": "Read: 'The bus left Eldoret at dawn. Heavy fog covered the road, so the driver slowed down until the sun cleared the mist.' Why did the bus arrive later than usual?",
           "options": [
-            "The driver slowed down because of heavy fog",
-            "The driver forgot the way to the bus stage",
-            "The passengers wanted to pick wild flowers",
-            "The sun rose too early in the morning"
+            "The driver missed the main turn to Eldoret town",
+            "The passengers stopped to buy fruit at the stage",
+            "Heavy afternoon rain flooded the tarmac highway",
+            "The driver slowed down because of heavy fog"
           ],
           "correctAnswer": "The driver slowed down because of heavy fog",
           "explanation": "The passage tells us heavy fog covered the road, causing the driver to slow down safely.",
@@ -448,12 +448,12 @@
           "outcomeCode": "lo-g3-eng-u4-01",
           "prompt": "During guided reading, Peter meets the unfamiliar word 'enormous' in: 'The enormous elephant towered over the small acacia bush.' How should Peter work out what 'enormous' means?",
           "options": [
-            "Use the clue 'towered over the small bush' to infer very big",
-            "Skip the whole page and close his reading book",
-            "Guess that the elephant is smaller than a tiny ant",
-            "Change the word 'enormous' to 'purple' when reading"
+            "Skip the unfamiliar word and guess a random animal size",
+            "Use 'towered over the small bush' to infer very big",
+            "Think 'enormous' means smaller than a tiny acacia bush",
+            "Change the word 'enormous' to another colour you know"
           ],
-          "correctAnswer": "Use the clue 'towered over the small bush' to infer very big",
+          "correctAnswer": "Use 'towered over the small bush' to infer very big",
           "explanation": "Context clues like 'towered over the small acacia bush' show that 'enormous' means very huge.",
           "commonMisconception": "Skipping unknown words without checking the surrounding clue words."
         }
@@ -544,8 +544,8 @@
           "outcomeCode": "lo-g3-kisw-u3-01",
           "prompt": "Katika msamiati wa darasani, mwanafunzi hukalia kiti na kuandika juu ya nini?",
           "options": [
-            "sufuria",
             "dawati",
+            "sufuria",
             "jembe",
             "mwiko"
           ],
@@ -625,8 +625,8 @@
           "options": [
             "wazuri",
             "vitabu",
-            "hadithi",
-            "wanafunzi"
+            "wanafunzi",
+            "hadithi"
           ],
           "correctAnswer": "wanafunzi",
           "explanation": "Neno 'wanafunzi' lina silabi nne: wa-na-fu-nzi. Maneno mengine matatu yana silabi tatu kila moja.",
@@ -640,10 +640,10 @@
           "outcomeCode": "lo-g3-kisw-u3-01",
           "prompt": "Soma kifungu hiki: 'Mama Juma alienda sokoni kununua nyanya na machungwa. Alilipa shilingi mia mbili kwa muuzaji na kurudi nyumbani.' Kwa nini Mama Juma alienda sokoni?",
           "options": [
-            "Kununua nyanya na machungwa",
             "Kufundisha wanafunzi darasani",
             "Kujenga nyumba mpya kijijini",
-            "Kucheza mpira na marafiki"
+            "Kucheza mpira na marafiki",
+            "Kununua nyanya na machungwa"
           ],
           "correctAnswer": "Kununua nyanya na machungwa",
           "explanation": "Sentensi ya kwanza inaeleza wazi kuwa Mama Juma alienda sokoni kununua nyanya na machungwa.",
@@ -657,9 +657,9 @@
           "outcomeCode": "lo-g3-kisw-u3-01",
           "prompt": "Asha alipewa maneno manne ayapange kulingana na idadi ya silabi kutoka chache hadi nyingi: 'kiti', 'kalamu', 'seremala'. Mpangilio upi ni sahihi?",
           "options": [
-            "kiti (2), kalamu (3), seremala (4)",
             "kalamu (3), kiti (2), seremala (4)",
             "seremala (4), kalamu (3), kiti (2)",
+            "kiti (2), kalamu (3), seremala (4)",
             "kiti (2), seremala (4), kalamu (3)"
           ],
           "correctAnswer": "kiti (2), kalamu (3), seremala (4)",
@@ -674,12 +674,12 @@
           "outcomeCode": "lo-g3-kisw-u3-01",
           "prompt": "Katika somo la kusoma, Baraka anakutana na neno refu 'mazingira' na anaanza kurudia silabi. Mwalimu amshauri afanye nini ili asome kwa ufasaha?",
           "options": [
-            "Aunganishe silabi ma-zi-ngi-ra kimyakimya kisha atamke neno zima",
-            "Aruke neno hilo haraka na kuacha sentensi bila kumaliza",
-            "Aseme herufi moja moja kama a-b-c bila kuunganisha silabi",
-            "Afute neno hilo kitabuni kwa kalamu ya wino mweusi"
+            "Aruke neno hilo haraka na kuendelea na sentensi inayofuata",
+            "Aunganishe silabi ma-zi-ngi-ra kisha atamke neno zima",
+            "Asome herufi moja moja kama a-b-c bila kuunganisha silabi",
+            "Aache kusoma kabisa hadi mwalimu amsomee neno lote"
           ],
-          "correctAnswer": "Aunganishe silabi ma-zi-ngi-ra kimyakimya kisha atamke neno zima",
+          "correctAnswer": "Aunganishe silabi ma-zi-ngi-ra kisha atamke neno zima",
           "explanation": "Kuunganisha silabi kwanza kimyakimya humwezesha msomaji kutamka neno zima kwa ufasaha bila kusita wala kurudia.",
           "commonMisconception": "Kudhani kuruka maneno marefu ni njia bora ya kusoma kwa haraka."
         }
@@ -753,9 +753,9 @@
           "outcomeCode": "lo-g3-env-u4-01",
           "prompt": "Which part of a flowering plant grows underground and absorbs water from the soil?",
           "options": [
+            "Roots",
             "Flower",
             "Leaf",
-            "Roots",
             "Fruit"
           ],
           "correctAnswer": "Roots",
@@ -770,10 +770,10 @@
           "outcomeCode": "lo-g3-env-u4-01",
           "prompt": "Which part of a plant uses sunlight, air, and water to make food for the plant?",
           "options": [
-            "Leaves",
             "Roots",
             "Seeds",
-            "Thorns"
+            "Thorns",
+            "Leaves"
           ],
           "correctAnswer": "Leaves",
           "explanation": "Green leaves act like the plant's kitchen, using sunlight, water, and air to make food.",
@@ -785,14 +785,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u4-01",
-          "prompt": "True or False: The stem carries water from the roots up to the leaves and holds the plant upright.",
+          "prompt": "True or False: Plant roots absorb water from the air while the stem only holds flowers and never carries water.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. The stem supports the branches, leaves, and flowers while carrying water and food.",
-          "commonMisconception": "Thinking the stem only holds flowers and does not move water."
+          "correctAnswer": "False",
+          "explanation": "False. Roots absorb water from the soil, and the stem carries water up to the leaves while holding the plant upright.",
+          "commonMisconception": "Thinking roots take water from the air or that the stem only supports flowers without carrying water."
         },
         {
           "id": "exp-g3-env-u4-q4",
@@ -849,12 +849,12 @@
           "outcomeCode": "lo-g3-env-u4-01",
           "prompt": "Wambui notices tall weeds growing beside her sukuma wiki seedlings in the kitchen garden. What should she do to help her sukuma wiki grow well?",
           "options": [
-            "Remove the weeds gently so crops get water and light",
-            "Pour salty water over all the sukuma wiki leaves",
-            "Cut off all the roots of the sukuma wiki plants",
-            "Cover the seedlings completely with heavy stones"
+            "Uproot the weeds so crops get water and light",
+            "Leave the weeds to shade the sukuma wiki seedlings",
+            "Pour salty cooking water over the sukuma wiki leaves",
+            "Cover all the young seedlings with flat garden stones"
           ],
-          "correctAnswer": "Remove the weeds gently so crops get water and light",
+          "correctAnswer": "Uproot the weeds so crops get water and light",
           "explanation": "Weeding removes unwanted plants that compete with crops for water, soil nutrients, and sunlight.",
           "commonMisconception": "Leaving weeds alone thinking they help crops grow faster."
         },
@@ -866,9 +866,9 @@
           "outcomeCode": "lo-g3-env-u4-01",
           "prompt": "A learner cuts off all the leaves from a young bean plant and leaves only the bare stem. Why will this plant struggle to survive?",
           "options": [
-            "It cannot make food without leaves to catch sunlight",
             "The roots will immediately turn into colourful flowers",
             "The soil under the plant will suddenly turn into sand",
+            "It cannot make food without leaves to catch sunlight",
             "The plant will start growing apples instead of beans"
           ],
           "correctAnswer": "It cannot make food without leaves to catch sunlight",
@@ -883,10 +883,10 @@
           "outcomeCode": "lo-g3-env-u4-01",
           "prompt": "During a dry season in Machakos, a farmer wants to keep soil moisture around young mango trees for longer. Which caring practice is best?",
           "options": [
+            "Clear away all dry leaves so bare soil faces the sun",
             "Spread dry grass mulch around the base of each tree",
-            "Pull out the mango tree roots every afternoon",
-            "Pick all the green leaves off the young branches",
-            "Wash the tree flowers with hot soapy water"
+            "Pluck half the green leaves off the young mango stems",
+            "Wash the mango flowers daily with warm soapy water"
           ],
           "correctAnswer": "Spread dry grass mulch around the base of each tree",
           "explanation": "Mulching shades the soil, slows down evaporation, and keeps water near the roots for longer.",
@@ -900,12 +900,12 @@
           "outcomeCode": "lo-g3-env-u4-01",
           "prompt": "While walking near a fence in Kisii, Brian sees a wild bush with sharp thorns and bright red berries he does not know. What is the safest choice?",
           "options": [
-            "Stay back, do not touch the thorns, and never eat unknown berries",
-            "Break off a thorny branch to wave at his friends",
-            "Taste one red berry to check whether it is sweet",
-            "Rub the milky sap from the bush onto his arms"
+            "Taste one small red berry first to check if it is sweet",
+            "Break off a thorny branch to clear the school footpath",
+            "Rub the white sap from the stem onto his bare arms",
+            "Keep away from the thorns and never eat unknown berries"
           ],
-          "correctAnswer": "Stay back, do not touch the thorns, and never eat unknown berries",
+          "correctAnswer": "Keep away from the thorns and never eat unknown berries",
           "explanation": "Some plants have sharp thorns that cut skin and berries or sap that can be poisonous.",
           "commonMisconception": "Assuming bright-coloured wild berries are safe to eat like market fruits."
         }
@@ -979,10 +979,10 @@
           "outcomeCode": "lo-g3-hre-u1-1",
           "prompt": "In Hindu Religious Education, what does the name Paramatma mean?",
           "options": [
-            "The one Supreme Being",
             "A festival sweet dish",
             "A sacred river boat",
-            "A school prayer bell"
+            "A school prayer bell",
+            "The one Supreme Being"
           ],
           "correctAnswer": "The one Supreme Being",
           "explanation": "Paramatma means the Supreme Soul or Supreme God who is everywhere in the universe.",
@@ -996,8 +996,8 @@
           "outcomeCode": "lo-g3-hre-u1-1",
           "prompt": "Within the Trimurti, who is revered as the Creator of the universe?",
           "options": [
-            "Lord Brahma",
             "Lord Hanuman",
+            "Lord Brahma",
             "Lord Ganesha",
             "Lord Indra"
           ],
@@ -1011,14 +1011,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-hre-u1-1",
-          "prompt": "True or False: In Hindu teaching, Lord Vishnu is known as the Preserver who protects and cares for the universe.",
+          "prompt": "True or False: In Hindu teaching, Lord Vishnu is known as the Destroyer while Lord Shiva is the Preserver of the universe.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Lord Vishnu preserves and sustains all creation and sends Avatars to protect goodness.",
-          "commonMisconception": "Thinking Lord Vishnu is the Creator instead of the Preserver."
+          "correctAnswer": "False",
+          "explanation": "False. In Hindu teaching, Lord Vishnu is the Preserver who cares for the universe, while Lord Brahma is the Creator and Lord Shiva is the Transformer.",
+          "commonMisconception": "Mixing up the roles of Lord Vishnu (Preserver) and Lord Shiva in the Trimurti."
         },
         {
           "id": "exp-g3-hre-u1-q4",
@@ -1092,12 +1092,12 @@
           "outcomeCode": "lo-g3-hre-u1-1",
           "prompt": "Why does Hindu teaching say Lord Vishnu comes to earth as an Avatar such as Sri Rama or Sri Krishna?",
           "options": [
-            "To protect goodness and teach people how to live righteously",
-            "To hide away from people so no one can pray",
-            "To stop children from going to school or helping parents",
-            "To replace truth and kindness with anger"
+            "To punish every child who forgets a morning prayer at home",
+            "To hide away in the mountains where no one can find him",
+            "To protect goodness and guide people to live righteously",
+            "To stop people from working together or helping neighbours"
           ],
-          "correctAnswer": "To protect goodness and teach people how to live righteously",
+          "correctAnswer": "To protect goodness and guide people to live righteously",
           "explanation": "Avatars appear whenever righteousness (dharma) needs protection, guiding people toward truth, love, and duty.",
           "commonMisconception": "Thinking Avatars appear for selfish reasons rather than to protect dharma."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "lo-g3-hre-u1-1",
           "prompt": "Meera accidentally breaks a classroom ruler and feels scared to tell the teacher. Remembering how Sri Rama always spoke the truth and kept his word, what is the right action for Meera?",
           "options": [
-            "Tell the teacher honestly what happened and say sorry",
-            "Blame another learner who was sitting far away",
-            "Hide the broken ruler inside someone else's bag",
-            "Throw the ruler outside so nobody notices"
+            "Blame another classmate who was sitting near the desk",
+            "Tell the teacher the truth and say sorry",
+            "Hide the broken ruler inside someone else's school bag",
+            "Throw the broken pieces outside so nobody notices them"
           ],
-          "correctAnswer": "Tell the teacher honestly what happened and say sorry",
+          "correctAnswer": "Tell the teacher the truth and say sorry",
           "explanation": "Speaking the truth and taking responsibility follows Sri Rama's example of honesty and duty.",
           "commonMisconception": "Thinking hiding a mistake is better than being truthful."
         }

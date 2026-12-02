@@ -75,8 +75,8 @@
           "outcomeCode": "lo-g3-math-u9-01",
           "prompt": "Which of these is the standard unit used to measure the capacity of milk and water containers?",
           "options": [
-            "Litre",
             "Kilogram",
+            "Litre",
             "Metre",
             "Minute"
           ],
@@ -94,8 +94,8 @@
           "options": [
             "2 litres",
             "11 litres",
-            "12 litres",
-            "13 litres"
+            "13 litres",
+            "12 litres"
           ],
           "correctAnswer": "12 litres",
           "explanation": "Add the two capacities together: 5 litres + 7 litres = 12 litres.",
@@ -171,9 +171,9 @@
           "outcomeCode": "lo-g3-math-u9-01",
           "prompt": "A dairy farmer milks 15 litres in the morning and 9 litres in the evening. How many litres of milk does the farmer get that day?",
           "options": [
+            "24 litres",
             "6 litres",
             "23 litres",
-            "24 litres",
             "25 litres"
           ],
           "correctAnswer": "24 litres",
@@ -189,8 +189,8 @@
           "prompt": "A big drum holds 30 litres of juice and a small tank holds 14 litres. How many more litres does the big drum hold than the small tank?",
           "options": [
             "14 litres",
-            "16 litres",
             "26 litres",
+            "16 litres",
             "44 litres"
           ],
           "correctAnswer": "16 litres",
@@ -206,8 +206,8 @@
           "prompt": "A school kitchen receives 5 cans of fresh milk. Each can holds 4 litres. How many litres of milk does the kitchen receive?",
           "options": [
             "9 litres",
-            "16 litres",
             "20 litres",
+            "16 litres",
             "25 litres"
           ],
           "correctAnswer": "20 litres",
@@ -301,10 +301,10 @@
           "outcomeCode": "lo-g3-eng-u7-01",
           "prompt": "Which word is an adjective of size in this sentence? 'The tiny kitten slept on the soft mat.'",
           "options": [
-            "tiny",
             "kitten",
             "slept",
-            "mat"
+            "mat",
+            "tiny"
           ],
           "correctAnswer": "tiny",
           "explanation": "'Tiny' describes the size of the kitten, so it is an adjective of size.",
@@ -318,9 +318,9 @@
           "outcomeCode": "lo-g3-eng-u7-01",
           "prompt": "Choose the correct preposition to complete the sentence: 'Mother placed the warm chapatis _____ the clean plate.'",
           "options": [
-            "on",
             "between",
             "across",
+            "on",
             "behind"
           ],
           "correctAnswer": "on",
@@ -333,13 +333,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-eng-u7-01",
-          "prompt": "True or False: In the phrase 'a round wooden clock', both 'round' and 'wooden' are adjectives describing the clock.",
+          "prompt": "True or False: A noun like 'clock' can only have one adjective before it, so 'a round wooden clock' is wrong.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. 'Round' describes the clock's shape and 'wooden' describes what it is made of.",
+          "correctAnswer": "False",
+          "explanation": "False. A noun can have more than one adjective before it, such as 'round' for shape and 'wooden' for material.",
           "commonMisconception": "Thinking a noun can only have one adjective before it."
         },
         {
@@ -398,9 +398,9 @@
           "prompt": "Which sentence uses BOTH a shape adjective and the preposition 'between' correctly?",
           "options": [
             "The oval mirror hangs between two tall windows.",
-            "The mirror hangs on the wall quietly.",
-            "The blue cup sits under one wide stool.",
-            "The fast boy runs across the green field."
+            "The mirror hangs quietly on the classroom wall.",
+            "The blue plastic cup sits under one wide stool.",
+            "The fast runner jumps across the green grass field."
           ],
           "correctAnswer": "The oval mirror hangs between two tall windows.",
           "explanation": "'Oval' is a shape adjective and 'between' shows the mirror is in the middle of two windows.",
@@ -414,10 +414,10 @@
           "outcomeCode": "lo-g3-eng-u7-01",
           "prompt": "Amina sits with Otieno on her left and Wanjiru on her right. Which preposition accurately describes Amina's seat?",
           "options": [
+            "Amina sits underneath Otieno and Wanjiru.",
             "Amina sits between Otieno and Wanjiru.",
-            "Amina sits under Otieno and Wanjiru.",
-            "Amina sits inside Otieno and Wanjiru.",
-            "Amina sits above Otieno and Wanjiru."
+            "Amina sits right inside Otieno and Wanjiru.",
+            "Amina sits directly above Otieno and Wanjiru."
           ],
           "correctAnswer": "Amina sits between Otieno and Wanjiru.",
           "explanation": "When someone is in the middle of two people, we use the preposition 'between'.",
@@ -448,12 +448,12 @@
           "outcomeCode": "lo-g3-eng-u7-01",
           "prompt": "You are helping a friend find a bright green watering can hidden at the back of the school shed. Which sentence gives the clearest instruction?",
           "options": [
-            "Look for the bright green watering can behind the school shed.",
-            "Look for the can inside the school roof.",
-            "Look for a small water thing near the sky.",
-            "Look for the watering can above the fence."
+            "Look for the watering can inside the school roof.",
+            "Look for the small water tool near the blue sky.",
+            "Look for the watering can floating above the fence.",
+            "Look for the green watering can behind the shed."
           ],
-          "correctAnswer": "Look for the bright green watering can behind the school shed.",
+          "correctAnswer": "Look for the green watering can behind the shed.",
           "explanation": "It uses clear adjectives ('bright green') and the accurate preposition ('behind') to show the back of the shed.",
           "commonMisconception": "Using vague words or the wrong preposition like 'above' instead of 'behind'."
         }
@@ -527,9 +527,9 @@
           "outcomeCode": "lo-g3-kisw-u6-01",
           "prompt": "Ni sentensi ipi inayoonyesha tendo linalofanyika sasa hivi (wakati uliopo)?",
           "options": [
-            "Asha anasoma kitabu.",
             "Asha alisoma kitabu.",
             "Asha atasoma kitabu.",
+            "Asha anasoma kitabu.",
             "Asha hakusoma kitabu."
           ],
           "correctAnswer": "Asha anasoma kitabu.",
@@ -623,8 +623,8 @@
           "outcomeCode": "lo-g3-kisw-u6-01",
           "prompt": "Chagua sentensi iliyoandikwa kwa ufasaha ukilinganisha neno la wakati na kiambishi chake.",
           "options": [
-            "Kesho tutaimba wimbo wa taifa.",
             "Jana tutaimba wimbo wa taifa.",
+            "Kesho tutaimba wimbo wa taifa.",
             "Sasa hivi tuliimba wimbo wa taifa.",
             "Kesho tuliimba wimbo wa taifa."
           ],
@@ -640,12 +640,12 @@
           "outcomeCode": "lo-g3-kisw-u6-01",
           "prompt": "Kwa nini sentensi 'Juma anafagia uwanja jana asubuhi' ina makosa ya kisarufi?",
           "options": [
-            "Kiambishi -na- cha sasa hakipatani na neno jana la wakati uliopita.",
             "Neno Juma haliwezi kuanza sentensi ya Kiswahili.",
             "Kitenzi fagia hakitumiki shuleni.",
-            "Neno uwanja linafaa kuwa vitabu."
+            "Neno uwanja linafaa kuwa vitabu.",
+            "Kiambishi -na- hakipatani na neno jana."
           ],
-          "correctAnswer": "Kiambishi -na- cha sasa hakipatani na neno jana la wakati uliopita.",
+          "correctAnswer": "Kiambishi -na- hakipatani na neno jana.",
           "explanation": "'Jana' huonyesha wakati uliopita, kwa hivyo sentensi sahihi inapaswa kuwa 'Juma alifagia uwanja jana asubuhi.'",
           "commonMisconception": "Kutozingatia kuwa kielezi cha wakati (jana/sasa/kesho) lazima kipatane na kiambishi cha kitenzi."
         },
@@ -674,9 +674,9 @@
           "outcomeCode": "lo-g3-kisw-u6-01",
           "prompt": "Mwalimu amekuuliza uwaeleze wageni kinachoendelea darasani sasa hivi. Utasema sentensi ipi?",
           "options": [
-            "Wanafunzi wa Gredi ya 3 wanachora picha za wanyama.",
             "Wanafunzi wa Gredi ya 3 walichora picha za wanyama.",
             "Wanafunzi wa Gredi ya 3 watachora picha za wanyama.",
+            "Wanafunzi wa Gredi ya 3 wanachora picha za wanyama.",
             "Wanafunzi wa Gredi ya 3 hawakuchora picha za wanyama."
           ],
           "correctAnswer": "Wanafunzi wa Gredi ya 3 wanachora picha za wanyama.",
@@ -753,10 +753,10 @@
           "outcomeCode": "lo-g3-env-u7-01",
           "prompt": "Which of these is a natural physical feature found in a county?",
           "options": [
-            "Mountain",
             "Classroom desk",
             "Tarmac road",
-            "School bus"
+            "School bus",
+            "Mountain"
           ],
           "correctAnswer": "Mountain",
           "explanation": "A mountain is formed naturally on the Earth, whereas desks, tarmac roads, and buses are made by people.",
@@ -770,8 +770,8 @@
           "outcomeCode": "lo-g3-env-u7-01",
           "prompt": "Amina stands in the school compound at 7:00 a.m. and points straight at the rising sun. Which cardinal point is she facing?",
           "options": [
-            "East",
             "West",
+            "East",
             "North",
             "South"
           ],
@@ -785,13 +785,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u7-01",
-          "prompt": "True or False: A wide area of mostly flat land where crops grow and cattle graze is called a plain.",
+          "prompt": "True or False: A steep raised piece of land rising high above flat ground is called a plain.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. A plain is a broad, mostly flat stretch of land suitable for grazing and farming.",
+          "correctAnswer": "False",
+          "explanation": "False. A plain is a wide stretch of mostly flat land for grazing and farming, while raised high land is a hill or mountain.",
           "commonMisconception": "Confusing a flat plain with a valley or a steep hill."
         },
         {
@@ -849,12 +849,12 @@
           "outcomeCode": "lo-g3-env-u7-01",
           "prompt": "How does planting trees on nearby hills help protect a community river in the valley below?",
           "options": [
-            "Tree roots hold soil firmly so rain does not wash mud into the river.",
             "Trees drink all the river water until the river dries up.",
             "Trees turn flat plains into high mountains overnight.",
-            "Trees stop fish from swimming in clean water."
+            "Trees stop fish from swimming in clean water.",
+            "Tree roots hold soil so rain keeps mud out of rivers."
           ],
-          "correctAnswer": "Tree roots hold soil firmly so rain does not wash mud into the river.",
+          "correctAnswer": "Tree roots hold soil so rain keeps mud out of rivers.",
           "explanation": "Tree roots prevent soil erosion on hill slopes, keeping river water clean and flowing steadily.",
           "commonMisconception": "Thinking trees on hills harm rivers instead of protecting water catchments."
         },
@@ -866,8 +866,8 @@
           "outcomeCode": "lo-g3-env-u7-01",
           "prompt": "Wambui walks out of her house at sunrise and sees the red sun straight ahead. Which direction is behind her back?",
           "options": [
-            "West",
             "East",
+            "West",
             "North",
             "South"
           ],
@@ -900,12 +900,12 @@
           "outcomeCode": "lo-g3-env-u7-01",
           "prompt": "During a class walk near a busy road beside a river bridge, how should learners cross the road safely?",
           "options": [
-            "Stop at the edge, look right, left, and right again, and cross together at a safe spot.",
             "Run quickly across the road while looking at the river.",
             "Walk in the middle of the tarmac lane with backs to oncoming cars.",
+            "Stop, look right, left, and right, then cross safely.",
             "Push friends onto the road to test if cars stop."
           ],
-          "correctAnswer": "Stop at the edge, look right, left, and right again, and cross together at a safe spot.",
+          "correctAnswer": "Stop, look right, left, and right, then cross safely.",
           "explanation": "Good pedestrians stop, check both ways carefully (right, left, right), and cross without running or playing.",
           "commonMisconception": "Thinking it is safe to run across a road without checking both directions."
         }
@@ -996,12 +996,12 @@
           "outcomeCode": "lo-g3-cr-u5-01",
           "prompt": "What does clear vocal diction mean when singing a song?",
           "options": [
-            "Pronouncing every word clearly so listeners understand",
             "Singing as loudly as possible without breathing",
             "Looking down at your shoes on stage",
-            "Clapping faster than everyone else"
+            "Clapping faster than everyone else",
+            "Pronouncing every word clearly while singing"
           ],
-          "correctAnswer": "Pronouncing every word clearly so listeners understand",
+          "correctAnswer": "Pronouncing every word clearly while singing",
           "explanation": "Diction is how clearly a singer shapes and pronounces words while singing.",
           "commonMisconception": "Thinking diction means shouting loudly instead of speaking and singing words clearly."
         },
@@ -1011,13 +1011,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-cr-u5-01",
-          "prompt": "True or False: Standing upright with relaxed shoulders helps a singer breathe deeply and sing with a steady voice.",
+          "prompt": "True or False: Slouching forward with tight shoulders helps a singer breathe deeply and sing steadily.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Upright posture opens the chest and lungs so breath supports steady singing.",
+          "correctAnswer": "False",
+          "explanation": "False. Upright posture with relaxed shoulders opens the chest and lungs so breath supports steady singing.",
           "commonMisconception": "Thinking slouching or bending forward helps a singer project sound better."
         },
         {
@@ -1075,12 +1075,12 @@
           "outcomeCode": "lo-g3-cr-u5-01",
           "prompt": "During a group singing game, half the learners rush ahead while others sing slowly. What should the group do to sound united?",
           "options": [
-            "Listen to one another and follow one steady beat together.",
             "Sing louder to cover up the slower singers.",
+            "Listen and follow one steady beat together.",
             "Close their eyes and sing at different speeds.",
             "Stop pronouncing the words and only shout."
           ],
-          "correctAnswer": "Listen to one another and follow one steady beat together.",
+          "correctAnswer": "Listen and follow one steady beat together.",
           "explanation": "Listening to peers and keeping a steady tempo keeps a choir or singing game together.",
           "commonMisconception": "Thinking singing louder fixes poor timing in a group."
         },
@@ -1092,12 +1092,12 @@
           "outcomeCode": "lo-g3-cr-u5-01",
           "prompt": "Why should a Grade 3 choir do gentle humming and breathing exercises before performing on stage?",
           "options": [
-            "Warm-ups relax the throat and help singers hit notes smoothly.",
             "Warm-ups make singers finish the song in half the time.",
             "Warm-ups replace the need to learn the song lyrics.",
+            "Warm-ups relax the throat for smooth singing.",
             "Warm-ups make everyone sing at a different pitch."
           ],
-          "correctAnswer": "Warm-ups relax the throat and help singers hit notes smoothly.",
+          "correctAnswer": "Warm-ups relax the throat for smooth singing.",
           "explanation": "Vocal warm-ups gently stretch vocal muscles and steady breath control before performance.",
           "commonMisconception": "Thinking warm-ups are only for running races and not needed for singing."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "lo-g3-cr-u5-01",
           "prompt": "Your Grade 3 class is welcoming parents with a Kenyan patriotic song on Parents' Day. Which performance plan shows stage confidence and respect?",
           "options": [
-            "Stand in neat rows with upright posture, smile warmly, watch the leader, and sing with clear diction.",
             "Lean against the wall, chew gum, and mumble the chorus quietly.",
+            "Stand straight, smile, watch the leader, and sing clearly.",
             "Run across the front stage waving while ignoring the song's beat.",
             "Sing a fast bedtime lullaby loudly while facing the chalkboard."
           ],
-          "correctAnswer": "Stand in neat rows with upright posture, smile warmly, watch the leader, and sing with clear diction.",
+          "correctAnswer": "Stand straight, smile, watch the leader, and sing clearly.",
           "explanation": "Neat alignment, upright posture, eye contact with the leader, and clear diction create a confident, respectful performance.",
           "commonMisconception": "Thinking stage confidence means moving randomly or ignoring the choir leader."
         }

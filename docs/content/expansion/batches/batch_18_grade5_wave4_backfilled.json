@@ -77,8 +77,8 @@
           "outcomeCode": "G5-MATH-U3-LO1",
           "prompt": "What is the product of 125 × 4?",
           "options": [
-            "500",
             "480",
+            "500",
             "520",
             "400"
           ],
@@ -94,10 +94,10 @@
           "outcomeCode": "G5-MATH-U3-LO1",
           "prompt": "Evaluate the quotient: 360 ÷ 9.",
           "options": [
-            "40",
             "4",
             "30",
-            "45"
+            "45",
+            "40"
           ],
           "correctAnswer": "40",
           "explanation": "Since 36 ÷ 9 = 4, dividing 36 tens by 9 gives 4 tens, which is 40.",
@@ -190,9 +190,9 @@
           "outcomeCode": "G5-MATH-U3-LO1",
           "prompt": "A horticultural farm in Naivasha harvested 750 ripe mangoes and packed 25 mangoes into each carton. How many cartons were completely filled?",
           "options": [
-            "30 boxes",
             "25 boxes",
             "35 boxes",
+            "30 boxes",
             "300 boxes"
           ],
           "correctAnswer": "30 boxes",
@@ -207,9 +207,9 @@
           "outcomeCode": "G5-MATH-U3-LO1",
           "prompt": "A newly built primary school in Kakamega has 18 classrooms, and each classroom is fitted with 32 learner desks. How many desks are in the school altogether?",
           "options": [
-            "576 desks",
             "476 desks",
             "546 desks",
+            "576 desks",
             "160 desks"
           ],
           "correctAnswer": "576 desks",
@@ -304,10 +304,10 @@
           "outcomeCode": "G5-ENG-U3-LO1",
           "prompt": "Which sentence uses a modal verb most politely to ask your teacher for permission to leave the classroom?",
           "options": [
-            "May I step outside for a moment, Madam?",
-            "I am going outside right now, Madam.",
+            "I am going outside right this second, Madam.",
             "Let me go outside immediately, Madam.",
-            "Must I leave the room now, Madam?"
+            "Must I leave the room now, Madam?",
+            "May I step outside for a moment, Madam?"
           ],
           "correctAnswer": "May I step outside for a moment, Madam?",
           "explanation": "'May I...?' is the standard, most respectful modal expression for asking formal permission from a teacher or elder.",
@@ -321,8 +321,8 @@
           "outcomeCode": "G5-ENG-U3-LO1",
           "prompt": "In digital etiquette (netiquette), what does writing an entire message in CAPITAL LETTERS usually communicate?",
           "options": [
-            "Shouting or anger at the reader",
             "Polite agreement and calm listening",
+            "Shouting or anger at the reader",
             "Asking a formal question respectfully",
             "Protecting a private account password"
           ],
@@ -400,12 +400,12 @@
           "outcomeCode": "G5-ENG-U3-LO1",
           "prompt": "Wambui wants to ask her uncle on the phone to repeat his directions because the network broke up. Which reply shows the best telephone and modal etiquette?",
           "options": [
-            "Excuse me, Uncle, could you please repeat the directions? The signal broke up.",
-            "Hey, talk louder because I did not hear anything you said!",
-            "You must say that again right now, Uncle!",
+            "Excuse me, Uncle, could you repeat that? The signal broke up.",
+            "Hey, shout louder because I could not hear anything you said!",
+            "You must say every single direction again right now, Uncle!",
             "Why are you speaking so fast on the phone?"
           ],
-          "correctAnswer": "Excuse me, Uncle, could you please repeat the directions? The signal broke up.",
+          "correctAnswer": "Excuse me, Uncle, could you repeat that? The signal broke up.",
           "explanation": "Starting with 'Excuse me', using the polite modal 'could you please', and calmly explaining the signal issue demonstrates respectful telephone manners.",
           "commonMisconception": "Blaming the caller or issuing an imperative demand instead of using a polite modal request."
         },
@@ -417,12 +417,12 @@
           "outcomeCode": "G5-ENG-U3-LO1",
           "prompt": "During a class discussion on digital safety, Otieno disagrees with his friend's view about sharing photos online. Which response models respectful disagreement?",
           "options": [
-            "I understand your point, but I think we should ask permission before posting anyone's photo.",
             "That idea makes zero sense, and you clearly do not know anything about tablets.",
             "Stop talking because everyone knows my opinion is the only right one.",
+            "I see your point, but let us ask before posting photos.",
             "WHO ASKED YOU TO POST PHOTOS WITHOUT TELLING US?"
           ],
-          "correctAnswer": "I understand your point, but I think we should ask permission before posting anyone's photo.",
+          "correctAnswer": "I see your point, but let us ask before posting photos.",
           "explanation": "Acknowledging the speaker's view first ('I understand your point, but...') and using 'should' respectfully maintains harmony and digital safety.",
           "commonMisconception": "Thinking that disagreeing politely means staying silent or attacking the person rather than addressing the idea."
         },
@@ -434,10 +434,10 @@
           "outcomeCode": "G5-ENG-U3-LO1",
           "prompt": "A Grade 5 learner receives a stranger's text asking for their parents' M-Pesa PIN and home address in exchange for a free game prize. What is the safest action?",
           "options": [
-            "Do not reply, never share private details, and inform a parent or teacher immediately.",
             "Send a polite message asking 'Could you please prove you are real?' and share the address.",
             "Reply in capital letters telling the stranger to stop bothering them, then click the link.",
-            "Share only the home address so the prize can arrive safely without giving the PIN."
+            "Share only the home address so the prize can arrive safely without giving the PIN.",
+            "Do not reply, never share private details, and inform a parent or teacher immediately."
           ],
           "correctAnswer": "Do not reply, never share private details, and inform a parent or teacher immediately.",
           "explanation": "Responsible netiquette and cyber-safety require never sharing personal addresses, PINs, or passwords with strangers and reporting suspicious messages to trusted adults.",
@@ -451,12 +451,12 @@
           "outcomeCode": "G5-ENG-U3-LO1",
           "prompt": "Amina wants to borrow her elder sister's laptop to finish a Science & Technology diagram, and also wants to show good netiquette when emailing her teacher. Which pair of actions is best?",
           "options": [
-            "Ask 'Could I please borrow your laptop for twenty minutes?' and open her teacher's email with a polite greeting and clear request.",
             "Take the laptop while her sister is out and send the teacher a one-word message saying 'DIAGRAM.'",
+            "Ask 'Could I borrow your laptop?' and greet the teacher politely in email.",
             "Say 'Give me the laptop now' and forward an unverified chain message to her class email group.",
             "Ask 'Would you mind lend me this?' and attach a classmate's private photo without asking."
           ],
-          "correctAnswer": "Ask 'Could I please borrow your laptop for twenty minutes?' and open her teacher's email with a polite greeting and clear request.",
+          "correctAnswer": "Ask 'Could I borrow your laptop?' and greet the teacher politely in email.",
           "explanation": "Asking permission politely with 'Could I please...' and opening an email with a respectful greeting and clear message shows both good manners and strong digital etiquette.",
           "commonMisconception": "Using informal or abrupt one-word messages to teachers or forgetting that 'Would you mind' requires a '-ing' verb."
         }
@@ -531,8 +531,8 @@
           "outcomeCode": "G5-SCI-U4-LO1",
           "prompt": "Which part of the human breathing system warms, moistens, and filters dust from the air we breathe in?",
           "options": [
-            "Nose",
             "Diaphragm",
+            "Nose",
             "Alveoli",
             "Rib cage"
           ],
@@ -563,14 +563,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-SCI-U4-LO1",
-          "prompt": "True or False: Gas exchange, where oxygen enters the blood and carbon dioxide leaves, takes place in the alveoli inside the lungs.",
+          "prompt": "True or False: Gas exchange, where oxygen enters the blood and carbon dioxide leaves, takes place in the trachea before air reaches the lungs.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "The alveoli are millions of microscopic, thin-walled air sacs surrounded by blood vessels where oxygen moves into the blood and carbon dioxide moves out.",
-          "commonMisconception": "Assuming gas exchange happens in the trachea or the bronchi before air reaches the air sacs."
+          "correctAnswer": "False",
+          "explanation": "False. The trachea only carries air down to the bronchi; actual gas exchange takes place inside the microscopic alveoli in the lungs.",
+          "commonMisconception": "Assuming gas exchange happens in the trachea or bronchi before air reaches the alveoli."
         },
         {
           "id": "exp-g5-sci-u4-q4",
@@ -627,12 +627,12 @@
           "outcomeCode": "G5-SCI-U4-LO1",
           "prompt": "During a science experiment, Kiprop pulls down the rubber sheet at the base of a plastic-bottle lung model. What happens to the balloons inside the bottle, and why?",
           "options": [
-            "They inflate because the volume inside increases and air rushes in.",
-            "They deflate because the rubber sheet squeezes all air out.",
-            "They stay flat because air can only enter through the ribs.",
-            "They burst because carbon dioxide builds up inside the bottle."
+            "They deflate because pulling the rubber sheet squeezes all air out.",
+            "They stay flat because air only enters through the ribcage.",
+            "They inflate as inner volume rises and air rushes in.",
+            "They burst immediately because carbon dioxide builds up inside."
           ],
-          "correctAnswer": "They inflate because the volume inside increases and air rushes in.",
+          "correctAnswer": "They inflate as inner volume rises and air rushes in.",
           "explanation": "Pulling the rubber sheet down mimics the diaphragm contracting downward; this increases space inside the bottle and draws air into the balloons just like inhalation.",
           "commonMisconception": "Thinking the lungs suck air in on their own before the diaphragm moves."
         },
@@ -644,12 +644,12 @@
           "outcomeCode": "G5-SCI-U4-LO1",
           "prompt": "Why does the trachea have stiff C-shaped rings of cartilage along its wall instead of being made purely of soft muscle?",
           "options": [
-            "To keep the windpipe open so air can flow freely without collapsing.",
-            "To produce mucus that traps dust before air enters the nose.",
+            "To produce sticky mucus that traps dust before air enters the nose.",
             "To push oxygen directly into red blood cells inside the neck.",
-            "To allow food and water to pass smoothly into the stomach."
+            "To allow food and water to pass smoothly into the stomach.",
+            "To keep the windpipe open so air flows without collapsing."
           ],
-          "correctAnswer": "To keep the windpipe open so air can flow freely without collapsing.",
+          "correctAnswer": "To keep the windpipe open so air flows without collapsing.",
           "explanation": "Cartilage rings provide firm support so the airway never collapses when chest pressure drops during inhalation.",
           "commonMisconception": "Believing cartilage rings digest food or perform gas exchange in the throat."
         },
@@ -661,12 +661,12 @@
           "outcomeCode": "G5-SCI-U4-LO1",
           "prompt": "A Grade 5 class keeps all classroom windows tightly shut on a cold morning while thirty-five learners are inside. Why does the room soon feel stuffy, and how should they fix it?",
           "options": [
-            "Exhaled carbon dioxide and moisture build up; open windows for fresh oxygen circulation.",
             "The learners' diaphragms stop moving; turn off the lights until break time.",
             "Dust inside the trachea freezes; ask everyone to breathe through their mouths.",
+            "Exhaled carbon dioxide builds up; open windows for fresh air.",
             "The alveoli stop absorbing nitrogen; spray perfume around the desks."
           ],
-          "correctAnswer": "Exhaled carbon dioxide and moisture build up; open windows for fresh oxygen circulation.",
+          "correctAnswer": "Exhaled carbon dioxide builds up; open windows for fresh air.",
           "explanation": "People continuously inhale oxygen and exhale carbon dioxide; cross-ventilation through open windows brings in fresh oxygen and removes stale air and airborne germs.",
           "commonMisconception": "Thinking spraying scent cleans stale air or that breathing through the mouth improves ventilation."
         },
@@ -678,12 +678,12 @@
           "outcomeCode": "G5-SCI-U4-LO1",
           "prompt": "At Mama Chebet's homestead, firewood smoke fills a closed kitchen every evening, causing family members to cough. Which two practical changes will best protect their breathing systems?",
           "options": [
-            "Install a chimney or ventilated window and switch to a clean-burning improved jiko.",
             "Close the door tighter so smoke stays warm and tell everyone to hold their breath.",
+            "Add a chimney or window vent and use an improved jiko.",
             "Only cook when everyone has a cold and sweep the ash dry without damping it.",
             "Cover the nose with plastic wrap while cooking and keep children next to the fire."
           ],
-          "correctAnswer": "Install a chimney or ventilated window and switch to a clean-burning improved jiko.",
+          "correctAnswer": "Add a chimney or window vent and use an improved jiko.",
           "explanation": "Good ventilation and cleaner-burning cookstoves drastically reduce toxic smoke and soot particles that irritate the trachea, bronchi, and alveoli.",
           "commonMisconception": "Assuming indoor smoke is harmless as long as people cough occasionally to clear their throats."
         }
@@ -757,12 +757,12 @@
           "outcomeCode": "G5-AGRI-U3-LO1",
           "prompt": "Why must you punch holes at the bottom of a bucket or jerrycan before planting vegetables in it?",
           "options": [
-            "To allow excess water to drain out so roots do not rot",
+            "To drain excess water so roots do not rot",
             "To let earthworms climb out onto the concrete floor",
             "To stop sunlight from warming the potting soil",
             "To make the container lighter when lifting dry sand"
           ],
-          "correctAnswer": "To allow excess water to drain out so roots do not rot",
+          "correctAnswer": "To drain excess water so roots do not rot",
           "explanation": "Without drainage holes, water collects at the bottom of the container, fills all air spaces, and causes roots to suffocate and rot.",
           "commonMisconception": "Thinking sealed containers are better because they keep every drop of water inside forever."
         },
@@ -774,10 +774,10 @@
           "outcomeCode": "G5-AGRI-U3-LO1",
           "prompt": "Which container is unsafe for growing edible vegetables like sukuma wiki and spinach?",
           "options": [
-            "An empty pesticide or motor-oil drum",
             "A clean 20-litre cooking-oil jerrycan",
             "A woven sisal or gunny grain sack",
-            "A washed plastic water bucket"
+            "A washed plastic water bucket",
+            "An empty pesticide or motor-oil drum"
           ],
           "correctAnswer": "An empty pesticide or motor-oil drum",
           "explanation": "Containers that stored toxic pesticides, chemicals, or engine oil can leach poisonous residues into the soil and food crops.",
@@ -789,14 +789,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-AGRI-U3-LO1",
-          "prompt": "True or False: Adding well-decomposed organic manure or compost to potting soil supplies plant nutrients and improves soil structure.",
+          "prompt": "True or False: Fresh, unrotted animal dung should be packed directly around tender seedlings because it never burns young roots.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Well-rotted compost or farmyard manure enriches the potting mixture with essential nutrients and helps hold gentle moisture without waterlogging.",
-          "commonMisconception": "Confusing fresh, hot animal dung (which can burn young roots) with well-decomposed manure."
+          "correctAnswer": "False",
+          "explanation": "False. Fresh manure generates heat and high ammonia that can scorch tender roots; only well-decomposed compost or manure should be mixed into potting soil.",
+          "commonMisconception": "Confusing fresh, hot animal dung (which burns young roots) with well-decomposed compost."
         },
         {
           "id": "exp-g5-agri-u3-q4",
@@ -870,12 +870,12 @@
           "outcomeCode": "G5-AGRI-U3-LO1",
           "prompt": "Why do learners place a thin layer of small pebbles or broken clay pot pieces at the bottom of a container before pouring in the potting soil?",
           "options": [
-            "To stop fine soil particles from washing into and blocking the drainage holes.",
             "To provide nitrogen fertilizer directly to the top leaves.",
-            "To force plant roots to grow out through the bottom of the bucket.",
-            "To keep the soil completely dry even after heavy watering."
+            "To force plant roots to grow out through the bottom holes.",
+            "To keep fine soil from blocking the drainage holes.",
+            "To keep the potting soil dry even after heavy watering."
           ],
-          "correctAnswer": "To stop fine soil particles from washing into and blocking the drainage holes.",
+          "correctAnswer": "To keep fine soil from blocking the drainage holes.",
           "explanation": "A pebble or shard layer acts like a sieve, keeping drainage holes clear while letting excess water trickle out freely.",
           "commonMisconception": "Thinking stones at the bottom release plant food or prevent water from entering the soil."
         },
@@ -887,12 +887,12 @@
           "outcomeCode": "G5-AGRI-U3-LO1",
           "prompt": "During a dry spell in Machakos, a school club wants its container-grown sukuma wiki to lose less water between waterings and keep producing leaves. Which pair of practices works best?",
           "options": [
-            "Spread dry grass mulch around the stems and harvest only mature outer leaves progressively.",
             "Remove all topsoil from the containers and pull out the whole plant at first harvest.",
+            "Mulch with dry grass and harvest outer leaves first.",
             "Place containers on hot iron sheets in midday sun and skip drainage holes.",
             "Water the leaves at noon without wetting the soil and strip the central growing bud."
           ],
-          "correctAnswer": "Spread dry grass mulch around the stems and harvest only mature outer leaves progressively.",
+          "correctAnswer": "Mulch with dry grass and harvest outer leaves first.",
           "explanation": "Micro-mulching shades the soil to cut evaporation, while progressive harvesting leaves the central shoot intact to grow new leaves continuously.",
           "commonMisconception": "Harvesting the entire stalk or watering hot leaves at midday instead of mulching the soil."
         },
@@ -904,12 +904,12 @@
           "outcomeCode": "G5-AGRI-U3-LO1",
           "prompt": "A family in a third-floor apartment in Mombasa has only a narrow sunny balcony, two clean 20-litre jerrycans, and one woven sack. They want fresh greens every week. What is their best plan?",
           "options": [
-            "Prepare drainage holes, fill with a 2:1:1 topsoil-compost-sand mix, build a sack garden with a central stone column, and plant sukuma wiki and dhania.",
             "Plant deep-rooted mango trees inside sealed jerrycans filled with beach sand only.",
             "Fill the woven sack with pure clay from a ditch and avoid punching any drainage holes.",
-            "Use empty paint tins without washing them and plant maize stalks on the balcony."
+            "Use empty paint tins without washing them and plant maize stalks on the balcony.",
+            "Punch drain holes, mix soil-compost-sand (2:1:1), and plant greens."
           ],
-          "correctAnswer": "Prepare drainage holes, fill with a 2:1:1 topsoil-compost-sand mix, build a sack garden with a central stone column, and plant sukuma wiki and dhania.",
+          "correctAnswer": "Punch drain holes, mix soil-compost-sand (2:1:1), and plant greens.",
           "explanation": "Shallow-rooted fast-growing greens like sukuma wiki and dhania thrive in well-drained potting soil inside jerrycans and vertical sack gardens.",
           "commonMisconception": "Choosing deep-rooted tree crops or unwashed chemical containers for small urban balcony spaces."
         }
@@ -981,10 +981,10 @@
           "outcomeCode": "G5-SOC-U3-LO1",
           "prompt": "Which weather instrument is used to measure the amount of rainfall in millimetres?",
           "options": [
-            "Rain gauge",
             "Thermometer",
             "Wind vane",
-            "Anemometer"
+            "Anemometer",
+            "Rain gauge"
           ],
           "correctAnswer": "Rain gauge",
           "explanation": "A rain gauge collects falling rain through a funnel into a graduated measuring cylinder calibrated in millimetres (mm).",
@@ -998,8 +998,8 @@
           "outcomeCode": "G5-SOC-U3-LO1",
           "prompt": "Which weather element does a cup anemometer measure?",
           "options": [
-            "Wind speed",
             "Air temperature",
+            "Wind speed",
             "Wind direction",
             "Cloud cover"
           ],
@@ -1013,14 +1013,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-SOC-U3-LO1",
-          "prompt": "True or False: Weather describes the short-term atmospheric conditions of a place over hours or days, whereas climate describes the average pattern over many years.",
+          "prompt": "True or False: If a town experiences heavy rain on one Tuesday afternoon, that single storm proves the town has a wet climate.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Weather changes quickly day by day, while climate is calculated by averaging weather data over 30 years or more.",
-          "commonMisconception": "Thinking weather and climate mean exactly the same thing and can be judged from a single rainy afternoon."
+          "correctAnswer": "False",
+          "explanation": "False. A single rainy afternoon is daily weather; climate is the average weather pattern recorded over 30 years or more.",
+          "commonMisconception": "Thinking weather and climate mean the same thing and can be judged from one rainy afternoon."
         },
         {
           "id": "exp-g5-soc-u3-q4",
@@ -1077,12 +1077,12 @@
           "outcomeCode": "G5-SOC-U3-LO1",
           "prompt": "Why is a school weather station's Stevenson screen painted white and built with slatted louvred sides?",
           "options": [
-            "To reflect sunlight heat and let air circulate freely around the thermometers.",
+            "To reflect sunlight and let air flow past thermometers.",
             "To trap rainwater inside so the hygrometer stays wet all week.",
             "To block all wind from reaching the outside anemometer.",
             "To make the wooden box heavier so strong gusts cannot move the rain gauge."
           ],
-          "correctAnswer": "To reflect sunlight heat and let air circulate freely around the thermometers.",
+          "correctAnswer": "To reflect sunlight and let air flow past thermometers.",
           "explanation": "White paint reflects direct solar heat while louvred slats allow free airflow, ensuring thermometers measure true shade air temperature.",
           "commonMisconception": "Thinking thermometers should sit in direct sunlight to measure air temperature."
         },
@@ -1094,9 +1094,9 @@
           "outcomeCode": "G5-SOC-U3-LO1",
           "prompt": "Mombasa at sea level has a warm, humid climate, whereas Kericho at high elevation has a cool, wet climate even though both are near the equator. Which factor explains this difference?",
           "options": [
+            "Number of wind vanes installed nearby",
+            "Length of the school holiday term",
             "Altitude (height above sea level)",
-            "Number of wind vanes installed",
-            "Length of the school term",
             "Type of soil used in containers"
           ],
           "correctAnswer": "Altitude (height above sea level)",
@@ -1111,12 +1111,12 @@
           "outcomeCode": "G5-SOC-U3-LO1",
           "prompt": "Learners placed their improvised rain gauge right beside a corrugated-iron classroom roof. After a storm, their reading was much higher than the nearby meteorological station. Why?",
           "options": [
-            "Water pouring off the roof splashed extra rain into the funnel.",
+            "Roof runoff splashed extra rain into the funnel.",
             "The plastic bottle melted and doubled the height of the water.",
             "Wind blew all the fallen rain out of the measuring cylinder.",
             "Air pressure pushed groundwater upward into the bottle."
           ],
-          "correctAnswer": "Water pouring off the roof splashed extra rain into the funnel.",
+          "correctAnswer": "Roof runoff splashed extra rain into the funnel.",
           "explanation": "Runoff and splashes from nearby roofs or trees inflate rainfall totals; rain gauges must always stand in an open space away from structures.",
           "commonMisconception": "Thinking placing a rain gauge near a wall protects it and improves accuracy."
         },
@@ -1128,12 +1128,12 @@
           "outcomeCode": "G5-SOC-U3-LO1",
           "prompt": "Pastoralist and farming communities in a semi-arid Kenyan county notice shorter rainy seasons and hotter dry months over recent decades. Which pair of local actions helps them adapt to and reduce climate change effects?",
           "options": [
-            "Plant drought-tolerant trees and harvest rainwater in earth pans or tanks.",
             "Clear all remaining riverbank bushes and burn charcoal daily.",
+            "Plant drought-tolerant trees and harvest rainwater.",
             "Stop recording rainfall data and wait to plant only after floods end.",
             "Drain local wetlands and pump water continuously onto bare sand at noon."
           ],
-          "correctAnswer": "Plant drought-tolerant trees and harvest rainwater in earth pans or tanks.",
+          "correctAnswer": "Plant drought-tolerant trees and harvest rainwater.",
           "explanation": "Afforestation absorbs carbon dioxide and protects soil, while rainwater harvesting stores scarce water for dry periods.",
           "commonMisconception": "Believing charcoal burning or clearing vegetation helps stabilize local rainfall patterns."
         }

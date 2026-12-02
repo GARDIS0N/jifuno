@@ -93,8 +93,8 @@
           "outcomeCode": "G5-MATH-U5-LO1",
           "prompt": "Calculate 1/2 + 1/3 in simplest form.",
           "options": [
-            "5/6",
             "2/5",
+            "5/6",
             "2/6",
             "3/5"
           ],
@@ -172,9 +172,9 @@
           "outcomeCode": "G5-MATH-U5-LO1",
           "prompt": "A Grade 5 class in Nakuru has 40 learners. On Friday, 3/5 of the learners walked to school. How many learners walked to school?",
           "options": [
-            "24 learners",
-            "16 learners",
             "15 learners",
+            "16 learners",
+            "24 learners",
             "25 learners"
           ],
           "correctAnswer": "24 learners",
@@ -189,10 +189,10 @@
           "outcomeCode": "G5-MATH-U5-LO1",
           "prompt": "A farmer in Embu plants maize on 1/2 of his plot and climbing beans on 1/3 of the same plot. What fraction of the plot remains unplanted?",
           "options": [
-            "1/6",
+            "2/5",
             "5/6",
             "1/5",
-            "2/5"
+            "1/6"
           ],
           "correctAnswer": "1/6",
           "explanation": "First add the planted portions: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Subtract from 1 whole plot (6/6): 6/6 - 5/6 = 1/6.",
@@ -223,8 +223,8 @@
           "outcomeCode": "G5-MATH-U5-LO1",
           "prompt": "Wambui brings KES 1,600 to a community agrovet shop in Nyeri and spends 3/4 of it on certified bean seeds. How much money does she spend on the seeds?",
           "options": [
-            "KES 1200",
             "KES 400",
+            "KES 1200",
             "KES 800",
             "KES 1400"
           ],
@@ -302,9 +302,9 @@
           "outcomeCode": "G5-ENG-U5-LO1",
           "prompt": "Choose the correct comparative adjective to complete the sentence: 'A cheetah running across the Maasai Mara plains is ____ than a lion.'",
           "options": [
-            "faster",
-            "fastest",
             "more fast",
+            "fastest",
+            "faster",
             "most faster"
           ],
           "correctAnswer": "faster",
@@ -319,10 +319,10 @@
           "outcomeCode": "G5-ENG-U5-LO1",
           "prompt": "Which sentence uses the superlative degree of an adjective correctly?",
           "options": [
-            "The African elephant is the largest land animal in Amboseli National Park.",
+            "The African elephant is large than all other animals in Amboseli National Park.",
             "The African elephant is the larger land animal in Amboseli National Park.",
             "The African elephant is the most largest land animal in Amboseli National Park.",
-            "The African elephant is large than all other animals in Amboseli National Park."
+            "The African elephant is the largest land animal in Amboseli National Park."
           ],
           "correctAnswer": "The African elephant is the largest land animal in Amboseli National Park.",
           "explanation": "Comparing one animal against all land animals in the park takes the superlative 'the largest', without adding 'most'.",
@@ -415,8 +415,8 @@
           "outcomeCode": "G5-ENG-U5-LO1",
           "prompt": "Which sentence accurately revises the faulty draft 'Mount Kenya is more colder and higher than Amboseli plains, and Tsavo is the most largest park in Kenya'?",
           "options": [
-            "Mount Kenya is colder and higher than the Amboseli plains, and Tsavo is the largest park in Kenya.",
             "Mount Kenya is more cold and more high than the Amboseli plains, and Tsavo is the larger park in Kenya.",
+            "Mount Kenya is colder and higher than the Amboseli plains, and Tsavo is the largest park in Kenya.",
             "Mount Kenya is coldest and highest than the Amboseli plains, and Tsavo is the most large park in Kenya.",
             "Mount Kenya is cold and higher than the Amboseli plains, and Tsavo is largest than other parks in Kenya."
           ],
@@ -432,9 +432,9 @@
           "outcomeCode": "G5-ENG-U5-LO1",
           "prompt": "Read the passage: 'Conservationists in Laikipia noticed that black rhinos are rarer today than fifty years ago because of habitat loss and poaching. Through strict patrols and community education, rhino populations are now recovering steadily.' Based on the passage, what is the main reason black rhinos became rarer?",
           "options": [
-            "Habitat loss and illegal poaching reduced their numbers.",
-            "Rhinos migrated permanently to Indian Ocean marine reserves.",
             "Community education programs frightened the rhinos away.",
+            "Rhinos migrated permanently to Indian Ocean marine reserves.",
+            "Habitat loss and illegal poaching reduced their numbers.",
             "Strict ranger patrols prevented rhinos from finding grass."
           ],
           "correctAnswer": "Habitat loss and illegal poaching reduced their numbers.",
@@ -449,12 +449,12 @@
           "outcomeCode": "G5-ENG-U5-LO1",
           "prompt": "Your Grade 5 Wildlife Club is writing a brochure comparing Kisite-Mpunguti Marine Park, Tsavo East, and Nairobi National Park. Which sentence uses an irregular comparative and a multi-syllable superlative correctly?",
           "options": [
-            "Nairobi National Park offers a better view of wildlife near the city than distant parks, while Kisite-Mpunguti protects some of the most vibrant coral reefs along the coast.",
-            "Nairobi National Park offers a gooder view of wildlife near the city than distant parks, while Kisite-Mpunguti protects the vibrantest coral reefs along the coast.",
-            "Nairobi National Park offers a best view of wildlife near the city than distant parks, while Kisite-Mpunguti protects the more vibrant coral reefs of all.",
-            "Nairobi National Park offers a more better view of wildlife near the city than distant parks, while Kisite-Mpunguti protects the most vibrantest reefs."
+            "Nairobi National Park offers a more better view near the city than distant parks, while Kisite-Mpunguti protects the most vibrantest coral reefs.",
+            "Nairobi National Park offers a gooder view near the city than distant parks, while Kisite-Mpunguti protects the vibrantest coral reefs.",
+            "Nairobi National Park offers a best view near the city than distant parks, while Kisite-Mpunguti protects the more vibrant coral reefs of all.",
+            "Nairobi National Park offers a better view near the city than distant parks, while Kisite-Mpunguti protects the most vibrant coral reefs."
           ],
-          "correctAnswer": "Nairobi National Park offers a better view of wildlife near the city than distant parks, while Kisite-Mpunguti protects some of the most vibrant coral reefs along the coast.",
+          "correctAnswer": "Nairobi National Park offers a better view near the city than distant parks, while Kisite-Mpunguti protects the most vibrant coral reefs.",
           "explanation": "'Better' correctly compares Nairobi National Park with distant parks, and 'most vibrant' correctly forms the superlative of the two-syllable adjective 'vibrant'.",
           "commonMisconception": "Writing 'gooder', 'more better', or 'vibrantest' instead of standard irregular and 'most' forms."
         }
@@ -529,12 +529,12 @@
           "outcomeCode": "G5-SCI-U6-LO1",
           "prompt": "Which of the following is an example of a homogeneous mixture (uniform throughout)?",
           "options": [
-            "Table salt completely dissolved in clean water",
             "Dry maize grains mixed with red kidney beans",
+            "Table salt dissolved in clean water",
             "Coarse river sand stirred into water",
             "Iron filings mixed with sawdust"
           ],
-          "correctAnswer": "Table salt completely dissolved in clean water",
+          "correctAnswer": "Table salt dissolved in clean water",
           "explanation": "When salt dissolves completely in water, the particles spread evenly so the mixture looks uniform throughout—a homogeneous solution.",
           "commonMisconception": "Thinking any liquid mixture like sand and water is homogeneous even when solid particles remain visible."
         },
@@ -546,9 +546,9 @@
           "outcomeCode": "G5-SCI-U6-LO1",
           "prompt": "Which separation technique is best for removing light dry husks (chaff) from heavier threshed sorghum grains on a breezy day?",
           "options": [
-            "Winnowing",
-            "Evaporation",
             "Magnetic separation",
+            "Evaporation",
+            "Winnowing",
             "Decantation"
           ],
           "correctAnswer": "Winnowing",
@@ -625,12 +625,12 @@
           "outcomeCode": "G5-SCI-U6-LO1",
           "prompt": "A Grade 5 learner in Eldoret pours cooking oil into a glass of water and lets it stand for two minutes. The oil floats as a distinct top layer above the water. Which type of mixture is this and what method separates the top oil layer gently?",
           "options": [
-            "Heterogeneous liquid-liquid mixture separated by decantation",
+            "Pure substance that cannot be separated physically",
             "Homogeneous liquid-liquid mixture separated by winnowing",
             "Homogeneous solid-liquid mixture separated by sieving",
-            "Pure substance that cannot be separated physically"
+            "Heterogeneous liquid mixture separated by decanting"
           ],
-          "correctAnswer": "Heterogeneous liquid-liquid mixture separated by decantation",
+          "correctAnswer": "Heterogeneous liquid mixture separated by decanting",
           "explanation": "Oil and water do not mix, forming two visible liquid layers (heterogeneous liquid-liquid). Carefully pouring off the top oil layer is decantation.",
           "commonMisconception": "Thinking all mixtures of two liquids are homogeneous solutions."
         },
@@ -642,12 +642,12 @@
           "outcomeCode": "G5-SCI-U6-LO1",
           "prompt": "A tailor drops steel pins into a sack of dry beans, and some dusty soil is also mixed in. What is the cleanest order of steps to recover clean beans without steel pins or fine dust?",
           "options": [
-            "Use a magnet to remove the steel pins first, then sieve out the fine dust",
+            "Remove pins with a magnet, then sieve out fine dust",
             "Dissolve the beans in water first, then evaporate the water",
             "Heat the beans over a stove so the steel pins evaporate",
             "Pour water on the mixture and decant the steel pins"
           ],
-          "correctAnswer": "Use a magnet to remove the steel pins first, then sieve out the fine dust",
+          "correctAnswer": "Remove pins with a magnet, then sieve out fine dust",
           "explanation": "A magnet safely pulls out all steel pins by magnetism, and a sieve with holes smaller than beans lets fine dust drop through while keeping the beans.",
           "commonMisconception": "Trying to dissolve or boil solid food mixtures when dry physical methods (magnetism and sieving) work cleanly."
         },
@@ -659,12 +659,12 @@
           "outcomeCode": "G5-SCI-U6-LO1",
           "prompt": "During a science fair in Meru, Achieng is given a mixture of fine sand and table salt in one beaker and asked to collect BOTH dry sand and dry salt separately. Which three-step plan succeeds?",
           "options": [
-            "Add water to dissolve the salt, filter out the sand residue, then evaporate the salty filtrate",
             "Sieve the mixture first, then use a magnet to pull out the salt crystals",
+            "Dissolve salt in water, filter the sand, then evaporate filtrate",
             "Winnow the mixture outside so the salt blows away from the sand",
             "Filter the dry sand and salt directly through paper without adding water"
           ],
-          "correctAnswer": "Add water to dissolve the salt, filter out the sand residue, then evaporate the salty filtrate",
+          "correctAnswer": "Dissolve salt in water, filter the sand, then evaporate filtrate",
           "explanation": "Salt dissolves in water while sand does not; filtration traps the sand on the paper, and evaporation removes the water to leave dry salt.",
           "commonMisconception": "Trying to filter or sieve dry sand and salt directly when their crystal sizes are too similar."
         },
@@ -676,12 +676,12 @@
           "outcomeCode": "G5-SCI-U6-LO1",
           "prompt": "After heavy rains in Kisii, a household's rainwater tank contains suspended clay particles that settle slowly if left undisturbed, leaving very fine cloudiness. If the family wants crystal-clear water to boil for drinking, why is filtration better than simple decantation?",
           "options": [
-            "Filtration traps even fine suspended particles in filter pores, whereas decantation can disturb settled mud and leave fine cloudiness",
-            "Filtration kills all bacteria chemically without needing to boil the water afterwards",
             "Decantation turns clear water into salt water if poured slowly",
+            "Filtration kills all bacteria chemically without needing to boil the water afterwards",
+            "Filtration traps fine suspended clay that decantation can stir up again",
             "Filtration evaporates all the water and leaves the clean water in the funnel"
           ],
-          "correctAnswer": "Filtration traps even fine suspended particles in filter pores, whereas decantation can disturb settled mud and leave fine cloudiness",
+          "correctAnswer": "Filtration traps fine suspended clay that decantation can stir up again",
           "explanation": "Decantation leaves behind fine suspended particles or stirs up sediment, whereas filtration strains out smaller insoluble particles; boiling is still needed for microbes.",
           "commonMisconception": "Believing filtration kills germs or turns water pure chemically without boiling or disinfection."
         }
@@ -755,12 +755,12 @@
           "outcomeCode": "G5-AGRI-U5-LO1",
           "prompt": "Why is a rabbit hutch built on raised legs above the ground?",
           "options": [
-            "To protect rabbits from dampness, parasites, and ground predators like rats and dogs",
-            "To make it easier for rabbits to jump onto the roof",
-            "To keep rainwater inside the sleeping box",
-            "To stop fresh air from entering the hutch"
+            "To train young rabbits to jump onto the iron sheet roof",
+            "To keep rainwater pooled inside the rabbit sleeping box",
+            "To stop cool fresh air from entering through the floor",
+            "To protect rabbits from dampness, pests, and predators"
           ],
-          "correctAnswer": "To protect rabbits from dampness, parasites, and ground predators like rats and dogs",
+          "correctAnswer": "To protect rabbits from dampness, pests, and predators",
           "explanation": "Raising a hutch keeps the floor dry, allows droppings to fall clear, and blocks ground predators such as rats, snakes, and dogs.",
           "commonMisconception": "Thinking animals prefer sleeping directly on damp bare soil."
         },
@@ -772,12 +772,12 @@
           "outcomeCode": "G5-AGRI-U5-LO1",
           "prompt": "Which of these sets contains small domestic animals commonly reared in Kenyan homesteads and school 4-K clubs?",
           "options": [
-            "Rabbits, indigenous chickens, and guinea pigs",
+            "Rabbits, local hens, and guinea pigs",
             "Lions, cheetahs, and giraffes",
-            "Dairy cows, camels, and buffaloes",
+            "Dairy cows, camels, and work donkeys",
             "Sharks, whales, and dolphins"
           ],
-          "correctAnswer": "Rabbits, indigenous chickens, and guinea pigs",
+          "correctAnswer": "Rabbits, local hens, and guinea pigs",
           "explanation": "Rabbits, chickens, ducks, and guinea pigs are small domestic animals suited to backyard and school-club rearing.",
           "commonMisconception": "Confusing large livestock (cattle, camels) or wild animals with small domestic animals."
         },
@@ -851,12 +851,12 @@
           "outcomeCode": "G5-AGRI-U5-LO1",
           "prompt": "Kamau notices that the wood-shaving litter inside his chicken coop in Thika has become wet and smelly after rain blew through an open side. What should he do right away to protect his hens?",
           "options": [
-            "Replace the wet litter with dry shavings, fix the roof or side screen against rain, and check ventilation",
-            "Spray perfume over the wet litter and lock the hens inside",
-            "Stop giving the hens drinking water for three days",
+            "Spray strong perfume over the damp litter and shut the coop door",
+            "Replace wet litter with dry shavings, fix leaks, and check airflow",
+            "Stop giving the hens clean drinking water for the next three days",
             "Move the hens onto bare wet mud outside"
           ],
-          "correctAnswer": "Replace the wet litter with dry shavings, fix the roof or side screen against rain, and check ventilation",
+          "correctAnswer": "Replace wet litter with dry shavings, fix leaks, and check airflow",
           "explanation": "Wet litter breeds parasites and causes respiratory illness from ammonia fumes; replacing it with dry litter and stopping rain entry protects flock health.",
           "commonMisconception": "Leaving damp bedding in place instead of removing it and fixing the moisture source."
         },
@@ -868,12 +868,12 @@
           "outcomeCode": "G5-AGRI-U5-LO1",
           "prompt": "Why do poultry farmers place fine clean grit (small pebbles) alongside grains and mash for indigenous chickens?",
           "options": [
-            "Chickens have no teeth, so grit stays in the gizzard to grind hard grains for digestion",
-            "Grit replaces clean drinking water during the dry season",
-            "Grit turns into protein inside the chicken's feathers",
-            "Grit prevents hawks from seeing the chickens"
+            "Grit turns directly into protein inside the chicken feathers",
+            "Grit replaces clean drinking water for hens during dry months",
+            "Grit stays in the gizzard to grind hard grains for hens",
+            "Grit keeps hawks and wild cats away from the poultry house"
           ],
-          "correctAnswer": "Chickens have no teeth, so grit stays in the gizzard to grind hard grains for digestion",
+          "correctAnswer": "Grit stays in the gizzard to grind hard grains for hens",
           "explanation": "Birds lack teeth; swallowed grit collects in the muscular gizzard where it crushes whole grains so nutrients can be absorbed.",
           "commonMisconception": "Thinking grit is a vitamin supplement or water substitute rather than a mechanical grinding aid."
         },
@@ -885,12 +885,12 @@
           "outcomeCode": "G5-AGRI-U5-LO1",
           "prompt": "A Grade 5 learner in Kisumu places a rabbit hutch directly under a leaky gutter facing strong afternoon sun with no shade. After two weeks, the rabbits appear sluggish and stressed. Which combination of fixes solves both problems?",
           "options": [
-            "Relocate the hutch to a dry shaded spot with a sloped watertight roof and clear side airflow",
+            "Feed extra wet cabbage leaves at midday",
             "Seal all wire mesh openings tightly with plastic sheets to block light",
             "Remove the water drinker so the rabbits do not spill water",
-            "Feed extra wet cabbage leaves at midday"
+            "Move the hutch to a dry shaded spot with good roof and airflow"
           ],
-          "correctAnswer": "Relocate the hutch to a dry shaded spot with a sloped watertight roof and clear side airflow",
+          "correctAnswer": "Move the hutch to a dry shaded spot with good roof and airflow",
           "explanation": "Rabbits suffer quickly from heat stress and dampness; moving the hutch into dry shade with a watertight roof and airflow restores comfort and health.",
           "commonMisconception": "Sealing ventilation openings, which traps heat and ammonia fumes inside the hutch."
         },
@@ -902,12 +902,12 @@
           "outcomeCode": "G5-AGRI-U5-LO1",
           "prompt": "In a school 4-K club in Bungoma, one indigenous hen develops ruffled feathers, watery droppings, and refuses to eat while the other nine hens look active. What is the most responsible welfare step for the club to take first?",
           "options": [
-            "Isolate the sick hen in a clean separate pen, inspect hygiene and water, and consult an animal health officer",
+            "Isolate the sick hen, check hygiene, and call an animal officer",
             "Sell the sick hen quickly at the local market before anyone notices",
             "Leave the sick hen inside the crowded coop so it feels comforted",
             "Give the sick hen leftover salty kitchen soup"
           ],
-          "correctAnswer": "Isolate the sick hen in a clean separate pen, inspect hygiene and water, and consult an animal health officer",
+          "correctAnswer": "Isolate the sick hen, check hygiene, and call an animal officer",
           "explanation": "Isolating a sick animal prevents contagious disease from spreading to the healthy flock while allowing safe treatment by an animal health officer.",
           "commonMisconception": "Keeping sick animals mixed with healthy ones or selling sick stock, which spreads poultry diseases across farms."
         }
@@ -981,8 +981,8 @@
           "outcomeCode": "G5-SOC-U5-LO1",
           "prompt": "Which of the following was a primary method used in African traditional education to teach practical skills like pottery, ironworking, and herbal medicine?",
           "options": [
-            "Apprenticeship alongside skilled elders",
             "Reading printed textbooks in brick classrooms",
+            "Apprenticeship alongside skilled elders",
             "Taking online multiple-choice tests",
             "Watching television documentaries"
           ],
@@ -1077,12 +1077,12 @@
           "outcomeCode": "G5-SOC-U5-LO1",
           "prompt": "How did an age-set system strengthen cooperation inside many traditional Kenyan communities?",
           "options": [
-            "Peers initiated together formed lifelong bonds to help one another with farming, building, and community defence",
-            "Age-sets prevented people of different ages from speaking to elders",
             "Age-sets required families to live completely alone without neighbours",
+            "Age-sets prevented people of different ages from speaking to elders",
+            "Initiated peers formed lifelong bonds for farming and defence",
             "Age-sets replaced the need for any family structure"
           ],
-          "correctAnswer": "Peers initiated together formed lifelong bonds to help one another with farming, building, and community defence",
+          "correctAnswer": "Initiated peers formed lifelong bonds for farming and defence",
           "explanation": "Members of an age-set shared clear duties across each stage of life, fostering solidarity, teamwork, and mutual support.",
           "commonMisconception": "Thinking age-sets created division rather than organized teamwork and mutual duty."
         },
@@ -1094,12 +1094,12 @@
           "outcomeCode": "G5-SOC-U5-LO1",
           "prompt": "Why was African traditional education described as 'lifelong and practical' compared with learning solely from written notes?",
           "options": [
-            "Skills, values, and civic duties were learned continuously at every stage of life through real community work and mentorship",
+            "Learners were prohibited from practicing skills until they became elders",
             "Children finished all learning by age six and stopped listening to elders",
             "Only blacksmiths received any form of moral instruction",
-            "Learners were prohibited from practicing skills until they became elders"
+            "Skills and values were learned continuously through real community work"
           ],
-          "correctAnswer": "Skills, values, and civic duties were learned continuously at every stage of life through real community work and mentorship",
+          "correctAnswer": "Skills and values were learned continuously through real community work",
           "explanation": "From childhood stories to youth apprenticeships and elder leadership, every age stage brought new practical skills and community responsibilities.",
           "commonMisconception": "Thinking traditional education lacked structure simply because it did not use printed exams."
         },
@@ -1111,12 +1111,12 @@
           "outcomeCode": "G5-SOC-U5-LO1",
           "prompt": "Both Koitalel Arap Samoei and Mekatilili wa Menza are celebrated in Kenyan history. What key leadership quality did both demonstrate?",
           "options": [
-            "Courageous defence of their communities' dignity, land, and freedom against unfair colonial policies",
+            "Brave defence of their communities' land and freedom from colonial rule",
             "Promoting trade only with overseas merchants while ignoring local elders",
             "Abolishing all traditional customs and councils of elders",
             "Moving their entire communities out of Kenya"
           ],
-          "correctAnswer": "Courageous defence of their communities' dignity, land, and freedom against unfair colonial policies",
+          "correctAnswer": "Brave defence of their communities' land and freedom from colonial rule",
           "explanation": "Koitalel Arap Samoei led Nandi resistance and Mekatilili wa Menza mobilized the Giriama against forced labour and unfair taxation.",
           "commonMisconception": "Confusing early resistance leaders with colonial administrators."
         },
@@ -1128,12 +1128,12 @@
           "outcomeCode": "G5-SOC-U5-LO1",
           "prompt": "Two neighbouring school clubs in Meru disagree over who should water the shared tree nursery first during break time. If they apply the conflict-resolution approach of traditional elder councils like Njuri Ncheke or Kiama, what should they do?",
           "options": [
-            "Meet calmly with respected peers or teachers to listen to both sides and agree on a fair shared rota",
             "Stop watering the trees until one club gives up",
+            "Hold calm talks with peer mediators to agree on a fair rota",
             "Hide the watering cans so neither club can use them",
             "Ask only one side to speak and punish the other without listening"
           ],
-          "correctAnswer": "Meet calmly with respected peers or teachers to listen to both sides and agree on a fair shared rota",
+          "correctAnswer": "Hold calm talks with peer mediators to agree on a fair rota",
           "explanation": "Traditional councils listened patiently to both parties and sought fair consensus that restored harmony and protected shared community resources.",
           "commonMisconception": "Thinking traditional governance relied on punishment without dialogue or reconciliation."
         }

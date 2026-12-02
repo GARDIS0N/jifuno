@@ -95,8 +95,8 @@
           "outcomeCode": "lo-g3-cre-u4-01",
           "prompt": "What small meal did a young boy give Jesus before the crowd of 5,000 was fed?",
           "options": [
-            "Five loaves and two fish",
             "Three chapatis and one mango",
+            "Five loaves and two fish",
             "Ten loaves and five fish",
             "Two loaves and seven eggs"
           ],
@@ -174,9 +174,9 @@
           "outcomeCode": "lo-g3-cre-u4-01",
           "prompt": "In Nyamira, Otieno has two roasted sweet potatoes for break time, and his friend Peter dropped his snack in the mud. How can Otieno follow the example of the boy with five loaves and two fish?",
           "options": [
-            "Share one sweet potato cheerfully with Peter",
             "Eat both sweet potatoes quickly behind the classroom",
             "Tease Peter for being careless with his food",
+            "Share one sweet potato cheerfully with Peter",
             "Sell the extra sweet potato to Peter for money"
           ],
           "correctAnswer": "Share one sweet potato cheerfully with Peter",
@@ -191,12 +191,12 @@
           "outcomeCode": "lo-g3-cre-u4-01",
           "prompt": "Why did Jesus ask His disciples, 'Why are you so afraid?' after He calmed the storm on Lake Galilee?",
           "options": [
-            "To remind them to trust God's protection instead of panicking in trouble",
             "Because storms never cause boats to rock on deep lakes",
             "Because He wanted the disciples to jump into the water",
-            "To scold them for waking Him up when He was hungry"
+            "To scold them for waking Him up when He was hungry",
+            "To remind them to trust God in trouble"
           ],
-          "correctAnswer": "To remind them to trust God's protection instead of panicking in trouble",
+          "correctAnswer": "To remind them to trust God in trouble",
           "explanation": "Jesus wanted His followers to have steady faith, knowing God watches over them even during frightening storms.",
           "commonMisconception": "Thinking Jesus was angry about being woken up rather than teaching them faith over fear."
         },
@@ -208,12 +208,12 @@
           "outcomeCode": "lo-g3-cre-u4-01",
           "prompt": "Chebet lives in Kericho and feels nervous when dark rain clouds and loud thunder arrive at night. Based on Jesus' miracles, what wise response shows trust in God?",
           "options": [
-            "Say a prayer asking God for peace and stay safely inside with her family",
+            "Pray to God for peace and stay safely indoors",
             "Run outside into the storm to shout at the clouds",
             "Hide under the bed and refuse to speak to anyone",
             "Forget about God because storms mean nobody is watching"
           ],
-          "correctAnswer": "Say a prayer asking God for peace and stay safely inside with her family",
+          "correctAnswer": "Pray to God for peace and stay safely indoors",
           "explanation": "Praying for God's protection while taking safe shelter shows real faith in Jesus' care during scary moments.",
           "commonMisconception": "Thinking faith means ignoring safety or panicking without praying."
         },
@@ -225,12 +225,12 @@
           "outcomeCode": "lo-g3-cre-u4-01",
           "prompt": "Walking home in Machakos, Musa sees an elderly neighbour drop her basket of tomatoes and bruise her ankle while two older boys laugh and walk away. How can Musa act like the Good Samaritan?",
           "options": [
-            "Stop politely, help collect the tomatoes, and assist her safely home or call an adult",
             "Walk past quickly so he reaches home before sunset",
+            "Help pick up her tomatoes and assist her home",
             "Pick up two tomatoes for himself and leave the rest on the path",
             "Join the other boys in laughing at the accident"
           ],
-          "correctAnswer": "Stop politely, help collect the tomatoes, and assist her safely home or call an adult",
+          "correctAnswer": "Help pick up her tomatoes and assist her home",
           "explanation": "Like the Good Samaritan, Musa shows true Christian love by stopping to help someone who is hurt regardless of inconvenience.",
           "commonMisconception": "Thinking only adults or close relatives count as our neighbours."
         }
@@ -304,10 +304,10 @@
           "outcomeCode": "lo-g4-agri-u8-1",
           "prompt": "Which group of Kenyan foods belongs mainly to the energy-giving (carbohydrate) group?",
           "options": [
-            "Ugali, sweet potatoes, and cassava",
             "Omena, eggs, and cow's milk",
             "Sukuma wiki, oranges, and pawpaw",
-            "Managu, carrots, and tomatoes"
+            "Ugali, sweet potatoes, and cassava",
+            "Managu, cabbages, and ripe tomatoes"
           ],
           "correctAnswer": "Ugali, sweet potatoes, and cassava",
           "explanation": "Starchy staples like maize meal (ugali), sweet potatoes, and cassava supply carbohydrates that fuel work and play.",
@@ -321,10 +321,10 @@
           "outcomeCode": "lo-g4-agri-u8-1",
           "prompt": "Which pair of local foods provides body-building nutrients (proteins) needed for growth and muscle repair?",
           "options": [
-            "Dry beans and omena",
             "Plain boiled rice and sugar",
             "Cabbage and watermelon",
-            "Ripe bananas and cooking oil"
+            "Ripe bananas and cooking oil",
+            "Dry beans and omena"
           ],
           "correctAnswer": "Dry beans and omena",
           "explanation": "Legumes such as beans and small fish like omena are rich sources of protein for building body tissues.",
@@ -336,14 +336,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g4-agri-u8-1",
-          "prompt": "True or False: Sukuma wiki, managu, and ripe mangoes are protective foods rich in vitamins and minerals.",
+          "prompt": "True or False: Sukuma wiki, managu, and ripe mangoes belong mainly to the body-building protein group rather than protective foods.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Dark leafy traditional vegetables and fresh fruits provide essential vitamins and minerals that strengthen immunity.",
-          "commonMisconception": "Believing vegetables have no major health role compared to meat or ugali."
+          "correctAnswer": "False",
+          "explanation": "False. Dark leafy traditional vegetables and fresh fruits are protective foods rich in vitamins and minerals that strengthen immunity, not primary protein foods.",
+          "commonMisconception": "Believing vegetables and fruits provide body-building proteins instead of vitamins and minerals."
         },
         {
           "id": "exp-g4-agri-u8-q4",
@@ -400,12 +400,12 @@
           "outcomeCode": "lo-g4-agri-u8-1",
           "prompt": "For supper in Kisii, a family eats plain ugali cooked with a pinch of salt and nothing else. Which additions turn it into a balanced meal?",
           "options": [
-            "Stewed beans or omena plus steamed sukuma wiki and a slice of pawpaw",
+            "Stewed beans, steamed sukuma wiki, and pawpaw",
             "Two extra plates of boiled potatoes and sweetened tea",
             "White bread spread with margarine and soda",
             "More ugali mixed with plain cooking fat"
           ],
-          "correctAnswer": "Stewed beans or omena plus steamed sukuma wiki and a slice of pawpaw",
+          "correctAnswer": "Stewed beans, steamed sukuma wiki, and pawpaw",
           "explanation": "Ugali already provides energy; adding beans or omena supplies protein while sukuma wiki and pawpaw add protective vitamins and roughage.",
           "commonMisconception": "Adding another starchy food like potatoes or bread instead of protein and vegetables."
         },
@@ -417,12 +417,12 @@
           "outcomeCode": "lo-g4-agri-u8-1",
           "prompt": "Why does a healthy person still need clean drinking water every day even after eating a balanced plate of githeri and spinach?",
           "options": [
-            "Water aids digestion, transports nutrients in blood, cools the body, and removes waste",
             "Water turns directly into muscle protein inside the stomach",
+            "Water aids digestion, carries nutrients, and cools the body",
             "Water replaces all vitamins found in fruits and greens",
             "Water stops the body from needing energy-giving carbohydrates"
           ],
-          "correctAnswer": "Water aids digestion, transports nutrients in blood, cools the body, and removes waste",
+          "correctAnswer": "Water aids digestion, carries nutrients, and cools the body",
           "explanation": "Although water provides no calories, every cell and digestive step depends on adequate clean water daily.",
           "commonMisconception": "Assuming solid balanced food alone keeps the body hydrated without drinking water."
         },
@@ -434,12 +434,12 @@
           "outcomeCode": "lo-g4-agri-u8-1",
           "prompt": "A community health worker in Kakamega meets a toddler who only eats thin plain maize porridge (uji) every day and shows swelling and thin hair linked to kwashiorkor. What dietary change helps prevent this deficiency disease?",
           "options": [
-            "Enrich meals with body-building proteins such as mashed beans, milk, groundnut paste, or omena powder plus greens",
             "Double the amount of white sugar added to the plain maize porridge",
             "Feed the child only plain boiled cassava and salty water",
+            "Add mashed beans, milk, groundnut paste, or omena plus greens",
             "Stop giving the child any solid food and serve only black tea"
           ],
-          "correctAnswer": "Enrich meals with body-building proteins such as mashed beans, milk, groundnut paste, or omena powder plus greens",
+          "correctAnswer": "Add mashed beans, milk, groundnut paste, or omena plus greens",
           "explanation": "Kwashiorkor results from severe protein deficiency; adding affordable local proteins and protective greens supports healthy growth.",
           "commonMisconception": "Thinking giving larger bowls of plain starch cures kwashiorkor."
         },
@@ -451,12 +451,12 @@
           "outcomeCode": "lo-g4-agri-u8-1",
           "prompt": "For a school field trip in Nakuru, Njeri packs two whole-wheat chapatis, fried green grams (ndengu), a ripe mango, and a bottle of boiled water. How would a nutrition teacher evaluate her lunchbox?",
           "options": [
-            "Balanced and nutritious because it includes energy-giving chapati, body-building ndengu, protective mango, roughage, and water",
             "Unbalanced because it lacks sugary sweets and fizzy soda",
             "Unhealthy because green grams do not provide any body-building nutrients",
-            "Incomplete because mangoes belong to the energy-giving starch group"
+            "Incomplete because mangoes belong to the energy-giving starch group",
+            "Balanced: it has chapati, protein ndengu, mango, and water"
           ],
-          "correctAnswer": "Balanced and nutritious because it includes energy-giving chapati, body-building ndengu, protective mango, roughage, and water",
+          "correctAnswer": "Balanced: it has chapati, protein ndengu, mango, and water",
           "explanation": "Njeri's lunchbox successfully combines carbohydrates, plant protein, vitamins, dietary fibre, and safe hydration.",
           "commonMisconception": "Thinking a meal must contain expensive meat or packaged snacks to be balanced."
         }
@@ -547,12 +547,12 @@
           "outcomeCode": "lo-g5-agri-u8-1",
           "prompt": "What is the best order when washing and cutting sukuma wiki or spinach to conserve nutrients?",
           "options": [
-            "Wash whole leaves thoroughly in clean water before chopping them",
             "Chop the leaves finely first and soak them in water for an hour",
+            "Wash whole leaves in clean water before chopping",
             "Boil the unwashed leaves first and scrub them afterwards",
             "Leave chopped greens in direct sunlight all afternoon"
           ],
-          "correctAnswer": "Wash whole leaves thoroughly in clean water before chopping them",
+          "correctAnswer": "Wash whole leaves in clean water before chopping",
           "explanation": "Washing intact leaves prevents water-soluble vitamins from escaping through cut surfaces into the rinse water.",
           "commonMisconception": "Chopping vegetables first and soaking them in a basin to 'clean' them."
         },
@@ -626,12 +626,12 @@
           "outcomeCode": "lo-g5-agri-u8-1",
           "prompt": "Achieng boils managu leaves in a huge open sufuria full of water for 40 minutes and pours the green broth down the drain. What improvement saves both vitamins and minerals?",
           "options": [
-            "Cook pre-washed greens briefly in a covered pan with very little water or reuse any broth in stew",
             "Use twice as much water and leave the lid off for one full hour",
             "Chop the leaves into tiny pieces and soak them overnight before boiling",
+            "Steam pre-washed greens briefly covered or reuse the broth",
             "Add baking soda and cook on high flame until dark brown"
           ],
-          "correctAnswer": "Cook pre-washed greens briefly in a covered pan with very little water or reuse any broth in stew",
+          "correctAnswer": "Steam pre-washed greens briefly covered or reuse the broth",
           "explanation": "Short cooking time, a tight lid, and minimal water stop heat destruction and mineral loss down the drain.",
           "commonMisconception": "Throwing away vegetable broth and adding baking soda, which destroys Vitamin C."
         },
@@ -643,12 +643,12 @@
           "outcomeCode": "lo-g5-agri-u8-1",
           "prompt": "Why does covering a cooking pot (sufuria) with a well-fitting lid help both household nutrition and fuel savings?",
           "options": [
-            "It traps heat and steam inside so food cooks faster with less vitamin loss and less firewood or gas",
-            "It turns water into cooking oil automatically inside the pot",
+            "It keeps cooking water boiling even after all firewood burns out completely",
             "It removes the need to wash vegetables before cooking them",
-            "It makes dry beans cook without adding any water at all"
+            "It makes dry beans cook without adding any water at all",
+            "It traps steam so food cooks faster with less fuel and vitamin loss"
           ],
-          "correctAnswer": "It traps heat and steam inside so food cooks faster with less vitamin loss and less firewood or gas",
+          "correctAnswer": "It traps steam so food cooks faster with less fuel and vitamin loss",
           "explanation": "Covered pots maintain even steam heat, shortening cooking duration and protecting heat-sensitive nutrients while cutting fuel use.",
           "commonMisconception": "Thinking leaving the lid off makes food healthier by letting 'bad air' escape."
         },
@@ -660,12 +660,12 @@
           "outcomeCode": "lo-g5-agri-u8-1",
           "prompt": "In Nyeri, a learner plans to slice fresh cabbage for coleslaw on a wooden cutting board that was just used to cut raw chicken. Which kitchen hygiene action prevents food poisoning?",
           "options": [
-            "Scrub the board and knife with hot soapy water and rinse with clean water, or use a separate clean board for raw greens",
+            "Wash the board and knife with hot soapy water, or use a separate board",
             "Wipe the wooden board quickly with a dry apron and start slicing cabbage",
             "Rinse the cabbage in cold water after cutting it on the unwashed chicken board",
             "Sprinkle salt on the board and cut the vegetables right away"
           ],
-          "correctAnswer": "Scrub the board and knife with hot soapy water and rinse with clean water, or use a separate clean board for raw greens",
+          "correctAnswer": "Wash the board and knife with hot soapy water, or use a separate board",
           "explanation": "Raw poultry carries harmful bacteria that transfer onto uncooked salads unless tools are washed and sanitized thoroughly.",
           "commonMisconception": "Assuming wiping a board with a dry cloth removes invisible raw-meat bacteria."
         },
@@ -677,12 +677,12 @@
           "outcomeCode": "lo-g5-agri-u8-1",
           "prompt": "Mutua is cooking omena and sukuma wiki for dinner in Makueni and wants clean hygiene, low excess fat, and high nutrient retention. Which plan is best?",
           "options": [
-            "Clean drinking water first, shallow-fry omena lightly with tomatoes, and steam pre-washed sukuma wiki briefly in a covered pan",
             "Deep-fry both omena and sukuma wiki in a full pot of reused oil for 30 minutes",
+            "Boil water, shallow-fry omena lightly, and steam washed greens covered",
             "Soak chopped sukuma wiki in river water and boil omena in an open pot for an hour",
             "Serve raw unwashed greens alongside cold unboiled omena"
           ],
-          "correctAnswer": "Clean drinking water first, shallow-fry omena lightly with tomatoes, and steam pre-washed sukuma wiki briefly in a covered pan",
+          "correctAnswer": "Boil water, shallow-fry omena lightly, and steam washed greens covered",
           "explanation": "Pairing light shallow frying for protein-rich omena with brief covered steaming for pre-washed greens preserves nutrients safely.",
           "commonMisconception": "Thinking deep-frying leafy greens preserves more nutrients than quick covered steaming."
         }
@@ -756,12 +756,12 @@
           "outcomeCode": "G6-AGRI-U8-LO1",
           "prompt": "Which factor is essential when planning daily meals for a household with a toddler, an active teenager, and an elderly grandparent?",
           "options": [
-            "Adjusting food textures, portions, and nutrients to match each family member's age and activity level",
             "Serving hard dry roasted maize kernels to all three family members equally",
             "Giving everyone only sweet tea and white bread for all meals",
+            "Matching textures, portions, and nutrients to age and activity",
             "Preparing food based strictly on television snack advertisements"
           ],
-          "correctAnswer": "Adjusting food textures, portions, and nutrients to match each family member's age and activity level",
+          "correctAnswer": "Matching textures, portions, and nutrients to age and activity",
           "explanation": "Toddlers and elders need soft, nutrient-dense portions while growing active youths require extra energy and protein.",
           "commonMisconception": "Assuming every age group eats the exact same texture and portion size."
         },
@@ -773,12 +773,12 @@
           "outcomeCode": "G6-AGRI-U8-LO1",
           "prompt": "Why does buying fruits and vegetables that are in peak harvest season at a Kenyan market help a family's food budget?",
           "options": [
-            "In-season produce is plentiful, fresher, higher in nutrients, and noticeably cheaper",
             "Seasonal fruits contain no water so they never spoil on the counter",
             "Out-of-season foods are always free at county markets",
-            "In-season vegetables remove the need to eat body-building proteins"
+            "In-season vegetables remove the need to eat body-building proteins",
+            "In-season produce is plentiful, fresher, nutritious, and cheaper"
           ],
-          "correctAnswer": "In-season produce is plentiful, fresher, higher in nutrients, and noticeably cheaper",
+          "correctAnswer": "In-season produce is plentiful, fresher, nutritious, and cheaper",
           "explanation": "Abundant local supply during harvest lowers market prices while delivering peak freshness and vitamins.",
           "commonMisconception": "Buying scarce out-of-season items at inflated prices instead of seasonal alternatives."
         },
@@ -869,12 +869,12 @@
           "outcomeCode": "G6-AGRI-U8-LO1",
           "prompt": "How does cooling leftover githeri quickly, storing it covered in a clean cool place, and reheating it thoroughly support both food budgeting and food safety?",
           "options": [
-            "It prevents edible food and fuel money from going to waste while stopping harmful bacteria from multiplying",
             "It turns cold beans into fresh leafy greens overnight",
+            "It saves food and fuel while stopping harmful bacteria",
             "It removes the need to wash pots before cooking the next meal",
             "It allows cooked food to sit uncovered for four days at room temperature safely"
           ],
-          "correctAnswer": "It prevents edible food and fuel money from going to waste while stopping harmful bacteria from multiplying",
+          "correctAnswer": "It saves food and fuel while stopping harmful bacteria",
           "explanation": "Safe storage and thorough reheating preserve leftover nutrition and save money without risking stomach infections.",
           "commonMisconception": "Throwing away safe leftovers or eating improperly stored leftovers cold without reheating."
         },
@@ -886,12 +886,12 @@
           "outcomeCode": "G6-AGRI-U8-LO1",
           "prompt": "A family in Eldoret spends KES 1,800 per week on food, yet throws away wilted tomatoes and stale bread every Friday while lacking protein on Sunday. Which planning fix solves both issues?",
           "options": [
-            "Match perishable quantities to a written weekly menu and shift wasted money toward bulk dry beans, ndengu, or omena",
             "Buy twice as much fresh bread on Monday so leftovers last longer",
             "Stop buying vegetables completely and spend the whole KES 1,800 on sodas",
+            "Plan perishables via a weekly menu and buy bulk dry beans or omena",
             "Leave dry beans uncovered in a damp corner so they sprout"
           ],
-          "correctAnswer": "Match perishable quantities to a written weekly menu and shift wasted money toward bulk dry beans, ndengu, or omena",
+          "correctAnswer": "Plan perishables via a weekly menu and buy bulk dry beans or omena",
           "explanation": "Controlling perishable quantities eliminates Friday spoilage and frees cash for long-lasting protein staples.",
           "commonMisconception": "Thinking spending more money is the only fix when poor portion planning causes the shortage."
         },
@@ -903,12 +903,12 @@
           "outcomeCode": "G6-AGRI-U8-LO1",
           "prompt": "At a busy market with KES 1,000 for three balanced family dinners, Wambui compares two options: Option A buys packaged biscuits, crisps, and sodas for KES 450 plus plain rice; Option B buys 2 kg ndengu (KES 320), 2 kg unga (KES 160), sukuma wiki and managu (KES 120), omena (KES 200), and seasonal pawpaw (KES 200). Which choice applies smart meal planning?",
           "options": [
-            "Option B, because KES 1,000 secures energy, protein, and protective foods for multiple balanced dinners instead of low-nutrient snacks",
             "Option A, because packaged biscuits and sodas build muscles faster than omena",
             "Option A, because spending only KES 450 on snacks leaves more junk food for later",
-            "Neither option, because family dinners must include imported canned meat"
+            "Neither option, because family dinners must include imported canned meat",
+            "Option B, because it buys balanced staples for three family dinners"
           ],
-          "correctAnswer": "Option B, because KES 1,000 secures energy, protein, and protective foods for multiple balanced dinners instead of low-nutrient snacks",
+          "correctAnswer": "Option B, because it buys balanced staples for three family dinners",
           "explanation": "Option B covers all three food groups across three family dinners for KES 1,000 without wasting money on empty-calorie snacks.",
           "commonMisconception": "Choosing convenient processed snacks over whole local staples that feed a family nutritiously."
         }
@@ -999,8 +999,8 @@
           "outcomeCode": "G6-CRE-U5-LO1",
           "prompt": "According to the Beatitudes in Matthew 5:9, who did Jesus say shall be called children of God?",
           "options": [
-            "The peacemakers",
             "The proud and wealthy",
+            "The peacemakers",
             "Those who take quick revenge",
             "Those who boast on street corners"
           ],
@@ -1014,13 +1014,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-CRE-U5-LO1",
-          "prompt": "True or False: Calling His followers the 'salt of the earth' and 'light of the world' means Christians should do good deeds that honour God.",
+          "prompt": "True or False: Calling His followers the 'salt of the earth' and 'light of the world' means Christians should hide their faith completely from daily community life.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "In Matthew 5:13–16, Jesus taught that good deeds shine like a lamp on a stand so people praise God in heaven.",
+          "correctAnswer": "False",
+          "explanation": "False. In Matthew 5:13–16, Jesus taught that good deeds should shine openly like a lamp on a stand so people praise God in heaven.",
           "commonMisconception": "Thinking being 'light of the world' means hiding one's faith completely from daily life."
         },
         {
@@ -1078,12 +1078,12 @@
           "outcomeCode": "G6-CRE-U5-LO1",
           "prompt": "During break in Nakuru, a classmate accidentally spills ink on Daniel's shirt and laughs instead of apologizing. Applying Matthew 5:43–48 on overcoming retaliation, what should Daniel do?",
           "options": [
-            "Stay calm, refuse to hit back or insult him, forgive, and clean the shirt",
             "Pour ink over the classmate's exercise books to get even",
             "Gather five friends to ambush the classmate after school",
+            "Stay calm, forgive him, and clean the shirt",
             "Spread false rumours about the classmate to the whole school"
           ],
-          "correctAnswer": "Stay calm, refuse to hit back or insult him, forgive, and clean the shirt",
+          "correctAnswer": "Stay calm, forgive him, and clean the shirt",
           "explanation": "Jesus taught His followers to break cycles of revenge by responding with self-control, forgiveness, and prayer.",
           "commonMisconception": "Believing 'getting even' shows strength whereas Jesus called peacemaking true strength."
         },
@@ -1095,12 +1095,12 @@
           "outcomeCode": "G6-CRE-U5-LO1",
           "prompt": "Why did Jesus warn against storing up treasures only on earth while ignoring treasures in heaven (Matthew 6:19–21)?",
           "options": [
-            "Earthly possessions decay or can be stolen, whereas love, service, and faith build eternal value that shapes our heart",
             "Christians are forbidden from owning schoolbooks or farming tools",
             "Heavenly treasures are physical gold coins buried under church floors",
-            "Working hard to earn honest wages is considered a sin"
+            "Working hard to earn honest wages is considered a sin",
+            "Earthly wealth decays, while love and faith build eternal value"
           ],
-          "correctAnswer": "Earthly possessions decay or can be stolen, whereas love, service, and faith build eternal value that shapes our heart",
+          "correctAnswer": "Earthly wealth decays, while love and faith build eternal value",
           "explanation": "Jesus taught that where our treasure is, our heart follows—valuing God and generosity protects us from greed.",
           "commonMisconception": "Thinking Jesus condemned honest work rather than greedy attachment to fading wealth."
         },
@@ -1112,12 +1112,12 @@
           "outcomeCode": "G6-CRE-U5-LO1",
           "prompt": "In a Kiambu youth group, two members only pray long, loud prayers when adults are watching and refuse to help clean the church hall afterwards. Which teaching from Matthew 6 addresses this?",
           "options": [
-            "Jesus' warning against hypocrisy, calling for sincere private prayer and humble service done for God alone",
+            "Warning against hypocrisy; calling for sincere prayer and service",
             "Jesus' instruction to stop praying altogether at church gatherings",
             "The teaching that only pastors should clean church halls",
             "The rule that prayers must last at least two hours to be heard"
           ],
-          "correctAnswer": "Jesus' warning against hypocrisy, calling for sincere private prayer and humble service done for God alone",
+          "correctAnswer": "Warning against hypocrisy; calling for sincere prayer and service",
           "explanation": "In Matthew 6, Jesus condemned theatrical religion meant to impress observers rather than genuine devotion to God.",
           "commonMisconception": "Measuring spiritual maturity by how loudly someone prays in front of others."
         },
@@ -1129,12 +1129,12 @@
           "outcomeCode": "G6-CRE-U5-LO1",
           "prompt": "In Embu, Faith sees her two close friends Grace and Mary fighting over a missing pen and refusing to speak to each other for three days. How can Faith live out the Beatitude of being a peacemaker?",
           "options": [
-            "Listen calmly to both friends, help them check their bags fairly, and encourage honest apology and reconciliation",
             "Take sides loudly with Grace so Mary feels left out",
-            "Tell the whole class about their quarrel to entertain everyone",
+            "Listen calmly to both, check bags fairly, and urge reconciliation",
+            "Tell the whole class about the quarrel so everyone laughs at them",
             "Ignore both girls permanently so she stays out of trouble"
           ],
-          "correctAnswer": "Listen calmly to both friends, help them check their bags fairly, and encourage honest apology and reconciliation",
+          "correctAnswer": "Listen calmly to both, check bags fairly, and urge reconciliation",
           "explanation": "Peacemakers step in gently and fairly to heal broken friendships rather than ignoring conflict or taking sides.",
           "commonMisconception": "Thinking peacemaking means avoiding people in conflict or gossiping about them."
         }

@@ -93,8 +93,8 @@
           "prompt": "Wanjiku carries a 6 kg basket of tomatoes and a 9 kg bag of potatoes. What is the total mass she carries?",
           "options": [
             "3 kg",
-            "14 kg",
             "15 kg",
+            "14 kg",
             "16 kg"
           ],
           "correctAnswer": "15 kg",
@@ -189,9 +189,9 @@
           "prompt": "One crate of bananas weighs 18 kg and a basket of oranges weighs 5 kg. How much heavier is the crate than the basket?",
           "options": [
             "12 kg",
-            "13 kg",
+            "23 kg",
             "14 kg",
-            "23 kg"
+            "13 kg"
           ],
           "correctAnswer": "13 kg",
           "explanation": "To find how much heavier one object is, subtract the smaller mass from the larger mass: 18 kg - 5 kg = 13 kg.",
@@ -205,9 +205,9 @@
           "outcomeCode": "lo-g3-math-u8-01",
           "prompt": "Mama Fatuma puts 5 packets of 2 kg flour and one 4 kg tin of cooking fat in a carton. What is the total mass inside the carton?",
           "options": [
-            "10 kg",
-            "11 kg",
             "14 kg",
+            "11 kg",
+            "10 kg",
             "18 kg"
           ],
           "correctAnswer": "14 kg",
@@ -222,8 +222,8 @@
           "outcomeCode": "lo-g3-math-u8-01",
           "prompt": "A school store starts with a 50 kg sack of rice. The cooks use 18 kg on Monday and 12 kg on Tuesday. How many kilograms of rice remain?",
           "options": [
-            "20 kg",
             "30 kg",
+            "20 kg",
             "32 kg",
             "38 kg"
           ],
@@ -301,9 +301,9 @@
           "outcomeCode": "lo-g3-eng-u6-01",
           "prompt": "Which word in this sentence is the action verb? 'The brown puppy chases the red ball.'",
           "options": [
-            "chases",
-            "brown",
             "puppy",
+            "brown",
+            "chases",
             "red"
           ],
           "correctAnswer": "chases",
@@ -318,10 +318,10 @@
           "outcomeCode": "lo-g3-eng-u6-01",
           "prompt": "Choose the correct words to show an action happening right now: 'Look! The children _____ in the school garden.'",
           "options": [
-            "are planting",
+            "was planting",
             "is planting",
             "planted",
-            "was planting"
+            "are planting"
           ],
           "correctAnswer": "are planting",
           "explanation": "'Children' is plural, so we use 'are' with the '-ing' verb 'planting' for an action happening right now.",
@@ -333,14 +333,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-eng-u6-01",
-          "prompt": "True or False: In the sentence 'I am writing a neat story', the verb 'am writing' is in the present continuous tense.",
+          "prompt": "True or False: In the sentence 'I am writing a neat story', the verb 'am writing' is in the past tense.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Helping verb 'am' plus '-ing' verb 'writing' shows an ongoing action in the present continuous tense.",
-          "commonMisconception": "Thinking only '-ed' verbs show tenses or forgetting that 'am' belongs with 'I'."
+          "correctAnswer": "False",
+          "explanation": "False. The helping verb 'am' with '-ing' ('am writing') shows an action happening right now, which is the present continuous tense.",
+          "commonMisconception": "Confusing present continuous actions ('am writing') with past tense actions ('wrote')."
         },
         {
           "id": "exp-g3-eng-u6-q4",
@@ -414,8 +414,8 @@
           "outcomeCode": "lo-g3-eng-u6-01",
           "prompt": "Read: 'Yesterday, Father _____ a letter, and right now Mother _____ it.' Which pair of verb forms completes the sentence accurately?",
           "options": [
-            "wrote, is reading",
             "writes, read",
+            "wrote, is reading",
             "is writing, reads",
             "writed, are reading"
           ],
@@ -431,9 +431,9 @@
           "outcomeCode": "lo-g3-eng-u6-01",
           "prompt": "Look closely at spelling rules when adding '-ing'. Which sentence spells the present continuous verb correctly?",
           "options": [
-            "The boys are running across the green field.",
-            "The boys are runing across the green field.",
             "The boys are writeing in their exercise books.",
+            "The boys are runing across the green field.",
+            "The boys are running across the green field.",
             "The boys are claping after the school song."
           ],
           "correctAnswer": "The boys are running across the green field.",
@@ -448,10 +448,10 @@
           "outcomeCode": "lo-g3-eng-u6-01",
           "prompt": "Your deskmate wrote: 'We are sit at our desks and listen to the teacher right now.' How should you correct this sentence?",
           "options": [
-            "Change it to 'We are sitting at our desks and listening to the teacher right now.'",
+            "Change it to 'We are sitted at our desks and listen to the teacher right now.'",
             "Change it to 'We is sitting at our desks and listened to the teacher right now.'",
-            "Change it to 'We sat at our desks and listening to the teacher right now.'",
-            "Change it to 'We are sitted at our desks and listen to the teacher right now.'"
+            "Change it to 'We are sitted at our desks and we listened to the teacher right now.'",
+            "Change it to 'We are sitting at our desks and listening to the teacher right now.'"
           ],
           "correctAnswer": "Change it to 'We are sitting at our desks and listening to the teacher right now.'",
           "explanation": "Both ongoing actions happening 'right now' need '-ing' forms ('sitting' and 'listening') after 'are'.",
@@ -527,8 +527,8 @@
           "outcomeCode": "lo-g3-kisw-u5-01",
           "prompt": "Ni nomino ipi kati ya hizi imo katika ngeli ya A-WA?",
           "options": [
-            "Ng'ombe",
             "Kikapu",
+            "Ng'ombe",
             "Kiti",
             "Kitabu"
           ],
@@ -544,9 +544,9 @@
           "outcomeCode": "lo-g3-kisw-u5-01",
           "prompt": "Chagua sentensi sahihi ya wingi kwa: 'Mtoto anacheza uwanjani.'",
           "options": [
-            "Watoto wanacheza uwanjani.",
-            "Watoto anacheza uwanjani.",
             "Mitoto vinacheza uwanjani.",
+            "Watoto anacheza uwanjani.",
+            "Watoto wanacheza uwanjani.",
             "Vitoto zinacheza uwanjani."
           ],
           "correctAnswer": "Watoto wanacheza uwanjani.",
@@ -559,14 +559,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-kisw-u5-01",
-          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Nomino 'kijiko' katika wingi huwa 'vijiko' na imo katika ngeli ya KI-VI.",
+          "prompt": "Kweli au Si kweli (Chagua True kwa Kweli au False kwa Si kweli): Nomino 'kijiko' katika wingi huwa 'majiko' na imo katika ngeli ya A-WA.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Kweli (True). 'Kijiko' huanza kwa ki- katika umoja na 'vijiko' huanza kwa vi- katika wingi (ngeli ya KI-VI).",
-          "commonMisconception": "Kuchanganya ngeli ya KI-VI na ngeli ya A-WA kwa sababu zote huchukua viambishi vifupi."
+          "correctAnswer": "False",
+          "explanation": "Si kweli (False). 'Kijiko' si kiumbe hai; kiko katika ngeli ya KI-VI na wingi wake ni 'vijiko'.",
+          "commonMisconception": "Kudhani nomino za ngeli ya KI-VI kama 'kijiko' huchukua kiambishi 'ma-' katika wingi au zimo katika ngeli ya A-WA."
         },
         {
           "id": "exp-g3-kisw-u5-q4",
@@ -623,10 +623,10 @@
           "outcomeCode": "lo-g3-kisw-u5-01",
           "prompt": "Kamilisha sentensi hii kwa upatanisho sahihi wa ngeli ya KI-VI: 'Vitabu vyote _____pakiwa vizuri kabatini.'",
           "options": [
-            "vimepakiwa",
+            "zimepakiwa",
             "kimepakiwa",
             "wamepakiwa",
-            "zimepakiwa"
+            "vimepakiwa"
           ],
           "correctAnswer": "vimepakiwa",
           "explanation": "'Vitabu' vimo katika wingi wa ngeli ya KI-VI, hivyo huchukua kiambishi vi- ('vimepakiwa').",
@@ -657,8 +657,8 @@
           "outcomeCode": "lo-g3-kisw-u5-01",
           "prompt": "Ni sentensi ipi ina upatanisho sahihi wa ngeli ya KI-VI katika wingi?",
           "options": [
-            "Vikapu vikubwa vimejaa matunda matamu.",
             "Vikapu kikubwa kimejaa matunda matamu.",
+            "Vikapu vikubwa vimejaa matunda matamu.",
             "Kikapu vikubwa vimejaa matunda matamu.",
             "Vikapu wakubwa wamejaa matunda matamu."
           ],
@@ -674,9 +674,9 @@
           "outcomeCode": "lo-g3-kisw-u5-01",
           "prompt": "Mwenzako ameandika: 'Paka wawili inalala juu ya kiti vichafu.' Utamsaidiaje kurekebisha makosa mawili ya ngeli?",
           "options": [
-            "Badilisha 'inalala' kuwa 'wanalala' na 'vichafu' kuwa 'kichafu'",
+            "Badilisha 'wawili' kuwa 'kiwili' na uache 'inalala' kuwa 'kinalala'",
             "Badilisha 'paka' kuwa 'vipaka' na 'kiti' kuwa 'miti'",
-            "Badilisha 'wawili' kuwa 'kiwili' na 'inalala' kuwa 'kinalala'",
+            "Badilisha 'inalala' kuwa 'wanalala' na 'vichafu' kuwa 'kichafu'",
             "Acha 'inalala' vivyo hivyo na ubadilishe 'kiti' kuwa 'viti'"
           ],
           "correctAnswer": "Badilisha 'inalala' kuwa 'wanalala' na 'vichafu' kuwa 'kichafu'",
@@ -753,10 +753,10 @@
           "outcomeCode": "lo-g3-env-u6-01",
           "prompt": "Which of these is the main natural source of both light and heat on Earth?",
           "options": [
-            "The Sun",
+            "A solar lamp",
             "A torch",
             "A gas stove",
-            "A solar lamp"
+            "The Sun"
           ],
           "correctAnswer": "The Sun",
           "explanation": "The Sun is a natural source in the sky that gives the Earth both light and warmth every day.",
@@ -785,14 +785,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u6-01",
-          "prompt": "True or False: Looking directly at the bright midday Sun can harm your eyes.",
+          "prompt": "True or False: It is safe for learners to stare directly at the bright midday Sun as long as they do not blink.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Strong glare from the Sun can damage the delicate inside parts of the eyes.",
-          "commonMisconception": "Believing the eyes are strong enough to stare straight at the Sun without harm."
+          "correctAnswer": "False",
+          "explanation": "False. Direct glare from the bright Sun can damage your eyes, so you should never stare at it.",
+          "commonMisconception": "Believing our eyes are strong enough to stare directly at the Sun without injury."
         },
         {
           "id": "exp-g3-env-u6-q4",
@@ -849,8 +849,8 @@
           "outcomeCode": "lo-g3-env-u6-01",
           "prompt": "A family wants clean, bright light inside their house at night without smoky paraffin fumes. Which choice is best?",
           "options": [
-            "Use a charged solar lamp",
             "Burn dry plastic bottles indoors",
+            "Use a charged solar lamp",
             "Sit right next to an open bonfire",
             "Wait until morning to see anything"
           ],
@@ -866,12 +866,12 @@
           "outcomeCode": "lo-g3-env-u6-01",
           "prompt": "Why should a learner wear protective goggles or look away when a metal fundi is welding nearby?",
           "options": [
-            "Bright welding sparks create strong glare that can injure the eyes",
-            "Welding sparks make loud music that hurts the feet",
-            "Looking at welding turns a metal gate into soft clay",
-            "The sparks cool down the room and cause colds"
+            "Looking at bright welding sparks cools the metal gate too quickly",
+            "Welding sparks only heat the air and never affect human eyesight",
+            "Bright welding sparks make strong glare that harms eyes",
+            "Protective goggles help you hear the hammer beats much louder"
           ],
-          "correctAnswer": "Bright welding sparks create strong glare that can injure the eyes",
+          "correctAnswer": "Bright welding sparks make strong glare that harms eyes",
           "explanation": "Welding produces intense light glare and flying hot sparks that can badly harm unprotected eyes.",
           "commonMisconception": "Thinking bright artificial sparks are harmless to watch without eye protection."
         },
@@ -883,12 +883,12 @@
           "outcomeCode": "lo-g3-env-u6-01",
           "prompt": "How is a pleasant sound like a school choir song different from harmful noise like a grinding mill next door?",
           "options": [
-            "A choir song is soft and soothing, while a grinding mill is harsh and can damage hearing",
-            "A choir song uses heat energy, while a grinding mill uses sunlight",
-            "A choir song cannot be heard by ears, while a mill makes no vibration",
-            "A grinding mill helps learners sleep calmly in the classroom"
+            "Loud grinding mill noise strengthens your eardrums and improves classroom focus",
+            "A choir song travels through the air, while a mill makes no sound vibrations",
+            "A choir song uses light energy, while a grinding mill produces only cool shade",
+            "A choir song is calm and pleasant, while a mill is harsh and hurts hearing"
           ],
-          "correctAnswer": "A choir song is soft and soothing, while a grinding mill is harsh and can damage hearing",
+          "correctAnswer": "A choir song is calm and pleasant, while a mill is harsh and hurts hearing",
           "explanation": "Pleasant sounds are gentle and clear, whereas very loud, harsh noise strains and harms our ears over time.",
           "commonMisconception": "Believing only physical hits can hurt ears and that loud noise is harmless."
         },
@@ -900,12 +900,12 @@
           "outcomeCode": "lo-g3-env-u6-01",
           "prompt": "Little Kiprop reaches toward a hot sufuria sitting on a lit stove in the kitchen. What is the safest action to prevent a burn?",
           "options": [
-            "Guide Kiprop away and use thick pot holders to move hot sufurias",
-            "Tell Kiprop to touch the lid quickly with bare wet hands",
-            "Pour cold water into the hot cooking oil on the stove",
-            "Leave Kiprop alone near the stove until the fire goes out"
+            "Keep Kiprop away and use thick cloths to lift hot sufurias",
+            "Tell Kiprop to touch the metal handle quickly with wet bare hands",
+            "Pour cold water straight onto hot cooking oil to cool the sufuria",
+            "Leave Kiprop beside the lit stove until the charcoal fire goes out"
           ],
-          "correctAnswer": "Guide Kiprop away and use thick pot holders to move hot sufurias",
+          "correctAnswer": "Keep Kiprop away and use thick cloths to lift hot sufurias",
           "explanation": "Keeping young children away from hot stoves and using thick pot holders prevents painful heat burns.",
           "commonMisconception": "Touching hot metal pots with bare hands or pouring water on hot oil."
         }
@@ -979,10 +979,10 @@
           "outcomeCode": "lo-g3-cr-u4-01",
           "prompt": "Why do potters knead and wedge moist clay before shaping a pot?",
           "options": [
+            "To push extra air bubbles inside so the pot walls feel lighter",
             "To remove trapped air pockets and make the clay smooth",
-            "To turn the moist clay into dry dusty sand",
-            "To add small pebbles and dry twigs inside the clay",
-            "To paint the outside of the pot bright green"
+            "To mix small pebbles and dry grass firmly inside the wet clay",
+            "To dry out all the water until the clay turns to dusty sand"
           ],
           "correctAnswer": "To remove trapped air pockets and make the clay smooth",
           "explanation": "Kneading and wedging press out air bubbles so the clay becomes smooth and does not crack later.",
@@ -1075,10 +1075,10 @@
           "outcomeCode": "lo-g3-cr-u4-01",
           "prompt": "While kneading clay, Otieno feels hard little pebbles and bits of dry grass inside it. What should he do before modeling?",
           "options": [
+            "Leave the dry grass inside so the pot walls stick together better",
+            "Press the pebbles deeper inside the clay ball to make it heavier",
             "Pick out the pebbles and grass so the clay stays smooth",
-            "Push the pebbles deeper inside the middle of the ball",
-            "Pour cooking oil over the pebbles to soften them",
-            "Throw away all the moist clay and draw with chalk"
+            "Rub cooking oil over the pebbles so they melt into smooth clay"
           ],
           "correctAnswer": "Pick out the pebbles and grass so the clay stays smooth",
           "explanation": "Removing pebbles and plant bits keeps the clay walls smooth and prevents holes or cracks as it dries.",
@@ -1092,12 +1092,12 @@
           "outcomeCode": "lo-g3-cr-u4-01",
           "prompt": "Why must you keep the bottom and sides of a pinch pot almost the same thickness while shaping it?",
           "options": [
-            "So the whole pot dries evenly without weak thin spots or cracks",
-            "So the pot becomes heavier on one side and tips over",
-            "So the clay dries into bright blue beads on top",
-            "So water leaks quickly through the bottom of the bowl"
+            "So water leaks quickly through tiny holes in the bottom",
+            "So the base stays very thick while the top rim stays paper-thin",
+            "So the clay pot becomes heavier on one side and tilts over",
+            "So the pot dries evenly without weak spots or cracking"
           ],
-          "correctAnswer": "So the whole pot dries evenly without weak thin spots or cracks",
+          "correctAnswer": "So the pot dries evenly without weak spots or cracking",
           "explanation": "Even wall thickness lets the clay dry at the same speed everywhere, making the finished pot strong.",
           "commonMisconception": "Leaving a thick heavy base and paper-thin rim that tears easily."
         },
@@ -1109,12 +1109,12 @@
           "outcomeCode": "lo-g3-cr-u4-01",
           "prompt": "Amina built a coil pot, but when it dried, the top two coils fell off in whole rings. What step did she skip?",
           "options": [
-            "Smoothing and blending the joins between the coils inside and out",
-            "Leaving the pot out in heavy rain overnight",
-            "Rolling the coils out of dry white chalk instead of clay",
-            "Carving deep holes right through the bottom base"
+            "Smoothing and blending the joins between the clay coils",
+            "Drying each coil separately in hot sunlight before stacking them",
+            "Coating the joins with dry chalk dust instead of moist clay slip",
+            "Painting the outside with bright colours before the clay dried"
           ],
-          "correctAnswer": "Smoothing and blending the joins between the coils inside and out",
+          "correctAnswer": "Smoothing and blending the joins between the clay coils",
           "explanation": "Coils only stay joined after drying when the potter presses and smooths each layer into the one below it.",
           "commonMisconception": "Simply laying clay coils on top of each other without blending the seams."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "lo-g3-cr-u4-01",
           "prompt": "Baraka wants to sculpt a small clay cow, but the clay is too dry and cracks whenever he bends the legs. How can he fix the clay?",
           "options": [
-            "Sprinkle a little clean water and knead the clay until it is soft and moist",
-            "Bake the dry clay over a hot charcoal jiko before shaping the legs",
-            "Pound the dry clay with an iron hammer on the stone floor",
-            "Glue dry pieces of sand onto the cow with chalk dust"
+            "Warm the dry clay over a hot charcoal jiko before bending the legs",
+            "Sprinkle a little water and knead the clay until it is soft",
+            "Press the cracking legs harder with dry hands without adding water",
+            "Wrap dry sand and chalk dust around the cracks to hold the legs"
           ],
-          "correctAnswer": "Sprinkle a little clean water and knead the clay until it is soft and moist",
+          "correctAnswer": "Sprinkle a little water and knead the clay until it is soft",
           "explanation": "Adding a small amount of water and kneading restores moisture so the clay bends smoothly without cracking.",
           "commonMisconception": "Forcing dry cracking clay into shapes or heating it before molding."
         }

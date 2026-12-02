@@ -75,8 +75,8 @@
           "outcomeCode": "G4-MATH-CURR-LO1",
           "prompt": "You buy a loaf of bread costing KES 65 and pay the shopkeeper with a KES 100 note. How much change should you receive?",
           "options": [
-            "KES 35",
             "KES 45",
+            "KES 35",
             "KES 25",
             "KES 165"
           ],
@@ -92,9 +92,9 @@
           "outcomeCode": "G4-MATH-CURR-LO1",
           "prompt": "Kamau counts the money in his savings tin: one KES 50 note, two KES 20 coins, and one KES 10 coin. How much money does he have altogether?",
           "options": [
-            "KES 100",
             "KES 80",
             "KES 90",
+            "KES 100",
             "KES 110"
           ],
           "correctAnswer": "KES 100",
@@ -171,10 +171,10 @@
           "outcomeCode": "G4-MATH-CURR-LO1",
           "prompt": "At Wakulima Market, Amina buys tomatoes for KES 120, onions for KES 85, and dhania for KES 45. If she pays with a KES 500 note, what is her correct change?",
           "options": [
-            "KES 250",
             "KES 205",
             "KES 350",
-            "KES 150"
+            "KES 150",
+            "KES 250"
           ],
           "correctAnswer": "KES 250",
           "explanation": "First find the total cost: KES 120 + KES 85 + KES 45 = KES 250. Then subtract from KES 500: KES 500 - KES 250 = KES 250.",
@@ -205,9 +205,9 @@
           "outcomeCode": "G4-MATH-CURR-LO1",
           "prompt": "A matatu conductor in Nakuru wants to change a KES 200 note completely into KES 20 coins. How many KES 20 coins make KES 200?",
           "options": [
-            "10 coins",
             "5 coins",
             "20 coins",
+            "10 coins",
             "8 coins"
           ],
           "correctAnswer": "10 coins",
@@ -222,8 +222,8 @@
           "outcomeCode": "G4-MATH-CURR-LO1",
           "prompt": "Mama Njeri sends Baraka to the shop with a KES 1,000 note to buy cooking oil for KES 240, sugar for KES 180, and tea leaves for KES 130. How much change must Baraka bring home?",
           "options": [
-            "KES 450",
             "KES 550",
+            "KES 450",
             "KES 350",
             "KES 420"
           ],
@@ -301,10 +301,10 @@
           "outcomeCode": "G4-SCI-HAB-LO1",
           "prompt": "What do we call an animal like a zebra or elephant that eats only plants?",
           "options": [
-            "Herbivore",
             "Carnivore",
             "Omnivore",
-            "Decomposer"
+            "Decomposer",
+            "Herbivore"
           ],
           "correctAnswer": "Herbivore",
           "explanation": "Herbivores feed strictly on plant parts such as grass, leaves, bark, and fruits.",
@@ -333,14 +333,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SCI-HAB-LO1",
-          "prompt": "True or False: Lake Nakuru National Park is famous for a shallow soda lake where flamingos feed on tiny algae.",
+          "prompt": "True or False: Lake Nakuru National Park is a dry desert park where lions survive mainly by eating acacia leaves.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Lake Nakuru's alkaline water grows abundant algae that attracts flocks of flamingos, alongside rhinos and woodland wildlife.",
-          "commonMisconception": "Assuming all Kenyan national parks have the exact same dry savanna environment."
+          "correctAnswer": "False",
+          "explanation": "False. Lake Nakuru National Park features a shallow soda lake and shoreline woodlands famous for flamingos and rhinos, and lions are carnivores that eat meat rather than acacia leaves.",
+          "commonMisconception": "Thinking all Kenyan national parks are dry deserts or confusing carnivores with herbivores."
         },
         {
           "id": "exp-g4-sci-hab-q4",
@@ -397,8 +397,8 @@
           "outcomeCode": "G4-SCI-HAB-LO1",
           "prompt": "During a dry season along the Mara River, thousands of wildebeest and zebras migrate across the grasslands while crocodiles wait in the water. Why do the wildebeest move across the reserve?",
           "options": [
-            "To search for fresh green grass and drinking water",
             "To hunt crocodiles and lions for food",
+            "To search for fresh green grass and drinking water",
             "To escape into deep ocean water",
             "Because herbivores do not need plants during dry weather"
           ],
@@ -414,12 +414,12 @@
           "outcomeCode": "G4-SCI-HAB-LO1",
           "prompt": "If a severe drought dried up all the grass and acacia shrubs in a reserve, which group of animals would be directly affected first, and what would happen to the carnivores later?",
           "options": [
-            "Herbivores would lose food first, and carnivores would later starve as prey numbers drop",
-            "Carnivores would lose food first because they eat acacia leaves",
-            "Neither group would be affected because rocks provide shelter",
-            "Herbivores would turn into carnivores overnight"
+            "Carnivores starve first because they feed directly on acacia leaves",
+            "Neither group suffers because wild animals survive on dry rocks",
+            "Herbivores starve first, reducing prey for carnivores later",
+            "Herbivores switch quickly to hunting meat whenever grass dries up"
           ],
-          "correctAnswer": "Herbivores would lose food first, and carnivores would later starve as prey numbers drop",
+          "correctAnswer": "Herbivores starve first, reducing prey for carnivores later",
           "explanation": "Plants are the base of the food chain. When plants disappear, herbivores starve first, reducing prey for carnivores.",
           "commonMisconception": "Thinking carnivores are unaffected when plant life disappears from a habitat."
         },
@@ -431,12 +431,12 @@
           "outcomeCode": "G4-SCI-HAB-LO1",
           "prompt": "A giraffe has a very long neck and a tough tongue, while a lion has sharp canine teeth and strong claws. How do these body features match their habitats and diets?",
           "options": [
-            "The giraffe reaches high acacia leaves as a herbivore, while the lion catches and tears meat as a carnivore",
+            "Giraffes browse high acacia leaves; lions catch and tear meat",
             "The giraffe uses its neck to swim in Lake Nakuru, while the lion chews tree bark",
             "Both animals use sharp claws to climb tall baobab trees for nectar",
             "The lion uses its teeth to grind grass, while the giraffe hunts zebras"
           ],
-          "correctAnswer": "The giraffe reaches high acacia leaves as a herbivore, while the lion catches and tears meat as a carnivore",
+          "correctAnswer": "Giraffes browse high acacia leaves; lions catch and tear meat",
           "explanation": "Animal body parts are adapted to their diets: tall necks help giraffes browse acacia canopies, and sharp teeth help lions hunt.",
           "commonMisconception": "Ignoring how teeth and body structures connect to an animal's diet."
         },
@@ -448,12 +448,12 @@
           "outcomeCode": "G4-SCI-HAB-LO1",
           "prompt": "Factories and farms near a river flowing into Lake Nakuru start dumping plastic waste and dirty chemicals into the water. What is the most responsible conservation action to protect the park's wildlife?",
           "options": [
-            "Treat wastewater properly, stop dumping plastics, and plant trees along the riverbanks",
-            "Drain the entire lake so flamingos move onto tarmac roads",
-            "Remove all herbivores from the park permanently",
-            "Pour more soap into the river to cover the chemicals"
+            "Drain the entire lake so flamingos move away onto nearby tarmac roads",
+            "Remove all plant-eating herbivores permanently from Lake Nakuru park",
+            "Pour extra washing soap into the river to cover up chemical waste",
+            "Treat factory wastewater, stop dumping plastics, and plant riverbank trees"
           ],
-          "correctAnswer": "Treat wastewater properly, stop dumping plastics, and plant trees along the riverbanks",
+          "correctAnswer": "Treat factory wastewater, stop dumping plastics, and plant riverbank trees",
           "explanation": "Stopping pollution and protecting riverbanks keeps Lake Nakuru's water clean for algae, flamingos, rhinos, and other wildlife.",
           "commonMisconception": "Assuming polluted water entering a national park will not harm the animals living there."
         }
@@ -527,9 +527,9 @@
           "outcomeCode": "G4-KISW-NGELI-LO1",
           "prompt": "Ni kundi lipi lenye nomino za ngeli ya A-WA pekee?",
           "options": [
-            "Mwalimu, mbuzi, na samaki",
             "Kitabu, kiti, na kikapu",
             "Kiatu, meza, na mwalimu",
+            "Mwalimu, mbuzi, na samaki",
             "Chakula, simba, na kalamu"
           ],
           "correctAnswer": "Mwalimu, mbuzi, na samaki",
@@ -544,10 +544,10 @@
           "outcomeCode": "G4-KISW-NGELI-LO1",
           "prompt": "Wingi wa sentensi 'Kikapu kimejaa matunda' ni upi?",
           "options": [
-            "Vikapu vimejaa matunda",
             "Vikapu zimejaa matunda",
             "Makapu yamejaa matunda",
-            "Vikapu wamejaa matunda"
+            "Vikapu wamejaa matunda",
+            "Vikapu vimejaa matunda"
           ],
           "correctAnswer": "Vikapu vimejaa matunda",
           "explanation": "Nomino 'kikapu' iko katika ngeli ya KI-VI; katika wingi inakuwa 'vikapu' na kitenzi huchukua kiambishi 'vi-' (vimejaa).",
@@ -623,8 +623,8 @@
           "outcomeCode": "G4-KISW-NGELI-LO1",
           "prompt": "Chagua sentensi yenye upatanisho sahihi wa kisarufi katika ngeli ya A-WA.",
           "options": [
-            "Ng'ombe wetu wanakunywa maji mtoni.",
             "Ng'ombe zetu zinakunywa maji mtoni.",
+            "Ng'ombe wetu wanakunywa maji mtoni.",
             "Ng'ombe wetu inakunywa maji mtoni.",
             "Ng'ombe yetu yanakunywa maji mtoni."
           ],
@@ -640,12 +640,12 @@
           "outcomeCode": "G4-KISW-NGELI-LO1",
           "prompt": "Neno 'kipepeo' huanza kwa herufi 'ki-'. Kwa nini katika sentensi sahihi tunasema 'Kipepeo anaruka juu ya maua' badala ya 'Kipepeo kinaruka'?",
           "options": [
-            "Kwa sababu kipepeo ni kiumbe hai hivyo anafuata upatanisho wa ngeli ya A-WA",
+            "Kwa kuwa kipepeo ni kiumbe hai, hufuata ngeli ya A-WA",
             "Kwa sababu kipepeo hana mabawa ya kuruka kama ndege",
             "Kwa sababu vitu vyote vyenye rangi nzuri hutumia kiambishi 'a-'",
             "Kwa sababu neno kipepeo halina wingi katika Kiswahili"
           ],
-          "correctAnswer": "Kwa sababu kipepeo ni kiumbe hai hivyo anafuata upatanisho wa ngeli ya A-WA",
+          "correctAnswer": "Kwa kuwa kipepeo ni kiumbe hai, hufuata ngeli ya A-WA",
           "explanation": "Licha ya kuanza kwa 'ki-' (na wingi wake 'vipepeo'), kipepeo ni mdudu mwenye uhai, hivyo hufuata ngeli ya A-WA: 'Kipepeo anaruka / Vipepeo wanaruka'.",
           "commonMisconception": "Kuangalia herufi mbili za mwanzo pekee ('ki-') bila kuangalia kama nomino ni kiumbe hai."
         },
@@ -657,10 +657,10 @@
           "outcomeCode": "G4-KISW-NGELI-LO1",
           "prompt": "Sentensi ifuatayo ina makosa ya ngeli: 'Viatu hizi zimenunuliwa dukani, na wageni kimefika nyumbani.' Ni marekebisho yapi ni sahihi?",
           "options": [
-            "Viatu hivi vimenunuliwa dukani, na wageni wamefika nyumbani.",
             "Viatu hizi vimenunuliwa dukani, na wageni amefika nyumbani.",
             "Viatu hivi zimenunuliwa dukani, na wageni wamefika nyumbani.",
-            "Viatu hili limenunuliwa dukani, na wageni limefika nyumbani."
+            "Viatu hili limenunuliwa dukani, na wageni limefika nyumbani.",
+            "Viatu hivi vimenunuliwa dukani, na wageni wamefika nyumbani."
           ],
           "correctAnswer": "Viatu hivi vimenunuliwa dukani, na wageni wamefika nyumbani.",
           "explanation": "'Viatu' (wingi wa kiatu) ni ngeli ya KI-VI ('hivi vimenunuliwa'), na 'wageni' (wingi wa mgeni) ni ngeli ya A-WA ('wamefika').",
@@ -674,9 +674,9 @@
           "outcomeCode": "G4-KISW-NGELI-LO1",
           "prompt": "Mwalimu Wanjala anamwomba Zawadi aandike sentensi moja inayotumia ngeli zote mbili (A-WA na KI-VI) kwa usahihi wakati wa maandalizi ya chakula shuleni. Chagua sentensi sahihi.",
           "options": [
-            "Mpishi anapika vyakula vitamu huku wanafunzi wakisafisha vikombe.",
             "Mpishi kinapika vyakula zitamu huku wanafunzi wakisafisha kikombe.",
             "Mpishi wanapika chakula kitamu huku wanafunzi zikisafisha vikombe.",
+            "Mpishi anapika vyakula vitamu huku wanafunzi wakisafisha vikombe.",
             "Mpishi anapika vyakula matamu huku wanafunzi wakisafisha mikombe."
           ],
           "correctAnswer": "Mpishi anapika vyakula vitamu huku wanafunzi wakisafisha vikombe.",
@@ -770,8 +770,8 @@
           "outcomeCode": "G4-ENG-U2-LO1",
           "prompt": "Choose the correct possessive adjective to complete the sentence: 'Atieno is sweeping ____ bedroom before breakfast.'",
           "options": [
-            "her",
             "his",
+            "her",
             "their",
             "our"
           ],
@@ -785,14 +785,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-ENG-U2-LO1",
-          "prompt": "True or False: The son or daughter of your uncle or aunt is your cousin.",
+          "prompt": "True or False: In English family vocabulary, the son or daughter of your uncle or aunt is called your nephew or niece.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Your aunts' and uncles' children—whether boys or girls—are your cousins.",
-          "commonMisconception": "Thinking cousins are called brothers or uncles in formal English family trees."
+          "correctAnswer": "False",
+          "explanation": "False. The son or daughter of your uncle or aunt is your cousin, whereas a nephew or niece is the child of your brother or sister.",
+          "commonMisconception": "Confusing 'cousin' (aunt's or uncle's child) with 'nephew' or 'niece' (sibling's child)."
         },
         {
           "id": "exp-g4-eng-u2-q4",
@@ -849,10 +849,10 @@
           "outcomeCode": "G4-ENG-U2-LO1",
           "prompt": "Which sentence uses both a family noun and a possessive adjective correctly?",
           "options": [
-            "My uncle drives his blue pickup truck to Eldoret market.",
             "Me uncle drives him blue pickup truck to Eldoret market.",
             "My uncle drives her blue pickup truck for himself.",
-            "Mine uncle drives he blue pickup truck to Eldoret market."
+            "Mine uncle drives he blue pickup truck to Eldoret market.",
+            "My uncle drives his blue pickup truck to Eldoret market."
           ],
           "correctAnswer": "My uncle drives his blue pickup truck to Eldoret market.",
           "explanation": "'My' modifies 'uncle' and 'his' matches the male subject ('uncle') before 'blue pickup truck'.",
@@ -866,9 +866,9 @@
           "outcomeCode": "G4-ENG-U2-LO1",
           "prompt": "Read the family note: 'Brian's mother, Mama Grace, has a sister named Auntie Ruth. Auntie Ruth's son is Kevin.' How are Brian and Kevin related?",
           "options": [
-            "Brian and Kevin are cousins",
             "Brian is Kevin's uncle",
             "Kevin is Brian's grandfather",
+            "Brian and Kevin are cousins",
             "Brian and Kevin are brothers"
           ],
           "correctAnswer": "Brian and Kevin are cousins",
@@ -883,8 +883,8 @@
           "outcomeCode": "G4-ENG-U2-LO1",
           "prompt": "Spot and fix the two errors in this sentence: 'Wanjiru and Muthoni wash they plates, and then Wanjiru folds him blanket neatly.'",
           "options": [
-            "Change 'they' to 'their' and 'him' to 'her'",
             "Change 'they' to 'our' and 'him' to 'his'",
+            "Change 'they' to 'their' and 'him' to 'her'",
             "Change 'they' to 'your' and 'him' to 'their'",
             "Change 'they' to 'her' and 'him' to 'my'"
           ],
@@ -900,12 +900,12 @@
           "outcomeCode": "G4-ENG-U2-LO1",
           "prompt": "You are welcoming your grandparents, Auntie Asha, and your cousins to your family home in Kisumu. Which greeting sentence is grammatically accurate and polite?",
           "options": [
-            "Welcome to our home, grandparents; my parents prepared your rooms and our cousins' play area.",
+            "Welcome to our home; my parents prepared your rooms and our cousins' area.",
             "Welcome to us home, grandparents; me parents prepared you rooms and they play area.",
             "Welcome to their home, grandparents; mine parents prepared his rooms and her play area.",
             "Welcome to your home, grandparents; we parents prepared theirs rooms and me play area."
           ],
-          "correctAnswer": "Welcome to our home, grandparents; my parents prepared your rooms and our cousins' play area.",
+          "correctAnswer": "Welcome to our home; my parents prepared your rooms and our cousins' area.",
           "explanation": "'Our home', 'my parents', 'your rooms', and 'our cousins' play area' all pair the right possessive adjectives with their nouns.",
           "commonMisconception": "Using 'us', 'me', or 'theirs' before nouns instead of 'our', 'my', and 'their'."
         }
@@ -978,10 +978,10 @@
           "outcomeCode": "G4-SOC-U2-LO1",
           "prompt": "Which list contains ONLY relief features?",
           "options": [
+            "Rivers, lakes, swamps, and Indian Ocean",
+            "Mountains, rivers, swamps, and highlands",
             "Mountains, hills, valleys, and plains",
-            "Rivers, lakes, swamps, and oceans",
-            "Mountains, rivers, lakes, and hills",
-            "Plains, swamps, oceans, and valleys"
+            "Valleys, oceans, lakes, and coastal plains"
           ],
           "correctAnswer": "Mountains, hills, valleys, and plains",
           "explanation": "Relief features are landforms showing the height and shape of the land: mountains, hills, valleys, and plains.",
@@ -995,12 +995,12 @@
           "outcomeCode": "G4-SOC-U2-LO1",
           "prompt": "Which major drainage feature borders Kenya's coastal counties such as Mombasa, Kilifi, and Kwale?",
           "options": [
-            "The Indian Ocean",
-            "Lake Turkana",
-            "Yala Swamp",
+            "Indian Ocean",
+            "Lake Victoria",
+            "Yala Wetlands",
             "Kerio Valley"
           ],
-          "correctAnswer": "The Indian Ocean",
+          "correctAnswer": "Indian Ocean",
           "explanation": "The Indian Ocean is the vast body of salty water along Kenya's coast in Mombasa, Kilifi, Kwale, Tana River, and Lamu.",
           "commonMisconception": "Confusing Lake Victoria (an inland freshwater lake) with the Indian Ocean on the coast."
         },
@@ -1010,14 +1010,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SOC-U2-LO1",
-          "prompt": "True or False: A valley is a low-lying area of land found between hills or mountains.",
+          "prompt": "True or False: A valley is a raised highland landform that stands higher than the surrounding mountains and hills.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Valleys sit lower than the surrounding hills or mountains, such as Kenya's Rift Valley and Kerio Valley.",
-          "commonMisconception": "Thinking a valley is a raised landform higher than a hill."
+          "correctAnswer": "False",
+          "explanation": "False. A valley is a low-lying area of land found between hills or mountains, such as Kenya's Great Rift Valley and Kerio Valley.",
+          "commonMisconception": "Confusing low-lying valleys with raised relief features such as plateaus or hills."
         },
         {
           "id": "exp-g4-soc-u2-q4",
@@ -1074,12 +1074,12 @@
           "outcomeCode": "G4-SOC-U2-LO1",
           "prompt": "Why are plains such as the Athi-Kapiti Plains often easier for building tarmac roads and railway lines than steep mountain slopes?",
           "options": [
-            "Plains are wide and mostly flat, so builders do not need to cut through steep rock slopes",
             "Plains have deep ocean water that floats trains and buses",
-            "Mountains have no soil or rocks to hold roads",
-            "Plains never receive any rain throughout the year"
+            "High mountain peaks have no solid rocks to support tarmac roads",
+            "Plains receive no rainfall all year, keeping road gravel dry",
+            "Flat, wide plains avoid cutting steep mountain slopes"
           ],
-          "correctAnswer": "Plains are wide and mostly flat, so builders do not need to cut through steep rock slopes",
+          "correctAnswer": "Flat, wide plains avoid cutting steep mountain slopes",
           "explanation": "Flat or gently rolling plains make road and railway construction safer, faster, and less costly than steep mountain terrain.",
           "commonMisconception": "Assuming relief features have no effect on how people build roads and towns."
         },
@@ -1091,12 +1091,12 @@
           "outcomeCode": "G4-SOC-U2-LO1",
           "prompt": "In many Kenyan counties, dense settlements and vegetable farms grow along river valleys and near lakeshores. Which reason best explains this settlement pattern?",
           "options": [
-            "Water is easily available for drinking, cooking, and irrigating crops, and valley soils are often fertile",
             "People prefer building houses inside swamp water so roads cannot reach them",
+            "Valleys offer clean water for homes and crops plus fertile soils",
             "Rivers always prevent mosquitoes and floods from reaching farms",
             "Mountain peaks are warmer than river valleys at night"
           ],
-          "correctAnswer": "Water is easily available for drinking, cooking, and irrigating crops, and valley soils are often fertile",
+          "correctAnswer": "Valleys offer clean water for homes and crops plus fertile soils",
           "explanation": "Drainage features and river valleys provide reliable water and rich alluvial soils that support farming and daily household life.",
           "commonMisconception": "Thinking settlement patterns happen by chance without connection to water and soil."
         },
@@ -1108,12 +1108,12 @@
           "outcomeCode": "G4-SOC-U2-LO1",
           "prompt": "If farmers cut down all the trees on a steep hill in their county to clear land for charcoal, what happens to the nearby river when heavy rain falls?",
           "options": [
-            "Rainwater washes loose topsoil down the bare hill into the river, causing soil erosion and muddy floods",
-            "The hill turns into a saltwater ocean overnight",
-            "The river becomes cleaner because bare soil filters dirty water",
-            "Tree roots grow back faster without water or soil"
+            "Rain washes bare topsoil downhill, causing erosion and muddy floods",
+            "Heavy rain turns the bare hillside into a salty lake within one week",
+            "The river water gets cleaner because loose mud filters dirty runoff",
+            "Tree stumps grow back twice as fast without topsoil or grass cover"
           ],
-          "correctAnswer": "Rainwater washes loose topsoil down the bare hill into the river, causing soil erosion and muddy floods",
+          "correctAnswer": "Rain washes bare topsoil downhill, causing erosion and muddy floods",
           "explanation": "Tree roots hold soil in place on hills. Without trees, heavy rain erodes fertile soil and washes silt into rivers.",
           "commonMisconception": "Believing cutting down hillside forests has no effect on downstream rivers."
         },
@@ -1125,12 +1125,12 @@
           "outcomeCode": "G4-SOC-U2-LO1",
           "prompt": "Your county environment club visits a local river and notices plastic bottles along the banks and eroded gullies on a nearby hill. Which pair of actions best conserves both physical features?",
           "options": [
-            "Organize a riverbank cleanup with bins and plant indigenous trees along the hill slopes",
             "Push the plastic bottles into the middle of the river so the banks look tidy",
+            "Clean plastic litter off the banks and plant trees on hill slopes",
             "Burn dry grass on the hill every month to clear the gullies",
             "Dig deeper sand pits right next to the river bridge"
           ],
-          "correctAnswer": "Organize a riverbank cleanup with bins and plant indigenous trees along the hill slopes",
+          "correctAnswer": "Clean plastic litter off the banks and plant trees on hill slopes",
           "explanation": "Removing plastics keeps drainage water clean, and planting trees stabilizes hillside soil to prevent further erosion.",
           "commonMisconception": "Thinking dumping waste into flowing water solves littering, or burning vegetation helps hillsides."
         }

@@ -173,8 +173,8 @@
           "prompt": "Wanjiku uses sticks to make one triangle on the classroom floor. How many straight lines does her triangle have?",
           "options": [
             "2 straight lines",
-            "3 straight lines",
             "4 straight lines",
+            "3 straight lines",
             "5 straight lines"
           ],
           "correctAnswer": "3 straight lines",
@@ -190,9 +190,9 @@
           "prompt": "During sports day in Eldoret, a runner sprints around a circular track. What kind of line does the runner's path follow?",
           "options": [
             "Straight line",
-            "Curved line",
+            "Horizontal line",
             "Vertical line",
-            "Horizontal line"
+            "Curved line"
           ],
           "correctAnswer": "Curved line",
           "explanation": "Because the track is circular, the runner keeps turning smoothly along a curved line.",
@@ -207,8 +207,8 @@
           "prompt": "Otieno draws a separate rectangle and a separate triangle on manila paper. How many straight lines did he draw altogether?",
           "options": [
             "5 straight lines",
-            "6 straight lines",
             "7 straight lines",
+            "6 straight lines",
             "8 straight lines"
           ],
           "correctAnswer": "7 straight lines",
@@ -302,10 +302,10 @@
           "outcomeCode": "lo-g3-eng-u10-01",
           "prompt": "Which sentence in a short paragraph introduces the main idea at the beginning?",
           "options": [
-            "Topic sentence",
-            "Sign-off",
-            "Greeting",
-            "Title label"
+            "Letter signature",
+            "Closing sentence",
+            "Friendly greeting",
+            "Topic sentence"
           ],
           "correctAnswer": "Topic sentence",
           "explanation": "A topic sentence comes first and tells the reader what the whole paragraph is about.",
@@ -334,14 +334,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-eng-u10-01",
-          "prompt": "True or False: Supporting details give extra facts or examples about the topic sentence.",
+          "prompt": "True or False: Supporting details should start a brand-new unrelated story instead of explaining the topic sentence.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Supporting detail sentences explain and expand the main idea named in the topic sentence.",
-          "commonMisconception": "Thinking supporting details should start a brand-new unrelated story."
+          "correctAnswer": "False",
+          "explanation": "False. Supporting details give facts and examples that explain the topic sentence.",
+          "commonMisconception": "Thinking supporting details can jump to a totally different topic."
         },
         {
           "id": "exp-g3-eng-u10-q4",
@@ -398,9 +398,9 @@
           "outcomeCode": "lo-g3-eng-u10-01",
           "prompt": "Faith starts a paragraph with: 'Our school garden in Kisumu is clean and green.' Which sentence belongs next as a supporting detail?",
           "options": [
-            "We water the spinach beds every morning.",
-            "My uncle drives a blue matatu in Nairobi.",
             "Fish live in deep ocean water.",
+            "My uncle drives a blue matatu in Nairobi.",
+            "We water the spinach beds every morning.",
             "January is the first month of the year."
           ],
           "correctAnswer": "We water the spinach beds every morning.",
@@ -415,12 +415,12 @@
           "outcomeCode": "lo-g3-eng-u10-01",
           "prompt": "Read this paragraph: 'Football is my favourite game. We pass the ball across the field. _____.' Which closing sentence fits best?",
           "options": [
-            "Playing football keeps our team happy and fit.",
-            "Dear Teacher, please give me a pencil.",
-            "A triangle has three straight sides.",
-            "First, wash your hands with clean soap."
+            "First, wash your hands cleanly with warm water.",
+            "Dear Teacher, please give me a new football.",
+            "Yesterday I saw a tall giraffe near the gate.",
+            "Playing football keeps us healthy and happy."
           ],
-          "correctAnswer": "Playing football keeps our team happy and fit.",
+          "correctAnswer": "Playing football keeps us healthy and happy.",
           "explanation": "That sentence sums up why football is the writer's favourite game and closes the paragraph smoothly.",
           "commonMisconception": "Adding a greeting or an unrelated fact as a paragraph conclusion."
         },
@@ -449,12 +449,12 @@
           "outcomeCode": "lo-g3-eng-u10-01",
           "prompt": "Your friend Wambui shared her lunch with you when you forgot yours in Nakuru. Which friendly note is polite and complete?",
           "options": [
-            "Dear Wambui, Thank you for sharing your chapati with me today. You are very kind. Your friend, Atieno.",
-            "Wambui, give me more chapati tomorrow. Bye.",
-            "Thank you for the chapati. I like riding bicycles on Sunday.",
-            "Dear Teacher, Wambui ate lunch at break time."
+            "Wambui, bring me two chapatis tomorrow morning or I will be sad. Bye now.",
+            "Dear Wambui, Thank you for sharing your chapati today. Your friend, Atieno.",
+            "Dear Wambui, thank you for the chapati. I also like riding bicycles on Sunday.",
+            "Dear Teacher, Wambui ate all her chapati alone during break time at school."
           ],
-          "correctAnswer": "Dear Wambui, Thank you for sharing your chapati with me today. You are very kind. Your friend, Atieno.",
+          "correctAnswer": "Dear Wambui, Thank you for sharing your chapati today. Your friend, Atieno.",
           "explanation": "It uses a warm greeting, expresses clear gratitude in the message, and ends with a polite sign-off.",
           "commonMisconception": "Writing a demanding or incomplete message without a greeting and sign-off."
         }
@@ -528,10 +528,10 @@
           "outcomeCode": "lo-g3-kisw-u9-01",
           "prompt": "Ni neno lipi kati ya haya linapaswa kuanza kwa herufi kubwa wakati wote?",
           "options": [
-            "Kenya",
+            "kalamu",
             "meza",
             "kitabu",
-            "kalamu"
+            "Kenya"
           ],
           "correctAnswer": "Kenya",
           "explanation": "'Kenya' ni jina halisi la nchi, kwa hivyo huanza kwa herufi kubwa popote lilipo katika sentensi.",
@@ -546,9 +546,9 @@
           "prompt": "Ni alama ipi huwekwa mwishoni mwa swali kama 'Unakwenda shuleni lini'?",
           "options": [
             "Alama ya kuuliza (?)",
-            "Kitone (.)",
-            "Mkato (,)",
-            "Kistari (-)"
+            "Alama ya mshangao (!)",
+            "Alama ya nukta (.)",
+            "Alama ya mkato (,)"
           ],
           "correctAnswer": "Alama ya kuuliza (?)",
           "explanation": "Kila sentensi inayouliza swali humalizika kwa alama ya kuuliza (?).",
@@ -624,8 +624,8 @@
           "outcomeCode": "lo-g3-kisw-u9-01",
           "prompt": "Chagua sentensi iliyotumia herufi kubwa na kitone kwa usahihi:",
           "options": [
-            "Mwezi wa Desemba, Amina atatembelea Eldoret.",
             "mwezi wa desemba amina alisafiri kwenda eldoret",
+            "Mwezi wa Desemba, Amina atatembelea Eldoret.",
             "Mwezi wa Desemba, amina atatembelea Eldoret?",
             "Mwezi wa desemba Amina alirudi kutoka Mombasa,"
           ],
@@ -642,8 +642,8 @@
           "prompt": "Soma sentensi hii: 'leo jumamosi mutua alinunua sukari unga na maziwa' Ni maneno mangapi yanapaswa kuanza kwa herufi kubwa?",
           "options": [
             "Maneno 2",
-            "Maneno 3",
             "Maneno 4",
+            "Maneno 3",
             "Maneno 5"
           ],
           "correctAnswer": "Maneno 3",
@@ -675,9 +675,9 @@
           "outcomeCode": "lo-g3-kisw-u9-01",
           "prompt": "Neema anaandika ujumbe kuhusu shule yake ya Kisumu. Ni chaguo lipi halina makosa yoyote ya uakifishaji?",
           "options": [
-            "Kila Alhamisi, Neema na Kiprop husoma vitabu katika maktaba ya Kisumu.",
-            "Kila alhamisi, neema na Kiprop husoma hadithi katika maktaba.",
             "Kila Alhamisi Neema na Kiprop husoma vitabu katika maktaba ya kisumu",
+            "Kila alhamisi, neema na Kiprop husoma hadithi katika maktaba.",
+            "Kila Alhamisi, Neema na Kiprop husoma vitabu katika maktaba ya Kisumu.",
             "Kila Alhamisi, Neema na kiprop husoma vitabu katika maktaba ya Kisumu?"
           ],
           "correctAnswer": "Kila Alhamisi, Neema na Kiprop husoma vitabu katika maktaba ya Kisumu.",
@@ -755,8 +755,8 @@
           "outcomeCode": "lo-g3-env-u10-01",
           "prompt": "Which of these waste items is organic and can go into a school compost pit?",
           "options": [
-            "Banana peels",
             "Plastic bag",
+            "Banana peels",
             "Broken glass bottle",
             "Metal bottle top"
           ],
@@ -772,10 +772,10 @@
           "outcomeCode": "lo-g3-env-u10-01",
           "prompt": "What should you always use together with clean water when washing your hands after visiting the toilet?",
           "options": [
-            "Soap",
+            "Chalk dust",
             "Dry sand",
             "Cooking oil",
-            "Chalk dust"
+            "Soap"
           ],
           "correctAnswer": "Soap",
           "explanation": "Soap and clean running water remove germs and dirt from your hands effectively.",
@@ -787,14 +787,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u10-01",
-          "prompt": "True or False: Plastic bottles are non-biodegradable because they do not rot easily in the soil.",
+          "prompt": "True or False: Plastic bottles rot quickly in garden soil and turn into good compost.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Plastic stays in the soil for a very long time without rotting, so it should be reused or recycled.",
-          "commonMisconception": "Believing buried plastic turns into garden compost like food scraps."
+          "correctAnswer": "False",
+          "explanation": "False. Plastic is non-biodegradable and stays in the soil for years, so we should reuse or recycle it.",
+          "commonMisconception": "Believing buried plastic rots like food scraps and leaves."
         },
         {
           "id": "exp-g3-env-u10-q4",
@@ -851,10 +851,10 @@
           "outcomeCode": "lo-g3-env-u10-01",
           "prompt": "Halima accidentally touches a hot sufuria lid and gets a mild burn on her finger. What is the safest first step?",
           "options": [
+            "Press cooking oil or butter firmly onto the skin",
+            "Rub dry garden soil and wood ash onto the burn",
             "Hold the finger under cool clean running water",
-            "Rub soil and ash onto the burn",
-            "Wrap the burn tightly with dirty paper",
-            "Ignore it and keep touching the hot lid"
+            "Wrap the sore finger tightly with old newspaper"
           ],
           "correctAnswer": "Hold the finger under cool clean running water",
           "explanation": "Cool clean running water calms a mild burn safely before an adult checks it.",
@@ -868,12 +868,12 @@
           "outcomeCode": "lo-g3-env-u10-01",
           "prompt": "Why should a school never burn plastic waste in an open pit next to classrooms?",
           "options": [
-            "Burning plastic makes harmful smoke that hurts lungs and pollutes air",
-            "Plastic turns into sweet compost when burned in fire",
-            "Burning plastic cleans the classroom windows automatically",
-            "Plastic makes the soil grow taller maize plants"
+            "Burning plastic makes toxic smoke that harms lungs and air",
+            "Burnt plastic turns into rich compost for the school garden",
+            "Plastic smoke keeps classroom windows clean and bright all day",
+            "Burning plastic helps nearby maize plants grow much taller"
           ],
-          "correctAnswer": "Burning plastic makes harmful smoke that hurts lungs and pollutes air",
+          "correctAnswer": "Burning plastic makes toxic smoke that harms lungs and air",
           "explanation": "Burning plastic releases toxic smoke that harms breathing and pollutes the school environment.",
           "commonMisconception": "Thinking burning plastic makes it disappear harmlessly."
         },
@@ -885,10 +885,10 @@
           "outcomeCode": "lo-g3-env-u10-01",
           "prompt": "On your walk home in Mombasa, an unfamiliar person offers you sweets and asks you to enter their car. What should you do?",
           "options": [
-            "Say no firmly, walk away to a safe adult, and report it",
-            "Take the sweets quickly and get inside the car",
-            "Stand quietly beside the car door alone",
-            "Follow the stranger down an empty path"
+            "Follow the stranger down a quiet path away from the road",
+            "Take the sweets politely and climb into the stranger's car",
+            "Stand quietly beside the open car door without telling anyone",
+            "Say no firmly, walk away to a safe adult, and report it"
           ],
           "correctAnswer": "Say no firmly, walk away to a safe adult, and report it",
           "explanation": "Never accept gifts or rides from strangers; move quickly to a trusted adult like a teacher or parent.",
@@ -902,12 +902,12 @@
           "outcomeCode": "lo-g3-env-u10-01",
           "prompt": "After school clean-up in Kisumu, Grade 3 has sukuma wiki stalks, empty plastic jerrycans, and rusty nails. How should they manage all three safely?",
           "options": [
-            "Put stalks in the compost pit, reuse or recycle clean jerrycans, and ask an adult to dispose of nails safely",
-            "Mix stalks, jerrycans, and rusty nails together in the shamba",
-            "Burn the jerrycans and leave the rusty nails on the playground",
-            "Throw everything into a nearby river"
+            "Bury stalks, plastic jerrycans, and rusty nails together inside the school shamba",
+            "Compost the stalks, reuse clean jerrycans, and ask an adult to handle the nails",
+            "Burn the plastic jerrycans in a pit and leave the rusty nails on the field",
+            "Throw the stalks, jerrycans, and rusty nails into the nearby Kisumu river"
           ],
-          "correctAnswer": "Put stalks in the compost pit, reuse or recycle clean jerrycans, and ask an adult to dispose of nails safely",
+          "correctAnswer": "Compost the stalks, reuse clean jerrycans, and ask an adult to handle the nails",
           "explanation": "Organic stalks compost cleanly, jerrycans fit the 3Rs, and sharp nails need careful adult handling to prevent injuries.",
           "commonMisconception": "Dumping sharp metal or plastic into a garden or river."
         }
@@ -981,12 +981,12 @@
           "outcomeCode": "lo-g3-cr-u8-01",
           "prompt": "Which part of your foot gives the best control for an accurate short pass along the ground?",
           "options": [
-            "The instep (inside of the foot)",
-            "The back heel only",
-            "The tip of the big toe",
-            "The top of the knee"
+            "The hard back heel of the foot",
+            "The instep (inside of foot)",
+            "The pointed tip of the big toe",
+            "The front part of the bent knee"
           ],
-          "correctAnswer": "The instep (inside of the foot)",
+          "correctAnswer": "The instep (inside of foot)",
           "explanation": "The wide inside part of the foot, called the instep, guides the ball smoothly and accurately.",
           "commonMisconception": "Kicking hard with the tip of the toe, which sends the ball in random directions."
         },
@@ -998,10 +998,10 @@
           "outcomeCode": "lo-g3-cr-u8-01",
           "prompt": "Which traditional Kenyan game uses small round marbles or pebbles rolled toward a target hole?",
           "options": [
-            "Bano",
+            "Skipping rope",
             "Swimming",
             "Chess",
-            "Skipping rope"
+            "Bano"
           ],
           "correctAnswer": "Bano",
           "explanation": "Bano is a popular traditional Kenyan game played with marbles aimed into small holes or at other marbles.",
@@ -1013,14 +1013,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-cr-u8-01",
-          "prompt": "True or False: Catching a ball with soft hands helps stop the ball from bouncing away.",
+          "prompt": "True or False: Stiffening your arms and locking your palms straight out stops a fast ball from bouncing away.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Relaxed fingers and slightly bent elbows absorb the ball's force so it stays safely in your hands.",
-          "commonMisconception": "Stiffening arms and palms straight out, which makes the ball bounce off."
+          "correctAnswer": "False",
+          "explanation": "False. Soft hands with slightly bent elbows absorb the ball's force so it stays in your hands.",
+          "commonMisconception": "Holding hands stiff and flat when catching, which makes the ball bounce off."
         },
         {
           "id": "exp-g3-cr-u8-q4",
@@ -1078,9 +1078,9 @@
           "prompt": "Kiprop is dribbling a ball down the field in Eldoret, but the ball keeps rolling far ahead of him. How should he fix his dribbling?",
           "options": [
             "Use lighter, closer taps with the inside of his foot",
-            "Kick the ball with maximum power every step",
-            "Close his eyes while running down the field",
-            "Pick up the ball and run holding it"
+            "Kick the ball with maximum power on every single step",
+            "Look down at his shoes instead of watching the field",
+            "Pick up the ball with both hands and run fast to goal"
           ],
           "correctAnswer": "Use lighter, closer taps with the inside of his foot",
           "explanation": "Controlled dribbling needs gentle taps so the ball stays close to your feet at all times.",
@@ -1094,12 +1094,12 @@
           "outcomeCode": "lo-g3-cr-u8-01",
           "prompt": "Why is it unsafe to stuff sharp stones inside an improvised ball made from paper and string?",
           "options": [
-            "A heavy stone can injure a player's toes, legs, or face during play",
-            "Stones make the ball bounce too high over the school roof",
-            "Stones make the ball completely invisible on grass",
-            "Paper and string dissolve when touching a stone"
+            "Stones make the improvised ball hard to see on green grass",
+            "Stones make the light paper ball bounce over the roof",
+            "A heavy stone can hurt a player's toes or face",
+            "Paper and sisal string melt whenever they touch a stone"
           ],
-          "correctAnswer": "A heavy stone can injure a player's toes, legs, or face during play",
+          "correctAnswer": "A heavy stone can hurt a player's toes or face",
           "explanation": "Improvised balls must use soft, light materials like rags or banana fibres so nobody gets hurt when kicking or catching.",
           "commonMisconception": "Adding stones to make an improvised ball heavier without thinking about injury."
         },
@@ -1128,12 +1128,12 @@
           "outcomeCode": "lo-g3-cr-u8-01",
           "prompt": "In a game of kibe at break time in Nairobi, Mutiso tags a teammate, and the teammate says he was tagged fairly. How do both show good sportsmanship?",
           "options": [
-            "They follow the rules honestly, smile, and keep the game friendly",
-            "They shout and argue until the teacher stops the game",
-            "They hide the ball so nobody else can play",
-            "They push each other off the playground"
+            "They shout loudly and argue until the teacher stops play",
+            "They play honestly, smile, and keep the game friendly",
+            "They hide the ball behind a bush so nobody else plays",
+            "They push teammates off the field to stay in front"
           ],
-          "correctAnswer": "They follow the rules honestly, smile, and keep the game friendly",
+          "correctAnswer": "They play honestly, smile, and keep the game friendly",
           "explanation": "Traditional Kenyan games like kibe and kati are fun when everyone plays honestly and treats teammates with respect.",
           "commonMisconception": "Thinking winning by arguing is better than playing fairly."
         }

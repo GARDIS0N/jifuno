@@ -75,8 +75,8 @@
           "outcomeCode": "G5-MATH-U7-LO1",
           "prompt": "A cross-country practice trail in Eldoret is 3.5 km long. How many metres is this distance?",
           "options": [
-            "350 m",
             "3,500 m",
+            "350 m",
             "35,000 m",
             "305 m"
           ],
@@ -172,8 +172,8 @@
           "prompt": "A square borehole enclosure in Kitui has each side measuring 15 m. How many metres of chain-link mesh are needed for one complete perimeter around it?",
           "options": [
             "30 m",
-            "60 m",
             "225 m",
+            "60 m",
             "45 m"
           ],
           "correctAnswer": "60 m",
@@ -189,9 +189,9 @@
           "prompt": "A rectangular slate tile has an area of 96 cm² and a length of 12 cm. What is the width of the tile?",
           "options": [
             "6 cm",
-            "8 cm",
             "12 cm",
-            "84 cm"
+            "84 cm",
+            "8 cm"
           ],
           "correctAnswer": "8 cm",
           "explanation": "Since Area = length × width, divide the area by the known length: width = 96 ÷ 12 = 8 cm.",
@@ -206,8 +206,8 @@
           "prompt": "A rectangular goat paddock in Kajiado measures 25 m by 15 m. If the farmer runs 2 complete rounds of wire around the paddock, what total length of wire does she use?",
           "options": [
             "80 m",
-            "120 m",
             "160 m",
+            "120 m",
             "750 m"
           ],
           "correctAnswer": "160 m",
@@ -223,8 +223,8 @@
           "prompt": "A school courtyard in Nakuru is 18 m long and 12 m wide. Inside the courtyard is a rectangular fish pond measuring 6 m by 4 m. What area of the courtyard remains outside the pond?",
           "options": [
             "216 m²",
-            "192 m²",
             "168 m²",
+            "192 m²",
             "240 m²"
           ],
           "correctAnswer": "192 m²",
@@ -301,10 +301,10 @@
           "outcomeCode": "G5-ENG-U7-LO1",
           "prompt": "Which preposition best completes the sentence? 'The Madaraka Express passenger train travelled ____ Tsavo National Park on its way to Mombasa.'",
           "options": [
-            "through",
             "onto",
             "between",
-            "underneath"
+            "underneath",
+            "through"
           ],
           "correctAnswer": "through",
           "explanation": "'Through' describes movement from one side to the other inside an area surrounded by parklands or trees.",
@@ -318,8 +318,8 @@
           "outcomeCode": "G5-ENG-U7-LO1",
           "prompt": "Select the correct preposition of place: 'The Vasco da Gama Pillar stands ____ Malindi town along Kenya's Indian Ocean coast.'",
           "options": [
-            "into",
             "in",
+            "into",
             "towards",
             "across"
           ],
@@ -333,14 +333,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G5-ENG-U7-LO1",
-          "prompt": "True or False: The preposition 'between' is used when a landmark sits in the middle of two named places, such as Nakuru and Naivasha.",
+          "prompt": "True or False: The preposition 'among' is used when a landmark sits in the middle of only two named places, such as Nakuru and Naivasha.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "'Between' correctly describes a position separating or linking two distinct places, while 'among' is used for three or more.",
-          "commonMisconception": "Thinking 'between' and 'among' can be swapped freely regardless of how many places are named."
+          "correctAnswer": "False",
+          "explanation": "False. 'Between' is used for two distinct places (Nakuru and Naivasha), whereas 'among' is used for three or more items or places.",
+          "commonMisconception": "Thinking 'among' can be used for just two named places instead of 'between'."
         },
         {
           "id": "exp-g5-eng-u7-q4",
@@ -397,9 +397,9 @@
           "outcomeCode": "G5-ENG-U7-LO1",
           "prompt": "Read the sentence: 'The tourist bus climbed ____ the Great Rift Valley escarpment and stopped ____ the scenic viewpoint.' Which pair of prepositions fits best?",
           "options": [
-            "up ... at",
             "into ... across",
             "among ... onto",
+            "up ... at",
             "under ... through"
           ],
           "correctAnswer": "up ... at",
@@ -415,11 +415,11 @@
           "prompt": "Which sentence uses BOTH 'among' and 'into' accurately in a travel report about Kisumu?",
           "options": [
             "Fishermen paddled between the islands and carried nets in the boat shed.",
-            "Papyrus reeds grew among the fishing boats as visitors stepped into the museum.",
             "The bus stopped among two hotels before passengers climbed in the ferry.",
-            "Tourists walked into the lake surface among Lake Victoria and Kisumu Pier."
+            "Tourists walked into the lake surface among Lake Victoria and Kisumu Pier.",
+            "Papyrus reeds grew among the boats as visitors stepped into the museum."
           ],
-          "correctAnswer": "Papyrus reeds grew among the fishing boats as visitors stepped into the museum.",
+          "correctAnswer": "Papyrus reeds grew among the boats as visitors stepped into the museum.",
           "explanation": "'Among' is used correctly with a plural group ('the fishing boats'), and 'into' expresses movement from outside to inside ('stepped into the museum').",
           "commonMisconception": "Using 'among' with only two objects instead of 'between', or using 'in' instead of 'into' for entering a building."
         },
@@ -431,8 +431,8 @@
           "outcomeCode": "G5-ENG-U7-LO1",
           "prompt": "A tour guide instructs visitors: 'Go ____ the stone archway, walk ____ the paved path beside the ocean wall, and wait ____ the flagpole.' Which ordered set of prepositions completes the directions?",
           "options": [
-            "across, into, between",
             "through, along, by",
+            "across, into, between",
             "among, over, onto",
             "towards, inside, above"
           ],
@@ -448,8 +448,8 @@
           "outcomeCode": "G5-ENG-U7-LO1",
           "prompt": "Wanjiru is writing a guide for classmates visiting Mount Kenya National Park: 'Our van drove ____ Nanyuki town, turned ____ the forest gate, and parked ____ the tall cedar trees.' Which sequence of prepositions makes her directions clear and accurate?",
           "options": [
-            "past, towards, under",
             "between, across, into",
+            "past, towards, under",
             "onto, among, through",
             "inside, along, over"
           ],
@@ -529,8 +529,8 @@
           "options": [
             "Conduction",
             "Convection",
-            "Radiation",
-            "Evaporation"
+            "Evaporation",
+            "Radiation"
           ],
           "correctAnswer": "Radiation",
           "explanation": "Radiation transfers heat as waves across empty space without needing solid, liquid, or gas particles.",
@@ -544,10 +544,10 @@
           "outcomeCode": "G5-SCI-U8-LO1",
           "prompt": "Which material is the best thermal insulator for making the handle of a frying pan or kettle?",
           "options": [
-            "Copper",
-            "Aluminium",
             "Bakelite plastic",
-            "Iron"
+            "Polished copper strip",
+            "Bare aluminium alloy",
+            "Galvanised iron rod"
           ],
           "correctAnswer": "Bakelite plastic",
           "explanation": "Plastic and wood are thermal insulators that slow heat conduction so hands do not burn, whereas metals conduct heat quickly.",
@@ -640,12 +640,12 @@
           "outcomeCode": "G5-SCI-U8-LO1",
           "prompt": "Why do engineers leave tiny gaps between steel railway rails along the Rift Valley line?",
           "options": [
-            "To allow rainwater to pool under the metal sleepers",
-            "To let the steel rails expand safely during hot afternoons without buckling",
-            "To help trains generate more electrical conduction",
-            "To make the rails contract faster at midday"
+            "To let rainwater drain out so the steel sleepers do not rust quickly",
+            "To stop electric currents from jumping between railway carriages",
+            "To let steel rails expand safely on hot afternoons without buckling",
+            "To give the rails room to contract when heated by the midday sun"
           ],
-          "correctAnswer": "To let the steel rails expand safely during hot afternoons without buckling",
+          "correctAnswer": "To let steel rails expand safely on hot afternoons without buckling",
           "explanation": "Metals expand when heated by the afternoon sun; expansion gaps prevent the steel rails from pushing against each other and bending.",
           "commonMisconception": "Thinking solids expand only when melted or that heat causes steel to shrink."
         },
@@ -657,8 +657,8 @@
           "outcomeCode": "G5-SCI-U8-LO1",
           "prompt": "At 6:00 a.m., a water tank in Eldoret is at 14 °C. After 5 hours in bright sunshine, the water warms by 19 °C. What is the new temperature of the water?",
           "options": [
-            "23 °C",
             "33 °C",
+            "23 °C",
             "35 °C",
             "29 °C"
           ],
@@ -675,11 +675,11 @@
           "prompt": "A household switches from an open three-stone fire to a Kenya Ceramic Jiko lined inside with thick baked clay. Why does the ceramic lining save charcoal?",
           "options": [
             "Baked clay is a thermal conductor that radiates all heat into the kitchen floor",
-            "Baked clay acts as a thermal insulator that reduces heat loss sideways and keeps heat directed at the pot",
+            "Baked clay insulates the firebox, reducing sideways heat loss to the air",
             "Baked clay absorbs cold air from outside to freeze the embers",
             "Baked clay turns convection currents downward into the ash tray"
           ],
-          "correctAnswer": "Baked clay acts as a thermal insulator that reduces heat loss sideways and keeps heat directed at the pot",
+          "correctAnswer": "Baked clay insulates the firebox, reducing sideways heat loss to the air",
           "explanation": "Clay insulation traps thermal energy inside the combustion chamber so more heat reaches the cooking pot instead of escaping sideways.",
           "commonMisconception": "Believing clay is used because it conducts heat away faster than metal."
         }
@@ -753,10 +753,10 @@
           "outcomeCode": "G5-AGRI-U7-LO1",
           "prompt": "Which Kenyan food belongs primarily to the body-building (protein) food group?",
           "options": [
-            "Arrowroots (nduma)",
+            "Boiled arrowroots (nduma)",
+            "Ripe sweet mangoes",
             "Green grams (ndengu)",
-            "Ripe mangoes",
-            "Sorghum porridge"
+            "Whole sorghum porridge"
           ],
           "correctAnswer": "Green grams (ndengu)",
           "explanation": "Legumes like green grams (ndengu) and beans are rich in proteins that build and repair body tissues.",
@@ -770,10 +770,10 @@
           "outcomeCode": "G5-AGRI-U7-LO1",
           "prompt": "Which indigenous leafy vegetable helps protect the body from illness by supplying essential vitamins and iron?",
           "options": [
-            "Cooking oil",
-            "White sugar",
-            "Managu (African nightshade)",
-            "Refined maize flour"
+            "Fortified vegetable cooking oil",
+            "Granulated white cane sugar",
+            "Refined maize flour (ugali)",
+            "Managu (African nightshade)"
           ],
           "correctAnswer": "Managu (African nightshade)",
           "explanation": "Dark green indigenous vegetables like managu and terere are protective foods packed with vitamins and minerals.",
@@ -849,12 +849,12 @@
           "outcomeCode": "G5-AGRI-U7-LO1",
           "prompt": "A pupil's packed lunch contains boiled rice and fried Irish potatoes with soda. Which two food groups are missing from this meal to make it balanced?",
           "options": [
-            "Carbohydrates and fats",
-            "Body-building proteins and protective vitamins/minerals",
-            "Sugars and cooking oils",
-            "Energy-giving starches and salt"
+            "Proteins and protective vitamins",
+            "Carbohydrates and energy fats",
+            "Dietary starches and refined sugars",
+            "Energy-giving starches and table salt"
           ],
-          "correctAnswer": "Body-building proteins and protective vitamins/minerals",
+          "correctAnswer": "Proteins and protective vitamins",
           "explanation": "Rice, potatoes, and soda provide only carbohydrates and fats; adding beans or an egg (protein) plus fruit or sukuma wiki (protective) balances the meal.",
           "commonMisconception": "Thinking eating two different starchy foods (rice and potatoes) creates a balanced meal."
         },
@@ -866,12 +866,12 @@
           "outcomeCode": "G5-AGRI-U7-LO1",
           "prompt": "Why do Kenyan agricultural extension officers encourage families in drier counties like Makueni and Kitui to grow millet and sorghum alongside maize?",
           "options": [
-            "Millet and sorghum tolerate dry spells better and offer rich fibre, minerals, and steady energy",
             "Millet and sorghum grow only under deep floodwater",
+            "They survive dry spells better while supplying fibre, minerals, and energy",
             "Millet and sorghum replace all vegetables and drinking water completely",
             "Millet and sorghum contain zero carbohydrates"
           ],
-          "correctAnswer": "Millet and sorghum tolerate dry spells better and offer rich fibre, minerals, and steady energy",
+          "correctAnswer": "They survive dry spells better while supplying fibre, minerals, and energy",
           "explanation": "Indigenous grains like millet and sorghum are drought-tolerant and nutrient-dense, strengthening food security and nutrition.",
           "commonMisconception": "Viewing traditional grains as inferior to white maize flour despite their superior mineral and fibre content."
         },
@@ -884,11 +884,11 @@
           "prompt": "During a school health check, a child shows bowed legs and soft bone growth. Which combination of diet and daily habit best helps prevent this condition?",
           "options": [
             "Eating white bread and avoiding all outdoor daylight",
-            "Drinking fortified milk or eating omena together with safe morning sunlight",
             "Eating only boiled cassava and sweet tea",
+            "Fortified milk or omena plus safe morning sunlight",
             "Drinking salted water without fruits or milk"
           ],
-          "correctAnswer": "Drinking fortified milk or eating omena together with safe morning sunlight",
+          "correctAnswer": "Fortified milk or omena plus safe morning sunlight",
           "explanation": "Bowed legs indicate rickets, prevented by calcium-rich foods (milk, whole small fish like omena) and vitamin D produced through safe sunlight exposure.",
           "commonMisconception": "Thinking calcium alone works without vitamin D or avoiding sunlight completely."
         },
@@ -901,11 +901,11 @@
           "prompt": "A Grade 5 boarding school kitchen wants to upgrade its Tuesday supper of plain maize and cabbage on a tight budget. Which single low-cost change best completes all three food groups while boosting iron and protein?",
           "options": [
             "Add fried potatoes and extra salt to the cabbage",
-            "Cook a mix of beans and omena with steamed terere and serve an orange",
             "Replace the cabbage with white sugar buns and soda",
-            "Serve double portions of plain ugali without vegetables"
+            "Serve double portions of plain ugali without vegetables",
+            "Add beans, omena, steamed terere, and an orange"
           ],
-          "correctAnswer": "Cook a mix of beans and omena with steamed terere and serve an orange",
+          "correctAnswer": "Add beans, omena, steamed terere, and an orange",
           "explanation": "Adding beans and omena supplies protein and iron, while steamed terere and an orange provide protective vitamins and minerals to complete the balanced meal.",
           "commonMisconception": "Adding extra starch or sugar instead of affordable legumes, small fish, and indigenous greens."
         }
@@ -977,8 +977,8 @@
           "outcomeCode": "G5-SOC-U7-LO1",
           "prompt": "Which livestock farming system is most common in cool, wet Kenyan highlands such as Kiambu, Nyeri, and Kericho using Friesian and Ayrshire cattle?",
           "options": [
-            "Nomadic pastoralism",
             "Dairy farming",
+            "Nomadic pastoralism",
             "Marine aquaculture",
             "Crocodile farming"
           ],
@@ -1074,11 +1074,11 @@
           "prompt": "Why do Kenya's fisheries officers ban the use of very fine-mesh fishing nets in Lake Victoria?",
           "options": [
             "Fine nets dissolve quickly in freshwater",
-            "Fine nets trap juvenile baby fish before they can grow and breed, depleting future fish stocks",
             "Fine nets scare away flamingos from soda lakes",
+            "Fine nets catch young fish before breeding age",
             "Fine nets make fish heavier to transport by bicycle"
           ],
-          "correctAnswer": "Fine nets trap juvenile baby fish before they can grow and breed, depleting future fish stocks",
+          "correctAnswer": "Fine nets catch young fish before breeding age",
           "explanation": "Allowing young fish to escape through legal mesh sizes lets them mature and reproduce so fish populations stay healthy.",
           "commonMisconception": "Thinking catching every size of fish at once increases long-term income."
         },
@@ -1090,12 +1090,12 @@
           "outcomeCode": "G5-SOC-U7-LO1",
           "prompt": "How does a National Park (such as Amboseli) differ in governance from a National Reserve (such as Samburu) in Kenya?",
           "options": [
-            "National Parks are managed nationally by the Kenya Wildlife Service with stricter rules against settlement, whereas National Reserves involve county governments and local community coexistence",
-            "National Reserves exist only in the Indian Ocean, while National Parks are only on mountains",
-            "National Parks allow cattle ranching inside every section, whereas National Reserves ban all visitors",
-            "National Reserves have no wild animals and are used solely for wheat farming"
+            "National Reserves exist only in the Indian Ocean, while National Parks exist only on highland mountains",
+            "National Parks allow cattle ranching inside every section, whereas National Reserves ban all tourists",
+            "National Reserves have no wild animals and are used solely for large-scale wheat and maize farming",
+            "KWS manages National Parks with strict no-settlement rules; counties manage Reserves with local communities"
           ],
-          "correctAnswer": "National Parks are managed nationally by the Kenya Wildlife Service with stricter rules against settlement, whereas National Reserves involve county governments and local community coexistence",
+          "correctAnswer": "KWS manages National Parks with strict no-settlement rules; counties manage Reserves with local communities",
           "explanation": "KWS manages National Parks under strict wildlife protection, while county governments manage National Reserves in partnership with local communities.",
           "commonMisconception": "Assuming National Parks and National Reserves have identical management and land-use rules."
         },
@@ -1107,12 +1107,12 @@
           "outcomeCode": "G5-SOC-U7-LO1",
           "prompt": "A coastal fishing community in Kilifi notices coral reefs breaking and fish catches shrinking due to anchor damage and plastic waste. Which Blue Economy action best restores their fishery?",
           "options": [
+            "Create a marine protected zone, use mooring buoys, and clean beaches",
             "Dump more plastic nets along the mangrove roots",
-            "Establish a locally managed marine protected zone, use mooring buoys instead of anchors, and clean beaches",
             "Harvest every reef fish before the next rainy season",
             "Clear all mangrove forests along the creek"
           ],
-          "correctAnswer": "Establish a locally managed marine protected zone, use mooring buoys instead of anchors, and clean beaches",
+          "correctAnswer": "Create a marine protected zone, use mooring buoys, and clean beaches",
           "explanation": "Protecting coral reefs and mangroves preserves fish nurseries so marine fish populations recover sustainably.",
           "commonMisconception": "Clearing coastal mangroves, unaware that mangroves shelter juvenile fish and crabs."
         },
@@ -1124,12 +1124,12 @@
           "outcomeCode": "G5-SOC-U7-LO1",
           "prompt": "Maize farmers living next to Tsavo National Park suffer nighttime crop raids by elephants. Which peaceful, sustainable solution protects both farmers' harvests and elephants?",
           "options": [
-            "Set wire snares along the park boundary",
-            "Install beehive fences and solar electric perimeter fencing while sharing eco-tourism benefits",
-            "Burn all grass inside the national park",
-            "Chase elephants onto busy highways"
+            "Set wire snares along the park boundary to trap crop-raiding herds",
+            "Use beehive fences, solar fencing, and shared eco-tourism",
+            "Burn dry savanna grass inside the park boundary before harvest time",
+            "Chase elephants across busy tarmac highways away from nearby farms"
           ],
-          "correctAnswer": "Install beehive fences and solar electric perimeter fencing while sharing eco-tourism benefits",
+          "correctAnswer": "Use beehive fences, solar fencing, and shared eco-tourism",
           "explanation": "Beehive fences naturally deter elephants (which fear bee stings) while producing honey income, and solar electric fences keep crops safe peacefully.",
           "commonMisconception": "Using illegal snares or harmful confrontation instead of proven non-lethal deterrents and community conservancy partnerships."
         }

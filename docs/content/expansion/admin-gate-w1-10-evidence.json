@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2026-12-02T01:38:48.021Z",
+  "passed": 7,
+  "failed": 0,
+  "evidence": {
+    "overview": {
+      "waves": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "batchIdsCount": 50,
+      "grades": [
+        "grade-3",
+        "grade-4",
+        "grade-5",
+        "grade-6",
+        "grade-7"
+      ],
+      "learningAreasCount": 15,
+      "curriculumPendingCount": 268,
+      "expansionPendingCount": 250,
+      "pilotPendingCount": 18,
+      "publishedCount": 0
+    },
+    "filtering": {
+      "wave1Count": 25,
+      "wave10Count": 25,
+      "batch49Count": 5,
+      "grade6MathCount": 10,
+      "searchBodmasHit": [
+        "exp-g6-math-u2"
+      ],
+      "searchTransversalsHit": [
+        "exp-g6-math-u10",
+        "pilot-g7-math-4-1-lesson-01"
+      ]
+    },
+    "previews": [
+      {
+        "id": "exp-g7-math-1-1",
+        "wave": 1,
+        "batchId": "batch-01-grade7-math-kicd-verified",
+        "scopeStatus": "CROSS_REFERENCED_SCOPE",
+        "verificationStatus": "KICD_VERIFIED",
+        "questions": 10,
+        "nonMcqWithExpectedAnswer": 3,
+        "mathOraclesPassed": 10
+      },
+      {
+        "id": "exp-g6-math-u2",
+        "wave": 1,
+        "batchId": "batch_05_grade6_core_backfilled",
+        "scopeStatus": "UNVERIFIED",
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "questions": 10,
+        "nonMcqWithExpectedAnswer": 3,
+        "mathOraclesPassed": 10
+      },
+      {
+        "id": "exp-g6-math-u10",
+        "wave": 10,
+        "batchId": "batch-49-grade6-core-wave10-backfilled",
+        "scopeStatus": "UNVERIFIED",
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "questions": 10,
+        "nonMcqWithExpectedAnswer": 3,
+        "mathOraclesPassed": 10
+      },
+      {
+        "id": "exp-g3-cre-u5",
+        "wave": 10,
+        "batchId": "batch-50-grades3-6-re-agri-wave10-backfilled",
+        "scopeStatus": "UNVERIFIED",
+        "verificationStatus": "BACKFILLED_UNVERIFIED_CITATION",
+        "questions": 10,
+        "nonMcqWithExpectedAnswer": 3,
+        "mathOraclesPassed": 0
+      },
+      {
+        "id": "pilot-g7-math-1-1-lesson-01",
+        "wave": "pilot",
+        "batchId": "pilot",
+        "scopeStatus": "CROSS_REFERENCED_SCOPE",
+        "verificationStatus": "KICD_VERIFIED_PILOT",
+        "questions": 3,
+        "nonMcqWithExpectedAnswer": 0,
+        "mathOraclesPassed": "pilot"
+      }
+    ],
+    "security": {
+      "rbacMatrix": [
+        {
+          "actor": "Anonymous",
+          "listStatus": 403,
+          "approveStatus": 403
+        },
+        {
+          "actor": "Learner",
+          "listStatus": 403,
+          "approveStatus": 403
+        },
+        {
+          "actor": "Teacher",
+          "listStatus": 403,
+          "approveStatus": 403
+        },
+        {
+          "actor": "Parent",
+          "listStatus": 403,
+          "approveStatus": 403
+        },
+        {
+          "actor": "read_only_admin",
+          "overviewStatus": 200,
+          "approveStatus": 403
+        }
+      ],
+      "anonItemsVisible": 0,
+      "anonAuditVisible": 0,
+      "deleteAuditApiStatus": 404
+    },
+    "workflow": {
+      "approveWithoutPublish": {
+        "status": "APPROVED",
+        "publishedVersion": null,
+        "contentAdminPublishHttp": 403
+      },
+      "rejectTransition": {
+        "shortReasonHttp": 400,
+        "finalStatus": "REJECTED",
+        "approveFromRejectedHttp": 400
+      },
+      "correctionResubmitApprove": {
+        "afterRequest": "REVISION_REQUIRED",
+        "blockedApproveHttp": 400,
+        "afterResubmitStatus": "PENDING_ADMIN_REVIEW",
+        "afterResubmitVersion": 2,
+        "finalStatus": "APPROVED",
+        "versionSnapshots": 2,
+        "auditActions": [
+          "APPROVE",
+          "SUBMIT_FOR_REVIEW",
+          "REQUEST_REVISION"
+        ],
+        "dbAuditUpdateBlocked": true,
+        "dbAuditDeleteBlocked": true
+      }
+    },
+    "postIntegrity": {
+      "totalRows": 287,
+      "curriculumPending": 268,
+      "expansionLessons": 250,
+      "expansionQuestions": 2500,
+      "pilotLessons": 18,
+      "mathOraclesPassedInDb": 570,
+      "publishedCount": 0,
+      "versionsCount": 25,
+      "auditLogsCount": 29,
+      "learnerLeaks": 0
+    }
+  }
+}

@@ -75,8 +75,8 @@
           "outcomeCode": "G6-MATH-U4-LO1",
           "prompt": "Express the fraction 3/4 as a percentage.",
           "options": [
-            "75%",
             "34%",
+            "75%",
             "25%",
             "70%"
           ],
@@ -92,10 +92,10 @@
           "outcomeCode": "G6-MATH-U4-LO1",
           "prompt": "Convert the fraction 2/5 into a decimal.",
           "options": [
-            "0.4",
             "0.25",
             "0.2",
-            "0.5"
+            "0.5",
+            "0.4"
           ],
           "correctAnswer": "0.4",
           "explanation": "Divide 2 by 5 (or write the equivalent fraction 4/10): 2 ÷ 5 = 0.4.",
@@ -188,9 +188,9 @@
           "outcomeCode": "G6-MATH-U4-LO3",
           "prompt": "A community tree nursery in Nyeri increased its monthly seedling output from 500 seedlings to 600 seedlings. What was the percentage increase?",
           "options": [
-            "20%",
             "100%",
             "16.7%",
+            "20%",
             "25%"
           ],
           "correctAnswer": "20%",
@@ -205,9 +205,9 @@
           "outcomeCode": "G6-MATH-U4-LO2",
           "prompt": "A Grade 6 learner answered 36 out of 45 questions correctly in an end-of-term assessment. What percentage score did the learner achieve?",
           "options": [
-            "80%",
             "75%",
             "81%",
+            "80%",
             "72%"
           ],
           "correctAnswer": "80%",
@@ -300,12 +300,12 @@
           "outcomeCode": "G6-ENG-U3-LO1",
           "prompt": "Which group of Kenyan indigenous foods provides rich vitamins and minerals to protect the body against diseases?",
           "options": [
-            "Managu, terere, and ripe pawpaw",
             "White bread, soda, and sweets",
             "Cooking oil, butter, and lard",
-            "Table salt and refined sugar"
+            "Table salt and refined sugar",
+            "Managu, terere, and pawpaw"
           ],
-          "correctAnswer": "Managu, terere, and ripe pawpaw",
+          "correctAnswer": "Managu, terere, and pawpaw",
           "explanation": "Dark green leafy vegetables like managu and terere, together with fresh fruits like pawpaw, are protective foods rich in vitamins and minerals.",
           "commonMisconception": "Confusing sugary snacks or fats with protective vitamin-rich foods."
         },
@@ -317,8 +317,8 @@
           "outcomeCode": "G6-ENG-U3-LO2",
           "prompt": "Choose the grammatically correct sentence using a modal verb of advice.",
           "options": [
-            "You should wash fresh mangoes before eating them.",
             "You should washes fresh mangoes before eating them.",
+            "You should wash fresh mangoes before eating them.",
             "You should to wash fresh mangoes before eating them.",
             "You should washed fresh mangoes before eating them."
           ],
@@ -332,14 +332,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-ENG-U3-LO2",
-          "prompt": "True or False: The modal verb 'must not' expresses a strict rule telling someone not to do something harmful.",
+          "prompt": "True or False: The modal verb 'must not' means you are free to choose whether to follow a rule or ignore it.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. 'Must not' (mustn't) expresses prohibition—for example, 'You must not leave food uncovered around flies.'",
-          "commonMisconception": "Confusing 'must not' (prohibition) with 'do not have to' (lack of necessity)."
+          "correctAnswer": "False",
+          "explanation": "False. 'Must not' (mustn't) expresses strict prohibition, whereas 'do not have to' expresses lack of necessity.",
+          "commonMisconception": "Confusing 'must not' (prohibition) with 'do not have to' (optional choice)."
         },
         {
           "id": "exp-g6-eng-u3-q4",
@@ -413,9 +413,9 @@
           "outcomeCode": "G6-ENG-U3-LO2",
           "prompt": "Read the sentence: 'Wanjiku has a high fever, so she ____ see a doctor right away, and her classmates ____ share her drinking bottle.' Which pair of modals fits best?",
           "options": [
-            "must / must not",
             "might / ought to",
             "could / have to",
+            "must / must not",
             "should / need to"
           ],
           "correctAnswer": "must / must not",
@@ -430,12 +430,12 @@
           "outcomeCode": "G6-ENG-U3-LO1",
           "prompt": "During a health talk, the speaker says, 'Remember, prevention is better than cure.' Which sentence best applies this proverb to community wellness?",
           "options": [
-            "Families ought to drain stagnant water and wash hands regularly before illnesses start.",
             "People should wait until a fever becomes severe before visiting a health centre.",
             "Learners need to buy expensive medicines even when they feel healthy.",
-            "Communities must ignore dirty drainage channels until the rainy season ends."
+            "Communities must ignore dirty drainage channels until the rainy season ends.",
+            "Drain stagnant water and wash hands before illness starts."
           ],
-          "correctAnswer": "Families ought to drain stagnant water and wash hands regularly before illnesses start.",
+          "correctAnswer": "Drain stagnant water and wash hands before illness starts.",
           "explanation": "'Prevention is better than cure' means taking proactive hygiene and safety steps beforehand to stop diseases before they occur.",
           "commonMisconception": "Interpreting 'prevention' as taking medicine after falling ill rather than stopping illness from starting."
         },
@@ -447,12 +447,12 @@
           "outcomeCode": "G6-ENG-U3-LO2",
           "prompt": "As the Grade 6 Health Club secretary, you notice stagnant water in old tyres behind the school kitchen and several learners buying sugary sweets instead of fruit. Which announcement uses modal verbs most accurately to address both issues?",
           "options": [
-            "We must clear the old tyres immediately to stop mosquitoes, and everyone should choose fresh fruit over sugary snacks.",
             "We must to clear the old tyres immediately, and everyone ought choosing fresh fruit.",
+            "We must clear old tyres immediately, and everyone should choose fresh fruit.",
             "We should not cleared the old tyres, and everyone has to eating sugary snacks.",
             "We need clear the old tyres, and everyone musts choose fresh fruit."
           ],
-          "correctAnswer": "We must clear the old tyres immediately to stop mosquitoes, and everyone should choose fresh fruit over sugary snacks.",
+          "correctAnswer": "We must clear old tyres immediately, and everyone should choose fresh fruit.",
           "explanation": "'We must clear' correctly pairs 'must' with the base verb 'clear' for urgent mosquito control, and 'everyone should choose' pairs 'should' with the base verb 'choose' for healthy diet advice.",
           "commonMisconception": "Adding '-s' to a modal ('musts'), putting 'to' after 'must', or omitting 'to' after 'need' or 'ought'."
         }
@@ -525,8 +525,8 @@
           "outcomeCode": "G6-KISW-U3-LO1",
           "prompt": "Neno lipi la Kiswahili sanifu hutumiwa kueleza dawa inayotolewa ili kumkinga mtoto dhidi ya maradhi kabla hayajatokea?",
           "options": [
-            "Chanjo",
             "Chumvi",
+            "Chanjo",
             "Kipimo",
             "Bandeji"
           ],
@@ -621,9 +621,9 @@
           "outcomeCode": "G6-KISW-U3-LO2",
           "prompt": "Kamilisha sentensi hii inayoeleza sehemu ya ndani kwa kutumia upatanisho sahihi wa ngeli ya mahali (PA-MU-KU): 'Ndani ya jiko letu ____ na sufuria safi za kupikia managu.'",
           "options": [
-            "mna",
             "pana",
             "kuna",
+            "mna",
             "ina"
           ],
           "correctAnswer": "mna",
@@ -638,10 +638,10 @@
           "outcomeCode": "G6-KISW-U3-LO2",
           "prompt": "Chagua sentensi iliyo sahihi kabisa kisarufi ikitumia ngeli ya I-I na ngeli ya KU- kwa pamoja.",
           "options": [
-            "Chumvi nyingi ina hatari, ilhali kula matunda mabichi kunalinda afya.",
             "Chumvi nyingi una hatari, ilhali kula matunda mabichi inalinda afya.",
             "Chumvi nyingi lina hatari, ilhali kula matunda mabichi kunalinda afya.",
-            "Chumvi nyingi ina hatari, ilhali kula matunda mabichi yanalinda afya."
+            "Chumvi nyingi ina hatari, ilhali kula matunda mabichi yanalinda afya.",
+            "Chumvi nyingi ina hatari, ilhali kula matunda mabichi kunalinda afya."
           ],
           "correctAnswer": "Chumvi nyingi ina hatari, ilhali kula matunda mabichi kunalinda afya.",
           "explanation": "'Chumvi' (ngeli ya I-I) hupatanishwa kwa 'i-' ('ina'), na kitenzi-jina 'kula' (ngeli ya KU-) hupatanishwa kwa 'ku-' ('kunalinda').",
@@ -655,12 +655,12 @@
           "outcomeCode": "G6-KISW-U3-LO1",
           "prompt": "Daktari mgeni kijijini anashauri: 'Kila mlo unapaswa kuwa na ugali wa mtama, maharagwe, sukumawiki na maji ya kuchemshwa.' Kwa nini mlo huu unaitwa mlo kamili?",
           "options": [
-            "Kwa sababu unachanganya vyakula vya wanga, protini, vitamini na maji safi kwa uwiano bora.",
             "Kwa sababu vyakula vyote vilivyotajwa vinatoka shambani bila kupikwa.",
             "Kwa sababu sukumawiki pekee ina protini na mafuta ya kutosha mwili mzima.",
+            "Una wanga, protini, vitamini na maji safi kwa uwiano bora.",
             "Kwa sababu maji ya kuchemshwa huchukua nafasi ya chakula cha kujenga mwili."
           ],
-          "correctAnswer": "Kwa sababu unachanganya vyakula vya wanga, protini, vitamini na maji safi kwa uwiano bora.",
+          "correctAnswer": "Una wanga, protini, vitamini na maji safi kwa uwiano bora.",
           "explanation": "Ugali wa mtama hutoa wanga (nguvu), maharagwe hutoa protini (kujenga mwili), sukumawiki hutoa vitamini na madini (kinga), na maji safi husaidia mwili kufanya kazi vyema.",
           "commonMisconception": "Kudhani kuwa mlo kamili unamaanisha kula chakula kingi cha aina moja pekee."
         },
@@ -672,12 +672,12 @@
           "outcomeCode": "G6-KISW-U3-LO2",
           "prompt": "Katika klabu ya afya shuleni, Amina aliandika tangazo hili: 'Mahali pale pana uchafu wa plastiki, lakini uwanjani kule kumefagiliwa.' Je, matumizi yake ya ngeli ya PA-MU-KU ni sahihi?",
           "options": [
-            "Ndiyo, kwa sababu 'pana' hutaja mahali dhahiri penye uchafu na 'kule kumefagiliwa' hutaja eneo pana la mbali.",
             "Hapana, alipaswa kuandika 'mahali pale ina uchafu' na 'uwanjani kule imefagiliwa'.",
+            "Ndiyo; 'pana' ni mahali dhahiri na 'kule kumefagiliwa' ni eneo pana.",
             "Hapana, kwa sababu 'uwanjani' hutumia kiambishi 'mu-' pekee hata nje ya nyumba.",
             "Ndiyo, lakini 'pana' na 'kuna' hutumika tu kwa viumbe hai wala si mahali."
           ],
-          "correctAnswer": "Ndiyo, kwa sababu 'pana' hutaja mahali dhahiri penye uchafu na 'kule kumefagiliwa' hutaja eneo pana la mbali.",
+          "correctAnswer": "Ndiyo; 'pana' ni mahali dhahiri na 'kule kumefagiliwa' ni eneo pana.",
           "explanation": "Matumizi yake ni sahihi kabisa: 'pa-' hupatana na mahali dhahiri ('mahali pale pana'), ilhali 'ku-' hupatana na mahali kwa jumla au mbali ('kule kumefagiliwa').",
           "commonMisconception": "Kuchanganya ngeli ya mahali (PA-MU-KU) na ngeli ya I-I kwa sababu nomino zinazoishia kwa '-ni' hazina kiambishi cha mwanzo."
         }
@@ -768,10 +768,10 @@
           "outcomeCode": "G6-SCI-U4-LO1",
           "prompt": "Which two metabolic waste products are excreted by the human lungs during exhalation?",
           "options": [
-            "Carbon dioxide and water vapour",
-            "Urea and undigested food",
-            "Oxygen and mineral salts",
-            "Nitrogen and red blood cells"
+            "Oxygen, nitrogen, and excess urea",
+            "Urea and undigested solid food",
+            "Nitrogen and red blood cells",
+            "Carbon dioxide and water vapour"
           ],
           "correctAnswer": "Carbon dioxide and water vapour",
           "explanation": "Every time we exhale, our lungs remove carbon dioxide and moisture (water vapour) produced during respiration in body cells.",
@@ -783,14 +783,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SCI-U4-LO1",
-          "prompt": "True or False: In addition to removing water, salts, and traces of urea through sweat, the skin helps cool the human body.",
+          "prompt": "True or False: Skin sweat only wets the body surface and plays no role in cooling the human body or removing waste.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. When sweat evaporates from the skin surface, it draws heat away from the body, preventing overheating.",
-          "commonMisconception": "Assuming sweat only exists to wet the skin rather than excreting waste and regulating body temperature."
+          "correctAnswer": "False",
+          "explanation": "False. Sweat removes excess water, mineral salts, and traces of urea, and its evaporation cools the body.",
+          "commonMisconception": "Assuming sweat only cools or wets the skin without also excreting water, salts, and urea."
         },
         {
           "id": "exp-g6-sci-u4-q4",
@@ -864,12 +864,12 @@
           "outcomeCode": "G6-SCI-U4-LO1",
           "prompt": "A learner asks why removing solid faeces from the large intestine is NOT classified as excretion in Science. Which explanation is scientifically accurate?",
           "options": [
-            "Faeces consist of undigested food that never entered body cells, whereas excretion removes metabolic wastes made inside cells.",
             "Faeces contain only clean water and vitamins needed by the kidneys.",
             "Excretion only happens during sleep when the digestive system stops working.",
+            "Faeces are undigested food that never entered body cells.",
             "The large intestine belongs to the respiratory system rather than the body."
           ],
-          "correctAnswer": "Faeces consist of undigested food that never entered body cells, whereas excretion removes metabolic wastes made inside cells.",
+          "correctAnswer": "Faeces are undigested food that never entered body cells.",
           "explanation": "Removing undigested food through the anus is called egestion, whereas excretion eliminates chemical wastes (like urea and carbon dioxide) produced by cell activities.",
           "commonMisconception": "Assuming any waste leaving the body counts as excretion without distinguishing cellular metabolic waste from undigested food."
         },
@@ -881,12 +881,12 @@
           "outcomeCode": "G6-SCI-U4-LO3",
           "prompt": "On a cold rainy morning in Limuru, Wambui notices she sweats very little yet passes pale urine more frequently than on a hot afternoon. Why does this happen?",
           "options": [
-            "Because less water is lost as sweat in cold weather, the kidneys excrete the extra water as urine.",
             "Because cold air forces the lungs to stop exhaling water vapour completely.",
+            "Less water leaves as sweat, so kidneys excrete extra water.",
             "Because the urinary bladder shrinks in cold weather and holds no water.",
             "Because skin pores turn urine directly into sweat during hot weather."
           ],
-          "correctAnswer": "Because less water is lost as sweat in cold weather, the kidneys excrete the extra water as urine.",
+          "correctAnswer": "Less water leaves as sweat, so kidneys excrete extra water.",
           "explanation": "The kidneys and skin balance the body's water levels: when cold weather reduces sweating, more excess water remains in the blood for the kidneys to remove as urine.",
           "commonMisconception": "Thinking the kidneys work independently of sweating or that the body produces extra water when cold."
         },
@@ -898,12 +898,12 @@
           "outcomeCode": "G6-SCI-U4-LO3",
           "prompt": "Otieno plays athletics for two hours in Garissa without drinking water, and later notices dark yellow urine and mild dizziness. Which action best restores healthy kidney and skin function?",
           "options": [
-            "Drink clean, safe water steadily and rest in the shade so the kidneys can dilute and flush out wastes.",
             "Hold his urine for the rest of the day to save water inside the bladder.",
             "Avoid bathing for a week so sweat glands close permanently.",
-            "Drink salty soda only and continue running under the midday sun."
+            "Drink salty soda only and continue running under the midday sun.",
+            "Drink clean water steadily and rest in the shade."
           ],
-          "correctAnswer": "Drink clean, safe water steadily and rest in the shade so the kidneys can dilute and flush out wastes.",
+          "correctAnswer": "Drink clean water steadily and rest in the shade.",
           "explanation": "Dark yellow urine is a sign of dehydration; drinking clean water replaces fluid lost in sweat and allows the kidneys to excrete urea safely without strain.",
           "commonMisconception": "Thinking holding urine saves water for the body; in fact, urine in the bladder cannot be reused and holding it risks bladder infections."
         }
@@ -976,10 +976,10 @@
           "outcomeCode": "G6-SOC-U3-LO1",
           "prompt": "Which weather instrument is used at a school weather station to measure wind speed?",
           "options": [
-            "Anemometer",
             "Rain gauge",
             "Barometer",
-            "Thermometer"
+            "Thermometer",
+            "Anemometer"
           ],
           "correctAnswer": "Anemometer",
           "explanation": "An anemometer has spinning cups that measure how fast the wind is blowing, whereas a wind vane shows wind direction.",
@@ -993,10 +993,10 @@
           "outcomeCode": "G6-SOC-U3-LO2",
           "prompt": "Which climatic region of Eastern Africa covers the Lake Victoria basin and the coastal strip, featuring warm temperatures and rainfall throughout most of the year?",
           "options": [
+            "Semi-Desert savannah climate",
             "Modified Equatorial climate",
-            "Desert climate",
-            "Montane climate",
-            "Semi-Desert climate"
+            "Cool highland montane climate",
+            "Dry tropical desert climate"
           ],
           "correctAnswer": "Modified Equatorial climate",
           "explanation": "Lake Victoria and the Indian Ocean supply moisture that creates the warm, wet Modified Equatorial climate around Kisumu, Kampala, and Mombasa.",
@@ -1008,14 +1008,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SOC-U3-LO1",
-          "prompt": "True or False: Climate describes the average weather conditions of a place recorded over a long period of time, whereas weather describes daily atmospheric conditions.",
+          "prompt": "True or False: Climate is the daily change in sunshine and rain from morning to evening, while weather is measured over 30 years.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Weather changes from hour to hour or day to day, while climate is the long-term pattern averaged over 30 or more years.",
-          "commonMisconception": "Using 'weather' and 'climate' as exact synonyms for a single rainy afternoon."
+          "correctAnswer": "False",
+          "explanation": "False. Weather describes daily atmospheric conditions, whereas climate is the long-term average recorded over 30 or more years.",
+          "commonMisconception": "Reversing the definitions of short-term weather and long-term climate."
         },
         {
           "id": "exp-g6-soc-u3-q4",
@@ -1072,12 +1072,12 @@
           "outcomeCode": "G6-SOC-U3-LO2",
           "prompt": "As moist South-East Trade Winds climb the slopes of Mount Kenya, they cool and drop heavy rain on Embu and Meru, while areas on the opposite side like Nanyuki receive much less rain. What is the drier side of the mountain called?",
           "options": [
-            "The leeward side (rain shadow)",
-            "The windward slope",
-            "The equatorial belt",
-            "The coastal plain"
+            "Leeward side (rain shadow)",
+            "Windward slope of the mountain",
+            "The equatorial coastal belt",
+            "The highland plateau plain"
           ],
-          "correctAnswer": "The leeward side (rain shadow)",
+          "correctAnswer": "Leeward side (rain shadow)",
           "explanation": "After dropping moisture on the windward slope, dry winds descend the opposite leeward side, creating a drier rain shadow zone.",
           "commonMisconception": "Reversing windward (wet, facing the wind) and leeward (dry, sheltered rain shadow)."
         },
@@ -1089,12 +1089,12 @@
           "outcomeCode": "G6-SOC-U3-LO3",
           "prompt": "How does widespread deforestation for charcoal burning worsen climate change across Eastern Africa?",
           "options": [
-            "Fewer trees absorb carbon dioxide from the atmosphere, increasing heat-trapping greenhouse gases.",
             "Cutting down trees immediately turns savannah plains into ocean currents.",
             "Trees release toxic nitrogen gas whenever rain falls on soil.",
+            "Fewer trees absorb carbon dioxide, raising greenhouse gases.",
             "Deforestation increases the altitude of plateaus and cools down cities."
           ],
-          "correctAnswer": "Fewer trees absorb carbon dioxide from the atmosphere, increasing heat-trapping greenhouse gases.",
+          "correctAnswer": "Fewer trees absorb carbon dioxide, raising greenhouse gases.",
           "explanation": "Forests act as carbon sinks by absorbing carbon dioxide during photosynthesis; clearing and burning trees releases carbon and leaves more greenhouse gas in the air.",
           "commonMisconception": "Thinking trees only provide shade and have no role in absorbing atmospheric carbon dioxide."
         },
@@ -1106,12 +1106,12 @@
           "outcomeCode": "G6-SOC-U3-LO3",
           "prompt": "Farmers in Makueni County have noticed that seasonal rains have become shorter and more unpredictable. Which combination of strategies best helps them adapt to climate change?",
           "options": [
-            "Harvesting roof and road runoff in water pans while planting drought-tolerant sorghum and green grams",
+            "Harvest runoff in water pans and plant drought-tolerant crops.",
             "Clearing all riverbank trees to expand maize fields that need heavy rain",
             "Burning crop residues before the rains and relying solely on open charcoal fires",
             "Waiting until rivers flood before buying water storage tanks"
           ],
-          "correctAnswer": "Harvesting roof and road runoff in water pans while planting drought-tolerant sorghum and green grams",
+          "correctAnswer": "Harvest runoff in water pans and plant drought-tolerant crops.",
           "explanation": "Rainwater harvesting stores scarce water during brief showers, and drought-tolerant crops like sorghum and green grams mature well with low rainfall.",
           "commonMisconception": "Assuming high-water-demand crops or clearing riverbank trees can survive shorter, erratic rainy seasons."
         },
@@ -1123,12 +1123,12 @@
           "outcomeCode": "G6-SOC-U3-LO3",
           "prompt": "Your school's Environmental Club wants to reduce greenhouse gas emissions and protect the compound from soil erosion during sudden heavy storms. Which two-part project achieves both goals?",
           "options": [
-            "Planting indigenous trees and fruit trees around the compound (agroforestry) and installing solar lighting with clean cookstoves in the kitchen",
             "Paving the entire compound with concrete and burning dry leaves every Friday",
+            "Plant indigenous trees around school and use solar with clean stoves.",
             "Replacing school gardens with diesel generators and removing roof gutters",
             "Cutting down mature shade trees so rain falls faster onto bare soil"
           ],
-          "correctAnswer": "Planting indigenous trees and fruit trees around the compound (agroforestry) and installing solar lighting with clean cookstoves in the kitchen",
+          "correctAnswer": "Plant indigenous trees around school and use solar with clean stoves.",
           "explanation": "Tree roots hold soil firmly against storm erosion while absorbing carbon dioxide, and solar power with clean cookstoves reduces fossil-fuel and firewood emissions.",
           "commonMisconception": "Thinking concrete paving stops erosion safely without realizing it increases flash flooding and heat."
         }

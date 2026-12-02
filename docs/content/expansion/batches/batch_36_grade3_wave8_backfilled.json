@@ -75,9 +75,9 @@
           "outcomeCode": "lo-g3-math-u10-01",
           "prompt": "How many days make one complete week from Monday to Sunday?",
           "options": [
+            "7 days",
             "5 days",
             "6 days",
-            "7 days",
             "12 days"
           ],
           "correctAnswer": "7 days",
@@ -93,8 +93,8 @@
           "prompt": "How many months are there in one complete calendar year?",
           "options": [
             "7 months",
-            "10 months",
             "12 months",
+            "10 months",
             "24 months"
           ],
           "correctAnswer": "12 months",
@@ -189,9 +189,9 @@
           "prompt": "Morning lessons start at 8:00 a.m. and break time begins 2 hours later. What time does break time start?",
           "options": [
             "9:00 a.m.",
-            "10:00 a.m.",
             "10:30 a.m.",
-            "11:00 a.m."
+            "11:00 a.m.",
+            "10:00 a.m."
           ],
           "correctAnswer": "10:00 a.m.",
           "explanation": "Count forward 2 hours from 8:00 a.m.: 9:00 a.m., then 10:00 a.m.",
@@ -205,10 +205,10 @@
           "outcomeCode": "lo-g3-math-u10-01",
           "prompt": "Amina checks the calendar to count every day in the month of March. How many days are in March?",
           "options": [
+            "31 days",
             "28 days",
             "29 days",
-            "30 days",
-            "31 days"
+            "30 days"
           ],
           "correctAnswer": "31 days",
           "explanation": "March is one of the long months on the calendar and always has 31 days.",
@@ -223,8 +223,8 @@
           "prompt": "Grandmother visits her farm for 4 full weeks during the school holiday. How many days is her holiday visit in total?",
           "options": [
             "21 days",
-            "24 days",
             "28 days",
+            "24 days",
             "30 days"
           ],
           "correctAnswer": "28 days",
@@ -301,9 +301,9 @@
           "outcomeCode": "lo-g3-eng-u8-01",
           "prompt": "Which conjunction best joins two similar things in this sentence: 'Mother packed ripe bananas _____ sweet oranges for the journey.'",
           "options": [
-            "and",
             "but",
             "because",
+            "and",
             "why"
           ],
           "correctAnswer": "and",
@@ -320,8 +320,8 @@
           "options": [
             "Who",
             "When",
-            "Where",
-            "Why"
+            "Why",
+            "Where"
           ],
           "correctAnswer": "Where",
           "explanation": "'Where' asks about a place, while 'who' asks about a person, 'when' asks about time, and 'why' asks for a reason.",
@@ -333,14 +333,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-eng-u8-01",
-          "prompt": "True or False: In the sentence 'Halima ran fast, but she missed the school bus', the word 'but' shows a contrast.",
+          "prompt": "True or False: In the sentence 'Halima ran fast, but she missed the school bus', the word 'but' gives a reason.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Running fast usually helps you catch a bus, so missing it is a contrasting result shown by 'but'.",
-          "commonMisconception": "Thinking 'but' is only used to give reasons instead of showing contrast."
+          "correctAnswer": "False",
+          "explanation": "False. The word 'but' shows a contrast between running fast and missing the bus, while 'because' gives a reason.",
+          "commonMisconception": "Thinking 'but' is used to give reasons instead of showing contrast."
         },
         {
           "id": "exp-g3-eng-u8-q4",
@@ -414,8 +414,8 @@
           "outcomeCode": "lo-g3-eng-u8-01",
           "prompt": "Why is the sentence 'The puppy is small, because it barks loudly' incorrect in meaning?",
           "options": [
-            "Being small is not the reason it barks loudly; 'but' should show contrast.",
             "The word 'puppy' cannot be used with any conjunction.",
+            "Being small is not the reason it barks loudly; 'but' should show contrast.",
             "A sentence with 'because' must always end with a question mark.",
             "The word 'loudly' should be replaced with 'yesterday'."
           ],
@@ -431,9 +431,9 @@
           "outcomeCode": "lo-g3-eng-u8-01",
           "prompt": "Read the pair of ideas: 'Baraka wanted to play football.' 'His boots were torn.' Which combined sentence makes the best sense?",
           "options": [
-            "Baraka wanted to play football, but his boots were torn.",
             "Baraka wanted to play football because his boots were torn.",
             "Baraka wanted to play football, where his boots were torn.",
+            "Baraka wanted to play football, but his boots were torn.",
             "Baraka wanted to play football, who his boots were torn."
           ],
           "correctAnswer": "Baraka wanted to play football, but his boots were torn.",
@@ -448,10 +448,10 @@
           "outcomeCode": "lo-g3-eng-u8-01",
           "prompt": "At the school gate, you want to find out the person who left a blue sweater on the bench. Which inquiry question should you ask?",
           "options": [
-            "Who left this blue sweater on the bench?",
             "When is the blue sweater shaped like a bench?",
             "Why did the bench wear a blue sweater?",
-            "Where is the blue sweater sleeping?"
+            "Where is the blue sweater sleeping?",
+            "Who left this blue sweater on the bench?"
           ],
           "correctAnswer": "Who left this blue sweater on the bench?",
           "explanation": "'Who' is the right inquiry word when asking about a person.",
@@ -623,9 +623,9 @@
           "outcomeCode": "lo-g3-kisw-u7-01",
           "prompt": "Chagua sentensi yenye upatanisho sahihi wa kivumishi na kiashiria:",
           "options": [
-            "Wazee wale wazuri walitufundisha hadithi.",
             "Wazee hiki kizuri walitufundisha hadithi.",
             "Wazee yule mzuri walitufundisha hadithi.",
+            "Wazee wale wazuri walitufundisha hadithi.",
             "Wazee vile vizuri walitufundisha hadithi."
           ],
           "correctAnswer": "Wazee wale wazuri walitufundisha hadithi.",
@@ -640,10 +640,10 @@
           "outcomeCode": "lo-g3-kisw-u7-01",
           "prompt": "Kwa nini sentensi 'Kiatu huyu mdogo kimepotea' ina kosa la kisarufi?",
           "options": [
-            "Kiatu kiko ngeli ya KI-VI, hivyo kinafaa kiashiria hiki na kivumishi kidogo.",
             "Neno kiatu halina wingi katika lugha ya Kiswahili.",
             "Kitenzi kimepotea hakiwezi kutumika mwishoni mwa sentensi.",
-            "Kiatu kinafaa kutumia kiashiria hawa na kivumishi wazuri."
+            "Kiatu kinafaa kutumia kiashiria hawa na kivumishi wazuri.",
+            "Kiatu kiko ngeli ya KI-VI, hivyo kinafaa kiashiria hiki na kivumishi kidogo."
           ],
           "correctAnswer": "Kiatu kiko ngeli ya KI-VI, hivyo kinafaa kiashiria hiki na kivumishi kidogo.",
           "explanation": "Sentensi sahihi ni 'Kiatu hiki kidogo kimepotea' kwa sababu 'kiatu' ni nomino ya ngeli ya KI-VI umoja.",
@@ -674,8 +674,8 @@
           "outcomeCode": "lo-g3-kisw-u7-01",
           "prompt": "Uko darasani na unataka kumwonyesha rafiki yako vikapu viwili vikubwa vilivyo juu ya meza iliyo mbali nawe. Utatumia sentensi ipi?",
           "options": [
-            "Tazama vikapu vile vikubwa pale mezani.",
             "Tazama vikapu hivi vikubwa pale mezani.",
+            "Tazama vikapu vile vikubwa pale mezani.",
             "Tazama kikapu kile kikubwa hapa mkononi.",
             "Tazama wageni wale wakubwa pale mezani."
           ],
@@ -753,9 +753,9 @@
           "outcomeCode": "lo-g3-env-u8-01",
           "prompt": "Which of these is a traditional Kenyan woven basket made from sisal fibers?",
           "options": [
-            "Kiondo",
             "Githeri",
             "Nyatiti",
+            "Kiondo",
             "Jamhuri"
           ],
           "correctAnswer": "Kiondo",
@@ -785,13 +785,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u8-01",
-          "prompt": "True or False: Standing at attention while singing the Kenya National Anthem shows respect for our country.",
+          "prompt": "True or False: Pupils should keep walking and talking loudly while the Kenya National Anthem is being sung.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Standing upright and still during the National Anthem is a key sign of patriotism and respect.",
+          "correctAnswer": "False",
+          "explanation": "False. Standing upright and quiet at attention during the National Anthem shows patriotism and respect for Kenya.",
           "commonMisconception": "Thinking learners may walk around or talk while the National Anthem is being sung."
         },
         {
@@ -866,8 +866,8 @@
           "outcomeCode": "lo-g3-env-u8-01",
           "prompt": "Why is it important for Grade 3 learners to listen to and appreciate songs, dances, and folklore from other Kenyan communities?",
           "options": [
-            "It builds respect, friendship, and national unity across communities.",
             "It forces every community to stop speaking its own language.",
+            "It builds respect, friendship, and national unity across communities.",
             "It helps people forget their own family traditions.",
             "It makes all traditional foods taste the exact same."
           ],
@@ -883,9 +883,9 @@
           "outcomeCode": "lo-g3-env-u8-01",
           "prompt": "A pupil sees two shields, two lions, and the word 'Harambee' on an official school certificate. Which national symbol is shown?",
           "options": [
-            "The Coat of Arms",
             "The National Flag",
             "A traditional kiondo",
+            "The Coat of Arms",
             "The school bell"
           ],
           "correctAnswer": "The Coat of Arms",
@@ -900,10 +900,10 @@
           "outcomeCode": "lo-g3-env-u8-01",
           "prompt": "During a Cultural Day rehearsal, a classmate laughs at the traditional attire worn by another pupil. What is the best action to take?",
           "options": [
-            "Kindly remind your classmate to respect all traditional dress and welcome everyone.",
             "Join in laughing so you fit in with your classmate.",
             "Tell the pupil in traditional attire to go home and change.",
-            "Hide all cultural outfits before the event starts."
+            "Hide all cultural outfits before the event starts.",
+            "Kindly remind your classmate to respect all traditional dress and welcome everyone."
           ],
           "correctAnswer": "Kindly remind your classmate to respect all traditional dress and welcome everyone.",
           "explanation": "Standing up politely for respect and cultural tolerance helps everyone feel valued and united.",
@@ -996,8 +996,8 @@
           "outcomeCode": "lo-g3-cr-u6-01",
           "prompt": "Which traditional Kenyan musical instrument is a stringed lyre played by plucking?",
           "options": [
-            "Nyatiti",
             "Ngoma",
+            "Nyatiti",
             "Kayamba",
             "Abu"
           ],
@@ -1075,9 +1075,9 @@
           "outcomeCode": "lo-g3-cr-u6-01",
           "prompt": "A choir starts a lullaby slowly and softly, then switches to a fast, loud dance chorus. Which two musical elements changed?",
           "options": [
-            "Tempo and dynamics",
             "Only the pitch of the flute",
             "Only the names of the singers",
+            "Tempo and dynamics",
             "The shape of the classroom"
           ],
           "correctAnswer": "Tempo and dynamics",
@@ -1092,10 +1092,10 @@
           "outcomeCode": "lo-g3-cr-u6-01",
           "prompt": "Why does a folk dance group rely on one drummer keeping a steady beat while others clap varied rhythms?",
           "options": [
-            "The steady beat keeps dancers and players together in time.",
             "A steady beat makes every instrument play at the highest pitch.",
             "The steady beat turns off the music whenever dancers jump.",
-            "A steady beat stops the kayamba from making any sound."
+            "A steady beat stops the kayamba from making any sound.",
+            "The steady beat keeps dancers and players together in time."
           ],
           "correctAnswer": "The steady beat keeps dancers and players together in time.",
           "explanation": "A steady pulse acts like an anchor so varied rhythms and dance steps stay synchronized.",
@@ -1126,8 +1126,8 @@
           "outcomeCode": "lo-g3-cr-u6-01",
           "prompt": "During music practice, your teacher signals for a soothing lullaby to calm younger pupils down. How should your group perform it?",
           "options": [
-            "Use a slow tempo and soft dynamics on a steady beat.",
             "Play the ngoma as fast and loudly as possible.",
+            "Use a slow tempo and soft dynamics on a steady beat.",
             "Blow the abu horn loudly while sprinting around the room.",
             "Speed up on every word until nobody can keep the pulse."
           ],

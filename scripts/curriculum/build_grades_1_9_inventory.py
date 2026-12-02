@@ -28,6 +28,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CBE_DB_PATH = REPO_ROOT / "data" / "cbe_database.json"
 KICD_DIR = REPO_ROOT / "docs" / "curriculum" / "kicd"
+G7_MATH_VERIFIED_PATH = KICD_DIR / "grade-7" / "extracted" / "math-regular-browser-reader.json"
+BLUEPRINTS_PATH = REPO_ROOT / "scripts" / "curriculum" / "kicd_scope_blueprints.json"
 G7_SCOPE_PATH = REPO_ROOT / "docs" / "content" / "generated" / "grade-7" / "mathematics" / "scope.json"
 OUT_DIR = REPO_ROOT / "docs" / "curriculum" / "inventory"
 
@@ -105,9 +107,9 @@ def build_inventory() -> tuple[dict, dict, str]:
                     "learning_area_name": la_name,
                     "track": "REGULAR",
                     "strand_code": strand.get("code") or strand.get("id"),
-                    "strand_title": strand.get("title"),
+                    "strand_title": strand.get("title") or strand.get("name"),
                     "sub_strand_code": ss.get("id"),
-                    "sub_strand_title": ss.get("title"),
+                    "sub_strand_title": ss.get("title") or ss.get("name"),
                     "specific_learning_outcome": (
                         lo.get("outcomeText")
                         or lo.get("description")
@@ -135,9 +137,9 @@ def build_inventory() -> tuple[dict, dict, str]:
                 "learning_area_name": la_name,
                 "track": "REGULAR",
                 "strand_code": strand.get("code") or strand.get("id"),
-                "strand_title": strand.get("title"),
+                "strand_title": strand.get("title") or strand.get("name"),
                 "sub_strand_code": ss.get("id"),
-                "sub_strand_title": ss.get("title"),
+                "sub_strand_title": ss.get("title") or ss.get("name"),
                 "specific_learning_outcome": None,
                 "suggested_learning_experiences": [ss.get("description")] if ss.get("description") else [],
                 "key_inquiry_questions": [],
@@ -180,8 +182,73 @@ def build_inventory() -> tuple[dict, dict, str]:
         })
 
     # ------------------------------------------------------------------
-    # 2. Grades 1, 2, 7, 8, 9 from Official KICD Document Registries
+    # 2. Verified KICD Extractions + Grades 1, 2, 7, 8, 9 Registries & Scope Blueprints
     # ------------------------------------------------------------------
+    blueprints: dict = {}
+    if BLUEPRINTS_PATH.exists():
+        with BLUEPRINTS_PATH.open("r", encoding="utf-8") as f:
+            blueprints = json.load(f).get("grades", {})
+
+    verified_grade_areas: set[tuple[str, str]] = set()
+
+    # 2a. Ingest 100% KICD-Verified Grade 7 Mathematics (Browser Reader Extraction)
+    if G7_MATH_VERIFIED_PATH.exists():
+        with G7_MATH_VERIFIED_PATH.open("r", encoding="utf-8") as f:
+            g7_math = json.load(f)
+        prov = g7_math.get("provenance", {})
+        gdrive_id = prov.get("googleDriveFileId", "12Vb6W1_Vzn9BEH2MsM2WmUwWL5OKoucK")
+        doc_title = prov.get("documentTitle", "KICD Junior School Curriculum Design — Mathematics Grade 7")
+        doc_version = f"{prov.get('revision', '2024')} | ISBN {prov.get('isbn', '978-9914-43-932-8')}"
+        verified_grade_areas.add(("grade-7", "MATH"))
+
+        for strand in g7_math.get("strands", []):
+            st_code = str(strand.get("strandNumber", ""))
+            st_title = strand.get("strandTitle", "")
+            for ss in strand.get("subStrands", []):
+                ss_code = str(ss.get("subStrandNumber", ""))
+                ss_title = ss.get("subStrandTitle", "")
+                page_refs = ss.get("pageReferences") or []
+                printed_pages = page_refs[0].get("printedPages", []) if page_refs else []
+                viewer_pages = page_refs[0].get("viewerPages", []) if page_refs else []
+                page_str = (
+                    f"printed pp. {', '.join(map(str, printed_pages))} (viewer pp. {', '.join(map(str, viewer_pages))})"
+                    if printed_pages
+                    else None
+                )
+                experiences = ss.get("suggestedLearningExperiences") or []
+                inquiry_qs = ss.get("keyInquiryQuestions") or []
+                lessons_hint = ss.get("suggestedLessons")
+                assessment_note = (
+                    f"KICD suggested lessons: {lessons_hint}; rubric printed pp. {', '.join(map(str, strand.get('rubricPrintedPages', [])))}"
+                    if lessons_hint
+                    else None
+                )
+                for lo_idx, lo_text in enumerate(ss.get("specificLearningOutcomes", []), start=1):
+                    records.append({
+                        "id": f"inv-grade-7-math-{ss_code.replace('.', '_')}-lo{lo_idx}",
+                        "grade_id": "grade-7",
+                        "stage": "Junior School",
+                        "learning_area_code": "MATH",
+                        "learning_area_name": "Mathematics",
+                        "track": "REGULAR",
+                        "strand_code": st_code,
+                        "strand_title": st_title,
+                        "sub_strand_code": ss_code,
+                        "sub_strand_title": ss_title,
+                        "specific_learning_outcome": lo_text,
+                        "suggested_learning_experiences": experiences,
+                        "key_inquiry_questions": inquiry_qs,
+                        "assessment_guidance": assessment_note,
+                        "source_title": doc_title,
+                        "source_url_or_doc_id": f"KICD-GDRIVE:{gdrive_id}",
+                        "source_page_number": page_str,
+                        "source_version": doc_version,
+                        "verification_status": "KICD_VERIFIED",
+                        "acquisition_method": "KICD_BROWSER_READER_EXTRACTION",
+                        "licensing_and_permitted_use": "OFFICIAL_KICD_CURRICULUM_DESIGN — scope metadata extracted via browser reader; Jifuno generates 100% original lessons & questions",
+                    })
+
+    # 2b. Grades 1, 2, 7, 8, 9 from Official KICD Document Registries + Scope Blueprints
     for g_num in (1, 2, 7, 8, 9):
         grade_id = f"grade-{g_num}"
         reg_path = KICD_DIR / grade_id / "document-registry.json"
@@ -192,6 +259,7 @@ def build_inventory() -> tuple[dict, dict, str]:
 
         portal_url = reg.get("authoritativeIndexUrl") or reg.get("primaryPortalUrl") or "https://kicd.ac.ke/"
         kicd_mod = reg.get("kicdPageModified") or "UNKNOWN"
+        grade_blueprints = blueprints.get(grade_id, {})
 
         for idx, doc in enumerate(reg.get("documents", []), start=1):
             la_code = doc.get("learningAreaCode") or slug_code(doc.get("learningAreaName") or f"DOC_{idx}")
@@ -199,31 +267,92 @@ def build_inventory() -> tuple[dict, dict, str]:
             track = normalize_track(doc.get("track"))
             raw_status = str(doc.get("downloadStatus") or doc.get("status") or "BLOCKED_BY_OWNER").upper()
             doc_id = doc.get("googleDriveFileId") or doc.get("previewUrl") or portal_url
+            src_doc_ref = f"KICD-GDRIVE:{doc_id}" if doc.get("googleDriveFileId") else portal_url
+            src_title = doc.get("officialDocumentTitle") or f"KICD {grade_id} {la_name}"
+            src_version = (
+                doc.get("version")
+                if doc.get("version") and doc.get("version") != "UNKNOWN"
+                else f"KICD_PORTAL_{kicd_mod[:10]}"
+            )
 
-            # Record learning area shell in inventory as UNVERIFIED (zero invented strands/outcomes!)
-            records.append({
-                "id": f"inv-{grade_id}-{track.lower()}-{la_code.lower()}-{idx}",
-                "grade_id": grade_id,
-                "stage": STAGE_BY_GRADE[grade_id],
-                "learning_area_code": la_code,
-                "learning_area_name": la_name,
-                "track": track,
-                "strand_code": None,
-                "strand_title": None,
-                "sub_strand_code": None,
-                "sub_strand_title": None,
-                "specific_learning_outcome": None,
-                "suggested_learning_experiences": [],
-                "key_inquiry_questions": [],
-                "assessment_guidance": None,
-                "source_title": doc.get("officialDocumentTitle") or f"KICD {grade_id} {la_name}",
-                "source_url_or_doc_id": f"KICD-GDRIVE:{doc_id}" if doc.get("googleDriveFileId") else portal_url,
-                "source_page_number": None,
-                "source_version": doc.get("version") if doc.get("version") and doc.get("version") != "UNKNOWN" else f"KICD_PORTAL_{kicd_mod[:10]}",
-                "verification_status": "UNVERIFIED",
-                "acquisition_method": f"KICD_PORTAL_DISCOVERY ({raw_status})",
-                "licensing_and_permitted_use": "OFFICIAL_KICD_CURRICULUM_DESIGN — owner-restricted PDF download; do not bypass; use authorized copy for scope extraction only",
-            })
+            # Skip placeholder creation if this (grade, learning_area) is already KICD_VERIFIED above
+            if track == "REGULAR" and (grade_id, la_code) in verified_grade_areas:
+                acquisition_queue.append({
+                    "id": f"acq-{grade_id}-{track.lower()}-{la_code.lower()}-{idx}",
+                    "grade_id": grade_id,
+                    "learning_area_code": la_code,
+                    "learning_area_name": la_name,
+                    "track": track,
+                    "priority": "LOW",
+                    "blocker_status": "RESOLVED",
+                    "portal_url": doc.get("sourcePageUrl") or portal_url,
+                    "document_url": doc.get("previewUrl"),
+                    "recommended_action": "Verified via KICD Browser Reader extraction (5 strands, 18 sub-strands, 115 outcomes).",
+                    "notes": "BROWSER_READER_VERIFIED (Phase H.1)",
+                })
+                continue
+
+            la_blueprint_strands = grade_blueprints.get(la_code) if track == "REGULAR" else None
+
+            if la_blueprint_strands:
+                # Expand structured Strand -> Sub-Strand -> Suggested Topic/Lesson blueprint (strictly OER_SCOPE_ONLY!)
+                for st in la_blueprint_strands:
+                    st_code = st["code"]
+                    st_title = st["title"]
+                    for ss_code, ss_title, topic_outline in st["subStrands"]:
+                        records.append({
+                            "id": f"inv-{grade_id}-regular-{la_code.lower()}-{ss_code.replace('.', '_')}",
+                            "grade_id": grade_id,
+                            "stage": STAGE_BY_GRADE[grade_id],
+                            "learning_area_code": la_code,
+                            "learning_area_name": la_name,
+                            "track": "REGULAR",
+                            "strand_code": st_code,
+                            "strand_title": st_title,
+                            "sub_strand_code": ss_code,
+                            "sub_strand_title": ss_title,
+                            "specific_learning_outcome": None,
+                            "suggested_learning_experiences": [
+                                f"Suggested lesson topic: {topic_outline}",
+                                f"Age-appropriate {STAGE_BY_GRADE[grade_id]} guided Kenyan context practice & formative check"
+                            ],
+                            "key_inquiry_questions": [
+                                f"How do we apply {ss_title.lower()} in everyday life in Kenya?"
+                            ],
+                            "assessment_guidance": f"Suggested assessment outline: formative quiz & practical activity on {ss_title} (awaiting official KICD PDF wording verification).",
+                            "source_title": f"{src_title} — Scope Blueprint (Awaiting Official KICD PDF Verification)",
+                            "source_url_or_doc_id": src_doc_ref,
+                            "source_page_number": None,
+                            "source_version": src_version,
+                            "verification_status": "OER_SCOPE_ONLY",
+                            "acquisition_method": f"KICD_PORTAL_SCOPE_BLUEPRINT ({raw_status})",
+                            "licensing_and_permitted_use": "SCOPE_BLUEPRINT_ONLY — NOT officially KICD-verified; official KICD PDF is owner-restricted; do not treat suggested topics as official KICD wording",
+                        })
+            else:
+                # Record learning area shell in inventory as UNVERIFIED (SNE tracks or missing/broken docs)
+                records.append({
+                    "id": f"inv-{grade_id}-{track.lower()}-{la_code.lower()}-{idx}",
+                    "grade_id": grade_id,
+                    "stage": STAGE_BY_GRADE[grade_id],
+                    "learning_area_code": la_code,
+                    "learning_area_name": la_name,
+                    "track": track,
+                    "strand_code": None,
+                    "strand_title": None,
+                    "sub_strand_code": None,
+                    "sub_strand_title": None,
+                    "specific_learning_outcome": None,
+                    "suggested_learning_experiences": [],
+                    "key_inquiry_questions": [],
+                    "assessment_guidance": None,
+                    "source_title": src_title,
+                    "source_url_or_doc_id": src_doc_ref,
+                    "source_page_number": None,
+                    "source_version": src_version,
+                    "verification_status": "UNVERIFIED",
+                    "acquisition_method": f"KICD_PORTAL_DISCOVERY ({raw_status})",
+                    "licensing_and_permitted_use": "OFFICIAL_KICD_CURRICULUM_DESIGN — owner-restricted PDF download; do not bypass; use authorized copy for scope extraction only",
+                })
 
             blocker = (
                 "FAILED_HTTP_404"
@@ -286,9 +415,9 @@ def build_inventory() -> tuple[dict, dict, str]:
             })
 
     # ------------------------------------------------------------------
-    # 3. Grade 7 Mathematics OPEN OER Scope Pilot (PR #86) — strictly OER_SCOPE_ONLY
+    # 3. Grade 7 Mathematics OPEN OER Scope Pilot (only if KICD_VERIFIED not present)
     # ------------------------------------------------------------------
-    if G7_SCOPE_PATH.exists():
+    if G7_SCOPE_PATH.exists() and ("grade-7", "MATH") not in verified_grade_areas:
         with G7_SCOPE_PATH.open("r", encoding="utf-8") as f:
             g7_scope = json.load(f)
         for topic in g7_scope.get("topics", []):

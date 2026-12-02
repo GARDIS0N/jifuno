@@ -94,8 +94,8 @@
           "outcomeCode": "G4-MATH-U5-LO1",
           "prompt": "Using place-value short division from Tens to Ones, calculate 84 divided by 4.",
           "options": [
-            "21",
             "12",
+            "21",
             "24",
             "18"
           ],
@@ -173,9 +173,9 @@
           "outcomeCode": "G4-MATH-U5-LO1",
           "prompt": "An environmental club in Nyeri divides 120 tree seedlings equally among 6 school classes. How many seedlings does each class plant?",
           "options": [
-            "20 seedlings",
             "15 seedlings",
             "24 seedlings",
+            "20 seedlings",
             "18 seedlings"
           ],
           "correctAnswer": "20 seedlings",
@@ -190,10 +190,10 @@
           "outcomeCode": "G4-MATH-U5-LO1",
           "prompt": "Divide 67 by 5 and express the full answer with its remainder.",
           "options": [
-            "13 remainder 2",
             "12 remainder 7",
             "14 remainder 3",
-            "13 remainder 5"
+            "13 remainder 5",
+            "13 remainder 2"
           ],
           "correctAnswer": "13 remainder 2",
           "explanation": "5 × 13 = 65, leaving 67 - 65 = 2 as the remainder, so 67 ÷ 5 = 13 remainder 2.",
@@ -224,8 +224,8 @@
           "outcomeCode": "G4-MATH-U5-LO1",
           "prompt": "A farmer in Kiambu collects 144 fresh mangoes and packs them into crates that hold 12 mangoes each for delivery to town. How many full crates does the farmer pack?",
           "options": [
-            "12 crates",
             "11 crates",
+            "12 crates",
             "14 crates",
             "10 crates"
           ],
@@ -303,9 +303,9 @@
           "outcomeCode": "G4-ENG-U7-LO1",
           "prompt": "Which preposition best completes the sentence: 'Pedestrians should walk safely ____ the footpath beside the highway.'",
           "options": [
-            "along",
             "into",
             "through",
+            "along",
             "between"
           ],
           "correctAnswer": "along",
@@ -320,10 +320,10 @@
           "outcomeCode": "G4-ENG-U7-LO1",
           "prompt": "Which painted white-striped area on a road shows drivers where pedestrians have priority to cross?",
           "options": [
-            "Zebra crossing",
             "Roundabout island",
             "Petrol pump",
-            "Bus garage"
+            "Bus garage",
+            "Zebra crossing"
           ],
           "correctAnswer": "Zebra crossing",
           "explanation": "A zebra crossing has white stripes painted across the road to give pedestrians a safe place to cross.",
@@ -335,14 +335,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-ENG-U7-LO1",
-          "prompt": "True or False: When walking on a rural road that has no pavement, pedestrians should walk facing oncoming traffic so they can see approaching vehicles.",
+          "prompt": "True or False: In travel directions, the preposition 'opposite' means climbing above a highway on a raised footbridge.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Facing oncoming traffic lets pedestrians spot approaching vehicles early and step safely off the road if needed.",
-          "commonMisconception": "Thinking it is safer to walk with your back turned to fast-moving vehicles."
+          "correctAnswer": "False",
+          "explanation": "False. 'Opposite' means facing directly on the other side of the street, whereas 'over' describes crossing above a road on a footbridge.",
+          "commonMisconception": "Confusing 'opposite' (facing across the street) with 'over' (passing above something)."
         },
         {
           "id": "exp-g4-eng-u7-q4",
@@ -399,12 +399,12 @@
           "outcomeCode": "G4-ENG-U7-LO1",
           "prompt": "Choose the sentence that uses the preposition 'through' correctly in a travel context.",
           "options": [
-            "The express train passed smoothly through the long hill tunnel before reaching Mombasa.",
-            "The learner waited through the traffic light on top of the roof.",
+            "The express train passed smoothly through the long hill tunnel.",
+            "The Grade 4 learner waited through the traffic light on the rooftop.",
             "We fastened our seatbelts through the zebra crossing every morning.",
             "The bus stop is located through the driver's pocket."
           ],
-          "correctAnswer": "The express train passed smoothly through the long hill tunnel before reaching Mombasa.",
+          "correctAnswer": "The express train passed smoothly through the long hill tunnel.",
           "explanation": "'Through' means entering at one end of an enclosed opening or passage (such as a tunnel or gate) and coming out the other side.",
           "commonMisconception": "Using 'through' where 'across' or 'at' is required."
         },
@@ -416,12 +416,12 @@
           "outcomeCode": "G4-ENG-U7-LO1",
           "prompt": "Why does a red traffic light with a green pedestrian symbol matter even if you only see one car far down the street?",
           "options": [
-            "Waiting for the green pedestrian signal prevents sudden collisions with fast cars or motorbikes approaching faster than they look.",
-            "Because traffic lights only allow bicycles to cross while pedestrians stay home.",
+            "Traffic lights only allow bicycles to cross while pedestrians wait at home.",
+            "Fast vehicles and motorbikes can reach the crossing sooner than expected.",
             "Because crossing on a red signal makes the footbridge collapse.",
             "Because cars are required to speed up whenever a pedestrian waves."
           ],
-          "correctAnswer": "Waiting for the green pedestrian signal prevents sudden collisions with fast cars or motorbikes approaching faster than they look.",
+          "correctAnswer": "Fast vehicles and motorbikes can reach the crossing sooner than expected.",
           "explanation": "Vehicles and bodaboda motorcycles can close distance quickly; obeying traffic signals ensures drivers expect pedestrians to cross.",
           "commonMisconception": "Misjudging the speed of oncoming vehicles and crossing against a red pedestrian signal."
         },
@@ -433,9 +433,9 @@
           "outcomeCode": "G4-ENG-U7-LO1",
           "prompt": "Read the directions: 'Walk ____ the main gate, turn left ____ the shaded avenue, and cross ____ the footbridge to reach the library.' Which three prepositions fit in order?",
           "options": [
-            "through, along, over",
             "between, into, opposite",
             "over, between, into",
+            "through, along, over",
             "opposite, across, under"
           ],
           "correctAnswer": "through, along, over",
@@ -450,12 +450,12 @@
           "outcomeCode": "G4-ENG-U7-LO1",
           "prompt": "You are riding home in a school bus. Your seatmate stands up while the bus is moving, unbuckles their belt, and leans out of the window to wave at friends. What is the most responsible action?",
           "options": [
-            "Politely remind your seatmate to sit down, keep arms and head inside the window, and fasten their safety belt until the bus stops.",
-            "Join your seatmate at the open window so you can both wave louder at passers-by.",
+            "Join your seatmate at the open window so you can both wave at friends.",
             "Open the emergency door while the bus is moving to get fresh air.",
-            "Throw empty water bottles out into oncoming traffic."
+            "Throw empty water bottles out into oncoming traffic.",
+            "Remind your seatmate to sit down, stay inside, and fasten their belt."
           ],
-          "correctAnswer": "Politely remind your seatmate to sit down, keep arms and head inside the window, and fasten their safety belt until the bus stops.",
+          "correctAnswer": "Remind your seatmate to sit down, stay inside, and fasten their belt.",
           "explanation": "Remaining seated with a fastened safety belt and keeping all body parts inside prevents serious injury during sudden braking or passing traffic.",
           "commonMisconception": "Thinking safety belts are unnecessary on short town trips or leaning out of bus windows."
         }
@@ -546,8 +546,8 @@
           "outcomeCode": "G4-KISW-U6-LO1",
           "prompt": "Mtu anayeenda sokoni kutoa pesa ili achukue bidhaa kama matunda au viatu huitwa nani?",
           "options": [
-            "Mnunuzi",
             "Muuzaji",
+            "Mnunuzi",
             "Dereva",
             "Mlinzi"
           ],
@@ -625,9 +625,9 @@
           "outcomeCode": "G4-KISW-U6-LO1",
           "prompt": "Chagua sentensi yenye upatanisho sahihi wa ngeli ya LI-YA katika wingi.",
           "options": [
-            "Magunia haya makubwa ya mahindi yamepangwa vizuri sokoni.",
-            "Magunia hili kubwa ya mahindi limepangwa vizuri sokoni.",
+            "Magunia hili kubwa la mahindi limepangwa kwa utaratibu mzuri.",
             "Magunia hizi kubwa za mahindi zimepangwa vizuri sokoni.",
+            "Magunia haya makubwa ya mahindi yamepangwa vizuri sokoni.",
             "Magunia hii kubwa ya mahindi imepangwa vizuri sokoni."
           ],
           "correctAnswer": "Magunia haya makubwa ya mahindi yamepangwa vizuri sokoni.",
@@ -642,12 +642,12 @@
           "outcomeCode": "G4-KISW-U6-LO1",
           "prompt": "Kwa nini mchuuzi mwaminifu hapaswi kuweka mawe au uchafu chini ya mizani wakati wa kupima kilo mbili za maharagwe?",
           "options": [
-            "Kufanya hivyo ni udanganyifu unaomwibia mnunuzi haki yake ya kipimo kamili na kuharibu uaminifu wa biashara.",
             "Kwa sababu mawe hufanya maharagwe yote yaoze ndani ya dakika tano.",
-            "Kwa sababu sheria inataka wachuuzi wagawe chakula bure bila kutumia mizani.",
-            "Kwa sababu risiti haiwezi kuandikwa ikiwa kilo mbili zimepimwa."
+            "Kwa sababu sheria inataka wachuuzi wagawe chakula bila kutumia mizani.",
+            "Kwa sababu risiti haiwezi kuandikwa ikiwa kilo mbili zimepimwa.",
+            "Ni udanganyifu unaomnyima mnunuzi uzito kamili na kuharibu soko."
           ],
-          "correctAnswer": "Kufanya hivyo ni udanganyifu unaomwibia mnunuzi haki yake ya kipimo kamili na kuharibu uaminifu wa biashara.",
+          "correctAnswer": "Ni udanganyifu unaomnyima mnunuzi uzito kamili na kuharibu soko.",
           "explanation": "Kuchezea mizani kunamnyima mnunuzi uzito alioulipia; uaminifu huvutia wateja wengi zaidi siku zijazo.",
           "commonMisconception": "Kudhani mbinu za udanganyifu huongeza faida halali bila madhara kwa jamii na soko."
         },
@@ -676,12 +676,12 @@
           "outcomeCode": "G4-KISW-U6-LO1",
           "prompt": "Ulinunua kalamu nne dukani ukalipa pesa, lakini ulipofika nyumbani ukagundua muuzaji alikupa chenji iliyozidi shilingi 100 kwa bahati mbaya. Hatua ipi inaonyesha uadilifu bora?",
           "options": [
-            "Mweleze mzazi au mlezi kisha umrudishie muuzaji ile shilingi 100 iliyozidi ili asipate hasara.",
-            "Ficha pesa hiyo kwenye mfuko na uwaambie marafiki wote wakanunue pale wakitumai kupata ziada.",
+            "Ficha pesa hiyo mfukoni na uwaambie marafiki zako wakanunue dukani humo.",
+            "Mwambie mzazi kisha umrudishie muuzaji ile shilingi 100 iliyozidi.",
             "Chana risiti haraka ili hakuna mtu atakayejua kiasi cha pesa kilicholipwa.",
             "Nunua pipi zote kwa pesa hiyo kabla muuzaji hajagundua kosa lake."
           ],
-          "correctAnswer": "Mweleze mzazi au mlezi kisha umrudishie muuzaji ile shilingi 100 iliyozidi ili asipate hasara.",
+          "correctAnswer": "Mwambie mzazi kisha umrudishie muuzaji ile shilingi 100 iliyozidi.",
           "explanation": "Kurudisha chenji iliyozidi huonyesha uaminifu na hulinda muuzaji dhidi ya kupata hasara bila sababu.",
           "commonMisconception": "Kuamini kuwa kosa la muuzaji ni faida halali ya mnunuzi."
         }
@@ -754,9 +754,9 @@
           "outcomeCode": "G4-SCI-U5-LO1",
           "prompt": "Which type of environmental pollution is caused by thick smoke from burning plastics and exhaust fumes from old buses?",
           "options": [
-            "Air pollution",
             "Water pollution",
             "Noise pollution",
+            "Air pollution",
             "Soil pollution"
           ],
           "correctAnswer": "Air pollution",
@@ -771,10 +771,10 @@
           "outcomeCode": "G4-SCI-U5-LO1",
           "prompt": "Which disease can people catch from drinking river water polluted by untreated human sewage?",
           "options": [
-            "Cholera",
             "Sunburn",
             "Short-sightedness",
-            "Sprained ankle"
+            "Sprained ankle",
+            "Cholera"
           ],
           "correctAnswer": "Cholera",
           "explanation": "Water polluted with sewage carries harmful germs that cause waterborne illnesses such as cholera and typhoid.",
@@ -786,13 +786,13 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G4-SCI-U5-LO1",
-          "prompt": "True or False: Constant loud music from speakers and repeated vehicle horn-blaring next to a school are examples of noise pollution.",
+          "prompt": "True or False: Only smoke and visible garbage count as pollution, so loud speakers and horn-blaring are not a type of pollution.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Excessive, unwanted loud sound that harms hearing or disturbs peace and concentration is noise pollution.",
+          "correctAnswer": "False",
+          "explanation": "False. Excessive, unwanted loud sound from speakers, horns, or generators is noise pollution, which harms hearing and disturbs learning.",
           "commonMisconception": "Thinking pollution only refers to visible garbage or smoke, forgetting harmful sound."
         },
         {
@@ -850,12 +850,12 @@
           "outcomeCode": "G4-SCI-U5-LO1",
           "prompt": "Why does washing clothes with strong soap directly inside a community river harm aquatic life?",
           "options": [
-            "Soap chemicals pollute the water, lower oxygen levels, and poison fish and water plants.",
-            "Soap turns river water into clean drinking water for cattle downstream.",
+            "Soap chemicals pollute water, lower oxygen, and poison fish.",
+            "Soap instantly turns muddy river water into clean drinking water.",
             "Soap makes fish grow larger and stronger overnight.",
             "Washing in the river reduces noise pollution in nearby towns."
           ],
-          "correctAnswer": "Soap chemicals pollute the water, lower oxygen levels, and poison fish and water plants.",
+          "correctAnswer": "Soap chemicals pollute water, lower oxygen, and poison fish.",
           "explanation": "Detergents and dirty rinse water contaminate streams, harming fish, frogs, and families who draw water downstream.",
           "commonMisconception": "Assuming flowing river water instantly cleans away soap chemicals without harming downstream users."
         },
@@ -867,12 +867,12 @@
           "outcomeCode": "G4-SCI-U5-LO1",
           "prompt": "How does planting more indigenous trees around a dusty urban road help reduce both air and noise pollution?",
           "options": [
-            "Tree leaves trap dust and absorb carbon dioxide while thick foliage helps soften loud traffic sound.",
             "Trees produce exhaust smoke that pushes lorry fumes underground.",
+            "Leaves trap dust, absorb carbon dioxide, and soften road noise.",
             "Tree roots drink up plastic wrappers from the tarmac road.",
             "Trees block drivers from seeing zebra crossings and traffic lights."
           ],
-          "correctAnswer": "Tree leaves trap dust and absorb carbon dioxide while thick foliage helps soften loud traffic sound.",
+          "correctAnswer": "Leaves trap dust, absorb carbon dioxide, and soften road noise.",
           "explanation": "Trees filter airborne dust, take in carbon dioxide while releasing oxygen, and act as a natural sound barrier against road noise.",
           "commonMisconception": "Believing trees only provide shade and have no effect on air quality or traffic noise."
         },
@@ -884,12 +884,12 @@
           "outcomeCode": "G4-SCI-U5-LO1",
           "prompt": "A family cooks indoors every evening using damp firewood in a closed kitchen without windows, and the children cough frequently. Which solution best addresses this indoor air pollution?",
           "options": [
-            "Cook in a well-ventilated space with a chimney or improved energy-saving jiko using dry fuel or clean gas.",
-            "Close the kitchen door even tighter so smoke stays away from the yard.",
+            "Close the kitchen door tightly so thick smoke stays inside away from wind.",
             "Burn old plastic bags with the firewood to make flames hotter.",
+            "Cook in a ventilated room using a chimney or clean energy-saving jiko.",
             "Play loud radio music in the kitchen to clear the smoke away."
           ],
-          "correctAnswer": "Cook in a well-ventilated space with a chimney or improved energy-saving jiko using dry fuel or clean gas.",
+          "correctAnswer": "Cook in a ventilated room using a chimney or clean energy-saving jiko.",
           "explanation": "Good ventilation, chimneys, dry fuel, and clean cookstoves prevent harmful smoke from building up in human lungs.",
           "commonMisconception": "Burning plastics indoors or sealing windows while cooking, which worsens toxic indoor air pollution."
         },
@@ -901,12 +901,12 @@
           "outcomeCode": "G4-SCI-U5-LO1",
           "prompt": "Your estate has a pile of kitchen peels, plastic bottles, and used dry-cell batteries mixed together near a shallow stream. What is the safest way for your community clean-up team to handle this waste?",
           "options": [
-            "Wear protective gloves, compost kitchen peels in a pit away from water, place clean bottles in a recycling sack, and deliver old batteries to a safe hazardous-waste bin.",
-            "Set the entire mixed pile on fire next to the stream so it disappears quickly.",
+            "Set the entire mixed rubbish pile on fire beside the stream so it clears quickly.",
             "Push the pile directly into the stream so flowing water washes it away.",
-            "Bury the leaking batteries right beside the community vegetable garden."
+            "Bury the leaking batteries right beside the community vegetable garden.",
+            "Wear gloves, compost kitchen peels, recycle bottles, and isolate old batteries."
           ],
-          "correctAnswer": "Wear protective gloves, compost kitchen peels in a pit away from water, place clean bottles in a recycling sack, and deliver old batteries to a safe hazardous-waste bin.",
+          "correctAnswer": "Wear gloves, compost kitchen peels, recycle bottles, and isolate old batteries.",
           "explanation": "Sorting waste safely protects water from chemical leaks, turns food scraps into compost, recycles plastics, and isolates toxic battery metals.",
           "commonMisconception": "Burning mixed plastics and batteries (releasing toxic fumes) or dumping waste into streams."
         }
@@ -996,8 +996,8 @@
           "outcomeCode": "G4-SOC-U7-LO1",
           "prompt": "Which type of trading centre sells goods in large bulk quantities mainly to small shopkeepers and kiosk owners?",
           "options": [
-            "Wholesale centre",
             "Roadside kiosk",
+            "Wholesale centre",
             "School library",
             "Dispensary"
           ],
@@ -1075,12 +1075,12 @@
           "outcomeCode": "G4-SOC-U7-LO1",
           "prompt": "Why is modern money (notes, coins, and mobile money) much easier to use than barter trade when buying school shoes?",
           "options": [
-            "Money is widely accepted by all sellers, easy to carry, and can be divided into exact change.",
             "Money spoils quickly within two days like ripe tomatoes.",
-            "Money forces every buyer to bring a live cow to the shoe shop.",
+            "Money forces every buyer to bring a live goat or cow to the shoe shop.",
+            "Money is widely accepted, portable, and divides into exact change.",
             "Money removes the need for shopkeepers to count prices."
           ],
-          "correctAnswer": "Money is widely accepted by all sellers, easy to carry, and can be divided into exact change.",
+          "correctAnswer": "Money is widely accepted, portable, and divides into exact change.",
           "explanation": "Unlike bulky or perishable barter goods, money is portable, durable, divisible into exact change, and accepted everywhere.",
           "commonMisconception": "Thinking money is harder to carry or divide than bulky farm goods."
         },
@@ -1092,12 +1092,12 @@
           "outcomeCode": "G4-SOC-U7-LO1",
           "prompt": "How do county market fees and business taxes paid by traders benefit families living in that Kenyan county?",
           "options": [
-            "They provide county revenue used to build clean market stalls, repair feeder roads, and support local clinics and water services.",
-            "They are locked away forever so no school or clinic can ever use them.",
+            "They are locked away forever so no public school or clinic can use them.",
             "They allow traders to sell expired food without any inspection.",
-            "They stop farmers from bringing fresh vegetables to town markets."
+            "They stop farmers from bringing fresh vegetables to town markets.",
+            "They fund clean market stalls, feeder roads, clinics, and water."
           ],
-          "correctAnswer": "They provide county revenue used to build clean market stalls, repair feeder roads, and support local clinics and water services.",
+          "correctAnswer": "They fund clean market stalls, feeder roads, clinics, and water.",
           "explanation": "Taxes and market levies fund public infrastructure such as market sheds, garbage collection, roads, and health centres.",
           "commonMisconception": "Viewing market fees as useless payments rather than public revenue that funds county services."
         },
@@ -1109,12 +1109,12 @@
           "outcomeCode": "G4-SOC-U7-LO1",
           "prompt": "Brian has KES 400 saved from helping in his family's garden. He needs a geometry set (KES 150) and two exercise books (KES 40 each), and wants a KES 180 toy football. Using smart budgeting, what should Brian do?",
           "options": [
-            "Buy the needed geometry set and exercise books (KES 230) first, save the remaining KES 170, and wait until he saves KES 10 more for the toy.",
-            "Buy the toy football first and skip buying the geometry set needed for mathematics class.",
+            "Buy needed school items (KES 230) first and save KES 170 toward the toy.",
+            "Buy the toy football first and skip buying the geometry set needed in class.",
             "Borrow money from strangers at the bus stage to buy everything today.",
             "Spend all KES 400 on sweets and forget both school supplies and savings."
           ],
-          "correctAnswer": "Buy the needed geometry set and exercise books (KES 230) first, save the remaining KES 170, and wait until he saves KES 10 more for the toy.",
+          "correctAnswer": "Buy needed school items (KES 230) first and save KES 170 toward the toy.",
           "explanation": "Smart budgeting prioritizes essential needs (150 + 80 = KES 230) over wants and encourages saving toward goals without debt.",
           "commonMisconception": "Spending limited money on wants before covering essential school needs."
         },
@@ -1126,12 +1126,12 @@
           "outcomeCode": "G4-SOC-U7-LO1",
           "prompt": "At a busy supermarket, you notice two packets of juice: one is discounted because it expired last month, and the other is fresh with next year's expiry date. Meanwhile, the cashier accidentally charges you twice for bread. What should you do?",
           "options": [
-            "Choose only the fresh juice within its expiry date and politely show your receipt to the cashier so the duplicate bread charge is refunded.",
-            "Buy the expired juice anyway because it is cheap and ignore the overcharge on the receipt.",
+            "Buy the expired discounted juice and ignore the duplicate bread charge on your receipt.",
+            "Pick the fresh juice and politely show your receipt to fix the bread overcharge.",
             "Swap price stickers on the shelf so you pay less for the fresh juice.",
             "Argue angrily and walk out without paying for anything in your basket."
           ],
-          "correctAnswer": "Choose only the fresh juice within its expiry date and politely show your receipt to the cashier so the duplicate bread charge is refunded.",
+          "correctAnswer": "Pick the fresh juice and politely show your receipt to fix the bread overcharge.",
           "explanation": "Checking expiry dates protects health, verifying receipts guards your money, and polite communication upholds consumer rights and ethics.",
           "commonMisconception": "Buying expired discounted food or failing to check receipts for billing errors."
         }

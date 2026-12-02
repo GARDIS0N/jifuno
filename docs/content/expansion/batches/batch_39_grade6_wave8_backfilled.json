@@ -93,8 +93,8 @@
           "outcomeCode": "G6-MATH-U8-LO1",
           "prompt": "An airport display at Moi International Airport shows a flight arriving at 19:45. What is this time in the 12-hour clock system?",
           "options": [
-            "7:45 p.m.",
             "9:45 p.m.",
+            "7:45 p.m.",
             "7:45 a.m.",
             "5:45 p.m."
           ],
@@ -172,9 +172,9 @@
           "outcomeCode": "G6-MATH-U8-LO2",
           "prompt": "An express train travels at a steady speed of 90 km/h across a 360 km stretch of track. How long does the journey take?",
           "options": [
-            "4 hours",
             "3 hours",
             "5 hours",
+            "4 hours",
             "6 hours"
           ],
           "correctAnswer": "4 hours",
@@ -189,10 +189,10 @@
           "outcomeCode": "G6-MATH-U8-LO1",
           "prompt": "A science field-trip bus leaves Kisii at 09:45 in the morning and travels for 3 hours and 30 minutes to reach its destination. At what 24-hour clock time does the bus arrive?",
           "options": [
-            "13:15",
             "12:75",
             "12:15",
-            "14:15"
+            "14:15",
+            "13:15"
           ],
           "correctAnswer": "13:15",
           "explanation": "Add 3 hours to 09:45 to reach 12:45, then add 30 minutes: 45 + 30 = 75 minutes = 1 hour 15 minutes, giving 13:15.",
@@ -206,8 +206,8 @@
           "outcomeCode": "G6-MATH-U8-LO2",
           "prompt": "A delivery truck travels 140 km in 2 hours during the morning and then 160 km in 3 hours during the afternoon. What is the truck's average speed for the whole trip?",
           "options": [
-            "60 km/h",
             "61.7 km/h",
+            "60 km/h",
             "50 km/h",
             "70 km/h"
           ],
@@ -223,9 +223,9 @@
           "outcomeCode": "G6-MATH-U8-LO3",
           "prompt": "Wanjiku studies a distance-time travel graph of a coach journey from Nairobi to Meru. Between 11:00 and 12:00, the plotted line stays completely flat and horizontal at the 180 km mark. What does this flat section represent?",
           "options": [
-            "The vehicle stopped to rest",
             "The coach accelerated rapidly downhill",
             "The coach turned around and drove back to Nairobi",
+            "The vehicle stopped to rest",
             "The coach maintained a constant speed of 180 km/h"
           ],
           "correctAnswer": "The vehicle stopped to rest",
@@ -302,12 +302,12 @@
           "outcomeCode": "G6-ENG-U7-LO1",
           "prompt": "What does 'value addition' mean in modern Kenyan agro-processing?",
           "options": [
-            "Processing raw farm harvests into higher-value products such as dried fruit, avocado oil, or packaged tea",
             "Selling raw crops unwashed straight from the soil at the lowest possible price",
             "Leaving ripe horticultural produce in the open sun until it spoils",
-            "Doubling the amount of chemical fertiliser applied after harvesting"
+            "Doubling the amount of chemical fertiliser applied after harvesting",
+            "Processing raw harvests into higher-value goods like dried fruit or tea"
           ],
-          "correctAnswer": "Processing raw farm harvests into higher-value products such as dried fruit, avocado oil, or packaged tea",
+          "correctAnswer": "Processing raw harvests into higher-value goods like dried fruit or tea",
           "explanation": "Value addition transforms raw agricultural produce through cleaning, grading, drying, or packaging so farmers earn higher returns and extend shelf life.",
           "commonMisconception": "Thinking value addition simply means raising market prices without processing or improving the product."
         },
@@ -334,14 +334,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-ENG-U7-LO1",
-          "prompt": "True or False: Drip irrigation conserves water by delivering droplets slowly directly to plant root zones rather than flooding entire fields.",
+          "prompt": "True or False: Flood irrigation conserves more water than drip irrigation because water spreads quickly over bare furrows in the midday sun.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Drip irrigation reduces evaporation and runoff by targeting plant roots efficiently.",
-          "commonMisconception": "Thinking drip irrigation wastes more water than open furrow flooding."
+          "correctAnswer": "False",
+          "explanation": "False. Open furrow flooding loses much water to evaporation and runoff, whereas drip irrigation delivers droplets slowly right to plant roots.",
+          "commonMisconception": "Thinking flooding whole fields wastes less water than targeted drip irrigation."
         },
         {
           "id": "exp-g6-eng-u7-q4",
@@ -398,9 +398,9 @@
           "outcomeCode": "G6-ENG-U7-LO2",
           "prompt": "Transform this Active Voice sentence accurately into Passive Voice: 'The Kericho factory processes fresh tea leaves every afternoon.'",
           "options": [
-            "Fresh tea leaves are processed by the Kericho factory every afternoon.",
             "Fresh tea leaves is processed by the Kericho factory every afternoon.",
             "Fresh tea leaves were processing by the Kericho factory every afternoon.",
+            "Fresh tea leaves are processed by the Kericho factory every afternoon.",
             "The Kericho factory is processed by fresh tea leaves every afternoon."
           ],
           "correctAnswer": "Fresh tea leaves are processed by the Kericho factory every afternoon.",
@@ -415,12 +415,12 @@
           "outcomeCode": "G6-ENG-U7-LO2",
           "prompt": "Why do quality-assurance manuals in horticultural packhouses often use Passive Voice sentences without an agent phrase, such as 'Avocados are cooled to 5 °C before loading'?",
           "options": [
-            "Because the required cooling procedure matters more to the reader than naming which individual worker turned on the chiller.",
             "Because English grammar forbids ever mentioning workers inside agricultural factories.",
             "Because passive sentences have no verbs and require zero punctuation.",
-            "Because removing the agent phrase changes the tense from present to past."
+            "Because removing the agent phrase changes the tense from present to past.",
+            "Because the cooling action matters more than naming which worker did it."
           ],
-          "correctAnswer": "Because the required cooling procedure matters more to the reader than naming which individual worker turned on the chiller.",
+          "correctAnswer": "Because the cooling action matters more than naming which worker did it.",
           "explanation": "Technical and procedural manuals omit unnecessary 'by' agent phrases so readers stay focused on exact process standards.",
           "commonMisconception": "Believing every passive sentence must always end with 'by someone'."
         },
@@ -449,12 +449,12 @@
           "outcomeCode": "G6-ENG-U7-LO1",
           "prompt": "A Murang'a agribusiness club is drafting an export readiness log for Hass avocados destined for Europe. Which log entry combines accurate horticultural practice with grammatical Passive Voice?",
           "options": [
-            "Mature Hass avocados are harvested with short stems, washed in sanitised water, and stored in refrigerated crates before transport to JKIA.",
             "Unripe Hass avocados is throwed in muddy sacks and left under direct midday sun until the export plane arrives.",
+            "Mature avocados are harvested with short stems, washed cleanly, and chilled in crates.",
             "Mature Hass avocados are harvesting by farmers and putted inside airtight plastic drums with boiling water.",
             "Hass avocados will shipped yesterday after workers was grading them in the open dust."
           ],
-          "correctAnswer": "Mature Hass avocados are harvested with short stems, washed in sanitised water, and stored in refrigerated crates before transport to JKIA.",
+          "correctAnswer": "Mature avocados are harvested with short stems, washed cleanly, and chilled in crates.",
           "explanation": "This log entry uses correct cold-chain horticultural handling (short stems, sanitised washing, refrigeration) and consistent Present Simple Passive verbs ('are harvested', 'washed', 'stored').",
           "commonMisconception": "Using irregular past participles incorrectly ('throwed', 'putted') or violating cold-chain hygiene."
         }
@@ -526,10 +526,10 @@
           "outcomeCode": "G6-KISW-U7-LO1",
           "prompt": "Ni mbinu ipi ya kilimo ambapo mkulima hupanda mazao mawili au zaidi (kama mahindi na maharagwe) katika shamba lilelile kwa wakati mmoja?",
           "options": [
-            "Kilimo cha mseto",
             "Kilimo cha kukata miti yote",
             "Ufugaji wa kuhamahama pekee",
-            "Uvuvi wa bahari kuu"
+            "Uvuvi wa bahari kuu",
+            "Kilimo cha mseto"
           ],
           "correctAnswer": "Kilimo cha mseto",
           "explanation": "Kilimo cha mseto ni upandaji wa mazao mchanganyiko shambani pamoja ili kuongeza rutuba ya udongo (k.m. maharagwe kuongeza naitrojeni) na kupata mavuno mbalimbali.",
@@ -622,8 +622,8 @@
           "outcomeCode": "G6-KISW-U7-LO2",
           "prompt": "Chagua sentensi iliyotumia jozi ya vitate 'toa' na 'doa' kwa usahihi wa maana.",
           "options": [
-            "Mfugaji alitoa maziwa meupe yasiyo na doa lolote kwenye chombo chake safi.",
             "Mfugaji alidoa maziwa meupe yasiyo na toa lolote kwenye chombo chake safi.",
+            "Mfugaji alitoa maziwa meupe yasiyo na doa lolote kwenye chombo chake safi.",
             "Mfugaji alitoa shati lenye toa jeupe kisha akadoa maziwa sokoni.",
             "Doa la ng'ombe lilimsaidia mkulima kutoa uwanja wa michezo."
           ],
@@ -639,12 +639,12 @@
           "outcomeCode": "G6-KISW-U7-LO1",
           "prompt": "Kwa nini wakulima wa kilimo biashara katika maeneo yenye mvua chache wanapendelea umwagiliaji wa matone (drip irrigation) kuliko kumwaga maji kwa mifereji mikubwa?",
           "options": [
-            "Hupunguza upotevu wa maji kwa kupeleka matone moja kwa moja kwenye mizizi ya mimea na kupunguza uotaji wa magugu.",
             "Huoshwa udongo wote wenye rutuba hadi mtoni na kuongeza gharama za umeme bila sababu.",
             "Hulowesha barabara za kijiji ili magari ya mazao yashindwe kupita.",
+            "Hupeleka maji moja kwa moja mizizini na kupunguza upotevu na magugu.",
             "Hufanya mimea ya parachichi izae mawe badala ya matunda."
           ],
-          "correctAnswer": "Hupunguza upotevu wa maji kwa kupeleka matone moja kwa moja kwenye mizizi ya mimea na kupunguza uotaji wa magugu.",
+          "correctAnswer": "Hupeleka maji moja kwa moja mizizini na kupunguza upotevu na magugu.",
           "explanation": "Umwagiliaji wa matone huokoa maji mengi kwa kudhibiti mvukizo na kuelekeza unyevunyevu kwenye shina la mmea pekee.",
           "commonMisconception": "Kudhani mifereji ya wazi hutumia maji kidogo kuliko mipira ya matone."
         },
@@ -673,12 +673,12 @@
           "outcomeCode": "G6-KISW-U7-LO1",
           "prompt": "Juma anaanza mradi wa ufugaji wa ng'ombe wa maziwa huko Limuru ili auze maziwa kwa ushirika. Ni mpango upi unaoonyesha misingi bora ya ufugaji wa kibiashara na matumizi sahihi ya kinyume?",
           "options": [
-            "Kujenga banda safi badala ya kuchafua mazingira, kuwalisha ng'ombe lishe bora na maji safi, na kuuza maziwa mengi ili kupata faida badala ya hasara.",
             "Kuwafungia ng'ombe kwenye tope bila maji na kununua dawa zilizopitwa na wakati ili kupata hasara kubwa.",
+            "Kujenga banda safi badala ya chafu, kuwapa lishe bora, na kuuza maziwa kupata faida badala ya hasara.",
             "Kuacha kuchanja mifugo dhidi ya magonjwa na kumwaga maziwa yote chini bila kuuza sokoni.",
             "Kuwapa ng'ombe plastiki badala ya nyasi mbichi ili wapunguze uzalishaji wa maziwa."
           ],
-          "correctAnswer": "Kujenga banda safi badala ya kuchafua mazingira, kuwalisha ng'ombe lishe bora na maji safi, na kuuza maziwa mengi ili kupata faida badala ya hasara.",
+          "correctAnswer": "Kujenga banda safi badala ya chafu, kuwapa lishe bora, na kuuza maziwa kupata faida badala ya hasara.",
           "explanation": "Usafi wa banda, lishe bora, maji safi, na usimamizi wa biashara huongeza maziwa na kuleta faida, huku jozi 'safi/chafua' na 'faida/hasara' zikionyesha vinyume sahihi.",
           "commonMisconception": "Kudhani ufugaji bora unategemea wingi wa ng'ombe tu bila usafi, chanjo, au lishe bora."
         }
@@ -750,12 +750,12 @@
           "outcomeCode": "G6-SCI-U8-LO1",
           "prompt": "Which power station site in Nakuru County uses underground volcanic steam to generate a major share of Kenya's electricity?",
           "options": [
-            "Olkaria Geothermal Power Station",
-            "Masinga Hydroelectric Dam",
-            "Lamu Coal Terminal",
-            "Mombasa Tidal Barrage"
+            "Masinga Hydroelectric Station",
+            "Lamu Coal Power Terminal",
+            "Olkaria Geothermal Station",
+            "Mombasa Ocean Tidal Barrage"
           ],
-          "correctAnswer": "Olkaria Geothermal Power Station",
+          "correctAnswer": "Olkaria Geothermal Station",
           "explanation": "Olkaria in the Rift Valley harnesses natural geothermal steam from deep underground rocks to spin turbines and generate clean electricity.",
           "commonMisconception": "Confusing Olkaria geothermal steam plants with Tana River hydroelectric dams such as Masinga."
         },
@@ -767,10 +767,10 @@
           "outcomeCode": "G6-SCI-U8-LO3",
           "prompt": "Which group contains ONLY materials that act as electrical insulators?",
           "options": [
-            "Plastic ruler, rubber band, dry wood",
             "Copper wire, rubber band, iron nail",
             "Aluminium foil, steel spoon, brass key",
-            "Pencil graphite rod, glass marble, copper coin"
+            "Pencil graphite rod, glass marble, copper coin",
+            "Plastic ruler, rubber band, dry wood"
           ],
           "correctAnswer": "Plastic ruler, rubber band, dry wood",
           "explanation": "Plastic, rubber, and dry wood do not allow electric current to pass through easily, making them insulators.",
@@ -846,12 +846,12 @@
           "outcomeCode": "G6-SCI-U8-LO4",
           "prompt": "In a classroom demonstration, three identical bulbs are wired in a single continuous series loop to a battery. What happens if the middle bulb burns out?",
           "options": [
-            "All three bulbs go out immediately because the single current path is broken.",
+            "All three bulbs go out because the single path breaks.",
             "Only the middle bulb goes out while the other two glow twice as brightly.",
             "The battery explodes instantly because current speeds up.",
             "The first bulb stays lit while the third bulb flashes red."
           ],
-          "correctAnswer": "All three bulbs go out immediately because the single current path is broken.",
+          "correctAnswer": "All three bulbs go out because the single path breaks.",
           "explanation": "In a series circuit, every bulb shares one single pathway; a blown filament opens the loop and stops current everywhere.",
           "commonMisconception": "Thinking bulbs in series behave independently like parallel household lamps."
         },
@@ -863,12 +863,12 @@
           "outcomeCode": "G6-SCI-U8-LO4",
           "prompt": "Why do electricians wire bedroom, kitchen, and classroom lights in parallel rather than in series?",
           "options": [
-            "Each lamp receives full voltage on its own branch, glows brightly, and continues working even if another lamp is switched off or blows.",
             "Parallel wiring stops all electric current from reaching any light switch.",
+            "Each lamp gets full voltage on its own branch and stays lit if one blows.",
             "Parallel wiring forces every lamp in the building to turn on and off simultaneously.",
             "Series wiring makes bulbs brighter than parallel wiring using the same battery."
           ],
-          "correctAnswer": "Each lamp receives full voltage on its own branch, glows brightly, and continues working even if another lamp is switched off or blows.",
+          "correctAnswer": "Each lamp gets full voltage on its own branch and stays lit if one blows.",
           "explanation": "Parallel branches operate independently and receive the full supply voltage, keeping rooms bright and functional if one bulb fails.",
           "commonMisconception": "Assuming series wiring keeps other bulbs working when one bulb is switched off."
         },
@@ -880,12 +880,12 @@
           "outcomeCode": "G6-SCI-U8-LO3",
           "prompt": "An electrician strips back plastic insulation to twist two copper wires together, then wraps the bare joint tightly with black insulating tape. Why are both materials essential?",
           "options": [
-            "Copper conducts electricity efficiently along the wire, while the plastic and insulating tape prevent short circuits and electric shock.",
             "Copper blocks current from escaping, while plastic carries electric power between rooms.",
             "Black tape increases the voltage of the wire so bulbs shine twice as brightly.",
+            "Copper conducts current, while plastic and tape prevent shocks and shorts.",
             "Both copper and plastic are insulators that keep the wire completely cool."
           ],
-          "correctAnswer": "Copper conducts electricity efficiently along the wire, while the plastic and insulating tape prevent short circuits and electric shock.",
+          "correctAnswer": "Copper conducts current, while plastic and tape prevent shocks and shorts.",
           "explanation": "Copper serves as the internal conductor, whereas outer plastic and PVC tape insulate live wires from touching people or other conductors.",
           "commonMisconception": "Thinking the outer plastic sheath carries electric current."
         },
@@ -897,12 +897,12 @@
           "outcomeCode": "G6-SCI-U8-LO5",
           "prompt": "After washing dishes at home, Kevin notices that the electric kettle cord has cracked insulation exposing bare copper wires, and an extension socket is overloaded with four heavy appliances. What is the safest action?",
           "options": [
-            "Dry his hands thoroughly, switch off the wall socket without touching exposed metal, unplug the overloaded appliances, and ask an adult or qualified electrician to replace the damaged kettle cord.",
             "Dry the bare copper wire with a damp cloth and plug the kettle into the overloaded extension anyway.",
             "Touch the metal kettle plug with wet hands to test whether electricity is still flowing.",
-            "Wrap ordinary tissue paper around the exposed copper wire and turn on all four appliances."
+            "Wrap ordinary tissue paper around the exposed copper wire and turn on all four appliances.",
+            "Dry hands, switch off the socket safely, unplug extra loads, and seek an electrician."
           ],
-          "correctAnswer": "Dry his hands thoroughly, switch off the wall socket without touching exposed metal, unplug the overloaded appliances, and ask an adult or qualified electrician to replace the damaged kettle cord.",
+          "correctAnswer": "Dry hands, switch off the socket safely, unplug extra loads, and seek an electrician.",
           "explanation": "Drying hands prevents water-conducted shock, cutting power stops electrocution risk, removing excess load prevents overheating fires, and a qualified electrician repairs damaged cords safely.",
           "commonMisconception": "Handling switches with wet hands or using damaged cords with makeshift paper wrapping."
         }
@@ -991,8 +991,8 @@
           "outcomeCode": "G6-SOC-U7-LO1",
           "prompt": "Which highland cash crop grown in cool areas of Nakuru and Nyandarua is processed to make natural, eco-friendly insecticides?",
           "options": [
-            "Pyrethrum",
             "Sugarcane",
+            "Pyrethrum",
             "Sisal",
             "Cotton"
           ],
@@ -1006,14 +1006,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SOC-U7-LO2",
-          "prompt": "True or False: Commercial dairy farming in Kenya is concentrated mostly in cool, wet highland counties where green fodder and water are plentiful for exotic breeds like Friesian and Ayrshire.",
+          "prompt": "True or False: Commercial dairy farming of exotic Friesian and Ayrshire breeds in Kenya is concentrated mostly in hot, arid lowland counties.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Cool highland temperatures, fertile soils for napier grass, and lower tick-borne disease pressure make counties like Kiambu, Nyandarua, and Uasin Gishu ideal for dairy cattle.",
-          "commonMisconception": "Thinking high-yielding exotic dairy cows thrive best in scorching arid lowlands without zero-grazing shade or fodder."
+          "correctAnswer": "False",
+          "explanation": "False. Exotic breeds like Friesian and Ayrshire thrive in cool, wet highland counties such as Kiambu, Nyandarua, and Uasin Gishu where green fodder and water are plentiful.",
+          "commonMisconception": "Thinking high-yielding exotic dairy cows thrive best in scorching arid lowlands without shade or green fodder."
         },
         {
           "id": "exp-g6-soc-u7-q4",
@@ -1070,12 +1070,12 @@
           "outcomeCode": "G6-SOC-U7-LO3",
           "prompt": "Smallholder farmers in a Rift Valley county complain that middlemen buy their raw maize at very low prices right after harvest, and prolonged dry spells reduce yields. Which combined intervention best solves both problems?",
           "options": [
-            "Forming a marketing cooperative with shared dry grain silos and expanding small-scale irrigation plus drought-tolerant seed varieties.",
             "Destroying all local storage granaries so crops must be sold wet on harvest day.",
             "Banning farmers from ever talking to agricultural extension officers.",
+            "Forming cooperatives with grain silos, irrigation, and drought-tolerant seeds.",
             "Cutting down all windbreak trees around farms to increase soil evaporation."
           ],
-          "correctAnswer": "Forming a marketing cooperative with shared dry grain silos and expanding small-scale irrigation plus drought-tolerant seed varieties.",
+          "correctAnswer": "Forming cooperatives with grain silos, irrigation, and drought-tolerant seeds.",
           "explanation": "Cooperatives with safe storage let farmers wait for fair prices instead of selling cheaply to middlemen, while irrigation and drought-tolerant seeds protect yields during dry spells.",
           "commonMisconception": "Assuming farmers can fix low harvest prices by selling earlier without storage or collective bargaining."
         },
@@ -1087,12 +1087,12 @@
           "outcomeCode": "G6-SOC-U7-LO3",
           "prompt": "Why do fluctuating international commodity prices pose a serious risk to Eastern African countries that depend heavily on exporting raw unprocessed tea and coffee?",
           "options": [
-            "When global market prices fall, national export earnings and farmer incomes drop sharply unless countries diversify crops and process value-added goods locally.",
             "Falling global prices automatically double the rainfall on Kenyan tea estates.",
             "Raw unprocessed tea always earns more money than packaged branded tea in supermarkets.",
-            "International price changes only affect gold mines and never touch agricultural exports."
+            "International price changes only affect gold mines and never touch agricultural exports.",
+            "Price drops cut farmer incomes unless countries diversify and add value."
           ],
-          "correctAnswer": "When global market prices fall, national export earnings and farmer incomes drop sharply unless countries diversify crops and process value-added goods locally.",
+          "correctAnswer": "Price drops cut farmer incomes unless countries diversify and add value.",
           "explanation": "Over-reliance on raw commodity exports leaves economies vulnerable to world price swings; local roasting, blending, packaging, and diversification stabilise earnings.",
           "commonMisconception": "Believing global prices for raw agricultural exports remain fixed every year."
         },
@@ -1104,12 +1104,12 @@
           "outcomeCode": "G6-SOC-U7-LO2",
           "prompt": "Pastoralists in an arid northern county face shrinking dry-season grazing and frequent livestock losses from East Coast fever and drought. Which package of government support is most sustainable?",
           "options": [
-            "Drilling solar-powered boreholes along grazing corridors, running regular veterinary vaccination dips, promoting hay conservation, and linking herders to meat off-take markets before severe drought hits.",
+            "Solar boreholes, veterinary dips, hay storage, and timely livestock off-take markets.",
             "Forcing all camel and goat herders to plant water-intensive sugarcane in the desert without irrigation.",
             "Closing every veterinary clinic and blocking access to dry-season water pans.",
             "Confiscating all indigenous hardy breeds and replacing them with unshaded Friesian dairy cows."
           ],
-          "correctAnswer": "Drilling solar-powered boreholes along grazing corridors, running regular veterinary vaccination dips, promoting hay conservation, and linking herders to meat off-take markets before severe drought hits.",
+          "correctAnswer": "Solar boreholes, veterinary dips, hay storage, and timely livestock off-take markets.",
           "explanation": "Sustainable ASAL policy strengthens water access, disease control, fodder reserves, and timely market off-take rather than imposing crops or breeds unsuited to dry climates.",
           "commonMisconception": "Assuming arid rangelands should copy wet-highland sugarcane or exotic dairy farming without water infrastructure."
         },
@@ -1121,12 +1121,12 @@
           "outcomeCode": "G6-SOC-U7-LO3",
           "prompt": "A county agricultural taskforce in western Kenya is advising sugarcane and dairy farmers who are losing money to high fertiliser costs and milk spoilage on poor feeder roads. Which action plan addresses all three bottlenecks effectively?",
           "options": [
-            "Supply subsidised fertilisers through farmer cooperatives, install solar-powered milk cooling tanks at collection centres, and upgrade rural feeder roads to factories and towns.",
             "Ask dairy farmers to leave raw milk unchilled by the roadside for two days until lorries arrive.",
+            "Cooperative fertilisers, solar milk coolers, and upgraded rural feeder roads.",
             "Stop supporting cooperatives and double import taxes on farm tools.",
             "Instruct farmers to abandon both livestock and crops completely."
           ],
-          "correctAnswer": "Supply subsidised fertilisers through farmer cooperatives, install solar-powered milk cooling tanks at collection centres, and upgrade rural feeder roads to factories and towns.",
+          "correctAnswer": "Cooperative fertilisers, solar milk coolers, and upgraded rural feeder roads.",
           "explanation": "Subsidised inputs cut production costs, solar chillers prevent milk spoilage before transport, and better feeder roads connect farms reliably to markets and factories.",
           "commonMisconception": "Trying to solve agricultural losses by focusing only on planting while ignoring cold-chain storage and transport infrastructure."
         }

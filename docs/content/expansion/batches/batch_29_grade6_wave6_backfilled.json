@@ -92,8 +92,8 @@
           "outcomeCode": "G6-MATH-U6-LO1",
           "prompt": "Find the area of a parallelogram with a base of 15 cm and a perpendicular height of 8 cm.",
           "options": [
-            "120 cm²",
             "60 cm²",
+            "120 cm²",
             "46 cm²",
             "240 cm²"
           ],
@@ -171,9 +171,9 @@
           "outcomeCode": "G6-MATH-U6-LO2",
           "prompt": "A circular fishpond at a school farm in Murang'a has a radius of 14 m. Taking π = 22/7, what is the surface area of the pond?",
           "options": [
-            "616 m²",
-            "88 m²",
             "308 m²",
+            "88 m²",
+            "616 m²",
             "154 m²"
           ],
           "correctAnswer": "616 m²",
@@ -188,10 +188,10 @@
           "outcomeCode": "G6-MATH-U6-LO3",
           "prompt": "A rectangular courtyard measures 20 m by 14 m. Inside it, a triangular corner of base 10 m and height 8 m is paved with stone, and the remaining area is grass. What is the area of the grass?",
           "options": [
-            "240 m²",
+            "320 m²",
             "200 m²",
             "280 m²",
-            "320 m²"
+            "240 m²"
           ],
           "correctAnswer": "240 m²",
           "explanation": "Rectangle area = 20 × 14 = 280 m². Triangle area = 1/2 × 10 × 8 = 40 m². Grass area = 280 - 40 = 240 m².",
@@ -222,8 +222,8 @@
           "outcomeCode": "G6-MATH-U6-LO3",
           "prompt": "A community park in Kisumu has a semicircular flower lawn with a radius of 14 m. Taking π = 22/7, what area of turf grass is needed to cover the entire semicircle?",
           "options": [
-            "308 m²",
             "616 m²",
+            "308 m²",
             "154 m²",
             "44 m²"
           ],
@@ -301,9 +301,9 @@
           "outcomeCode": "G6-ENG-U5-LO1",
           "prompt": "Which financial term describes a written plan showing expected income and planned spending over a period of time?",
           "options": [
-            "Budget",
-            "Discount",
             "Debt",
+            "Discount",
+            "Budget",
             "Commission"
           ],
           "correctAnswer": "Budget",
@@ -318,10 +318,10 @@
           "outcomeCode": "G6-ENG-U5-LO2",
           "prompt": "Choose the grammatically correct sentence expressing contrast.",
           "options": [
-            "Despite the high demand for maize, the farmer charged a fair price.",
+            "In spite the high demand for maize, the farmer charged a fair price.",
             "Despite of the high demand for maize, the farmer charged a fair price.",
             "Although the high demand for maize, the farmer charged a fair price.",
-            "In spite the high demand for maize, the farmer charged a fair price."
+            "Despite the high demand for maize, the farmer charged a fair price."
           ],
           "correctAnswer": "Despite the high demand for maize, the farmer charged a fair price.",
           "explanation": "'Despite' is used directly before a noun phrase without 'of', whereas 'in spite of' requires 'of' and 'although' requires a full clause.",
@@ -333,14 +333,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-ENG-U5-LO2",
-          "prompt": "True or False: The conjunction 'although' should always be followed by a clause containing a subject and a verb.",
+          "prompt": "True or False: The preposition phrase 'in spite of' should always be followed by a full subject-and-verb clause, just like 'although'.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. 'Although' is a subordinating conjunction that introduces a full clause, e.g., 'Although the shop was busy, the cashier gave a receipt.'",
-          "commonMisconception": "Using 'although' directly before a short noun phrase like 'although the rain'."
+          "correctAnswer": "False",
+          "explanation": "False. 'In spite of' and 'despite' are followed by a noun phrase or '-ing' phrase (e.g., 'in spite of the rain'), whereas 'although' takes a full subject-and-verb clause.",
+          "commonMisconception": "Using 'in spite of' or 'despite' before a full subject-verb clause as if they worked like 'although'."
         },
         {
           "id": "exp-g6-eng-u5-q4",
@@ -397,12 +397,12 @@
           "outcomeCode": "G6-ENG-U5-LO1",
           "prompt": "A buyer wants to negotiate a better price on five school bags in Gikomba without offending the seller. Which opening line shows the best commercial etiquette?",
           "options": [
-            "'Your bags are well made; if I buy all five, could you kindly offer a small discount?'",
+            "'Your bags look sturdy; if I buy five, could you offer a fair discount?'",
             "'These bags are far too expensive; drop the price right now or I walk away.'",
             "'Only foolish shoppers pay the price written on your stall sign.'",
             "'Give me five bags for half price immediately because I am in a hurry.'"
           ],
-          "correctAnswer": "'Your bags are well made; if I buy all five, could you kindly offer a small discount?'",
+          "correctAnswer": "'Your bags look sturdy; if I buy five, could you offer a fair discount?'",
           "explanation": "Polite negotiation respects the trader's work, states the bulk quantity, and makes a courteous request using 'could you kindly'.",
           "commonMisconception": "Thinking effective bargaining requires harsh criticism or rude demands."
         },
@@ -414,12 +414,12 @@
           "outcomeCode": "G6-ENG-U5-LO2",
           "prompt": "Which sentence combines both a contrast conjunction ('whereas') and accurate financial literacy vocabulary?",
           "options": [
-            "A needs-first budget builds steady savings, whereas impulse buying quickly drains your wallet.",
             "A needs-first budget builds steady savings, whereas impulse buying means you spend wisely.",
+            "A needs-first budget builds savings, whereas impulse buying drains your wallet.",
             "Despite a needs-first budget builds steady savings, impulse buying drains your wallet.",
             "Whereas you save regularly, in spite of you will earn zero profit from your business."
           ],
-          "correctAnswer": "A needs-first budget builds steady savings, whereas impulse buying quickly drains your wallet.",
+          "correctAnswer": "A needs-first budget builds savings, whereas impulse buying drains your wallet.",
           "explanation": "'Whereas' accurately contrasts disciplined budgeting (building savings) with impulse buying (draining money).",
           "commonMisconception": "Using 'despite' before a full clause or failing to pair 'whereas' with two genuinely contrasting ideas."
         },
@@ -431,9 +431,9 @@
           "outcomeCode": "G6-ENG-U5-LO2",
           "prompt": "Repair this ungrammatical sentence from a business report: 'In spite of the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.'",
           "options": [
-            "Although the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
-            "Despite the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
             "In spite of the trader received a fake SMS, whereas she checked her M-Pesa balance.",
+            "Despite of the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
+            "Although the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
             "Provided that the trader received a fake SMS, she checked her M-Pesa balance."
           ],
           "correctAnswer": "Although the trader received a fake SMS, she checked her M-Pesa balance before handing over the goods.",
@@ -448,12 +448,12 @@
           "outcomeCode": "G6-ENG-U5-LO1",
           "prompt": "Otieno receives a phone call from someone claiming to be from a mobile money office, asking him to read out a six-digit verification code and his PIN to claim a cash prize. What should Otieno do?",
           "options": [
-            "End the call immediately, never share his PIN or code, and report the number to the official customer care line.",
+            "Read out his national ID number and PIN so the caller can confirm he owns the SIM card.",
             "Share the PIN quickly so that the prize money can be deposited into his savings account.",
             "Send half of his account balance to the caller first to unlock the full reward.",
-            "Read out his national ID number and PIN so the caller can confirm he owns the SIM card."
+            "Hang up at once, never share his PIN or code, and report to customer care."
           ],
-          "correctAnswer": "End the call immediately, never share his PIN or code, and report the number to the official customer care line.",
+          "correctAnswer": "Hang up at once, never share his PIN or code, and report to customer care.",
           "explanation": "Legitimate mobile money providers never ask customers for their PIN or one-time verification codes over the phone; such calls are social-engineering scams.",
           "commonMisconception": "Believing that sharing a PIN or verification code is necessary to receive money."
         }
@@ -527,12 +527,12 @@
           "outcomeCode": "G6-KISW-U5-LO1",
           "prompt": "Katika biashara na usimamizi wa fedha, neno 'bajeti' lina maana gani?",
           "options": [
-            "Mpango wa mapato na matumizi ya fedha kwa kipindi fulani",
             "Kiasi cha pesa kinachopotea bidhaa zinapoharibika",
+            "Mpango wa mapato na matumizi kwa muda fulani",
             "Ujumbe wa simu unaoomba nambari ya siri ya mteja",
             "Bei ya juu kupita kiasi inayotozwa sokoni"
           ],
-          "correctAnswer": "Mpango wa mapato na matumizi ya fedha kwa kipindi fulani",
+          "correctAnswer": "Mpango wa mapato na matumizi kwa muda fulani",
           "explanation": "Bajeti ni orodha iliyopangwa inayoonyesha pesa zinazoingia (mapato) na jinsi zitakavyotumika au kuwekwa akiba.",
           "commonMisconception": "Kudhani bajeti ni hasara au pesa taslimu zilizoko mfukoni pekee."
         },
@@ -544,12 +544,12 @@
           "outcomeCode": "G6-KISW-U5-LO2",
           "prompt": "Sentensi ipi iko katika hali ya masharti yasiyowezekana tena (-ngali-)?",
           "options": [
-            "Amina angaliweka akiba mwaka jana, angalinunua baiskeli ya shule.",
-            "Amina akiweka akiba mwezi huu, atanunua baiskeli ya shule.",
             "Amina angeweka akiba leo, angenunua baiskeli ya shule.",
+            "Amina akiweka akiba mwezi huu, atanunua baiskeli ya shule.",
+            "Amina angaliweka akiba jana, angalinunua baiskeli mpya.",
             "Amina aliweka akiba benki na akanunua baiskeli ya shule."
           ],
-          "correctAnswer": "Amina angaliweka akiba mwaka jana, angalinunua baiskeli ya shule.",
+          "correctAnswer": "Amina angaliweka akiba jana, angalinunua baiskeli mpya.",
           "explanation": "Kiambishi '-ngali-' katika 'angaliweka' na 'angalinunua' huonyesha jambo la wakati uliopita ambalo halikutokea na haliwezi kubadilishwa tena.",
           "commonMisconception": "Kuchanganya '-ngali-' (jambo lililopita) na '-nge-' (uwezekano wa sasa au ujao)."
         },
@@ -623,12 +623,12 @@
           "outcomeCode": "G6-KISW-U5-LO1",
           "prompt": "Wakati wa upatano wa bei katika soko la Kariokor, ni kauli ipi inayoonyesha adabu ya kibiashara kwa muuzaji?",
           "options": [
-            "'Samahani mama, viatu hivi ni vizuri sana; ninaweza kuvipata kwa shilingi mia tisa?'",
+            "'Usinipotezee muda wangu, lete risiti bila mazungumzo.'",
             "'Viatu vyako ni vibaya mno, nipunguzie bei au nivitupe chini.'",
             "'Hujui kupanga bei sokoni; nipe kwa pesa ninayotaka mimi.'",
-            "'Usinipotezee muda wangu, lete risiti bila mazungumzo.'"
+            "'Samahani, viatu hivi ni bora; naweza kuvipata kwa mia tisa?'"
           ],
-          "correctAnswer": "'Samahani mama, viatu hivi ni vizuri sana; ninaweza kuvipata kwa shilingi mia tisa?'",
+          "correctAnswer": "'Samahani, viatu hivi ni bora; naweza kuvipata kwa mia tisa?'",
           "explanation": "Lugha ya adabu hutumia maneno ya heshima kama 'samahani', huthamini bidhaa ya muuzaji, na hupendekeza bei kwa upole.",
           "commonMisconception": "Kudhani kupatana bei sokoni ni kukosoa ubora wa bidhaa za muuzaji kwa dharau."
         },
@@ -657,8 +657,8 @@
           "outcomeCode": "G6-KISW-U5-LO2",
           "prompt": "Rekebisha kosa la kisarufi katika sentensi hii: 'Kama wakulima wangeuza mahindi kwa ushirika, watapata faida kubwa.'",
           "options": [
-            "Kama wakulima wangeuza mahindi kwa ushirika, wangepata faida kubwa.",
             "Kama wakulima wangeuza mahindi kwa ushirika, walipata faida kubwa.",
+            "Kama wakulima wangeuza mahindi kwa ushirika, wangepata faida kubwa.",
             "Kama wakulima wangeuza mahindi kwa ushirika, wamepata faida kubwa.",
             "Kama wakulima wangaliuza mahindi kwa ushirika, watapata faida kubwa."
           ],
@@ -674,12 +674,12 @@
           "outcomeCode": "G6-KISW-U5-LO1",
           "prompt": "Juma anatuma pesa za vitabu kwa duka kupitia M-Pesa, lakini ghafla anagundua nambari ya Till ina herufi tofauti na jina la duka baada ya kubofya 'Tuma'. Ni hatua ipi ya busara ya kifedha anayopaswa kuchukua?",
           "options": [
-            "Kukataa kuweka nambari yake ya siri (PIN) au kuwasiliana na huduma kwa wateja mara moja ili kuzuia au kurejesha muamala.",
-            "Kumpa mtu asiyejulikana nambari yake ya siri ili aharakishe kurekebisha muamala.",
             "Kutuma pesa mara ya pili kwa nambari hiyohiyo ili mfumo ujirekebishe wenyewe.",
+            "Kumpa mtu asiyejulikana nambari yake ya siri ili aharakishe kurekebisha muamala.",
+            "Kukataa kuweka PIN au kupigia huduma kwa wateja haraka ili kuzuia muamala.",
             "Kufuta ujumbe wote wa M-Pesa kwenye simu ili hakuna ushahidi utakaobaki."
           ],
-          "correctAnswer": "Kukataa kuweka nambari yake ya siri (PIN) au kuwasiliana na huduma kwa wateja mara moja ili kuzuia au kurejesha muamala.",
+          "correctAnswer": "Kukataa kuweka PIN au kupigia huduma kwa wateja haraka ili kuzuia muamala.",
           "explanation": "Kuhakiki jina la mpokeaji kabla ya kuingiza PIN huzuia makosa, na kuwasiliana na huduma rasmi kwa wateja (kwa kuhifadhi ujumbe wa uthibitisho) husaidia kurejesha pesa zilizotumwa kimakosa.",
           "commonMisconception": "Kudhani kutuma pesa tena au kufuta ujumbe wa muamala husaidia kurejesha fedha."
         }
@@ -751,10 +751,10 @@
           "outcomeCode": "G6-SCI-U6-LO1",
           "prompt": "Which state of matter has a definite volume but takes the shape of the container it is poured into?",
           "options": [
-            "Liquid",
+            "Vapour",
             "Solid",
             "Gas",
-            "Vapour"
+            "Liquid"
           ],
           "correctAnswer": "Liquid",
           "explanation": "Liquids such as water and milk keep a fixed volume, while their particles slide past one another so the liquid adopts the shape of its container.",
@@ -783,14 +783,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SCI-U6-LO2",
-          "prompt": "True or False: Condensation happens when a gas loses heat and changes into a liquid.",
+          "prompt": "True or False: Condensation occurs when a liquid absorbs heat and turns into a gas.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Cooling water vapour (gas) removes heat energy, causing particles to come closer together and form liquid droplets.",
-          "commonMisconception": "Believing condensation is caused by heating rather than cooling."
+          "correctAnswer": "False",
+          "explanation": "False. Evaporation occurs when a liquid absorbs heat and turns into a gas; condensation occurs when a gas loses heat (cools) and changes into a liquid.",
+          "commonMisconception": "Confusing condensation (gas cooling to liquid) with evaporation (liquid heating to gas)."
         },
         {
           "id": "exp-g6-sci-u6-q4",
@@ -847,8 +847,8 @@
           "outcomeCode": "G6-SCI-U6-LO3",
           "prompt": "A pupil accidentally drops steel thumbtacks into a bowl of white maize flour. Which tool provides the fastest, cleanest way to remove every thumbtack?",
           "options": [
-            "A bar magnet moved through the flour",
             "Pouring water into the flour and decanting",
+            "A bar magnet moved through the flour",
             "Heating the bowl over a stove to evaporate the flour",
             "Using a fan to blow the thumbtacks away"
           ],
@@ -864,12 +864,12 @@
           "outcomeCode": "G6-SCI-U6-LO3",
           "prompt": "Why does filtration separate mud from muddy river water, yet fail to separate dissolved sugar from sweet tea?",
           "options": [
-            "Mud particles are insoluble and larger than filter paper pores, while dissolved sugar particles are tiny enough to pass through with the water.",
-            "Mud is heavier than iron, whereas sugar floats above the filter funnel.",
             "Filter paper absorbs sugar molecules permanently while pushing water upwards.",
+            "Mud is heavier than iron, whereas sugar floats above the filter funnel.",
+            "Insoluble mud stays on the filter, while dissolved sugar passes through.",
             "Mud evaporates during filtration while sugar freezes on the paper."
           ],
-          "correctAnswer": "Mud particles are insoluble and larger than filter paper pores, while dissolved sugar particles are tiny enough to pass through with the water.",
+          "correctAnswer": "Insoluble mud stays on the filter, while dissolved sugar passes through.",
           "explanation": "Filtration only traps undissolved (insoluble) solid particles larger than the pores of the filter medium; dissolved solutes pass through in the filtrate.",
           "commonMisconception": "Thinking filter paper can trap dissolved substances like salt or sugar."
         },
@@ -881,12 +881,12 @@
           "outcomeCode": "G6-SCI-U6-LO3",
           "prompt": "A science group has a dry mixture of coarse sand and table salt and wants to recover BOTH clean dry sand and clean dry salt. Which sequence of steps works?",
           "options": [
-            "Add water to dissolve the salt, filter to collect the sand, then evaporate the salty filtrate to recover the salt.",
+            "Pour cooking oil onto the mixture and use a sieve to catch the dissolved salt.",
             "Heat the dry mixture directly in a pan until the sand evaporates, leaving the salt behind.",
             "Pass a magnet over the mixture to lift the salt crystals away from the sand.",
-            "Pour cooking oil onto the mixture and use a sieve to catch the dissolved salt."
+            "Dissolve salt in water, filter out sand, then evaporate the salty filtrate."
           ],
-          "correctAnswer": "Add water to dissolve the salt, filter to collect the sand, then evaporate the salty filtrate to recover the salt.",
+          "correctAnswer": "Dissolve salt in water, filter out sand, then evaporate the salty filtrate.",
           "explanation": "Salt dissolves in water while sand does not; filtration isolates the sand, and evaporation removes the water to crystallise the salt.",
           "commonMisconception": "Trying to filter a dry sand-and-salt mixture without dissolving the salt first."
         },
@@ -898,12 +898,12 @@
           "outcomeCode": "G6-SCI-U6-LO1",
           "prompt": "A boda boda rider pumps air into a bicycle tyre until it feels firm, yet can still squeeze a few more pumps of air inside the same tyre. Which particle property of gases explains this?",
           "options": [
-            "Gas particles have large empty spaces between them, allowing more particles to be compressed into the same volume.",
+            "Gas particles have large spaces between them, so more can be compressed.",
             "Gas particles melt into solid rubber inside the tyre as soon as the pump moves.",
             "Gas particles have fixed positions and never move inside a closed tube.",
             "Air has zero mass, so adding more air takes up no extra space."
           ],
-          "correctAnswer": "Gas particles have large empty spaces between them, allowing more particles to be compressed into the same volume.",
+          "correctAnswer": "Gas particles have large spaces between them, so more can be compressed.",
           "explanation": "Because gas particles are widely spaced, pressure pushes them closer together—making gases compressible unlike solids and liquids.",
           "commonMisconception": "Thinking air has no mass or cannot be compressed inside a closed container."
         }
@@ -977,8 +977,8 @@
           "outcomeCode": "G6-SOC-U5-LO1",
           "prompt": "From which historical cradleland did the Nilotes migrate southwards into Eastern Africa?",
           "options": [
-            "Bahr-el-Ghazal in South Sudan",
             "Congo Basin in Central Africa",
+            "Bahr-el-Ghazal in South Sudan",
             "Arabian Peninsula across the Red Sea",
             "Southern tip of Madagascar"
           ],
@@ -1009,14 +1009,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "G6-SOC-U5-LO2",
-          "prompt": "True or False: Historical migrations in Eastern Africa led to trade, intermarriage, and cultural borrowing among different language groups.",
+          "prompt": "True or False: As Eastern African language groups migrated historically, each community remained completely isolated with no trade or cultural exchange.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "True. Migrating groups exchanged crops, iron tools, livestock, and words, creating rich cultural interdependence.",
-          "commonMisconception": "Thinking migrating communities remained completely isolated from one another."
+          "correctAnswer": "False",
+          "explanation": "False. Historical migrations in Eastern Africa led to active trade, intermarriage, and cultural borrowing of crops, ironworking skills, and vocabulary among Bantu, Nilotic, Cushitic, and Semitic communities.",
+          "commonMisconception": "Assuming migrating communities stayed completely isolated instead of trading, intermarrying, and sharing skills."
         },
         {
           "id": "exp-g6-soc-u5-q4",
@@ -1073,12 +1073,12 @@
           "outcomeCode": "G6-SOC-U5-LO3",
           "prompt": "Why do the Kenya Highlands and Ethiopian Highlands record much higher population densities than the Ogaden and Chalbi regions?",
           "options": [
-            "Cool highland climates, reliable rainfall, and fertile volcanic soils support productive farming and dense towns.",
-            "Highland regions receive zero rainfall all year and have no rivers or roads.",
             "Desert regions prohibit people from keeping any goats or camels.",
+            "Highland regions receive zero rainfall all year and have no rivers or roads.",
+            "Cool climate, steady rain, and fertile volcanic soils support farming.",
             "Highland areas lie below sea level and are covered in salt lakes."
           ],
-          "correctAnswer": "Cool highland climates, reliable rainfall, and fertile volcanic soils support productive farming and dense towns.",
+          "correctAnswer": "Cool climate, steady rain, and fertile volcanic soils support farming.",
           "explanation": "Favourable rainfall and fertile volcanic soils allow intensive food and cash-crop agriculture, supporting large populations.",
           "commonMisconception": "Assuming high altitude always causes low population without considering rainfall and fertile volcanic soils."
         },
@@ -1090,12 +1090,12 @@
           "outcomeCode": "G6-SOC-U5-LO2",
           "prompt": "Which statement best explains how coastal trade between Bantu speakers and Semitic Arab merchants shaped Eastern Africa's cultural heritage?",
           "options": [
-            "Long-term trade, settlement, and intermarriage along the coast gave rise to Swahili language, towns, and maritime culture.",
+            "Arab merchants forced every inland pastoralist to move to the Congo Basin.",
             "Bantu speakers abandoned farming completely and migrated back across the Red Sea.",
             "Coastal trade prevented any languages from borrowing vocabulary from one another.",
-            "Arab merchants forced every inland pastoralist to move to the Congo Basin."
+            "Coastal trade and intermarriage shaped Swahili language and towns."
           ],
-          "correctAnswer": "Long-term trade, settlement, and intermarriage along the coast gave rise to Swahili language, towns, and maritime culture.",
+          "correctAnswer": "Coastal trade and intermarriage shaped Swahili language and towns.",
           "explanation": "Kiswahili has a Bantu grammatical structure enriched with Arabic trade vocabulary, reflecting centuries of peaceful coastal interaction.",
           "commonMisconception": "Believing Kiswahili is purely an imported language rather than a Bantu language enriched by coastal trade."
         },
@@ -1107,12 +1107,12 @@
           "outcomeCode": "G6-SOC-U5-LO3",
           "prompt": "A county planner notices that a fertile lowland valley in Tanzania has very few settlements despite good rainfall. Which biological factor most likely explains this low population density?",
           "options": [
-            "Infestation by tsetse flies that spread sleeping sickness to people and nagana to livestock",
+            "Tsetse flies spreading sleeping sickness and nagana",
             "Excessive snowfall blocking mountain passes throughout the year",
             "Presence of deep ocean ports and large industrial factories",
             "High concentration of universities and tarmac highways"
           ],
-          "correctAnswer": "Infestation by tsetse flies that spread sleeping sickness to people and nagana to livestock",
+          "correctAnswer": "Tsetse flies spreading sleeping sickness and nagana",
           "explanation": "Tsetse-fly belts in certain wooded valleys discourage human settlement and cattle keeping even where rainfall is adequate.",
           "commonMisconception": "Assuming rainfall alone guarantees dense human settlement without checking for pests, diseases, or protected reserves."
         },
@@ -1124,12 +1124,12 @@
           "outcomeCode": "G6-SOC-U5-LO2",
           "prompt": "During a Regional Cultural Day at school, learners represent Bantu, Nilotic, Cushitic, and Semitic traditions. Which conclusion best promotes national unity and regional harmony?",
           "options": [
-            "Recognising that all Eastern African groups migrated, interacted, and contributed skills, trade, and heritage to our shared society today.",
             "Claiming that only one language group built every town and farm in Eastern Africa.",
+            "Seeing that all groups interacted and contributed skills to our society.",
             "Dividing school clubs strictly by ancestral origin so communities never mix.",
             "Ignoring historical migration routes because communities have no connections."
           ],
-          "correctAnswer": "Recognising that all Eastern African groups migrated, interacted, and contributed skills, trade, and heritage to our shared society today.",
+          "correctAnswer": "Seeing that all groups interacted and contributed skills to our society.",
           "explanation": "Understanding shared migration histories and cultural interdependence builds respect, cohesion, and appreciation of diversity across Eastern Africa.",
           "commonMisconception": "Viewing different language groups as rivals rather than historically interconnected neighbours."
         }

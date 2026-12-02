@@ -76,8 +76,8 @@
           "outcomeCode": "lo-g3-cr-u2-01",
           "prompt": "Which group lists the three primary colors?",
           "options": [
-            "Red, Yellow, and Blue",
             "Green, Orange, and Purple",
+            "Red, Yellow, and Blue",
             "Black, White, and Grey",
             "Pink, Brown, and Green"
           ],
@@ -95,8 +95,8 @@
           "options": [
             "Purple",
             "Green",
-            "Orange",
-            "Blue"
+            "Blue",
+            "Orange"
           ],
           "correctAnswer": "Orange",
           "explanation": "Mixing Red and Yellow water paint together creates Orange.",
@@ -108,14 +108,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-cr-u2-01",
-          "prompt": "True or False: You can mix Blue and Yellow paint to create Green.",
+          "prompt": "True or False: You can mix Red and Blue paint to create Green.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Blue and Yellow are primary colors that mix together to make Green.",
-          "commonMisconception": "Thinking Green is a primary color that cannot be mixed."
+          "correctAnswer": "False",
+          "explanation": "False. Red and Blue mix to make Purple. To make Green, you mix Blue and Yellow.",
+          "commonMisconception": "Confusing which primary colours mix to make Green versus Purple."
         },
         {
           "id": "exp-g3-cr-u2-q4",
@@ -172,12 +172,12 @@
           "outcomeCode": "lo-g3-cr-u2-01",
           "prompt": "Achieng painted a yellow sun, then dipped the same unwashed brush straight into blue paint. Why did her blue paint turn muddy green?",
           "options": [
-            "Yellow paint on the brush mixed with the blue paint in the jar",
-            "Blue paint always turns green when it dries in the sun",
+            "Yellow paint on the unwashed brush mixed into the blue",
+            "Blue paint always turns muddy green when exposed to warm classroom air",
             "Paper absorbs blue paint and changes it to yellow",
             "Water paint cannot stay blue inside a plastic bottle top"
           ],
-          "correctAnswer": "Yellow paint on the brush mixed with the blue paint in the jar",
+          "correctAnswer": "Yellow paint on the unwashed brush mixed into the blue",
           "explanation": "Always rinse your brush in clean water before dipping into a new color so colors stay pure.",
           "commonMisconception": "Forgetting to rinse the brush between colors during painting."
         },
@@ -189,9 +189,9 @@
           "outcomeCode": "lo-g3-cr-u2-01",
           "prompt": "Why should you spread glue on only one small part of your collage picture at a time before placing dry maize seeds?",
           "options": [
-            "So the glue does not dry up before you stick the seeds down",
             "So the seeds melt and change into water paint",
             "Because glue only sticks to paper when it is completely dry",
+            "So the glue does not dry up before you stick the seeds down",
             "To make the outline disappear before you finish"
           ],
           "correctAnswer": "So the glue does not dry up before you stick the seeds down",
@@ -206,9 +206,9 @@
           "outcomeCode": "lo-g3-cr-u2-01",
           "prompt": "Mutiso wants to paint a Kenyan ripe mango with a bright orange skin and green leaf. He only has Red, Yellow, and Blue paints. Which two mixtures must he prepare?",
           "options": [
-            "Red + Yellow for orange, and Yellow + Blue for green",
             "Blue + Red for orange, and Red + Yellow for green",
             "Red + Blue for orange, and Blue + Red for green",
+            "Red + Yellow for orange, and Yellow + Blue for green",
             "Yellow + Blue for orange, and Red + Blue for green"
           ],
           "correctAnswer": "Red + Yellow for orange, and Yellow + Blue for green",
@@ -223,12 +223,12 @@
           "outcomeCode": "lo-g3-cr-u2-01",
           "prompt": "Your Grade 3 Creative Activities group in Eldoret wants to make a collage of a traditional hut using free local materials. Which set of materials is best for a neat, textured collage?",
           "options": [
-            "Dry grass stalks, kitenge fabric scraps, small brown paper bits, and glue",
+            "Dry grass, kitenge scraps, small brown paper bits, and glue",
             "Wet mud poured over thin tissue paper without any outline",
-            "Heavy stones glued onto thin exercise book pages",
+            "Heavy river stones glued tightly onto thin exercise book pages",
             "Only plain water brushed onto white manila paper"
           ],
-          "correctAnswer": "Dry grass stalks, kitenge fabric scraps, small brown paper bits, and glue",
+          "correctAnswer": "Dry grass, kitenge scraps, small brown paper bits, and glue",
           "explanation": "Dry grass, kitenge fabric scraps, and colored paper stick well and give realistic texture to a hut collage.",
           "commonMisconception": "Choosing overly heavy items like stones that tear paper and fall off."
         }
@@ -302,10 +302,10 @@
           "outcomeCode": "lo-g3-eng-u2-01",
           "prompt": "In a story, what do we call the people or animals who take part in the action?",
           "options": [
-            "Characters",
             "Setting",
             "Moral",
-            "Title"
+            "Title",
+            "Characters"
           ],
           "correctAnswer": "Characters",
           "explanation": "Characters are the people or animals that do things and speak in a story.",
@@ -320,8 +320,8 @@
           "prompt": "Which transition word best introduces the very last event when retelling a story?",
           "options": [
             "First",
-            "Before",
             "Finally",
+            "Before",
             "Next"
           ],
           "correctAnswer": "Finally",
@@ -398,12 +398,12 @@
           "outcomeCode": "lo-g3-eng-u2-01",
           "prompt": "Read the story: 'Hyena ate all the meat alone and refused to share with Fox. Later, Hyena got stuck in a muddy pit and nobody came to pull him out.' What moral lesson does this tale teach?",
           "options": [
-            "Selfishness makes you lose friends who could help you later",
-            "Always look for meat inside muddy pits at night",
+            "Being selfish makes you lose friends when you need help",
+            "Foxes should always share meat with hyenas inside muddy pits",
             "Foxes are faster runners than hyenas in the forest",
             "Never talk to any animals when walking outside"
           ],
-          "correctAnswer": "Selfishness makes you lose friends who could help you later",
+          "correctAnswer": "Being selfish makes you lose friends when you need help",
           "explanation": "Because Hyena refused to share, no one helped him in trouble, teaching us to share and be kind.",
           "commonMisconception": "Picking a literal detail from the story instead of the deeper moral lesson."
         },
@@ -415,9 +415,9 @@
           "outcomeCode": "lo-g3-eng-u2-01",
           "prompt": "Which retelling puts the story of planting beans in the correct chronological order?",
           "options": [
-            "First, dig the soil. Then, plant the bean seeds. Next, water the soil. Finally, watch the seedlings sprout.",
-            "First, watch the seedlings sprout. Then, dig the soil. Next, water the soil. Finally, plant the seeds.",
+            "First, dig the soil. Next, water the soil. Then, watch the bean seedlings sprout. Finally, plant the seeds.",
             "Finally, dig the soil. First, water the soil. Then, watch seedlings sprout. Next, plant the seeds.",
+            "First, dig the soil. Then, plant the bean seeds. Next, water the soil. Finally, watch the seedlings sprout.",
             "Next, water the soil. First, plant the seeds. Finally, dig the soil. Then, watch seedlings sprout."
           ],
           "correctAnswer": "First, dig the soil. Then, plant the bean seeds. Next, water the soil. Finally, watch the seedlings sprout.",
@@ -432,8 +432,8 @@
           "outcomeCode": "lo-g3-eng-u2-01",
           "prompt": "Read carefully: 'Every time Crow sang, she dropped her piece of ugali? No, she held a chapati in her beak! Clever Jackal praised Crow's sweet voice. Crow felt proud and opened her beak to sing, so the chapati fell down for Jackal.' Why did Jackal praise Crow's voice?",
           "options": [
-            "To trick Crow into opening her beak so the chapati would fall",
             "Because Jackal wanted to learn how to sing songs like a bird",
+            "To trick Crow into opening her beak so the chapati would fall",
             "To warn Crow that rain was starting to fall on the tree",
             "Because Crow had already given half the chapati to Jackal"
           ],
@@ -449,12 +449,12 @@
           "outcomeCode": "lo-g3-eng-u2-01",
           "prompt": "During Storytelling Friday in your Grade 3 class, Grandmother Wambogo begins telling a tale about Lion and Mouse. What shows good attentive listening?",
           "options": [
-            "Sit quietly, look at the speaker, picture the events in order, and wait to ask questions at the end",
             "Whisper loudly to your deskmate while Grandmother is speaking",
-            "Shout out the ending of the story before she finishes the middle",
-            "Turn away and draw unrelated pictures while ignoring her voice"
+            "Shout out the ending of the story loudly before Grandmother reaches the middle",
+            "Turn away and draw unrelated pictures while ignoring her voice",
+            "Look at the speaker quietly, follow the story, and wait to ask questions"
           ],
-          "correctAnswer": "Sit quietly, look at the speaker, picture the events in order, and wait to ask questions at the end",
+          "correctAnswer": "Look at the speaker quietly, follow the story, and wait to ask questions",
           "explanation": "Attentive listeners focus on the speaker, follow the sequence mentally, and ask questions politely afterward.",
           "commonMisconception": "Thinking interrupting the storyteller shows excitement and good listening."
         }
@@ -527,10 +527,10 @@
           "outcomeCode": "lo-g3-env-u1-01",
           "prompt": "Which symbol is drawn on a weather chart to show a rainy day?",
           "options": [
-            "A cloud with falling raindrops",
             "A bright yellow sun with rays",
             "A kite flying high in clear air",
-            "A single straight flat line"
+            "A single straight flat line",
+            "A cloud with falling raindrops"
           ],
           "correctAnswer": "A cloud with falling raindrops",
           "explanation": "A cloud with raindrops beneath it is the standard weather symbol for rain.",
@@ -544,9 +544,9 @@
           "outcomeCode": "lo-g3-env-u1-01",
           "prompt": "Which clothing is best to wear on a hot, sunny afternoon in Mombasa?",
           "options": [
-            "A light cotton T-shirt and sunhat",
             "A heavy wool coat and thick gloves",
             "A rubber raincoat and heavy gumboots",
+            "A light cotton T-shirt and sunhat",
             "Three thick sweaters layered together"
           ],
           "correctAnswer": "A light cotton T-shirt and sunhat",
@@ -559,14 +559,14 @@
           "difficulty": "FOUNDATION",
           "marks": 1,
           "outcomeCode": "lo-g3-env-u1-01",
-          "prompt": "True or False: When the weather is calm, tree branches stay still and smoke rises straight up.",
+          "prompt": "True or False: When the weather is calm, strong winds blow tree branches sideways and scatter dust.",
           "options": [
             "True",
             "False"
           ],
-          "correctAnswer": "True",
-          "explanation": "Calm weather means there is little or no wind blowing, so leaves and smoke stay steady.",
-          "commonMisconception": "Confusing calm weather (no wind) with windy weather (strong moving air)."
+          "correctAnswer": "False",
+          "explanation": "False. Calm weather means the air is still, so tree branches stay steady and smoke rises straight up.",
+          "commonMisconception": "Confusing calm weather (still air) with windy weather (strong moving air)."
         },
         {
           "id": "exp-g3-env-u1-q4",
@@ -640,8 +640,8 @@
           "outcomeCode": "lo-g3-env-u1-01",
           "prompt": "Why do Kenyan farmers wait for the start of the rainy weather season before planting maize seeds in their shambas?",
           "options": [
+            "Maize seeds germinate best in completely dry, hot soil before rains",
             "Seeds need soil moisture from rain to soften and germinate",
-            "Maize seeds only grow when covered by heavy hailstones",
             "Rainwater turns green maize leaves into dry yellow stalks",
             "Farmers cannot see the soil lines when the sun is shining"
           ],
@@ -657,12 +657,12 @@
           "outcomeCode": "lo-g3-env-u1-01",
           "prompt": "In the morning, the school weather chart showed Sunny. At 2:00 p.m., dark clouds covered the sky and rain fell heavily. What should the class weather monitor do?",
           "options": [
-            "Record Sunny for morning and Rainy for afternoon on the chart",
-            "Erase the morning Sunny symbol because it rained later",
+            "Erase the morning Sunny symbol because the weather changed later",
+            "Record Sunny for morning and Rainy for afternoon",
             "Leave the afternoon box blank until next Monday",
             "Write Windy for both morning and afternoon"
           ],
-          "correctAnswer": "Record Sunny for morning and Rainy for afternoon on the chart",
+          "correctAnswer": "Record Sunny for morning and Rainy for afternoon",
           "explanation": "Weather can change during the day, so recording both morning and afternoon keeps the chart accurate.",
           "commonMisconception": "Thinking weather stays the same all day or erasing valid morning records."
         },
@@ -674,12 +674,12 @@
           "outcomeCode": "lo-g3-env-u1-01",
           "prompt": "Mama Kiptoo washed heavy blankets and also spread newly harvested beans on mats outside in Kericho. Suddenly, dark nimbus clouds gather and strong cold wind starts blowing. What should she do first?",
           "options": [
-            "Quickly carry the dry beans and blankets indoors before rain falls",
             "Pour buckets of water over the beans on the mat",
-            "Wait until the heavy rain wets the beans and blankets",
-            "Hang more wet clothes outside under the dark clouds"
+            "Wait outside until heavy rain begins before moving the beans",
+            "Hang more wet clothes outside under the dark clouds",
+            "Carry the dry beans and blankets indoors before rain falls"
           ],
-          "correctAnswer": "Quickly carry the dry beans and blankets indoors before rain falls",
+          "correctAnswer": "Carry the dry beans and blankets indoors before rain falls",
           "explanation": "Dark clouds and strong cool wind signal incoming rain, so protecting dry beans and laundry prevents spoilage.",
           "commonMisconception": "Ignoring sky clues like dark clouds until heavy rain has already started."
         }
@@ -865,8 +865,8 @@
           "outcomeCode": "lo-frac-01",
           "prompt": "Nanjala ate 1/2 of a chapati, and Kiprop ate an equal amount from a chapati cut into 4 equal quarters. Which fraction in quarters equals 1/2?",
           "options": [
-            "1/4",
             "2/4",
+            "1/4",
             "3/4",
             "4/4"
           ],
@@ -883,9 +883,9 @@
           "prompt": "A teacher cuts pawpaws into 20 equal slices for Grade 4 learners. Before break, 1/2 of the slices are served. How many slices are served?",
           "options": [
             "5 slices",
-            "10 slices",
             "15 slices",
-            "18 slices"
+            "18 slices",
+            "10 slices"
           ],
           "correctAnswer": "10 slices",
           "explanation": "Half (1/2) of 20 slices is 20 ÷ 2 = 10 slices.",
@@ -899,8 +899,8 @@
           "outcomeCode": "lo-frac-01",
           "prompt": "Auntie Mercy spent KES 400 at Marikiti market. She spent 1/4 of her money on ripe bananas and tomatoes. How much money did she spend on bananas and tomatoes?",
           "options": [
-            "KES 100",
             "KES 200",
+            "KES 100",
             "KES 300",
             "KES 50"
           ],
@@ -978,12 +978,12 @@
           "outcomeCode": "lo-g4-agri-u1-1",
           "prompt": "Why is topsoil the most valuable soil layer for growing crops on a farm?",
           "options": [
-            "It contains rich nutrients, organic matter, and moisture for roots",
-            "It is made of solid bedrock that stops roots from growing",
+            "It holds rich humus, nutrients, air, and moisture for roots",
+            "It lies deepest above bedrock where plant nutrients collect",
             "It has no air spaces and repels all rainwater away",
             "It stays completely sterile without any living organisms"
           ],
-          "correctAnswer": "It contains rich nutrients, organic matter, and moisture for roots",
+          "correctAnswer": "It holds rich humus, nutrients, air, and moisture for roots",
           "explanation": "Fertile topsoil holds humus, mineral nutrients, air, and water that crop roots need.",
           "commonMisconception": "Thinking deeper subsoil or rock has more plant nutrients than dark topsoil."
         },
@@ -995,9 +995,9 @@
           "outcomeCode": "lo-g4-agri-u1-1",
           "prompt": "Which three things commonly cause soil erosion when land is left bare?",
           "options": [
-            "Running water, strong wind, and overgrazing",
             "Compost manure, mulching, and cover crops",
             "Contour grass strips, terracing, and shade trees",
+            "Running water, strong wind, and overgrazing",
             "Drip irrigation, weeding, and timely harvesting"
           ],
           "correctAnswer": "Running water, strong wind, and overgrazing",
@@ -1074,12 +1074,12 @@
           "outcomeCode": "lo-g4-agri-u1-1",
           "prompt": "Too many goats graze on the same hillside pasture in Kajiado every day until the grass disappears down to bare roots. How does this lead to soil erosion?",
           "options": [
-            "Without grass cover and roots, rain and wind easily carry away loose soil",
             "Goat hooves turn the soil into deep compost manure overnight",
+            "Without grass cover, rain and wind wash away loose soil",
             "Removing grass causes more springs of clean water to burst out",
-            "Bare soil becomes too hard for wind or rainwater to move"
+            "Trampled bare ground turns too hard for rainwater or wind to move"
           ],
-          "correctAnswer": "Without grass cover and roots, rain and wind easily carry away loose soil",
+          "correctAnswer": "Without grass cover, rain and wind wash away loose soil",
           "explanation": "Overgrazing removes protective plant cover and loosens soil with hooves, leaving topsoil exposed to wind and rain.",
           "commonMisconception": "Thinking bare trampled ground resists erosion better than grass-covered land."
         },
@@ -1091,10 +1091,10 @@
           "outcomeCode": "lo-g4-agri-u1-1",
           "prompt": "Why should contour Napier grass strips and trash lines be placed ACROSS a hillside slope rather than straight UP and DOWN the slope?",
           "options": [
-            "Across-slope lines act like barriers that slow runoff and trap soil",
             "Up-and-down rows help rainwater rush faster into nearby rivers",
             "Grass roots only grow horizontally when planted facing downhill",
-            "Across-slope lines remove all moisture from the crop roots"
+            "Across-slope lines remove all moisture from the crop roots",
+            "Across-slope lines act like barriers that slow runoff and trap soil"
           ],
           "correctAnswer": "Across-slope lines act like barriers that slow runoff and trap soil",
           "explanation": "Barriers across the contour intercept flowing water, giving it time to soak in while trapping washed soil.",
@@ -1108,12 +1108,12 @@
           "outcomeCode": "lo-g4-agri-u1-1",
           "prompt": "After six weeks, Muthoni inspects her school compost heap and finds the dry maize leaves inside have not rotted at all and feel completely dusty. What should she do?",
           "options": [
-            "Sprinkle water to dampen the heap, mix in green waste and manure, and turn it",
-            "Cover the heap tightly with plastic sheets and never add water",
+            "Cover the heap tightly with plastic sheets so it stays bone-dry",
             "Burn the dry leaves inside the heap to speed up composting",
-            "Pack the dry unrotted leaves straight onto tomato seedlings"
+            "Pack the dry unrotted leaves straight onto tomato seedlings",
+            "Dampen the heap with water, add green waste, and turn it"
           ],
-          "correctAnswer": "Sprinkle water to dampen the heap, mix in green waste and manure, and turn it",
+          "correctAnswer": "Dampen the heap with water, add green waste, and turn it",
           "explanation": "Decomposers need moisture, nitrogen-rich green materials, and oxygen from turning to break down dry leaves.",
           "commonMisconception": "Thinking compost should stay bone-dry or burning crop waste instead of composting it."
         },
@@ -1125,12 +1125,12 @@
           "outcomeCode": "lo-g4-agri-u1-1",
           "prompt": "Mzee Cheruiyot farms cabbages and maize on a gentle slope in Bomet. His soil looks pale and rainwater washes mud down after storms. Which complete plan best restores fertility and stops erosion?",
           "options": [
-            "Plant contour grass strips across the slope, mulch between cabbages, and dig well-rotted compost into planting holes",
             "Clear every weed and stalk off the field and plough straight up and down the slope",
             "Graze thirty cattle on the cabbage beds after harvest until the ground is dusty",
+            "Plant across-slope grass strips, mulch beds, and dig in compost",
             "Pour raw plastic bags and broken tiles along the bottom fence of the farm"
           ],
-          "correctAnswer": "Plant contour grass strips across the slope, mulch between cabbages, and dig well-rotted compost into planting holes",
+          "correctAnswer": "Plant across-slope grass strips, mulch beds, and dig in compost",
           "explanation": "Contour grass strips slow runoff, mulch shields soil from raindrop splash, and organic compost restores dark fertile humus.",
           "commonMisconception": "Relying on bare clean-weeding or ploughing downhill, which worsens topsoil loss."
         }
@@ -1300,8 +1300,8 @@
           "outcomeCode": "lo-g4-cr-u1-1",
           "prompt": "Onyango drew a clay pot using only one dark outline and left the inside completely blank white. Why does his pot look flat instead of round and solid?",
           "options": [
-            "He did not add tonal shading and shadows to show 3D form",
             "He forgot to colour the entire paper with dark black ink",
+            "He did not add tonal shading and shadows to show 3D form",
             "Clay pots only look round when drawn with a straight ruler",
             "He should have drawn the pot upside down at the top edge"
           ],
@@ -1317,12 +1317,12 @@
           "outcomeCode": "lo-g4-cr-u1-1",
           "prompt": "A lamp shines from the RIGHT side onto a calabash sitting on a table. Where should you shade the darkest shadow on the calabash and draw its cast shadow?",
           "options": [
-            "Shade the left side of the calabash dark and draw the cast shadow stretching to the left",
             "Shade the right side dark and draw the cast shadow stretching toward the lamp",
             "Place bright highlights on both the left and right edges equally",
-            "Draw the cast shadow floating above the mouth of the calabash"
+            "Draw the cast shadow floating above the mouth of the calabash",
+            "Shade the left side dark and draw the cast shadow to the left"
           ],
-          "correctAnswer": "Shade the left side of the calabash dark and draw the cast shadow stretching to the left",
+          "correctAnswer": "Shade the left side dark and draw the cast shadow to the left",
           "explanation": "Since light comes from the right, the blocked side and cast shadow fall on the opposite (left) side.",
           "commonMisconception": "Drawing the cast shadow on the same side as the light source."
         },
@@ -1334,12 +1334,12 @@
           "outcomeCode": "lo-g4-cr-u1-1",
           "prompt": "When arranging a mango in front of a tall clay pot for a still life sketch, how should you draw the lines where the mango sits in front of the pot?",
           "options": [
-            "Erase the hidden back outline of the pot behind the mango so they overlap naturally",
+            "Erase the pot outline hidden behind the mango for overlap",
             "Draw the pot's dark lines straight through the middle of the mango",
             "Push the mango far off the edge of the paper away from the pot",
             "Make the mango three times taller than the clay pot"
           ],
-          "correctAnswer": "Erase the hidden back outline of the pot behind the mango so they overlap naturally",
+          "correctAnswer": "Erase the pot outline hidden behind the mango for overlap",
           "explanation": "Overlapping—hiding the covered edge of the back object—creates realistic depth in a still life composition.",
           "commonMisconception": "Leaving x-ray lines visible through solid objects in front."
         },
@@ -1351,12 +1351,12 @@
           "outcomeCode": "lo-g4-cr-u1-1",
           "prompt": "Before starting a finished still life drawing of a woven basket, a calabash, and two bananas in class, what is the smartest order of steps for Wambui to follow?",
           "options": [
-            "Sketch light geometric/organic guide shapes for layout, refine outlines and overlap, add tonal shading and textures, then finish cast shadows",
             "Press as hard as possible with a pencil on dark shadows first before checking object sizes",
             "Smudge black graphite across the whole page before drawing any outlines",
+            "Sketch light guide shapes for layout, refine outlines, then shade and add shadows",
             "Draw each object in a separate corner without looking at the still life table"
           ],
-          "correctAnswer": "Sketch light geometric/organic guide shapes for layout, refine outlines and overlap, add tonal shading and textures, then finish cast shadows",
+          "correctAnswer": "Sketch light guide shapes for layout, refine outlines, then shade and add shadows",
           "explanation": "Starting with light construction shapes helps check proportion and balance before committing to dark shading and shadows.",
           "commonMisconception": "Pressing dark lines and heavy shading before sketching light proportion guides."
         }

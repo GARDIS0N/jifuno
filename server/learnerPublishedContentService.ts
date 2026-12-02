@@ -7,6 +7,11 @@ export interface LearnerPublishedLessonQuestion {
   prompt: string;
   options: string[];
   difficulty: string;
+  inputMode: 'OPTIONS' | 'TEXT' | 'MATCHING';
+  matchingItems?: {
+    left: Array<{ id: string; text: string }>;
+    right: Array<{ id: string; text: string }>;
+  };
 }
 
 export interface LearnerPublishedLesson {
@@ -17,6 +22,7 @@ export interface LearnerPublishedLesson {
   subStrandId: string;
   subStrand: string;
   title: string;
+  introduction?: string;
   difficulty: string;
   learningObjectives: string[];
   outcomeMappings: Array<{ outcomeCode: string; summary: string }>;
@@ -33,6 +39,8 @@ export interface LearnerPublishedLesson {
     steps: string[];
     answer: string;
   }>;
+  keyTakeaways?: string[];
+  estimatedDurationMinutes?: number;
   interactiveActivities: Array<{
     type: string;
     instructions: string;
@@ -57,6 +65,7 @@ export interface LearnerPublishedLesson {
  */
 export interface LearnerPublishedQuestion {
   id: string;
+  lessonId?: string;
   gradeId: string;
   learningArea: string;
   strand: string;
@@ -64,9 +73,14 @@ export interface LearnerPublishedQuestion {
   subStrand: string;
   topicId: string;
   difficulty: string;
-  type: 'MULTIPLE_CHOICE';
+  type: string;
   prompt: string;
   options: Array<{ id: string; text: string }>;
+  inputMode?: 'OPTIONS' | 'TEXT' | 'MATCHING';
+  matchingItems?: {
+    left: Array<{ id: string; text: string }>;
+    right: Array<{ id: string; text: string }>;
+  };
   publishedVersionId: string;
   publishedVersion: number;
   publishedAt: string;
@@ -108,6 +122,87 @@ export function isStrictlyLearnerPublishable(item: ContentReviewItem): boolean {
   );
 }
 
+export interface ParsedMatchingPair {
+  leftId: string;
+  leftText: string;
+  rightId: string;
+  rightText: string;
+}
+
+/**
+ * Parses expansion MATCHING answer strings like "A -> B; C -> D; E -> F"
+ * into structured pairs so the learner UI can render interactive matching
+ * without exposing the correct mapping in the learner payload.
+ */
+export function parseMatchingPairsFromAnswer(raw: string): ParsedMatchingPair[] {
+  if (!raw || typeof raw !== 'string') return [];
+  const segments = raw
+    .split(/[;\n]+/)
+    .map(s => s.trim())
+    .filter(Boolean);
+  const pairs: ParsedMatchingPair[] = [];
+  for (let i = 0; i < segments.length; i++) {
+    const parts = segments[i].split(/\s*(?:->|→|=>)\s*/);
+    if (parts.length >= 2) {
+      const leftText = parts[0].trim();
+      const rightText = parts.slice(1).join(' -> ').trim();
+      if (leftText && rightText) {
+        pairs.push({
+          leftId: `left-${i + 1}`,
+          leftText,
+          rightId: `right-${i + 1}`,
+          rightText
+        });
+      }
+    }
+  }
+  return pairs;
+}
+
+function buildLearnerMatchingItems(
+  pairs: ParsedMatchingPair[]
+): { left: Array<{ id: string; text: string }>; right: Array<{ id: string; text: string }> } | undefined {
+  if (pairs.length === 0) return undefined;
+  const left = pairs.map(p => ({ id: p.leftId, text: p.leftText }));
+  // Deterministically rotate right items by 1 so left[i] never trivially aligns with right[i]
+  const rotated = pairs.length > 1 ? [...pairs.slice(1), pairs[0]] : [...pairs];
+  const right = rotated.map(p => ({ id: p.rightId, text: p.rightText }));
+  return { left, right };
+}
+
+function toLearnerEmbeddedLessonQuestion(pq: {
+  id: string;
+  type?: string;
+  prompt: string;
+  options?: string[];
+  difficulty?: string;
+  correctAnswer?: string;
+}): LearnerPublishedLessonQuestion {
+  const qType = pq.type || 'MULTIPLE_CHOICE';
+  const options = Array.isArray(pq.options) ? [...pq.options] : [];
+  if (qType === 'MATCHING') {
+    const pairs = parseMatchingPairsFromAnswer(pq.correctAnswer || '');
+    const matchingItems = buildLearnerMatchingItems(pairs);
+    return {
+      id: pq.id,
+      type: qType,
+      prompt: pq.prompt,
+      options: [],
+      difficulty: pq.difficulty || 'CORE',
+      inputMode: matchingItems ? 'MATCHING' : 'TEXT',
+      ...(matchingItems ? { matchingItems } : {})
+    };
+  }
+  return {
+    id: pq.id,
+    type: qType,
+    prompt: pq.prompt,
+    options,
+    difficulty: pq.difficulty || 'CORE',
+    inputMode: options.length > 0 ? 'OPTIONS' : 'TEXT'
+  };
+}
+
 export function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson {
   const objectives =
     item.content.learning_objectives && item.content.learning_objectives.length > 0
@@ -123,13 +218,9 @@ export function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson
       : item.content.worked_example
         ? [item.content.worked_example]
         : [];
-  const practiceQuestions: LearnerPublishedLessonQuestion[] = (item.content.practiceQuestions || []).map(pq => ({
-    id: pq.id,
-    type: pq.type || 'MULTIPLE_CHOICE',
-    prompt: pq.prompt,
-    options: Array.isArray(pq.options) ? [...pq.options] : [],
-    difficulty: pq.difficulty || 'CORE'
-  }));
+  const practiceQuestions: LearnerPublishedLessonQuestion[] = (item.content.practiceQuestions || []).map(
+    toLearnerEmbeddedLessonQuestion
+  );
 
   return {
     id: item.id,
@@ -139,6 +230,7 @@ export function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson
     subStrandId: item.topicId,
     subStrand: item.subStrand,
     title: item.content.title || item.topicTitle,
+    ...(item.content.introduction ? { introduction: item.content.introduction } : {}),
     difficulty: item.difficulty || 'CORE',
     learningObjectives: objectives,
     outcomeMappings: (item.content.outcomeMappings || []).map(om => ({
@@ -150,6 +242,10 @@ export function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson
     explanation: item.content.explanation || '',
     workedExample: workedExamples[0],
     workedExamples,
+    ...(item.content.keyTakeaways ? { keyTakeaways: item.content.keyTakeaways } : {}),
+    ...(item.content.estimatedDurationMinutes
+      ? { estimatedDurationMinutes: item.content.estimatedDurationMinutes }
+      : {}),
     interactiveActivities: item.content.interactiveActivities || [],
     practiceQuestions,
     publishedVersionId: item.publishedVersionId!,
@@ -158,6 +254,37 @@ export function toLearnerLesson(item: ContentReviewItem): LearnerPublishedLesson
     isSupplementary: item.scopeStatus === 'UNVERIFIED',
     governanceOrigin: 'ADMIN_PUBLISHED_GOVERNED'
   };
+}
+
+/**
+ * Extracts learner-safe published questions embedded inside a PUBLISHED LESSON item.
+ * Strips correctAnswer and explanation completely.
+ */
+export function toLearnerEmbeddedQuestions(item: ContentReviewItem): LearnerPublishedQuestion[] {
+  if (item.itemType !== 'LESSON' || !Array.isArray(item.content.practiceQuestions)) return [];
+  return item.content.practiceQuestions.map(pq => {
+    const mapped = toLearnerEmbeddedLessonQuestion(pq);
+    return {
+      id: mapped.id,
+      lessonId: item.id,
+      gradeId: item.gradeId,
+      learningArea: item.learningArea,
+      strand: item.strand,
+      subStrandId: item.topicId,
+      subStrand: item.subStrand,
+      topicId: item.topicId,
+      difficulty: mapped.difficulty,
+      type: mapped.type,
+      prompt: mapped.prompt,
+      options: mapped.options.map((text, idx) => ({ id: `opt-${idx}`, text })),
+      inputMode: mapped.inputMode,
+      ...(mapped.matchingItems ? { matchingItems: mapped.matchingItems } : {}),
+      publishedVersionId: item.publishedVersionId!,
+      publishedVersion: item.publishedVersion!,
+      publishedAt: item.publishedAt || item.updatedAt,
+      governanceOrigin: 'ADMIN_PUBLISHED_GOVERNED'
+    };
+  });
 }
 
 export function toLearnerQuestion(item: ContentReviewItem): LearnerPublishedQuestion {
@@ -193,6 +320,106 @@ function normalizeAnswer(val: unknown): string {
     .toLowerCase();
 }
 
+export function normalizeNumericFriendly(val: unknown): string {
+  // Tolerates case, extra spaces, and thousands separators (commas or spaces: "1,500", "1, 500", "1 500" -> "1500")
+  // while preserving non-numeric words, units, and comma-separated lists like "2, 3, 4".
+  const base = normalizeAnswer(val)
+    // Collapse space after comma inside a thousands-grouped number, e.g. "1, 500" -> "1,500"
+    .replace(/(\d),\s+(?=\d{3}(?:[,\s.]|\b|$))/g, '$1,');
+  return base
+    // Strip comma thousands separators: "1,500" / "1,000,000" -> "1500" / "1000000"
+    .replace(/\b\d{1,3}(?:,\d{3})+\b/g, (m) => m.replace(/,/g, ''))
+    // Strip space thousands separators: "1 500" / "1 000 000" -> "1500" / "1000000"
+    .replace(/\b\d{1,3}(?: \d{3})+\b/g, (m) => m.replace(/ /g, ''));
+}
+
+function isMatchingAnswerCorrect(submitted: unknown, canonicalCorrect: string): boolean {
+  const expectedPairs = parseMatchingPairsFromAnswer(canonicalCorrect);
+  if (expectedPairs.length === 0) {
+    return normalizeAnswer(submitted) === normalizeAnswer(canonicalCorrect);
+  }
+
+  const expectedByLeftId = new Map(expectedPairs.map(p => [p.leftId, p.rightId]));
+  const expectedByLeftText = new Map(
+    expectedPairs.map(p => [normalizeAnswer(p.leftText), normalizeAnswer(p.rightText)])
+  );
+
+  // Format 1: Array of { leftId, rightId } or { left, right } (from MatchingQuestion / Grade7MathHub)
+  if (Array.isArray(submitted)) {
+    if (submitted.length !== expectedPairs.length) return false;
+    const seen = new Set<string>();
+    for (const entry of submitted) {
+      if (!entry || typeof entry !== 'object') return false;
+      const e = entry as Record<string, unknown>;
+      if (typeof e.leftId === 'string' && typeof e.rightId === 'string') {
+        if (seen.has(e.leftId) || expectedByLeftId.get(e.leftId) !== e.rightId) return false;
+        seen.add(e.leftId);
+      } else if (typeof e.left === 'string' && typeof e.right === 'string') {
+        const lk = normalizeAnswer(e.left);
+        if (seen.has(lk) || expectedByLeftText.get(lk) !== normalizeAnswer(e.right)) return false;
+        seen.add(lk);
+      } else {
+        return false;
+      }
+    }
+    return seen.size === expectedPairs.length;
+  }
+
+  // Format 2: Object map { [leftIdOrText]: rightIdOrText }
+  if (submitted && typeof submitted === 'object') {
+    const entries = Object.entries(submitted as Record<string, unknown>);
+    if (entries.length !== expectedPairs.length) return false;
+    for (const [k, v] of entries) {
+      if (expectedByLeftId.has(k)) {
+        if (expectedByLeftId.get(k) !== String(v)) return false;
+      } else {
+        const lk = normalizeAnswer(k);
+        if (expectedByLeftText.get(lk) !== normalizeAnswer(v)) return false;
+      }
+    }
+    return true;
+  }
+
+  // Format 3: Canonical string "A -> B; C -> D; E -> F" (order-independent)
+  if (typeof submitted === 'string') {
+    const subPairs = parseMatchingPairsFromAnswer(submitted);
+    if (subPairs.length !== expectedPairs.length) {
+      return normalizeAnswer(submitted) === normalizeAnswer(canonicalCorrect);
+    }
+    const seen = new Set<string>();
+    for (const sp of subPairs) {
+      const lk = normalizeAnswer(sp.leftText);
+      if (seen.has(lk) || expectedByLeftText.get(lk) !== normalizeAnswer(sp.rightText)) return false;
+      seen.add(lk);
+    }
+    return seen.size === expectedPairs.length;
+  }
+
+  return false;
+}
+
+function isEmbeddedQuestionAnswerCorrect(
+  pq: { type?: string; options?: string[]; correctAnswer: string },
+  selectedAnswer: unknown
+): boolean {
+  if (selectedAnswer === undefined || selectedAnswer === null) return false;
+  if (pq.type === 'MATCHING') {
+    return isMatchingAnswerCorrect(selectedAnswer, pq.correctAnswer);
+  }
+  const canonical = normalizeNumericFriendly(pq.correctAnswer);
+  if (normalizeNumericFriendly(selectedAnswer) === canonical) return true;
+
+  // Support option index IDs like "opt-0" from embedded published-questions API
+  if (typeof selectedAnswer === 'string' && Array.isArray(pq.options) && pq.options.length > 0) {
+    const idxMatch = selectedAnswer.trim().match(/^opt-(\d+)$/i);
+    if (idxMatch) {
+      const optText = pq.options[Number(idxMatch[1])];
+      if (optText !== undefined && normalizeNumericFriendly(optText) === canonical) return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Server-authoritative single-question answer validation for PUBLISHED lessons.
  * Never trusts client-supplied correct answers or flags.
@@ -208,7 +435,7 @@ export function evaluatePublishedLessonAnswer(
   const pq = (item.content.practiceQuestions || []).find(q => q.id === questionId);
   if (!pq) return null;
 
-  const isCorrect = normalizeAnswer(selectedAnswer) === normalizeAnswer(pq.correctAnswer);
+  const isCorrect = isEmbeddedQuestionAnswerCorrect(pq, selectedAnswer);
   return {
     questionId: pq.id,
     isCorrect,
@@ -240,7 +467,7 @@ export function gradePublishedLessonSubmission(
   const questions = item.content.practiceQuestions || [];
   const questionResults: PublishedAnswerEvaluation[] = questions.map(pq => {
     const submitted = answerMap.get(pq.id);
-    const isCorrect = submitted !== undefined && normalizeAnswer(submitted) === normalizeAnswer(pq.correctAnswer);
+    const isCorrect = submitted !== undefined && isEmbeddedQuestionAnswerCorrect(pq, submitted);
     return {
       questionId: pq.id,
       isCorrect,
@@ -314,7 +541,7 @@ export class LearnerPublishedContentService {
     learningArea?: string;
     subStrandId?: string;
   }): LearnerPublishedQuestion[] {
-    return this.reviewService
+    const standalone = this.reviewService
       .listItems({
         status: 'PUBLISHED',
         itemType: 'QUESTION',
@@ -324,13 +551,34 @@ export class LearnerPublishedContentService {
       .filter(isStrictlyLearnerPublishable)
       .filter(item => (!filters?.subStrandId ? true : item.topicId === filters.subStrandId || item.subStrand === filters.subStrandId))
       .map(toLearnerQuestion);
+
+    const embedded = this.reviewService
+      .listItems({
+        status: 'PUBLISHED',
+        itemType: 'LESSON',
+        gradeId: filters?.gradeId,
+        learningArea: filters?.learningArea
+      })
+      .filter(isStrictlyLearnerPublishable)
+      .filter(item => (!filters?.subStrandId ? true : item.topicId === filters.subStrandId || item.subStrand === filters.subStrandId))
+      .flatMap(toLearnerEmbeddedQuestions);
+
+    return [...standalone, ...embedded];
   }
 
   public getPublishedQuestionById(id: string): LearnerPublishedQuestion | null {
     const detail = this.reviewService.getItemDetail(id);
-    if (!detail || detail.item.itemType !== 'QUESTION') return null;
-    if (!isStrictlyLearnerPublishable(detail.item)) return null;
-    return toLearnerQuestion(detail.item);
+    if (detail && detail.item.itemType === 'QUESTION' && isStrictlyLearnerPublishable(detail.item)) {
+      return toLearnerQuestion(detail.item);
+    }
+    const publishedLessons = this.reviewService
+      .listItems({ status: 'PUBLISHED', itemType: 'LESSON' })
+      .filter(isStrictlyLearnerPublishable);
+    for (const lesson of publishedLessons) {
+      const found = toLearnerEmbeddedQuestions(lesson).find(q => q.id === id);
+      if (found) return found;
+    }
+    return null;
   }
 }
 
