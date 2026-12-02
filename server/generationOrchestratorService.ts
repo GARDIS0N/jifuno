@@ -11,7 +11,7 @@ import {
 } from '../src/types/generationOrchestrator.js';
 import { ContentReviewActor, ContentReviewItem } from '../src/types/contentReview.js';
 import { canPerformContentReviewAction } from './contentReviewAuth.js';
-import { ContentReviewService, contentReviewService } from './contentReviewService.js';
+import { ContentReviewService, contentReviewService, runLocalQualityRevalidation } from './contentReviewService.js';
 import { CurriculumInventoryRecord, CurriculumInventoryService, curriculumInventoryService } from './curriculumInventoryService.js';
 
 export interface OrchestratorResult<T> {
@@ -108,12 +108,12 @@ async function defaultDryRunUnitExecutor(input: {
     publishedVersionId: null,
     publishedContentHash: null,
     content: {
-      title: `${record.sub_strand_title || record.learning_area_name} (${record.grade_id})`,
+      title: `${record.sub_strand_title || record.learning_area_name}`,
       learning_objectives: [
         record.specific_learning_outcome ||
           `Supplementary scope for ${record.sub_strand_title || record.learning_area_name} (NOT KICD-verified)`
       ],
-      explanation: `Original Kenyan CBE dry-run lesson draft for ${record.learning_area_name} in ${record.grade_id}. Learners apply key ideas using everyday Kenyan examples in KES and local counties.`
+      explanation: `We learn ${record.learning_area_name} step by step. We use real Kenyan shop and farm work in KES. Each task is short and clear.`
     },
     qualityChecks: {
       checks_passed: true,
@@ -790,8 +790,47 @@ export class GenerationOrchestratorService {
           job.actualCostUsd = Number(((job.actualCostUsd ?? 0) + res.actualCostUsd).toFixed(6));
         }
 
+        // Hard readability gate (generate -> check -> regenerate):
+        // Revalidate every generated LESSON against the per-grade readability limits + allowlist.
+        const readabilityFailures: string[] = [];
+        for (const item of res.generatedItems) {
+          if (item.itemType === 'LESSON') {
+            const revalidated = runLocalQualityRevalidation(item, item.content);
+            item.qualityChecks = revalidated;
+            const readErrs = revalidated.failure_reasons.filter(r =>
+              /READING_LEVEL|SENTENCE_TOO_LONG/.test(r)
+            );
+            if (readErrs.length > 0) {
+              readabilityFailures.push(`${item.id}: ${readErrs.join('; ')}`);
+            }
+          }
+        }
+        if (readabilityFailures.length > 0) {
+          const reason = `READABILITY_GATE_FAILED: ${readabilityFailures.join(' | ')}`;
+          cp.qaPassed = false;
+          cp.qaReport = {
+            ...res.qaReport,
+            readability_gate_passed: false,
+            readability_failures: readabilityFailures,
+            attempt
+          };
+          if (attempt < job.maxRetries) {
+            // Trigger automatic regenerate on next attempt
+            throw new Error(reason);
+          }
+          cp.status = 'FAILED';
+          cp.errorMessage = reason;
+          cp.updatedAt = new Date().toISOString();
+          this.emitEvent(job.id, 'QA_FAILED', `Readability gate failed after ${attempt + 1} attempt(s) for unit ${record.id}: ${reason}`, {
+            unitKey: idempotencyKey,
+            metadata: { qaReport: cp.qaReport }
+          });
+          this.persistState();
+          return;
+        }
+
         cp.qaPassed = res.qaPassed;
-        cp.qaReport = res.qaReport;
+        cp.qaReport = { ...res.qaReport, readability_gate_passed: true };
         cp.provenance = res.generatedItems[0]?.provenance ? { ...res.generatedItems[0].provenance } : {};
 
         if (!res.qaPassed) {

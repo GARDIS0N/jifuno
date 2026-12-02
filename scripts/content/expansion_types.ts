@@ -38,6 +38,8 @@ export interface ExpansionQuestion {
   options?: string[];
   matchingPairs?: Array<{ left: string; right: string }>;
   correctAnswer: string;
+  /** Optional per-question accepted alternative answers for free-text word questions (never exposed to learners). */
+  acceptedAnswers?: string[];
   explanation: string;
   commonMisconception: string;
   /** Optional independent recomputation expression/key checked by qa_validate_expansion.ts */

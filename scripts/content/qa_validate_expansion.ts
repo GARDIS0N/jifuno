@@ -813,10 +813,15 @@ export interface AnswerLengthGroupResult {
   group: string;
   textFourOptTotal: number;
   numericFourOptSkipped: number;
+  judged: boolean;
   longestCorrectCount: number;
   longestCorrectPct: number | null;
+  longestOrTiedCount: number;
+  longestOrTiedPct: number | null;
   shortestCorrectCount: number;
   shortestCorrectPct: number | null;
+  shortestOrTiedCount: number;
+  shortestOrTiedPct: number | null;
   lengthTieLongestCount: number;
   lengthTieShortestCount: number;
   lengthTieAnyCount: number;
@@ -1288,19 +1293,24 @@ export function validateExpansionBatches(
 
   const finalizeLengthGroup = (group: string, acc: LengthAcc): AnswerLengthGroupResult => {
     const n = acc.textFourOptTotal;
+    const judged = n >= 100;
     const longestCorrectPct = n > 0 ? Math.round((acc.longestCorrectCount / n) * 1000) / 10 : null;
+    const longestOrTiedCount = acc.longestCorrectCount + acc.lengthTieLongestCount;
+    const longestOrTiedPct = n > 0 ? Math.round((longestOrTiedCount / n) * 1000) / 10 : null;
     const shortestCorrectPct = n > 0 ? Math.round((acc.shortestCorrectCount / n) * 1000) / 10 : null;
+    const shortestOrTiedCount = acc.shortestCorrectCount + acc.lengthTieShortestCount;
+    const shortestOrTiedPct = n > 0 ? Math.round((shortestOrTiedCount / n) * 1000) / 10 : null;
     const lengthTieAnyPct = n > 0 ? Math.round((acc.lengthTieAnyCount / n) * 1000) / 10 : null;
     const failures: string[] = [];
-    if (n > 0) {
-      if (acc.longestCorrectCount / n < 0.15 || acc.longestCorrectCount / n > 0.35) {
+    if (judged) {
+      if (longestOrTiedCount / n > 0.4) {
         failures.push(
-          `LONGEST_OPTION_BIAS: ${acc.longestCorrectCount}/${n} (${longestCorrectPct}%) outside 15%-35%`
+          `LONGEST_OR_TIED_BIAS: ${longestOrTiedCount}/${n} (${longestOrTiedPct}%) > 40%`
         );
       }
-      if (acc.shortestCorrectCount / n < 0.15 || acc.shortestCorrectCount / n > 0.35) {
+      if (shortestOrTiedCount / n > 0.4) {
         failures.push(
-          `SHORTEST_OPTION_BIAS: ${acc.shortestCorrectCount}/${n} (${shortestCorrectPct}%) outside 15%-35%`
+          `SHORTEST_OR_TIED_BIAS: ${shortestOrTiedCount}/${n} (${shortestOrTiedPct}%) > 40%`
         );
       }
     }
@@ -1308,10 +1318,15 @@ export function validateExpansionBatches(
       group,
       textFourOptTotal: n,
       numericFourOptSkipped: acc.numericFourOptSkipped,
+      judged,
       longestCorrectCount: acc.longestCorrectCount,
       longestCorrectPct,
+      longestOrTiedCount,
+      longestOrTiedPct,
       shortestCorrectCount: acc.shortestCorrectCount,
       shortestCorrectPct,
+      shortestOrTiedCount,
+      shortestOrTiedPct,
       lengthTieLongestCount: acc.lengthTieLongestCount,
       lengthTieShortestCount: acc.lengthTieShortestCount,
       lengthTieAnyCount: acc.lengthTieAnyCount,

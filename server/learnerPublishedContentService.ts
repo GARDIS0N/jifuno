@@ -374,6 +374,63 @@ export function isShortAnswerUnitTolerantMatch(submitted: unknown, canonicalCorr
   return false;
 }
 
+/**
+ * Deterministic, non-fuzzy singularization for regular English plurals (words >= 4 chars).
+ * Never uses edit distance or substring matching so wrong words (e.g. "tree" vs "three",
+ * "noun" vs "pronoun", "root" vs "shoot") are NEVER accepted.
+ */
+function singularizeWordToken(word: string): string {
+  if (word.length < 4) return word;
+  // Irregular/invariant exclusions ending in -ss, -us, -is, -ous (e.g. class, grass, moss, bus, citrus, axis)
+  if (/(?:ss|us|is|ous)$/.test(word)) return word;
+  if (word.length >= 5 && /[^aeiou]ies$/.test(word)) {
+    return `${word.slice(0, -3)}y`;
+  }
+  if (/(?:ch|sh|x|z)es$/.test(word) || /ses$/.test(word)) {
+    // e.g. branches -> branch, dishes -> dish, boxes -> box, buses -> bus
+    return word.slice(0, -2);
+  }
+  if (word.endsWith('s')) {
+    return word.slice(0, -1);
+  }
+  return word;
+}
+
+function normalizeWordPhraseWithPlurals(val: unknown): string {
+  const cleaned = normalizeNumericFriendly(val).replace(/[.]+$/, '').trim();
+  if (!cleaned) return '';
+  return cleaned
+    .split(' ')
+    .map(tok => (/^[a-z]+$/.test(tok) ? singularizeWordToken(tok) : tok))
+    .join(' ');
+}
+
+export function isFreeTextWordAnswerMatch(
+  submitted: unknown,
+  canonicalCorrect: string,
+  acceptedAnswers?: string[]
+): boolean {
+  const candidates = [
+    canonicalCorrect,
+    ...(Array.isArray(acceptedAnswers) ? acceptedAnswers : [])
+  ].filter((c): c is string => typeof c === 'string' && c.trim().length > 0);
+
+  for (const candidate of candidates) {
+    if (normalizeNumericFriendly(submitted) === normalizeNumericFriendly(candidate)) {
+      return true;
+    }
+    if (isShortAnswerUnitTolerantMatch(submitted, candidate)) {
+      return true;
+    }
+    const subPlural = normalizeWordPhraseWithPlurals(submitted);
+    const canPlural = normalizeWordPhraseWithPlurals(candidate);
+    if (subPlural.length > 0 && subPlural === canPlural) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function isMatchingAnswerCorrect(submitted: unknown, canonicalCorrect: string): boolean {
   const expectedPairs = parseMatchingPairsFromAnswer(canonicalCorrect);
   if (expectedPairs.length === 0) {
@@ -440,7 +497,7 @@ function isMatchingAnswerCorrect(submitted: unknown, canonicalCorrect: string): 
 }
 
 function isEmbeddedQuestionAnswerCorrect(
-  pq: { type?: string; options?: string[]; correctAnswer: string },
+  pq: { type?: string; options?: string[]; correctAnswer: string; acceptedAnswers?: string[] },
   selectedAnswer: unknown
 ): boolean {
   if (selectedAnswer === undefined || selectedAnswer === null) return false;
@@ -455,7 +512,7 @@ function isEmbeddedQuestionAnswerCorrect(
     pq.type === 'FILL_BLANK' ||
     !Array.isArray(pq.options) ||
     pq.options.length === 0;
-  if (isFreeText && isShortAnswerUnitTolerantMatch(selectedAnswer, pq.correctAnswer)) {
+  if (isFreeText && isFreeTextWordAnswerMatch(selectedAnswer, pq.correctAnswer, pq.acceptedAnswers)) {
     return true;
   }
 

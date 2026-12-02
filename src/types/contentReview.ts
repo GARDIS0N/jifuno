@@ -99,6 +99,7 @@ export interface LessonPracticeQuestionPayload {
   options: string[];
   difficulty: string;
   correctAnswer: string;
+  acceptedAnswers?: string[];
   explanation: string;
 }
 
