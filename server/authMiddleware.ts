@@ -5,6 +5,7 @@ import { User, StudentProfile, ParentProfile, TeacherProfile, UserRole } from '.
 import { isSupabaseConfigured } from '../src/services/supabaseClient.js';
 import { looksLikeParentSessionToken, roleCanUseParentSession, verifyParentSessionToken } from './parentSession.js';
 import { syncSubscriptionFromPostgres } from './subscriptionSync.js';
+import { isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 
 // Extend Express Request to include user & profile
 declare global {
@@ -147,6 +148,65 @@ export function createScopedSupabaseClient(token?: string): SupabaseClient | nul
  * If no token or invalid, passes along without error, allowing route handlers
  * to fall back to the active demo/in-memory session or reject with 401/403.
  */
+// Cold-start safe lookup for a parent/student user backing a valid signed `pst.` session token.
+// Never escalates to ADMIN/TEACHER (enforced by roleCanUseParentSession).
+async function resolveParentSessionUser(userId: string): Promise<User | undefined> {
+  const local = cbeDb.findUserById(userId);
+  if (local) return local;
+  if (!isPostgresPersistenceActive()) return undefined;
+
+  try {
+    // 1. Check public.profiles if userId is a UUID
+    if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
+      const { data: prof } = await supabaseServer
+        .from('profiles')
+        .select('id, role, display_name, avatar, created_at')
+        .eq('id', userId)
+        .maybeSingle();
+      if (prof) {
+        const mappedRole: UserRole = prof.role === 'parent' ? 'PARENT' : prof.role === 'learner' ? 'STUDENT' : 'STUDENT';
+        if (prof.role === 'admin' || prof.role === 'teacher') return undefined;
+        const hydrated: User = {
+          id: prof.id,
+          name: prof.display_name || 'Parent',
+          email: '',
+          role: mappedRole,
+          avatar: prof.avatar || 'cheetah',
+          createdAt: prof.created_at || new Date().toISOString(),
+          studentProfileId: mappedRole === 'STUDENT' ? `student-${prof.id}` : undefined,
+          parentProfileId: mappedRole === 'PARENT' ? `parent-${prof.id}` : undefined
+        };
+        cbeDb.createUser(hydrated);
+        return hydrated;
+      }
+    }
+
+    // 2. Check public.parent_recovery for PIN-registered accounts (user-<timestamp>)
+    const { data: rec } = await supabaseServer
+      .from('parent_recovery')
+      .select('user_id, parent_phone, updated_at')
+      .eq('user_id', userId)
+      .maybeSingle();
+    if (rec?.user_id) {
+      const hydrated: User = {
+        id: rec.user_id,
+        name: 'Learner',
+        email: `${String(rec.parent_phone || '').replace(/\D/g, '')}@parent.jifuno.ke`,
+        role: 'STUDENT',
+        avatar: 'cheetah',
+        createdAt: rec.updated_at || new Date().toISOString(),
+        studentProfileId: `student-${rec.user_id.replace(/^user-/, '')}`,
+        parentPhone: rec.parent_phone
+      };
+      cbeDb.createUser(hydrated);
+      return hydrated;
+    }
+  } catch (err) {
+    console.warn('[authMiddleware] Cold-start parent session hydration failed:', err);
+  }
+  return undefined;
+}
+
 export async function authMiddleware(req: Request, _res: Response, next: NextFunction) {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
@@ -155,10 +215,10 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
 
   const token = authHeader.substring(7).trim();
 
-  // Parent PIN sessions: our own signed token, checked without Supabase.
+  // Parent PIN sessions: our own signed token, checked without Supabase Auth (cold-start safe via Postgres fallback).
   if (token && looksLikeParentSessionToken(token)) {
     const session = verifyParentSessionToken(token);
-    const parentUser = session ? cbeDb.findUserById(session.userId) : undefined;
+    const parentUser = session ? await resolveParentSessionUser(session.userId) : undefined;
     if (parentUser && roleCanUseParentSession(parentUser.role)) {
       req.user = parentUser;
       if (parentUser.studentProfileId) {
