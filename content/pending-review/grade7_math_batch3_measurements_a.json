@@ -425,23 +425,23 @@
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "How many centimetres are in 1 metre?",
+          "prompt": "How many metres are in 1 hectometre (1 Hm)?",
           "options": [
             {
               "id": "opt-1",
-              "text": "100 cm"
+              "text": "100 m"
             },
             {
               "id": "opt-2",
-              "text": "10 cm",
-              "whyWrong": "10 cm equals 1 decimetre (dm). There are 100 centimetres in 1 metre ('centi' means one hundredth)."
+              "text": "10 m",
+              "whyWrong": "10 m equals 1 decametre (Dm). One hectometre (Hm) equals 100 metres ('hecto-' means one hundred)."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "The prefix 'centi-' means one-hundredth, so 1 metre = 100 centimetres.",
-          "socraticHint": "Think of a 1-metre wooden ruler on your teacher's desk—what is the highest centimetre mark at its end?",
-          "kenyanCulturalContext": "Tailors and hardware shops across Kenya use 100 cm metre rules and tape measures to sell cloth and timber.",
-          "independentCheck": "By metric definition, 1 m = 100 cm."
+          "explanation": "The prefix 'hecto-' means one hundred, so 1 hectometre (Hm) = 100 metres.",
+          "socraticHint": "Remember the metric ladder: 1 Dm = 10 m, 1 Hm = ___ m, 1 km = 1,000 m.",
+          "kenyanCulturalContext": "Land surveyors in Kenya use hectometres (100 m) when measuring large school fields and 1-hectare (1 Hm × 1 Hm) farm plots.",
+          "independentCheck": "By metric definition, 1 Hm = 100 m. Matches opt-1."
         },
         {
           "id": "g7-math-3-2-q02",
@@ -824,23 +824,23 @@
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "What is the area of a rectangular sisal mat measuring 4 m long by 3 m wide?",
+          "prompt": "What is the area of a rectangular classroom floor measuring 8.5 m long by 6 m wide?",
           "options": [
             {
               "id": "opt-1",
-              "text": "12 m²"
+              "text": "51 m²"
             },
             {
               "id": "opt-2",
-              "text": "14 m²",
-              "whyWrong": "14 m is the perimeter 2(4 + 3), not the area. Area of a rectangle is length × width."
+              "text": "29 m²",
+              "whyWrong": "29 m is the perimeter 2(8.5 + 6), not the area. Area of a rectangle is length × width."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "Area of a rectangle = length × width = 4 m × 3 m = 12 m².",
-          "socraticHint": "To find the surface covered by a rectangle, do you multiply its length and width or add all four sides?",
-          "kenyanCulturalContext": "Woven sisal mats made in Machakos and Kitui are sold in standard rectangular sizes for living rooms.",
-          "independentCheck": "A = 4 × 3 = 12 m²."
+          "explanation": "Area of a rectangle = length × width = 8.5 m × 6 m = (8 × 6) + (0.5 × 6) = 48 + 3 = 51 m².",
+          "socraticHint": "To find the floor space covered by a rectangle, multiply length by width rather than adding all four sides.",
+          "kenyanCulturalContext": "Contractors tiling Junior Secondary classrooms across Kenya calculate floor area in square metres to order the right number of tiles.",
+          "independentCheck": "A = 8.5 × 6 = 51 m². Perimeter = 2(8.5 + 6) = 29 m. Matches opt-1."
         },
         {
           "id": "g7-math-3-3-q02",

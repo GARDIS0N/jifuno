@@ -723,23 +723,23 @@
           "subStrandId": "substrand-math-g3-mult",
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
-          "prompt": "There are 4 baskets, and each basket holds 2 mangoes. Which multiplication sentence shows the total number of mangoes?",
+          "prompt": "There are 6 baskets, and each basket holds 3 mangoes. Which multiplication sentence shows the total number of mangoes?",
           "options": [
             {
               "id": "opt-1",
-              "text": "4 × 2 = 8"
+              "text": "6 × 3 = 18"
             },
             {
               "id": "opt-2",
-              "text": "4 + 2 = 6",
-              "whyWrong": "4 + 2 adds the number of baskets to 2 mangoes, instead of counting 4 groups of 2 mangoes."
+              "text": "6 + 3 = 9",
+              "whyWrong": "6 + 3 adds the number of baskets to 3 mangoes, instead of counting 6 equal groups of 3 mangoes."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "4 groups of 2 mangoes is 2 + 2 + 2 + 2 = 8, which we write as 4 × 2 = 8.",
-          "socraticHint": "Count by 2s four times: 2, 4, 6, ... Which sentence matches?",
+          "explanation": "6 groups of 3 mangoes is 3 + 3 + 3 + 3 + 3 + 3 = 18, which we write as 6 × 3 = 18.",
+          "socraticHint": "Count by 3s six times: 3, 6, 9, 12, 15, ... Which sentence matches?",
           "kenyanCulturalContext": "Packing ripe mangoes into woven kiondo baskets at a Kenyan market.",
-          "independentCheck": "4 × 2 = 2 + 2 + 2 + 2 = 8. Matches opt-1."
+          "independentCheck": "6 × 3 = 3 + 3 + 3 + 3 + 3 + 3 = 18. Matches opt-1."
         },
         {
           "id": "g3-math-mult-q02",
@@ -1072,23 +1072,23 @@
           "subStrandId": "substrand-math-g3-money",
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
-          "prompt": "Which Kenyan banknote has a bigger value: a KES 100 note or a KES 50 note?",
+          "prompt": "Which amount of money has a bigger value: one KES 200 note, or three KES 50 notes?",
           "options": [
             {
               "id": "opt-1",
-              "text": "KES 100 note"
+              "text": "One KES 200 note"
             },
             {
               "id": "opt-2",
-              "text": "KES 50 note",
-              "whyWrong": "50 is smaller than 100. Two KES 50 notes are needed to make one KES 100 note."
+              "text": "Three KES 50 notes",
+              "whyWrong": "Even though there are 3 notes, 50 + 50 + 50 = KES 150, which is less than one KES 200 note."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "KES 100 is bigger than KES 50. In fact, KES 100 equals two KES 50 notes.",
-          "socraticHint": "Compare the numbers 100 and 50. Which one is larger?",
-          "kenyanCulturalContext": "Recognizing everyday Kenyan banknotes used at the neighborhood duka.",
-          "independentCheck": "100 > 50, so KES 100 note has the bigger value. Matches opt-1."
+          "explanation": "Three KES 50 notes equal 50 + 50 + 50 = KES 150. Since KES 200 is greater than KES 150, one KES 200 note has the bigger value.",
+          "socraticHint": "Add the three KES 50 notes together (50 + 50 + 50), then compare that total with 200.",
+          "kenyanCulturalContext": "Comparing the value of Kenyan banknotes at a duka — more notes does not always mean more money!",
+          "independentCheck": "3 × 50 = 150; 200 > 150, so one KES 200 note has the bigger value. Matches opt-1."
         },
         {
           "id": "g3-math-money-q02",
@@ -1219,33 +1219,33 @@
           "type": "SCENARIO",
           "difficulty": "medium",
           "isCloseOptionChallenge": true,
-          "prompt": "A packet of milk costs KES 65 and a loaf of bread costs KES 70. Mercy pays with a KES 200 note. How much change should she receive?",
+          "prompt": "A packet of milk costs KES 65 and a loaf of bread costs KES 75. Mercy pays with a KES 200 note. How much change should she receive?",
           "options": [
             {
               "id": "opt-1",
-              "text": "KES 135",
-              "whyWrong": "KES 135 is the total cost of the milk and bread, not the change from KES 200."
+              "text": "KES 140",
+              "whyWrong": "KES 140 is the total cost of the milk and bread, not the change from KES 200."
             },
             {
               "id": "opt-2",
-              "text": "KES 65"
+              "text": "KES 60"
             },
             {
               "id": "opt-3",
-              "text": "KES 75",
-              "whyWrong": "Check your subtraction: 200 - 135 = 65, because 135 + 65 = 200 (135 + 75 = 210)."
+              "text": "KES 70",
+              "whyWrong": "Check your subtraction: 200 - 140 = 60, because 140 + 60 = 200 (140 + 70 = 210)."
             },
             {
               "id": "opt-4",
-              "text": "KES 335",
+              "text": "KES 340",
               "whyWrong": "You added the KES 200 note to the cost instead of subtracting."
             }
           ],
           "correctOptionId": "opt-2",
-          "explanation": "Total cost = KES 65 + KES 70 = KES 135. Change = KES 200 - KES 135 = KES 65.",
-          "socraticHint": "First add 65 + 70 to get the total bill, then subtract that from 200.",
+          "explanation": "Total cost = KES 65 + KES 75 = KES 140. Change = KES 200 - KES 140 = KES 60.",
+          "socraticHint": "First add 65 + 75 to get the total bill, then subtract that from 200.",
           "kenyanCulturalContext": "Buying breakfast milk and bread from a neighborhood duka in Kenya.",
-          "independentCheck": "65 + 70 = 135; 200 - 135 = 65 (check: 135 + 65 = 200). Matches opt-2."
+          "independentCheck": "65 + 75 = 140; 200 - 140 = 60 (check: 140 + 60 = 200). Matches opt-2."
         },
         {
           "id": "g3-math-money-q09",

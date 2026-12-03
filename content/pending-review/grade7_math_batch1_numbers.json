@@ -429,15 +429,15 @@
           "type": "FILL_BLANK",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "A whole number is divisible by 5 if its last digit is 0 or ___.",
+          "prompt": "A whole number is divisible by 6 if it is divisible by both 2 and ___.",
           "fillBlankAnswers": [
-            "5",
-            "five"
+            "3",
+            "three"
           ],
-          "explanation": "Every multiple of 5 ends in either 0 or 5 (such as 5, 10, 15, 20, 25).",
-          "socraticHint": "List the first four multiples of 5 and observe their ones digits.",
-          "kenyanCulturalContext": "Kenyan coins include KES 5, KES 10, and KES 20, all of which are multiples of 5 ending in 0 or 5.",
-          "independentCheck": "10n + d is divisible by 5 iff d is divisible by 5; for single digits d in {0..9}, only d = 0 or d = 5."
+          "explanation": "Since 6 = 2 × 3 and 2 and 3 have no common factor other than 1, a number is divisible by 6 if and only if it is divisible by both 2 (even) and 3 (digit sum divisible by 3).",
+          "socraticHint": "Think of the two prime factors that multiply to give 6: 2 × ___ = 6.",
+          "kenyanCulturalContext": "Farmers packing avocados into trays of 6 in Murang'a can quickly check if a batch divides evenly with no leftovers by testing divisibility by 2 and 3.",
+          "independentCheck": "gcd(2, 3) = 1 and 2 × 3 = 6, so 6 | n iff 2 | n and 3 | n."
         },
         {
           "id": "g7-math-1-2-q03",

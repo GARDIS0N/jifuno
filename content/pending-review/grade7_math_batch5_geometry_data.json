@@ -755,23 +755,23 @@
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "During a traffic survey outside a school in Nakuru, a learner records two crossed bundles of five tally marks plus three single tally strokes (||||/ ||||/ |||) for matatus. What frequency does this represent?",
+          "prompt": "In a Grade 7 sports survey of 40 learners in Nakuru, 12 learners chose Football as their favourite sport. What percentage of the class chose Football?",
           "options": [
             {
               "id": "opt-1",
-              "text": "13"
+              "text": "30%"
             },
             {
               "id": "opt-2",
-              "text": "11",
-              "whyWrong": "Each crossed bundle represents 5, not 4. Two bundles of 5 give 10, and 10 + 3 = 13."
+              "text": "12%",
+              "whyWrong": "12 is the raw frequency out of 40 learners, not out of 100. To convert to a percentage, calculate (12 ÷ 40) × 100% = 30%."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "Each crossed tally bundle equals 5. Two bundles give 2 × 5 = 10, plus 3 single strokes equals 13.",
-          "socraticHint": "Count 5 for each crossed bundle, then add the 3 remaining single strokes.",
-          "kenyanCulturalContext": "Grade 7 learners conducting road-safety traffic counts near Nakuru schools use tally bundles of five to keep pace with passing matatus.",
-          "independentCheck": "2 × 5 + 3 = 10 + 3 = 13. Confirmed opt-1."
+          "explanation": "Percentage = (frequency ÷ total) × 100% = (12 ÷ 40) × 100% = 0.3 × 100% = 30%.",
+          "socraticHint": "Divide 12 by the total class size (40) and multiply by 100%.",
+          "kenyanCulturalContext": "Junior Secondary sports captains in Nakuru convert survey frequencies into percentages when planning school inter-house tournaments.",
+          "independentCheck": "(12 / 40) × 100 = 3/10 × 100 = 30%. Confirmed opt-1."
         },
         {
           "id": "g7-math-5-1-q2",

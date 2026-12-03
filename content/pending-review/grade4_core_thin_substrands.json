@@ -26,23 +26,23 @@
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "A farmer plants 4 rows of cabbage with 5 cabbages in each row. Which multiplication sentence shows the total number of cabbages?",
+          "prompt": "A farmer in Nyandarua plants 12 rows of cabbage with 6 cabbages in each row. Which multiplication sentence shows the total number of cabbages?",
           "options": [
             {
               "id": "opt-1",
-              "text": "4 × 5 = 20"
+              "text": "12 × 6 = 72"
             },
             {
               "id": "opt-2",
-              "text": "4 + 5 = 9",
-              "whyWrong": "4 + 5 adds the number of rows to the number in one row instead of counting all 4 equal rows of 5."
+              "text": "12 + 6 = 18",
+              "whyWrong": "12 + 6 adds the number of rows to the number in one row instead of multiplying all 12 equal rows of 6."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "There are 4 equal rows with 5 cabbages in each row, so we multiply: 4 × 5 = 20 cabbages.",
-          "socraticHint": "If each of the 4 rows has 5 cabbages, are we adding 4 and 5 once, or adding 5 four times?",
+          "explanation": "There are 12 equal rows with 6 cabbages in each row, so we multiply: (10 × 6) + (2 × 6) = 60 + 12 = 72 cabbages.",
+          "socraticHint": "If each of the 12 rows has 6 cabbages, split 12 into 10 + 2 and multiply each part by 6.",
           "kenyanCulturalContext": "Smallholder farmers in Kiambu and Nyandarua plant cabbages in neat rows to make counting and watering easier.",
-          "independentCheck": "5 + 5 + 5 + 5 = 20. 4 × 5 = 20. Matches opt-1."
+          "independentCheck": "12 × 6 = (10 × 6) + (2 × 6) = 60 + 12 = 72. Matches opt-1."
         },
         {
           "id": "g4-mult-q02",
@@ -92,16 +92,16 @@
           "type": "NUMBER_ENTRY",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "A Grade 4 class has 5 rows of desks with 6 desks in each row. How many desks are there in total?",
+          "prompt": "A Grade 4 hall is arranged with 13 rows of desks and 4 desks in each row. How many desks are there in total?",
           "numericAnswer": {
-            "value": 30,
+            "value": 52,
             "tolerance": 0,
             "unit": "desks"
           },
-          "explanation": "Multiply the number of rows by the desks in each row: 5 × 6 = 30 desks.",
-          "socraticHint": "Skip-count by 5 six times: 5, 10, 15, 20, ...",
+          "explanation": "Multiply the number of rows by the desks in each row: 13 × 4 = (10 × 4) + (3 × 4) = 40 + 12 = 52 desks.",
+          "socraticHint": "Break 13 into 10 + 3, multiply each part by 4, and add the two results.",
           "kenyanCulturalContext": "Kenyan primary school classrooms arrange wooden desks in even rows for group learning.",
-          "independentCheck": "5 × 6 = 30; 6 + 6 + 6 + 6 + 6 = 30."
+          "independentCheck": "13 × 4 = 40 + 12 = 52."
         },
         {
           "id": "g4-mult-q05",
@@ -407,23 +407,23 @@
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "A sugarcane piece is cut into 4 equal parts. Akinyi eats 1 part. What fraction of the sugarcane did she eat?",
+          "prompt": "A sugarcane stalk is cut into 8 equal pieces. Akinyi shares 3 pieces with her friends and keeps 5 pieces. What fraction of the whole sugarcane did she share?",
           "options": [
             {
               "id": "opt-1",
-              "text": "1/4"
+              "text": "3/8"
             },
             {
               "id": "opt-2",
-              "text": "1/3",
-              "whyWrong": "1/3 means the whole was cut into 3 equal parts, but the sugarcane was cut into 4 equal parts."
+              "text": "3/5",
+              "whyWrong": "3/5 compares the 3 shared pieces to the 5 remaining pieces instead of to all 8 equal pieces in the whole stalk."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "1 part eaten out of 4 equal parts is written as 1/4 (one quarter).",
-          "socraticHint": "Put the part eaten on top and the total number of equal parts on the bottom.",
+          "explanation": "3 pieces shared out of 8 total equal pieces is written as 3/8.",
+          "socraticHint": "Put the pieces shared on top and the TOTAL number of equal pieces in the whole stalk on the bottom.",
           "kenyanCulturalContext": "Sharing fresh sugarcane from Mumias or Kisumu in equal pieces is a classic way to see fractions.",
-          "independentCheck": "Numerator = 1, denominator = 4 -> 1/4. Matches opt-1."
+          "independentCheck": "Numerator = 3 (shared), denominator = 8 (total equal pieces) -> 3/8. Matches opt-1."
         },
         {
           "id": "g4-frac-q02",
@@ -958,15 +958,15 @@
           "type": "NUMBER_ENTRY",
           "difficulty": "medium",
           "isCloseOptionChallenge": false,
-          "prompt": "How many essential conditions are needed for a seed to germinate (water, air, warmth)?",
+          "prompt": "How many essential environmental conditions must be present for a healthy dry seed to germinate?",
           "numericAnswer": {
             "value": 3,
             "tolerance": 0,
             "unit": "conditions"
           },
-          "explanation": "There are 3 essential conditions for germination: water, air (oxygen), and warmth.",
-          "socraticHint": "Count the three key things every sprouting seed must have.",
-          "kenyanCulturalContext": "Kenyan agricultural extension officers teach farmers to ensure all 3 conditions are present when preparing seedbeds.",
+          "explanation": "There are 3 essential conditions for germination: water (moisture), air (oxygen), and warmth (suitable temperature). Soil and sunlight are not required for germination itself.",
+          "socraticHint": "Think of the essential conditions a seed needs even when sprouting on cotton wool in a dark cupboard.",
+          "kenyanCulturalContext": "Kenyan agricultural extension officers teach farmers to ensure all 3 essential conditions are present when preparing seedbeds.",
           "independentCheck": "Water (1), air (2), warmth (3) = 3 essential conditions."
         },
         {
@@ -1130,31 +1130,26 @@
           "subStrandId": "substrand-germination",
           "type": "SCENARIO",
           "difficulty": "hard",
-          "isCloseOptionChallenge": false,
-          "prompt": "After a bean seedling germinates in a dark cupboard and grows its first green leaves, what must a learner do so the young plant stays healthy and makes its own food?",
+          "isCloseOptionChallenge": true,
+          "prompt": "After a bean seedling germinates on damp cotton wool in a dark cupboard and grows its first green leaves, what must a learner do so the young plant stays healthy and makes its own food?",
           "options": [
             {
               "id": "opt-1",
-              "text": "Move the seedling into sunlight and plant it in good soil with water"
+              "text": "Move the seedling into sunlight and plant it in good soil with regular watering"
             },
             {
               "id": "opt-2",
-              "text": "Keep it locked in the dark cupboard forever",
-              "whyWrong": "Without sunlight, green leaves cannot make food and the seedling will turn pale and die."
+              "text": "Keep it in the dark cupboard with damp cotton wool since it germinated well there",
+              "whyWrong": "Seeds can germinate in the dark using stored food in the cotyledons, but once green leaves appear the seedling needs sunlight and soil nutrients to make its own food."
             },
             {
               "id": "opt-3",
-              "text": "Stop giving it any water once leaves appear",
-              "whyWrong": "Growing plants still need water every day to survive and make food."
-            },
-            {
-              "id": "opt-4",
-              "text": "Cover the leaves completely with plastic",
-              "whyWrong": "Covering leaves blocks air and can overheat or suffocate the seedling."
+              "text": "Move it into bright sunlight on dry cotton wool without watering it so the roots do not rot",
+              "whyWrong": "Sunlight alone is not enough — a growing seedling still needs water and mineral nutrients from soil to make food and survive."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "While seeds do not need sunlight to germinate, once the seedling has leaves and uses up its cotyledon food, it needs sunlight, water, air, and soil nutrients to grow.",
+          "explanation": "While seeds do not need sunlight or soil to germinate, once the seedling has green leaves and uses up its cotyledon food, it needs sunlight, water, air, and soil nutrients to grow.",
           "socraticHint": "Once the baby plant uses up the food stored in the seed, what does it need to make new food?",
           "kenyanCulturalContext": "Learners transplant their sprouted seedlings from classroom tins into the school garden beds to grow into healthy bean plants.",
           "independentCheck": "Post-germination growth requires sunlight for photosynthesis, soil nutrients, water, and air. Matches opt-1."
@@ -1220,12 +1215,12 @@
           "type": "MULTIPLE_CHOICE",
           "difficulty": "easy",
           "isCloseOptionChallenge": true,
-          "prompt": "Which of these is a NATURAL habitat for a lion?",
+          "prompt": "Which of these is the NATURAL habitat for a wild lion in Kenya?",
           "options": [
             {
               "id": "opt-1",
-              "text": "A metal cage in a circus",
-              "whyWrong": "A cage is artificial and man-made, not a lion's natural wild habitat."
+              "text": "An animal orphanage or fenced zoo enclosure",
+              "whyWrong": "An enclosure is man-made; a natural habitat is the wild environment where the animal naturally lives and hunts."
             },
             {
               "id": "opt-2",
@@ -1233,8 +1228,8 @@
             },
             {
               "id": "opt-3",
-              "text": "The deep Indian Ocean",
-              "whyWrong": "Lions are land mammals and cannot live in an ocean habitat."
+              "text": "A dense tropical rainforest canopy like Kakamega Forest",
+              "whyWrong": "Lions live and hunt in open savannah grasslands and bushlands, not high in dense rainforest tree canopies."
             }
           ],
           "correctOptionId": "opt-2",
@@ -1249,13 +1244,13 @@
           "type": "FILL_BLANK",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "Animals that live in water habitats (such as fish and crabs) are called ___ animals. (Hint: starts with 'aq-')",
+          "prompt": "Animals that live in water habitats (such as fish and crabs) are called ___ animals.",
           "fillBlankAnswers": [
             "aquatic",
             "water"
           ],
           "explanation": "Animals that live in water habitats like lakes, rivers, and oceans are called aquatic animals.",
-          "socraticHint": "The word comes from 'aqua', meaning water.",
+          "socraticHint": "The word starts with 'aq-' and comes from 'aqua', meaning water.",
           "kenyanCulturalContext": "Kenya has rich aquatic life in Lake Victoria, River Tana, and the Indian Ocean along Mombasa and Malindi.",
           "independentCheck": "Water-dwelling animals = aquatic animals."
         },
@@ -1294,28 +1289,23 @@
             {
               "id": "opt-1",
               "text": "It stores liquid drinking water like a jerrican",
-              "whyWrong": "A common myth! A camel's hump stores fat, not liquid water."
+              "whyWrong": "A common misconception! A camel's hump stores fat, not liquid water."
             },
             {
               "id": "opt-2",
-              "text": "It helps the camel swim across rivers",
-              "whyWrong": "Camels are desert animals; their hump is for energy storage, not swimming."
-            },
-            {
-              "id": "opt-3",
               "text": "It stores fat that gives the camel energy when food is scarce"
             },
             {
-              "id": "opt-4",
-              "text": "It hides the camel from lions in tall trees",
-              "whyWrong": "Camels live in open dry areas and do not climb trees."
+              "id": "opt-3",
+              "text": "It holds extra air so the camel can breathe during sandstorms",
+              "whyWrong": "Camels close their nostrils to keep out dust during sandstorms; their hump is a fat store for energy."
             }
           ],
-          "correctOptionId": "opt-3",
+          "correctOptionId": "opt-2",
           "explanation": "A camel's hump stores fatty tissue that the body breaks down for energy during long journeys across dry areas.",
           "socraticHint": "Many people guess water, but what energy-rich substance is actually stored inside a camel's hump?",
           "kenyanCulturalContext": "Pastoralist communities in Turkana, Marsabit, and Garissa rely on camels because they survive harsh dry seasons well.",
-          "independentCheck": "Camel hump stores fat (energy reserve), not liquid water. Matches opt-3."
+          "independentCheck": "Camel hump stores fat (energy reserve), not liquid water. Matches opt-2."
         },
         {
           "id": "g4-hab-q07",
@@ -1333,11 +1323,6 @@
               "id": "opt-2",
               "text": "Frogs are fish that can only survive underwater",
               "whyWrong": "Frogs are amphibians, not fish, and adult frogs breathe air with lungs and moist skin on land."
-            },
-            {
-              "id": "opt-3",
-              "text": "Frogs are desert animals that never need water",
-              "whyWrong": "Frogs need water to keep their skin moist and to lay their eggs."
             }
           ],
           "correctOptionId": "opt-1",
@@ -1394,18 +1379,13 @@
             },
             {
               "id": "opt-3",
-              "text": "Through its scaly tail",
-              "whyWrong": "A crocodile's tail is used for swimming, not for breathing."
-            },
-            {
-              "id": "opt-4",
-              "text": "It does not need to breathe oxygen",
-              "whyWrong": "All living animals need oxygen to survive."
+              "text": "Through moist skin underwater like a frog",
+              "whyWrong": "A crocodile has dry, tough scales rather than thin moist amphibian skin, so it breathes air using lungs."
             }
           ],
           "correctOptionId": "opt-2",
           "explanation": "Crocodiles are reptiles with lungs. Even though they swim well in rivers, they must lift their nostrils above water to breathe air.",
-          "socraticHint": "Is a crocodile a fish or a reptile? Remember how reptiles breathe.",
+          "socraticHint": "Is a crocodile a fish, an amphibian, or a reptile? Remember how reptiles breathe.",
           "kenyanCulturalContext": "Nile crocodiles live along Kenya's Mara River, River Tana, and Lake Turkana.",
           "independentCheck": "Crocodile = reptile -> breathes air with lungs. Matches opt-2."
         },
@@ -1415,15 +1395,15 @@
           "type": "FILL_BLANK",
           "difficulty": "medium",
           "isCloseOptionChallenge": false,
-          "prompt": "A giraffe's long ___ helps it reach tender leaves at the top of acacia trees in the savannah.",
+          "prompt": "A special body feature or behaviour that helps an animal survive in its natural habitat (such as a camel's padded feet or a fish's gills) is called an ___.",
           "fillBlankAnswers": [
-            "neck",
-            "long neck"
+            "adaptation",
+            "adaptations"
           ],
-          "explanation": "A giraffe's long neck is a special adaptation that allows it to feed on high acacia leaves other grazers cannot reach.",
-          "socraticHint": "Which body part makes the giraffe the tallest land animal in Kenya?",
-          "kenyanCulturalContext": "Learners visiting the Giraffe Centre in Karen, Nairobi, see Rothschild giraffes using their long necks and tongues to eat leaves.",
-          "independentCheck": "Adaptation for reaching high acacia leaves = long neck."
+          "explanation": "An adaptation is a special body part or behaviour that helps a living thing survive in its specific habitat.",
+          "socraticHint": "This science word comes from the verb 'adapt', meaning to fit well into an environment.",
+          "kenyanCulturalContext": "Kenyan wildlife shows amazing adaptations — from flamingos' filter beaks in Lake Nakuru to giraffes' long necks in Nairobi National Park.",
+          "independentCheck": "Feature helping an animal survive in its habitat = adaptation."
         },
         {
           "id": "g4-hab-q12",
@@ -1435,29 +1415,24 @@
           "options": [
             {
               "id": "opt-1",
-              "text": "They will grow gills and move into the nearest river",
-              "whyWrong": "Animals cannot suddenly grow new body organs like gills when their habitat is destroyed."
+              "text": "They will quickly adapt to live underground in burrows until new trees grow back",
+              "whyWrong": "Forest birds and monkeys are adapted to trees and cannot suddenly change into burrowing animals; trees take many years to regrow."
             },
             {
               "id": "opt-2",
-              "text": "Nothing will change because animals do not need trees",
-              "whyWrong": "Forest birds and monkeys depend on trees for nests, food, and safety from predators."
+              "text": "Only the monkeys are affected because birds do not depend on forest trees for food or shelter",
+              "whyWrong": "Forest birds also depend directly on trees for nesting, shade, insects, and fruit."
             },
             {
               "id": "opt-3",
-              "text": "More monkeys will move in because there is more empty ground",
-              "whyWrong": "Without trees, monkeys lose both shelter and fruit, so their numbers drop."
-            },
-            {
-              "id": "opt-4",
               "text": "They will lose their shelter and food, forcing them to flee or die"
             }
           ],
-          "correctOptionId": "opt-4",
-          "explanation": "Destroying a forest habitat removes food, nesting sites, and protection, endangering the animals that depend on it.",
-          "socraticHint": "If your home and food store disappeared, what would happen?",
+          "correctOptionId": "opt-3",
+          "explanation": "Destroying a forest habitat removes food, nesting sites, and protection, endangering both the birds and the monkeys that depend on it.",
+          "socraticHint": "If a forest animal's home and food source disappear, can it simply switch to a completely different lifestyle overnight?",
           "kenyanCulturalContext": "Protecting Kenyan forests like the Mau Forest and Karura Forest saves habitats for wildlife and protects our rivers.",
-          "independentCheck": "Deforestation causes habitat loss -> loss of food/shelter -> displacement or death. Matches opt-4."
+          "independentCheck": "Deforestation causes habitat loss -> loss of food/shelter -> displacement or death. Matches opt-3."
         },
         {
           "id": "g4-hab-q13",
@@ -1469,13 +1444,13 @@
           "options": [
             {
               "id": "opt-1",
-              "text": "It will grow twice as fast because salt is food",
-              "whyWrong": "Saltwater is not food for freshwater fish and harms their body balance."
+              "text": "It will survive normally because all fish can live in any kind of water",
+              "whyWrong": "Freshwater fish and saltwater (marine) fish have different body adaptations; most freshwater fish cannot handle salty ocean water."
             },
             {
               "id": "opt-2",
-              "text": "It will turn into a sea turtle",
-              "whyWrong": "One species cannot turn into another species."
+              "text": "It will survive as long as the ocean water stays clean and cool",
+              "whyWrong": "Even clean ocean water is far too salty for a freshwater tilapia's body to balance."
             },
             {
               "id": "opt-3",
@@ -1522,34 +1497,29 @@
           "subStrandId": "substrand-habitats",
           "type": "SCENARIO",
           "difficulty": "hard",
-          "isCloseOptionChallenge": false,
+          "isCloseOptionChallenge": true,
           "prompt": "Grade 4 learners at a school near Nairobi River notice plastic bottles and polythene bags floating in the water. What is the BEST action they can take to protect this aquatic habitat?",
           "options": [
             {
               "id": "opt-1",
-              "text": "Organize a supervised clean-up, put waste in bins, and teach others not to dump litter in rivers"
+              "text": "Organize a supervised clean-up, sort the waste into recycling bins, and teach others not to dump litter in rivers"
             },
             {
               "id": "opt-2",
-              "text": "Throw more plastic into the river so the water looks colourful",
-              "whyWrong": "Plastic pollutes water and harms frogs, fish, and birds."
+              "text": "Leave the plastic alone because flowing river water will dissolve it harmlessly in a few days",
+              "whyWrong": "Plastic does not dissolve in river water; it lasts for decades and harms fish, frogs, and water birds."
             },
             {
               "id": "opt-3",
-              "text": "Pour used engine oil into the river to sink the bottles",
-              "whyWrong": "Oil poisons aquatic life and blocks oxygen from entering the water."
-            },
-            {
-              "id": "opt-4",
-              "text": "Cut down all trees along the riverbank",
-              "whyWrong": "Cutting riverbank trees causes soil erosion and destroys shade and nests."
+              "text": "Collect the plastic and burn it in an open pile right beside the riverbank",
+              "whyWrong": "Burning plastic releases toxic smoke and ash that pollutes both the air and the river water."
             }
           ],
           "correctOptionId": "opt-1",
-          "explanation": "Keeping rivers free of plastic and waste protects aquatic animals and keeps water clean for communities downstream.",
-          "socraticHint": "Which choice reduces pollution and cares for the river environment?",
+          "explanation": "Removing plastic safely for proper disposal or recycling and educating the community protects aquatic animals without creating air or water pollution.",
+          "socraticHint": "Which choice removes the plastic safely without causing another kind of pollution?",
           "kenyanCulturalContext": "Kenya banned single-use plastic carrier bags in 2017 to protect rivers, farms, and wildlife habitats.",
-          "independentCheck": "Responsible conservation = proper waste disposal, clean-ups, and community awareness. Matches opt-1."
+          "independentCheck": "Responsible conservation = proper waste disposal/recycling, supervised clean-ups, and community awareness. Matches opt-1."
         }
       ]
     },
@@ -2049,12 +2019,12 @@
           "type": "SCENARIO",
           "difficulty": "easy",
           "isCloseOptionChallenge": false,
-          "prompt": "Prof. Wangari Maathai encouraged Kenyans to plant millions of trees and protect Karura Forest. What movement did she start?",
+          "prompt": "Prof. Wangari Maathai encouraged Kenyans to plant millions of trees and protect Karura Forest. What organization did she start in 1977?",
           "options": [
             {
               "id": "opt-1",
-              "text": "The Kenya Railway Company",
-              "whyWrong": "The railway was built during the colonial period, long before Prof. Wangari Maathai's movement."
+              "text": "The Kenya Wildlife Service",
+              "whyWrong": "Kenya Wildlife Service (KWS) is a government wildlife agency; Prof. Wangari Maathai founded the grassroots Green Belt Movement."
             },
             {
               "id": "opt-2",
@@ -2215,33 +2185,28 @@
           "type": "SCENARIO",
           "difficulty": "hard",
           "isCloseOptionChallenge": true,
-          "prompt": "During heavy rains, a young Kenyan boda boda rider risks his own safety to help stranded primary school children cross a flooded bridge safely. Why can we call him a community shujaa?",
+          "prompt": "During heavy rains, a young Kenyan boda boda rider risks his own safety to help stranded primary school children cross a flooded bridge safely. Can we call him a community shujaa?",
           "options": [
             {
               "id": "opt-1",
-              "text": "Because he asked the children to pay him extra money",
-              "whyWrong": "A true hero acts out of care and service, not greed."
+              "text": "No, because only freedom fighters from colonial history can be called mashujaa",
+              "whyWrong": "Mashujaa include both historical freedom fighters and modern-day citizens who serve and protect their communities."
             },
             {
               "id": "opt-2",
-              "text": "Because only people who ride motorcycles are heroes",
-              "whyWrong": "Heroism comes from brave, selfless actions, not from the job or vehicle a person has."
+              "text": "No, because a person must first win a national medal or hold a government office",
+              "whyWrong": "Heroism is defined by brave, selfless service to others, not by holding a title or winning an award."
             },
             {
               "id": "opt-3",
-              "text": "Because he ran away before helping anyone",
-              "whyWrong": "Running away does not help people in danger."
-            },
-            {
-              "id": "opt-4",
-              "text": "Because he showed courage and selflessness to protect others in his community"
+              "text": "Yes, because he showed courage and selflessness to protect others in his community"
             }
           ],
-          "correctOptionId": "opt-4",
-          "explanation": "Heroism is shown through courage, kindness, and selfless service to protect or uplift others in the community.",
-          "socraticHint": "What qualities make an ordinary citizen a true community hero?",
+          "correctOptionId": "opt-3",
+          "explanation": "Heroism is shown through courage, kindness, and selfless service to protect or uplift others in the community — anyone can be a community shujaa.",
+          "socraticHint": "Do you need to be a famous leader or soldier to be a true community hero?",
           "kenyanCulturalContext": "Everyday Kenyan heroes — from neighbours helping during floods to honest citizens returning lost items — strengthen our nation.",
-          "independentCheck": "Courage + selfless service to others = community shujaa. Matches opt-4."
+          "independentCheck": "Courage + selfless service to others = community shujaa. Matches opt-3."
         },
         {
           "id": "g4-hero-q13",
@@ -2278,12 +2243,12 @@
           "type": "MULTIPLE_CHOICE",
           "difficulty": "hard",
           "isCloseOptionChallenge": true,
-          "prompt": "Which of the following is a meaningful way for a Grade 4 learner to honour Kenya's heroes and heroines TODAY?",
+          "prompt": "Which of the following is the MOST meaningful way for a Grade 4 learner to honour Kenya's heroes and heroines TODAY?",
           "options": [
             {
               "id": "opt-1",
-              "text": "Throwing rubbish in public parks on Mashujaa Day",
-              "whyWrong": "Littering harms the environment that heroes like Wangari Maathai worked hard to protect."
+              "text": "Memorizing their birth dates for exams without practising values like honesty and service",
+              "whyWrong": "Knowing history is helpful, but truly honouring heroes means living out their values in daily life."
             },
             {
               "id": "opt-2",
@@ -2291,22 +2256,22 @@
             },
             {
               "id": "opt-3",
-              "text": "Refusing to share or work with classmates from other counties",
-              "whyWrong": "Our heroes fought for a united, peaceful Kenya where all communities live in harmony."
+              "text": "Only attending the Mashujaa Day stadium parade once a year",
+              "whyWrong": "Celebrating on 20th October is good, but living out patriotism and community service every day honours heroes much more deeply."
             }
           ],
           "correctOptionId": "opt-2",
-          "explanation": "We honour our Mashujaa by living out their values — caring for the environment, promoting peace and unity, working hard, and serving others.",
-          "socraticHint": "How can a young citizen carry forward the values of Wangari Maathai and our freedom fighters?",
+          "explanation": "We honour our Mashujaa best by living out their values every day — caring for the environment, promoting peace and unity, working hard, and serving others.",
+          "socraticHint": "How can a young citizen carry forward the values of Wangari Maathai and our freedom fighters every day?",
           "kenyanCulturalContext": "Through CBC values like patriotism, unity, and responsibility, every Kenyan learner can become a young shujaa.",
-          "independentCheck": "Positive civic action (tree planting, unity, hard work, service) honours heroes. Matches opt-2."
+          "independentCheck": "Daily positive civic action (tree planting, unity, hard work, service) honours heroes best. Matches opt-2."
         },
         {
           "id": "g4-hero-q15",
           "subStrandId": "substrand-g4-soc-heroes",
           "type": "SCENARIO",
           "difficulty": "hard",
-          "isCloseOptionChallenge": false,
+          "isCloseOptionChallenge": true,
           "prompt": "Why does Kenya preserve monuments, statues, museums, and road names named after national heroes like Dedan Kimathi, Mekatilili wa Menza, and Wangari Maathai?",
           "options": [
             {
@@ -2315,23 +2280,18 @@
             },
             {
               "id": "opt-2",
-              "text": "To make streets harder for visitors to find",
-              "whyWrong": "Naming streets and museums after heroes educates the public rather than confusing them."
+              "text": "Because the law requires every Kenyan road to be named after a national politician",
+              "whyWrong": "Roads and monuments can honour environmentalists, freedom fighters, community leaders, or local places — not only politicians."
             },
             {
               "id": "opt-3",
-              "text": "So that learners forget about Kenyan history",
-              "whyWrong": "Monuments and museums help us remember history, not forget it."
-            },
-            {
-              "id": "opt-4",
-              "text": "Because Kenya has no other words for roads",
-              "whyWrong": "Hero names are chosen specifically to honour their national service."
+              "text": "Only to earn ticket money from foreign tourists visiting Nairobi",
+              "whyWrong": "While heritage sites do welcome visitors, their primary purpose is educating Kenyans and preserving national history and pride."
             }
           ],
           "correctOptionId": "opt-1",
           "explanation": "Monuments, museums, and named landmarks keep our heroes' stories alive so young Kenyans learn from their courage and patriotism.",
-          "socraticHint": "What do you learn when you see a hero's statue or visit the National Museum?",
+          "socraticHint": "What is the main reason a country preserves statues and museums of its heroes?",
           "kenyanCulturalContext": "Across Kenya — from Uhuru Gardens in Nairobi to Koitalel Samoei Museum in Nandi — heritage sites honour our national story.",
           "independentCheck": "Purpose of monuments/museums = preserve historical memory and inspire patriotism. Matches opt-1."
         }

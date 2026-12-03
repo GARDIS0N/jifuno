@@ -21,7 +21,8 @@
 - **Questions Made:** `420` (`easy: 144`, `medium: 168`, `hard: 108`)
 - **Passed All Quality Checks:** `420` (`100%`)
 - **Rejected:** `0`
-- **Option Count Distribution (Choice Questions):** 2-option: `56` | 3-option: `87` | 4-option: `109`
-- **Close-Option Misconception Challenges (with `whyWrong`):** `167` (`39.8%`)
+- **Option Count Distribution (Choice Questions):** 2-option: `57` | 3-option: `93` | 4-option: `102` (252 choice questions + 168 non-option questions = 420 total)
+- **Close-Option Misconception Challenges (with `whyWrong`):** `170` (`40.5%`)
+- **Quality Cleanup Pass (2026-12-03):** Audited all 420 questions and revised 25 questions across Grades 3, 4, and 7 to remove answer giveaways, replace cartoonish/filler distractors with real learner misconceptions (reducing option counts where appropriate), and raise under-leveled items to grade-appropriate rigor. All 420/420 re-validated cleanly.
 - **Awaiting Admin Review (`PENDING_ADMIN_REVIEW`):** `28` lessons / `420` questions
 - **Published:** `0` (strictly prohibited until admin review)
