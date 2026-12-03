@@ -12,8 +12,10 @@
 
 - [x] **T2.1 + T2.2 (P3)** — Fixed all 5 auto-passing question types + fail-closed default (`answerValidation.ts`, `contentAdapter.ts`), wired `DuolingoLessonModal` completion to `POST /api/game/submit-session` with `sessionNonce` (`App.tsx`, `cbeApi.ts`), protected `isPracticeMode` from losing hearts, and replaced free instant 5-heart refill with no-heart-loss Practice Mode. Verified with `npm run lint`, `p3-core-loop-grading`, `lesson-engine`, `rewards-engine`, and `option-shuffle-and-distribution`.
 
+- [x] **T3.1 + T3.2 (P4–P7)** — Removed silent Grade 4 curriculum fallback (`getExactCurriculumGrade` + `getPublishedQuestsForGrade` in `src/data/curriculum/index.ts`), added honest pending-KICD-review empty state in `LearningPathView.tsx`, removed hardcoded Grade 4 quest IDs in `PracticeHubView.tsx`, updated Parent Portal badge to `CBC GRADES 1-9`, and added `test/p6-grades-1-9-honest-coverage.test.ts`. Verified with `npm run lint`, `p6-grades-1-9-honest-coverage`, `grade-theme-system`, `accessibility-and-perf`, `contrast-tokens`, and `npm run build`.
+
 ## In Progress
-- [ ] **T3.1 + T3.2 (P4–P7)** — Grades 1–9 configurable support & honest missing-content states (never faked), Parent & Admin dashboard empty/loading/error states, and 360px mobile polish.
+- [ ] **T3.3** — Live browser verification of actual rendered screens at `360px` width (Landing, Login/Signup, Onboarding, Learner Path, Lesson Modal, Parent Dashboard).
 
 ## Next
 - [ ] **T1.2** — Harden CORS, `CRON_SECRET`, `envCheck.ts`, and `monitoringMiddleware`.
