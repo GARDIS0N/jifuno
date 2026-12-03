@@ -1,0 +1,1405 @@
+{
+  "batchId": "grade3-math-batch6-thin-substrands",
+  "gradeId": "grade-3",
+  "learningArea": "Mathematical Activities",
+  "status": "PENDING_ADMIN_REVIEW",
+  "subStrands": [
+    {
+      "gradeId": "grade-3",
+      "learningArea": "Mathematical Activities",
+      "strandCode": "G3-MATH-1",
+      "strandTitle": "Numbers and Operations",
+      "subStrandCode": "substrand-math-g3-add",
+      "subStrandTitle": "Addition within 1,000",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 3 Mathematical Activities CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Adding Numbers up to 1,000",
+        "conceptIntro": "Addition means putting two or more groups together to find the total. When we add bigger numbers up to 1,000, we line up the Hundreds, Tens, and Ones carefully. Always start adding from the Ones column, then the Tens, and finally the Hundreds. If a column adds up to 10 or more, we regroup (carry) 1 to the next column on the left.",
+        "workedExample": "Add 248 + 135.\nStep 1 (Ones): 8 + 5 = 13. Write 3 in the Ones place and carry 1 ten to the Tens place.\nStep 2 (Tens): 4 + 3 + 1 (carried) = 8 tens.\nStep 3 (Hundreds): 2 + 1 = 3 hundreds.\nAnswer: 248 + 135 = 383.",
+        "kenyanContextNote": "From counting maize cobs harvested on a family shamba in Kitale to adding up exercise books in a school store, addition helps us find totals every day."
+      },
+      "questions": [
+        {
+          "id": "g3-math-add-q01",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "Amina has 120 pencils in one box and 100 pencils in another box. How many pencils does she have altogether?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "220 pencils"
+            },
+            {
+              "id": "opt-2",
+              "text": "130 pencils",
+              "whyWrong": "Adding 100 increases the hundreds digit by 1 (from 1 to 2), not the tens digit."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "120 + 100 = 220 pencils. Adding 100 adds 1 to the hundreds place while the tens and ones stay the same.",
+          "socraticHint": "Look at the hundreds digit in 120. What happens when you add 1 more hundred?",
+          "kenyanCulturalContext": "Counting boxes of pencils shared out in a Kenyan primary school classroom.",
+          "independentCheck": "120 + 100: Hundreds 1+1=2, Tens 2+0=2, Ones 0+0=0 -> 220. Matches opt-1."
+        },
+        {
+          "id": "g3-math-add-q02",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "True or False: 314 + 25 is equal to 339.",
+          "correctBoolean": true,
+          "explanation": "Add ones: 4 + 5 = 9. Add tens: 1 + 2 = 3. Hundreds stay 3. So 314 + 25 = 339, which is True.",
+          "socraticHint": "Add the ones (4 + 5) and then the tens (10 + 20) to 300.",
+          "kenyanCulturalContext": "Checking total attendance of learners during morning assembly at school.",
+          "independentCheck": "300 + (10 + 20) + (4 + 5) = 300 + 30 + 9 = 339. Statement is True."
+        },
+        {
+          "id": "g3-math-add-q03",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is 400 + 5?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "450",
+              "whyWrong": "450 is 400 + 50 (5 tens). Here we are adding 5 ones, so 5 goes in the ones place."
+            },
+            {
+              "id": "opt-2",
+              "text": "405"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "400 has 4 hundreds, 0 tens, and 0 ones. Adding 5 ones puts 5 in the ones place, giving 405.",
+          "socraticHint": "Is 5 in the tens place or the ones place?",
+          "kenyanCulturalContext": "Counting 400 maize cobs in sacks plus 5 extra cobs in a basket.",
+          "independentCheck": "400 + 5 = 405 (4 hundreds, 0 tens, 5 ones). Matches opt-2."
+        },
+        {
+          "id": "g3-math-add-q04",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "prompt": "Grade 3 East has 32 desks and Grade 3 West has 35 desks. How many desks are there in both classes altogether?",
+          "numericAnswer": {
+            "value": 67,
+            "unit": "desks"
+          },
+          "explanation": "32 + 35: Ones 2 + 5 = 7, Tens 3 + 3 = 6. Total is 67 desks.",
+          "socraticHint": "Add the ones first (2 + 5), then add the tens (30 + 30).",
+          "kenyanCulturalContext": "Counting wooden school desks in Grade 3 classrooms.",
+          "independentCheck": "32 + 35 = (30 + 30) + (2 + 5) = 60 + 7 = 67."
+        },
+        {
+          "id": "g3-math-add-q05",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "prompt": "Mama Otieno picked 210 bunches of sukuma wiki in the morning and 140 bunches in the afternoon. How many bunches of sukuma wiki did she pick in total?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "350 bunches"
+            },
+            {
+              "id": "opt-2",
+              "text": "250 bunches",
+              "whyWrong": "You added the tens correctly (10 + 40 = 50), but forgot to add the 1 hundred from 140."
+            },
+            {
+              "id": "opt-3",
+              "text": "340 bunches",
+              "whyWrong": "You forgot to add the 1 ten from 210 to the 4 tens in 140."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "210 + 140: Hundreds 200 + 100 = 300, Tens 10 + 40 = 50, Ones 0 + 0 = 0. Total is 350 bunches.",
+          "socraticHint": "Add the hundreds (200 + 100) and then add the tens (10 + 40).",
+          "kenyanCulturalContext": "Harvesting fresh sukuma wiki (kale) from a kitchen garden for the local market.",
+          "independentCheck": "210 + 140 = 350. Check: 350 - 140 = 210. Matches opt-1."
+        },
+        {
+          "id": "g3-math-add-q06",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "Fill in the missing number: 523 + 114 = ___",
+          "fillBlankAnswers": [
+            "637"
+          ],
+          "explanation": "Add ones: 3 + 4 = 7. Add tens: 2 + 1 = 3. Add hundreds: 5 + 1 = 6. The sum is 637.",
+          "socraticHint": "Line up 523 and 114, then add ones, tens, and hundreds one column at a time.",
+          "kenyanCulturalContext": "Adding pages read in two storybook challenges at the school library.",
+          "independentCheck": "500+100=600, 20+10=30, 3+4=7; 600+30+7 = 637."
+        },
+        {
+          "id": "g3-math-add-q07",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Find the sum: 247 + 136",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "373",
+              "whyWrong": "7 + 6 = 13, so you must carry 1 ten to the tens column (4 + 3 + 1 = 8 tens, not 7)."
+            },
+            {
+              "id": "opt-2",
+              "text": "383"
+            },
+            {
+              "id": "opt-3",
+              "text": "3713",
+              "whyWrong": "You wrote 13 in the ones place instead of carrying the 1 ten into the tens column."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Ones: 7 + 6 = 13 (write 3, carry 1). Tens: 4 + 3 + 1 = 8. Hundreds: 2 + 1 = 3. Answer is 383.",
+          "socraticHint": "When 7 + 6 makes 13, what should you do with the 1 ten?",
+          "kenyanCulturalContext": "Adding two crates of fresh eggs collected on a poultry farm in Kiambu.",
+          "independentCheck": "247 + 136 = (200+100) + (40+30) + (7+6) = 300 + 70 + 13 = 383. Matches opt-2."
+        },
+        {
+          "id": "g3-math-add-q08",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "During a tree-planting day in Nakuru, Grade 3 planted 368 seedlings and Grade 4 planted 251 seedlings. How many seedlings did they plant altogether?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "519 seedlings",
+              "whyWrong": "6 tens + 5 tens = 11 tens, so you must carry 1 hundred to the hundreds column (3 + 2 + 1 = 6)."
+            },
+            {
+              "id": "opt-2",
+              "text": "619 seedlings"
+            },
+            {
+              "id": "opt-3",
+              "text": "609 seedlings",
+              "whyWrong": "6 + 5 = 11 tens, which leaves 1 ten in the tens place, not 0."
+            },
+            {
+              "id": "opt-4",
+              "text": "529 seedlings",
+              "whyWrong": "Check both the tens (6 + 5 = 11) and the carried 1 hundred (3 + 2 + 1 = 6)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Ones: 8 + 1 = 9. Tens: 6 + 5 = 11 (write 1, carry 1 hundred). Hundreds: 3 + 2 + 1 = 6. Total is 619 seedlings.",
+          "socraticHint": "Add 6 tens + 5 tens to get 11 tens. Remember to carry 1 hundred!",
+          "kenyanCulturalContext": "Kenyan schools celebrate environmental days by planting tree seedlings together.",
+          "independentCheck": "368 + 251 = 368 + 200 + 50 + 1 = 568 + 51 = 619. Matches opt-2."
+        },
+        {
+          "id": "g3-math-add-q09",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "A farmer in Eldoret packed 456 kg of maize in the morning and 228 kg in the afternoon. How many kilograms of maize did the farmer pack altogether?",
+          "numericAnswer": {
+            "value": 684,
+            "unit": "kg"
+          },
+          "explanation": "Ones: 6 + 8 = 14 (write 4, carry 1). Tens: 5 + 2 + 1 = 8. Hundreds: 4 + 2 = 6. Total is 684 kg.",
+          "socraticHint": "6 + 8 = 14. Write 4 and remember to add the carried 1 to 5 + 2.",
+          "kenyanCulturalContext": "Weighing harvested maize in Eldoret, Kenya's breadbasket region.",
+          "independentCheck": "456 + 228 = (400+200) + (50+20) + (6+8) = 600 + 70 + 14 = 684."
+        },
+        {
+          "id": "g3-math-add-q10",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "True or False: 175 + 245 equals 310.",
+          "correctBoolean": false,
+          "explanation": "Ones: 5 + 5 = 10 (write 0, carry 1). Tens: 7 + 4 + 1 = 12 (write 2, carry 1). Hundreds: 1 + 2 + 1 = 4. The true sum is 420, not 310, so the statement is False.",
+          "socraticHint": "Add 175 + 245 carefully, remembering to carry from both the ones and the tens.",
+          "kenyanCulturalContext": "Checking total liters of milk collected at a village dairy cooperative.",
+          "independentCheck": "175 + 245 = 175 + 25 + 220 = 200 + 220 = 420 ≠ 310. Statement is False."
+        },
+        {
+          "id": "g3-math-add-q11",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Work out: 508 + 294",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "792",
+              "whyWrong": "You forgot to add the carried 1 ten to 0 + 9, which makes 10 tens (carry 1 hundred)."
+            },
+            {
+              "id": "opt-2",
+              "text": "702",
+              "whyWrong": "You regrouped 10 tens into 1 hundred, but forgot to add that 1 hundred to 5 + 2."
+            },
+            {
+              "id": "opt-3",
+              "text": "802"
+            },
+            {
+              "id": "opt-4",
+              "text": "812",
+              "whyWrong": "In the tens column, 0 + 9 + 1 (carried) = 10, so the tens digit is 0, not 1."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Ones: 8 + 4 = 12 (write 2, carry 1). Tens: 0 + 9 + 1 = 10 (write 0, carry 1). Hundreds: 5 + 2 + 1 = 8. Answer: 802.",
+          "socraticHint": "When you add 8 + 4 = 12, carry 1 to the 0 in 508. Now what is 0 + 9 + 1?",
+          "kenyanCulturalContext": "Adding two bundles of exercise books delivered to a school bookshop.",
+          "independentCheck": "508 + 294 = 502 + 6 + 294 = 502 + 300 = 802. Matches opt-3."
+        },
+        {
+          "id": "g3-math-add-q12",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "prompt": "Find the missing number to make the sum correct: 340 + ___ = 600",
+          "fillBlankAnswers": [
+            "260"
+          ],
+          "explanation": "To go from 340 to 400 you add 60. Then from 400 to 600 you add 200. Altogether 200 + 60 = 260.",
+          "socraticHint": "How much do you add to 340 to reach 400? Then how much more to reach 600?",
+          "kenyanCulturalContext": "Counting how many more chairs are needed to reach 600 for a school prize-giving day.",
+          "independentCheck": "340 + 260 = (300 + 200) + (40 + 60) = 500 + 100 = 600."
+        },
+        {
+          "id": "g3-math-add-q13",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A school library had 487 books. Parents donated 265 new books, and teachers added 148 more books. How many books are in the library now?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "800 books",
+              "whyWrong": "Check your tens column carefully: 8 + 6 + 4 + 2 (carried from ones) = 20 tens, which carries 2 hundreds."
+            },
+            {
+              "id": "opt-2",
+              "text": "890 books",
+              "whyWrong": "487 + 265 = 752, and 752 + 148 = 900. You missed carrying 1 hundred when 5 + 4 + 1 = 10 tens."
+            },
+            {
+              "id": "opt-3",
+              "text": "900 books"
+            },
+            {
+              "id": "opt-4",
+              "text": "910 books",
+              "whyWrong": "Check the tens digit: 52 + 48 = 100 exactly, so the tens digit is 0."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "First add 487 + 265 = 752. Next add 752 + 148: Ones 2 + 8 = 10 (write 0, carry 1), Tens 5 + 4 + 1 = 10 (write 0, carry 1), Hundreds 7 + 1 + 1 = 9. Total is 900 books.",
+          "socraticHint": "Add two numbers first (487 + 265), then add 148 to your answer.",
+          "kenyanCulturalContext": "Parents and teachers working together in Harambee spirit to grow a school library.",
+          "independentCheck": "487 + 265 = 752. 752 + 148 = 752 + 48 + 100 = 800 + 100 = 900. Matches opt-3."
+        },
+        {
+          "id": "g3-math-add-q14",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "On Monday, a bus carried 379 passengers. On Tuesday, it carried 468 passengers. How many passengers did the bus carry in the two days?",
+          "numericAnswer": {
+            "value": 847,
+            "unit": "passengers"
+          },
+          "explanation": "Ones: 9 + 8 = 17 (write 7, carry 1). Tens: 7 + 6 + 1 = 14 (write 4, carry 1). Hundreds: 3 + 4 + 1 = 8. Total is 847 passengers.",
+          "socraticHint": "Remember to carry from the ones (9 + 8 = 17) AND from the tens (7 + 6 + 1 = 14).",
+          "kenyanCulturalContext": "Counting passengers travelling on a county bus route in Kenya.",
+          "independentCheck": "379 + 468 = (380 - 1) + 468 = 380 + 467 = 847."
+        },
+        {
+          "id": "g3-math-add-q15",
+          "subStrandId": "substrand-math-g3-add",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "prompt": "Kamau counted 295 red beads, 305 blue beads, and 189 yellow beads for an art project. How many beads did he count in total?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "779 beads",
+              "whyWrong": "295 + 305 = 600, and 600 + 189 = 789, not 779."
+            },
+            {
+              "id": "opt-2",
+              "text": "789 beads"
+            },
+            {
+              "id": "opt-3",
+              "text": "689 beads",
+              "whyWrong": "You forgot to add the 1 hundred from 189 after finding 295 + 305 = 600."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Look for friendly numbers! 295 + 305 = 600. Then 600 + 189 = 789 beads.",
+          "socraticHint": "Try adding 295 and 305 first — they make a neat round hundred!",
+          "kenyanCulturalContext": "Sorting colourful beads to make Kenyan beaded bracelets in Art and Craft class.",
+          "independentCheck": "295 + 305 = 600; 600 + 189 = 789. Matches opt-2."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-3",
+      "learningArea": "Mathematical Activities",
+      "strandCode": "G3-MATH-1",
+      "strandTitle": "Numbers and Operations",
+      "subStrandCode": "substrand-math-g3-sub",
+      "subStrandTitle": "Subtraction within 1,000",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 3 Mathematical Activities CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Subtracting Numbers up to 1,000",
+        "conceptIntro": "Subtraction means taking away or finding the difference between two numbers. Line up Hundreds, Tens, and Ones, and always start from the Ones column. If the top digit is smaller than the bottom digit, we borrow (regroup) 1 ten (= 10 ones) or 1 hundred (= 10 tens) from the column to the left.",
+        "workedExample": "Subtract 432 - 157.\nStep 1 (Ones): 2 is smaller than 7, so borrow 1 ten from 3 tens (leaving 2 tens). Now 12 - 7 = 5.\nStep 2 (Tens): 2 is smaller than 5, so borrow 1 hundred from 4 hundreds (leaving 3 hundreds). Now 12 - 5 = 7.\nStep 3 (Hundreds): 3 - 1 = 2.\nAnswer: 432 - 157 = 275. Check by adding: 275 + 157 = 432!",
+        "kenyanContextNote": "Whether finding how many maize sacks remain in a store after selling some or checking how many pupils are absent, subtraction helps us see what is left."
+      },
+      "questions": [
+        {
+          "id": "g3-math-sub-q01",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A school had 450 chalk sticks. Teachers used 100 chalk sticks. How many chalk sticks are left?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "350 chalk sticks"
+            },
+            {
+              "id": "opt-2",
+              "text": "550 chalk sticks",
+              "whyWrong": "You added 100 instead of subtracting 100. Using chalk means fewer sticks are left."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "450 - 100 = 350 chalk sticks. Taking away 100 lowers the hundreds digit from 4 to 3.",
+          "socraticHint": "Are there more or fewer chalk sticks after teachers use some?",
+          "kenyanCulturalContext": "Counting boxes of classroom chalk in a Kenyan primary school store.",
+          "independentCheck": "450 - 100 = 350. Check: 350 + 100 = 450. Matches opt-1."
+        },
+        {
+          "id": "g3-math-sub-q02",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "True or False: 586 - 243 is equal to 343.",
+          "correctBoolean": true,
+          "explanation": "Ones: 6 - 3 = 3. Tens: 8 - 4 = 4. Hundreds: 5 - 2 = 3. So 586 - 243 = 343, which is True.",
+          "socraticHint": "Subtract each column: 6 - 3, 8 - 4, and 5 - 2.",
+          "kenyanCulturalContext": "Checking remaining storybooks on a classroom reading shelf.",
+          "independentCheck": "343 + 243 = 586. Statement is True."
+        },
+        {
+          "id": "g3-math-sub-q03",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Wanjiku picked 85 ripe tomatoes and sold 32 of them. How many tomatoes does she have left?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "117 tomatoes",
+              "whyWrong": "You added 85 + 32 instead of subtracting. Selling tomatoes means taking them away."
+            },
+            {
+              "id": "opt-2",
+              "text": "53 tomatoes"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Subtract ones: 5 - 2 = 3. Subtract tens: 8 - 3 = 5. Wanjiku has 53 tomatoes left.",
+          "socraticHint": "When Wanjiku sells tomatoes, do we add or subtract?",
+          "kenyanCulturalContext": "Selling fresh tomatoes at a local market stall in Murang'a.",
+          "independentCheck": "85 - 32 = 53. Check: 53 + 32 = 85. Matches opt-2."
+        },
+        {
+          "id": "g3-math-sub-q04",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "prompt": "There were 278 pupils in the school hall. 125 pupils went back to class. How many pupils remained in the hall?",
+          "numericAnswer": {
+            "value": 153,
+            "unit": "pupils"
+          },
+          "explanation": "Ones: 8 - 5 = 3. Tens: 7 - 2 = 5. Hundreds: 2 - 1 = 1. 153 pupils remained.",
+          "socraticHint": "Subtract ones (8 - 5), tens (7 - 2), and hundreds (2 - 1).",
+          "kenyanCulturalContext": "Pupils returning to their classrooms after a music festival practice in the hall.",
+          "independentCheck": "278 - 125 = 153. Check: 153 + 125 = 278."
+        },
+        {
+          "id": "g3-math-sub-q05",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "prompt": "A shopkeeper had 690 pencils. She sold 240 pencils in one week. How many pencils are left?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "450 pencils"
+            },
+            {
+              "id": "opt-2",
+              "text": "440 pencils",
+              "whyWrong": "Check the tens column: 9 tens minus 4 tens is 5 tens, not 4."
+            },
+            {
+              "id": "opt-3",
+              "text": "930 pencils",
+              "whyWrong": "You added 690 + 240 instead of subtracting the pencils sold."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "690 - 240: Ones 0 - 0 = 0, Tens 9 - 4 = 5, Hundreds 6 - 2 = 4. Total left is 450 pencils.",
+          "socraticHint": "Take away 200 from 600, and 40 from 90.",
+          "kenyanCulturalContext": "A stationery shopkeeper counting stock at the start of a new school term.",
+          "independentCheck": "690 - 240 = 450. Check: 450 + 240 = 690. Matches opt-1."
+        },
+        {
+          "id": "g3-math-sub-q06",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "Fill in the missing number: 749 - 316 = ___",
+          "fillBlankAnswers": [
+            "433"
+          ],
+          "explanation": "Ones: 9 - 6 = 3. Tens: 4 - 1 = 3. Hundreds: 7 - 3 = 4. The difference is 433.",
+          "socraticHint": "Subtract each place value: 9 - 6, 4 - 1, and 7 - 3.",
+          "kenyanCulturalContext": "Counting remaining exercise books in the school cupboard.",
+          "independentCheck": "433 + 316 = 749."
+        },
+        {
+          "id": "g3-math-sub-q07",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Subtract: 362 - 147",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "225",
+              "whyWrong": "You borrowed 1 ten from 6 tens, so 6 became 5 tens. 5 - 4 = 1 ten, not 2."
+            },
+            {
+              "id": "opt-2",
+              "text": "215"
+            },
+            {
+              "id": "opt-3",
+              "text": "205",
+              "whyWrong": "After borrowing 1 ten from 6 tens, you have 5 tens left. 5 - 4 = 1 ten, not 0."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Ones: 2 is smaller than 7, so borrow 1 ten from 6 tens (leaving 5 tens). 12 - 7 = 5. Tens: 5 - 4 = 1. Hundreds: 3 - 1 = 2. Answer: 215.",
+          "socraticHint": "After borrowing 1 ten from 6 tens, how many tens are left in the top number?",
+          "kenyanCulturalContext": "Finding how many bottles of water remain after a school sports day.",
+          "independentCheck": "215 + 147 = 362. Matches opt-2."
+        },
+        {
+          "id": "g3-math-sub-q08",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Baba Juma harvested 524 bags of potatoes and sold 261 bags at Wakulima Market. How many bags of potatoes are left?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "363 bags",
+              "whyWrong": "You borrowed 1 hundred from 5 hundreds to make 12 tens, so 5 became 4 hundreds (4 - 2 = 2, not 3)."
+            },
+            {
+              "id": "opt-2",
+              "text": "263 bags"
+            },
+            {
+              "id": "opt-3",
+              "text": "343 bags",
+              "whyWrong": "You subtracted 2 from 6 instead of borrowing 1 hundred to do 12 - 6 = 6."
+            },
+            {
+              "id": "opt-4",
+              "text": "785 bags",
+              "whyWrong": "You added 524 + 261 instead of subtracting the bags that were sold."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Ones: 4 - 1 = 3. Tens: borrow 1 hundred from 5 (leaving 4), then 12 - 6 = 6. Hundreds: 4 - 2 = 2. Total left: 263 bags.",
+          "socraticHint": "Since 2 tens is smaller than 6 tens, borrow 1 hundred from 5 hundreds.",
+          "kenyanCulturalContext": "Transporting and selling fresh potatoes from Nyandarua at Wakulima Market in Nairobi.",
+          "independentCheck": "263 + 261 = 524. Matches opt-2."
+        },
+        {
+          "id": "g3-math-sub-q09",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "A primary school printed 640 newsletters and handed out 385 newsletters to parents. How many newsletters were left over?",
+          "numericAnswer": {
+            "value": 255,
+            "unit": "newsletters"
+          },
+          "explanation": "Ones: borrow 1 ten from 4 (leaving 3), 10 - 5 = 5. Tens: borrow 1 hundred from 6 (leaving 5), 13 - 8 = 5. Hundreds: 5 - 3 = 2. Answer: 255.",
+          "socraticHint": "Start at 0 - 5: borrow 1 ten so it becomes 10 - 5. Then check the tens column!",
+          "kenyanCulturalContext": "Sending end-of-term school newsletters home to Kenyan parents.",
+          "independentCheck": "255 + 385 = 255 + 300 + 85 = 555 + 85 = 640."
+        },
+        {
+          "id": "g3-math-sub-q10",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "True or False: 405 - 125 is equal to 380.",
+          "correctBoolean": false,
+          "explanation": "Ones: 5 - 5 = 0. Tens: borrow 1 hundred from 4 (leaving 3), 10 - 2 = 8. Hundreds: 3 - 1 = 2. So 405 - 125 = 280, not 380. The statement is False.",
+          "socraticHint": "When you borrow 1 hundred from 405, what does the 4 become?",
+          "kenyanCulturalContext": "Checking how many seedlings remain after planting across a school compound.",
+          "independentCheck": "405 - 125 = 280. Check: 280 + 125 = 405. Since 280 ≠ 380, False."
+        },
+        {
+          "id": "g3-math-sub-q11",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Work out: 500 - 246",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "354",
+              "whyWrong": "When borrowing across zeros from 500, the 5 hundreds becomes 4 hundreds (4 - 2 = 2, not 3)."
+            },
+            {
+              "id": "opt-2",
+              "text": "264",
+              "whyWrong": "After lending 1 ten to the ones place, the tens place has 9 tens, not 10 (9 - 4 = 5)."
+            },
+            {
+              "id": "opt-3",
+              "text": "254"
+            },
+            {
+              "id": "opt-4",
+              "text": "346",
+              "whyWrong": "You cannot subtract 0 from 6 or 4; you must regroup 500 into 4 hundreds, 9 tens, and 10 ones."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Regroup 500 as 4 hundreds, 9 tens, and 10 ones. Ones: 10 - 6 = 4. Tens: 9 - 4 = 5. Hundreds: 4 - 2 = 2. Answer: 254.",
+          "socraticHint": "Think of 500 as 499 + 1, or regroup 500 into 4 hundreds, 9 tens, and 10 ones.",
+          "kenyanCulturalContext": "Finding remaining bricks from a stack of 500 bricks used to build a classroom wall.",
+          "independentCheck": "254 + 246 = (200+200) + (50+40) + (4+6) = 400 + 90 + 10 = 500. Matches opt-3."
+        },
+        {
+          "id": "g3-math-sub-q12",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "prompt": "Find the missing number: 800 - ___ = 530",
+          "fillBlankAnswers": [
+            "270"
+          ],
+          "explanation": "800 - 530 = 270. Check: 530 + 270 = 800.",
+          "socraticHint": "Count up from 530 to 600 (that is 70), then from 600 to 800 (that is 200).",
+          "kenyanCulturalContext": "Calculating how many liters of rainwater were used from an 800-liter school tank.",
+          "independentCheck": "800 - 270 = 530; 530 + 270 = 800."
+        },
+        {
+          "id": "g3-math-sub-q13",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A water tank held 902 liters of clean water. In the morning, learners used 358 liters. How many liters of water are left in the tank?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "644 liters",
+              "whyWrong": "You forgot to reduce 9 hundreds to 8 hundreds after borrowing across the zero."
+            },
+            {
+              "id": "opt-2",
+              "text": "554 liters",
+              "whyWrong": "After lending 1 ten to the ones place (12 - 8 = 4), the tens place has 9 tens left, so 9 - 5 = 4, not 5."
+            },
+            {
+              "id": "opt-3",
+              "text": "544 liters"
+            },
+            {
+              "id": "opt-4",
+              "text": "656 liters",
+              "whyWrong": "Check borrowing carefully: 2 is smaller than 8, so you cannot do 8 - 2 = 6."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Regroup 902 into 8 hundreds, 9 tens, and 12 ones. Ones: 12 - 8 = 4. Tens: 9 - 5 = 4. Hundreds: 8 - 3 = 5. Answer: 544 liters.",
+          "socraticHint": "Borrow 1 hundred from 900 to make 10 tens, then lend 1 ten to 2 ones to make 12 ones.",
+          "kenyanCulturalContext": "Conserving clean water stored in a school water tank in a dry Kenyan county.",
+          "independentCheck": "544 + 358 = (500+300) + (40+50) + (4+8) = 800 + 90 + 12 = 902. Matches opt-3."
+        },
+        {
+          "id": "g3-math-sub-q14",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "A farmer had 750 maize cobs. She sold 285 cobs on Monday and 165 cobs on Tuesday. How many maize cobs does she have left?",
+          "numericAnswer": {
+            "value": 300,
+            "unit": "maize cobs"
+          },
+          "explanation": "First find total sold: 285 + 165 = 450 cobs. Then subtract from 750: 750 - 450 = 300 maize cobs left.",
+          "socraticHint": "First add the cobs sold on Monday and Tuesday (285 + 165), then subtract from 750.",
+          "kenyanCulturalContext": "Selling roasted and fresh maize cobs at a busy market over two days.",
+          "independentCheck": "285 + 165 = 450; 750 - 450 = 300. Check: 300 + 285 + 165 = 750."
+        },
+        {
+          "id": "g3-math-sub-q15",
+          "subStrandId": "substrand-math-g3-sub",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "prompt": "A bookshop had 814 exercise books. On Friday, 349 books were sold and 125 new books arrived. How many exercise books are in the shop now?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "465 books",
+              "whyWrong": "465 is the number left after selling 349 books, but you still need to add the 125 new books that arrived."
+            },
+            {
+              "id": "opt-2",
+              "text": "590 books"
+            },
+            {
+              "id": "opt-3",
+              "text": "340 books",
+              "whyWrong": "You subtracted 125 instead of adding the 125 new books that arrived."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Step 1: 814 - 349 = 465 books left. Step 2: 465 + 125 = 590 books now in the shop.",
+          "socraticHint": "First subtract 349 from 814, then add 125 because new books arrived.",
+          "kenyanCulturalContext": "Managing exercise book stock in a local town bookshop.",
+          "independentCheck": "814 - 349 = 465 (check: 465 + 349 = 814). 465 + 125 = 590. Matches opt-2."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-3",
+      "learningArea": "Mathematical Activities",
+      "strandCode": "G3-MATH-1",
+      "strandTitle": "Numbers and Operations",
+      "subStrandCode": "substrand-math-g3-mult",
+      "subStrandTitle": "Simple Multiplication",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 3 Mathematical Activities CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Multiplication as Equal Groups and Repeated Addition",
+        "conceptIntro": "Multiplication is a fast way to add equal groups! For example, 4 × 3 means 4 equal groups of 3, which is the same as 3 + 3 + 3 + 3 = 12. Remember two helpful rules: multiplying any number by 1 gives the same number (like 7 × 1 = 7), and multiplying any number by 0 always gives 0 (like 7 × 0 = 0).",
+        "workedExample": "There are 5 school desks, and 3 learners sit at each desk. How many learners are there?\nRepeated addition: 3 + 3 + 3 + 3 + 3 = 15.\nMultiplication sentence: 5 × 3 = 15 learners.",
+        "kenyanContextNote": "We see equal groups everywhere in Kenya — trays of eggs, rows of maize plants on a shamba, desks in a classroom, and bunches of bananas at the market."
+      },
+      "questions": [
+        {
+          "id": "g3-math-mult-q01",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "There are 4 baskets, and each basket holds 2 mangoes. Which multiplication sentence shows the total number of mangoes?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "4 × 2 = 8"
+            },
+            {
+              "id": "opt-2",
+              "text": "4 + 2 = 6",
+              "whyWrong": "4 + 2 adds the number of baskets to 2 mangoes, instead of counting 4 groups of 2 mangoes."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "4 groups of 2 mangoes is 2 + 2 + 2 + 2 = 8, which we write as 4 × 2 = 8.",
+          "socraticHint": "Count by 2s four times: 2, 4, 6, ... Which sentence matches?",
+          "kenyanCulturalContext": "Packing ripe mangoes into woven kiondo baskets at a Kenyan market.",
+          "independentCheck": "4 × 2 = 2 + 2 + 2 + 2 = 8. Matches opt-1."
+        },
+        {
+          "id": "g3-math-mult-q02",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "True or False: 5 + 5 + 5 is the same as 3 × 5.",
+          "correctBoolean": true,
+          "explanation": "Adding 5 three times is 3 groups of 5, which equals 3 × 5 = 15. The statement is True.",
+          "socraticHint": "How many 5s are being added together in 5 + 5 + 5?",
+          "kenyanCulturalContext": "Counting 5-shilling coins stacked in 3 equal piles.",
+          "independentCheck": "5 + 5 + 5 = 15 and 3 × 5 = 15. Statement is True."
+        },
+        {
+          "id": "g3-math-mult-q03",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is 6 × 0?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6",
+              "whyWrong": "6 × 1 = 6, but 6 × 0 means 6 empty groups with nothing inside, so the total is 0."
+            },
+            {
+              "id": "opt-2",
+              "text": "0"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "6 groups of 0 means 0 + 0 + 0 + 0 + 0 + 0 = 0. Any number multiplied by 0 is always 0.",
+          "socraticHint": "If you have 6 empty pencil tins with 0 pencils inside each, how many pencils do you have?",
+          "kenyanCulturalContext": "Checking 6 empty school tins before pencils are placed inside.",
+          "independentCheck": "6 × 0 = 0. Matches opt-2."
+        },
+        {
+          "id": "g3-math-mult-q04",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "prompt": "A classroom has 5 rows of desks with 4 desks in each row. How many desks are there altogether?",
+          "numericAnswer": {
+            "value": 20,
+            "unit": "desks"
+          },
+          "explanation": "5 rows of 4 desks = 5 × 4 = 20 desks.",
+          "socraticHint": "Skip-count by 4s five times: 4, 8, 12, 16, ...",
+          "kenyanCulturalContext": "Arranging neat rows of wooden desks in a Grade 3 classroom.",
+          "independentCheck": "5 × 4 = 4 + 4 + 4 + 4 + 4 = 20."
+        },
+        {
+          "id": "g3-math-mult-q05",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "prompt": "Njoroge buys 3 packets of pencils. Each packet has 10 pencils. How many pencils does he have?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "30 pencils"
+            },
+            {
+              "id": "opt-2",
+              "text": "13 pencils",
+              "whyWrong": "You added 3 + 10 instead of multiplying 3 packets by 10 pencils each."
+            },
+            {
+              "id": "opt-3",
+              "text": "20 pencils",
+              "whyWrong": "20 pencils is only 2 packets of 10, not 3 packets."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "3 packets of 10 pencils is 3 × 10 = 30 pencils.",
+          "socraticHint": "Count by 10s three times: 10, 20, ...",
+          "kenyanCulturalContext": "Buying packs of pencils for a new school term in Kenya.",
+          "independentCheck": "3 × 10 = 10 + 10 + 10 = 30. Matches opt-1."
+        },
+        {
+          "id": "g3-math-mult-q06",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "Complete the multiplication fact: 4 × 5 = ___",
+          "fillBlankAnswers": [
+            "20"
+          ],
+          "explanation": "4 groups of 5 is 5 + 5 + 5 + 5 = 20.",
+          "socraticHint": "Count by 5s four times: 5, 10, 15, ...",
+          "kenyanCulturalContext": "Counting 4 bunches of 5 sweet bananas at a roadside fruit stand.",
+          "independentCheck": "4 × 5 = 20."
+        },
+        {
+          "id": "g3-math-mult-q07",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Find the product: 6 × 4",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "10",
+              "whyWrong": "10 is 6 + 4 (addition), not 6 × 4 (multiplication)."
+            },
+            {
+              "id": "opt-2",
+              "text": "24"
+            },
+            {
+              "id": "opt-3",
+              "text": "28",
+              "whyWrong": "28 is 7 × 4, which is one extra group of 4."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "6 × 4 means 6 groups of 4: 4 + 4 + 4 + 4 + 4 + 4 = 24.",
+          "socraticHint": "If 5 × 4 = 20, add one more group of 4 to get 6 × 4.",
+          "kenyanCulturalContext": "Counting wheels on 6 family cars parked outside a shopping centre.",
+          "independentCheck": "6 × 4 = (5 × 4) + 4 = 20 + 4 = 24. Matches opt-2."
+        },
+        {
+          "id": "g3-math-mult-q08",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A farmer plants 7 rows of sukuma wiki. Each row has 6 plants. How many sukuma wiki plants are there in total?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "13 plants",
+              "whyWrong": "You added 7 + 6 instead of multiplying 7 rows by 6 plants in each row."
+            },
+            {
+              "id": "opt-2",
+              "text": "36 plants",
+              "whyWrong": "36 is 6 × 6, which leaves out the 7th row of 6 plants."
+            },
+            {
+              "id": "opt-3",
+              "text": "42 plants"
+            },
+            {
+              "id": "opt-4",
+              "text": "48 plants",
+              "whyWrong": "48 is 8 × 6, which is one row too many."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "7 rows of 6 plants = 7 × 6 = 42 plants.",
+          "socraticHint": "Start from 6 × 6 = 36, then add 1 more row of 6.",
+          "kenyanCulturalContext": "Planting neat rows of sukuma wiki in a Kenyan shamba.",
+          "independentCheck": "7 × 6 = 36 + 6 = 42. Matches opt-3."
+        },
+        {
+          "id": "g3-math-mult-q09",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "There are 8 crates of soda, and each crate holds 5 bottles. How many bottles of soda are there altogether?",
+          "numericAnswer": {
+            "value": 40,
+            "unit": "bottles"
+          },
+          "explanation": "8 × 5 = 40 bottles of soda.",
+          "socraticHint": "Skip-count by 5s eight times: 5, 10, 15, 20, 25, 30, 35, ...",
+          "kenyanCulturalContext": "Counting soda bottles prepared for a family celebration in Kenya.",
+          "independentCheck": "8 × 5 = 40."
+        },
+        {
+          "id": "g3-math-mult-q10",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "True or False: 4 × 9 gives the same answer as 9 × 4.",
+          "correctBoolean": true,
+          "explanation": "Yes! Changing the order of the numbers in multiplication does not change the product: 4 × 9 = 36 and 9 × 4 = 36.",
+          "socraticHint": "Work out 4 × 9 and 9 × 4. Do they give the same number?",
+          "kenyanCulturalContext": "Arranging chairs in 4 rows of 9 or 9 rows of 4 for a school drama show.",
+          "independentCheck": "4 × 9 = 36 and 9 × 4 = 36. Statement is True."
+        },
+        {
+          "id": "g3-math-mult-q11",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "What is 8 × 7?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "54",
+              "whyWrong": "54 is 6 × 9. Check 7 × 7 = 49, then add 7 more."
+            },
+            {
+              "id": "opt-2",
+              "text": "56"
+            },
+            {
+              "id": "opt-3",
+              "text": "48",
+              "whyWrong": "48 is 8 × 6, which is one group of 8 less than 8 × 7."
+            },
+            {
+              "id": "opt-4",
+              "text": "64",
+              "whyWrong": "64 is 8 × 8, which is one group of 8 too much."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "8 × 7 = 56. You can think of it as (8 × 5) + (8 × 2) = 40 + 16 = 56.",
+          "socraticHint": "Break 7 into 5 + 2: what is (8 × 5) + (8 × 2)?",
+          "kenyanCulturalContext": "Counting days in 8 weeks (7 days in each week) during a school term.",
+          "independentCheck": "8 × 7 = 40 + 16 = 56. Matches opt-2."
+        },
+        {
+          "id": "g3-math-mult-q12",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "prompt": "Find the missing number: ___ × 6 = 48",
+          "fillBlankAnswers": [
+            "8"
+          ],
+          "explanation": "8 groups of 6 make 48 (8 × 6 = 48).",
+          "socraticHint": "Count by 6s until you reach 48: 6, 12, 18, 24, 30, 36, 42, 48.",
+          "kenyanCulturalContext": "Grouping 48 learners into teams of 6 for a school relay race.",
+          "independentCheck": "8 × 6 = 48."
+        },
+        {
+          "id": "g3-math-mult-q13",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A baker in Kisumu packs 9 mandazi in each bag. If she fills 9 bags, how many mandazi did she pack?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "18 mandazi",
+              "whyWrong": "18 is 9 + 9 (only 2 bags), not 9 bags of 9 mandazi."
+            },
+            {
+              "id": "opt-2",
+              "text": "72 mandazi",
+              "whyWrong": "72 is 8 × 9, which leaves out the 9th bag."
+            },
+            {
+              "id": "opt-3",
+              "text": "81 mandazi"
+            },
+            {
+              "id": "opt-4",
+              "text": "90 mandazi",
+              "whyWrong": "90 is 10 × 9, which is one bag too many."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "9 bags of 9 mandazi = 9 × 9 = 81 mandazi. Think of 10 × 9 = 90, then take away one 9: 90 - 9 = 81.",
+          "socraticHint": "You know 10 × 9 = 90. Take away one group of 9 to find 9 × 9!",
+          "kenyanCulturalContext": "Packing warm mandazi for morning tea at a Kisumu bakery.",
+          "independentCheck": "9 × 9 = (10 × 9) - 9 = 90 - 9 = 81. Matches opt-3."
+        },
+        {
+          "id": "g3-math-mult-q14",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "A school bus has 10 rows of seats with 4 seats in each row, plus 3 extra seats at the back. How many seats does the bus have altogether?",
+          "numericAnswer": {
+            "value": 43,
+            "unit": "seats"
+          },
+          "explanation": "First multiply the rows: 10 × 4 = 40 seats. Then add the 3 extra seats: 40 + 3 = 43 seats.",
+          "socraticHint": "Find 10 × 4 first, then add the 3 extra seats at the back.",
+          "kenyanCulturalContext": "Counting seats on a yellow Kenyan school bus before a field trip.",
+          "independentCheck": "(10 × 4) + 3 = 40 + 3 = 43."
+        },
+        {
+          "id": "g3-math-mult-q15",
+          "subStrandId": "substrand-math-g3-mult",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "prompt": "Fatuma planted 6 rows of maize with 8 stalks in each row. Her brother planted 4 rows of maize with 5 stalks in each row. How many maize stalks did they plant altogether?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "48 stalks",
+              "whyWrong": "48 is only Fatuma's maize stalks (6 × 8). Remember to add her brother's 20 stalks."
+            },
+            {
+              "id": "opt-2",
+              "text": "68 stalks"
+            },
+            {
+              "id": "opt-3",
+              "text": "28 stalks",
+              "whyWrong": "You subtracted 48 - 20 instead of adding both children's maize stalks together."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Fatuma: 6 × 8 = 48 stalks. Her brother: 4 × 5 = 20 stalks. Together: 48 + 20 = 68 stalks.",
+          "socraticHint": "Find Fatuma's total (6 × 8) and her brother's total (4 × 5), then add them together.",
+          "kenyanCulturalContext": "Children helping their family plant maize on a Kenyan shamba during the rains.",
+          "independentCheck": "(6 × 8) + (4 × 5) = 48 + 20 = 68. Matches opt-2."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-3",
+      "learningArea": "Mathematical Activities",
+      "strandCode": "G3-MATH-2",
+      "strandTitle": "Measurement",
+      "subStrandCode": "substrand-math-g3-money",
+      "subStrandTitle": "Kenyan Currency & Shopping within KES 1,000",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "Grade 3 Mathematical Activities CBC Legacy Structure (Pending KICD Binary Verification)",
+      "lesson": {
+        "title": "Kenyan Shillings: Coins, Notes, and Shopping Change",
+        "conceptIntro": "In Kenya, we use Kenyan Shillings (KES). Our coins are KES 1, KES 5, KES 10, and KES 20. Our banknotes are KES 50, KES 100, KES 200, KES 500, and KES 1,000. When shopping, we add prices to find the total cost, and we subtract the total cost from the money we pay to find our balance (change).",
+        "workedExample": "Atieno buys a bunch of sukuma wiki for KES 40 and a loaf of bread for KES 65. She pays with a KES 200 note. How much change should she get?\nStep 1 (Total cost): KES 40 + KES 65 = KES 105.\nStep 2 (Change): KES 200 - KES 105 = KES 95.",
+        "kenyanContextNote": "Knowing Kenyan coins and notes helps you shop wisely at the duka, check your change at the market, and save shillings in a money box."
+      },
+      "questions": [
+        {
+          "id": "g3-math-money-q01",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "Which Kenyan banknote has a bigger value: a KES 100 note or a KES 50 note?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 100 note"
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 50 note",
+              "whyWrong": "50 is smaller than 100. Two KES 50 notes are needed to make one KES 100 note."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "KES 100 is bigger than KES 50. In fact, KES 100 equals two KES 50 notes.",
+          "socraticHint": "Compare the numbers 100 and 50. Which one is larger?",
+          "kenyanCulturalContext": "Recognizing everyday Kenyan banknotes used at the neighborhood duka.",
+          "independentCheck": "100 > 50, so KES 100 note has the bigger value. Matches opt-1."
+        },
+        {
+          "id": "g3-math-money-q02",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "True or False: Five KES 20 coins have the same value as one KES 100 note.",
+          "correctBoolean": true,
+          "explanation": "5 × 20 = 100, so five KES 20 coins equal KES 100. The statement is True.",
+          "socraticHint": "Count by 20s five times: 20, 40, 60, 80, ...",
+          "kenyanCulturalContext": "Exchanging Kenyan KES 20 coins for a KES 100 note at a shop.",
+          "independentCheck": "20 + 20 + 20 + 20 + 20 = 100. Statement is True."
+        },
+        {
+          "id": "g3-math-money-q03",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Brian has one KES 50 note and one KES 10 coin. How much money does he have in total?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 15",
+              "whyWrong": "You confused the KES 50 note with a KES 5 coin! 50 + 10 is 60, not 15."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 60"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "A KES 50 note is 50 shillings, not 5 shillings. KES 50 + KES 10 = KES 60.",
+          "socraticHint": "Check the zero on KES 50! What is 50 plus 10?",
+          "kenyanCulturalContext": "Counting pocket money in Kenyan notes and coins before visiting the canteen.",
+          "independentCheck": "50 + 10 = 60. Matches opt-2."
+        },
+        {
+          "id": "g3-math-money-q04",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "prompt": "A pencil costs KES 15 and a ruler costs KES 30. How many shillings do both items cost together?",
+          "numericAnswer": {
+            "value": 45,
+            "unit": "KES"
+          },
+          "explanation": "KES 15 + KES 30 = KES 45.",
+          "socraticHint": "Add 15 and 30 together.",
+          "kenyanCulturalContext": "Buying a pencil and a ruler from a Kenyan stationery shop.",
+          "independentCheck": "15 + 30 = 45."
+        },
+        {
+          "id": "g3-math-money-q05",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "SCENARIO",
+          "difficulty": "easy",
+          "prompt": "Faith has a KES 100 note. She buys a bunch of sukuma wiki for KES 30. How much change should she get?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 70"
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 130",
+              "whyWrong": "You added 100 + 30 instead of subtracting the cost of the sukuma wiki."
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 60",
+              "whyWrong": "60 + 30 = 90, which is 10 shillings short of 100."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Change = money paid minus cost = KES 100 - KES 30 = KES 70.",
+          "socraticHint": "Take away 30 from 100 to find the change.",
+          "kenyanCulturalContext": "Buying fresh sukuma wiki from a mama mboga with a KES 100 note.",
+          "independentCheck": "100 - 30 = 70. Check: 70 + 30 = 100. Matches opt-1."
+        },
+        {
+          "id": "g3-math-money-q06",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "How many KES 100 notes make one KES 500 note? Write the number: ___",
+          "fillBlankAnswers": [
+            "5",
+            "five"
+          ],
+          "explanation": "5 notes of KES 100 make KES 500 (100 + 100 + 100 + 100 + 100 = 500).",
+          "socraticHint": "Count by 100s until you reach 500: 100, 200, 300, 400, 500.",
+          "kenyanCulturalContext": "Changing a KES 500 note into smaller KES 100 notes at a shop.",
+          "independentCheck": "5 × 100 = 500."
+        },
+        {
+          "id": "g3-math-money-q07",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Kevin has two KES 50 notes and three KES 5 coins. How much money does he have altogether?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 25",
+              "whyWrong": "You treated the KES 50 notes as KES 5 coins (5 + 5 + 15 = 25). Two KES 50 notes equal KES 100."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 115"
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 150",
+              "whyWrong": "Three KES 5 coins equal KES 15, not KES 50."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Two KES 50 notes = KES 100. Three KES 5 coins = KES 15. Total = KES 100 + KES 15 = KES 115.",
+          "socraticHint": "Find the value of two KES 50 notes first, then add three KES 5 coins.",
+          "kenyanCulturalContext": "Counting savings from a home money box in Kenyan notes and coins.",
+          "independentCheck": "(2 × 50) + (3 × 5) = 100 + 15 = 115. Matches opt-2."
+        },
+        {
+          "id": "g3-math-money-q08",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A packet of milk costs KES 65 and a loaf of bread costs KES 70. Mercy pays with a KES 200 note. How much change should she receive?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 135",
+              "whyWrong": "KES 135 is the total cost of the milk and bread, not the change from KES 200."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 65"
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 75",
+              "whyWrong": "Check your subtraction: 200 - 135 = 65, because 135 + 65 = 200 (135 + 75 = 210)."
+            },
+            {
+              "id": "opt-4",
+              "text": "KES 335",
+              "whyWrong": "You added the KES 200 note to the cost instead of subtracting."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Total cost = KES 65 + KES 70 = KES 135. Change = KES 200 - KES 135 = KES 65.",
+          "socraticHint": "First add 65 + 70 to get the total bill, then subtract that from 200.",
+          "kenyanCulturalContext": "Buying breakfast milk and bread from a neighborhood duka in Kenya.",
+          "independentCheck": "65 + 70 = 135; 200 - 135 = 65 (check: 135 + 65 = 200). Matches opt-2."
+        },
+        {
+          "id": "g3-math-money-q09",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "One exercise book costs KES 45. How much will 4 exercise books cost in Kenyan shillings?",
+          "numericAnswer": {
+            "value": 180,
+            "unit": "KES"
+          },
+          "explanation": "45 + 45 = 90 for 2 books, and 90 + 90 = 180 for 4 books. So 4 × KES 45 = KES 180.",
+          "socraticHint": "Find the cost of 2 books first (45 + 45), then double it for 4 books!",
+          "kenyanCulturalContext": "Buying exercise books for school subjects at a local bookshop.",
+          "independentCheck": "4 × 45 = (4 × 40) + (4 × 5) = 160 + 20 = 180."
+        },
+        {
+          "id": "g3-math-money-q10",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "True or False: If you buy 2 kg of maize flour at KES 180 per kilogram, a KES 300 payment is enough.",
+          "correctBoolean": false,
+          "explanation": "2 kg of maize flour costs KES 180 + KES 180 = KES 360. Since KES 300 is less than KES 360, it is not enough. The statement is False.",
+          "socraticHint": "Add 180 + 180 first. Is the total smaller or larger than 300?",
+          "kenyanCulturalContext": "Buying maize flour (unga) for ugali at a Kenyan grocery shop.",
+          "independentCheck": "180 + 180 = 360. 300 < 360, so payment is not enough -> False."
+        },
+        {
+          "id": "g3-math-money-q11",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Juma bought a geometry set for KES 240 and paid with a KES 500 note. How much balance should he get?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 360",
+              "whyWrong": "When borrowing 1 hundred from 500 to subtract 40, the 5 becomes 4 hundreds (4 - 2 = 2, not 3)."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 240",
+              "whyWrong": "KES 240 is the price of the geometry set; 240 + 240 = 480, not 500."
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 260"
+            },
+            {
+              "id": "opt-4",
+              "text": "KES 740",
+              "whyWrong": "You added 500 + 240 instead of subtracting the cost."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "KES 500 - KES 240 = KES 260. Check by adding: 240 + 260 = 500.",
+          "socraticHint": "How much do you add to 240 to reach 300? Then add 200 more to reach 500.",
+          "kenyanCulturalContext": "Buying a school geometry set with a KES 500 note.",
+          "independentCheck": "500 - 240 = 260. Check: 260 + 240 = 500. Matches opt-3."
+        },
+        {
+          "id": "g3-math-money-q12",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "prompt": "A storybook costs KES 350. If you already have KES 200, how many more shillings do you need? KES ___",
+          "fillBlankAnswers": [
+            "150"
+          ],
+          "explanation": "KES 350 - KES 200 = KES 150 more needed.",
+          "socraticHint": "Subtract the KES 200 you already have from KES 350.",
+          "kenyanCulturalContext": "Saving up pocket money to buy a favourite Kenyan storybook.",
+          "independentCheck": "200 + 150 = 350."
+        },
+        {
+          "id": "g3-math-money-q13",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Mama Wambui went to the market with a KES 1,000 note. She spent KES 320 on maize, KES 150 on sukuma wiki and tomatoes, and KES 280 on cooking oil. How much money does she have left?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 750",
+              "whyWrong": "KES 750 is the total amount she spent, not the change left from KES 1,000."
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 350",
+              "whyWrong": "You forgot to reduce the hundreds when subtracting 750 from 1,000 (750 + 350 = 1,100)."
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 250"
+            },
+            {
+              "id": "opt-4",
+              "text": "KES 240",
+              "whyWrong": "Check the total spent: 320 + 150 + 280 = 750, and 1,000 - 750 = 250."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Step 1 (Total spent): 320 + 280 = 600, then 600 + 150 = KES 750. Step 2 (Change): KES 1,000 - KES 750 = KES 250.",
+          "socraticHint": "Add 320 + 280 first (that makes 600!), add 150, then subtract from 1,000.",
+          "kenyanCulturalContext": "Doing weekly family market shopping in Kenya with a KES 1,000 note.",
+          "independentCheck": "320 + 150 + 280 = 750; 1000 - 750 = 250. Check: 750 + 250 = 1000. Matches opt-3."
+        },
+        {
+          "id": "g3-math-money-q14",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "A school uniform shirt costs KES 450 and a pair of socks costs KES 120. If Dan buys 1 shirt and 2 pairs of socks, how many shillings does he pay altogether?",
+          "numericAnswer": {
+            "value": 690,
+            "unit": "KES"
+          },
+          "explanation": "2 pairs of socks cost KES 120 + KES 120 = KES 240. Adding the shirt: KES 450 + KES 240 = KES 690.",
+          "socraticHint": "First find the cost of 2 pairs of socks (120 + 120), then add the cost of the shirt (450).",
+          "kenyanCulturalContext": "Shopping for Kenyan school uniform items before opening day.",
+          "independentCheck": "450 + (2 × 120) = 450 + 240 = 690."
+        },
+        {
+          "id": "g3-math-money-q15",
+          "subStrandId": "substrand-math-g3-money",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "prompt": "Peter has one KES 500 note, one KES 200 note, and three KES 20 coins. He buys a football for KES 650. How much money does he have left?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "KES 110"
+            },
+            {
+              "id": "opt-2",
+              "text": "KES 50",
+              "whyWrong": "You forgot to include the three KES 20 coins (KES 60) in Peter's starting money."
+            },
+            {
+              "id": "opt-3",
+              "text": "KES 760",
+              "whyWrong": "KES 760 is how much money Peter started with before buying the football."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Starting money: KES 500 + KES 200 + (3 × KES 20) = 700 + 60 = KES 760. After buying the football: KES 760 - KES 650 = KES 110.",
+          "socraticHint": "First add all of Peter's notes and coins (500 + 200 + 60), then subtract 650.",
+          "kenyanCulturalContext": "Saving Kenyan notes and coins to buy a football for afternoon games.",
+          "independentCheck": "500 + 200 + 60 = 760; 760 - 650 = 110. Check: 650 + 110 = 760. Matches opt-1."
+        }
+      ]
+    }
+  ]
+}
