@@ -109,20 +109,20 @@ class TelegramDatabase {
   }
 
   /**
-   * Sets the user's CBC grade_id (e.g. 'grade-3', 'grade-4', 'grade-5', 'grade-6').
+   * Sets the user's CBC grade_id (configurable Grades 1-9, e.g. 'grade-1' through 'grade-9').
    */
   public async setGrade(chatId: number, gradeInput: string | number): Promise<TelegramSubscriber | null> {
     let gradeId: string;
     if (typeof gradeInput === 'number') {
-      if (gradeInput < 3 || gradeInput > 6) {
-        throw new Error('Grade must be an integer between 3 and 6.');
+      if (gradeInput < 1 || gradeInput > 9) {
+        throw new Error('Grade must be an integer between 1 and 9.');
       }
       gradeId = gradeNumberToGradeId(gradeInput);
     } else {
       const match = String(gradeInput).match(/\d+/);
       const num = match ? parseInt(match[0], 10) : 4;
-      if (num < 3 || num > 6) {
-        throw new Error('Grade must be an integer between 3 and 6.');
+      if (num < 1 || num > 9) {
+        throw new Error('Grade must be an integer between 1 and 9.');
       }
       gradeId = gradeNumberToGradeId(num);
     }
