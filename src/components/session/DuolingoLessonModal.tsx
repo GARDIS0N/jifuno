@@ -1176,9 +1176,19 @@ export const DuolingoLessonModal: React.FC<Props> = ({
                   isCorrect={Boolean(isCurrentCorrect)}
                   correctAnswerText={getCorrectAnswerLabel(currentQ)}
                   explanation={
-                    language === 'sw' && currentQ?.swahiliExplanation
-                      ? currentQ.swahiliExplanation
-                      : currentQ?.explanation
+                    (() => {
+                      const baseExp =
+                        language === 'sw' && currentQ?.swahiliExplanation
+                          ? currentQ.swahiliExplanation
+                          : currentQ?.explanation;
+                      if (!isCurrentCorrect && Array.isArray(currentQ?.options)) {
+                        const picked = currentQ.options.find(o => o.id === currentAnswer);
+                        if (picked?.explanation && picked.explanation.trim()) {
+                          return baseExp ? `${picked.explanation.trim()} ${baseExp}` : picked.explanation.trim();
+                        }
+                      }
+                      return baseExp;
+                    })()
                   }
                   language={language}
                   gradeNum={gradeUI.grade}
