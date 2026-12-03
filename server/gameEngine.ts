@@ -21,6 +21,20 @@ export interface SessionSubmissionPayload {
   missionId: string;
   answers: SubmittedAnswer[];
   heartsRemaining?: number;
+  sessionNonce?: string;
+}
+
+export interface SessionSubmissionResponse {
+  result: LearningSessionResult;
+  student: StudentProfile;
+  questionReviews: {
+    questionId: string;
+    isCorrect: boolean;
+    userAnswer: any;
+    explanation: string;
+    socraticHint: string;
+  }[];
+  deduplicated?: boolean;
 }
 
 export function calculateLevelFromXp(xp: number): number {
@@ -51,23 +65,59 @@ export function getTitleForLevel(level: number): string {
   }
 }
 
+const MAX_DEDUP_CACHE_ENTRIES = 5000;
+const REPLAY_WINDOW_MS = 60_000;
+
+export function getNairobiDateString(now: Date = new Date()): string {
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Africa/Nairobi',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(now);
+  } catch {
+    // Fallback to UTC+3 offset
+    const eatMs = now.getTime() + 3 * 60 * 60 * 1000;
+    return new Date(eatMs).toISOString().split('T')[0];
+  }
+}
+
 export class GameEngine {
+  private processedNonces = new Map<string, SessionSubmissionResponse>();
+  private lastSubmissionByStudentMission = new Map<string, { fingerprint: string; timestamp: number; response: SessionSubmissionResponse }>();
+
+  public clearReplayCacheForTests(): void {
+    this.processedNonces.clear();
+    this.lastSubmissionByStudentMission.clear();
+  }
+
   public evaluateQuestionAnswer(q: Question, answer: any): boolean {
     return evaluateAnswer(q, answer);
   }
 
-  public processSessionSubmission(payload: SessionSubmissionPayload): {
-    result: LearningSessionResult;
-    student: StudentProfile;
-    questionReviews: {
-      questionId: string;
-      isCorrect: boolean;
-      userAnswer: any;
-      explanation: string;
-      socraticHint: string;
-    }[];
-  } {
-    const { studentId, missionId, answers } = payload;
+  public processSessionSubmission(payload: SessionSubmissionPayload): SessionSubmissionResponse {
+    const { studentId, missionId, answers, sessionNonce } = payload;
+    const normalizedNonce = typeof sessionNonce === 'string' && sessionNonce.trim() ? sessionNonce.trim() : '';
+
+    // 1. Explicit idempotency key / nonce replay guard
+    if (normalizedNonce) {
+      const nonceKey = `${studentId}::${missionId}::${normalizedNonce}`;
+      const cached = this.processedNonces.get(nonceKey);
+      if (cached) {
+        return { ...cached, deduplicated: true };
+      }
+    }
+
+    // 2. Fallback short-window consecutive identical-payload replay guard
+    const studentMissionKey = `${studentId}::${missionId}`;
+    const fingerprint = JSON.stringify(answers);
+    const nowMs = Date.now();
+    const recent = this.lastSubmissionByStudentMission.get(studentMissionKey);
+    if (!normalizedNonce && recent && recent.fingerprint === fingerprint && nowMs - recent.timestamp < REPLAY_WINDOW_MS) {
+      return { ...recent.response, deduplicated: true };
+    }
+
     const mission = cbeDb.getMissionById(missionId);
     if (!mission) {
       throw new Error(`Mission not found: ${missionId}`);
@@ -176,8 +226,8 @@ export class GameEngine {
     else if (scorePercentage >= 75) stars = 2;
     else if (scorePercentage >= 60) stars = 1;
 
-    // Streak calculation
-    const today = new Date().toISOString().split('T')[0];
+    // Streak calculation (East Africa Time: Africa/Nairobi)
+    const today = getNairobiDateString();
     let streakMaintained = true;
     if (student.lastActiveDate !== today) {
       const lastActive = new Date(student.lastActiveDate);
@@ -278,11 +328,26 @@ export class GameEngine {
       timestamp: new Date().toISOString()
     });
 
-    return {
+    const response: SessionSubmissionResponse = {
       result: sessionResult,
-      student,
+      student: { ...student },
       questionReviews
     };
+
+    if (normalizedNonce) {
+      if (this.processedNonces.size >= MAX_DEDUP_CACHE_ENTRIES) {
+        const oldestKey = this.processedNonces.keys().next().value;
+        if (oldestKey) this.processedNonces.delete(oldestKey);
+      }
+      this.processedNonces.set(`${studentId}::${missionId}::${normalizedNonce}`, response);
+    }
+    if (this.lastSubmissionByStudentMission.size >= MAX_DEDUP_CACHE_ENTRIES) {
+      const oldestKey = this.lastSubmissionByStudentMission.keys().next().value;
+      if (oldestKey) this.lastSubmissionByStudentMission.delete(oldestKey);
+    }
+    this.lastSubmissionByStudentMission.set(studentMissionKey, { fingerprint, timestamp: nowMs, response });
+
+    return response;
   }
 }
 
