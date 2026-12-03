@@ -36,12 +36,26 @@ assert(!/\bDROP\s+TABLE\b/i.test(sqlNoComments), 'Migration contains zero DROP T
 assert(!/\bTRUNCATE\b/i.test(sqlNoComments), 'Migration contains zero TRUNCATE statements');
 assert(!/\bDELETE\s+FROM\b/i.test(sqlNoComments), 'Migration contains zero DELETE FROM statements');
 
-// Ensure attempts_insert, lesson_progress_insert, review_queue_insert, skill_mastery_insert are restricted to authenticated
-// and accept both <uid> and student-<uid> formats
-for (const policyName of ['attempts_insert', 'lesson_progress_insert', 'review_queue_insert', 'skill_mastery_insert']) {
+// Ensure SELECT, INSERT, and UPDATE (with WITH CHECK) policies accept student-<uid>
+for (const policyName of [
+  'attempts_select', 'attempts_insert',
+  'lesson_progress_select', 'lesson_progress_insert', 'lesson_progress_update',
+  'review_queue_select', 'review_queue_insert', 'review_queue_update',
+  'skill_mastery_select', 'skill_mastery_insert', 'skill_mastery_update'
+]) {
   const regex = new RegExp(`CREATE\\s+POLICY\\s+${policyName}[\\s\\S]*?TO\\s+authenticated[\\s\\S]*?student-`, 'i');
   assert(regex.test(sqlNoComments), `Policy ${policyName} is restricted TO authenticated and accepts student-<uid>`);
 }
+
+for (const updatePolicy of ['lesson_progress_update', 'review_queue_update', 'skill_mastery_update']) {
+  const regex = new RegExp(`CREATE\\s+POLICY\\s+${updatePolicy}[\\s\\S]*?USING[\\s\\S]*?WITH\\s+CHECK[\\s\\S]*?student-`, 'i');
+  assert(regex.test(sqlNoComments), `Update policy ${updatePolicy} enforces both USING and WITH CHECK with student-<uid>`);
+}
+
+assert(
+  /CREATE\s+OR\s+REPLACE\s+FUNCTION\s+public\.is_parent_of_learner[\s\S]*?'student-'\s*\|\|\s*id::text/i.test(sqlNoComments),
+  'is_parent_of_learner matches both <uid> and student-<uid>'
+);
 
 // Ensure reports_insert_learner restricts anon to anonymous-learner / anon-* / guest-*
 assert(

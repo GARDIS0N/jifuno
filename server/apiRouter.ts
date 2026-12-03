@@ -793,6 +793,10 @@ apiRouter.post('/attempts/log', async (req: Request, res: Response) => {
   }
 });
 
+function isAllowedAnonymousReportId(id: string): boolean {
+  return id === 'anonymous-learner' || id.startsWith('anon-') || id.startsWith('guest-');
+}
+
 // Problem Reporting Endpoint ("Report a problem" button)
 apiRouter.post('/reports', async (req: Request, res: Response) => {
   try {
@@ -801,11 +805,24 @@ apiRouter.post('/reports', async (req: Request, res: Response) => {
       return res.status(400).json({ error: 'questionId and note are required' });
     }
 
+    let resolvedLearnerId: string;
+    if (req.user) {
+      resolvedLearnerId = learnerId ? String(learnerId) : (req.user.studentProfileId || req.user.id);
+      if (!(await requireLearnerOwnerOrParent(req, res, resolvedLearnerId))) return;
+    } else {
+      resolvedLearnerId = learnerId ? String(learnerId) : 'anonymous-learner';
+      if (!isDemoAuthEnabled() && !isAllowedAnonymousReportId(resolvedLearnerId)) {
+        return res.status(401).json({
+          error: 'Authentication required to submit a report under a learner account ID.'
+        });
+      }
+    }
+
     const reportId = `rep-${Date.now()}`;
     if (isSupabaseConfigured()) {
       const { data, error } = await supabaseServer.from('reports').insert({
         question_id: questionId,
-        learner_id: learnerId || 'anonymous-learner',
+        learner_id: resolvedLearnerId,
         note,
         status: 'OPEN'
       }).select().maybeSingle();
@@ -822,7 +839,7 @@ apiRouter.post('/reports', async (req: Request, res: Response) => {
       report: {
         id: reportId,
         question_id: questionId,
-        learner_id: learnerId || 'anonymous-learner',
+        learner_id: resolvedLearnerId,
         note,
         status: 'OPEN',
         created_at: new Date().toISOString()

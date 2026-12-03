@@ -71,7 +71,7 @@
 
 ## 3. What Was NOT Tested (and Why)
 
-1. **Real RLS Insert Tests on `jifuno-staging` (`hmbpethyexejjvvizqpo`) — NOT RUN / NOT PASSED:** `jifuno-staging` is `INACTIVE` (paused), and `restore_project` returned `ForbiddenException` because the owner's Supabase Free tier 2-active-project limit is currently used by `jifuno` (production) and `foleni`. Real `INSERT` tests as `anonymous`, `child`, `another child`, `parent`, and `admin` could **not** be executed; only static SQL inspection (`test/rls-policy-audit.test.ts`) ran. Logged in `BLOCKED.md` #6.
+1. **Real RLS & Trigger Database Tests on `jifuno-staging` (`hmbpethyexejjvvizqpo`) — NOT RUN / NOT PASSED:** `jifuno-staging` is `INACTIVE` (paused), and `restore_project` failed with `ForbiddenException` because the owner's Supabase Free tier 2-active-project limit is currently used by `jifuno` (production) and `foleni`. Neither the multi-role RLS `SELECT`/`INSERT`/`UPDATE` tests (`anonymous`, `child`, `another child`, `parent`, `admin`) nor the `handle_attempt_review_queue` trigger test (signed-in child answering the same question wrong twice) could be executed against a live database. Logged in `BLOCKED.md` #6.
 2. **Live M-Pesa Daraja, Resend Email, Gemini AI, and Telegram Webhooks:** Blocked by pending live credentials (`BLOCKED.md` #1–#3); never invented or tested against live external services.
 
 ---

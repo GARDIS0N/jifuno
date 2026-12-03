@@ -305,6 +305,33 @@ async function main() {
       (await call('GET', `/parent/weekly-summary/${COLD_CHILD_LEARNER_ID}`, undefined, coldStrangerToken)).status === 403,
       'cold-start unlinked parent still gets 403'
     );
+
+    // 9. POST /api/reports ownership & anonymous-ID guard
+    console.log('\n--- 9. POST /api/reports ownership & anonymous ID guard ---');
+    assert(
+      (await call('POST', '/reports', { questionId: mcq.id, note: 'Typo in question' })).status === 200,
+      'anonymous report with omitted learnerId succeeds (defaults to anonymous-learner)'
+    );
+    assert(
+      (await call('POST', '/reports', { questionId: mcq.id, learnerId: 'guest-abc', note: 'Typo' })).status === 200,
+      'anonymous report with guest-* ID succeeds'
+    );
+    assert(
+      (await call('POST', '/reports', { questionId: mcq.id, learnerId: VICTIM_STUDENT, note: 'Forged' })).status === 401,
+      'unauthenticated report under another learner ID returns 401'
+    );
+    assert(
+      (await call('POST', '/reports', { questionId: mcq.id, learnerId: VICTIM_STUDENT, note: 'Forged' }, attackerToken)).status === 403,
+      'authenticated attacker filing report under victim ID returns 403'
+    );
+    assert(
+      (await call('POST', '/reports', { questionId: mcq.id, learnerId: VICTIM_STUDENT, note: 'Own report' }, victimToken)).status === 200,
+      'authenticated owner filing report under own ID succeeds (200)'
+    );
+    assert(
+      (await call('POST', '/reports', { questionId: mcq.id, learnerId: VICTIM_STUDENT, note: 'Parent report' }, linkedParentToken)).status === 200,
+      'linked parent filing report under child ID succeeds (200)'
+    );
   });
 
   server.close();
