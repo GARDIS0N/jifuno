@@ -11,15 +11,17 @@
 | **Batch 3** | Grade 7 Mathematics — 3.0 Measurements (A) | `3.1`, `3.2`, `3.3`, `3.4` | 4 | 60 | 60 | 0 | 60 | `content/pending-review/grade7_math_batch3_measurements_a.json` |
 | **Batch 4** | Grade 7 Mathematics — 3.0 Measurements (B) | `3.5`, `3.6`, `3.7` | 3 | 45 | 45 | 0 | 45 | `content/pending-review/grade7_math_batch4_measurements_b.json` |
 | **Batch 5** | Grade 7 Mathematics — 4.0 Geometry & 5.0 Data | `4.1`, `4.2`, `5.1` | 3 | 45 | 45 | 0 | 45 | `content/pending-review/grade7_math_batch5_geometry_data.json` |
+| **Batch 6** | Grade 3 Mathematics — 4 Thin Sub-Strands | `math-g3-add`, `sub`, `mult`, `money` | 4 | 60 | 60 | 0 | 60 | `content/pending-review/grade3_math_thin_substrands.json` |
+| **Batch 7** | Grade 4 Core (Math, Sci, Kiswahili Ngeli, Social) | `multiplication`, `fractions`, `germination`, `habitats`, `ngeli`, `soc-heroes` | 6 | 90 | 90 | 0 | 90 | `content/pending-review/grade4_core_thin_substrands.json` |
 | **Blocked** | Grades 1, 2, 8, 9 & Grade 7 non-Math | Official KICD designs unreadable | 0 | 0 | 0 | 0 | 0 | See `BLOCKED.md` |
 
 ### Running Totals
-- **Sub-Strands Covered (Grade 7 Mathematics):** `18 / 18` (100% of official KICD Grade 7 Mathematics)
-- **Lessons Made:** `18`
-- **Questions Made:** `270` (`easy: 90`, `medium: 108`, `hard: 72`)
-- **Passed All Quality Checks:** `270` (`100%`)
+- **Sub-Strands Covered:** `28` (`18 / 18` official KICD Grade 7 Mathematics + `10 / 10` thin Grades 3–4 sub-strands)
+- **Lessons Made:** `28`
+- **Questions Made:** `420` (`easy: 144`, `medium: 168`, `hard: 108`)
+- **Passed All Quality Checks:** `420` (`100%`)
 - **Rejected:** `0`
-- **Option Count Distribution (Choice Questions):** 2-option: `36` | 3-option: `53` | 4-option: `73`
-- **Close-Option Misconception Challenges (with `whyWrong`):** `107` (`39.6%`)
-- **Awaiting Admin Review (`PENDING_ADMIN_REVIEW`):** `18` lessons / `270` questions
+- **Option Count Distribution (Choice Questions):** 2-option: `56` | 3-option: `87` | 4-option: `109`
+- **Close-Option Misconception Challenges (with `whyWrong`):** `167` (`39.8%`)
+- **Awaiting Admin Review (`PENDING_ADMIN_REVIEW`):** `28` lessons / `420` questions
 - **Published:** `0` (strictly prohibited until admin review)

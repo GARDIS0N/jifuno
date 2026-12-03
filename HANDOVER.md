@@ -26,10 +26,11 @@
 - **Content Coverage Audit (`CONTENT_COVERAGE.md`):**
   - **Grades 3–6 Legacy Bank (`data/cbe_database.json`):** `8,746` questions (`G3: 1,492`, `G4: 2,112`, `G5: 2,448`, `G6: 2,448`, shared/untagged: `246`; `365` sub-strands, `10` thin `< 15`).
   - **Grade 7 Mathematics (Official KICD 2024 Design, ISBN `978-9914-43-932-8`):** **18 / 18 sub-strands authored** across all 5 Strands (`1.0 Numbers`, `2.0 Algebra`, `3.0 Measurements`, `4.0 Geometry`, `5.0 Data Handling`), **18 original lessons**, **270 original questions** — all `status: "PENDING_ADMIN_REVIEW"`.
+  - **Grades 3–4 Thin Sub-Strands (`10 / 10` thin sub-strands `< 15` questions filled):** **10 original lessons**, **150 original questions** (Batch 6: 4 Grade 3 Math sub-strands, 60 questions; Batch 7: 6 Grade 4 Core sub-strands including full Kiswahili `Ngeli za Nomino`, 90 questions) — all `status: "PENDING_ADMIN_REVIEW"`.
   - **Grades 1, 2, 8, 9 & Grade 7 non-Mathematics:** **BLOCKED** (`BLOCKED.md`) — official KICD curriculum designs are not readable on disk (portal serves view-only embeds); zero strands or outcomes invented.
 - **Automated Quality Checks (`scripts/content/validate_content_batch.ts`):**
-  - **270 / 270 passed (`0` rejected)** across schema, duplicate check, `validateQuestion`, `evaluateAnswer` right/wrong grading, easy -> medium -> hard progression (never opening with hard), variable 2/3/4 option counts (`2-opt: 36`, `3-opt: 53`, `4-opt: 73`) with mixed 2-option positions, `107` close-option misconception challenges (`39.6%`) with `whyWrong` on every distractor, and explicit `independentCheck` re-solve proofs.
-- **Awaiting Admin Review:** `18` lessons / `270` questions in `content/pending-review/grade7_math_batch[1-5]_*.json`. **Published:** `0`.
+  - **420 / 420 passed (`0` rejected)** across schema, duplicate check, `validateQuestion`, `evaluateAnswer` right/wrong grading, easy -> medium -> hard progression (never opening with hard), variable 2/3/4 option counts (`2-opt: 56`, `3-opt: 87`, `4-opt: 109`) with mixed 2-option positions, `167` close-option misconception challenges (`39.8%`) with `whyWrong` on every distractor, and explicit `independentCheck` re-solve proofs.
+- **Awaiting Admin Review:** `28` lessons / `420` questions in `content/pending-review/` (`grade7_math_batch[1-5]_*.json`, `grade3_math_thin_substrands.json`, `grade4_core_thin_substrands.json`). **Published:** `0`.
 
 ---
 
