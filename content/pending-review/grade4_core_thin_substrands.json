@@ -1440,28 +1440,28 @@
           "type": "SCENARIO",
           "difficulty": "hard",
           "isCloseOptionChallenge": true,
-          "prompt": "A learner brings a small freshwater tilapia from a river and puts it into a bucket of salty ocean water from Mombasa. What will happen and why?",
+          "prompt": "A learner catches a young African catfish (kambale) from a freshwater river and puts it into a bucket of salty Indian Ocean seawater from Mombasa. What will happen and why?",
           "options": [
             {
               "id": "opt-1",
               "text": "It will survive normally because all fish can live in any kind of water",
-              "whyWrong": "Freshwater fish and saltwater (marine) fish have different body adaptations; most freshwater fish cannot handle salty ocean water."
+              "whyWrong": "Freshwater fish and saltwater (marine) fish have different body adaptations; strictly freshwater fish like the African catfish cannot survive in salty ocean water."
             },
             {
               "id": "opt-2",
               "text": "It will survive as long as the ocean water stays clean and cool",
-              "whyWrong": "Even clean ocean water is far too salty for a freshwater tilapia's body to balance."
+              "whyWrong": "Even clean ocean water is far too salty for an African catfish's body to handle."
             },
             {
               "id": "opt-3",
-              "text": "It will likely die because freshwater fish are not adapted to salty marine water"
+              "text": "It will die because African catfish are strictly freshwater fish and are not adapted to salty ocean water"
             }
           ],
           "correctOptionId": "opt-3",
-          "explanation": "Each aquatic animal is adapted to its specific water type. Freshwater fish cannot survive in salty ocean water.",
-          "socraticHint": "Can every water animal survive in both fresh water and very salty water?",
-          "kenyanCulturalContext": "Kenya's inland fish farms in Nyeri and Kisumu use clean fresh water specifically suited for tilapia and catfish.",
-          "independentCheck": "Freshwater fish cannot regulate salt in marine water -> cannot survive. Matches opt-3."
+          "explanation": "Each aquatic animal is adapted to its specific water habitat. African catfish (Clarias gariepinus) are strictly freshwater fish and cannot survive in salty Indian Ocean seawater.",
+          "socraticHint": "Can every water animal survive in both fresh river water and very salty ocean water?",
+          "kenyanCulturalContext": "Kenya's inland fish farms in Nyeri, Kakamega, and Kisumu raise African catfish (kambale) in clean freshwater ponds suited to their biology.",
+          "independentCheck": "African catfish (Clarias gariepinus) is a stenohaline freshwater species (FishBase/FAO); full-strength seawater (~35 ppt) exceeds its osmoregulatory capacity and is lethal. Matches opt-3."
         },
         {
           "id": "g4-hab-q14",
