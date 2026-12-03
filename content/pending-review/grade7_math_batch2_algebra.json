@@ -1,0 +1,1117 @@
+{
+  "batchId": "grade7-math-batch2-algebra",
+  "gradeId": "grade-7",
+  "learningArea": "Mathematics",
+  "status": "PENDING_ADMIN_REVIEW",
+  "subStrands": [
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "2.0",
+      "strandTitle": "Algebra",
+      "subStrandCode": "2.1",
+      "subStrandTitle": "Algebraic Expressions",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Forming, Simplifying, and Evaluating Algebraic Expressions",
+        "conceptIntro": "An algebraic expression uses letters (variables) and numbers linked by operations such as addition, subtraction, multiplication, and division to represent unknown or changing quantities. Like terms have the exact same variable and power (for example, 4x and 7x) and can be combined by adding or subtracting their coefficients, while unlike terms (such as 4x and 5) cannot be merged. When an expression has brackets, we expand it by multiplying the term outside the bracket by every term inside.",
+        "workedExample": "Simplify 3(2k + 4) - k + 5 and evaluate when k = 3.\nStep 1 (Expand brackets): 3 × 2k + 3 × 4 - k + 5 = 6k + 12 - k + 5.\nStep 2 (Collect like terms): (6k - k) + (12 + 5) = 5k + 17.\nStep 3 (Substitute k = 3): 5(3) + 17 = 15 + 17 = 32.",
+        "kenyanContextNote": "Traders at markets like Wakulima in Nairobi or Kibuye in Kisumu use algebraic thinking every day when calculating total costs for varying quantities of produce, matatu fares, or perimeter fencing for shambas."
+      },
+      "questions": [
+        {
+          "id": "g7-math-2-1-q01",
+          "subStrandId": "g7-math-2-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A mama mboga at Kibuye Market in Kisumu sells each mango for Ksh 20. If Achieng buys m mangoes, which algebraic expression represents the total cost in Ksh?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "20m"
+            },
+            {
+              "id": "opt-2",
+              "text": "20 + m",
+              "whyWrong": "Adding 20 and m gives the price of one mango plus the count of mangoes rather than multiplying price by quantity."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Total cost is found by multiplying the price of one mango (Ksh 20) by the number of mangoes (m), giving 20 × m = 20m.",
+          "socraticHint": "If Achieng buys 3 mangoes at Ksh 20 each, do you add 20 + 3 or multiply 20 × 3?",
+          "kenyanCulturalContext": "Buying fresh mangoes from a mama mboga at Kibuye Market in Kisumu.",
+          "independentCheck": "Test with m = 3: 3 mangoes at Ksh 20 each cost 20 × 3 = Ksh 60. Evaluating 20m gives 20(3) = 60, whereas 20 + m gives 23. Correct option: opt-1 (20m)."
+        },
+        {
+          "id": "g7-math-2-1-q02",
+          "subStrandId": "g7-math-2-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "In the algebraic expression 5k + 3, the terms 5k and 3 are like terms and can be simplified to 8k.",
+          "correctBoolean": false,
+          "explanation": "5k contains the variable k while 3 is a constant with no variable. Because they are unlike terms, 5k + 3 cannot be combined into 8k.",
+          "socraticHint": "Does the number 3 have the letter k attached to it?",
+          "kenyanCulturalContext": "Grouping identical items such as 5 sacks of maize (5k) and 3 loose coins (3) at a rural trading centre.",
+          "independentCheck": "Test with k = 2: 5(2) + 3 = 10 + 3 = 13, whereas 8(2) = 16. Since 13 ≠ 16, the statement is False."
+        },
+        {
+          "id": "g7-math-2-1-q03",
+          "subStrandId": "g7-math-2-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Simplify the expression: 4p + 3p",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "7p²",
+              "whyWrong": "When adding like terms, you only add the coefficients (4 + 3 = 7); the variable power stays p and does not become p²."
+            },
+            {
+              "id": "opt-2",
+              "text": "7p"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Both 4p and 3p are like terms with the variable p. Add their coefficients: (4 + 3)p = 7p.",
+          "socraticHint": "Think of p as one packet of milk: 4 packets plus 3 packets equals how many packets?",
+          "kenyanCulturalContext": "Counting packets of milk (p) delivered to a dairy shop in Kiambu.",
+          "independentCheck": "Test with p = 5: 4(5) + 3(5) = 20 + 15 = 35. Evaluating 7p gives 7(5) = 35, whereas 7p² gives 7(25) = 175. Correct option: opt-2 (7p)."
+        },
+        {
+          "id": "g7-math-2-1-q04",
+          "subStrandId": "g7-math-2-1",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "A matatu leaving Nakuru town has x passengers. At the next stage, 6 more passengers board and nobody alights. Write an algebraic expression for the new number of passengers.",
+          "fillBlankAnswers": [
+            "x + 6",
+            "x+6",
+            "6 + x",
+            "6+x"
+          ],
+          "explanation": "Starting with x passengers and adding 6 more passengers gives the expression x + 6.",
+          "socraticHint": "Which operation represents 6 more passengers joining the x passengers already inside?",
+          "kenyanCulturalContext": "Commuter matatu boarding passengers along a Nakuru town route.",
+          "independentCheck": "Test with x = 8 passengers: 8 + 6 = 14 passengers. Expression x + 6 matches 8 + 6 = 14."
+        },
+        {
+          "id": "g7-math-2-1-q05",
+          "subStrandId": "g7-math-2-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "Simplify the expression: 9y - 4y + 2y",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5y",
+              "whyWrong": "You subtracted 4y from 9y to get 5y, but forgot to add the remaining 2y."
+            },
+            {
+              "id": "opt-2",
+              "text": "7y"
+            },
+            {
+              "id": "opt-3",
+              "text": "15y",
+              "whyWrong": "You added 4y instead of subtracting it (9 + 4 + 2 = 15)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Combine the coefficients from left to right: 9 - 4 = 5, then 5 + 2 = 7, giving 7y.",
+          "socraticHint": "First work out 9y - 4y, then add 2y to that result.",
+          "kenyanCulturalContext": "Tracking bundles of sukuma wiki (y) in stock, sold, and restocked at a Kajiado grocery.",
+          "independentCheck": "Test with y = 3: 9(3) - 4(3) + 2(3) = 27 - 12 + 6 = 21. Evaluating 7y gives 7(3) = 21. Correct option: opt-2 (7y)."
+        },
+        {
+          "id": "g7-math-2-1-q06",
+          "subStrandId": "g7-math-2-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Simplify by collecting like terms: 3x + 5 + 2x + 4",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "14x",
+              "whyWrong": "You combined unlike terms by adding the constants 5 and 4 to the x-terms."
+            },
+            {
+              "id": "opt-2",
+              "text": "5x + 1",
+              "whyWrong": "You subtracted 4 from 5 instead of adding 5 + 4."
+            },
+            {
+              "id": "opt-3",
+              "text": "5x + 9"
+            },
+            {
+              "id": "opt-4",
+              "text": "6x + 9",
+              "whyWrong": "You multiplied the coefficients 3 × 2 instead of adding 3 + 2."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Group the x-terms together (3x + 2x = 5x) and the constant numbers together (5 + 4 = 9) to get 5x + 9.",
+          "socraticHint": "Put the terms with x in one group and the plain numbers in another group before adding.",
+          "kenyanCulturalContext": "Adding two batches of school exercise books (x) and loose pens at a stationery shop in Eldoret.",
+          "independentCheck": "Test with x = 2: 3(2) + 5 + 2(2) + 4 = 6 + 5 + 4 + 4 = 19. Evaluating 5x + 9 gives 5(2) + 9 = 19. Correct option: opt-3 (5x + 9)."
+        },
+        {
+          "id": "g7-math-2-1-q07",
+          "subStrandId": "g7-math-2-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "A cybercafé in Eldoret calculates the cost of printing a project in Ksh using the expression 4a + 7, where a is the number of pages. Find the value of 4a + 7 when a = 5.",
+          "numericAnswer": {
+            "value": 27,
+            "tolerance": 0,
+            "unit": "Ksh"
+          },
+          "explanation": "Substitute a = 5 into 4a + 7: 4(5) + 7 = 20 + 7 = 27.",
+          "socraticHint": "Replace a with 5, multiply by 4 first, and then add 7.",
+          "kenyanCulturalContext": "Printing school assignments at a local cybercafé in Eldoret.",
+          "independentCheck": "4 × 5 = 20; 20 + 7 = 27. Re-checking: (5 + 5 + 5 + 5) + 7 = 27."
+        },
+        {
+          "id": "g7-math-2-1-q08",
+          "subStrandId": "g7-math-2-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A distributor delivers 3 identical crates to a kiosk in Mombasa. Each crate holds (2k + 5) bottles of drinks. Expand 3(2k + 5) to find the total number of bottles.",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6k + 15"
+            },
+            {
+              "id": "opt-2",
+              "text": "6k + 5",
+              "whyWrong": "You multiplied 3 by 2k to get 6k, but forgot to multiply 3 by the second term 5."
+            },
+            {
+              "id": "opt-3",
+              "text": "5k + 8",
+              "whyWrong": "You added 3 to both terms inside the bracket instead of multiplying by 3."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Use the distributive property: multiply 3 by each term inside the bracket: 3 × 2k + 3 × 5 = 6k + 15.",
+          "socraticHint": "Every term inside the bracket (both 2k and 5) must be multiplied by 3.",
+          "kenyanCulturalContext": "Beverage crate deliveries to a neighbourhood kiosk in Mombasa.",
+          "independentCheck": "Test with k = 4: 3(2×4 + 5) = 3(8 + 5) = 3(13) = 39. Evaluating 6k + 15 gives 6(4) + 15 = 24 + 15 = 39. Correct option: opt-1 (6k + 15)."
+        },
+        {
+          "id": "g7-math-2-1-q09",
+          "subStrandId": "g7-math-2-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Simplify the expression: 8m + 3n - 2m + 5n",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "10m + 8n",
+              "whyWrong": "The sign in front of 2m is minus, so you should subtract 2m from 8m rather than adding."
+            },
+            {
+              "id": "opt-2",
+              "text": "6m - 2n",
+              "whyWrong": "Both 3n and 5n are positive, so they add to +8n rather than subtracting to -2n."
+            },
+            {
+              "id": "opt-3",
+              "text": "14mn",
+              "whyWrong": "m-terms and n-terms are unlike terms and cannot be combined into a single mn term."
+            },
+            {
+              "id": "opt-4",
+              "text": "6m + 8n"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Collect the m-terms (8m - 2m = 6m) and the n-terms (3n + 5n = 8n) separately to get 6m + 8n.",
+          "socraticHint": "Carry the sign directly in front of each term when regrouping m-terms and n-terms.",
+          "kenyanCulturalContext": "Tracking stock of maize flour packets (m) and cooking oil bottles (n) in a Machakos duka.",
+          "independentCheck": "Test with m = 2, n = 3: 8(2) + 3(3) - 2(2) + 5(3) = 16 + 9 - 4 + 15 = 36. Evaluating 6m + 8n gives 6(2) + 8(3) = 12 + 24 = 36. Correct option: opt-4 (6m + 8n)."
+        },
+        {
+          "id": "g7-math-2-1-q10",
+          "subStrandId": "g7-math-2-1",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "When x = 3 and y = 2, the value of the algebraic expression 5x - 2y is 11.",
+          "correctBoolean": true,
+          "explanation": "Substitute x = 3 and y = 2: 5(3) - 2(2) = 15 - 4 = 11. Therefore, the statement is True.",
+          "socraticHint": "Multiply 5 by 3 and 2 by 2 first, then subtract the second product from the first.",
+          "kenyanCulturalContext": "Calculating net points in a Kenyan inter-school quiz where correct answers earn 5 points and penalties deduct 2 points.",
+          "independentCheck": "5 × 3 = 15; 2 × 2 = 4; 15 - 4 = 11. Matches 11 -> True."
+        },
+        {
+          "id": "g7-math-2-1-q11",
+          "subStrandId": "g7-math-2-1",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "prompt": "A rectangular vegetable shamba in Kiambu has a length of (2w + 4) metres and a width of w metres. What is the simplified algebraic expression for its perimeter?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3w + 4",
+              "whyWrong": "3w + 4 is only length plus width (half the perimeter); a rectangle has two lengths and two widths."
+            },
+            {
+              "id": "opt-2",
+              "text": "4w + 8",
+              "whyWrong": "You doubled 2w + 4 to get 4w + 8, but forgot to add the two widths (2w)."
+            },
+            {
+              "id": "opt-3",
+              "text": "6w + 8"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Perimeter of a rectangle = 2(length + width) = 2(2w + 4 + w) = 2(3w + 4) = 6w + 8.",
+          "socraticHint": "Add all four sides: (2w + 4) + w + (2w + 4) + w.",
+          "kenyanCulturalContext": "Measuring fencing wire needed around a rectangular vegetable shamba in Kiambu.",
+          "independentCheck": "Test with w = 5 m: length = 2(5) + 4 = 14 m, width = 5 m. Perimeter = 14 + 5 + 14 + 5 = 38 m. Evaluating 6w + 8 gives 6(5) + 8 = 38 m. Correct option: opt-3 (6w + 8)."
+        },
+        {
+          "id": "g7-math-2-1-q12",
+          "subStrandId": "g7-math-2-1",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Expand and simplify: 4(2x + 3) - 2(x + 5)",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6x + 22",
+              "whyWrong": "When expanding -2(x + 5), multiplying -2 by +5 gives -10, not +10."
+            },
+            {
+              "id": "opt-2",
+              "text": "6x + 2"
+            },
+            {
+              "id": "opt-3",
+              "text": "6x + 7",
+              "whyWrong": "You subtracted 5 instead of multiplying -2 by 5 to get -10."
+            },
+            {
+              "id": "opt-4",
+              "text": "10x + 2",
+              "whyWrong": "You added 2x to 8x instead of subtracting 2x."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Expand both brackets carefully: 4(2x + 3) = 8x + 12 and -2(x + 5) = -2x - 10. Combine like terms: (8x - 2x) + (12 - 10) = 6x + 2.",
+          "socraticHint": "Remember that the minus sign in front of 2 applies to both x and +5 inside the second bracket.",
+          "kenyanCulturalContext": "Computing net profit from two market stalls in Kisumu after deducting expenses.",
+          "independentCheck": "Test with x = 4: 4(2×4 + 3) - 2(4 + 5) = 4(11) - 2(9) = 44 - 18 = 26. Evaluating 6x + 2 gives 6(4) + 2 = 26. Correct option: opt-2 (6x + 2)."
+        },
+        {
+          "id": "g7-math-2-1-q13",
+          "subStrandId": "g7-math-2-1",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "A school football club in Nyeri calculates its tournament score using the expression 3(2p - 1) + 4q, where p is the number of wins and q is the number of clean sheets. Find the score when p = 5 and q = 3.",
+          "numericAnswer": {
+            "value": 39,
+            "tolerance": 0,
+            "unit": "points"
+          },
+          "explanation": "Substitute p = 5 and q = 3: 3(2 × 5 - 1) + 4(3) = 3(10 - 1) + 12 = 3(9) + 12 = 27 + 12 = 39.",
+          "socraticHint": "Work inside the brackets first: calculate 2p - 1 when p = 5, multiply by 3, then add 4q.",
+          "kenyanCulturalContext": "Secondary and junior school football tournament scoring in Nyeri County.",
+          "independentCheck": "Alternative expansion: 6p - 3 + 4q = 6(5) - 3 + 4(3) = 30 - 3 + 12 = 39."
+        },
+        {
+          "id": "g7-math-2-1-q14",
+          "subStrandId": "g7-math-2-1",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "At a supermarket in Thika, Wanjiku buys 3 packets of maize flour at Ksh u each and 2 litres of milk at Ksh (u - 40) per litre. Write and simplify the expression for her total bill in Ksh.",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5u - 80"
+            },
+            {
+              "id": "opt-2",
+              "text": "5u - 40",
+              "whyWrong": "You forgot to multiply 2 by -40 when expanding 2(u - 40)."
+            },
+            {
+              "id": "opt-3",
+              "text": "5u + 80",
+              "whyWrong": "Milk costs Ksh 40 less than maize flour, so expanding 2(u - 40) gives -80, not +80."
+            },
+            {
+              "id": "opt-4",
+              "text": "3u - 80",
+              "whyWrong": "You forgot to add the 2u from the 2 litres of milk to the 3u from the maize flour."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Total bill = 3u + 2(u - 40) = 3u + 2u - 80 = 5u - 80.",
+          "socraticHint": "Write the cost of the milk as 2(u - 40), expand it, and then add 3u.",
+          "kenyanCulturalContext": "Shopping for unga (maize flour) and milk at a supermarket in Thika.",
+          "independentCheck": "Test with u = 160: 3 packets of unga cost 3 × 160 = 480; 2 litres of milk at 120 each cost 240; total = 720. Evaluating 5u - 80 gives 5(160) - 80 = 800 - 80 = 720. Correct option: opt-1 (5u - 80)."
+        },
+        {
+          "id": "g7-math-2-1-q15",
+          "subStrandId": "g7-math-2-1",
+          "type": "FILL_BLANK",
+          "difficulty": "hard",
+          "prompt": "Expand and simplify completely: 5(a + 2b) - 3(a - b)",
+          "fillBlankAnswers": [
+            "2a + 13b",
+            "2a+13b",
+            "13b + 2a",
+            "13b+2a"
+          ],
+          "explanation": "Expand: 5(a + 2b) = 5a + 10b and -3(a - b) = -3a + 3b (because -3 × -b = +3b). Collect like terms: (5a - 3a) + (10b + 3b) = 2a + 13b.",
+          "socraticHint": "Watch the double negative when multiplying -3 by -b: a negative times a negative is positive.",
+          "kenyanCulturalContext": "Comparing harvest yields of two crops (a and b) across two seasons on a farm in Trans Nzoia.",
+          "independentCheck": "Test with a = 4, b = 2: 5(4 + 4) - 3(4 - 2) = 5(8) - 3(2) = 40 - 6 = 34. Evaluating 2a + 13b gives 2(4) + 13(2) = 8 + 26 = 34."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "2.0",
+      "strandTitle": "Algebra",
+      "subStrandCode": "2.2",
+      "subStrandTitle": "Linear Equations",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Forming and Solving Linear Equations in One Unknown",
+        "conceptIntro": "A linear equation in one unknown is a mathematical balance showing that two expressions are equal, where the highest power of the unknown variable is 1 (for example, 3x + 5 = 20). To solve it, we keep the equation balanced by performing the same inverse operation on both sides until the unknown stands alone. Always check your final answer by substituting it back into the original equation.",
+        "workedExample": "Solve 3(2k - 1) = 4k + 7.\nStep 1 (Expand brackets): 6k - 3 = 4k + 7.\nStep 2 (Subtract 4k from both sides): 2k - 3 = 7.\nStep 3 (Add 3 to both sides): 2k = 10.\nStep 4 (Divide both sides by 2): k = 5.\nCheck: LHS = 3(2×5 - 1) = 3(9) = 27; RHS = 4(5) + 7 = 27. Balanced!",
+        "kenyanContextNote": "Linear equations help Kenyan families and businesses find unknown unit prices, calculate how many weeks of M-Pesa savings reach a target, and determine land dimensions from known perimeters."
+      },
+      "questions": [
+        {
+          "id": "g7-math-2-2-q01",
+          "subStrandId": "g7-math-2-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A Grade 7 classroom in Machakos has x desks. After 9 new desks are added, there are 17 desks in total (x + 9 = 17). What is the value of x?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "26",
+              "whyWrong": "You added 9 to 17 instead of subtracting 9 from both sides."
+            },
+            {
+              "id": "opt-2",
+              "text": "8"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Subtract 9 from both sides of x + 9 = 17: x = 17 - 9 = 8.",
+          "socraticHint": "What inverse operation undoes adding 9 to x?",
+          "kenyanCulturalContext": "Counting classroom desks in a junior school in Machakos County.",
+          "independentCheck": "Substitute x = 8 into x + 9 = 17: 8 + 9 = 17. Correct option: opt-2 (8)."
+        },
+        {
+          "id": "g7-math-2-2-q02",
+          "subStrandId": "g7-math-2-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "The value m = 6 is the correct solution to the linear equation 4m = 24.",
+          "correctBoolean": true,
+          "explanation": "Substituting m = 6 into the left-hand side gives 4 × 6 = 24, which equals the right-hand side. Therefore, the statement is True.",
+          "socraticHint": "Replace m with 6 and check whether 4 × 6 equals 24.",
+          "kenyanCulturalContext": "Checking the unit price of 4 identical loaves of bread costing Ksh 240 (scaled to 4m = 24).",
+          "independentCheck": "4m = 24 => m = 24 / 4 = 6. Check: 4 × 6 = 24 -> True."
+        },
+        {
+          "id": "g7-math-2-2-q03",
+          "subStrandId": "g7-math-2-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "Solve the equation: p - 7 = 15",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "22"
+            },
+            {
+              "id": "opt-2",
+              "text": "8",
+              "whyWrong": "You subtracted 7 from 15 instead of using the inverse operation (adding 7 to both sides)."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Add 7 to both sides of p - 7 = 15 to isolate p: p = 15 + 7 = 22.",
+          "socraticHint": "If you take 7 away from a number and are left with 15, must the original number be larger or smaller than 15?",
+          "kenyanCulturalContext": "Finding the original number of avocados a vendor in Kisii had before selling 7.",
+          "independentCheck": "Substitute p = 22 into p - 7 = 15: 22 - 7 = 15. Correct option: opt-1 (22)."
+        },
+        {
+          "id": "g7-math-2-2-q04",
+          "subStrandId": "g7-math-2-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "easy",
+          "prompt": "At Gikomba Market in Nairobi, 5 identical bunches of sukuma wiki cost Ksh 45 (5k = 45). Find the cost k of one bunch in Ksh.",
+          "numericAnswer": {
+            "value": 9,
+            "tolerance": 0,
+            "unit": "Ksh"
+          },
+          "explanation": "Divide both sides of 5k = 45 by 5: k = 45 ÷ 5 = 9.",
+          "socraticHint": "To undo multiplying k by 5, divide both sides by 5.",
+          "kenyanCulturalContext": "Buying bunches of sukuma wiki at Gikomba Market in Nairobi.",
+          "independentCheck": "5 × 9 = 45. Therefore k = 9."
+        },
+        {
+          "id": "g7-math-2-2-q05",
+          "subStrandId": "g7-math-2-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "Which linear equation represents the statement: 'When a number n is multiplied by 3 and 4 is added, the result is 19'?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "3(n + 4) = 19",
+              "whyWrong": "3(n + 4) means adding 4 first and then multiplying the sum by 3."
+            },
+            {
+              "id": "opt-2",
+              "text": "4n + 3 = 19",
+              "whyWrong": "This multiplies n by 4 and adds 3, reversing the numbers in the statement."
+            },
+            {
+              "id": "opt-3",
+              "text": "3n + 4 = 19"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Multiplying n by 3 gives 3n; adding 4 gives 3n + 4; setting the result equal to 19 gives 3n + 4 = 19.",
+          "socraticHint": "Translate step by step: first 'n multiplied by 3', then 'add 4', then 'equals 19'.",
+          "kenyanCulturalContext": "Translating everyday word problems in a Kenyan Grade 7 mathematics class into equations.",
+          "independentCheck": "Solving 3n + 4 = 19 gives n = 5; checking the wording: 5 × 3 + 4 = 15 + 4 = 19. Correct option: opt-3 (3n + 4 = 19)."
+        },
+        {
+          "id": "g7-math-2-2-q06",
+          "subStrandId": "g7-math-2-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Solve the linear equation: 3x + 5 = 20",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "x = 8",
+              "whyWrong": "You likely added 5 to 20 instead of subtracting 5 before dividing."
+            },
+            {
+              "id": "opt-2",
+              "text": "x = 5"
+            },
+            {
+              "id": "opt-3",
+              "text": "x = 15",
+              "whyWrong": "You found 3x = 15 correctly, but forgot the final step of dividing by 3."
+            },
+            {
+              "id": "opt-4",
+              "text": "x = 12",
+              "whyWrong": "After getting 3x = 15, you subtracted 3 from 15 instead of dividing 15 by 3."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Subtract 5 from both sides: 3x = 15. Then divide both sides by 3: x = 15 ÷ 3 = 5.",
+          "socraticHint": "First remove the +5 from the left side, then divide by 3.",
+          "kenyanCulturalContext": "Finding the cost of one chapati when 3 chapatis plus a Ksh 5 plastic bag cost Ksh 20 (scaled).",
+          "independentCheck": "Substitute x = 5 into 3x + 5 = 20: 3(5) + 5 = 15 + 5 = 20. Correct option: opt-2 (x = 5)."
+        },
+        {
+          "id": "g7-math-2-2-q07",
+          "subStrandId": "g7-math-2-2",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Otieno had Ksh 400 in his savings box in Kakamega and adds Ksh 250 every week from selling tree seedlings. His total is now Ksh 1,650, modelled by 250w + 400 = 1650. For how many weeks w has he been saving?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "5 weeks"
+            },
+            {
+              "id": "opt-2",
+              "text": "8.2 weeks",
+              "whyWrong": "You added 400 to 1,650 instead of subtracting the Ksh 400 Otieno already had."
+            },
+            {
+              "id": "opt-3",
+              "text": "6.6 weeks",
+              "whyWrong": "You divided 1,650 directly by 250 without first subtracting the initial Ksh 400."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Subtract 400 from both sides: 250w = 1650 - 400 = 1250. Divide by 250: w = 1250 ÷ 250 = 5 weeks.",
+          "socraticHint": "How much new money did Otieno save on top of the initial Ksh 400?",
+          "kenyanCulturalContext": "Youth tree-nursery savings project in Kakamega County.",
+          "independentCheck": "Substitute w = 5: 250(5) + 400 = 1250 + 400 = 1650. Correct option: opt-1 (5 weeks)."
+        },
+        {
+          "id": "g7-math-2-2-q08",
+          "subStrandId": "g7-math-2-2",
+          "type": "FILL_BLANK",
+          "difficulty": "medium",
+          "prompt": "Solve the linear equation 4y - 7 = 21. Enter the numerical value of y.",
+          "fillBlankAnswers": [
+            "7",
+            "y = 7",
+            "y=7"
+          ],
+          "explanation": "Add 7 to both sides: 4y = 21 + 7 = 28. Divide both sides by 4: y = 28 ÷ 4 = 7.",
+          "socraticHint": "Start by adding 7 to both sides to cancel the -7.",
+          "kenyanCulturalContext": "Balancing weights on a scale at a posho mill in Bungoma.",
+          "independentCheck": "Substitute y = 7: 4(7) - 7 = 28 - 7 = 21."
+        },
+        {
+          "id": "g7-math-2-2-q09",
+          "subStrandId": "g7-math-2-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Solve the equation with brackets: 2(x + 4) = 18",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "x = 7",
+              "whyWrong": "You forgot to multiply 2 by 4 when expanding, which wrongly gave 2x + 4 = 18."
+            },
+            {
+              "id": "opt-2",
+              "text": "x = 13",
+              "whyWrong": "After expanding to 2x + 8 = 18, you added 8 to 18 instead of subtracting 8."
+            },
+            {
+              "id": "opt-3",
+              "text": "x = 10",
+              "whyWrong": "You reached 2x = 10 correctly, but forgot to divide by 2."
+            },
+            {
+              "id": "opt-4",
+              "text": "x = 5"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Expand the bracket: 2x + 8 = 18. Subtract 8 from both sides: 2x = 10. Divide by 2: x = 5. (Alternatively, divide both sides by 2 first to get x + 4 = 9, then x = 5.)",
+          "socraticHint": "Either expand 2(x + 4) into 2x + 8 first, or divide both sides by 2.",
+          "kenyanCulturalContext": "Splitting a joint contribution equally between 2 friends in a Kisumu youth group.",
+          "independentCheck": "Substitute x = 5 into 2(x + 4) = 18: 2(5 + 4) = 2(9) = 18. Correct option: opt-4 (x = 5)."
+        },
+        {
+          "id": "g7-math-2-2-q10",
+          "subStrandId": "g7-math-2-2",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "The solution to the equation x/3 + 2 = 6 is x = 24.",
+          "correctBoolean": false,
+          "explanation": "First subtract 2 from both sides: x/3 = 4. Then multiply both sides by 3: x = 12, not 24. Therefore, the statement is False.",
+          "socraticHint": "Check by plugging x = 24 into x/3 + 2: what is 24 ÷ 3 + 2?",
+          "kenyanCulturalContext": "Sharing a tank of rainwater equally among 3 households in Kitui plus 2 extra jerricans.",
+          "independentCheck": "Test x = 24: 24/3 + 2 = 8 + 2 = 10 ≠ 6. True solution: x/3 = 4 => x = 12. Statement is False."
+        },
+        {
+          "id": "g7-math-2-2-q11",
+          "subStrandId": "g7-math-2-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "Solve for x: 5x - 3 = 2x + 12",
+          "numericAnswer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explanation": "Subtract 2x from both sides: 3x - 3 = 12. Add 3 to both sides: 3x = 15. Divide by 3: x = 5.",
+          "socraticHint": "Collect the x-terms on the left side by subtracting 2x from both sides, then add 3 to both sides.",
+          "kenyanCulturalContext": "Comparing two mobile data bundle plans in Kenya to find where their costs are equal.",
+          "independentCheck": "Substitute x = 5: LHS = 5(5) - 3 = 22; RHS = 2(5) + 12 = 22. LHS = RHS -> x = 5."
+        },
+        {
+          "id": "g7-math-2-2-q12",
+          "subStrandId": "g7-math-2-2",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Solve the linear equation: 3(2k - 1) = 4k + 7",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "k = 2",
+              "whyWrong": "When moving -3 across the equals sign from 6k - 3 = 4k + 7, you subtracted 3 from 7 instead of adding 3."
+            },
+            {
+              "id": "opt-2",
+              "text": "k = 4",
+              "whyWrong": "You forgot to multiply 3 by -1, wrongly writing 6k - 1 = 4k + 7."
+            },
+            {
+              "id": "opt-3",
+              "text": "k = 5"
+            },
+            {
+              "id": "opt-4",
+              "text": "k = 1",
+              "whyWrong": "You added 4k to 6k (getting 10k = 10) instead of subtracting 4k from both sides."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Expand: 6k - 3 = 4k + 7. Subtract 4k from both sides: 2k - 3 = 7. Add 3 to both sides: 2k = 10. Divide by 2: k = 5.",
+          "socraticHint": "Expand 3(2k - 1) first, then move k-terms to one side and constants to the other.",
+          "kenyanCulturalContext": "Balancing harvest projections between two tea-picking teams in Kericho.",
+          "independentCheck": "Substitute k = 5: LHS = 3(2×5 - 1) = 3(9) = 27; RHS = 4(5) + 7 = 27. Correct option: opt-3 (k = 5)."
+        },
+        {
+          "id": "g7-math-2-2-q13",
+          "subStrandId": "g7-math-2-2",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A rectangular flower plot in Naivasha has length (3w + 2) metres and width w metres. If the perimeter of the plot is 52 metres, find the width w.",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6 m"
+            },
+            {
+              "id": "opt-2",
+              "text": "12.5 m",
+              "whyWrong": "You set (3w + 2) + w = 52 without doubling the sum for all four sides of the rectangle."
+            },
+            {
+              "id": "opt-3",
+              "text": "7 m",
+              "whyWrong": "When solving 8w + 4 = 52, you added 4 to 52 (getting 56) instead of subtracting 4."
+            },
+            {
+              "id": "opt-4",
+              "text": "12 m",
+              "whyWrong": "You divided 48 by 4 instead of 8, forgetting that the perimeter has 8w in total."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Perimeter = 2(length + width) => 2(3w + 2 + w) = 52 => 2(4w + 2) = 52 => 8w + 4 = 52 => 8w = 48 => w = 6 m.",
+          "socraticHint": "Remember a rectangle has two lengths and two widths, so 2(3w + 2 + w) = 52.",
+          "kenyanCulturalContext": "Measuring a flower farm greenhouse plot in Naivasha.",
+          "independentCheck": "If w = 6 m, length = 3(6) + 2 = 20 m. Perimeter = 2(20 + 6) = 2(26) = 52 m. Correct option: opt-1 (6 m)."
+        },
+        {
+          "id": "g7-math-2-2-q14",
+          "subStrandId": "g7-math-2-2",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "In a Grade 7 class in Meru, the number of girls is 4 more than twice the number of boys. If there are 40 learners in total, how many boys are in the class?",
+          "numericAnswer": {
+            "value": 12,
+            "tolerance": 0,
+            "unit": "boys"
+          },
+          "explanation": "Let b be the number of boys. Then girls = 2b + 4. Total learners: b + (2b + 4) = 40 => 3b + 4 = 40 => 3b = 36 => b = 12 boys.",
+          "socraticHint": "Let b be the boys and (2b + 4) be the girls, then set their sum equal to 40.",
+          "kenyanCulturalContext": "Class enrolment count in a junior school in Meru County.",
+          "independentCheck": "Boys = 12; girls = 2(12) + 4 = 28; total = 12 + 28 = 40 learners."
+        },
+        {
+          "id": "g7-math-2-2-q15",
+          "subStrandId": "g7-math-2-2",
+          "type": "FILL_BLANK",
+          "difficulty": "hard",
+          "prompt": "Solve the linear equation (2x + 6) / 4 = 5. Enter the numerical value of x.",
+          "fillBlankAnswers": [
+            "7",
+            "x = 7",
+            "x=7"
+          ],
+          "explanation": "Multiply both sides by 4: 2x + 6 = 20. Subtract 6 from both sides: 2x = 14. Divide by 2: x = 7.",
+          "socraticHint": "Clear the fraction first by multiplying both sides by 4.",
+          "kenyanCulturalContext": "Dividing total farm harvest equally among 4 cooperative members in Embu.",
+          "independentCheck": "Substitute x = 7: (2×7 + 6) / 4 = (14 + 6) / 4 = 20 / 4 = 5."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "2.0",
+      "strandTitle": "Algebra",
+      "subStrandCode": "2.3",
+      "subStrandTitle": "Linear Inequalities",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Forming, Solving, and Graphing Linear Inequalities",
+        "conceptIntro": "A linear inequality compares two expressions that are not necessarily equal, using the symbols < (less than), > (greater than), ≤ (less than or equal to / at most), and ≥ (greater than or equal to / at least). On a number line, strict inequalities (< or >) use an open (unshaded) circle, while inclusive inequalities (≤ or ≥) use a closed (shaded) circle. Simple linear inequalities are solved using the same balance steps as equations when adding, subtracting, multiplying, or dividing by positive numbers.",
+        "workedExample": "Solve 2x - 3 ≥ 9 and state the smallest whole number value of x.\nStep 1 (Add 3 to both sides): 2x ≥ 12.\nStep 2 (Divide both sides by 2): x ≥ 6.\nNumber line: Closed (shaded) circle at 6 with an arrow pointing right.\nSmallest whole number: 6 (since 6 is included by ≥).",
+        "kenyanContextNote": "Inequalities describe real-life limits across Kenya: 14-seater matatu capacity (p ≤ 14), school-zone speed limits (s ≤ 50 km/h), minimum age requirements for youth sports, and household shopping budgets."
+      },
+      "questions": [
+        {
+          "id": "g7-math-2-3-q01",
+          "subStrandId": "g7-math-2-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "By Kenyan traffic rules, a standard 14-seater matatu can carry at most 14 passengers (p). Which inequality represents this rule?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "p ≤ 14"
+            },
+            {
+              "id": "opt-2",
+              "text": "p < 14",
+              "whyWrong": "p < 14 means strictly fewer than 14 passengers, which would wrongly exclude a full 14-passenger load."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "'At most 14' means 14 or fewer, which includes 14 itself. Therefore, we use the 'less than or equal to' symbol: p ≤ 14.",
+          "socraticHint": "Is a matatu allowed to carry exactly 14 passengers?",
+          "kenyanCulturalContext": "NTSA passenger capacity rules for 14-seater matatus in Nairobi.",
+          "independentCheck": "Test p = 14: 14 ≤ 14 is True (legal), whereas 14 < 14 is False. Correct option: opt-1 (p ≤ 14)."
+        },
+        {
+          "id": "g7-math-2-3-q02",
+          "subStrandId": "g7-math-2-3",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "On a number line, the inequality x > 5 is represented by an open (unshaded) circle at 5 with an arrow pointing to the right.",
+          "correctBoolean": true,
+          "explanation": "Because x > 5 is strictly greater than 5 (5 is not included), we place an open circle at 5 and shade/point the arrow to the right for values larger than 5.",
+          "socraticHint": "Does the symbol '>' include the boundary number 5, or exclude it?",
+          "kenyanCulturalContext": "Plotting minimum rainfall thresholds above 5 mm on a school weather station chart in Kericho.",
+          "independentCheck": "Strict '>' => open circle; 'greater than' => arrow to the right (6, 7, 8...). Statement is True."
+        },
+        {
+          "id": "g7-math-2-3-q03",
+          "subStrandId": "g7-math-2-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "isCloseOptionChallenge": true,
+          "prompt": "To enter a junior athletics race in Iten, a runner's age (a) must be at least 12 years. Which inequality correctly represents this?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "a > 12",
+              "whyWrong": "a > 12 excludes runners who are exactly 12 years old, whereas 'at least 12' includes 12."
+            },
+            {
+              "id": "opt-2",
+              "text": "a ≥ 12"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "'At least 12' means 12 or more, so 12 is included. The correct inequality is a ≥ 12.",
+          "socraticHint": "Can a learner who is exactly 12 years old join the race?",
+          "kenyanCulturalContext": "Junior athletics trials in Iten, Elgeyo-Marakwet County.",
+          "independentCheck": "Test a = 12: 12 ≥ 12 is True, while 12 > 12 is False. Correct option: opt-2 (a ≥ 12)."
+        },
+        {
+          "id": "g7-math-2-3-q04",
+          "subStrandId": "g7-math-2-3",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "Write the algebraic inequality for 'a number x is less than 9' using the < symbol.",
+          "fillBlankAnswers": [
+            "x < 9",
+            "x<9"
+          ],
+          "explanation": "The phrase 'is less than' translates to the symbol <, giving x < 9.",
+          "socraticHint": "Put the variable x on the left, followed by the less-than symbol and 9.",
+          "kenyanCulturalContext": "Checking luggage weight limits under 9 kg for a regional flight from Wilson Airport.",
+          "independentCheck": "Test x = 8: 8 < 9 is True; test x = 9: 9 < 9 is False. Matches 'less than 9'."
+        },
+        {
+          "id": "g7-math-2-3-q05",
+          "subStrandId": "g7-math-2-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "Solve the linear inequality: x + 4 < 11",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "x < 15",
+              "whyWrong": "You added 4 to 11 instead of subtracting 4 from both sides."
+            },
+            {
+              "id": "opt-2",
+              "text": "x < 7"
+            },
+            {
+              "id": "opt-3",
+              "text": "x > 7",
+              "whyWrong": "Subtracting 4 from both sides does not reverse the inequality sign."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Subtract 4 from both sides of x + 4 < 11 to get x < 7.",
+          "socraticHint": "Solve it just like x + 4 = 11 by subtracting 4 from both sides.",
+          "kenyanCulturalContext": "Ensuring total water jerricans loaded onto a handcart in Kisumu stay under 11.",
+          "independentCheck": "Test x = 6 (in x < 7): 6 + 4 = 10 < 11 (True). Test x = 7: 7 + 4 = 11, not < 11 (False). Correct option: opt-2 (x < 7)."
+        },
+        {
+          "id": "g7-math-2-3-q06",
+          "subStrandId": "g7-math-2-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Solve the inequality: 2x - 3 ≥ 9",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "x ≥ 3",
+              "whyWrong": "You subtracted 3 from 9 (getting 2x ≥ 6) instead of adding 3 to both sides."
+            },
+            {
+              "id": "opt-2",
+              "text": "x > 6",
+              "whyWrong": "You dropped the 'or equal to' bar, changing ≥ into >."
+            },
+            {
+              "id": "opt-3",
+              "text": "x ≥ 6"
+            },
+            {
+              "id": "opt-4",
+              "text": "x ≤ 6",
+              "whyWrong": "Dividing by a positive number (2) keeps the inequality sign pointing the same way."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Add 3 to both sides: 2x ≥ 12. Divide both sides by positive 2: x ≥ 6.",
+          "socraticHint": "First add 3 to both sides, then divide by 2 while keeping the ≥ sign unchanged.",
+          "kenyanCulturalContext": "Setting a minimum daily sales target for a youth kiosk in Nakuru.",
+          "independentCheck": "Test x = 6: 2(6) - 3 = 9 ≥ 9 (True). Test x = 5: 2(5) - 3 = 7 ≥ 9 (False). Correct option: opt-3 (x ≥ 6)."
+        },
+        {
+          "id": "g7-math-2-3-q07",
+          "subStrandId": "g7-math-2-3",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "Amina has Ksh 500 to spend at a bookshop in Kisii. She buys a mathematical set for Ksh 200 and wants to buy b exercise books at Ksh 60 each. Which inequality represents her budget?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "60b + 200 ≤ 500"
+            },
+            {
+              "id": "opt-2",
+              "text": "60b + 200 < 500",
+              "whyWrong": "Using '<' wrongly suggests Amina cannot spend the exact Ksh 500 she has."
+            },
+            {
+              "id": "opt-3",
+              "text": "60b + 200 ≥ 500",
+              "whyWrong": "'≥ 500' means spending Ksh 500 or more, which goes over her budget."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Her total spending is 60b + 200, and it must not exceed Ksh 500 (it can be equal to or less than 500), giving 60b + 200 ≤ 500.",
+          "socraticHint": "Can Amina spend all Ksh 500, or must her total be less than or equal to 500?",
+          "kenyanCulturalContext": "Back-to-school shopping for a mathematical set and exercise books in Kisii.",
+          "independentCheck": "If b = 5 books: 60(5) + 200 = 500 ≤ 500 (allowed). If b = 6: 560 > 500 (over budget). Correct option: opt-1 (60b + 200 ≤ 500)."
+        },
+        {
+          "id": "g7-math-2-3-q08",
+          "subStrandId": "g7-math-2-3",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "Find the largest whole number value of x that satisfies the inequality 3x + 2 < 20.",
+          "numericAnswer": {
+            "value": 5,
+            "tolerance": 0
+          },
+          "explanation": "Subtract 2 from both sides: 3x < 18. Divide by 3: x < 6. Since x must be strictly less than 6, the largest whole number is 5.",
+          "socraticHint": "Solve 3x + 2 < 20 first, then remember that '< 6' does NOT include 6 itself.",
+          "kenyanCulturalContext": "Determining the maximum whole number of crates that fit under a weight limit on a pickup truck in Thika.",
+          "independentCheck": "Test x = 5: 3(5) + 2 = 17 < 20 (True). Test x = 6: 3(6) + 2 = 20 < 20 (False). Largest whole number = 5."
+        },
+        {
+          "id": "g7-math-2-3-q09",
+          "subStrandId": "g7-math-2-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "In Nanyuki, the daytime temperature t (°C) was recorded as 'more than 10°C and at most 24°C'. Which compound inequality represents this?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "10 ≤ t ≤ 24",
+              "whyWrong": "'More than 10°C' is strictly greater than 10, so it must be 10 < t rather than 10 ≤ t."
+            },
+            {
+              "id": "opt-2",
+              "text": "10 < t < 24",
+              "whyWrong": "'At most 24°C' includes 24, so the right side must use ≤ 24."
+            },
+            {
+              "id": "opt-3",
+              "text": "10 ≤ t < 24",
+              "whyWrong": "You swapped the strict and inclusive signs on both endpoints."
+            },
+            {
+              "id": "opt-4",
+              "text": "10 < t ≤ 24"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "'More than 10' gives 10 < t (strict), and 'at most 24' gives t ≤ 24 (inclusive). Combining them gives 10 < t ≤ 24.",
+          "socraticHint": "Check each boundary separately: is 10 included? Is 24 included?",
+          "kenyanCulturalContext": "Recording daily temperatures near Mount Kenya in Nanyuki.",
+          "independentCheck": "t = 10 -> False (not > 10); t = 24 -> True (≤ 24); t = 18 -> True. Matches 10 < t ≤ 24. Correct option: opt-4."
+        },
+        {
+          "id": "g7-math-2-3-q10",
+          "subStrandId": "g7-math-2-3",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "The value x = 4 satisfies the inequality 3x - 5 > 7.",
+          "correctBoolean": false,
+          "explanation": "Substitute x = 4: 3(4) - 5 = 12 - 5 = 7. Since 7 is equal to 7 and NOT strictly greater than 7, 7 > 7 is False.",
+          "socraticHint": "Substitute x = 4 into 3x - 5 and ask whether the result is strictly greater than 7.",
+          "kenyanCulturalContext": "Testing whether a candidate's score strictly beats the cut-off mark in a school competition.",
+          "independentCheck": "3(4) - 5 = 7. Is 7 > 7? No -> False."
+        },
+        {
+          "id": "g7-math-2-3-q11",
+          "subStrandId": "g7-math-2-3",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "prompt": "Near a school zone in Mombasa, vehicles must drive at a speed s (km/h) satisfying s ≤ 50. How is this inequality shown on a number line?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Open circle at 50 with an arrow pointing left",
+              "whyWrong": "An open circle excludes 50, but s ≤ 50 allows driving at exactly 50 km/h."
+            },
+            {
+              "id": "opt-2",
+              "text": "Closed (shaded) circle at 50 with an arrow pointing left"
+            },
+            {
+              "id": "opt-3",
+              "text": "Closed (shaded) circle at 50 with an arrow pointing right",
+              "whyWrong": "An arrow pointing right shows speeds greater than 50 km/h (s ≥ 50), not less than or equal to 50."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Because ≤ includes 50, we draw a closed (shaded) circle at 50. Because speeds must be less than or equal to 50, the arrow points to the left.",
+          "socraticHint": "Does ≤ use a shaded or unshaded circle, and which direction on a number line shows smaller numbers?",
+          "kenyanCulturalContext": "Road safety speed limit of 50 km/h near Kenyan school zones.",
+          "independentCheck": "s ≤ 50 includes 50 (closed circle) and values < 50 like 40, 30 (left). Correct option: opt-2."
+        },
+        {
+          "id": "g7-math-2-3-q12",
+          "subStrandId": "g7-math-2-3",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Solve the linear inequality: 5x - 4 ≤ 2x + 11",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "x < 5",
+              "whyWrong": "You dropped the 'or equal to' bar from ≤ when writing your final answer."
+            },
+            {
+              "id": "opt-2",
+              "text": "x ≤ 5"
+            },
+            {
+              "id": "opt-3",
+              "text": "x ≥ 5",
+              "whyWrong": "You reversed the inequality sign even though you divided by a positive number (3)."
+            },
+            {
+              "id": "opt-4",
+              "text": "x ≤ 15",
+              "whyWrong": "You simplified to 3x ≤ 15 correctly, but forgot to divide 15 by 3."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Subtract 2x from both sides: 3x - 4 ≤ 11. Add 4 to both sides: 3x ≤ 15. Divide by positive 3: x ≤ 5.",
+          "socraticHint": "Bring the x-terms to the left side and constants to the right side, then divide by 3.",
+          "kenyanCulturalContext": "Comparing delivery costs between two courier services in Nairobi to keep expenses lower.",
+          "independentCheck": "Test x = 5: 5(5) - 4 = 21 and 2(5) + 11 = 21 (21 ≤ 21 True). Test x = 6: 26 ≤ 23 (False). Correct option: opt-2 (x ≤ 5)."
+        },
+        {
+          "id": "g7-math-2-3-q13",
+          "subStrandId": "g7-math-2-3",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "A potato farmer in Nyandarua packs bags whose weight w (in kg) must satisfy the compound inequality 15 < w ≤ 20. How many whole-number kilogram weights satisfy this inequality?",
+          "numericAnswer": {
+            "value": 5,
+            "tolerance": 0,
+            "unit": "weights"
+          },
+          "explanation": "Whole numbers strictly greater than 15 and less than or equal to 20 are 16, 17, 18, 19, and 20. Counting them gives 5 whole-number weights.",
+          "socraticHint": "List every whole number between 15 and 20, making sure to exclude 15 and include 20.",
+          "kenyanCulturalContext": "Grading and weighing potato bags for market in Nyandarua County.",
+          "independentCheck": "Valid integers: {16, 17, 18, 19, 20}. Count = 20 - 15 = 5."
+        },
+        {
+          "id": "g7-math-2-3-q14",
+          "subStrandId": "g7-math-2-3",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A Grade 7 environmental club in Garissa needs at least Ksh 1,200 to buy tree seedlings. They already have Ksh 300 and sell club badges at Ksh 50 each (50n + 300 ≥ 1200). What is the minimum number of badges n they must sell?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "18 badges"
+            },
+            {
+              "id": "opt-2",
+              "text": "19 badges",
+              "whyWrong": "You treated ≥ as strictly greater (>), excluding 18 even though 18 badges raises exactly Ksh 1,200."
+            },
+            {
+              "id": "opt-3",
+              "text": "30 badges",
+              "whyWrong": "You added 300 to 1,200 (getting 1,500 ÷ 50 = 30) instead of subtracting the Ksh 300 they already have."
+            },
+            {
+              "id": "opt-4",
+              "text": "24 badges",
+              "whyWrong": "You divided 1,200 by 50 without first subtracting the Ksh 300 already in the club fund."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Subtract 300 from both sides: 50n ≥ 900. Divide by 50: n ≥ 18. The minimum number of badges is 18.",
+          "socraticHint": "First find how much more money they need beyond Ksh 300, then divide by Ksh 50.",
+          "kenyanCulturalContext": "School environmental club fundraising for tree planting in Garissa County.",
+          "independentCheck": "Test n = 18: 50(18) + 300 = 900 + 300 = 1200 ≥ 1200 (True). Test n = 17: 50(17) + 300 = 1150 < 1200 (False). Correct option: opt-1 (18 badges)."
+        },
+        {
+          "id": "g7-math-2-3-q15",
+          "subStrandId": "g7-math-2-3",
+          "type": "FILL_BLANK",
+          "difficulty": "hard",
+          "prompt": "List all whole-number values of x that satisfy the compound inequality 3 < x ≤ 6, separated by commas (for example: 1, 2, 3).",
+          "fillBlankAnswers": [
+            "4, 5, 6",
+            "4,5,6",
+            "4 5 6"
+          ],
+          "explanation": "3 < x means x is strictly greater than 3 (starting at 4), and x ≤ 6 means x goes up to and includes 6. The whole numbers are 4, 5, 6.",
+          "socraticHint": "Start at the first whole number bigger than 3 and stop at 6 (inclusive).",
+          "kenyanCulturalContext": "Selecting group sizes for a Grade 7 science project in Eldoret where each group must have more than 3 and at most 6 learners.",
+          "independentCheck": "Check 3: 3 < 3 False; Check 4, 5, 6: all satisfy 3 < x ≤ 6; Check 7: 7 ≤ 6 False. Answer: 4, 5, 6."
+        }
+      ]
+    }
+  ]
+}
