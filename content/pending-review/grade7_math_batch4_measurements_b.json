@@ -1,0 +1,1127 @@
+{
+  "batchId": "grade7_math_batch4_measurements_b",
+  "gradeId": "grade-7",
+  "learningArea": "Mathematics",
+  "status": "PENDING_ADMIN_REVIEW",
+  "subStrands": [
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "3.0",
+      "strandTitle": "Measurements",
+      "subStrandCode": "3.5",
+      "subStrandTitle": "Time, Distance, and Speed",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Connecting Time, Distance, and Speed",
+        "conceptIntro": "Time is measured in seconds (s), minutes (min), and hours (h), and can be written in 12-hour (a.m./p.m.) or 24-hour clock notation. Distance is commonly measured in metres (m) or kilometres (km), where 1 km = 1,000 m. Speed measures how fast an object covers distance: Speed = Distance ÷ Time. Rearranging gives Distance = Speed × Time and Time = Distance ÷ Speed. To convert km/h to m/s, multiply by 5/18 (or divide by 3.6); to convert m/s to km/h, multiply by 18/5 (or multiply by 3.6). For multi-stage journeys, Average Speed = Total Distance ÷ Total Time (including any stops).",
+        "workedExample": "A bus travels 180 km from Nairobi to Nanyuki in 2.5 hours. Find its speed in km/h and m/s.\nStep 1: Speed = Distance ÷ Time = 180 km ÷ 2.5 h = 72 km/h.\nStep 2: Convert to m/s: 72 × (5/18) = 4 × 5 = 20 m/s.\nCheck: 20 m/s × 3,600 s = 72,000 m = 72 km/h; 72 km/h × 2.5 h = 180 km.",
+        "kenyanContextNote": "From Madaraka Express SGR timetables in 24-hour notation to Eldoret and Iten athletics track splits in m/s and matatu travel times along Kenyan highways, mastering time, distance, and speed helps learners plan journeys accurately and read transport schedules."
+      },
+      "questions": [
+        {
+          "id": "g7-math-3-5-q01",
+          "subStrandId": "g7-math-3-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A school bus trip from Thika to Nairobi takes 2.5 hours. How many minutes is 2.5 hours?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "150 minutes"
+            },
+            {
+              "id": "opt-2",
+              "text": "250 minutes",
+              "whyWrong": "There are 60 minutes in an hour, not 100 minutes. Multiplying 2.5 by 100 wrongly treats time as base 10."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Since 1 hour = 60 minutes, multiply 2.5 by 60: 2 hours = 120 minutes and 0.5 hours = 30 minutes, giving 120 + 30 = 150 minutes.",
+          "socraticHint": "How many minutes are in 1 whole hour, and how many minutes are in half an hour (0.5 h)?",
+          "kenyanCulturalContext": "Students commuting or going on academic trips between Thika and Nairobi often convert journey durations between hours and minutes.",
+          "independentCheck": "2.5 × 60 = (5/2) × 60 = 5 × 30 = 150 minutes. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-3-5-q02",
+          "subStrandId": "g7-math-3-5",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "True or False: In 24-hour clock notation, 3:45 p.m. is written as 1545 h.",
+          "correctBoolean": true,
+          "explanation": "For afternoon (p.m.) times from 1:00 p.m. to 11:59 p.m., add 12 to the hour: 3 + 12 = 15, keeping the minutes as 45, which gives 1545 h.",
+          "socraticHint": "How many hours do we add to an afternoon (p.m.) time to convert it into 24-hour clock format?",
+          "kenyanCulturalContext": "Kenya Railways SGR tickets and Kenya Airways boarding passes display departure times using the 24-hour clock.",
+          "independentCheck": "3:45 p.m. -> (3 + 12):45 = 15:45 = 1545 h. Statement is TRUE."
+        },
+        {
+          "id": "g7-math-3-5-q03",
+          "subStrandId": "g7-math-3-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A matatu leaves Kisumu at 08:20 and arrives in Kakamega at 09:50. How long did the journey take?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "1 hour 20 minutes",
+              "whyWrong": "Subtracting the minutes gives 50 − 20 = 30 minutes, not 20 minutes."
+            },
+            {
+              "id": "opt-2",
+              "text": "1 hour 30 minutes"
+            },
+            {
+              "id": "opt-3",
+              "text": "1 hour 50 minutes",
+              "whyWrong": "This keeps the arrival minutes (50) without subtracting the departure minutes (20)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Subtract the start time from the arrival time: 09:50 − 08:20 = (9 − 8) hours and (50 − 20) minutes = 1 hour 30 minutes.",
+          "socraticHint": "Subtract the hours (9 − 8) and then subtract the minutes (50 − 20).",
+          "kenyanCulturalContext": "Public service matatus regularly ply the Kisumu–Kakamega highway across Western Kenya.",
+          "independentCheck": "08:20 + 1 h = 09:20; 09:20 + 30 min = 09:50. Duration = 1 h 30 min. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-5-q04",
+          "subStrandId": "g7-math-3-5",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "Complete the formula: Speed = Distance divided by ____.",
+          "fillBlankAnswers": [
+            "time",
+            "Time"
+          ],
+          "explanation": "Speed is the rate at which distance is covered per unit of time, so Speed = Distance ÷ Time.",
+          "socraticHint": "If speed is measured in kilometres per hour (km/h), what quantity is measured in hours?",
+          "kenyanCulturalContext": "Road speed limit signs in Kenya (such as 80 km/h for PSVs) show distance per unit of time.",
+          "independentCheck": "Standard kinematics identity: S = D / T, so denominator is Time. Confirmed."
+        },
+        {
+          "id": "g7-math-3-5-q05",
+          "subStrandId": "g7-math-3-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A Grade 7 learner walks 3,500 metres from home to school in Meru. What is this distance in kilometres?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "35 km",
+              "whyWrong": "You divided by 100 instead of 1,000. Remember 1 km = 1,000 m."
+            },
+            {
+              "id": "opt-2",
+              "text": "3.5 km"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Since 1 km = 1,000 m, divide 3,500 by 1,000: 3,500 ÷ 1,000 = 3.5 km.",
+          "socraticHint": "How many metres make 1 kilometre? Divide 3,500 by that number.",
+          "kenyanCulturalContext": "Many rural learners in Meru County walk several kilometres to and from school daily.",
+          "independentCheck": "3,500 m ÷ 1,000 m/km = 3.5 km. Check: 3.5 × 1,000 = 3,500 m. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-5-q06",
+          "subStrandId": "g7-math-3-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A Madaraka Express SGR passenger train covers 240 km in 3 hours. What is its average speed?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "720 km/h",
+              "whyWrong": "This multiplies distance by time (240 × 3 = 720) instead of dividing distance by time."
+            },
+            {
+              "id": "opt-2",
+              "text": "237 km/h",
+              "whyWrong": "This subtracts time from distance (240 − 3 = 237), which is not valid because they have different units."
+            },
+            {
+              "id": "opt-3",
+              "text": "80 km/h"
+            },
+            {
+              "id": "opt-4",
+              "text": "60 km/h",
+              "whyWrong": "This divides 240 by 4 instead of 3 hours."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Use Speed = Distance ÷ Time = 240 km ÷ 3 h = 80 km/h.",
+          "socraticHint": "To find kilometres per 1 hour, should you multiply or divide 240 km by 3 hours?",
+          "kenyanCulturalContext": "The Madaraka Express Standard Gauge Railway connects Nairobi and Mombasa via Voi and Mtito Andei.",
+          "independentCheck": "Speed = 240 ÷ 3 = 80 km/h. Reverse check: 80 × 3 = 240 km. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-3-5-q07",
+          "subStrandId": "g7-math-3-5",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "A cyclist training near Eldoret rides at a steady speed of 18 km/h for 2.5 hours. What distance in kilometres does the cyclist cover?",
+          "numericAnswer": {
+            "value": 45,
+            "tolerance": 0,
+            "unit": "km"
+          },
+          "explanation": "Distance = Speed × Time = 18 km/h × 2.5 h = 36 + 9 = 45 km.",
+          "socraticHint": "In 1 hour the cyclist covers 18 km. How far in 2 hours, plus another half hour?",
+          "kenyanCulturalContext": "Eldoret's high-altitude roads are popular with Kenyan endurance cyclists and runners.",
+          "independentCheck": "18 × 2.5 = 18 × (5/2) = 9 × 5 = 45 km. Reverse check: 45 ÷ 18 = 2.5 h. Confirmed 45."
+        },
+        {
+          "id": "g7-math-3-5-q08",
+          "subStrandId": "g7-math-3-5",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A flight from Jomo Kenyatta International Airport (JKIA) in Nairobi departs at 22:30 after a 15-minute delay. What was its original scheduled departure time in 12-hour clock format?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "10:15 p.m."
+            },
+            {
+              "id": "opt-2",
+              "text": "10:45 p.m.",
+              "whyWrong": "You added 15 minutes instead of subtracting. Because the flight was delayed, the original scheduled time was 15 minutes earlier."
+            },
+            {
+              "id": "opt-3",
+              "text": "12:15 p.m.",
+              "whyWrong": "To convert 22:15 to 12-hour time, subtract 12 from 22 (getting 10), not 10 from 22."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Subtract the 15-minute delay from 22:30 to get 22:15. Converting 22:15 to 12-hour format: 22 − 12 = 10, so it is 10:15 p.m.",
+          "socraticHint": "First find the earlier time before the 15-minute delay, then subtract 12 from the hour to convert to p.m.",
+          "kenyanCulturalContext": "JKIA in Nairobi is East Africa's busiest international aviation hub, operating flights around the clock.",
+          "independentCheck": "22:30 − 00:15 = 22:15. 22 − 12 = 10 -> 10:15 p.m. Check: 10:15 p.m. + 15 min = 10:30 p.m. = 22:30. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-3-5-q09",
+          "subStrandId": "g7-math-3-5",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "True or False: A speed of 36 km/h is equal to 36 m/s.",
+          "correctBoolean": false,
+          "explanation": "To convert km/h to m/s, multiply by 5/18 (or divide by 3.6). Thus 36 km/h = 36 × 5/18 = 10 m/s, not 36 m/s.",
+          "socraticHint": "There are 1,000 metres in a kilometre and 3,600 seconds in an hour. Does 36 × 1,000 ÷ 3,600 equal 36?",
+          "kenyanCulturalContext": "Understanding km/h vs m/s helps Kenyan students compare vehicle speeds on roads with athlete sprint speeds.",
+          "independentCheck": "36 km/h = 36,000 m / 3,600 s = 10 m/s ≠ 36 m/s. Statement is FALSE."
+        },
+        {
+          "id": "g7-math-3-5-q10",
+          "subStrandId": "g7-math-3-5",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A lorry travels along the Mombasa–Nairobi highway at 72 km/h. What is this speed in metres per second (m/s)?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "7.2 m/s",
+              "whyWrong": "You divided by 10 instead of 3.6. Since 1 km/h = 1,000/3,600 = 5/18 m/s, divide by 3.6."
+            },
+            {
+              "id": "opt-2",
+              "text": "20 m/s"
+            },
+            {
+              "id": "opt-3",
+              "text": "259.2 m/s",
+              "whyWrong": "You multiplied by 3.6 instead of dividing by 3.6. Multiply by 3.6 only when converting from m/s to km/h."
+            },
+            {
+              "id": "opt-4",
+              "text": "12 m/s",
+              "whyWrong": "You divided 72 by 6 instead of 3.6 (or multiplied by 5/30 instead of 5/18)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Multiply 72 km/h by 5/18: 72 ÷ 18 = 4, and 4 × 5 = 20 m/s.",
+          "socraticHint": "Convert 72 km to metres (72,000 m) and 1 hour to seconds (3,600 s), then divide.",
+          "kenyanCulturalContext": "Cargo trucks transporting goods from the Port of Mombasa follow regulated highway speed limits.",
+          "independentCheck": "72,000 m ÷ 3,600 s = 720 ÷ 36 = 20 m/s. Reverse check: 20 × 3.6 = 72 km/h. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-5-q11",
+          "subStrandId": "g7-math-3-5",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "A bus travels 160 km from Nairobi to Nakuru at an average speed of 80 km/h. How many hours does the journey take?",
+          "numericAnswer": {
+            "value": 2,
+            "tolerance": 0,
+            "unit": "hours"
+          },
+          "explanation": "Time = Distance ÷ Speed = 160 km ÷ 80 km/h = 2 hours.",
+          "socraticHint": "Use the formula Time = Distance ÷ Speed.",
+          "kenyanCulturalContext": "The Nairobi–Nakuru highway is a major Rift Valley transport corridor connecting Central and Western Kenya.",
+          "independentCheck": "160 ÷ 80 = 2 hours. Reverse check: 80 km/h × 2 h = 160 km. Confirmed 2."
+        },
+        {
+          "id": "g7-math-3-5-q12",
+          "subStrandId": "g7-math-3-5",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A fresh-produce delivery van leaves Thika at 09:40 travelling at 60 km/h to a market 150 km away. At what time (24-hour clock) will it arrive?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "11:70 h",
+              "whyWrong": "Minutes cannot be 70. Regroup 70 minutes into 1 hour and 10 minutes, adding 1 hour to 11."
+            },
+            {
+              "id": "opt-2",
+              "text": "12:30 h",
+              "whyWrong": "You treated 2.5 hours as 2 hours 50 minutes instead of 2 hours 30 minutes (0.5 × 60 = 30 min)."
+            },
+            {
+              "id": "opt-3",
+              "text": "11:10 h",
+              "whyWrong": "You subtracted 60 from 70 minutes to get 10 minutes, but forgot to carry the extra 1 hour to 11."
+            },
+            {
+              "id": "opt-4",
+              "text": "12:10 h"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Time = 150 ÷ 60 = 2.5 hours = 2 hours 30 minutes. Adding 2 h 30 min to 09:40 gives 11:70, which regroups to 12:10 h.",
+          "socraticHint": "First find the travel time in hours and minutes (remember 0.5 h = 30 min), then add it to 09:40 and regroup any minutes above 60.",
+          "kenyanCulturalContext": "Horticultural vans from Thika and Murang'a deliver pineapples and vegetables on tight market schedules.",
+          "independentCheck": "T = 150/60 = 2.5 h = 2 h 30 min. 09:40 + 2 h = 11:40; 11:40 + 20 min = 12:00; + 10 min = 12:10 h. Confirmed opt-4."
+        },
+        {
+          "id": "g7-math-3-5-q13",
+          "subStrandId": "g7-math-3-5",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "A young athlete in Iten runs 400 metres around a track in 80 seconds. What is the athlete's speed in km/h?",
+          "numericAnswer": {
+            "value": 18,
+            "tolerance": 0,
+            "unit": "km/h"
+          },
+          "explanation": "First find speed in m/s: 400 m ÷ 80 s = 5 m/s. Then convert to km/h by multiplying by 18/5: 5 × (18/5) = 18 km/h.",
+          "socraticHint": "Calculate the speed in m/s first, then multiply by 18/5 (or 3.6) to convert to km/h.",
+          "kenyanCulturalContext": "Iten in Elgeyo-Marakwet County is globally known as the 'Home of Champions' for Kenyan distance runners.",
+          "independentCheck": "400 / 80 = 5 m/s. 5 × 3.6 = 18 km/h. Reverse check: 18 km/h = 18,000 m / 3,600 s = 5 m/s; 5 × 80 = 400 m. Confirmed 18."
+        },
+        {
+          "id": "g7-math-3-5-q14",
+          "subStrandId": "g7-math-3-5",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A family car drives 120 km from Nyeri to Nanyuki in 2 hours, stops for lunch for 1 hour, and then drives another 120 km in 3 hours. What is the car's average speed for the entire journey including the lunch stop?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "48 km/h",
+              "whyWrong": "You divided 240 km by 5 hours, forgetting to include the 1-hour lunch stop in the total time."
+            },
+            {
+              "id": "opt-2",
+              "text": "40 km/h"
+            },
+            {
+              "id": "opt-3",
+              "text": "50 km/h",
+              "whyWrong": "You took the simple mean of the two driving speeds (60 + 40) ÷ 2 = 50 km/h. Average speed is always Total Distance ÷ Total Time."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Total distance = 120 + 120 = 240 km. Total time including the stop = 2 + 1 + 3 = 6 hours. Average speed = 240 ÷ 6 = 40 km/h.",
+          "socraticHint": "Add both distances to get Total Distance, and add all three time intervals (including the rest stop) to get Total Time.",
+          "kenyanCulturalContext": "Families travelling through Nyeri and Nanyuki along the foothills of Mount Kenya often stop for lunch before continuing north.",
+          "independentCheck": "Total D = 120 + 120 = 240 km. Total T = 2 + 1 + 3 = 6 h. Avg speed = 240 / 6 = 40 km/h. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-5-q15",
+          "subStrandId": "g7-math-3-5",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "Two matatus leave Machakos and Nairobi (66 km apart) at 07:00 heading directly toward each other. The Machakos matatu travels at 50 km/h and the Nairobi matatu travels at 60 km/h. How many minutes after 07:00 do they meet?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "60 minutes",
+              "whyWrong": "You got 0.6 hours and mistook it for 60 minutes. Multiply 0.6 by 60 to convert hours to minutes."
+            },
+            {
+              "id": "opt-2",
+              "text": "72 minutes",
+              "whyWrong": "You used the average speed (55 km/h) instead of the combined closing speed (50 + 60 = 110 km/h)."
+            },
+            {
+              "id": "opt-3",
+              "text": "36 minutes"
+            },
+            {
+              "id": "opt-4",
+              "text": "66 minutes",
+              "whyWrong": "You divided 66 km by only one matatu's speed (60 km/h) instead of their combined speed."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Because the matatus move toward each other, their combined speed is 50 + 60 = 110 km/h. Time to meet = 66 ÷ 110 = 0.6 hours. In minutes: 0.6 × 60 = 36 minutes.",
+          "socraticHint": "When two vehicles travel toward each other, add their speeds to find how fast the gap between them shrinks.",
+          "kenyanCulturalContext": "Commuter matatus operate frequent morning services between Machakos Town and Nairobi CBD.",
+          "independentCheck": "Combined speed = 50 + 60 = 110 km/h. Time = 66/110 = 3/5 h = (3/5) × 60 = 36 min. Check distances in 0.6 h: 50×0.6 = 30 km, 60×0.6 = 36 km; 30 + 36 = 66 km. Confirmed opt-3."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "3.0",
+      "strandTitle": "Measurements",
+      "subStrandCode": "3.6",
+      "subStrandTitle": "Temperature",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Measuring and Converting Temperature (°C and K)",
+        "conceptIntro": "Temperature measures how hot or cold an object or environment is, using a thermometer. In everyday life we use degrees Celsius (°C), where water freezes at 0°C and boils at 100°C at sea level. The SI unit of temperature is the Kelvin (K). Because one degree Celsius has the same size as one Kelvin, we convert between them using 273: K = °C + 273, and °C = K − 273. Notice that temperature differences are the same in both scales, and negative temperatures (such as −5°C) are colder than 0°C.",
+        "workedExample": "The midday temperature in Kisumu is 32°C. Convert this to Kelvin, then find the temperature if it drops by 7°C in the evening.\nStep 1: K = 32 + 273 = 305 K.\nStep 2: Evening temperature = 32°C − 7°C = 25°C (or 305 K − 7 K = 298 K).\nCheck: 298 − 273 = 25°C.",
+        "kenyanContextNote": "Kenya experiences wide temperature variations: from hot coastal Mombasa and Garissa (above 30°C) to chilly Nyahururu and sub-zero temperatures near the peaks of Mount Kenya, as well as strict cold-chain storage for vaccines and Naivasha cut flowers."
+      },
+      "questions": [
+        {
+          "id": "g7-math-3-6-q01",
+          "subStrandId": "g7-math-3-6",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "What is the SI (International System) unit of temperature?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Kelvin (K)"
+            },
+            {
+              "id": "opt-2",
+              "text": "Degrees Celsius (°C)",
+              "whyWrong": "Degrees Celsius is commonly used in daily weather reports, but the official SI unit of temperature is the Kelvin (K)."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "The SI unit of temperature is the Kelvin (K), while degrees Celsius (°C) is a widely used derived everyday scale.",
+          "socraticHint": "Which temperature scale starts at absolute zero and does not use a degree (°) symbol?",
+          "kenyanCulturalContext": "The Kenya Meteorological Department reports daily weather in °C, while Kenyan science laboratories also teach the SI unit Kelvin.",
+          "independentCheck": "SI base unit of thermodynamic temperature is Kelvin (K). Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-3-6-q02",
+          "subStrandId": "g7-math-3-6",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "True or False: At sea level (such as in Mombasa), pure water freezes at 0°C and boils at 100°C.",
+          "correctBoolean": true,
+          "explanation": "The Celsius scale is defined at standard sea-level pressure so that pure water freezes at 0°C and boils at 100°C.",
+          "socraticHint": "Think of the two fixed reference points on a standard Celsius thermometer.",
+          "kenyanCulturalContext": "Mombasa lies at sea level along the Indian Ocean, making it a classic textbook example of standard sea-level boiling point (100°C).",
+          "independentCheck": "Freezing point of pure water at 1 atm = 0°C; boiling point = 100°C. Statement is TRUE."
+        },
+        {
+          "id": "g7-math-3-6-q03",
+          "subStrandId": "g7-math-3-6",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A clinical thermometer at a Kenyan dispensary measures a healthy learner's normal body temperature. Which reading is closest to normal human body temperature?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "27°C",
+              "whyWrong": "27°C is a warm room temperature, far too low for normal human body temperature."
+            },
+            {
+              "id": "opt-2",
+              "text": "37°C"
+            },
+            {
+              "id": "opt-3",
+              "text": "47°C",
+              "whyWrong": "47°C is dangerously above human survival limits."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Normal human body temperature is approximately 37°C (about 310 K).",
+          "socraticHint": "Normal body temperature is a little under 40°C—readings above 38°C usually indicate a fever.",
+          "kenyanCulturalContext": "Health workers at county dispensaries check body temperature around 37°C to screen for malaria and other fevers.",
+          "independentCheck": "Standard normal human body temperature = 37°C. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-6-q04",
+          "subStrandId": "g7-math-3-6",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "The instrument used to measure temperature is called a ____.",
+          "fillBlankAnswers": [
+            "thermometer",
+            "Thermometer"
+          ],
+          "explanation": "A thermometer measures temperature in degrees Celsius or Kelvin.",
+          "socraticHint": "This word starts with 'thermo-' (meaning heat) and ends with '-meter' (meaning measure).",
+          "kenyanCulturalContext": "Schools and clinics across Kenya use digital and alcohol thermometers for science practicals and health checks.",
+          "independentCheck": "Instrument for measuring temperature = thermometer. Confirmed."
+        },
+        {
+          "id": "g7-math-3-6-q05",
+          "subStrandId": "g7-math-3-6",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "On a chilly morning in Nyahururu, the temperature is 8°C. By noon it rises by 14°C. What is the temperature at noon?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "6°C",
+              "whyWrong": "You subtracted 8 from 14 instead of adding. A rise in temperature means the temperature increases."
+            },
+            {
+              "id": "opt-2",
+              "text": "22°C"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "A rise of 14°C means we add 14 to 8: 8°C + 14°C = 22°C.",
+          "socraticHint": "Does a 'rise' in temperature mean you add or subtract?",
+          "kenyanCulturalContext": "Nyahururu in Laikipia County is one of Kenya's coldest highland towns in the early morning, warming up pleasantly by midday.",
+          "independentCheck": "8 + 14 = 22°C. Reverse check: 22 − 14 = 8°C. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-6-q06",
+          "subStrandId": "g7-math-3-6",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "The afternoon temperature in Garissa is 37°C. Convert this temperature to Kelvin (use K = °C + 273).",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "236 K",
+              "whyWrong": "You subtracted 37 from 273 instead of adding. To convert °C to K, always add 273."
+            },
+            {
+              "id": "opt-2",
+              "text": "310 K"
+            },
+            {
+              "id": "opt-3",
+              "text": "300 K",
+              "whyWrong": "Check your addition carefully: 273 + 37 has a carry from 3 + 7 = 10, giving 310, not 300."
+            },
+            {
+              "id": "opt-4",
+              "text": "273 K",
+              "whyWrong": "273 K is equal to 0°C; you forgot to add the 37°C."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Using K = °C + 273: 37 + 273 = 310 K.",
+          "socraticHint": "Add 273 + 37 carefully: 273 + 7 = 280, then add 30.",
+          "kenyanCulturalContext": "Garissa in North Eastern Kenya frequently records warm daytime temperatures in the mid-to-high 30s °C.",
+          "independentCheck": "273 + 37 = 273 + 7 + 30 = 280 + 30 = 310 K. Reverse check: 310 − 273 = 37°C. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-6-q07",
+          "subStrandId": "g7-math-3-6",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "A weather station in Nairobi records a temperature of 298 K. Convert this temperature to degrees Celsius (°C) using °C = K − 273.",
+          "numericAnswer": {
+            "value": 25,
+            "tolerance": 0,
+            "unit": "°C"
+          },
+          "explanation": "Subtract 273 from 298: 298 − 273 = 25°C.",
+          "socraticHint": "To go from Kelvin back to Celsius, subtract 273.",
+          "kenyanCulturalContext": "Dagoretti Corner in Nairobi hosts the headquarters of the Kenya Meteorological Department.",
+          "independentCheck": "298 − 273 = 25°C. Reverse check: 25 + 273 = 298 K. Confirmed 25."
+        },
+        {
+          "id": "g7-math-3-6-q08",
+          "subStrandId": "g7-math-3-6",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A cold room at a Naivasha flower farm is kept at 4°C. During a brief power outage the temperature rises by 9°C, and after the backup generator starts it drops by 11°C. What is the final temperature?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "24°C",
+              "whyWrong": "You added all three numbers (4 + 9 + 11 = 24). A drop of 11°C must be subtracted, not added."
+            },
+            {
+              "id": "opt-2",
+              "text": "6°C",
+              "whyWrong": "You found 11 − 9 = 2 and added it to 4, forgetting that the net change is a drop of 2°C (4 − 2 = 2°C)."
+            },
+            {
+              "id": "opt-3",
+              "text": "2°C"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Start at 4°C. After rising by 9°C: 4 + 9 = 13°C. After dropping by 11°C: 13 − 11 = 2°C.",
+          "socraticHint": "Track the temperature step by step: add 9 first, then subtract 11 from your result.",
+          "kenyanCulturalContext": "Naivasha flower farms rely on cold rooms (2°C–4°C) to keep roses fresh before airfreight export through JKIA.",
+          "independentCheck": "4 + 9 = 13; 13 − 11 = 2°C. Net change = +9 − 11 = −2; 4 − 2 = 2°C. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-3-6-q09",
+          "subStrandId": "g7-math-3-6",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "True or False: A temperature of −5°C is warmer than a temperature of −2°C.",
+          "correctBoolean": false,
+          "explanation": "On a thermometer or number line, −2°C is higher (closer to 0°C) than −5°C. Therefore −2°C is warmer, and −5°C is colder.",
+          "socraticHint": "Which number is higher on a vertical thermometer scale: −2 or −5?",
+          "kenyanCulturalContext": "Comparing negative temperatures is essential when reading freezing alpine conditions on Mount Kenya or inside deep freezers.",
+          "independentCheck": "−5 < −2, so −5°C is colder than −2°C. Statement is FALSE."
+        },
+        {
+          "id": "g7-math-3-6-q10",
+          "subStrandId": "g7-math-3-6",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "At midnight, the temperature at Point Lenana on Mount Kenya is −6°C. What is this temperature in Kelvin (using K = °C + 273)?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "267 K"
+            },
+            {
+              "id": "opt-2",
+              "text": "279 K",
+              "whyWrong": "You ignored the minus sign and computed 273 + 6 = 279 K. Because −6°C is below 0°C, the Kelvin value must be less than 273 K."
+            },
+            {
+              "id": "opt-3",
+              "text": "−267 K",
+              "whyWrong": "Kelvin temperatures cannot be negative here: −6 + 273 is positive 267 K."
+            },
+            {
+              "id": "opt-4",
+              "text": "−279 K",
+              "whyWrong": "You treated 273 as negative (−6 − 273 = −279). Always add +273 when converting to Kelvin."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Substitute −6 into K = °C + 273: K = −6 + 273 = 273 − 6 = 267 K.",
+          "socraticHint": "Since 0°C equals 273 K, should −6°C be 6 units below 273 K or 6 units above 273 K?",
+          "kenyanCulturalContext": "Point Lenana (4,985 m) on Mount Kenya frequently drops below 0°C at night, freezing streams and dew.",
+          "independentCheck": "−6 + 273 = 267 K. Reverse check: 267 − 273 = −6°C. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-3-6-q11",
+          "subStrandId": "g7-math-3-6",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "At dawn in Limuru, the temperature was 9°C. By 2:00 p.m., it had reached 23°C. By how many degrees Celsius did the temperature rise?",
+          "numericAnswer": {
+            "value": 14,
+            "tolerance": 0,
+            "unit": "°C"
+          },
+          "explanation": "Temperature rise = Final temperature − Initial temperature = 23°C − 9°C = 14°C.",
+          "socraticHint": "Subtract the dawn temperature from the afternoon temperature.",
+          "kenyanCulturalContext": "Limuru's high-altitude tea-growing hills experience cool misty dawns followed by sunny afternoons.",
+          "independentCheck": "23 − 9 = 14°C. Reverse check: 9 + 14 = 23°C. Confirmed 14."
+        },
+        {
+          "id": "g7-math-3-6-q12",
+          "subStrandId": "g7-math-3-6",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A deep freezer storing tilapia in Kisumu is at −14°C. When opened for loading, its temperature rises by 9°C. Later, the compressor cools it down by 7°C. What is the new temperature of the freezer?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "−16°C",
+              "whyWrong": "You subtracted 9 and added 7 (−14 − 9 + 7 = −16), reversing the directions of rise and cooling."
+            },
+            {
+              "id": "opt-2",
+              "text": "−30°C",
+              "whyWrong": "You subtracted both 9 and 7 from −14 (−14 − 9 − 7 = −30), forgetting that a rise moves upward toward 0°C."
+            },
+            {
+              "id": "opt-3",
+              "text": "2°C",
+              "whyWrong": "You ignored the negative sign on −14°C and computed 9 + 7 − 14 = 2°C."
+            },
+            {
+              "id": "opt-4",
+              "text": "−12°C"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Start at −14°C. Rising by 9°C gives −14 + 9 = −5°C. Cooling by 7°C gives −5 − 7 = −12°C.",
+          "socraticHint": "Picture a thermometer starting at −14. Moving UP 9 brings you to −5; now move DOWN 7 from −5.",
+          "kenyanCulturalContext": "Lake Victoria fish traders in Kisumu use deep freezers to preserve tilapia and Nile perch for transport.",
+          "independentCheck": "−14 + 9 − 7 = −5 − 7 = −12°C. Alternatively, net change = +9 − 7 = +2; −14 + 2 = −12°C. Confirmed opt-4."
+        },
+        {
+          "id": "g7-math-3-6-q13",
+          "subStrandId": "g7-math-3-6",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "A vaccine refrigerator at a county hospital in Nakuru is kept at 277 K. If the clinic room outside is at 24°C, how many degrees Celsius warmer is the room than the inside of the refrigerator?",
+          "numericAnswer": {
+            "value": 20,
+            "tolerance": 0,
+            "unit": "°C"
+          },
+          "explanation": "First convert 277 K to Celsius: 277 − 273 = 4°C. Then find the difference: 24°C − 4°C = 20°C.",
+          "socraticHint": "Convert both temperatures to the same unit (°C) before subtracting.",
+          "kenyanCulturalContext": "Kenyan health clinics maintain strict 2°C–8°C vaccine cold chains to keep immunisation doses effective.",
+          "independentCheck": "277 K − 273 = 4°C. 24°C − 4°C = 20°C. In Kelvin: room = 24 + 273 = 297 K; 297 − 277 = 20 K (= 20°C difference). Confirmed 20."
+        },
+        {
+          "id": "g7-math-3-6-q14",
+          "subStrandId": "g7-math-3-6",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "At 6:00 a.m. in Eldoret, the temperature is 11°C. It rises steadily at 2°C per hour until 1:00 p.m. What is the temperature at 1:00 p.m. in Kelvin?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "25 K",
+              "whyWrong": "25°C is the Celsius temperature at 1:00 p.m., but the question asks for Kelvin—remember to add 273."
+            },
+            {
+              "id": "opt-2",
+              "text": "298 K"
+            },
+            {
+              "id": "opt-3",
+              "text": "296 K",
+              "whyWrong": "You counted 6 hours instead of 7 hours from 6:00 a.m. to 1:00 p.m. (getting 23°C = 296 K)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "From 6:00 a.m. to 1:00 p.m. is 7 hours (6 to 12 is 6 hours, plus 1 hour to 1:00 p.m.). Temperature rise = 7 × 2 = 14°C. Temp at 1:00 p.m. = 11 + 14 = 25°C. In Kelvin: 25 + 273 = 298 K.",
+          "socraticHint": "Count carefully how many hours pass from 6:00 a.m. to 1:00 p.m., find the °C temperature, then convert to Kelvin.",
+          "kenyanCulturalContext": "Uasin Gishu farmers around Eldoret monitor daytime warming to plan maize drying and harvesting.",
+          "independentCheck": "Hours = 13 − 6 = 7 h. Rise = 7 × 2 = 14°C. T(°C) = 11 + 14 = 25°C. T(K) = 25 + 273 = 298 K. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-6-q15",
+          "subStrandId": "g7-math-3-6",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "The temperature at Naro Moru (base of Mount Kenya) is 19°C, while higher up at Mackinder's Camp it is −5°C. What is the difference in temperature between Naro Moru and Mackinder's Camp?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "14°C",
+              "whyWrong": "You computed 19 − 5 = 14, ignoring that −5°C is 5 degrees below zero, not 5 degrees above zero."
+            },
+            {
+              "id": "opt-2",
+              "text": "−14°C",
+              "whyWrong": "A temperature difference is positive here, and the gap from −5°C up to +19°C crosses zero, so add 5 and 19."
+            },
+            {
+              "id": "opt-3",
+              "text": "24°C"
+            },
+            {
+              "id": "opt-4",
+              "text": "297°C",
+              "whyWrong": "You added 273 to the temperature difference (24 + 273 = 297). Only absolute temperatures add 273—a difference of 24°C is also 24 K."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Difference = 19°C − (−5°C) = 19 + 5 = 24°C. From −5°C to 0°C is 5°C, and from 0°C to 19°C is 19°C, making 24°C in total.",
+          "socraticHint": "How many degrees is it from −5°C up to 0°C, and then from 0°C up to 19°C?",
+          "kenyanCulturalContext": "Hikers climbing Mount Kenya via the Naro Moru route experience a sharp temperature drop between the base town and high alpine camps.",
+          "independentCheck": "19 − (−5) = 19 + 5 = 24°C. Check in Kelvin: (19+273) − (−5+273) = 292 − 268 = 24 K. Confirmed opt-3."
+        }
+      ]
+    },
+    {
+      "gradeId": "grade-7",
+      "learningArea": "Mathematics",
+      "strandCode": "3.0",
+      "strandTitle": "Measurements",
+      "subStrandCode": "3.7",
+      "subStrandTitle": "Money",
+      "status": "PENDING_ADMIN_REVIEW",
+      "kicdCitation": "KICD Grade 7 Mathematics Curriculum Design (2024), ISBN 978-9914-43-932-8",
+      "lesson": {
+        "title": "Profit, Loss, Discount, Commission, Bills, and Mobile Money",
+        "conceptIntro": "In business transactions using Kenyan Shillings (Ksh), Profit occurs when Selling Price (SP) > Buying Price (BP): Profit = SP − BP, and % Profit = (Profit ÷ BP) × 100%. Loss occurs when BP > SP: Loss = BP − SP, and % Loss = (Loss ÷ BP) × 100%. Always calculate % profit or % loss on the Buying Price. Discount = Marked Price − Selling Price, and % Discount = (Discount ÷ Marked Price) × 100%. Commission is a percentage of sales paid to an agent. We also prepare shopping bills, find balance/change, and calculate postal and mobile money (M-Pesa) transaction charges.",
+        "workedExample": "A shopkeeper buys a jacket for Ksh 2,000 and marks it at Ksh 3,000, then gives a 10% discount.\nStep 1: Discount = 10% of 3,000 = Ksh 300.\nStep 2: Selling Price = 3,000 − 300 = Ksh 2,700.\nStep 3: Profit = 2,700 − 2,000 = Ksh 700.\nStep 4: % Profit = (700 ÷ 2,000) × 100% = 35%.",
+        "kenyanContextNote": "From open-air markets like Gikomba and Kongowea to dukas, bookshops, and M-Pesa agents across Kenya, understanding profit, discounts, commissions, and transaction fees equips learners with everyday financial literacy."
+      },
+      "questions": [
+        {
+          "id": "g7-math-3-7-q01",
+          "subStrandId": "g7-math-3-7",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A mama mboga in Gikomba buys a crate of tomatoes for Ksh 1,200 and sells all of them for Ksh 1,550. What is the result of her sale?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Profit of Ksh 350"
+            },
+            {
+              "id": "opt-2",
+              "text": "Loss of Ksh 350",
+              "whyWrong": "Because the selling price (Ksh 1,550) is greater than the buying price (Ksh 1,200), she made a profit, not a loss."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Since Selling Price (Ksh 1,550) > Buying Price (Ksh 1,200), she made a profit of 1,550 − 1,200 = Ksh 350.",
+          "socraticHint": "Compare the buying price (Ksh 1,200) and the selling price (Ksh 1,550). Did she earn more or less than she spent?",
+          "kenyanCulturalContext": "Fresh produce vendors at Gikomba and Wakulima markets in Nairobi track daily profits on crates of tomatoes and vegetables.",
+          "independentCheck": "SP − BP = 1,550 − 1,200 = +350 -> Profit of Ksh 350. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-3-7-q02",
+          "subStrandId": "g7-math-3-7",
+          "type": "TRUE_FALSE",
+          "difficulty": "easy",
+          "prompt": "True or False: Discount is the amount reduced from the marked price of an item.",
+          "correctBoolean": true,
+          "explanation": "Discount is the price reduction subtracted from the marked (tagged) price to give the selling price: Discount = Marked Price − Selling Price.",
+          "socraticHint": "When a shop offers a discount on a tagged item, do you pay less than the marked price?",
+          "kenyanCulturalContext": "Kenyan supermarkets and bookshops often advertise back-to-school discounts off marked prices.",
+          "independentCheck": "Definition: Discount = Marked Price − Selling Price. Statement is TRUE."
+        },
+        {
+          "id": "g7-math-3-7-q03",
+          "subStrandId": "g7-math-3-7",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A school uniform has a marked price of Ksh 1,800. A parent negotiates and buys it for Ksh 1,620. How much discount did the parent receive?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Ksh 80",
+              "whyWrong": "Check the hundreds place when borrowing: 1,800 − 1,620 = 180, not 80."
+            },
+            {
+              "id": "opt-2",
+              "text": "Ksh 280",
+              "whyWrong": "When borrowing 1 hundred from 8 to subtract 20, the hundreds digit becomes 7, and 7 − 6 = 1, giving 180."
+            },
+            {
+              "id": "opt-3",
+              "text": "Ksh 180"
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "Discount = Marked Price − Selling Price = 1,800 − 1,620 = Ksh 180.",
+          "socraticHint": "Subtract the selling price (Ksh 1,620) from the marked price (Ksh 1,800).",
+          "kenyanCulturalContext": "Parents shopping for Grade 7 uniforms before term opening often compare marked prices and discounts.",
+          "independentCheck": "1,800 − 1,620 = 180. Reverse check: 1,620 + 180 = 1,800. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-3-7-q04",
+          "subStrandId": "g7-math-3-7",
+          "type": "FILL_BLANK",
+          "difficulty": "easy",
+          "prompt": "The extra money paid to a salesperson based on a percentage of their total sales is called ____.",
+          "fillBlankAnswers": [
+            "commission",
+            "Commission"
+          ],
+          "explanation": "Commission is an incentive paid to agents or salespersons as a percentage of the value of goods or services they sell.",
+          "socraticHint": "This financial term starts with 'comm-' and rewards sales agents for every sale they make.",
+          "kenyanCulturalContext": "Sales agents for solar home systems, insurance, and real estate in Kenya commonly earn commission on their sales.",
+          "independentCheck": "Standard KICD term for percentage-of-sales earnings = commission. Confirmed."
+        },
+        {
+          "id": "g7-math-3-7-q05",
+          "subStrandId": "g7-math-3-7",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "easy",
+          "prompt": "A bookshop buys a Kamusi dictionary for Ksh 950 and sells a slightly damaged copy for Ksh 820. What is the loss?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Ksh 1,770",
+              "whyWrong": "You added the buying price and selling price instead of finding their difference."
+            },
+            {
+              "id": "opt-2",
+              "text": "Ksh 130"
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Loss = Buying Price − Selling Price = 950 − 820 = Ksh 130.",
+          "socraticHint": "How much less than Ksh 950 did the bookshop receive?",
+          "kenyanCulturalContext": "Learners across Kenya use Kiswahili Kamusi dictionaries purchased from local bookshops.",
+          "independentCheck": "950 − 820 = 130. Reverse check: 820 + 130 = 950. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-7-q06",
+          "subStrandId": "g7-math-3-7",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A trader in Kisumu buys a 90 kg sack of maize for Ksh 4,000 and sells it for Ksh 5,000. What is the percentage profit?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "20%",
+              "whyWrong": "You divided the profit (1,000) by the selling price (5,000) instead of the buying price (4,000). Percentage profit is always based on the buying price."
+            },
+            {
+              "id": "opt-2",
+              "text": "25%"
+            },
+            {
+              "id": "opt-3",
+              "text": "80%",
+              "whyWrong": "80% is the ratio of buying price to selling price (4,000 ÷ 5,000), not the percentage profit."
+            },
+            {
+              "id": "opt-4",
+              "text": "125%",
+              "whyWrong": "125% is the selling price as a percentage of the buying price. Subtract 100% to get the percentage profit (25%)."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "Profit = 5,000 − 4,000 = Ksh 1,000. Percentage profit = (Profit ÷ Buying Price) × 100% = (1,000 ÷ 4,000) × 100% = 25%.",
+          "socraticHint": "First find the profit in Ksh, then divide by the BUYING price (not the selling price) and multiply by 100%.",
+          "kenyanCulturalContext": "Grain traders in Kisumu's Kibuye Market buy and sell 90 kg bags of maize from Western and Rift Valley farms.",
+          "independentCheck": "Profit = 5000 − 4000 = 1000. %Profit = (1000/4000)×100 = 0.25×100 = 25%. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-7-q07",
+          "subStrandId": "g7-math-3-7",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "A sales agent in Mombasa earns a 5% commission on every solar panel sold. If she sells solar panels worth Ksh 60,000 in a week, how much commission in Ksh does she earn?",
+          "numericAnswer": {
+            "value": 3000,
+            "tolerance": 0,
+            "unit": "Ksh"
+          },
+          "explanation": "Commission = 5% of Ksh 60,000 = (5/100) × 60,000 = 5 × 600 = Ksh 3,000.",
+          "socraticHint": "Find 1% of 60,000 by dividing by 100, then multiply by 5.",
+          "kenyanCulturalContext": "Clean-energy sales agents along the Kenyan coast earn commissions distributing solar lighting and panels.",
+          "independentCheck": "0.05 × 60,000 = 3,000. Check: 10% of 60,000 = 6,000; half of 6,000 = 3,000. Confirmed 3000."
+        },
+        {
+          "id": "g7-math-3-7-q08",
+          "subStrandId": "g7-math-3-7",
+          "type": "SCENARIO",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A pair of school shoes at a supermarket in Nairobi has a marked price of Ksh 2,500 and is sold at a 12% discount. What is the selling price of the shoes?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Ksh 2,200"
+            },
+            {
+              "id": "opt-2",
+              "text": "Ksh 300",
+              "whyWrong": "Ksh 300 is only the discount amount. Subtract Ksh 300 from Ksh 2,500 to get the selling price."
+            },
+            {
+              "id": "opt-3",
+              "text": "Ksh 2,800",
+              "whyWrong": "You added the Ksh 300 discount to the marked price instead of subtracting it."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Discount = 12% of 2,500 = (12/100) × 2,500 = Ksh 300. Selling Price = 2,500 − 300 = Ksh 2,200.",
+          "socraticHint": "Calculate 12% of Ksh 2,500 first, then subtract that discount from the marked price.",
+          "kenyanCulturalContext": "Kenyan supermarkets run percentage-off promotions on school shoes and uniforms before each school term.",
+          "independentCheck": "Discount = 0.12 × 2,500 = 300. SP = 2,500 − 300 = 2,200. Check: 88% × 2,500 = 2,200. Confirmed opt-1."
+        },
+        {
+          "id": "g7-math-3-7-q09",
+          "subStrandId": "g7-math-3-7",
+          "type": "TRUE_FALSE",
+          "difficulty": "medium",
+          "prompt": "True or False: Percentage loss is calculated by dividing the loss by the selling price and multiplying by 100%.",
+          "correctBoolean": false,
+          "explanation": "Percentage loss is always calculated on the buying price (cost price): % Loss = (Loss ÷ Buying Price) × 100%, not on the selling price.",
+          "socraticHint": "Which price—buying price or selling price—is always the denominator in percentage profit and percentage loss?",
+          "kenyanCulturalContext": "Small business owners in Kenya measure profit and loss percentages against their original capital (buying price).",
+          "independentCheck": "% Loss = (Loss / BP) × 100%, not (Loss / SP) × 100%. Statement is FALSE."
+        },
+        {
+          "id": "g7-math-3-7-q10",
+          "subStrandId": "g7-math-3-7",
+          "type": "MULTIPLE_CHOICE",
+          "difficulty": "medium",
+          "isCloseOptionChallenge": true,
+          "prompt": "A hardware shop in Eldoret bought a wheelbarrow for Ksh 5,000 and sold it at a loss of 15%. What was the selling price?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Ksh 5,750",
+              "whyWrong": "You added the 15% (Ksh 750) instead of subtracting it. A loss means the selling price is lower than the buying price."
+            },
+            {
+              "id": "opt-2",
+              "text": "Ksh 750",
+              "whyWrong": "Ksh 750 is the amount of the loss, not the selling price. Subtract 750 from 5,000."
+            },
+            {
+              "id": "opt-3",
+              "text": "Ksh 4,850",
+              "whyWrong": "You subtracted Ksh 150 instead of 15% of 5,000. Remember 15% of 5,000 is 15 × 50 = Ksh 750."
+            },
+            {
+              "id": "opt-4",
+              "text": "Ksh 4,250"
+            }
+          ],
+          "correctOptionId": "opt-4",
+          "explanation": "Loss = 15% of 5,000 = (15/100) × 5,000 = Ksh 750. Selling Price = 5,000 − 750 = Ksh 4,250.",
+          "socraticHint": "Find 15% of Ksh 5,000, then subtract that loss from Ksh 5,000.",
+          "kenyanCulturalContext": "Hardware shops in agricultural towns like Eldoret sell wheelbarrows, jembes, and building tools to local farmers.",
+          "independentCheck": "Loss = 0.15 × 5,000 = 750. SP = 5,000 − 750 = 4,250. Check: 85% of 5,000 = 4,250. Confirmed opt-4."
+        },
+        {
+          "id": "g7-math-3-7-q11",
+          "subStrandId": "g7-math-3-7",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "medium",
+          "prompt": "Amina buys 3 kg of sugar at Ksh 160 per kg, 2 packets of unga at Ksh 190 each, and 1 litre of cooking oil at Ksh 340 from a local duka. If she pays with a Ksh 2,000 note, what is her balance in Ksh?",
+          "numericAnswer": {
+            "value": 800,
+            "tolerance": 0,
+            "unit": "Ksh"
+          },
+          "explanation": "Sugar: 3 × 160 = Ksh 480. Unga: 2 × 190 = Ksh 380. Cooking oil: Ksh 340. Total bill = 480 + 380 + 340 = Ksh 1,200. Balance = 2,000 − 1,200 = Ksh 800.",
+          "socraticHint": "Multiply quantity by unit price for each item, sum the total bill, then subtract from Ksh 2,000.",
+          "kenyanCulturalContext": "Checking duka bills and calculating change is a daily mathematical skill for Kenyan households.",
+          "independentCheck": "3×160 = 480; 2×190 = 380; 1×340 = 340. Total = 480 + 380 + 340 = 1,200. Balance = 2,000 − 1,200 = 800. Confirmed 800."
+        },
+        {
+          "id": "g7-math-3-7-q12",
+          "subStrandId": "g7-math-3-7",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A shopkeeper in Kisii sold a radio for Ksh 3,600, making a 20% profit on the buying price. What was the buying price of the radio?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Ksh 2,880",
+              "whyWrong": "You took 20% of the selling price (720) and subtracted it from 3,600. Profit is 20% of the buying price, so Ksh 3,600 represents 120% of the buying price."
+            },
+            {
+              "id": "opt-2",
+              "text": "Ksh 4,320",
+              "whyWrong": "You added 20% to 3,600. Since the shopkeeper made a profit, the buying price must be less than Ksh 3,600."
+            },
+            {
+              "id": "opt-3",
+              "text": "Ksh 3,000"
+            },
+            {
+              "id": "opt-4",
+              "text": "Ksh 3,400",
+              "whyWrong": "You subtracted Ksh 200 instead of working backward from 120% to 100%."
+            }
+          ],
+          "correctOptionId": "opt-3",
+          "explanation": "A 20% profit means Selling Price = 120% of Buying Price. So 120% = Ksh 3,600. Therefore Buying Price (100%) = (3,600 ÷ 120) × 100 = 30 × 100 = Ksh 3,000.",
+          "socraticHint": "If the buying price is 100% and profit is 20%, what percentage of the buying price does Ksh 3,600 represent?",
+          "kenyanCulturalContext": "Electronics traders in Kisii and other Kenyan towns work backward from selling prices to check supplier costs and margins.",
+          "independentCheck": "120% of BP = 3,600 -> BP = 3,600 / 1.2 = 3,000. Reverse check: 20% of 3,000 = 600; 3,000 + 600 = 3,600. Confirmed opt-3."
+        },
+        {
+          "id": "g7-math-3-7-q13",
+          "subStrandId": "g7-math-3-7",
+          "type": "NUMBER_ENTRY",
+          "difficulty": "hard",
+          "prompt": "Wanjiku sends Ksh 4,500 via mobile money (sending charge Ksh 57) to her brother in Meru, who then withdraws the full Ksh 4,500 at an agent (withdrawal fee Ksh 69). What is the total mobile money transaction cost (sending charge + withdrawal fee) in Ksh?",
+          "numericAnswer": {
+            "value": 126,
+            "tolerance": 0,
+            "unit": "Ksh"
+          },
+          "explanation": "Total transaction cost = Sending charge + Withdrawal fee = Ksh 57 + Ksh 69 = Ksh 126.",
+          "socraticHint": "Add the sending charge paid by Wanjiku and the withdrawal fee paid by her brother.",
+          "kenyanCulturalContext": "Mobile money platforms like M-Pesa are used daily across Kenya to send school fees and family support, with tiered sending and withdrawal tariffs.",
+          "independentCheck": "57 + 69 = 57 + 60 + 9 = 117 + 9 = 126. Confirmed 126."
+        },
+        {
+          "id": "g7-math-3-7-q14",
+          "subStrandId": "g7-math-3-7",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "After a 10% discount, a Grade 7 mathematics textbook sells for Ksh 720 at a bookshop in Nakuru. What was the original marked price before the discount?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Ksh 792",
+              "whyWrong": "You added 10% of the discounted price (720 + 72 = 792). The 10% discount was taken off the original marked price, so Ksh 720 is 90% of the marked price."
+            },
+            {
+              "id": "opt-2",
+              "text": "Ksh 800"
+            },
+            {
+              "id": "opt-3",
+              "text": "Ksh 648",
+              "whyWrong": "You subtracted another 10% from 720. The original marked price before a discount must be higher than Ksh 720."
+            }
+          ],
+          "correctOptionId": "opt-2",
+          "explanation": "After a 10% discount, the selling price is 100% − 10% = 90% of the marked price. Since 90% = Ksh 720, Marked Price (100%) = (720 ÷ 90) × 100 = 8 × 100 = Ksh 800.",
+          "socraticHint": "If 10% was taken off the marked price, what percentage of the marked price is Ksh 720?",
+          "kenyanCulturalContext": "Bookshops in Nakuru offer 10% institutional and seasonal discounts on KICD-approved textbooks.",
+          "independentCheck": "90% of MP = 720 -> MP = 720 / 0.9 = 800. Reverse check: 10% of 800 = 80; 800 − 80 = 720. Confirmed opt-2."
+        },
+        {
+          "id": "g7-math-3-7-q15",
+          "subStrandId": "g7-math-3-7",
+          "type": "SCENARIO",
+          "difficulty": "hard",
+          "isCloseOptionChallenge": true,
+          "prompt": "A land agent in Machakos earns a basic monthly salary of Ksh 18,000 plus a 4% commission on all sales above Ksh 100,000. In March, his total sales were Ksh 350,000. What were his total earnings for March?",
+          "options": [
+            {
+              "id": "opt-1",
+              "text": "Ksh 28,000"
+            },
+            {
+              "id": "opt-2",
+              "text": "Ksh 32,000",
+              "whyWrong": "You calculated 4% on the entire Ksh 350,000 (Ksh 14,000), ignoring that commission only applies to sales above Ksh 100,000."
+            },
+            {
+              "id": "opt-3",
+              "text": "Ksh 10,000",
+              "whyWrong": "Ksh 10,000 is only the commission earned; remember to add his Ksh 18,000 basic monthly salary."
+            },
+            {
+              "id": "opt-4",
+              "text": "Ksh 22,000",
+              "whyWrong": "You calculated 4% on Ksh 100,000 (Ksh 4,000) instead of on the excess sales of Ksh 250,000."
+            }
+          ],
+          "correctOptionId": "opt-1",
+          "explanation": "Sales above Ksh 100,000 = 350,000 − 100,000 = Ksh 250,000. Commission = 4% of 250,000 = (4/100) × 250,000 = Ksh 10,000. Total earnings = 18,000 + 10,000 = Ksh 28,000.",
+          "socraticHint": "First subtract the Ksh 100,000 threshold from Ksh 350,000, find 4% of that excess, and finally add the basic salary.",
+          "kenyanCulturalContext": "Real estate and agricultural input agents in Machakos County often work on a base salary plus tiered sales commission.",
+          "independentCheck": "Excess sales = 350,000 − 100,000 = 250,000. Commission = 0.04 × 250,000 = 10,000. Total = 18,000 + 10,000 = 28,000. Confirmed opt-1."
+        }
+      ]
+    }
+  ]
+}
