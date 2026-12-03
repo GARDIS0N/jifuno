@@ -55,8 +55,8 @@ export const TopGameHUD: React.FC<Props> = ({
   return (
     <>
       {/* Top Strip HUD (Logo + Flat StatChips for Streak, XP, Coins, Hearts + Parent Area) */}
-      <header className="sticky top-0 z-30 bg-card border-b-2 border-border px-3 sm:px-6 py-2.5 transition-colors">
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+      <header className="sticky top-0 z-30 bg-card border-b-2 border-border px-2.5 sm:px-6 py-2 transition-colors overflow-x-hidden">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-1.5 sm:gap-3 min-w-0">
           {/* Jifuno Logo (Left) */}
           <div className="flex items-center gap-1.5 select-none shrink-0">
             <JifunoLogo size="sm" />
@@ -69,7 +69,7 @@ export const TopGameHUD: React.FC<Props> = ({
           </div>
 
           {/* Flat StatChips (Right) */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none">
+          <div className="flex items-center gap-1 sm:gap-2 min-w-0">
             <button
               type="button"
               onClick={() => handleMetricClick('STREAK')}
@@ -79,11 +79,11 @@ export const TopGameHUD: React.FC<Props> = ({
               <StatChip type="streak" value={student.streakDays} grade={gradeUI.grade} />
             </button>
 
-            <div className="hidden xs:block shrink-0">
+            <div className="hidden sm:block shrink-0">
               <StatChip type="xp" value={student.xp} grade={gradeUI.grade} />
             </div>
 
-            <div className="shrink-0">
+            <div className="hidden sm:block shrink-0">
               <StatChip type="coins" value={student.coins} grade={gradeUI.grade} label={`${student.coins} Shilingi`} />
             </div>
 

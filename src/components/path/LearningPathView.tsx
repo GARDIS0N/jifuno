@@ -328,7 +328,7 @@ export const LearningPathView: React.FC<Props> = ({
               ? `Masomo ya ${gradeLabel} yanatayarishwa`
               : `${gradeLabel} lessons are currently under KICD review`}
           </h2>
-          <p className="text-sm text-muted leading-relaxed">
+          <p className="text-sm text-foreground/85 font-medium leading-relaxed">
             {language === 'sw'
               ? 'Hatuchanganyi masomo ya gredi nyingine. Masomo rasmi yaliyothibitishwa ya KICD yatachapishwa baada ya ukaguzi wa msimamizi.'
               : 'We never substitute another grade’s lessons. Verified KICD-aligned lessons for this grade are pending admin review before publishing.'}
@@ -338,13 +338,13 @@ export const LearningPathView: React.FC<Props> = ({
               <span className="font-black text-foreground">
                 {language === 'sw' ? 'Gredi zenye masomo tayari: ' : 'Published practice available: '}
               </span>
-              <span className="text-muted font-semibold">{publishedGradeLabels.join(', ') || 'None'}</span>
+              <span className="text-foreground/85 font-bold">{publishedGradeLabels.join(', ') || 'None'}</span>
             </div>
             <div>
               <span className="font-black text-foreground">
                 {language === 'sw' ? 'Zinasubiri ukaguzi wa KICD: ' : 'Pending KICD verification & review: '}
               </span>
-              <span className="text-muted font-semibold">{pendingGradeLabels.join(', ') || 'None'}</span>
+              <span className="text-foreground/85 font-bold">{pendingGradeLabels.join(', ') || 'None'}</span>
             </div>
           </div>
         </div>
