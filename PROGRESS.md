@@ -10,8 +10,10 @@
 
 - [x] **T1.1 + T1.2 + T1.4 (P2)** — Locked down all 9 critical IDOR/auth routes (`apiRouter.ts`), added session replay deduplication + EAT (`Africa/Nairobi`) streaks (`gameEngine.ts`), prevented direct client heart increases on `/game/student/hearts`, tightened wildcard CORS allowlist (`corsMiddleware.ts`), enforced fail-closed `CRON_SECRET` on `/cron/maintenance`, expanded `envCheck.ts`, and created additive RLS hardening migration + rollback (`20261203000001_harden_anon_insert_rls.sql`). Verified with `npm run lint`, `p2-security-hardening`, `rls-policy-audit`, `security-auth-hardening`, and `adaptive-difficulty` (all PASS).
 
+- [x] **T2.1 + T2.2 (P3)** — Fixed all 5 auto-passing question types + fail-closed default (`answerValidation.ts`, `contentAdapter.ts`), wired `DuolingoLessonModal` completion to `POST /api/game/submit-session` with `sessionNonce` (`App.tsx`, `cbeApi.ts`), protected `isPracticeMode` from losing hearts, and replaced free instant 5-heart refill with no-heart-loss Practice Mode. Verified with `npm run lint`, `p3-core-loop-grading`, `lesson-engine`, `rewards-engine`, and `option-shuffle-and-distribution`.
+
 ## In Progress
-- [ ] **T2.1 + T2.2 (P3)** — Fix 5 auto-passing question types + fail-closed grading, wire real lesson persistence (`DuolingoLessonModal` -> `/api/game/submit-session`), and fix practice-mode heart deduction.
+- [ ] **T3.1 + T3.2 (P4–P7)** — Grades 1–9 configurable support & honest missing-content states (never faked), Parent & Admin dashboard empty/loading/error states, and 360px mobile polish.
 
 ## Next
 - [ ] **T1.2** — Harden CORS, `CRON_SECRET`, `envCheck.ts`, and `monitoringMiddleware`.

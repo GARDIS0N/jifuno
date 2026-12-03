@@ -487,8 +487,12 @@ class CbeApiService {
       timeSpentSeconds: number;
       usedHint: boolean;
     }[];
+    heartsRemaining?: number;
+    sessionNonce?: string;
   }): Promise<{
     success: boolean;
+    deduplicated?: boolean;
+    fromFallback?: boolean;
     result: LearningSessionResult;
     student: StudentProfile;
     questionReviews: {
@@ -513,6 +517,7 @@ class CbeApiService {
       };
       return {
         success: true,
+        fromFallback: true,
         result: {
           sessionId: `sess-${Date.now()}`,
           studentId: payload.studentId,
