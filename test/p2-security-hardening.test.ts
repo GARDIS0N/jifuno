@@ -3,7 +3,7 @@ process.env.PARENT_SESSION_SECRET = 'test-p2-security-secret-0123456789abcdef-xy
 
 import express from 'express';
 import { AddressInfo } from 'net';
-import { apiRouter } from '../server/apiRouter.js';
+import { apiRouter, setPostgresParentLinkCheckerForTests } from '../server/apiRouter.js';
 import { isOriginAllowed } from '../server/corsMiddleware.js';
 import { issueParentSessionToken } from '../server/parentSession.js';
 import { cbeDb } from '../server/cbeDb.js';
@@ -244,6 +244,67 @@ async function main() {
       assert((await call(rt.method, rt.path, rt.body, victimToken)).status === 200, `owner ${rt.method} ${rt.path} -> 200`);
       assert((await call(rt.method, rt.path, rt.body, linkedParentToken)).status === 200, `linked parent ${rt.method} ${rt.path} -> 200`);
     }
+
+    // 8. Cold-Start Server Restart Ownership Check (no student/parent link in in-memory cbeDb)
+    console.log('\n--- 8. Cold-start ownership check (student-<uid> + Postgres parent fallback) ---');
+    const COLD_CHILD_UID = '11111111-2222-4333-8444-555555555555';
+    const COLD_CHILD_LEARNER_ID = `student-${COLD_CHILD_UID}`;
+    const COLD_PARENT_UID = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee';
+    const COLD_STRANGER_PARENT_UID = '99999999-8888-4777-8666-555555555555';
+
+    if (!cbeDb.findUserById(COLD_CHILD_UID)) {
+      cbeDb.createUser({
+        id: COLD_CHILD_UID,
+        name: 'Cold Start Child',
+        email: 'cold-child@example.com',
+        role: 'STUDENT',
+        avatar: 'cheetah',
+        createdAt: new Date().toISOString()
+      } as any);
+    }
+    if (!cbeDb.findUserById(COLD_PARENT_UID)) {
+      cbeDb.createUser({
+        id: COLD_PARENT_UID,
+        name: 'Cold Start Linked Parent',
+        email: 'cold-parent@example.com',
+        role: 'PARENT',
+        avatar: 'lion',
+        createdAt: new Date().toISOString()
+      } as any);
+    }
+    if (!cbeDb.findUserById(COLD_STRANGER_PARENT_UID)) {
+      cbeDb.createUser({
+        id: COLD_STRANGER_PARENT_UID,
+        name: 'Cold Start Stranger Parent',
+        email: 'cold-stranger@example.com',
+        role: 'PARENT',
+        avatar: 'lion',
+        createdAt: new Date().toISOString()
+      } as any);
+    }
+
+    // Simulate Postgres profiles.parent_user_id having the link while in-memory cbeDb does NOT
+    setPostgresParentLinkCheckerForTests(async (parentId, learnerId) => {
+      return parentId === COLD_PARENT_UID && (learnerId === COLD_CHILD_UID || learnerId === COLD_CHILD_LEARNER_ID);
+    });
+
+    const coldChildToken = issueParentSessionToken(COLD_CHILD_UID)!.token;
+    const coldParentToken = issueParentSessionToken(COLD_PARENT_UID)!.token;
+    const coldStrangerToken = issueParentSessionToken(COLD_STRANGER_PARENT_UID)!.token;
+
+    // Note: COLD_CHILD_LEARNER_ID is NOT in cbeDb.students and COLD_PARENT_UID is NOT in cbeDb.parents
+    assert(
+      (await call('GET', `/learning/review-queue?learnerId=${COLD_CHILD_LEARNER_ID}`, undefined, coldChildToken)).status === 200,
+      'cold-start real child with student-<uid> gets 200 (not 401/403)'
+    );
+    assert(
+      (await call('GET', `/parent/weekly-summary/${COLD_CHILD_LEARNER_ID}`, undefined, coldParentToken)).status === 200,
+      'cold-start linked parent (link in Postgres only) gets 200 (not 401/403)'
+    );
+    assert(
+      (await call('GET', `/parent/weekly-summary/${COLD_CHILD_LEARNER_ID}`, undefined, coldStrangerToken)).status === 403,
+      'cold-start unlinked parent still gets 403'
+    );
   });
 
   server.close();

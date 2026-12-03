@@ -36,16 +36,17 @@ assert(!/\bDROP\s+TABLE\b/i.test(sqlNoComments), 'Migration contains zero DROP T
 assert(!/\bTRUNCATE\b/i.test(sqlNoComments), 'Migration contains zero TRUNCATE statements');
 assert(!/\bDELETE\s+FROM\b/i.test(sqlNoComments), 'Migration contains zero DELETE FROM statements');
 
-// Ensure attempts_insert, lesson_progress_insert, review_queue_insert are restricted to authenticated
-for (const policyName of ['attempts_insert', 'lesson_progress_insert', 'review_queue_insert']) {
-  const regex = new RegExp(`CREATE\\s+POLICY\\s+${policyName}[\\s\\S]*?TO\\s+authenticated[\\s\\S]*?WITH\\s+CHECK`, 'i');
-  assert(regex.test(sqlNoComments), `Policy ${policyName} is restricted TO authenticated`);
+// Ensure attempts_insert, lesson_progress_insert, review_queue_insert, skill_mastery_insert are restricted to authenticated
+// and accept both <uid> and student-<uid> formats
+for (const policyName of ['attempts_insert', 'lesson_progress_insert', 'review_queue_insert', 'skill_mastery_insert']) {
+  const regex = new RegExp(`CREATE\\s+POLICY\\s+${policyName}[\\s\\S]*?TO\\s+authenticated[\\s\\S]*?student-`, 'i');
+  assert(regex.test(sqlNoComments), `Policy ${policyName} is restricted TO authenticated and accepts student-<uid>`);
 }
 
-// Ensure reports_insert_learner restricts anon to anonymous-learner / anon-*
+// Ensure reports_insert_learner restricts anon to anonymous-learner / anon-* / guest-*
 assert(
-  /CREATE\s+POLICY\s+reports_insert_learner[\s\S]*?learner_id\s*=\s*'anonymous-learner'\s+OR\s+learner_id\s+LIKE\s+'anon-%'/i.test(sqlNoComments),
-  'Policy reports_insert_learner restricts anon callers to anonymous-learner / anon-* IDs'
+  /CREATE\s+POLICY\s+reports_insert_learner[\s\S]*?learner_id\s*=\s*'anonymous-learner'[\s\S]*?anon-%[\s\S]*?guest-%/i.test(sqlNoComments),
+  'Policy reports_insert_learner restricts anon callers to anonymous-learner / anon-* / guest-* IDs'
 );
 
 // Ensure this migration never introduces permissive UPDATE/ALL on privileged tables

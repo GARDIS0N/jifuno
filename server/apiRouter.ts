@@ -145,9 +145,40 @@ function requireStudentAccess(req: Request, res: Response, studentId: string): b
   return true;
 }
 
+// Cold-start safe parent-child link resolver in Postgres (when in-memory cbeDb has no link after restart)
+type PostgresParentLinkChecker = (parentUserId: string, learnerId: string) => Promise<boolean>;
+
+let postgresParentLinkChecker: PostgresParentLinkChecker = async (parentUserId: string, learnerId: string) => {
+  if (!isSupabaseConfigured()) return false;
+  const rawChildUid = learnerId.startsWith('student-') ? learnerId.slice('student-'.length) : learnerId;
+  // Avoid invalid UUID syntax errors on synthetic IDs like 'student-amina-01'
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawChildUid)) {
+    return false;
+  }
+  try {
+    const { data, error } = await supabaseServer
+      .from('profiles')
+      .select('id')
+      .eq('id', rawChildUid)
+      .eq('parent_user_id', parentUserId)
+      .maybeSingle();
+    return Boolean(!error && data?.id);
+  } catch {
+    return false;
+  }
+};
+
+export function setPostgresParentLinkCheckerForTests(fn: PostgresParentLinkChecker | null): void {
+  if (fn) {
+    postgresParentLinkChecker = fn;
+  }
+}
+
 // A caller may access or modify a learner's data only if they are the learner themselves,
 // a linked parent/guardian of that learner, or an admin. (Demo mode keeps open behaviour.)
-function requireLearnerOwnerOrParent(req: Request, res: Response, learnerId: string): boolean {
+// Cold-start safe: matches both <uid> and student-<uid>, and falls back to Postgres profiles.parent_user_id
+// when in-memory cbeDb does not have the parent-child link after a server restart.
+async function requireLearnerOwnerOrParent(req: Request, res: Response, learnerId: string): Promise<boolean> {
   if (isDemoAuthEnabled()) return true;
   const caller = req.user;
   if (!caller) {
@@ -155,21 +186,30 @@ function requireLearnerOwnerOrParent(req: Request, res: Response, learnerId: str
     return false;
   }
   if (caller.role === 'ADMIN') return true;
+  const rawLearnerId = learnerId.startsWith('student-') ? learnerId.slice('student-'.length) : learnerId;
   const student = cbeDb.getStudentProfile(learnerId);
   const isSelf =
     caller.id === learnerId ||
+    caller.id === rawLearnerId ||
     caller.studentProfileId === learnerId ||
+    learnerId === `student-${caller.id}` ||
     (!!student && student.userId === caller.id);
-  const parentProfile = caller.role === 'PARENT' ? cbeDb.getParentProfile(caller.id) : undefined;
-  const isLinkedParent =
-    caller.role === 'PARENT' &&
-    ((!!student && student.parentUserId === caller.id) ||
-      Boolean(parentProfile?.childrenStudentIds.includes(learnerId)));
-  if (!isSelf && !isLinkedParent) {
-    res.status(403).json({ error: "Access denied: you may only access your own or your linked child's data." });
-    return false;
+  if (isSelf) return true;
+
+  if (caller.role === 'PARENT') {
+    const parentProfile = cbeDb.getParentProfile(caller.id);
+    const isLinkedInMemory =
+      (!!student && student.parentUserId === caller.id) ||
+      Boolean(parentProfile?.childrenStudentIds.includes(learnerId)) ||
+      Boolean(parentProfile?.childrenStudentIds.includes(rawLearnerId));
+    if (isLinkedInMemory) return true;
+
+    const isLinkedInPostgres = await postgresParentLinkChecker(caller.id, learnerId);
+    if (isLinkedInPostgres) return true;
   }
-  return true;
+
+  res.status(403).json({ error: "Access denied: you may only access your own or your linked child's data." });
+  return false;
 }
 
 // True when the caller may read this learner's progress: the learner themselves,
@@ -550,13 +590,13 @@ apiRouter.get('/game/mission/:id', (req: Request, res: Response) => {
   });
 });
 
-apiRouter.post('/game/submit-session', answerCheckLimiter, (req: Request, res: Response) => {
+apiRouter.post('/game/submit-session', answerCheckLimiter, async (req: Request, res: Response) => {
   try {
     const { studentId, missionId, answers, heartsRemaining, sessionNonce, idempotencyKey } = req.body;
     if (!studentId || !missionId || !Array.isArray(answers)) {
       return res.status(400).json({ error: 'Invalid submission payload' });
     }
-    if (!requireLearnerOwnerOrParent(req, res, studentId)) return;
+    if (!(await requireLearnerOwnerOrParent(req, res, studentId))) return;
 
     // Step 1: Freemium Access Gating
     const mission = cbeDb.getMissionById(missionId);
@@ -637,7 +677,7 @@ apiRouter.post('/check-answer', answerCheckLimiter, async (req: Request, res: Re
     }
 
     // If a learnerId is supplied, enforce ownership before recording attempts or review queue state
-    if (learnerId && !requireLearnerOwnerOrParent(req, res, String(learnerId))) return;
+    if (learnerId && !(await requireLearnerOwnerOrParent(req, res, String(learnerId)))) return;
 
     if (isSupabaseConfigured()) {
       try {
@@ -733,7 +773,7 @@ apiRouter.post('/attempts/log', async (req: Request, res: Response) => {
     if (!learnerId || !questionId || typeof isCorrect !== 'boolean') {
       return res.status(400).json({ error: 'Missing required attempt fields' });
     }
-    if (!requireLearnerOwnerOrParent(req, res, String(learnerId))) return;
+    if (!(await requireLearnerOwnerOrParent(req, res, String(learnerId)))) return;
 
     if (isSupabaseConfigured()) {
       const { error } = await supabaseServer.from('attempts').insert({
@@ -763,7 +803,7 @@ apiRouter.post('/reports', async (req: Request, res: Response) => {
 
     const reportId = `rep-${Date.now()}`;
     if (isSupabaseConfigured()) {
-      const { data, error } = await supabase.from('reports').insert({
+      const { data, error } = await supabaseServer.from('reports').insert({
         question_id: questionId,
         learner_id: learnerId || 'anonymous-learner',
         note,
@@ -932,7 +972,7 @@ apiRouter.get('/learning/review-queue', async (req: Request, res: Response) => {
     if (!learnerId) {
       return res.status(400).json({ error: 'learnerId is required' });
     }
-    if (!requireLearnerOwnerOrParent(req, res, learnerId)) return;
+    if (!(await requireLearnerOwnerOrParent(req, res, learnerId))) return;
 
     if (isSupabaseConfigured()) {
       const { data, error } = await supabase
@@ -961,13 +1001,13 @@ apiRouter.post('/learning/process-review', async (req: Request, res: Response) =
     if (!learnerId || !questionId || typeof isCorrect !== 'boolean') {
       return res.status(400).json({ error: 'Missing required parameters' });
     }
-    if (!requireLearnerOwnerOrParent(req, res, String(learnerId))) return;
+    if (!(await requireLearnerOwnerOrParent(req, res, String(learnerId)))) return;
 
     const localItem = cbeDb.processReviewResult(learnerId, questionId, isCorrect);
 
     if (isSupabaseConfigured()) {
       try {
-        await supabase.rpc('process_review_result', {
+        await supabaseServer.rpc('process_review_result', {
           p_learner_id: learnerId,
           p_question_id: questionId,
           p_is_correct: isCorrect
@@ -1001,7 +1041,7 @@ apiRouter.post('/privacy/delete-data', async (req: Request, res: Response) => {
 
     // Security Authorization Check:
     // Caller MUST be authenticated and must be self, linked parent/guardian, or admin.
-    if (!requireLearnerOwnerOrParent(req, res, String(targetId))) return;
+    if (!(await requireLearnerOwnerOrParent(req, res, String(targetId)))) return;
 
     if (isSupabaseConfigured()) {
       try {
@@ -1051,7 +1091,7 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
     if (!anonLearnerId || !targetLearnerId) {
       return res.status(400).json({ error: 'anonLearnerId and targetLearnerId are required' });
     }
-    if (!requireLearnerOwnerOrParent(req, res, String(targetLearnerId))) return;
+    if (!(await requireLearnerOwnerOrParent(req, res, String(targetLearnerId)))) return;
 
     if (isSupabaseConfigured()) {
       try {
@@ -1078,9 +1118,9 @@ apiRouter.post('/auth/merge-anonymous', async (req: Request, res: Response) => {
   }
 });
 
-apiRouter.get('/game/student/:id/stats', (req: Request, res: Response) => {
+apiRouter.get('/game/student/:id/stats', async (req: Request, res: Response) => {
   const requestedId = paramStr(req.params.id);
-  if (!requireLearnerOwnerOrParent(req, res, requestedId)) return;
+  if (!(await requireLearnerOwnerOrParent(req, res, requestedId))) return;
   const student = cbeDb.getStudentProfile(requestedId);
   if (!student) return res.status(404).json({ error: 'Student not found' });
 
@@ -2216,7 +2256,7 @@ apiRouter.get('/parent/weekly-summary/:learnerId', async (req: Request, res: Res
     return res.status(401).json({ error: 'Authentication required' });
   }
   const learnerId = paramStr(req.params.learnerId);
-  if (!requireLearnerOwnerOrParent(req, res, learnerId)) return;
+  if (!(await requireLearnerOwnerOrParent(req, res, learnerId))) return;
 
   try {
     if (isSupabaseConfigured()) {

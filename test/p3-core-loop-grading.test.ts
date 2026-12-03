@@ -1,5 +1,6 @@
 import { evaluateAnswer, resolveCorrectAnswerText } from '../src/utils/answerValidation.js';
 import { getNairobiDateString } from '../server/gameEngine.js';
+import { cbeApi } from '../src/services/cbeApi.js';
 
 let passed = 0;
 let failed = 0;
@@ -101,7 +102,21 @@ assert(evaluateAnswer(unkQ, 'opt-1') === false, 'Unknown question type fails clo
 const lateUtc = new Date('2026-12-03T22:30:00.000Z');
 assert(getNairobiDateString(lateUtc) === '2026-12-04', 'EAT streak date rolls over at midnight Africa/Nairobi (UTC+3)');
 
-console.log(`\n===========================================================`);
-console.log(`P3 Core Loop Grading: ${passed} passed, ${failed} failed`);
-console.log(`===========================================================`);
-process.exit(failed > 0 ? 1 : 0);
+// 8. "The Rift Valley Math Arena Challenge" (mission-05-math-boss) never returns 0 questions
+async function runAsyncChecks() {
+  const details = await cbeApi.getMissionDetails('mission-05-math-boss');
+  assert(
+    details.mission.id === 'mission-05-math-boss' && details.questions.length > 0,
+    `The Rift Valley Math Arena Challenge returns non-empty questions (found ${details.questions.length})`
+  );
+
+  console.log(`\n===========================================================`);
+  console.log(`P3 Core Loop Grading: ${passed} passed, ${failed} failed`);
+  console.log(`===========================================================`);
+  process.exit(failed > 0 ? 1 : 0);
+}
+
+runAsyncChecks().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
