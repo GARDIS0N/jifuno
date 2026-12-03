@@ -185,12 +185,30 @@ class CbeApiService {
     consentVersion?: string;
     parentPhone?: string;
     parentPin?: string;
-  }, options: { strict?: boolean } = {}): Promise<{ success: boolean; user: User }> {
+  }, options: { strict?: boolean } = {}): Promise<{
+    success: boolean;
+    user: User;
+    studentProfile?: StudentProfile;
+    token?: string;
+    expiresAt?: string;
+  }> {
     try {
-      return await this.request('/api/auth/register', {
+      const res = await this.request<{
+        success: boolean;
+        user: User;
+        studentProfile?: StudentProfile;
+        token?: string;
+        expiresAt?: string;
+      }>('/api/auth/register', {
         method: 'POST',
         body: JSON.stringify(payload)
       });
+      if (res.token && res.expiresAt) {
+        try {
+          localStorage.setItem(PARENT_SESSION_KEY, JSON.stringify({ token: res.token, expiresAt: res.expiresAt }));
+        } catch (_) {}
+      }
+      return res;
     } catch (err) {
       // Strict callers (e.g. onboarding save) must see failures instead of a fake local user
       if (options.strict) throw err;

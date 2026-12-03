@@ -82,18 +82,7 @@ export function verifyParentMathAnswer(
   if (!userInput) return false;
   const clean = userInput.replace(/[^0-9]/g, '');
   if (!clean) return false;
-  if (clean === challenge.numericAnswer) return true;
-
-  try {
-    const onboarding = getOnboardingState();
-    const storedPin = onboarding.guestProgress?.parentPin;
-    if (storedPin && storedPin.length === 4 && clean === storedPin) {
-      return true;
-    }
-  } catch {
-    // ignore
-  }
-  return false;
+  return clean === challenge.numericAnswer;
 }
 
 export function getParentGateLockoutRemainingMs(nowMs: number = Date.now()): number {

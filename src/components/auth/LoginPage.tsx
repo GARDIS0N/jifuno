@@ -302,7 +302,16 @@ export const LoginPage: React.FC<Props> = ({
           return;
         }
 
-        // Sync with backend API to initialize profile and in-memory session
+        // Security: Do not enter the app until Supabase confirms the email and issues a real session.
+        if (!sbData?.session) {
+          sound.playCorrect();
+          setSuccessMsg(
+            `Account created for ${signUpEmail.trim()}! Please check your inbox and click the confirmation link before logging in.`
+          );
+          return;
+        }
+
+        // Sync with backend API to initialize profile and session
         const res = await cbeApi.register({
           name: signUpName.trim(),
           email: signUpEmail.trim(),
@@ -628,11 +637,8 @@ export const LoginPage: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={() => {
-                          if (loginPhone) {
-                            const normalized = loginPhone.replace(/\D/g, '');
-                            const derivedEmail = normalized ? `${normalized}@parent.jifuno.ke` : '';
-                            setLoginEmail(derivedEmail);
-                          }
+                          setLoginMode('email');
+                          setLoginEmail('');
                           setIsResetting(true);
                         }}
                         className="text-app-primary hover:underline font-semibold cursor-pointer"

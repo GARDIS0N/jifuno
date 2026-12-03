@@ -334,8 +334,9 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
 
   cbeDb.createUser(newUser);
 
+  let createdStudent: StudentProfile | undefined;
   if (role === 'STUDENT') {
-    const newStudent = {
+    const newStudent: StudentProfile = {
       id: newStudentId,
       userId: newUserId,
       fullName: name,
@@ -357,6 +358,7 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
       equippedTitle: 'Safari Scout'
     };
     cbeDb.createStudent(newStudent);
+    createdStudent = newStudent;
   }
 
   if (parentPinHash && cleanParentPhone) {
@@ -368,7 +370,13 @@ apiRouter.post('/auth/register', authRateLimiter, async (req: Request, res: Resp
     });
   }
 
-  return res.json({ success: true, user: withoutSecrets(newUser) });
+  const session = roleCanUseParentSession(newUser.role) ? issueParentSessionToken(newUser.id) : null;
+  return res.json({
+    success: true,
+    user: withoutSecrets(newUser),
+    ...(createdStudent ? { studentProfile: createdStudent } : {}),
+    ...(session ? { token: session.token, expiresAt: session.expiresAt } : {})
+  });
 });
 
 // Parent recovery login: phone + 4-digit PIN (per-IP rate limit here, per-account lockout inside)

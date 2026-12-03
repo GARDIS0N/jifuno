@@ -496,8 +496,8 @@ export const OnboardingFlow: React.FC<Props> = ({
       completedRef.current = true;
       markOnboardingCompleted();
 
-      const baseStudent: StudentProfile = {
-        id: `student-${Date.now()}`,
+      const baseStudent: StudentProfile = regRes.studentProfile || {
+        id: regRes.user.studentProfileId || `student-${Date.now()}`,
         userId: regRes.user.id,
         fullName: learnerName.trim(),
         gradeId: selectedGradeId,

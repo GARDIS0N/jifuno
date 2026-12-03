@@ -131,11 +131,12 @@ assert.strictEqual(state.guestProgress.streakDays, 1);
 assert.strictEqual(state.guestProgress.firstLessonCompleted, true);
 assert(state.guestProgress.completedMissionIds.includes('mission-g5-test'));
 
-// Set parent phone and PIN
+// Set parent phone and PIN (security: plaintext PIN must NEVER be persisted in localStorage)
 setParentContactInfo('0712345678', '4321', 'Amina');
 state = getOnboardingState();
 assert.strictEqual(state.guestProgress.parentPhone, '0712345678');
-assert.strictEqual(state.guestProgress.parentPin, '4321');
+assert.strictEqual(state.guestProgress.parentPin, undefined);
+assert.strictEqual((state.guestProgress as any).hasParentPin, true);
 assert.strictEqual(state.guestProgress.learnerName, 'Amina');
 
 // Merge guest progress into profile
