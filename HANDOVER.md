@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-03  
 **Track A Branch / PR:** `antigravity/completion` — PR #103 (`https://github.com/GARDIS0N/jifuno/pull/103`)  
-**Track B Branch / PR:** `antigravity/content` — Track B Content PR (see PR link)  
+**Track B Branch / PR:** `antigravity/content` — PR #104 (`https://github.com/GARDIS0N/jifuno/pull/104`)  
 **Safety Posture:** Zero merges to `main`, zero deploys, zero force pushes, zero production Supabase (`gvddvgscydjzpqffwxrn`) writes, zero secrets exposed, zero content published or approved.
 
 ---
@@ -29,7 +29,7 @@
   - **Grades 3–4 Thin Sub-Strands (`10 / 10` thin sub-strands `< 15` questions filled):** **10 original lessons**, **150 original questions** (Batch 6: 4 Grade 3 Math sub-strands, 60 questions; Batch 7: 6 Grade 4 Core sub-strands including full Kiswahili `Ngeli za Nomino`, 90 questions) — all `status: "PENDING_ADMIN_REVIEW"`.
   - **Grades 1, 2, 8, 9 & Grade 7 non-Mathematics:** **BLOCKED** (`BLOCKED.md`) — official KICD curriculum designs are not readable on disk (portal serves view-only embeds); zero strands or outcomes invented.
 - **Automated Quality Checks (`scripts/content/validate_content_batch.ts`):**
-  - **420 / 420 passed (`0` rejected)** across schema, duplicate check, `validateQuestion`, `evaluateAnswer` right/wrong grading, easy -> medium -> hard progression (never opening with hard), variable 2/3/4 option counts (`2-opt: 56`, `3-opt: 87`, `4-opt: 109`) with mixed 2-option positions, `167` close-option misconception challenges (`39.8%`) with `whyWrong` on every distractor, and explicit `independentCheck` re-solve proofs.
+  - **420 / 420 passed (`0` rejected)** across schema, duplicate check, `validateQuestion`, `evaluateAnswer` right/wrong grading, easy -> medium -> hard progression (never opening with hard), variable 2/3/4 option counts (`2-opt: 57`, `3-opt: 93`, `4-opt: 102`; 252 choice + 168 non-option = 420) with mixed 2-option positions, `170` close-option misconception challenges (`40.5%`) with `whyWrong` on every distractor, and explicit `independentCheck` re-solve proofs (including post-audit cleanup of 25 questions + stenohaline African catfish *Clarias gariepinus* fix on `g4-hab-q13`).
 - **Awaiting Admin Review:** `28` lessons / `420` questions in `content/pending-review/` (`grade7_math_batch[1-5]_*.json`, `grade3_math_thin_substrands.json`, `grade4_core_thin_substrands.json`). **Published:** `0`.
 
 ---
