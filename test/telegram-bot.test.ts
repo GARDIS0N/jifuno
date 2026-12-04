@@ -45,16 +45,11 @@ async function runTestSuite() {
   // ---------------------------------------------------------------------------
   console.log('\n--- 1. Live Schema: telegram_subscribers Exact Columns & Grade Mapping ---');
 
-  await it('gradeNumberToGradeId and gradeIdToGradeNumber correctly map Grades 3-6', () => {
-    assert.strictEqual(gradeNumberToGradeId(3), 'grade-3');
-    assert.strictEqual(gradeNumberToGradeId(4), 'grade-4');
-    assert.strictEqual(gradeNumberToGradeId(5), 'grade-5');
-    assert.strictEqual(gradeNumberToGradeId(6), 'grade-6');
-
-    assert.strictEqual(gradeIdToGradeNumber('grade-3'), 3);
-    assert.strictEqual(gradeIdToGradeNumber('grade-4'), 4);
-    assert.strictEqual(gradeIdToGradeNumber('grade-5'), 5);
-    assert.strictEqual(gradeIdToGradeNumber('grade-6'), 6);
+  await it('gradeNumberToGradeId and gradeIdToGradeNumber correctly map Grades 1-9', () => {
+    for (let g = 1; g <= 9; g++) {
+      assert.strictEqual(gradeNumberToGradeId(g), `grade-${g}`);
+      assert.strictEqual(gradeIdToGradeNumber(`grade-${g}`), g);
+    }
   });
 
   await it('subscribe() registers user with LIVE columns exactly', async () => {
@@ -87,36 +82,40 @@ async function runTestSuite() {
     assert.strictEqual(retrieved?.grade_id, 'grade-4');
   });
 
-  await it('setGrade() updates subscriber grade_id to grade-3, grade-5, grade-6', async () => {
-    await telegramDb.setGrade(1001, 5);
+  await it('setGrade() updates subscriber grade_id across Grades 1-9', async () => {
+    await telegramDb.setGrade(1001, 1);
     let sub = await telegramDb.getSubscriber(1001);
-    assert.strictEqual(sub?.grade_id, 'grade-5');
+    assert.strictEqual(sub?.grade_id, 'grade-1');
 
-    await telegramDb.setGrade(1001, 6);
+    await telegramDb.setGrade(1001, 7);
     sub = await telegramDb.getSubscriber(1001);
-    assert.strictEqual(sub?.grade_id, 'grade-6');
+    assert.strictEqual(sub?.grade_id, 'grade-7');
+
+    await telegramDb.setGrade(1001, 9);
+    sub = await telegramDb.getSubscriber(1001);
+    assert.strictEqual(sub?.grade_id, 'grade-9');
 
     await telegramDb.setGrade(1001, 'grade-3');
     sub = await telegramDb.getSubscriber(1001);
     assert.strictEqual(sub?.grade_id, 'grade-3');
   });
 
-  await it('setGrade() rejects invalid grades (< 3 or > 6)', async () => {
+  await it('setGrade() rejects invalid grades (< 1 or > 9)', async () => {
     let errorCaught = false;
     try {
-      await telegramDb.setGrade(1001, 2);
+      await telegramDb.setGrade(1001, 0);
     } catch {
       errorCaught = true;
     }
-    assert.ok(errorCaught, 'Should reject grade 2');
+    assert.ok(errorCaught, 'Should reject grade 0');
 
     errorCaught = false;
     try {
-      await telegramDb.setGrade(1001, 7);
+      await telegramDb.setGrade(1001, 10);
     } catch {
       errorCaught = true;
     }
-    assert.ok(errorCaught, 'Should reject grade 7');
+    assert.ok(errorCaught, 'Should reject grade 10');
   });
 
   await it('unsubscribe() sets active to false', async () => {
