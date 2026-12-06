@@ -138,6 +138,7 @@ export function mapDbRoleToOpsRole(rawRole?: string | null): OpsRole | null {
     case 'super_admin':
       return 'super_admin';
     case 'admin':
+    case 'content_admin':
       return 'admin';
     case 'developer':
     case 'content_editor':
@@ -145,6 +146,7 @@ export function mapDbRoleToOpsRole(rawRole?: string | null): OpsRole | null {
     case 'support':
       return 'support';
     case 'viewer':
+    case 'read_only_admin':
     case 'analyst':
     case 'finance':
       return 'viewer';

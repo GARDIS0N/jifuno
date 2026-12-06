@@ -49759,11 +49759,13 @@ function mapDbRoleToOpsRole(rawRole) {
 	if (!rawRole || typeof rawRole !== "string") return null;
 	switch (rawRole.toLowerCase().trim()) {
 		case "super_admin": return "super_admin";
-		case "admin": return "admin";
+		case "admin":
+		case "content_admin": return "admin";
 		case "developer":
 		case "content_editor": return "developer";
 		case "support": return "support";
 		case "viewer":
+		case "read_only_admin":
 		case "analyst":
 		case "finance": return "viewer";
 		default: return null;

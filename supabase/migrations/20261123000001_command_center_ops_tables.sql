@@ -31,7 +31,10 @@ BEGIN
 
     ALTER TABLE public.admin_roles
       ADD CONSTRAINT admin_roles_role_check
-      CHECK (role = ANY (ARRAY['super_admin', 'admin', 'developer', 'support', 'content_editor', 'viewer']));
+      CHECK (role = ANY (ARRAY[
+        'super_admin', 'admin', 'content_admin', 'read_only_admin',
+        'developer', 'content_editor', 'support', 'finance', 'analyst', 'viewer'
+      ]));
   END IF;
 END $$;
 
