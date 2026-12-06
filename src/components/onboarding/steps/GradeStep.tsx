@@ -1,10 +1,10 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Check } from 'lucide-react';
 import { GradeTheme } from '../../../utils/themeManager.js';
 import { GradeStyleSet, getGradeUiTokens } from '../../../utils/gradeStyles.js';
 import { springTransition } from '../../../utils/motion.js';
 import { Buddy, BUDDY_META, getBuddyForGrade } from '../../mascot/Buddy.js';
+import { StageGradePicker } from '../../common/StageGradePicker.js';
 
 export interface GradeOption {
   id: string;
@@ -27,18 +27,19 @@ export interface GradeStepProps {
 }
 
 /**
- * Onboarding Chapter 1: Pick your grade (Prompt 6).
- * Displays four large grade cards in their own theme colours with their buddy peeking out.
+ * Onboarding Chapter 1: Pick your grade (Grades 1-9+, grouped by CBC stage).
+ * Uses StageGradePicker driven by configurable gradesConfig records.
  * Never asks for age, name, or email here.
  */
 export const GradeStep: React.FC<GradeStepProps> = ({
   gradeNum,
-  grades,
   selectedGradeId,
   language,
   onSelectGrade
 }) => {
   const activeTokens = getGradeUiTokens(gradeNum);
+  const buddyId = getBuddyForGrade(selectedGradeId || gradeNum);
+  const buddyMeta = BUDDY_META[buddyId];
 
   return (
     <motion.div
@@ -62,86 +63,55 @@ export const GradeStep: React.FC<GradeStepProps> = ({
         </h2>
         <p className="text-sm font-semibold" style={{ color: activeTokens.mutedText }}>
           {language === 'sw'
-            ? 'Gusa kadi kuonana na rafiki yako wa kusoma'
-            : 'Tap a world to meet your study buddy'}
+            ? 'Chagua ngazi yako kisha gusa gredi yako (Gredi 1–9)'
+            : 'Choose your education stage, then tap your grade (Grades 1–9)'}
         </p>
       </div>
 
-      {/* Four Large Grade Cards — each rendered in its own grade palette with buddy peeking */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-        {grades.map((g) => {
-          const cardTokens = getGradeUiTokens(g.num || g.id);
-          const buddyId = getBuddyForGrade(g.num || g.id);
-          const buddyMeta = BUDDY_META[buddyId];
-          const isSelected = selectedGradeId === g.id;
-          const cardBorder = isSelected ? cardTokens.primary : cardTokens.surfaceBg;
+      {/* Stage-Grouped Grade Selector (Lower Primary 1-3, Upper Primary 4-6, Junior School 7-9) */}
+      <StageGradePicker
+        selectedGradeId={selectedGradeId}
+        onSelectGrade={(gradeId) => onSelectGrade(gradeId)}
+        language={language}
+        activeThemeGrade={gradeNum}
+      />
 
-          return (
-            <button
-              key={g.id}
-              type="button"
-              onClick={(e) => onSelectGrade(g.id, e)}
-              aria-pressed={isSelected}
-              style={{
-                backgroundColor: cardTokens.pageBg,
-                color: cardTokens.headingText,
-                borderTopColor: cardBorder,
-                borderLeftColor: cardBorder,
-                borderRightColor: cardBorder,
-                borderBottomColor: cardTokens.primaryEdge,
-                borderRadius: cardTokens.cardRadius,
-                minHeight: '92px'
-              }}
-              className="w-full p-3.5 border-2 border-b-[5px] text-left flex items-center justify-between gap-3 cursor-pointer transition-transform active:translate-y-[3px] active:border-b-[2px] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring overflow-hidden"
-            >
-              <div className="flex items-center gap-3 min-w-0 flex-1">
-                <div
-                  style={{
-                    backgroundColor: cardTokens.surfaceBg,
-                    borderColor: cardTokens.primary
-                  }}
-                  className="w-16 h-16 rounded-2xl border-2 flex items-end justify-center overflow-hidden shrink-0"
-                >
-                  <Buddy
-                    character={buddyId}
-                    emotion={isSelected ? 'cheering' : 'happy'}
-                    size={58}
-                    reducedMotionOverride
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="font-bold text-lg leading-tight"
-                      style={{ fontFamily: cardTokens.fontDisplay }}
-                    >
-                      {g.name}
-                    </span>
-                  </div>
-                  <div className="text-sm font-extrabold leading-snug">
-                    {buddyMeta.themeName}
-                  </div>
-                  <div className="text-xs font-bold opacity-90">
-                    {language === 'sw' ? `Na ${buddyMeta.name}` : `With ${buddyMeta.name}`}
-                  </div>
-                </div>
-              </div>
-
-              {isSelected && (
-                <span
-                  style={{
-                    backgroundColor: cardTokens.primary,
-                    color: cardTokens.primaryText
-                  }}
-                  className="w-7 h-7 rounded-full flex items-center justify-center shrink-0"
-                  aria-label="Selected grade"
-                >
-                  <Check className="w-4 h-4 stroke-[3]" aria-hidden="true" />
-                </span>
-              )}
-            </button>
-          );
-        })}
+      {/* Study Buddy Preview for Selected Grade */}
+      <div
+        style={{
+          backgroundColor: activeTokens.neutralBg,
+          borderColor: activeTokens.neutralBorder,
+          borderRadius: activeTokens.cardRadius
+        }}
+        className="p-3 border-2 flex items-center gap-3"
+      >
+        <div
+          style={{
+            backgroundColor: activeTokens.pageBg,
+            borderColor: activeTokens.primary
+          }}
+          className="w-12 h-12 rounded-2xl border-2 flex items-end justify-center overflow-hidden shrink-0"
+        >
+          <Buddy
+            character={buddyId}
+            emotion="happy"
+            size={44}
+            reducedMotionOverride
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div
+            className="text-xs font-black leading-tight"
+            style={{ color: activeTokens.cardHeadingText }}
+          >
+            {language === 'sw'
+              ? `Rafiki yako wa kusoma: ${buddyMeta.name}`
+              : `Your study buddy: ${buddyMeta.name}`}
+          </div>
+          <div className="text-xs font-semibold truncate" style={{ color: activeTokens.cardMutedText }}>
+            {activeTokens.themeName}
+          </div>
+        </div>
       </div>
     </motion.div>
   );

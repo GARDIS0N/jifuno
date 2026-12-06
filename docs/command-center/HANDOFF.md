@@ -42,11 +42,12 @@ Mounted at `/api/ops` in `server/apiRouter.ts` and freshly bundled into `api/_ve
 - `GET /api/ops/approvals`, `POST /api/ops/approvals`, `POST /api/ops/approvals/:id/decision`, `POST /api/ops/approvals/:id/execute`
 
 ### 1.3 Database Migration, CI & Tooling
-- **Additive Migration (Not Auto-Applied):** `supabase/migrations/20261123000001_command_center_ops_tables.sql`
-- **CI Workflow:** `.github/workflows/ci.yml` (`command-center-extension` job + `test:command-center` in `test:all`)
+- **Additive Migration (Not Auto-Applied to Production):** `supabase/migrations/20261206000010_command_center_ops_tables.sql` (renamed from `20261123000001` after merging `origin/main` to avoid timestamp collision).
+- **Stable Chrome Extension ID:** `cfcjnbjpjdicoggomehlfacofccgpnoa` (deterministic via `"key"` in `extensions/command-center/public/manifest.json`; private key stored outside the repository at `C:\Users\Aranza\.antigravity-ide\jifuno-extension-keys\command-center-private.pem`).
+- **CI Workflow:** `.github/workflows/ci.yml` (`command-center-extension` job + `test:command-center` in `test:all`) & `.github/workflows/ops-autonomous-audit.yml` (daily 06:00 UTC).
 - **Packager & Secret Gate:** `extensions/command-center/scripts/package_extension.mjs` (`npm run package` → `jifuno-command-center-v1.0.0.zip`)
 - **Live Smoke Test CLI:** `scripts/verify_command_center_live.mjs`
-- **Documentation:** `docs/command-center/ARCHITECTURE_AUDIT.md`, `BACKLOG.md`, `DECISIONS.md`, `DEPLOYMENT_AND_OPERATIONS.md`, `HANDOFF.md`.
+- **Documentation:** `docs/command-center/ARCHITECTURE_AUDIT.md`, `BACKLOG.md`, `DECISIONS.md`, `DEPLOYMENT_AND_OPERATIONS.md`, `PRODUCTION_DB_AUDIT.md`, `PR_EXECUTION_QUEUE.md`, `HANDOFF.md`.
 
 ---
 
@@ -86,7 +87,7 @@ npm run package
 | :--- | :--- | :--- |
 | `SUPABASE_URL` / `VITE_SUPABASE_URL` | `.env.local` & Vercel | Supabase project URL for server JWT verification & extension auth |
 | `SUPABASE_ANON_KEY` / `VITE_SUPABASE_ANON_KEY` | `.env.local` & Vercel | Public anon key used to build user-scoped RLS Supabase clients |
-| `ALLOWED_EXTENSION_IDS` | Vercel (Production/Preview) | Comma-separated 32-char Chrome Extension ID(s) allowed by CORS |
+| `ALLOWED_EXTENSION_IDS` | Vercel (Production/Preview) | Set to `cfcjnbjpjdicoggomehlfacofccgpnoa` (stable 32-char Chrome Extension ID) |
 
 *(Never place `SUPABASE_SERVICE_ROLE_KEY`, M-Pesa secrets, or GitHub tokens in extension config.)*
 

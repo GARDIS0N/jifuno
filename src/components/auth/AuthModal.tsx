@@ -190,7 +190,7 @@ export const AuthModal: React.FC<Props> = ({
             <BookOpen className="w-6 h-6 text-app-primary" aria-hidden="true" />
             <div>
               <h3 className="text-lg font-black text-app-text">Welcome to Jifuno</h3>
-              <p className="text-xs text-app-primary font-bold">Learn. Play. Level Up.</p>
+              <p className="text-xs text-app-primary font-bold">Learn. Play. Grow.</p>
             </div>
           </div>
           <button

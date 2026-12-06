@@ -1,7 +1,7 @@
 {
   "name": "Jifuno — CBC Gamified Learning",
   "short_name": "Jifuno",
-  "description": "Gamified learning app for Kenya's CBC curriculum (Grades 3–6) with interactive quests and Rafiki Socratic tutor.",
+  "description": "Gamified learning app for Kenya's CBC/CBE curriculum (Grades 1–9) with interactive quests and offline support.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

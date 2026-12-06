@@ -27,3 +27,11 @@ This document records autonomous engineering decisions made while implementing P
 ## DEC-006: PII-Free Extension Diagnostics Logger
 - **Decision:** Implement a bounded in-memory diagnostic ring buffer (`extensions/command-center/src/lib/logger.ts`, max 100 entries) that logs only endpoint paths, HTTP status codes, latency, and error codes—explicitly scrubbing Bearer tokens, emails, and secrets.
 - **Rationale:** Gives operators actionable debugging telemetry in the Side Panel Settings drawer without risking credential or child PII leakage.
+
+## DEC-007: `origin/main` Merge Resolution & Migration Timestamp De-Confliction
+- **Decision:** Resolved conflicts in `package.json` and `server/apiRouter.ts` additively (preserving all Grades 1–9 curriculum, content review, and generation orchestrator routes/tests from `origin/main` alongside `/api/ops/*` and Command Centre tests). Renamed `supabase/migrations/20261123000001_command_center_ops_tables.sql` to `supabase/migrations/20261206000010_command_center_ops_tables.sql` to avoid timestamp collision with `origin/main`'s `20261123000001_grades_1_9_curriculum_core.sql`.
+- **Rationale:** Keeps Supabase migration version prefixes strictly unique while preserving every feature from both branches.
+
+## DEC-008: Stable MV3 Extension Key (`manifest.json` `"key"`)
+- **Decision:** Generated a dedicated 2048-bit RSA key pair using Node `crypto.generateKeyPairSync`. Stored the private key outside the repository at `C:\Users\Aranza\.antigravity-ide\jifuno-extension-keys\command-center-private.pem` (never committed, never printed) and embedded only the DER base64 public key in `extensions/command-center/public/manifest.json` (`"key"`).
+- **Rationale:** Guarantees a deterministic 32-character Chrome Extension ID across developer machines and folder paths so Vercel's `ALLOWED_EXTENSION_IDS` CORS allowlist never breaks on reload.

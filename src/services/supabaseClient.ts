@@ -1,4 +1,5 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { buildAppUrl, peekPendingReturnTo } from '../utils/appUrl.js';
 
 /**
  * Capture the initial browser URL state BEFORE `@supabase/supabase-js` (`detectSessionInUrl: true`)
@@ -184,15 +185,28 @@ export function getInitialRecoveryError(): string | null {
 
 // --- Supabase Authentication Utilities ---
 
-export async function signUpWithEmail(email: string, password: string, userData?: Record<string, any>) {
+export async function signUpWithEmail(
+  email: string,
+  password: string,
+  userData?: Record<string, any>,
+  emailRedirectTo?: string
+) {
   if (!isSupabaseConfigured()) {
     return { data: null, error: new Error('Supabase is not configured') };
   }
+  const pendingReturnTo = peekPendingReturnTo();
+  const defaultTargetPath =
+    pendingReturnTo ||
+    (String(userData?.role || '').toUpperCase() === 'PARENT' ? '/parent/reports' : '/learn');
+  const resolvedEmailRedirect =
+    emailRedirectTo || buildAppUrl(defaultTargetPath, { verified: '1' });
+
   return supabase.auth.signUp({
     email,
     password,
     options: {
-      data: userData
+      data: userData,
+      emailRedirectTo: resolvedEmailRedirect
     }
   });
 }
@@ -212,10 +226,7 @@ export async function resetPasswordForEmail(email: string, redirectTo?: string) 
     return { data: null, error: new Error('Supabase is not configured') };
   }
   const resolvedRedirect =
-    redirectTo ||
-    (typeof window !== 'undefined'
-      ? `${window.location.origin}/admin/login?mode=reset-password`
-      : 'https://jifuno.com/admin/login?mode=reset-password');
+    redirectTo || buildAppUrl('/admin/login', { mode: 'reset-password' });
   return supabase.auth.resetPasswordForEmail(email.trim(), {
     redirectTo: resolvedRedirect
   });
@@ -247,12 +258,16 @@ export function setOtpResetInProgress(active: boolean): void {
   }
 }
 
-/** Emails a one-time reset code (no link). */
-export async function sendPasswordResetCode(email: string) {
+/** Emails a one-time reset code (also passes canonical redirectTo if template includes a link). */
+export async function sendPasswordResetCode(email: string, redirectTo?: string) {
   if (!isSupabaseConfigured()) {
     return { data: null, error: new Error('Supabase is not configured') };
   }
-  return supabase.auth.resetPasswordForEmail(email.trim());
+  const resolvedRedirect =
+    redirectTo || buildAppUrl('/login', { mode: 'reset-password' });
+  return supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: resolvedRedirect
+  });
 }
 
 /** Verifies the emailed code. On success a temporary session exists until the password is set. */

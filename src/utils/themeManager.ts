@@ -8,14 +8,16 @@
  * Default theme: Grade 3 (Bright and Playful)
  */
 
-export type GradeTheme = '3' | '4' | '5' | '6';
+export type GradeTheme = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9';
 
 export const DEFAULT_GRADE_THEME: GradeTheme = '3';
 
 export const GRADE_THEME_STORAGE_KEY = 'jifuno_active_grade';
 
+const VALID_THEME_KEYS = new Set<string>(['1', '2', '3', '4', '5', '6', '7', '8', '9']);
+
 /**
- * Normalizes any grade string, ID, or code to a canonical GradeTheme ('3' | '4' | '5' | '6').
+ * Normalizes any grade string, ID, or code to a canonical GradeTheme ('1'..'9').
  * Fallback is strictly Grade 3 whenever the value is missing, invalid, or undefined.
  */
 export function normalizeGrade(gradeInput: unknown): GradeTheme {
@@ -25,15 +27,15 @@ export function normalizeGrade(gradeInput: unknown): GradeTheme {
 
   const str = String(gradeInput).trim().toLowerCase();
 
-  // Direct numeric matches
-  if (str === '3' || str === 'grade-3' || str === 'g3' || str === 'grade 3') return '3';
-  if (str === '4' || str === 'grade-4' || str === 'g4' || str === 'grade 4') return '4';
-  if (str === '5' || str === 'grade-5' || str === 'g5' || str === 'grade 5') return '5';
-  if (str === '6' || str === 'grade-6' || str === 'g6' || str === 'grade 6') return '6';
+  // Direct numeric / canonical matches (e.g. '1'..'9', 'grade-1'..'grade-9', 'g1'..'g9')
+  const directMatch = str.match(/^(?:grade[-\s]?|g)?([1-9])$/);
+  if (directMatch && VALID_THEME_KEYS.has(directMatch[1])) {
+    return directMatch[1] as GradeTheme;
+  }
 
-  // Regex extraction for any string containing a grade number 3-6
-  const match = str.match(/\b([3-6])\b/);
-  if (match && (match[1] === '3' || match[1] === '4' || match[1] === '5' || match[1] === '6')) {
+  // Regex extraction for any string containing a single grade number 1-9
+  const match = str.match(/\b([1-9])\b/);
+  if (match && VALID_THEME_KEYS.has(match[1])) {
     return match[1] as GradeTheme;
   }
 
@@ -47,7 +49,7 @@ export function normalizeGrade(gradeInput: unknown): GradeTheme {
 export function getCurrentGradeTheme(): GradeTheme {
   if (typeof document !== 'undefined') {
     const attr = document.documentElement.getAttribute('data-grade');
-    if (attr === '3' || attr === '4' || attr === '5' || attr === '6') {
+    if (attr && VALID_THEME_KEYS.has(attr)) {
       return attr as GradeTheme;
     }
   }
@@ -68,10 +70,15 @@ export function getCurrentGradeTheme(): GradeTheme {
  * Primary theme meta-colors for mobile address bar (PWA / Chrome)
  */
 const GRADE_THEME_COLORS: Record<GradeTheme, string> = {
+  '1': '#E85D26',
+  '2': '#0F766E',
   '3': '#FF7A1A',
   '4': '#FFC400',
   '5': '#FF6B5A',
   '6': '#B8F23A',
+  '7': '#38BDF8',
+  '8': '#F5B700',
+  '9': '#2DD4BF',
 };
 
 /**

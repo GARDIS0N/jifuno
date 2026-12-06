@@ -1,5 +1,5 @@
 -- =============================================================================
--- Migration: 20261123000001_command_center_ops_tables.sql
+-- Migration: 20261206000010_command_center_ops_tables.sql
 -- Description: Additive, non-destructive schema for Jifuno Command Center:
 --              1. Widens public.admin_roles CHECK constraint to support all 5
 --                 Command Center roles (super_admin, admin, developer, support, viewer)

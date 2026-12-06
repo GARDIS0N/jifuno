@@ -22,6 +22,13 @@ import {
   ManagedChildProfile
 } from '../../services/parentAccountsService.js';
 import { getSavedLanguage, saveLanguage } from '../../utils/i18n.js';
+import { computeLearnerAchievements } from '../../utils/learningWorlds.js';
+import { getActiveStages, getGradeById } from '../../config/gradesConfig.js';
+import {
+  getNextConfiguredGradeId,
+  generateJuniorSchoolCompletionReport,
+  exportCompletionReportAsMarkdown
+} from '../../services/progressionService.js';
 
 export type ParentNavTab = 'HOME' | 'SUBJECTS' | 'REPORTS' | 'CONTROLS' | 'REWARDS' | 'BILLING' | 'LINK';
 
@@ -41,8 +48,29 @@ const PROXIMITY_LABELS: Record<ProximityLabel, string> = {
   JUST_STARTING: 'Just getting started'
 };
 
+function resolveInitialParentTab(): ParentNavTab {
+  if (typeof window === 'undefined') return 'HOME';
+  try {
+    const path = window.location.pathname.toLowerCase();
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = (params.get('tab') || '').toUpperCase();
+    if (path.startsWith('/billing') || path.startsWith('/payments') || tabParam === 'BILLING' || params.has('receipt')) {
+      return 'BILLING';
+    }
+    if (path.startsWith('/parent/reports') || tabParam === 'REPORTS' || params.has('week') || params.has('learner')) {
+      return 'REPORTS';
+    }
+    if (tabParam === 'SUBJECTS' || tabParam === 'CONTROLS' || tabParam === 'REWARDS' || tabParam === 'LINK') {
+      return tabParam as ParentNavTab;
+    }
+  } catch {
+    // ignore
+  }
+  return 'HOME';
+}
+
 export const ParentDashboard: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<ParentNavTab>('HOME');
+  const [activeTab, setActiveTab] = useState<ParentNavTab>(() => resolveInitialParentTab());
   const [children, setChildren] = useState<ParentChildData[]>([]);
   const [selectedChildIdx, setSelectedChildIdx] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -57,6 +85,8 @@ export const ParentDashboard: React.FC = () => {
 
   // Summaries
   const [weeklySummaries, setWeeklySummaries] = useState<WeeklySummaryRecord[]>([]);
+  const [showCompletionReport, setShowCompletionReport] = useState(false);
+  const [copiedReportNotice, setCopiedReportNotice] = useState(false);
   const [weeklySummary, setWeeklySummary] = useState<any | null>(null);
   const [loadingSummaries, setLoadingSummaries] = useState(false);
 
@@ -115,7 +145,17 @@ export const ParentDashboard: React.FC = () => {
       if (res.error) {
         setErrorNotice(res.error);
       }
-      setChildren(res.children || []);
+      const loadedChildren = res.children || [];
+      setChildren(loadedChildren);
+      if (typeof window !== 'undefined' && loadedChildren.length > 0) {
+        const targetLearner = new URLSearchParams(window.location.search).get('learner');
+        if (targetLearner) {
+          const matchIdx = loadedChildren.findIndex(
+            c => c.student?.id === targetLearner || (c.student as any)?.userId === targetLearner
+          );
+          if (matchIdx >= 0) setSelectedChildIdx(matchIdx);
+        }
+      }
     } catch (err: any) {
       setErrorNotice({ isAccessDenied: false, message: err?.message || 'Failed to load children.' });
     } finally {
@@ -542,6 +582,196 @@ export const ParentDashboard: React.FC = () => {
               </p>
             </div>
           </div>
+
+          {/* Calm Parent Summary: Learning Consistency, Subjects Studied & Achievements */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {/* 7-Day Learning Consistency & Time */}
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-black uppercase tracking-wider text-app-text">
+                  Learning Consistency & Time
+                </h3>
+                <span className="text-[11px] font-bold text-app-primary tabular-nums">
+                  {activeChild.student.streakDays || 0}-day streak
+                </span>
+              </div>
+
+              <div className="grid grid-cols-7 gap-1.5" aria-label="7-day learning consistency">
+                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => {
+                  const activeDays = Math.min(7, activeChild.student.streakDays || 0);
+                  const isActiveDay = idx < activeDays;
+                  return (
+                    <div
+                      key={day}
+                      className={`rounded-xl py-2 px-1 text-center border text-[10px] font-bold ${
+                        isActiveDay
+                          ? 'bg-app-primary text-white border-app-primary'
+                          : 'bg-app-surface text-app-text-muted border-app-line'
+                      }`}
+                    >
+                      <div>{day}</div>
+                      <div className="mt-0.5 text-[11px]">{isActiveDay ? '✓' : '·'}</div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center justify-between text-xs text-app-text-muted pt-1 border-t border-app-line">
+                <span>
+                  Completed lessons:{' '}
+                  <strong className="text-app-text tabular-nums">
+                    {(activeChild.student.completedMissionIds || []).length}
+                  </strong>
+                </span>
+                <span>
+                  Est. learning time:{' '}
+                  <strong className="text-app-text tabular-nums">
+                    {weeklySummary?.minutes_spent ??
+                      Math.max(5, (activeChild.student.completedMissionIds || []).length * 6)}{' '}
+                    min
+                  </strong>
+                </span>
+              </div>
+            </div>
+
+            {/* Subjects Studied & Recent Achievements */}
+            <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-xs font-black uppercase tracking-wider text-app-text">
+                  Subjects Studied & Achievements
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('SUBJECTS')}
+                  className="text-[11px] font-bold text-app-primary hover:underline cursor-pointer"
+                >
+                  All subjects →
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                {(subjectProgress.length > 0 ? subjectProgress.slice(0, 3) : SUBJECT_CATALOG.slice(0, 3).map(s => ({
+                  subjectId: s.id,
+                  subjectName: s.name,
+                  progressPct: 0,
+                  needsPractice: false
+                }))).map(subj => (
+                  <div key={subj.subjectId} className="space-y-1">
+                    <div className="flex items-center justify-between text-[11px] font-bold">
+                      <span className="text-app-text truncate">{subj.subjectName}</span>
+                      <span className="text-app-text-muted tabular-nums">{subj.progressPct}%</span>
+                    </div>
+                    <div className="w-full bg-app-surface rounded-full h-1.5 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-app-primary"
+                        style={{ width: `${Math.min(100, Math.max(4, subj.progressPct))}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 pt-1 border-t border-app-line">
+                {computeLearnerAchievements(activeChild.student, 'en').slice(0, 4).map(ach => (
+                  <span
+                    key={ach.id}
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border ${
+                      ach.unlocked
+                        ? 'bg-app-surface text-app-text border-app-primary'
+                        : 'bg-app-surface text-app-text-muted border-app-line opacity-70'
+                    }`}
+                  >
+                    <span>{ach.unlocked ? '★' : '○'}</span>
+                    <span>{ach.title}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* CBC Stage & Grade Progression + Junior School Completion Summary */}
+          {(() => {
+            const childGradeId = activeChild.student.gradeId || 'grade-4';
+            const gradeCfg = getGradeById(childGradeId);
+            const stageCfg = getActiveStages().find(s => s.key === gradeCfg?.stageKey);
+            const nextGradeId = getNextConfiguredGradeId(childGradeId);
+            const nextGradeCfg = nextGradeId ? getGradeById(nextGradeId) : undefined;
+            const completionReport = showCompletionReport
+              ? generateJuniorSchoolCompletionReport({
+                  student: activeChild.student,
+                  learningAreas: subjectProgress.map(s => ({
+                    learningAreaName: s.subjectName,
+                    masteryPercent: s.progressPct,
+                    completedLessons: Math.max(0, Math.round(s.progressPct / 10))
+                  })),
+                  projects: []
+                })
+              : null;
+
+            return (
+              <div className="bg-app-card border border-app-line rounded-2xl p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-xs font-black uppercase tracking-wider text-app-text">
+                      CBC Stage &amp; Grade Progression (Grades 1–9)
+                    </h3>
+                    <p className="text-xs text-app-text-muted mt-0.5">
+                      Current stage:{' '}
+                      <strong className="text-app-text">
+                        {stageCfg?.name || 'Upper Primary'} · {gradeCfg?.label || childGradeId}
+                      </strong>
+                      {nextGradeCfg
+                        ? ` → Next: ${nextGradeCfg.label}`
+                        : ' · Terminal Junior School grade'}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sound.playClick();
+                      setShowCompletionReport(prev => !prev);
+                      setCopiedReportNotice(false);
+                    }}
+                    className="px-3 py-1.5 rounded-xl border border-app-primary text-xs font-bold text-app-primary bg-app-surface cursor-pointer"
+                  >
+                    {showCompletionReport
+                      ? 'Hide Completion Summary'
+                      : 'Junior School Summary'}
+                  </button>
+                </div>
+
+                {completionReport && (
+                  <div className="bg-app-surface border border-app-line rounded-xl p-3 space-y-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-black text-app-text">
+                        Junior School Completion Summary · {completionReport.learnerName}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const md = exportCompletionReportAsMarkdown(completionReport);
+                          if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+                            navigator.clipboard.writeText(md).catch(() => {});
+                          }
+                          setCopiedReportNotice(true);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-app-primary text-white font-bold text-[11px] cursor-pointer"
+                      >
+                        {copiedReportNotice ? 'Copied Markdown ✓' : 'Copy Markdown Report'}
+                      </button>
+                    </div>
+                    <p className="text-[11px] text-app-text-muted leading-relaxed">
+                      <strong>Disclaimer:</strong> {completionReport.disclaimer}
+                    </p>
+                    <p className="text-[11px] text-app-text-muted leading-relaxed">
+                      <strong>Senior School Pathway Guidance:</strong>{' '}
+                      {completionReport.pathwayGuidanceNote}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* Plain Language Weekly Insight Card */}
           <div className="bg-app-surface border border-app-line rounded-2xl p-4 flex items-start gap-3">

@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>Jifuno — Learn. Play. Level Up. | Kenya CBC Grades 3–6</title>
-    <meta name="description" content="Jifuno is a gamified learning app for Kenya's CBC curriculum (Grades 3–6). Master Mathematics, English, Kiswahili, Science & Social Studies through interactive quests with Rafiki AI." />
+    <title>Jifuno — Learn. Play. Grow. | Kenya CBC Grades 1–9</title>
+    <meta name="description" content="Jifuno is a gamified learning app for Kenya's CBC curriculum (Grades 1–9). Master Mathematics, English, Kiswahili, Science & Social Studies through interactive quests." />
     <meta name="theme-color" content="#FF7A1A" />
 
-    <!-- Grade Theme Anti-Flash Initialization (Phase 4: Instant Zero-Flash Restoration) -->
+    <!-- Grade Theme Anti-Flash Initialization (Configurable Grades 1-9+) -->
     <script>
       (function() {
         try {
           var saved = localStorage.getItem('jifuno_active_grade') || localStorage.getItem('jifuno_user');
           var grade = '3';
           if (saved) {
-            if (/^[3-6]$/.test(saved)) {
+            if (/^[1-9]\d*$/.test(saved)) {
               grade = saved;
             } else {
-              var match = saved.match(/"grade(?:Id)?"\s*:\s*"?(\d|grade-\d)"?/i);
+              var match = saved.match(/"grade(?:Id)?"\s*:\s*"?(\d+|grade-\d+)"?/i);
               if (match && match[1]) {
                 var g = match[1].replace('grade-', '');
-                if (['3','4','5','6'].indexOf(g) !== -1) grade = g;
+                if (/^[1-9]\d*$/.test(g)) grade = g;
               }
             }
           }
@@ -31,8 +31,8 @@
 
     <!-- Open Graph / Meta Tags -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Jifuno — Learn. Play. Level Up. | Kenya CBC Grades 3–6" />
-    <meta property="og:description" content="Gamified Kenyan CBC learning platform for Grades 3–6 with interactive quests, offline support, and Rafiki Socratic AI Tutor." />
+    <meta property="og:title" content="Jifuno — Learn. Play. Grow. | Kenya CBC Grades 1–9" />
+    <meta property="og:description" content="Gamified Kenyan CBC learning platform for Grades 1–9 with interactive quests and offline support." />
 
     <!-- App Identity -->
     <meta name="application-name" content="Jifuno" />

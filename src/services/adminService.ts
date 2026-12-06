@@ -7,11 +7,20 @@
 
 import { supabase, isSupabaseConfigured, getSession } from './supabaseClient.js';
 import { Question, ContentStatus, QuestionType, DifficultyLevel } from '../types/cbe.js';
+import {
+  ContentPayload,
+  ContentReviewActor,
+  ContentReviewAuditEntry,
+  ContentReviewItem,
+  ContentReviewOverview,
+  ContentReviewVersion
+} from '../types/contentReview.js';
 import { DEMO_MODE_ENABLED } from '../utils/demoMode.js';
 
 export interface AdminRoleInfo {
   userId: string;
-  role: 'super_admin' | 'content_editor' | 'support' | 'finance' | 'analyst' | null;
+  role: 'super_admin' | 'content_admin' | 'read_only_admin' | 'content_editor' | 'support' | 'finance' | 'analyst' | null;
+  canPublishContent?: boolean;
   permissions: string[];
 }
 
@@ -1536,6 +1545,283 @@ export class AdminService {
       }
     } catch (err: any) {
       return { success: false, error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  // =========================================================================
+  // Admin-Led Content Review & Approval Governance API
+  // =========================================================================
+
+  public async getContentReviewOverview(): Promise<{
+    overview: ContentReviewOverview | null;
+    actor?: ContentReviewActor;
+    error?: AdminServiceError;
+  }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/content-review/overview', { headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { overview: null, error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { overview: null, error: { isAccessDenied: false, message: json.error || 'Failed to load review overview.' } };
+      }
+      return { overview: json.overview, actor: json.actor };
+    } catch (err: any) {
+      return { overview: null, error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async listContentReviewItems(params: Record<string, string | undefined> = {}): Promise<{
+    items: ContentReviewItem[];
+    error?: AdminServiceError;
+  }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const qs = new URLSearchParams();
+      for (const [k, v] of Object.entries(params)) {
+        if (v && v !== 'ALL') qs.set(k, v);
+      }
+      const url = `/api/admin/content-review/items${qs.toString() ? `?${qs.toString()}` : ''}`;
+      const res = await fetch(url, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { items: [], error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { items: [], error: { isAccessDenied: false, message: json.error || 'Failed to load review items.' } };
+      }
+      return { items: json.items || [] };
+    } catch (err: any) {
+      return { items: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getContentReviewItemDetail(id: string): Promise<{
+    item: ContentReviewItem | null;
+    versions: ContentReviewVersion[];
+    auditLogs: ContentReviewAuditEntry[];
+    error?: AdminServiceError;
+  }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/content-review/items/${encodeURIComponent(id)}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { item: null, versions: [], auditLogs: [], error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { item: null, versions: [], auditLogs: [], error: { isAccessDenied: false, message: json.error || 'Failed to load item detail.' } };
+      }
+      return { item: json.item, versions: json.versions || [], auditLogs: json.auditLogs || [] };
+    } catch (err: any) {
+      return { item: null, versions: [], auditLogs: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  private async postContentReviewAction(
+    path: string,
+    body?: Record<string, unknown>,
+    method: 'POST' | 'PUT' = 'POST'
+  ): Promise<{ item?: ContentReviewItem; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/content-review${path}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { error: { isAccessDenied: false, message: json.error || 'Action failed.' } };
+      }
+      return { item: json.item };
+    } catch (err: any) {
+      return { error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public editContentReviewItem(id: string, content: Partial<ContentPayload>, reason?: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}`, { content, reason }, 'PUT');
+  }
+
+  public approveContentReviewItem(id: string, note?: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/approve`, { note });
+  }
+
+  public async bulkApproveContentReviewItems(
+    itemIds: string[],
+    confirmBulkApproval: boolean,
+    note?: string
+  ): Promise<{ approvedIds: string[]; blocked: Array<{ id: string; reason: string }>; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/content-review/bulk-approve', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ itemIds, confirmBulkApproval, note })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { approvedIds: [], blocked: [], error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) {
+        return { approvedIds: [], blocked: [], error: { isAccessDenied: false, message: json.error || 'Bulk approval failed.' } };
+      }
+      return { approvedIds: json.approvedIds || [], blocked: json.blocked || [] };
+    } catch (err: any) {
+      return { approvedIds: [], blocked: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public rejectContentReviewItem(id: string, reason: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/reject`, { reason });
+  }
+
+  public requestContentRevision(id: string, feedback: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/request-revision`, { feedback });
+  }
+
+  public publishContentReviewItem(id: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/publish`);
+  }
+
+  public unpublishContentReviewItem(id: string, reason: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/unpublish`, { reason });
+  }
+
+  public rollbackContentReviewItem(id: string, targetVersion: number, reason: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/rollback`, { targetVersion, reason });
+  }
+
+  public archiveContentReviewItem(id: string, reason?: string) {
+    return this.postContentReviewAction(`/items/${encodeURIComponent(id)}/archive`, { reason });
+  }
+
+  // =========================================================================
+  // Phase D: Curriculum Factory Dashboard & Generation Orchestrator API
+  // =========================================================================
+
+  public async getCurriculumFactoryDashboard(params: { gradeId?: string; learningAreaCode?: string } = {}): Promise<{
+    data: any | null;
+    error?: AdminServiceError;
+  }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const qs = new URLSearchParams();
+      if (params.gradeId && params.gradeId !== 'ALL') qs.set('gradeId', params.gradeId);
+      if (params.learningAreaCode && params.learningAreaCode !== 'ALL') qs.set('learningAreaCode', params.learningAreaCode);
+      const res = await fetch(`/api/admin/content-review/factory-dashboard${qs.toString() ? `?${qs}` : ''}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401 || res.status === 403) {
+        return { data: null, error: { isAccessDenied: true, message: json.error || "You don't have access" } };
+      }
+      if (!res.ok) return { data: null, error: { isAccessDenied: false, message: json.error || 'Failed to load factory dashboard.' } };
+      return { data: json };
+    } catch (err: any) {
+      return { data: null, error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getCurriculumAcquisitionQueue(gradeId?: string): Promise<{ data: any | null; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const qs = gradeId && gradeId !== 'ALL' ? `?gradeId=${encodeURIComponent(gradeId)}` : '';
+      const res = await fetch(`/api/admin/content-review/acquisition-queue${qs}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { data: null, error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load queue.' } };
+      return { data: json };
+    } catch (err: any) {
+      return { data: null, error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async listGenerationJobs(): Promise<{ jobs: any[]; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/generation-jobs', { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { jobs: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load jobs.' } };
+      return { jobs: json.jobs || [] };
+    } catch (err: any) {
+      return { jobs: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async createGenerationJob(payload: Record<string, unknown>): Promise<{ job?: any; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch('/api/admin/generation-jobs', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to create job.' } };
+      return { job: json.job };
+    } catch (err: any) {
+      return { error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async runGenerationJobAction(
+    jobId: string,
+    action: 'run-batch' | 'pause' | 'resume' | 'retry-failed' | 'cancel',
+    body?: Record<string, unknown>
+  ): Promise<{ job?: any; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/generation-jobs/${encodeURIComponent(jobId)}/${action}`, {
+        method: 'POST',
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { error: { isAccessDenied: res.status === 403, message: json.error || `Failed to ${action}.` } };
+      return { job: json.job };
+    } catch (err: any) {
+      return { error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getGenerationJobLogs(jobId: string): Promise<{ logs: any[]; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/generation-jobs/${encodeURIComponent(jobId)}/logs`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { logs: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load logs.' } };
+      return { logs: json.logs || [] };
+    } catch (err: any) {
+      return { logs: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getGenerationJobCheckpoints(jobId: string): Promise<{ checkpoints: any[]; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const res = await fetch(`/api/admin/generation-jobs/${encodeURIComponent(jobId)}/checkpoints`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { checkpoints: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load checkpoints.' } };
+      return { checkpoints: json.checkpoints || [] };
+    } catch (err: any) {
+      return { checkpoints: [], error: { isAccessDenied: false, message: err.message } };
+    }
+  }
+
+  public async getGenerationCostLedger(jobId?: string): Promise<{ entries: any[]; summary?: any; error?: AdminServiceError }> {
+    try {
+      const headers = await this.getAuthHeaders();
+      const qs = jobId ? `?jobId=${encodeURIComponent(jobId)}` : '';
+      const res = await fetch(`/api/admin/generation-jobs/cost-ledger${qs}`, { headers });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) return { entries: [], error: { isAccessDenied: res.status === 403, message: json.error || 'Failed to load cost ledger.' } };
+      return { entries: json.entries || [], summary: json.summary };
+    } catch (err: any) {
+      return { entries: [], error: { isAccessDenied: false, message: err.message } };
     }
   }
 }

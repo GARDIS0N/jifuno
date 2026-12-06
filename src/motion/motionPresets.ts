@@ -21,6 +21,26 @@ export interface MotionPersonality {
 }
 
 export const GRADE_MOTION_PERSONALITIES: Record<GradeTheme, MotionPersonality> = {
+  '1': {
+    grade: '1',
+    multiplier: 1.25,
+    tapScale: 0.91,
+    tapWobble: true,
+    ease: [0.34, 1.56, 0.64, 1],
+    stiffness: 430,
+    damping: 20,
+    useConfetti: true,
+  },
+  '2': {
+    grade: '2',
+    multiplier: 1.2,
+    tapScale: 0.92,
+    tapWobble: true,
+    ease: [0.34, 1.56, 0.64, 1],
+    stiffness: 420,
+    damping: 20,
+    useConfetti: true,
+  },
   '3': {
     grade: '3',
     multiplier: 1.2,
@@ -60,6 +80,36 @@ export const GRADE_MOTION_PERSONALITIES: Record<GradeTheme, MotionPersonality> =
     stiffness: 350,
     damping: 30,
     useConfetti: false, // Strict: no confetti in Grade 6
+  },
+  '7': {
+    grade: '7',
+    multiplier: 0.75,
+    tapScale: 0.98,
+    tapWobble: false,
+    ease: [0.4, 0, 0.2, 1],
+    stiffness: 360,
+    damping: 32,
+    useConfetti: false,
+  },
+  '8': {
+    grade: '8',
+    multiplier: 0.75,
+    tapScale: 0.98,
+    tapWobble: false,
+    ease: [0.4, 0, 0.2, 1],
+    stiffness: 360,
+    damping: 32,
+    useConfetti: false,
+  },
+  '9': {
+    grade: '9',
+    multiplier: 0.7,
+    tapScale: 0.98,
+    tapWobble: false,
+    ease: [0.4, 0, 0.2, 1],
+    stiffness: 380,
+    damping: 34,
+    useConfetti: false,
   },
 };
 

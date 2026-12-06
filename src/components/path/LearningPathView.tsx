@@ -22,7 +22,11 @@ import { PathNode } from './PathNode.js';
 import { GradeScenery } from './GradeScenery.js';
 import { PathMapSkeleton } from './PathMapSkeleton.js';
 import { BuddyAccessory } from '../mascot/Buddy.js';
+import { JifunoMascot } from '../mascot/JifunoMascot.js';
 import { ChunkyButton } from '../ui/ChunkyButton.js';
+import { WorldCard } from '../ui/WorldCard.js';
+import { LearnerDashboardHero } from './LearnerDashboardHero.js';
+import { mapSubjectToLearningWorld } from '../../utils/learningWorlds.js';
 import { Grade3PlaygroundHome } from './skins/Grade3PlaygroundHome.js';
 import { Grade4StoryWorldHome } from './skins/Grade4StoryWorldHome.js';
 import { Grade5ArcadeHome } from './skins/Grade5ArcadeHome.js';
@@ -75,6 +79,19 @@ export const LearningPathView: React.FC<Props> = ({
         // If subject has an explicit religious stream, filter to match family choice
         if (subj.religiousEducationStream) {
           return subj.religiousEducationStream === religiousStream;
+        }
+
+        // Also filter by legacy RE subject IDs/titles when religiousEducationStream is omitted
+        const idLow = (subj.id || '').toLowerCase();
+        const titleLow = (subj.title?.en || '').toLowerCase();
+        if (idLow.includes('ire') || titleLow.includes('islamic')) {
+          return religiousStream === 'IRE';
+        }
+        if (idLow.includes('hre') || titleLow.includes('hindu')) {
+          return religiousStream === 'HRE';
+        }
+        if (idLow.includes('cre') || titleLow.includes('christian')) {
+          return religiousStream === 'CRE';
         }
 
         return true;
@@ -254,11 +271,30 @@ export const LearningPathView: React.FC<Props> = ({
   } | null>(null);
 
   let buddyAccessory: BuddyAccessory = 'none';
+  let dailyGoalMinutes = 10;
   try {
-    buddyAccessory = getOnboardingState().guestProgress?.buddyAccessory || 'none';
+    const ob = getOnboardingState();
+    buddyAccessory = ob.guestProgress?.buddyAccessory || 'none';
+    dailyGoalMinutes = ob.dailyGoalMinutes || 10;
   } catch {
     buddyAccessory = 'none';
   }
+
+  const learningWorlds = useMemo(() => {
+    return filteredSubjects.map(subj =>
+      mapSubjectToLearningWorld(subj, student.completedMissionIds || [], language)
+    );
+  }, [filteredSubjects, student.completedMissionIds, language]);
+
+  const activeWorld = useMemo(() => {
+    return learningWorlds.find(w => w.subjectId === activeSubject?.id) || learningWorlds[0] || null;
+  }, [learningWorlds, activeSubject]);
+
+  const recommendedWorlds = useMemo(() => {
+    return learningWorlds
+      .filter(w => w.subjectId !== activeSubject?.id && w.nextQuest)
+      .slice(0, 2);
+  }, [learningWorlds, activeSubject]);
 
   if (isLoading || !grade || filteredSubjects.length === 0) {
     return <PathMapSkeleton grade={gradeUI.grade} />;
@@ -332,127 +368,255 @@ export const LearningPathView: React.FC<Props> = ({
         </div>
       )}
       {/* =========================================================================
+          0. PERSONALISED LEARNER DASHBOARD HERO
+          Welcome, avatar/buddy, current grade, XP & level, daily goal ring,
+          streak, and recent achievements driven by live StudentProfile data.
+          ========================================================================= */}
+      <LearnerDashboardHero
+        student={student}
+        gradeNum={gradeUI.grade}
+        gradeLabel={getLocalized(grade.name, language)}
+        buddyAccessory={buddyAccessory}
+        dailyGoalMinutes={dailyGoalMinutes}
+        language={language}
+      />
+
+      {/* =========================================================================
           1. ONE LARGE CONTINUE CARD DIRECTLY UNDER TOP BAR
-          Merges Rafiki mascot into the card with short speech bubble and big START button.
+          Immediately communicates what the learner should do next with
+          expressive mascot intro and chunky primary CTA.
           ========================================================================= */}
       {nextLessonItem && (
         <motion.div
-          initial={reducedMotion ? {} : { opacity: 0, y: 8 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={springTransition}
-          className="w-full p-5 sm:p-6 rounded-3xl bg-card border-2 border-primary/40 shadow-xl space-y-4"
+          style={{
+            backgroundColor: pathTokens.neutralBg,
+            color: pathTokens.cardHeadingText,
+            borderTopColor: pathTokens.neutralBorder,
+            borderLeftColor: pathTokens.neutralBorder,
+            borderRightColor: pathTokens.neutralBorder,
+            borderBottomColor: pathTokens.primaryEdge,
+            borderRadius: pathTokens.cardRadius
+          }}
+          className="w-full p-5 sm:p-6 border-2 border-b-[6px] shadow-md space-y-4"
         >
-          {/* Top Line: Subject Badge + Next Up Tag */}
-          <div className="flex items-center justify-between gap-3">
+          {/* Top Line: Active Learning World Badge + Next Up Tag */}
+          <div className="flex items-center justify-between gap-3 flex-wrap">
             <span
-              className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider text-slate-950 shadow-sm"
-              style={{ backgroundColor: activeSubject?.color || 'var(--primary)' }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider shadow-xs"
+              style={{
+                backgroundColor: pathTokens.primary,
+                color: pathTokens.primaryText
+              }}
             >
               <CurriculumIcon name={activeSubject?.icon || 'Calculator'} size={15} />
-              <span>{getLocalized(activeSubject?.title, language)}</span>
+              <span>{activeWorld?.worldName || getLocalized(activeSubject?.title, language)}</span>
             </span>
 
-            <span className="text-[11px] font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-lg border border-primary/30">
-              {language === 'sw' ? 'Somo Lifuatalo' : 'Next Up'}
+            <span
+              className="text-[11px] font-extrabold px-2.5 py-1 rounded-lg border"
+              style={{
+                backgroundColor: pathTokens.selectedBg,
+                color: pathTokens.selectedText,
+                borderColor: pathTokens.selectedBorder
+              }}
+            >
+              {language === 'sw' ? 'Somo Lifuatalo' : 'Continue Learning'}
             </span>
           </div>
 
           {/* Lesson Title & Unit Context */}
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-foreground leading-tight">
+            <h2
+              className="text-xl sm:text-2xl font-black leading-tight"
+              style={{ fontFamily: pathTokens.fontDisplay, color: pathTokens.cardHeadingText }}
+            >
               {nextQuestTitle}
             </h2>
-            <p className="text-xs text-primary font-bold mt-1 line-clamp-1">
-              {activeStrand ? getLocalized(activeStrand.title, language) : ''}
+            <p className="text-xs font-extrabold mt-1 line-clamp-1" style={{ color: pathTokens.cardMutedText }}>
+              {getLocalized(activeSubject?.title, language)}
+              {activeStrand ? ` · ${getLocalized(activeStrand.title, language)}` : ''}
             </p>
           </div>
 
-          {/* Merged Rafiki Avatar + Speech Bubble Inside Card */}
+          {/* Expressive Mascot Teaching Intro (Kasuku on G3 / Grade Buddy on G4-6) */}
           <div
-            className="flex items-center gap-3 p-3.5 rounded-2xl border-2 shadow-inner"
+            className="flex items-center gap-3 p-3.5 rounded-2xl border-2"
             style={{
               backgroundColor: pathTokens.selectedBg,
               borderColor: pathTokens.selectedBorder
             }}
           >
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400 flex items-center justify-center shrink-0 shadow-md">
-              <SparklesIcon size={24} color="#F59E0B" />
+            <div className="shrink-0">
+              <JifunoMascot
+                mascot={gradeUI.grade === '3' ? 'kasuku' : undefined}
+                grade={gradeUI.grade}
+                state="teaching"
+                size={52}
+                accessory={buddyAccessory}
+              />
             </div>
             <p
               className="text-xs sm:text-sm font-bold leading-relaxed"
               style={{ color: pathTokens.selectedText }}
             >
-              "{language === 'sw' ? `Hebu tutatue "${nextQuestTitle}"!` : `Let's solve "${nextQuestTitle}"!`}"
+              "{language === 'sw'
+                ? `Twende tukamilishe "${nextQuestTitle}" pamoja!`
+                : `Ready for your next adventure? Let's master "${nextQuestTitle}"!`}"
             </p>
           </div>
 
-          {/* Big START Button (56px+ height, prominent, inviting) */}
-          <button
-            type="button"
+          {/* Big Tactile ChunkyButton CTA */}
+          <ChunkyButton
+            variant="primary"
+            grade={gradeUI.grade}
             onClick={handlePrimaryContinue}
-            className="btn-breathing-glow w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-lg shadow-xl shadow-emerald-500/30 transition-all cursor-pointer flex items-center justify-center gap-3 min-h-[56px] active:scale-98"
+            className="w-full min-h-[56px]"
           >
-            <ArrowRightIcon size={18} className="inline mr-1" />
-            <span>{language === 'sw' ? 'ANZA SOMO' : 'START LESSON'}</span>
-            <ArrowRightIcon size={18} className="inline" />
-          </button>
+            <span className="inline-flex items-center justify-center gap-2.5">
+              <span>{language === 'sw' ? 'ANZA SOMO' : 'START LESSON'}</span>
+              <ArrowRightIcon size={18} className="inline" />
+            </span>
+          </ChunkyButton>
         </motion.div>
       )}
 
       {/* =========================================================================
-          2. COMPACT HORIZONTAL SUBJECT SWITCHER
-          Small round icons with labels, distinct icon and color per subject.
+          1B. RECOMMENDED ACTIVITIES (Quick jumps into other grade worlds)
           ========================================================================= */}
-      <div className="space-y-1.5 pt-1">
+      {recommendedWorlds.length > 0 && (
+        <div className="space-y-2">
+          <div className="flex items-center justify-between px-1">
+            <span
+              className="text-xs font-extrabold uppercase tracking-wider"
+              style={{ color: pathTokens.mutedText }}
+            >
+              {language === 'sw' ? 'Shughuli Zinazopendekezwa' : 'Recommended For You'}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {recommendedWorlds.map(rec => {
+              const recQuestTitle = rec.nextQuest
+                ? getLocalized(rec.nextQuest.title, language)
+                : rec.worldName;
+              return (
+                <button
+                  key={rec.subjectId}
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    if (rec.nextQuest) {
+                      onStartQuest(rec.nextQuest.id);
+                    } else {
+                      handleSelectSubject(rec.subjectId);
+                    }
+                  }}
+                  style={{
+                    backgroundColor: pathTokens.neutralBg,
+                    color: pathTokens.cardHeadingText,
+                    borderTopColor: pathTokens.neutralBorder,
+                    borderLeftColor: pathTokens.neutralBorder,
+                    borderRightColor: pathTokens.neutralBorder,
+                    borderBottomColor: pathTokens.neutralEdge,
+                    borderRadius: pathTokens.cardRadius
+                  }}
+                  className="p-3.5 border-2 border-b-[4px] flex items-center justify-between gap-3 text-left cursor-pointer hover:brightness-[0.98] active:translate-y-[2px] transition-transform min-h-[64px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                      style={{
+                        backgroundColor: pathTokens.selectedBg,
+                        color: pathTokens.selectedText
+                      }}
+                      aria-hidden="true"
+                    >
+                      <CurriculumIcon name={rec.iconName} size={20} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wide truncate" style={{ color: pathTokens.cardMutedText }}>
+                        {rec.worldName}
+                      </div>
+                      <div className="text-sm font-black truncate" style={{ color: pathTokens.cardHeadingText }}>
+                        {recQuestTitle}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowRightIcon size={16} className="shrink-0 opacity-70" />
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* =========================================================================
+          2. COMPACT HORIZONTAL SUBJECT SWITCHER & INTERACTIVE LEARNING WORLDS
+          Quick-tap world pills + illustrated Learning World cards backed by real CBC subjects.
+          ========================================================================= */}
+      <div className="space-y-3 pt-1">
         <div className="flex items-center justify-between px-1">
           <span className="text-xs font-extrabold uppercase tracking-wider" style={{ color: pathTokens.mutedText }}>
-            {language === 'sw' ? 'Masomo ya Darasa' : 'Subjects'}
+            {language === 'sw' ? 'Ulimwengu wa Masomo' : 'Interactive Learning Worlds'}
           </span>
-          <span className="text-[11px] text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/60">
-            {getLocalized(grade.name, language)}
+          <span
+            className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border"
+            style={{
+              backgroundColor: pathTokens.chipBg,
+              color: pathTokens.chipText,
+              borderColor: pathTokens.chipBorder
+            }}
+          >
+            {learningWorlds.length} {language === 'sw' ? 'Masomo' : 'Worlds'}
           </span>
         </div>
 
-        {/* Compact Horizontal Scroll Row */}
+        {/* Compact horizontal quick-jump world pills */}
         <div className="flex items-center gap-3 overflow-x-auto pb-2 pt-1 scrollbar-none px-1">
-          {filteredSubjects.map(subj => {
-            const isSelected = subj.id === selectedSubjectId;
-
+          {learningWorlds.map(world => {
+            const isSelected = world.subjectId === selectedSubjectId;
             return (
               <button
-                key={subj.id}
+                key={`pill-${world.subjectId}`}
                 type="button"
-                onClick={() => handleSelectSubject(subj.id)}
-                className="flex flex-col items-center gap-1.5 shrink-0 group cursor-pointer focus:outline-none"
+                onClick={() => handleSelectSubject(world.subjectId)}
                 aria-pressed={isSelected}
+                style={{
+                  backgroundColor: isSelected ? pathTokens.primary : pathTokens.chipBg,
+                  color: isSelected ? pathTokens.primaryText : pathTokens.chipText,
+                  borderTopColor: isSelected ? pathTokens.primaryEdge : pathTokens.chipBorder,
+                  borderLeftColor: isSelected ? pathTokens.primaryEdge : pathTokens.chipBorder,
+                  borderRightColor: isSelected ? pathTokens.primaryEdge : pathTokens.chipBorder,
+                  borderBottomColor: isSelected ? pathTokens.primaryEdge : pathTokens.chipBorder
+                }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border-2 border-b-[3px] text-xs font-extrabold shrink-0 cursor-pointer transition-transform active:translate-y-[1px] min-h-[40px]"
               >
-                {/* Small Round Icon (52px diameter) */}
-                <div
-                  className={`w-13 h-13 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-xl transition-all shadow-md ${
-                    isSelected
-                      ? 'ring-4 scale-105 shadow-lg'
-                      : 'bg-slate-900 border-2 border-slate-800 hover:border-slate-700 opacity-80 group-hover:opacity-100 group-hover:scale-102'
-                  }`}
-                  style={{
-                    backgroundColor: isSelected ? `${subj.color}35` : undefined,
-                    borderColor: isSelected ? subj.color : undefined,
-                    color: isSelected ? subj.color : '#94a3b8',
-                    boxShadow: isSelected ? `0 0 16px ${subj.color}40` : undefined
-                  }}
-                >
-                  <CurriculumIcon name={subj.icon} size={22} />
-                </div>
-
-                {/* Small Clean Label */}
-                <span
-                  className="text-[11px] font-extrabold text-center max-w-[76px] truncate leading-tight"
-                  style={{ color: isSelected ? pathTokens.headingText : pathTokens.mutedText }}
-                >
-                  {getLocalized(subj.title, language)}
-                </span>
+                <CurriculumIcon name={world.iconName} size={16} />
+                <span className="whitespace-nowrap">{world.subjectTitle}</span>
               </button>
             );
           })}
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {learningWorlds.map(world => (
+            <WorldCard
+              key={world.subjectId}
+              worldName={world.worldName}
+              subjectTitle={world.subjectTitle}
+              subtitle={world.subtitle}
+              iconName={world.iconName}
+              accentColor={world.accentColor}
+              completedLessons={world.completedLessons}
+              totalLessons={world.totalLessons}
+              isSelected={world.subjectId === selectedSubjectId}
+              grade={gradeUI.grade}
+              onSelect={() => handleSelectSubject(world.subjectId)}
+              language={language}
+            />
+          ))}
         </div>
       </div>
 

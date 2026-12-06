@@ -361,7 +361,7 @@ export const LoginPage: React.FC<Props> = ({
                 CBC
               </span>
             </div>
-            <p className="text-[10px] text-app-primary font-bold">Learn. Play. Level Up.</p>
+            <p className="text-[10px] text-app-primary font-bold">Learn. Play. Grow.</p>
           </div>
         </div>
 
@@ -979,7 +979,7 @@ export const LoginPage: React.FC<Props> = ({
       {/* Footer with Legal Links */}
       <footer className="border-t border-app-line bg-app-card px-4 py-4 text-center text-xs text-app-text-muted space-y-2">
         <p>
-          <strong className="text-app-text">Jifuno</strong> • Learn. Play. Level Up. • Designed for Kenyan Competency-Based Education (CBE / CBC).
+          <strong className="text-app-text">Jifuno</strong> • Learn. Play. Grow. • Designed for Kenyan Competency-Based Education (CBE / CBC).
         </p>
         <div className="flex items-center justify-center gap-4 text-xs text-app-text-muted">
           <button

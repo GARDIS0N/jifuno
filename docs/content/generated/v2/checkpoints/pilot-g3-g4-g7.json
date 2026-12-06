@@ -1,0 +1,2850 @@
+{
+  "job_id": "pilot-g3-g4-g7",
+  "status": "COMPLETED",
+  "paused": false,
+  "completed_keys": [
+    "9ea7f40c69c8fbda",
+    "ac17696db123d063",
+    "df4283a2415854d2"
+  ],
+  "failed_keys": {},
+  "retries": 0,
+  "tokens_used": 0,
+  "cost_usd": 0.0,
+  "max_budget_usd": 0.0,
+  "lessons": [
+    {
+      "item_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "item_type": "LESSON",
+      "idempotency_key": "9ea7f40c69c8fbda",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "grade_and_learning_area": {
+        "grade_id": "grade-3",
+        "stage": "Lower Primary",
+        "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+        "learning_area_name": "Mathematical Activities"
+      },
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "strand_and_sub_strand": {
+        "strand": "Numbers & Operations",
+        "sub_strand": "Subtraction within 1,000"
+      },
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "lesson_title": "Subtraction within 1,000: Everyday Kenyan Counting (1)",
+      "learning_objectives": [
+        "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations."
+      ],
+      "prerequisite_knowledge": [
+        "Basic prior-grade familiarity with numbers & operations."
+      ],
+      "introduction": "At a Nakuru farm, learners count bags and fruit each day. Today we practice subtraction within 1,000.",
+      "teaching_explanation": "We group tens and ones to work fast and stay right. First add the ones digits. Next add the tens digits. Check your work by counting on a number line. This helps when buying milk or counting books in class.",
+      "kenyan_examples": [
+        "Amina counts 29 mangoes in one basket and 17 mangoes in a second basket in Machakos.",
+        "A Kisumu class packs 29 pencils and 17 rubbers for a group task."
+      ],
+      "worked_examples": [
+        {
+          "problem": "A trader in Meru has 29 red apples and 17 green apples. How many apples in all?",
+          "steps": [
+            "Step 1: Add the ones digits first.",
+            "Step 2: Add the tens digits next.",
+            "Step 3: 29 + 17 = 46 apples."
+          ],
+          "answer": "46 apples"
+        }
+      ],
+      "practical_activities": [
+        "Use bottle tops or maize seeds in bundles of ten to model two-digit sums with a partner."
+      ],
+      "guided_practice": [
+        "Work through the example for Subtraction within 1,000 with your partner and explain each step."
+      ],
+      "independent_practice": [
+        "Complete questions 1 to 4 on Subtraction within 1,000 in your notebook without hints."
+      ],
+      "summary": [
+        "Key concept: Subtraction within 1,000 applies directly to everyday Kenyan life.",
+        "Always check units and explain your reasoning clearly."
+      ],
+      "assessment_questions": [
+        "q-v2-grade-3-mathemat-9ea7f4-01",
+        "q-v2-grade-3-mathemat-9ea7f4-02",
+        "q-v2-grade-3-mathemat-9ea7f4-03",
+        "q-v2-grade-3-mathemat-9ea7f4-04",
+        "q-v2-grade-3-mathemat-9ea7f4-05",
+        "q-v2-grade-3-mathemat-9ea7f4-06",
+        "q-v2-grade-3-mathemat-9ea7f4-07"
+      ],
+      "correct_answers": [
+        "46",
+        "46",
+        "29",
+        "46",
+        "56",
+        "17",
+        "46"
+      ],
+      "answer_explanations": [
+        "Add 29 and 17 by grouping ones and tens to get 46 sacks.",
+        "Adding 29 and 17 gives 46 learners in total.",
+        "Subtract 17 sold loaves from 46 loaves to leave 29 loaves.",
+        "Combine both daily savings: KES 29 + KES 17 = KES 46.",
+        "Add the first two teams (46) and then add 10 to get 56 trees.",
+        "Subtract 29 books in Box 1 from 46 total books to get 17 books.",
+        "Grouping tens and ones with bottle tops confirms 29 + 17 = 46."
+      ],
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720190+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "SKIPPED_LESSON",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": 3.63,
+            "note": "OK (FKGL 3.63 <= 5.5 for Lower Primary)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": null,
+            "note": "SKIPPED_LESSON"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK (16 required sections present)"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "les-v2-grade-4-science_-ac1769",
+      "item_type": "LESSON",
+      "idempotency_key": "ac17696db123d063",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "grade_and_learning_area": {
+        "grade_id": "grade-4",
+        "stage": "Upper Primary",
+        "learning_area_code": "SCIENCE_TECHNOLOGY",
+        "learning_area_name": "Science & Technology"
+      },
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "strand_and_sub_strand": {
+        "strand": "Living Things & Environment",
+        "sub_strand": "Plant Germination & Conditions"
+      },
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "lesson_title": "Plant Germination & Conditions: Safe Science at School",
+      "learning_objectives": [
+        "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya."
+      ],
+      "prerequisite_knowledge": [
+        "Basic prior-grade familiarity with living things & environment."
+      ],
+      "introduction": "In Kenyan farms and towns, science keeps water, plants, and homes safe. Today we study plant germination & conditions.",
+      "teaching_explanation": "We watch plants and objects closely and write down what we see. A fair test changes only one thing at a time. Clean hands and safe tools protect us during class work. These habits help families across Kenya solve daily tasks well.",
+      "kenyan_examples": [
+        "Learners in Kakamega observe local plants and rain collection near their school garden.",
+        "Families in Nakuru sort clean and unsafe materials around the compound."
+      ],
+      "worked_examples": [
+        {
+          "problem": "A Grade 4 class in Nyeri compares plant growth in sunlit soil and shaded soil over 7 days. How do they keep the test fair?",
+          "steps": [
+            "Step 1: Use the same type of bean seed and same soil amount in both tins.",
+            "Step 2: Give both tins the same volume of water each morning.",
+            "Step 3: Change only sunlight so any height difference comes from light."
+          ],
+          "answer": "Keep seed type, soil, and water equal; change only sunlight."
+        }
+      ],
+      "practical_activities": [
+        "Observe two school-garden samples with a notebook and record three visible differences safely."
+      ],
+      "guided_practice": [
+        "Work through the example for Plant Germination & Conditions with your partner and explain each step."
+      ],
+      "independent_practice": [
+        "Complete questions 1 to 4 on Plant Germination & Conditions in your notebook without hints."
+      ],
+      "summary": [
+        "Key concept: Plant Germination & Conditions applies directly to everyday Kenyan life.",
+        "Always check units and explain your reasoning clearly."
+      ],
+      "assessment_questions": [
+        "q-v2-grade-4-science_-ac1769-01",
+        "q-v2-grade-4-science_-ac1769-02",
+        "q-v2-grade-4-science_-ac1769-03",
+        "q-v2-grade-4-science_-ac1769-04",
+        "q-v2-grade-4-science_-ac1769-05",
+        "q-v2-grade-4-science_-ac1769-06",
+        "q-v2-grade-4-science_-ac1769-07"
+      ],
+      "correct_answers": [
+        "To keep the test fair",
+        "Wear gloves or wash hands with soap afterwards",
+        "Supports safe daily habits at home and practical learning at school",
+        "35",
+        "Plants need adequate water to stay healthy and grow",
+        "Compost food peels and recycle plastic bottles separately",
+        "Growth equals Day 5 height minus Day 1 height in cm"
+      ],
+      "answer_explanations": [
+        "Changing only one factor while keeping water equal ensures a fair scientific test.",
+        "Wearing gloves and washing hands with soap prevents germs from entering the body.",
+        "Linking science concepts to home and school shows practical understanding of the outcome.",
+        "Adding 15 litres and 20 litres gives 35 litres of collected rainwater.",
+        "Because only water differed, the evidence shows plants require water for healthy growth.",
+        "Food peels rot into useful compost while plastics must be recycled to prevent pollution.",
+        "Measuring at soil level on both days gives an accurate growth measurement in centimetres."
+      ],
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524819+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "SKIPPED_LESSON",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": 4.87,
+            "note": "OK (FKGL 4.87 <= 8.0 for Upper Primary)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": null,
+            "note": "SKIPPED_LESSON"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK (16 required sections present)"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "les-v2-grade-7-math-df4283",
+      "item_type": "LESSON",
+      "idempotency_key": "df4283a2415854d2",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "grade_and_learning_area": {
+        "grade_id": "grade-7",
+        "stage": "Junior School",
+        "learning_area_code": "MATH",
+        "learning_area_name": "Mathematics"
+      },
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "strand_and_sub_strand": {
+        "strand": "Numbers",
+        "sub_strand": "Whole Numbers, Place Value and Rounding"
+      },
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "lesson_title": "Whole Numbers, Place Value and Rounding: Junior School Practice (3)",
+      "learning_objectives": [
+        "Explore Whole Numbers, Place Value and Rounding (Supplementary OER Scope \u2014 not KICD-verified)"
+      ],
+      "prerequisite_knowledge": [
+        "Basic prior-grade familiarity with numbers."
+      ],
+      "introduction": "Kenyan counties, farms, and shops rely on accurate number work every day. This supplementary lesson builds whole numbers, place value and rounding.",
+      "teaching_explanation": "A clear method prevents arithmetic slips with larger whole numbers. Break numbers into place values or prime factors before computing. Always estimate first so you can spot an unreasonable answer fast. Check units such as KES, kg, or km at the end.",
+      "kenyan_examples": [
+        "A Trans Nzoia cooperative packs 30 crates of 25 kg maize each.",
+        "Two Eldoret matatu routes depart on regular 30-minute and 36-minute schedules."
+      ],
+      "worked_examples": [
+        {
+          "problem": "A Kericho depot loads 30 crates with 25 tea packets each. How many packets are loaded?",
+          "steps": [
+            "Step 1: Multiply 30 by 20 to get 600.",
+            "Step 2: Multiply 30 by 5 to get 150.",
+            "Step 3: Add 600 + 150 = 750 packets."
+          ],
+          "answer": "750 packets"
+        }
+      ],
+      "practical_activities": [
+        "Audit a mock KES 5,000 Kenyan school-club budget and verify each subtotal by estimation."
+      ],
+      "guided_practice": [
+        "Work through the example for Whole Numbers, Place Value and Rounding with your partner and explain each step."
+      ],
+      "independent_practice": [
+        "Complete questions 1 to 4 on Whole Numbers, Place Value and Rounding in your notebook without hints."
+      ],
+      "summary": [
+        "Key concept: Whole Numbers, Place Value and Rounding applies directly to everyday Kenyan life.",
+        "Always check units and explain your reasoning clearly."
+      ],
+      "assessment_questions": [
+        "q-v2-grade-7-math-df4283-01",
+        "q-v2-grade-7-math-df4283-02",
+        "q-v2-grade-7-math-df4283-03",
+        "q-v2-grade-7-math-df4283-04",
+        "q-v2-grade-7-math-df4283-05",
+        "q-v2-grade-7-math-df4283-06",
+        "q-v2-grade-7-math-df4283-07"
+      ],
+      "correct_answers": [
+        "750",
+        "66",
+        "12000",
+        "75",
+        "6",
+        "6000",
+        "750"
+      ],
+      "answer_explanations": [
+        "Multiply 30 boxes by 25 books per box to get 750 books.",
+        "Add 30 and 36 by combining tens and ones to get 66.",
+        "Multiply 30 trays by KES 400 to get KES 12000.",
+        "Divide 300 km equally by 4 trips to get 75 km.",
+        "The greatest whole number dividing both 30 and 36 evenly is 6.",
+        "Subtract KES 1,500 from KES 7500 to leave KES 6000.",
+        "Using the distributive rule confirms 30 \u00d7 20 + 30 \u00d7 5 = 750."
+      ],
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391833+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "SKIPPED_LESSON",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": 7.23,
+            "note": "OK (FKGL 7.23 <= 10.0 for Junior School)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": null,
+            "note": "SKIPPED_LESSON"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK (15 required sections present)"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    }
+  ],
+  "questions": [
+    {
+      "item_id": "q-v2-grade-3-mathemat-9ea7f4-01",
+      "item_type": "QUESTION",
+      "idempotency_key": "9ea7f40c69c8fbda-q01",
+      "lesson_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720108+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "A Kisii farm picked 29 sacks and then 17 sacks of tea. Find the total.",
+      "options": {
+        "A": "44",
+        "B": "46",
+        "C": "49",
+        "D": "56"
+      },
+      "correct_option": "B",
+      "expected_answer": "46",
+      "math_spec": {
+        "op": "expr",
+        "expr": "29 + 17"
+      },
+      "explanation": "Add 29 and 17 by grouping ones and tens to get 46 sacks.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (46)",
+            "recomputed": "46"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "OK"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 13,
+            "note": "OK (max 13 <= 16 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-3-mathemat-9ea7f4-02",
+      "item_type": "QUESTION",
+      "idempotency_key": "9ea7f40c69c8fbda-q02",
+      "lesson_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720127+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "EASY",
+      "prompt": "Work out 29 + 17 for two Eldoret school buses.",
+      "expected_answer": "46",
+      "acceptable_answers": [
+        "46",
+        "46 learners"
+      ],
+      "math_spec": {
+        "op": "expr",
+        "expr": "29 + 17"
+      },
+      "explanation": "Adding 29 and 17 gives 46 learners in total.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (46)",
+            "recomputed": "46"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 9,
+            "note": "OK (max 9 <= 16 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-3-mathemat-9ea7f4-03",
+      "item_type": "QUESTION",
+      "idempotency_key": "9ea7f40c69c8fbda-q03",
+      "lesson_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720139+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "STRUCTURED",
+      "difficulty": "MEDIUM",
+      "prompt": "A Kiambu shop has 46 loaves of bread. It sells 17 loaves. How many stay?",
+      "sub_parts": [
+        "(a) Write the number sentence.",
+        "(b) Find the remaining loaves."
+      ],
+      "marking_guide": [
+        "Correct subtraction 46 - 17",
+        "Final answer 29 loaves"
+      ],
+      "expected_answer": "29",
+      "math_spec": {
+        "op": "expr",
+        "expr": "46 - 17"
+      },
+      "explanation": "Subtract 17 sold loaves from 46 loaves to leave 29 loaves.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (29)",
+            "recomputed": "29"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 11,
+            "note": "OK (max 11 <= 16 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-3-mathemat-9ea7f4-04",
+      "item_type": "QUESTION",
+      "idempotency_key": "9ea7f40c69c8fbda-q04",
+      "lesson_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720148+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "APPLICATION",
+      "difficulty": "MEDIUM",
+      "prompt": "Juma saves KES 29 on Monday and KES 17 on Tuesday. Find his total savings.",
+      "context_data": "Monday: KES 29; Tuesday: KES 17",
+      "marking_guide": [
+        "Add 29 + 17",
+        "State answer as KES 46"
+      ],
+      "expected_answer": "46",
+      "math_spec": {
+        "op": "expr",
+        "expr": "29 + 17"
+      },
+      "explanation": "Combine both daily savings: KES 29 + KES 17 = KES 46.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (46)",
+            "recomputed": "46"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 11,
+            "note": "OK (max 11 <= 16 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-3-mathemat-9ea7f4-05",
+      "item_type": "QUESTION",
+      "idempotency_key": "9ea7f40c69c8fbda-q05",
+      "lesson_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720157+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "PROBLEM_SOLVING",
+      "difficulty": "CHALLENGING",
+      "prompt": "Three Nyeri teams planted 29, 17, and 10 trees. Find the total trees planted.",
+      "solution_steps": [
+        "First add 29 + 17 = 46",
+        "Then add 10 to get 56"
+      ],
+      "expected_answer": "56",
+      "math_spec": {
+        "op": "expr",
+        "expr": "29 + 17 + 10"
+      },
+      "explanation": "Add the first two teams (46) and then add 10 to get 56 trees.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (56)",
+            "recomputed": "56"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 14,
+            "note": "OK (max 14 <= 16 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-3-mathemat-9ea7f4-06",
+      "item_type": "QUESTION",
+      "idempotency_key": "9ea7f40c69c8fbda-q06",
+      "lesson_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720165+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "scenario_context": "At a Mombasa book table, 46 books must fit in two boxes.",
+      "prompt": "Box 1 holds 29 books. How many books go into Box 2?",
+      "marking_guide": [
+        "Subtract 29 from 46",
+        "Answer: 17 books"
+      ],
+      "expected_answer": "17",
+      "math_spec": {
+        "op": "expr",
+        "expr": "46 - 29"
+      },
+      "explanation": "Subtract 29 books in Box 1 from 46 total books to get 17 books.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (17)",
+            "recomputed": "17"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 14,
+            "note": "OK (max 14 <= 16 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-3-mathemat-9ea7f4-07",
+      "item_type": "QUESTION",
+      "idempotency_key": "9ea7f40c69c8fbda-q07",
+      "lesson_id": "les-v2-grade-3-mathemat-9ea7f4",
+      "grade_id": "grade-3",
+      "stage": "Lower Primary",
+      "learning_area_code": "MATHEMATICAL_ACTIVITIES",
+      "learning_area_name": "Mathematical Activities",
+      "strand": "Numbers & Operations",
+      "sub_strand": "Subtraction within 1,000",
+      "outcome_id": "inv-grade-3-substrand-g3-math-u3-lo1",
+      "outcome_statement": "Subtract up to 3-digit numbers without regrouping using place-value alignment and daily trading situations.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:00.720174+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "PRACTICAL_ACTIVITY",
+      "difficulty": "CHALLENGING",
+      "prompt": "Use bottle tops to show 29 + 17 in tens and ones. Record your sum.",
+      "materials": [
+        "Bottle tops",
+        "Exercise book"
+      ],
+      "procedure_steps": [
+        "Group tens into bundles",
+        "Count ones",
+        "Combine all tens and ones"
+      ],
+      "observation_rubric": [
+        "Accurate ten-bundles",
+        "Correct recorded total 46"
+      ],
+      "expected_answer": "46",
+      "math_spec": {
+        "op": "expr",
+        "expr": "29 + 17"
+      },
+      "explanation": "Grouping tens and ones with bottle tops confirms 29 + 17 = 46.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (46)",
+            "recomputed": "46"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 11,
+            "note": "OK (max 11 <= 16 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-g3-math-u3-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-4-science_-ac1769-01",
+      "item_type": "QUESTION",
+      "idempotency_key": "ac17696db123d063-q01",
+      "lesson_id": "les-v2-grade-4-science_-ac1769",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524710+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "Why does a Grade 4 learner in Kitale keep water equal in a plant light test?",
+      "options": {
+        "A": "To keep the test fair",
+        "B": "To finish the lesson early",
+        "C": "To hide the soil colour",
+        "D": "To stop seeds from growing"
+      },
+      "correct_option": "A",
+      "expected_answer": "To keep the test fair",
+      "explanation": "Changing only one factor while keeping water equal ensures a fair scientific test.",
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "NO_MATH_SPEC",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "NON_NUMERIC_SKIPPED"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 16,
+            "note": "OK (max 16 <= 18 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-4-science_-ac1769-02",
+      "item_type": "QUESTION",
+      "idempotency_key": "ac17696db123d063-q02",
+      "lesson_id": "les-v2-grade-4-science_-ac1769",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524736+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "EASY",
+      "prompt": "Name one safety step before handling soil samples in a Meru school garden.",
+      "expected_answer": "Wear gloves or wash hands with soap afterwards",
+      "acceptable_answers": [
+        "Wear gloves",
+        "Wash hands with soap"
+      ],
+      "explanation": "Wearing gloves and washing hands with soap prevents germs from entering the body.",
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "NO_MATH_SPEC",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 13,
+            "note": "OK (max 13 <= 18 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-4-science_-ac1769-03",
+      "item_type": "QUESTION",
+      "idempotency_key": "ac17696db123d063-q03",
+      "lesson_id": "les-v2-grade-4-science_-ac1769",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524749+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "STRUCTURED",
+      "difficulty": "MEDIUM",
+      "prompt": "Explain two ways plant germination & conditions helps families in your county.",
+      "sub_parts": [
+        "(a) State one benefit at home.",
+        "(b) State one benefit at school."
+      ],
+      "marking_guide": [
+        "Valid home application",
+        "Valid school application"
+      ],
+      "expected_answer": "Supports safe daily habits at home and practical learning at school",
+      "explanation": "Linking science concepts to home and school shows practical understanding of the outcome.",
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "NO_MATH_SPEC",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 13,
+            "note": "OK (max 13 <= 18 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-4-science_-ac1769-04",
+      "item_type": "QUESTION",
+      "idempotency_key": "ac17696db123d063-q04",
+      "lesson_id": "les-v2-grade-4-science_-ac1769",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524761+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "APPLICATION",
+      "difficulty": "MEDIUM",
+      "prompt": "A Kisumu rain tank collects 15 litres on Monday and 20 litres on Tuesday. Find the total.",
+      "context_data": "Monday: 15 litres; Tuesday: 20 litres",
+      "marking_guide": [
+        "Add 15 + 20",
+        "Include unit: 35 litres"
+      ],
+      "expected_answer": "35",
+      "math_spec": {
+        "op": "expr",
+        "expr": "15 + 20"
+      },
+      "explanation": "Adding 15 litres and 20 litres gives 35 litres of collected rainwater.",
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (35)",
+            "recomputed": "35"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 14,
+            "note": "OK (max 14 <= 18 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-4-science_-ac1769-05",
+      "item_type": "QUESTION",
+      "idempotency_key": "ac17696db123d063-q05",
+      "lesson_id": "les-v2-grade-4-science_-ac1769",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524773+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "PROBLEM_SOLVING",
+      "difficulty": "CHALLENGING",
+      "prompt": "Seedlings in a dry tin wilted while watered ones grew tall. What conclusion fits best?",
+      "solution_steps": [
+        "Compare both tins",
+        "Link wilting to lack of water"
+      ],
+      "expected_answer": "Plants need adequate water to stay healthy and grow",
+      "explanation": "Because only water differed, the evidence shows plants require water for healthy growth.",
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "NO_MATH_SPEC",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 13,
+            "note": "OK (max 13 <= 18 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-4-science_-ac1769-06",
+      "item_type": "QUESTION",
+      "idempotency_key": "ac17696db123d063-q06",
+      "lesson_id": "les-v2-grade-4-science_-ac1769",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524784+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "scenario_context": "During a Machakos clean-up, learners find plastic bottles and food peels mixed together.",
+      "prompt": "What is the safest way for the class to sort these two wastes?",
+      "marking_guide": [
+        "Separate biodegradable food peels for compost",
+        "Place plastic bottles in recycling bin"
+      ],
+      "expected_answer": "Compost food peels and recycle plastic bottles separately",
+      "explanation": "Food peels rot into useful compost while plastics must be recycled to prevent pollution.",
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "NO_MATH_SPEC",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 14,
+            "note": "OK (max 14 <= 18 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-4-science_-ac1769-07",
+      "item_type": "QUESTION",
+      "idempotency_key": "ac17696db123d063-q07",
+      "lesson_id": "les-v2-grade-4-science_-ac1769",
+      "grade_id": "grade-4",
+      "stage": "Upper Primary",
+      "learning_area_code": "SCIENCE_TECHNOLOGY",
+      "learning_area_name": "Science & Technology",
+      "strand": "Living Things & Environment",
+      "sub_strand": "Plant Germination & Conditions",
+      "outcome_id": "inv-grade-4-substrand-germination-lo1",
+      "outcome_statement": "Demonstrate through observation the key requirements for germination of bean and maize seeds in Kenya.",
+      "curriculum_verification_status": "BACKFILLED_UNVERIFIED_CITATION",
+      "is_supplementary": false,
+      "supplementary_disclaimer": null,
+      "provenance": {
+        "source_ids": [
+          "REPO:data/cbe_database.json#lo-germ-01"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:01.524798+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "PRACTICAL_ACTIVITY",
+      "difficulty": "CHALLENGING",
+      "prompt": "Measure the height of a bean seedling on Day 1 and Day 5 using a ruler. Record growth.",
+      "materials": [
+        "Bean seedling",
+        "30 cm ruler",
+        "Notebook"
+      ],
+      "procedure_steps": [
+        "Place ruler at soil level",
+        "Read height in cm",
+        "Subtract Day 1 from Day 5"
+      ],
+      "observation_rubric": [
+        "Accurate cm reading",
+        "Clear subtraction showing growth"
+      ],
+      "expected_answer": "Growth equals Day 5 height minus Day 1 height in cm",
+      "explanation": "Measuring at soil level on both days gives an accurate growth measurement in centimetres.",
+      "qa_v2": {
+        "subject_category": "SCIENCE_TECH",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (BACKFILLED_UNVERIFIED_CITATION)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "NO_MATH_SPEC",
+            "recomputed": ""
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 16,
+            "note": "OK (max 16 <= 18 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "REPO:data/cbe_database.json#lo-germ-01"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-7-math-df4283-01",
+      "item_type": "QUESTION",
+      "idempotency_key": "df4283a2415854d2-q01",
+      "lesson_id": "les-v2-grade-7-math-df4283",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391746+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "MULTIPLE_CHOICE",
+      "difficulty": "EASY",
+      "prompt": "A Thika factory packs 30 boxes of 25 books each. Find the total books.",
+      "options": {
+        "A": "725",
+        "B": "750",
+        "C": "775",
+        "D": "800"
+      },
+      "correct_option": "B",
+      "expected_answer": "750",
+      "math_spec": {
+        "op": "expr",
+        "expr": "30 * 25"
+      },
+      "explanation": "Multiply 30 boxes by 25 books per box to get 750 books.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (750)",
+            "recomputed": "750"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "OK"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 12,
+            "note": "OK (max 12 <= 20 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-7-math-df4283-02",
+      "item_type": "QUESTION",
+      "idempotency_key": "df4283a2415854d2-q02",
+      "lesson_id": "les-v2-grade-7-math-df4283",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391770+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "SHORT_ANSWER",
+      "difficulty": "EASY",
+      "prompt": "Calculate the sum of 30 and 36.",
+      "expected_answer": "66",
+      "acceptable_answers": [
+        "66"
+      ],
+      "math_spec": {
+        "op": "expr",
+        "expr": "30 + 36"
+      },
+      "explanation": "Add 30 and 36 by combining tens and ones to get 66.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (66)",
+            "recomputed": "66"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 12,
+            "note": "OK (max 12 <= 20 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-7-math-df4283-03",
+      "item_type": "QUESTION",
+      "idempotency_key": "df4283a2415854d2-q03",
+      "lesson_id": "les-v2-grade-7-math-df4283",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391781+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "STRUCTURED",
+      "difficulty": "MEDIUM",
+      "prompt": "A Nairobi vendor buys 30 trays of eggs at KES 400 each. Find the total cost.",
+      "sub_parts": [
+        "(a) State the operation.",
+        "(b) Compute the total in KES."
+      ],
+      "marking_guide": [
+        "Multiplication",
+        "KES 12000"
+      ],
+      "expected_answer": "12000",
+      "math_spec": {
+        "op": "expr",
+        "expr": "30 * 400"
+      },
+      "explanation": "Multiply 30 trays by KES 400 to get KES 12000.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (12000)",
+            "recomputed": "12000"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 12,
+            "note": "OK (max 12 <= 20 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-7-math-df4283-04",
+      "item_type": "QUESTION",
+      "idempotency_key": "df4283a2415854d2-q04",
+      "lesson_id": "les-v2-grade-7-math-df4283",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391791+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "APPLICATION",
+      "difficulty": "MEDIUM",
+      "prompt": "A Mombasa bus covers 300 km in 4 equal trips. Find one trip distance.",
+      "context_data": "Total distance: 300 km; Trips: 4",
+      "marking_guide": [
+        "Divide 300 by 4",
+        "Answer: 75 km"
+      ],
+      "expected_answer": "75",
+      "math_spec": {
+        "op": "expr",
+        "expr": "(30 * 10) // 4"
+      },
+      "explanation": "Divide 300 km equally by 4 trips to get 75 km.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (75)",
+            "recomputed": "75"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 11,
+            "note": "OK (max 11 <= 20 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-7-math-df4283-05",
+      "item_type": "QUESTION",
+      "idempotency_key": "df4283a2415854d2-q05",
+      "lesson_id": "les-v2-grade-7-math-df4283",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391799+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "PROBLEM_SOLVING",
+      "difficulty": "CHALLENGING",
+      "prompt": "Find the Greatest Common Divisor (GCD) of 30 and 36.",
+      "solution_steps": [
+        "List prime factors of each number",
+        "Multiply shared prime factors"
+      ],
+      "expected_answer": "6",
+      "math_spec": {
+        "op": "gcd",
+        "args": [
+          30,
+          36
+        ]
+      },
+      "explanation": "The greatest whole number dividing both 30 and 36 evenly is 6.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (6)",
+            "recomputed": "6"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 12,
+            "note": "OK (max 12 <= 20 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-7-math-df4283-06",
+      "item_type": "QUESTION",
+      "idempotency_key": "df4283a2415854d2-q06",
+      "lesson_id": "les-v2-grade-7-math-df4283",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391808+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "SCENARIO",
+      "difficulty": "MEDIUM",
+      "scenario_context": "A Kisumu school club raises KES 7500 and spends KES 1,500 on chalk.",
+      "prompt": "How many Kenya shillings remain in the club kitty?",
+      "marking_guide": [
+        "Subtract 1500 from 7500",
+        "KES 6000"
+      ],
+      "expected_answer": "6000",
+      "math_spec": {
+        "op": "expr",
+        "expr": "7500 - 1500"
+      },
+      "explanation": "Subtract KES 1,500 from KES 7500 to leave KES 6000.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (6000)",
+            "recomputed": "6000"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 11,
+            "note": "OK (max 11 <= 20 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    },
+    {
+      "item_id": "q-v2-grade-7-math-df4283-07",
+      "item_type": "QUESTION",
+      "idempotency_key": "df4283a2415854d2-q07",
+      "lesson_id": "les-v2-grade-7-math-df4283",
+      "grade_id": "grade-7",
+      "stage": "Junior School",
+      "learning_area_code": "MATH",
+      "learning_area_name": "Mathematics",
+      "strand": "Numbers",
+      "sub_strand": "Whole Numbers, Place Value and Rounding",
+      "outcome_id": "inv-oer-g7-math-numbers-01",
+      "outcome_statement": "Supplementary OER scope: Whole Numbers, Place Value and Rounding",
+      "curriculum_verification_status": "OER_SCOPE_ONLY",
+      "is_supplementary": true,
+      "supplementary_disclaimer": "SUPPLEMENTARY CONTENT ONLY \u2014 derived from OPEN OER topic scope; NOT an official KICD-verified curriculum requirement.",
+      "provenance": {
+        "source_ids": [
+          "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+        ],
+        "scope_use_only": true,
+        "licence": "JIFUNO-ORIGINAL",
+        "author_type": "ai_generated",
+        "generation_date": "2026-11-25T18:54:02.391817+00:00",
+        "model": "jifuno-content-factory-v2",
+        "reviewer": null,
+        "status": "DRAFT"
+      },
+      "question_type": "PRACTICAL_ACTIVITY",
+      "difficulty": "CHALLENGING",
+      "prompt": "Verify 30 \u00d7 25 = 750 by splitting 25 into 20 + 5 in your workbook.",
+      "materials": [
+        "Exercise book",
+        "Pen"
+      ],
+      "procedure_steps": [
+        "Compute 30 \u00d7 20",
+        "Compute 30 \u00d7 5",
+        "Add both partial products"
+      ],
+      "observation_rubric": [
+        "Both partial products accurate",
+        "Final sum 750"
+      ],
+      "expected_answer": "750",
+      "math_spec": {
+        "op": "expr",
+        "expr": "30 * 25"
+      },
+      "explanation": "Using the distributive rule confirms 30 \u00d7 20 + 30 \u00d7 5 = 750.",
+      "qa_v2": {
+        "subject_category": "QUANTITATIVE",
+        "checks": {
+          "A_curriculum_alignment": {
+            "passed": true,
+            "note": "OK (OER_SCOPE_ONLY, SUPPLEMENTARY)"
+          },
+          "B_factual_accuracy": {
+            "passed": true,
+            "note": "OK (deterministic sanity passed; human admin review still required)"
+          },
+          "C_math_verification": {
+            "passed": true,
+            "note": "VERIFIED (750)",
+            "recomputed": "750"
+          },
+          "D_answer_key": {
+            "passed": true,
+            "note": "OK"
+          },
+          "E_distractor_equivalence": {
+            "passed": true,
+            "note": "SKIPPED_NOT_MCQ"
+          },
+          "F_duplicate_detection": {
+            "passed": true,
+            "note": "OK"
+          },
+          "G_readability": {
+            "passed": true,
+            "fkgl": null,
+            "note": "N/A (FKGL applied to lessons only; questions checked in Check I)"
+          },
+          "H_kenyan_context": {
+            "passed": true,
+            "note": "OK"
+          },
+          "I_question_clarity": {
+            "passed": true,
+            "max_sentence_words": 13,
+            "note": "OK (max 13 <= 20 words)"
+          },
+          "J_pedagogical_quality": {
+            "passed": true,
+            "note": "OK"
+          },
+          "K_source_provenance": {
+            "passed": true,
+            "note": "OK"
+          },
+          "L_copyright_similarity": {
+            "passed": true,
+            "similarity_score": 0.0,
+            "sources_compared": [
+              "https://www.siyavula.com/read/za/mathematics/grade-7 | https://en.wikibooks.org/wiki/Pre-Algebra"
+            ],
+            "note": "NO_FETCHED_SCOPE_SOURCES_TO_COMPARE"
+          },
+          "M_content_completeness": {
+            "passed": true,
+            "note": "OK"
+          }
+        },
+        "passed": true,
+        "failure_reasons": [],
+        "accuracy_disclaimer": "Automated QA checks detect structural, mathematical, lexical, and provenance defects deterministically, but do not guarantee perfect educational or academic accuracy. Human Jifuno Admin review is required before approval and publication."
+      }
+    }
+  ],
+  "rejected": [],
+  "updated_at": "2026-11-25T18:54:03.258279+00:00"
+}

@@ -22,6 +22,7 @@ import {
 } from '../src/utils/adaptiveDifficulty.js';
 import { getQuestion as getCurriculumQuestionById } from '../src/data/curriculum/index.js';
 import { enforcePlanLearnerLimit } from '../src/services/entitlementService.js';
+import { getActiveGrades } from '../src/config/gradesConfig.js';
 import { authMiddleware } from './authMiddleware.js';
 import { issueParentSessionToken, roleCanUseParentSession } from './parentSession.js';
 import { authRateLimiter, answerCheckLimiter, generalApiLimiter, tutorChatLimiter } from './rateLimiter.js';
@@ -32,6 +33,7 @@ import { parseJsonContent, parseCsvContent, importContentBatch } from '../src/se
 import { validateBulkContent } from '../src/services/contentQualityValidator.js';
 import { darajaService } from './darajaService.js';
 import { isDemoAuthEnabled } from './demoMode.js';
+import { buildAppUrl } from '../src/utils/appUrl.js';
 import { LEGAL_VERSION } from '../src/content/legal/constants.js';
 import {
   normalizeParentPhone,
@@ -58,6 +60,9 @@ import { handleTelegramWebhook } from '../bot/webhookHandler.js';
 import { fetchPaymentTransactionByCheckoutId, fetchSubscriptionFromPostgres, isPostgresPersistenceActive, supabaseServer } from './postgresStore.js';
 import { sendDailyQuizPolls } from '../bot/dailyQuiz.js';
 import { opsRouter } from './ops/opsRouter.js';
+import { createContentReviewRouter } from './contentReviewRouter.js';
+import { createGenerationOrchestratorRouter } from './generationOrchestratorRouter.js';
+import { learnerPublishedContentService } from './learnerPublishedContentService.js';
 
 // Internal errors are logged for operators and never echoed to callers. A raw message can carry
 // database, provider or file-system details that ordinary users should not see.
@@ -85,6 +90,10 @@ apiRouter.use(authMiddleware);
 
 // Jifuno Command Center Operations API (dedicated server-side team RBAC)
 apiRouter.use('/ops', opsRouter);
+// Admin-Led Content Review & Approval governance routes (strict server-side RBAC)
+apiRouter.use('/admin/content-review', createContentReviewRouter());
+// Phase C: Production-Grade Curriculum Generation Orchestrator routes (admin-only)
+apiRouter.use('/admin/generation-jobs', createGenerationOrchestratorRouter());
 
 // Request-scoped user resolution helper (prevents cross-user state leaks in concurrent requests)
 function resolveRequestUser(req: Request): User | null {
@@ -420,15 +429,66 @@ apiRouter.get('/curriculum/sub-strands', (req: Request, res: Response) => {
   res.json({ subStrands: cbeDb.getSubStrands(strandId) });
 });
 
+function setNoStoreGovernanceHeaders(res: Response): void {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('X-Jifuno-Content-Epoch', String(learnerPublishedContentService.getPublicationEpoch()));
+}
+
 apiRouter.get('/curriculum/lessons', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
   const subStrandId = req.query.subStrandId as string | undefined;
-  res.json({ lessons: cbeDb.getLessons(subStrandId) });
+  const gradeId = req.query.gradeId as string | undefined;
+  // Legacy Grades 3-6 lessons are explicitly tagged as grandfathered; any ID managed by governance
+  // must pass the strict PUBLISHED gate (prevents spoofing a legacy ID to bypass unpublish).
+  const legacyLessons = cbeDb
+    .getLessons(subStrandId)
+    .filter(l => !learnerPublishedContentService.isGovernanceManagedId(l.id))
+    .map(l => ({ ...l, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const }));
+  const publishedGovLessons = learnerPublishedContentService.listPublishedLessons({
+    gradeId,
+    subStrandId
+  });
+  res.json({ lessons: [...legacyLessons, ...publishedGovLessons] });
 });
 
 apiRouter.get('/curriculum/lesson/:id', (req: Request, res: Response) => {
-  const lesson = cbeDb.getLessonById(paramStr(req.params.id));
-  if (!lesson) return res.status(404).json({ error: 'Lesson not found' });
-  res.json({ lesson });
+  setNoStoreGovernanceHeaders(res);
+  const id = paramStr(req.params.id);
+  // If an ID is managed by the governance system, enforce PUBLISHED-only strictly (never fall back to legacy).
+  if (learnerPublishedContentService.isGovernanceManagedId(id)) {
+    const publishedLesson = learnerPublishedContentService.getPublishedLessonById(id);
+    if (publishedLesson) return res.json({ lesson: publishedLesson });
+    return res.status(404).json({ error: 'Lesson not found' });
+  }
+
+  const legacyLesson = cbeDb.getLessonById(id);
+  if (legacyLesson) {
+    return res.json({ lesson: { ...legacyLesson, governanceOrigin: 'LEGACY_GRADES_3_6_GRANDFATHERED' as const } });
+  }
+
+  return res.status(404).json({ error: 'Lesson not found' });
+});
+
+// Strictly PUBLISHED-only learner practice questions (answer keys stripped; ignores client status/preview params)
+apiRouter.get('/curriculum/published-questions', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const gradeId = req.query.gradeId as string | undefined;
+  const learningArea = req.query.learningArea as string | undefined;
+  const subStrandId = req.query.subStrandId as string | undefined;
+  const questions = learnerPublishedContentService.listPublishedQuestions({
+    gradeId,
+    learningArea,
+    subStrandId
+  });
+  res.json({ questions });
+});
+
+apiRouter.get('/curriculum/published-question/:id', (req: Request, res: Response) => {
+  setNoStoreGovernanceHeaders(res);
+  const q = learnerPublishedContentService.getPublishedQuestionById(paramStr(req.params.id));
+  if (!q) return res.status(404).json({ error: 'Published question not found' });
+  return res.json({ question: q });
 });
 
 // -------------------------------------------------------------
@@ -1147,15 +1207,15 @@ apiRouter.get('/parent/child/:studentId/skill-proximity', (req: Request, res: Re
   return res.json({ success: true, studentId: student.id, proximity });
 });
 
-// Parent Grade Selection & Correction (Grades 3, 4, 5, 6)
+// Parent Grade Selection & Correction (Configurable Grades 1-9+)
 apiRouter.put('/parent/child/:studentId/grade', async (req: Request, res: Response) => {
   try {
     const studentId = paramStr(req.params.studentId);
     const { gradeId } = req.body as { gradeId?: string };
 
-    if (!gradeId || !['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
+    if (!gradeId || !/^grade-[1-9]\d*$/.test(gradeId.trim().toLowerCase())) {
       return res.status(400).json({
-        error: 'Valid gradeId is required (grade-3, grade-4, grade-5, or grade-6)'
+        error: 'Valid gradeId is required (e.g. grade-1 through grade-9)'
       });
     }
 
@@ -1226,8 +1286,8 @@ apiRouter.post('/parent/children', (req: Request, res: Response) => {
     if (!fullName || typeof fullName !== 'string' || !fullName.trim()) {
       return res.status(400).json({ error: 'Child fullName is required' });
     }
-    if (!['grade-3', 'grade-4', 'grade-5', 'grade-6'].includes(gradeId)) {
-      return res.status(400).json({ error: 'Invalid gradeId (must be grade-3 to grade-6)' });
+    if (!gradeId || !/^grade-[1-9]\d*$/.test(String(gradeId).trim().toLowerCase())) {
+      return res.status(400).json({ error: 'Invalid gradeId (expected grade-1, grade-2, ..., grade-9+)' });
     }
 
     const existingIds = parent?.childrenStudentIds || [];
@@ -1409,7 +1469,7 @@ apiRouter.get('/admin/content/schema', (req: Request, res: Response) => {
   res.json({
     schemaVersion: '1.2.0',
     curriculumVersion: 'CBC-KICD-2024',
-    supportedGrades: ['grade-3', 'grade-4', 'grade-5', 'grade-6'],
+    supportedGrades: getActiveGrades().map(g => g.id),
     supportedDifficulties: ['EASY', 'MEDIUM', 'HARD'],
     supportedQuestionTypes: ['MULTIPLE_CHOICE', 'TRUE_FALSE', 'FILL_IN_BLANK', 'NUMERIC'],
     csvTemplate: 'id,grade,strand,sub_strand,learning_outcome,difficulty,question_type,prompt,prompt_sw,option_1,option_2,option_3,option_4,correct_option,explanation,explanation_sw,socratic_hint\n',
@@ -2505,7 +2565,7 @@ apiRouter.get('/referrals/my-code', (req: Request, res: Response) => {
     code: referral.code,
     totalReferrals: referral.totalReferrals,
     bonusDaysEarned: referral.bonusDaysEarned,
-    shareUrl: `https://jifuno.ke/?ref=${referral.code}`
+    shareUrl: buildAppUrl('/learn', { ref: referral.code })
   });
 });
 

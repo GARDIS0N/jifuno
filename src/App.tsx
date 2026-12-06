@@ -21,6 +21,7 @@ import { AdminLoginPage } from './components/auth/AdminLoginPage.js';
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow.js';
 import { LegalPage } from './components/legal/LegalPage.js';
 import { applyGradeTheme, resetGradeTheme } from './utils/themeManager.js';
+import { getActiveGrades } from './config/gradesConfig.js';
 import { OfflineBanner } from './components/common/OfflineBanner.js';
 import { pageTransitionVariants } from './motion/motionPresets.js';
 import { useReducedMotionPreference } from './utils/motion.js';
@@ -71,6 +72,13 @@ import {
 } from './services/onboardingStorage.js';
 import { DEMO_MODE_ENABLED } from './utils/demoMode.js';
 import { adminService } from './services/adminService.js';
+import {
+  captureCurrentDeepLink,
+  consumePendingReturnTo,
+  parseDeepLinkTarget,
+  peekPendingReturnTo,
+  sanitizeReturnTo
+} from './utils/appUrl.js';
 
 /**
  * Dev/demo-only: visiting `/?onboarding=1` clears local onboarding flags, guest mode
@@ -265,12 +273,17 @@ export function getInitialRoleOverride(demoEnabled: boolean = DEMO_MODE_ENABLED)
   return null;
 }
 
-const DEFAULT_GRADES: Grade[] = [
-  { id: 'grade-3', code: 'G3', name: 'Grade 3', levelGroup: 'LOWER_PRIMARY', description: 'Foundational literacy, numeracy and environmental awareness.' },
-  { id: 'grade-4', code: 'G4', name: 'Grade 4', levelGroup: 'UPPER_PRIMARY', description: 'Upper primary transition focusing on core CBE competencies and practical inquiry.' },
-  { id: 'grade-5', code: 'G5', name: 'Grade 5', levelGroup: 'UPPER_PRIMARY', description: 'Intermediate problem-solving, science, technology, agriculture, and languages.' },
-  { id: 'grade-6', code: 'G6', name: 'Grade 6', levelGroup: 'UPPER_PRIMARY', description: 'Preparation for Junior School assessment with advanced competency mastery.' }
-];
+const DEFAULT_GRADES: Grade[] = getActiveGrades().map(g => ({
+  id: g.id,
+  code: `G${g.gradeNumber}`,
+  name: g.label,
+  levelGroup: g.stageKey === 'lower_primary'
+    ? 'LOWER_PRIMARY'
+    : g.stageKey === 'upper_primary'
+    ? 'UPPER_PRIMARY'
+    : 'JUNIOR_SCHOOL',
+  description: `${g.label} Kenyan CBC/CBE learning journey.`
+}));
 
 export function App() {
   const reducedMotion = useReducedMotionPreference();
@@ -327,9 +340,14 @@ export function App() {
       if (DEMO_MODE_ENABLED && sessionStorage.getItem('jifuno_guest_mode') === 'true') {
         return 'DASHBOARD';
       }
+      // Capture any incoming email/deep-link destination before switching to LOGIN / ONBOARDING
+      const incomingDeepLink = captureCurrentDeepLink();
       if (isReturningUser()) {
         const persisted = getPersistedUserProfile();
         if (persisted.user) return 'DASHBOARD';
+        return 'LOGIN';
+      }
+      if (incomingDeepLink && !incomingDeepLink.includes('ref=')) {
         return 'LOGIN';
       }
     } catch {}
@@ -383,7 +401,8 @@ export function App() {
   useEffect(() => {
     applyGradeTheme(selectedGradeId);
   }, [selectedGradeId]);
-  const [loading, setLoading] = useState(false);
+  // Starts true so no screen flashes before initApp has decided where to send the visitor
+  const [loading, setLoading] = useState(true);
 
   // Sound mute state
   const [isMuted, setIsMuted] = useState(false);
@@ -417,6 +436,50 @@ export function App() {
 
   // Legal Document Route (/privacy, /terms, /delete-account)
   const [legalDoc, setLegalDoc] = useState<'privacy' | 'terms' | 'delete-account' | null>(() => getInitialLegalDoc());
+
+  /**
+   * Restores a validated `returnTo` URL (or in-place deep link) after authentication
+   * and opens the specific lesson/report/billing view instead of dropping on generic home.
+   */
+  const applyPostAuthDestination = (authenticatedUser: User) => {
+    if (typeof window === 'undefined') return;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    const target = consumePendingReturnTo() || sanitizeReturnTo(currentUrl);
+    if (!target) return;
+
+    const parsed = parseDeepLinkTarget(target);
+    try {
+      if (currentUrl !== target) {
+        window.history.replaceState({}, '', target);
+      }
+    } catch {
+      // ignore history errors
+    }
+
+    if (parsed?.kind === 'LESSON' && parsed.missionId) {
+      setActiveMissionId(parsed.missionId);
+    } else if (
+      (parsed?.kind === 'PARENT_REPORTS' || parsed?.kind === 'BILLING') &&
+      authenticatedUser.role !== 'PARENT' &&
+      DEMO_MODE_ENABLED
+    ) {
+      setCurrentUser(DEFAULT_PARENT_USER);
+    }
+  };
+
+  const redirectToLoginPreservingReturnTo = (adminRoute = false) => {
+    const saved = captureCurrentDeepLink();
+    if (typeof window !== 'undefined') {
+      try {
+        const loginBase = adminRoute ? '/admin/login' : '/login';
+        const nextUrl = saved ? `${loginBase}?returnTo=${encodeURIComponent(saved)}` : loginBase;
+        window.history.replaceState({}, '', nextUrl);
+      } catch {
+        // ignore history errors
+      }
+    }
+    setCurrentView(adminRoute ? 'ADMIN_LOGIN' : 'LOGIN');
+  };
 
   useEffect(() => {
     const handlePopState = () => {
@@ -545,7 +608,12 @@ export function App() {
                 setAdminAccessDenied(false);
                 savePersistedUserProfile(adminUser);
                 if (isVisitingAdminLoginRoute() && typeof window !== 'undefined') {
-                  window.history.replaceState({}, '', '/admin');
+                  const adminTarget = consumePendingReturnTo();
+                  window.history.replaceState(
+                    {},
+                    '',
+                    adminTarget && adminTarget.toLowerCase().startsWith('/admin') ? adminTarget : '/admin'
+                  );
                 }
                 setCurrentView('DASHBOARD');
                 return;
@@ -570,6 +638,7 @@ export function App() {
                 savePersistedUserProfile(authRes.user);
               }
               markOnboardingCompleted();
+              applyPostAuthDestination(authRes.user);
             }
           } catch (err) {
             console.warn('[Supabase Auth onAuthStateChange Error]:', err);
@@ -600,12 +669,13 @@ export function App() {
       if (isOtpResetInProgress()) {
         await cancelPasswordReset();
       }
-      const [gRes, session] = await Promise.all([
-        cbeApi.getGrades(),
-        isSupabaseConfigured() ? getSession() : Promise.resolve(null)
-      ]);
+      // Refresh grades in the background. DEFAULT_GRADES is already on screen, so a slow
+      // or sleeping server must never hold up startup.
+      void cbeApi.getGrades().then(gRes => {
+        if (gRes.grades?.length) setGrades(gRes.grades);
+      });
 
-      setGrades(gRes.grades);
+      const session = isSupabaseConfigured() ? await getSession() : null;
 
       // Password Recovery Session Guard (must run BEFORE role overrides or normal session redirect)
       if (isPasswordRecoveryFlow() || isVisitingAdminPasswordRecoveryRoute()) {
@@ -672,11 +742,8 @@ export function App() {
       // In production builds, verify admin access if visitor opened /admin or #admin
       if (isVisitingAdminDashboardRoute() && !DEMO_MODE_ENABLED) {
         if (!session?.user) {
-          if (typeof window !== 'undefined') {
-            window.history.replaceState({}, '', '/admin/login');
-          }
           setAdminAccessDenied(false);
-          setCurrentView('ADMIN_LOGIN');
+          redirectToLoginPreservingReturnTo(true);
           return;
         }
 
@@ -721,6 +788,7 @@ export function App() {
               savePersistedUserProfile(authRes.user);
             }
             markOnboardingCompleted();
+            applyPostAuthDestination(authRes.user);
             setCurrentView('DASHBOARD');
             return;
           }
@@ -752,6 +820,7 @@ export function App() {
       }
 
       // Check if user is returning who previously completed onboarding or has stored profile
+      const pendingDeepLink = captureCurrentDeepLink() || peekPendingReturnTo();
       if (isReturningUser()) {
         const persisted = getPersistedUserProfile();
         if (persisted.user) {
@@ -762,15 +831,25 @@ export function App() {
             setStudentProfile(fullStudent);
             setSelectedGradeId(fullStudent.gradeId);
           }
+          applyPostAuthDestination(persisted.user);
           setCurrentView('DASHBOARD');
           return;
         }
 
-        // Returning user without active local profile -> show LOGIN
+        // Returning user without active local profile -> show LOGIN preserving returnTo
         setCurrentUser(null);
         setStudentProfile(null);
         setIsGuestMode(false);
-        setCurrentView('LOGIN');
+        redirectToLoginPreservingReturnTo(false);
+        return;
+      }
+
+      // Logged-out visitor opening a specific deep link (e.g. from email) -> send to LOGIN with returnTo
+      if (pendingDeepLink && !pendingDeepLink.includes('ref=')) {
+        setCurrentUser(null);
+        setStudentProfile(null);
+        setIsGuestMode(false);
+        redirectToLoginPreservingReturnTo(false);
         return;
       }
 
@@ -856,6 +935,7 @@ export function App() {
     setSelectedGradeId(profile.gradeId);
     savePersistedUserProfile(user, profile);
     markOnboardingCompleted();
+    applyPostAuthDestination(user);
     setCurrentView('DASHBOARD');
   };
 
@@ -943,7 +1023,12 @@ export function App() {
           setAdminAccessDenied(false);
           savePersistedUserProfile(adminUser);
           if (typeof window !== 'undefined') {
-            window.history.pushState({}, '', '/admin');
+            const adminTarget = consumePendingReturnTo();
+            window.history.pushState(
+              {},
+              '',
+              adminTarget && adminTarget.toLowerCase().startsWith('/admin') ? adminTarget : '/admin'
+            );
           }
           setCurrentView('DASHBOARD');
         }}
@@ -1186,6 +1271,7 @@ export function App() {
                   }
                 }).catch(() => {});
               }
+              applyPostAuthDestination(user);
               setCurrentView('DASHBOARD');
             }}
             onCancel={() => {
@@ -1334,7 +1420,7 @@ export function App() {
               </span>
             </div>
             <p className="text-[10px] text-app-primary font-medium hidden sm:block">
-              Learn. Play. Level Up.
+              Learn. Play. Grow.
             </p>
           </div>
         </div>
@@ -1530,7 +1616,7 @@ export function App() {
       {/* Bottom Footer */}
       <footer className="border-t border-emerald-950 bg-slate-950/80 px-4 py-4 text-center text-xs text-gray-500 space-y-2">
         <p>
-          🇰🇪 <strong className="text-gray-400">Jifuno</strong> • Learn. Play. Level Up. • Designed for Kenyan Competency-Based Education (CBE / CBC).
+          🇰🇪 <strong className="text-gray-400">Jifuno</strong> • Learn. Play. Grow. • Designed for Kenyan Competency-Based Education (CBE / CBC).
         </p>
         <p className="text-[11px] text-gray-600">
           Curriculum-aligned practice for Mathematics, Science & Tech, Kiswahili, and English. Content is strictly designed for educational practice and child safety.

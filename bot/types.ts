@@ -47,21 +47,22 @@ export interface DailyQuizDispatchResult {
 }
 
 /**
- * Maps numeric grade (3-6) to authoritative Jifuno grade_id ('grade-3' to 'grade-6').
+ * Maps numeric grade (>= 1) to authoritative Jifuno grade_id ('grade-N').
+ * Configurable with no hardcoded upper cap.
  */
 export function gradeNumberToGradeId(grade: number): string {
-  const normalized = Math.min(Math.max(grade, 3), 6);
+  const normalized = Number.isInteger(grade) && grade >= 1 ? grade : 4;
   return `grade-${normalized}`;
 }
 
 /**
- * Maps authoritative Jifuno grade_id ('grade-3' to 'grade-6') to integer (3-6).
+ * Maps authoritative Jifuno grade_id ('grade-N') to integer (>= 1).
  */
 export function gradeIdToGradeNumber(gradeId: string): number {
   const match = String(gradeId || '').match(/\d+/);
   if (match) {
     const num = parseInt(match[0], 10);
-    if (num >= 3 && num <= 6) return num;
+    if (num >= 1) return num;
   }
   return 4;
 }

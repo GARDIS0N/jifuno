@@ -17,6 +17,24 @@ interface TypeSpec {
 }
 
 const TYPE_SPECS: Record<GradeTheme, TypeSpec> = {
+  '1': {
+    screenTitlePx: 32,
+    questionPx: 28,
+    answerPx: 22,
+    passagePx: 18,
+    buttonPx: 20,
+    helperPx: 16,
+    fontLabel: 'Fredoka Bold / Andika Regular'
+  },
+  '2': {
+    screenTitlePx: 32,
+    questionPx: 28,
+    answerPx: 22,
+    passagePx: 18,
+    buttonPx: 20,
+    helperPx: 16,
+    fontLabel: 'Fredoka Bold / Andika Regular'
+  },
   '3': {
     screenTitlePx: 32,
     questionPx: 28,
@@ -51,6 +69,33 @@ const TYPE_SPECS: Record<GradeTheme, TypeSpec> = {
     passagePx: 16,
     buttonPx: 16,
     helperPx: 16,
+    fontLabel: 'Poppins SemiBold / Nunito Sans'
+  },
+  '7': {
+    screenTitlePx: 26,
+    questionPx: 19,
+    answerPx: 17,
+    passagePx: 16,
+    buttonPx: 16,
+    helperPx: 15,
+    fontLabel: 'Poppins SemiBold / Nunito Sans'
+  },
+  '8': {
+    screenTitlePx: 26,
+    questionPx: 19,
+    answerPx: 17,
+    passagePx: 16,
+    buttonPx: 16,
+    helperPx: 15,
+    fontLabel: 'Poppins SemiBold / Nunito Sans'
+  },
+  '9': {
+    screenTitlePx: 26,
+    questionPx: 19,
+    answerPx: 17,
+    passagePx: 16,
+    buttonPx: 16,
+    helperPx: 15,
     fontLabel: 'Poppins SemiBold / Nunito Sans'
   }
 };

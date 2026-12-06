@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.7";
+import { buildAppUrl } from "../_shared/appUrl.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -28,10 +29,12 @@ serve(async (req: Request) => {
       console.warn('[Weekly Health Report Warning]:', healthErr);
     }
 
-    // 3. Compose email dispatch payload
+    // 3. Compose email dispatch payload with canonical deep link
+    const adminHealthUrl = buildAppUrl('/admin', { tab: 'health', source: 'weekly_health_email' });
     const healthEmail = {
       to: Deno.env.get('ADMIN_HEALTH_EMAIL') || 'admin@jifuno.ke',
       subject: healthResult?.subject_line || 'Jifuno Weekly Platform Health Report',
+      ctaUrl: adminHealthUrl,
       html: `
         <h2>Jifuno Weekly Platform Health Report</h2>
         <p><strong>Status:</strong> ${healthResult?.system_health || 'HEALTHY'}</p>
@@ -39,6 +42,7 @@ serve(async (req: Request) => {
         <p><strong>Total Attempts Logged:</strong> ${healthResult?.total_attempts || 0}</p>
         <p><strong>Platform Accuracy:</strong> ${healthResult?.average_accuracy_pct || 100}%</p>
         <p><strong>Open Problem Reports:</strong> ${healthResult?.open_problem_reports || 0}</p>
+        <p><a href="${adminHealthUrl}">Open Admin Health Dashboard</a></p>
       `
     };
 
