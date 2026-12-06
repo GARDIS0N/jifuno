@@ -19,6 +19,7 @@ import {
   OPS_ROLE_PERMISSIONS,
   mapDbRoleToOpsRole,
   maskEmail,
+  maskPhone,
   setOpsAuthVerifierForTest,
   type OpsRole,
 } from '../server/ops/opsAuth.js';
@@ -95,16 +96,21 @@ async function runTests() {
     assert.equal(mapDbRoleToOpsRole('parent'), null);
     assert.equal(mapDbRoleToOpsRole('teacher'), null);
     assert.equal(maskEmail('amina.learner@jifuno.ke'), 'am***@jifuno.ke');
-    console.log('  PASS: Role mapping & PII email masking');
+    assert.equal(maskPhone('254712345678'), '2547***678');
+    assert.equal(maskPhone('0712345678'), '0712***678');
+    console.log('  PASS: Role mapping, PII email & phone masking');
 
     // 2. Unauthenticated requests -> 401 across all endpoints
     const endpoints = [
       '/api/ops/session',
       '/api/ops/overview',
       '/api/ops/health',
+      '/api/ops/health-monitor',
       '/api/ops/alerts',
       '/api/ops/incidents',
       '/api/ops/learners',
+      '/api/ops/payments',
+      '/api/ops/content',
       '/api/ops/audit-logs',
       '/api/ops/approvals',
     ];
@@ -449,13 +455,63 @@ async function runTests() {
     }
     console.log('  PASS: Phase 2 incidents, alert ack, and approved safe-runbook dry-run/execution');
 
-    // 8. Sensitive data exposure check across responses
+    // 8. Phase 3: Payments RBAC, Content, Report Triage & Health Monitor
+    {
+      // Viewer & Developer cannot access /api/ops/payments (403)
+      const viewerPay = await fetch(`${baseUrl}/api/ops/payments`, {
+        headers: { Authorization: 'Bearer role:viewer' },
+      });
+      assert.equal(viewerPay.status, 403);
+
+      const devPay = await fetch(`${baseUrl}/api/ops/payments`, {
+        headers: { Authorization: 'Bearer role:developer' },
+      });
+      assert.equal(devPay.status, 403);
+
+      // Support can read /api/ops/payments and gets honest unavailable state when disconnected
+      const supPay = await fetch(`${baseUrl}/api/ops/payments`, {
+        headers: { Authorization: 'Bearer role:support' },
+      });
+      assert.equal(supPay.status, 200);
+      const payBody = (await supPay.json()) as any;
+      assert.equal(payBody.availability, 'unavailable');
+      assert.equal(payBody.summary.revenue30dKes, null);
+
+      // Content & Health Monitor accessible to verified team roles
+      const contentRes = await fetch(`${baseUrl}/api/ops/content`, {
+        headers: { Authorization: 'Bearer role:viewer' },
+      });
+      assert.equal(contentRes.status, 200);
+
+      const hmRes = await fetch(`${baseUrl}/api/ops/health-monitor`, {
+        headers: { Authorization: 'Bearer role:viewer' },
+      });
+      assert.equal(hmRes.status, 200);
+
+      // Viewer cannot triage problem reports (403); invalid status rejected (400)
+      const viewerTriage = await fetch(`${baseUrl}/api/ops/reports/rep-1`, {
+        method: 'PATCH',
+        headers: { Authorization: 'Bearer role:viewer', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'RESOLVED' }),
+      });
+      assert.equal(viewerTriage.status, 403);
+
+      const badStatus = await fetch(`${baseUrl}/api/ops/reports/rep-1`, {
+        method: 'PATCH',
+        headers: { Authorization: 'Bearer role:support', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'INVALID' }),
+      });
+      assert.equal(badStatus.status, 400);
+    }
+    console.log('  PASS: Phase 3 payments RBAC, content, report triage & health-monitor');
+
+    // 9. Sensitive data exposure check across responses
     {
       process.env.SUPABASE_SERVICE_ROLE_KEY = 'secret-service-role-sentinel-999';
       process.env.MPESA_CONSUMER_SECRET = 'secret-mpesa-sentinel-888';
       process.env.GITHUB_TOKEN = 'ghp_secretSentinelToken777';
 
-      for (const ep of ['/api/ops/session', '/api/ops/overview', '/api/ops/health', '/api/ops/alerts', '/api/ops/incidents', '/api/ops/audit-logs']) {
+      for (const ep of ['/api/ops/session', '/api/ops/overview', '/api/ops/health', '/api/ops/health-monitor', '/api/ops/payments', '/api/ops/content', '/api/ops/alerts', '/api/ops/incidents', '/api/ops/audit-logs']) {
         const res = await fetch(`${baseUrl}${ep}`, {
           headers: { Authorization: 'Bearer role:super_admin' },
         });

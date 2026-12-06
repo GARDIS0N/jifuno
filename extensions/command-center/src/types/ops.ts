@@ -4,6 +4,8 @@ export type NavSectionId =
   | 'overview'
   | 'health'
   | 'learners'
+  | 'payments'
+  | 'content'
   | 'alerts'
   | 'incidents'
   | 'approvals'
@@ -18,6 +20,8 @@ export interface OpsPermissions {
   canViewAlerts: boolean;
   canViewIncidents: boolean;
   canSearchLearners: boolean;
+  canViewPayments?: boolean;
+  canTriageReports?: boolean;
   canViewAuditLogs: boolean;
   canProposeApprovals: boolean;
   canDecideApprovals: boolean;
@@ -235,8 +239,67 @@ export interface OpsAuditLogsResponse {
   items: OpsAuditLogItem[];
 }
 
+export interface OpsPaymentsResponse {
+  timestamp: string;
+  availability: AvailabilityState;
+  note?: string;
+  summary: {
+    activeSubscriptions: number | null;
+    trialingSubscriptions: number | null;
+    revenue30dKes: number | null;
+    failedPayments7d: number | null;
+  };
+  transactions: Array<{
+    id: string;
+    plan: string;
+    amountKes: number;
+    phoneMasked: string;
+    status: string;
+    receipt: string | null;
+    resultDesc: string | null;
+    createdAt: string;
+  }>;
+}
+
+export interface OpsContentResponse {
+  timestamp: string;
+  availability: AvailabilityState;
+  note?: string;
+  hardestQuestions: Array<{
+    questionId: string;
+    prompt: string;
+    difficulty: string;
+    totalAttempts: number;
+    failureRatePct: number;
+  }>;
+  lessonCompletion: Array<{
+    lessonId: string;
+    totalLearners: number;
+    completionRatePct: number;
+    avgScorePct: number;
+  }>;
+  openReports: Array<{
+    reportId: string;
+    questionId: string;
+    prompt: string;
+    note: string;
+    status: string;
+    createdAt: string;
+  }>;
+}
+
+export interface OpsHealthMonitorResponse {
+  timestamp: string;
+  availability: AvailabilityState;
+  workflow: string;
+  knownGapsCount: number | null;
+  lastReportExcerpt: string | null;
+  supabaseHealth: Record<string, unknown> | null;
+}
+
 export interface CommandCenterConfig {
   apiBaseUrl: string;
   supabaseUrl: string;
   supabaseAnonKey: string;
+  autoRefreshSec?: number;
 }

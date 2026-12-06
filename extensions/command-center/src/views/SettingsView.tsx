@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Lock, Save } from 'lucide-react';
+import { CheckCircle2, Lock, Save, Terminal, Trash2 } from 'lucide-react';
 import type { CommandCenterConfig, OpsPermissions, OpsSessionUser } from '../types/ops';
 import { RoleBadge, SectionHeader } from '../components/StatusPrimitives';
+import { clearOpsLogs, getOpsLogs } from '../lib/logger';
 
 interface SettingsViewProps {
   config: CommandCenterConfig;
@@ -22,10 +23,12 @@ export function SettingsView({
   const [supabaseUrl, setSupabaseUrl] = useState(config.supabaseUrl);
   const [supabaseAnonKey, setSupabaseAnonKey] = useState(config.supabaseAnonKey);
   const [saved, setSaved] = useState(false);
+  const [showLogs, setShowLogs] = useState(false);
+  const [diagLogs, setDiagLogs] = useState(() => getOpsLogs());
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    await onSaveConfig({ apiBaseUrl, supabaseUrl, supabaseAnonKey });
+    await onSaveConfig({ ...config, apiBaseUrl, supabaseUrl, supabaseAnonKey });
     setSaved(true);
     setTimeout(() => setSaved(false), 2500);
   };
@@ -57,6 +60,8 @@ export function SettingsView({
           {[
             ['Overview & Health', permissions.canViewOverview],
             ['Learner Lookup', permissions.canSearchLearners],
+            ['Payments (Read)', Boolean(permissions.canViewPayments)],
+            ['Report Triage', Boolean(permissions.canTriageReports)],
             ['Audit Logs', permissions.canViewAuditLogs],
             ['Propose Actions', permissions.canProposeApprovals],
             ['Approve / Reject', permissions.canDecideApprovals],
@@ -138,6 +143,58 @@ export function SettingsView({
           Save Settings
         </button>
       </form>
+
+      {/* Diagnostics Log Drawer (PII-Free) */}
+      <div className="rounded-xl bg-[#111A2E] border border-slate-800 p-3.5 space-y-2">
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => {
+              setDiagLogs(getOpsLogs());
+              setShowLogs((v) => !v);
+            }}
+            className="flex items-center gap-1.5 text-xs font-semibold text-slate-200 cursor-pointer"
+          >
+            <Terminal className="w-3.5 h-3.5 text-sky-400" />
+            Client Diagnostics ({diagLogs.length})
+          </button>
+          {showLogs && diagLogs.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                clearOpsLogs();
+                setDiagLogs([]);
+              }}
+              className="inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-slate-200 cursor-pointer"
+            >
+              <Trash2 className="w-3 h-3" /> Clear
+            </button>
+          )}
+        </div>
+        {showLogs && (
+          <div className="max-h-40 overflow-y-auto space-y-1 font-mono text-[10px]">
+            {diagLogs.length === 0 ? (
+              <div className="text-slate-500">No diagnostic events recorded yet.</div>
+            ) : (
+              diagLogs.slice(0, 20).map((entry) => (
+                <div
+                  key={entry.id}
+                  className="rounded bg-[#0B1120] border border-slate-800/80 px-2 py-1 text-slate-300"
+                >
+                  <span className="text-slate-500">
+                    {new Date(entry.timestamp).toLocaleTimeString()}
+                  </span>{' '}
+                  <span className={entry.level === 'error' ? 'text-rose-400' : entry.level === 'warn' ? 'text-yellow-300' : 'text-emerald-400'}>
+                    [{entry.level.toUpperCase()}]
+                  </span>{' '}
+                  {entry.message}
+                  {entry.durationMs !== undefined ? ` (${entry.durationMs}ms)` : ''}
+                </div>
+              ))
+            )}
+          </div>
+        )}
+      </div>
 
       {/* Security Guarantee */}
       <div className="rounded-xl bg-[#111A2E] border border-slate-800 p-3.5 space-y-1.5 text-[11px] text-slate-400">

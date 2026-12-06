@@ -30,6 +30,8 @@ export interface OpsPermissions {
   canViewAlerts: boolean;
   canViewIncidents: boolean;
   canSearchLearners: boolean;
+  canViewPayments: boolean;
+  canTriageReports: boolean;
   canViewAuditLogs: boolean;
   canProposeApprovals: boolean;
   canDecideApprovals: boolean;
@@ -43,6 +45,8 @@ export const OPS_ROLE_PERMISSIONS: Record<OpsRole, OpsPermissions> = {
     canViewAlerts: true,
     canViewIncidents: true,
     canSearchLearners: true,
+    canViewPayments: true,
+    canTriageReports: true,
     canViewAuditLogs: true,
     canProposeApprovals: true,
     canDecideApprovals: true,
@@ -54,6 +58,8 @@ export const OPS_ROLE_PERMISSIONS: Record<OpsRole, OpsPermissions> = {
     canViewAlerts: true,
     canViewIncidents: true,
     canSearchLearners: true,
+    canViewPayments: true,
+    canTriageReports: true,
     canViewAuditLogs: true,
     canProposeApprovals: true,
     canDecideApprovals: true,
@@ -65,6 +71,8 @@ export const OPS_ROLE_PERMISSIONS: Record<OpsRole, OpsPermissions> = {
     canViewAlerts: true,
     canViewIncidents: true,
     canSearchLearners: false,
+    canViewPayments: false,
+    canTriageReports: true,
     canViewAuditLogs: true,
     canProposeApprovals: true,
     canDecideApprovals: false,
@@ -76,6 +84,8 @@ export const OPS_ROLE_PERMISSIONS: Record<OpsRole, OpsPermissions> = {
     canViewAlerts: true,
     canViewIncidents: true,
     canSearchLearners: true,
+    canViewPayments: true,
+    canTriageReports: true,
     canViewAuditLogs: false,
     canProposeApprovals: true,
     canDecideApprovals: false,
@@ -87,6 +97,8 @@ export const OPS_ROLE_PERMISSIONS: Record<OpsRole, OpsPermissions> = {
     canViewAlerts: true,
     canViewIncidents: true,
     canSearchLearners: false,
+    canViewPayments: false,
+    canTriageReports: false,
     canViewAuditLogs: false,
     canProposeApprovals: false,
     canDecideApprovals: false,
@@ -310,4 +322,15 @@ export function maskEmail(email?: string | null): string {
   if (!local || !domain) return '—';
   const visible = local.slice(0, Math.min(2, local.length));
   return `${visible}***@${domain}`;
+}
+
+/**
+ * Masks Kenyan / international phone numbers for PII minimization in payment views.
+ * Example: "254712345678" -> "2547***678"
+ */
+export function maskPhone(phone?: string | null): string {
+  if (!phone || typeof phone !== 'string') return '—';
+  const digits = phone.replace(/[^\d+]/g, '');
+  if (digits.length < 7) return '***';
+  return `${digits.slice(0, 4)}***${digits.slice(-3)}`;
 }

@@ -1,0 +1,29 @@
+# Jifuno Command Center — Architecture & Engineering Decisions Log
+
+This document records autonomous engineering decisions made while implementing Phases 0–3 of the Jifuno Command Center.
+
+---
+
+## DEC-001: Dedicated Extension Workspace (`extensions/command-center/`)
+- **Decision:** Keep the Chrome Extension in an isolated workspace `extensions/command-center/` with its own `package.json`, `tsconfig.json`, `vite.config.ts`, and `dist/` inside the `jifuno` repository.
+- **Rationale:** Guarantees zero risk to the learner app's Vite build, dependencies, or Vercel static output, while allowing shared CI and atomic PRs alongside `server/ops/*`.
+
+## DEC-002: Strictly Read-Only Payments Telemetry (`GET /api/ops/payments`)
+- **Decision:** Expose M-Pesa payment and subscription health strictly as read-only telemetry gated to `super_admin`, `admin`, and `support`, with phone numbers masked (`2547***678`) and zero Daraja write/refund capabilities.
+- **Rationale:** Satisfies the non-negotiable security requirement: "Never expose payment credentials" and "No automatic payment operations."
+
+## DEC-003: Non-Destructive Additive Migration Only
+- **Decision:** Place all new ops tables (`ops_approval_proposals`, `ops_alerts`, `ops_incidents`) and the `admin_roles` constraint widening in a single idempotent migration file `supabase/migrations/20261123000001_command_center_ops_tables.sql` without running it against production.
+- **Rationale:** Preserves human review and backup verification before any database schema change. Until applied, `/api/ops/*` endpoints transparently report `availability: 'partial' | 'unavailable'` or `persistence: 'memory_ephemeral'` instead of crashing or mocking production data.
+
+## DEC-004: Safe Allowlisted Runbooks Only for Approval Execution
+- **Decision:** `POST /api/ops/approvals/:id/execute` only executes explicitly allowlisted, non-destructive diagnostic actions (`refresh_health_probe`, `verify_curriculum_integrity`) and only when `approvalStatus === 'approved'` and `expiresAt > now`. All other approved actions return `422 MANUAL_EXECUTION_REQUIRED`.
+- **Rationale:** Enforces human-in-the-loop control and prevents any path toward automatic DB modifications, account deletions, payment operations, or deployments.
+
+## DEC-005: Local Health & Drift Monitor Adapter (No Embedded GitHub Tokens)
+- **Decision:** `GET /api/ops/health-monitor` reads `public.system_health` via caller-scoped Supabase RPC plus repository-local `scripts/health_known_gaps.json` and `health-report.md` (if present). No GitHub API tokens are embedded or required.
+- **Rationale:** Provides immediate drift and health-monitor visibility while keeping zero private tokens in the extension or backend defaults.
+
+## DEC-006: PII-Free Extension Diagnostics Logger
+- **Decision:** Implement a bounded in-memory diagnostic ring buffer (`extensions/command-center/src/lib/logger.ts`, max 100 entries) that logs only endpoint paths, HTTP status codes, latency, and error codes—explicitly scrubbing Bearer tokens, emails, and secrets.
+- **Rationale:** Gives operators actionable debugging telemetry in the Side Panel Settings drawer without risking credential or child PII leakage.

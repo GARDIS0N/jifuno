@@ -1,0 +1,104 @@
+# Jifuno Command Center — Engineering Handoff
+
+**Repository:** `C:\Users\Aranza\.antigravity-ide\jifuno`  
+**Branch:** `feat/command-center-phase1`  
+**Status:** Phases 0, 1, 2, and 3 complete, verified, packaged, and committed locally. Existing Jifuno learner app builds and passes regression tests with zero disruption.
+
+---
+
+## 1. What Was Built
+
+### 1.1 Chrome Extension (`extensions/command-center/`)
+- **Manifest V3** (`public/manifest.json`) with least-privilege permissions (`["sidePanel", "storage"]`), scoped `host_permissions`, strict CSP (`script-src 'self'; object-src 'self'; frame-ancestors 'none';`), and toolbar-click Side Panel activation (`src/background/serviceWorker.ts`).
+- **10 Complete Operational Views:**
+  1. **Overview** (`OverviewView.tsx`) — Platform status, DAU/WAU/MAU, registered learners, 5m API error stats, API reliability & learner stickiness bars, Auth/DB status, pending approvals count.
+  2. **System Health** (`SystemHealthView.tsx`) — API/DB/Auth diagnostics, runtime uptime & heap memory, plus Health & Drift Monitor snapshot.
+  3. **Learners** (`LearnersView.tsx`) — Role-gated (`super_admin`, `admin`, `support`) audit-logged learner lookup with masked email PII.
+  4. **Payments** (`PaymentsView.tsx`) — Strictly read-only M-Pesa & subscription telemetry (`super_admin`, `admin`, `support`) with masked phone numbers (`2547***678`) and zero payment/credential exposure.
+  5. **Content** (`ContentView.tsx`) — Highest-failure questions, lesson completion bars, and interactive problem-report triage (`OPEN` → `INVESTIGATING` → `RESOLVED` → `DISMISSED`).
+  6. **Alerts** (`AlertsView.tsx`) — Runtime error-spike alerts + open reports with role-gated alert acknowledgment.
+  7. **Incidents** (`IncidentsView.tsx`) — Role-gated incident logging and status progression (`investigating` → `identified` → `monitoring` → `resolved`).
+  8. **Approvals** (`ApprovalsView.tsx`) — Human-in-the-loop approval queue with proposal creation, Approve/Reject controls, dual-control enforcement on high/critical risk, Dry-Run Preview, and Safe Runbook Execution for explicitly approved non-expired proposals only.
+  9. **Audit Logs** (`AuditLogsView.tsx`) — Immutable administrative action trail (`super_admin`, `admin`, `developer`) with instant action/entity/actor filtering.
+  10. **Settings** (`SettingsView.tsx`) — Endpoint configuration, server-verified capability matrix, persisted auto-refresh polling (`Off`, `15s`, `30s`, `60s`), and collapsible PII-free Client Diagnostics drawer.
+- **Resilience & Security:**
+  - Root `ErrorBoundary` (`src/components/ErrorBoundary.tsx`).
+  - PII-free diagnostic ring buffer (`src/lib/logger.ts`, strips Bearer tokens, JWTs, emails).
+  - Slow-response banner (`> 2.5s`), automatic `401` session-expiry logout, immediate `403` sign-out for non-team accounts, and honest `Not connected` / `Unavailable` banners whenever telemetry is disconnected.
+
+### 1.2 Backend Operations API (`server/ops/`)
+Mounted at `/api/ops` in `server/apiRouter.ts` and freshly bundled into `api/_vercelApp.cjs` via `npm run build:api`:
+- `GET /api/ops/session`
+- `GET /api/ops/overview`
+- `GET /api/ops/health`
+- `GET /api/ops/health-monitor`
+- `GET /api/ops/alerts` & `POST /api/ops/alerts/:id/acknowledge`
+- `GET /api/ops/incidents`, `POST /api/ops/incidents`, `PATCH /api/ops/incidents/:id`
+- `GET /api/ops/learners`
+- `GET /api/ops/payments`
+- `GET /api/ops/content` & `PATCH /api/ops/reports/:id`
+- `GET /api/ops/audit-logs`
+- `GET /api/ops/approvals`, `POST /api/ops/approvals`, `POST /api/ops/approvals/:id/decision`, `POST /api/ops/approvals/:id/execute`
+
+### 1.3 Database Migration, CI & Tooling
+- **Additive Migration (Not Auto-Applied):** `supabase/migrations/20261123000001_command_center_ops_tables.sql`
+- **CI Workflow:** `.github/workflows/ci.yml` (`command-center-extension` job + `test:command-center` in `test:all`)
+- **Packager & Secret Gate:** `extensions/command-center/scripts/package_extension.mjs` (`npm run package` → `jifuno-command-center-v1.0.0.zip`)
+- **Live Smoke Test CLI:** `scripts/verify_command_center_live.mjs`
+- **Documentation:** `docs/command-center/ARCHITECTURE_AUDIT.md`, `BACKLOG.md`, `DECISIONS.md`, `DEPLOYMENT_AND_OPERATIONS.md`, `HANDOFF.md`.
+
+---
+
+## 2. How to Install, Build & Test
+
+### Backend & Verification
+```powershell
+cd C:\Users\Aranza\.antigravity-ide\jifuno
+npm run lint
+npm run test:command-center
+npm run test:security-auth
+npm run build:api
+npm run dev
+# In a second terminal:
+node scripts/verify_command_center_live.mjs http://localhost:3000 abcdefghijklmnopabcdefghijklmnop
+```
+
+### Chrome Extension
+```powershell
+cd C:\Users\Aranza\.antigravity-ide\jifuno\extensions\command-center
+npm run typecheck
+npm test
+npm run package
+```
+
+### Load Unpacked in Chrome
+1. Open `chrome://extensions/` and enable **Developer mode**.
+2. Click **Load unpacked** and select `C:\Users\Aranza\.antigravity-ide\jifuno\extensions\command-center\dist`.
+3. Pin **Jifuno Command Center** and click its icon to open the Side Panel.
+4. Click the gear icon to set **Jifuno Backend URL**, **Supabase Project URL**, and **Supabase Public Anon Key**, then sign in with an authorized team account.
+
+---
+
+## 3. Environment Variables Needed
+
+| Variable | Where | Purpose |
+| :--- | :--- | :--- |
+| `SUPABASE_URL` / `VITE_SUPABASE_URL` | `.env.local` & Vercel | Supabase project URL for server JWT verification & extension auth |
+| `SUPABASE_ANON_KEY` / `VITE_SUPABASE_ANON_KEY` | `.env.local` & Vercel | Public anon key used to build user-scoped RLS Supabase clients |
+| `ALLOWED_EXTENSION_IDS` | Vercel (Production/Preview) | Comma-separated 32-char Chrome Extension ID(s) allowed by CORS |
+
+*(Never place `SUPABASE_SERVICE_ROLE_KEY`, M-Pesa secrets, or GitHub tokens in extension config.)*
+
+---
+
+## 4. Known Limitations
+- Until `supabase/migrations/20261123000001_command_center_ops_tables.sql` is applied to Supabase, new approval proposals, logged incidents, and alert acknowledgments fall back to an explicitly disclosed ephemeral in-memory store (`persistence: 'memory_ephemeral'`).
+- Without `.env.local` configured locally, authenticated Supabase sign-in against `http://localhost:3000` returns `503 AUTH_NOT_CONFIGURED` until `SUPABASE_URL` and `SUPABASE_ANON_KEY` are added.
+
+---
+
+## 5. NEEDS-HUMAN Checklist
+1. **[NEEDS-HUMAN]** Create `.env.local` in `C:\Users\Aranza\.antigravity-ide\jifuno` with `SUPABASE_URL` and `SUPABASE_ANON_KEY` for live authenticated local testing.
+2. **[NEEDS-HUMAN]** Review and apply `supabase/migrations/20261123000001_command_center_ops_tables.sql` in Supabase SQL Editor (staging first, then production) after confirming a recent DB backup.
+3. **[NEEDS-HUMAN]** Load `extensions/command-center/dist` in Chrome (`chrome://extensions/`), verify live login with a real `public.admin_roles` account, and copy the 32-character Extension ID into Vercel's `ALLOWED_EXTENSION_IDS` env var.
+4. **[NEEDS-HUMAN]** Push `feat/command-center-phase1` to GitHub and open a Pull Request when ready to deploy.

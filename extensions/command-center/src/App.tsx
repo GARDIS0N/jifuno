@@ -6,10 +6,13 @@ import type {
   OpsAlertsResponse,
   OpsApprovalsResponse,
   OpsAuditLogsResponse,
+  OpsContentResponse,
+  OpsHealthMonitorResponse,
   OpsHealthResponse,
   OpsIncidentsResponse,
   OpsLearnersResponse,
   OpsOverviewResponse,
+  OpsPaymentsResponse,
 } from './types/ops';
 import { DEFAULT_CONFIG, loadConfig, saveConfig } from './lib/storage';
 import {
@@ -24,6 +27,8 @@ import { SidebarNav } from './components/SidebarNav';
 import { OverviewView } from './views/OverviewView';
 import { SystemHealthView } from './views/SystemHealthView';
 import { LearnersView } from './views/LearnersView';
+import { PaymentsView } from './views/PaymentsView';
+import { ContentView } from './views/ContentView';
 import { AlertsView } from './views/AlertsView';
 import { IncidentsView } from './views/IncidentsView';
 import { ApprovalsView } from './views/ApprovalsView';
@@ -43,14 +48,18 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
   const [authBanner, setAuthBanner] = useState<{ message: string; tone: 'error' | 'warning' } | null>(null);
 
   const [activeNav, setActiveNav] = useState<NavSectionId>('overview');
-  const [autoRefreshSec, setAutoRefreshSec] = useState<number>(0);
+  const [autoRefreshSec, setAutoRefreshSec] = useState<number>(initialConfig?.autoRefreshSec ?? 0);
+  const [slowResponse, setSlowResponse] = useState(false);
 
   // Section data & states
   const [overview, setOverview] = useState<OpsOverviewResponse | null>(null);
   const [health, setHealth] = useState<OpsHealthResponse | null>(null);
+  const [healthMonitor, setHealthMonitor] = useState<OpsHealthMonitorResponse | null>(null);
   const [alerts, setAlerts] = useState<OpsAlertsResponse | null>(null);
   const [incidents, setIncidents] = useState<OpsIncidentsResponse | null>(null);
   const [learners, setLearners] = useState<OpsLearnersResponse | null>(null);
+  const [payments, setPayments] = useState<OpsPaymentsResponse | null>(null);
+  const [content, setContent] = useState<OpsContentResponse | null>(null);
   const [approvals, setApprovals] = useState<OpsApprovalsResponse | null>(null);
   const [auditLogs, setAuditLogs] = useState<OpsAuditLogsResponse | null>(null);
 
@@ -74,6 +83,7 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
       const loaded = await loadConfig();
       if (cancelled) return;
       setConfig(loaded);
+      setAutoRefreshSec(loaded.autoRefreshSec ?? 0);
       const restored = await restoreAndVerifySession(loaded);
       if (cancelled) return;
       setAuthState(restored);
@@ -109,6 +119,7 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
         const opts = {
           accessToken: authState.accessToken,
           onSessionExpired: handleSessionExpired,
+          onSlowResponse: setSlowResponse,
         };
 
         switch (section) {
@@ -118,8 +129,23 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
             break;
           }
           case 'health': {
-            const data = await opsFetch<OpsHealthResponse>(config.apiBaseUrl, '/api/ops/health', opts);
-            setHealth(data);
+            const [hData, mData] = await Promise.all([
+              opsFetch<OpsHealthResponse>(config.apiBaseUrl, '/api/ops/health', opts),
+              opsFetch<OpsHealthMonitorResponse>(config.apiBaseUrl, '/api/ops/health-monitor', opts).catch(() => null),
+            ]);
+            setHealth(hData);
+            if (mData) setHealthMonitor(mData);
+            break;
+          }
+          case 'payments': {
+            if (!authState.session.permissions.canViewPayments) break;
+            const data = await opsFetch<OpsPaymentsResponse>(config.apiBaseUrl, '/api/ops/payments', opts);
+            setPayments(data);
+            break;
+          }
+          case 'content': {
+            const data = await opsFetch<OpsContentResponse>(config.apiBaseUrl, '/api/ops/content', opts);
+            setContent(data);
             break;
           }
           case 'alerts': {
@@ -301,6 +327,27 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
     await fetchSection('incidents');
   };
 
+  const handleTriageReport = async (
+    reportId: string,
+    status: 'OPEN' | 'INVESTIGATING' | 'RESOLVED' | 'DISMISSED'
+  ) => {
+    if (!authState) return;
+    await opsFetch(config.apiBaseUrl, `/api/ops/reports/${encodeURIComponent(reportId)}`, {
+      method: 'PATCH',
+      accessToken: authState.accessToken,
+      body: { status },
+      onSessionExpired: handleSessionExpired,
+    });
+    await fetchSection('content');
+  };
+
+  const handleAutoRefreshChange = async (seconds: number) => {
+    setAutoRefreshSec(seconds);
+    const next = { ...config, autoRefreshSec: seconds };
+    setConfig(next);
+    await saveConfig(next);
+  };
+
   if (bootstrapping) {
     return (
       <div className="h-full flex items-center justify-center bg-[#0B1120] text-slate-400 text-xs">
@@ -339,21 +386,30 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
       />
 
       <main className="flex-1 overflow-y-auto p-4 min-w-0">
-        {/* Auto-refresh telemetry strip */}
+        {/* Auto-refresh telemetry strip & slow-response indicator */}
         {activeNav !== 'settings' && (
-          <div className="flex items-center justify-end gap-2 mb-3 text-[11px] text-slate-400">
-            <span>Auto-refresh:</span>
-            <select
-              aria-label="Auto-refresh interval"
-              value={autoRefreshSec}
-              onChange={(e) => setAutoRefreshSec(Number(e.target.value))}
-              className="rounded-md bg-[#111A2E] border border-slate-800 px-2 py-0.5 text-[11px] text-slate-200 focus:outline-none focus:border-emerald-500"
-            >
-              <option value={0}>Off</option>
-              <option value={15}>15s</option>
-              <option value={30}>30s</option>
-              <option value={60}>60s</option>
-            </select>
+          <div className="flex items-center justify-between gap-2 mb-3 text-[11px] text-slate-400">
+            <div>
+              {slowResponse && (
+                <span role="status" className="text-yellow-300 font-medium">
+                  Backend responding slowly…
+                </span>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <span>Auto-refresh:</span>
+              <select
+                aria-label="Auto-refresh interval"
+                value={autoRefreshSec}
+                onChange={(e) => void handleAutoRefreshChange(Number(e.target.value))}
+                className="rounded-md bg-[#111A2E] border border-slate-800 px-2 py-0.5 text-[11px] text-slate-200 focus:outline-none focus:border-emerald-500"
+              >
+                <option value={0}>Off</option>
+                <option value={15}>15s</option>
+                <option value={30}>30s</option>
+                <option value={60}>60s</option>
+              </select>
+            </div>
           </div>
         )}
 
@@ -369,6 +425,7 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
         {activeNav === 'health' && (
           <SystemHealthView
             data={health}
+            monitor={healthMonitor}
             loading={sectionLoading}
             error={sectionError}
             onRefresh={() => fetchSection('health')}
@@ -381,6 +438,25 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
             loading={sectionLoading}
             error={sectionError}
             onSearch={(q) => fetchSection('learners', q)}
+          />
+        )}
+        {activeNav === 'payments' && (
+          <PaymentsView
+            permissions={permissions}
+            data={payments}
+            loading={sectionLoading}
+            error={sectionError}
+            onRefresh={() => fetchSection('payments')}
+          />
+        )}
+        {activeNav === 'content' && (
+          <ContentView
+            permissions={permissions}
+            data={content}
+            loading={sectionLoading}
+            error={sectionError}
+            onRefresh={() => fetchSection('content')}
+            onTriageReport={handleTriageReport}
           />
         )}
         {activeNav === 'alerts' && (

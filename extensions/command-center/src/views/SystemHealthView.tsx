@@ -1,5 +1,5 @@
-import { Cpu, Database, Globe, Shield } from 'lucide-react';
-import type { OpsHealthResponse } from '../types/ops';
+import { Cpu, Database, Globe, Radar, Shield } from 'lucide-react';
+import type { OpsHealthMonitorResponse, OpsHealthResponse } from '../types/ops';
 import {
   ErrorBanner,
   LoadingSkeleton,
@@ -10,12 +10,13 @@ import {
 
 interface SystemHealthViewProps {
   data: OpsHealthResponse | null;
+  monitor?: OpsHealthMonitorResponse | null;
   loading: boolean;
   error: string | null;
   onRefresh: () => void;
 }
 
-export function SystemHealthView({ data, loading, error, onRefresh }: SystemHealthViewProps) {
+export function SystemHealthView({ data, monitor, loading, error, onRefresh }: SystemHealthViewProps) {
   if (loading && !data) {
     return (
       <div className="space-y-4">
@@ -130,6 +131,28 @@ export function SystemHealthView({ data, loading, error, onRefresh }: SystemHeal
               </div>
             </div>
           </div>
+
+          {/* Health & Drift Monitor Snapshot */}
+          {monitor && (
+            <div className="rounded-xl bg-[#111A2E] border border-slate-800 p-3.5 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
+                  <Radar className="w-3.5 h-3.5 text-yellow-400" />
+                  Health &amp; Drift Monitor
+                </div>
+                <StatusPill status={monitor.availability} />
+              </div>
+              <div className="text-[11px] text-slate-400">
+                Workflow: <code className="text-slate-300">{monitor.workflow}</code>
+                {monitor.knownGapsCount !== null ? ` · Tracked known gaps: ${monitor.knownGapsCount}` : ''}
+              </div>
+              {monitor.lastReportExcerpt && (
+                <pre className="rounded-lg bg-[#0B1120] border border-slate-800/80 p-2.5 text-[10px] text-slate-300 overflow-x-auto whitespace-pre-wrap max-h-32">
+                  {monitor.lastReportExcerpt}
+                </pre>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>

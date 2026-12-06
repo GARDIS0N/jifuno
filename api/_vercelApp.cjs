@@ -49691,6 +49691,8 @@ var OPS_ROLE_PERMISSIONS = {
 		canViewAlerts: true,
 		canViewIncidents: true,
 		canSearchLearners: true,
+		canViewPayments: true,
+		canTriageReports: true,
 		canViewAuditLogs: true,
 		canProposeApprovals: true,
 		canDecideApprovals: true,
@@ -49702,6 +49704,8 @@ var OPS_ROLE_PERMISSIONS = {
 		canViewAlerts: true,
 		canViewIncidents: true,
 		canSearchLearners: true,
+		canViewPayments: true,
+		canTriageReports: true,
 		canViewAuditLogs: true,
 		canProposeApprovals: true,
 		canDecideApprovals: true,
@@ -49713,6 +49717,8 @@ var OPS_ROLE_PERMISSIONS = {
 		canViewAlerts: true,
 		canViewIncidents: true,
 		canSearchLearners: false,
+		canViewPayments: false,
+		canTriageReports: true,
 		canViewAuditLogs: true,
 		canProposeApprovals: true,
 		canDecideApprovals: false,
@@ -49724,6 +49730,8 @@ var OPS_ROLE_PERMISSIONS = {
 		canViewAlerts: true,
 		canViewIncidents: true,
 		canSearchLearners: true,
+		canViewPayments: true,
+		canTriageReports: true,
 		canViewAuditLogs: false,
 		canProposeApprovals: true,
 		canDecideApprovals: false,
@@ -49735,6 +49743,8 @@ var OPS_ROLE_PERMISSIONS = {
 		canViewAlerts: true,
 		canViewIncidents: true,
 		canSearchLearners: false,
+		canViewPayments: false,
+		canTriageReports: false,
 		canViewAuditLogs: false,
 		canProposeApprovals: false,
 		canDecideApprovals: false,
@@ -49865,6 +49875,16 @@ function maskEmail(email) {
 	const [local, domain] = email.split("@");
 	if (!local || !domain) return "—";
 	return `${local.slice(0, Math.min(2, local.length))}***@${domain}`;
+}
+/**
+* Masks Kenyan / international phone numbers for PII minimization in payment views.
+* Example: "254712345678" -> "2547***678"
+*/
+function maskPhone(phone) {
+	if (!phone || typeof phone !== "string") return "—";
+	const digits = phone.replace(/[^\d+]/g, "");
+	if (digits.length < 7) return "***";
+	return `${digits.slice(0, 4)}***${digits.slice(-3)}`;
 }
 // server/ops/opsApprovals.ts
 /**
@@ -50976,6 +50996,206 @@ opsRouter.post("/approvals/:id/execute", requireOpsRole(["super_admin", "admin"]
 		summary: result.summary,
 		proposal: result.proposal,
 		availableSafeRunbooks: Object.keys(SAFE_RUNBOOK_ACTIONS)
+	});
+});
+opsRouter.get("/payments", requireOpsRole([
+	"super_admin",
+	"admin",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	if (!session.supabaseClient) return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Supabase database connection is not configured for payment telemetry. No mock figures are shown.",
+		summary: {
+			activeSubscriptions: null,
+			trialingSubscriptions: null,
+			revenue30dKes: null,
+			failedPayments7d: null
+		},
+		transactions: []
+	});
+	let summary = {
+		activeSubscriptions: null,
+		trialingSubscriptions: null,
+		revenue30dKes: null,
+		failedPayments7d: null
+	};
+	let connected = false;
+	try {
+		const { data: overview, error } = await session.supabaseClient.rpc("admin_get_overview");
+		if (!error && overview && typeof overview === "object") {
+			const ov = overview;
+			connected = true;
+			summary = {
+				activeSubscriptions: Number(ov.active_subscriptions ?? 0),
+				trialingSubscriptions: Number(ov.trialing ?? 0),
+				revenue30dKes: Number(ov.revenue_30d_kes ?? 0),
+				failedPayments7d: Number(ov.failed_payments_7d ?? 0)
+			};
+		}
+	} catch {}
+	let transactions = [];
+	try {
+		const { data: rows, error } = await session.supabaseClient.from("mpesa_payments").select("id, plan, amount, phone, status, mpesa_receipt, result_desc, created_at").order("created_at", { ascending: false }).limit(20);
+		if (!error && Array.isArray(rows)) {
+			connected = true;
+			transactions = rows.map((r) => ({
+				id: String(r.id),
+				plan: String(r.plan || "unknown"),
+				amountKes: Number(r.amount ?? 0),
+				phoneMasked: maskPhone(r.phone),
+				status: String(r.status || "pending"),
+				receipt: r.mpesa_receipt ? String(r.mpesa_receipt) : null,
+				resultDesc: r.result_desc ? String(r.result_desc) : null,
+				createdAt: String(r.created_at)
+			}));
+		}
+	} catch {}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: connected ? "connected" : "unavailable",
+		note: connected ? "Read-only M-Pesa & subscription telemetry (phone numbers masked; zero payment mutation access)." : "Unable to query payment tables under current session.",
+		summary,
+		transactions
+	});
+});
+opsRouter.get("/content", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	if (!session.supabaseClient) return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: "unavailable",
+		note: "Supabase database connection is not configured for curriculum telemetry.",
+		hardestQuestions: [],
+		lessonCompletion: [],
+		openReports: []
+	});
+	let connected = false;
+	let hardestQuestions = [];
+	let lessonCompletion = [];
+	let openReports = [];
+	try {
+		const [qRes, lRes, rRes] = await Promise.all([
+			session.supabaseClient.rpc("get_admin_question_failure_rates", { p_limit: 15 }),
+			session.supabaseClient.rpc("get_admin_lesson_completion_rates"),
+			session.supabaseClient.rpc("get_admin_open_reports")
+		]);
+		if (!qRes.error && Array.isArray(qRes.data)) {
+			connected = true;
+			hardestQuestions = qRes.data.slice(0, 15).map((q) => ({
+				questionId: String(q.question_id),
+				prompt: String(q.prompt || ""),
+				difficulty: String(q.difficulty || "medium"),
+				totalAttempts: Number(q.total_attempts ?? 0),
+				failureRatePct: Number(q.failure_rate_pct ?? 0)
+			}));
+		}
+		if (!lRes.error && Array.isArray(lRes.data)) {
+			connected = true;
+			lessonCompletion = lRes.data.slice(0, 15).map((l) => ({
+				lessonId: String(l.lesson_id),
+				totalLearners: Number(l.total_learners ?? 0),
+				completionRatePct: Number(l.completion_rate_pct ?? 0),
+				avgScorePct: Number(l.avg_score_pct ?? 0)
+			}));
+		}
+		if (!rRes.error && Array.isArray(rRes.data)) {
+			connected = true;
+			openReports = rRes.data.slice(0, 25).map((r) => ({
+				reportId: String(r.report_id),
+				questionId: String(r.question_id),
+				prompt: String(r.prompt || ""),
+				note: String(r.note || ""),
+				status: String(r.status || "OPEN"),
+				createdAt: String(r.created_at)
+			}));
+		}
+	} catch {}
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: connected ? "connected" : "unavailable",
+		note: connected ? "Live curriculum failure rates, lesson completion, and open problem reports." : "Unable to query curriculum RPCs under current session.",
+		hardestQuestions,
+		lessonCompletion,
+		openReports
+	});
+});
+var VALID_REPORT_STATUSES = [
+	"OPEN",
+	"INVESTIGATING",
+	"RESOLVED",
+	"DISMISSED"
+];
+opsRouter.patch("/reports/:id", requireOpsRole([
+	"super_admin",
+	"admin",
+	"developer",
+	"support"
+]), async (req, res) => {
+	const session = getSession(req);
+	const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
+	const body = req.body && typeof req.body === "object" ? req.body : {};
+	const status = typeof body.status === "string" ? body.status.trim().toUpperCase() : "";
+	if (!VALID_REPORT_STATUSES.includes(status)) return res.status(400).json({
+		error: "status must be one of: OPEN, INVESTIGATING, RESOLVED, DISMISSED.",
+		code: "INVALID_REPORT_STATUS"
+	});
+	if (!session.supabaseClient) return res.status(503).json({
+		error: "Supabase database connection is required to update problem reports.",
+		code: "DB_NOT_CONNECTED"
+	});
+	let updated = false;
+	for (const table of ["problem_reports", "reports"]) try {
+		const { error } = await session.supabaseClient.from(table).update({
+			status,
+			updated_at: (/* @__PURE__ */ new Date()).toISOString()
+		}).eq("id", id);
+		if (!error) {
+			updated = true;
+			break;
+		}
+	} catch {}
+	await recordOpsAudit(session, "ops.report.triaged", "problem_report", id, {
+		status,
+		updated
+	});
+	return res.json({
+		ok: true,
+		reportId: id,
+		status,
+		persisted: updated
+	});
+});
+opsRouter.get("/health-monitor", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	let knownGapsCount = null;
+	let lastReportExcerpt = null;
+	let supabaseHealth = null;
+	try {
+		const gapsPath = path$1.resolve(process.cwd(), "scripts", "health_known_gaps.json");
+		if (fs$1.existsSync(gapsPath)) {
+			const parsed = JSON.parse(fs$1.readFileSync(gapsPath, "utf8"));
+			if (Array.isArray(parsed)) knownGapsCount = parsed.length;
+			else if (parsed && typeof parsed === "object") knownGapsCount = Object.keys(parsed).length;
+		}
+	} catch {}
+	try {
+		const reportPath = path$1.resolve(process.cwd(), "health-report.md");
+		if (fs$1.existsSync(reportPath)) lastReportExcerpt = fs$1.readFileSync(reportPath, "utf8").split("\n").slice(0, 12).join("\n").trim();
+	} catch {}
+	if (session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.rpc("get_system_health");
+		if (!error && data && typeof data === "object") supabaseHealth = data;
+	} catch {}
+	const hasAnySource = supabaseHealth !== null || lastReportExcerpt !== null || knownGapsCount !== null;
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: supabaseHealth ? "connected" : hasAnySource ? "partial" : "unavailable",
+		workflow: ".github/workflows/health-monitor.yml (5m cadence)",
+		knownGapsCount,
+		lastReportExcerpt,
+		supabaseHealth
 	});
 });
 // server/apiRouter.ts

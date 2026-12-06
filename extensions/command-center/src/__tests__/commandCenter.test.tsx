@@ -5,6 +5,10 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { App } from '../App';
 import { ApprovalsView } from '../views/ApprovalsView';
 import { OverviewView } from '../views/OverviewView';
+import { PaymentsView } from '../views/PaymentsView';
+import { ContentView } from '../views/ContentView';
+import { ErrorBoundary } from '../components/ErrorBoundary';
+import { sanitizeLogText } from '../lib/logger';
 import type {
   ApprovalProposal,
   OpsOverviewResponse,
@@ -388,5 +392,97 @@ describe('Jifuno Command Center Extension — Security, Auth & UI Suite', () => 
       expect(onExecute).toHaveBeenCalledWith('p-approved', true);
       expect(screen.getByText('[DRY RUN] Will collect runtime health snapshot.')).toBeInTheDocument();
     });
+  });
+
+  it('enforces read-only PaymentsView RBAC and shows honest Not Connected state', () => {
+    const { rerender } = render(
+      <PaymentsView
+        permissions={{ ...VIEWER_PERMS, canViewPayments: false }}
+        data={null}
+        loading={false}
+        error={null}
+        onRefresh={() => {}}
+      />
+    );
+    expect(screen.getByText('Insufficient Permissions')).toBeInTheDocument();
+
+    rerender(
+      <PaymentsView
+        permissions={{ ...SUPER_ADMIN_PERMS, canViewPayments: true }}
+        data={{
+          timestamp: new Date().toISOString(),
+          availability: 'unavailable',
+          note: 'Supabase not connected.',
+          summary: {
+            activeSubscriptions: null,
+            trialingSubscriptions: null,
+            revenue30dKes: null,
+            failedPayments7d: null,
+          },
+          transactions: [],
+        }}
+        loading={false}
+        error={null}
+        onRefresh={() => {}}
+      />
+    );
+    expect(screen.getByText('Payment Telemetry Not Connected')).toBeInTheDocument();
+  });
+
+  it('renders ContentView problem report triage actions for authorized roles', async () => {
+    const onTriage = vi.fn().mockResolvedValue(undefined);
+    render(
+      <ContentView
+        permissions={{ ...SUPER_ADMIN_PERMS, canTriageReports: true }}
+        data={{
+          timestamp: new Date().toISOString(),
+          availability: 'connected',
+          hardestQuestions: [],
+          lessonCompletion: [],
+          openReports: [
+            {
+              reportId: 'rep-101',
+              questionId: 'q-math-1',
+              prompt: 'What is 7 x 8?',
+              note: 'Typo in option B',
+              status: 'OPEN',
+              createdAt: new Date().toISOString(),
+            },
+          ],
+        }}
+        loading={false}
+        error={null}
+        onRefresh={() => {}}
+        onTriageReport={onTriage}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'RESOLVED' }));
+    await waitFor(() => {
+      expect(onTriage).toHaveBeenCalledWith('rep-101', 'RESOLVED');
+    });
+  });
+
+  it('scrubs Bearer tokens, JWTs, and emails in diagnostic logs and recovers via ErrorBoundary', () => {
+    const cleaned = sanitizeLogText(
+      'Auth failed for owner@jifuno.ke with Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.sig12345'
+    );
+    expect(cleaned).not.toContain('owner@jifuno.ke');
+    expect(cleaned).not.toContain('eyJhbGciOiJIUzI1NiJ9');
+    expect(cleaned).toContain('[EMAIL_REDACTED]');
+    expect(cleaned).toContain('[REDACTED]');
+
+    const Boom = () => {
+      throw new Error('Simulated render crash');
+    };
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(
+      <ErrorBoundary>
+        <Boom />
+      </ErrorBoundary>
+    );
+    expect(screen.getByText('Command Center Error')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Recover View/i })).toBeInTheDocument();
+    spy.mockRestore();
   });
 });
