@@ -547,7 +547,8 @@ export class AdminService {
           .from('admin_roles')
           .upsert({ user_id: userId, role, created_by: actorId }, { onConflict: 'user_id' });
         if (error) return { success: false, error: handleSupabaseError(error) };
-        await this.writeAuditLog('UPDATE_ADMIN_ROLE', 'admin_roles', userId, { role, reason: reason || null });
+        // Server-side AFTER trigger trg_audit_admin_roles guarantees the single admin_audit_log entry.
+        this.invalidateCache('audit_logs');
         return { success: true };
       } catch (err: any) {
         return { success: false, error: handleSupabaseError(err) };
@@ -568,7 +569,8 @@ export class AdminService {
       try {
         const { error } = await supabase.from('admin_roles').delete().eq('user_id', userId);
         if (error) return { success: false, error: handleSupabaseError(error) };
-        await this.writeAuditLog('REVOKE_ADMIN_ROLE', 'admin_roles', userId, { reason: reason || null });
+        // Server-side AFTER trigger trg_audit_admin_roles guarantees the single admin_audit_log entry.
+        this.invalidateCache('audit_logs');
         return { success: true };
       } catch (err: any) {
         return { success: false, error: handleSupabaseError(err) };
@@ -742,7 +744,8 @@ export class AdminService {
     }
 
     if (rpcDenied) return { success: false, error: rpcDenied };
-    await this.writeAuditLog('SET_QUESTION_STATUS', 'questions', questionId, { status });
+    // Server-side RPC admin_set_question_status already inserts into admin_audit_log.
+    this.invalidateCache('audit_logs');
 
     try {
       const headers = await this.getAuthHeaders();
@@ -1393,7 +1396,8 @@ export class AdminService {
 
         const { error } = await supabase.from('game_settings').upsert(rows, { onConflict: 'key' });
         if (error) return { success: false, error: handleSupabaseError(error) };
-        await this.writeAuditLog('UPDATE_GAME_SETTINGS', 'game_settings', 'global', { ...settings });
+        // Server-side AFTER trigger trg_audit_game_settings guarantees one admin_audit_log row per changed setting.
+        this.invalidateCache('audit_logs');
         return { success: true };
       } catch (err: any) {
         return { success: false, error: handleSupabaseError(err) };

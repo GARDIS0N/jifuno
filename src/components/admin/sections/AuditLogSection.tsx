@@ -124,7 +124,7 @@ const AuditLogSection: React.FC = () => {
                     setPage(1);
                   }}
                   placeholder="Filter admin ID/name..."
-                  className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100 w-44"
+                  className="pl-8 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100 w-52"
                 />
               </div>
               <select

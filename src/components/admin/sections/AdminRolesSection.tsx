@@ -171,6 +171,7 @@ const AdminRolesSection: React.FC<Props> = ({ roleInfo, onToast }) => {
             rows={roles.map(r => ({ ...r, id: r.user_id }))}
             loading={loading}
             emptyTitle="No administrator role rows visible"
+            emptyDescription="No administrator role assignments are currently listed. Super admins can assign a role using the form above."
             columns={[
               {
                 key: 'user',

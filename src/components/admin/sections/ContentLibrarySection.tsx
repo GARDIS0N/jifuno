@@ -99,7 +99,13 @@ const ContentLibrarySection: React.FC<Props> = ({ onToast }) => {
       setTotalCount(filtered.length);
       setServerPaginated(false);
     } catch (err: any) {
-      setError({ isAccessDenied: false, message: err?.message || 'Could not load content library.' });
+      const msg = String(err?.message || 'Could not load content library.');
+      setError({
+        isAccessDenied: false,
+        message: msg.includes('<!doctype') || msg.includes('Unexpected token')
+          ? 'Content Library API (/api/admin/questions) is not reachable on this host. Start the full Express + Vite server (npm run dev) or connect Supabase.'
+          : msg
+      });
     }
     setLoading(false);
   };

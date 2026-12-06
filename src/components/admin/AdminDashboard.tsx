@@ -416,7 +416,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
                   aria-label="Jump to admin section"
                   value={quickSearch}
                   onChange={e => setQuickSearch(e.target.value)}
-                  placeholder="Jump to section..."
+                  placeholder="Jump to..."
                   className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-600"
                 />
                 {searchMatches.length > 0 && (
@@ -487,7 +487,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
 
               {/* Role Badge (desktop) */}
               <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
-                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[120px] truncate">
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 max-w-[180px] truncate">
                   {currentUser?.name || 'Admin'}
                 </span>
                 <StatusBadge

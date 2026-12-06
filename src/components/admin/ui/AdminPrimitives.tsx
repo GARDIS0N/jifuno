@@ -79,7 +79,7 @@ export const AdminCard: React.FC<{
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800">
         <div className="min-w-0">
           {title && (
-            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 truncate">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug">
               {title}
             </h2>
           )}
@@ -135,14 +135,14 @@ export const StatTile: React.FC<{
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 truncate">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 leading-snug">
             {label}
           </p>
           <p className="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">
             {value}
           </p>
           {subtext && (
-            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 truncate">
+            <p className="mt-1 text-xs text-slate-600 dark:text-slate-400 leading-snug">
               {subtext}
             </p>
           )}
@@ -422,7 +422,7 @@ export function AdminDataTable<T extends { id: string }>({
                       <button
                         type="button"
                         onClick={() => handleSort(col.key)}
-                        className="inline-flex items-center gap-1 hover:text-emerald-800 dark:hover:text-emerald-300 focus:outline-none focus-visible:underline"
+                        className="inline-flex items-center gap-1 uppercase tracking-wide font-bold hover:text-emerald-800 dark:hover:text-emerald-300 focus:outline-none focus-visible:underline"
                       >
                         <span>{col.header}</span>
                         {sortKey === col.key ? (
