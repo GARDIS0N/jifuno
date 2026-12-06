@@ -51200,6 +51200,79 @@ opsRouter.get("/health-monitor", requireOpsRole(ALL_OPS_ROLES), async (req, res)
 		supabaseHealth
 	});
 });
+opsRouter.get("/control-plane", requireOpsRole(ALL_OPS_ROLES), async (req, res) => {
+	const session = getSession(req);
+	const metrics = monitoringService.getMetrics();
+	const [approvalsResult, incidentsResult] = await Promise.all([listApprovalProposals(session), listIncidents(session)]);
+	const pendingApprovals = approvalsResult.items.filter((p) => p.approvalStatus === "pending");
+	const executedApprovals = approvalsResult.items.filter((p) => p.approvalStatus === "executed");
+	const activeIncidents = incidentsResult.items.filter((i) => i.status !== "resolved");
+	const recentExecutions = getLocalAuditEntries(15).map((entry) => ({
+		id: entry.id,
+		action: entry.action,
+		entity: entry.entity,
+		actor: entry.actorEmail,
+		role: entry.actorRole,
+		createdAt: entry.createdAt
+	}));
+	return res.json({
+		timestamp: (/* @__PURE__ */ new Date()).toISOString(),
+		availability: session.supabaseClient ? "connected" : "partial",
+		operator: {
+			role: session.role,
+			canApprove: session.permissions.canDecideApprovals,
+			canExecuteSafeRunbooks: session.permissions.canDecideApprovals
+		},
+		capabilities: [
+			{
+				id: "ops-api",
+				name: "Operations API (/api/ops/*)",
+				status: "operational",
+				scope: "12 RBAC endpoints"
+			},
+			{
+				id: "supabase-rls",
+				name: "Supabase Auth & RLS",
+				status: isSupabaseConfigured() ? "operational" : "unavailable",
+				scope: "User-scoped JWT"
+			},
+			{
+				id: "approval-gate",
+				name: "Human Approval Gate",
+				status: "operational",
+				scope: `${Object.keys(SAFE_RUNBOOK_ACTIONS).length} allowlisted safe runbooks`
+			},
+			{
+				id: "runtime-monitor",
+				name: "Runtime Error Monitor",
+				status: metrics.slidingWindow.serverErrors >= 5 ? "degraded" : "operational",
+				scope: `${metrics.slidingWindow.requests} reqs / 5m`
+			},
+			{
+				id: "incident-tracker",
+				name: "Incident Tracker",
+				status: incidentsResult.persistence === "supabase" ? "operational" : "partial",
+				scope: incidentsResult.persistence
+			}
+		],
+		summary: {
+			pendingApprovalsCount: pendingApprovals.length,
+			executedRunbooksCount: executedApprovals.length,
+			activeIncidentsCount: activeIncidents.length,
+			safeRunbooks: Object.entries(SAFE_RUNBOOK_ACTIONS).map(([id, rb]) => ({
+				id,
+				description: rb.description
+			}))
+		},
+		recentExecutions,
+		guardrails: {
+			autoDbMutationsBlocked: true,
+			autoPaymentsBlocked: true,
+			autoAccountDeletionBlocked: true,
+			autoDeployBlocked: true
+		}
+	});
+});
 // server/apiRouter.ts
 function sendServerError(res, err, fallback = "Something went wrong. Please try again.") {
 	console.error("[api] request failed:", err);

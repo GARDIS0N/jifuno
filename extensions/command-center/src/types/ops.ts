@@ -2,6 +2,7 @@ export type OpsRole = 'super_admin' | 'admin' | 'developer' | 'support' | 'viewe
 
 export type NavSectionId =
   | 'overview'
+  | 'control-plane'
   | 'health'
   | 'learners'
   | 'payments'
@@ -295,6 +296,42 @@ export interface OpsHealthMonitorResponse {
   knownGapsCount: number | null;
   lastReportExcerpt: string | null;
   supabaseHealth: Record<string, unknown> | null;
+}
+
+export interface OpsControlPlaneResponse {
+  timestamp: string;
+  availability: AvailabilityState;
+  operator: {
+    role: OpsRole;
+    canApprove: boolean;
+    canExecuteSafeRunbooks: boolean;
+  };
+  capabilities: Array<{
+    id: string;
+    name: string;
+    status: string;
+    scope: string;
+  }>;
+  summary: {
+    pendingApprovalsCount: number;
+    executedRunbooksCount: number;
+    activeIncidentsCount: number;
+    safeRunbooks: Array<{ id: string; description: string }>;
+  };
+  recentExecutions: Array<{
+    id: string;
+    action: string;
+    entity: string;
+    actor: string;
+    role: string;
+    createdAt: string;
+  }>;
+  guardrails: {
+    autoDbMutationsBlocked: boolean;
+    autoPaymentsBlocked: boolean;
+    autoAccountDeletionBlocked: boolean;
+    autoDeployBlocked: boolean;
+  };
 }
 
 export interface CommandCenterConfig {

@@ -104,6 +104,7 @@ async function runTests() {
     const endpoints = [
       '/api/ops/session',
       '/api/ops/overview',
+      '/api/ops/control-plane',
       '/api/ops/health',
       '/api/ops/health-monitor',
       '/api/ops/alerts',
@@ -487,6 +488,15 @@ async function runTests() {
         headers: { Authorization: 'Bearer role:viewer' },
       });
       assert.equal(hmRes.status, 200);
+
+      const cpRes = await fetch(`${baseUrl}/api/ops/control-plane`, {
+        headers: { Authorization: 'Bearer role:super_admin' },
+      });
+      assert.equal(cpRes.status, 200);
+      const cpBody = (await cpRes.json()) as any;
+      assert.equal(cpBody.guardrails.autoDbMutationsBlocked, true);
+      assert.equal(cpBody.guardrails.autoPaymentsBlocked, true);
+      assert.ok(Array.isArray(cpBody.capabilities) && cpBody.capabilities.length >= 4);
 
       // Viewer cannot triage problem reports (403); invalid status rejected (400)
       const viewerTriage = await fetch(`${baseUrl}/api/ops/reports/rep-1`, {

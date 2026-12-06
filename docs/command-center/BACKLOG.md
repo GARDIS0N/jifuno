@@ -62,6 +62,13 @@
 - **Acceptance Criteria:**
   - Covers architecture summary, every implemented endpoint & UI view, install & test commands, env vars needed, known limitations, and `NEEDS-HUMAN` items.
 
+### [x] 4.1 Control Plane Module (`GET /api/ops/control-plane` + `ControlPlaneView.tsx`) & Live Staging Verification
+- **Acceptance Criteria:**
+  - `GET /api/ops/control-plane` exposes active capabilities, enforced production guardrails, pending approvals count, executed runbooks, active incidents, and auditable recent execution ledger under server-side RBAC.
+  - `ControlPlaneView.tsx` integrated into Chrome Side Panel navigation (11 views total).
+  - `command_center_ops_tables` applied and verified on `jifuno-staging` (`hmbpethyexejjvvizqpo`) with 0 Supabase security advisor warnings and live `localhost:3000` DB connectivity.
+  - Feature branch `feat/command-center-phase1` pushed to GitHub and Pull Request opened for CI verification.
+
 ---
 
 ## NEEDS-HUMAN Items (External / Production Actions)

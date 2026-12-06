@@ -7,6 +7,7 @@ import type {
   OpsApprovalsResponse,
   OpsAuditLogsResponse,
   OpsContentResponse,
+  OpsControlPlaneResponse,
   OpsHealthMonitorResponse,
   OpsHealthResponse,
   OpsIncidentsResponse,
@@ -25,6 +26,7 @@ import { opsFetch } from './lib/apiClient';
 import { LoginView } from './components/LoginView';
 import { SidebarNav } from './components/SidebarNav';
 import { OverviewView } from './views/OverviewView';
+import { ControlPlaneView } from './views/ControlPlaneView';
 import { SystemHealthView } from './views/SystemHealthView';
 import { LearnersView } from './views/LearnersView';
 import { PaymentsView } from './views/PaymentsView';
@@ -53,6 +55,7 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
 
   // Section data & states
   const [overview, setOverview] = useState<OpsOverviewResponse | null>(null);
+  const [controlPlane, setControlPlane] = useState<OpsControlPlaneResponse | null>(null);
   const [health, setHealth] = useState<OpsHealthResponse | null>(null);
   const [healthMonitor, setHealthMonitor] = useState<OpsHealthMonitorResponse | null>(null);
   const [alerts, setAlerts] = useState<OpsAlertsResponse | null>(null);
@@ -126,6 +129,11 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
           case 'overview': {
             const data = await opsFetch<OpsOverviewResponse>(config.apiBaseUrl, '/api/ops/overview', opts);
             setOverview(data);
+            break;
+          }
+          case 'control-plane': {
+            const data = await opsFetch<OpsControlPlaneResponse>(config.apiBaseUrl, '/api/ops/control-plane', opts);
+            setControlPlane(data);
             break;
           }
           case 'health': {
@@ -419,6 +427,15 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
             loading={sectionLoading}
             error={sectionError}
             onRefresh={() => fetchSection('overview')}
+            onNavigateApprovals={() => setActiveNav('approvals')}
+          />
+        )}
+        {activeNav === 'control-plane' && (
+          <ControlPlaneView
+            data={controlPlane}
+            loading={sectionLoading}
+            error={sectionError}
+            onRefresh={() => fetchSection('control-plane')}
             onNavigateApprovals={() => setActiveNav('approvals')}
           />
         )}

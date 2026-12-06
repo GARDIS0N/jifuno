@@ -10,9 +10,10 @@
 
 ### 1.1 Chrome Extension (`extensions/command-center/`)
 - **Manifest V3** (`public/manifest.json`) with least-privilege permissions (`["sidePanel", "storage"]`), scoped `host_permissions`, strict CSP (`script-src 'self'; object-src 'self'; frame-ancestors 'none';`), and toolbar-click Side Panel activation (`src/background/serviceWorker.ts`).
-- **10 Complete Operational Views:**
+- **11 Complete Operational Views:**
   1. **Overview** (`OverviewView.tsx`) — Platform status, DAU/WAU/MAU, registered learners, 5m API error stats, API reliability & learner stickiness bars, Auth/DB status, pending approvals count.
-  2. **System Health** (`SystemHealthView.tsx`) — API/DB/Auth diagnostics, runtime uptime & heap memory, plus Health & Drift Monitor snapshot.
+  2. **Control Plane** (`ControlPlaneView.tsx`) — Connected capabilities, enforced production guardrails, allowlisted safe runbooks, pending approval counts, and auditable execution history.
+  3. **System Health** (`SystemHealthView.tsx`) — API/DB/Auth diagnostics, runtime uptime & heap memory, plus Health & Drift Monitor snapshot.
   3. **Learners** (`LearnersView.tsx`) — Role-gated (`super_admin`, `admin`, `support`) audit-logged learner lookup with masked email PII.
   4. **Payments** (`PaymentsView.tsx`) — Strictly read-only M-Pesa & subscription telemetry (`super_admin`, `admin`, `support`) with masked phone numbers (`2547***678`) and zero payment/credential exposure.
   5. **Content** (`ContentView.tsx`) — Highest-failure questions, lesson completion bars, and interactive problem-report triage (`OPEN` → `INVESTIGATING` → `RESOLVED` → `DISMISSED`).

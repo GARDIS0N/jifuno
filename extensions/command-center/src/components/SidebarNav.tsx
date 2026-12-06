@@ -5,6 +5,7 @@ import {
   Bell,
   BookOpen,
   CheckSquare,
+  Cpu,
   CreditCard,
   FileText,
   LayoutDashboard,
@@ -22,6 +23,7 @@ export const NAV_ITEMS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+  { id: 'control-plane', label: 'Control Plane', icon: Cpu },
   { id: 'health', label: 'System Health', icon: Activity },
   { id: 'learners', label: 'Learners', icon: Users },
   { id: 'payments', label: 'Payments', icon: CreditCard },

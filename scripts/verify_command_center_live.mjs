@@ -29,6 +29,7 @@ async function main() {
   const protectedEndpoints = [
     '/api/ops/session',
     '/api/ops/overview',
+    '/api/ops/control-plane',
     '/api/ops/health',
     '/api/ops/health-monitor',
     '/api/ops/alerts',

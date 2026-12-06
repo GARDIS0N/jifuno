@@ -5,6 +5,7 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { App } from '../App';
 import { ApprovalsView } from '../views/ApprovalsView';
 import { OverviewView } from '../views/OverviewView';
+import { ControlPlaneView } from '../views/ControlPlaneView';
 import { PaymentsView } from '../views/PaymentsView';
 import { ContentView } from '../views/ContentView';
 import { ErrorBoundary } from '../components/ErrorBoundary';
@@ -484,5 +485,41 @@ describe('Jifuno Command Center Extension — Security, Auth & UI Suite', () => 
     expect(screen.getByText('Command Center Error')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Recover View/i })).toBeInTheDocument();
     spy.mockRestore();
+  });
+
+  it('renders ControlPlaneView capabilities, guardrails, and allowlisted runbooks', () => {
+    render(
+      <ControlPlaneView
+        data={{
+          timestamp: new Date().toISOString(),
+          availability: 'connected',
+          operator: { role: 'super_admin', canApprove: true, canExecuteSafeRunbooks: true },
+          capabilities: [
+            { id: 'ops-api', name: 'Operations API (/api/ops/*)', status: 'operational', scope: '12 RBAC endpoints' },
+          ],
+          summary: {
+            pendingApprovalsCount: 1,
+            executedRunbooksCount: 2,
+            activeIncidentsCount: 0,
+            safeRunbooks: [{ id: 'refresh_health_probe', description: 'Run non-destructive health probe' }],
+          },
+          recentExecutions: [],
+          guardrails: {
+            autoDbMutationsBlocked: true,
+            autoPaymentsBlocked: true,
+            autoAccountDeletionBlocked: true,
+            autoDeployBlocked: true,
+          },
+        }}
+        loading={false}
+        error={null}
+        onRefresh={() => {}}
+        onNavigateApprovals={() => {}}
+      />
+    );
+    expect(screen.getByText('Control Plane')).toBeInTheDocument();
+    expect(screen.getByText('Operations API (/api/ops/*)')).toBeInTheDocument();
+    expect(screen.getByText('refresh_health_probe')).toBeInTheDocument();
+    expect(screen.getByText('Enforced Production Guardrails')).toBeInTheDocument();
   });
 });
