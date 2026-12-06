@@ -298,6 +298,59 @@ export interface OpsHealthMonitorResponse {
   supabaseHealth: Record<string, unknown> | null;
 }
 
+export interface AutonomousTaskItem {
+  id: string;
+  capabilityId: string;
+  title: string;
+  priority: 'critical' | 'high' | 'normal' | 'low';
+  state:
+    | 'PENDING'
+    | 'PLANNING'
+    | 'EXECUTING'
+    | 'VERIFYING'
+    | 'COMPLETED'
+    | 'RETRY_PENDING'
+    | 'FAILED'
+    | 'AWAITING_APPROVAL'
+    | 'CANCELLED';
+  requiresApproval: boolean;
+  attempts: number;
+  maxRetries: number;
+  failureClass: string | null;
+  failureReason: string | null;
+  verificationSummary: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OpsEngineStatus {
+  agentStatus: 'idle' | 'executing' | 'stopped';
+  emergencyStop: boolean;
+  emergencyStopReason: string | null;
+  emergencyStoppedBy: string | null;
+  emergencyStoppedAt: string | null;
+  activeTask: AutonomousTaskItem | null;
+  counts: {
+    total: number;
+    pending: number;
+    retryPending: number;
+    awaitingApproval: number;
+    completed: number;
+    failed: number;
+    cancelled: number;
+  };
+  capabilities: Array<{
+    id: string;
+    name: string;
+    description: string;
+    source: string;
+    requiresApproval: boolean;
+    isProductionMutation: boolean;
+  }>;
+  recentTasks: AutonomousTaskItem[];
+  failedTasks: AutonomousTaskItem[];
+}
+
 export interface OpsControlPlaneResponse {
   timestamp: string;
   availability: AvailabilityState;
@@ -332,6 +385,7 @@ export interface OpsControlPlaneResponse {
     autoAccountDeletionBlocked: boolean;
     autoDeployBlocked: boolean;
   };
+  engine?: OpsEngineStatus;
 }
 
 export interface CommandCenterConfig {

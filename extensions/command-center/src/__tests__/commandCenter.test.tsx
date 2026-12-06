@@ -522,4 +522,90 @@ describe('Jifuno Command Center Extension — Security, Auth & UI Suite', () => 
     expect(screen.getByText('refresh_health_probe')).toBeInTheDocument();
     expect(screen.getByText('Enforced Production Guardrails')).toBeInTheDocument();
   });
+
+  it('triggers Emergency STOP from ControlPlaneView and shows Resume only for Super Admin when stopped', async () => {
+    const onStop = vi.fn().mockResolvedValue(undefined);
+    const onResume = vi.fn().mockResolvedValue(undefined);
+
+    const baseCp = {
+      timestamp: new Date().toISOString(),
+      availability: 'connected' as const,
+      operator: { role: 'super_admin' as const, canApprove: true, canExecuteSafeRunbooks: true },
+      capabilities: [],
+      summary: {
+        pendingApprovalsCount: 0,
+        executedRunbooksCount: 0,
+        activeIncidentsCount: 0,
+        safeRunbooks: [],
+      },
+      recentExecutions: [],
+      guardrails: {
+        autoDbMutationsBlocked: true,
+        autoPaymentsBlocked: true,
+        autoAccountDeletionBlocked: true,
+        autoDeployBlocked: true,
+      },
+    };
+
+    const { rerender } = render(
+      <ControlPlaneView
+        permissions={SUPER_ADMIN_PERMS}
+        data={{
+          ...baseCp,
+          engine: {
+            agentStatus: 'idle',
+            emergencyStop: false,
+            emergencyStopReason: null,
+            emergencyStoppedBy: null,
+            emergencyStoppedAt: null,
+            activeTask: null,
+            counts: { total: 0, pending: 0, retryPending: 0, awaitingApproval: 0, completed: 0, failed: 0, cancelled: 0 },
+            capabilities: [],
+            recentTasks: [],
+            failedTasks: [],
+          },
+        }}
+        loading={false}
+        error={null}
+        onRefresh={() => {}}
+        onNavigateApprovals={() => {}}
+        onEmergencyStop={onStop}
+        onResumeEngine={onResume}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Emergency STOP/i }));
+    await waitFor(() => expect(onStop).toHaveBeenCalledTimes(1));
+
+    rerender(
+      <ControlPlaneView
+        permissions={SUPER_ADMIN_PERMS}
+        data={{
+          ...baseCp,
+          engine: {
+            agentStatus: 'stopped',
+            emergencyStop: true,
+            emergencyStopReason: 'Manual safety halt',
+            emergencyStoppedBy: 'owner@jifuno.ke',
+            emergencyStoppedAt: new Date().toISOString(),
+            activeTask: null,
+            counts: { total: 0, pending: 0, retryPending: 0, awaitingApproval: 0, completed: 0, failed: 0, cancelled: 0 },
+            capabilities: [],
+            recentTasks: [],
+            failedTasks: [],
+          },
+        }}
+        loading={false}
+        error={null}
+        onRefresh={() => {}}
+        onNavigateApprovals={() => {}}
+        onEmergencyStop={onStop}
+        onResumeEngine={onResume}
+      />
+    );
+
+    expect(screen.getByText('EMERGENCY STOP ACTIVE')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Resume Engine/i }));
+    await waitFor(() => expect(onResume).toHaveBeenCalledTimes(1));
+  });
 });

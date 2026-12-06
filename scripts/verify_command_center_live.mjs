@@ -30,6 +30,7 @@ async function main() {
     '/api/ops/session',
     '/api/ops/overview',
     '/api/ops/control-plane',
+    '/api/ops/engine/status',
     '/api/ops/health',
     '/api/ops/health-monitor',
     '/api/ops/alerts',

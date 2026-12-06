@@ -39,6 +39,7 @@ import {
   listIncidents,
   updateIncidentStatus,
 } from './opsIncidents.js';
+import { opsExecutionEngine } from './opsExecutionEngine.js';
 
 export const opsRouter = express.Router();
 
@@ -1004,5 +1005,84 @@ opsRouter.get('/control-plane', requireOpsRole(ALL_OPS_ROLES), async (req: Reque
       autoAccountDeletionBlocked: true,
       autoDeployBlocked: true,
     },
+    engine: opsExecutionEngine.getStatus(),
   });
 });
+
+// -----------------------------------------------------------------------------
+// 13. Autonomous Execution Engine API (/api/ops/engine/*)
+// -----------------------------------------------------------------------------
+opsRouter.get('/engine/status', requireOpsRole(ALL_OPS_ROLES), (_req: Request, res: Response) => {
+  return res.json({
+    timestamp: new Date().toISOString(),
+    ...opsExecutionEngine.getStatus(),
+  });
+});
+
+opsRouter.post(
+  '/engine/tasks',
+  requireOpsRole(['super_admin', 'admin', 'developer']),
+  async (req: Request, res: Response) => {
+    const session = getSession(req);
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const result = await opsExecutionEngine.enqueueTask(session, {
+      capabilityId: body.capabilityId,
+      title: body.title,
+      priority: body.priority,
+      dedupeKey: body.dedupeKey,
+      maxRetries: body.maxRetries,
+      timeoutMs: body.timeoutMs,
+    });
+    if (!result.ok) {
+      return res.status(result.status).json({ error: result.error, code: result.code });
+    }
+    return res.status(result.deduplicated ? 200 : 201).json(result);
+  }
+);
+
+opsRouter.post(
+  '/engine/run-next',
+  requireOpsRole(['super_admin', 'admin', 'developer']),
+  async (req: Request, res: Response) => {
+    const session = getSession(req);
+    const result = await opsExecutionEngine.runNextTask(session);
+    if (!result.ok) {
+      return res.status(result.status).json({ error: result.error, code: result.code });
+    }
+    return res.json({ task: result.task });
+  }
+);
+
+opsRouter.post(
+  '/engine/recover',
+  requireOpsRole(['super_admin', 'admin', 'developer']),
+  async (req: Request, res: Response) => {
+    const session = getSession(req);
+    const result = await opsExecutionEngine.recoverRetryPending(session);
+    if (!result.ok) {
+      return res.status(result.status).json({ error: result.error, code: result.code });
+    }
+    return res.json({ processed: result.processed });
+  }
+);
+
+opsRouter.post(
+  '/engine/stop',
+  requireOpsRole(['super_admin', 'admin']),
+  async (req: Request, res: Response) => {
+    const session = getSession(req);
+    const body = req.body && typeof req.body === 'object' ? req.body : {};
+    const result = await opsExecutionEngine.triggerEmergencyStop(session, body.reason);
+    return res.json(result);
+  }
+);
+
+opsRouter.post(
+  '/engine/resume',
+  requireOpsRole(['super_admin']),
+  async (req: Request, res: Response) => {
+    const session = getSession(req);
+    const result = await opsExecutionEngine.resumeFromEmergencyStop(session);
+    return res.json(result);
+  }
+);

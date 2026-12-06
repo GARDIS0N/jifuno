@@ -42,7 +42,7 @@
     "test:parent-pin": "tsx test/parent-pin-recovery.test.ts",
     "test:parent-session": "tsx test/parent-session.test.ts",
     "test:security-auth": "tsx test/security-auth-hardening.test.ts",
-    "test:command-center": "tsx test/command-center-ops.test.ts",
+    "test:command-center": "tsx test/command-center-ops.test.ts && tsx test/command-center-execution-engine.test.ts",
     "test:admin-lockdown": "tsx test/production-admin-lockdown.test.ts",
     "test:ai-generation": "tsx test/ai-question-generation.test.ts",
     "test:upgrade": "tsx test/comprehensive-upgrade.test.ts",

@@ -432,11 +432,59 @@ export function App({ initialAuthState, initialConfig }: AppProps = {}) {
         )}
         {activeNav === 'control-plane' && (
           <ControlPlaneView
+            permissions={permissions}
             data={controlPlane}
             loading={sectionLoading}
             error={sectionError}
             onRefresh={() => fetchSection('control-plane')}
             onNavigateApprovals={() => setActiveNav('approvals')}
+            onEmergencyStop={async (reason) => {
+              if (!authState) return;
+              await opsFetch(config.apiBaseUrl, '/api/ops/engine/stop', {
+                method: 'POST',
+                accessToken: authState.accessToken,
+                body: { reason },
+                onSessionExpired: handleSessionExpired,
+              });
+              await fetchSection('control-plane');
+            }}
+            onResumeEngine={async () => {
+              if (!authState) return;
+              await opsFetch(config.apiBaseUrl, '/api/ops/engine/resume', {
+                method: 'POST',
+                accessToken: authState.accessToken,
+                onSessionExpired: handleSessionExpired,
+              });
+              await fetchSection('control-plane');
+            }}
+            onEnqueueDiagnostic={async (capabilityId) => {
+              if (!authState) return;
+              await opsFetch(config.apiBaseUrl, '/api/ops/engine/tasks', {
+                method: 'POST',
+                accessToken: authState.accessToken,
+                body: { capabilityId, priority: 'normal' },
+                onSessionExpired: handleSessionExpired,
+              });
+              await fetchSection('control-plane');
+            }}
+            onRunNextTask={async () => {
+              if (!authState) return;
+              await opsFetch(config.apiBaseUrl, '/api/ops/engine/run-next', {
+                method: 'POST',
+                accessToken: authState.accessToken,
+                onSessionExpired: handleSessionExpired,
+              });
+              await fetchSection('control-plane');
+            }}
+            onRecoverFailed={async () => {
+              if (!authState) return;
+              await opsFetch(config.apiBaseUrl, '/api/ops/engine/recover', {
+                method: 'POST',
+                accessToken: authState.accessToken,
+                onSessionExpired: handleSessionExpired,
+              });
+              await fetchSection('control-plane');
+            }}
           />
         )}
         {activeNav === 'health' && (
