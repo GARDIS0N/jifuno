@@ -27,7 +27,7 @@ export interface AdminRoleInfo {
 export interface AdminRoleAssignment {
   user_id: string;
   role: string;
-  granted_by?: string | null;
+  created_by?: string | null;
   created_at: string;
 }
 
@@ -275,7 +275,7 @@ export class AdminService {
         if (targetUserId) {
           const { data, error } = await supabase
             .from('admin_roles')
-            .select('id, user_id, role, permissions, is_active, created_at, updated_at')
+            .select('user_id, role, created_by, created_at')
             .eq('user_id', targetUserId)
             .maybeSingle();
 
@@ -307,7 +307,7 @@ export class AdminService {
               roleInfo: {
                 userId: data.user_id,
                 role: data.role || 'super_admin',
-                permissions: data.permissions || ['overview', 'content', 'analytics', 'reports', 'users', 'payments', 'game_settings', 'notifications', 'roles_audit']
+                permissions: (data as { permissions?: string[] }).permissions || ['overview', 'content', 'analytics', 'reports', 'users', 'payments', 'game_settings', 'notifications', 'roles_audit']
               }
             };
           }
@@ -379,7 +379,7 @@ export class AdminService {
       try {
         const { data, error } = await supabase
           .from('admin_roles')
-          .select('user_id, role, granted_by, created_at')
+          .select('user_id, role, created_by, created_at')
           .order('created_at', { ascending: false });
         if (error) {
           if (error.code === '42501') return { roles: [], error: handleSupabaseError(error) };
