@@ -503,7 +503,8 @@ export class AdminService {
   }
 
   /**
-   * Writes an immutable entry to public.admin_audit_log (best-effort; never silently swallows 42501).
+   * Writes an immutable entry to public.admin_audit_log via SECURITY DEFINER RPC
+   * admin_log_audit_event() (actor_id is derived server-side from auth.uid()).
    */
   public async writeAuditLog(
     action: string,
@@ -513,13 +514,11 @@ export class AdminService {
   ): Promise<{ success: boolean; error?: AdminServiceError }> {
     if (await this.shouldQuerySupabase()) {
       try {
-        const actorId = (await supabase.auth.getUser()).data.user?.id || null;
-        const { error } = await supabase.from('admin_audit_log').insert({
-          actor_id: actorId,
-          action,
-          entity,
-          entity_id: entityId ?? null,
-          details: details ?? {}
+        const { error } = await supabase.rpc('admin_log_audit_event', {
+          p_action: action,
+          p_entity: entity,
+          p_entity_id: entityId ?? null,
+          p_details: details ?? {}
         });
         this.invalidateCache('audit_logs');
         if (error) return { success: false, error: handleSupabaseError(error) };
@@ -1496,6 +1495,12 @@ export class AdminService {
 
         if (error) return { success: false, error: handleSupabaseError(error) };
         if (data) {
+          await this.writeAuditLog('CREATE_NOTIFICATION_CAMPAIGN', 'notification_campaigns', String(data.id), {
+            title: data.title,
+            channel: draft.channel,
+            audience: draft.audience,
+            status: draft.status
+          });
           return {
             success: true,
             campaign: {
@@ -1700,6 +1705,12 @@ export class AdminService {
       }
       if (res.ok) {
         const json = await res.json();
+        await this.writeAuditLog(
+          action === 'APPROVE' ? 'APPROVE_AI_CANDIDATE' : 'REJECT_AI_CANDIDATE',
+          'ai_candidates',
+          candidateId,
+          { action, reason: reason || null }
+        );
         return { success: true, candidate: json.candidate };
       } else {
         const errJson = await res.json().catch(() => ({}));

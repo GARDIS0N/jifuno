@@ -67,12 +67,6 @@ const ContentReviewSection: React.FC<Props> = ({ onToast }) => {
         onToast(res.error.message, 'error');
         break;
       }
-      await adminService.writeAuditLog(
-        confirmAction.action === 'APPROVE' ? 'APPROVE_REVIEW_ITEM' : 'REJECT_REVIEW_ITEM',
-        'content_review',
-        id,
-        { reason: reason || null }
-      );
       okCount++;
     }
     setBusy(false);

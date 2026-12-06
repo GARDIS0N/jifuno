@@ -1404,7 +1404,7 @@ export function App() {
   return (
     <div className="min-h-screen bg-app-bg text-app-text flex flex-col font-sans selection:bg-app-primary selection:text-white">
       {/* Top Main Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-app-card border-b border-app-line px-4 md:px-8 py-3.5 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-app-card border-b border-app-line px-3 sm:px-4 md:px-8 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 sm:gap-4 max-w-full overflow-x-hidden">
         {/* Brand */}
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-app-primary flex items-center justify-center text-2xl shadow-lg text-white">
@@ -1446,7 +1446,7 @@ export function App() {
         )}
 
         {/* Right Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5 min-w-0 max-w-full">
           {/* Sound Toggle */}
           <button
             type="button"
@@ -1529,17 +1529,17 @@ export function App() {
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 min-w-0 max-w-full">
               {/* Quick Persona Switcher in Header (Demo Only) */}
               {DEMO_MODE_ENABLED && (
-                <div className="flex items-center gap-1 bg-app-surface border border-app-line p-1 rounded-2xl text-xs">
+                <div className="flex flex-wrap items-center gap-1 bg-app-surface border border-app-line p-1 rounded-2xl text-[11px] sm:text-xs max-w-full">
                   <button
                     type="button"
                     onClick={() => {
                       sound.playClick();
                       setCurrentUser(DEFAULT_PARENT_USER);
                     }}
-                    className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                    className={`px-2 sm:px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
                       currentUser?.role === 'PARENT' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
@@ -1551,7 +1551,7 @@ export function App() {
                       sound.playClick();
                       setCurrentUser(DEFAULT_ADMIN_USER);
                     }}
-                    className={`px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                    className={`px-2 sm:px-2.5 py-1 rounded-xl font-bold transition-all cursor-pointer ${
                       currentUser?.role === 'ADMIN' ? 'bg-app-primary text-white font-black' : 'text-app-text-muted hover:text-app-text'
                     }`}
                   >
@@ -1564,7 +1564,7 @@ export function App() {
                       setCurrentUser(DEFAULT_STUDENT_USER);
                       if (!studentProfile) setStudentProfile(DEFAULT_STUDENT_PROFILE);
                     }}
-                    className="px-2.5 py-1 rounded-xl font-bold text-app-text-muted hover:text-app-text transition-all cursor-pointer"
+                    className="px-2 sm:px-2.5 py-1 rounded-xl font-bold text-app-text-muted hover:text-app-text transition-all cursor-pointer"
                   >
                     <SparklesIcon size={14} className="mr-1 inline text-slate-300" /> Learner
                   </button>

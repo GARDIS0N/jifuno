@@ -266,7 +266,7 @@ export const AdminDashboard: React.FC<Props> = ({ currentUser, onSignOut }) => {
       case 'REPORTS':
         return <ReportsSection onToast={showToast} />;
       case 'AUDIT_LOG':
-        return <AuditLogSection />;
+        return <AuditLogSection roleInfo={roleInfo} />;
       case 'ADMIN_ROLES':
         return <AdminRolesSection roleInfo={roleInfo} onToast={showToast} />;
       case 'SYSTEM_HEALTH':

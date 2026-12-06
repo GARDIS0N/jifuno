@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Download, Lock, RefreshCw, Search } from 'lucide-react';
 import {
   adminService,
+  AdminRoleInfo,
   AdminServiceError,
   AuditLogEntry
 } from '../../../services/adminService.js';
@@ -12,9 +13,14 @@ import {
   StatusBadge
 } from '../ui/AdminPrimitives.js';
 
-const AuditLogSection: React.FC = () => {
+interface AuditLogSectionProps {
+  roleInfo?: AdminRoleInfo | null;
+}
+
+const AuditLogSection: React.FC<AuditLogSectionProps> = ({ roleInfo }) => {
+  const isSuperAdmin = !roleInfo || roleInfo.role === 'super_admin';
   const [logs, setLogs] = useState<AuditLogEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(isSuperAdmin);
   const [error, setError] = useState<AdminServiceError | null>(null);
   const [adminFilter, setAdminFilter] = useState('');
   const [actionFilter, setActionFilter] = useState('ALL');
@@ -22,6 +28,11 @@ const AuditLogSection: React.FC = () => {
   const [page, setPage] = useState(1);
 
   const loadLogs = async (force: boolean = false) => {
+    if (!isSuperAdmin) {
+      setLogs([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     setError(null);
     const res = await adminService.getAuditLogs(force);
@@ -32,7 +43,7 @@ const AuditLogSection: React.FC = () => {
 
   useEffect(() => {
     loadLogs();
-  }, []);
+  }, [isSuperAdmin]);
 
   const distinctActions = useMemo(
     () => Array.from(new Set(logs.map(l => l.action))).sort(),
@@ -105,8 +116,34 @@ const AuditLogSection: React.FC = () => {
         </div>
       </div>
 
-      {error ? (
-        <ErrorState message={error.message} onRetry={error.isAccessDenied ? undefined : () => loadLogs(true)} />
+      {!isSuperAdmin ? (
+        <AdminCard
+          title="Super Admin Access Required"
+          subtitle="Enforced by Postgres RLS policy (audit_select)"
+        >
+          <div className="flex items-start gap-3 p-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-amber-950 dark:text-amber-100">
+            <Lock className="w-5 h-5 shrink-0 mt-0.5 text-amber-700 dark:text-amber-400" />
+            <div className="space-y-1 text-xs leading-relaxed">
+              <p className="font-bold">
+                Your current role ({roleInfo?.role || 'unknown'}) cannot read the audit log.
+              </p>
+              <p className="text-amber-900/90 dark:text-amber-200/90">
+                Viewing <code className="font-mono">admin_audit_log</code> is restricted to{' '}
+                <code className="font-mono">super_admin</code> accounts at the database level. Your administrative
+                actions are still recorded automatically by server triggers and the audit RPC.
+              </p>
+            </div>
+          </div>
+        </AdminCard>
+      ) : error ? (
+        <ErrorState
+          message={
+            error.isAccessDenied
+              ? 'Audit log read access is restricted to super_admin accounts by database RLS.'
+              : error.message
+          }
+          onRetry={error.isAccessDenied ? undefined : () => loadLogs(true)}
+        />
       ) : (
         <AdminCard
           title={`Entries (${filteredLogs.length})`}

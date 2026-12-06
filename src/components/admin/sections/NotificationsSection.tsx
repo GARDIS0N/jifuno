@@ -73,12 +73,6 @@ const NotificationsSection: React.FC<Props> = ({ onToast }) => {
     if (res.error) {
       onToast(res.error.message, 'error');
     } else {
-      await adminService.writeAuditLog('CREATE_NOTIFICATION_CAMPAIGN', 'notification_campaigns', res.campaign?.id || null, {
-        title: title.trim(),
-        channel,
-        audience,
-        status: initialStatus
-      });
       setTitle('');
       setBody('');
       setDrawerOpen(false);
