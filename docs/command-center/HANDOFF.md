@@ -42,7 +42,7 @@ Mounted at `/api/ops` in `server/apiRouter.ts` and freshly bundled into `api/_ve
 - `GET /api/ops/approvals`, `POST /api/ops/approvals`, `POST /api/ops/approvals/:id/decision`, `POST /api/ops/approvals/:id/execute`
 
 ### 1.3 Database Migration, CI & Tooling
-- **Additive Migration (Not Auto-Applied to Production):** `supabase/migrations/20261206000010_command_center_ops_tables.sql` (renamed from `20261123000001` after merging `origin/main` to avoid timestamp collision).
+- **Production-Safe Additive Migration (Not Applied to Production):** `supabase/migrations/20261206000011_command_center_ops_tables_prod.sql` (verified on `jifuno-staging` with 0 security/health advisor warnings on `ops_*` objects; `20261206000010_command_center_ops_tables.sql` retained for staging).
 - **Stable Chrome Extension ID:** `cfcjnbjpjdicoggomehlfacofccgpnoa` (deterministic via `"key"` in `extensions/command-center/public/manifest.json`; private key stored outside the repository at `C:\Users\Aranza\.antigravity-ide\jifuno-extension-keys\command-center-private.pem`).
 - **CI Workflow:** `.github/workflows/ci.yml` (`command-center-extension` job + `test:command-center` in `test:all`) & `.github/workflows/ops-autonomous-audit.yml` (daily 06:00 UTC).
 - **Packager & Secret Gate:** `extensions/command-center/scripts/package_extension.mjs` (`npm run package` → `jifuno-command-center-v1.0.0.zip`)

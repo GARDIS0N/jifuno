@@ -35,3 +35,12 @@ This document records autonomous engineering decisions made while implementing P
 ## DEC-008: Stable MV3 Extension Key (`manifest.json` `"key"`)
 - **Decision:** Generated a dedicated 2048-bit RSA key pair using Node `crypto.generateKeyPairSync`. Stored the private key outside the repository at `C:\Users\Aranza\.antigravity-ide\jifuno-extension-keys\command-center-private.pem` (never committed, never printed) and embedded only the DER base64 public key in `extensions/command-center/public/manifest.json` (`"key"`).
 - **Rationale:** Guarantees a deterministic 32-character Chrome Extension ID across developer machines and folder paths so Vercel's `ALLOWED_EXTENSION_IDS` CORS allowlist never breaks on reload.
+
+## DEC-009: Production-Safe Migration Variant (`20261206000011_command_center_ops_tables_prod.sql`)
+- **Decision:** Kept `20261206000010_command_center_ops_tables.sql` for staging parity and created `20261206000011_command_center_ops_tables_prod.sql` with:
+  1. Explicit prerequisite guard verifying `public.is_admin()` and `public.has_admin_role(text[])` exist before DDL runs.
+  2. Exact CHECK constraint lookup on `public.admin_roles` matching `'super_admin'`, aborting if 0 or >1 constraints match.
+  3. Removal of `view_unified_admin_audit_logs` (verified `GET /api/ops/audit-logs` falls back cleanly to `public.admin_audit_log` with automated test coverage).
+  4. `BEFORE UPDATE` trigger `trg_ops_approval_proposals_guard` enforcing column immutability (`proposed_action`, `reason`, `affected_service`, `risk_level`, `initiating_user_id`, `created_at`) and DB-level dual-control (blocking `approving_user_id = initiating_user_id` for `high`/`critical` risk).
+  5. Split `ops_incidents` RLS policies (`SELECT`, `INSERT`, `UPDATE` only — no `DELETE` policy) and explicit `REVOKE ALL ... FROM anon` on all three `ops_*` tables.
+- **Rationale:** Provides defense-in-depth at the database layer before production promotion while keeping staging verified first.

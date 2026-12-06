@@ -74,6 +74,51 @@ async function runTests() {
         error: 'Access denied: authorized Jifuno operations team membership required.',
       };
     }
+    if (token === 'audit-fallback-token') {
+      const mockClient: any = {
+        from(table: string) {
+          return {
+            select() {
+              return {
+                order() {
+                  return {
+                    async limit() {
+                      if (table === 'admin_audit_logs') {
+                        return { data: null, error: { code: '42P01', message: 'relation "admin_audit_logs" does not exist' } };
+                      }
+                      if (table === 'admin_audit_log') {
+                        return {
+                          data: [
+                            {
+                              id: 42,
+                              actor_id: 'uid-owner',
+                              action: 'user.search',
+                              entity: 'user',
+                              entity_id: null,
+                              details: { query: 'ami' },
+                              created_at: '2026-12-06T12:00:00.000Z',
+                            },
+                          ],
+                          error: null,
+                        };
+                      }
+                      return { data: [], error: null };
+                    },
+                  };
+                },
+              };
+            },
+          };
+        },
+      };
+      return {
+        ok: true,
+        session: {
+          ...makeTestSession('super_admin', 'uid-owner', 'owner@jifuno.ke'),
+          supabaseClient: mockClient,
+        },
+      };
+    }
     if (token.startsWith('role:')) {
       const [, roleStr, customId] = token.split(':');
       const role = roleStr as OpsRole;
@@ -512,8 +557,19 @@ async function runTests() {
         body: JSON.stringify({ status: 'INVALID' }),
       });
       assert.equal(badStatus.status, 400);
+
+      // Audit logs gracefully fall back to public.admin_audit_log when admin_audit_logs/view are absent
+      const fallbackAudit = await fetch(`${baseUrl}/api/ops/audit-logs`, {
+        headers: { Authorization: 'Bearer audit-fallback-token' },
+      });
+      assert.equal(fallbackAudit.status, 200);
+      const fallbackBody = (await fallbackAudit.json()) as any;
+      assert.equal(fallbackBody.availability, 'connected');
+      assert.equal(fallbackBody.source, 'admin_audit_log');
+      assert.equal(fallbackBody.items.length, 1);
+      assert.equal(fallbackBody.items[0].action, 'user.search');
     }
-    console.log('  PASS: Phase 3 payments RBAC, content, report triage & health-monitor');
+    console.log('  PASS: Phase 3 payments RBAC, content, report triage, health-monitor & audit-log fallback');
 
     // 9. Sensitive data exposure check across responses
     {
