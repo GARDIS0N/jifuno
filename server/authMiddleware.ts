@@ -197,20 +197,9 @@ export async function authMiddleware(req: Request, _res: Response, next: NextFun
         .maybeSingle(),
       client
         .from('admin_roles')
-        .select('user_id, role, can_publish_content')
+        .select('user_id, role')
         .eq('user_id', userId)
         .maybeSingle()
-        .then(async (res) => {
-          // Graceful fallback if can_publish_content migration is not yet applied
-          if (res.error && res.error.message?.includes('can_publish_content')) {
-            return client
-              .from('admin_roles')
-              .select('user_id, role')
-              .eq('user_id', userId)
-              .maybeSingle();
-          }
-          return res;
-        })
     ]);
 
     // Map profile/metadata into App types via resolveTrustedRole + verified admin_roles check
