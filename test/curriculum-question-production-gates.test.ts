@@ -1,0 +1,248 @@
+import assert from 'node:assert';
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const ALLOWED_QUESTION_TYPES = new Set([
+  'MULTIPLE_CHOICE',
+  'TRUE_FALSE',
+  'MATCHING',
+  'ORDERING',
+  'FILL_BLANK',
+  'IMAGE_LABEL',
+  'LISTEN_CHOOSE',
+  'SCENARIO',
+  'NUMBER_ENTRY',
+  'READING_COMPREHENSION',
+  'WORD_BUILDER',
+  'KENYAN_MONEY',
+]);
+
+export const ALLOWED_DIFFICULTIES = new Set(['EASY', 'MEDIUM', 'HARD']);
+export const ALLOWED_VERIFICATION_STATUSES = new Set(['UNVERIFIED', 'VERIFIED', 'NEEDS_REVIEW']);
+
+export interface GeneratedQuestionRecord {
+  id: string;
+  grade_id?: string;
+  sub_strand_id?: string | null;
+  source_reference?: string | null;
+  content_status?: string | null;
+  verification_status?: string | null;
+  type?: string | null;
+  difficulty?: string | null;
+  prompt?: string | null;
+  correct_answer?: string | number | null;
+  explanation?: string | null;
+  hint?: string | null;
+}
+
+/**
+ * Recomputes basic binary arithmetic expressions found in a math prompt
+ * (e.g. "What is 145 + 238?", "Calculate 12 * 8", "72 ÷ 9").
+ * Returns null if the prompt is not a pure single-operation arithmetic prompt.
+ */
+export function recomputeSimpleArithmetic(prompt: string): number | null {
+  const m = prompt.match(/(?:^|[^\d.])(-?\d+(?:\.\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:\.\d+)?)(?:[^\d.]|$)/);
+  if (!m) return null;
+  const a = Number(m[1]);
+  const op = m[2];
+  const b = Number(m[3]);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  switch (op) {
+    case '+':
+      return Number((a + b).toFixed(6));
+    case '-':
+      return Number((a - b).toFixed(6));
+    case '*':
+    case '×':
+      return Number((a * b).toFixed(6));
+    case '/':
+    case '÷':
+      return b === 0 ? null : Number((a / b).toFixed(6));
+    default:
+      return null;
+  }
+}
+
+export function normalizePrompt(prompt: string): string {
+  return prompt.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
+export function validateGeneratedQuestions(
+  questions: GeneratedQuestionRecord[],
+  existingPrompts: Set<string> = new Set()
+): string[] {
+  const errors: string[] = [];
+  const seenPrompts = new Set<string>();
+
+  for (const q of questions) {
+    const label = q.id || '<missing-id>';
+
+    // (a) Must have non-empty sub_strand_id and source_reference
+    if (!q.sub_strand_id || !String(q.sub_strand_id).trim()) {
+      errors.push(`${label}: missing sub_strand_id`);
+    }
+    if (!q.source_reference || !String(q.source_reference).trim()) {
+      errors.push(`${label}: missing source_reference`);
+    }
+
+    // (b) Status must be REVIEW (and verification_status UNVERIFIED for newly generated items)
+    if (q.content_status !== 'REVIEW') {
+      errors.push(`${label}: content_status must be REVIEW, got ${String(q.content_status)}`);
+    }
+    if (!q.verification_status || !ALLOWED_VERIFICATION_STATUSES.has(q.verification_status)) {
+      errors.push(`${label}: invalid verification_status ${String(q.verification_status)}`);
+    }
+
+    // (c) Type and difficulty must be inside the allowed CHECK lists
+    if (!q.type || !ALLOWED_QUESTION_TYPES.has(q.type)) {
+      errors.push(`${label}: disallowed type ${String(q.type)}`);
+    }
+    if (!q.difficulty || !ALLOWED_DIFFICULTIES.has(q.difficulty)) {
+      errors.push(`${label}: disallowed difficulty ${String(q.difficulty)}`);
+    }
+
+    // (d) Recompute arithmetic answers in code when prompt contains an arithmetic expression
+    const prompt = String(q.prompt || '').trim();
+    if (!prompt) {
+      errors.push(`${label}: missing prompt`);
+    } else {
+      const expected = recomputeSimpleArithmetic(prompt);
+      if (expected !== null && q.correct_answer !== undefined && q.correct_answer !== null) {
+        const numericAnswer = Number(String(q.correct_answer).replace(/,/g, '').trim());
+        if (Number.isFinite(numericAnswer) && Math.abs(numericAnswer - expected) > 1e-6) {
+          errors.push(
+            `${label}: arithmetic mismatch (recomputed ${expected}, got ${numericAnswer})`
+          );
+        }
+      }
+
+      // (e) No duplicate prompts within batch or against existing questions
+      const norm = normalizePrompt(prompt);
+      if (seenPrompts.has(norm)) {
+        errors.push(`${label}: duplicate prompt within batch`);
+      } else if (existingPrompts.has(norm)) {
+        errors.push(`${label}: duplicate prompt matches existing curriculum question`);
+      }
+      seenPrompts.add(norm);
+    }
+  }
+
+  return errors;
+}
+
+let passed = 0;
+let failed = 0;
+
+function test(name: string, fn: () => void) {
+  try {
+    fn();
+    console.log(`  [PASS] ${name}`);
+    passed++;
+  } catch (err: any) {
+    console.error(`  [FAIL] ${name}:`, err?.message || err);
+    failed++;
+  }
+}
+
+console.log('===================================================================');
+console.log('JIFUNO GRADES 1,2,7,8,9 SCOPE & QUESTION PRODUCTION GATES SUITE');
+console.log('===================================================================\n');
+
+const validSample: GeneratedQuestionRecord = {
+  id: 'q-g7-math-01',
+  grade_id: 'grade-7',
+  sub_strand_id: 'substrand-math-g7-numbers-01',
+  source_reference: 'OER_SCOPE_ONLY | Siyavula G7 Math p.12',
+  content_status: 'REVIEW',
+  verification_status: 'UNVERIFIED',
+  type: 'MULTIPLE_CHOICE',
+  difficulty: 'EASY',
+  prompt: 'A trader in Nakuru sold 145 mangoes and 238 oranges. What is 145 + 238?',
+  correct_answer: '383',
+  explanation: '145 + 238 = 383 fruits in total.',
+  hint: 'Add the ones, tens, and hundreds columns.',
+};
+
+test('(a) Fails when sub_strand_id or source_reference is missing', () => {
+  const errs1 = validateGeneratedQuestions([{ ...validSample, sub_strand_id: '' }]);
+  const errs2 = validateGeneratedQuestions([{ ...validSample, source_reference: null }]);
+  assert.ok(errs1.some(e => e.includes('missing sub_strand_id')));
+  assert.ok(errs2.some(e => e.includes('missing source_reference')));
+});
+
+test('(b) Fails when content_status is not REVIEW (blocks PUBLISHED / DRAFT)', () => {
+  const errsPub = validateGeneratedQuestions([{ ...validSample, content_status: 'PUBLISHED' }]);
+  const errsDraft = validateGeneratedQuestions([{ ...validSample, content_status: 'DRAFT' }]);
+  assert.ok(errsPub.some(e => e.includes('content_status must be REVIEW')));
+  assert.ok(errsDraft.some(e => e.includes('content_status must be REVIEW')));
+});
+
+test('(c) Fails when type or difficulty is outside allowed lists', () => {
+  const errsType = validateGeneratedQuestions([{ ...validSample, type: 'ESSAY' }]);
+  const errsDiff = validateGeneratedQuestions([{ ...validSample, difficulty: 'CHALLENGING' }]);
+  assert.ok(errsType.some(e => e.includes('disallowed type')));
+  assert.ok(errsDiff.some(e => e.includes('disallowed difficulty')));
+});
+
+test('(d) Fails when arithmetic answer does not recompute in code', () => {
+  const errsBadMath = validateGeneratedQuestions([
+    { ...validSample, prompt: 'What is 145 + 238?', correct_answer: '393' },
+  ]);
+  assert.ok(errsBadMath.some(e => e.includes('arithmetic mismatch')));
+  assert.strictEqual(validateGeneratedQuestions([validSample]).length, 0);
+});
+
+test('(e) Fails when duplicate prompts exist within batch or against existing questions', () => {
+  const dupWithin = validateGeneratedQuestions([
+    validSample,
+    { ...validSample, id: 'q-g7-math-02' },
+  ]);
+  assert.ok(dupWithin.some(e => e.includes('duplicate prompt within batch')));
+
+  const existing = new Set([normalizePrompt(validSample.prompt!)]);
+  const dupCross = validateGeneratedQuestions([validSample], existing);
+  assert.ok(dupCross.some(e => e.includes('duplicate prompt matches existing curriculum question')));
+});
+
+test('Phase 0 scope JSONs exist for Grades 1, 2, 7, 8, 9 with zero invented KICD claims', () => {
+  const root = process.cwd();
+  for (const g of [1, 2, 7, 8, 9]) {
+    const p = path.join(root, 'docs', 'curriculum', 'scope', `grade-${g}-scope.json`);
+    assert.ok(fs.existsSync(p), `Missing ${p}`);
+    const data = JSON.parse(fs.readFileSync(p, 'utf8'));
+    assert.strictEqual(data.grade_id, `grade-${g}`);
+    assert.strictEqual(data.kicd_backed_ready_for_phase_1, false, `grade-${g} must not be marked ready without KICD PDFs`);
+    for (const la of data.learning_areas) {
+      assert.strictEqual(la.verification_status, 'UNVERIFIED');
+      assert.ok(String(la.source_reference).includes('OER_SCOPE_ONLY'));
+      for (const st of la.strands) {
+        assert.strictEqual(st.verification_status, 'UNVERIFIED');
+        assert.strictEqual(st.content_status, 'DRAFT');
+        for (const ss of st.sub_strands) {
+          assert.strictEqual(ss.verification_status, 'UNVERIFIED');
+          assert.strictEqual(ss.content_status, 'DRAFT');
+        }
+      }
+    }
+  }
+});
+
+test('Phase 0 migration proposal exists, is strictly UNVERIFIED/DRAFT, and never sets PUBLISHED', () => {
+  const proposalPath = path.join(
+    process.cwd(),
+    'docs',
+    'curriculum',
+    'scope',
+    'proposed_20261207000001_grades_1_2_7_8_9_scope.sql'
+  );
+  assert.ok(fs.existsSync(proposalPath), 'Missing Phase 0 migration proposal SQL');
+  const sql = fs.readFileSync(proposalPath, 'utf8');
+  assert.ok(!sql.includes("'PUBLISHED'"), 'Proposal must never insert PUBLISHED rows');
+  assert.ok(!sql.includes("'VERIFIED'"), 'Proposal must never insert VERIFIED rows without KICD PDFs');
+  assert.ok(sql.includes('ON CONFLICT (id) DO NOTHING'), 'Proposal must be idempotent');
+});
+
+console.log('\n===================================================================');
+console.log(`RESULTS: ${passed} passed, ${failed} failed, ${passed + failed} total`);
+console.log('===================================================================');
+if (failed > 0) process.exit(1);
