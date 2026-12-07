@@ -1,6 +1,6 @@
 # Needs KICD PDF Report (Grades 1, 2, 7, 8, 9)
 
-- **Generated At:** 2026-12-07T11:45:28.823285+00:00
+- **Generated At:** 2026-12-07T12:02:34.204040+00:00
 - **Rule:** Per Hard Rule 1, zero KICD curriculum rows were invented. No grade is ready for Phase 1 until authorized KICD Curriculum Design PDFs are dropped into `docs/curriculum/kicd/grade-N/inbox/` and ingested via `scripts/kicd/intake_local_pdfs.py` + `scripts/curriculum/ingest_kicd_pdfs.py`.
 
 ## Per-Grade KICD Acquisition Summary

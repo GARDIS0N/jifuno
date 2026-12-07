@@ -41,6 +41,11 @@ export interface GeneratedQuestionRecord {
  * Returns null if the prompt is not a pure single-operation arithmetic prompt.
  */
 export function recomputeSimpleArithmetic(prompt: string): number | null {
+  // Skip multi-operation / parenthesised / mixed-fraction / power / BODMAS expressions
+  // where a single binary regex would only match a sub-expression.
+  if (/[()[\]^]|\bBODMAS\b|\bdivided by\b/i.test(prompt)) return null;
+  const opMatches = prompt.match(/(?:\s[+\-*/×÷x]\s|\d\s*[+*/×÷]\s*\d)/g) || [];
+  if (opMatches.length !== 1) return null;
   const m = prompt.match(/(?:^|[^\d.])(-?\d+(?:\.\d+)?)\s*([+\-*/×÷])\s*(-?\d+(?:\.\d+)?)(?:[^\d.]|$)/);
   if (!m) return null;
   const a = Number(m[1]);
@@ -240,6 +245,56 @@ test('Phase 0 migration proposal exists, is strictly UNVERIFIED/DRAFT, and never
   assert.ok(!sql.includes("'PUBLISHED'"), 'Proposal must never insert PUBLISHED rows');
   assert.ok(!sql.includes("'VERIFIED'"), 'Proposal must never insert VERIFIED rows without KICD PDFs');
   assert.ok(sql.includes('ON CONFLICT (id) DO NOTHING'), 'Proposal must be idempotent');
+  assert.ok(
+    !/'CRE'\s*,\s*true|'HRE'\s*,\s*true|'IRE'\s*,\s*true/i.test(sql),
+    'CRE/HRE/IRE must not be marked is_compulsory = true'
+  );
+});
+
+test('Phase 1 pilot (Grade 7 Math Numbers, 120 items) passes all production gates (a)-(e)', () => {
+  const root = process.cwd();
+  const pilotPath = path.join(
+    root,
+    'docs',
+    'content',
+    'generated',
+    'grade-7',
+    'mathematics',
+    'pilot-120-questions.json'
+  );
+  assert.ok(fs.existsSync(pilotPath), `Missing ${pilotPath}`);
+  const pilot: GeneratedQuestionRecord[] = JSON.parse(fs.readFileSync(pilotPath, 'utf8'));
+  assert.strictEqual(pilot.length, 120, `Expected 120 pilot questions, got ${pilot.length}`);
+
+  const existingPrompts = new Set<string>();
+  const cbePath = path.join(root, 'data', 'cbe_database.json');
+  if (fs.existsSync(cbePath)) {
+    const raw = JSON.parse(fs.readFileSync(cbePath, 'utf8'));
+    const list = Array.isArray(raw) ? raw : Array.isArray(raw?.questions) ? raw.questions : [];
+    for (const item of list) {
+      const text = String(item?.prompt || item?.question || '').trim();
+      if (text) existingPrompts.add(normalizePrompt(text));
+    }
+  }
+
+  const errs = validateGeneratedQuestions(pilot, existingPrompts);
+  assert.strictEqual(errs.length, 0, `Gate failures:\n${errs.join('\n')}`);
+
+  const bySubStrand = new Map<string, number>();
+  const byDifficulty = new Map<string, number>();
+  for (const q of pilot) {
+    bySubStrand.set(q.sub_strand_id!, (bySubStrand.get(q.sub_strand_id!) || 0) + 1);
+    byDifficulty.set(q.difficulty!, (byDifficulty.get(q.difficulty!) || 0) + 1);
+    assert.strictEqual(q.verification_status, 'UNVERIFIED');
+    assert.ok(String(q.source_reference).startsWith('OER_SCOPE_ONLY'));
+  }
+  assert.strictEqual(bySubStrand.size, 4, 'Expected 4 sub-strands');
+  for (const [ss, cnt] of bySubStrand.entries()) {
+    assert.strictEqual(cnt, 30, `Expected 30 questions for ${ss}, got ${cnt}`);
+  }
+  assert.strictEqual(byDifficulty.get('EASY'), 48);
+  assert.strictEqual(byDifficulty.get('MEDIUM'), 48);
+  assert.strictEqual(byDifficulty.get('HARD'), 24);
 });
 
 console.log('\n===================================================================');
