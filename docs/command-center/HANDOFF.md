@@ -101,6 +101,64 @@ npm run package
 
 ## 5. NEEDS-HUMAN Checklist
 1. **[NEEDS-HUMAN]** Create `.env.local` in `C:\Users\Aranza\.antigravity-ide\jifuno` with `SUPABASE_URL` and `SUPABASE_ANON_KEY` for live authenticated local testing.
-2. **[NEEDS-HUMAN]** Review and apply `supabase/migrations/20261123000001_command_center_ops_tables.sql` in Supabase SQL Editor (staging first, then production) after confirming a recent DB backup.
-3. **[NEEDS-HUMAN]** Load `extensions/command-center/dist` in Chrome (`chrome://extensions/`), verify live login with a real `public.admin_roles` account, and copy the 32-character Extension ID into Vercel's `ALLOWED_EXTENSION_IDS` env var.
-4. **[NEEDS-HUMAN]** Push `feat/command-center-phase1` to GitHub and open a Pull Request when ready to deploy.
+2. **[NEEDS-HUMAN]** Review and apply `supabase/migrations/20261206000011_command_center_ops_tables_prod.sql` to production `jifuno` (`gvddvgscydjzpqffwxrn`) using the pre-flight checklist below.
+3. **[NEEDS-HUMAN]** Load `extensions/command-center/dist` in Chrome (`chrome://extensions/`), verify live login with a real `public.admin_roles` account, and set `ALLOWED_EXTENSION_IDS=cfcjnbjpjdicoggomehlfacofccgpnoa` in Vercel.
+4. **[NEEDS-HUMAN]** Review and merge PR #107 (`feat/command-center-phase1`) when ready to deploy.
+
+---
+
+## 6. Production Pre-Flight Queries & Apply Order (`20261206000011_command_center_ops_tables_prod.sql`)
+
+### Step A — Read-Only Pre-Flight Queries (Run in Production Supabase SQL Editor First)
+```sql
+-- 1. Confirm prerequisite functions exist (must return 2 rows)
+SELECT p.proname, pg_get_function_identity_arguments(p.oid) AS args
+FROM pg_proc p
+JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'public'
+  AND p.proname IN ('is_admin', 'has_admin_role')
+ORDER BY p.proname;
+
+-- 2. Confirm exactly 1 CHECK constraint containing 'super_admin' exists on public.admin_roles
+SELECT conname, pg_get_constraintdef(oid) AS def
+FROM pg_constraint
+WHERE conrelid = 'public.admin_roles'::regclass
+  AND contype = 'c'
+  AND pg_get_constraintdef(oid) LIKE '%super_admin%';
+
+-- 3. Confirm every existing role in public.admin_roles is inside the allowed superset (must return 0 rows)
+SELECT DISTINCT role
+FROM public.admin_roles
+WHERE role NOT IN (
+  'super_admin', 'admin', 'content_admin', 'read_only_admin',
+  'developer', 'content_editor', 'support', 'finance', 'analyst', 'viewer'
+);
+
+-- 4. Confirm none of the three new ops_* tables already exist with conflicting schemas
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_name IN ('ops_approval_proposals', 'ops_alerts', 'ops_incidents');
+```
+
+### Step B — Exact Production Remediation & Apply Order
+- [ ] **1. Backup:** Create a manual backup / verify PITR snapshot on production Supabase (`gvddvgscydjzpqffwxrn`).
+- [ ] **2. Run Pre-Flight Queries (Step A):** Confirm (1) returns `is_admin()` + `has_admin_role(text[])`, (2) returns **exactly 1** constraint row, (3) returns **0 unexpected roles**, and (4) returns 0 conflicting tables.
+- [ ] **3. Apply Migration:** Run `supabase/migrations/20261206000011_command_center_ops_tables_prod.sql` in production Supabase SQL Editor (wrapped in its implicit transaction; aborts cleanly if any guard fails).
+- [ ] **4. Post-Apply Verification (Read-Only):**
+  ```sql
+  -- Verify RLS enabled on all 3 tables
+  SELECT tablename, rowsecurity FROM pg_tables
+  WHERE schemaname = 'public'
+    AND tablename IN ('ops_approval_proposals', 'ops_alerts', 'ops_incidents');
+
+  -- Verify trigger attached
+  SELECT tgname FROM pg_trigger
+  WHERE tgrelid = 'public.ops_approval_proposals'::regclass AND NOT tgisinternal;
+
+  -- Verify ops_incidents has SELECT, INSERT, UPDATE only (no DELETE)
+  SELECT policyname, cmd FROM pg_policies
+  WHERE schemaname = 'public' AND tablename = 'ops_incidents' ORDER BY cmd;
+  ```
+- [ ] **5. Run Supabase Advisors:** Open Security & Health Advisors in Supabase Dashboard and confirm 0 warnings on `ops_*` objects.
+- [ ] **6. Configure Vercel & Deploy:** Set `ALLOWED_EXTENSION_IDS=cfcjnbjpjdicoggomehlfacofccgpnoa` in Vercel, then merge PR #107 to deploy `/api/ops/*`.

@@ -50577,7 +50577,34 @@ async function executeApprovedProposal(session, proposalId, options = {}, nowMs 
 		code: "FORBIDDEN_CANNOT_EXECUTE",
 		error: `Role "${session.role}" is not authorized to execute approved proposals.`
 	};
-	const proposal = proposalStore.get(proposalId) ?? null;
+	let proposal = proposalStore.get(proposalId) ?? null;
+	let storedInSupabase = false;
+	if (!proposal && session.supabaseClient) try {
+		const { data, error } = await session.supabaseClient.from("ops_approval_proposals").select("*").eq("id", proposalId).maybeSingle();
+		if (!error && data) {
+			storedInSupabase = true;
+			proposal = {
+				id: String(data.id),
+				proposedAction: String(data.proposed_action),
+				reason: String(data.reason),
+				affectedService: String(data.affected_service),
+				riskLevel: data.risk_level,
+				initiatingUserId: String(data.initiating_user_id),
+				initiatingUserEmail: String(data.initiating_user_email || ""),
+				approvalStatus: data.approval_status,
+				approvingUserId: data.approving_user_id ? String(data.approving_user_id) : null,
+				approvingUserEmail: data.approving_user_email ? String(data.approving_user_email) : null,
+				decisionNote: data.decision_note ? String(data.decision_note) : null,
+				executedByUserId: data.executed_by_user_id ? String(data.executed_by_user_id) : null,
+				executedByEmail: data.executed_by_email ? String(data.executed_by_email) : null,
+				executedAt: data.executed_at ? String(data.executed_at) : null,
+				executionSummary: data.execution_summary ? String(data.execution_summary) : null,
+				createdAt: String(data.created_at),
+				expiresAt: String(data.expires_at),
+				decidedAt: data.decided_at ? String(data.decided_at) : null
+			};
+		}
+	} catch {}
 	if (!proposal) return {
 		ok: false,
 		status: 404,
@@ -50635,7 +50662,21 @@ async function executeApprovedProposal(session, proposalId, options = {}, nowMs 
 	proposal.executedByEmail = session.email;
 	proposal.executedAt = executedAt;
 	proposal.executionSummary = summary;
-	proposalStore.set(proposal.id, proposal);
+	if (storedInSupabase && session.supabaseClient) {
+		const { error: updateErr } = await session.supabaseClient.from("ops_approval_proposals").update({
+			approval_status: "executed",
+			executed_by_user_id: session.userId,
+			executed_by_email: session.email,
+			executed_at: executedAt,
+			execution_summary: summary
+		}).eq("id", proposal.id).eq("approval_status", "approved");
+		if (updateErr) return {
+			ok: false,
+			status: 409,
+			code: "EXECUTION_PERSIST_FAILED",
+			error: `Could not persist execution state: ${updateErr.message}`
+		};
+	} else proposalStore.set(proposal.id, proposal);
 	await recordOpsAudit(session, "ops.approval.executed", "approval_proposal", proposal.id, {
 		proposedAction: proposal.proposedAction,
 		summary,
