@@ -99,16 +99,22 @@ console.log('Test 6: Executive Analytics Dashboard component & API');
 {
   const adminDashPath = path.resolve(process.cwd(), 'src/components/admin/AdminDashboard.tsx');
   const adminDashContent = fs.readFileSync(adminDashPath, 'utf8');
-  assert.ok(adminDashContent.includes('AnalyticsDashboard'), 'AdminDashboard imports AnalyticsDashboard');
-  assert.ok(adminDashContent.includes("activeTab === 'ANALYTICS'"), 'AdminDashboard supports ANALYTICS tab');
+  assert.ok(adminDashContent.includes('OverviewSection'), 'AdminDashboard imports OverviewSection for analytics');
+  assert.ok(adminDashContent.includes("case 'OVERVIEW':"), 'AdminDashboard renders OVERVIEW analytics section');
+  assert.ok(adminDashContent.includes('SubscriptionsRevenueSection'), 'AdminDashboard imports SubscriptionsRevenueSection');
 
-  const analyticsDashPath = path.resolve(process.cwd(), 'src/components/admin/AnalyticsDashboard.tsx');
-  assert.ok(fs.existsSync(analyticsDashPath), 'AnalyticsDashboard component exists');
-  const analyticsDashContent = fs.readFileSync(analyticsDashPath, 'utf8');
-  assert.ok(analyticsDashContent.includes('Onboarding Drop-off Funnel'), 'Visualizes onboarding funnel');
-  assert.ok(analyticsDashContent.includes('Day-1 Retention'), 'Displays Day-1 retention');
-  assert.ok(analyticsDashContent.includes('Monthly Revenue'), 'Displays revenue in KES');
-  console.log('  ✓ Analytics dashboard presents DAU, retention, onboarding funnel, and revenue');
+  const overviewPath = path.resolve(process.cwd(), 'src/components/admin/sections/OverviewSection.tsx');
+  assert.ok(fs.existsSync(overviewPath), 'OverviewSection component exists');
+  const overviewContent = fs.readFileSync(overviewPath, 'utf8');
+  assert.ok(overviewContent.includes('TrendChart'), 'OverviewSection renders TrendChart analytics');
+  assert.ok(overviewContent.includes('getDailyActiveLearners'), 'OverviewSection loads daily active learners');
+  assert.ok(overviewContent.includes('getLessonCompletionRates'), 'OverviewSection loads lesson completion analytics');
+
+  const revenuePath = path.resolve(process.cwd(), 'src/components/admin/sections/SubscriptionsRevenueSection.tsx');
+  assert.ok(fs.existsSync(revenuePath), 'SubscriptionsRevenueSection component exists');
+  const revenueContent = fs.readFileSync(revenuePath, 'utf8');
+  assert.ok(revenueContent.includes('KES'), 'SubscriptionsRevenueSection displays revenue in KES');
+  console.log('  ✓ Redesigned AdminDashboard integrates OverviewSection, TrendChart, DAU, completions, and KES revenue');
 }
 
 async function run() {

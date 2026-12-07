@@ -28,8 +28,6 @@ export interface AdminRoleAssignment {
   user_id: string;
   role: string;
   created_by?: string | null;
-  granted_by?: string | null;
-  can_publish_content?: boolean;
   created_at: string;
 }
 
@@ -490,7 +488,6 @@ export class AdminService {
               user_id: r.user_id,
               role: r.role,
               created_by: r.created_by ?? null,
-              granted_by: r.created_by ?? null,
               created_at: r.created_at
             }))
           };
