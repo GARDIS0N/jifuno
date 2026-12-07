@@ -28,10 +28,13 @@
     "storage"
   ],
   "host_permissions": [
+    "https://jifuno.com/*",
+    "https://www.jifuno.com/*",
     "https://jifuno.ke/*",
     "https://*.jifuno.ke/*",
-    "https://*.vercel.app/*",
-    "https://*.supabase.co/*",
+    "https://jifuno.vercel.app/*",
+    "https://gvddvgscydjzpqffwxrn.supabase.co/*",
+    "https://hmbpethyexejjvvizqpo.supabase.co/*",
     "http://localhost:3000/*"
   ],
   "content_security_policy": {

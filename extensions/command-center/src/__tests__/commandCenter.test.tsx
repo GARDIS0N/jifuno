@@ -77,6 +77,44 @@ describe('Jifuno Command Center Extension — Security, Auth & UI Suite', () => 
     expect(manifest.permissions).not.toContain('cookies');
     expect(manifest.permissions).not.toContain('webRequest');
     expect(manifest.host_permissions).not.toContain('<all_urls>');
+    expect(manifest.host_permissions).not.toContain('https://*.vercel.app/*');
+    expect(manifest.host_permissions).not.toContain('https://*.supabase.co/*');
+    expect(manifest.host_permissions).toContain('https://jifuno.com/*');
+    expect(manifest.host_permissions).toContain('https://www.jifuno.com/*');
+    expect(manifest.host_permissions).toContain('https://jifuno.vercel.app/*');
+    expect(manifest.host_permissions).toContain('https://gvddvgscydjzpqffwxrn.supabase.co/*');
+    expect(manifest.host_permissions).toContain('https://hmbpethyexejjvvizqpo.supabase.co/*');
+  });
+
+  it('stores auth tokens in chrome.storage.session and never chrome.storage.local or sync', async () => {
+    const authSrc = fs.readFileSync(path.resolve(__dirname, '../lib/auth.ts'), 'utf8');
+    expect(authSrc).toContain('chrome.storage?.session');
+    expect(authSrc).toContain('chrome.storage.session.set');
+    expect(authSrc).not.toContain('chrome.storage.local');
+    expect(authSrc).not.toContain('chrome.storage.sync');
+    expect(authSrc).not.toContain('localStorage');
+
+    const store: Record<string, string> = {};
+    const prevChrome = (globalThis as any).chrome;
+    (globalThis as any).chrome = {
+      storage: {
+        session: {
+          get: vi.fn(async (k: string) => ({ [k]: store[k] })),
+          set: vi.fn(async (obj: Record<string, string>) => Object.assign(store, obj)),
+          remove: vi.fn(async (k: string) => { delete store[k]; }),
+        },
+      },
+    };
+    try {
+      const { createSessionTokenStorage } = await import('../lib/auth');
+      const adapter = createSessionTokenStorage();
+      await adapter.setItem('tok', 'secret-jwt');
+      expect(await adapter.getItem('tok')).toBe('secret-jwt');
+      await adapter.removeItem('tok');
+      expect(await adapter.getItem('tok')).toBeNull();
+    } finally {
+      (globalThis as any).chrome = prevChrome;
+    }
   });
 
   it('contains zero service-role keys, payment secrets, or GitHub tokens in extension source', () => {

@@ -101,13 +101,16 @@ CREATE TABLE IF NOT EXISTS public.ops_approval_proposals (
 CREATE INDEX IF NOT EXISTS idx_ops_approvals_status_created
   ON public.ops_approval_proposals (approval_status, created_at DESC);
 
--- Immutability & dual-control trigger on ops_approval_proposals
+-- Immutability, state-machine & dual-control trigger on ops_approval_proposals
 CREATE OR REPLACE FUNCTION public.ops_approval_proposals_guard()
 RETURNS TRIGGER
 LANGUAGE plpgsql
 SET search_path = 'public', 'pg_temp'
 AS $$
+DECLARE
+  v_uid UUID := (SELECT auth.uid());
 BEGIN
+  -- d. Core proposal fields are immutable after insert
   IF NEW.proposed_action IS DISTINCT FROM OLD.proposed_action
      OR NEW.reason IS DISTINCT FROM OLD.reason
      OR NEW.affected_service IS DISTINCT FROM OLD.affected_service
@@ -118,12 +121,43 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
-  IF NEW.approval_status = 'approved'
-     AND OLD.risk_level IN ('high', 'critical')
-     AND NEW.approving_user_id IS NOT NULL
-     AND NEW.approving_user_id = OLD.initiating_user_id THEN
-    RAISE EXCEPTION 'Self-approval is prohibited for high and critical risk proposals (dual control required).'
+  -- c. Once a proposal leaves pending status, decision fields are frozen
+  IF OLD.approval_status <> 'pending' THEN
+    IF NEW.approving_user_id IS DISTINCT FROM OLD.approving_user_id
+       OR NEW.approving_user_email IS DISTINCT FROM OLD.approving_user_email
+       OR NEW.decided_at IS DISTINCT FROM OLD.decided_at
+       OR NEW.decision_note IS DISTINCT FROM OLD.decision_note THEN
+      RAISE EXCEPTION 'Decision fields (approving_user_id, approving_user_email, decided_at, decision_note) cannot be modified after leaving pending status.'
+        USING ERRCODE = '42501';
+    END IF;
+  END IF;
+
+  -- b. Only 'approved' proposals may transition to 'executed' (blocks pending -> executed)
+  IF NEW.approval_status = 'executed' AND OLD.approval_status <> 'approved' THEN
+    RAISE EXCEPTION 'Proposals can only transition to executed from approved status (current status: %).', OLD.approval_status
       USING ERRCODE = '42501';
+  END IF;
+
+  -- a. Transition to 'approved' (from pending) requires caller identity match and dual control for high/critical risk
+  IF NEW.approval_status = 'approved' AND OLD.approval_status IS DISTINCT FROM 'approved' THEN
+    IF OLD.approval_status <> 'pending' THEN
+      RAISE EXCEPTION 'Only pending proposals can be approved (current status: %).', OLD.approval_status
+        USING ERRCODE = '42501';
+    END IF;
+
+    IF v_uid IS NULL
+       OR NEW.approving_user_id IS DISTINCT FROM v_uid
+       OR NEW.approving_user_email IS NULL
+       OR length(trim(NEW.approving_user_email)) = 0 THEN
+      RAISE EXCEPTION 'Approval requires approving_user_id = auth.uid() and a non-empty approving_user_email.'
+        USING ERRCODE = '42501';
+    END IF;
+
+    IF OLD.risk_level IN ('high', 'critical')
+       AND v_uid = OLD.initiating_user_id THEN
+      RAISE EXCEPTION 'Self-approval is prohibited for high and critical risk proposals (dual control required).'
+        USING ERRCODE = '42501';
+    END IF;
   END IF;
 
   RETURN NEW;
@@ -142,12 +176,12 @@ ALTER TABLE public.ops_approval_proposals ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS ops_approvals_select_team ON public.ops_approval_proposals;
 CREATE POLICY ops_approvals_select_team ON public.ops_approval_proposals
-  FOR SELECT USING (public.is_admin());
+  FOR SELECT USING (public.has_admin_role(ARRAY['super_admin', 'admin', 'developer', 'support', 'viewer']));
 
 DROP POLICY IF EXISTS ops_approvals_insert_team ON public.ops_approval_proposals;
 CREATE POLICY ops_approvals_insert_team ON public.ops_approval_proposals
   FOR INSERT WITH CHECK (
-    public.is_admin()
+    public.has_admin_role(ARRAY['super_admin', 'admin', 'developer', 'support'])
     AND initiating_user_id = (SELECT auth.uid())
     AND approval_status = 'pending'
   );
@@ -159,6 +193,9 @@ CREATE POLICY ops_approvals_update_approvers ON public.ops_approval_proposals
   WITH CHECK (public.has_admin_role(ARRAY['super_admin', 'admin']) AND approval_status IN ('approved', 'rejected', 'expired', 'executed'));
 
 -- 3. Operational Alerts
+-- NOTE: ops_alerts is intentionally read/acknowledge-only for authenticated team members
+-- (no INSERT or DELETE policy). Alert rows are created exclusively by backend monitoring
+-- jobs/webhooks using the service_role key (which bypasses RLS).
 CREATE TABLE IF NOT EXISTS public.ops_alerts (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   severity TEXT NOT NULL CHECK (severity IN ('info', 'warning', 'error', 'critical')),
@@ -181,11 +218,13 @@ ALTER TABLE public.ops_alerts ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS ops_alerts_select_team ON public.ops_alerts;
 CREATE POLICY ops_alerts_select_team ON public.ops_alerts
-  FOR SELECT USING (public.is_admin());
+  FOR SELECT USING (public.has_admin_role(ARRAY['super_admin', 'admin', 'developer', 'support', 'viewer']));
 
 DROP POLICY IF EXISTS ops_alerts_update_team ON public.ops_alerts;
 CREATE POLICY ops_alerts_update_team ON public.ops_alerts
-  FOR UPDATE USING (public.has_admin_role(ARRAY['super_admin', 'admin', 'developer', 'support']));
+  FOR UPDATE
+  USING (public.has_admin_role(ARRAY['super_admin', 'admin', 'developer', 'support']))
+  WITH CHECK (public.has_admin_role(ARRAY['super_admin', 'admin', 'developer', 'support']));
 
 -- 4. Operational Incidents (separate SELECT, INSERT, UPDATE policies; NO DELETE policy)
 CREATE TABLE IF NOT EXISTS public.ops_incidents (
@@ -214,7 +253,7 @@ DROP POLICY IF EXISTS ops_incidents_insert_team ON public.ops_incidents;
 DROP POLICY IF EXISTS ops_incidents_update_team ON public.ops_incidents;
 
 CREATE POLICY ops_incidents_select_team ON public.ops_incidents
-  FOR SELECT USING (public.is_admin());
+  FOR SELECT USING (public.has_admin_role(ARRAY['super_admin', 'admin', 'developer', 'support', 'viewer']));
 
 CREATE POLICY ops_incidents_insert_team ON public.ops_incidents
   FOR INSERT WITH CHECK (public.has_admin_role(ARRAY['super_admin', 'admin', 'developer']));

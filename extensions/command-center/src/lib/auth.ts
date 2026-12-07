@@ -7,12 +7,76 @@
  * - Regular authenticated Jifuno learners are signed out immediately on 403.
  */
 
-import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient, type SupportedStorage } from '@supabase/supabase-js';
 import type { CommandCenterConfig, OpsSessionResponse } from '../types/ops';
 import { OpsApiError, opsFetch } from './apiClient';
 
 let cachedClient: SupabaseClient | null = null;
 let cachedKey = '';
+
+/**
+ * Ephemeral session-only storage adapter for Supabase auth tokens.
+ * Uses chrome.storage.session in extension contexts (in-memory only, cleared on browser exit,
+ * never persisted to disk or synced across devices).
+ * Falls back to window.sessionStorage (or in-memory Map) in local Vite dev / Vitest.
+ */
+const memoryTokenStore = new Map<string, string>();
+
+export function createSessionTokenStorage(): SupportedStorage {
+  const hasChromeSessionStorage =
+    typeof chrome !== 'undefined' && Boolean(chrome.storage?.session);
+
+  if (hasChromeSessionStorage) {
+    return {
+      getItem: async (key: string): Promise<string | null> => {
+        const result = await chrome.storage.session.get(key);
+        const value = result[key];
+        return typeof value === 'string' ? value : null;
+      },
+      setItem: async (key: string, value: string): Promise<void> => {
+        await chrome.storage.session.set({ [key]: value });
+      },
+      removeItem: async (key: string): Promise<void> => {
+        await chrome.storage.session.remove(key);
+      },
+    };
+  }
+
+  return {
+    getItem: (key: string): string | null => {
+      try {
+        if (typeof sessionStorage !== 'undefined') {
+          return sessionStorage.getItem(key);
+        }
+      } catch {
+        // fall through to memory map
+      }
+      return memoryTokenStore.get(key) ?? null;
+    },
+    setItem: (key: string, value: string): void => {
+      try {
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.setItem(key, value);
+          return;
+        }
+      } catch {
+        // fall through to memory map
+      }
+      memoryTokenStore.set(key, value);
+    },
+    removeItem: (key: string): void => {
+      try {
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.removeItem(key);
+          return;
+        }
+      } catch {
+        // fall through to memory map
+      }
+      memoryTokenStore.delete(key);
+    },
+  };
+}
 
 export function getExtensionSupabaseClient(config: CommandCenterConfig): SupabaseClient | null {
   const url = config.supabaseUrl.trim();
@@ -32,6 +96,7 @@ export function getExtensionSupabaseClient(config: CommandCenterConfig): Supabas
       autoRefreshToken: true,
       detectSessionInUrl: false,
       storageKey: 'jifuno-command-center-auth',
+      storage: createSessionTokenStorage(),
     },
   });
   cachedKey = cacheKey;
