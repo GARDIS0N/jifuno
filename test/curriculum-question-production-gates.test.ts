@@ -1,6 +1,8 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
+import { evaluateAnswer, hasUsableAnswerKey } from '../src/utils/answerValidation.ts';
+import { normalizeContentQuestion } from '../src/data/curriculum/contentAdapter.ts';
 
 export const ALLOWED_QUESTION_TYPES = new Set([
   'MULTIPLE_CHOICE',
@@ -30,9 +32,64 @@ export interface GeneratedQuestionRecord {
   type?: string | null;
   difficulty?: string | null;
   prompt?: string | null;
+  options?: Array<{ id: string; text: string }> | null;
+  correct_option_id?: string | null;
+  correct_boolean?: boolean | null;
+  matching_pairs?: Array<{ id?: string; leftText?: string; rightText?: string }> | null;
+  correct_order_ids?: string[] | null;
+  fill_blank_answers?: string[] | null;
+  numeric_answer?: { value: number; tolerance?: number; unit?: string } | null;
+  metadata?: Record<string, any> | null;
   correct_answer?: string | number | null;
   explanation?: string | null;
   hint?: string | null;
+}
+
+export function hasGradableAnswerForRecord(q: GeneratedQuestionRecord): boolean {
+  const t = String(q.type || '');
+  if (t === 'MULTIPLE_CHOICE' || t === 'SCENARIO' || t === 'IMAGE_LABEL' || t === 'LISTEN_CHOOSE') {
+    const opts = Array.isArray(q.options) ? q.options : [];
+    return Boolean(
+      q.correct_option_id &&
+        String(q.correct_option_id).trim().length > 0 &&
+        opts.length >= 2 &&
+        opts.some(o => o.id === q.correct_option_id)
+    );
+  }
+  if (t === 'TRUE_FALSE') {
+    return typeof q.correct_boolean === 'boolean';
+  }
+  if (t === 'FILL_BLANK') {
+    return (
+      Array.isArray(q.fill_blank_answers) &&
+      q.fill_blank_answers.some(a => String(a ?? '').trim().length > 0)
+    );
+  }
+  if (t === 'NUMBER_ENTRY' || t === 'KENYAN_MONEY') {
+    const numObj = q.numeric_answer ?? q.metadata?.numericAnswer;
+    const hasNumeric = numObj !== undefined && numObj !== null && typeof numObj.value === 'number' && Number.isFinite(numObj.value);
+    const hasFill =
+      Array.isArray(q.fill_blank_answers) &&
+      q.fill_blank_answers.some(a => {
+        const cleaned = String(a ?? '').replace(/,/g, '').replace(/^(?:kes|ksh)\.?\s*/i, '').replace(/%$/, '').trim();
+        return cleaned.length > 0 && Number.isFinite(Number(cleaned));
+      });
+    return hasNumeric || hasFill;
+  }
+  if (t === 'MATCHING') {
+    const pairs = Array.isArray(q.matching_pairs) ? q.matching_pairs : [];
+    return (
+      pairs.length >= 2 &&
+      pairs.every(p => Boolean(p.leftText && p.leftText.trim() && p.rightText && p.rightText.trim()))
+    );
+  }
+  if (t === 'ORDERING') {
+    const opts = Array.isArray(q.options) ? q.options : [];
+    const orderIds = Array.isArray(q.correct_order_ids) ? q.correct_order_ids : [];
+    const optIds = new Set(opts.map(o => o.id));
+    return orderIds.length >= 2 && orderIds.every(id => optIds.has(id));
+  }
+  return false;
 }
 
 /**
@@ -106,6 +163,11 @@ export function validateGeneratedQuestions(
       errors.push(`${label}: disallowed difficulty ${String(q.difficulty)}`);
     }
 
+    // (c2) Every question MUST have a gradable answer key for its type
+    if (q.type && ALLOWED_QUESTION_TYPES.has(q.type) && !hasGradableAnswerForRecord(q)) {
+      errors.push(`${label}: missing gradable answer key for type ${String(q.type)}`);
+    }
+
     // (d) Recompute arithmetic answers in code when prompt contains an arithmetic expression
     const prompt = String(q.prompt || '').trim();
     if (!prompt) {
@@ -163,9 +225,16 @@ const validSample: GeneratedQuestionRecord = {
   type: 'MULTIPLE_CHOICE',
   difficulty: 'EASY',
   prompt: 'A trader in Nakuru sold 145 mangoes and 238 oranges. What is 145 + 238?',
+  options: [
+    { id: 'A', text: '383' },
+    { id: 'B', text: '373' },
+    { id: 'C', text: '393' },
+    { id: 'D', text: '363' },
+  ],
+  correct_option_id: 'A',
   correct_answer: '383',
   explanation: '145 + 238 = 383 fruits in total.',
-  hint: 'Add the ones, tens, and hundreds columns.',
+  hint: 'Add the ones, tens, and hundreds columns of 145 and 238.',
 };
 
 test('(a) Fails when sub_strand_id or source_reference is missing', () => {
@@ -295,6 +364,88 @@ test('Phase 1 pilot (Grade 7 Math Numbers, 120 items) passes all production gate
   assert.strictEqual(byDifficulty.get('EASY'), 48);
   assert.strictEqual(byDifficulty.get('MEDIUM'), 48);
   assert.strictEqual(byDifficulty.get('HARD'), 24);
+
+  // Specific unique hints across all 120 pilot items
+  const uniqueHints = new Set(pilot.map(q => String(q.hint || '').trim()));
+  assert.strictEqual(uniqueHints.size, 120, `Expected 120 unique question-specific hints, got ${uniqueHints.size}`);
+});
+
+test('(f) Gate fails when ANY question type has no gradable answer', () => {
+  const missingMc = validateGeneratedQuestions([{ ...validSample, options: [], correct_option_id: null }]);
+  const missingTf = validateGeneratedQuestions([{ ...validSample, type: 'TRUE_FALSE', correct_boolean: null }]);
+  const missingFb = validateGeneratedQuestions([{ ...validSample, type: 'FILL_BLANK', fill_blank_answers: [] }]);
+  const missingNum = validateGeneratedQuestions([{ ...validSample, type: 'NUMBER_ENTRY', fill_blank_answers: [], numeric_answer: null }]);
+  const missingMatch = validateGeneratedQuestions([{ ...validSample, type: 'MATCHING', matching_pairs: [] }]);
+  const missingOrder = validateGeneratedQuestions([{ ...validSample, type: 'ORDERING', options: [], correct_order_ids: [] }]);
+
+  for (const [label, errs] of [
+    ['MULTIPLE_CHOICE', missingMc],
+    ['TRUE_FALSE', missingTf],
+    ['FILL_BLANK', missingFb],
+    ['NUMBER_ENTRY', missingNum],
+    ['MATCHING', missingMatch],
+    ['ORDERING', missingOrder],
+  ] as const) {
+    assert.ok(
+      errs.some(e => e.includes('missing gradable answer key')),
+      `Expected gradable-answer failure for ${label}, got: ${errs.join('; ')}`
+    );
+  }
+});
+
+test('(g) NUMBER_ENTRY grading accepts equivalent forms from DB row shape (fill_blank_answers + metadata.numericAnswer)', () => {
+  // DB-shaped row for 830509
+  const dbRowComma = {
+    id: 'q-math-g7-numbers-01-p1-22',
+    sub_strand_id: 'substrand-math-g7-numbers-01',
+    type: 'NUMBER_ENTRY',
+    prompt: 'Write in standard form: 800,000 + 30,000 + 500 + 9.',
+    fill_blank_answers: ['830509', '830,509', '830509.0'],
+    metadata: { numericAnswer: { value: 830509, tolerance: 0, unit: '' } },
+    explanation: '830,509',
+    hint: 'Place zeros in the thousands and tens columns.',
+  };
+  const normComma = normalizeContentQuestion(dbRowComma, 'substrand-math-g7-numbers-01');
+  assert.strictEqual(hasUsableAnswerKey(normComma), true);
+  assert.strictEqual(evaluateAnswer(normComma, '830509'), true);
+  assert.strictEqual(evaluateAnswer(normComma, '830,509'), true);
+  assert.strictEqual(evaluateAnswer(normComma, '830509.0'), true);
+  assert.strictEqual(evaluateAnswer(normComma, 830509), true);
+  assert.strictEqual(evaluateAnswer(normComma, '830590'), false);
+
+  // DB-shaped row for percentage (20 / 20%)
+  const dbRowPct = {
+    id: 'q-math-g7-numbers-03-p1-22',
+    sub_strand_id: 'substrand-math-g7-numbers-03',
+    type: 'NUMBER_ENTRY',
+    prompt: 'What is the percentage increase from 400 to 480?',
+    fill_blank_answers: ['20', '20.0', '20%'],
+    metadata: { numericAnswer: { value: 20, tolerance: 0, unit: '%' } },
+    explanation: '20%',
+    hint: 'Divide 80 by 400 and multiply by 100.',
+  };
+  const normPct = normalizeContentQuestion(dbRowPct, 'substrand-math-g7-numbers-03');
+  assert.strictEqual(hasUsableAnswerKey(normPct), true);
+  assert.strictEqual(evaluateAnswer(normPct, '20'), true);
+  assert.strictEqual(evaluateAnswer(normPct, '20%'), true);
+  assert.strictEqual(evaluateAnswer(normPct, '20.0'), true);
+  assert.strictEqual(evaluateAnswer(normPct, '25'), false);
+
+  // DB-shaped row relying ONLY on fill_blank_answers (no metadata.numericAnswer)
+  const dbRowFillOnly = {
+    id: 'q-num-fill-only',
+    sub_strand_id: 'substrand-math-g7-numbers-03',
+    type: 'NUMBER_ENTRY',
+    prompt: 'Calculate 12.5 - 4.25.',
+    fill_blank_answers: ['8.25', '8.250'],
+    explanation: '8.25',
+    hint: 'Line up the decimal points.',
+  };
+  const normFillOnly = normalizeContentQuestion(dbRowFillOnly, 'substrand-math-g7-numbers-03');
+  assert.strictEqual(hasUsableAnswerKey(normFillOnly), true);
+  assert.strictEqual(evaluateAnswer(normFillOnly, '8.25'), true);
+  assert.strictEqual(evaluateAnswer(normFillOnly, '8.250'), true);
+  assert.strictEqual(evaluateAnswer(normFillOnly, '8.35'), false);
 });
 
 console.log('\n===================================================================');

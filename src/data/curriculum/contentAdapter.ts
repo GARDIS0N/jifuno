@@ -184,11 +184,30 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
 
   // --- NUMBER_ENTRY, KENYAN_MONEY ---
   if (type === 'NUMBER_ENTRY' || type === 'KENYAN_MONEY') {
-    if (raw.numericAnswer && typeof raw.numericAnswer.value === 'number') {
-      numericAnswer = raw.numericAnswer;
+    const rawNumericObj = raw.numericAnswer ?? raw.numeric_answer ?? raw.metadata?.numericAnswer;
+    const rawFillBlank: any[] = Array.isArray(raw.fillBlankAnswers)
+      ? raw.fillBlankAnswers
+      : Array.isArray(raw.fill_blank_answers)
+        ? raw.fill_blank_answers
+        : [];
+    const rawTarget =
+      raw.target_ksh ??
+      raw.targetKsh ??
+      raw.target ??
+      raw.answer ??
+      raw.correctAnswer ??
+      raw.correct_answer ??
+      rawFillBlank[0];
+
+    if (rawNumericObj && typeof rawNumericObj.value === 'number' && !isNaN(rawNumericObj.value)) {
+      numericAnswer = rawNumericObj;
     } else {
-      const rawTarget = raw.target_ksh ?? raw.targetKsh ?? raw.target ?? raw.answer;
-      const numVal = rawTarget !== undefined ? Number(rawTarget) : (raw.accepted ? Number(raw.accepted[0]) : NaN);
+      const candidate = rawTarget !== undefined ? rawTarget : raw.accepted?.[0];
+      const cleaned =
+        candidate !== undefined && candidate !== null
+          ? String(candidate).replace(/,/g, '').replace(/^(?:kes|ksh)\s*/i, '').replace(/%$/, '').trim()
+          : '';
+      const numVal = cleaned !== '' ? Number(cleaned) : NaN;
       if (!isNaN(numVal)) {
         numericAnswer = {
           value: numVal,
@@ -197,9 +216,18 @@ export function normalizeContentQuestion(raw: any, defaultSubStrandId = 'substra
       }
     }
 
-    const rawTarget = raw.target_ksh ?? raw.targetKsh ?? raw.target ?? raw.answer;
-    const acceptedList: any[] = raw.accepted || (rawTarget !== undefined ? [rawTarget] : []);
-    fillBlankAnswers = acceptedList.map(String).filter(Boolean);
+    const acceptedList: any[] = [
+      ...rawFillBlank,
+      ...(Array.isArray(raw.accepted) ? raw.accepted : []),
+      ...(rawTarget !== undefined && rawTarget !== null ? [rawTarget] : []),
+      ...(numericAnswer ? [String(numericAnswer.value)] : [])
+    ];
+    const uniqueAccepted = Array.from(
+      new Set(acceptedList.map(v => String(v).trim()).filter(Boolean))
+    );
+    if (uniqueAccepted.length > 0) {
+      fillBlankAnswers = uniqueAccepted;
+    }
   }
 
   // --- FILL_BLANK ---
@@ -328,11 +356,22 @@ export function hasUsableAnswerKey(q: Question): boolean {
       );
 
     case 'NUMBER_ENTRY':
-    case 'KENYAN_MONEY':
-      return (
-        q.numericAnswer?.value !== undefined &&
-        !isNaN(Number(q.numericAnswer.value))
-      );
+    case 'KENYAN_MONEY': {
+      const hasNumericObj =
+        q.numericAnswer?.value !== undefined && !isNaN(Number(q.numericAnswer.value));
+      const fillAnswers = q.fillBlankAnswers ?? (q as any).fill_blank_answers;
+      const hasNumericFill =
+        Array.isArray(fillAnswers) &&
+        fillAnswers.some(ans => {
+          const cleaned = String(ans ?? '')
+            .replace(/,/g, '')
+            .replace(/^(?:kes|ksh)\.?\s*/i, '')
+            .replace(/%$/, '')
+            .trim();
+          return cleaned.length > 0 && !isNaN(Number(cleaned));
+        });
+      return hasNumericObj || hasNumericFill;
+    }
 
     case 'FILL_BLANK':
       return Boolean(
