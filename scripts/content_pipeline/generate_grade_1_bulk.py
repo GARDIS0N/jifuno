@@ -123,7 +123,7 @@ def make_item(
     qid = f"q-{short_ss}-b{idx:02d}"
 
     norm_pairs = [
-        {"id": f"p{i + 1}", "leftText": left.strip(), "rightText": right.strip()}
+        {"id": f"p{i + 1}", "leftId": f"m{i + 1}", "rightId": f"r{i + 1}", "leftText": left.strip(), "rightText": right.strip()}
         for i, (left, right) in enumerate(matching_pairs or [])
     ]
 

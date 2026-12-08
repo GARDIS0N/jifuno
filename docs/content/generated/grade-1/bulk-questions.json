@@ -732,7 +732,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "63"
+      "63",
+      "63.0"
     ],
     "blank_template": "Write the number made of 6 tens and 3 ones.",
     "correct_answer": "63",
@@ -747,7 +748,23 @@
       "op": "expr",
       "expr": "6 * 10 + 3"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "63",
+      "numericAnswer": {
+        "value": 63,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 63,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-numbers-01-b18",
@@ -768,7 +785,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "85"
+      "85",
+      "85.0"
     ],
     "blank_template": "Baraka skips by 5s from 65: 65, 70, 75, 80. Write the next number.",
     "correct_answer": "85",
@@ -783,7 +801,23 @@
       "op": "expr",
       "expr": "80 + 5"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "85",
+      "numericAnswer": {
+        "value": 85,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 85,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-numbers-01-b19",
@@ -804,21 +838,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Twenty-four",
         "rightText": "24"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Forty-two",
         "rightText": "42"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Sixty-eight",
         "rightText": "68"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Eighty-one",
         "rightText": "81"
       }
@@ -1635,7 +1677,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "59"
+      "59",
+      "59.0"
     ],
     "blank_template": "Calculate 33 + 26.",
     "correct_answer": "59",
@@ -1650,7 +1693,23 @@
       "op": "expr",
       "expr": "33 + 26"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "59",
+      "numericAnswer": {
+        "value": 59,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 59,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-numbers-02-b18",
@@ -1671,7 +1730,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "47"
+      "47",
+      "47.0"
     ],
     "blank_template": "A farmer in Meru harvested 84 cabbages and sold 37. How many cabbages remain?",
     "correct_answer": "47",
@@ -1686,7 +1746,23 @@
       "op": "expr",
       "expr": "84 - 37"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "47",
+      "numericAnswer": {
+        "value": 47,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 47,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-numbers-02-b19",
@@ -1707,21 +1783,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "15 + 4",
         "rightText": "19"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "20 - 7",
         "rightText": "13"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "30 + 12",
         "rightText": "42"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "45 - 15",
         "rightText": "30"
       }
@@ -2299,8 +2383,8 @@
     "learning_outcome_id": "lo-math-g1-measurement-01-03",
     "type": "SCENARIO",
     "difficulty": "HARD",
-    "prompt": "How many paces longer is the blackboard than the bench and table placed end to end?",
-    "story_scenario": "A classroom blackboard is 12 paces long. A bench is 5 paces long and a table is 4 paces long.",
+    "prompt": "How many paces longer is the board than both together?",
+    "story_scenario": "A board is 12 paces long. A bench is 5 paces and a table is 4 paces.",
     "options": [
       {
         "id": "A",
@@ -2520,7 +2604,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "15"
+      "15",
+      "15.0"
     ],
     "blank_template": "Amina measures a mat as 9 paces long and a carpet as 6 paces long. How many paces are they altogether?",
     "correct_answer": "15",
@@ -2535,7 +2620,23 @@
       "op": "expr",
       "expr": "9 + 6"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "15",
+      "numericAnswer": {
+        "value": 15,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 15,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-measurement-01-b18",
@@ -2556,7 +2657,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "11"
+      "11",
+      "11.0"
     ],
     "blank_template": "A water tank holds 18 buckets. After watering trees, 7 buckets are used. How many buckets remain?",
     "correct_answer": "11",
@@ -2571,7 +2673,23 @@
       "op": "expr",
       "expr": "18 - 7"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "11",
+      "numericAnswer": {
+        "value": 11,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 11,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-measurement-01-b19",
@@ -2592,16 +2710,22 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Longer / Shorter",
         "rightText": "Length"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Heavier / Lighter",
         "rightText": "Mass"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Holds more / Holds less",
         "rightText": "Capacity"
       }
@@ -3407,7 +3531,9 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "55"
+      "55",
+      "55.0",
+      "KES 55"
     ],
     "blank_template": "Chebet has KES 30 and her mother gives her KES 25 more. How many shillings does she have now?",
     "correct_answer": "55",
@@ -3422,7 +3548,23 @@
       "op": "expr",
       "expr": "30 + 25"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "55",
+      "numericAnswer": {
+        "value": 55,
+        "tolerance": 0,
+        "unit": "KES"
+      }
+    },
+    "numeric_answer": {
+      "value": 55,
+      "tolerance": 0,
+      "unit": "KES"
+    }
   },
   {
     "id": "q-math-g1-measurement-02-b18",
@@ -3443,7 +3585,9 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "35"
+      "35",
+      "35.0",
+      "KES 35"
     ],
     "blank_template": "Akinyi pays KES 100 for a storybook costing KES 65. How many shillings is her change?",
     "correct_answer": "35",
@@ -3458,7 +3602,23 @@
       "op": "expr",
       "expr": "100 - 65"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "35",
+      "numericAnswer": {
+        "value": 35,
+        "tolerance": 0,
+        "unit": "KES"
+      }
+    },
+    "numeric_answer": {
+      "value": 35,
+      "tolerance": 0,
+      "unit": "KES"
+    }
   },
   {
     "id": "q-math-g1-measurement-02-b19",
@@ -3479,21 +3639,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Waking up for school",
         "rightText": "Morning"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Eating lunch at school",
         "rightText": "Afternoon"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Eating supper with family",
         "rightText": "Evening"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Sleeping in bed",
         "rightText": "Night"
       }
@@ -4282,7 +4450,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "8"
+      "8",
+      "8.0"
     ],
     "blank_template": "How many sides do 2 rectangles have altogether?",
     "correct_answer": "8",
@@ -4297,7 +4466,23 @@
       "op": "expr",
       "expr": "2 * 4"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "8",
+      "numericAnswer": {
+        "value": 8,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 8,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-geometry-01-b18",
@@ -4318,7 +4503,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "9"
+      "9",
+      "9.0"
     ],
     "blank_template": "Baraka draws 3 triangles. How many corners do all 3 triangles have in total?",
     "correct_answer": "9",
@@ -4333,7 +4519,23 @@
       "op": "expr",
       "expr": "3 * 3"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "9",
+      "numericAnswer": {
+        "value": 9,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 9,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-geometry-01-b19",
@@ -4354,21 +4556,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "KES 20 coin",
         "rightText": "Circle"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Samosa",
         "rightText": "Triangle"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Exercise book cover",
         "rightText": "Rectangle"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Square floor tile",
         "rightText": "Square"
       }
@@ -4723,7 +4933,7 @@
     "correct_answer": "25",
     "recomputed_answer": "25",
     "explanation": "The pattern adds 5 each time: 20 + 5 = 25.",
-    "hint": "Skip-count by 5s.",
+    "hint": "Add 5 to 20 to find the next number.",
     "points": 15,
     "content_status": "REVIEW",
     "verification_status": "UNVERIFIED",
@@ -5138,7 +5348,7 @@
     "correct_answer": "25",
     "recomputed_answer": "25",
     "explanation": "Adding 5 each time gives 20 + 5 = 25.",
-    "hint": "Skip-count by 5s.",
+    "hint": "Count forward by 5 from 20 to find the missing number before 30.",
     "points": 15,
     "content_status": "REVIEW",
     "verification_status": "UNVERIFIED",
@@ -5168,7 +5378,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "20"
+      "20",
+      "20.0"
     ],
     "blank_template": "What number comes next in the pattern: 4, 8, 12, 16, ...?",
     "correct_answer": "20",
@@ -5183,7 +5394,23 @@
       "op": "expr",
       "expr": "16 + 4"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "20",
+      "numericAnswer": {
+        "value": 20,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 20,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-geometry-02-b18",
@@ -5204,7 +5431,8 @@
     "matching_pairs": [],
     "correct_order_ids": [],
     "fill_blank_answers": [
-      "30"
+      "30",
+      "30.0"
     ],
     "blank_template": "What number comes next in the backward pattern: 50, 45, 40, 35, ...?",
     "correct_answer": "30",
@@ -5219,7 +5447,23 @@
       "op": "expr",
       "expr": "35 - 5"
     },
-    "checker_result": "PASS (checker.py + qa_engine_v2)"
+    "checker_result": "PASS (checker.py + qa_engine_v2)",
+    "metadata": {
+      "batch": "grade_1_bulk_600",
+      "checker_result": "PASS (checker.py + qa_engine_v2)",
+      "oer_scope_only": true,
+      "recomputed_answer": "30",
+      "numericAnswer": {
+        "value": 30,
+        "tolerance": 0,
+        "unit": ""
+      }
+    },
+    "numeric_answer": {
+      "value": 30,
+      "tolerance": 0,
+      "unit": ""
+    }
   },
   {
     "id": "q-math-g1-geometry-02-b19",
@@ -5240,21 +5484,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Straight line",
         "rightText": "Edge of a ruler"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Curved line",
         "rightText": "Edge of a coin"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Wavy line",
         "rightText": "Ripples on Lake Victoria"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Zigzag line",
         "rightText": "Saw teeth"
       }
@@ -6102,21 +6354,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Asking for a pen",
         "rightText": "Please"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Receiving a gift",
         "rightText": "Thank you"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Making a mistake",
         "rightText": "Sorry"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Needing to pass",
         "rightText": "Excuse me"
       }
@@ -6964,21 +7224,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "cat",
         "rightText": "mat"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "dog",
         "rightText": "log"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "sun",
         "rightText": "bun"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "pen",
         "rightText": "ten"
       }
@@ -7830,21 +8098,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "The dog barks.",
         "rightText": "A pet makes a sound"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Wanjiku sweeps the floor.",
         "rightText": "A girl cleans the room"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "The rain falls.",
         "rightText": "Water drops from the sky"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Kamau reads a story.",
         "rightText": "A boy looks at words in a book"
       }
@@ -8688,21 +8964,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "One tree",
         "rightText": "Many trees"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "One bench",
         "rightText": "Many benches"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "One dish",
         "rightText": "Many dishes"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "One boy",
         "rightText": "Many boys"
       }
@@ -9546,21 +9830,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "I",
         "rightText": "am a pupil"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "He",
         "rightText": "is tall"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "They",
         "rightText": "are singing"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "The cat",
         "rightText": "is sleeping"
       }
@@ -10404,21 +10696,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Start of a sentence",
         "rightText": "Capital letter"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Name of a person",
         "rightText": "Capital letter"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "End of a telling sentence",
         "rightText": "Full stop (.)"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "End of an asking sentence",
         "rightText": "Question mark (?)"
       }
@@ -11266,21 +11566,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Shikamoo",
         "rightText": "Kuamkia mzee"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Asante",
         "rightText": "Kushukuru"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Samahani",
         "rightText": "Kuomba radhi"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Tafadhali",
         "rightText": "Kuomba kitu kwa heshima"
       }
@@ -12128,21 +12436,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "pa + ka",
         "rightText": "paka"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "ba + ta",
         "rightText": "bata"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "me + za",
         "rightText": "meza"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "ju + a",
         "rightText": "jua"
       }
@@ -12994,21 +13310,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Kitabu",
         "rightText": "Kitu cha kusomea"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Kalamu",
         "rightText": "Kitu cha kuandikia"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Ufagio",
         "rightText": "Kitu cha kufagilia"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Mwavuli",
         "rightText": "Kitu cha kujikinga na mvua"
       }
@@ -13858,21 +14182,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Macho",
         "rightText": "Kuona"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Masikio",
         "rightText": "Kusikiliza"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Mdomo",
         "rightText": "Kula na kuzungumza"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Mikono",
         "rightText": "Kushika vitu"
       }
@@ -14719,21 +15051,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Mtoto",
         "rightText": "Watoto"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Kiti",
         "rightText": "Viti"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Kitabu",
         "rightText": "Vitabu"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Mgeni",
         "rightText": "Wageni"
       }
@@ -15574,21 +15914,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Kitandani",
         "rightText": "Kulala"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Uwanjani",
         "rightText": "Kucheza"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Darasani",
         "rightText": "Kusoma"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Mezani",
         "rightText": "Kula"
       }
@@ -16438,21 +16786,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Soft fabric ball",
         "rightText": "Safe to play with"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Sharp sewing needle",
         "rightText": "Unsafe - can prick"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Hot charcoal jiko",
         "rightText": "Unsafe - can burn"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Picture storybook",
         "rightText": "Safe to use"
       }
@@ -17300,21 +17656,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Toothbrush",
         "rightText": "Brushing teeth"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Soap",
         "rightText": "Washing away germs"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Comb",
         "rightText": "Keeping hair neat"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Handkerchief",
         "rightText": "Covering a sneeze or cough"
       }
@@ -18164,21 +18528,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Sunny",
         "rightText": "Bright hot sun in the sky"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Rainy",
         "rightText": "Water drops falling from clouds"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Windy",
         "rightText": "Trees swaying and leaves blowing"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Cloudy",
         "rightText": "Sky covered with grey or white clouds"
       }
@@ -19027,21 +19399,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Roots",
         "rightText": "Hold the plant in soil and absorb water"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Stem",
         "rightText": "Supports the plant and carries water up"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Leaves",
         "rightText": "Make food using sunlight"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Flower",
         "rightText": "Makes seeds and fruits"
       }
@@ -19894,21 +20274,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Banana peel",
         "rightText": "Put in compost pit"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Clean plastic bottle",
         "rightText": "Reuse as a flower pot"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Waste paper",
         "rightText": "Place in paper recycling bin"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Dry leaves",
         "rightText": "Sweep up for mulch or compost"
       }
@@ -20758,21 +21146,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "The sun",
         "rightText": "Drying wet clothes outside"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Solar lamp",
         "rightText": "Reading homework at night"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Cooking stove",
         "rightText": "Providing heat to cook food"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Torch",
         "rightText": "Lighting a dark path at night"
       }
@@ -21620,21 +22016,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Straight line",
         "rightText": "Walls of a house"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Wavy line",
         "rightText": "Water in Lake Victoria"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Zigzag line",
         "rightText": "Lightning bolt in the sky"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Curved line",
         "rightText": "A smiling face"
       }
@@ -22486,21 +22890,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Clay modelling",
         "rightText": "Wet clay soil"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Paper folding",
         "rightText": "Clean sheet of paper"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Collage",
         "rightText": "Paper scraps and glue"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Bead pattern",
         "rightText": "Coloured beads and string"
       }
@@ -23350,21 +23762,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Drum (ngoma)",
         "rightText": "Hit or tap with hands"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Shaker",
         "rightText": "Shake to rattle seeds"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Lullaby",
         "rightText": "Sing softly and slowly"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Marching song",
         "rightText": "Sing at a steady walking pace"
       }
@@ -24219,21 +24639,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Clapping",
         "rightText": "Hands"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Stamping",
         "rightText": "Feet"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Patting",
         "rightText": "Knees or thighs"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Snapping",
         "rightText": "Fingers"
       }
@@ -25081,21 +25509,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Walking",
         "rightText": "One foot always stays on the ground"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Running",
         "rightText": "Moving fast with quick strides"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Hopping",
         "rightText": "Bouncing on one foot"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Jumping",
         "rightText": "Taking off and landing on two feet"
       }
@@ -25947,21 +26383,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Taking turns in line",
         "rightText": "Fair play"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Playing on an open grass field",
         "rightText": "Safe play"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Chasing a ball onto a highway",
         "rightText": "Unsafe play"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Drinking clean water after play",
         "rightText": "Healthy habit"
       }

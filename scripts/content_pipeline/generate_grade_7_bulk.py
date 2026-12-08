@@ -138,7 +138,7 @@ def make_q(
     elif qtype == "MATCHING":
         assert matching_pairs and len(matching_pairs) >= 2, f"{qid}: needs >=2 matching pairs"
         mp_list = [
-            {"id": f"p{i+1}", "leftText": lt.strip(), "rightText": rt.strip()}
+            {"id": f"p{i+1}", "leftId": f"m{i+1}", "rightId": f"r{i+1}", "leftText": lt.strip(), "rightText": rt.strip()}
             for i, (lt, rt) in enumerate(matching_pairs)
         ]
     elif qtype == "ORDERING":

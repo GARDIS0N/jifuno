@@ -466,21 +466,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Digit 5 in 5,814,290",
         "rightText": "Millions"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Digit 8 in 5,814,290",
         "rightText": "Hundred Thousands"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Digit 1 in 5,814,290",
         "rightText": "Ten Thousands"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Digit 4 in 5,814,290",
         "rightText": "Thousands"
       }
@@ -965,21 +973,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "43,890 rounded to nearest 10,000",
         "rightText": "40,000"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "46,120 rounded to nearest 10,000",
         "rightText": "50,000"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "124,999 rounded to nearest 10,000",
         "rightText": "120,000"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "125,001 rounded to nearest 10,000",
         "rightText": "130,000"
       }
@@ -1807,21 +1823,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "Prime factors of 12",
         "rightText": "2 x 2 x 3"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "Prime factors of 18",
         "rightText": "2 x 3 x 3"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "Prime factors of 20",
         "rightText": "2 x 2 x 5"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "Prime factors of 30",
         "rightText": "2 x 3 x 5"
       }
@@ -2327,21 +2351,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "GCD(24, 36)",
         "rightText": "12"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "LCM(8, 12)",
         "rightText": "24"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "GCD(45, 75)",
         "rightText": "15"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "LCM(9, 15)",
         "rightText": "45"
       }
@@ -3134,21 +3166,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "1/4",
         "rightText": "25%"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "1/2",
         "rightText": "50%"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "3/4",
         "rightText": "75%"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "1/5",
         "rightText": "20%"
       }
@@ -3615,21 +3655,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "0.125",
         "rightText": "1/8"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "0.375",
         "rightText": "3/8"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "0.625",
         "rightText": "5/8"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "0.875",
         "rightText": "7/8"
       }
@@ -4433,21 +4481,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "-6 + 10",
         "rightText": "4"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "-6 - 10",
         "rightText": "-16"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "6 - 10",
         "rightText": "-4"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "6 - (-10)",
         "rightText": "16"
       }
@@ -4940,21 +4996,29 @@
     "matching_pairs": [
       {
         "id": "p1",
+        "leftId": "m1",
+        "rightId": "r1",
         "leftText": "(-4) x (-9)",
         "rightText": "36"
       },
       {
         "id": "p2",
+        "leftId": "m2",
+        "rightId": "r2",
         "leftText": "(-4) x 9",
         "rightText": "-36"
       },
       {
         "id": "p3",
+        "leftId": "m3",
+        "rightId": "r3",
         "leftText": "(-48) / (-6)",
         "rightText": "8"
       },
       {
         "id": "p4",
+        "leftId": "m4",
+        "rightId": "r4",
         "leftText": "(-48) / 6",
         "rightText": "-8"
       }

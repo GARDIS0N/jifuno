@@ -177,6 +177,8 @@ def make_item(
     normalized_pairs = [
         {
             "id": p.get("id", f"p{i + 1}"),
+            "leftId": p.get("leftId", f"m{i + 1}"),
+            "rightId": p.get("rightId", f"r{i + 1}"),
             "leftText": p.get("leftText") or p.get("left", ""),
             "rightText": p.get("rightText") or p.get("right", ""),
         }

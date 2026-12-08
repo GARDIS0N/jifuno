@@ -153,7 +153,7 @@ def make_fb(ss_id, idx, lo_id, diff, prompt, answers, expl, hint, src, qtype="FI
 
 
 def make_match(ss_id, idx, lo_id, diff, prompt, pairs, expl, hint, src):
-    mp = [{"id": f"p{i+1}", "leftText": l, "rightText": r} for i, (l, r) in enumerate(pairs)]
+    mp = [{"id": f"p{i+1}", "leftId": f"m{i+1}", "rightId": f"r{i+1}", "leftText": l, "rightText": r} for i, (l, r) in enumerate(pairs)]
     return build_item(
         sub_strand_id=ss_id, idx=idx, lo_id=lo_id, qtype="MATCHING", difficulty=diff,
         prompt=prompt, matching_pairs=mp, explanation=expl, hint=hint,

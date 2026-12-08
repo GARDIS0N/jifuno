@@ -35,7 +35,7 @@ export interface GeneratedQuestionRecord {
   options?: Array<{ id: string; text: string }> | null;
   correct_option_id?: string | null;
   correct_boolean?: boolean | null;
-  matching_pairs?: Array<{ id?: string; leftText?: string; rightText?: string }> | null;
+  matching_pairs?: Array<{ id?: string; leftId?: string; rightId?: string; leftText?: string; rightText?: string }> | null;
   correct_order_ids?: string[] | null;
   fill_blank_answers?: string[] | null;
   numeric_answer?: { value: number; tolerance?: number; unit?: string } | null;
@@ -80,7 +80,18 @@ export function hasGradableAnswerForRecord(q: GeneratedQuestionRecord): boolean 
     const pairs = Array.isArray(q.matching_pairs) ? q.matching_pairs : [];
     return (
       pairs.length >= 2 &&
-      pairs.every(p => Boolean(p.leftText && p.leftText.trim() && p.rightText && p.rightText.trim()))
+      pairs.every(p =>
+        Boolean(
+          p.leftId &&
+            p.leftId.trim() &&
+            p.rightId &&
+            p.rightId.trim() &&
+            p.leftText &&
+            p.leftText.trim() &&
+            p.rightText &&
+            p.rightText.trim()
+        )
+      )
     );
   }
   if (t === 'ORDERING') {
@@ -446,6 +457,65 @@ test('(g) NUMBER_ENTRY grading accepts equivalent forms from DB row shape (fill_
   assert.strictEqual(evaluateAnswer(normFillOnly, '8.25'), true);
   assert.strictEqual(evaluateAnswer(normFillOnly, '8.250'), true);
   assert.strictEqual(evaluateAnswer(normFillOnly, '8.35'), false);
+});
+
+test('(h) Real check-answer edge function logic grades DB-shaped MATCHING row (correct & wrong)', () => {
+  const edgeFnPath = path.join(process.cwd(), 'supabase', 'functions', 'check-answer', 'index.ts');
+  const src = fs.readFileSync(edgeFnPath, 'utf8');
+  const startMarker = '// Universal evaluation logic';
+  const endMarker = '// Log attempt into attempts table';
+  const startIdx = src.indexOf(startMarker);
+  const endIdx = src.indexOf(endMarker);
+  assert.ok(startIdx !== -1 && endIdx > startIdx, 'Could not locate evaluation block in check-answer/index.ts');
+
+  // Strip TypeScript parameter/return annotations from the exact evaluation block so Node executes it verbatim
+  const evalBlockJs = src
+    .slice(startIdx, endIdx)
+    .replace(/\(ans:\s*any\)/g, '(ans)')
+    .replace(/\(p:\s*any\)/g, '(p)')
+    .replace(/\(ans:\s*string\)/g, '(ans)')
+    .replace(/\(ans:\s*unknown\)/g, '(ans)')
+    .replace(/\(val:\s*unknown\):\s*number/g, '(val)')
+    .replace(/\(id:\s*unknown,\s*idx:\s*number\)/g, '(id, idx)');
+
+  const runEdgeEval = new Function('question', 'selectedAnswer', `${evalBlockJs}\nreturn isCorrect;`) as (
+    question: Record<string, any>,
+    selectedAnswer: any
+  ) => boolean;
+
+  const pilotPath = path.join(
+    process.cwd(),
+    'docs',
+    'content',
+    'generated',
+    'grade-7',
+    'mathematics',
+    'pilot-120-questions.json'
+  );
+  const pilot: GeneratedQuestionRecord[] = JSON.parse(fs.readFileSync(pilotPath, 'utf8'));
+  const matchingRow = pilot.find(q => q.type === 'MATCHING');
+  assert.ok(matchingRow && Array.isArray(matchingRow.matching_pairs) && matchingRow.matching_pairs.length >= 2);
+
+  // DB-shaped row (snake_case matching_pairs as returned by supabase.from('questions').select('*'))
+  const dbRow = {
+    id: matchingRow.id,
+    type: 'MATCHING',
+    matching_pairs: matchingRow.matching_pairs,
+  };
+
+  const correctSubmission = matchingRow.matching_pairs.map(p => ({
+    leftId: p.leftId,
+    rightId: p.rightId,
+  }));
+  // Swap rightIds between first two pairs for a wrong submission
+  const wrongSubmission = matchingRow.matching_pairs.map((p, idx, arr) => ({
+    leftId: p.leftId,
+    rightId: idx === 0 ? arr[1].rightId : idx === 1 ? arr[0].rightId : p.rightId,
+  }));
+
+  assert.strictEqual(runEdgeEval(dbRow, correctSubmission), true, 'Expected check-answer to accept correct MATCHING answer');
+  assert.strictEqual(runEdgeEval(dbRow, wrongSubmission), false, 'Expected check-answer to reject wrong MATCHING answer');
+  assert.strictEqual(runEdgeEval(dbRow, correctSubmission.slice(0, -1)), false, 'Expected check-answer to reject incomplete MATCHING answer');
 });
 
 console.log('\n===================================================================');

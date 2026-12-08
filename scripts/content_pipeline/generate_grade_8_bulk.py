@@ -199,7 +199,7 @@ def make_matching(
     explanation: str,
     hint: str,
 ) -> dict:
-    mp = [{"id": f"p{i+1}", "leftText": str(l), "rightText": str(r)} for i, (l, r) in enumerate(pairs)]
+    mp = [{"id": f"p{i+1}", "leftId": f"m{i+1}", "rightId": f"r{i+1}", "leftText": str(l), "rightText": str(r)} for i, (l, r) in enumerate(pairs)]
     return {
         "lo_idx": lo_idx,
         "type": "MATCHING",

@@ -201,7 +201,7 @@ def make_matching(
     hint: str,
 ) -> dict[str, Any]:
     matching_pairs = [
-        {"id": f"p{i+1}", "leftText": left.strip(), "rightText": right.strip()}
+        {"id": f"p{i+1}", "leftId": f"m{i+1}", "rightId": f"r{i+1}", "leftText": left.strip(), "rightText": right.strip()}
         for i, (left, right) in enumerate(pairs)
     ]
     return {
