@@ -40,8 +40,9 @@ from qa_engine_v2 import VALID_DIFFICULTIES, VALID_QUESTION_TYPES
 
 SCOPE_PATH = ROOT / "docs" / "curriculum" / "scope" / "oer_core_scope_grades_1_2_7_8_9.json"
 CBE_DB_PATH = ROOT / "data" / "cbe_database.json"
+G7_PILOT_PATH = ROOT / "docs" / "content" / "generated" / "grade-7" / "mathematics" / "pilot-120-questions.json"
 OUT_DIR = ROOT / "docs" / "content" / "generated" / "grade-1"
-CHUNK_DIR = Path(r"C:\Users\Aranza\.gemini\antigravity\brain\3e19a6d3-167c-48b8-a24c-cc87a7438b55\scratch\q_chunks_g1")
+CHUNK_DIR = Path(r"C:\Users\Aranza\.gemini\antigravity\brain\56ca4659-f49f-4c97-b48a-ab9c49fd0720\scratch\q_chunks_g1")
 
 RNG = random.Random(202612071)
 
@@ -81,6 +82,13 @@ def load_existing_prompts() -> set[str]:
     if CBE_DB_PATH.exists():
         raw = json.loads(CBE_DB_PATH.read_text(encoding="utf-8"))
         for q in raw.get("questions", []):
+            p = q.get("prompt")
+            if isinstance(p, str) and p.strip():
+                existing.add(norm_prompt(p))
+    if G7_PILOT_PATH.exists():
+        raw_g7 = json.loads(G7_PILOT_PATH.read_text(encoding="utf-8"))
+        g7_list = raw_g7 if isinstance(raw_g7, list) else raw_g7.get("questions", [])
+        for q in g7_list:
             p = q.get("prompt")
             if isinstance(p, str) and p.strip():
                 existing.add(norm_prompt(p))
@@ -140,9 +148,21 @@ def make_item(
 
     fb_ans = list(fill_blank_answers or [])
     bt = blank_template
+    metadata: dict[str, Any] = {
+        "batch": "grade_1_bulk_600",
+        "recomputed_answer": recomputed_answer if recomputed_answer is not None else correct_answer,
+        "oer_scope_only": True,
+    }
     if q_type == "NUMBER_ENTRY":
-        if not fb_ans:
-            fb_ans = [correct_answer]
+        clean_num_str = re.sub(r"^\s*KES\s+", "", str(correct_answer).strip())
+        num_val: int | float = int(clean_num_str) if clean_num_str.lstrip("-").isdigit() else float(clean_num_str)
+        is_money = bool(re.search(r"\b(KES|shillings?)\b", f"{story_scenario or ''} {prompt}", re.I))
+        unit = "KES" if is_money else ""
+        base_str = str(num_val)
+        float_str = f"{num_val}.0" if isinstance(num_val, int) else str(num_val)
+        equiv = [base_str, float_str] + ([f"KES {base_str}"] if is_money else [])
+        fb_ans = list(dict.fromkeys(equiv))
+        metadata["numericAnswer"] = {"value": num_val, "tolerance": 0, "unit": unit}
         if not bt:
             bt = prompt
 
@@ -175,6 +195,7 @@ def make_item(
         "verification_status": "UNVERIFIED",
         "source_reference": ss["source_reference"],
         "math_spec": math_spec,
+        "metadata": metadata,
     }
 
 
@@ -368,7 +389,7 @@ def build_math_g1() -> list[dict[str, Any]]:
         sc_specs=[
             ("EASY", 1, "Otieno carries a bag of 2 potatoes and Chebet carries a sack of 20 potatoes in Eldoret.", "Whose load is lighter?", "Otieno's bag", ["Chebet's sack", "Both weigh the same", "Neither has mass"], "2 potatoes weigh much less than 20 potatoes, so Otieno's bag is lighter.", "Fewer potatoes of the same size are lighter.", None),
             ("MEDIUM", 2, "At home in Kiambu, Baraka pours 3 bottles of water into a cooking pot to fill it halfway.", "How many bottles of water will fill the whole pot?", str(3 + 3), ["3", "5", "9"], "Half the pot takes 3 bottles, so the full pot takes 3 + 3 = 6 bottles.", "Double the number of bottles.", {"op": "expr", "expr": "3 + 3"}),
-            ("HARD", 2, "A classroom blackboard is 12 paces long. A bench is 5 paces long and a table is 4 paces long.", "How many paces longer is the blackboard than the bench and table placed end to end?", str(12 - (5 + 4)), ["7", "8", "21"], "Bench + table = 5 + 4 = 9 paces. 12 - 9 = 3 paces longer.", "Add the bench and table first, then subtract from 12.", {"op": "expr", "expr": "12 - (5 + 4)"}),
+            ("HARD", 2, "A blackboard is 12 paces long. A bench is 5 paces long and a table is 4 paces long.", "How many paces longer is the blackboard than the bench and table together?", str(12 - (5 + 4)), ["7", "8", "21"], "Bench + table = 5 + 4 = 9 paces. 12 - 9 = 3 paces longer.", "Add the bench and table first, then subtract from 12.", {"op": "expr", "expr": "12 - (5 + 4)"}),
         ],
         tf_specs=[
             ("EASY", 1, "True or False: A full 20-litre jerrycan is heavier than an empty plastic bottle.", True, "A full jerrycan holds lots of water and is much heavier than an empty bottle.", "Compare a full big container with an empty small one."),
@@ -496,7 +517,7 @@ def build_math_g1() -> list[dict[str, Any]]:
             ("EASY", 1, "Look at the pattern: Circle, Square, Circle, Square, Circle, ___. What comes next?", "Square", ["Circle", "Triangle", "Rectangle"], "The pattern repeats Circle then Square, so Square comes after Circle.", "Say the pattern out loud.", None),
             ("MEDIUM", 1, "Continue the number pattern: 2, 4, 6, 8, ___.", str(8 + 2), ["9", "12", "11"], "Each number increases by 2, so 8 + 2 = 10.", "Count forward by 2s.", {"op": "expr", "expr": "8 + 2"}),
             ("MEDIUM", 2, "Wanjiku threads Kenyan beads: Red, Yellow, Green, Red, Yellow, ___. Which bead comes next?", "Green", ["Red", "Yellow", "Blue"], "The repeating unit is Red-Yellow-Green, so Green follows Yellow.", "Look at the three colours that repeat.", None),
-            ("MEDIUM", 1, "Continue the number pattern: 5, 10, 15, 20, ___.", str(20 + 5), ["21", "30", "22"], "The pattern adds 5 each time: 20 + 5 = 25.", "Skip-count by 5s.", {"op": "expr", "expr": "20 + 5"}),
+            ("MEDIUM", 1, "Continue the number pattern: 5, 10, 15, 20, ___.", str(20 + 5), ["21", "30", "22"], "The pattern adds 5 each time: 20 + 5 = 25.", "Add 5 to 20 to find the next number.", {"op": "expr", "expr": "20 + 5"}),
             ("HARD", 1, "Find the missing number in this pattern: 10, 20, ___, 40, 50.", str(20 + 10), ["25", "35", "22"], "The pattern counts by 10s, so 20 + 10 = 30.", "Check the jump between 10 and 20.", {"op": "expr", "expr": "20 + 10"}),
             ("HARD", 2, "Kamau makes a seed pattern: 1 bean, 2 maize seeds, 1 bean, 2 maize seeds. How many seeds are in 2 full repeats?", str(2 * (1 + 2)), ["3", "4", "8"], "One repeat has 1 + 2 = 3 seeds. Two repeats have 3 + 3 = 6 seeds.", "Count the seeds in one repeat, then double it.", {"op": "expr", "expr": "2 * (1 + 2)"}),
         ],
@@ -956,10 +977,10 @@ def build_kiswahili_g1() -> list[dict[str, Any]]:
             ("EASY", 1, "Majani mabichi ya mti yana rangi gani?", "Kijani", ["Nyeupe", "Bluu", "Nyeusi"], "Majani mabichi ya miti yana rangi ya kijani.", "Angalia rangi ya nyasi au majani mabichi.", None),
             ("EASY", 1, "Tunatumia sehemu ipi ya mwili kuona vitu?", "Macho", ["Masikio", "Miguu", "Mikono"], "Tunatumia macho yetu kuona.", "Ni kiungo gani kiko usoni cha kuonea?", None),
             ("MEDIUM", 0, "Ni mnyama yupi wa porini ana shingo ndefu sana?", "Twiga", ["Mbwa", "Paka", "Kuku"], "Twiga ni mnyama wa porini anayepatikana Kenya na ana shingo ndefu.", "Fikiria mnyama mrefu sana mbugani.", None),
-            ("MEDIUM", 2, "Wingi wa neno 'mti' ni upi?", "miti", ["wamti", "viti", "mti"], "Umoja ni 'mti', wingi ni 'miti'.", "Badilisha 'm-' kuwa 'mi-'.", None),
+            ("MEDIUM", 2, "Wingi wa neno 'mti' ni upi?", "miti", ["wamti", "viti", "mti"], "Umoja ni 'mti', wingi ni 'miti'.", "Badilisha 'm-' kuwa 'mi-' kwenye neno 'mti'.", None),
             ("MEDIUM", 1, "Bendera ya Kenya ina rangi zipi?", "Nyeusi, nyekundu, kijani na nyeupe", ["Bluu na njano pekee", "Zambarau na kahawia", "Njano na kijivu"], "Bendera ya Kenya ina rangi nne: nyeusi, nyekundu, kijani na nyeupe.", "Kumbuka rangi za bendera yetu ya Kenya.", None),
             ("HARD", 0, "Ni kundi lipi lina wanyama wa PORINI pekee?", "Simba, ndovu, twiga", ["Mbuzi, kondoo, simba", "Kuku, bata, ndovu", "Ng'ombe, paka, mbwa"], "Simba, ndovu (tembo), na twiga wote ni wanyama wa porini.", "Hakikisha hakuna mnyama wa nyumbani kwenye kundi.", None),
-            ("HARD", 2, "Wingi wa neno 'mguu' ni upi?", "miguu", ["wamguu", "viguu", "maguu"], "Neno 'mguu' katika wingi huwa 'miguu'.", "Badilisha 'm-' kuwa 'mi-'.", None),
+            ("HARD", 2, "Wingi wa neno 'mguu' ni upi?", "miguu", ["wamguu", "viguu", "maguu"], "Neno 'mguu' katika wingi huwa 'miguu'.", "Badilisha 'm-' kuwa 'mi-' mwanzoni mwa 'mguu'.", None),
         ],
         sc_specs=[
             ("EASY", 0, "Katika shamba la babu huko Nakuru, kuna mbuzi, kuku, na ng'ombe.", "Wanyama hawa wote ni wanyama wa aina gani?", "Wanyama wa nyumbani", ["Wanyama wa porini", "Samaki wa baharini", "Wadudu wa mchangani"], "Mbuzi, kuku, na ng'ombe ni wanyama wanaofugwa nyumbani.", "Je, wanyama hawa hufugwa nyumbani au huishi porini?", None),
@@ -974,7 +995,7 @@ def build_kiswahili_g1() -> list[dict[str, Any]]:
         fb_specs=[
             ("EASY", 1, "Jua na ndizi iliyoiva vina rangi ya ____.", ["njano", "Njano"], "Ndizi iliyoiva ina rangi ya njano.", "Taja rangi ya ndizi iliyoiva kwa Kiswahili.", None),
             ("MEDIUM", 0, "Mnyama mkubwa wa porini mwenye mkonga mrefu anaitwa ____.", ["ndovu", "tembo", "Ndovu", "Tembo"], "Ndovu (au tembo) ni mnyama mkubwa mwenye mkonga.", "Taja jina la elephant kwa Kiswahili.", None),
-            ("MEDIUM", 2, "Umoja ni 'mkono', wingi ni ____.", ["mikono", "Mikono"], "Mkono mmoja, mikono miwili.", "Badilisha 'm-' kuwa 'mi-'.", None),
+            ("MEDIUM", 2, "Umoja ni 'mkono', wingi ni ____.", ["mikono", "Mikono"], "Mkono mmoja, mikono miwili.", "Anza na 'mi-' badala ya 'm-' kwa neno 'mkono'.", None),
             ("HARD", 1, "Tunatembea na kukimbia kwa kutumia ____ yetu.", ["miguu", "Miguu"], "Tunatumia miguu kutembea na kukimbia.", "Taja sehemu ya mwili ya kutembelea (wingi).", None),
         ],
         ne_specs=[],
@@ -997,7 +1018,7 @@ def build_kiswahili_g1() -> list[dict[str, Any]]:
         "substrand-kiswahili-g1-sarufi-kuandika-01",
         mc_specs=[
             ("EASY", 0, "Wingi wa neno 'mtoto' ni upi?", "watoto", ["mitoto", "vitoto", "matoto"], "Katika ngeli ya A-WA, 'mtoto' (umoja) huwa 'watoto' (wingi).", "Badilisha 'm-' kuwa 'wa-'.", None),
-            ("EASY", 0, "Wingi wa neno 'kiti' ni upi?", "viti", ["wakiti", "miti", "makiti"], "Katika ngeli ya KI-VI, 'kiti' (umoja) huwa 'viti' (wingi).", "Badilisha 'ki-' kuwa 'vi-'.", None),
+            ("EASY", 0, "Wingi wa neno 'kiti' ni upi?", "viti", ["wakiti", "miti", "makiti"], "Katika ngeli ya KI-VI, 'kiti' (umoja) huwa 'viti' (wingi).", "Badilisha 'ki-' kuwa 'vi-' kwenye neno 'kiti'.", None),
             ("EASY", 1, "Kamilisha sentensi: '____ ninapenda kusoma.'", "Mimi", ["Wewe", "Yeye", "Wao"], "Kiwakilishi 'Mimi' huambatana na 'ni-' (ninapenda).", "Angalia kiambishi 'ni-' mwanzoni mwa 'ninapenda'.", None),
             ("MEDIUM", 0, "Wingi wa neno 'mwalimu' ni upi?", "walimu", ["mwalimu", "vialimu", "mialimu"], "'Mwalimu' katika wingi ni 'walimu'.", "Watu katika ngeli ya A-WA huchukua 'wa-'.", None),
             ("MEDIUM", 1, "Kamilisha sentensi: '____ unapenda kucheza mpira.'", "Wewe", ["Mimi", "Yeye", "Sisi"], "'Wewe' huambatana na 'u-' (unapenda).", "Angalia herufi 'u-' katika 'unapenda'.", None),
@@ -1006,7 +1027,7 @@ def build_kiswahili_g1() -> list[dict[str, Any]]:
             ("HARD", 1, "Chagua sentensi iliyo sahihi kisarufi.", "Yeye anasoma kitabu chake.", ["Mimi anasoma kitabu chake.", "Wewe ninasoma kitabu chake.", "Yeye unasoma kitabu chake."], "'Yeye' huambatana na 'a-' (anasoma).", "Angalia upatanisho wa nafsi: mimi->ni, wewe->u, yeye->a.", None),
         ],
         sc_specs=[
-            ("EASY", 0, "Darasani mna kikombe kimoja mezani. Mwalimu analeta vikombe vingine vitatu.", "Sasa mezani kuna ____ vine.", "vikombe", ["kikombe", "wakombe", "mikombe"], "Wingi wa 'kikombe' ni 'vikombe'.", "Badilisha 'ki-' kuwa 'vi-'.", None),
+            ("EASY", 0, "Darasani mna kikombe kimoja mezani. Mwalimu analeta vikombe vingine vitatu.", "Sasa mezani kuna ____ vine.", "vikombe", ["kikombe", "wakombe", "mikombe"], "Wingi wa 'kikombe' ni 'vikombe'.", "Badilisha 'ki-' kuwa 'vi-' mwanzoni mwa 'kikombe'.", None),
             ("MEDIUM", 1, "Baraka anazungumza juu ya dada yake Neema anayechora picha nzuri.", "Baraka anapaswa kusema: '____ anachora picha nzuri.'", "Yeye", ["Mimi", "Wewe", "Nyinyi"], "Tunapomzungumzia mtu mwingine mmoja, tunatumia 'Yeye'.", "Ni kiwakilishi kipi cha nafsi ya tatu umoja?", None),
             ("HARD", 2, "Mkulima mmoja analima shamba. Kesho wenzake wanne watamsaidia.", "Wingi wa 'Mkulima analima' ni upi?", "Wakulima wanalima", ["Mikulima inalima", "Vikulima vinalima", "Mkulima wanalima"], "Mkulima -> Wakulima, na analima -> wanalima.", "Badilisha jina na kitenzi vyote viwe wingi.", None),
         ],
@@ -1016,7 +1037,7 @@ def build_kiswahili_g1() -> list[dict[str, Any]]:
             ("MEDIUM", 0, "Kweli au Si kweli: Wingi wa 'mwanafunzi' ni 'wanafunzi'.", True, "Kweli! Mwanafunzi mmoja, wanafunzi wengi.", "Badilisha 'mwa-' kuwa 'wa-'."),
         ],
         fb_specs=[
-            ("EASY", 0, "Kijiko kimoja, ____ viwili.", ["vijiko", "Vijiko"], "Wingi wa 'kijiko' ni 'vijiko'.", "Badilisha 'ki-' kuwa 'vi-'.", None),
+            ("EASY", 0, "Kijiko kimoja, ____ viwili.", ["vijiko", "Vijiko"], "Wingi wa 'kijiko' ni 'vijiko'.", "Anza na 'vi-' badala ya 'ki-' kwa neno 'kijiko'.", None),
             ("MEDIUM", 1, "____ ninaenda shuleni asubuhi.", ["Mimi", "mimi"], "'Mimi' huambatana na 'ninaenda'.", "Tumia mimi, wewe, au yeye.", None),
             ("MEDIUM", 0, "Mtu mmoja, ____ wengi.", ["watu", "Watu"], "Wingi wa 'mtu' ni 'watu'.", "Andika wingi wa 'mtu'.", None),
             ("HARD", 2, "Kamilisha: Yeye ____ chai ya moto. (anakunywa / ninakunywa)", ["anakunywa"], "'Yeye' hutumia 'a-' katika 'anakunywa'.", "Chagua kitenzi kinachoendana na 'Yeye'.", None),
@@ -1646,12 +1667,13 @@ def sql_json(v: Any) -> str:
 
 
 def build_insert_values_tuple(it: dict[str, Any]) -> str:
-    meta = {
+    meta = dict(it.get("metadata") or {})
+    meta.update({
         "batch": "grade_1_bulk_600",
         "recomputed_answer": it["recomputed_answer"],
         "checker_result": it["checker_result"],
         "oer_scope_only": True,
-    }
+    })
     return (
         "("
         f"{sql_str(it['id'])}, {sql_str(it['grade_id'])}, {sql_str(it['sub_strand_id'])}, "
@@ -1724,7 +1746,7 @@ def run_qa_and_export() -> None:
                 reasons.append("matching_pairs_lt_2")
             else:
                 for p in pairs:
-                    if not p.get("leftText") or not p.get("rightText") or "left" in p or "right" in p:
+                    if not all(p.get(k) for k in ("id", "leftId", "rightId", "leftText", "rightText")) or "left" in p or "right" in p:
                         reasons.append("invalid_matching_pair_keys")
                         break
         elif qtype == "ORDERING":
@@ -1741,6 +1763,15 @@ def run_qa_and_export() -> None:
                 reasons.append("missing_blank_template")
             if qtype == "FILL_BLANK" and "____" not in item["blank_template"]:
                 reasons.append("fill_blank_missing_placeholder")
+            if qtype == "NUMBER_ENTRY":
+                na = (item.get("metadata") or {}).get("numericAnswer")
+                if not isinstance(na, dict) or not all(k in na for k in ("value", "tolerance", "unit")):
+                    reasons.append("missing_numeric_answer_metadata")
+
+        # 3b. Grade 1 readability (<= 35 words for story_scenario + prompt)
+        full_prompt_wc = len(f"{item.get('story_scenario') or ''} {item['prompt']}".strip().split())
+        if full_prompt_wc > 35:
+            reasons.append(f"prompt_too_long:{full_prompt_wc}w")
 
         # 4. checker.py Kenyan context check
         kenya_ok, kenya_msg = check_kenyan_context(
@@ -1791,10 +1822,14 @@ def run_qa_and_export() -> None:
                 rejection_reasons[r] += 1
         else:
             item["checker_result"] = "PASS (checker.py + qa_engine_v2)"
+            item["metadata"]["checker_result"] = item["checker_result"]
             passed_items.append(item)
 
-    # Verify exact counts
+    # Verify exact counts and 600/600 distinct hints
     assert len(all_generated) == 600, f"Expected 600 generated, got {len(all_generated)}"
+    hint_counts = Counter(i["hint"] for i in all_generated)
+    dup_hints = {h: c for h, c in hint_counts.items() if c > 1}
+    assert not dup_hints, f"Duplicate hints found ({len(dup_hints)}): {dup_hints}"
 
     if rejected_items:
         print(f"REJECTED {len(rejected_items)} items:")
@@ -1845,7 +1880,7 @@ def run_qa_and_export() -> None:
         "verification_status, source_reference, metadata) VALUES\n"
     )
 
-    chunk_size = 50
+    chunk_size = 80
     full_sql_parts = [
         "-- Grade 1 Bulk Question Import (600 items, REVIEW / UNVERIFIED, OER_SCOPE_ONLY)",
         "-- Target: jifuno-staging (hmbpethyexejjvvizqpo) ONLY. Do NOT apply to production.",

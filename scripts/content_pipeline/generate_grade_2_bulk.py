@@ -93,8 +93,17 @@ def build_item(
     fill_blank_answers: list[str] | None = None,
     blank_template: str | None = None,
     recomputed_answer: str | None = None,
+    numeric_answer: dict | None = None,
 ) -> dict:
     qid = f"q-{sub_strand_id.replace('substrand-', '')}-b{idx:02d}"
+    meta = {
+        "batch": "grade_2_oer_bulk_v1",
+        "oer_scope_only": True,
+        "recomputed_answer": recomputed_answer,
+        "checker_result": "PASS",
+    }
+    if numeric_answer is not None:
+        meta["numericAnswer"] = numeric_answer
     return {
         "id": qid,
         "grade_id": "grade-2",
@@ -117,12 +126,7 @@ def build_item(
         "content_status": "REVIEW",
         "verification_status": "UNVERIFIED",
         "source_reference": source_reference,
-        "metadata": {
-            "batch": "grade_2_oer_bulk_v1",
-            "oer_scope_only": True,
-            "recomputed_answer": recomputed_answer,
-            "checker_result": "PASS",
-        },
+        "metadata": meta,
     }
 
 
@@ -143,12 +147,32 @@ def make_tf(ss_id, idx, lo_id, diff, prompt, ans_bool, expl, hint, src):
     )
 
 
-def make_fb(ss_id, idx, lo_id, diff, prompt, answers, expl, hint, src, qtype="FILL_BLANK", template=None):
+def make_fb(ss_id, idx, lo_id, diff, prompt, answers, expl, hint, src, qtype="FILL_BLANK", template=None, unit=""):
     tpl = template if template is not None else (prompt if qtype == "FILL_BLANK" else None)
+    fb_answers = [str(a) for a in answers]
+    numeric_answer = None
+    if qtype == "NUMBER_ENTRY":
+        raw_num = str(answers[0]).replace(",", "").strip()
+        num_val = int(raw_num) if re.fullmatch(r"-?\d+", raw_num) else float(raw_num)
+        numeric_answer = {"value": num_val, "tolerance": 0, "unit": unit}
+        equiv = [str(num_val)]
+        if isinstance(num_val, int):
+            equiv.append(f"{num_val}.0")
+            if abs(num_val) >= 1000:
+                equiv.append(f"{num_val:,}")
+        if unit == "KES":
+            equiv.extend([f"KES {num_val}", f"KSh {num_val}"])
+        elif unit:
+            equiv.append(f"{num_val} {unit}")
+        for a in fb_answers:
+            if a not in equiv:
+                equiv.append(a)
+        fb_answers = list(dict.fromkeys(equiv))
     return build_item(
         sub_strand_id=ss_id, idx=idx, lo_id=lo_id, qtype=qtype, difficulty=diff,
-        prompt=prompt, fill_blank_answers=[str(a) for a in answers], blank_template=tpl,
+        prompt=prompt, fill_blank_answers=fb_answers, blank_template=tpl,
         explanation=expl, hint=hint, source_reference=src, recomputed_answer=str(answers[0]),
+        numeric_answer=numeric_answer,
     )
 
 
@@ -332,7 +356,7 @@ def gen_math_numbers_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "A Meru school library has 1,000 storybooks. If you count backwards by 100 once from 1,000, what number do you get?",
         [str(ans20)],
         f"1,000 minus 100 equals {ans20}.",
-        "Subtract 1 hundred from 10 hundreds.", src, qtype="NUMBER_ENTRY"))
+        "Subtract 1 hundred from 10 hundreds.", src, qtype="NUMBER_ENTRY", unit="storybooks"))
 
     return items
 
@@ -485,7 +509,7 @@ def gen_math_numbers_02(ss_id: str, los: list[str], src: str) -> list[dict]:
         "Muthoni has 9 packets of 10 crayons each. She gives 15 crayons to her classmates. How many crayons remain?",
         [str(a20)],
         f"Total crayons = 9 x 10 = 90. Remaining = 90 - 15 = {a20}.",
-        "First multiply 9 by 10, then subtract 15.", src, qtype="NUMBER_ENTRY"))
+        "First multiply 9 by 10, then subtract 15.", src, qtype="NUMBER_ENTRY", unit="crayons"))
 
     return items
 
@@ -548,7 +572,7 @@ def gen_math_measurement_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "A shopkeeper weighs 4 kg of beans and 6 kg of potatoes. What is the total mass in kg?",
         [str(a8)],
         f"4 kg + 6 kg = {a8} kg.",
-        "Add 4 and 6.", src, qtype="NUMBER_ENTRY"))
+        "Add 4 and 6.", src, qtype="NUMBER_ENTRY", unit="kg"))
 
     # 9-16 MEDIUM
     a9 = 250 - 100
@@ -634,7 +658,7 @@ def gen_math_measurement_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "Baba Ali loads four 5-kg bags of rice and one 3-kg bag of beans onto his handcart. What is the total mass in kg?",
         [str(a20)],
         f"Four 5-kg bags = 20 kg. Adding 3 kg gives {a20} kg.",
-        "Calculate 4 x 5 first, then add 3.", src, qtype="NUMBER_ENTRY"))
+        "Calculate 4 x 5 first, then add 3.", src, qtype="NUMBER_ENTRY", unit="kg"))
 
     return items
 
@@ -697,7 +721,7 @@ def gen_math_measurement_02(ss_id: str, los: list[str], src: str) -> list[dict]:
         "You buy a storybook for KES 65 and pay with a KES 100 note. How many shillings change do you get?",
         [str(a8)],
         f"100 - 65 = {a8} shillings.",
-        "Subtract 65 from 100.", src, qtype="NUMBER_ENTRY"))
+        "Subtract 65 from 100.", src, qtype="NUMBER_ENTRY", unit="KES"))
 
     # 9-16 MEDIUM
     items.append(make_mc(ss_id, 9, lo2, "MEDIUM",
@@ -781,7 +805,7 @@ def gen_math_measurement_02(ss_id: str, los: list[str], src: str) -> list[dict]:
         "A school holiday lasts for 3 weeks. How many days is that in total?",
         [str(a20)],
         f"1 week = 7 days, so 3 weeks = 3 x 7 = {a20} days.",
-        "Multiply 3 weeks by 7 days per week.", src, qtype="NUMBER_ENTRY"))
+        "Multiply 3 weeks by 7 days per week.", src, qtype="NUMBER_ENTRY", unit="days"))
 
     return items
 
@@ -793,7 +817,7 @@ def gen_math_geometry_01(ss_id: str, los: list[str], src: str) -> list[dict]:
 
     # 1-8 EASY
     items.append(make_mc(ss_id, 1, lo1, "EASY",
-        "How many straight sides does a triangle have?",
+        "How many straight edges form a flat triangle shape?",
         "3", ["4", "2", "5"],
         "A triangle always has 3 straight sides and 3 corners.",
         "Count the sides of a road warning triangle.", src))
@@ -840,7 +864,7 @@ def gen_math_geometry_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "How many corners does a square have?",
         ["4"],
         "A square has 4 corners.",
-        "Count each corner of a square.", src, qtype="NUMBER_ENTRY"))
+        "Count each corner of a square.", src, qtype="NUMBER_ENTRY", unit="corners"))
 
     # 9-16 MEDIUM
     items.append(make_mc(ss_id, 9, lo3, "MEDIUM",
@@ -922,7 +946,7 @@ def gen_math_geometry_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "If you cut a square diagonally from corner to corner, you get 2 triangles. How many corners do 2 separate squares have?",
         [str(a20)],
         f"Each square has 4 corners, so 2 squares have 2 x 4 = {a20} corners.",
-        "Multiply 2 squares by 4 corners each.", src, qtype="NUMBER_ENTRY"))
+        "Multiply 2 squares by 4 corners each.", src, qtype="NUMBER_ENTRY", unit="corners"))
 
     return items
 
@@ -982,7 +1006,7 @@ def gen_math_geometry_02(ss_id: str, los: list[str], src: str) -> list[dict]:
         "How many flat square faces does a cube have?",
         ["6"],
         "A cube has 6 flat square faces (top, bottom, front, back, left, right).",
-        "Count the numbered sides on a dice.", src, qtype="NUMBER_ENTRY"))
+        "Count the numbered sides on a dice.", src, qtype="NUMBER_ENTRY", unit="faces"))
 
     # 9-16 MEDIUM
     items.append(make_mc(ss_id, 9, lo3, "MEDIUM",
@@ -1131,7 +1155,7 @@ def gen_english_ls_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "When someone says 'Thank you' to you, a polite reply is 'You are ____.'",
         ["welcome", "Welcome"],
         "We reply 'You are welcome' when someone thanks us.",
-        "It starts with the letter W.", src))
+        "Think of the polite word starting with 'w' that replies to 'Thank you'.", src))
 
     # 9-16 MEDIUM: 3 MC, 1 SCENARIO, 1 TF, 1 FILL_BLANK, 1 MATCHING, 1 ORDERING
     items.append(make_mc(ss_id, 9, lo2, "MEDIUM",
@@ -1221,7 +1245,7 @@ def gen_english_ls_02(ss_id: str, los: list[str], src: str) -> list[dict]:
 
     # 1-8 EASY
     items.append(make_mc(ss_id, 1, lo1, "EASY",
-        "Which word begins with the consonant blend 'bl'?",
+        "Which of these words starts with the two-letter blend 'bl'?",
         "blue", ["ball", "boat", "bird"],
         "'Blue' starts with the two-letter blend 'bl'.",
         "Look at the first two letters of each word.", src))
@@ -1836,7 +1860,7 @@ def gen_english_gw_02(ss_id: str, los: list[str], src: str) -> list[dict]:
     items.append(make_mc(ss_id, 11, lo3, "MEDIUM",
         "Which sentence uses capital letters and end punctuation correctly?",
         "We visited Nairobi on Monday.",
-        ["we visited nairobi on monday.", "We visited nairobi on Monday?", "we Visited Nairobi on Monday."],
+        ["we visited Nairobi on monday!", "We visited nairobi on Monday?", "we Visited nairobi on Monday,"],
         "Start with a capital 'W', capitalise proper nouns 'Nairobi' and 'Monday', and end with a full stop.",
         "Check the start of the sentence, city name, day of week, and full stop.", src))
 
@@ -1876,7 +1900,7 @@ def gen_english_gw_02(ss_id: str, los: list[str], src: str) -> list[dict]:
     items.append(make_mc(ss_id, 17, lo3, "HARD",
         "Which sentence uses commas in a list AND capital letters correctly?",
         "Mama bought sukuma wiki, onions, tomatoes, and carrots in Meru.",
-        ["mama bought sukuma wiki onions tomatoes and carrots in meru.", "Mama bought, sukuma wiki, onions, tomatoes and carrots in Meru?", "Mama bought sukuma wiki, onions, tomatoes, and carrots in meru."],
+        ["mama bought sukuma wiki onions tomatoes and carrots in meru.", "Mama bought, sukuma wiki, onions, tomatoes and carrots in Meru?", "Mama bought sukuma wiki, onions, tomatoes and carrots in meru!"],
         "The sentence starts with a capital 'M', separates the listed vegetables with commas, capitalises 'Meru', and ends with a full stop.",
         "Check commas, the town name 'Meru', and the full stop.", src))
 
@@ -2476,7 +2500,7 @@ def gen_kiswahili_sk_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "Wingi wa neno 'kitabu' (ngeli ya KI-VI) ni upi?",
         "vitabu", ["watabu", "mitabu", "matabu"],
         "Katika ngeli ya KI-VI, kiambishi KI- hubadilika kuwa VI-: kitabu -> vitabu.",
-        "Badilisha 'ki-' kuwa 'vi-'.", src))
+        "Kwenye neno 'kitabu', badilisha kiambishi 'ki-' kuwa 'vi-'.", src))
 
     items.append(make_mc(ss_id, 3, lo1, "EASY",
         "Wingi wa neno 'mti' (ngeli ya M-MI) ni upi?",
@@ -2502,7 +2526,7 @@ def gen_kiswahili_sk_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "Kweli au Si kweli: Wingi wa 'kiti' ni 'viti'.",
         True,
         "Kweli. 'Kiti' kiko katika ngeli ya KI-VI, hivyo wingi wake ni 'viti'.",
-        "Badilisha 'ki-' kuwa 'vi-'.", src))
+        "Kwenye neno 'kiti', badilisha kiambishi 'ki-' kuwa 'vi-'.", src))
 
     items.append(make_fb(ss_id, 7, lo1, "EASY",
         "Umoja: mwalimu. Wingi: ____.",
@@ -2544,7 +2568,7 @@ def gen_kiswahili_sk_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         qtype="SCENARIO"))
 
     items.append(make_tf(ss_id, 13, lo1, "MEDIUM",
-        "Kweli au Si kweli: Wingi wa 'kiatu' ni 'viatu'.",
+        "Kweli au Si kweli: Katika ngeli ya KI-VI, wingi wa 'kiatu' ni 'viatu'.",
         True,
         "Kweli. 'Kiatu' ni cha ngeli ya KI-VI, na wingi wake ni 'viatu'.",
         "Tunavaa ____ viwili miguuni.", src))
@@ -2669,7 +2693,7 @@ def gen_kiswahili_sk_02(ss_id: str, los: list[str], src: str) -> list[dict]:
 
     items.append(make_mc(ss_id, 11, lo3, "MEDIUM",
         "Ni sentensi ipi iliyoandikwa kwa uakifishi na herufi kubwa kwa usahihi?",
-        "Jumamosi tutaenda Nakuru.", ["jumamosi tutaenda nakuru.", "Jumamosi tutaenda nakuru?", "jumamosi Tutaenda Nakuru."],
+        "Jumamosi tutaenda Nakuru.", ["jumamosi tutaenda nakuru!", "Jumamosi tutaenda nakuru?", "jumamosi Tutaenda Nakuru,"],
         "Sentensi huanza kwa herufi kubwa 'J', jina la mji 'Nakuru' lina herufi kubwa 'N', na inaishia na nukta.",
         "Angalia herufi kubwa mwanzoni, jina la mji, na nukta.", src))
 
@@ -2695,7 +2719,7 @@ def gen_kiswahili_sk_02(ss_id: str, los: list[str], src: str) -> list[dict]:
 
     items.append(make_match(ss_id, 15, lo1, "MEDIUM",
         "Oanisha kila kitenzi na wakati wake sahihi.",
-        [("Alisoma", "Wakati uliopita (-li-)"), ("Anasoma", "Wakati uliopo (-na-)"), ("Atasoma", "Wakati ujao (-ta-)"), ("Tuliandika", "Wakati uliopita (-li-)")],
+        [("Alisoma", "Wakati uliopita (-li-)"), ("Anasoma", "Wakati uliopo (-na-)"), ("Atasoma", "Wakati ujao (-ta-)")],
         "-li- ni uliopita, -na- ni uliopo, -ta- ni ujao.",
         "Angalia kiambishi cha wakati katikati ya kila kitenzi.", src))
 
@@ -2981,7 +3005,7 @@ def gen_env_social_02(ss_id: str, los: list[str], src: str) -> list[dict]:
 
     items.append(make_match(ss_id, 15, lo1, "MEDIUM",
         "Match each Kenyan food to its correct food group.",
-        [("Ugali", "Energy-giving food"), ("Beans", "Body-building food"), ("Oranges", "Protective food"), ("Sweet potatoes", "Energy-giving food")],
+        [("Ugali", "Energy-giving food"), ("Beans", "Body-building food"), ("Oranges", "Protective food"), ("Clean water", "Keeps the body hydrated")],
         "Ugali & sweet potatoes = energy-giving; Beans = body-building; Oranges = protective.",
         "Sort each food into energy-giving, body-building, or protective.", src))
 
@@ -3158,7 +3182,7 @@ def gen_env_natural_01(ss_id: str, los: list[str], src: str) -> list[dict]:
         "The daily condition of the sky and air (such as sunny, rainy, windy, or cloudy) is called ____.",
         ["weather", "Weather"],
         "Weather describes what the air and sky are like on a given day.",
-        "It starts with the letter W.", src))
+        "Think of the word starting with 'w' that describes sunny, rainy, or cloudy days.", src))
 
     return items
 
@@ -4491,19 +4515,15 @@ def normalize_prompt(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\s]", "", text.lower())).strip()
 
 
-def load_existing_cbe_prompts() -> set[str]:
-    if not CBE_DB_PATH.exists():
+def load_external_prompts(path: Path) -> set[str]:
+    if not path.exists():
         return set()
-    data = json.loads(CBE_DB_PATH.read_text(encoding="utf-8"))
+    data = json.loads(path.read_text(encoding="utf-8"))
     prompts: set[str] = set()
-    if isinstance(data, dict):
-        for q in data.get("questions", []):
-            if isinstance(q, dict) and q.get("prompt"):
-                prompts.add(normalize_prompt(str(q["prompt"])))
-    elif isinstance(data, list):
-        for q in data:
-            if isinstance(q, dict) and q.get("prompt"):
-                prompts.add(normalize_prompt(str(q["prompt"])))
+    items = data.get("questions", []) if isinstance(data, dict) else (data if isinstance(data, list) else [])
+    for q in items:
+        if isinstance(q, dict) and q.get("prompt"):
+            prompts.add(normalize_prompt(str(q["prompt"])))
     return prompts
 
 
@@ -4511,11 +4531,16 @@ def validate_all(questions: list[dict], expected_substrands: list[str]) -> dict:
     errors: list[str] = []
     seen_ids: set[str] = set()
     seen_prompts: dict[str, str] = {}
-    cbe_prompts = load_existing_cbe_prompts()
+    seen_hints: dict[str, str] = {}
+    cbe_prompts = load_external_prompts(CBE_DB_PATH)
+    g1_prompts = load_external_prompts(REPO_ROOT / "docs" / "content" / "generated" / "grade-1" / "bulk-questions.json")
+    g7_prompts = load_external_prompts(REPO_ROOT / "docs" / "content" / "generated" / "grade-7" / "mathematics" / "pilot-120-questions.json")
     cbe_dups = 0
+    cross_dups = 0
     batch_dups = 0
 
     by_ss = Counter()
+    by_ss_diff: dict[str, Counter] = defaultdict(Counter)
     by_diff = Counter()
     by_type = Counter()
     by_lo = Counter()
@@ -4534,6 +4559,11 @@ def validate_all(questions: list[dict], expected_substrands: list[str]) -> dict:
             errors.append(f"{qid}: invalid status {q['content_status']}/{q['verification_status']}")
         if not q.get("explanation") or not q.get("hint"):
             errors.append(f"{qid}: missing explanation or hint")
+        else:
+            hkey = q["hint"].strip()
+            if hkey in seen_hints:
+                errors.append(f"{qid}: duplicate hint with {seen_hints[hkey]} ({hkey!r})")
+            seen_hints[hkey] = qid
         if not str(q.get("source_reference", "")).startswith("OER_SCOPE_ONLY |"):
             errors.append(f"{qid}: invalid source_reference")
 
@@ -4543,9 +4573,16 @@ def validate_all(questions: list[dict], expected_substrands: list[str]) -> dict:
             batch_dups += 1
             errors.append(f"{qid}: duplicate prompt with {seen_prompts[norm]}")
         seen_prompts[norm] = qid
-        if normalize_prompt(q["prompt"]) in cbe_prompts:
+        norm_p = normalize_prompt(q["prompt"])
+        if norm_p in cbe_prompts:
             cbe_dups += 1
             errors.append(f"{qid}: duplicate prompt against cbe_database.json")
+        if norm_p in g1_prompts:
+            cross_dups += 1
+            errors.append(f"{qid}: duplicate prompt against grade-1/bulk-questions.json")
+        if norm_p in g7_prompts:
+            cross_dups += 1
+            errors.append(f"{qid}: duplicate prompt against grade-7/mathematics/pilot-120-questions.json")
 
         # Kenyan context check
         combined_text = f"{q['prompt']} {q.get('story_scenario') or ''} {q['explanation']}"
@@ -4581,8 +4618,8 @@ def validate_all(questions: list[dict], expected_substrands: list[str]) -> dict:
             if len(mp) < 2:
                 errors.append(f"{qid}: MATCHING needs >= 2 pairs")
             for p in mp:
-                if not p.get("leftText") or not p.get("rightText"):
-                    errors.append(f"{qid}: MATCHING pair missing leftText/rightText")
+                if not all(p.get(k) for k in ("id", "leftId", "rightId", "leftText", "rightText")):
+                    errors.append(f"{qid}: MATCHING pair missing required keys: {p}")
         elif qt == "ORDERING":
             opts = q.get("options") or []
             cids = q.get("correct_order_ids") or []
@@ -4594,10 +4631,15 @@ def validate_all(questions: list[dict], expected_substrands: list[str]) -> dict:
             if not q.get("fill_blank_answers"):
                 errors.append(f"{qid}: FILL_BLANK empty fill_blank_answers")
         elif qt == "NUMBER_ENTRY":
-            if not q.get("fill_blank_answers"):
-                errors.append(f"{qid}: NUMBER_ENTRY empty fill_blank_answers")
+            fba = q.get("fill_blank_answers") or []
+            if len(fba) < 2:
+                errors.append(f"{qid}: NUMBER_ENTRY needs equivalent fill_blank_answers, got {fba}")
+            na = (q.get("metadata") or {}).get("numericAnswer")
+            if not isinstance(na, dict) or "value" not in na or "tolerance" not in na or "unit" not in na:
+                errors.append(f"{qid}: NUMBER_ENTRY missing metadata.numericAnswer")
 
         by_ss[q["sub_strand_id"]] += 1
+        by_ss_diff[q["sub_strand_id"]][q["difficulty"]] += 1
         by_diff[q["difficulty"]] += 1
         by_type[qt] += 1
         by_lo[q["learning_outcome_id"]] += 1
@@ -4607,15 +4649,22 @@ def validate_all(questions: list[dict], expected_substrands: list[str]) -> dict:
     for ss in expected_substrands:
         if by_ss[ss] != 20:
             errors.append(f"Sub-strand {ss} has {by_ss[ss]} questions != 20")
+        d = by_ss_diff[ss]
+        if d["EASY"] != 8 or d["MEDIUM"] != 8 or d["HARD"] != 4:
+            errors.append(f"Sub-strand {ss} difficulty split {dict(d)} != 8/8/4")
     if by_diff["EASY"] != 240 or by_diff["MEDIUM"] != 240 or by_diff["HARD"] != 120:
         errors.append(f"Difficulty split mismatch: {dict(by_diff)}")
+    if len(seen_hints) != len(questions):
+        errors.append(f"Distinct hints {len(seen_hints)} != {len(questions)}")
 
     return {
         "total": len(questions),
         "passed": len(questions) if not errors else len(questions) - len(errors),
         "rejected": len(errors),
+        "unique_hints": len(seen_hints),
         "batch_duplicates": batch_dups,
         "cbe_duplicates": cbe_dups,
+        "cross_grade_duplicates": cross_dups,
         "by_difficulty": dict(by_diff),
         "by_type": dict(by_type),
         "by_sub_strand": dict(by_ss),
@@ -4754,10 +4803,10 @@ def main() -> None:
     lines.append("COMMIT;")
     sql_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # 4. Compact multi-row SQL chunks (~85 rows/chunk -> 7 chunks, ~35-45 KB each)
+    # 4. Compact multi-row SQL chunks (50 rows/chunk -> 12 chunks, ~37-45 KB each)
     for old_chunk in CHUNK_DIR.glob("chunk_*.sql"):
         old_chunk.unlink()
-    chunk_rows = 86
+    chunk_rows = 50
     chunk_files = []
     for c_idx, i in enumerate(range(0, len(all_questions), chunk_rows), start=1):
         batch = all_questions[i : i + chunk_rows]

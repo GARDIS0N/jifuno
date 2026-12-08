@@ -1,9 +1,9 @@
 # Grade 1 Bulk Question Production Report (`OER_SCOPE_ONLY`)
 
-- **Generated At:** 2026-12-07T14:42:28.786231+00:00
+- **Generated At:** 2026-12-08T17:15:46.819283+00:00
 - **Target Database:** `jifuno-staging` (`hmbpethyexejjvvizqpo`) ONLY — never production.
 - **Governance:** All 600 items saved with `content_status = 'REVIEW'` and `verification_status = 'UNVERIFIED'`.
-- **Totals:** Generated = `600` | Passed = `600` | Rejected = `0` | Duplicates = `0` (checked against `8523` existing `data/cbe_database.json` prompts + within-batch).
+- **Totals:** Generated = `600` | Passed = `600` | Rejected = `0` | Duplicates = `0` (checked against `8643` existing `data/cbe_database.json` prompts + within-batch).
 
 ## 1. Per Learning Area Summary
 
